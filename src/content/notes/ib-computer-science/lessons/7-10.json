@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.10",
+  "slug": "design-patterns",
+  "title": "Design patterns",
+  "level": "AHL",
+  "topic": 7,
+  "summary": "A [[design-pattern|design pattern]] is a tested way to arrange classes for a problem that keeps coming back. You'll learn three: singleton (exactly one shared object), factory (create the right class at run time) and observer (tell many objects about a change).",
+  "goals": [
+    {
+      "text": "Explain what a design pattern is and why programmers reuse them.",
+      "bullets": [
+        "B3.2.5"
+      ]
+    },
+    {
+      "text": "Explain and write a singleton: a private constructor and a static `getInstance` method.",
+      "bullets": [
+        "B3.2.5"
+      ]
+    },
+    {
+      "text": "Explain how a factory creates objects without the caller naming their class, and add a class to one.",
+      "bullets": [
+        "B3.2.5"
+      ]
+    },
+    {
+      "text": "Explain how an observer setup tells many objects about a change, and trace attach, detach and notify.",
+      "bullets": [
+        "B3.2.5"
+      ]
+    },
+    {
+      "text": "Choose the pattern that fits a problem, and evaluate it for that scenario.",
+      "bullets": [
+        "B3.2.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "7.5",
+    "7.7",
+    "7.8"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "singleton pattern getInstance",
+    "factory pattern Python Java",
+    "observer pattern subscribe notify",
+    "design patterns OOP",
+    "private constructor singleton",
+    "which design pattern to use"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-static",
+      "prompt": "A class has a [[static-variable|static variable]] `count`, and its constructor adds 1 to it. Three objects are created. Which statement is right?",
+      "hint": "Does a static variable belong to each object, or to the class?",
+      "options": [
+        {
+          "text": "one count belongs to the class and it holds 3",
+          "correct": true
+        },
+        {
+          "text": "each object has its own count, each holding 1",
+          "correct": false
+        },
+        {
+          "text": "each object has its own count, holding 1, 2 and 3",
+          "correct": false
+        }
+      ],
+      "explain": "A static variable is stored once, in the class, so all three constructor calls add to the same count. Instance variables are the ones each object holds separately. Revise it in {{lesson:7.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one count belongs to the class and it holds 3"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-override",
+      "prompt": "The variable `s` has the type of the [[abstract-class|abstract class]] `Shape` but refers to a `Circle` object, and Circle overrides `area()`. Which version runs when `s.area()` is called?",
+      "hint": "Which class does the object itself belong to?",
+      "options": [
+        {
+          "text": "Circle's version",
+          "correct": true
+        },
+        {
+          "text": "Shape's version",
+          "correct": false
+        },
+        {
+          "text": "neither: the call is refused",
+          "correct": false
+        }
+      ],
+      "explain": "The object is a Circle, so Circle's version runs, whatever the variable's declared type. Shape's abstract `area()` has no body to run. Revise it in {{lesson:7.7}} and {{lesson:7.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Circle's version"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-patterns-are",
+      "heading": "What a design pattern is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Builders don't invent a new staircase for every house. They reuse a design known to work and fit it to each building."
+        },
+        {
+          "type": "definition",
+          "term": "design pattern",
+          "statement": "A general, reusable description of how to solve a design problem that keeps recurring in software: the classes involved, the role of each and how they interact. It is a template for a design, not finished code to copy.",
+          "plain": "A proven way of arranging classes for a problem many programs share."
+        },
+        {
+          "type": "text",
+          "text": "A [[design-pattern|design pattern]] also states its costs. You write your own [[class|classes]] from it, in your own language. The [[singleton-pattern|singleton]] and [[factory-pattern|factory]] patterns are about creating [[object|objects]]; the [[observer-pattern|observer]] pattern is about objects telling each other about a change."
+        },
+        {
+          "type": "text",
+          "text": "Why reuse one? Patterns are tested in many programs and give programmers shared words, as the example below explains. Many patterns, such as factory and observer, keep classes loosely linked, so a new class joins with few edits elsewhere."
+        },
+        {
+          "type": "example",
+          "id": "ex-pattern-benefits",
+          "question": "A team is building a large booking system. Explain two benefits of using well-known design patterns in its code. [4]",
+          "steps": [
+            "Pick two benefits: tested solutions, shared vocabulary, or code that is easier to change.",
+            "For each, state the benefit, then its effect on the team or the program."
+          ],
+          "answer": "Each design pattern has already been tested in many programs, so its problems and limits are known. The team is therefore less likely to build a design that causes bugs later. Patterns also give the team a shared vocabulary, so calling the payment log a singleton describes how that class works. Programmers can then understand, review and maintain each other's code more quickly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tested solutions so fewer design bugs; shared vocabulary so code is easier to understand and maintain",
+            "requires": [
+              [
+                "already been tested",
+                "tested in many programs"
+              ],
+              [
+                "less likely",
+                "fewer"
+              ],
+              [
+                "shared vocabulary",
+                "common vocabulary"
+              ],
+              [
+                "maintain",
+                "review"
+              ]
+            ],
+            "forbids": [
+              "patterns are finished code"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pattern-or-algorithm",
+          "prompt": "Which of these is a design problem that a pattern solves, rather than a job for an algorithm?",
+          "hint": "A pattern arranges classes and objects. An algorithm is a series of steps that processes data.",
+          "options": [
+            {
+              "text": "making a whole program share one settings object",
+              "correct": true
+            },
+            {
+              "text": "putting 50 names into alphabetical order",
+              "correct": false
+            },
+            {
+              "text": "finding the largest of 1000 sensor readings",
+              "correct": false
+            }
+          ],
+          "explain": "Sharing one object is about how objects are organised: the singleton pattern. Sorting names and finding a maximum are algorithms, steps that process data whatever classes hold it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "making a whole program share one settings object"
+          }
+        }
+      ]
+    },
+    {
+      "id": "singleton",
+      "heading": "The singleton pattern",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café has three tills, and no two orders may share a number. If each till made its own counter, all three would hand out the same numbers."
+        },
+        {
+          "type": "definition",
+          "term": "singleton pattern",
+          "statement": "A design pattern that makes sure a class has exactly one instance, reachable from anywhere in the program. Code outside the class must not call the constructor (Java makes it private); a static attribute holds the one object; and a static method such as `getInstance` creates it on the first call and returns that same object on every call.",
+          "plain": "One object of the class, shared by everyone who asks for it."
+        },
+        {
+          "type": "text",
+          "text": "A [[singleton-pattern|singleton]] has three parts."
+        },
+        {
+          "type": "text",
+          "text": "1. A private [[constructor|constructor]]. Code outside the class can't write `new OrderCounter()`."
+        },
+        {
+          "type": "text",
+          "text": "2. A private [[static-variable|static attribute]], `instance`, which starts as null (Python `None`)."
+        },
+        {
+          "type": "text",
+          "text": "3. A public [[static-method|static method]], `getInstance`, which creates the object only if `instance` is null and always returns `instance`, so every caller gets the same object."
+        },
+        {
+          "type": "code",
+          "id": "order-counter",
+          "python": "class OrderCounter:\n    _instance = None\n\n    def __init__(self):\n        if OrderCounter._instance is not None:\n            raise RuntimeError(\"use OrderCounter.get_instance()\")\n        self._last = 100\n\n    @staticmethod\n    def get_instance():\n        if OrderCounter._instance is None:\n            OrderCounter._instance = OrderCounter()\n        return OrderCounter._instance\n\n    def next_number(self):\n        self._last = self._last + 1\n        return self._last",
+          "java": "public class OrderCounter {\n    private static OrderCounter instance = null;\n    private int last;\n\n    private OrderCounter() {\n        last = 100;\n    }\n\n    public static OrderCounter getInstance() {\n        if (instance == null) {\n            instance = new OrderCounter();\n        }\n        return instance;\n    }\n\n    public int nextNumber() {\n        last = last + 1;\n        return last;\n    }\n}",
+          "caption": "A singleton that hands out order numbers."
+        },
+        {
+          "type": "text",
+          "text": "Python has no private constructor, so programmers agree to call only `get_instance`. The underscore in `_instance` means \"don't use from outside\", and the check in `__init__` refuses a new object once the instance exists."
+        },
+        {
+          "type": "code",
+          "id": "tills-driver",
+          "python": "till_a = OrderCounter.get_instance()\ntill_b = OrderCounter.get_instance()\nprint(till_a.next_number())\nprint(till_b.next_number())\nprint(till_a.next_number())",
+          "java": "OrderCounter tillA = OrderCounter.getInstance();\nOrderCounter tillB = OrderCounter.getInstance();\nSystem.out.println(tillA.nextNumber());\nSystem.out.println(tillB.nextNumber());\nSystem.out.println(tillA.nextNumber());",
+          "caption": "Driver code: two tills share the counter."
+        },
+        {
+          "type": "text",
+          "text": "A trace with the Python names (Java: `instance`, `last`, `tillA`, `tillB`). A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|l|l|l} \\text{Line} & \\text{\\_instance} & \\text{\\_last} & \\text{till\\_a} & \\text{till\\_b} & \\text{Output} \\\\ \\hline 1 & \\text{new object} & 100 & \\text{that object} & & \\\\ 2 & & & & \\text{same object} & \\\\ 3 & & 101 & & & 101 \\\\ 4 & & 102 & & & 102 \\\\ 5 & & 103 & & & 103 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-tills-output",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "Both calls to `get_instance` (Java `getInstance`) return the same object, so the tills share one count.",
+            "The count starts at 100; each `next_number` call adds 1 and returns it."
+          ],
+          "answer": "It prints three lines: 101, 102, 103.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "tills-driver",
+            "uses": [
+              "order-counter"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-counter-more",
+          "prompt": "New driver code: `a = OrderCounter.get_instance()`, then `a.next_number()` three times, then `b = OrderCounter.get_instance()` and `print(b.next_number())`. (Java: `getInstance`, `nextNumber`.) What is printed?",
+          "hint": "Is `b` a new counter, or the one `a` has used?",
+          "answer": {
+            "value": 104,
+            "tolerance": 0
+          },
+          "explain": "`b` is the same object as `a`, whose count is already 103, so it prints 104. A fresh counter would print 101.",
+          "verify": {
+            "kind": "output",
+            "truth": "order-counter",
+            "python": "a = OrderCounter.get_instance()\na.next_number()\na.next_number()\na.next_number()\nb = OrderCounter.get_instance()\nprint(b.next_number())",
+            "java": "OrderCounter a = OrderCounter.getInstance();\na.nextNumber();\na.nextNumber();\na.nextNumber();\nOrderCounter b = OrderCounter.getInstance();\nSystem.out.println(b.nextNumber());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-singleton-explain",
+          "question": "Explain how the OrderCounter class makes sure that only one OrderCounter object can exist. [3]",
+          "steps": [
+            "What stops other code creating objects?",
+            "Where is the one object kept?",
+            "What does `getInstance` do on its first call, and on later calls?"
+          ],
+          "answer": "The constructor is private, so code outside OrderCounter can't create an object with `new` (Python: the check in `__init__` refuses a new object once one exists). The one object is kept in the static attribute instance, which belongs to the class rather than to any object. The static method getInstance creates the object only when instance is still null, and otherwise returns the stored reference, so every caller gets the same object.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "private constructor stops outside creation; static attribute holds the one object; getInstance creates it only when null and returns the same reference",
+            "requires": [
+              "private",
+              "static attribute",
+              [
+                "only when",
+                "first call"
+              ],
+              "same object"
+            ],
+            "forbids": [
+              "public constructor"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-public-constructor",
+          "prompt": "In Java, OrderCounter's constructor is changed to `public`, and one till starts writing `new OrderCounter()` instead of calling `getInstance()`. What goes wrong?",
+          "hint": "How many counters exist now, and where does each start?",
+          "options": [
+            {
+              "text": "two tills can hand out the same order number",
+              "correct": true
+            },
+            {
+              "text": "the program no longer compiles",
+              "correct": false
+            },
+            {
+              "text": "getInstance returns a new object on every call",
+              "correct": false
+            }
+          ],
+          "explain": "The till's own object also starts at 100, so both counters can issue 101. A public constructor is legal, so it still compiles: that's why it must stay private. `getInstance` still returns its one stored object.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two tills can hand out the same order number"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-null-check",
+          "prompt": "A Java programmer writes OrderCounter's `getInstance` with no `if`: its body is just `instance = new OrderCounter();` then `return instance;`. Till A calls it, then till B calls it, and each takes an order number. Which part is at fault?",
+          "hint": "What does each call run when nothing tests `instance` first?",
+          "options": [
+            {
+              "text": "the missing null check, so every call makes a new object",
+              "correct": true
+            },
+            {
+              "text": "the private constructor, which getInstance isn't allowed to call",
+              "correct": false
+            },
+            {
+              "text": "the static attribute, which gives each till its own copy",
+              "correct": false
+            },
+            {
+              "text": "the return line, which returns null",
+              "correct": false
+            }
+          ],
+          "explain": "With no `if (instance == null)`, every call runs `new OrderCounter()`. Till B's call makes a second counter, also starting at 100, and stores it over the first, so both tills hand out 101. Code inside the class may call its own private constructor; the static attribute is one shared copy, just overwritten; and `return` gives back the object just made, never null. (Python: the check in `__init__` raises an error on the second call instead.)",
+          "verify": {
+            "kind": "choice",
+            "truth": "the missing null check, so every call makes a new object"
+          }
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "heading": "The factory pattern",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A travel app sells bus, tram and ferry tickets. Which kind is wanted is known only when the customer taps a button, so the code can't name the class in advance."
+        },
+        {
+          "type": "definition",
+          "term": "factory pattern",
+          "statement": "A design pattern in which a method (the factory) creates and returns objects, choosing which class to instantiate from the value it is given. Callers work through a common parent type and never name the concrete child classes, so a new child class needs a change only in the factory.",
+          "plain": "Ask the factory for \"a tram ticket\"; it decides which class to build."
+        },
+        {
+          "type": "text",
+          "text": "The booking code passes the kind to the [[factory-pattern|factory]], which creates the right [[child-class|child class]] and returns it as a Ticket. Calling `fare` on it runs that class's version, by [[polymorphism|polymorphism]] ({{lesson:7.7}})."
+        },
+        {
+          "type": "figure",
+          "id": "7-10-ticket-factory",
+          "alt": "Block diagram of the ticket factory. On the left is a box labelled Booking code. An arrow labelled create(kind) runs from it to a box in the middle, TicketFactory, whose lower compartment lists the public method create, taking kind and returning a Ticket. From TicketFactory three arrows run to three boxes on the right: one labelled bus goes to BusTicket at the top, one labelled tram goes to TramTicket in the middle, and one labelled ferry goes to FerryTicket at the bottom. No arrow runs from Booking code to any of the three ticket classes.",
+          "caption": "Only the factory names the ticket classes. It returns each new object as a Ticket."
+        },
+        {
+          "type": "text",
+          "text": "Ticket is an [[abstract-class|abstract class]] ({{lesson:7.8}}); each child has its own fare rule. Fares are in cents, so they stay whole numbers."
+        },
+        {
+          "type": "code",
+          "id": "ticket-classes",
+          "python": "from abc import ABC, abstractmethod\n\nclass Ticket(ABC):\n    @abstractmethod\n    def fare(self, zones):\n        pass\n\n\nclass BusTicket(Ticket):\n    def fare(self, zones):\n        return zones * 150\n\n\nclass TramTicket(Ticket):\n    def fare(self, zones):\n        return 100 + zones * 50\n\n\nclass FerryTicket(Ticket):\n    def fare(self, zones):\n        return 400",
+          "java": "public abstract class Ticket {\n    public abstract int fare(int zones);\n}\n\npublic class BusTicket extends Ticket {\n    @Override\n    public int fare(int zones) {\n        return zones * 150;\n    }\n}\n\npublic class TramTicket extends Ticket {\n    @Override\n    public int fare(int zones) {\n        return 100 + zones * 50;\n    }\n}\n\npublic class FerryTicket extends Ticket {\n    @Override\n    public int fare(int zones) {\n        return 400;\n    }\n}",
+          "caption": "The abstract class Ticket and three child classes."
+        },
+        {
+          "type": "code",
+          "id": "ticket-factory",
+          "python": "class TicketFactory:\n    @staticmethod\n    def create(kind):\n        if kind == \"bus\":\n            return BusTicket()\n        elif kind == \"tram\":\n            return TramTicket()\n        elif kind == \"ferry\":\n            return FerryTicket()\n        else:\n            raise ValueError(\"unknown ticket type: \" + kind)",
+          "java": "public class TicketFactory {\n    public static Ticket create(String kind) {\n        if (kind.equals(\"bus\")) {\n            return new BusTicket();\n        } else if (kind.equals(\"tram\")) {\n            return new TramTicket();\n        } else if (kind.equals(\"ferry\")) {\n            return new FerryTicket();\n        } else {\n            throw new IllegalArgumentException(\"unknown ticket type: \" + kind);\n        }\n    }\n}",
+          "caption": "The factory."
+        },
+        {
+          "type": "text",
+          "text": "`create` is static, so it is called on the class: `TicketFactory.create(\"bus\")`. Java compares strings with `.equals()`, because `==` compares references. An unknown kind raises an error (Java: throws an [[exception|exception]]), so a typo is caught at once."
+        },
+        {
+          "type": "code",
+          "id": "booking-driver",
+          "python": "basket = [\"bus\", \"ferry\", \"tram\"]\ntotal = 0\nfor kind in basket:\n    ticket = TicketFactory.create(kind)\n    total = total + ticket.fare(3)\nprint(total)",
+          "java": "String[] basket = {\"bus\", \"ferry\", \"tram\"};\nint total = 0;\nfor (String kind : basket) {\n    Ticket ticket = TicketFactory.create(kind);\n    total = total + ticket.fare(3);\n}\nSystem.out.println(total);",
+          "caption": "Booking code: three 3-zone tickets."
+        },
+        {
+          "type": "text",
+          "text": "A trace, one row per pass. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|c|c|l} \\text{Pass} & \\text{kind} & \\text{object created} & \\text{fare(3)} & \\text{total} & \\text{Output} \\\\ \\hline \\text{start} & & & & 0 & \\\\ 1 & \\text{\"bus\"} & \\text{BusTicket} & 3 \\times 150 = 450 & 450 & \\\\ 2 & \\text{\"ferry\"} & \\text{FerryTicket} & 400 & 850 & \\\\ 3 & \\text{\"tram\"} & \\text{TramTicket} & 100 + 3 \\times 50 = 250 & 1100 & \\\\ \\text{end} & & & & & 1100 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A new kind of ticket means one new class and one new branch in `create`, and no change to any booking code."
+        },
+        {
+          "type": "check",
+          "id": "check-tram-total",
+          "prompt": "The booking code runs with the basket `[\"tram\", \"tram\", \"bus\"]` (Java: an array) and `ticket.fare(2)` instead of `ticket.fare(3)`. What does it print?",
+          "hint": "Use each class's own rule for 2 zones. The tram rule has a fixed part.",
+          "answer": {
+            "value": 700,
+            "tolerance": 0
+          },
+          "explain": "Each tram ticket is 100 + 2 × 50 = 200 and the bus ticket 2 × 150 = 300, so 200 + 200 + 300 = 700. Forgetting the tram's fixed 100 gives 500.",
+          "verify": {
+            "kind": "output",
+            "truth": "ticket-factory",
+            "uses": [
+              "ticket-classes"
+            ],
+            "python": "basket = [\"tram\", \"tram\", \"bus\"]\ntotal = 0\nfor kind in basket:\n    ticket = TicketFactory.create(kind)\n    total = total + ticket.fare(2)\nprint(total)",
+            "java": "String[] basket = {\"tram\", \"tram\", \"bus\"};\nint total = 0;\nfor (String kind : basket) {\n    Ticket ticket = TicketFactory.create(kind);\n    total = total + ticket.fare(2);\n}\nSystem.out.println(total);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-unknown-kind",
+          "prompt": "The app calls `TicketFactory.create(\"taxi\")`. What happens?",
+          "hint": "Follow the if/else chain with \"taxi\".",
+          "options": [
+            {
+              "text": "an error is raised (Java: an exception is thrown)",
+              "correct": true
+            },
+            {
+              "text": "it returns a BusTicket, the first branch",
+              "correct": false
+            },
+            {
+              "text": "it returns a plain Ticket object",
+              "correct": false
+            }
+          ],
+          "explain": "\"taxi\" matches no branch, so the final `else` raises the error. The first branch runs only for \"bus\", and a plain Ticket can't exist because Ticket is abstract.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an error is raised (Java: an exception is thrown)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-night",
+          "question": "The company adds night tickets, costing 300 cents per zone. Construct a class NightTicket, a child class of Ticket, and the new version of `create` that returns a NightTicket when the kind is \"night\". [5]",
+          "steps": [
+            "NightTicket must [[method-overriding|override]] the abstract `fare` method with the same header.",
+            "Add one branch to `create` before the final `else`. The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 5 marks: 1 for a header that inherits from Ticket (Java `extends Ticket`, Python `class NightTicket(Ticket):`); 1 for overriding fare with the same header (Java `public int fare(int zones)`, Python `def fare(self, zones):`); 1 for returning zones times 300; 1 for a branch in create that tests the kind against \"night\" (Java with `.equals`); 1 for returning a new NightTicket from it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NightTicket inherits from Ticket and overrides fare to return zones * 300; create gets a branch for \"night\" that returns a new NightTicket",
+            "requires": [
+              [
+                "extends Ticket",
+                "NightTicket(Ticket)"
+              ],
+              [
+                "public int fare(int zones)",
+                "def fare(self, zones)"
+              ],
+              "300",
+              "\"night\"",
+              "new NightTicket"
+            ],
+            "forbids": [
+              "new Ticket"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "night-answer",
+          "python": "class NightTicket(Ticket):\n    def fare(self, zones):\n        return zones * 300\n\n\nclass TicketFactory:\n    @staticmethod\n    def create(kind):\n        if kind == \"bus\":\n            return BusTicket()\n        elif kind == \"tram\":\n            return TramTicket()\n        elif kind == \"ferry\":\n            return FerryTicket()\n        elif kind == \"night\":\n            return NightTicket()\n        else:\n            raise ValueError(\"unknown ticket type: \" + kind)",
+          "java": "public class NightTicket extends Ticket {\n    @Override\n    public int fare(int zones) {\n        return zones * 300;\n    }\n}\n\npublic class TicketFactory {\n    public static Ticket create(String kind) {\n        if (kind.equals(\"bus\")) {\n            return new BusTicket();\n        } else if (kind.equals(\"tram\")) {\n            return new TramTicket();\n        } else if (kind.equals(\"ferry\")) {\n            return new FerryTicket();\n        } else if (kind.equals(\"night\")) {\n            return new NightTicket();\n        } else {\n            throw new IllegalArgumentException(\"unknown ticket type: \" + kind);\n        }\n    }\n}",
+          "caption": "Answer to the example above: the new class and the new factory."
+        },
+        {
+          "type": "check",
+          "id": "check-night-fare",
+          "prompt": "Using the answer above, what is `TicketFactory.create(\"night\").fare(3) + TicketFactory.create(\"tram\").fare(1)`?",
+          "hint": "Two calls of the factory, then each object's own rule.",
+          "answer": {
+            "value": 1050,
+            "tolerance": 0
+          },
+          "explain": "Night for 3 zones is 3 × 300 = 900; tram for 1 zone is 100 + 50 = 150; the sum is 1050.",
+          "verify": {
+            "kind": "output",
+            "truth": "night-answer",
+            "uses": [
+              "ticket-classes"
+            ],
+            "python": "print(TicketFactory.create(\"night\").fare(3) + TicketFactory.create(\"tram\").fare(1))",
+            "java": "System.out.println(TicketFactory.create(\"night\").fare(3) + TicketFactory.create(\"tram\").fare(1));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-factory-advantages",
+          "question": "Explain two advantages of creating tickets through TicketFactory rather than calling the ticket classes' constructors wherever the app needs a ticket. [4]",
+          "steps": [
+            "What happens when a new kind of ticket is added?",
+            "Where, and when, is the class chosen?"
+          ],
+          "answer": "The rest of the app depends only on Ticket and the factory, not on the concrete ticket classes. So a new kind of ticket changes only the factory and adds one class, instead of changing every place that creates tickets. The class is chosen in one place, from a value such as the button the customer taps. So the choice is made while the program runs, and the code that maps a kind to a class is written and tested once.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "callers depend only on Ticket so a new kind changes only the factory; the choice is made in one place at run time and tested once",
+            "requires": [
+              [
+                "depends only on Ticket",
+                "depend only on Ticket"
+              ],
+              [
+                "changes only the factory",
+                "only the factory"
+              ],
+              [
+                "one place",
+                "single place"
+              ],
+              [
+                "while the program runs",
+                "at run time"
+              ]
+            ],
+            "forbids": [
+              "faster to run"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "heading": "The observer pattern",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When you subscribe to a channel, you don't keep checking it: the channel tells you when a new video is posted."
+        },
+        {
+          "type": "definition",
+          "term": "observer pattern",
+          "statement": "A design pattern in which one object (the subject) keeps a list of dependent objects (the observers) and automatically calls an update method on each of them whenever its state changes. The subject knows only that each observer has that method, not its class, so observers can be attached and detached while the program runs.",
+          "plain": "Subscribers sign up once and are told every time something changes."
+        },
+        {
+          "type": "text",
+          "text": "A river gauge measures the water level. A warning sign and a recorder of the highest level must react to each change, and other reactions may be added later without rewriting the gauge."
+        },
+        {
+          "type": "text",
+          "text": "In this [[observer-pattern|observer]] setup, RiverGauge is the subject. It keeps a [[list|list]] of observers, with `attach` and `detach` to add and remove one. Every observer has `update(level)`, and each change of level calls it on every observer in the list."
+        },
+        {
+          "type": "figure",
+          "id": "7-10-observer-uml",
+          "alt": "UML class diagram of the river gauge. At the top left is the class RiverGauge. Its middle compartment lists two private attributes, each marked with a minus sign: observers, a list of LevelObserver, and level of type int. Its bottom compartment lists four public methods, each marked with a plus sign: attach, taking an observer of type LevelObserver; detach, taking an observer of type LevelObserver; setLevel, taking level as an int; and notifyObservers; all four return void. At the top right is the interface LevelObserver, its name compartment reading «interface» LevelObserver, with one public method, update, taking level as an int and returning void. An arrow labelled notifies runs from RiverGauge to LevelObserver, with the multiplicity 0..* at the LevelObserver end. Below LevelObserver are two classes side by side. WarningSign has an empty attribute compartment and one public method, update, taking level as an int and returning void. Recorder lists one private attribute, highest of type int, and two public methods: update, taking level as an int and returning void, and getHighest, returning int. A dashed line with a hollow triangle head runs from each of these two classes up to LevelObserver, meaning each one implements it.",
+          "caption": "The gauge knows only the LevelObserver type; any class that implements it can be attached."
+        },
+        {
+          "type": "code",
+          "id": "observer-classes",
+          "python": "from abc import ABC, abstractmethod\n\nclass LevelObserver(ABC):\n    @abstractmethod\n    def update(self, level):\n        pass\n\n\nclass RiverGauge:\n    def __init__(self):\n        self._observers = []\n        self._level = 0\n\n    def attach(self, observer):\n        self._observers.append(observer)\n\n    def detach(self, observer):\n        self._observers.remove(observer)\n\n    def set_level(self, level):\n        self._level = level\n        self.notify_observers()\n\n    def notify_observers(self):\n        for observer in self._observers:\n            observer.update(self._level)\n\n\nclass WarningSign(LevelObserver):\n    def update(self, level):\n        if level >= 300:\n            print(\"FLOOD\")\n        else:\n            print(\"clear\")\n\n\nclass Recorder(LevelObserver):\n    def __init__(self):\n        self._highest = 0\n\n    def update(self, level):\n        if level > self._highest:\n            self._highest = level\n\n    def get_highest(self):\n        return self._highest",
+          "java": "public interface LevelObserver {\n    void update(int level);\n}\n\npublic class RiverGauge {\n    private ArrayList<LevelObserver> observers = new ArrayList<>();\n    private int level = 0;\n\n    public void attach(LevelObserver observer) {\n        observers.add(observer);\n    }\n\n    public void detach(LevelObserver observer) {\n        observers.remove(observer);\n    }\n\n    public void setLevel(int level) {\n        this.level = level;\n        notifyObservers();\n    }\n\n    public void notifyObservers() {\n        for (LevelObserver observer : observers) {\n            observer.update(level);\n        }\n    }\n}\n\npublic class WarningSign implements LevelObserver {\n    @Override\n    public void update(int level) {\n        if (level >= 300) {\n            System.out.println(\"FLOOD\");\n        } else {\n            System.out.println(\"clear\");\n        }\n    }\n}\n\npublic class Recorder implements LevelObserver {\n    private int highest = 0;\n\n    @Override\n    public void update(int level) {\n        if (level > highest) {\n            highest = level;\n        }\n    }\n\n    public int getHighest() {\n        return highest;\n    }\n}",
+          "caption": "The subject, the observer type and two observers."
+        },
+        {
+          "type": "text",
+          "text": "In Java, LevelObserver is an interface: a type that lists method headers, which a class `implements` by giving each a body. Python uses an abstract class for the same job ({{lesson:7.8}}). By [[polymorphism|polymorphism]], each `observer.update(level)` call runs that observer's own version."
+        },
+        {
+          "type": "text",
+          "text": "Why not call the method `notify`? Every Java class already has a final `notify` method, which can't be overridden."
+        },
+        {
+          "type": "code",
+          "id": "gauge-driver",
+          "python": "gauge = RiverGauge()\nsign = WarningSign()\nrecorder = Recorder()\ngauge.attach(sign)\ngauge.attach(recorder)\ngauge.set_level(240)\ngauge.set_level(310)\ngauge.detach(sign)\ngauge.set_level(280)\nprint(recorder.get_highest())",
+          "java": "RiverGauge gauge = new RiverGauge();\nWarningSign sign = new WarningSign();\nRecorder recorder = new Recorder();\ngauge.attach(sign);\ngauge.attach(recorder);\ngauge.setLevel(240);\ngauge.setLevel(310);\ngauge.detach(sign);\ngauge.setLevel(280);\nSystem.out.println(recorder.getHighest());",
+          "caption": "Driver code: a gauge with two observers."
+        },
+        {
+          "type": "text",
+          "text": "A trace. The sign's prints appear in the Output column. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|c|l} \\text{Line} & \\text{observers} & \\text{level} & \\text{highest} & \\text{Output} \\\\ \\hline 1\\text{ to }3 & \\text{empty} & 0 & 0 & \\\\ 4 & \\text{sign} & & & \\\\ 5 & \\text{sign, recorder} & & & \\\\ 6 & & 240 & 240 & \\text{\"clear\"} \\\\ 7 & & 310 & 310 & \\text{\"FLOOD\"} \\\\ 8 & \\text{recorder} & & & \\\\ 9 & & 280 & & \\\\ 10 & & & & 310 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-gauge-output",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "While both are attached, each level reaches both: the sign prints, the recorder updates silently.",
+            "After line 8 only the recorder hears 280, which is below its highest, 310."
+          ],
+          "answer": "It prints three lines: clear, FLOOD, 310.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "gauge-driver",
+            "uses": [
+              "observer-classes"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-notify-steps",
+          "question": "Without writing code, describe the steps the gauge takes when its level is set to a new value. [4]",
+          "steps": [
+            "Store the value first, then work through the list of observers.",
+            "Say what happens for each observer, and when the steps stop."
+          ],
+          "answer": "1. Store the new value as the gauge's level. 2. Take the first observer in the list of attached observers. 3. Call that observer's update method, passing it the new level. 4. Move to the next observer in the list and repeat from step 3 until every observer in the list has been updated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "store the level; go through the list of observers; call update on each with the new level; repeat until every observer has been updated",
+            "requires": [
+              [
+                "store the new value",
+                "store the new level"
+              ],
+              "first observer",
+              [
+                "call that observer's update",
+                "calls update"
+              ],
+              [
+                "repeat",
+                "next observer"
+              ],
+              [
+                "until every observer",
+                "until the end of the list"
+              ]
+            ],
+            "forbids": [
+              "observers check the gauge"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-after-detach",
+          "prompt": "New driver code: a gauge with only a recorder attached is set to 150, then 420. The recorder is detached, and the level is set to 500. What does printing the recorder's highest level show?",
+          "hint": "Which updates reach the recorder while it is attached?",
+          "answer": {
+            "value": 420,
+            "tolerance": 0
+          },
+          "explain": "The recorder hears 150 and 420, so its highest is 420. It is detached before 500 is set, so it never sees 500.",
+          "verify": {
+            "kind": "output",
+            "truth": "observer-classes",
+            "python": "gauge = RiverGauge()\nrecorder = Recorder()\ngauge.attach(recorder)\ngauge.set_level(150)\ngauge.set_level(420)\ngauge.detach(recorder)\ngauge.set_level(500)\nprint(recorder.get_highest())",
+            "java": "RiverGauge gauge = new RiverGauge();\nRecorder recorder = new Recorder();\ngauge.attach(recorder);\ngauge.setLevel(150);\ngauge.setLevel(420);\ngauge.detach(recorder);\ngauge.setLevel(500);\nSystem.out.println(recorder.getHighest());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-notify-order",
+          "prompt": "A programmer swaps the two lines in `set_level` (Java `setLevel`), so it notifies the observers first and stores the new level second. What goes wrong?",
+          "hint": "When the observers are told, what does the level attribute still hold?",
+          "options": [
+            {
+              "text": "each observer is given the previous level",
+              "correct": true
+            },
+            {
+              "text": "no observer is notified at all",
+              "correct": false
+            },
+            {
+              "text": "only the first observer is notified",
+              "correct": false
+            }
+          ],
+          "explain": "The loop passes the level attribute, which hasn't changed yet, so every observer gets the old value. The loop itself is unchanged, so every observer is still called.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each observer is given the previous level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing-patterns",
+      "heading": "Choosing and evaluating a pattern",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A mechanic picks the tool for the job. Pick a pattern by the problem in front of you:"
+        },
+        {
+          "type": "text",
+          "text": "Exactly one shared object, such as settings or an order counter? [[singleton-pattern|Singleton]]."
+        },
+        {
+          "type": "text",
+          "text": "Which class to create known only at run time, such as a file reader chosen by file type? [[factory-pattern|Factory]]."
+        },
+        {
+          "type": "text",
+          "text": "Many objects must react when one changes, such as the charts using a spreadsheet cell? [[observer-pattern|Observer]]."
+        },
+        {
+          "type": "text",
+          "text": "Costs. A singleton works like a [[global-variable|global variable]]: any code can change it, so a bug can come from anywhere, and tests can't start from a fresh object. A factory's if/else chain grows with every new class. A subject can't control its observers: a slow one delays those after it, and one never detached stays in memory and keeps receiving updates."
+        },
+        {
+          "type": "example",
+          "id": "ex-ward-monitor",
+          "question": "A hospital program reads each patient's heart rate. When a reading changes, the nurses' station screen, the patient's electronic chart and a doctor's pager must all react, and more devices may be added later. Explain which design pattern suits this program, and evaluate its use. [6]",
+          "steps": [
+            "Name the pattern and map the scenario onto its roles.",
+            "Say how a change reaches each device.",
+            "Give an advantage and a limitation in this scenario, then a judgement."
+          ],
+          "answer": "The observer pattern suits it. The heart-rate monitor is the subject, and the screen, the chart and the pager are observers attached to its list. When a reading changes, the monitor calls update on each attached observer, so every device gets the new reading without checking the monitor. A new device, such as a family app, can be added by writing one observer class and attaching it, with no change to the monitor's code. However, the monitor calls the observers one after another, so a slow observer, such as a pager waiting on the network, delays the ones after it. Overall it is a good choice, because the set of devices will change and every one needs each new reading promptly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "observer: monitor is subject, devices are observers; update called on each on change; new devices attach with no change; slow observer delays others; judgement",
+            "requires": [
+              "observer pattern",
+              "subject",
+              [
+                "calls update",
+                "call update"
+              ],
+              [
+                "no change to the monitor",
+                "without changing the monitor"
+              ],
+              [
+                "slow observer",
+                "delays"
+              ],
+              [
+                "Overall",
+                "good choice"
+              ]
+            ],
+            "forbids": [
+              "singleton pattern suits"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-reader",
+          "prompt": "An import tool opens .csv, .json and .xml files. Each type needs a different reader class, and the type is known only when the user picks a file. Which pattern fits best?",
+          "hint": "Is it about how many objects exist, who is told about a change, or which class to create?",
+          "options": [
+            {
+              "text": "the factory pattern",
+              "correct": true
+            },
+            {
+              "text": "the singleton pattern",
+              "correct": false
+            },
+            {
+              "text": "the observer pattern",
+              "correct": false
+            }
+          ],
+          "explain": "Choosing which class to create from a value known only at run time is a factory's job. A singleton limits a class to one object; an observer setup tells objects about a change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the factory pattern"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-config",
+          "prompt": "A game loads its settings once. The sound, graphics and save modules must all read and change the same settings while it runs. Which pattern fits best?",
+          "hint": "What must there be exactly one of?",
+          "options": [
+            {
+              "text": "the singleton pattern",
+              "correct": true
+            },
+            {
+              "text": "the factory pattern",
+              "correct": false
+            },
+            {
+              "text": "the observer pattern",
+              "correct": false
+            }
+          ],
+          "explain": "Every module must share one settings object: a singleton. There is only one class, so there is no choice for a factory to make. Observer would fit if modules had to be told about each change, not share the object.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the singleton pattern"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Singleton (exactly one object of a class): a private constructor (Java), a private static attribute holding the one instance, and a static `getInstance` that creates the object only while that attribute is null (Python `None`) and otherwise returns the same object."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Observer: the subject keeps a list of observers (attach, detach) and, whenever its state changes, calls `update` on every observer in the list. It knows only the observer type, so observers come and go without changing the subject."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Factory: a method takes a value such as a type name, chooses which child class to instantiate and returns the object as the parent type, so callers never name the concrete classes and a new class changes only the factory."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing a pattern: exactly one shared object, singleton; class to create known only at run time, factory; many objects must react when one object changes, observer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A design pattern is a reusable description of a solution to a recurring design problem (the problem, the roles of the classes, the costs), not finished code to copy."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "In Java, declaring the singleton's `instance` attribute without `static`. The static `getInstance` can't use it, and the object must belong to the class.",
+    "Writing `new BusTicket()` in the calling code once a factory exists. The caller depends on the concrete class again: ask the factory.",
+    "Saying observers keep checking the subject. The subject calls each observer's `update` when its state changes."
+  ],
+  "examTips": [
+    "\"Explain\" a design pattern (Paper 2): name the problem it solves in the scenario, how its classes do it, and the effect, one point per sentence.",
+    "\"Evaluate\" a pattern: give a benefit and a drawback for the scenario (a singleton's global state, a factory's growing if/else chain, observers left attached), then a judgement."
+  ],
+  "readingMinutes": 33
+}

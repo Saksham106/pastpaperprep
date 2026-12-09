@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.4",
+  "slug": "network-topologies",
+  "title": "Network topologies",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A network topology is the layout of the links between devices. In a [[star-topology|star topology]], every device has its own link to a central [[switch|switch]]. In a [[mesh-topology|mesh topology]], devices link directly to several others, and a [[hybrid-topology|hybrid topology]] combines layouts. Each trades reliability, speed, [[scalability|scalability]], data collisions and cost differently, and that decides whether it suits a home, an office or a whole campus.",
+  "goals": [
+    {
+      "text": "Describe a star topology and explain what happens when a cable or the central switch fails.",
+      "bullets": [
+        "A2.2.1"
+      ]
+    },
+    {
+      "text": "Distinguish full and partial mesh topologies, and calculate the number of links a full mesh needs.",
+      "bullets": [
+        "A2.2.1"
+      ]
+    },
+    {
+      "text": "Describe a hybrid topology and why large sites such as campuses use one.",
+      "bullets": [
+        "A2.2.1"
+      ]
+    },
+    {
+      "text": "Explain how a topology affects transmission speed and data collisions.",
+      "bullets": [
+        "A2.2.1"
+      ]
+    },
+    {
+      "text": "Distinguish star, mesh and hybrid topologies on reliability, speed, scalability, collisions and cost, and evaluate one for a small or a large setting.",
+      "bullets": [
+        "A2.2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.7",
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "network topology",
+    "star vs mesh topology",
+    "hybrid topology",
+    "full mesh number of links",
+    "single point of failure",
+    "data collisions network"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lan",
+      "prompt": "A school's computers in one building are linked and managed by the school. What type of network is this?",
+      "hint": "Think about the size of the area it covers.",
+      "options": [
+        {
+          "text": "a local area network (LAN)",
+          "correct": true
+        },
+        {
+          "text": "a wide area network (WAN)",
+          "correct": false
+        },
+        {
+          "text": "a personal area network (PAN)",
+          "correct": false
+        },
+        {
+          "text": "a virtual private network (VPN)",
+          "correct": false
+        }
+      ],
+      "explain": "One site, run by one organisation: a [[local-area-network|local area network (LAN)]]. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a local area network (LAN)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-switch",
+      "prompt": "In a LAN, which device receives data from one computer and forwards it only to the computer it is for?",
+      "hint": "Which device works inside the LAN, joining its devices together?",
+      "options": [
+        {
+          "text": "a switch",
+          "correct": true
+        },
+        {
+          "text": "a modem",
+          "correct": false
+        },
+        {
+          "text": "a gateway",
+          "correct": false
+        },
+        {
+          "text": "a firewall",
+          "correct": false
+        }
+      ],
+      "explain": "A switch forwards data only to the device it is for. Modems, gateways and firewalls do other jobs. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a switch"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-scalability",
+      "prompt": "A streaming service adds servers as more people sign up, without redesigning anything. What is this property called?",
+      "hint": "It is about coping with growth.",
+      "options": [
+        {
+          "text": "scalability",
+          "correct": true
+        },
+        {
+          "text": "latency",
+          "correct": false
+        },
+        {
+          "text": "bandwidth",
+          "correct": false
+        },
+        {
+          "text": "redundancy",
+          "correct": false
+        }
+      ],
+      "explain": "[[scalability|Scalability]] is handling more load by adding resources, with no redesign. Revise it in {{lesson:1.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "scalability"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "star",
+      "heading": "Star topology",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dental clinic has eight computers and a printer. The simplest way to join them: one cable from each device to a box in a cupboard."
+        },
+        {
+          "type": "definition",
+          "term": "network topology",
+          "statement": "The arrangement of the devices in a network and of the links between them, which decides the routes that data can take.",
+          "plain": "The network's wiring plan."
+        },
+        {
+          "type": "definition",
+          "term": "star topology",
+          "statement": "A network topology in which every device has its own link, by cable or wireless, to one central device, usually a [[switch|switch]], and all data between devices passes through that central device.",
+          "plain": "Every device is wired to one box in the middle."
+        },
+        {
+          "type": "text",
+          "text": "In a [[star-topology|star topology]], data travels along the sender's cable to the switch, which forwards it along the cable of the device it is for. No cable joins two outer devices."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-star-office",
+          "alt": "Diagram of a star topology in a small office. A box labelled switch sits in the centre. Six boxes surround it: reception PC at the top, office PC 1 at the upper right, office PC 2 at the lower right, printer at the bottom, wireless access point at the lower left and router to the internet at the upper left. Each of the six is joined to the switch by its own plain line, a cable, and no line joins two outer devices directly.",
+          "caption": "Each device has its own cable to the switch, and nothing else joins them."
+        },
+        {
+          "type": "text",
+          "text": "A home router box usually contains a switch and a [[wireless-access-point|wireless access point (WAP)]], so phones join the star by radio instead of by cable."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. A failed cable cuts off only its own device, and the fault is easy to find. A failed switch cuts off every device, because all data passes through it. The switch is a single point of failure: one part whose failure stops the whole network."
+        },
+        {
+          "type": "text",
+          "text": "Cost and [[scalability|scalability]]. A star with $n$ devices needs $n$ links, one each, plus the switch, so it is cheap. Adding a device needs one new cable into a free port, and nothing else changes. Once the ports run out, another switch has to be added."
+        },
+        {
+          "type": "example",
+          "id": "ex-star-faults",
+          "question": "A dental clinic connects its eight computers to one switch in a star topology. Explain the effect if (i) the cable to one computer is cut, (ii) the switch fails. [4]",
+          "steps": [
+            "(i) Say which device loses its link, then why the others are unaffected.",
+            "(ii) Say what all the data passes through, then the effect on every computer."
+          ],
+          "answer": "(i) The cut cable is that computer's only link to the switch, so only that computer loses its connection. The other seven computers each have their own cable to the switch, so they keep working. (ii) All data between the computers passes through the switch, so when it fails nothing can be forwarded. Every computer is cut off, because the switch is a single point of failure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cut cable isolates one computer only, others have their own cables; switch failure stops all, single point of failure",
+            "requires": [
+              "only that computer",
+              "own cable",
+              [
+                "passes through the switch",
+                "through the switch"
+              ],
+              "single point of failure"
+            ],
+            "forbids": [
+              "whole network stops when one cable",
+              "the other computers lose"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-star-delivery",
+          "prompt": "In the figure, the switch has already learned every device's address. Office PC 1 sends a document to the printer. Which devices does the data reach?",
+          "hint": "Which cables can the data travel along?",
+          "options": [
+            {
+              "text": "the switch, then the printer only",
+              "correct": true
+            },
+            {
+              "text": "every device, but only the printer keeps it",
+              "correct": false
+            },
+            {
+              "text": "the printer only, by a direct cable",
+              "correct": false
+            },
+            {
+              "text": "the router, then the printer",
+              "correct": false
+            }
+          ],
+          "explain": "The data goes to the switch, which forwards it only along the printer's cable. There are no direct cables between outer devices, and the router carries only internet traffic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the switch, then the printer only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-star-fault",
+          "prompt": "The reception PC can't reach the printer or the internet, but every other device works normally. What is the most likely fault?",
+          "hint": "How many devices are affected, and which link do they all depend on?",
+          "options": [
+            {
+              "text": "the reception PC's cable to the switch",
+              "correct": true
+            },
+            {
+              "text": "the switch",
+              "correct": false
+            },
+            {
+              "text": "the router",
+              "correct": false
+            },
+            {
+              "text": "the printer",
+              "correct": false
+            }
+          ],
+          "explain": "Only one device is affected, so the fault is on its own link. A failed switch or router would affect everyone, and the printer can't stop the PC reaching the internet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reception PC's cable to the switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mesh",
+      "heading": "Mesh topology",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bank's payment network must keep running even if a digger cuts a cable, so each main site is linked directly to several others."
+        },
+        {
+          "type": "definition",
+          "term": "mesh topology",
+          "statement": "A network topology in which devices are linked directly to several others, so that data can have more than one route between two devices. In a full mesh every pair of devices is linked; in a partial mesh only some pairs are.",
+          "plain": "Lots of cross-links, so there is always another way round."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-full-partial-mesh",
+          "alt": "Two network diagrams side by side, each with five devices labelled A, B, C, D and E placed in a ring. On the left, in a dashed frame labelled full mesh: 10 links, every pair of devices is joined by its own plain line, so each device has four lines. On the right, in a dashed frame labelled partial mesh: 6 links, plain lines join A to B, B to C, C to D, D to E and E to A around the ring, and one more line joins A to C across the middle. In the partial mesh, A has three lines, C has three, and B, D and E have two each.",
+          "caption": "Both keep working if any one link fails. The full mesh needs four more links."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. In a [[mesh-topology|mesh]], when a link fails, data is rerouted along another path, and there is no central device whose failure stops everything. In a partial mesh, a device with only one link is still cut off if that link fails."
+        },
+        {
+          "type": "text",
+          "text": "Counting links. In a full mesh of $n$ devices, each device links to the other $n - 1$. Counting that way finds every link twice, once from each end, so divide by 2:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{links in a full mesh of } n \\text{ devices} = \\frac{n(n-1)}{2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Cost and scalability. Every link needs a cable and a port at each end, so a full mesh is expensive. Each new device needs a link to every existing one, so a full mesh is kept small, such as a few core routers."
+        },
+        {
+          "type": "example",
+          "id": "ex-mesh-links",
+          "question": "A bank links the main routers at its 7 regional offices in a full mesh. Calculate the number of links it needs. [2]",
+          "steps": [
+            "Each of the 7 routers links to the other 6: $7 \\times 6 = 42$ link ends.",
+            "Each link has two ends, so divide by 2: $42 \\div 2 = 21$."
+          ],
+          "answer": "$\\text{links} = 21$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "7*(7-1)/2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-mesh-grow",
+          "question": "The bank opens an 8th regional office and keeps the full mesh. Explain why a full mesh scales poorly, using the number of links. [3]",
+          "steps": [
+            "Count the new links: the new office must reach every existing one.",
+            "Give the new total, then say how the growth behaves."
+          ],
+          "answer": "The new office needs a direct link to each of the 7 existing offices, so 7 new links are added. Every existing office also needs a spare port for its new link. The total rises from 21 to 28 links. Each new office needs one more link than the one before, so the number of links, and the cost of cables and ports, grows faster and faster as the network grows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "7 new links, a port at every office, total 21 to 28, links grow faster than the number of offices",
+            "requires": [
+              [
+                "7 new links",
+                "seven new links"
+              ],
+              "28",
+              [
+                "faster and faster",
+                "roughly with the square"
+              ]
+            ],
+            "forbids": [
+              "one new link",
+              "adds only one link"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mesh-count",
+          "prompt": "A research lab connects 12 servers in a full mesh. How many links does it need?",
+          "hint": "Each server links to every other one. Then make sure no link is counted twice.",
+          "answer": {
+            "value": 66,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{12 \\times 11}{2} = 66$. A star of 12 servers needs only 12 links.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12*(12-1)/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-partial-isolated",
+          "prompt": "In the partial mesh in the figure, links A–B and B–C both fail at once. Which device is cut off?",
+          "hint": "Count each device's links before and after the failures.",
+          "options": [
+            {
+              "text": "device B",
+              "correct": true
+            },
+            {
+              "text": "device A",
+              "correct": false
+            },
+            {
+              "text": "device C",
+              "correct": false
+            },
+            {
+              "text": "no device, because a mesh always reroutes",
+              "correct": false
+            }
+          ],
+          "explain": "Both of B's links are down, so B is cut off. A, C, D and E still reach each other round A–C–D–E–A. A mesh reroutes only while some path exists.",
+          "verify": {
+            "kind": "choice",
+            "truth": "device B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "heading": "Hybrid topology",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A university has thousands of devices in dozens of buildings. One switch can't take them all, and a full mesh would need millions of links."
+        },
+        {
+          "type": "definition",
+          "term": "hybrid topology",
+          "statement": "A network topology that combines two or more topologies, for example a star in each building with the buildings' switches joined in a mesh, so that each part of the network uses the layout that suits it.",
+          "plain": "Mix and match layouts across a big network."
+        },
+        {
+          "type": "text",
+          "text": "In a typical [[hybrid-topology|hybrid topology]], each building's devices join a local switch in a star. The switches connect through a backbone, the fast links between buildings, often a mesh with spare routes."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-hybrid-campus",
+          "alt": "Diagram of a hybrid topology on a college campus. Three dashed frames are buildings, labelled library (star), science block (star) and sports hall (star). Top left, the library holds a PC and a printer, each joined by a plain line to the library switch. Top right, the science block holds two PCs, each joined by a plain line to the science switch. At the bottom centre, the sports hall holds a PC and a wireless access point, each joined by a plain line to the sports hall switch. So each building is a star. Three plain lines labelled backbone join the three building switches to each other: library to science, library to sports hall, and science to sports hall, a mesh between the buildings.",
+          "caption": "Stars inside the buildings, and a mesh between them."
+        },
+        {
+          "type": "text",
+          "text": "Why combine them? The stars keep wiring cheap for ordinary devices. The mesh puts the costly spare routes only where a failure hurts most, on the links that carry a whole building's traffic."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. A new building adds one star plus a few backbone links, and nothing inside the other buildings changes. The price is complexity: more devices and links to configure and maintain."
+        },
+        {
+          "type": "example",
+          "id": "ex-hybrid-college",
+          "question": "A college has three buildings, each with about 50 computers. Describe how a hybrid topology could connect them so that the network keeps working if one link between two buildings fails. [4]",
+          "steps": [
+            "Start inside one building: what layout joins its computers?",
+            "Then join the buildings, and follow the data when one link breaks."
+          ],
+          "answer": "Inside each building, the computers connect to their own switch in a star topology. The three building switches are then linked to each other in a mesh, with a direct link between every pair of buildings. If the link between two buildings fails, data between them is sent through the third building's switch instead. A fault inside one building's star affects only that building, so the rest of the college keeps working.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "star per building; building switches in a mesh; reroute through the third switch; a fault stays in one building",
+            "requires": [
+              "star",
+              "mesh",
+              [
+                "third building",
+                "another building"
+              ],
+              "only that building"
+            ],
+            "forbids": [
+              "one central switch for all",
+              "whole college stops"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hybrid-backbone",
+          "prompt": "The college adds a fourth building and keeps a direct backbone link between every pair of building switches. How many backbone links are there now?",
+          "hint": "The building switches form a full mesh.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "A full mesh of 4 switches needs $\\frac{4 \\times 3}{2} = 6$ links: the 3 old ones plus 3 new ones.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*(4-1)/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hybrid-switch-fails",
+          "prompt": "In the campus figure, the library switch fails. Which devices lose their connection to the rest of the network?",
+          "hint": "Which devices reach the backbone only through that switch?",
+          "options": [
+            {
+              "text": "only the devices in the library",
+              "correct": true
+            },
+            {
+              "text": "every device on the campus",
+              "correct": false
+            },
+            {
+              "text": "only the science block and sports hall",
+              "correct": false
+            },
+            {
+              "text": "none, because the backbone is a mesh",
+              "correct": false
+            }
+          ],
+          "explain": "Library devices reach the network only through their own switch. The other two switches still share a direct link. The mesh protects backbone links, not each star's switch.",
+          "verify": {
+            "kind": "choice",
+            "truth": "only the devices in the library"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speed-collisions",
+      "heading": "Transmission speed and data collisions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two people talking at once on a walkie-talkie channel garble each other and must repeat themselves. Devices sharing one network medium have the same problem."
+        },
+        {
+          "type": "definition",
+          "term": "data collision",
+          "statement": "What happens when two devices send data on a shared medium at the same time: the signals interfere, the data is corrupted, and both devices must send it again.",
+          "plain": "Two messages crash into each other on the same wire or channel."
+        },
+        {
+          "type": "text",
+          "text": "Collisions waste time, so they cut the useful transmission speed. They happen only on a shared medium. An older central device, the hub, copied every message to every port, so the whole star shared one medium; switches replaced hubs."
+        },
+        {
+          "type": "text",
+          "text": "A [[switch|switch]] sends each message only along its receiver's cable, and each cable carries data both ways at once, so wired devices in a switched star don't collide. A mesh link joins just two devices, so wired mesh links don't collide either."
+        },
+        {
+          "type": "text",
+          "text": "Wireless is different. Devices on one [[wireless-access-point|WAP]] share one radio channel. Each waits for a quiet channel before sending, which avoids most collisions but makes them take turns, so more devices means slower connections."
+        },
+        {
+          "type": "text",
+          "text": "Speed in a star. Each device has its own link, so devices don't slow each other's links. But all traffic to one busy device, such as a file server, shares that device's single link, which becomes a bottleneck."
+        },
+        {
+          "type": "text",
+          "text": "Speed in a mesh and a hybrid. Linked devices send directly, and traffic spreads over several routes. In a partial mesh, each extra hop through another device adds delay. A hybrid's backbone carries whole buildings' traffic, so it usually has the fastest links."
+        },
+        {
+          "type": "example",
+          "id": "ex-cafe-collisions",
+          "question": "A café's customers connect their laptops to one wireless access point. The café's tills each have their own cable to a switch. Explain why the laptops' connections slow down when the café is busy, but the tills' connections don't. [4]",
+          "steps": [
+            "Say what the laptops share, and what happens when two send at once.",
+            "Link the number of laptops to the waiting.",
+            "Say why the tills never meet this problem."
+          ],
+          "answer": "All the laptops share one radio channel through the access point, so only one can send at a time without a collision. Each laptop waits for a quiet channel, and any data that does collide must be sent again. With more laptops, each one waits longer, so every connection slows down. Each till has its own cable to a switch port, so its data never shares a medium with another device and doesn't collide.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "laptops share one channel, take turns, collided data resent, more laptops more waiting; tills have their own cable so no collisions",
+            "requires": [
+              [
+                "share one radio channel",
+                "share one channel"
+              ],
+              [
+                "collision",
+                "collide"
+              ],
+              [
+                "sent again",
+                "resent"
+              ],
+              [
+                "waits longer",
+                "wait longer"
+              ],
+              [
+                "own cable",
+                "own link"
+              ]
+            ],
+            "forbids": [
+              "tills collide",
+              "switch causes collisions"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-most-collisions",
+          "prompt": "Which of these networks is most likely to suffer data collisions?",
+          "hint": "Where do several devices have to share one medium?",
+          "options": [
+            {
+              "text": "twenty tablets sharing one wireless access point",
+              "correct": true
+            },
+            {
+              "text": "twenty PCs, each cabled to its own switch port",
+              "correct": false
+            },
+            {
+              "text": "four routers cabled together in a full mesh",
+              "correct": false
+            },
+            {
+              "text": "two PCs joined by a single cable",
+              "correct": false
+            }
+          ],
+          "explain": "The tablets share one radio channel, so they can collide. In the other three, every wired link is used by its own devices only.",
+          "verify": {
+            "kind": "choice",
+            "truth": "twenty tablets sharing one wireless access point"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bottleneck",
+          "prompt": "In an office star, 20 PCs download large files at the same time from one file server, which is cabled to the switch. Where is the bottleneck?",
+          "hint": "Which single cable must carry all 20 downloads?",
+          "options": [
+            {
+              "text": "the file server's cable to the switch",
+              "correct": true
+            },
+            {
+              "text": "each PC's own cable to the switch",
+              "correct": false
+            },
+            {
+              "text": "collisions between the PCs' cables",
+              "correct": false
+            },
+            {
+              "text": "the router to the internet",
+              "correct": false
+            }
+          ],
+          "explain": "All 20 downloads leave the server along its one cable. Each PC's cable carries only its own download, and the router isn't used inside the office.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the file server's cable to the switch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Comparing topologies and choosing one",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The best balance of the five factors depends on the setting's size."
+        },
+        {
+          "type": "text",
+          "text": "Reliability. Star: a failed switch stops everything. Mesh: reroutes round a failed link. Hybrid: spare routes in the backbone; a failed switch cuts off only its own star."
+        },
+        {
+          "type": "text",
+          "text": "Transmission speed. Star: links to busy devices can bottleneck. Mesh: direct links and several routes share the load. Hybrid: a fast backbone between the stars."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. Star: one cable per new device, until the ports run out. Full mesh: poor, as each new device links to all the others. Hybrid: good, by adding whole stars."
+        },
+        {
+          "type": "text",
+          "text": "Data collisions. Wired links in a switched star or a mesh: none. Devices sharing one wireless channel: possible, in any topology."
+        },
+        {
+          "type": "text",
+          "text": "Cost. Star: cheapest. Full mesh: most expensive, with $\\frac{n(n-1)}{2}$ links for $n$ devices. Hybrid: in between, paying for spare routes only in the backbone."
+        },
+        {
+          "type": "text",
+          "text": "Small settings. A home or small office has a few dozen devices at most and no one to fix the network. A star around one switch or home router is cheap, simple and dependable, and a spare switch covers its single point of failure."
+        },
+        {
+          "type": "text",
+          "text": "Large settings. A corporation, a government department or a college campus has thousands of devices in many buildings. It uses a hybrid: a star on each floor or building, joined by a backbone with spare routes, so no single failure cuts off the whole organisation."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-star-mesh",
+          "question": "Distinguish between a star topology and a full mesh topology for connecting 10 computers, with reference to cost and reliability. [4]",
+          "steps": [
+            "Cost: count the links for each layout, and the connections each computer needs.",
+            "Reliability: what one failure does in each layout. Use \"whereas\" in every point."
+          ],
+          "answer": "A star needs only 10 links, one from each computer to the switch, whereas a full mesh needs 45 links. Each computer in a star needs one connection, whereas each computer in a full mesh needs nine, so the star is much cheaper. In a star, a failed central switch stops the whole network, whereas a full mesh has no central device whose failure stops the others communicating. In a star, a failed cable cuts off its computer, whereas in a full mesh a failed link cuts off nobody, because data takes another route.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "star 10 links vs mesh 45, one connection vs nine, star cheaper; star switch single point of failure vs no central device; failed link rerouted in mesh",
+            "requires": [
+              "10 links",
+              "45 links",
+              "whereas",
+              "cheaper",
+              [
+                "stops the whole network",
+                "single point of failure"
+              ],
+              "another route"
+            ],
+            "forbids": [
+              "mesh is cheaper",
+              "star is more reliable"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-port",
+          "question": "A ferry port has four buildings: a ticket office, two passenger terminals and a control tower that directs ships. Each building already has its own star network around a switch. The IT team plans to join the four switches with a direct link between every pair. Evaluate this plan. [6]",
+          "steps": [
+            "Count links: a mesh of 4 switches needs $\\frac{4 \\times 3}{2} = 6$, against 3 for a star round one switch.",
+            "Benefits for this port, then limitations, then a judgement with a reason."
+          ],
+          "answer": "The plan joins the four switches in a mesh backbone, making a hybrid topology with a star in each building. If one backbone link fails, data is rerouted through another building's switch, so the control tower keeps communicating with the rest of the port. There is no central switch whose failure would cut off every building. Each pair of buildings has a direct link, so traffic between them doesn't queue through one central point. However, the mesh needs 6 backbone links across the port instead of 3 for a star round the tower's switch, which costs more in cabling and ports. It is also more complex to configure and maintain, and a fifth building would need 4 more links. On balance, the plan is justified, because a network failure at the control tower could endanger ships, and the cost of 3 extra links is small compared with that risk.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hybrid; rerouted if a link fails, control tower stays connected; no central switch; direct paths; 6 links vs 3, cost; complexity and growth; judgement for the port",
+            "requires": [
+              "hybrid",
+              "rerouted",
+              "control tower",
+              "no central switch",
+              "6 backbone links",
+              [
+                "more complex",
+                "complexity"
+              ],
+              "on balance"
+            ],
+            "forbids": [
+              "no limitations",
+              "cheaper than a star"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-home",
+          "prompt": "A family flat has a laptop, two phones, a smart TV and a games console. Which layout suits it best?",
+          "hint": "Think about cost and effort for five devices.",
+          "options": [
+            {
+              "text": "a star around the home router",
+              "correct": true
+            },
+            {
+              "text": "a full mesh of all five devices",
+              "correct": false
+            },
+            {
+              "text": "a hybrid with a mesh backbone",
+              "correct": false
+            },
+            {
+              "text": "a partial mesh of the devices",
+              "correct": false
+            }
+          ],
+          "explain": "A star round the home router is cheap and simple. A full mesh of 5 devices needs 10 links for no real gain, and a backbone suits many buildings, not one flat.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a star around the home router"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-department",
+          "prompt": "A government department has 2000 staff on 10 floors. No single failed switch or link may cut off the other floors. Which design fits best?",
+          "hint": "What does one failed switch or link do in each design?",
+          "options": [
+            {
+              "text": "floor stars joined by a backbone with spare routes",
+              "correct": true
+            },
+            {
+              "text": "one star with a single switch for everyone",
+              "correct": false
+            },
+            {
+              "text": "a full mesh of every device",
+              "correct": false
+            },
+            {
+              "text": "floor stars all joined to one central switch",
+              "correct": false
+            }
+          ],
+          "explain": "This hybrid routes round a failed backbone link, and a failed floor switch cuts off only its floor. The two single-switch designs have a single point of failure, and a full mesh of 2000 devices needs about 2 million links.",
+          "verify": {
+            "kind": "choice",
+            "truth": "floor stars joined by a backbone with spare routes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Star topology: every device has its own link to a central switch. A failed cable cuts off only its own device; a failed switch stops the whole network (a single point of failure)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mesh topology: devices link directly to several others, so data can be rerouted round a failed link. A full mesh links every pair, $\\frac{n(n-1)}{2}$ links for $n$ devices, so it scales poorly; a partial mesh links only some pairs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hybrid topology: two or more topologies combined, such as a star in each building with the building switches joined in a mesh backbone. It scales by adding whole stars."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data collisions happen only on a shared medium, such as one wireless channel: two transmissions at once are corrupted and resent. Wired links in a switched star or a mesh share no medium, so they don't collide."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Small settings (home, small office): a star, cheap and simple. Large settings (corporation, government department, campus): a hybrid whose backbone has spare routes, so no single failure cuts off the whole site."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying one cable fault stops a whole star. Only a failed switch does that; a cable fault cuts off one device.",
+    "Counting the links in a full mesh as $n(n-1)$. Each link joins two devices and would be counted twice, so divide by 2: $\\frac{n(n-1)}{2}$.",
+    "Calling a mesh \"faster\" with no reason. Say why: direct links, and traffic spread over several routes.",
+    "Writing that a switched star has lots of collisions. Each wired device has its own link, so they don't collide; collisions come from a shared medium, such as one wireless channel.",
+    "Ending an \"evaluate\" answer with no judgement. Weigh benefits against limitations for the setting, then give your choice and why."
+  ],
+  "examTips": [
+    "\"Describe\" a topology (Paper 1, section A): how devices are linked, how data travels, and what one failure does.",
+    "\"Distinguish\" two topologies: name both in every point, joined by \"whereas\": \"A star needs one link per device, whereas a full mesh needs one per pair.\" \"Compare and contrast\" also wants a similarity, such as \"both let every device reach every other\".",
+    "\"Evaluate\" a topology for a scenario (Paper 1, section B uses the case study): weigh several factors for that setting, then end with a justified judgement.",
+    "\"Calculate\" full-mesh links: write $\\frac{n(n-1)}{2}$ with the numbers substituted, then the answer."
+  ],
+  "readingMinutes": 31
+}

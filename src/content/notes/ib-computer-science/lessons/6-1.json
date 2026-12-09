@@ -1,0 +1,868 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.1",
+  "slug": "variables-data-types-and-scope",
+  "title": "Variables, data types and scope",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[variable|variable]] is a named place in memory that holds one value, such as a score. Its [[data-type|data type]] decides what the value can be, from whole numbers to text. You also need to know where in a program a variable can be used, and to trace short programs in Python or Java.",
+  "goals": [
+    {
+      "text": "Declare and assign variables and [[constant|constants]] with valid, meaningful [[identifier|identifiers]].",
+      "bullets": [
+        "B2.1.1"
+      ]
+    },
+    {
+      "text": "Choose and justify a data type for a value, from the five the course uses.",
+      "bullets": [
+        "B2.1.1"
+      ]
+    },
+    {
+      "text": "Work out arithmetic and comparisons, including division in each language.",
+      "bullets": [
+        "B2.1.1"
+      ]
+    },
+    {
+      "text": "Distinguish local and [[global-variable|global variables]], and predict what code using both prints.",
+      "bullets": [
+        "B2.1.1"
+      ]
+    },
+    {
+      "text": "Construct short programs with variables, and trace them in a trace table.",
+      "bullets": [
+        "B2.1.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.2",
+    "5.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "variables in python and java",
+    "java data types int double boolean char string",
+    "local vs global variables",
+    "variable scope",
+    "integer division java vs python",
+    "primitive data type definition"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-field-type",
+      "prompt": "A database table records how many tickets each customer has bought. Which data type suits that field best?",
+      "hint": "Can someone buy two and a half tickets?",
+      "options": [
+        {
+          "text": "a whole-number type",
+          "correct": true
+        },
+        {
+          "text": "a text type",
+          "correct": false
+        },
+        {
+          "text": "a true or false type",
+          "correct": false
+        },
+        {
+          "text": "a date type",
+          "correct": false
+        }
+      ],
+      "explain": "Tickets are counted, so the value is always a whole number. Text can't be added up, true or false can't hold a count, nor can a date. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a whole-number type"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-flowchart-trace",
+      "prompt": "A flowchart sets x to 4, then sets x to x + 3, then outputs x × 2. What is output?",
+      "hint": "Work out the new x before you double it.",
+      "answer": {
+        "value": 14,
+        "tolerance": 0
+      },
+      "explain": "x becomes 4 + 3 = 7, so the output is 7 × 2 = 14. Revise it in {{lesson:5.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(4 + 3)*2",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "variables",
+      "heading": "Variables, identifiers and constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fitness app shows how many steps you have walked today. The number changes all day, so the program keeps it under a name and updates it."
+        },
+        {
+          "type": "definition",
+          "term": "variable",
+          "statement": "A named location in memory that stores one value. The program can read the value and replace it with a new one while it runs.",
+          "plain": "A labelled box whose contents can change."
+        },
+        {
+          "type": "text",
+          "text": "Assignment stores a value in a [[variable|variable]]. In `steps = steps + 1900`, the right-hand side is worked out first, using the old value, then stored in place of it. Read `=` as \"becomes\"."
+        },
+        {
+          "type": "text",
+          "text": "Python creates a variable the first time you assign to it. Java needs a declaration first, normally naming the type, as in `int steps = 5200;`. After that, Java lets `steps` hold only whole numbers."
+        },
+        {
+          "type": "definition",
+          "term": "identifier",
+          "statement": "The name a programmer gives to a variable, constant, function or class. It can't start with a digit, contain a space or a symbol such as `-`, or be a reserved word such as `while`, and it is case-sensitive.",
+          "plain": "The name you choose for something in your program."
+        },
+        {
+          "type": "text",
+          "text": "Choose meaningful names: `steps_today` beats `s`. Python uses `snake_case`, Java `camelCase` (`stepsToday`). `Steps` and `steps` are different [[identifier|identifiers]]."
+        },
+        {
+          "type": "definition",
+          "term": "constant",
+          "statement": "A named value that is set once and must not change while the program runs. Java enforces this with the keyword `final`; Python has no true constants, so programmers write the name in capitals and never reassign it.",
+          "plain": "A fixed value with a name."
+        },
+        {
+          "type": "text",
+          "text": "The [[constant|constant]] below is set once, at the top, and only read after that."
+        },
+        {
+          "type": "code",
+          "id": "code-step-goal",
+          "python": "DAILY_GOAL = 8000\nsteps = 5200\nsteps = steps + 1900\nleft = DAILY_GOAL - steps\nprint(steps, left)",
+          "java": "final int DAILY_GOAL = 8000;\nint steps = 5200;\nsteps = steps + 1900;\nint left = DAILY_GOAL - steps;\nSystem.out.println(steps + \" \" + left);",
+          "caption": "A constant and two variables. Java declares each type; Python doesn't."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-step-goal",
+          "question": "Trace the code above in a trace table, then state what it prints. [3]",
+          "steps": [
+            "Give each variable a column, plus Output. Add a row each time a value changes, in the order the lines run, and leave unchanged cells blank.",
+            "$\\begin{array}{c|c|c|c} \\text{DAILY\\_GOAL} & \\text{steps} & \\text{left} & \\text{Output} \\\\ \\hline 8000 & & & \\\\ & 5200 & & \\\\ & 7100 & & \\\\ & & 900 & \\\\ & & & 7100\\ 900 \\end{array}$",
+            "Line 3 stores 5200 + 1900 = 7100. Line 4 works out 8000 − 7100 = 900. The last line prints `steps`, a space, then `left`."
+          ],
+          "answer": "It prints `7100 900`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-step-goal"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-constant",
+          "question": "A cinema program uses the ticket price, 9.5, in twelve places. Explain two reasons for storing it as a constant `TICKET_PRICE` instead. [4]",
+          "steps": [
+            "Give two reasons, each with its effect, one sentence per marking point. Think about a price change, and about someone reading the code."
+          ],
+          "answer": "The price is written in one place only, so a price change means editing one line. No copy can be missed, so the program can't charge two different prices. The name `TICKET_PRICE` tells a reader what the number means. This makes the code easier to read and debug than a bare 9.5.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one place to edit; no copy missed so no inconsistent prices; name shows meaning; easier to read and debug",
+            "requires": [
+              [
+                "one place",
+                "one line"
+              ],
+              [
+                "missed",
+                "two different prices"
+              ],
+              [
+                "what the number means",
+                "meaning"
+              ],
+              [
+                "easier to read",
+                "readable"
+              ]
+            ],
+            "forbids": [
+              "runs faster",
+              "uses less memory"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-swap-bug",
+          "python": "home = 14\naway = 9\nhome = away\naway = home\nprint(home, away)",
+          "java": "int home = 14;\nint away = 9;\nhome = away;\naway = home;\nSystem.out.println(home + \" \" + away);",
+          "caption": "An attempt to swap two scores."
+        },
+        {
+          "type": "check",
+          "id": "check-swap-bug",
+          "prompt": "The code above is meant to swap the two scores. What does it actually print?",
+          "hint": "After line 3, what does `home` hold? Line 4 copies that.",
+          "options": [
+            {
+              "text": "9 9",
+              "correct": true
+            },
+            {
+              "text": "9 14",
+              "correct": false
+            },
+            {
+              "text": "14 9",
+              "correct": false
+            },
+            {
+              "text": "14 14",
+              "correct": false
+            }
+          ],
+          "explain": "Line 3 overwrites 14 with 9, so line 4 copies 9 back. A real swap, giving \"9 14\", first saves `temp = home`. \"14 9\" ignores both lines; \"14 14\" runs them in reverse.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-swap-bug"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identifier",
+          "prompt": "Which of these is a valid identifier in both Python and Java?",
+          "hint": "Check what each one starts with, any spaces, and reserved words.",
+          "options": [
+            {
+              "text": "lap_time2",
+              "correct": true
+            },
+            {
+              "text": "2lap_time",
+              "correct": false
+            },
+            {
+              "text": "lap time",
+              "correct": false
+            },
+            {
+              "text": "class",
+              "correct": false
+            }
+          ],
+          "explain": "`2lap_time` starts with a digit, `lap time` contains a space, and `class` is a reserved word in both languages.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lap_time2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "The five data types",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cinema booking stores the number of seats, the price, whether the buyer is a member, the row letter and the film's title: five kinds of value."
+        },
+        {
+          "type": "definition",
+          "term": "primitive data type",
+          "statement": "A basic data type predefined in the programming language that holds a single simple value, such as a whole number, a decimal, true or false, or one symbol. Complex types, such as objects, are built from them.",
+          "plain": "A built-in building block for single values."
+        },
+        {
+          "type": "text",
+          "text": "The course uses five [[data-type|data types]]. An [[integer|integer]] is a whole number: positive, negative or zero. A decimal has a fractional part; Python calls it `float` and Java `double`."
+        },
+        {
+          "type": "text",
+          "text": "A [[boolean|Boolean]] has only two values, true and false. A [[character|character]] (char) is exactly one symbol: a letter, digit, space or punctuation mark. A [[string|string]] is a sequence of characters, such as a name."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Type} & \\text{Python} & \\text{Java} & \\text{Example values} \\\\ \\hline \\text{integer} & \\texttt{int} & \\texttt{int} & 0,\\ -7,\\ 2026 \\\\ \\text{decimal} & \\texttt{float} & \\texttt{double} & 9.5,\\ -0.25 \\\\ \\text{Boolean} & \\texttt{bool} & \\texttt{boolean} & \\text{True, False (Java: true, false)} \\\\ \\text{char} & \\texttt{str}\\text{ of length 1} & \\texttt{char} & \\text{'K'} \\\\ \\text{string} & \\texttt{str} & \\texttt{String} & \\text{\"Row K\"} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Java's `int`, `double`, `boolean` and `char` are [[primitive-data-type|primitive types]]; `String` is a class, so each string is an object. A Java char uses single quotes, `'K'`, and a string double quotes, `\"K\"`. Python has no char type: it uses a string of length 1."
+        },
+        {
+          "type": "text",
+          "text": "Primitive values use less memory than objects, and the processor works on them directly. So they are fast to store and calculate with, which matters for millions of values."
+        },
+        {
+          "type": "text",
+          "text": "Arithmetic uses `+`, `-` and `*`, and `%` (modulo) gives the remainder (for positive numbers). Division is where the languages differ. Java's `/` on two `int` values drops the fractional part; Python's `/` always gives a decimal, and `//` gives the whole-number part (for positive numbers)."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Expression} & \\text{Python} & \\text{Java} \\\\ \\hline \\texttt{17 / 5} & 3.4 & 3 \\\\ \\texttt{17.0 / 5} & 3.4 & 3.4 \\\\ \\texttt{17 // 5} & 3 & \\text{a comment, not division} \\\\ \\texttt{17 \\% 5} & 2 & 2 \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-film-length",
+          "python": "length = 137\nhours = length // 60\nminutes = length % 60\nprint(hours, minutes)",
+          "java": "int length = 137;\nint hours = length / 60;\nint minutes = length % 60;\nSystem.out.println(hours + \" \" + minutes);",
+          "caption": "Turning a film's length in minutes into hours and minutes."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-film-length",
+          "question": "Trace the code above and state what it prints. [2]",
+          "steps": [
+            "Sixty fits into 137 twice (120), so `hours` is 2. Python's `//` and Java's `/` on two `int` values both drop the fraction.",
+            "The remainder is 137 − 120 = 17, so `minutes` is 17. The program prints `hours`, a space, then `minutes`."
+          ],
+          "answer": "It prints `2 17`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-film-length"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-choose-types",
+          "question": "A gym app stores, for each member: a membership code such as 004417, visits this month, weight in kilograms, whether their fee is paid, and their locker zone (a letter, A to H). State a suitable data type for each, with a reason. [5]",
+          "steps": [
+            "Ask of each value: is it counted, measured, yes or no, one symbol, or text? The membership code is made of digits but starts with zeros."
+          ],
+          "answer": "The membership code is a string, because an integer would drop its leading zeros and it is never used in arithmetic. Visits are an integer, because they are counted in whole numbers. Weight is a decimal (`float` or `double`), because it can have a fractional part. Fee paid is a Boolean, because it is true or false. The locker zone is a char, because it is one letter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "code string (leading zeros, no arithmetic); visits integer; weight decimal; fee paid Boolean; zone char",
+            "requires": [
+              "string",
+              "leading zeros",
+              "integer",
+              "decimal",
+              "Boolean",
+              "char"
+            ],
+            "forbids": [
+              "code is an integer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-division-languages",
+          "prompt": "A student runs `print(23 / 4)` in Python and `System.out.println(23 / 4);` in Java. What do they see?",
+          "hint": "Both numbers are whole numbers. Which language keeps the fractional part?",
+          "options": [
+            {
+              "text": "5.75 in Python, 5 in Java",
+              "correct": true
+            },
+            {
+              "text": "5.75 in both languages",
+              "correct": false
+            },
+            {
+              "text": "5 in both languages",
+              "correct": false
+            },
+            {
+              "text": "5.75 in Python, 6 in Java",
+              "correct": false
+            }
+          ],
+          "explain": "Python's `/` always gives a decimal. Java's `/` on two `int` values drops the fraction, giving 5; it never rounds up to 6. Python's `//` gives 5.",
+          "verify": {
+            "kind": "choice",
+            "truth": "5.75 in Python, 5 in Java"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-char-type",
+          "prompt": "A quiz stores a student's answer to one multiple-choice question: one of the letters A, B, C or D. Which Java data type suits it best?",
+          "hint": "How many symbols does the answer have?",
+          "options": [
+            {
+              "text": "char",
+              "correct": true
+            },
+            {
+              "text": "String",
+              "correct": false
+            },
+            {
+              "text": "int",
+              "correct": false
+            },
+            {
+              "text": "boolean",
+              "correct": false
+            }
+          ],
+          "explain": "One letter is one character, so `char` fits and is lighter than a `String` object. `int` needs a code for each letter, and `boolean` has only two values.",
+          "verify": {
+            "kind": "choice",
+            "truth": "char"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparisons",
+      "heading": "Booleans and relational operators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bus card reader opens the gate only if your balance covers the fare. The program asks a yes-or-no question, and the answer is a Boolean."
+        },
+        {
+          "type": "definition",
+          "term": "relational operator",
+          "statement": "An operator that compares two values and gives a Boolean result: true if the comparison holds, false if it doesn't.",
+          "plain": "A symbol that asks a true-or-false question about two values."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c} \\text{Operator} & \\text{Meaning} & \\text{With x = 7} \\\\ \\hline \\texttt{==} & \\text{equal to} & \\texttt{x == 7}\\text{ is true} \\\\ \\texttt{!=} & \\text{not equal to} & \\texttt{x != 7}\\text{ is false} \\\\ \\texttt{<} & \\text{less than} & \\texttt{x < 7}\\text{ is false} \\\\ \\texttt{>} & \\text{greater than} & \\texttt{x > 3}\\text{ is true} \\\\ \\texttt{<=} & \\text{less than or equal to} & \\texttt{x <= 7}\\text{ is true} \\\\ \\texttt{>=} & \\text{greater than or equal to} & \\texttt{x >= 9}\\text{ is false} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Both languages use these six [[relational-operator|relational operators]]."
+        },
+        {
+          "type": "text",
+          "text": "Python writes `True` and `False`; Java writes `true` and `false`. A comparison's result can be stored: `can_board = balance >= fare` (Java: `boolean canBoard = balance >= fare;`)."
+        },
+        {
+          "type": "text",
+          "text": "Combine Booleans with `and`, `or` and `not` in Python, or `&&`, `||` and `!` in Java. `and` is true only when both sides are true; `or` when at least one is. An `if` runs its `else` branch when its condition is false ({{lesson:6.10}})."
+        },
+        {
+          "type": "code",
+          "id": "code-ride-check",
+          "python": "age = 11\nheight = 146\nwith_adult = False\ntall_enough = height >= 140\nallowed = tall_enough and (age >= 12 or with_adult)\nif allowed:\n    print(\"Ride the coaster\")\nelse:\n    print(\"Try the carousel\")",
+          "java": "int age = 11;\nint height = 146;\nboolean withAdult = false;\nboolean tallEnough = height >= 140;\nboolean allowed = tallEnough && (age >= 12 || withAdult);\nif (allowed) {\n    System.out.println(\"Ride the coaster\");\n} else {\n    System.out.println(\"Try the carousel\");\n}",
+          "caption": "A theme-park ride check using Boolean variables."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-ride",
+          "question": "Trace the code above and state what it prints. [3]",
+          "steps": [
+            "`146 >= 140` is true, so `tall_enough` is true.",
+            "Brackets first: `age >= 12` is false (11 is less than 12), and `with_adult` is false, so the bracket is false.",
+            "`allowed` is true and false, which is false, so the `else` branch runs."
+          ],
+          "answer": "It prints `Try the carousel`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-ride-check"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Comparing Java strings with `==`. It tests whether they are the same object, so it can be false for matching text. Use `name.equals(\"Ola\")`; `==` is fine for a primitive `char`."
+        },
+        {
+          "type": "check",
+          "id": "check-ride-boundary",
+          "prompt": "In the ride check, `age` becomes 13 and `with_adult` stays false. The program is run once for each whole-number `height` from 130 to 150. How many runs print `Ride the coaster`?",
+          "hint": "With age 13, only `tall_enough` matters. Does `>=` include 140 itself?",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "`height >= 140` is true for 140, 141, …, 150: that is 150 − 140 + 1 = 11 heights. Counting 10 forgets that `>=` includes 140.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "150 - 140 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-java-equals",
+          "prompt": "In Java, `String command` holds what a user typed. Which test reliably checks that they typed QUIT?",
+          "hint": "A `String` is an object, not a primitive value.",
+          "options": [
+            {
+              "text": "command.equals(\"QUIT\")",
+              "correct": true
+            },
+            {
+              "text": "command == \"QUIT\"",
+              "correct": false
+            },
+            {
+              "text": "command = \"QUIT\"",
+              "correct": false
+            },
+            {
+              "text": "command.equals(QUIT)",
+              "correct": false
+            }
+          ],
+          "explain": "`.equals()` compares the characters. `==` compares object references, so it may be false for matching text. A single `=` assigns, and `QUIT` without quotes is a variable name.",
+          "verify": {
+            "kind": "choice",
+            "truth": "command.equals(\"QUIT\")"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "heading": "Local and global variables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A notice in the school corridor can be read from every classroom. What a teacher writes on one room's whiteboard is seen only there, and is wiped after the lesson."
+        },
+        {
+          "type": "definition",
+          "term": "scope",
+          "statement": "The part of a program in which a variable can be used. Where the variable is declared decides its scope.",
+          "plain": "Where in the code a name can be seen."
+        },
+        {
+          "type": "definition",
+          "term": "local variable",
+          "statement": "A variable declared inside a function or method. It can be used only inside that function, and exists only while the function is running.",
+          "plain": "The whiteboard: one room sees it, and it is wiped afterwards."
+        },
+        {
+          "type": "definition",
+          "term": "global variable",
+          "statement": "A variable declared outside every function, so any function in the program can use it. In Java, a `static` variable declared in the class, outside every method, plays this role.",
+          "plain": "The corridor notice: everyone can read it."
+        },
+        {
+          "type": "text",
+          "text": "A [[function|function]] is a named block of code that runs when called ({{lesson:6.12}}). Its [[parameter|parameters]] are [[local-variable|local variables]] too. Each call creates them afresh, while a [[global-variable|global]] keeps its value for the whole run."
+        },
+        {
+          "type": "text",
+          "text": "Python. A function can read a global, but to assign to it the function must first say `global name`. Otherwise the assignment creates a new local variable."
+        },
+        {
+          "type": "text",
+          "text": "Java. Every static method in the class can read and change a `static` field. A local variable with the same name hides the field inside its method."
+        },
+        {
+          "type": "code",
+          "id": "code-scope",
+          "python": "level = 1\n\ndef show_level():\n    level = 5\n    print(\"Inside:\", level)\n\nshow_level()\nprint(\"Outside:\", level)",
+          "java": "public class Game {\n    static int level = 1;\n\n    public static void main(String[] args) {\n        showLevel();\n        System.out.println(\"Outside: \" + level);\n    }\n\n    static void showLevel() {\n        int level = 5;\n        System.out.println(\"Inside: \" + level);\n    }\n}",
+          "caption": "A global and a local variable with the same name. The Java version is a whole program, so you can see where each is declared."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-scope",
+          "question": "State what the program above prints. [2]",
+          "steps": [
+            "The global `level` is set to 1, then `show_level` (Java: `showLevel`) is called.",
+            "Inside, `level = 5` creates a local variable (no `global level` line in Python; a new `int level` in Java). It prints 5, then the local is destroyed.",
+            "The last print is outside the function, so it uses the global `level`, still 1."
+          ],
+          "answer": "It prints `Inside: 5`, `Outside: 1`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-scope"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Globals suit a value the whole program shares, such as a running score. But any function can change them, so a bug in one function can break another. Prefer variables whose [[scope|scope]] is one function, and pass values in."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-local",
+          "question": "Outline one advantage of using a local variable rather than a global variable. [2]",
+          "steps": [
+            "State the advantage (1 mark): only the function that declares a local variable can change it.",
+            "Expand it (1 mark): say what that prevents. A bug in another function can't corrupt the value.",
+            "Another advantage earns the marks too: the same name, such as `count`, can be reused in other functions without a clash."
+          ],
+          "answer": "Only the function that declares a local variable can change it. So a bug in another function can't corrupt its value, and errors are easier to trace.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only the declaring function can change it; a bug elsewhere can't corrupt it",
+            "requires": [
+              "only",
+              [
+                "cannot be changed by other functions",
+                "bug"
+              ]
+            ],
+            "forbids": [
+              "faster"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-mark-answer",
+          "question": "A quiz program has a global integer variable `score`, which starts at 0. Construct a method `mark_answer(given, correct)` (Java: `markAnswer`) that takes two characters, the answer a student gave and the correct answer. If they are the same, it adds 1 to `score`. [4]",
+          "steps": [
+            "Change the global `score`, not a local copy: Python needs `global score` first; in Java `score` is a `static` field. (1 mark)",
+            "Compare `given` with `correct` using `==`; Java chars are primitive, so `==` is right. (1 mark)",
+            "Add 1 with `score = score + 1` (Python has no `++`). (1 mark) Put it inside the `if`, so a wrong answer changes nothing. (1 mark)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method uses the global `score` (declared `global` in Python, a static field in Java) and compares `given` with `correct` using `==`. Only when they are equal does it add 1 to `score`. It earns all 4 marks: the global, the comparison, the addition and its place inside the `if`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "uses the global score; compares given with correct; adds 1 only when equal; 4 marks",
+            "requires": [
+              "global `score`",
+              [
+                "compares",
+                "compare"
+              ],
+              [
+                "add 1",
+                "adds 1"
+              ],
+              [
+                "when they are equal",
+                "inside the `if`"
+              ],
+              "4 marks"
+            ],
+            "forbids": [
+              ".equals"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-mark-answer",
+          "python": "score = 0\n\ndef mark_answer(given, correct):\n    global score\n    if given == correct:\n        score = score + 1",
+          "java": "static int score = 0;\n\nstatic void markAnswer(char given, char correct) {\n    if (given == correct) {\n        score = score + 1;\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-mark-answer",
+          "prompt": "`score` starts at 0. The program runs `mark_answer(\"C\", \"C\")`, `mark_answer(\"A\", \"B\")` and `mark_answer(\"D\", \"D\")` (Java: `markAnswer('C', 'C');` and so on), then prints `score`. What does it print?",
+          "hint": "Only a call whose two letters match changes `score`.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "C matches C (1), A and B differ (still 1), D matches D (2). `score` is global, so its value carries from call to call.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-mark-answer",
+            "python": "mark_answer(\"C\", \"C\")\nmark_answer(\"A\", \"B\")\nmark_answer(\"D\", \"D\")\nprint(score)",
+            "java": "markAnswer('C', 'C');\nmarkAnswer('A', 'B');\nmarkAnswer('D', 'D');\nSystem.out.println(score);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-lives",
+          "python": "lives = 3\n\ndef lose_life():\n    global lives\n    lives = lives - 1\n\ndef reset():\n    lives = 3",
+          "java": "static int lives = 3;\n\nstatic void loseLife() {\n    lives = lives - 1;\n}\n\nstatic void reset() {\n    int lives = 3;\n}",
+          "caption": "Two functions that try to change the global lives."
+        },
+        {
+          "type": "check",
+          "id": "check-lives-reset",
+          "prompt": "The program runs `lose_life()`, `lose_life()` and `reset()` (Java: `loseLife(); loseLife(); reset();`), then prints `lives`. What does it print?",
+          "hint": "Which `lives` does `reset` set to 3: the global one, or a new one?",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "Each `lose_life` changes the global: 3, 2, 1. `reset` has no `global lives` line (Java declares a new `int lives`), so it sets a local that vanishes when it ends.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-lives",
+            "python": "lose_life()\nlose_life()\nreset()\nprint(lives)",
+            "java": "loseLife();\nloseLife();\nreset();\nSystem.out.println(lives);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tracing",
+      "heading": "Tracing a program",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before a bank trusts new code, someone follows it line by line on paper. Paper 2 asks you to do the same in a trace table."
+        },
+        {
+          "type": "text",
+          "text": "A [[trace-table|trace table]] has one column per variable, optionally one for a loop's condition, and an Output column. Add a row each time values change, in the order the lines run; leave unchanged cells blank."
+        },
+        {
+          "type": "text",
+          "text": "This method's `while` loop repeats while its condition is true ({{lesson:6.11}})."
+        },
+        {
+          "type": "code",
+          "id": "code-stamp",
+          "python": "def stamp(points):\n    level = 1\n    badge = \"-\"\n    while points >= 10:\n        points = points - level * 3\n        level = level + 1\n        even = points % 2 == 0\n        if even:\n            badge = \"E\"\n        else:\n            badge = \"O\"\n    print(level, badge, points)",
+          "java": "static void stamp(int points) {\n    int level = 1;\n    char badge = '-';\n    while (points >= 10) {\n        points = points - level * 3;\n        level = level + 1;\n        boolean even = points % 2 == 0;\n        if (even) {\n            badge = 'E';\n        } else {\n            badge = 'O';\n        }\n    }\n    System.out.println(level + \" \" + badge + \" \" + points);\n}",
+          "caption": "A loyalty-card method that uses integer, Boolean and char variables."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-stamp",
+          "question": "Construct a trace table for `stamp(30)`, then state what it prints. [5]",
+          "steps": [
+            "Start: `points` is 30, `level` 1 and `badge` \"-\". Each pass tests `points >= 10`, then updates `points`, `level`, `even` and `badge` in that order.",
+            "$\\begin{array}{c|c|c|c|c|c} \\text{points >= 10} & \\text{points} & \\text{level} & \\text{even} & \\text{badge} & \\text{Output} \\\\ \\hline & 30 & 1 & & \\text{\"-\"} & \\\\ \\text{True} & 27 & 2 & \\text{False} & \\text{\"O\"} & \\\\ \\text{True} & 21 & 3 & & & \\\\ \\text{True} & 12 & 4 & \\text{True} & \\text{\"E\"} & \\\\ \\text{True} & 0 & 5 & & & \\\\ \\text{False} & & & & & 5\\ \\text{E}\\ 0 \\end{array}$",
+            "Pass 1: 30 − 1 × 3 = 27, odd. Pass 2: 27 − 6 = 21, odd again, so `even` and `badge` are unchanged. Pass 3: 21 − 9 = 12, even. Pass 4: 12 − 12 = 0, even.",
+            "`0 >= 10` is false, so the loop stops and the last line prints `level`, `badge` and `points`."
+          ],
+          "answer": "It prints `5 E 0`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-stamp",
+            "python": "stamp(30)",
+            "java": "stamp(30);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-stamp",
+          "question": "For the method `stamp`, state the data type of `level`, `even` and `badge`, and state the scope of `even`. [4]",
+          "steps": [
+            "Look at the values each variable is given, then find where `even` is declared."
+          ],
+          "answer": "`level` is an integer. `even` is a Boolean. `badge` is a char (in Python, a string of length 1). `even` is a local variable: it can be used only inside `stamp` (in Java, only inside the loop that declares it).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "level integer; even Boolean; badge char (Python string of length 1); even is local",
+            "requires": [
+              "integer",
+              "Boolean",
+              "char",
+              "local"
+            ],
+            "forbids": [
+              "global variable",
+              "even is a string"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stamp-17",
+          "prompt": "What does `stamp(17)` print?",
+          "hint": "Test `points >= 10` before every pass; `level` grows by 1 each pass.",
+          "options": [
+            {
+              "text": "3 E 8",
+              "correct": true
+            },
+            {
+              "text": "2 E 14",
+              "correct": false
+            },
+            {
+              "text": "4 O -1",
+              "correct": false
+            },
+            {
+              "text": "3 O 8",
+              "correct": false
+            }
+          ],
+          "explain": "17 − 3 = 14, then 14 − 6 = 8, both even; `8 >= 10` is false. \"2 E 14\" stops a pass early, \"4 O -1\" runs one too many, and \"3 O 8\" gets the parity of 8 wrong.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-stamp",
+            "python": "stamp(17)",
+            "java": "stamp(17);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stamp-50-third",
+          "prompt": "In a trace of `stamp(50)`, what value does `points` hold at the end of the third pass?",
+          "hint": "Each pass takes away `level` × 3, using `level` before it goes up.",
+          "answer": {
+            "value": 32,
+            "tolerance": 0
+          },
+          "explain": "50 − 3 = 47, then 47 − 6 = 41, then 41 − 9 = 32.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "50 - 1*3 - 2*3 - 3*3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Five data types: integer (`int`), decimal (Python `float`, Java `double`), Boolean (Python `True`/`False`, Java `true`/`false`), char (Java `char`, single quotes; Python a string of length 1) and string (Python `str`, Java `String`)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A local variable is declared inside a function and exists only while that call runs. A global variable is declared outside every function, and any function can use it; in Python, assigning to it inside a function needs `global name` first."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Division: Java's `/` on two `int` values drops the fraction (17 / 5 is 3); Python's `/` always gives a decimal (3.4), and `//` the whole-number part for positive numbers. `%` gives the remainder in both, for positive numbers."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`=` assigns; `==`, `!=`, `<`, `>`, `<=` and `>=` compare and give a Boolean. Compare Java strings with `.equals()`, not `==`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Store codes made of digits (phone numbers, IDs with leading zeros) as strings: an integer drops leading zeros."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing `=` for `==` in a condition. `=` stores a value; `==` asks whether two values are equal.",
+    "Expecting `7 / 2` to give 3.5 in Java. Two `int` values give 3; write `7.0 / 2` to keep the fraction.",
+    "Assigning to a global inside a Python function without `global name`. Python makes a local variable instead, so the global doesn't change.",
+    "Swapping two variables with two assignments. The first overwrites a value before it is copied; save it in a temporary variable first."
+  ],
+  "examTips": [
+    "\"State a suitable data type\" earns its mark for the type alone. Give a reason only when the question asks you to justify or outline.",
+    "\"Define primitive data type\": a basic type predefined in the language that holds one simple value, such as `int` or `boolean`.",
+    "In a Paper 2 trace table, give one column per variable and an Output column, and copy printed text exactly. Marks go per correct row or column, so keep going after a slip.",
+    "\"Outline one advantage of a primitive type\": state it, then expand it, e.g. it uses less memory than an object, so large data sets fit."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.13",
+  "slug": "scheduling",
+  "title": "Scheduling",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A [[central-processing-unit|CPU]] core runs one [[process|process]] at a time, so the [[operating-system|operating system]] decides whose turn it is: [[scheduling|scheduling]]. Learn four approaches, [[first-come-first-served|first-come first-served]], [[round-robin|round robin]] with its [[time-slice|time slice]], [[priority-scheduling|priority scheduling]] and [[multilevel-queue-scheduling|multilevel queue scheduling]], and how each trades response time, fairness and overhead.",
+  "goals": [
+    {
+      "text": "Explain why the OS schedules processes, and what a good schedule aims for.",
+      "bullets": [
+        "A1.3.3"
+      ]
+    },
+    {
+      "text": "Describe first-come first-served and round robin, work out waiting times from a timeline, and explain how the time slice length affects round robin.",
+      "bullets": [
+        "A1.3.3"
+      ]
+    },
+    {
+      "text": "Describe priority scheduling, and explain starvation and how ageing prevents it.",
+      "bullets": [
+        "A1.3.3"
+      ]
+    },
+    {
+      "text": "Describe multilevel queue scheduling and outline the function of its queues.",
+      "bullets": [
+        "A1.3.3"
+      ]
+    },
+    {
+      "text": "Compare the four approaches, and evaluate one for a given scenario.",
+      "bullets": [
+        "A1.3.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.12"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "CPU scheduling algorithms",
+    "round robin time slice",
+    "FCFS vs round robin",
+    "priority scheduling starvation",
+    "multilevel queue scheduling",
+    "process scheduling operating system"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-process",
+      "prompt": "In operating-system terms, what is a process?",
+      "hint": "Think about the difference between a program stored on disk and one that is running.",
+      "options": [
+        {
+          "text": "a program that is being executed",
+          "correct": true
+        },
+        {
+          "text": "a program file stored on the disk",
+          "correct": false
+        },
+        {
+          "text": "one machine-code instruction",
+          "correct": false
+        },
+        {
+          "text": "a hardware unit inside the CPU",
+          "correct": false
+        }
+      ],
+      "explain": "A process is a program in execution, with its own memory and resources. A file on disk is only a program until it runs, and an instruction or a CPU unit isn't a process. Revise it in {{lesson:1.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a program that is being executed"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-schedule",
+      "heading": "Why the CPU needs a schedule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A laptop with one core is running a music app, a browser and a virus scan. The core runs one [[process|process]] at a time, so the [[operating-system|operating system]] has to share out turns."
+        },
+        {
+          "type": "definition",
+          "term": "scheduling",
+          "statement": "The way the operating system decides which ready process gets the CPU next, when it starts and for how long, so that CPU time is shared between processes and the system performs well.",
+          "plain": "Deciding whose turn it is on the CPU."
+        },
+        {
+          "type": "text",
+          "text": "Processes ready to run wait in a ready queue, held in [[random-access-memory|RAM]]. The OS's scheduler picks one. The [[central-processing-unit|CPU]] then runs it through the [[fetch-decode-execute-cycle|fetch–decode–execute cycle]] until it finishes, waits for input or output, or is stopped by the OS."
+        },
+        {
+          "type": "text",
+          "text": "Swapping one process for another is a context switch. The OS saves the running process's register values, including the PC, and loads the next process's values. No user's work gets done during a switch, so it is overhead."
+        },
+        {
+          "type": "text",
+          "text": "A [[multi-core-processor|multi-core processor]] runs one process per core, so several run at once ([[parallel-processing|parallel processing]]). The scheduler also picks the core, but the approaches are the same."
+        },
+        {
+          "type": "text",
+          "text": "Preemptive or not. A non-preemptive [[scheduling|scheduler]] lets a process keep the CPU until it finishes or waits for input or output. A preemptive scheduler can take the CPU away, for example when a time limit runs out. A timer [[interrupt|interrupt]] tells the OS when."
+        },
+        {
+          "type": "text",
+          "text": "Aims. Keep the CPU busy, finish many processes in a given time (throughput), keep waiting and response times short, and give every process CPU time in the end (fairness). These pull against each other, so each system picks what matters most to its users."
+        },
+        {
+          "type": "text",
+          "text": "Timings. A process's burst time is the CPU time it needs. Its waiting time is the time it spends in the ready queue: for a process that does no input or output, finish time − arrival time − burst time. Its response time is how long it waits before it first runs."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-why-schedule",
+          "question": "Explain why an operating system needs to schedule processes. [3]",
+          "steps": [
+            "Start with the problem: more processes than cores.",
+            "Then say what the OS must decide, and what that achieves."
+          ],
+          "answer": "Several processes are often ready to run at the same time, but a CPU core can execute only one process at any moment. The OS must therefore decide which process runs next and for how long. Sharing out CPU time this way keeps the CPU busy and lets every process make progress.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more ready processes than a core can run; OS decides which runs and for how long; keeps CPU busy and every process progressing",
+            "requires": [
+              [
+                "only one process",
+                "one process at a time"
+              ],
+              [
+                "decide which process",
+                "decides which process"
+              ],
+              [
+                "for how long"
+              ],
+              [
+                "busy",
+                "utilisation"
+              ]
+            ],
+            "forbids": [
+              "runs all processes at the same time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-waiting-time",
+          "prompt": "A process arrives at 2 ms, needs 4 ms of CPU time and does no input or output. It finishes at 15 ms. How many milliseconds did it spend waiting in the ready queue?",
+          "hint": "Take away the time before it arrived and the time it spent running.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "It was in the system for 15 − 2 = 13 ms, and 4 ms of that was running, so it waited 9 ms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15 - 2 - 4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-preemptive",
+          "prompt": "Which of these can happen only under a preemptive scheduler?",
+          "hint": "Which event takes the CPU away from a process that still wants it?",
+          "options": [
+            {
+              "text": "a running process is stopped because its time limit ran out",
+              "correct": true
+            },
+            {
+              "text": "a process finishes and the next one in the queue starts",
+              "correct": false
+            },
+            {
+              "text": "a process gives up the CPU to wait for a file to load",
+              "correct": false
+            },
+            {
+              "text": "a newly created process joins the ready queue",
+              "correct": false
+            }
+          ],
+          "explain": "Only preemption removes a process that still wants the CPU. The other three happen under any scheduler.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a running process is stopped because its time limit ran out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fcfs",
+      "heading": "First-come first-served (FCFS)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a bakery counter, customers are served in the order they arrive, and each is served completely before the next. [[first-come-first-served|FCFS]] runs processes the same way."
+        },
+        {
+          "type": "definition",
+          "term": "first-come first-served (FCFS)",
+          "statement": "A non-preemptive scheduling approach in which processes get the CPU in the order they arrive in the ready queue, and each runs until it finishes or has to wait for input or output.",
+          "plain": "One line, no queue-jumping and no interruptions."
+        },
+        {
+          "type": "text",
+          "text": "The ready queue is a [[queue|queue]]: new processes join the back, and the scheduler takes the one at the front."
+        },
+        {
+          "type": "text",
+          "text": "So FCFS is simple, with little overhead: few context switches. Every process reaches the front once those ahead of it finish, so none starves."
+        },
+        {
+          "type": "text",
+          "text": "Its weakness is order. A long process at the front holds up every short one behind it. Take three processes that all arrive at time 0: A needs 8 ms, and B and C need 2 ms each."
+        },
+        {
+          "type": "figure",
+          "id": "1-13-fcfs-order",
+          "alt": "Two timelines of CPU time, each a row of 12 cells, one cell per millisecond, numbered 1 to 12 above the first row. Top row, labelled A first: cells 1 to 8 hold A, cells 9 and 10 hold B, cells 11 and 12 hold C. Bottom row, labelled A last: cells 1 and 2 hold B, cells 3 and 4 hold C, cells 5 to 12 hold A.",
+          "caption": "Each cell is 1 ms of CPU time. The same three processes, in two arrival orders."
+        },
+        {
+          "type": "text",
+          "text": "A first: A waits 0 ms, B 8 ms and C 10 ms, an average of $\\frac{0 + 8 + 10}{3} = 6$ ms. A last: B waits 0 ms, C 2 ms and A 4 ms, an average of 2 ms. Same work, three times the average wait."
+        },
+        {
+          "type": "text",
+          "text": "FCFS suits batch work with nobody waiting at a screen, not interactive use: a user who clicks during a long process waits for all of it."
+        },
+        {
+          "type": "example",
+          "id": "ex-fcfs-average-wait",
+          "question": "Three processes arrive at a single-core CPU. P arrives at 0 ms and needs 6 ms. Q arrives at 1 ms and needs 3 ms. R arrives at 2 ms and needs 1 ms. None does any input or output. Using FCFS, calculate the average waiting time.",
+          "steps": [
+            "P arrives first, so it runs from 0 to 6 ms. It waits 0 ms.",
+            "Q arrived at 1 ms but starts only when P finishes, at 6 ms. It runs from 6 to 9 ms and waits $6 - 1 = 5$ ms.",
+            "R arrived at 2 ms and starts at 9 ms. It runs from 9 to 10 ms and waits $9 - 2 = 7$ ms.",
+            "Average: $\\frac{0 + 5 + 7}{3} = 4$ ms. R needed only 1 ms of CPU time, yet it waited 7 ms behind longer processes."
+          ],
+          "answer": "$\\text{average waiting time in ms} = 4$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(0 + (6 - 1) + (9 - 2))/3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fcfs-average",
+          "prompt": "Four processes arrive at time 0 in the order W, X, Y, Z. They need 5, 1, 3 and 2 ms of CPU time. Under FCFS, what is their average waiting time in ms?",
+          "hint": "Each process waits for the total burst time of everything in front of it.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "W waits 0, X waits 5, Y waits 5 + 1 = 6 and Z waits 5 + 1 + 3 = 9 ms. The average is 20 ÷ 4 = 5 ms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0 + 5 + (5 + 1) + (5 + 1 + 3))/4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-robin",
+      "heading": "Round robin",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Friends sharing one games controller might pass it on every ten minutes, whether or not the player has finished. [[round-robin|Round robin]] shares the CPU the same way."
+        },
+        {
+          "type": "definition",
+          "term": "round robin",
+          "statement": "A preemptive scheduling approach in which each process in the ready queue gets the CPU in turn for at most one fixed time slice; a process that hasn't finished when its slice ends goes to the back of the queue.",
+          "plain": "Everyone gets a short turn, over and over."
+        },
+        {
+          "type": "definition",
+          "term": "time slice",
+          "statement": "The fixed, short amount of CPU time a process may use in one turn under round robin before the OS switches to the next process. It is also called a time quantum.",
+          "plain": "The length of one turn."
+        },
+        {
+          "type": "text",
+          "text": "If the process finishes early, the next one starts straight away. If the slice runs out first, a timer interrupt hands control to the OS, which makes a context switch and puts the process at the back of the queue."
+        },
+        {
+          "type": "text",
+          "text": "Three processes arrive at time 0 in the order A, B, C. A needs 5 ms, B 2 ms and C 3 ms, and the [[time-slice|time slice]] is 2 ms. Each row is one turn."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|l} \\text{Time (ms)} & \\text{Runs} & \\text{A left} & \\text{B left} & \\text{C left} & \\text{Queue after (front first)} \\\\ \\hline \\text{start} & & 5 & 2 & 3 & \\text{A, B, C} \\\\ \\text{0 to 2} & \\text{A} & 3 & & & \\text{B, C, A} \\\\ \\text{2 to 4} & \\text{B} & & 0 & & \\text{C, A} \\\\ \\text{4 to 6} & \\text{C} & & & 1 & \\text{A, C} \\\\ \\text{6 to 8} & \\text{A} & 1 & & & \\text{C, A} \\\\ \\text{8 to 9} & \\text{C} & & & 0 & \\text{A} \\\\ \\text{9 to 10} & \\text{A} & 0 & & & \\text{empty} \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "1-13-rr-vs-fcfs",
+          "alt": "Two timelines of CPU time for the same three processes, each a row of 10 cells, one cell per millisecond, numbered 1 to 10 above the first row. Top row, labelled FCFS: cells 1 to 5 hold A, cells 6 and 7 hold B, cells 8 to 10 hold C. Bottom row, labelled Round robin: cells 1 and 2 hold A, 3 and 4 hold B, 5 and 6 hold C, 7 and 8 hold A, cell 9 holds C and cell 10 holds A.",
+          "caption": "The same three processes under FCFS and under round robin with a 2 ms time slice. Each cell is 1 ms."
+        },
+        {
+          "type": "text",
+          "text": "Under FCFS, C first runs at 7 ms; under round robin, at 4 ms. Quick first turns are why interactive systems use round robin. It isn't faster overall: the average wait here is about 4.33 ms against FCFS's 4 ms, because A now waits behind B and C, and real context switches cost extra time."
+        },
+        {
+          "type": "text",
+          "text": "Choosing the time slice is the hard part: too long and round robin behaves like FCFS, too short and context switches eat CPU time."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-time-slice",
+          "question": "Explain how the length of the time slice affects the performance of round robin scheduling. [4]",
+          "steps": [
+            "Take a very short slice first: what happens at the end of every slice?",
+            "Then a very long slice: which other approach does round robin turn into?"
+          ],
+          "answer": "If the time slice is very short, the OS makes a context switch very often. Each context switch is overhead, so a larger share of CPU time is wasted on switching instead of running processes. If the time slice is very long, most processes finish within one turn, so round robin behaves like FCFS. Short processes and interactive users then wait behind long ones, so response time gets worse.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "very short slice: frequent context switches, overhead wastes CPU time; very long slice: behaves like FCFS, poor response",
+            "requires": [
+              "very short",
+              "context switch",
+              [
+                "overhead",
+                "wasted"
+              ],
+              "very long",
+              [
+                "like FCFS",
+                "like first-come"
+              ],
+              "response time"
+            ],
+            "forbids": [
+              "always better"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rr-finish",
+          "prompt": "Processes D, E and F arrive at time 0 in that order. They need 3, 6 and 2 ms of CPU time. Round robin is used with a 2 ms time slice, ignoring context-switch time. At what time, in ms, does D finish?",
+          "hint": "Write the order of turns: D, E, F, then whoever is left. Keep a running clock.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "D runs 0 to 2 ms (1 ms left), E runs 2 to 4, F runs 4 to 6 and finishes, then D runs 6 to 7 ms and finishes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + 2 + 2 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rr-long-slice",
+          "prompt": "A round robin scheduler's time slice is set longer than the burst time of every process. How does it now behave?",
+          "hint": "How many turns does each process now need?",
+          "options": [
+            {
+              "text": "just like FCFS, each process running to the end in arrival order",
+              "correct": true
+            },
+            {
+              "text": "it runs the shortest process first",
+              "correct": false
+            },
+            {
+              "text": "it makes more context switches than before",
+              "correct": false
+            },
+            {
+              "text": "it starves the longest process",
+              "correct": false
+            }
+          ],
+          "explain": "Every process finishes in its first turn, so nothing is preempted and the order is arrival order: FCFS. Fewer switches happen, not more, and nothing starves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "just like FCFS, each process running to the end in arrival order"
+          }
+        }
+      ]
+    },
+    {
+      "id": "priority",
+      "heading": "Priority scheduling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a hospital emergency department, the most urgent patient is seen first, whenever they arrived. [[priority-scheduling|Priority scheduling]] ranks processes the same way."
+        },
+        {
+          "type": "definition",
+          "term": "priority scheduling",
+          "statement": "A scheduling approach in which each process is given a priority and the CPU goes to the ready process with the highest priority; processes with equal priority are usually taken in arrival order.",
+          "plain": "Most important first."
+        },
+        {
+          "type": "text",
+          "text": "System tasks and the program the user is looking at usually rank above background jobs. Many systems write the highest priority as the smallest number, so check which way a question counts."
+        },
+        {
+          "type": "text",
+          "text": "Non-preemptive: a more important arrival waits until the running process stops. Preemptive: it takes the CPU at once, and the running process goes back to the ready queue."
+        },
+        {
+          "type": "text",
+          "text": "Four processes arrive at time 0 in the order K, L, M, N. Priority 1 is the highest."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Process} & \\text{Burst time (ms)} & \\text{Priority} \\\\ \\hline \\text{K} & 4 & 2 \\\\ \\text{L} & 3 & 1 \\\\ \\text{M} & 2 & 3 \\\\ \\text{N} & 1 & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "L runs first, from 0 to 3 ms. K and N tie on priority 2, so K, which arrived first, runs from 3 to 7 ms, then N from 7 to 8 ms. M, the lowest, runs last, from 8 to 10 ms."
+        },
+        {
+          "type": "text",
+          "text": "The risk is starvation. If higher-priority processes keep arriving, a low-priority process may never be chosen and waits indefinitely. A common fix is ageing: the OS raises a process's priority the longer it waits, so in the end it runs."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-starvation",
+          "question": "Explain why priority scheduling can cause starvation, and outline how the operating system can prevent it. [4]",
+          "steps": [
+            "Say how the scheduler chooses, then what happens if important work never stops arriving.",
+            "Name the fix and how it works."
+          ],
+          "answer": "The scheduler always gives the CPU to the ready process with the highest priority. If higher-priority processes keep arriving, a low-priority process is never chosen. It may then wait indefinitely without running, which is starvation. The OS can prevent this with ageing, raising a process's priority the longer it waits until it is chosen.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "highest priority always chosen; higher-priority processes keep arriving; low-priority one waits indefinitely; ageing raises priority over time",
+            "requires": [
+              "highest priority",
+              "keep arriving",
+              [
+                "indefinitely",
+                "never chosen"
+              ],
+              "ageing",
+              [
+                "raising",
+                "raises"
+              ]
+            ],
+            "forbids": [
+              "deadlock"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-priority-preempt",
+          "prompt": "Preemptive priority scheduling is used, and priority 1 is the highest. Process S (priority 3) arrives at 0 ms and needs 6 ms. Process T (priority 1) arrives at 2 ms and needs 3 ms. At what time, in ms, does S finish?",
+          "hint": "What happens to S the moment T arrives?",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "S runs 0 to 2 ms, T preempts it and runs 2 to 5 ms, then S runs its last 4 ms from 5 to 9 ms. Non-preemptive scheduling would give 6 ms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + 3 + (6 - 2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-priority-nonpreempt",
+          "prompt": "Non-preemptive priority scheduling is used, and priority 1 is the highest. Process U (priority 2) is running when process V (priority 1) arrives. What happens next?",
+          "hint": "What does non-preemptive rule out?",
+          "options": [
+            {
+              "text": "U keeps the CPU until it stops, then V runs",
+              "correct": true
+            },
+            {
+              "text": "V takes the CPU at once and U goes back to the ready queue",
+              "correct": false
+            },
+            {
+              "text": "V joins the back of the queue behind every waiting process",
+              "correct": false
+            },
+            {
+              "text": "U and V take turns in fixed time slices",
+              "correct": false
+            }
+          ],
+          "explain": "U is never stopped, but V has the highest priority, so it runs next. Taking the CPU at once is preemptive; joining the back is FCFS; time slices are round robin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "U keeps the CPU until it stops, then V runs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multilevel",
+      "heading": "Multilevel queue scheduling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An airport has separate security lanes for crew, for fast-track passengers and for everyone else, and each lane is run its own way. [[multilevel-queue-scheduling|Multilevel queue scheduling]] splits processes up the same way."
+        },
+        {
+          "type": "definition",
+          "term": "multilevel queue scheduling",
+          "statement": "A scheduling approach in which ready processes are divided into separate queues by type, such as system, interactive and batch processes. Each queue uses its own scheduling approach, and the queues are ranked by priority, or given set shares of CPU time, to decide which queue the CPU serves.",
+          "plain": "Separate lines for different kinds of job."
+        },
+        {
+          "type": "text",
+          "text": "When a process starts, the OS puts it in one queue by its type, and it stays there. Each queue uses an approach that suits its processes, such as round robin for interactive programs."
+        },
+        {
+          "type": "figure",
+          "id": "1-13-multilevel-queues",
+          "alt": "Three queue boxes stacked on the left, each with an arrow pointing right to one box labelled CPU. Top box: queue 1, system processes, highest priority, uses priority scheduling. Middle box: queue 2, interactive processes, uses round robin. Bottom box: queue 3, batch processes, lowest priority, uses FCFS. A dashed frame around the three queues is labelled: a lower queue runs only when every queue above it is empty.",
+          "caption": "One common arrangement: three queues with fixed priorities."
+        },
+        {
+          "type": "text",
+          "text": "Between queues, one of two rules applies. Fixed priority: a lower queue runs only when every queue above it is empty, and an arrival in a higher queue preempts it. Time sharing: each queue gets a set share of CPU time, for example 80% for interactive and 20% for batch."
+        },
+        {
+          "type": "text",
+          "text": "Why several queues? Interactive programs need quick responses, batch jobs need throughput, and system tasks mustn't wait; one approach can't give all three. The cost is complexity, and with fixed priorities the lowest queue can starve."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-queues",
+          "question": "Outline the function of queues in multilevel queue scheduling. [2]",
+          "steps": [
+            "The mark scheme gives 1 mark for a statement and 1 for its expansion.",
+            "Statement: processes are split into separate queues by type. Expansion: one purpose, such as serving important processes first or stopping one process taking over the CPU."
+          ],
+          "answer": "Processes are divided into separate queues by type, such as system, interactive and background processes. This lets higher-priority processes get the CPU first, and stops any single process taking over the CPU.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "processes divided into separate queues by type; so higher-priority processes get the CPU first / no single process monopolises the CPU",
+            "requires": [
+              [
+                "separate queues"
+              ],
+              [
+                "by type"
+              ],
+              [
+                "higher-priority processes get the CPU first",
+                "taking over the CPU"
+              ]
+            ],
+            "forbids": [
+              "move between queues",
+              "moves between queues"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-multilevel",
+          "question": "A smart TV's operating system runs system tasks, the app the viewer is using, and background app updates. Describe how multilevel queue scheduling could allocate CPU time to these processes. [4]",
+          "steps": [
+            "First say how the processes are split up.",
+            "Then give each queue an approach that fits it, and say how the CPU chooses between queues."
+          ],
+          "answer": "The OS divides the processes into separate queues by type: system, interactive (the app being used) and batch (the updates). Each queue uses its own scheduling approach, such as round robin for the interactive queue so the app responds quickly, and FCFS for the updates. The queues have priorities, so the system queue is served first and the update queue only when the queues above it are empty. So important tasks run promptly, and the updates run when the CPU is free.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "separate queues by type; each queue its own approach (round robin interactive, FCFS batch); queues have priorities; lower queue runs when higher ones empty",
+            "requires": [
+              [
+                "separate queues"
+              ],
+              [
+                "by type"
+              ],
+              [
+                "its own scheduling approach",
+                "own approach"
+              ],
+              "round robin",
+              [
+                "queues have priorities",
+                "priorities"
+              ],
+              "empty"
+            ],
+            "forbids": [
+              "move between queues",
+              "moves between queues"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-multilevel-next",
+          "prompt": "Multilevel queue scheduling uses fixed priorities: system above interactive above batch. The system queue is empty, and two interactive and five batch processes are ready. Which process runs next?",
+          "hint": "Which is the highest queue that has something in it?",
+          "options": [
+            {
+              "text": "an interactive process, picked by that queue's own approach",
+              "correct": true
+            },
+            {
+              "text": "a batch process, because the batch queue is longest",
+              "correct": false
+            },
+            {
+              "text": "whichever process arrived first, across all the queues",
+              "correct": false
+            },
+            {
+              "text": "none until a system process arrives",
+              "correct": false
+            }
+          ],
+          "explain": "The interactive queue is the highest queue with work in it. Queue length doesn't matter, arrival order applies only inside a queue, and the CPU doesn't sit idle.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an interactive process, picked by that queue's own approach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Comparing the four approaches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No approach is best everywhere. Choose by what the system's users need most: low overhead for batch work (FCFS), quick responses for interactive use (round robin), urgent tasks first (priority), or a mix of process types (multilevel queues)."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-fcfs-rr",
+          "question": "Compare and contrast first-come first-served (FCFS) and round robin scheduling. [4]",
+          "steps": [
+            "Give one similarity first, naming both approaches.",
+            "Then give differences, each with \"whereas\": when a process stops, overhead and response."
+          ],
+          "answer": "Both FCFS and round robin take the next process from the front of one ready queue, which new processes join at the back, and under both every process runs in the end, so none starves. FCFS lets each process run until it finishes, whereas round robin stops a process when its time slice ends and sends it to the back of the queue. FCFS has very little overhead, whereas round robin spends CPU time on frequent context switches. FCFS can make short processes wait behind a long one, whereas round robin gives every process a turn quickly, so its response time is better.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both take the front of one ready queue and avoid starvation; FCFS runs to completion whereas RR preempts at end of slice; FCFS low overhead whereas RR context switches; RR better response",
+            "requires": [
+              "both",
+              "starves",
+              "whereas",
+              "time slice",
+              "back of the queue",
+              "context switches",
+              "response time"
+            ],
+            "forbids": [
+              "round robin is non-preemptive",
+              "FCFS is preemptive"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-quiz-server",
+          "question": "A school server runs an online quiz that many students use at once during lessons. Overnight, it also builds backup files. The technician proposes priority scheduling, with quiz processes at high priority and backup processes at low priority. Evaluate this proposal. [6]",
+          "steps": [
+            "Give the advantage for the students.",
+            "Give the risk for the backups, and whether it matters here.",
+            "Consider the quiz processes that share one priority.",
+            "End with a judgement and its condition."
+          ],
+          "answer": "High priority gives quiz processes the CPU as soon as they are ready, so students waiting at screens get quick responses. However, while quiz processes keep arriving during lessons, backup processes may starve. This matters little, because the backups run overnight, when the quiz is idle. The quiz processes all share one priority, so in arrival order one long quiz process could hold up the rest. Overall, priority scheduling suits this server, provided the quiz processes share the CPU by round robin and ageing stops a backup from starving if the quiz is used late.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "quiz gets CPU quickly for waiting students; backups may starve during lessons; overnight the quiz is idle so backups run; equal-priority quiz processes need round robin; judgement with condition",
+            "requires": [
+              "quick",
+              "however",
+              "starve",
+              "overnight",
+              "round robin",
+              "overall",
+              "provided"
+            ],
+            "forbids": [
+              "backups will never run"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-approach",
+          "prompt": "A desktop OS must keep every open window responsive and share the CPU fairly between the programs. Which approach suits this best?",
+          "hint": "Which approach guarantees every program a turn soon?",
+          "options": [
+            {
+              "text": "round robin with a short time slice",
+              "correct": true
+            },
+            {
+              "text": "first-come first-served",
+              "correct": false
+            },
+            {
+              "text": "non-preemptive priority scheduling",
+              "correct": false
+            },
+            {
+              "text": "FCFS with the longest process first",
+              "correct": false
+            }
+          ],
+          "explain": "Round robin gives every program a turn within a few slices. FCFS lets one long program block the rest, running the longest first makes every short program wait longest, and non-preemptive priority can starve low priorities.",
+          "verify": {
+            "kind": "choice",
+            "truth": "round robin with a short time slice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Round robin: preemptive; each ready process gets one fixed time slice in turn and, if unfinished, goes to the back of the queue. It gives fair, quick first responses; too short a slice wastes CPU time on context switches, and a slice longer than every burst makes it behave like FCFS."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Priority scheduling: the ready process with the highest priority runs first, preemptively or not. Urgent work runs promptly, but a low-priority process can starve while higher-priority ones keep arriving; ageing raises a waiting process's priority to prevent this."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "FCFS: non-preemptive; processes run to the end, or until they wait for input or output, in arrival order. It is simple with little overhead, and every process runs once those ahead of it finish, but short processes wait behind long ones, so response is poor."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Multilevel queue scheduling: processes are split by type into separate queues (such as system, interactive and batch), each with its own approach. The queues have fixed priorities or set shares of CPU time, and a process stays in its queue."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Waiting time in the ready queue = finish time − arrival time − burst time, where burst time is the CPU time the process needs (for a process that does no input or output)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that FCFS stops a long process to let a short one run. FCFS is non-preemptive: each process keeps the CPU until it finishes or waits for input or output.",
+    "Saying a shorter time slice always makes round robin better. Every slice ends in a context switch, so very short slices waste CPU time; very long ones turn it into FCFS.",
+    "Calling priority scheduling fair to every process. A low-priority process can starve while higher-priority ones keep arriving; name ageing as the fix.",
+    "Saying processes move between queues in multilevel queue scheduling. Each process stays in the queue it was given; the queues, not the processes, are ranked.",
+    "Measuring waiting time from 0 for a process that arrives later. Subtract its arrival time: under FCFS, waiting time = start time − arrival time."
+  ],
+  "examTips": [
+    "\"Compare and contrast\" two scheduling approaches (Paper 1, section A): give a similarity and differences, and name both approaches in every point, using \"whereas\".",
+    "\"Evaluate\" an approach for a scenario (Paper 1, in section A or on the case study in section B): link each advantage and limitation to that scenario's users, then end with a judgement and the condition it depends on.",
+    "In a waiting-time calculation, write each process's start and finish times before the average, so your method can be followed."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.1",
+  "slug": "why-object-oriented-programming",
+  "title": "Why object-oriented programming",
+  "level": "SL",
+  "topic": 7,
+  "summary": "[[object-oriented-programming|Object-oriented programming (OOP)]] builds a program from [[object|objects]], each keeping its own data with the [[method|methods]] that act on it. You'll model a situation with [[class|classes]], meet [[encapsulation|encapsulation]], [[inheritance|inheritance]] and [[polymorphism|polymorphism]] in Python and Java, and weigh when OOP is worth using.",
+  "goals": [
+    {
+      "text": "Define OOP, class, object and method, and model a real situation as classes with [[attribute|attributes]] and methods.",
+      "bullets": [
+        "B3.1.1"
+      ]
+    },
+    {
+      "text": "Explain encapsulation, and construct a class that keeps its data valid through its own methods.",
+      "bullets": [
+        "B3.1.1"
+      ]
+    },
+    {
+      "text": "Recognise inheritance and polymorphism in Python and Java code, and state what it prints.",
+      "bullets": [
+        "B3.1.1"
+      ]
+    },
+    {
+      "text": "Describe an advantage or disadvantage of each OOP feature, with the reason that earns the second mark.",
+      "bullets": [
+        "B3.1.1"
+      ]
+    },
+    {
+      "text": "Evaluate the use of OOP for a given programming scenario.",
+      "bullets": [
+        "B3.1.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "6.12"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "what is object oriented programming",
+    "advantages and disadvantages of OOP",
+    "features of OOP",
+    "class vs object",
+    "inheritance encapsulation polymorphism",
+    "pillars of OOP"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-return-value",
+      "prompt": "A function is written in Python as `def triple(n): return n * 3` and in Java as `static int triple(int n) { return n * 3; }`. What does `triple(triple(2))` return?",
+      "hint": "Work out the inner call first, then pass its result to the outer call.",
+      "answer": {
+        "value": 18,
+        "tolerance": 0
+      },
+      "explain": "The inner call returns 6; the outer call returns 6 × 3 = 18. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(2*3)*3",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-abstraction",
+      "prompt": "A bus map shows every stop and which routes link them, but leaves out the streets, distances and bends. Which computational thinking idea is this?",
+      "hint": "What has the map kept, and what has it thrown away?",
+      "options": [
+        {
+          "text": "abstraction",
+          "correct": true
+        },
+        {
+          "text": "decomposition",
+          "correct": false
+        },
+        {
+          "text": "pattern recognition",
+          "correct": false
+        },
+        {
+          "text": "an algorithm",
+          "correct": false
+        }
+      ],
+      "explain": "Keeping only the details that matter (stops and links) is [[abstraction|abstraction]]. Decomposition splits a problem into parts, pattern recognition spots similarities, and an algorithm is a sequence of steps. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "abstraction"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "modelling",
+      "heading": "Modelling things as objects",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A parcel company tracks thousands of parcels. Each has a code, a weight and a status, and each can be delivered. [[object-oriented-programming|OOP]] lets the program hold each parcel as one thing, the way the company thinks of it."
+        },
+        {
+          "type": "definition",
+          "term": "object-oriented programming (OOP)",
+          "statement": "A programming paradigm in which a program is built from objects, each bundling its own data (attributes) with the methods that act on that data; objects are made from classes and work by calling each other's methods.",
+          "plain": "A program made of things that know their own data and what they can do."
+        },
+        {
+          "type": "definition",
+          "term": "class",
+          "statement": "A template (blueprint), written once, that defines the attributes every object of that type holds and the methods every object of that type can perform.",
+          "plain": "The design every object of one kind is built from."
+        },
+        {
+          "type": "definition",
+          "term": "object",
+          "statement": "An instance of a class: one specific thing made from the class's template, with its own values for the class's attributes.",
+          "plain": "One real thing built from the design."
+        },
+        {
+          "type": "definition",
+          "term": "method",
+          "statement": "A subroutine defined inside a class that describes an action of the class or its objects; it usually reads or changes the attributes of the object it is called on.",
+          "plain": "Something an object can do."
+        },
+        {
+          "type": "text",
+          "text": "To model a situation, pick out the kinds of thing in it: each kind becomes a [[class|class]]. Facts about each thing become [[attribute|attributes]]; things it does, or that are done to it, become [[method|methods]]."
+        },
+        {
+          "type": "text",
+          "text": "Here is a Parcel class. Pick your language tab: you only need your Paper 2 version. {{lesson:7.3}} teaches how to write one."
+        },
+        {
+          "type": "code",
+          "id": "parcel-class",
+          "python": "class Parcel:\n    def __init__(self, code, weight):\n        self._code = code\n        self._weight = weight\n        self._status = \"waiting\"\n\n    def deliver(self):\n        self._status = \"delivered\"\n\n    def label(self):\n        return self._code + \" \" + str(self._weight) + \"kg \" + self._status",
+          "java": "public class Parcel {\n    private String code;\n    private int weight;\n    private String status;\n\n    public Parcel(String code, int weight) {\n        this.code = code;\n        this.weight = weight;\n        this.status = \"waiting\";\n    }\n\n    public void deliver() {\n        status = \"delivered\";\n    }\n\n    public String label() {\n        return code + \" \" + weight + \"kg \" + status;\n    }\n}",
+          "caption": "A Parcel class: three attributes and two methods."
+        },
+        {
+          "type": "text",
+          "text": "Attributes. `code`, `weight` and `status` are the data every Parcel holds. The [[constructor|constructor]] sets the code and weight, and starts the status at \"waiting\"."
+        },
+        {
+          "type": "text",
+          "text": "Methods. `deliver` changes the status. `label` returns the three attributes joined into one line of text."
+        },
+        {
+          "type": "text",
+          "text": "Dot notation calls a method on one [[object|object]]: `p2.deliver()` changes p2 only, because every Parcel object has its own code, weight and status."
+        },
+        {
+          "type": "code",
+          "id": "parcel-driver",
+          "python": "p1 = Parcel(\"K-31\", 2)\np2 = Parcel(\"K-32\", 5)\np2.deliver()\nprint(p1.label())\nprint(p2.label())",
+          "java": "Parcel p1 = new Parcel(\"K-31\", 2);\nParcel p2 = new Parcel(\"K-32\", 5);\np2.deliver();\nSystem.out.println(p1.label());\nSystem.out.println(p2.label());",
+          "caption": "Driver code: two Parcel objects."
+        },
+        {
+          "type": "figure",
+          "id": "7-1-class-objects",
+          "alt": "One Parcel class and two Parcel objects after the driver code runs. On the left is one box for the Parcel class, listing its attributes code, weight and status and its methods deliver and label. On the right are two object boxes. The upper one, p1, holds code K-31, weight 2 and status waiting. The lower one, p2, holds code K-32, weight 5 and status delivered. A dashed arrow labelled instance of runs from each object box to the Parcel class box.",
+          "caption": "One class, written once; each object holds its own values."
+        },
+        {
+          "type": "example",
+          "id": "ex-class-vs-object",
+          "question": "Distinguish between a class and an object, using the Parcel program. [4]",
+          "steps": [
+            "Say what each one is: the class first, then an object.",
+            "Then contrast them with \"whereas\": when each is made, and how many there are."
+          ],
+          "answer": "A class is a template, such as Parcel, that defines the attributes and methods its objects have. An object is one instance of the class, such as p1, with its own values for those attributes. The class is written once in the code, whereas an object is created each time the constructor is called. There is one Parcel class, whereas there can be many Parcel objects, each with a different code, weight and status.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "class is a template defining attributes and methods; object is an instance with its own values; class written once, objects created by the constructor; one class, many objects",
+            "requires": [
+              [
+                "template",
+                "blueprint"
+              ],
+              "instance",
+              "its own values",
+              "written once",
+              [
+                "many Parcel objects",
+                "many objects"
+              ]
+            ],
+            "forbids": [
+              "a class is an object",
+              "an object is a template"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-kit-store",
+          "question": "A school's sports store lends out equipment. Each item has a code, a type (such as racket or ball) and whether it is out on loan. Students borrow items and return them. Identify one class, two of its attributes and two of its methods for a program that runs the store. [3]",
+          "steps": [
+            "The class is the kind of thing the program tracks many of.",
+            "Attributes are facts stored about each one: look for nouns.",
+            "Methods are actions done to or by each one: look for verbs."
+          ],
+          "answer": "The class is Item. Two attributes are code and onLoan. Two methods are borrow, which sets onLoan to true, and giveBack, which sets it to false.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "class Item; attributes code, onLoan (or type); methods borrow and return",
+            "requires": [
+              [
+                "class is Item",
+                "class is Equipment"
+              ],
+              [
+                "attributes are code",
+                "attributes are type"
+              ],
+              [
+                "methods are borrow",
+                "borrow"
+              ]
+            ],
+            "forbids": [
+              "class is Student borrow"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-method-or-attribute",
+          "prompt": "A Parcel class is extended for a courier app. Which of these should be a method of Parcel, not an attribute?",
+          "hint": "Attributes are facts stored about a parcel; methods are things done to or by it.",
+          "options": [
+            {
+              "text": "recording that it was scanned at a depot",
+              "correct": true
+            },
+            {
+              "text": "its delivery address",
+              "correct": false
+            },
+            {
+              "text": "its weight",
+              "correct": false
+            },
+            {
+              "text": "its tracking code",
+              "correct": false
+            }
+          ],
+          "explain": "Recording a scan is an action, so it is a method. The address, weight and tracking code are facts stored about each parcel, so they are attributes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "recording that it was scanned at a depot"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parcel-separate",
+          "prompt": "Using the Parcel class, this code runs: `x = Parcel(\"T-4\", 6)`, then `y = Parcel(\"T-5\", 8)`, then `y.deliver()`, then `print(x.label())` (Java: the same with `new` and `System.out.println`). What is printed?",
+          "hint": "Which object did `deliver` change?",
+          "options": [
+            {
+              "text": "T-4 6kg waiting",
+              "correct": true
+            },
+            {
+              "text": "T-4 6kg delivered",
+              "correct": false
+            },
+            {
+              "text": "T-5 8kg delivered",
+              "correct": false
+            },
+            {
+              "text": "T-4 8kg waiting",
+              "correct": false
+            }
+          ],
+          "explain": "x and y are separate objects, so `y.deliver()` changes y only and x is still waiting. The other options mix up the two objects or think one call changes every Parcel.",
+          "verify": {
+            "kind": "output",
+            "truth": "parcel-class",
+            "python": "x = Parcel(\"T-4\", 6)\ny = Parcel(\"T-5\", 8)\ny.deliver()\nprint(x.label())",
+            "java": "Parcel x = new Parcel(\"T-4\", 6);\nParcel y = new Parcel(\"T-5\", 8);\ny.deliver();\nSystem.out.println(x.label());"
+          }
+        }
+      ]
+    },
+    {
+      "id": "encapsulation",
+      "heading": "Encapsulation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A drone's battery charge must stay between 0 and 100 per cent. If any line of the program could write to it, one slip such as `pack.charge = 145` would leave an impossible value."
+        },
+        {
+          "type": "definition",
+          "term": "encapsulation",
+          "statement": "Bundling an object's attributes and the methods that work on them into one class, and restricting direct access to the attributes (usually by making them private) so that other code can read or change them only through the class's methods.",
+          "plain": "Lock the data inside the object and let other code in only through its methods."
+        },
+        {
+          "type": "text",
+          "text": "With [[encapsulation|encapsulation]], the methods are the only way in, so they can check every change and refuse an invalid value."
+        },
+        {
+          "type": "text",
+          "text": "Java enforces it: a `private` attribute can't be named outside its class, so `pack.charge = 145` doesn't compile. Python has no true private: a leading underscore, as in `_charge`, is only a convention meaning \"don't touch from outside\"."
+        },
+        {
+          "type": "text",
+          "text": "{{lesson:7.5}} teaches [[information-hiding|information hiding]], [[access-modifier|access modifiers]], getters and setters. Encapsulation also supports [[abstraction|abstraction]]: other code calls a class's methods without knowing how they work inside."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-battery",
+          "question": "A drone's battery charge is a whole-number percentage. Construct a Battery class in which: the charge is a private attribute, set from a parameter when the object is created; `get_charge()` (Java `getCharge()`) returns the charge; `recharge(amount)` adds amount to the charge but never takes it above 100; `use(amount)` subtracts amount but never takes it below 0. [6]",
+          "steps": [
+            "Make the charge private: Java `private int charge;`, Python `self._charge` by convention.",
+            "In each changing method, apply the change, then reset the charge to the limit if it went past.",
+            "The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 6 marks: 1 for the private charge attribute; 1 for the constructor that sets it from its parameter; 1 for `get_charge` (Java `getCharge`) returning it; 1 for `recharge` adding the amount; 1 for capping the charge at 100; 1 for `use` subtracting the amount and stopping at 0.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "private attribute set in constructor; getter; recharge adds and caps at 100; use subtracts and stops at 0",
+            "requires": [
+              "private charge attribute",
+              "constructor",
+              [
+                "get_charge",
+                "getCharge"
+              ],
+              "capping the charge at 100",
+              "stopping at 0"
+            ],
+            "forbids": [
+              "public charge attribute"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "battery-class",
+          "python": "class Battery:\n    def __init__(self, charge):\n        self._charge = charge\n\n    def get_charge(self):\n        return self._charge\n\n    def recharge(self, amount):\n        self._charge = self._charge + amount\n        if self._charge > 100:\n            self._charge = 100\n\n    def use(self, amount):\n        self._charge = self._charge - amount\n        if self._charge < 0:\n            self._charge = 0",
+          "java": "public class Battery {\n    private int charge;\n\n    public Battery(int charge) {\n        this.charge = charge;\n    }\n\n    public int getCharge() {\n        return charge;\n    }\n\n    public void recharge(int amount) {\n        charge = charge + amount;\n        if (charge > 100) {\n            charge = 100;\n        }\n    }\n\n    public void use(int amount) {\n        charge = charge - amount;\n        if (charge < 0) {\n            charge = 0;\n        }\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-battery-calls",
+          "prompt": "Using the Battery class above: `pack = Battery(70)` (Java: `Battery pack = new Battery(70);`), then `pack.use(25)`, `pack.recharge(80)` and `pack.use(30)`. What does `pack.get_charge()` (Java: `pack.getCharge()`) return?",
+          "hint": "Apply each call in turn, and check the limits after every call, not only at the end.",
+          "answer": {
+            "value": 70,
+            "tolerance": 0
+          },
+          "explain": "70 − 25 = 45, then 45 + 80 = 125, capped at 100, then 100 − 30 = 70. Ignoring the cap gives 95.",
+          "verify": {
+            "kind": "output",
+            "truth": "battery-class",
+            "python": "pack = Battery(70)\npack.use(25)\npack.recharge(80)\npack.use(30)\nprint(pack.get_charge())",
+            "java": "Battery pack = new Battery(70);\npack.use(25);\npack.recharge(80);\npack.use(30);\nSystem.out.println(pack.getCharge());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-encapsulation-advantage",
+          "question": "Describe one advantage of encapsulating the charge in the Battery class. [2]",
+          "steps": [
+            "Name the advantage: what does encapsulation give the battery's data?",
+            "Give the reason, about this class: how does other code reach the charge?"
+          ],
+          "answer": "Encapsulation protects the charge from being set to an invalid value. Because the charge is private, other code can change it only through recharge and use, which keep it between 0 and 100.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "protects the data from invalid values; private, so changed only through methods that check the limits",
+            "requires": [
+              [
+                "protects",
+                "integrity"
+              ],
+              "private",
+              [
+                "only through",
+                "only by calling"
+              ],
+              "between 0 and 100"
+            ],
+            "forbids": [
+              "makes the program faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-encapsulation-bug",
+          "prompt": "A programmer adds a line outside the class: Java `pack.charge = 150;`, or Python `pack._charge = 150`. What happens?",
+          "hint": "The two languages treat a private attribute differently.",
+          "options": [
+            {
+              "text": "Java refuses to compile; Python runs and sets it",
+              "correct": true
+            },
+            {
+              "text": "both languages refuse to run it",
+              "correct": false
+            },
+            {
+              "text": "both languages run it and set the charge",
+              "correct": false
+            },
+            {
+              "text": "Java runs it; Python raises an error",
+              "correct": false
+            }
+          ],
+          "explain": "Java's compiler enforces `private`, so naming `charge` outside Battery is a compile error. Python's underscore is only a convention, so the line runs and breaks the 0 to 100 rule.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Java refuses to compile; Python runs and sets it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inheritance",
+      "heading": "Inheritance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The company's fleet has cargo bikes, vans and drones. Every vehicle has a name and a journey time, but each kind works out the time differently."
+        },
+        {
+          "type": "definition",
+          "term": "inheritance",
+          "statement": "An OOP feature in which a child class (subclass) is based on a parent class (superclass): it receives the parent's attributes and methods without rewriting them, and can add its own or redefine inherited methods. It models an \"is-a\" relationship.",
+          "plain": "A new class starts as a copy of an existing one, then adds or changes what it needs."
+        },
+        {
+          "type": "text",
+          "text": "Use [[inheritance|inheritance]] only when the child really is a kind of the parent: a drone is a vehicle. A drone has a battery, so that link is not inheritance."
+        },
+        {
+          "type": "figure",
+          "id": "7-1-fleet-hierarchy",
+          "alt": "UML class diagram of the delivery fleet. At the top is the Vehicle class, with a private attribute name of type String and public methods getName returning String and minutes, taking km as an int and returning int. Below it are three classes side by side: CargoBike, Van and Drone. Each has an empty attribute compartment and one public method, minutes, taking km as an int and returning int. An arrow with a hollow triangle head runs from each of the three classes up to Vehicle, meaning each one inherits from Vehicle.",
+          "caption": "CargoBike, Van and Drone each inherit from Vehicle. UML diagrams are covered in {{lesson:7.2}}."
+        },
+        {
+          "type": "code",
+          "id": "fleet-classes",
+          "python": "class Vehicle:\n    def __init__(self, name):\n        self._name = name\n\n    def get_name(self):\n        return self._name\n\n    def minutes(self, km):\n        return km * 3\n\n\nclass CargoBike(Vehicle):\n    def minutes(self, km):\n        return km * 4\n\n\nclass Van(Vehicle):\n    def minutes(self, km):\n        return 10 + km * 2\n\n\nclass Drone(Vehicle):\n    def minutes(self, km):\n        return 5 + km",
+          "java": "public class Vehicle {\n    private String name;\n\n    public Vehicle(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int minutes(int km) {\n        return km * 3;\n    }\n}\n\npublic class CargoBike extends Vehicle {\n    public CargoBike(String name) {\n        super(name);\n    }\n\n    public int minutes(int km) {\n        return km * 4;\n    }\n}\n\npublic class Van extends Vehicle {\n    public Van(String name) {\n        super(name);\n    }\n\n    public int minutes(int km) {\n        return 10 + km * 2;\n    }\n}\n\npublic class Drone extends Vehicle {\n    public Drone(String name) {\n        super(name);\n    }\n\n    public int minutes(int km) {\n        return 5 + km;\n    }\n}",
+          "caption": "A parent class and three child classes."
+        },
+        {
+          "type": "text",
+          "text": "Reading it. `class Van(Vehicle):` in Python and `class Van extends Vehicle` in Java both mean \"Van inherits from Vehicle\". So every Van has a name and `get_name` (Java `getName`), though Van's code never mentions them."
+        },
+        {
+          "type": "text",
+          "text": "Each child class writes its own `minutes`, replacing the inherited one: this is called overriding. Vehicle's version, 3 minutes per km, runs only for an object whose class doesn't redefine it."
+        },
+        {
+          "type": "text",
+          "text": "Java doesn't pass constructors down, so each child's constructor calls `super(name)` to hand the name to Vehicle's. Python's child classes use Vehicle's `__init__` as it is."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you write child classes yourself, with super calls and the protected access modifier.",
+          "lesson": "7.6"
+        },
+        {
+          "type": "example",
+          "id": "ex-inheritance-advantages",
+          "question": "Outline two advantages of using inheritance for the fleet's vehicle classes. [4]",
+          "steps": [
+            "Two points of [2]: each advantage, then its reason in this program.",
+            "Code reuse: which code is written once? Maintenance: what happens when Vehicle changes?"
+          ],
+          "answer": "Inheritance lets code be reused. The name attribute and get_name are written once in Vehicle, and CargoBike, Van and Drone receive them without repeating that code. Inheritance also makes the classes easier to maintain. A change made once in Vehicle, such as adding a registration number, reaches all three child classes instead of being repeated in each.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "code reuse: name and get_name written once in Vehicle; maintenance: one change in Vehicle reaches every child",
+            "requires": [
+              "reused",
+              "written once in Vehicle",
+              "maintain",
+              "reaches all three"
+            ],
+            "forbids": [
+              "inheritance is a has-a"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-is-a",
+          "prompt": "A delivery program has these classes: Vehicle, Drone, Battery, Parcel and Customer. Which pair should be linked by inheritance?",
+          "hint": "Say each pair as a sentence: does \"X is a Y\" make sense?",
+          "options": [
+            {
+              "text": "Drone inherits from Vehicle",
+              "correct": true
+            },
+            {
+              "text": "Drone inherits from Battery",
+              "correct": false
+            },
+            {
+              "text": "Parcel inherits from Customer",
+              "correct": false
+            },
+            {
+              "text": "Battery inherits from Drone",
+              "correct": false
+            }
+          ],
+          "explain": "A drone is a vehicle, so Drone can inherit from Vehicle. A drone has a battery and a customer sends parcels: those are links between separate objects, not inheritance. A battery is not a kind of drone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Drone inherits from Vehicle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "polymorphism",
+      "heading": "Polymorphism",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ask a cyclist, a van driver and a drone pilot \"How long for 6 km?\" The question is the same; each works out the answer their own way."
+        },
+        {
+          "type": "definition",
+          "term": "polymorphism",
+          "statement": "One method name with different behaviours. With overriding, the form used in this lesson, the version that runs depends on the class of the object it is called on, because each class can provide its own version of an inherited method.",
+          "plain": "The same call does the right thing for each kind of object."
+        },
+        {
+          "type": "text",
+          "text": "Every item in this list is a Vehicle of some kind, so the loop calls `minutes` on each without checking which kind it is: that is [[polymorphism|polymorphism]]."
+        },
+        {
+          "type": "code",
+          "id": "fleet-loop",
+          "python": "fleet = [CargoBike(\"B1\"), Van(\"V7\"), Drone(\"D2\")]\nfor vehicle in fleet:\n    print(vehicle.get_name() + \" \" + str(vehicle.minutes(6)))",
+          "java": "Vehicle[] fleet = {new CargoBike(\"B1\"), new Van(\"V7\"), new Drone(\"D2\")};\nfor (Vehicle vehicle : fleet) {\n    System.out.println(vehicle.getName() + \" \" + vehicle.minutes(6));\n}",
+          "caption": "One call, three behaviours."
+        },
+        {
+          "type": "text",
+          "text": "A trace, one row per pass of the loop. The middle column is the class whose `minutes` runs:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|l} \\text{Pass} & \\text{vehicle} & \\text{version of minutes} & \\text{minutes(6)} & \\text{Output} \\\\ \\hline 1 & \\text{\"B1\"} & \\text{CargoBike: } 6 \\times 4 & 24 & \\text{\"B1 24\"} \\\\ 2 & \\text{\"V7\"} & \\text{Van: } 10 + 6 \\times 2 & 22 & \\text{\"V7 22\"} \\\\ 3 & \\text{\"D2\"} & \\text{Drone: } 5 + 6 & 11 & \\text{\"D2 11\"} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-fleet-output",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "For each object, find its class, then use that class's `minutes`.",
+            "The output line is the name, a space, then the minutes."
+          ],
+          "answer": "It prints three lines: B1 24, V7 22, D2 11.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "fleet-loop",
+            "uses": [
+              "fleet-classes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fleet-total",
+          "prompt": "With the same fleet list, this code runs: `total = 0`, then for each vehicle in fleet, `total = total + vehicle.minutes(3)`, then `total` is printed. What is printed?",
+          "hint": "Use each object's own version of `minutes`, with km = 3.",
+          "answer": {
+            "value": 36,
+            "tolerance": 0
+          },
+          "explain": "CargoBike gives 3 × 4 = 12, Van 10 + 3 × 2 = 16 and Drone 5 + 3 = 8, so 36. Using Vehicle's 3 per km for all three gives 27.",
+          "verify": {
+            "kind": "output",
+            "truth": "fleet-classes",
+            "python": "fleet = [CargoBike(\"B1\"), Van(\"V7\"), Drone(\"D2\")]\ntotal = 0\nfor vehicle in fleet:\n    total = total + vehicle.minutes(3)\nprint(total)",
+            "java": "Vehicle[] fleet = {new CargoBike(\"B1\"), new Van(\"V7\"), new Drone(\"D2\")};\nint total = 0;\nfor (Vehicle vehicle : fleet) {\n    total = total + vehicle.minutes(3);\n}\nSystem.out.println(total);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plain-vehicle",
+          "prompt": "A plain Vehicle is made: `w = Vehicle(\"W1\")` (Java: `Vehicle w = new Vehicle(\"W1\");`). What does printing its name, a space and `minutes(6)` show?",
+          "hint": "Vehicle is not a CargoBike, Van or Drone. Which version of `minutes` does it have?",
+          "options": [
+            {
+              "text": "W1 18",
+              "correct": true
+            },
+            {
+              "text": "W1 24",
+              "correct": false
+            },
+            {
+              "text": "W1 11",
+              "correct": false
+            },
+            {
+              "text": "W1 22",
+              "correct": false
+            }
+          ],
+          "explain": "A Vehicle object runs Vehicle's own `minutes`: 6 × 3 = 18. The child versions apply only to their own objects, so 24, 11 and 22 wrongly use CargoBike's, Drone's or Van's.",
+          "verify": {
+            "kind": "output",
+            "truth": "fleet-classes",
+            "python": "w = Vehicle(\"W1\")\nprint(w.get_name() + \" \" + str(w.minutes(6)))",
+            "java": "Vehicle w = new Vehicle(\"W1\");\nSystem.out.println(w.getName() + \" \" + w.minutes(6));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-polymorphism-advantage",
+          "question": "Outline one advantage of polymorphism in the delivery program. [2]",
+          "steps": [
+            "Name the advantage: what can be added without rewriting other code?",
+            "Give the reason in this program: what does the loop never need to check?"
+          ],
+          "answer": "New kinds of vehicle can be added without changing the code that uses them. An EScooter class with its own minutes method could join the fleet list, and the loop would call it with no if statements testing each vehicle's type.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extensible: a new vehicle class with its own minutes works in the loop unchanged, with no type checks",
+            "requires": [
+              "without changing the code",
+              "its own minutes",
+              [
+                "no if statements",
+                "without testing"
+              ]
+            ],
+            "forbids": [
+              "many forms of data"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you write the redefined methods yourself (overriding) and meet overloading, the static form of polymorphism: one method name with different parameter lists.",
+          "lesson": "7.7"
+        }
+      ]
+    },
+    {
+      "id": "trade-offs",
+      "heading": "When OOP helps, and when it doesn't",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A one-off script that converts a list of temperatures needs no classes. A booking system that a team builds and changes for years is different."
+        },
+        {
+          "type": "text",
+          "text": "Advantage: modelling. Classes match the things in the problem (parcels, vehicles, customers), so a large design splits into parts everyone recognises."
+        },
+        {
+          "type": "text",
+          "text": "Advantage: data kept together. One Parcel object holds its code, weight and status. Without objects, three parallel lists must stay in step, or later parcels get the wrong weights."
+        },
+        {
+          "type": "text",
+          "text": "Advantage: reuse. Inheritance reuses a parent's code in every child, and a tested class can be reused in other programs or a library."
+        },
+        {
+          "type": "text",
+          "text": "Advantage: maintenance. Other code reaches an object only through its methods, so a class's inside can change without breaking that code."
+        },
+        {
+          "type": "text",
+          "text": "Advantage: teamwork. Each class is a separate unit ([[modularization|modularization]]), so a team can build and test classes at the same time."
+        },
+        {
+          "type": "text",
+          "text": "Advantage: extensibility. Polymorphism lets new classes join without rewriting the code that uses them."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantage: overhead. Classes, constructors and get methods add code and design time that a short, simple program gains nothing from."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantage: speed and memory. Creating many objects and calling methods for every read costs extra memory and time, which matters on limited hardware."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantage: design skill. OOP needs planning and training, and a poor class design is hard to change once other code depends on it."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantage: coupling and tracing. Child classes depend on their parent, so changing the parent can break them. With overriding, which version of a call runs is decided only while the program runs, so code is harder to trace."
+        },
+        {
+          "type": "example",
+          "id": "ex-inheritance-disadvantage",
+          "question": "Describe one disadvantage of inheritance in the fleet classes. [2]",
+          "steps": [
+            "Name the disadvantage: how do the child classes depend on Vehicle?",
+            "Give the reason: a change to Vehicle that would break them."
+          ],
+          "answer": "Inheritance makes the child classes depend on the parent class. If get_name in Vehicle were renamed or changed, the change would pass to CargoBike, Van and Drone at once, and any code calling the old method on them would break.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "children depend on the parent; a change to Vehicle passes to every child and can break code using them",
+            "requires": [
+              [
+                "depend on the parent",
+                "depends on the parent"
+              ],
+              [
+                "pass to CargoBike",
+                "passes to every child"
+              ],
+              "break"
+            ],
+            "forbids": [
+              "makes the program slower"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-least-suited",
+          "prompt": "For which program would OOP add the least benefit?",
+          "hint": "Which one is short, used once, and models no kinds of thing?",
+          "options": [
+            {
+              "text": "a 15-line script that renames the photos in one folder once",
+              "correct": true
+            },
+            {
+              "text": "a multiplayer game with many kinds of character",
+              "correct": false
+            },
+            {
+              "text": "a hospital system that a team will extend for years",
+              "correct": false
+            },
+            {
+              "text": "a library system tracking books, members and loans",
+              "correct": false
+            }
+          ],
+          "explain": "The rename script is short, runs once and models nothing, so classes only add code. The other three are large, model many kinds of thing and will change, which is where OOP pays off.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 15-line script that renames the photos in one folder once"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marks-advantage",
+          "prompt": "\"Describe one advantage of inheritance. [2]\" Which answer earns both marks?",
+          "hint": "Mark schemes give one mark for the advantage and one for the reason that explains it.",
+          "options": [
+            {
+              "text": "code is reused, because each child class receives the parent's methods without rewriting them",
+              "correct": true
+            },
+            {
+              "text": "it makes programming easier and faster",
+              "correct": false
+            },
+            {
+              "text": "code is reused",
+              "correct": false
+            },
+            {
+              "text": "code is reused, because private attributes protect the data",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first gives the advantage and its reason. \"Easier and faster\" earns nothing, \"code is reused\" alone earns one mark, and the last mixes in a reason from a different feature, encapsulation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "code is reused, because each child class receives the parent's methods without rewriting them"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-sports-centre",
+          "question": "A sports centre wants software to manage members, coaches, classes and court bookings. Four developers will build it, and the centre plans to add new kinds of membership later. Evaluate the use of OOP for this software. [6]",
+          "steps": [
+            "Give advantages for this centre: modelling, teamwork, extension, protected data.",
+            "Give limitations for this centre: design time and skill, and the risks of inheritance.",
+            "End with a judgement that weighs the two sides for this scenario."
+          ],
+          "answer": "Members, coaches, classes and bookings become classes, so the design matches how the centre works. The four developers can each build and test separate classes at the same time. A new kind of membership can be a child class of a Membership class, reusing its code, and polymorphism lets existing code handle it unchanged. Encapsulation protects booking data, because a court can be booked only through a method that first checks it is free. However, a good class design takes time and OOP skill before any code is written. If the membership types become a deep inheritance chain, a change to the parent class could break them all. On balance, OOP suits this system, because it is large, built by a team and will grow, provided the classes are planned carefully first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: models the centre, parallel teamwork, new memberships via inheritance and polymorphism, encapsulated bookings; limitations: design time and skill, inheritance coupling; judgement",
+            "requires": [
+              "design matches",
+              [
+                "build and test separate classes",
+                "separate classes"
+              ],
+              "child class",
+              "encapsulation protects",
+              "however",
+              [
+                "takes time",
+                "design time"
+              ],
+              "could break",
+              "on balance"
+            ],
+            "forbids": [
+              "no disadvantages"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A class is a template, written once, that defines the attributes and methods of its objects; an object is one instance of a class, with its own values for those attributes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Advantage or disadvantage answers: name the feature's effect, then give the reason for that same feature. \"Easier\" or \"faster\" with no reason earns nothing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Encapsulation: attributes are private and reached only through the class's methods, which can refuse invalid values. Java enforces private; Python's leading underscore is only a convention."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inheritance: a child class receives its parent's attributes and methods and can add or redefine them. Use it only for an is-a link (a drone is a vehicle), not has-a (a drone has a battery)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Polymorphism through overriding: one method call, different behaviour by object. An object runs its own class's version of the method, or the inherited one if its class doesn't redefine it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "OOP suits large, long-lived programs built by teams that model many kinds of thing; for a short one-off script its classes add code and design time for little gain."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that OOP makes programming \"easier\" or \"faster\" and stopping there. Say what becomes easier and why, for example that a change made once in a parent class reaches every child class.",
+    "Using inheritance for a has-a link. A drone has a battery, so Drone holds a Battery object; a drone is a vehicle, so Drone inherits from Vehicle."
+  ],
+  "examTips": [
+    "\"Identify two features of OOP\" wants names only: encapsulation, inheritance, polymorphism, abstraction. No explanation is asked for.",
+    "\"Describe one advantage\" of a feature: tie the advantage and its reason to the question's classes. If a later part asks for another feature, don't reuse an earlier one.",
+    "Paper 2, \"Evaluate the use of OOP\": advantages and limitations for the stated scenario, then a judgement saying why one side wins."
+  ],
+  "readingMinutes": 33
+}

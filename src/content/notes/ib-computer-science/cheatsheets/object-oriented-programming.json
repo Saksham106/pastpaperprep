@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Identify a class, its attributes and its methods' for a scenario, or 'describe, without writing code, the changes needed' to a class → the class is the kind of thing the program tracks many of; attributes are the facts stored about each one (nouns), each with a data type and a starting value; methods are what each one does or has done to it (verbs), each with its parameters and return type; check that every requirement is met by some attribute or method. For changes, one point each: the new private attribute and its type, where it starts (a constructor parameter or a fixed value), which method updates it and exactly when (a refused action changes nothing), and which output shows it ({{lesson:7.1}}, {{lesson:7.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish between a class and an object' (or 'an instantiation') → name the question's class and join each point with 'whereas': a class is the template that defines the attributes and methods, whereas an object is one instance of it with its own attribute values; the class is written and stored once, with the method code, whereas each object is allocated its own memory when it is instantiated, so one class can have many objects ({{lesson:7.1}}, {{lesson:7.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'List the operations carried out when this line runs', such as `Locker box = new Locker(31, \"Ines\");` (Python `box = Locker(31, \"Ines\")`) → one point each, in order: memory is allocated for a new Locker object; the Locker constructor is called with the arguments; it sets each attribute, from its parameter or from a fixed starting value such as 0; a reference to the new object is stored in the variable box ({{lesson:7.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct the constructor', 'construct the class' (from a description or a UML diagram) or 'construct code to create an object' → Java: declare each attribute `private` with its type, then a constructor named after the class with no return type, not even `void`; Python: `def __init__(self, …)`, creating each attribute as `self._name`; take as parameters only the values given at creation, set each attribute with `this.` or `self.`, and set one that 'starts at' a value in the body; from a diagram, write every attribute and method it lists, with its parameters and return type. To create an object: Java `Plant cactus = new Plant(\"Cactus\", 20);`, Python `cactus = Plant(\"Cactus\", 20)`, with the arguments in the constructor's parameter order and no `self` ({{lesson:7.3}}, {{lesson:7.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a UML class diagram' → one box per class with three compartments: the class name; the attributes as `- name: type`; the methods as `+ name(param: type): returnType`, ending `: void` when nothing is returned, with the constructor written as the class name and no return type; - marks private, + public, and a static member is underlined. Then each relationship: an association is a plain line labelled with a verb, with a multiplicity at each end (1, 0..1, 0..*, 1..*) read from one object of the class at the other end; is-a is a line with a hollow triangle touching the parent, and the child's box lists only what it adds or redefines ({{lesson:7.2}}, {{lesson:7.4}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the output' of code that creates and uses objects → trace with one column per attribute of each object and one column for each static variable, shared by every object; a call such as `a.ride(5)` runs with `self` (Java `this`) set to a, so the attributes it changes through `self` or `this` are a's, not any other object's, while a change to a static variable shows for every object; `b = a` copies the reference, so a change made through b shows through a, and only a constructor call makes a new object ({{lesson:7.3}}, {{lesson:7.4}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline one difference between' a static and an instance variable, 'describe the effect of declaring it static', or 'justify' instance or static for a value → for a difference, name both variables in each point, joined by 'whereas': the static variable belongs to the class, with one copy shared by every object, so a change to it is seen by all of them and it is reached through the class name, whereas each object has its own copy of an instance variable, so a change through one object leaves the others unchanged; the static one is created once, before any object exists, whereas an instance variable is created at each instantiation. To choose, ask whether the value can differ between objects: if it can, instance; if it is one value for the whole class (a count of objects made, a shared setting, a constant), static. 'Static means it can't change' earns nothing ({{lesson:7.4}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Define encapsulation', 'describe how encapsulation is used in this code', 'outline two consequences of declaring an attribute private' or 'outline one advantage of encapsulation' → define both halves: the attributes and the methods that act on them are bundled in one class, and direct access to the attributes is restricted, so they are private and reached through public methods. In given code, name the private attributes, the getter and the setter. Consequences, one point each: code in other classes can't read or change the attribute directly (enforced by the Java compiler; in Python the underscore is only a convention); it is reached only through public getters and setters; other classes can't change it by accident, and a setter that checks each value keeps it valid. For one advantage, give one and expand that same one in the question's class; a bare 'easier' or 'faster' earns nothing ({{lesson:7.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct the accessor (getter)' or 'the mutator (setter)' → getter: public, no parameters, returns the attribute (in Java its return type is the attribute's type, never `void`); setter: public, takes the new value as a parameter (Java return type `void`), tests it against the question's rule, such as both limits of a range joined by and (Java `&&`) with `>=` and `<=` when the limits themselves are allowed, and assigns it (`this.x = value;`, Python `self._x = value`) only inside the if. Purpose: a getter lets other classes read a private attribute; a setter lets them change it only to a value the class accepts ({{lesson:7.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Evaluate the use of OOP' for a scenario (Paper 2), or 'describe one advantage' of an OOP feature → give advantages for this scenario (its things become classes; a team builds and tests separate classes at the same time; a new kind of thing joins as a child class that existing code handles through polymorphism; private data changes only through methods that check it), then limitations (design time and skill, extra code that a short program gains nothing from, child classes that break when their parent changes), then a judgement saying which side wins here and why. For one advantage of a feature, name its effect, then the reason for that same feature in the question's classes ({{lesson:7.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Define inheritance', 'explain how inheritance could be used' or 'outline two advantages of inheritance' → define: a new (child) class is based on an existing (parent) class and gets all its attributes and methods without writing them again. Explain: name the question's parent class and each child class, put the shared attributes and methods in the parent, and say what each child adds. Advantages: each one earns a mark and its reason in the question's classes a second, such as a shared method written and tested once in the parent and inherited by every child, or one change to the parent reaching every child; 'easier' alone earns nothing ({{lesson:7.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Construct the child class without duplicating the parent's code' → the header naming the parent (Java `public class B extends A`, Python `class B(A):`); only the new attributes; a constructor that passes the shared values to the parent (Java `super(…);` as its first line, Python `super().__init__(…)`) and then sets the new ones; the new methods, calling inherited methods rather than copying them, and reaching a private parent attribute through its getter. 'List the operations' when a child object is created → memory is allocated for one object holding the parent's and the child's attributes; the child's constructor is called with the arguments; its super call runs the parent's constructor, which sets the shared attributes; the child's constructor then sets its own; a reference to the object is stored in the variable ({{lesson:7.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the use of the modifier protected' or 'distinguish between private and protected access' (Java) → name both modifiers in each point, joined by 'whereas': a private member can be used only by code inside its own class, so a child class must use a public or protected getter, whereas a protected member can also be used directly by the code of every child class, and by classes in the parent's package; default access (no keyword) reaches only classes in the same package, and public reaches any class. Python has no access modifiers: `_x` is a convention only, and `__x` is renamed with the class's name, so even a child's `self.__x` can't reach it ({{lesson:7.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Define polymorphism' → describe one form fully: overriding, in which a child class redefines an inherited method with the same name and parameter list and the object's class decides which version runs; or overloading, in which methods of one class share a name but have different parameter lists and the call's arguments decide which runs. 'Distinguish between method overriding and method overloading' → name both in each point, joined by 'whereas': a child class redefines an inherited method, whereas one class has several methods with one name; the same parameter list, whereas different ones (number, type or order); chosen at run time from the object's class, whereas at compile time from the arguments. Python has no overloading: a later `def` with the same name replaces the earlier one, so use default parameter values ({{lesson:7.7}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'State the output' of code that calls overridden methods, or 'describe the steps to decide which version runs' → find the class of the object the variable refers to at that moment, not the variable's declared type; if that class defines the method, run its version and stop; otherwise move up to its parent class and repeat until a class that defines it is found. A call made inside an inherited parent method (such as `summary` calling `calories`) still runs the object's own version, and `super.m()` (Python `super().m()`) runs the parent's. For overloaded Java methods, the compiler matches the call's arguments by number, type and order against each parameter list, at compile time ({{lesson:7.6}}, {{lesson:7.7}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Construct' an overriding method, a child class of an abstract class, or a new class for a factory → copy the parent's method header exactly (name, parameter list, return type; Java `@Override` makes the compiler check it), and call `super.m()` (Python `super().m()`) when the new version builds on the parent's result; with an abstract parent, override every abstract method, or no object of the child can be created; in Java, add a constructor that passes the values to `super(…)` when the parent has no constructor without parameters. For a factory, add the new child class and one branch in the factory method before its final else, testing the kind (Java `.equals`, not `==`) and returning a new object of that class ({{lesson:7.7}}, {{lesson:7.8}}, {{lesson:7.10}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain the concept of abstraction' or 'explain how abstraction helps develop the system as separate modules' → say what is shown (the interface: public method names, parameters and return types) and what is hidden (the implementation: the attributes and method bodies), then the effects, one per sentence: once the interfaces are agreed, modules are built and tested separately; an implementation can change without changing its callers, as long as the method headers stay the same; a module can be reused in another program. 'Explain why a class is declared abstract' → no single method body fits every child, so the abstract method forces each child that makes objects to override it; plain parent objects, which would mean nothing, can't be created; and code written for the parent type works with every child, including new ones ({{lesson:7.8}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'State' or 'outline the relationship between two classes' → is-a is inheritance; has-a is aggregation or composition. For has-a, look at where the part objects are created: made by the whole and never shared, so they can't exist outside it, is composition; made elsewhere and passed in, so they can be shared or outlive the whole, is aggregation; 'outline' adds that reason from the code. Draw it as a line with a diamond at the whole's end, filled for composition and hollow for aggregation, and a multiplicity at each end. 'Outline two differences between inheritance and aggregation' → is-a, a child being a specialised type of its parent, whereas has-a, the whole storing objects of the other class as attributes; a child can override its parent's methods, whereas a whole can only call its parts' public methods ({{lesson:7.9}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain how the class makes sure only one object can exist' (singleton) → one point each: the constructor is private, so other code can't create objects (Python: `__init__` refuses a new object once the instance exists); the one object is kept in a static attribute, which belongs to the class; the static `getInstance` (Python `get_instance`) creates it only while that attribute is null (Python `None`) and otherwise returns the stored reference, so every caller gets the same object. 'Describe the steps when the subject's state changes' (observer) → store the new value first; take the first observer in the list; call its `update`, passing the new value; move to the next observer and repeat until every attached observer has been updated ({{lesson:7.10}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain which design pattern suits' a scenario 'and evaluate its use' → match the problem: exactly one object shared by the whole program is singleton; a class to create that is known only at run time is factory; many objects that must react when one object changes is observer. Map the scenario's classes onto the pattern's roles and say how it works there; give a benefit and a drawback in the scenario (a singleton acts like a global variable that any code can change; a factory's if/else chain grows with every new class; the subject calls its observers one after another, so a slow one delays the rest, and one never detached keeps receiving updates); end with a judgement ({{lesson:7.10}})",
+      "tag": "learn",
+      "level": "AHL"
+    }
+  ]
+}

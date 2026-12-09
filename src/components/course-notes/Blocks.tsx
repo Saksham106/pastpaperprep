@@ -4,6 +4,7 @@ import { calculatorSteps } from "@/lib/course-notes/calculators";
 import type { Block, CalculatorSnippets, CheckBlock, GlossaryTerm } from "@/lib/course-notes/types";
 import { CalculatorSteps } from "./CalculatorSteps";
 import { CheckQuestion } from "./CheckQuestion";
+import { CodeBlock } from "./CodeBlock";
 import { ExampleSteps } from "./ExampleSteps";
 import { FORMULA_TAG_LABEL, FormulaBlock } from "./FormulaBlock";
 import { INTERACTIVES } from "./interactives/registry";
@@ -103,6 +104,8 @@ export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOn
         if (!steps) return null;
         return <CalculatorSteps steps={Object.fromEntries(Object.entries(steps).map(([id, list]) => [id, list.map((s, i) => inline(s, i))]))} />;
       }
+      case "code":
+        return <CodeBlock python={block.python} java={block.java} sql={block.sql} caption={block.caption ? inline(block.caption) : undefined} />;
       case "hlNote":
         return (
           <aside className={`${styles.side} ${styles.sideHl}`} data-hl-note>

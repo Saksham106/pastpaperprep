@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.11",
+  "slug": "truth-tables-boolean-algebra-and-karnaugh-maps",
+  "title": "Truth tables, Boolean algebra and Karnaugh maps",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A [[truth-table|truth table]] lists what a logic circuit outputs for every combination of inputs. You build them from expressions, circuits and word descriptions, then use [[boolean-algebra|Boolean algebra]] and Karnaugh maps to shrink a circuit to fewer gates with the same outputs.",
+  "goals": [
+    {
+      "text": "Construct a [[truth-table|truth table]] from a [[boolean-expression|Boolean expression]] or a circuit, with one row for every input combination.",
+      "bullets": [
+        "A1.2.4"
+      ]
+    },
+    {
+      "text": "Construct a truth table from a problem description, and write the Boolean expression that the table gives.",
+      "bullets": [
+        "A1.2.4"
+      ]
+    },
+    {
+      "text": "Simplify expressions with the rules of [[boolean-algebra|Boolean algebra]], including De Morgan's laws.",
+      "bullets": [
+        "A1.2.4",
+        "A1.2.5b"
+      ]
+    },
+    {
+      "text": "Simplify an expression by grouping 1s on a [[karnaugh-map-k-map|Karnaugh map]].",
+      "bullets": [
+        "A1.2.4"
+      ]
+    },
+    {
+      "text": "Simplify a [[logic-diagram|logic diagram]]: read off its expression and truth table, simplify it, and draw the smaller circuit.",
+      "bullets": [
+        "A1.2.4",
+        "A1.2.5b"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.8",
+    "1.10"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "truth table",
+    "boolean algebra simplification",
+    "karnaugh map",
+    "k-map",
+    "de morgan's laws",
+    "simplify a logic circuit"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-xor-output",
+      "prompt": "What does an [[xor-gate|XOR gate]] output when both of its inputs are 1?",
+      "hint": "XOR is the exclusive OR. What does exclusive rule out?",
+      "options": [
+        {
+          "text": "0, because XOR gives 1 only when the inputs differ",
+          "correct": true
+        },
+        {
+          "text": "1, because at least one input is 1",
+          "correct": false
+        },
+        {
+          "text": "1, because both inputs are 1",
+          "correct": false
+        }
+      ],
+      "explain": "XOR outputs 1 only when exactly one input is 1. \"At least one input is 1\" describes OR, and \"both inputs are 1\" describes AND. Revise it in {{lesson:1.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "0, because XOR gives 1 only when the inputs differ"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-binary-six",
+      "prompt": "Which 3-bit [[binary|binary]] number is 6 in denary?",
+      "hint": "The place values of three bits are 4, 2 and 1.",
+      "options": [
+        {
+          "text": "$110_2$",
+          "correct": true
+        },
+        {
+          "text": "$011_2$",
+          "correct": false
+        },
+        {
+          "text": "$101_2$",
+          "correct": false
+        }
+      ],
+      "explain": "$6 = 4 + 2$, so the 4 and 2 bits are 1 and the 1 bit is 0. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "4 + 2",
+        "base": 2,
+        "bits": 3
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "truth-tables",
+      "heading": "Truth tables from expressions and circuits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car's courtesy light should come on when the driver's door or the passenger's door is open. Before building the circuit, an engineer lists every combination of the two door sensors and what the light does for each: a [[truth-table|truth table]]."
+        },
+        {
+          "type": "definition",
+          "term": "truth table",
+          "statement": "A table that lists every possible combination of input values for a logic circuit or Boolean expression, with the output for each combination. A circuit with n inputs has $2^n$ combinations, so its truth table has $2^n$ rows.",
+          "plain": "Every possible input, and what comes out for each one."
+        },
+        {
+          "type": "definition",
+          "term": "Boolean expression",
+          "statement": "An expression made of Boolean variables (each 0 or 1) joined by [[boolean-operator|Boolean operators]] such as AND, OR and NOT. It always evaluates to 0 (false) or 1 (true).",
+          "plain": "A logic formula whose answer is always 0 or 1."
+        },
+        {
+          "type": "text",
+          "text": "Exam questions write the operators as words. This lesson also uses symbols: $\\overline{A}$ is NOT A, $A \\cdot B$ is A AND B, $A + B$ is A OR B and $A \\oplus B$ is A XOR B. Here $+$ means OR, so $1 + 1 = 1$."
+        },
+        {
+          "type": "text",
+          "text": "Order of operations. In a [[boolean-expression|Boolean expression]] with no brackets, work out NOT first, then AND, then OR. So NOT A OR B AND C means $\\overline{A} + (B \\cdot C)$."
+        },
+        {
+          "type": "text",
+          "text": "Method. 1. Write the inputs in alphabetical order and count up in binary (000 to 111 for three inputs), so each combination appears once. 2. Add a working column for each gate, innermost first. 3. Fill the output column from the working columns."
+        },
+        {
+          "type": "example",
+          "id": "ex-table-from-expression",
+          "question": "Construct a truth table for X = NOT A AND B OR A AND NOT B. [2]",
+          "steps": [
+            "Add brackets by the order of operations: NOT first, then AND, then OR. $X = (\\overline{A} \\cdot B) + (A \\cdot \\overline{B})$.",
+            "Add a working column for each bracket, then OR them: $\\begin{array}{cc|c|c|c} A & B & \\overline{A} \\cdot B & A \\cdot \\overline{B} & X \\\\ \\hline 0 & 0 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 0 & 0 \\end{array}$",
+            "X is 1 exactly when the inputs differ: this is A XOR B."
+          ],
+          "answer": "Output column X, rows 00 to 11: $0\\ 1\\ 1\\ 0$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT A AND B OR A AND NOT B",
+            "column": true,
+            "vars": "A B"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-11-circuit-or-nand",
+          "alt": "Logic circuit with inputs A, B and C on the left. A and B feed an OR gate. B and C feed a NAND gate. The outputs of the OR gate and the NAND gate feed an AND gate, whose output is X on the right. Input B branches to both the OR gate and the NAND gate.",
+          "caption": "Three inputs, three gates. Input B feeds two gates."
+        },
+        {
+          "type": "example",
+          "id": "ex-table-from-circuit",
+          "question": "Construct a truth table for the circuit in the figure. [4]",
+          "steps": [
+            "Name each gate's output. $P = A + B$ (the [[or-gate|OR gate]]), $Q$ = B NAND C $= \\overline{B \\cdot C}$, and $X = P \\cdot Q$ (the [[and-gate|AND gate]]).",
+            "P is 0 only when A and B are both 0. Q is 0 only when B and C are both 1.",
+            "X is 1 when P and Q are both 1: $\\begin{array}{ccc|c|c|c} A & B & C & P & Q & X \\\\ \\hline 0 & 0 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 & 1 & 1 \\\\ 0 & 1 & 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 1 & 1 & 1 \\\\ 1 & 1 & 0 & 1 & 1 & 1 \\\\ 1 & 1 & 1 & 1 & 0 & 0 \\end{array}$",
+            "Check row 011 on the circuit: OR gives 1, NAND gives 0, so AND gives 0."
+          ],
+          "answer": "Output column X, rows 000 to 111: $0\\ 0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR B) AND (B NAND C)",
+            "column": true,
+            "vars": "A B C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rows-four-inputs",
+          "prompt": "A logic circuit has 4 inputs. How many rows does its truth table have, not counting the heading?",
+          "hint": "Each input can be 0 or 1, independently of the others.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "Each input doubles the number of combinations: $2^4 = 16$ rows, 0000 to 1111.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-column-not-or",
+          "prompt": "Which is the output column of X = NOT (A OR B) OR C, reading down the rows 000 to 111?",
+          "hint": "Work out A OR B, invert it, then OR with C.",
+          "options": [
+            {
+              "text": "$1\\ 1\\ 0\\ 1\\ 0\\ 1\\ 0\\ 1$",
+              "correct": true
+            },
+            {
+              "text": "$1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$1\\ 1\\ 1\\ 1\\ 1\\ 1\\ 0\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$1\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0$",
+              "correct": false
+            }
+          ],
+          "explain": "NOT (A OR B) is 1 only in rows 000 and 001. OR with C adds every row where C is 1. Inverting only A gives $1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$; inverting A and B separately gives $1\\ 1\\ 1\\ 1\\ 1\\ 1\\ 0\\ 1$; putting C under the NOT too gives $1\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0$.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT (A OR B) OR C",
+            "column": true,
+            "vars": "A B C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "descriptions",
+      "heading": "Truth tables from a problem description",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A greenhouse vent should open when it is hot, unless it is raining. Words like \"unless\" and \"at least two\" are rules about inputs, and a truth table turns them into 0s and 1s."
+        },
+        {
+          "type": "text",
+          "text": "Method. 1. Give each input a letter and say what 1 means. 2. List every row in binary order. 3. For each row, ask: does it meet the rule? Write 1 or 0."
+        },
+        {
+          "type": "text",
+          "text": "From table to expression. Each row whose output is 1 gives one AND term: the variable itself where it is 1, and NOT the variable where it is 0. OR these terms together. Row 101 gives $A \\cdot \\overline{B} \\cdot C$."
+        },
+        {
+          "type": "example",
+          "id": "ex-majority-judges",
+          "question": "Three judges, A, B and C, each press a button (1 = pass) for a contestant. A light, X, comes on when at least two judges press pass. Construct the truth table for X. [4]",
+          "steps": [
+            "Count the 1s in each row; X is 1 when there are two or three: $\\begin{array}{ccc|c} A & B & C & X \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{array}$",
+            "Each of the four 1-rows gives one AND term, so $X = \\overline{A} \\cdot B \\cdot C + A \\cdot \\overline{B} \\cdot C + A \\cdot B \\cdot \\overline{C} + A \\cdot B \\cdot C$. The sections below shorten it."
+          ],
+          "answer": "Output column X, rows 000 to 111: $0\\ 0\\ 0\\ 1\\ 0\\ 1\\ 1\\ 1$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A AND B) OR (A AND C) OR (B AND C)",
+            "column": true,
+            "vars": "A B C"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-prime-detector",
+          "question": "Inputs A, B and C form a 3-bit unsigned binary number, with A the most significant bit. So A = 1, B = 1, C = 0 is $110_2 = 6$. Output P is 1 when the number is prime and 0 otherwise. Construct the truth table for P. [4]",
+          "steps": [
+            "The rows 000 to 111 are the numbers 0 to 7.",
+            "A prime has exactly two factors, 1 and itself, so 2, 3, 5 and 7 are prime. 0, 1, 4 and 6 are not.",
+            "Write P = 1 in rows 010, 011, 101 and 111: $\\begin{array}{ccc|c} A & B & C & P \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 1 & 1 & 1 \\end{array}$"
+          ],
+          "answer": "Output column P, rows 000 to 111: $0\\ 0\\ 1\\ 1\\ 0\\ 1\\ 0\\ 1$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND B AND NOT C) OR (NOT A AND B AND C) OR (A AND NOT B AND C) OR (A AND B AND C)",
+            "column": true,
+            "vars": "A B C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-car-warning",
+          "prompt": "A car beep, W, sounds when the engine is running (E = 1) and the seatbelt is unfastened (S = 0), or when the engine is off and the lights are on (L = 1). Which is the output column for W, rows ESL = 000 to 111?",
+          "hint": "Write the rule as two AND terms joined by OR, then test each row.",
+          "options": [
+            {
+              "text": "$0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 0$",
+              "correct": true
+            },
+            {
+              "text": "$0\\ 1\\ 0\\ 1\\ 0\\ 0\\ 1\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 0\\ 0\\ 0\\ 0\\ 1\\ 0\\ 0$",
+              "correct": false
+            }
+          ],
+          "explain": "W = (E AND NOT S) OR (NOT E AND L): rows 001 and 011 beep for the lights, rows 100 and 101 for the seatbelt. Dropping \"engine off\" wrongly adds row 111; reading \"unfastened\" as S = 1 swaps the seatbelt rows; joining the two rules with AND leaves only row 101.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(E AND NOT S) OR (NOT E AND L)",
+            "column": true,
+            "vars": "E S L"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-expression-from-table",
+          "prompt": "A truth table has X = 1 in rows 00, 10 and 11 (inputs A, B) and X = 0 in row 01. Which expression matches it?",
+          "hint": "Take each row with X = 1. Write the variable where it is 1 and NOT the variable where it is 0.",
+          "options": [
+            {
+              "text": "$\\overline{A} \\cdot \\overline{B} + A \\cdot \\overline{B} + A \\cdot B$",
+              "correct": true
+            },
+            {
+              "text": "$\\overline{A} \\cdot B$",
+              "correct": false
+            },
+            {
+              "text": "$\\overline{A} \\cdot \\overline{B} + \\overline{A} \\cdot B + A \\cdot B$",
+              "correct": false
+            },
+            {
+              "text": "$A + B$",
+              "correct": false
+            }
+          ],
+          "explain": "Rows 00, 10 and 11 give $\\overline{A} \\cdot \\overline{B}$, $A \\cdot \\overline{B}$ and $A \\cdot B$. The term $\\overline{A} \\cdot B$ is the 0-row, so it describes where X is 0.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND NOT B) OR (A AND NOT B) OR (A AND B)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boolean-algebra",
+      "heading": "Simplifying with Boolean algebra",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two circuits can have the same truth table while one needs six gates and the other two. The smaller one costs less to make and uses less power, so designers simplify with [[boolean-algebra|Boolean algebra]] or a Karnaugh map before they build."
+        },
+        {
+          "type": "definition",
+          "term": "Boolean algebra",
+          "statement": "A set of rules (laws) for rewriting a Boolean expression as an equivalent one, with the same output for every input. It is used to simplify an expression, so the logic circuit it describes needs fewer gates.",
+          "plain": "Algebra for 0s and 1s, used to make logic circuits smaller."
+        },
+        {
+          "type": "text",
+          "text": "Each law holds for every input. Test one by trying A = 0 and A = 1: $A \\cdot 1$ gives 0 then 1, so it is just A."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Law} & \\text{AND form} & \\text{OR form} \\\\ \\hline \\text{Identity} & A \\cdot 1 = A & A + 0 = A \\\\ \\text{Null} & A \\cdot 0 = 0 & A + 1 = 1 \\\\ \\text{Idempotent} & A \\cdot A = A & A + A = A \\\\ \\text{Complement} & A \\cdot \\overline{A} = 0 & A + \\overline{A} = 1 \\\\ \\text{Double NOT} & \\overline{\\overline{A}} = A & \\\\ \\text{Commutative} & A \\cdot B = B \\cdot A & A + B = B + A \\\\ \\text{Associative} & (A \\cdot B) \\cdot C = A \\cdot (B \\cdot C) & (A + B) + C = A + (B + C) \\\\ \\text{Distributive} & A \\cdot (B + C) = A \\cdot B + A \\cdot C & A + B \\cdot C = (A + B) \\cdot (A + C) \\\\ \\text{Absorption} & A \\cdot (A + B) = A & A + A \\cdot B = A \\\\ \\text{De Morgan} & \\overline{A \\cdot B} = \\overline{A} + \\overline{B} & \\overline{A + B} = \\overline{A} \\cdot \\overline{B} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Read the laws in words. Anything AND 1 lets the input through; anything OR 1 is 1. A variable and its own NOT are never both 1, so ANDing them gives 0. Absorption: in $A + A \\cdot B$, whenever $A \\cdot B$ is 1, A is already 1, so the extra term adds nothing."
+        },
+        {
+          "type": "text",
+          "text": "De Morgan's laws in words: to split a bar over a group, break the bar over each variable and swap AND for OR (or OR for AND). NOT (A AND B) becomes NOT A OR NOT B."
+        },
+        {
+          "type": "text",
+          "text": "One more result is worth learning: $A + \\overline{A} \\cdot B = A + B$. By the distributive law it is $(A + \\overline{A}) \\cdot (A + B) = 1 \\cdot (A + B) = A + B$."
+        },
+        {
+          "type": "example",
+          "id": "ex-algebra-complement",
+          "question": "Simplify $X = A \\cdot B + A \\cdot \\overline{B}$. [2]",
+          "steps": [
+            "Distributive law: take A out of both terms. $X = A \\cdot (B + \\overline{B})$.",
+            "Complement law: $B + \\overline{B} = 1$. $X = A \\cdot 1$.",
+            "Identity law: $A \\cdot 1 = A$.",
+            "Check: X is 1 when A is 1 whatever B is, and 0 when A is 0. Input B has no effect."
+          ],
+          "answer": "$X = A$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A AND B) OR (A AND NOT B)",
+            "minimal": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-algebra-de-morgan",
+          "question": "Simplify X = NOT (A AND B) AND A. [3]",
+          "steps": [
+            "Write it with symbols: $X = \\overline{A \\cdot B} \\cdot A$.",
+            "De Morgan's law: $\\overline{A \\cdot B} = \\overline{A} + \\overline{B}$, so $X = (\\overline{A} + \\overline{B}) \\cdot A$.",
+            "Distributive law: $X = \\overline{A} \\cdot A + \\overline{B} \\cdot A$.",
+            "Complement law: $\\overline{A} \\cdot A = 0$, so $X = 0 + A \\cdot \\overline{B}$.",
+            "Identity law: $0 + A \\cdot \\overline{B} = A \\cdot \\overline{B}$. Check: only row 10 gives 1 in both the original and the answer."
+          ],
+          "answer": "$X = A \\cdot \\overline{B}$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT (A AND B) AND A",
+            "minimal": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-de-morgan",
+          "prompt": "Which expression is equivalent to NOT (A OR B)?",
+          "hint": "Break the bar over each variable and swap the operator.",
+          "options": [
+            {
+              "text": "$\\overline{A} \\cdot \\overline{B}$",
+              "correct": true
+            },
+            {
+              "text": "$\\overline{A} + \\overline{B}$",
+              "correct": false
+            },
+            {
+              "text": "$\\overline{A} + B$",
+              "correct": false
+            },
+            {
+              "text": "$A \\cdot B$",
+              "correct": false
+            }
+          ],
+          "explain": "By De Morgan's law $\\overline{A + B} = \\overline{A} \\cdot \\overline{B}$: the output is 1 only when both inputs are 0. Keeping OR gives NAND, not NOR.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT (A OR B)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-simplify-product",
+          "prompt": "Simplify $X = (A + B) \\cdot (A + \\overline{B})$.",
+          "hint": "Use the OR form of the distributive law backwards, then the complement law.",
+          "options": [
+            {
+              "text": "$A$",
+              "correct": true
+            },
+            {
+              "text": "$1$",
+              "correct": false
+            },
+            {
+              "text": "$A \\cdot B$",
+              "correct": false
+            },
+            {
+              "text": "$A + B$",
+              "correct": false
+            }
+          ],
+          "explain": "$(A + B) \\cdot (A + \\overline{B}) = A + B \\cdot \\overline{B} = A + 0 = A$. The answer 1 comes from wrongly taking $B \\cdot \\overline{B}$ as 1.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR B) AND (A OR NOT B)",
+            "minimal": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "karnaugh-maps",
+      "heading": "Karnaugh maps",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With algebra it is easy to miss a rule or stop too early. A [[karnaugh-map-k-map|Karnaugh map]] makes simplifying visual: redraw the truth table as a grid and circle blocks of 1s."
+        },
+        {
+          "type": "definition",
+          "term": "Karnaugh map (K-map)",
+          "statement": "A grid with one cell for each row of a truth table, its rows and columns labelled in Gray code order (00, 01, 11, 10) so that neighbouring cells differ in exactly one input. Circling rectangular groups of adjacent 1s, whose size is a power of 2 (1, 2, 4, 8, …), gives a simplified expression.",
+          "plain": "A truth table folded into a grid, so that matching 1s sit next to each other."
+        },
+        {
+          "type": "text",
+          "text": "Gray code order. The labels go 00, 01, 11, 10, not 00, 01, 10, 11, so moving one cell changes only one bit. The last column (10) and the first (00) also differ by one bit, so opposite edges are neighbours."
+        },
+        {
+          "type": "text",
+          "text": "Three inputs: A down the side, BC across the top. Each cell here shows the truth-table row it holds: $\\begin{array}{c|cccc} A \\backslash BC & 00 & 01 & 11 & 10 \\\\ \\hline 0 & 000 & 001 & 011 & 010 \\\\ 1 & 100 & 101 & 111 & 110 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Grouping rules. 1. Circle only 1s, in rectangles of 1, 2, 4, 8 or 16 cells (never 3 or a diagonal). 2. Make groups as large and as few as possible; they may overlap, and every 1 must be in one. 3. Groups may wrap round the edges; in a four-input map the four corners can form one group."
+        },
+        {
+          "type": "text",
+          "text": "Reading a group. Keep each variable with the same value in every cell of the group: plain if it is 1, with a bar if it is 0. Drop any variable that changes, so bigger groups give shorter terms. Then OR the groups' terms."
+        },
+        {
+          "type": "example",
+          "id": "ex-kmap-wrap",
+          "question": "Use a Karnaugh map to simplify $X = \\overline{A} \\cdot \\overline{B} \\cdot \\overline{C} + \\overline{A} \\cdot B \\cdot \\overline{C} + A \\cdot \\overline{B} \\cdot \\overline{C} + A \\cdot B \\cdot \\overline{C} + A \\cdot B \\cdot C$. [3]",
+          "steps": [
+            "Each term is one cell: 000, 010, 100, 110 and 111. Put a 1 in each and 0 elsewhere, as in the map below.",
+            "Blue loop, a group of four: the 1s in columns 00 and 10 of both rows. These columns are neighbours because the map wraps round. In all four cells C = 0, while A and B change, so the group gives $\\overline{C}$.",
+            "Green loop: the 1 in cell 111 is not covered yet. Pair it with cell 110 next to it: A = 1 and B = 1 in both, while C changes, so the group gives $A \\cdot B$.",
+            "Every 1 is now in a group, so OR the two terms."
+          ],
+          "answer": "$X = \\overline{C} + A \\cdot B$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND NOT B AND NOT C) OR (NOT A AND B AND NOT C) OR (A AND NOT B AND NOT C) OR (A AND B AND NOT C) OR (A AND B AND C)",
+            "minimal": true
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-11-kmap-wrap",
+          "alt": "Karnaugh map for three inputs, with A down the side (rows 0 and 1) and BC across the top in Gray code order 00, 01, 11, 10. Row A = 0 holds 1, 0, 0, 1. Row A = 1 holds 1, 0, 1, 1. A blue loop surrounds the four 1s in columns 00 and 10 of both rows; it wraps round the edge, so it is drawn as two halves, each left open at the outer edge. A green loop surrounds the two 1s in row 1, columns 11 and 10. The 1 in row 1, column 10 is inside both loops. The legend under the map names the blue loop C-bar (not C) and the green loop A·B.",
+          "caption": "The map for the example above. The blue group wraps round the left and right edges."
+        },
+        {
+          "type": "example",
+          "id": "ex-kmap-four-inputs",
+          "question": "A circuit with inputs A, B, C and D gives X = 1 for ABCD = 0000, 0010, 0100, 0101, 0110, 0111, 1000, 1010, and X = 0 for every other input. Use a Karnaugh map to find the simplest expression for X. [4]",
+          "steps": [
+            "Rows AB and columns CD both go in Gray code order 00, 01, 11, 10. Put a 1 in each of the eight cells, as in the map below.",
+            "Blue loop, a group of four: the whole row AB = 01. A = 0 and B = 1 throughout, while C and D change, so the group gives $\\overline{A} \\cdot B$.",
+            "Green loop, a group of four: the four corners, which are neighbours because the map wraps top to bottom and left to right. In all four, B = 0 and D = 0, so the group gives $\\overline{B} \\cdot \\overline{D}$.",
+            "Every 1 is now covered, so OR the two terms."
+          ],
+          "answer": "$X = \\overline{A} \\cdot B + \\overline{B} \\cdot \\overline{D}$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND NOT B AND NOT C AND NOT D) OR (NOT A AND NOT B AND C AND NOT D) OR (NOT A AND B AND NOT C AND NOT D) OR (NOT A AND B AND NOT C AND D) OR (NOT A AND B AND C AND NOT D) OR (NOT A AND B AND C AND D) OR (A AND NOT B AND NOT C AND NOT D) OR (A AND NOT B AND C AND NOT D)",
+            "minimal": true
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-11-kmap-four",
+          "alt": "Karnaugh map for four inputs, with AB down the side and CD across the top, both in Gray code order 00, 01, 11, 10. Row 00 holds 1, 0, 0, 1. Row 01 holds 1, 1, 1, 1. Row 11 holds 0, 0, 0, 0. Row 10 holds 1, 0, 0, 1. A blue loop surrounds the whole of row 01. A green loop joins the four corner 1s; it wraps top to bottom and left to right, so it is drawn as four quarter loops, one in each corner, left open at the edges. The legend under the map names the blue loop A-bar·B and the green loop B-bar·D-bar.",
+          "caption": "The map for the example above. The four corners form one group."
+        },
+        {
+          "type": "check",
+          "id": "check-valid-group",
+          "prompt": "Which of these is a valid group on a K-map?",
+          "hint": "Groups must be rectangles whose size is a power of 2, made only of 1s.",
+          "options": [
+            {
+              "text": "four 1s wrapping round the left and right edges",
+              "correct": true
+            },
+            {
+              "text": "three 1s in a row",
+              "correct": false
+            },
+            {
+              "text": "two 1s touching only at a corner",
+              "correct": false
+            },
+            {
+              "text": "three 1s and one 0 in a square",
+              "correct": false
+            }
+          ],
+          "explain": "The edge columns differ in one bit, so wrapping is allowed. Three is not a power of 2, diagonal cells differ in two inputs, and a group never holds a 0.",
+          "verify": {
+            "kind": "choice",
+            "truth": "four 1s wrapping round the left and right edges"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kmap-prime",
+          "prompt": "This K-map is the prime-number detector P from the previous section: $\\begin{array}{c|cccc} A \\backslash BC & 00 & 01 & 11 & 10 \\\\ \\hline 0 & 0 & 0 & 1 & 1 \\\\ 1 & 0 & 1 & 1 & 0 \\end{array}$ Which is the simplest expression for P?",
+          "hint": "Look for two pairs. One pair sits in row 0, the other in row 1.",
+          "options": [
+            {
+              "text": "$\\overline{A} \\cdot B + A \\cdot C$",
+              "correct": true
+            },
+            {
+              "text": "$\\overline{A} \\cdot B + A \\cdot C + B \\cdot C$",
+              "correct": false
+            },
+            {
+              "text": "$\\overline{A} \\cdot B \\cdot \\overline{C} + \\overline{A} \\cdot B \\cdot C + A \\cdot C$",
+              "correct": false
+            },
+            {
+              "text": "$B + A \\cdot C$",
+              "correct": false
+            }
+          ],
+          "explain": "Cells 011 and 010 pair to give $\\overline{A} \\cdot B$; cells 101 and 111 pair to give $A \\cdot C$. A third pair, $B \\cdot C$, covers no new 1 so it is not needed. $B$ alone would include cell 110 (6), which is 0.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND B AND NOT C) OR (NOT A AND B AND C) OR (A AND NOT B AND C) OR (A AND B AND C)",
+            "minimal": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "simplifying-circuits",
+      "heading": "Simplifying a logic diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A heating controller is designed with five gates. If three gates give the same truth table, the smaller circuit does the same job more cheaply."
+        },
+        {
+          "type": "text",
+          "text": "Method. 1. Write the expression gate by gate, from inputs to output. 2. Construct its truth table. 3. Simplify with a K-map or Boolean algebra. 4. Draw the simpler logic diagram. 5. Check that its truth table matches."
+        },
+        {
+          "type": "figure",
+          "id": "1-11-circuit-before",
+          "alt": "Logic circuit with inputs A, B and C on the left and output X on the right. A and B feed a NOR gate. A and C feed a second NOR gate. B and C feed an AND gate. The two NOR gates feed an OR gate. That OR gate's output and the AND gate's output feed a second OR gate, whose output is X. Inputs A, B and C each branch to two gates.",
+          "caption": "The original design: two [[nor-gate|NOR gates]], one AND gate and two OR gates."
+        },
+        {
+          "type": "example",
+          "id": "ex-circuit-to-table",
+          "question": "For the circuit in the figure, write the Boolean expression for X and construct its truth table. [4]",
+          "steps": [
+            "Name the gate outputs. $P$ = A NOR B $= \\overline{A + B}$, $Q$ = A NOR C $= \\overline{A + C}$ and $R = B \\cdot C$.",
+            "The two OR gates join them: $X = \\overline{A + B} + \\overline{A + C} + B \\cdot C$.",
+            "P is 1 only in rows 000 and 001. Q is 1 only in rows 000 and 010. R is 1 in rows 011 and 111.",
+            "X is 1 when any of P, Q or R is 1: $\\begin{array}{ccc|c|c|c|c} A & B & C & P & Q & R & X \\\\ \\hline 0 & 0 & 0 & 1 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 0 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\\\ 1 & 0 & 0 & 0 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 0 & 0 & 0 & 0 \\\\ 1 & 1 & 0 & 0 & 0 & 0 & 0 \\\\ 1 & 1 & 1 & 0 & 0 & 1 & 1 \\end{array}$"
+          ],
+          "answer": "Output column X, rows 000 to 111: $1\\ 1\\ 1\\ 1\\ 0\\ 0\\ 0\\ 1$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A NOR B) OR (A NOR C) OR (B AND C)",
+            "column": true,
+            "vars": "A B C"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-simplify-circuit",
+          "question": "Simplify the expression for X from the previous example, and describe the simplified logic diagram. [4]",
+          "steps": [
+            "Put the output column on a K-map: $\\begin{array}{c|cccc} A \\backslash BC & 00 & 01 & 11 & 10 \\\\ \\hline 0 & 1 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 1 & 0 \\end{array}$",
+            "Group of four: the whole row A = 0. Only A stays the same (0), so it gives $\\overline{A}$.",
+            "The 1 in cell 111 pairs with cell 011 above it (column BC = 11). B = 1 and C = 1 in both, while A changes, so it gives $B \\cdot C$.",
+            "Algebra gives the same answer. De Morgan: $\\overline{A + B} + \\overline{A + C} = \\overline{A} \\cdot \\overline{B} + \\overline{A} \\cdot \\overline{C} = \\overline{A} \\cdot (\\overline{B} + \\overline{C}) = \\overline{A} \\cdot \\overline{B \\cdot C}$. Then $B \\cdot C + \\overline{B \\cdot C} \\cdot \\overline{A} = B \\cdot C + \\overline{A}$, by the rule $Y + \\overline{Y} \\cdot Z = Y + Z$.",
+            "The simplified diagram: A goes through a [[not-gate|NOT gate]], B and C go into an AND gate, and both outputs go into an OR gate. That is three gates instead of five."
+          ],
+          "answer": "$X = \\overline{A} + B \\cdot C$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A NOR B) OR (A NOR C) OR (B AND C)",
+            "minimal": true
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-11-circuit-after",
+          "alt": "Logic circuit with inputs A, B and C on the left and output X on the right. A feeds a NOT gate. B and C feed an AND gate. The outputs of the NOT gate and the AND gate feed an OR gate, whose output is X.",
+          "caption": "The simplified circuit: $X = \\overline{A} + B \\cdot C$, with the same truth table as the original."
+        },
+        {
+          "type": "check",
+          "id": "check-simplify-redundant",
+          "prompt": "A circuit is built from X = A AND B OR A AND C OR A AND NOT C. Which expression gives the simplest circuit with the same truth table?",
+          "hint": "Combine the last two terms first.",
+          "options": [
+            {
+              "text": "$A$",
+              "correct": true
+            },
+            {
+              "text": "$A \\cdot B + A$",
+              "correct": false
+            },
+            {
+              "text": "$A \\cdot B$",
+              "correct": false
+            },
+            {
+              "text": "$A + B$",
+              "correct": false
+            }
+          ],
+          "explain": "$A \\cdot C + A \\cdot \\overline{C} = A$, so $X = A \\cdot B + A$, and absorption gives $X = A$. $A \\cdot B + A$ has the right truth table but is not fully simplified.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "A AND B OR A AND C OR A AND NOT C",
+            "minimal": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Truth table: one row for every input combination, so $2^n$ rows for n inputs, listed counting up in binary (for three inputs 000, 001, …, 111). Work out expressions with no brackets in the order NOT, then AND, then OR."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "K-map: rows and columns in Gray code order (00, 01, 11, 10). Circle only 1s, in rectangles whose size is a power of 2 (1, 2, 4, 8, …), as large and as few as possible; groups may overlap and wrap round the edges. Each group keeps only the variables that don't change."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "De Morgan's laws, with $\\overline{X}$ for NOT, $\\cdot$ for AND and $+$ for OR: $\\overline{A \\cdot B} = \\overline{A} + \\overline{B}$ and $\\overline{A + B} = \\overline{A} \\cdot \\overline{B}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Laws to know ($\\overline{X}$ NOT, $\\cdot$ AND, $+$ OR): $A + \\overline{A} = 1$, $A \\cdot \\overline{A} = 0$, $A + 1 = 1$, $A \\cdot 0 = 0$, $A + A \\cdot B = A$ and $A + \\overline{A} \\cdot B = A + B$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Expression from a truth table: one AND term for each row with output 1 (a variable plain where it is 1, with NOT where it is 0), all joined by OR."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Missing or repeating rows. Count up in binary from all 0s to all 1s (000, 001, …, 111), so each of the $2^n$ combinations appears exactly once.",
+    "Putting the NOT in the wrong place. NOT (A AND B), $\\overline{A \\cdot B}$, is not $\\overline{A} \\cdot \\overline{B}$; by De Morgan's law it is $\\overline{A} + \\overline{B}$.",
+    "Ignoring the order of operations. NOT A OR B AND C means $\\overline{A} + (B \\cdot C)$, not $(\\overline{A} + B) \\cdot C$: apply NOT, then AND, then OR.",
+    "Labelling K-map columns 00, 01, 10, 11. Use 00, 01, 11, 10, so that neighbouring cells differ in one input; otherwise grouped cells don't share the variables you read off.",
+    "Circling three 1s, a diagonal pair or a group with a 0 in it. A group is a rectangle of only 1s whose size is a power of 2; cover three 1s in a row with two overlapping pairs."
+  ],
+  "examTips": [
+    "\"Construct a truth table\" (Paper 1, section A): list every input row in binary order with its output. Past mark schemes gave a mark for each pair of correct rows, so check every row.",
+    "Simplifying: write each Boolean algebra step on its own line with the rule it uses, then check your answer's truth table against the original. If a row differs, a step went wrong.",
+    "When the simplified expression must become a logic diagram, draw each gate with its standard symbol and the correct inputs. Past mark schemes gave a mark for each correctly placed and connected gate."
+  ],
+  "readingMinutes": 31
+}

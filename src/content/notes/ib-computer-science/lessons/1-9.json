@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.9",
+  "slug": "how-binary-stores-data",
+  "title": "How binary stores data",
+  "level": "SL",
+  "topic": 1,
+  "summary": "Everything a computer stores, from text to photos, songs and video, is a pattern of [[bit|bits]]. Each kind of data has an encoding that turns it into [[binary|binary]], and the bits it uses decide both quality and file size. You need to explain these encodings and work out how much storage each kind of data takes.",
+  "goals": [
+    {
+      "text": "Explain why data is stored in binary, and how bit count limits an integer's range.",
+      "bullets": [
+        "A1.2.2"
+      ]
+    },
+    {
+      "text": "Describe how characters and strings are stored using [[ascii|ASCII]] and [[unicode|Unicode]].",
+      "bullets": [
+        "A1.2.2"
+      ]
+    },
+    {
+      "text": "Describe how images are stored as [[pixel|pixels]], and calculate an image's size from its resolution and [[colour-depth|colour depth]].",
+      "bullets": [
+        "A1.2.2"
+      ]
+    },
+    {
+      "text": "Describe how sound is sampled and how video is stored as frames, and calculate their sizes.",
+      "bullets": [
+        "A1.2.2"
+      ]
+    },
+    {
+      "text": "Explain how an encoding affects storage space and retrieval.",
+      "bullets": [
+        "A1.2.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "1.6",
+    "1.8"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "ascii vs unicode",
+    "colour depth file size",
+    "sample rate and bit depth",
+    "how images are stored in binary",
+    "data representation",
+    "calculate file size"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-byte-bits",
+      "prompt": "How many bits make one [[byte|byte]]?",
+      "hint": "It is the unit file sizes are counted in.",
+      "options": [
+        {
+          "text": "8 bits",
+          "correct": true
+        },
+        {
+          "text": "4 bits",
+          "correct": false
+        },
+        {
+          "text": "1000 bits",
+          "correct": false
+        }
+      ],
+      "explain": "One byte is 8 bits. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "8 bits"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-binary-value",
+      "prompt": "What is $0100\\,0001_2$ in decimal?",
+      "hint": "Add the place values that have a 1 under them.",
+      "options": [
+        {
+          "text": "$65$",
+          "correct": true
+        },
+        {
+          "text": "$130$",
+          "correct": false
+        },
+        {
+          "text": "$17$",
+          "correct": false
+        }
+      ],
+      "explain": "$64 + 1 = 65$. 130 reads the bits from the wrong end; 17 uses 16 for 64. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "64 + 1",
+        "base": 10
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lossy",
+      "prompt": "What does [[lossy-compression|lossy compression]] do to a file?",
+      "hint": "Think about whether the original can be rebuilt exactly.",
+      "options": [
+        {
+          "text": "removes some data for good to make it smaller",
+          "correct": true
+        },
+        {
+          "text": "makes it smaller and rebuilds it exactly",
+          "correct": false
+        },
+        {
+          "text": "makes it bigger but faster to open",
+          "correct": false
+        }
+      ],
+      "explain": "Lossy compression throws away detail for good; [[lossless-compression|lossless compression]] rebuilds the original exactly. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "removes some data for good to make it smaller"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "encoding",
+      "heading": "Bits, patterns and integers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One memory chip stores your messages, photos and songs, yet it holds only tiny switches that are on or off. Each kind of data needs an agreed way of turning it into bits."
+        },
+        {
+          "type": "text",
+          "text": "Computers use [[binary|binary]] because each [[bit|bit]] needs only two states, such as a high or low voltage. Two states are cheap to build and easy to tell apart reliably."
+        },
+        {
+          "type": "text",
+          "text": "A rule saying which bit pattern stands for which value is an encoding. Numbers, text, images, sound and video each have their own."
+        },
+        {
+          "type": "text",
+          "text": "Each extra bit doubles the number of patterns, so $n$ bits give $2^n$. One bit gives 2, two bits give 4 (00, 01, 10, 11) and a [[byte|byte]] gives $2^8 = 256$."
+        },
+        {
+          "type": "text",
+          "text": "Integers. A whole number is stored as its binary value ({{lesson:1.8}}) in a fixed number of bits. With $n$ bits, an unsigned (never negative) integer holds 0 to $2^n - 1$, so 8 bits hold 0 to 255."
+        },
+        {
+          "type": "text",
+          "text": "A result too big for its bits causes an overflow error. In 8 bits, $200 + 100 = 300$ needs a ninth bit; if that bit is lost, the byte holds $300 - 256 = 44$."
+        },
+        {
+          "type": "text",
+          "text": "Negative integers use another scheme, usually two's complement, where the same 8 bits hold −128 to 127. So the encoding fixes what a pattern means."
+        },
+        {
+          "type": "figure",
+          "id": "1-9-one-byte",
+          "alt": "The byte 0100 0001 in a box at the top. Three arrows point down from it to three boxes. The arrow labelled read as a number points to Unsigned integer 65. The arrow labelled read as text points to ASCII character A. The arrow labelled read as sound points to Audio sample, level 65 of 0 to 255.",
+          "caption": "The same byte means different things under different encodings."
+        },
+        {
+          "type": "text",
+          "text": "So a file also stores a little data about itself: its format, an image's width and height, a sound's [[sample-rate|sample rate]]. The program reading it uses this to decode the bits the way they were encoded."
+        },
+        {
+          "type": "text",
+          "text": "Storage. More bits per value give a wider range or finer detail, but every value takes more space, and files take longer to load and send."
+        },
+        {
+          "type": "text",
+          "text": "Retrieval. If every value takes the same number of bytes, item $n$, counting from 0, starts at the start address plus $n \\times$ the size, so a program can jump straight to it. Values of varying size usually must be read from the start."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-bit-width",
+          "question": "Explain how the number of bits used to store an unsigned integer affects the values it can hold and the storage it needs. [4]",
+          "steps": [
+            "One marking point per sentence: patterns, the range, what happens past it, then the cost."
+          ],
+          "answer": "With n bits there are 2 to the power n different patterns, so an unsigned integer can hold the values 0 to 2 to the power n minus 1. Each extra bit doubles the number of values that can be stored. A value bigger than the largest pattern cannot be stored and causes an overflow error. Each extra bit also makes every stored integer take more storage space, so files of many integers grow.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "n bits give 2^n patterns; range 0 to 2^n - 1; extra bit doubles; overflow beyond the range; more bits need more storage",
+            "requires": [
+              [
+                "2 to the power n",
+                "2^n"
+              ],
+              [
+                "doubles"
+              ],
+              [
+                "overflow"
+              ],
+              [
+                "more storage",
+                "more space"
+              ]
+            ],
+            "forbids": [
+              "adds one more value"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bits-for-speeds",
+          "prompt": "A weather station stores wind speeds as unsigned integers from 0 to 300 km/h. What is the fewest bits each reading needs?",
+          "hint": "Count the values, including 0. Which power of 2 is the first to reach that many?",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "0 to 300 is 301 values. $2^8 = 256$ is too few and $2^9 = 512$ is enough, so 9 bits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(log(301, 2))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overflow-byte",
+          "prompt": "An 8-bit unsigned counter holds 250. It adds 10, and the bit that doesn't fit is lost. What value is left in the 8 bits?",
+          "hint": "The result needs a ninth bit, worth 256. What is left once it is dropped?",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "$250 + 10 = 260$ is more than 255, so it overflows. Dropping the ninth bit leaves $260 - 256 = 4$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(250 + 10) % 256",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-byte-meaning",
+          "prompt": "A file holds the byte 0100 0010. What does it represent?",
+          "hint": "Could the same bits be read in more than one way?",
+          "options": [
+            {
+              "text": "whatever the program's encoding says it is",
+              "correct": true
+            },
+            {
+              "text": "always the number 66",
+              "correct": false
+            },
+            {
+              "text": "always the letter B",
+              "correct": false
+            }
+          ],
+          "explain": "The bits are 66 as an unsigned integer and B in ASCII, but could equally be a pixel or a sound sample. Only the file's encoding decides, so neither single reading is always right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "whatever the program's encoding says it is"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reading-address",
+          "prompt": "A data logger stores its temperature readings as 4-byte values, one after another, starting at memory address 2000. The first reading is reading 0. At which address does reading 25 start?",
+          "hint": "How many readings come before reading 25, and how many bytes do they take?",
+          "answer": {
+            "value": 2100,
+            "tolerance": 0
+          },
+          "explain": "Readings 0 to 24 come first: $25 \\times 4 = 100$ bytes, so reading 25 starts at $2000 + 100 = 2100$. 2096 counts the first reading as reading 1. Fixed-size values let a program jump straight there.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2000 + 25*4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "heading": "Characters and strings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You text a friend \"See you at 7!\". Their phone shows the same characters only because both phones agree which number stands for each one."
+        },
+        {
+          "type": "definition",
+          "term": "character encoding",
+          "statement": "A scheme that gives each character in a character set a unique binary code, so that text can be stored and sent, then read back as the same characters.",
+          "plain": "A shared list that says which number means which letter or symbol."
+        },
+        {
+          "type": "definition",
+          "term": "ASCII",
+          "statement": "American Standard Code for Information Interchange: a character encoding that uses 7 bits per character, giving 128 codes for English letters, digits, punctuation and control codes. Each character is usually stored in one byte.",
+          "plain": "The original code table for English text."
+        },
+        {
+          "type": "text",
+          "text": "[[ascii|ASCII]] is the simplest [[character-encoding|character encoding]]. Its codes come in order, so a capital and its small letter differ by 32. The digit characters 0 to 9 are codes 48 to 57, not the numbers 0 to 9."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Characters} & \\text{Codes} & \\text{First code in binary} \\\\ \\hline \\text{space} & 32 & 0010\\,0000 \\\\ \\text{digits 0 to 9} & 48 \\text{ to } 57 & 0011\\,0000 \\\\ \\text{capitals A to Z} & 65 \\text{ to } 90 & 0100\\,0001 \\\\ \\text{small a to z} & 97 \\text{ to } 122 & 0110\\,0001 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A string is stored as its characters' codes, one after another in memory. The program also records the length, or puts an end marker after the last character."
+        },
+        {
+          "type": "figure",
+          "id": "1-9-string-bytes",
+          "alt": "Three rows of three cells show how the string Hi! is stored. The indexes 0, 1 and 2 are written above the first row. Row character: H, i and !. Row code: 72, 105 and 33. Row byte, highlighted: 0100 1000, 0110 1001 and 0010 0001.",
+          "caption": "The string \"Hi!\" stored in ASCII: three characters, three codes, three bytes."
+        },
+        {
+          "type": "text",
+          "text": "Programs compare and sort text by these codes, so capitals come before small letters. Search and sort code often converts both strings to one case first."
+        },
+        {
+          "type": "text",
+          "text": "This function prints each character's code. Python's `ord()` gives the code; in Java, casting a `char` to `int` does the same. `word.charAt(i)` reads the character at index `i`, counting from 0."
+        },
+        {
+          "type": "code",
+          "id": "show-codes",
+          "python": "def show_codes(word):\n    for letter in word:\n        print(ord(letter))",
+          "java": "static void showCodes(String word) {\n    for (int i = 0; i < word.length(); i++) {\n        char letter = word.charAt(i);\n        System.out.println((int) letter);\n    }\n}",
+          "caption": "Print the character code of each letter, one per line."
+        },
+        {
+          "type": "definition",
+          "term": "Unicode",
+          "statement": "A character set that gives a unique number, a code point, to the characters of almost every writing system, plus symbols and emoji, with room for over a million code points. Encodings such as UTF-8 and UTF-16 store these code points in binary.",
+          "plain": "One code table for every language in the world."
+        },
+        {
+          "type": "text",
+          "text": "ASCII's 128 codes have no room for Arabic, Hindi, Chinese or even é; [[unicode|Unicode]] has. Its first 128 code points are the ASCII codes, so English text keeps the same numbers."
+        },
+        {
+          "type": "text",
+          "text": "Unicode needs more bits. UTF-8 stores each character in 1 to 4 bytes, using 1 for ASCII characters. UTF-16 uses 2 or 4 bytes, and UTF-32 always 4."
+        },
+        {
+          "type": "text",
+          "text": "So English text in UTF-8 is as small as ASCII, but other scripts take more bytes. Because UTF-8 characters vary in size, finding the 500th character means reading from the start. Text read with the wrong encoding shows as garbled symbols."
+        },
+        {
+          "type": "example",
+          "id": "ex-unicode-reviews",
+          "question": "A travel website stores customer reviews written in Japanese, Arabic and English. Explain why it stores the text in Unicode rather than ASCII. [3]",
+          "steps": [
+            "Start with ASCII's limit, then what Unicode adds, then the effect for this website.",
+            "Give the cost too: it is part of a full explanation."
+          ],
+          "answer": "ASCII uses 7 bits, so it has only 128 codes, enough for English letters, digits and punctuation but not for Japanese or Arabic characters. Unicode gives a unique code point to the characters of almost every writing system. So reviews in all three languages can be stored and shown correctly with one encoding. The cost is that, in UTF-8, Japanese and Arabic characters take more bytes each than English ones.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ASCII has only 128 codes, English only; Unicode gives a unique code point to characters of almost every writing system; all three languages stored with one encoding; more bytes per character",
+            "requires": [
+              [
+                "128"
+              ],
+              [
+                "unique code point",
+                "unique number"
+              ],
+              [
+                "writing system",
+                "languages"
+              ],
+              [
+                "more bytes",
+                "more bits",
+                "more storage"
+              ]
+            ],
+            "forbids": [
+              "ASCII uses 16 bits",
+              "Unicode uses 7 bits"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ascii-m",
+          "prompt": "In ASCII, A is 65 and the capitals are in alphabetical order. Which byte is stored for the letter M?",
+          "hint": "Count how many places M is after A, then convert to 8 bits.",
+          "options": [
+            {
+              "text": "$0100\\,1101_2$",
+              "correct": true
+            },
+            {
+              "text": "$0100\\,1100_2$",
+              "correct": false
+            },
+            {
+              "text": "$0100\\,1110_2$",
+              "correct": false
+            }
+          ],
+          "explain": "M is 12 places after A, so its code is $65 + 12 = 77 = 64 + 8 + 4 + 1$, which is $0100\\,1101_2$. $0100\\,1100_2$ (76) counts 11 places; $0100\\,1110_2$ (78) adds M's position, 13, to 65.",
+          "verify": {
+            "kind": "base",
+            "truth": "65 + 12",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-utf-bytes",
+          "prompt": "A text file holds 1800 characters, all from the ASCII set. How many more bytes does it take in UTF-32 than in UTF-8?",
+          "hint": "How many bytes does each encoding use for an ASCII character?",
+          "answer": {
+            "value": 5400,
+            "tolerance": 0
+          },
+          "explain": "UTF-8 uses 1 byte per ASCII character (1800 bytes); UTF-32 uses 4 (7200 bytes). The difference is 5400.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1800*4 - 1800*1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-show-codes-go",
+          "prompt": "What does `show_codes(\"Go\")` (Java: `showCodes(\"Go\")`) print?",
+          "hint": "Use the table: G is a capital and o is a small letter.",
+          "options": [
+            {
+              "text": "71 111",
+              "correct": true
+            },
+            {
+              "text": "71 79",
+              "correct": false
+            },
+            {
+              "text": "103 111",
+              "correct": false
+            },
+            {
+              "text": "7 15",
+              "correct": false
+            }
+          ],
+          "explain": "G is $65 + 6 = 71$ and the small o is $97 + 14 = 111$. 71 79 uses the capital O; 103 111 uses a small g; 7 15 gives alphabet positions, not codes.",
+          "verify": {
+            "kind": "output",
+            "truth": "show-codes",
+            "python": "show_codes(\"Go\")",
+            "java": "showCodes(\"Go\");"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sort-order",
+          "prompt": "A program sorts the words \"apple\" and \"Zebra\" by comparing their ASCII codes, without changing case. Which comes first?",
+          "hint": "Compare the codes of the first letters, Z and a.",
+          "options": [
+            {
+              "text": "Zebra, because Z has a smaller code than a",
+              "correct": true
+            },
+            {
+              "text": "apple, because a comes before Z in the alphabet",
+              "correct": false
+            },
+            {
+              "text": "neither, because the codes are equal",
+              "correct": false
+            }
+          ],
+          "explain": "Z is 90 and a is 97, so \"Zebra\" sorts first: alphabetical order holds only within one case. The codes can't be equal, as each character has its own.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Zebra, because Z has a smaller code than a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "heading": "Images",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Zoom far into a photo on your phone and it breaks into tiny squares, each one flat colour. Those squares are what the file stores."
+        },
+        {
+          "type": "definition",
+          "term": "pixel",
+          "statement": "The smallest single element of a bitmap image or of a screen. Each pixel stores one colour as a binary value.",
+          "plain": "One dot of colour in a picture."
+        },
+        {
+          "type": "text",
+          "text": "A bitmap image is a grid of [[pixel|pixels]], stored row by row. In the simplest image each pixel is one bit: 1 for black and 0 for white."
+        },
+        {
+          "type": "figure",
+          "id": "1-9-heart-pixels",
+          "alt": "A 1-bit image of a heart, 5 pixels wide and 5 tall, drawn as five rows of five cells, with the column indexes 0 to 4 above. Each cell holds 1, highlighted, for a black pixel or 0, plain, for white. Row 0: 0 1 0 1 0. Rows 1 and 2: 1 1 1 1 1. Row 3: 0 1 1 1 0. Row 4: 0 0 1 0 0. The 1s form a heart.",
+          "caption": "A 1-bit image: the highlighted cells are black pixels."
+        },
+        {
+          "type": "definition",
+          "term": "colour depth",
+          "statement": "The number of bits used to store the colour of each pixel. A colour depth of $d$ bits gives $2^d$ possible colours.",
+          "plain": "How many bits each dot gets, which sets how many colours it can be."
+        },
+        {
+          "type": "text",
+          "text": "With a [[colour-depth|colour depth]] of 8 bits, a pixel can be $2^8 = 256$ colours. Most photos use 8 bits for each of red, green and blue, so each pixel takes 3 bytes: the six-digit [[hexadecimal|hexadecimal]] colour code in {{lesson:1.8}}."
+        },
+        {
+          "type": "text",
+          "text": "Three 8-bit channels give $2^{24}$, about 16.7 million, colours. A low colour depth shows smooth shading, like a sky, as visible bands."
+        },
+        {
+          "type": "definition",
+          "term": "screen resolution",
+          "statement": "The number of pixels a screen displays, given as width × height, such as 1920 × 1080.",
+          "plain": "How many dots make up the screen."
+        },
+        {
+          "type": "text",
+          "text": "A higher [[screen-resolution|screen resolution]] packs more pixels into the same area, so edges and small text look sharper. An image's resolution is its own width × height in pixels, and every extra pixel is more data to store."
+        },
+        {
+          "type": "text",
+          "text": "File size. Before any [[compression|compression]], an image takes width × height × colour depth bits; divide by 8 for bytes. A small header also stores the width, height and colour depth."
+        },
+        {
+          "type": "text",
+          "text": "Units. Here 1 kB = 1000 B, 1 MB = $10^6$ B and 1 GB = $10^9$ B, whereas 1 KiB = 1024 B. Use the prefixes the question gives."
+        },
+        {
+          "type": "example",
+          "id": "ex-image-size",
+          "question": "A scanned drawing is 800 × 600 pixels with a colour depth of 24 bits. Calculate its uncompressed size in MB, where 1 MB = $10^6$ bytes. Ignore the header. [3]",
+          "steps": [
+            "Count the pixels: $800 \\times 600 = 480\\,000$.",
+            "Multiply by the colour depth for bits: $480\\,000 \\times 24 = 11\\,520\\,000$ bits.",
+            "Divide by 8 for bytes: $11\\,520\\,000 \\div 8 = 1\\,440\\,000$ bytes.",
+            "Divide by $10^6$ for MB: 1.44 MB."
+          ],
+          "answer": "$\\text{size} = 1.44\\text{ MB}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "800*600*24/8/10**6"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-depth",
+          "question": "A photo editor reduces an image's colour depth from 24 bits to 8 bits. Describe the effect on the image and on its file. [3]",
+          "steps": [
+            "Give the number of colours before and after, then the effect on quality, then the effect on size."
+          ],
+          "answer": "Each pixel can now be one of only 256 colours instead of about 16.7 million. So colours and smooth shading are shown less accurately, with visible bands where shades change gradually. The file is smaller, because each pixel takes a third of the bits.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "256 colours instead of about 16.7 million; less accurate colours, banding; file a third of the size",
+            "requires": [
+              [
+                "256"
+              ],
+              [
+                "16.7 million"
+              ],
+              [
+                "less accurately",
+                "less accurate"
+              ],
+              [
+                "smaller",
+                "a third"
+              ]
+            ],
+            "forbids": [
+              "fewer pixels",
+              "lower resolution"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-depth-factor",
+          "prompt": "An icon's colour depth is raised from 4 bits to 8 bits. How many times as many colours can each pixel show?",
+          "hint": "Work out $2^4$ and $2^8$, then divide.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "4 bits give $2^4 = 16$ colours and 8 bits give $2^8 = 256$, so there are $256 \\div 16 = 16$ times as many. Doubling the bits doesn't double the colours: each extra bit doubles them, and there are 4 extra bits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**8 / 2**4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-photo-mb",
+          "prompt": "A photo is 2000 × 1500 pixels with 24-bit colour. What is its uncompressed size in MB (1 MB = $10^6$ bytes)? Ignore the header.",
+          "hint": "Pixels × bits per pixel, then divide by 8 and by $10^6$.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "$3\\,000\\,000$ pixels × 3 bytes $= 9\\,000\\,000$ bytes, or 9 MB. Forgetting to divide by 8 gives 72.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2000*1500*24/8/10**6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-double-size",
+          "prompt": "Which change exactly doubles an uncompressed image's file size?",
+          "hint": "Size is width × height × colour depth. Which factor changes, and by how much?",
+          "options": [
+            {
+              "text": "doubling the image's width only",
+              "correct": true
+            },
+            {
+              "text": "doubling both the width and the height",
+              "correct": false
+            },
+            {
+              "text": "adding 1 bit to an 8-bit colour depth",
+              "correct": false
+            }
+          ],
+          "explain": "Doubling the width doubles the pixels, so it doubles the size. Doubling both sides gives 4 times the pixels. Going from 8 to 9 bits doubles the colours but makes each pixel only $\\tfrac{9}{8}$ as big.",
+          "verify": {
+            "kind": "choice",
+            "truth": "doubling the image's width only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "heading": "Sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A microphone turns your voice into a voltage that rises and falls smoothly, like a wave. A computer can't store a smooth curve, only a list of numbers."
+        },
+        {
+          "type": "definition",
+          "term": "sampling (audio)",
+          "statement": "Measuring the amplitude (height) of an analogue sound wave at regular time intervals, and storing each measurement as a binary number.",
+          "plain": "Taking many quick measurements of a sound and saving each as a number."
+        },
+        {
+          "type": "text",
+          "text": "In [[sampling-audio|sampling]], each measurement is rounded to the nearest of a fixed set of levels, and the level's number is stored in binary. Played back in order, the samples rebuild an approximation of the wave."
+        },
+        {
+          "type": "text",
+          "text": "A wave sampled 8 times with 3 bits per sample, so the levels run from 0 to 7: $\\begin{array}{l|c|c|c|c|c|c|c|c} \\text{Sample} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\ \\hline \\text{Level} & 4 & 6 & 7 & 6 & 4 & 2 & 1 & 2 \\\\ \\text{Stored bits} & 100 & 110 & 111 & 110 & 100 & 010 & 001 & 010 \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "sample rate",
+          "statement": "The number of samples taken per second, measured in hertz (Hz).",
+          "plain": "How often the sound is measured."
+        },
+        {
+          "type": "definition",
+          "term": "bit depth",
+          "statement": "The number of bits used to store each audio sample. A bit depth of $b$ bits gives $2^b$ amplitude levels.",
+          "plain": "How precisely each measurement is recorded."
+        },
+        {
+          "type": "text",
+          "text": "A higher sample rate measures more often, so faster changes, such as high-pitched sounds, are captured. Music is often sampled 44 100 or 48 000 times a second."
+        },
+        {
+          "type": "text",
+          "text": "A higher [[bit-depth|bit depth]] gives more levels, so each sample is rounded less. 16 bits give $2^{16} = 65\\,536$ levels."
+        },
+        {
+          "type": "text",
+          "text": "Both bring the recording closer to the original and make the file bigger. Uncompressed audio takes sample rate × bit depth × channels × seconds bits. Stereo has 2 channels."
+        },
+        {
+          "type": "example",
+          "id": "ex-audio-size",
+          "question": "A podcast clip is recorded in stereo at a sample rate of 48 000 Hz and a bit depth of 16 bits. It lasts 30 seconds. Calculate its uncompressed size in MB (1 MB = $10^6$ bytes). [3]",
+          "steps": [
+            "Bits per second: $48\\,000 \\times 16 \\times 2 = 1\\,536\\,000$ bits.",
+            "Bits for 30 seconds: $1\\,536\\,000 \\times 30 = 46\\,080\\,000$ bits.",
+            "Bytes: $46\\,080\\,000 \\div 8 = 5\\,760\\,000$ bytes, which is 5.76 MB."
+          ],
+          "answer": "$\\text{size} = 5.76\\text{ MB}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "48000*16*2*30/8/10**6"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-rate",
+          "question": "A voice app lowers its sample rate to save space. Explain how this affects the recording. [3]",
+          "steps": [
+            "One link per sentence: fewer samples, what is lost, the quality, then the size."
+          ],
+          "answer": "Fewer samples are taken each second, so there are longer gaps between measurements of the wave. Changes in the sound between samples are lost, so the highest-pitched sounds are not captured. The played-back sound is less like the original, but the file is smaller because fewer samples are stored.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fewer samples per second; changes between samples lost; less like the original; smaller file",
+            "requires": [
+              [
+                "fewer samples"
+              ],
+              [
+                "lost",
+                "not captured"
+              ],
+              [
+                "less like the original",
+                "lower quality"
+              ],
+              [
+                "smaller"
+              ]
+            ],
+            "forbids": [
+              "fewer bits per sample"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-memo-kb",
+          "prompt": "A voice memo is recorded in mono at 8000 Hz with an 8-bit depth for 60 seconds. What is its uncompressed size in kB (1 kB = 1000 bytes)?",
+          "hint": "Mono is one channel. With 8-bit samples, each sample is one byte.",
+          "answer": {
+            "value": 480,
+            "tolerance": 0
+          },
+          "explain": "$8000 \\times 60 = 480\\,000$ samples of one byte each, so $480\\,000$ bytes, which is 480 kB.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8000*8*1*60/8/1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rounding-fix",
+          "prompt": "Which change makes each sample's amplitude more precise?",
+          "hint": "One setting controls how often you measure; another controls how finely.",
+          "options": [
+            {
+              "text": "increasing the bit depth",
+              "correct": true
+            },
+            {
+              "text": "increasing the sample rate",
+              "correct": false
+            },
+            {
+              "text": "recording in stereo",
+              "correct": false
+            }
+          ],
+          "explain": "More bits per sample give more levels, so less rounding. A higher sample rate measures more often but just as coarsely; stereo adds a channel of the same precision.",
+          "verify": {
+            "kind": "choice",
+            "truth": "increasing the bit depth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "heading": "Video",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A flip book shows a slightly different drawing on each page. Flick through fast and the drawing seems to move."
+        },
+        {
+          "type": "text",
+          "text": "Video is a sequence of still images, called frames, shown quickly in turn. Each frame is a bitmap. The frame rate is the number of frames per second (fps), often 24 to 60."
+        },
+        {
+          "type": "text",
+          "text": "A soundtrack is stored alongside as sampled audio, in time with the frames."
+        },
+        {
+          "type": "text",
+          "text": "Uncompressed, the frames take one frame's size × frame rate × seconds. That is far too much to store or stream, so video is almost always compressed, usually with [[lossy-compression|lossy compression]] ({{lesson:1.6}})."
+        },
+        {
+          "type": "text",
+          "text": "Neighbouring frames are usually almost the same, so most frames store only how they differ from a nearby frame. A still background then takes far less space."
+        },
+        {
+          "type": "example",
+          "id": "ex-video-size",
+          "question": "A video is 1280 × 720 pixels with 24-bit colour, at 25 frames per second. Calculate the uncompressed size of its frames for one minute, in GB (1 GB = $10^9$ bytes). Give your answer to 3 significant figures. [3]",
+          "steps": [
+            "One frame: $1280 \\times 720 = 921\\,600$ pixels × 3 bytes $= 2\\,764\\,800$ bytes.",
+            "Frames in one minute: $25 \\times 60 = 1500$.",
+            "Total: $2\\,764\\,800 \\times 1500 = 4\\,147\\,200\\,000$ bytes, which is 4.1472 GB."
+          ],
+          "answer": "$\\text{size} \\approx 4.15\\text{ GB}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "1280*720*24/8*25*60/10**9",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-video-rate",
+          "prompt": "A camera records 1920 × 1080 frames with 24-bit colour at 50 fps. How many MB of frame data does it produce each second, uncompressed (1 MB = $10^6$ bytes)? Give your answer to 2 decimal places.",
+          "hint": "Bytes per frame first, then multiply by the frames per second.",
+          "answer": {
+            "value": 311.04,
+            "tolerance": 0
+          },
+          "explain": "One frame is $1920 \\times 1080 \\times 3 = 6\\,220\\,800$ bytes; fifty make $311\\,040\\,000$ bytes, or 311.04 MB.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1920*1080*24/8*50/10**6",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-video-setting",
+          "prompt": "A 1280 × 720, 24-bit, 50 fps video with a stereo soundtrack is too big. Which single change shrinks its uncompressed size the most?",
+          "hint": "Work out the factor each change divides the frame data by, and compare the soundtrack's size with the frames'.",
+          "options": [
+            {
+              "text": "halving the frame rate to 25 fps",
+              "correct": true
+            },
+            {
+              "text": "lowering the colour depth to 16 bits",
+              "correct": false
+            },
+            {
+              "text": "halving the soundtrack's sample rate",
+              "correct": false
+            }
+          ],
+          "explain": "Halving the frame rate halves the frame data; 16-bit colour leaves $\\tfrac{2}{3}$ of it. The soundtrack is a tiny part of the total, so halving its sample rate barely helps.",
+          "verify": {
+            "kind": "choice",
+            "truth": "halving the frame rate to 25 fps"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$n$ bits give $2^n$ patterns. So an unsigned $n$-bit integer holds 0 to $2^n - 1$, a colour depth of $d$ bits gives $2^d$ colours, and a bit depth of $b$ bits gives $2^b$ sound levels."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Uncompressed sizes, in bits (divide by 8 for bytes): image = width × height (pixels) × colour depth; audio = sample rate (Hz) × bit depth × channels × seconds; video frames = one frame's size × frame rate (fps) × seconds."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ASCII: 7 bits, 128 characters (A = 65, a = 97, the digit 0 = 48), English only, usually one byte each. Unicode: a unique code point for characters of almost every writing system; UTF-8 stores each in 1 to 4 bytes, with ASCII characters in 1."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The same bits mean different things under different encodings. A file's format and header tell the program how to decode them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A higher resolution, colour depth, sample rate or bit depth gives a result closer to the original but a bigger uncompressed file. Fixed-size values can be found directly by position; variable-size ones usually must be read from the start."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Forgetting to divide by 8. Width × height × colour depth gives bits; divide by 8 for bytes.",
+    "Thinking one more bit adds one more value. Each extra bit doubles the colours, levels or integers: 8-bit colour gives 256 colours.",
+    "Saying 8 bits store values up to 256. There are 256 values, but they start at 0, so the largest is 255.",
+    "Mixing up sample rate and bit depth. Sample rate is how often the sound is measured; bit depth is how precisely each measurement is stored.",
+    "Saying Unicode always uses 16 bits. It has room for over a million code points, and UTF-8 stores each in 1 to 4 bytes.",
+    "Mixing prefixes. 1 kB is 1000 bytes and 1 KiB is 1024 bytes; use the one the question gives throughout."
+  ],
+  "examTips": [
+    "Calculating a file size: write the formula, show each multiplication, then divide by 8 and by the prefix. Past calculation mark schemes gave a mark for the working, so show every step.",
+    "\"State\" how many colours or values $n$ bits give: $2^n$ is enough, as a power or worked out, such as $2^{24}$ or 16 777 216.",
+    "\"Outline\" why Unicode is used: one point for its many more codes than ASCII, one for what that allows, such as text in many languages.",
+    "\"Describe\" how colour depth or sample rate affects quality: what changes, how close the result is to the original, and the file size."
+  ],
+  "readingMinutes": 31
+}

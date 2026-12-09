@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.7",
+  "slug": "denormalization",
+  "title": "Denormalization",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[denormalization|Denormalization]] deliberately stores some data more than once, so that frequent queries need fewer joins and read faster. It suits read-intensive systems, but it brings back [[data-redundancy|data redundancy]]: more storage, slower updates and a risk of copies that disagree.",
+  "goals": [
+    {
+      "text": "Outline the advantages and disadvantages of a normalized database design and of a denormalized one.",
+      "bullets": [
+        "A3.2.7"
+      ]
+    },
+    {
+      "text": "Explain why denormalizing can improve performance in a read-intensive application, and recognise data that should stay normalized.",
+      "bullets": [
+        "A3.2.7"
+      ]
+    },
+    {
+      "text": "Describe how repeated copies of a fact can make data inconsistent, and weigh simpler queries against that risk.",
+      "bullets": [
+        "A3.2.7"
+      ]
+    },
+    {
+      "text": "Evaluate the need to denormalize a database for a given scenario, ending with a justified judgement.",
+      "bullets": [
+        "A3.2.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "3.5"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "denormalisation",
+    "why denormalize a database",
+    "normalization vs denormalization",
+    "read heavy database design",
+    "advantages of denormalization",
+    "redundancy trade-off database"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-redundancy",
+      "prompt": "In a database, what is data redundancy?",
+      "hint": "Think about what is wasted when you write the same thing twice.",
+      "options": [
+        {
+          "text": "the same data stored more than once",
+          "correct": true
+        },
+        {
+          "text": "data that has been deleted by mistake",
+          "correct": false
+        },
+        {
+          "text": "data that is encrypted so it can't be read",
+          "correct": false
+        },
+        {
+          "text": "a field that has been left empty",
+          "correct": false
+        }
+      ],
+      "explain": "Redundant data is a repeat: it adds no new information but takes space and can fall out of step with its other copies. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same data stored more than once"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-transitive",
+      "prompt": "A table CONCERT(ConcertID, Title, VenueID, VenueName) has primary key ConcertID. VenueName depends on VenueID, which depends on ConcertID. Which normal form does this table fail?",
+      "hint": "The key is a single field, so one kind of dependency can't happen here.",
+      "options": [
+        {
+          "text": "third normal form, because of a transitive dependency",
+          "correct": true
+        },
+        {
+          "text": "first normal form, because a field is not atomic",
+          "correct": false
+        },
+        {
+          "text": "second normal form, because of a partial dependency",
+          "correct": false
+        },
+        {
+          "text": "none, because the table is already fully normalized",
+          "correct": false
+        }
+      ],
+      "explain": "VenueName depends on the key only through VenueID, a non-key field: a transitive dependency, so the table is not in 3NF. A partial dependency needs a key of two or more fields. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "third normal form, because of a transitive dependency"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-designs",
+      "heading": "Normalized and denormalized designs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A concert-ticket website lists its gigs, each with the venue's name and city. The list is opened thousands of times an hour."
+        },
+        {
+          "type": "text",
+          "text": "After [[normalization|normalization]] to [[third-normal-form|third normal form (3NF)]], each fact sits in one place. The venues are in a VENUE table. Each concert in CONCERT stores only its venue's ID, as a [[foreign-key|foreign key]]."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l} \\text{VenueID} & \\text{VenueName} & \\text{City} \\\\ \\hline 1 & \\text{Harbour Hall} & \\text{Hull} \\\\ 2 & \\text{Mill Theatre} & \\text{Leeds} \\\\ 3 & \\text{Stone Yard} & \\text{York} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c} \\text{ConcertID} & \\text{Title} & \\text{VenueID} \\\\ \\hline 101 & \\text{Night Owls} & 2 \\\\ 102 & \\text{Glass Tides} & 1 \\\\ 103 & \\text{Copper Lanterns} & 2 \\\\ 104 & \\text{Slow Orbit} & 3 \\\\ 105 & \\text{Lemon Static} & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "To show the list, the database matches each concert's VenueID with a row of VENUE. This matching of two tables on a shared key is a [[join|join]], and it runs every time the list is opened."
+        },
+        {
+          "type": "definition",
+          "term": "denormalization",
+          "statement": "Deliberately adding redundant data to a normalized database, by copying columns into the table that is read, merging tables, or storing values that could be calculated, so that frequent queries need fewer joins or calculations and run faster.",
+          "plain": "Storing some facts more than once, on purpose, so the data is quicker to read."
+        },
+        {
+          "type": "text",
+          "text": "Here is the same data [[denormalization|denormalized]] into one CONCERT_LISTING table. Each concert row carries its own copy of the venue's name and city."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|l|l} \\text{ConcertID} & \\text{Title} & \\text{VenueID} & \\text{VenueName} & \\text{City} \\\\ \\hline 101 & \\text{Night Owls} & 2 & \\text{Mill Theatre} & \\text{Leeds} \\\\ 102 & \\text{Glass Tides} & 1 & \\text{Harbour Hall} & \\text{Hull} \\\\ 103 & \\text{Copper Lanterns} & 2 & \\text{Mill Theatre} & \\text{Leeds} \\\\ 104 & \\text{Slow Orbit} & 3 & \\text{Stone Yard} & \\text{York} \\\\ 105 & \\text{Lemon Static} & 2 & \\text{Mill Theatre} & \\text{Leeds} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Mill Theatre, Leeds is now stored three times instead of once. That repetition is [[data-redundancy|data redundancy]], the price of the faster read."
+        },
+        {
+          "type": "text",
+          "text": "Normalized: strengths. Each fact is stored once, so less storage is used. Changing a fact updates one row, so no two copies can disagree. Keys protect [[data-integrity|data integrity]]: a concert can only point to a venue that exists."
+        },
+        {
+          "type": "text",
+          "text": "Normalized: weaknesses. The data is spread over more tables, so many queries need joins. Each join is extra processing on every read, and the queries are longer to write."
+        },
+        {
+          "type": "text",
+          "text": "Denormalized: strengths. A query can read one table with no join, so reads are faster. Queries are shorter and simpler to write."
+        },
+        {
+          "type": "text",
+          "text": "Denormalized: weaknesses. Repeated data takes more storage. A change to a copied fact must be made in every copy, so it is slower to save. If one copy is missed, two rows disagree and the data is inconsistent."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-designs",
+          "question": "Distinguish between the normalized design (VENUE and CONCERT) and the denormalized design (CONCERT_LISTING) above, with reference to storage and to renaming a venue. [4]",
+          "steps": [
+            "Distinguish asks for differences: name both designs in every point. Join each pair with \"whereas\".",
+            "First pair: how often a venue's details are stored, and what that does to storage.",
+            "Second pair: how many rows a rename changes, and what happens if one is missed."
+          ],
+          "answer": "In the normalized design each venue's name and city are stored once, in VENUE, whereas the denormalized design repeats them in every concert row. So the normalized design needs less storage, whereas the denormalized design uses more storage for the same facts. Renaming a venue changes one row in the normalized design, whereas in the denormalized design every row for that venue must change. If one of those rows is missed, the denormalized table holds two different names for one venue, whereas the normalized design has only one copy to keep correct.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "normalized stores each venue once, less storage, rename changes one row; denormalized repeats in every row, more storage, every row must change, a missed row leaves two names",
+            "requires": [
+              "stored once",
+              [
+                "every concert row",
+                "every row"
+              ],
+              "whereas",
+              "less storage",
+              "more storage",
+              "changes one row",
+              "missed",
+              [
+                "two different names",
+                "inconsistent"
+              ]
+            ],
+            "forbids": [
+              "normalized design repeats",
+              "removes redundancy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rename-rows",
+          "prompt": "A bigger version of the site lists 64 concerts at Stone Yard. Stone Yard is renamed. How many rows must be updated in each design?",
+          "hint": "In which table, or tables, is the venue's name actually stored?",
+          "options": [
+            {
+              "text": "one row in the normalized design, 64 rows in the denormalized design",
+              "correct": true
+            },
+            {
+              "text": "64 rows in the normalized design, one row in the denormalized design",
+              "correct": false
+            },
+            {
+              "text": "one row in each design, because the venue's ID does not change",
+              "correct": false
+            },
+            {
+              "text": "65 rows in each design, the venue row plus every concert row",
+              "correct": false
+            }
+          ],
+          "explain": "The normalized design stores the name once, in VENUE, and the concerts only hold the unchanged ID. The denormalized table copies the name into all 64 concert rows. The ID staying the same doesn't help, because the name copies still change; and there is no separate venue row in CONCERT_LISTING to add.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one row in the normalized design, 64 rows in the denormalized design"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extra-bytes",
+          "prompt": "A listing table holds 900 concerts at 15 venues, and each venue name takes 20 bytes. A normalized design stores each name once in a VENUE table. How many more bytes do the venue names take in the denormalized table?",
+          "hint": "Count the copies of a venue name in each design, then multiply by the size of one copy.",
+          "answer": {
+            "value": 17700,
+            "tolerance": 0
+          },
+          "explain": "Denormalized: one name per concert, 900 × 20 = 18 000 bytes. Normalized: one per venue, 15 × 20 = 300 bytes. The difference is 18 000 − 300 = 17 700 bytes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20*900 - 20*15",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-heavy",
+      "heading": "When denormalizing helps: read-intensive systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A news site publishes an article once, then serves it to readers a million times. Almost all of its database work is reading."
+        },
+        {
+          "type": "text",
+          "text": "A read-intensive (read-heavy) application runs far more queries that read data than operations that change it. Online catalogues, news pages, search results, leaderboards and reporting dashboards are typical."
+        },
+        {
+          "type": "text",
+          "text": "Why joins cost time. For each row of one table, the database has to find the matching row in the other. An [[index-database|index]] speeds up that search, but the work is still repeated on every read."
+        },
+        {
+          "type": "text",
+          "text": "Denormalizing moves that work from reading to writing. The join or the calculation is done once, when the data changes, and the result is stored. Every later read just picks it up."
+        },
+        {
+          "type": "text",
+          "text": "There are three common ways to do it."
+        },
+        {
+          "type": "text",
+          "text": "1. Copy a column into the table that is read, as CONCERT_LISTING copies VenueName and City."
+        },
+        {
+          "type": "text",
+          "text": "2. Merge two tables that are almost always read together into one table."
+        },
+        {
+          "type": "text",
+          "text": "3. Store a derived value, such as an order's total or a post's number of likes, instead of calculating it on every read."
+        },
+        {
+          "type": "text",
+          "text": "When not to denormalize. Data that changes often, or must always be exactly right, stays normalized: bank balances, stock levels, seat bookings. There, each extra copy means one more write, and one more chance of two copies disagreeing."
+        },
+        {
+          "type": "text",
+          "text": "Good practice is to normalize to 3NF first, then denormalize only the tables behind slow, frequent queries. Denormalizing is a deliberate trade made after design, not a way to skip it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-read-speed",
+          "question": "A music-streaming app shows each song's title, its artist's name and its album's title on every song page. Song pages are opened millions of times a day, but artist and album details rarely change. Explain why denormalizing could improve the app's performance. [4]",
+          "steps": [
+            "Start from the normalized design: where is the data, and what must each page view do?",
+            "Say what denormalizing changes, then follow the effect through to the user.",
+            "Use the scenario's read/write balance to show why the cost is small here."
+          ],
+          "answer": "In a normalized design, songs, artists and albums are in separate tables. So every page view runs a query that joins the tables to fetch the artist's name and album title. Denormalizing copies the artist's name and album title into the song table, so the query reads one table with no join. Each read does less work, so pages load faster, and because the details rarely change, the extra copies seldom need updating.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "separate tables need a join on every view; copying the names into the song table removes the join; less work per read, faster pages; rare changes keep the update cost low",
+            "requires": [
+              "separate tables",
+              "joins the tables",
+              [
+                "copies",
+                "copied"
+              ],
+              "no join",
+              [
+                "less work",
+                "faster"
+              ],
+              [
+                "rarely change",
+                "seldom need updating"
+              ]
+            ],
+            "forbids": [
+              "removes redundancy",
+              "writes are faster"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-derived-points",
+          "question": "A school sports app shows a league table. Each time it is viewed, the app adds up every team's points from all the match results stored so far. Explain how storing a derived value could speed this up, and state one risk it brings. [3]",
+          "steps": [
+            "Name the derived value and where it would be stored.",
+            "Say what the read does instead of the calculation.",
+            "The risk: what happens if the stored value and the data it came from stop matching?"
+          ],
+          "answer": "The app could store each team's points total in that team's row, and add the new points whenever a match result is entered. Showing the league table then reads the stored totals instead of adding up every match result on each view. The risk is that a stored total can disagree with the match results, for example if a result is corrected but the total is not updated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "store each team's points total, updated on each result; reads use it instead of recalculating; risk of the total disagreeing with the results",
+            "requires": [
+              "points total",
+              [
+                "add the new points",
+                "updated"
+              ],
+              [
+                "instead of adding up",
+                "instead of calculating"
+              ],
+              [
+                "disagree",
+                "inconsistent"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also meet materialized views, which store the result of a query so it can be read without running the query again.",
+          "lesson": "3.12"
+        },
+        {
+          "type": "check",
+          "id": "check-which-suits",
+          "prompt": "Which of these is the best candidate for denormalization?",
+          "hint": "Look for data that is read far more often than it changes, and where a briefly wrong copy would do little harm.",
+          "options": [
+            {
+              "text": "a recipe site whose pages are read all day and edited a few times a month",
+              "correct": true
+            },
+            {
+              "text": "a bank's table of account balances, changed by every payment",
+              "correct": false
+            },
+            {
+              "text": "a shop's stock table, updated after every sale",
+              "correct": false
+            },
+            {
+              "text": "a cinema's seat bookings, where two customers must never get the same seat",
+              "correct": false
+            }
+          ],
+          "explain": "The recipe site is read-intensive and rarely changes. Balances and stock change constantly, so every extra copy is an extra write. Seat bookings must always be exactly right, so a copy that disagrees could double-book a seat.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a recipe site whose pages are read all day and edited a few times a month"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slow-dashboard",
+          "prompt": "An online shop's dashboard shows how many orders each customer has placed. On every view it counts that customer's rows in an ORDERS table of millions of rows. Which change is a denormalization that speeds up the dashboard?",
+          "hint": "Which option stores a result, so the counting is done once instead of on every view?",
+          "options": [
+            {
+              "text": "store an order count in each customer's row and increase it whenever they place an order",
+              "correct": true
+            },
+            {
+              "text": "split the ORDERS table into two smaller tables linked by a key",
+              "correct": false
+            },
+            {
+              "text": "remove the foreign key that links each order to its customer",
+              "correct": false
+            },
+            {
+              "text": "store every order twice, in two separate tables",
+              "correct": false
+            }
+          ],
+          "explain": "Storing the count is a derived value: the dashboard reads one number. Splitting ORDERS is more normalizing and adds a join. Removing the foreign key loses the link the count depends on. A second copy of every order still has to be counted on each view.",
+          "verify": {
+            "kind": "choice",
+            "truth": "store an order count in each customer's row and increase it whenever they place an order"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-merge-locker",
+          "prompt": "A school app lists every student's name with their locker number and floor. The data is in STUDENT(StudentID, Name, YearGroup) and LOCKER(LockerNumber, StudentID, Floor). Each student has exactly one locker and each locker belongs to one student, so the two tables are almost always read together. Which denormalization removes the join?",
+          "hint": "Which option puts a student's name and their locker in the same row?",
+          "options": [
+            {
+              "text": "merge STUDENT and LOCKER into one table with one row per student",
+              "correct": true
+            },
+            {
+              "text": "copy each student's YearGroup into the LOCKER table",
+              "correct": false
+            },
+            {
+              "text": "split STUDENT into two smaller tables linked by StudentID",
+              "correct": false
+            },
+            {
+              "text": "drop the primary key from the LOCKER table",
+              "correct": false
+            }
+          ],
+          "explain": "Each student has one locker, so merging gives one row per student holding the name, locker number and floor, and the list reads one table. Copying YearGroup copies the wrong column: the list needs the name, which is still only in STUDENT, so the join stays. Splitting STUDENT normalizes further and adds another join. Dropping the key removes no join and loses the way to identify each locker.",
+          "verify": {
+            "kind": "choice",
+            "truth": "merge STUDENT and LOCKER into one table with one row per student"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-vs-redundancy",
+      "heading": "Simple queries against the risk of redundancy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shopping list on the fridge is easy to read. Copy it onto three phones and reading gets easier still, until someone crosses off milk on one copy only."
+        },
+        {
+          "type": "text",
+          "text": "Denormalizing makes queries simpler. Here is the query for the concert list in each design. You will write [[sql|SQL]] like this in {{lesson:3.8}} and {{lesson:3.9}}; for now, compare their shapes."
+        },
+        {
+          "type": "code",
+          "id": "code-list-normalized",
+          "sql": "SELECT CONCERT.Title, VENUE.VenueName, VENUE.City\nFROM CONCERT\nJOIN VENUE ON CONCERT.VenueID = VENUE.VenueID;",
+          "caption": "Normalized: two tables, joined where the VenueIDs match."
+        },
+        {
+          "type": "code",
+          "id": "code-list-denormalized",
+          "sql": "SELECT Title, VenueName, City\nFROM CONCERT_LISTING;",
+          "caption": "Denormalized: one table, no join."
+        },
+        {
+          "type": "text",
+          "text": "Both return the same five rows. The second reads one table, so it runs with less work and has no join condition to get wrong."
+        },
+        {
+          "type": "text",
+          "text": "The cost is redundancy, and it brings back the anomalies that normalization removes ({{lesson:3.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Update anomaly. A fact copied into many rows must be changed in all of them. Miss one, and the table contradicts itself."
+        },
+        {
+          "type": "text",
+          "text": "Insertion anomaly. If the merged table replaces VENUE completely, a new venue can't be stored until it has a concert, because every row needs a ConcertID."
+        },
+        {
+          "type": "text",
+          "text": "Deletion anomaly. In that same merged table, deleting the last concert at a venue also deletes the only record of the venue."
+        },
+        {
+          "type": "text",
+          "text": "Keeping copies consistent. Many designs keep the normalized tables as the master copy and treat the denormalized table as a fast copy for reading. Each change is saved to the master and to every copy at the same time, or the copy is rebuilt on a schedule and may be briefly out of date."
+        },
+        {
+          "type": "text",
+          "text": "Mill Theatre (VenueID 2) is renamed Kestrel Arena. A careless update changes concerts 101 and 105 but misses 103, leaving this:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|l|l} \\text{ConcertID} & \\text{Title} & \\text{VenueID} & \\text{VenueName} & \\text{City} \\\\ \\hline 101 & \\text{Night Owls} & 2 & \\text{Kestrel Arena} & \\text{Leeds} \\\\ 102 & \\text{Glass Tides} & 1 & \\text{Harbour Hall} & \\text{Hull} \\\\ 103 & \\text{Copper Lanterns} & 2 & \\text{Mill Theatre} & \\text{Leeds} \\\\ 104 & \\text{Slow Orbit} & 3 & \\text{Stone Yard} & \\text{York} \\\\ 105 & \\text{Lemon Static} & 2 & \\text{Kestrel Arena} & \\text{Leeds} \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-distinct-names",
+          "sql": "SELECT DISTINCT VenueName\nFROM CONCERT_LISTING\nWHERE VenueID = 2\nORDER BY VenueName;",
+          "caption": "Each different name stored for venue 2. DISTINCT lists each different value once, and ORDER BY sorts them A to Z."
+        },
+        {
+          "type": "check",
+          "id": "check-distinct-output",
+          "prompt": "Run the query above in your head on the table after the careless update. What does it print?",
+          "hint": "Pick out the rows with VenueID 2, then list each different VenueName once.",
+          "options": [
+            {
+              "text": "Kestrel Arena Mill Theatre",
+              "correct": true
+            },
+            {
+              "text": "Kestrel Arena",
+              "correct": false
+            },
+            {
+              "text": "Mill Theatre",
+              "correct": false
+            },
+            {
+              "text": "Kestrel Arena Mill Theatre Kestrel Arena",
+              "correct": false
+            }
+          ],
+          "explain": "Rows 101, 103 and 105 have VenueID 2, holding Kestrel Arena, Mill Theatre and Kestrel Arena. DISTINCT drops the repeat, so two names print for one venue: the update anomaly in action. Kestrel Arena alone assumes every copy was changed; three names forgets DISTINCT.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-distinct-names",
+            "setup": "CREATE TABLE CONCERT_LISTING (ConcertID INTEGER PRIMARY KEY, Title TEXT, VenueID INTEGER, VenueName TEXT, City TEXT);\nINSERT INTO CONCERT_LISTING VALUES (101, 'Night Owls', 2, 'Kestrel Arena', 'Leeds');\nINSERT INTO CONCERT_LISTING VALUES (102, 'Glass Tides', 1, 'Harbour Hall', 'Hull');\nINSERT INTO CONCERT_LISTING VALUES (103, 'Copper Lanterns', 2, 'Mill Theatre', 'Leeds');\nINSERT INTO CONCERT_LISTING VALUES (104, 'Slow Orbit', 3, 'Stone Yard', 'York');\nINSERT INTO CONCERT_LISTING VALUES (105, 'Lemon Static', 2, 'Kestrel Arena', 'Leeds');"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-inconsistency",
+          "question": "Describe how denormalizing a table can lead to inconsistent data. [3]",
+          "steps": [
+            "What does denormalizing do to a single fact?",
+            "What has to happen when that fact changes?",
+            "What is left if that doesn't happen everywhere?"
+          ],
+          "answer": "Denormalizing stores the same fact, such as a customer's address, in several rows. When the fact changes, every copy must be updated. If any copy is missed, different rows hold different values for the same fact, so the data is inconsistent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the same fact is stored in several rows; every copy must be updated; a missed copy leaves rows with different values",
+            "requires": [
+              "same fact",
+              [
+                "several rows",
+                "more than one row"
+              ],
+              "every copy",
+              [
+                "missed",
+                "not updated"
+              ],
+              [
+                "different values",
+                "contradict"
+              ]
+            ],
+            "forbids": [
+              "removes redundancy"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-recipes",
+          "question": "A recipe-sharing website stores recipes in a RECIPE table and authors in an AUTHOR table. Every recipe page shows the author's display name, which a join fetches from AUTHOR. Pages are viewed about two million times a day, and authors change their display names a few times a year. Evaluate denormalizing the design by copying the display name into RECIPE. [6]",
+          "steps": [
+            "Advantages for this site: what happens to each page view, and to the query?",
+            "Costs: where the name is now stored, what a rename must do, and what can go wrong.",
+            "Judgement: weigh the two sides using the scenario's numbers of reads and changes."
+          ],
+          "answer": "Copying the display name into RECIPE removes the join from every page view, so each of the two million daily reads does less work and pages load faster. The query for a recipe page also becomes simpler, because it reads one table. However, each display name is now stored once for every recipe its author has written, which uses more storage. When an author changes their name, every one of their recipe rows must be updated, so that change is slower to save. If any row is missed, pages show different names for the same author, so the data becomes inconsistent. On balance, denormalizing is worthwhile here, because reads far outnumber name changes, and a rare rename can update all the author's rows at once while AUTHOR stays the master copy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: no join, faster reads, simpler query; costs: more storage, slower renames, risk of inconsistent names; judgement: worthwhile because reads far outnumber changes",
+            "requires": [
+              "removes the join",
+              "faster",
+              "simpler",
+              "more storage",
+              [
+                "every one of their recipe rows",
+                "every row"
+              ],
+              "inconsistent",
+              "on balance",
+              "reads far outnumber"
+            ],
+            "forbids": [
+              "removes redundancy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deletion-anomaly",
+          "prompt": "A gym merges its CLASS and INSTRUCTOR tables into one CLASS_LISTING table, with one row per class, and drops INSTRUCTOR. The last class taught by one instructor is cancelled and its row is deleted. What problem follows?",
+          "hint": "After the delete, where else is that instructor recorded?",
+          "options": [
+            {
+              "text": "the instructor's details are lost, a deletion anomaly",
+              "correct": true
+            },
+            {
+              "text": "the instructor's name now differs between rows, an update anomaly",
+              "correct": false
+            },
+            {
+              "text": "every remaining query now needs an extra join",
+              "correct": false
+            },
+            {
+              "text": "nothing, because a denormalized table can't have anomalies",
+              "correct": false
+            }
+          ],
+          "explain": "That row was the only record of the instructor, so deleting it loses their details. No rows were changed, so no copies disagree. The merged table needs no join. Denormalized tables are exactly where anomalies come back.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the instructor's details are lost, a deletion anomaly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Denormalization: deliberately adding redundant data to a normalized database (copied columns, merged tables or stored derived values) so that frequent queries need fewer joins or calculations and read faster."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Denormalize data that is read far more often than it changes (read-intensive). Keep data that changes often or must always be exact, such as balances, stock and bookings, normalized."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Normalized (3NF): each fact stored once, so less storage and a change updates one row with no copies to disagree; but queries need joins, so reads take more work and queries are longer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Denormalized: fewer joins, so reads can be faster and queries simpler; but more storage, slower updates to a copied fact because every copy must change, and inconsistent data if a copy is missed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Evaluate a denormalization: gains for the scenario, costs, then a judgement based on how often the data is read compared with how often it changes."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying denormalization removes redundancy. Normalization removes it; denormalization adds it back on purpose.",
+    "Saying denormalizing makes a database faster, full stop. Reads can get faster, but changing a copied fact means updating every copy, so those writes get slower.",
+    "Recommending denormalization for data that changes all the time, such as stock levels or balances. Each change then means many writes and more chances of copies disagreeing.",
+    "Writing \"it causes inconsistency\" with no mechanism. Say that a fact is stored in several rows and one copy is updated while another is not.",
+    "Answering \"evaluate\" with advantages only. Weigh the costs too, and end with a judgement for the scenario."
+  ],
+  "examTips": [
+    "\"Explain why denormalizing improves performance\": write the chain in links: fewer tables to read, so fewer joins, so less work per query, so faster responses. Each link is a separate point.",
+    "\"Distinguish between normalized and denormalized databases\": name both designs in every sentence and use \"whereas\". A list of facts about only one design gives no differences.",
+    "\"Evaluate\" or \"discuss\" (Paper 1, section A or B): tie each point to the scenario's users (in section B, the case study's) and how often its data is read and changed, then end with a justified judgement."
+  ],
+  "readingMinutes": 26
+}

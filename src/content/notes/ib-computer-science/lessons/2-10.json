@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.10",
+  "slug": "packet-switching",
+  "title": "Packet switching",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Data doesn't cross a network in one piece. [[packet-switching|Packet switching]] splits it into small [[packet|packets]], each with a [[header|header]] that holds its destination and its place in the order. Each packet finds its own way across the network's [[router|routers]], and the receiver puts the packets back together.",
+  "goals": [
+    {
+      "text": "Describe how data is split into packets, and what a packet's header, payload and trailer hold.",
+      "bullets": [
+        "A2.3.3"
+      ]
+    },
+    {
+      "text": "Explain how packets are sent independently, possibly by different routes, and reassembled at the destination.",
+      "bullets": [
+        "A2.3.3"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of sending data by packet switching.",
+      "bullets": [
+        "A2.3.3"
+      ]
+    },
+    {
+      "text": "Describe the roles of [[switch|switches]] and routers as packets cross a network.",
+      "bullets": [
+        "A2.3.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "packet switching",
+    "how data is sent across the internet",
+    "structure of a data packet",
+    "packet header contents",
+    "sequence numbers in packets",
+    "role of routers and switches"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-router-reads",
+      "prompt": "Which address does a router read to forward a packet towards another network?",
+      "hint": "Routers work at the internet layer of the [[tcp-ip-model|TCP/IP model]].",
+      "options": [
+        {
+          "text": "the destination IP address",
+          "correct": true
+        },
+        {
+          "text": "the destination MAC address",
+          "correct": false
+        },
+        {
+          "text": "the source IP address",
+          "correct": false
+        },
+        {
+          "text": "the port number of the app",
+          "correct": false
+        }
+      ],
+      "explain": "A router reads the destination [[ip-address|IP address]]. MAC addresses only get a frame across one link, and the source address says where the packet came from, not where it is going. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the destination IP address"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-reliable-protocol",
+      "prompt": "A file must arrive complete and in the right order. Which transport-layer [[protocol|protocol]] makes sure of this?",
+      "hint": "One transport protocol checks for losses; the other doesn't.",
+      "options": [
+        {
+          "text": "Transmission Control Protocol (TCP)",
+          "correct": true
+        },
+        {
+          "text": "User Datagram Protocol (UDP)",
+          "correct": false
+        },
+        {
+          "text": "Hypertext Transfer Protocol (HTTP)",
+          "correct": false
+        },
+        {
+          "text": "Dynamic Host Configuration Protocol (DHCP)",
+          "correct": false
+        }
+      ],
+      "explain": "TCP puts data back in order and resends lost parts. UDP skips those checks, and HTTP and DHCP are application-layer protocols. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Transmission Control Protocol (TCP)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "packets",
+      "heading": "Splitting data into packets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Moving house, you don't carry the whole house at once. You pack it into boxes, and label each one with the new address and \"box 7 of 40\". Networks send data the same way."
+        },
+        {
+          "type": "definition",
+          "term": "packet switching",
+          "statement": "A method of sending data across a network in which the data is split into packets, each with a header holding its destination address and sequence number. Each packet is sent independently, possibly by a different route, and the packets are reassembled in order at the destination.",
+          "plain": "Send a big message as many small, labelled pieces that each find their own way."
+        },
+        {
+          "type": "text",
+          "text": "A [[packet|packet]] is one small unit of data that travels across a network on its own. The sending computer splits a file, an email or a web page into many packets. Their size has an upper limit, so a large file can take thousands of them."
+        },
+        {
+          "type": "definition",
+          "term": "header",
+          "statement": "In networking, the control information at the front of a packet that devices need to deliver it and rebuild the data: the source and destination IP addresses, a sequence number, the protocol and a hop limit. It is not part of the data being sent.",
+          "plain": "The label on the box."
+        },
+        {
+          "type": "figure",
+          "id": "2-10-packet-structure",
+          "alt": "One packet drawn as three boxes joined end to end, from left to right. The first box, the header, lists source IP address, destination IP address, sequence number, protocol and hop limit. The middle box, the payload, holds one piece of the data being sent. The last box, the trailer, holds an error-check value.",
+          "caption": "One packet. The header is read by every device on the way; the payload is read only by the receiver."
+        },
+        {
+          "type": "text",
+          "text": "[[header|Header]]. Control information that gets the packet delivered and rebuilt. The destination [[ip-address|IP address]] says where it is going, and the source IP address where replies go. The sequence number says where this piece belongs in the data."
+        },
+        {
+          "type": "text",
+          "text": "The header also names the protocol of the data inside and holds a hop limit, the number of routers the packet may still pass through. IPv4 calls the hop limit time to live (TTL)."
+        },
+        {
+          "type": "text",
+          "text": "Payload. One piece of the actual data: part of the photo, email or video being sent."
+        },
+        {
+          "type": "text",
+          "text": "Trailer. Marks the end of the packet and holds an error-check value, such as a checksum, so a damaged packet can be detected. Strictly, an IP packet has no trailer of its own; the frame that carries it across each link adds one. Past mark schemes accept header, payload and trailer, with the trailer optional."
+        },
+        {
+          "type": "mistake",
+          "text": "Saying the header holds the data. The header holds control information about the packet; the data itself is the payload."
+        },
+        {
+          "type": "example",
+          "id": "ex-packet-structure",
+          "question": "A phone uploads a photo to a cloud storage service in packets. Describe the structure of one of these packets. [3]",
+          "steps": [
+            "Name the three parts in order.",
+            "Say what the header holds, naming specific items, then what the payload and trailer hold."
+          ],
+          "answer": "Each packet is made of a header, a payload and a trailer. The header holds control information such as the source and destination IP addresses and a sequence number. The payload holds one piece of the photo's data. The trailer holds an error-check value, so that damage to the packet can be detected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header, payload and trailer; header has addresses and sequence number; payload is a piece of the data; trailer has an error check",
+            "requires": [
+              "header",
+              "payload",
+              "destination IP",
+              "sequence number",
+              [
+                "error-check",
+                "checksum"
+              ]
+            ],
+            "forbids": [
+              "header holds the data"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-sequence",
+          "question": "Outline why the header of every packet holds a sequence number. [2]",
+          "steps": [
+            "Say what can happen to the order of packets on the way.",
+            "Then say what the receiver does with the numbers."
+          ],
+          "answer": "Packets of one message are sent independently and can take different routes, so they may arrive out of order. The receiver uses the sequence numbers to put the packets back in the right order and to spot any packet that is missing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "packets may arrive out of order; sequence numbers let the receiver reorder them and find missing ones",
+            "requires": [
+              [
+                "different routes",
+                "independently"
+              ],
+              "out of order",
+              [
+                "right order",
+                "correct order"
+              ],
+              "missing"
+            ],
+            "forbids": [
+              "arrive in the order they were sent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-header-field-differs",
+          "prompt": "Two packets of the same photo leave a phone for the same server. Which header field must be different in the two packets?",
+          "hint": "Which header items describe the whole message, and which one describes this piece of it?",
+          "options": [
+            {
+              "text": "the sequence number",
+              "correct": true
+            },
+            {
+              "text": "the destination IP address",
+              "correct": false
+            },
+            {
+              "text": "the source IP address",
+              "correct": false
+            },
+            {
+              "text": "the protocol",
+              "correct": false
+            }
+          ],
+          "explain": "Each packet has its own place in the photo, so their sequence numbers differ. Both packets go to the same server from the same phone with the same protocol, so the two addresses and the protocol are the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the sequence number"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-packets-needed",
+          "prompt": "A 6,300-byte file is sent in packets whose payload holds at most 1,000 bytes. How many packets are needed?",
+          "hint": "Fill as many packets as you can, then deal with what is left over.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "Six full packets carry 6,000 bytes. The last 300 bytes need a seventh packet, so 7 packets in all.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(6300/1000)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sending",
+      "heading": "Sending packets independently and reassembling them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Forty delivery vans leave a depot for the same address. Each driver picks the quickest road at each junction, so the vans arrive in a different order from the one they left in."
+        },
+        {
+          "type": "text",
+          "text": "Packets travel like those vans. Each one is sent independently: devices on the way read its header and forward it, without waiting for the rest of the message."
+        },
+        {
+          "type": "figure",
+          "id": "2-10-packet-routes",
+          "alt": "A message's packets crossing networks, drawn as boxes joined by arrows that point from left to right. On the left, a dashed frame labelled home LAN holds a laptop, a switch and a home router. Arrows run from the laptop to the switch, from the switch to the home router, and from the home router to router A outside the frame. From router A two arrows fan out: one up to router B, labelled packets 1 and 3, and one down to router C, labelled packet 2. An arrow from router B and an arrow from router C both lead to router D. An arrow from router D leads to a web server on the right.",
+          "caption": "Router A sends packets 1 and 3 through router B, but packet 2 through router C, because the link to B was busy at that moment."
+        },
+        {
+          "type": "text",
+          "text": "The figure shows a message of three packets going from a laptop to a web server. Packet 2 takes the slower route through router C, so packet 3 overtakes it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Packet} & \\text{Route} & \\text{Arrives} \\\\ \\hline 1 & \\text{A, B, D} & \\text{1st} \\\\ 2 & \\text{A, C, D} & \\text{3rd} \\\\ 3 & \\text{A, B, D} & \\text{2nd} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "At the destination, the receiver puts the packets back in order using their sequence numbers, then passes the whole message to the app. The receiver acknowledges the packets it gets. A packet that never arrives, or fails its error check, is sent again. [[transmission-control-protocol|TCP]] does this work ({{lesson:2.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. [[packet-switching|Packet switching]] shares links: packets from many users take turns on the same cable, so no link sits reserved and idle while one user pauses. If a link fails or is congested, packets can be sent around it. Only lost or damaged packets are resent, not the whole file."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Every packet carries a header, which uses some of the [[bandwidth|bandwidth]]. Packets can arrive out of order and at uneven times, so the receiver must wait and reassemble them. That varying [[latency|latency]] matters most for live calls and video."
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking packet switching keeps data secret because packets take different routes. Any packet can still be intercepted on a link; only encryption stops it being read."
+        },
+        {
+          "type": "example",
+          "id": "ex-upload-video",
+          "question": "A student uploads a video from home to a school server in another city. Explain how packet switching gets the video to the server. [5]",
+          "steps": [
+            "Follow the data from start to finish: split, label, send, arrive, rebuild.",
+            "Write one marking point per sentence, and finish with what happens to a missing packet."
+          ],
+          "answer": "The video is split into many small packets. Each packet gets a header holding the server's IP address as its destination and a sequence number. Each packet is sent independently, and each router on the way checks it for errors and forwards it along the best route available at that moment. So packets may take different routes and arrive out of order. The server uses the sequence numbers to reassemble the video in the right order. The server acknowledges the packets it receives, and any packet that is missing or damaged is sent again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "split into packets; header with destination IP and sequence number; sent independently by routers; different routes, out of order; reassembled by sequence number; missing packets resent",
+            "requires": [
+              [
+                "split",
+                "divided"
+              ],
+              "header",
+              "destination",
+              "independently",
+              "different routes",
+              "out of order",
+              "sequence numbers",
+              "reassemble",
+              [
+                "sent again",
+                "resent"
+              ]
+            ],
+            "forbids": [
+              "same route",
+              "arrive in order"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-advantages",
+          "question": "A city's network carries data for thousands of users at once. Explain two advantages of using packet switching on it. [4]",
+          "steps": [
+            "Give an advantage, then a sentence explaining why it helps. Do it twice.",
+            "Good pairs: sharing links, and getting round failures."
+          ],
+          "answer": "Links are shared, because packets from many users take turns on the same link. So no link is reserved and left idle while one user is quiet, and the bandwidth is used efficiently. Packets can also be sent along a different route when a link fails or is congested. So data still reaches its destination even when part of the network goes down.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "links shared so bandwidth used efficiently; rerouting around failed or congested links so data still arrives",
+            "requires": [
+              "shared",
+              "idle",
+              "efficiently",
+              "different route",
+              [
+                "fails",
+                "goes down"
+              ]
+            ],
+            "forbids": [
+              "more secure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-packet",
+          "prompt": "A message is split into 6 packets. Packets with sequence numbers 4, 1, 6, 2 and 5 arrive. What happens next?",
+          "hint": "Which sequence number is not in the list, and how much needs to be sent again?",
+          "options": [
+            {
+              "text": "packet 3 is detected as missing and sent again",
+              "correct": true
+            },
+            {
+              "text": "all six packets are sent again",
+              "correct": false
+            },
+            {
+              "text": "the message is rebuilt without packet 3",
+              "correct": false
+            },
+            {
+              "text": "packet 6 is sent again because it came out of order",
+              "correct": false
+            }
+          ],
+          "explain": "Number 3 is missing, so only that packet is resent. Resending all six wastes bandwidth, the message can't be complete without packet 3, and arriving out of order is normal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "packet 3 is detected as missing and sent again"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-link-fails",
+          "prompt": "Halfway through a download, the link between two routers on its path fails. What happens to the packets still to come?",
+          "hint": "Each packet is routed on its own.",
+          "options": [
+            {
+              "text": "routers send them along a different route",
+              "correct": true
+            },
+            {
+              "text": "the download restarts from the beginning",
+              "correct": false
+            },
+            {
+              "text": "they wait at the sender until the link is repaired",
+              "correct": false
+            },
+            {
+              "text": "they cross the failed link more slowly",
+              "correct": false
+            }
+          ],
+          "explain": "Routers forward later packets around the failed link. Any packets lost on it are resent, but the download doesn't restart, and a failed link carries nothing at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "routers send them along a different route"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-video-freezes",
+          "prompt": "A live video call keeps freezing for a moment and then catching up. Which feature of packet switching causes this?",
+          "hint": "Think about what the vans in the example did.",
+          "options": [
+            {
+              "text": "packets arrive at uneven times, so some are late",
+              "correct": true
+            },
+            {
+              "text": "headers are larger than payloads",
+              "correct": false
+            },
+            {
+              "text": "switches read IP addresses",
+              "correct": false
+            },
+            {
+              "text": "every packet takes the same route",
+              "correct": false
+            }
+          ],
+          "explain": "Packets take routes of different speeds, so some arrive late and the picture waits for them. Headers are small, switches read MAC addresses, and packets don't all share one route.",
+          "verify": {
+            "kind": "choice",
+            "truth": "packets arrive at uneven times, so some are late"
+          }
+        }
+      ]
+    },
+    {
+      "id": "devices",
+      "heading": "Switches and routers on the way",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A parcel crosses the country through sorting offices, each sending it on to the next one nearer the address. Inside the final building, a mailroom carries it to the right desk. Routers are the sorting offices; a switch is the mailroom."
+        },
+        {
+          "type": "text",
+          "text": "Switch. Inside a LAN, the [[switch|switch]] gets each packet from a computer to the router, and from the router to the right device. It reads the destination [[mac-address|MAC address]] of the frame carrying the packet, not the IP address, looks it up in its MAC address table, and sends the frame out of the port that leads to that device ({{lesson:2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Router. Between networks, each [[router|router]] reads the destination IP address in the header and chooses the next hop: the next router on the best available route. On the [[internet|internet]], a packet crosses many routers, one hop at a time."
+        },
+        {
+          "type": "text",
+          "text": "What a router does with each packet: 1. It checks the error-check value and discards the packet if it is damaged."
+        },
+        {
+          "type": "text",
+          "text": "2. It lowers the hop limit by 1. If the limit reaches 0, it discards the packet, so a packet caught in a routing loop can't circle the network for ever."
+        },
+        {
+          "type": "text",
+          "text": "3. It looks up the destination IP address in its table of routes to pick the next hop."
+        },
+        {
+          "type": "text",
+          "text": "4. It forwards the packet to that next hop, inside a new frame addressed to that device's MAC address."
+        },
+        {
+          "type": "text",
+          "text": "Routers keep their tables of routes up to date. When a link fails or gets congested, they send later packets another way. This is what lets packets take different routes."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Device} & \\text{Reads} & \\text{Role in packet switching} \\\\ \\hline \\text{switch} & \\text{MAC address} & \\text{delivers packets within one LAN} \\\\ \\text{router} & \\text{destination IP address} & \\text{forwards packets between networks, hop by hop} \\end{array}$"
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you compare static and dynamic routing: how routers build their tables of routes, and how they adapt when a link fails.",
+          "lesson": "2.11"
+        },
+        {
+          "type": "example",
+          "id": "ex-router-role",
+          "question": "Explain the role of routers in packet switching. [4]",
+          "steps": [
+            "Say what the router reads and where.",
+            "Say how it decides, what it does, and what happens when a link fails."
+          ],
+          "answer": "A router receives a packet and reads the destination IP address in its header. It looks up that address in its table of routes to choose the next hop on the best route towards the destination network. It forwards the packet to that next hop, so the packet moves towards its destination one router at a time. If a link fails or is congested, routers can send later packets along a different route.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reads destination IP in header; chooses next hop from its routes; forwards hop by hop; reroutes around failures",
+            "requires": [
+              "destination IP address",
+              "next hop",
+              "forwards",
+              "different route"
+            ],
+            "forbids": [
+              "MAC address"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-switch-and-router",
+          "question": "A packet travels from a laptop on a home LAN to a web server on the internet. Describe the roles of the home's switch and router in getting it there. [4]",
+          "steps": [
+            "Follow the packet: laptop, switch, router, out to the internet.",
+            "For each device, say what it reads and what it does."
+          ],
+          "answer": "The laptop sends the packet, inside a frame addressed to the router's MAC address, to the switch. The switch reads the destination MAC address and forwards the frame only out of the port that leads to the router. The router reads the destination IP address in the packet's header. It chooses the next hop on the best route and forwards the packet out of the LAN towards the web server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "switch reads the frame's destination MAC address and forwards to the router's port; router reads destination IP and forwards to the next hop",
+            "requires": [
+              "switch reads",
+              "MAC address",
+              "port",
+              "router reads",
+              "destination IP address",
+              "next hop"
+            ],
+            "forbids": [
+              "switch reads the destination IP"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hop-limit",
+          "prompt": "A packet leaves a laptop with a hop limit of 5. Each router lowers it by 1 and discards the packet if it reaches 0. Its route crosses 8 routers. At which router, counting from the first, is the packet discarded?",
+          "hint": "Write down the hop limit after each router.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "After routers 1 to 5 the hop limit is 4, 3, 2, 1, 0. It reaches 0 at the 5th router, which discards it, so the packet never gets past router 5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Min(5, 8)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-lan",
+          "prompt": "A PC sends a file to a printer in the same office LAN. Which device forwards the file's packets?",
+          "hint": "Does the file need to leave the LAN?",
+          "options": [
+            {
+              "text": "the switch only; no router is needed",
+              "correct": true
+            },
+            {
+              "text": "the router, because it reads IP addresses",
+              "correct": false
+            },
+            {
+              "text": "the switch, then the router, then the switch again",
+              "correct": false
+            },
+            {
+              "text": "the modem, then the switch",
+              "correct": false
+            }
+          ],
+          "explain": "The printer is on the same LAN, so the switch delivers each frame by MAC address. Routers forward only between networks, and the modem only links the LAN to the internet service provider.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the switch only; no router is needed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Packet switching: data is split into packets with headers; each packet is sent independently, may take a different route and may arrive out of order; the receiver reassembles them by sequence number, and missing or damaged packets are sent again."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A packet: a header (source and destination IP addresses, sequence number, protocol, hop limit), a payload (one piece of the data) and, in the exam model, a trailer (an error-check value)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In packet switching, a router reads each packet's destination IP address and forwards it to the next hop on the best available route between networks; a switch forwards frames by destination MAC address within one LAN."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Packet switching advantages: links are shared, so bandwidth is used efficiently; packets can be rerouted around failed or congested links; only lost or damaged packets are resent. Disadvantages: header overhead, out-of-order arrival and varying delay."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hop limit (TTL in IPv4): each router lowers it by 1 and discards the packet when it reaches 0, so a packet caught in a routing loop can't circle a network for ever."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying all the packets of a message follow the same route. Each packet is routed on its own, so packets of one message may take different routes.",
+    "Saying packets arrive in the order they were sent. They may arrive out of order; the receiver uses their sequence numbers to rebuild the data.",
+    "Writing that a lost packet means the whole file is sent again. Only the missing or damaged packets are resent.",
+    "Giving the switch the router's job. A switch forwards frames by MAC address inside a LAN; routers read destination IP addresses and forward packets between networks."
+  ],
+  "examTips": [
+    "\"Explain how packet switching sends data\" (Paper 1, section A): write the process in order, one point per sentence: split into packets, header added, sent independently, different routes, out of order, reassembled by sequence number, missing packets resent. Past mark schemes give a mark per point, so match the number of points to the marks.",
+    "\"State\" what a packet's header holds: name items such as the destination IP address, the source IP address, the sequence number and the hop limit. \"The address\" or \"information about the packet\" is too vague.",
+    "\"Describe the role of a router\": say what it reads (the destination IP address in the header) and what it decides (the next hop on the best route). For a switch, say it reads the destination MAC address and forwards within the LAN."
+  ],
+  "readingMinutes": 25
+}

@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.3",
+  "slug": "exception-handling",
+  "title": "Exception handling",
+  "level": "SL",
+  "topic": 6,
+  "summary": "Programs fail at predictable points: a user types the wrong thing, a file isn't there, or the logic is wrong. [[exception-handling|Exception handling]] lets a program catch a [[runtime-error|runtime error]] and respond, instead of crashing. You need to write and trace `try`/`except`/`finally` in Python or `try`/`catch`/`finally` in Java.",
+  "goals": [
+    {
+      "text": "Distinguish [[syntax-error|syntax errors]], runtime errors and [[logic-error|logic errors]], and identify which kind a fault is.",
+      "bullets": [
+        "B2.1.3"
+      ]
+    },
+    {
+      "text": "Describe the common points of failure in a program: unexpected input, unavailable resources and logic errors.",
+      "bullets": [
+        "B2.1.3"
+      ]
+    },
+    {
+      "text": "Explain why developers build exception handling into programs, and what it can't do.",
+      "bullets": [
+        "B2.1.3"
+      ]
+    },
+    {
+      "text": "Construct and trace `try`/`except`/`finally` in Python or `try`/`catch`/`finally` in Java, saying which lines run when an [[exception|exception]] is raised.",
+      "bullets": [
+        "B2.1.3"
+      ]
+    },
+    {
+      "text": "Describe, without code, how a program keeps asking until it gets valid input.",
+      "bullets": [
+        "B2.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "try except python",
+    "try catch java",
+    "finally block",
+    "syntax runtime logic errors",
+    "types of programming errors",
+    "valueerror numberformatexception"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-string-type",
+      "prompt": "In Python, `code = \"250\"`. In Java, `String code = \"250\";`. What is the data type of `code`?",
+      "hint": "Look at the quotation marks.",
+      "options": [
+        {
+          "text": "a string",
+          "correct": true
+        },
+        {
+          "text": "an integer",
+          "correct": false
+        },
+        {
+          "text": "a Boolean",
+          "correct": false
+        },
+        {
+          "text": "a real number",
+          "correct": false
+        }
+      ],
+      "explain": "The quotation marks make it text, so it is a string, even though every character is a digit. Arithmetic needs it converted to an integer first. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a string"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-int-division",
+      "prompt": "What is Python's `23 // 4`, or Java's `23 / 4` with two `int` values?",
+      "hint": "Both drop the remainder.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "4 goes into 23 five whole times (20), with 3 left over, which is dropped. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "floor(23/4)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "errors",
+      "heading": "Three kinds of error",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A marks app might refuse to start because of a typo, stop halfway with an error message, or finish with the wrong average. These are the three kinds of error."
+        },
+        {
+          "type": "definition",
+          "term": "syntax error",
+          "statement": "An error where the code breaks the grammar rules of the programming language, such as a missing bracket, colon or semicolon. The translator (compiler or interpreter) reports it before the program runs.",
+          "plain": "The code isn't written in a form the computer can read."
+        },
+        {
+          "type": "definition",
+          "term": "runtime error",
+          "statement": "An error that occurs while the program is running, when an instruction can't be carried out, such as dividing an integer by zero or opening a file that doesn't exist. The program stops unless the error is handled.",
+          "plain": "The code is valid, but one step fails as it runs."
+        },
+        {
+          "type": "definition",
+          "term": "logic error",
+          "statement": "An error in the program's reasoning: the code is valid and runs, but it doesn't do what was intended, for example giving a wrong result. The error itself produces no error message.",
+          "plain": "The program does exactly what you wrote, and what you wrote is wrong."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Kind} & \\text{When you find out} & \\text{Example} \\\\ \\hline \\text{syntax} & \\text{before the program runs} & \\text{a missing colon (Python) or semicolon (Java)} \\\\ \\text{runtime} & \\text{while it runs: it stops} & \\text{dividing an integer by zero} \\\\ \\text{logic} & \\text{by testing: the output is wrong} & \\text{adding up the wrong items} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The method below should return the mean of some marks. It runs, but check where the loop starts."
+        },
+        {
+          "type": "code",
+          "id": "code-mean-mark",
+          "python": "def mean_mark(marks):\n    total = 0\n    for i in range(1, len(marks)):\n        total = total + marks[i]\n    return total // len(marks)",
+          "java": "public static int meanMark(int[] marks) {\n    int total = 0;\n    for (int i = 1; i < marks.length; i++) {\n        total = total + marks[i];\n    }\n    return total / marks.length;\n}",
+          "caption": "A mean that runs, but is it right?"
+        },
+        {
+          "type": "text",
+          "text": "Starting at index 1 skips `marks[0]`, so the total leaves out the first mark. That is a [[logic-error|logic error]]: unlike a [[syntax-error|syntax error]] or a [[runtime-error|runtime error]], nothing stops the program."
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-errors",
+          "question": "Identify the kind of error in each case, with a reason. (a) An `if` line has no colon in Python, or a statement has no semicolon in Java. (b) A program reads `scores[5]` from an array of 5 scores. (c) A pass is checked with `mark > 50`, so a mark of exactly 50 fails. [3]",
+          "steps": [
+            "Ask each time: does it run, and if so, does it stop? For (b), indexes start at 0, so 5 scores use indexes 0 to 4."
+          ],
+          "answer": "(a) is a syntax error, because the code breaks the language's grammar, so the program can't start. (b) is a runtime error, because index 5 is past the last index, so the program stops when that line runs. (c) is a logic error, because the program runs normally but gives the wrong result for a mark of exactly 50.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) syntax: breaks grammar, won't start; (b) runtime: index past the end, stops while running; (c) logic: runs but wrong result",
+            "requires": [
+              "(a) is a syntax error",
+              "(b) is a runtime error",
+              "(c) is a logic error",
+              [
+                "past the last index",
+                "outside the array"
+              ],
+              [
+                "wrong result",
+                "wrong answer"
+              ]
+            ],
+            "forbids": [
+              "(c) is a runtime error",
+              "(b) is a syntax error"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mean-output",
+          "prompt": "What does `print(mean_mark([30, 12, 18]))` print?",
+          "hint": "Which indexes does the loop visit? Then use whole-number division.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "The loop visits indexes 1 and 2 only, so `total` is 12 + 18 = 30, and 30 // 3 = 10. The real mean is 20.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-mean-mark",
+            "python": "print(mean_mark([30, 12, 18]))",
+            "java": "System.out.println(meanMark(new int[] {30, 12, 18}));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mean-empty",
+          "prompt": "What happens when `mean_mark` is called with an empty list (Java: an empty array)?",
+          "hint": "The loop doesn't run. What is the last line asked to do with `total` and the length?",
+          "options": [
+            {
+              "text": "a runtime error: dividing by zero stops the program",
+              "correct": true
+            },
+            {
+              "text": "a syntax error, reported before the program runs",
+              "correct": false
+            },
+            {
+              "text": "it returns 0, because there are no marks",
+              "correct": false
+            },
+            {
+              "text": "a logic error: it returns a wrong mean",
+              "correct": false
+            }
+          ],
+          "explain": "`total` and the length are both 0, so the last line divides an integer by zero: Python raises `ZeroDivisionError`, Java `ArithmeticException`. Nothing is returned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a runtime error: dividing by zero stops the program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "failure-points",
+      "heading": "Where programs fail",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ticket machine asks how many tickets you want. You type \"two\", and the receipt printer is out of paper. A well-made program expects both."
+        },
+        {
+          "type": "definition",
+          "term": "exception",
+          "statement": "An event, raised while a program runs, that interrupts the normal order of execution, usually because an instruction can't be carried out. The language creates an object that names the problem, such as `ValueError`. If no part of the program catches it, the program stops.",
+          "plain": "The program's way of saying \"I can't do this step\"."
+        },
+        {
+          "type": "text",
+          "text": "Python and Java raise most runtime errors as [[exception|exceptions]]. Unhandled, one stops the program with the exception's name and line."
+        },
+        {
+          "type": "text",
+          "text": "Unexpected input. Data from a user, file or sensor may be the wrong type, out of range or empty. Converting the text \"two\" to an integer raises an exception."
+        },
+        {
+          "type": "text",
+          "text": "Unavailable resources. A program depends on things outside it: files, network connections, databases, printers and memory. A file may be missing or locked, or a server offline."
+        },
+        {
+          "type": "text",
+          "text": "Logic errors. Wrong reasoning often just gives wrong output. Sometimes it also causes a runtime error, such as a loop reading past the end of an array."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Cause} & \\text{Python} & \\text{Java} \\\\ \\hline \\text{text that isn't a whole number} & \\texttt{ValueError} & \\texttt{NumberFormatException} \\\\ \\text{integer division by zero} & \\texttt{ZeroDivisionError} & \\texttt{ArithmeticException} \\\\ \\text{index outside the list (Java: array)} & \\texttt{IndexError} & \\texttt{ArrayIndexOutOfBoundsException} \\\\ \\text{file not found} & \\texttt{FileNotFoundError} & \\texttt{FileNotFoundException} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "One difference: in Java, only whole-number (`int`) division or remainder by zero throws an exception; `double` division gives `Infinity` or `NaN`. In Python, `/`, `//` and `%` by zero all raise `ZeroDivisionError`."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-failures",
+          "question": "A café's app reads each day's orders from a file on the shop's server, asks staff to type the number of cups sold, and works out the profit per cup. Outline three potential points of failure in this program. [3]",
+          "steps": [
+            "Give one point for each kind of failure, input, resource and logic, tied to this app."
+          ],
+          "answer": "Unexpected input: staff may type a word or a decimal instead of a whole number of cups, so the conversion to an integer fails. Unavailable resource: the orders file may be missing or the server may be offline, so the file can't be opened. Logic error: if no cups were sold, the profit per cup divides by zero, or a wrong formula gives a wrong profit with no error message.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "unexpected input (typed text not a whole number); unavailable resource (file missing or server offline); logic error (divide by zero cups or wrong formula)",
+            "requires": [
+              [
+                "unexpected input",
+                "input"
+              ],
+              [
+                "unavailable resource",
+                "missing"
+              ],
+              "logic error",
+              [
+                "conversion",
+                "convert"
+              ],
+              [
+                "server",
+                "file"
+              ]
+            ],
+            "forbids": [
+              "syntax error"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-failure",
+          "prompt": "Every hour, a weather station's program copies its readings to a shared network drive. One morning the drive is offline. Which point of failure is this?",
+          "hint": "Is the problem the data, the code's reasoning, or something the program depends on?",
+          "options": [
+            {
+              "text": "an unavailable resource",
+              "correct": true
+            },
+            {
+              "text": "unexpected input",
+              "correct": false
+            },
+            {
+              "text": "a logic error",
+              "correct": false
+            },
+            {
+              "text": "a syntax error",
+              "correct": false
+            }
+          ],
+          "explain": "The drive is outside the program and can't be reached: an unavailable resource. The readings are fine (not unexpected input), the reasoning is right (not a logic error), and the program ran (not a syntax error).",
+          "verify": {
+            "kind": "choice",
+            "truth": "an unavailable resource"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parse-decimal",
+          "prompt": "Python runs `int(\"7.5\")` and Java runs `Integer.parseInt(\"7.5\")`. What happens?",
+          "hint": "Is \"7.5\" written as a whole number?",
+          "options": [
+            {
+              "text": "each raises an exception: ValueError in Python, NumberFormatException in Java",
+              "correct": true
+            },
+            {
+              "text": "each rounds it and gives the whole number eight",
+              "correct": false
+            },
+            {
+              "text": "each drops the decimal part and gives the whole number seven",
+              "correct": false
+            },
+            {
+              "text": "each raises an exception: ZeroDivisionError in Python, ArithmeticException in Java",
+              "correct": false
+            }
+          ],
+          "explain": "Both conversions accept only text written as a whole number, so \"7.5\" raises an exception. Only converting a real number, such as `int(7.5)` or `(int) 7.5`, drops the decimals. Nothing here divides by zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each raises an exception: ValueError in Python, NumberFormatException in Java"
+          }
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "heading": "Why programs handle exceptions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A banking app that crashes when the network drops loses your transfer. One that says \"No connection: transfer not sent, try again\" keeps you informed."
+        },
+        {
+          "type": "definition",
+          "term": "exception handling",
+          "statement": "Code that catches exceptions and responds to them, using `try`/`except`/`finally` in Python or `try`/`catch`/`finally` in Java. The program can then recover, show a clear message, or end cleanly instead of crashing.",
+          "plain": "A plan B that runs when a step fails."
+        },
+        {
+          "type": "text",
+          "text": "Without [[exception-handling|exception handling]], one bad entry or missing file stops the program and unsaved work is lost, so developers plan a response to each point of failure."
+        },
+        {
+          "type": "text",
+          "text": "Exception handling: 1. keeps the program running, or ends it cleanly; 2. gives the user a clear message; 3. keeps error code apart from the normal steps; 4. releases resources, such as open files; 5. records what went wrong, for the developers."
+        },
+        {
+          "type": "text",
+          "text": "What it can't do. A logic error that raises no exception gives nothing to catch; testing and [[debugging|debugging]] find it ({{lesson:6.4}}). Catching every exception and ignoring it hides bugs. Checking input before using it, such as a range test, is the other defence; programs often use both."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-role",
+          "question": "An online shop's program saves each customer's order to a file. Explain the role of exception handling in this program. [4]",
+          "steps": [
+            "One marking point per sentence: the failure point, what the handler does, then the effect."
+          ],
+          "answer": "Saving can fail at runtime, for example if the disk is full or the file is locked, which raises an exception. Exception handling catches this exception instead of letting the program crash. The program can then show the customer a clear message and keep the order details so the save can be retried. A finally block closes the file whether or not the save worked, so the resource is released for the next order.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "saving can fail (disk full, file locked); exception caught instead of crash; clear message and retry without losing the order; finally closes the file",
+            "requires": [
+              [
+                "raises an exception",
+                "fail"
+              ],
+              [
+                "catches",
+                "caught"
+              ],
+              [
+                "instead of letting the program crash",
+                "crash"
+              ],
+              [
+                "clear message",
+                "message"
+              ],
+              [
+                "finally",
+                "closes the file"
+              ]
+            ],
+            "forbids": [
+              "fixes the logic",
+              "prevents all errors"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-logic-not-caught",
+          "prompt": "A method returns the wrong discount for some customers, but it never crashes. A programmer wraps the call in a `try` block. Will this fix the problem?",
+          "hint": "What has to happen for an `except` or `catch` block to run?",
+          "options": [
+            {
+              "text": "No, because a logic error raises no exception, so there is nothing to catch",
+              "correct": true
+            },
+            {
+              "text": "Yes, because the except or catch block corrects the result",
+              "correct": false
+            },
+            {
+              "text": "Yes, if a finally block recalculates the discount",
+              "correct": false
+            },
+            {
+              "text": "No, because try blocks only work with files",
+              "correct": false
+            }
+          ],
+          "explain": "An except or catch block runs only when an exception is raised. A wrong result with no crash raises none, so the handler never runs; the fix is to find the bug by testing. Finally blocks don't correct results, and try works with any code, not only files.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No, because a logic error raises no exception, so there is nothing to catch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "try-catch",
+      "heading": "try and except (Python), try and catch (Java)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An order form asks how many items you want. If you type a word, the shop shouldn't crash."
+        },
+        {
+          "type": "text",
+          "text": "Put the lines that might fail inside `try`. If one raises an exception, the rest of `try` is skipped. The matching `except` block (Java: `catch`) runs, then the program carries on after the whole statement."
+        },
+        {
+          "type": "code",
+          "id": "code-read-quantity",
+          "python": "def read_quantity(text):\n    try:\n        quantity = int(text)\n        print(\"Quantity:\", quantity)\n    except ValueError:\n        print(\"Not a whole number:\", text)\n    print(\"Next order\")",
+          "java": "public static void readQuantity(String text) {\n    try {\n        int quantity = Integer.parseInt(text);\n        System.out.println(\"Quantity: \" + quantity);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Not a whole number: \" + text);\n    }\n    System.out.println(\"Next order\");\n}",
+          "caption": "Converting typed text to a whole number, safely."
+        },
+        {
+          "type": "text",
+          "text": "Java's `catch` also names the exception object, `e` here; `e.getMessage()` gives its message."
+        },
+        {
+          "type": "text",
+          "text": "With `read_quantity(\"12\")`, the conversion works: it prints `Quantity: 12`, skips `except`, and prints `Next order`."
+        },
+        {
+          "type": "text",
+          "text": "With `read_quantity(\"ten\")`, the conversion raises the exception, so `quantity` never gets a value and the first `print` never runs. Blank cells mean no change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|l} \\text{text} & \\text{quantity} & \\text{Output} \\\\ \\hline \\text{\"ten\"} & & \\\\ & & \\text{Not a whole number: ten} \\\\ & & \\text{Next order} \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "6-3-try-flow",
+          "alt": "Flowchart of how a try statement runs. Enter the try block leads down to Run the next line of the try block, then to a decision, Exception raised? No goes down to a second decision, More lines in try? Yes loops back up on the left into Run the next line of the try block. No goes down to Run the finally block, then down to Carry on after the try statement. From Exception raised?, Yes goes right to a decision, Matching except or catch? Yes goes down to Run that except or catch block, and an arrow from it runs down and left into Run the finally block. No goes right to Run finally, then stop with the error.",
+          "caption": "How one try statement runs. With no finally block, skip the finally steps. An error that no handler matches stops the program, unless the code that called this one catches it."
+        },
+        {
+          "type": "text",
+          "text": "A `try` can have several handlers, one per exception type. They are checked in order, and only the first one that matches runs."
+        },
+        {
+          "type": "code",
+          "id": "code-split-bill",
+          "python": "def split_bill(total_text, people):\n    try:\n        total = int(total_text)\n        share = total // people\n        print(\"Each pays\", share)\n    except ValueError:\n        print(\"Total must be a whole number\")\n    except ZeroDivisionError:\n        print(\"No people to split between\")\n    print(\"Bill closed\")",
+          "java": "public static void splitBill(String totalText, int people) {\n    try {\n        int total = Integer.parseInt(totalText);\n        int share = total / people;\n        System.out.println(\"Each pays \" + share);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Total must be a whole number\");\n    } catch (ArithmeticException e) {\n        System.out.println(\"No people to split between\");\n    }\n    System.out.println(\"Bill closed\");\n}",
+          "caption": "Two handlers: one for bad text, one for dividing by zero."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-split",
+          "question": "State the output of `split_bill(\"150\", 0)`. [2]",
+          "steps": [
+            "\"150\" converts, but `150 // 0` (Java: `150 / 0`) raises `ZeroDivisionError` (Java: `ArithmeticException`), so the share is never printed.",
+            "The first handler, for bad text, doesn't match; the second does. Then the line after the statement runs."
+          ],
+          "answer": "It prints `No people to split between`, `Bill closed`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-split-bill",
+            "python": "split_bill(\"150\", 0)",
+            "java": "splitBill(\"150\", 0);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-split-decimal",
+          "prompt": "What does `split_bill(\"12.50\", 2)` print?",
+          "hint": "Which line fails first, and which handler matches that exception?",
+          "options": [
+            {
+              "text": "Total must be a whole number, Bill closed",
+              "correct": true
+            },
+            {
+              "text": "Each pays 6, Bill closed",
+              "correct": false
+            },
+            {
+              "text": "Each pays 6.25, Bill closed",
+              "correct": false
+            },
+            {
+              "text": "No people to split between, Bill closed",
+              "correct": false
+            }
+          ],
+          "explain": "\"12.50\" isn't a whole number, so the conversion fails and the division never runs. The first handler matches, then `Bill closed` prints. The \"Each pays\" lines are never reached.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-split-bill",
+            "python": "split_bill(\"12.50\", 2)",
+            "java": "splitBill(\"12.50\", 2);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "This version has a bug. Called as `price_each(\"forty\", 5)`, it still crashes."
+        },
+        {
+          "type": "code",
+          "id": "code-price-bug",
+          "python": "def price_each(total_text, items):\n    total = int(total_text)\n    try:\n        print(\"Each costs\", total // items)\n    except ValueError:\n        print(\"Invalid total\")",
+          "java": "public static void priceEach(String totalText, int items) {\n    int total = Integer.parseInt(totalText);\n    try {\n        System.out.println(\"Each costs \" + total / items);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Invalid total\");\n    }\n}",
+          "caption": "A handler that never gets the chance to run."
+        },
+        {
+          "type": "check",
+          "id": "check-price-bug",
+          "prompt": "Why does `price_each(\"forty\", 5)` (Java: `priceEach`) still crash?",
+          "hint": "Which line raises the exception, and is that line inside the try block?",
+          "options": [
+            {
+              "text": "the conversion is outside the try block",
+              "correct": true
+            },
+            {
+              "text": "the handler should catch the division-by-zero exception",
+              "correct": false
+            },
+            {
+              "text": "there is no finally block",
+              "correct": false
+            },
+            {
+              "text": "the division should use real division",
+              "correct": false
+            }
+          ],
+          "explain": "Converting \"forty\" fails on the first line, before `try` starts, so no handler can catch it: move it inside `try`. A division-by-zero handler can't catch bad text, finally blocks catch nothing, and the division never runs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the conversion is outside the try block"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Putting a general handler first: `except Exception` in Python or `catch (Exception e)` in Java. In Python it catches every ordinary exception, so the specific handlers after it never run. In Java the later ones are unreachable and the code won't compile. Put specific exceptions first."
+        }
+      ]
+    },
+    {
+      "id": "finally",
+      "heading": "The finally block",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whether a meeting goes well or ends early, someone has to lock the room afterwards."
+        },
+        {
+          "type": "text",
+          "text": "A `finally` block comes after the handlers. It runs whether the `try` block finished normally, an exception was caught, or an exception went uncaught. Use it for clean-up, such as closing a file."
+        },
+        {
+          "type": "code",
+          "id": "code-load-scores",
+          "python": "def load_scores(file_name):\n    file = None\n    try:\n        file = open(file_name)\n        print(\"First line:\", file.readline().rstrip(\"\\n\"))\n    except FileNotFoundError:\n        print(\"Cannot find\", file_name)\n    finally:\n        if file is not None:\n            file.close()\n        print(\"Load attempt finished\")",
+          "java": "public static void loadScores(String fileName) {\n    Scanner reader = null;\n    try {\n        reader = new Scanner(new File(fileName));\n        System.out.println(\"First line: \" + reader.nextLine());\n    } catch (FileNotFoundException e) {\n        System.out.println(\"Cannot find \" + fileName);\n    } finally {\n        if (reader != null) {\n            reader.close();\n        }\n        System.out.println(\"Load attempt finished\");\n    }\n}",
+          "caption": "The finally block closes the file, if it was opened, and always reports."
+        },
+        {
+          "type": "text",
+          "text": "If the file opens, its first line is printed and `finally` closes it. If it is missing, `file` (Java: `reader`) stays empty, so there is nothing to close. Reading files is taught in {{lesson:6.18}}."
+        },
+        {
+          "type": "text",
+          "text": "Java insists that some exceptions, such as `FileNotFoundException`, are caught or declared, or the code won't compile. Python has no such rule."
+        },
+        {
+          "type": "check",
+          "id": "check-load-missing",
+          "prompt": "No file called `scores.txt` exists. What does `load_scores(\"scores.txt\")` print?",
+          "hint": "Which line raises the exception? Then which blocks run after it?",
+          "options": [
+            {
+              "text": "Cannot find scores.txt, Load attempt finished",
+              "correct": true
+            },
+            {
+              "text": "Load attempt finished, Cannot find scores.txt",
+              "correct": false
+            },
+            {
+              "text": "Cannot find scores.txt",
+              "correct": false
+            },
+            {
+              "text": "Load attempt finished",
+              "correct": false
+            }
+          ],
+          "explain": "Opening the file fails, so the rest of `try` is skipped. The handler prints first, then `finally` runs: with nothing opened, nothing is closed, and the last message prints.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-load-scores",
+            "python": "load_scores(\"scores.txt\")",
+            "java": "loadScores(\"scores.txt\");"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-weekly",
+          "question": "A gym's app stores a member's visits as text. Construct a method `weekly_average(visits_text, weeks)` (Java: `weeklyAverage(String visitsText, int weeks)`). It converts `visits_text` to an integer and prints `Average: ` followed by the whole-number visits per week. If `visits_text` isn't a whole number, it prints `Invalid visits`. If `weeks` is 0, it prints `No weeks recorded`. Whatever happens, it then prints `Check complete`, using a finally block. [5]",
+          "steps": [
+            "Two lines can fail, the conversion and the division, so both go inside `try`, each with its own handler.",
+            "The last message must print every time, so it goes in `finally`. The full method is in the code block below."
+          ],
+          "answer": "The method puts the conversion and the whole-number division inside a try block, which prints the average. A handler for `ValueError` (Java: `NumberFormatException`) prints the invalid message, and one for `ZeroDivisionError` (Java: `ArithmeticException`) prints the no-weeks message. A finally block prints the completion message. It earns all 5 marks: the try block, each handler, the finally block and the average output.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "conversion and division in try; ValueError/NumberFormatException handler; ZeroDivisionError/ArithmeticException handler; finally prints; 5 marks",
+            "requires": [
+              [
+                "inside a try block",
+                "try block"
+              ],
+              [
+                "ValueError",
+                "NumberFormatException"
+              ],
+              [
+                "ZeroDivisionError",
+                "ArithmeticException"
+              ],
+              "finally block",
+              "5 marks"
+            ],
+            "forbids": [
+              "outside the try"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-weekly-average",
+          "python": "def weekly_average(visits_text, weeks):\n    try:\n        visits = int(visits_text)\n        print(\"Average:\", visits // weeks)\n    except ValueError:\n        print(\"Invalid visits\")\n    except ZeroDivisionError:\n        print(\"No weeks recorded\")\n    finally:\n        print(\"Check complete\")",
+          "java": "public static void weeklyAverage(String visitsText, int weeks) {\n    try {\n        int visits = Integer.parseInt(visitsText);\n        System.out.println(\"Average: \" + visits / weeks);\n    } catch (NumberFormatException e) {\n        System.out.println(\"Invalid visits\");\n    } catch (ArithmeticException e) {\n        System.out.println(\"No weeks recorded\");\n    } finally {\n        System.out.println(\"Check complete\");\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-weekly-output",
+          "prompt": "Using the answer above, what does `weekly_average(\"45\", 4)` print?",
+          "hint": "Neither handler runs. Which kind of division is used, and does finally still run?",
+          "options": [
+            {
+              "text": "Average: 11, Check complete",
+              "correct": true
+            },
+            {
+              "text": "Average: 11.25, Check complete",
+              "correct": false
+            },
+            {
+              "text": "Average: 11",
+              "correct": false
+            },
+            {
+              "text": "No weeks recorded, Check complete",
+              "correct": false
+            }
+          ],
+          "explain": "Both lines succeed: `45 // 4` (Java: `45 / 4` on `int` values) gives 11. Then `finally` prints, even though nothing failed. 11.25 would need real division.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-weekly-average",
+            "python": "weekly_average(\"45\", 4)",
+            "java": "weeklyAverage(\"45\", 4);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now the last branch of the flowchart: an exception that no handler matches."
+        },
+        {
+          "type": "code",
+          "id": "code-share-tickets",
+          "python": "def share_tickets(text):\n    try:\n        groups = int(text)\n        print(\"Each group gets\", 100 // groups)\n    except ZeroDivisionError:\n        print(\"No groups\")\n    finally:\n        print(\"Done\")\n    print(\"Next booking\")",
+          "java": "public static void shareTickets(String text) {\n    try {\n        int groups = Integer.parseInt(text);\n        System.out.println(\"Each group gets \" + 100 / groups);\n    } catch (ArithmeticException e) {\n        System.out.println(\"No groups\");\n    } finally {\n        System.out.println(\"Done\");\n    }\n    System.out.println(\"Next booking\");\n}",
+          "caption": "One handler, for dividing by zero, and a finally block."
+        },
+        {
+          "type": "check",
+          "id": "check-share-uncaught",
+          "prompt": "What happens when `share_tickets(\"abc\")` (Java: `shareTickets(\"abc\")`) runs?",
+          "hint": "Which exception does the conversion raise, and does the handler match it?",
+          "options": [
+            {
+              "text": "it prints Done, then stops with an uncaught error",
+              "correct": true
+            },
+            {
+              "text": "it prints No groups, Done, Next booking",
+              "correct": false
+            },
+            {
+              "text": "it prints Done, Next booking",
+              "correct": false
+            },
+            {
+              "text": "it stops with an uncaught error and prints nothing",
+              "correct": false
+            }
+          ],
+          "explain": "`int(\"abc\")` raises `ValueError` (Java: `NumberFormatException`), but the only handler is for dividing by zero, so nothing catches it. `finally` still runs and prints Done, then the error stops the program, so Next booking never prints. A handler runs only for its own exception, and `finally` cleans up but catches nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it prints Done, then stops with an uncaught error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "heading": "Asking again until the input is valid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A booking form won't move on until the number of seats is a whole number. Each wrong entry gets a message and another try."
+        },
+        {
+          "type": "text",
+          "text": "Put the conversion in a `try` inside a loop. If it works, set a flag so the loop stops; if it fails, the handler shows a message and the loop repeats."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-retry",
+          "question": "Without writing code, describe how a program can use exception handling to keep asking a user for the number of seats to book until they enter a whole number. [5]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question wants numbered steps, one sentence per mark. Include the loop and when it stops; each earns a mark."
+          ],
+          "answer": "1. Set a flag, valid, to false. 2. While valid is false, ask the user to enter the number of seats. 3. Inside a try block, convert the entry to an integer, and set valid to true if the conversion works. 4. If the conversion raises an exception, catch it, display a message asking for a whole number, and repeat from step 2. 5. Stop repeating once valid is true, then use the number of seats.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flag false; loop while not valid asking for input; try conversion, set flag; catch, message, repeat; stop when valid",
+            "requires": [
+              "valid, to false",
+              "while valid is false",
+              "try block",
+              [
+                "catch it",
+                "except"
+              ],
+              "repeat from step 2",
+              "once valid is true"
+            ],
+            "forbids": [
+              "finally block sets valid"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A real program reads entries with `input()` (Java: a `Scanner`); here they come from a list (Java: an array) you can trace."
+        },
+        {
+          "type": "code",
+          "id": "code-first-valid",
+          "python": "def first_valid(entries):\n    i = 0\n    valid = False\n    number = -1\n    while not valid and i < len(entries):\n        try:\n            number = int(entries[i])\n            valid = True\n        except ValueError:\n            print(\"Rejected:\", entries[i])\n        i = i + 1\n    return number",
+          "java": "public static int firstValid(String[] entries) {\n    int i = 0;\n    boolean valid = false;\n    int number = -1;\n    while (!valid && i < entries.length) {\n        try {\n            number = Integer.parseInt(entries[i]);\n            valid = true;\n        } catch (NumberFormatException e) {\n            System.out.println(\"Rejected: \" + entries[i]);\n        }\n        i = i + 1;\n    }\n    return number;\n}",
+          "caption": "Returns the first entry that is a whole number, or -1 if none is."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-first-valid",
+          "question": "Trace `print(first_valid([\"six\", \"6.0\", \"6\"]))` (Java: `System.out.println(firstValid(new String[] {\"six\", \"6.0\", \"6\"}));`) in a trace table, then state its output. [4]",
+          "steps": [
+            "Indexes start at 0. The first row is the starting values, then one row per pass, with columns in the order the loop body changes them. Java writes `false` and `true` in lower case.",
+            "$\\begin{array}{c|c|c|l|c} \\text{entries[i]} & \\text{number} & \\text{valid} & \\text{Output} & \\text{i} \\\\ \\hline & -1 & \\text{False} & & 0 \\\\ \\text{\"six\"} & & & \\text{Rejected: six} & 1 \\\\ \\text{\"6.0\"} & & & \\text{Rejected: 6.0} & 2 \\\\ \\text{\"6\"} & 6 & \\text{True} & & 3 \\\\ & & & 6 & \\end{array}$",
+            "Passes 1 and 2: \"six\" and \"6.0\" aren't written as whole numbers, so each conversion fails and the handler prints.",
+            "Pass 3: \"6\" converts, so `number` is 6 and `valid` is true. The loop stops, and 6 is returned and printed."
+          ],
+          "answer": "It prints `Rejected: six`, `Rejected: 6.0`, `6`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-first-valid",
+            "python": "print(first_valid([\"six\", \"6.0\", \"6\"]))",
+            "java": "System.out.println(firstValid(new String[] {\"six\", \"6.0\", \"6\"}));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-first-valid-stop",
+          "prompt": "What does `print(first_valid([\"35\", \"abc\", \"12\"]))` print? (Java: the same call with a `String[]`.)",
+          "hint": "Check the loop condition after the first pass.",
+          "answer": {
+            "value": 35,
+            "tolerance": 0
+          },
+          "explain": "\"35\" converts on the first pass, so `valid` becomes true and the loop stops. \"abc\" is never tried, so only 35 is printed.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-first-valid",
+            "python": "print(first_valid([\"35\", \"abc\", \"12\"]))",
+            "java": "System.out.println(firstValid(new String[] {\"35\", \"abc\", \"12\"}));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python `try`/`except`/`finally`, Java `try`/`catch`/`finally`. After a line in `try` raises an exception, the rest of `try` is skipped and the first matching handler runs. `finally` runs whether `try` finished normally, an exception was caught, or none matched."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Syntax error: breaks the language's grammar; reported before the program runs. Runtime error: a step fails while it runs (integer division by zero, missing file); the program stops unless it is handled. Logic error: valid code with wrong reasoning, so wrong results and no error message of its own."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Points of failure: unexpected input (Python `ValueError`, Java `NumberFormatException`), unavailable resources (`FileNotFoundError`, `FileNotFoundException`) and logic errors."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Exception handling lets a program recover or end cleanly with a clear message, and release resources in `finally`. It can't catch a logic error that raises no exception; testing finds those."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Only lines inside `try` are protected. Put specific handlers before a general `Exception` one; in Java the reverse order doesn't compile."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving the line that can fail outside `try`. Only lines inside the `try` block are protected, so put the conversion, the division or the file opening inside it.",
+    "Expecting the rest of the `try` block to run after an exception. Every line after the failing one is skipped; execution jumps to the handler.",
+    "Thinking `finally` runs only when something goes wrong. It runs after a normal finish too, and even when `try` or a handler returns.",
+    "Catching every exception and doing nothing. The program carries on with wrong data, and the bug is hidden. Catch the specific exception and give a message."
+  ],
+  "examTips": [
+    "In a Paper 2 \"state the output\" question on exception code, mark the line that raises the exception, skip the rest of `try`, run only the matching handler, then `finally`, then the line after the statement.",
+    "When you construct exception handling, name the exact exception for your language (Python `ValueError`, Java `NumberFormatException`) and put every risky line inside `try`.",
+    "To \"explain the role\" of exception handling, link three things in separate sentences: the failure point, what the handler does (catch, message, clean-up), and the effect for the user or the program."
+  ],
+  "readingMinutes": 31
+}

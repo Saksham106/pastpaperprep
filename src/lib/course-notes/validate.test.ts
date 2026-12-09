@@ -239,6 +239,36 @@ describe("verify blocks", () => {
     expect(withBlock(example({ kind: "time", truth: "155", form: "duration" }))).toEqual([]);
   });
 
+  it("checks code blocks and the CS kinds (output, base, boolean)", () => {
+    const code = { type: "code", id: "code-sum", python: "print(3 + 4)", java: "System.out.println(3 + 4);" } as Block;
+    const sql = { type: "code", id: "code-q", sql: "SELECT name FROM Student;" } as Block;
+    const withBlocks = (...extra: Block[]) => {
+      const lesson = clone();
+      blocks(lesson).push(...extra);
+      return run(lesson);
+    };
+    expect(withBlocks(code, example({ kind: "output", truth: "code-sum" }))).toEqual([]);
+    expect(withBlocks(code, numeric({ kind: "output", truth: "code-sum" }))).toEqual([]);
+    expect(withBlocks(example({ kind: "output", truth: "code-sum" }))).toEqual([expect.stringContaining("must be the id of a code block")]);
+    expect(withBlocks(code, example({ kind: "output", truth: "code-sum", python: "print(1)" }))).toEqual([expect.stringContaining("both languages")]);
+    expect(withBlocks(code, example({ kind: "output", truth: "code-sum", setup: "CREATE TABLE t (x);" }))).toEqual([expect.stringContaining("setup is for SQL")]);
+    expect(withBlocks(sql, example({ kind: "output", truth: "code-q", setup: "CREATE TABLE Student (name TEXT);" }))).toEqual([]);
+    expect(withBlocks(sql, example({ kind: "output", truth: "code-q", python: "x", java: "y" }))).toEqual([expect.stringContaining("takes setup")]);
+    const node = { type: "code", id: "code-node", python: "class Node:\n    pass", java: "class Node {\n}" } as Block;
+    expect(withBlocks(node, code, example({ kind: "output", truth: "code-sum", uses: ["code-node"] }))).toEqual([]);
+    expect(withBlocks(node, code, example({ kind: "output", truth: "code-sum", uses: ["code-missing"] }))).toEqual([expect.stringContaining("uses must list")]);
+    expect(withBlocks(code, sql, example({ kind: "output", truth: "code-sum", uses: ["code-q"] }))).toEqual([expect.stringContaining("uses must list")]);
+    expect(withBlocks(node, sql, example({ kind: "output", truth: "code-q", uses: ["code-node"] }))).toEqual([expect.stringContaining("uses is for Python/Java")]);
+    expect(withBlocks({ type: "code", id: "code-one", python: "x = 1" } as Block)).toEqual([expect.stringContaining("python and java together")]);
+    expect(withBlocks({ type: "code", id: "code-two", python: "", java: "int x;" } as Block)).toEqual([expect.stringContaining("python is empty")]);
+    expect(withBlocks({ type: "code", id: "code-three", python: "if x:\n\ty = 1", java: "int x;" } as Block)).toEqual([expect.stringContaining("tab characters")]);
+    expect(withBlock(example({ kind: "base", truth: "11*16 + 6", base: 16 }))).toEqual([]);
+    expect(withBlock(example({ kind: "base", truth: "6", base: 3 }))).toEqual([expect.stringContaining("must be 2, 8, 10 or 16")]);
+    expect(withBlock(example({ kind: "base", truth: "6", base: 16, bits: 8 }))).toEqual([expect.stringContaining("base 2 only")]);
+    expect(withBlock(example({ kind: "boolean", truth: "A AND NOT B", column: true, vars: "A B" }))).toEqual([]);
+    expect(withBlock(example({ kind: "boolean", truth: "A", column: true, minimal: true }))).toEqual([expect.stringContaining("not both")]);
+  });
+
   it("rejects an unknown kind, an empty truth, missing or unknown options", () => {
     expect(withBlock(example({ kind: "magic", truth: "1" }))).toEqual([expect.stringContaining("unknown verify kind magic")]);
     expect(withBlock(example({ kind: "exact", truth: " " }))).toEqual([expect.stringContaining("needs a non-empty truth")]);

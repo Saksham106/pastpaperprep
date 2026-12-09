@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.9",
+  "slug": "queues",
+  "title": "Queues",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[queue|queue]] is first in, first out: items join at the rear and leave from the front, in the order they went in. Learn its four operations, how the way it is built changes their speed and memory use, and when a queue is the right [[data-structure|data structure]] for a problem.",
+  "goals": [
+    {
+      "text": "Explain how a [[queue|queue]] works as first in, first out (FIFO), and how it differs from a [[stack|stack]].",
+      "bullets": [
+        "B2.2.4"
+      ]
+    },
+    {
+      "text": "Use [[enqueue|enqueue]], [[dequeue|dequeue]], front and isEmpty, and sketch a queue after a sequence of operations.",
+      "bullets": [
+        "B2.2.4"
+      ]
+    },
+    {
+      "text": "Construct and trace code that uses a queue's operations, in Python or Java.",
+      "bullets": [
+        "B2.2.4"
+      ]
+    },
+    {
+      "text": "Explain how the way a queue is built affects the time and memory its operations use.",
+      "bullets": [
+        "B2.2.4"
+      ]
+    },
+    {
+      "text": "Judge whether a queue fits a problem, and say why when it does not.",
+      "bullets": [
+        "B2.2.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.5",
+    "6.6",
+    "6.8",
+    "6.13"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "FIFO",
+    "queue data structure",
+    "enqueue and dequeue",
+    "circular queue",
+    "queue python",
+    "queue java",
+    "stack vs queue"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-static",
+      "prompt": "A program creates an array with room for exactly 50 items. What kind of data structure is it?",
+      "hint": "Can the array get bigger once it exists?",
+      "options": [
+        {
+          "text": "a static data structure",
+          "correct": true
+        },
+        {
+          "text": "a dynamic data structure",
+          "correct": false
+        }
+      ],
+      "explain": "Its size is fixed when it is created, so it is static, even though the values in it can change. Revise it in {{lesson:6.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a static data structure"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stack",
+      "prompt": "The values 4, then 7, then 1 are pushed onto an empty stack. Which value does the first pop return?",
+      "hint": "A stack is last in, first out.",
+      "options": [
+        {
+          "text": "1, the last value pushed",
+          "correct": true
+        },
+        {
+          "text": "4, the first value pushed",
+          "correct": false
+        },
+        {
+          "text": "7, the middle value",
+          "correct": false
+        }
+      ],
+      "explain": "Pop takes the top item, which is the one pushed most recently: 1. Revise it in {{lesson:6.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "1, the last value pushed"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-remove-first",
+      "prompt": "A list holds `[\"Ana\", \"Bo\", \"Cy\"]`. Its first item is removed (Python `del names[0]`, Java `names.remove(0)`). What is the index of `\"Bo\"` now?",
+      "hint": "Indexes start at 0, and the list closes the gap.",
+      "answer": {
+        "value": 0,
+        "tolerance": 0
+      },
+      "explain": "`\"Bo\"` was at index 1. Every item after the removed one moves up one place, so it is now at index 0. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1 - 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fifo",
+      "heading": "A queue: first in, first out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a ticket kiosk, people are served in the order they arrive: newcomers join the back of the line, and the person at the front is served next."
+        },
+        {
+          "type": "definition",
+          "term": "queue",
+          "statement": "A data structure where new items join at one end, the rear, and leave from the other end, the front. They come out in the order they went in: first in, first out (FIFO).",
+          "plain": "Join at the back, leave from the front."
+        },
+        {
+          "type": "text",
+          "text": "In a [[queue|queue]], only the front item can be removed, and new items can only go behind the rear item. To reach an item in the middle, everything in front of it has to leave first."
+        },
+        {
+          "type": "figure",
+          "id": "6-9-queue-ends",
+          "alt": "A row of four cells labelled queue, with the indexes 0 to 3 written above them. The values are Lia at index 0, Ben at index 1, Oto at index 2 and Raf at index 3. An arrow labelled front points up at index 0, Lia, and an arrow labelled rear points up at index 3, Raf.",
+          "caption": "Figure 1. Lia arrived first, so Lia leaves first. A new item would join after Raf."
+        },
+        {
+          "type": "text",
+          "text": "A [[stack|stack]] ({{lesson:6.8}}) is the opposite. It adds and removes items at the same end, the top, so the newest item leaves first: last in, first out (LIFO)."
+        },
+        {
+          "type": "example",
+          "id": "ex-stack-vs-queue",
+          "question": "Distinguish between a stack and a queue. [2]",
+          "steps": [
+            "Name both structures in every point, joined by \"whereas\".",
+            "One point on the order items leave in; one on which ends are used."
+          ],
+          "answer": "In a queue the item removed is the one that has waited longest (FIFO), whereas in a stack it is the one added most recently (LIFO). A queue adds items at the rear and removes them from the front, whereas a stack adds and removes items at the same end, the top.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "queue removes the oldest (FIFO), stack the newest (LIFO); queue uses two ends, stack one end, the top",
+            "requires": [
+              [
+                "FIFO",
+                "first in, first out"
+              ],
+              [
+                "LIFO",
+                "last in, first out"
+              ],
+              "whereas",
+              "rear",
+              "front",
+              "same end"
+            ],
+            "forbids": [
+              "queue is LIFO",
+              "stack is FIFO"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-items",
+          "prompt": "6, then 3, then 8 are added to an empty stack and to an empty queue. One value is then removed from each. Which values come out?",
+          "hint": "Which end does each structure remove from?",
+          "options": [
+            {
+              "text": "the queue gives 6, the stack gives 8",
+              "correct": true
+            },
+            {
+              "text": "the queue gives 8, the stack gives 6",
+              "correct": false
+            },
+            {
+              "text": "both give 6",
+              "correct": false
+            },
+            {
+              "text": "both give 8",
+              "correct": false
+            }
+          ],
+          "explain": "The queue is FIFO, so 6, the first in, leaves first. The stack is LIFO, so 8, the last in, leaves first. The other options swap FIFO and LIFO, or forget that the two remove from different ends.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the queue gives 6, the stack gives 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "heading": "Enqueue, dequeue, front and isEmpty",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ride's app tracks its waiting line: add riders, send the next one on, show who is next, and tell when nobody is waiting."
+        },
+        {
+          "type": "definition",
+          "term": "enqueue",
+          "statement": "The queue operation that adds an item at the rear of a queue, behind every item already in it.",
+          "plain": "Join at the back."
+        },
+        {
+          "type": "definition",
+          "term": "dequeue",
+          "statement": "The queue operation that removes the item at the front of a queue and returns it. The queue must not be empty.",
+          "plain": "Take the first one out."
+        },
+        {
+          "type": "text",
+          "text": "front. Returns the item at the front without removing it, so the queue is unchanged. Some books call it [[peek|peek]]."
+        },
+        {
+          "type": "text",
+          "text": "isEmpty. Returns true if the queue holds no items, and false otherwise. In Python code it is written `is_empty`."
+        },
+        {
+          "type": "text",
+          "text": "Dequeue or front on an empty queue has nothing to return. This is underflow, and in the code below it stops the program with an error, so check isEmpty first."
+        },
+        {
+          "type": "text",
+          "text": "The class below builds a queue on a Python [[list|list]] or a Java `ArrayList`, with the front at index 0. You only call its [[method|methods]] here: `q.enqueue(x)` runs enqueue on the queue `q`. Writing classes is taught in {{lesson:7.3}}."
+        },
+        {
+          "type": "code",
+          "id": "code-queue",
+          "python": "class Queue:\n    def __init__(self):\n        self.items = []               # index 0 is the front\n\n    def enqueue(self, item):\n        self.items.append(item)       # join at the rear\n\n    def dequeue(self):\n        first = self.items[0]\n        del self.items[0]             # every other item moves up one place\n        return first\n\n    def front(self):\n        return self.items[0]          # look, but don't remove\n\n    def is_empty(self):\n        return len(self.items) == 0",
+          "java": "class Queue {\n    ArrayList<String> items = new ArrayList<>();   // index 0 is the front\n\n    void enqueue(String item) {\n        items.add(item);                // join at the rear\n    }\n\n    String dequeue() {\n        return items.remove(0);         // every other item moves up one place\n    }\n\n    String front() {\n        return items.get(0);            // look, but don't remove\n    }\n\n    boolean isEmpty() {\n        return items.size() == 0;\n    }\n}",
+          "caption": "A queue of strings built on a list (Python) or an ArrayList (Java). Index 0 is the front."
+        },
+        {
+          "type": "code",
+          "id": "code-ride-calls",
+          "python": "q = Queue()\nq.enqueue(\"Noor\")\nq.enqueue(\"Tom\")\nq.enqueue(\"Ada\")\nprint(q.dequeue())\nq.enqueue(\"Ivo\")\nprint(q.front())",
+          "java": "Queue q = new Queue();\nq.enqueue(\"Noor\");\nq.enqueue(\"Tom\");\nq.enqueue(\"Ada\");\nSystem.out.println(q.dequeue());\nq.enqueue(\"Ivo\");\nSystem.out.println(q.front());",
+          "caption": "Using the queue: three riders join, one is sent on, one more joins."
+        },
+        {
+          "type": "text",
+          "text": "Trace of the code above: one row per operation, with the queue listed from front to rear."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{operation} & \\text{queue, front to rear} & \\text{Output} \\\\ \\hline \\text{enqueue(\"Noor\")} & \\text{\"Noor\"} & \\\\ \\text{enqueue(\"Tom\")} & \\text{\"Noor\", \"Tom\"} & \\\\ \\text{enqueue(\"Ada\")} & \\text{\"Noor\", \"Tom\", \"Ada\"} & \\\\ \\text{dequeue()} & \\text{\"Tom\", \"Ada\"} & \\text{Noor} \\\\ \\text{enqueue(\"Ivo\")} & \\text{\"Tom\", \"Ada\", \"Ivo\"} & \\\\ \\text{front()} & & \\text{Tom} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Dequeue returns `Noor`, the first rider to join. Front then shows `Tom` but leaves him in the queue."
+        },
+        {
+          "type": "mistake",
+          "text": "Treating front as a removal. It only looks at the front item; after `front()` the queue is exactly as it was."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-queue",
+          "question": "An empty queue `q` receives these operations in order: `enqueue(\"Bea\")`, `enqueue(\"Cal\")`, `dequeue()`, `enqueue(\"Dev\")`, `enqueue(\"Eli\")`, `dequeue()`, `enqueue(\"Fay\")`. Sketch the queue after the last operation, labelling its front and rear. [2]",
+          "steps": [
+            "Work one operation at a time. Enqueue adds at the rear; dequeue removes from the front.",
+            "$\\begin{array}{l|l} \\text{operation} & \\text{queue, front to rear} \\\\ \\hline \\text{enqueue(\"Bea\")} & \\text{\"Bea\"} \\\\ \\text{enqueue(\"Cal\")} & \\text{\"Bea\", \"Cal\"} \\\\ \\text{dequeue()} & \\text{\"Cal\"} \\\\ \\text{enqueue(\"Dev\")} & \\text{\"Cal\", \"Dev\"} \\\\ \\text{enqueue(\"Eli\")} & \\text{\"Cal\", \"Dev\", \"Eli\"} \\\\ \\text{dequeue()} & \\text{\"Dev\", \"Eli\"} \\\\ \\text{enqueue(\"Fay\")} & \\text{\"Dev\", \"Eli\", \"Fay\"} \\end{array}$",
+            "The first dequeue removes `Bea`, the oldest item; the second removes `Cal`. Draw the three items left in a row and label both ends."
+          ],
+          "answer": "Front to rear, the queue holds `Dev Eli Fay`, with `Dev` labelled front and `Fay` labelled rear.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-queue",
+            "python": "q = Queue()\nq.enqueue(\"Bea\")\nq.enqueue(\"Cal\")\nq.dequeue()\nq.enqueue(\"Dev\")\nq.enqueue(\"Eli\")\nq.dequeue()\nq.enqueue(\"Fay\")\nwhile not q.is_empty():\n    print(q.dequeue(), end=\" \")\nprint()",
+            "java": "Queue q = new Queue();\nq.enqueue(\"Bea\");\nq.enqueue(\"Cal\");\nq.dequeue();\nq.enqueue(\"Dev\");\nq.enqueue(\"Eli\");\nq.dequeue();\nq.enqueue(\"Fay\");\nwhile (!q.isEmpty()) {\n    System.out.print(q.dequeue() + \" \");\n}\nSystem.out.println();"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-front-after",
+          "prompt": "An empty queue `q` receives: `enqueue(\"Ola\")`, `enqueue(\"Pat\")`, `dequeue()`, `enqueue(\"Ray\")`, `dequeue()`, `enqueue(\"Sid\")`. What does `print(q.front())` print?",
+          "hint": "Write the queue down after every operation. Which item has waited longest?",
+          "options": [
+            {
+              "text": "Ray",
+              "correct": true
+            },
+            {
+              "text": "Ola",
+              "correct": false
+            },
+            {
+              "text": "Pat",
+              "correct": false
+            },
+            {
+              "text": "Sid",
+              "correct": false
+            }
+          ],
+          "explain": "The two dequeues remove `Ola` and then `Pat`, leaving `Ray` then `Sid`, so the front is `Ray`. `Sid` is the rear, the newest item (a stack would give that). `Ola` and `Pat` have already left.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-queue",
+            "python": "q = Queue()\nq.enqueue(\"Ola\")\nq.enqueue(\"Pat\")\nq.dequeue()\nq.enqueue(\"Ray\")\nq.dequeue()\nq.enqueue(\"Sid\")\nprint(q.front())",
+            "java": "Queue q = new Queue();\nq.enqueue(\"Ola\");\nq.enqueue(\"Pat\");\nq.dequeue();\nq.enqueue(\"Ray\");\nq.dequeue();\nq.enqueue(\"Sid\");\nSystem.out.println(q.front());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-serve",
+          "question": "A queue `q` holds the names of people waiting. Construct a method `serve(q, n)` that serves up to `n` people. For each person served it removes them from the queue and prints `Serving` followed by their name. It stops after `n` people, or sooner if the queue becomes empty. It then prints `No one waiting` if the queue is empty, or otherwise `Next:` followed by the name at the front, who stays in the queue. Use only the queue's operations. [6]",
+          "steps": [
+            "Counter: set `served` to 0. (1 mark)",
+            "Loop while `served` is less than `n` and the queue is not empty; without the isEmpty test a short queue underflows. (1 mark)",
+            "In the loop, dequeue and print the name (1 mark), then add 1 to `served` (1 mark).",
+            "After the loop, print `No one waiting` if isEmpty is true (1 mark); otherwise print the name from front, not dequeue, so that person stays (1 mark).",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `served` to 0 and loops while `served` is below `n` and the queue is not empty. Each pass dequeues and prints a name, then adds 1 to `served`. After the loop it prints `No one waiting` if isEmpty is true, or else uses front to print the next name without removing it. This earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "counter from 0; loop while served < n and not empty; dequeue and print; add 1; isEmpty test after loop; front for the next name; 6 marks",
+            "requires": [
+              [
+                "`served` to 0",
+                "served to 0"
+              ],
+              [
+                "the queue is not empty",
+                "not empty"
+              ],
+              "dequeues",
+              "adds 1",
+              "isEmpty",
+              [
+                "without removing",
+                "uses front"
+              ],
+              "6 marks"
+            ],
+            "forbids": [
+              "pop",
+              "len("
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-serve",
+          "python": "def serve(q, n):\n    served = 0\n    while served < n and not q.is_empty():\n        print(\"Serving\", q.dequeue())\n        served = served + 1\n    if q.is_empty():\n        print(\"No one waiting\")\n    else:\n        print(\"Next:\", q.front())",
+          "java": "static void serve(Queue q, int n) {\n    int served = 0;\n    while (served < n && !q.isEmpty()) {\n        System.out.println(\"Serving \" + q.dequeue());\n        served = served + 1;\n    }\n    if (q.isEmpty()) {\n        System.out.println(\"No one waiting\");\n    } else {\n        System.out.println(\"Next: \" + q.front());\n    }\n}",
+          "caption": "Answer to the example above: `serve` (Java: a static method), using the Queue class."
+        },
+        {
+          "type": "check",
+          "id": "check-serve",
+          "prompt": "`q` holds `Pia` then `Quin` (front to rear). What does `serve(q, 3)` print?",
+          "hint": "How many times can the loop run before the queue is empty?",
+          "options": [
+            {
+              "text": "Serving Pia Serving Quin No one waiting",
+              "correct": true
+            },
+            {
+              "text": "Serving Pia Serving Quin Next: Quin",
+              "correct": false
+            },
+            {
+              "text": "Serving Quin Serving Pia No one waiting",
+              "correct": false
+            },
+            {
+              "text": "Serving Pia Next: Quin",
+              "correct": false
+            }
+          ],
+          "explain": "After two people the queue is empty, so the loop stops before a third dequeue and prints `No one waiting`. `Next: Quin` forgets Quin has left; serving Quin first is LIFO; stopping after one ignores `n`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-serve",
+            "uses": [
+              "code-queue"
+            ],
+            "python": "q = Queue()\nq.enqueue(\"Pia\")\nq.enqueue(\"Quin\")\nserve(q, 3)",
+            "java": "Queue q = new Queue();\nq.enqueue(\"Pia\");\nq.enqueue(\"Quin\");\nserve(q, 3);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "heading": "Performance and memory",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a real line, everyone shuffles forward each time someone is served. The list-based queue above does the same, and that costs time."
+        },
+        {
+          "type": "text",
+          "text": "[[dequeue|Dequeue]] removes [[index-array|index]] 0, so every remaining item moves up one place: with n items, n − 1 moves. Its time grows with n, so it is O(n) in [[big-o-notation|Big O notation]]. [[enqueue|Enqueue]] adds at the end, where nothing moves, so it is O(1) on average; front and isEmpty are O(1)."
+        },
+        {
+          "type": "text",
+          "text": "Better: leave the items where they are and move the front instead. A fixed-size [[array|array]] keeps two numbers, `head`, the index of the front item, and `count`, the number of items. Dequeue adds 1 to `head`; enqueue writes to the slot after the rear item."
+        },
+        {
+          "type": "text",
+          "text": "Moving `head` forward leaves empty slots at the start of the array. A circular queue reuses them: when an index passes the last slot, it wraps round to index 0. The remainder operator `%` (the same in Python and Java for numbers that aren't negative) does the wrapping."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{slot for the next enqueue} = (\\text{head} + \\text{count}) \\bmod \\text{capacity}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "After a dequeue, `head` becomes $(\\text{head} + 1) \\bmod \\text{capacity}$. Here capacity is the array's length, fixed when the queue is created."
+        },
+        {
+          "type": "figure",
+          "id": "6-9-circular-queue",
+          "alt": "A row of six cells labelled items, the array of a circular queue, with the indexes 0 to 5 written above them. Index 0 holds Fir, index 1 holds Yew, indexes 2 and 3 are empty and greyed out, index 4 holds Oak and index 5 holds Elm. An arrow labelled front points up at index 4, Oak, and an arrow labelled rear points up at index 1, Yew.",
+          "caption": "Figure 2. A circular queue with capacity 6, `head` = 4 and `count` = 4. Front to rear it holds Oak, Elm, Fir, Yew; the rear has wrapped round to index 1."
+        },
+        {
+          "type": "code",
+          "id": "code-circular",
+          "python": "class CircularQueue:\n    def __init__(self, capacity):\n        self.items = [None] * capacity\n        self.head = 0                 # index of the front item\n        self.count = 0                # number of items in the queue\n\n    def is_empty(self):\n        return self.count == 0\n\n    def is_full(self):\n        return self.count == len(self.items)\n\n    def enqueue(self, item):\n        if self.is_full():\n            return False              # overflow: no free slot\n        slot = (self.head + self.count) % len(self.items)\n        self.items[slot] = item\n        self.count = self.count + 1\n        return True\n\n    def dequeue(self):\n        if self.is_empty():\n            return None               # underflow: nothing to remove\n        item = self.items[self.head]\n        self.items[self.head] = None\n        self.head = (self.head + 1) % len(self.items)\n        self.count = self.count - 1\n        return item\n\n    def front(self):\n        return self.items[self.head]",
+          "java": "class CircularQueue {\n    String[] items;\n    int head = 0;                       // index of the front item\n    int count = 0;                      // number of items in the queue\n\n    CircularQueue(int capacity) {\n        items = new String[capacity];\n    }\n\n    boolean isEmpty() {\n        return count == 0;\n    }\n\n    boolean isFull() {\n        return count == items.length;\n    }\n\n    boolean enqueue(String item) {\n        if (isFull()) {\n            return false;               // overflow: no free slot\n        }\n        int slot = (head + count) % items.length;\n        items[slot] = item;\n        count = count + 1;\n        return true;\n    }\n\n    String dequeue() {\n        if (isEmpty()) {\n            return null;                // underflow: nothing to remove\n        }\n        String item = items[head];\n        items[head] = null;\n        head = (head + 1) % items.length;\n        count = count - 1;\n        return item;\n    }\n\n    String front() {\n        return items[head];\n    }\n}",
+          "caption": "A circular queue on a fixed-size array. Enqueue returns false when the queue is full; dequeue returns None (Java: null) when it is empty."
+        },
+        {
+          "type": "text",
+          "text": "Trace from Figure 2, printing each dequeued item; `slot` is where an enqueue writes."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|l} \\text{operation} & \\text{head} & \\text{count} & \\text{slot} & \\text{Output} \\\\ \\hline \\text{start (Figure 2)} & 4 & 4 & & \\\\ \\text{enqueue(\"Ash\")} & & 5 & 2 & \\\\ \\text{dequeue()} & 5 & 4 & & \\text{Oak} \\\\ \\text{dequeue()} & 0 & 3 & & \\text{Elm} \\\\ \\text{enqueue(\"Bay\")} & & 4 & 3 & \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The second dequeue moves `head` from 5 to $(5 + 1) \\bmod 6 = 0$: the front wraps round. No item ever moves, so all four operations are O(1)."
+        },
+        {
+          "type": "text",
+          "text": "A full circular queue can't take another item: overflow. `enqueue` checks `is_full` (Java: `isFull`) first and returns false instead of overwriting the front item."
+        },
+        {
+          "type": "example",
+          "id": "ex-circular-trace",
+          "question": "A `CircularQueue` is created with capacity 5. Then `enqueue` runs for `\"Cam\"`, `\"Dee\"`, `\"Eve\"` and `\"Flo\"`, `dequeue` runs twice, and `enqueue` runs for `\"Gil\"`, `\"Hal\"` and `\"Ira\"`. Trace `head`, `count` and the slot each enqueue uses, and state what `print(q.head, q.count)` outputs (Java: `System.out.println(q.head + \" \" + q.count);`). [4]",
+          "steps": [
+            "Start with `head` = 0 and `count` = 0. Each enqueue writes to $(\\text{head} + \\text{count}) \\bmod 5$; each dequeue adds 1 to `head`, wrapping at 5.",
+            "$\\begin{array}{l|c|c|c} \\text{operation} & \\text{head} & \\text{count} & \\text{slot} \\\\ \\hline \\text{start} & 0 & 0 & \\\\ \\text{enqueue(\"Cam\")} & & 1 & 0 \\\\ \\text{enqueue(\"Dee\")} & & 2 & 1 \\\\ \\text{enqueue(\"Eve\")} & & 3 & 2 \\\\ \\text{enqueue(\"Flo\")} & & 4 & 3 \\\\ \\text{dequeue()} & 1 & 3 & \\\\ \\text{dequeue()} & 2 & 2 & \\\\ \\text{enqueue(\"Gil\")} & & 3 & 4 \\\\ \\text{enqueue(\"Hal\")} & & 4 & 0 \\\\ \\text{enqueue(\"Ira\")} & & 5 & 1 \\end{array}$",
+            "`Hal` goes to $(2 + 3) \\bmod 5 = 0$ and `Ira` to $(2 + 4) \\bmod 5 = 1$: both wrap round to slots freed by the dequeues.",
+            "`count` is now 5, the capacity, so the queue is full: one more enqueue would return false."
+          ],
+          "answer": "It prints `2 5`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-circular",
+            "python": "q = CircularQueue(5)\nfor name in [\"Cam\", \"Dee\", \"Eve\", \"Flo\"]:\n    q.enqueue(name)\nq.dequeue()\nq.dequeue()\nfor name in [\"Gil\", \"Hal\", \"Ira\"]:\n    q.enqueue(name)\nprint(q.head, q.count)",
+            "java": "CircularQueue q = new CircularQueue(5);\nString[] first = {\"Cam\", \"Dee\", \"Eve\", \"Flo\"};\nfor (String name : first) {\n    q.enqueue(name);\n}\nq.dequeue();\nq.dequeue();\nString[] more = {\"Gil\", \"Hal\", \"Ira\"};\nfor (String name : more) {\n    q.enqueue(name);\n}\nSystem.out.println(q.head + \" \" + q.count);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Memory. Every build needs memory for the n items it holds; what differs is how much is reserved, and when."
+        },
+        {
+          "type": "text",
+          "text": "The circular queue is a [[static-data-structure|static data structure]]: its whole capacity is reserved at creation, even when nearly empty, and it can't grow. The list version is a [[dynamic-data-structure|dynamic data structure]]: it grows and shrinks with the queue and fills only if memory runs out, but its dequeue is O(n)."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-dequeue",
+          "question": "Explain why dequeue in the list-based queue takes longer as the queue grows, while dequeue in the circular queue does not. [4]",
+          "steps": [
+            "Cause, mechanism, effect: one link per sentence, and a Big O for each version."
+          ],
+          "answer": "In the list-based queue the front item is at index 0, so removing it makes every remaining item shift up one place. With n items that is n − 1 moves, so dequeue is O(n) and gets slower as the queue grows. The circular queue never moves items: dequeue just adds 1 to the head index, wrapping round with mod. That is the same small amount of work for any number of items, so it is O(1).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "list: front at index 0, removal shifts the other items, n - 1 moves, O(n); circular: no items move, head index + 1 with wrap, O(1)",
+            "requires": [
+              "index 0",
+              "shift",
+              "O(n)",
+              [
+                "head index",
+                "head"
+              ],
+              "O(1)"
+            ],
+            "forbids": [
+              "circular queue is O(n)"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rear-at-zero",
+          "prompt": "A programmer builds a queue on a list the other way round: enqueue inserts each new item at index 0, and dequeue removes the last item. Which operation is now O(n)?",
+          "hint": "Which operation makes other items move?",
+          "options": [
+            {
+              "text": "enqueue, as every item shifts one place to make room",
+              "correct": true
+            },
+            {
+              "text": "dequeue, as every item shifts one place to close the gap",
+              "correct": false
+            },
+            {
+              "text": "both, as every operation on a list visits each item",
+              "correct": false
+            },
+            {
+              "text": "neither, as the list does the moving",
+              "correct": false
+            }
+          ],
+          "explain": "Inserting at index 0 pushes every item one place along, so enqueue is O(n); removing the last item moves nothing, so dequeue is O(1). A list doesn't visit every item on every operation, and moving items still takes time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "enqueue, as every item shifts one place to make room"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-next-slot",
+          "prompt": "A circular queue has capacity 8, `head` = 6 and `count` = 3. Which index does the next enqueue write to?",
+          "hint": "Count on from the front item; after index 7 comes index 0.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "The items are in slots 6, 7 and 0, so the next free slot is $(6 + 3) \\bmod 8 = 1$. Writing to slot 9 would be outside the array.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Mod(6 + 3, 8)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-full",
+          "prompt": "`q = CircularQueue(3)`. The program tries to enqueue `\"Ida\"`, `\"Jon\"`, `\"Kim\"` and `\"Leo\"`, then calls `q.dequeue()` once and enqueues `\"Max\"`. What does `print(q.front())` print?",
+          "hint": "What does enqueue do when `count` equals the capacity?",
+          "options": [
+            {
+              "text": "Jon",
+              "correct": true
+            },
+            {
+              "text": "Ida",
+              "correct": false
+            },
+            {
+              "text": "Leo",
+              "correct": false
+            },
+            {
+              "text": "Max",
+              "correct": false
+            }
+          ],
+          "explain": "After `Kim` the queue is full, so enqueuing `Leo` returns false and `Leo` is never stored. The dequeue removes `Ida`; `Max` joins at the rear, so the front is `Jon`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-circular",
+            "python": "q = CircularQueue(3)\nfor name in [\"Ida\", \"Jon\", \"Kim\", \"Leo\"]:\n    q.enqueue(name)\nq.dequeue()\nq.enqueue(\"Max\")\nprint(q.front())",
+            "java": "CircularQueue q = new CircularQueue(3);\nString[] names = {\"Ida\", \"Jon\", \"Kim\", \"Leo\"};\nfor (String name : names) {\n    q.enqueue(name);\n}\nq.dequeue();\nq.enqueue(\"Max\");\nSystem.out.println(q.front());"
+          }
+        },
+        {
+          "type": "text",
+          "text": "For your IA, the libraries have fast queues: Python's `collections.deque` (`append` and `popleft`) and Java's `ArrayDeque` (`offer`, `poll` and `peek`). Exams can ask you to build one yourself, so learn the versions above."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, a queue can also be built from a linked list that keeps track of its first and last items, so enqueue and dequeue are both O(1) without a fixed capacity.",
+          "lesson": "8.3"
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "When a queue fits a problem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school's 3D printer takes jobs from a whole class, but prints one at a time. Jobs sent while it is busy have to wait somewhere, in order."
+        },
+        {
+          "type": "text",
+          "text": "A queue fits when items must be handled in the order they arrived. It is most useful when they can arrive faster than they are handled: the queue holds them until their turn, acting as a buffer."
+        },
+        {
+          "type": "text",
+          "text": "Common uses: print jobs waiting for a printer, key presses waiting to be read, requests waiting for a web server, and processes waiting for the CPU ({{lesson:1.13}})."
+        },
+        {
+          "type": "text",
+          "text": "When a queue doesn't fit. Order of arrival isn't the order of handling: a hospital treats the most urgent patient first. Items must leave from the middle: a customer who gives up waiting. The newest item is needed first: an undo button needs a stack. Any item must be reached by its position: use an array or list."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-tickets",
+          "question": "A concert-ticket website receives bursts of thousands of purchase requests in the first minutes of a sale. One server handles the requests one at a time. The developers plan to hold waiting requests in a queue built on a fixed-size circular array. Evaluate this plan. [6]",
+          "steps": [
+            "Link each point to the scenario: bursts, one server, fixed size.",
+            "Give advantages, then limitations, then a judgement."
+          ],
+          "answer": "A queue is FIFO, so requests are handled in the order they arrived, which is fair to buyers. It acts as a buffer: requests that arrive while the server is busy wait their turn instead of being lost. With a circular array, enqueue and dequeue are O(1), so the queue stays fast even with thousands waiting. However, a fixed-size array can become full during a burst, so new requests would be refused (overflow), and a large capacity reserves memory even when the site is quiet. A buyer who leaves can't be removed from the middle of the queue, so the server must skip their request when it reaches the front. Overall the plan suits the scenario, because arrival order matters and requests arrive faster than they are handled, provided the capacity covers the largest expected burst.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "FIFO fair order; buffer for bursts; O(1) operations; can fill up, overflow, reserved memory; can't remove from the middle; judgement with condition",
+            "requires": [
+              [
+                "FIFO",
+                "order they arrived"
+              ],
+              "buffer",
+              "O(1)",
+              [
+                "full",
+                "overflow"
+              ],
+              "middle",
+              "Overall"
+            ],
+            "forbids": [
+              "LIFO",
+              "queue is static"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-cancel",
+          "question": "A print queue holds jobs, and each job records the user who sent it. Without writing code, and using only enqueue, dequeue, front and isEmpty, describe the steps to remove every job sent by one user, leaving the other jobs in their original order. [5]",
+          "steps": [
+            "Paper 2's no-code question wants numbered steps, one per mark.",
+            "Only the front job can leave, so every job has to pass through. Say what happens to each one, and when the loop stops."
+          ],
+          "answer": "1. Create an empty temporary queue. 2. While the print queue is not empty, dequeue the job at its front. 3. If that job was sent by the user, discard it; otherwise enqueue it onto the temporary queue. 4. Repeat from step 2 until the print queue is empty. 5. Then, while the temporary queue is not empty, dequeue each job from it and enqueue it back onto the print queue; the jobs keep their original order because both queues are FIFO.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temporary queue; dequeue each job while not empty; discard the user's jobs, enqueue the rest onto temp; repeat until empty; move temp back; order kept as both FIFO",
+            "requires": [
+              "temporary queue",
+              "not empty",
+              "discard",
+              [
+                "Repeat from step 2",
+                "until the print queue is empty"
+              ],
+              "back onto the print queue",
+              "original order"
+            ],
+            "forbids": [
+              "pop",
+              "push",
+              "reverse"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exam questions also use the two structures in one algorithm, calling stack methods and queue methods together. The method below empties a stack into a queue, then empties the queue back onto the stack."
+        },
+        {
+          "type": "code",
+          "id": "code-reverse",
+          "python": "def reverse(stack):\n    temp = Queue()\n    while len(stack) > 0:\n        temp.enqueue(stack.pop())       # pop the top, join the rear\n    while not temp.is_empty():\n        stack.append(temp.dequeue())    # push, oldest in queue first",
+          "java": "static void reverse(Stack<String> stack) {\n    Queue temp = new Queue();\n    while (!stack.isEmpty()) {\n        temp.enqueue(stack.pop());      // pop the top, join the rear\n    }\n    while (!temp.isEmpty()) {\n        stack.push(temp.dequeue());     // push, oldest in queue first\n    }\n}",
+          "caption": "A stack and a queue in one method, using the Queue class. In Python the stack is a list with its top at the end, so `append` pushes; Java uses `java.util.Stack`."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse",
+          "prompt": "A stack `s` holds `A`, `B`, `C`, with `C` on top. After `reverse(s)`, what does printing the top item of `s` print?",
+          "hint": "Pops come off newest first, and the queue keeps that order. Which item is pushed last?",
+          "options": [
+            {
+              "text": "A",
+              "correct": true
+            },
+            {
+              "text": "C",
+              "correct": false
+            },
+            {
+              "text": "B",
+              "correct": false
+            }
+          ],
+          "explain": "The pops give `C`, `B`, `A`, and the queue keeps that order, so `A` is dequeued and pushed last and ends on top: the stack is reversed. `C` assumes the queue reverses the items again; only the stack reverses them. `B` was in the middle and stays there.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-reverse",
+            "uses": [
+              "code-queue"
+            ],
+            "python": "s = [\"A\", \"B\", \"C\"]\nreverse(s)\nprint(s[-1])",
+            "java": "Stack<String> s = new Stack<>();\ns.push(\"A\");\ns.push(\"B\");\ns.push(\"C\");\nreverse(s);\nSystem.out.println(s.peek());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-structure",
+          "prompt": "Which task suits a queue rather than a stack?",
+          "hint": "Which task handles items oldest first?",
+          "options": [
+            {
+              "text": "sending messages in the order they were written",
+              "correct": true
+            },
+            {
+              "text": "undoing the latest edits in a drawing app",
+              "correct": false
+            },
+            {
+              "text": "going back to the previous web page",
+              "correct": false
+            },
+            {
+              "text": "matching opening and closing brackets",
+              "correct": false
+            }
+          ],
+          "explain": "Messages go out oldest first: FIFO. Undo, the back button and bracket matching need the most recent item first: LIFO, a stack.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sending messages in the order they were written"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-emergency",
+          "prompt": "Why is a plain queue unsuitable for patients waiting in a hospital's emergency department?",
+          "hint": "Is arrival order the order patients should be seen in?",
+          "options": [
+            {
+              "text": "a patient who arrives later may need treatment first",
+              "correct": true
+            },
+            {
+              "text": "a queue can only hold a fixed number of patients",
+              "correct": false
+            },
+            {
+              "text": "a queue is a static data structure",
+              "correct": false
+            },
+            {
+              "text": "dequeue would remove the patient who arrived last",
+              "correct": false
+            }
+          ],
+          "explain": "A queue serves strictly in arrival order, but here urgency decides. A queue can be dynamic, so size and \"static\" are not the reason, and dequeue removes the earliest arrival, not the latest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a patient who arrives later may need treatment first"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Queue: first in, first out (FIFO). Enqueue adds an item at the rear; dequeue removes and returns the front item; front returns the front item without removing it; isEmpty is true when the queue has no items."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Check isEmpty before dequeue or front: on an empty queue they fail (underflow). A fixed-size queue that is full can't take another item (overflow)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Queue on a list or ArrayList with the front at index 0: dequeue is O(n), as every other item shifts; enqueue is O(1) on average. Circular queue on an array: all four operations O(1), but a fixed capacity reserved from the start."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A queue fits items that must be handled in arrival order, often arriving faster than they can be handled (print jobs, key presses, server requests). It doesn't fit when urgency changes the order, items leave from the middle, or the newest item is needed first (a stack)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Removing the newest item from a queue. That is a stack (LIFO); dequeue always takes the item that has waited longest.",
+    "Calling dequeue or front on an empty queue (underflow). Check isEmpty first.",
+    "Computing a circular queue's next slot as head + count with no mod. Past the last slot the index falls outside the array.",
+    "Arguing for or against a queue because it is static or dynamic. Either can implement one; argue from the order items are handled in."
+  ],
+  "examTips": [
+    "\"Outline\" a queue operation: name it and say what it does, which end it works on, and whether it returns the item (dequeue and front do; only dequeue removes it).",
+    "\"Sketch\" a queue: track it one operation at a time, then draw the items in a row with the front and rear labelled.",
+    "Paper 2 \"construct\" with a queue: marks go for using the queue's own operations, a loop controlled by isEmpty, and each step inside the loop, such as moving an item to another structure.",
+    "\"Explain why a queue is (not) suitable\": tie FIFO to the scenario's order of handling, such as arrival order or urgency."
+  ],
+  "readingMinutes": 32
+}

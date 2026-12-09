@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Distinguish between a LAN and a WAN', 'identify characteristics of a PAN' or 'explain how a VPN gives secure access' → for a LAN against a WAN, give the area each covers, then name both in every further point, joined by 'whereas': who owns the links (the organisation's own cables and access points, or links leased from a provider), latency (low on short links, higher over long ones) and who controls security; a PAN is one person's devices within about 10 metres; for a VPN, chain four links: client software connects across the internet to the VPN server, which authenticates the user; all data between them is encrypted, so intercepted data can't be read without the key; the VPN server decrypts it into the LAN; the device then works as though it were on the private network ({{lesson:2.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Evaluate' processing at the edge against in a cloud data centre, or a distributed system against one central server, for a scenario such as smart traffic lights or a blockchain → benefits, each with its effect in the scenario (edge: lower latency, less bandwidth used, local decisions carry on if the link fails; distributed: copies on many computers, so no single point of failure), then limitations (edge: limited processing power, many devices to maintain and secure; distributed: complex, copies hard to keep consistent, agreement slows each update), then a judgement for that scenario with its reason; a bare 'faster' or 'cheaper' is too vague ({{lesson:2.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the function of' a network device, or 'explain how a switch forwards data' → per device, one point per sentence: what it connects, which address or signal it uses, what it does with the data and, if asked, its TCP/IP layer named with the address it reads (switch, NIC and WAP: MAC addresses, network interface layer; router: IP addresses, internet layer; modem: converts digital data to the line's signal and back); for a switch, in order: it records the frame's source MAC address against the arrival port in its MAC address table, reads the destination MAC address, looks it up and forwards the frame out of that port only, or out of every other port if the address isn't in the table yet ({{lesson:2.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why protocols are necessary' or 'explain why a site should use HTTPS rather than HTTP' → protocols: a protocol is a set of rules every device must follow (the data's format, the order of messages, error handling), so devices from different manufacturers understand each other, and without one data is misread or a loss goes unnoticed; HTTPS: HTTP sends data as readable text that anyone intercepting the packets can read, whereas HTTPS encrypts it with TLS, so intercepted packets can't be read, and the browser checks the server's digital certificate, so the data goes to the real site ({{lesson:2.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish between TCP and UDP' or 'explain why this application uses UDP (or TCP)' → to distinguish, name both in every point with 'whereas': set-up (a handshake first, against connectionless), delivery (acknowledgements and resending, against none), order (sequence numbers, against possible out-of-order arrival), overhead and speed; to explain a choice, tie the feature to the scenario: UDP where late data is useless and the next update replaces it (calls, games), because nothing waits for a resend; TCP where every part must arrive, in order (web pages, files, email) ({{lesson:2.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe how DHCP gives a device an IP address' → one mark per message, in order, saying who sends it: discover (the device broadcasts to find a DHCP server), offer (a server offers a free address from its pool, with the subnet mask, default gateway and DNS server address), request (the device broadcasts that it accepts), acknowledge (the server confirms); the address is lent for a lease, not for ever ({{lesson:2.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the function of' one TCP/IP layer, or 'describe how the layers work together to deliver data reliably' → for one layer, a mark for what it does and one for how: what it adds and which device reads it (internet layer: IP addresses, read by routers; network interface layer: frames with MAC addresses, sent as signals over the medium); for all four, go down at the sender (application forms the request; transport splits it into segments with port and sequence numbers; internet adds IP addresses; network interface frames it with MAC addresses and an error check), then up at the receiver as each layer removes its header, and end on reliability: damaged frames are discarded, and TCP acknowledges, resends what is missing and reorders by sequence number ({{lesson:2.3}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Calculate the number of links in a full mesh' → each of the $n$ devices links to the other $n-1$ and each link has two ends, so write $\\frac{n(n-1)}{2}$ with $n$ substituted, e.g. $\\frac{7 \\times 6}{2} = 21$; 'distinguish' or 'evaluate' star, mesh and hybrid topologies → weigh the guide's factors for the setting: reliability (in a star a cut cable loses one device but a failed switch loses all; a mesh reroutes round a failed link), transmission speed, scalability (full-mesh links grow fast), collisions (only on a shared medium, such as one wireless channel) and cost; a star suits a home or small office, a hybrid with a meshed backbone a campus or large organisation; end an evaluation with a judgement ({{lesson:2.4}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe how a DNS server functions' or 'evaluate' an organisation's servers → DNS, one step per sentence: the computer sends the domain name to its resolver; if the resolver has no cached answer, it asks a root server, then the TLD server, then the authoritative name server; the IP address (or an error if the name doesn't exist) goes back, and the browser requests the page from the web server at that address, since DNS never sends the page; to evaluate, name a mechanism and its effect for each factor: scalability (scale up, or scale out behind a load balancer), reliability (redundancy against single points of failure, backups to restore), security (access rights, encryption, patching, internet-facing services kept apart from sensitive data), then judge and suggest an improvement ({{lesson:2.5}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Compare and contrast the client–server and peer-to-peer models' → one similarity first (both let devices share resources such as files), then differences naming both models with 'whereas': who provides resources (a central server, against every peer), who controls security and backups (an administrator centrally, against each user), what one failure costs (the server's service for every client, against only that peer's resources); 'Compare' alone wants similarities only; to 'evaluate' a change of model, tie benefits and drawbacks to the scenario's data, size and budget, then judge ({{lesson:2.6}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how subnetting reduces congestion', 'explain how segmentation improves security' or 'distinguish between a subnet and a VLAN' → congestion, two points each with its effect: broadcasts stay in their own subnet because the router doesn't forward them (provided each subnet has its own switches or VLAN), so each device receives fewer and bandwidth is freed; a broadcast storm or overloaded link stays in one subnet, so the others keep normal speed; security: an attacker is confined to one segment, and traffic between segments must pass a router or firewall whose rules can block it, though the first break-in isn't prevented; subnet against VLAN, with 'whereas': IP address range against switch ports, internet layer against network interface layer, kept apart by a router against inside the switches ({{lesson:2.7}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish between' IPv4 and IPv6, public and private, or static and dynamic IP addresses → name both in every point with 'whereas': IPv4 is 32 bits, four decimal numbers from 0 to 255 with dots, about 4.3 billion addresses (too few, so networks share them through NAT), against IPv6's 128 bits, eight groups of four hexadecimal digits with colons; public is unique on the internet and routed across it, against private, unique only within its LAN, reused elsewhere and not routed; static is fixed, for servers and printers others must find, against dynamic, leased by DHCP from a pool and liable to change ({{lesson:2.8}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how NAT lets devices share one public IP address' or 'explain one function of NAT in a firewall' → sharing, four links: a device's packet leaves with its private address and port as the source; the router swaps in its public IP address and a new port and records the pair in its NAT table; the reply comes back to that public address and port; the router looks up the port, puts back the private address and forwards the reply; security, one function followed through: outsiders see only the public address, an unrequested incoming packet matches no table row or port-forwarding rule and is dropped, so inside devices can't be reached directly; NAT inspects no contents, which is why the firewall's rules are still needed ({{lesson:2.8}}, {{lesson:2.12}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'List advantages of fibre optic over twisted pair', 'distinguish between media in terms of' a factor, or 'explain why wireless speed varies' → for a list, a different factor per point: higher bandwidth; lower attenuation, so one run reaches kilometres against about 100 m; immune to electrical interference; harder to tap; for 'distinguish', keep to the factor named, both media in every sentence with 'whereas'; for wireless speed, give wireless causes only: distance and walls weaken the signal, the access point's bandwidth is shared among more devices at busy times, and other radio devices interfere ({{lesson:2.9}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the process of packet switching' or 'state what a packet contains' → in order, one point per mark: the data is split into packets; each gets a header with the source and destination IP addresses and a sequence number; each packet is sent independently, every router checking it and forwarding it on the best route available, so packets may take different routes and arrive out of order; the receiver reassembles them by sequence number and acknowledges them, and only missing or damaged packets are resent; for contents, name items (destination IP address, source IP address, sequence number, hop limit, the payload, an error-check value), never just 'the address' ({{lesson:2.10}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe static routing', 'explain how dynamic routing handles a failed link' or 'evaluate' a routing choice → static: an administrator works out the routes and types them into each router's routing table (destination network and next hop), and they stay fixed until edited; dynamic, in order: routers detect the failure, send updates to their neighbours, recalculate and change their routing tables, and converge on the new path with no administrator; to evaluate, use the factors the scenario stresses from configuration, maintenance, complexity, resource use, convergence, scalability and network size, then judge: static suits a small, stable network with one path out, dynamic a large one with spare paths ({{lesson:2.11}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the role of a firewall', 'outline two ways a firewall protects a network' or 'discuss its effectiveness' → role: it inspects incoming and outgoing traffic, compares each packet with its rules from the top (the first match decides, otherwise the default rule, usually block) and allows or blocks it; for 'two ways', name a method (packet filtering, stateful inspection, a whitelist, NAT) and say what it achieves; for effectiveness, strengths tied to the scenario, then limits (traffic that never crosses it, such as USB sticks or laptops at home; harm arriving on allowed ports, such as email attachments; wrong rules), then a judgement ({{lesson:2.12}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe' a network vulnerability or 'suggest' countermeasures for a scenario → for each vulnerability, find its clue in the scenario (short passwords, software not updated, input put into a query or page unchecked, a login over HTTP), name it, say how it is exploited and what the attacker gains; for each countermeasure, a mark for naming it and one for how it stops that scenario's threat (MFA against stolen passwords, updates against known flaws, input validation against SQL injection, email filtering against harmful attachments); a backup doesn't count as a way to prevent a threat, because it only recovers data afterwards ({{lesson:2.13}}, {{lesson:2.14}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how encryption protects data in transmission', 'distinguish between symmetric and asymmetric encryption' or 'explain the significance of key management' → encryption: plaintext and a key go into an algorithm that outputs ciphertext; an interceptor gets only ciphertext, unreadable without the key; the receiver decrypts it with the correct key; distinguish with 'whereas': one shared secret key, against a public and private key pair; the secret key sent securely, against only the public key shared; fast, against much slower; to send someone a secret, encrypt with the receiver's public key; key management: anyone with the key can read the data, so store it securely apart from the data and change it regularly, and back it up, because a lost key means the data can never be decrypted ({{lesson:2.15}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain the role of a digital certificate in setting up a secure (HTTPS) connection' → in order: the server sends its certificate at the start of the connection; the browser checks the certificate authority's signature with the CA's public key, and that the certificate matches the domain and is in date; a pass shows the public key really belongs to that site (not that the site is honest), so an impostor's key is refused; that key then sets up a symmetric session key, which encrypts the rest of the session ({{lesson:2.15}})",
+      "tag": "learn",
+      "level": "SL"
+    }
+  ]
+}

@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.7",
+  "slug": "2d-arrays-and-lists",
+  "title": "2D arrays and lists",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[two-dimensional-array|two-dimensional array]] stores a table: each row is itself an [[array|array]], so one item is found with two [[index-array|indexes]], `grid[row][col]`. To visit every item you put one loop inside another. You need to index, trace and write these loops in Python or Java, both row by row and column by column.",
+  "goals": [
+    {
+      "text": "Create a 2D array in Java or a 2D [[list|list]] in Python, and find its number of rows and columns.",
+      "bullets": [
+        "B2.2.2b"
+      ]
+    },
+    {
+      "text": "Read and change one item with `[row][col]`, counting both indexes from 0.",
+      "bullets": [
+        "B2.2.2b"
+      ]
+    },
+    {
+      "text": "Construct and trace nested loops that traverse a 2D array row by row.",
+      "bullets": [
+        "B2.2.2b"
+      ]
+    },
+    {
+      "text": "Traverse one row, one column, or the whole table column by column.",
+      "bullets": [
+        "B2.2.2b"
+      ]
+    },
+    {
+      "text": "Write row and column totals, counts and best-row searches, and describe their steps without code.",
+      "bullets": [
+        "B2.2.2b"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.5",
+    "6.6",
+    "6.11"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "2d list python",
+    "2d array java",
+    "list of lists",
+    "nested loops 2d array",
+    "matrix traversal",
+    "row and column index"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-last-index",
+      "prompt": "A Java array is created with `new int[6]`. What is the index of its last item?",
+      "hint": "Indexes start at 0.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "The six items have indexes 0 to 5, so the last index is one less than the length. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "6 - 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nested-count",
+      "prompt": "A loop `for i in range(3):` holds a second loop `for j in range(4):`, and `print(i, j)` is inside both. How many times does `print(i, j)` run? (Java: the same two `for` loops.)",
+      "hint": "For each value of `i`, the inner loop runs all the way through.",
+      "answer": {
+        "value": 12,
+        "tolerance": 0
+      },
+      "explain": "The inner loop runs 4 times for each of the 3 values of `i`, so the line runs 3 × 4 = 12 times. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*4",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-static-size",
+      "prompt": "A Java array is a [[static-data-structure|static data structure]]. What happens to its size after it has been created?",
+      "hint": "Think about when its memory is set aside.",
+      "options": [
+        {
+          "text": "it stays fixed",
+          "correct": true
+        },
+        {
+          "text": "it grows when an item is added",
+          "correct": false
+        },
+        {
+          "text": "it shrinks when an item is removed",
+          "correct": false
+        }
+      ],
+      "explain": "Its memory is allocated once, for a fixed number of items, so its length can't change. Revise it in {{lesson:6.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it stays fixed"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "indexing",
+      "heading": "Rows, columns and two indexes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A vending machine has 3 shelves with 4 slots on each. Storing the number of snacks left in each slot as 12 separate variables makes \"shelf 1, slot 2\" hard to reach in a loop. A table with one row per shelf and one column per slot matches the machine."
+        },
+        {
+          "type": "definition",
+          "term": "two-dimensional array",
+          "statement": "An array whose elements are themselves arrays, one for each row, so the data forms a table of rows and columns. Each item is reached with two indexes: first the row index, then the column index.",
+          "plain": "A table: pick the row, then the column."
+        },
+        {
+          "type": "text",
+          "text": "In Java, a [[two-dimensional-array|2D array]] is declared with two pairs of square brackets, such as `int[][]`. In Python, a 2D list is a list whose items are lists, one list per row."
+        },
+        {
+          "type": "code",
+          "id": "code-stock",
+          "python": "stock = [[5, 0, 8, 2],\n         [3, 7, 1, 6],\n         [9, 4, 0, 5]]",
+          "java": "int[][] stock = {{5, 0, 8, 2},\n                 {3, 7, 1, 6},\n                 {9, 4, 0, 5}};",
+          "caption": "The vending machine's stock: 3 rows (shelves) of 4 columns (slots)."
+        },
+        {
+          "type": "figure",
+          "id": "6-7-stock-grid",
+          "alt": "A table of cells with 3 rows and 4 columns. The column indexes 0, 1, 2 and 3 are written above the top row, and the rows are labelled row 0, row 1 and row 2 on the left. Row 0 holds 5, 0, 8 and 2. Row 1 holds 3, 7, 1 and 6. Row 2 holds 9, 4, 0 and 5. One cell is highlighted: row 1, column 2, which holds 1.",
+          "caption": "The 2D array `stock`. The highlighted item is `stock[1][2]`."
+        },
+        {
+          "type": "text",
+          "text": "`stock[1][2]` means row 1, then column 2. [[index-array|Indexes]] start at 0 in both languages, so this is the second row and the third column, which holds 1."
+        },
+        {
+          "type": "text",
+          "text": "The first index picks a whole row: `stock[1]` is the 1D array `[3, 7, 1, 6]`. The second index picks one item from that row."
+        },
+        {
+          "type": "mistake",
+          "text": "Swapping the two indexes. `stock[2][1]` is row 2, column 1, which holds 4, not the 1 at `stock[1][2]`. Always give the row first, then the column."
+        },
+        {
+          "type": "text",
+          "text": "Size. The outer array holds one item per row, so Python's `len(stock)` and Java's `stock.length` give the number of rows, 3. Row 0 holds one item per column, so `len(stock[0])` and `stock[0].length` give the number of columns, 4."
+        },
+        {
+          "type": "text",
+          "text": "The last row index is the number of rows minus 1, and the last column index is the number of columns minus 1. An index larger than either last index stops the program with an error: `IndexError` in Python, `ArrayIndexOutOfBoundsException` in Java."
+        },
+        {
+          "type": "text",
+          "text": "Changing an item. Assign to it with both indexes. When one snack is sold from row 0, column 3, the program runs `stock[0][3] = stock[0][3] - 1`."
+        },
+        {
+          "type": "code",
+          "id": "code-stock-sale",
+          "python": "stock[0][3] = stock[0][3] - 1\nstock[2][2] = stock[2][2] + 6\nprint(stock[0][3], stock[2][2])\nprint(stock[2][1] + stock[0][3])",
+          "java": "stock[0][3] = stock[0][3] - 1;\nstock[2][2] = stock[2][2] + 6;\nSystem.out.println(stock[0][3] + \" \" + stock[2][2]);\nSystem.out.println(stock[2][1] + stock[0][3]);",
+          "caption": "A sale and a refill, run straight after the code that creates `stock`."
+        },
+        {
+          "type": "example",
+          "id": "ex-sale-output",
+          "question": "The code above runs straight after `stock` is created. State its output. [2]",
+          "steps": [
+            "Line 1: `stock[0][3]` is 2, so it becomes 2 − 1 = 1.",
+            "Line 2: `stock[2][2]` is 0, so it becomes 0 + 6 = 6.",
+            "Line 3 prints the two new values on one line, separated by a space.",
+            "Line 4 adds `stock[2][1]`, which is 4, to the new `stock[0][3]`, which is 1, and prints the total."
+          ],
+          "answer": "It prints these two lines: `1 6`, `5`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-stock-sale",
+            "uses": [
+              "code-stock"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Creating an empty table. In Java, `int[][] counts = new int[4][7];` creates 4 rows of 7 items, and Java fills a new `int` array with 0. Its size is then fixed: a Java 2D array is a [[static-data-structure|static data structure]]."
+        },
+        {
+          "type": "text",
+          "text": "In Python, build the rows in a loop: start with `counts = []`, then run `counts.append([0] * 7)` 4 times. A Python 2D list is a list, so it can gain more rows later with `append`."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing `[[0] * 7] * 4` in Python. It makes 4 references to the same row, so changing `counts[0][2]` changes item 2 of every row. Append a new `[0] * 7` for each row instead."
+        },
+        {
+          "type": "text",
+          "text": "Every item of a Java array has the same data type. To keep a name with each row of numbers, store the names in a separate 1D array with matching indexes, so `names[r]` belongs to row `r` of the table. Arrays used like this are called parallel arrays."
+        },
+        {
+          "type": "example",
+          "id": "ex-last-item-code",
+          "question": "State the code that gives the item in the last row and last column of `stock`. It must still work if more shelves or slots are added, so don't write the numbers 2 and 3. [2]",
+          "steps": [
+            "The last row index is the number of rows minus 1: `len(stock) - 1`, or `stock.length - 1` in Java.",
+            "The last column index is the number of columns minus 1, measured on row 0.",
+            "Put the row index first, then the column index."
+          ],
+          "answer": "Python: `stock[len(stock) - 1][len(stock[0]) - 1]`. Java: `stock[stock.length - 1][stock[0].length - 1]`. The row index comes first and the column index second.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "last row index is rows - 1 and last column index is columns - 1, row first",
+            "requires": [
+              [
+                "len(stock) - 1",
+                "stock.length - 1"
+              ],
+              [
+                "len(stock[0]) - 1",
+                "stock[0].length - 1"
+              ]
+            ],
+            "forbids": [
+              "stock[3][4]",
+              "len(stock)][",
+              "stock.length]["
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-index-value",
+          "prompt": "Using `stock` as first created, what does `print(stock[2][0] + stock[0][2])` print? (Java: `System.out.println(stock[2][0] + stock[0][2]);`)",
+          "hint": "Find each item with its row first, then its column. Use the figure if it helps.",
+          "answer": {
+            "value": 17,
+            "tolerance": 0
+          },
+          "explain": "`stock[2][0]` is row 2, column 0: 9. `stock[0][2]` is row 0, column 2: 8. So it prints 9 + 8 = 17.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-stock",
+            "python": "print(stock[2][0] + stock[0][2])",
+            "java": "System.out.println(stock[2][0] + stock[0][2]);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rows-cols",
+          "prompt": "A Java program stores the marks of 30 students in 5 tests as `double[][] marks = new double[30][5];`, one row per student. Which expression gives the number of tests?",
+          "hint": "Each row holds one student's marks. How many items are in a row?",
+          "options": [
+            {
+              "text": "marks[0].length",
+              "correct": true
+            },
+            {
+              "text": "marks.length",
+              "correct": false
+            },
+            {
+              "text": "marks[30].length",
+              "correct": false
+            },
+            {
+              "text": "marks.length - 1",
+              "correct": false
+            }
+          ],
+          "explain": "Each row has one item per test, so the length of row 0 is 5. `marks.length` counts the rows (30 students). Row 30 doesn't exist, because the rows are 0 to 29. `marks.length - 1` is 29, the last row index.",
+          "verify": {
+            "kind": "choice",
+            "truth": "marks[0].length"
+          }
+        }
+      ]
+    },
+    {
+      "id": "row-by-row",
+      "heading": "Traversing row by row",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A climbing wall logs how many climbers use each route in each hour. To find the day's total, the program has to visit every cell of the table once."
+        },
+        {
+          "type": "text",
+          "text": "A [[traversal|traversal]] of a 2D array uses two loops, one inside the other. The outer loop steps through the row indexes. For each row, the inner loop steps through every column index before the outer loop moves on to the next row."
+        },
+        {
+          "type": "code",
+          "id": "code-grid-total",
+          "python": "def grid_total(grid):\n    total = 0\n    for r in range(len(grid)):\n        for c in range(len(grid[r])):\n            total = total + grid[r][c]\n    return total",
+          "java": "public static int gridTotal(int[][] grid) {\n    int total = 0;\n    for (int r = 0; r < grid.length; r++) {\n        for (int c = 0; c < grid[r].length; c++) {\n            total = total + grid[r][c];\n        }\n    }\n    return total;\n}",
+          "caption": "Adds up every item of a 2D array, row by row."
+        },
+        {
+          "type": "text",
+          "text": "The inner loop's bound is `len(grid[r])` (`grid[r].length` in Java): the length of row `r`. It is right even if the rows have different lengths. If the question tells you the table's size, using those numbers as bounds also earns the marks."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(grid_total(tiles))` with `tiles = [[4, 1, 6], [2, 5, 3]]`: 2 rows of 3. Indexes start at 0. Blank cells mean the value didn't change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} r & c & \\text{grid[r][c]} & \\text{total} & \\text{Output} \\\\ \\hline & & & 0 & \\\\ 0 & 0 & 4 & 4 & \\\\ & 1 & 1 & 5 & \\\\ & 2 & 6 & 11 & \\\\ 1 & 0 & 2 & 13 & \\\\ & 1 & 5 & 18 & \\\\ & 2 & 3 & 21 & \\\\ & & & & 21 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "`c` runs 0, 1, 2 while `r` is 0, then starts again at 0 when `r` becomes 1. The line inside both loops runs once per item: 2 × 3 = 6 times, and the method returns 21."
+        },
+        {
+          "type": "text",
+          "text": "In general the inner line runs rows × columns times. For a square table with n rows and n columns that is n² times, so visiting every item has [[time-complexity|time complexity]] O(n²)."
+        },
+        {
+          "type": "code",
+          "id": "code-count-over",
+          "python": "def count_over(grid, limit):\n    count = 0\n    for r in range(len(grid)):\n        for c in range(len(grid[r])):\n            if grid[r][c] > limit:\n                count = count + 1\n    return count",
+          "java": "public static int countOver(int[][] grid, int limit) {\n    int count = 0;\n    for (int r = 0; r < grid.length; r++) {\n        for (int c = 0; c < grid[r].length; c++) {\n            if (grid[r][c] > limit) {\n                count = count + 1;\n            }\n        }\n    }\n    return count;\n}",
+          "caption": "Counts the items that are greater than `limit`."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-count",
+          "question": "A sound meter stores readings in `noise = [[7, 2, 9], [6, 8, 1]]`. Trace `print(count_over(noise, 6))` in a [[trace-table|trace table]] and state its output. [4]",
+          "steps": [
+            "Indexes start at 0: `r` runs 0 to 1 and `c` runs 0 to 2 for each row.",
+            "Compare each item with 6. The test is \"greater than\", so an item equal to 6 does not count.",
+            "$\\begin{array}{c|c|c|c|c|c} r & c & \\text{grid[r][c]} & \\text{over 6?} & \\text{count} & \\text{Output} \\\\ \\hline & & & & 0 & \\\\ 0 & 0 & 7 & \\text{yes} & 1 & \\\\ & 1 & 2 & \\text{no} & & \\\\ & 2 & 9 & \\text{yes} & 2 & \\\\ 1 & 0 & 6 & \\text{no} & & \\\\ & 1 & 8 & \\text{yes} & 3 & \\\\ & 2 & 1 & \\text{no} & & \\\\ & & & & & 3 \\end{array}$",
+            "Row 0 adds 1 for 7 and 1 for 9. Row 1 adds 1 for 8 only, since 6 is not greater than 6. The method returns 3, which is printed."
+          ],
+          "answer": "It prints `3`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-over",
+            "python": "noise = [[7, 2, 9], [6, 8, 1]]\nprint(count_over(noise, 6))",
+            "java": "int[][] noise = {{7, 2, 9}, {6, 8, 1}};\nSystem.out.println(countOver(noise, 6));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-over",
+          "prompt": "`depths = [[10, 3], [5, 12], [7, 7]]`. What does `print(count_over(depths, 7))` print? (Java: `countOver`.)",
+          "hint": "Visit all six items row by row. Is 7 greater than 7?",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Only 10 and 12 are greater than 7. Both 7s are equal to the limit, so they don't count.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-over",
+            "python": "depths = [[10, 3], [5, 12], [7, 7]]\nprint(count_over(depths, 7))",
+            "java": "int[][] depths = {{10, 3}, {5, 12}, {7, 7}};\nSystem.out.println(countOver(depths, 7));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-inner-runs",
+          "prompt": "`count_over` is called on a table with 15 rows and 8 columns. How many times does it compare an item with `limit`?",
+          "hint": "The comparison is inside both loops.",
+          "answer": {
+            "value": 120,
+            "tolerance": 0
+          },
+          "explain": "The comparison runs once for every item: 15 rows × 8 columns = 120 times.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15*8",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Many questions want a result for each row, such as each row's total. Then the running total must start again at 0 for every row: set it inside the outer loop, just before the inner loop. Use the row's result after the inner loop ends."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-best-branch",
+          "question": "A library stores the number of books lent in a 2D array `loans` of whole numbers, with one row per branch and one column per day. Construct a method `best_branch(loans)` (Java: `bestBranch`) that returns the row index of the branch that lent the most books in total. Assume only one branch has the highest total. [6]",
+          "steps": [
+            "Set `best_total` to -1, lower than any possible total, and `best_row` to 0. (1 mark: initialisation)",
+            "Loop through every row index `r`. (1 mark: the row loop)",
+            "Inside the row loop, before the column loop, set `row_total` to 0. (1 mark: resetting the total for each row)",
+            "Loop through every column of row `r`, adding `loans[r][c]` to `row_total`. (1 mark: the column loop with the correct indexes)",
+            "After the column loop, if `row_total` is greater than `best_total`, store it in `best_total` and store `r` in `best_row`. (1 mark: comparing and updating both)",
+            "After both loops, return `best_row`. (1 mark: the return)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `best_total` to -1 and `best_row` to 0. It loops through every row, sets `row_total` to 0, then loops through every column of that row, adding each item. After the column loop it compares `row_total` with `best_total` and, if it is greater, updates both `best_total` and `best_row`. After both loops it returns `best_row`. It earns all 6 marks: initialisation, the row loop, the reset, the column loop, the compare and update, and the return.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise best total and row; row loop; reset row total inside it; column loop adds loans[r][c]; compare after the column loop and update both; return best row; 6 marks",
+            "requires": [
+              [
+                "sets `best_total` to -1",
+                "best_total` to -1"
+              ],
+              [
+                "every row",
+                "row loop"
+              ],
+              [
+                "sets `row_total` to 0",
+                "row_total` to 0"
+              ],
+              [
+                "every column",
+                "column loop"
+              ],
+              [
+                "updates both"
+              ],
+              [
+                "returns `best_row`",
+                "returns best_row"
+              ],
+              "6 marks"
+            ],
+            "forbids": [
+              "returns the total",
+              "returns `best_total`"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-best-branch",
+          "python": "def best_branch(loans):\n    best_row = 0\n    best_total = -1\n    for r in range(len(loans)):\n        row_total = 0\n        for c in range(len(loans[r])):\n            row_total = row_total + loans[r][c]\n        if row_total > best_total:\n            best_total = row_total\n            best_row = r\n    return best_row",
+          "java": "public static int bestBranch(int[][] loans) {\n    int bestRow = 0;\n    int bestTotal = -1;\n    for (int r = 0; r < loans.length; r++) {\n        int rowTotal = 0;\n        for (int c = 0; c < loans[r].length; c++) {\n            rowTotal = rowTotal + loans[r][c];\n        }\n        if (rowTotal > bestTotal) {\n            bestTotal = rowTotal;\n            bestRow = r;\n        }\n    }\n    return bestRow;\n}",
+          "caption": "Answer to the example above: the row with the highest total."
+        },
+        {
+          "type": "check",
+          "id": "check-best-branch",
+          "prompt": "`loans = [[8, 14, 6], [11, 3, 9], [5, 12, 13]]`. What does `print(best_branch(loans))` print? (Java: `bestBranch`.)",
+          "hint": "Work out each row's total, then which row index wins.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "The row totals are 28, 23 and 30. Row 2 has the highest, so it returns the index 2, not the total 30.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-best-branch",
+            "python": "loans = [[8, 14, 6], [11, 3, 9], [5, 12, 13]]\nprint(best_branch(loans))",
+            "java": "int[][] loans = {{8, 14, 6}, {11, 3, 9}, {5, 12, 13}};\nSystem.out.println(bestBranch(loans));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reset-bug",
+          "prompt": "A student moves `row_total = 0` from inside the row loop to above it, next to `best_total = -1`. What goes wrong?",
+          "hint": "Follow `row_total` as the outer loop moves from row 0 to row 1.",
+          "options": [
+            {
+              "text": "each row's total also includes every row before it",
+              "correct": true
+            },
+            {
+              "text": "the program crashes with an index error",
+              "correct": false
+            },
+            {
+              "text": "it returns the row with the lowest total",
+              "correct": false
+            },
+            {
+              "text": "nothing changes, because the total starts at 0 either way",
+              "correct": false
+            }
+          ],
+          "explain": "`row_total` is never set back to 0, so it keeps growing. Later rows then look bigger than they are, and the method usually returns the last row, whatever its own items are. No index goes out of range, so it doesn't crash.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each row's total also includes every row before it"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Mark schemes for a 2D construct reward a correct row loop and a correct column loop, sometimes a mark each and sometimes one mark for both. A result for each row also earns a mark for resetting the running total inside the outer loop."
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "heading": "One row, one column, or column by column",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher's mark book has one row per student and one column per test. One student's total needs a single row. The class total for one test needs a single column."
+        },
+        {
+          "type": "text",
+          "text": "One row. Keep the row index fixed and loop over the columns: for row 2, add `grid[2][c]` for every `c`. One column. Keep the column index fixed and loop over the rows: for column 1, add `grid[r][1]` for every `r`."
+        },
+        {
+          "type": "code",
+          "id": "code-column-total",
+          "python": "def column_total(grid, c):\n    total = 0\n    for r in range(len(grid)):\n        total = total + grid[r][c]\n    return total",
+          "java": "public static int columnTotal(int[][] grid, int c) {\n    int total = 0;\n    for (int r = 0; r < grid.length; r++) {\n        total = total + grid[r][c];\n    }\n    return total;\n}",
+          "caption": "Adds up one column: `c` stays fixed while `r` changes."
+        },
+        {
+          "type": "figure",
+          "id": "6-7-one-column",
+          "alt": "The same table of cells with 3 rows and 4 columns. The column indexes 0, 1, 2 and 3 are written above the top row, and the rows are labelled row 0, row 1 and row 2 on the left. Row 0 holds 5, 0, 8 and 2. Row 1 holds 3, 7, 1 and 6. Row 2 holds 9, 4, 0 and 5. The three cells of column 1 are highlighted, one in each row: 0, 7 and 4.",
+          "caption": "`column_total(stock, 1)` visits `stock[0][1]`, `stock[1][1]` and `stock[2][1]`: 0 + 7 + 4 = 11."
+        },
+        {
+          "type": "text",
+          "text": "One loop is enough here, because only `r` changes. The loop bound is the number of rows, `len(grid)`, since a column has one item in each row."
+        },
+        {
+          "type": "check",
+          "id": "check-column-total",
+          "prompt": "Using `stock` as first created, what does `print(column_total(stock, 3))` print? (Java: `columnTotal`.)",
+          "hint": "Column 3 is the last column. Take its item from each of the three rows.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0
+          },
+          "explain": "Column 3 holds 2 in row 0, 6 in row 1 and 5 in row 2, so the total is 13.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-column-total",
+            "uses": [
+              "code-stock"
+            ],
+            "python": "print(column_total(stock, 3))",
+            "java": "System.out.println(columnTotal(stock, 3));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The same loops work on a table of [[boolean|Boolean]] values. A theatre stores `True` for each sold seat and `False` for each unsold one (`true` and `false` in Java). To count one row's unsold seats, fix `r`, loop over `c`, and test each item for `False`."
+        },
+        {
+          "type": "code",
+          "id": "code-free-in-row",
+          "python": "def free_in_row(booked, r):\n    count = 0\n    for c in range(len(booked[r])):\n        if not booked[r][c]:\n            count = count + 1\n    return count",
+          "java": "public static int freeInRow(boolean[][] booked, int r) {\n    int count = 0;\n    for (int c = 0; c < booked[r].length; c++) {\n        if (!booked[r][c]) {\n            count = count + 1;\n        }\n    }\n    return count;\n}",
+          "caption": "Counts the unsold seats in row `r`. `not booked[r][c]` (Java: `!booked[r][c]`) is true when the seat is unsold."
+        },
+        {
+          "type": "check",
+          "id": "check-free-in-row",
+          "prompt": "`booked = [[True, False, False, True, True], [False, False, True, False, False], [True, True, True, False, True]]`. What does `print(free_in_row(booked, 1))` print? (Java: `freeInRow`, with `true` and `false`.)",
+          "hint": "Row 1 is the second row. Count the items in that row that are `False` (Java: `false`).",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Row 1 holds False, False, True, False, False, so 4 seats are unsold. Counting the `True` items gives 1, the sold seats, and reading the first row gives 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-free-in-row",
+            "python": "booked = [[True, False, False, True, True], [False, False, True, False, False], [True, True, True, False, True]]\nprint(free_in_row(booked, 1))",
+            "java": "boolean[][] booked = {{true, false, false, true, true}, {false, false, true, false, false}, {true, true, true, false, true}};\nSystem.out.println(freeInRow(booked, 1));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Column by column. To visit every item down each column in turn, swap the two loops: the outer loop steps through the columns and the inner loop through the rows. The item is still `grid[r][c]`, row first; only the order of the loops changes."
+        },
+        {
+          "type": "code",
+          "id": "code-print-by-columns",
+          "python": "def print_by_columns(grid):\n    for c in range(len(grid[0])):\n        for r in range(len(grid)):\n            print(grid[r][c], end=\" \")\n        print()",
+          "java": "public static void printByColumns(int[][] grid) {\n    for (int c = 0; c < grid[0].length; c++) {\n        for (int r = 0; r < grid.length; r++) {\n            System.out.print(grid[r][c] + \" \");\n        }\n        System.out.println();\n    }\n}",
+          "caption": "Prints each column on its own line."
+        },
+        {
+          "type": "text",
+          "text": "Python's `end=\" \"` keeps the items of one column on the same line, and the empty `print()` ends the line. Java does the same with `System.out.print` and `System.out.println()`."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-columns",
+          "question": "Using `tiles = [[4, 1, 6], [2, 5, 3]]` from the row-by-row section, state the output of `print_by_columns(tiles)` (Java: `printByColumns`). [3]",
+          "steps": [
+            "The outer loop is over columns, so `c` takes 0, 1 and 2. For each `c`, `r` takes 0 and 1.",
+            "`c` = 0: it prints `tiles[0][0]` and `tiles[1][0]`, then ends the line.",
+            "`c` = 1 and `c` = 2 do the same with the next two columns.",
+            "Each line holds one column, read from the top row down. Row by row would have given two lines of three items instead."
+          ],
+          "answer": "It prints `4 2`, `1 5`, `6 3` on three lines.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-print-by-columns",
+            "python": "tiles = [[4, 1, 6], [2, 5, 3]]\nprint_by_columns(tiles)",
+            "java": "int[][] tiles = {{4, 1, 6}, {2, 5, 3}};\nprintByColumns(tiles);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The method below is meant to print every item of a table. Its loop bounds are wrong."
+        },
+        {
+          "type": "code",
+          "id": "code-show-all-bug",
+          "python": "def show_all(grid):\n    for r in range(len(grid[0])):\n        for c in range(len(grid)):\n            print(grid[r][c])",
+          "java": "public static void showAll(int[][] grid) {\n    for (int r = 0; r < grid[0].length; r++) {\n        for (int c = 0; c < grid.length; c++) {\n            System.out.println(grid[r][c]);\n        }\n    }\n}",
+          "caption": "A traversal with a bug."
+        },
+        {
+          "type": "check",
+          "id": "check-show-all",
+          "prompt": "What happens when `show_all(stock)` (Java: `showAll`) runs on the 3-row, 4-column `stock`?",
+          "hint": "`r` is used as the row index, but which bound does its loop use?",
+          "options": [
+            {
+              "text": "it prints 9 items, then crashes with an index error",
+              "correct": true
+            },
+            {
+              "text": "it prints all 12 items, row by row",
+              "correct": false
+            },
+            {
+              "text": "it prints all 12 items, column by column",
+              "correct": false
+            },
+            {
+              "text": "it prints 9 items and stops without an error",
+              "correct": false
+            }
+          ],
+          "explain": "`r` runs to the number of columns (0 to 3) and `c` to the number of rows (0 to 2). Rows 0 to 2 print 3 items each. Then `r` = 3 asks for row 3, which doesn't exist: `IndexError` in Python, `ArrayIndexOutOfBoundsException` in Java. On a square table the same bug would go unnoticed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it prints 9 items, then crashes with an index error"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-column-big-o",
+          "prompt": "`column_total` runs on a square table with n rows and n columns. Which is its time complexity?",
+          "hint": "Count how many items one column holds.",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            }
+          ],
+          "explain": "It visits one item in each of the n rows, so the work grows in proportion to n. O(n²) is the cost of visiting every item of the table; O(1) would ignore the loop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-fewest",
+          "question": "A school stores the number of late arrivals in a 2D array `late`, with one row per week and one column per class. Without writing code, describe the steps to find which class had the fewest late arrivals in total. [5]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question asks for steps in words. Use one numbered sentence per mark.",
+            "Each class is a column, so the outer loop goes over columns and the inner loop over rows.",
+            "Say where the running total is reset, what is compared, and when the repeating stops."
+          ],
+          "answer": "1. Set the lowest total to a value larger than any possible total, and the best column to 0. 2. For each column index c, from the first column to the last, set a running total to 0. 3. For each row index r, from the first row to the last, add the item in row r, column c to the running total. 4. After every row has been added, if the running total is less than the lowest total, store it as the lowest total and store c as the best column. 5. Repeat from step 2 until every column has been checked, then output the best column as the class with the fewest late arrivals.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lowest starts high; for each column reset a total; for each row add late[r][c]; after the rows compare and store total and column; repeat until all columns checked, then output",
+            "requires": [
+              [
+                "larger than any possible",
+                "very large"
+              ],
+              [
+                "running total to 0"
+              ],
+              [
+                "each row index",
+                "every row"
+              ],
+              [
+                "row r, column c"
+              ],
+              [
+                "less than the lowest"
+              ],
+              [
+                "repeat from step 2"
+              ],
+              [
+                "output the best column"
+              ]
+            ],
+            "forbids": [
+              "greater than the lowest"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "2D array or list: `grid[row][col]`, row index first, both counting from 0. Rows: `len(grid)` or `grid.length`. Columns: `len(grid[0])` or `grid[0].length`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Visit every item: outer loop over rows, inner loop over the columns of that row. The inner line runs rows × columns times: O(n²) for an n × n table."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "One row: fix `r`, loop over `c`. One column: fix `c`, loop over `r`. Column by column: put the column loop outside and keep `grid[r][c]`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A result per row or column: reset the running total inside the outer loop, before the inner loop, and use it after the inner loop ends."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "New table: Java `new int[rows][cols]` (filled with 0, fixed size). Python: append a new `[0] * cols` for each row, never `[[0] * cols] * rows`."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving the column index first. `grid[r][c]` is row `r`, column `c`; swapping them reads the wrong item, or crashes when the table isn't square.",
+    "Using the number of rows as the column loop's bound. It only works on a square table; use `len(grid[r])` or `grid[r].length` for the columns.",
+    "Setting a row's running total to 0 once, before the outer loop. Each row's total then includes all the rows before it.",
+    "Using an index equal to the number of rows or columns. The last index is one less, and going past it raises `IndexError` or `ArrayIndexOutOfBoundsException`.",
+    "Building a Python table with `[[0] * cols] * rows`. Every row is then the same list, so one change shows up in every row."
+  ],
+  "examTips": [
+    "To \"state the code\" that identifies an item, write the array name with the row index then the column index, such as `grid[1][2]`, counting from 0.",
+    "In a Paper 2 \"construct\" question on a table, write the row loop and the column loop even if you are unsure of the body: the loops earn marks on their own.",
+    "If a question forbids `len()` or `.length`, use the numbers of rows and columns it gives as the loop bounds.",
+    "In a \"trace\" question on nested loops, add a row to the trace table every time the inner loop runs, and remember that the inner index restarts at 0 for each new row."
+  ],
+  "readingMinutes": 31
+}

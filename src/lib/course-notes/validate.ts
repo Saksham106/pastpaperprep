@@ -3,7 +3,7 @@ import katex from "katex";
 import "katex/contrib/mhchem"; // \ce{} and \pu{} in chemistry lessons, as render.ts loads it
 import { AA_CALCULATOR_IDS, calculatorErrors, calculatorSteps } from "./calculators";
 import { parseInline } from "./inline";
-import { INTERACTIVE_IDS, INTERACTIVE_PROPS, type Block, type CalculatorSnippets, type CheckBlock, type CourseLevels, type GlossaryTerm, type ItemsFile, type Lesson, type Verify } from "./types";
+import { CODE_LANGUAGES, INTERACTIVE_IDS, INTERACTIVE_PROPS, type Block, type CodeBlock, type CalculatorSnippets, type CheckBlock, type CourseLevels, type GlossaryTerm, type ItemsFile, type Lesson, type Verify } from "./types";
 
 /**
  * `levels` is the course's config: lessons and items store `levels.base` or `levels.extension` (AA: "SL" / "AHL").
@@ -55,6 +55,12 @@ export const VERIFY_KINDS: Record<string, KindSpec> = {
   "chem-equation": { optional: ["states", "reversible", "allowMultiple", "fractions", "per", "aliases"], on: ANSWER },
   formula: { optional: ["match", "given"], on: ANSWER },
   explanation: { required: ["requires"], optional: ["forbids"], on: ["example"] },
+  // Computer science: the printed output of a code block in this lesson (truth: its id; python / java / setup are
+  // the question's own extra lines: calls, or the SQL that builds the tables shown), a number in another base, and
+  // a Boolean expression or truth-table column.
+  output: { optional: ["python", "java", "setup", "dp", "uses"], on: ["example", "choice", "numeric"] },
+  base: { required: ["base"], optional: ["bits"], on: ANSWER },
+  boolean: { optional: ["minimal", "column", "vars"], on: ANSWER },
 };
 export const VERIFY_ENUMS: Record<string, string[]> = {
   "time.form": ["clock", "duration"],
@@ -65,6 +71,7 @@ export const VERIFY_ENUMS: Record<string, string[]> = {
 export const VERIFY_BOOLEANS = [
   "expression.scale", "fraction.simplest", "exact.signed", "rounded.signed", "numeric.signed", "standard-form.signed",
   "chem-equation.states", "chem-equation.reversible", "chem-equation.allowMultiple", "chem-equation.fractions", "formula.given",
+  "boolean.minimal", "boolean.column",
 ];
 /** Options that are lists of phrases; an entry of `requires` may itself be a list of alternatives. */
 export const VERIFY_ARRAYS = ["explanation.forbids", "explanation.requires"];
@@ -112,7 +119,7 @@ export function verifyErrors(verify: Verify | undefined, on: "example" | "choice
     const name = `${kind}.${key}`;
     if (VERIFY_ENUMS[name] && !VERIFY_ENUMS[name].includes(verify[key] as string)) errors.push(`verify ${name} must be one of ${VERIFY_ENUMS[name].join(", ")}`);
     if (VERIFY_BOOLEANS.includes(name) && typeof verify[key] !== "boolean") errors.push(`verify ${name} must be true or false`);
-    if ((key === "unit" || key === "var" || key === "per") && !(typeof verify[key] === "string" && (verify[key] as string).trim())) errors.push(`verify ${name} must be non-empty text`);
+    if ((key === "unit" || key === "var" || key === "per" || key === "vars" || key === "python" || key === "java" || key === "setup") && !(typeof verify[key] === "string" && (verify[key] as string).trim())) errors.push(`verify ${name} must be non-empty text`);
     if (VERIFY_ARRAYS.includes(name)) {
       const value = verify[key];
       const alternatives = name === "explanation.requires";
@@ -141,11 +148,14 @@ export function verifyErrors(verify: Verify | undefined, on: "example" | "choice
     if (!(typeof verify.maxTolerance === "number" && verify.maxTolerance > 0)) errors.push("verify numeric.reading needs maxTolerance, a positive number");
   }
   if (kind === "money" && "dp" in verify && verify.dp !== 2 && verify.dp !== 0) errors.push("verify money.dp must be 2 (or 0 for whole amounts)");
+  if (kind === "base" && ![2, 8, 10, 16].includes(verify.base as number)) errors.push("verify base.base must be 2, 8, 10 or 16");
+  if (kind === "base" && "bits" in verify && !(Number.isInteger(verify.bits) && (verify.bits as number) > 0 && verify.base === 2)) errors.push("verify base.bits is a whole number of binary digits (base 2 only)");
+  if (kind === "boolean" && verify.minimal && verify.column) errors.push("verify boolean: minimal is for expressions, column for a truth-table output column; not both");
   return errors;
 }
 
 /** The levels a block may carry. */
-const LEVELLED = new Set<Block["type"]>(["text", "formula", "example", "check", "figure", "calculator", "fact"]);
+const LEVELLED = new Set<Block["type"]>(["text", "formula", "example", "check", "figure", "calculator", "fact", "code"]);
 const blockLevel = (block: Block): string | undefined => (LEVELLED.has(block.type) ? (block as { level?: string }).level : undefined);
 
 function checkPieces(check: CheckBlock, path: string): Piece[] {
@@ -162,7 +172,7 @@ function blockPieces(block: Block, path: string, ctx?: Pick<ValidationContext, "
     case "text": case "examTip": case "mistake": case "fact": return [{ path, text: block.text }];
     case "hlNote": return [{ path, text: block.text, hl: true }];
     case "definition": return [{ path, text: block.term }, { path, text: block.statement }, { path, text: block.plain }];
-    case "figure": return block.caption ? [{ path, text: block.caption }] : [];
+    case "figure": case "code": return block.caption ? [{ path, text: block.caption }] : [];
     case "calculator": return Object.values(calculatorSteps(block, ctx?.calculatorSnippets) ?? {}).flat().map((text) => ({ path, text }));
     case "result": return [{ path, text: block.statement }, { path, text: block.why }];
     case "example": return [{ path, text: block.question }, ...block.steps.map((text) => ({ path, text })), { path, text: block.answer }, ...(block.check ? checkPieces(block.check, path) : [])];
@@ -248,15 +258,46 @@ export function validateLesson(lesson: Lesson, ctx: ValidationContext): string[]
     }
   };
   lesson.before.forEach((check, b) => checkShape(check, `before[${b}]`));
+  const codeBlocks = new Map(lesson.sections.flatMap((section) => section.blocks.filter((block): block is CodeBlock => block.type === "code").map((block) => [block.id, block] as const)));
+  const outputErrors = (verify: CheckBlock["verify"], path: string, id: string) => {
+    if (verify?.kind !== "output") return;
+    const code = codeBlocks.get(verify.truth);
+    if (!code) return fail(path, `${id}: verify output truth must be the id of a code block in this lesson (got ${verify.truth})`);
+    if (code.sql !== undefined && ("python" in verify || "java" in verify)) fail(path, `${id}: an SQL code block takes setup (the tables), not python / java calls`);
+    if (code.sql === undefined && "setup" in verify) fail(path, `${id}: setup is for SQL code blocks`);
+    if (code.sql === undefined && ("python" in verify) !== ("java" in verify)) fail(path, `${id}: give the extra lines in both languages (python and java) or in neither`);
+    if ("uses" in verify) {
+      const uses = (verify as { uses?: unknown }).uses;
+      if (code.sql !== undefined) fail(path, `${id}: uses is for Python/Java blocks; SQL takes setup`);
+      else if (!Array.isArray(uses) || !uses.length || uses.some((ref) => typeof ref !== "string" || ref === verify.truth || !codeBlocks.get(ref) || codeBlocks.get(ref)!.sql !== undefined)) {
+        fail(path, `${id}: verify output uses must list other Python/Java code blocks in this lesson, run first in order (got ${JSON.stringify(uses)})`);
+      }
+    }
+  };
 
   lesson.sections.forEach((section, s) => section.blocks.forEach((block, b) => {
     const path = `sections[${s}].blocks[${b}]`;
     pieces.push(...blockPieces(block, path, ctx));
-    if (block.type === "check") checkShape(block, path);
+    if (block.type === "check") {
+      checkShape(block, path);
+      outputErrors(block.verify, path, block.id);
+    }
     if (block.type === "example") {
       claim(block.id, path);
       for (const error of verifyErrors(block.verify, "example")) fail(path, `${block.id}: ${error}`);
-      if (block.check) checkShape(block.check, path);
+      outputErrors(block.verify, path, block.id);
+      if (block.check) {
+        checkShape(block.check, path);
+        outputErrors(block.check.verify, path, block.check.id);
+      }
+    }
+    if (block.type === "code") {
+      claim(block.id, path);
+      const shown = CODE_LANGUAGES.filter((language) => typeof block[language] === "string");
+      for (const language of shown) if (!block[language]!.trim()) fail(path, `code ${block.id}: ${language} is empty`);
+      const ok = (shown.length === 2 && shown.includes("python") && shown.includes("java")) || (shown.length === 1 && shown[0] === "sql");
+      if (!ok) fail(path, `code ${block.id} needs python and java together (the exam's two versions), or sql alone (got ${shown.join(", ") || "none"})`);
+      for (const language of shown) if (/\t/.test(block[language]!)) fail(path, `code ${block.id}: ${language} uses tab characters; indent with spaces`);
     }
     if (block.type === "calculator") for (const error of calculatorErrors(block, ctx.calculators ?? AA_CALCULATOR_IDS, ctx.calculatorSnippets)) fail(path, error);
     if (block.type === "formula") {

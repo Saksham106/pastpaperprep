@@ -10,14 +10,15 @@
 
 // ------------------------------------------------------------------------------------------------ inline text
 
-/** Inline text as tokens: { kind: "text" | "math" | "term" | "lesson", value, id? }. `\$` is a literal dollar. */
+/** Inline text as tokens: { kind: "text" | "math" | "term" | "lesson" | "code", value, id? }. `\$` is a literal dollar. */
 export function tokens(text) {
   const out = [];
-  const pattern = /\\\$|\$(?:[^$\\]|\\.)*\$|\[\[([a-z0-9-]+)\|([^\]|]+)\]\]|\{\{lesson:([^}]*)\}\}/g;
+  const pattern = /\\\$|\$(?:[^$\\]|\\.)*\$|\[\[([a-z0-9-]+)\|([^\]|]+)\]\]|\{\{lesson:([^}]*)\}\}|`[^`]*`/g;
   let last = 0;
   for (const match of String(text).matchAll(pattern)) {
     if (match.index > last) out.push({ kind: "text", value: text.slice(last, match.index) });
     if (match[0] === "\\$") out.push({ kind: "text", value: "$" });
+    else if (match[0].startsWith("`")) out.push({ kind: "code", value: match[0].slice(1, -1) });
     else if (match[0].startsWith("$")) out.push({ kind: "math", value: match[0].slice(1, -1) });
     else if (match[1]) out.push({ kind: "term", id: match[1], value: match[2] });
     else out.push({ kind: "lesson", value: match[3] });
@@ -47,7 +48,7 @@ export function proseInOrder(lesson) {
         case "text": case "hlNote": case "examTip": case "mistake": case "fact": out.push({ path, text: block.text }); break;
         case "definition": out.push({ path: `${path}.term`, text: block.term, defines: true }, { path: `${path}.statement`, text: block.statement }, { path: `${path}.plain`, text: block.plain }); break;
         case "result": out.push({ path: `${path}.statement`, text: block.statement }, { path: `${path}.why`, text: block.why }); break;
-        case "figure": if (block.caption) out.push({ path: `${path}.caption`, text: block.caption }); break;
+        case "figure": case "code": if (block.caption) out.push({ path: `${path}.caption`, text: block.caption }); break;
         case "example":
           out.push({ path: `${path}.question`, text: block.question }, ...block.steps.map((text, i) => ({ path: `${path}.steps[${i}]`, text })), { path: `${path}.answer`, text: block.answer });
           if (block.check) out.push(...checkProse(block.check, `${path}.check`));
@@ -106,13 +107,14 @@ export function glossaryFirstUseErrors(lesson, plan) {
 /** Inline text as segments with their offsets in the raw string (same grammar as tokens()). */
 function segments(text) {
   const out = [];
-  const pattern = /\\\$|\$(?:[^$\\]|\\.)*\$|\[\[([a-z0-9-]+)\|([^\]|]+)\]\]|\{\{lesson:([^}]*)\}\}/g;
+  const pattern = /\\\$|\$(?:[^$\\]|\\.)*\$|\[\[([a-z0-9-]+)\|([^\]|]+)\]\]|\{\{lesson:([^}]*)\}\}|`[^`]*`/g;
   let last = 0;
   const push = (kind, start, end, extra = {}) => out.push({ kind, start, end, value: text.slice(start, end), ...extra });
   for (const match of text.matchAll(pattern)) {
     if (match.index > last) push("text", last, match.index);
     const end = match.index + match[0].length;
     if (match[0] === "\\$") push("escaped", match.index, end);
+    else if (match[0].startsWith("`")) push("code", match.index, end);
     else if (match[0].startsWith("$")) push("math", match.index, end);
     else if (match[1]) out.push({ kind: "term", id: match[1], value: match[2], start: match.index, end });
     else push("lesson", match.index, end);
@@ -211,6 +213,7 @@ export function readingMinutes(lesson, calculatorSteps = (block) => block.steps 
         case "result": strings.push(block.statement, block.why); break;
         case "formula": strings.push("$x$"); break;
         case "figure": strings.push(block.caption ?? ""); break;
+        case "code": strings.push(block.caption ?? "", block.python ?? block.sql ?? ""); break;
         case "example": examples++; strings.push(block.question, ...block.steps, block.answer); if (block.check) check(block.check); break;
         case "check": check(block); break;
         case "calculator": strings.push(...(Object.values(calculatorSteps(block) ?? {})[0] ?? [])); break;

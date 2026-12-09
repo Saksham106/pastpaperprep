@@ -1,0 +1,788 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.11",
+  "slug": "loops",
+  "title": "Loops",
+  "level": "SL",
+  "topic": 6,
+  "summary": "[[iteration|Iteration]] means repeating code with a loop. A counted loop runs a number of times that is fixed when it starts; a conditional loop keeps going while its condition stays true. Paper 2 asks you to trace loops, state what they print and write them in Python or Java, often with an if statement inside.",
+  "goals": [
+    {
+      "text": "Write and trace counted loops: Python's `for` with `range` and Java's `for`, including the start, stop and step.",
+      "bullets": [
+        "B2.3.3"
+      ]
+    },
+    {
+      "text": "Write and trace conditional `while` loops, and make sure each one stops.",
+      "bullets": [
+        "B2.3.3"
+      ]
+    },
+    {
+      "text": "Choose a counted or a conditional loop for a task, and explain the choice.",
+      "bullets": [
+        "B2.3.3"
+      ]
+    },
+    {
+      "text": "Use if statements inside loops to count, total and find the smallest or largest value, and use Boolean operators in a loop condition.",
+      "bullets": [
+        "B2.3.3"
+      ]
+    },
+    {
+      "text": "Describe the steps of a loop without code, including when it stops.",
+      "bullets": [
+        "B2.3.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.2",
+    "6.1",
+    "6.6",
+    "6.10"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "for loop",
+    "while loop",
+    "iteration python java",
+    "counted vs conditional loop",
+    "loop trace table",
+    "nested loops"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sequence",
+      "prompt": "These three lines run in order: `a = 4`, then `b = a + 3`, then `a = b * 2`. What does `a` hold at the end?",
+      "hint": "Work out `b` first, then use it in the last line.",
+      "answer": {
+        "value": 14,
+        "tolerance": 0
+      },
+      "explain": "`b` becomes 4 + 3 = 7, then `a` becomes 7 × 2 = 14. The old value of `a` is replaced. Revise it in {{lesson:6.10}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(4 + 3) * 2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-compound",
+      "prompt": "`score` holds 70. Is `score >= 50 and score < 70` (Java: `score >= 50 && score < 70`) true or false?",
+      "hint": "An `and` condition is true only when both parts are true.",
+      "options": [
+        {
+          "text": "false, because 70 is not less than 70",
+          "correct": true
+        },
+        {
+          "text": "true, because 70 is at least 50",
+          "correct": false
+        },
+        {
+          "text": "true, because one part is true",
+          "correct": false
+        }
+      ],
+      "explain": "The first part is true, but `70 < 70` is false, so the whole `and` condition is false. Being true needs both parts, not one. Revise it in {{lesson:6.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "false, because 70 is not less than 70"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-last-index",
+      "prompt": "A list holds 6 items. What is the index of its last item?",
+      "hint": "Indexes start at 0 in both Python and Java.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "The indexes run 0, 1, 2, 3, 4, 5, so the last one is one less than the number of items. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "6 - 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "counted",
+      "heading": "Counted loops",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A coach times each of the 8 runners in a heat. Before she starts, she knows the job repeats exactly 8 times."
+        },
+        {
+          "type": "definition",
+          "term": "iteration",
+          "statement": "Repeating a block of instructions by using a loop, either a number of times fixed when the loop starts or while a condition stays true. One pass through the loop body is also called an iteration.",
+          "plain": "Doing the same steps again and again with a loop."
+        },
+        {
+          "type": "definition",
+          "term": "counted loop",
+          "statement": "A loop whose number of passes is known when it starts. A counter variable moves from a start value towards an end value by a fixed step, once per pass.",
+          "plain": "Repeat exactly n times."
+        },
+        {
+          "type": "text",
+          "text": "In Python, `for i in range(start, stop, step)` sets `i` to `start`, adds `step` after each pass, and stops before `i` reaches `stop`. So `range(2, 6)` gives 2, 3, 4 and 5, never 6. Leave out `start` and it begins at 0; leave out `step` and it is 1."
+        },
+        {
+          "type": "text",
+          "text": "In Java, `for (int i = start; i < stop; i++)` has three parts. The first runs once, the condition is tested before every pass, and the update runs after every pass. `i++` adds 1; Python has no `++`, so write `i = i + 1` or `i += 1` there."
+        },
+        {
+          "type": "text",
+          "text": "A reading plan has you read 5 × d pages on day d. This loop keeps a running total of the pages read."
+        },
+        {
+          "type": "code",
+          "id": "code-reading-plan",
+          "python": "pages = 0\nfor day in range(1, 5):\n    pages = pages + 5 * day\n    print(day, pages)",
+          "java": "int pages = 0;\nfor (int day = 1; day < 5; day++) {\n    pages = pages + 5 * day;\n    System.out.println(day + \" \" + pages);\n}",
+          "caption": "A counted loop for days 1 to 4, keeping a running total."
+        },
+        {
+          "type": "text",
+          "text": "Here is its [[trace-table|trace table]]. The body changes `pages` and then prints, so there is one row per pass."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{day} & \\text{pages} & \\text{Output} \\\\ \\hline & 0 & \\\\ 1 & 5 & \\text{1 5} \\\\ 2 & 15 & \\text{2 15} \\\\ 3 & 30 & \\text{3 30} \\\\ 4 & 50 & \\text{4 50} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The stop value 5 is never used, so day 5 never happens. `pages` is set to 0 before the loop: set inside it, the total would restart on every pass."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading `range(1, 5)` as 1 to 5. It stops before the stop value, so it gives 1 to 4. To include 5, write `range(1, 6)` in Python or `day <= 5` in Java."
+        },
+        {
+          "type": "text",
+          "text": "A negative step counts down. `range(10, 0, -2)` gives 10, 8, 6, 4 and 2. The Java version is `for (int i = 10; i > 0; i -= 2)`: the condition flips to `>` because `i` is getting smaller."
+        },
+        {
+          "type": "text",
+          "text": "To visit each item of a [[list|list]] or [[array|array]], loop over the indexes with `for i in range(len(items))` (Java: `i < items.length`). If you only need the values, Python's `for item in items:` and Java's `for (int item : items)` hand you each item in turn, with no index."
+        },
+        {
+          "type": "code",
+          "id": "code-countdown",
+          "python": "product = 1\nfor k in range(9, 0, -3):\n    product = product * k\n    print(k, product)",
+          "java": "int product = 1;\nfor (int k = 9; k > 0; k -= 3) {\n    product = product * k;\n    System.out.println(k + \" \" + product);\n}",
+          "caption": "A counted loop with a step of -3."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-countdown",
+          "question": "Trace the program above in a trace table and state what it prints. [3]",
+          "steps": [
+            "`k` starts at 9 and goes down by 3. The next value after 3 would be 0, and `range` stops before 0 (Java: `0 > 0` is false), so `k` takes 9, 6 and 3.",
+            "Each pass multiplies `product` by `k`, then prints both.",
+            "$\\begin{array}{c|c|c} \\text{k} & \\text{product} & \\text{Output} \\\\ \\hline & 1 & \\\\ 9 & 9 & \\text{9 9} \\\\ 6 & 54 & \\text{6 54} \\\\ 3 & 162 & \\text{3 162} \\end{array}$"
+          ],
+          "answer": "It prints `9 9`, `6 54`, `3 162`, one line per pass.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-countdown"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-count-passes",
+          "question": "How many times does the body of a loop run if it starts `for i in range(3, 31, 4):` in Python, or `for (int i = 3; i <= 30; i += 4)` in Java? [2]",
+          "steps": [
+            "List the values: 3, 7, 11, 15, 19, 23, 27.",
+            "The next value, 31, fails: Python's `range` stops before 31, and in Java 31 is not `<= 30`.",
+            "Check by formula: (last − first) ÷ step + 1 = (27 − 3) ÷ 4 + 1 = 7."
+          ],
+          "answer": "$\\text{passes} = 7$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "floor((30 - 3)/4) + 1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-range-values",
+          "prompt": "Which values does `j` take in `for j in range(2, 11, 3)`? (Java: `for (int j = 2; j < 11; j += 3)`.)",
+          "hint": "Start at the first value, keep adding the step, and stop before reaching 11.",
+          "options": [
+            {
+              "text": "2, 5 and 8",
+              "correct": true
+            },
+            {
+              "text": "2, 5, 8 and 11",
+              "correct": false
+            },
+            {
+              "text": "5, 8 and 11",
+              "correct": false
+            },
+            {
+              "text": "3, 6 and 9",
+              "correct": false
+            }
+          ],
+          "explain": "From 2, adding 3 gives 5 and 8; the next value, 11, is the stop value, so it is left out. Including 11 forgets that the stop is excluded. Starting at 5 skips the start value. 3, 6 and 9 counts in threes from 3, ignoring the start value.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2, 5 and 8"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A loop can sit inside another. The inner loop runs all its passes for each single pass of the outer loop. This is how you visit every cell of a grid, row by row ({{lesson:6.7}})."
+        },
+        {
+          "type": "code",
+          "id": "code-nested",
+          "python": "count = 0\nfor row in range(3):\n    for col in range(row, 4):\n        count = count + 1\nprint(count)",
+          "java": "int count = 0;\nfor (int row = 0; row < 3; row++) {\n    for (int col = row; col < 4; col++) {\n        count = count + 1;\n    }\n}\nSystem.out.println(count);",
+          "caption": "Nested loops: the inner loop's start depends on the outer counter."
+        },
+        {
+          "type": "check",
+          "id": "check-nested-count",
+          "prompt": "What does the nested-loop program print?",
+          "hint": "Work out how many values `col` takes when `row` is 0, then 1, then 2, and add them.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "`row` takes 0, 1 and 2. The inner loop then runs from `row` up to 3: 4 passes, then 3, then 2. So `count` ends at 4 + 3 + 2 = 9.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-nested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conditional",
+      "heading": "Conditional loops, and choosing a loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A kettle heats until the water boils. Nobody fixes the number of seconds in advance: it depends on how much water is in it."
+        },
+        {
+          "type": "definition",
+          "term": "conditional loop",
+          "statement": "A loop that repeats while a condition is true, testing the condition on every pass. The number of passes is not known when it starts, because it depends on values that change inside the loop.",
+          "plain": "Keep going until something happens."
+        },
+        {
+          "type": "text",
+          "text": "Python writes `while condition:` and Java writes `while (condition) { … }`. The condition is tested before every pass. If it is false the first time, the body runs zero times."
+        },
+        {
+          "type": "text",
+          "text": "A lab culture starts with 45 cells and doubles every hour. This loop finds how many hours it takes to reach at least 1000 cells."
+        },
+        {
+          "type": "code",
+          "id": "code-cell-growth",
+          "python": "cells = 45\nhours = 0\nwhile cells < 1000:\n    cells = cells * 2\n    hours = hours + 1\nprint(hours, cells)",
+          "java": "int cells = 45;\nint hours = 0;\nwhile (cells < 1000) {\n    cells = cells * 2;\n    hours = hours + 1;\n}\nSystem.out.println(hours + \" \" + cells);",
+          "caption": "A conditional loop: repeat while there are fewer than 1000 cells."
+        },
+        {
+          "type": "figure",
+          "id": "6-11-while-flowchart",
+          "alt": "Flowchart of the cell-count loop. Start leads down to a process box, cells = 45 and hours = 0, then down to a decision, cells < 1000? Yes goes down to a process box, cells = cells times 2 and hours = hours + 1. From that box an arrow runs out to the left and back up into the left side of the decision, so the condition is tested again before every pass. No goes right from the decision to an output box, Output hours, cells, which leads down to Stop.",
+          "caption": "A while loop as a [[flowchart|flowchart]]: the decision comes before the body, and the arrow loops back to it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{cells} & \\text{hours} & \\text{cells < 1000?} & \\text{Output} \\\\ \\hline 45 & 0 & \\text{yes} & \\\\ 90 & 1 & \\text{yes} & \\\\ 180 & 2 & \\text{yes} & \\\\ 360 & 3 & \\text{yes} & \\\\ 720 & 4 & \\text{yes} & \\\\ 1440 & 5 & \\text{no} & \\text{5 1440} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "After the fifth pass, 1440 < 1000 is false, so the loop ends and the `print` after it runs once."
+        },
+        {
+          "type": "text",
+          "text": "Something in the body must move the condition towards false. Here `cells` doubles each pass. If nothing changed it, the condition would stay true and you would have an [[infinite-loop|infinite loop]], which never ends."
+        },
+        {
+          "type": "text",
+          "text": "Java also has `do { … } while (condition);`, which tests the condition after each pass, so its body always runs at least once. Python has no `do … while` loop."
+        },
+        {
+          "type": "code",
+          "id": "code-digits",
+          "python": "n = 4073\ntotal = 0\ndigits = 0\nwhile n > 0:\n    total = total + n % 10\n    n = n // 10\n    digits = digits + 1\nprint(digits, total)",
+          "java": "int n = 4073;\nint total = 0;\nint digits = 0;\nwhile (n > 0) {\n    total = total + n % 10;\n    n = n / 10;\n    digits = digits + 1;\n}\nSystem.out.println(digits + \" \" + total);",
+          "caption": "Counting digits and adding them up, one digit per pass."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-digits",
+          "question": "Trace the program above in a trace table and state what it prints. [4]",
+          "steps": [
+            "`n % 10` is the remainder after dividing by 10: the last digit. Whole-number division by 10 removes that digit. Python writes it `n // 10`; Java's `n / 10` already drops the remainder, because both values are `int`.",
+            "Give one row per pass, with the columns in the order the body changes them: `total`, then `n`, then `digits`. Blank cells didn't change.",
+            "$\\begin{array}{c|c|c|c} \\text{total} & \\text{n} & \\text{digits} & \\text{Output} \\\\ \\hline 0 & 4073 & 0 & \\\\ 3 & 407 & 1 & \\\\ 10 & 40 & 2 & \\\\ & 4 & 3 & \\\\ 14 & 0 & 4 & \\\\ & & & \\text{4 14} \\end{array}$",
+            "On the third pass the last digit is 0, so `total` stays 10. Once `n` is 0, `n > 0` is false and the loop stops."
+          ],
+          "answer": "It prints `4 14`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-digits"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-digits-new",
+          "prompt": "The digit program runs with `n = 9050` instead of 4073. What does `total` hold after the second pass?",
+          "hint": "Pass 1 adds the last digit of 9050 and removes it. Pass 2 does the same to what is left.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "Pass 1 adds 0 (the last digit of 9050) and leaves `n` as 905. Pass 2 adds 5 and leaves `n` as 90. So `total` is 0 + 5 = 5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9050 % 10 + (9050 // 10) % 10",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The program below should print the odd numbers from 1 to 5. It prints `1` and then never stops."
+        },
+        {
+          "type": "code",
+          "id": "code-odd-bug",
+          "python": "count = 1\nwhile count <= 5:\n    if count % 2 == 1:\n        print(count)\n        count = count + 1",
+          "java": "int count = 1;\nwhile (count <= 5) {\n    if (count % 2 == 1) {\n        System.out.println(count);\n        count = count + 1;\n    }\n}",
+          "caption": "A while loop with one bug."
+        },
+        {
+          "type": "check",
+          "id": "check-odd-bug",
+          "prompt": "Which change fixes the program?",
+          "hint": "Trace it: what is `count` after the first pass, and does anything change it on the second pass?",
+          "options": [
+            {
+              "text": "move the line that adds 1 to count out of the if statement",
+              "correct": true
+            },
+            {
+              "text": "change the loop condition to count less than 5",
+              "correct": false
+            },
+            {
+              "text": "start count at 0 instead of 1",
+              "correct": false
+            },
+            {
+              "text": "add an else branch that prints the even numbers",
+              "correct": false
+            }
+          ],
+          "explain": "After printing 1, `count` is 2. The if test is false, so nothing changes `count` and the condition stays true for ever. The update must run on every pass, so it belongs outside the if (the if then only decides what to print). Changing the condition or the start value leaves the same trap at the first even number, and printing evens doesn't change `count` either.",
+          "verify": {
+            "kind": "choice",
+            "truth": "move the line that adds 1 to count out of the if statement"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Choosing a loop. Use a counted loop when the number of passes is known as the loop starts: every item of a list, or exactly n times. Use a conditional loop when it depends on what happens inside: until the input is valid, until a target is reached, or until an item is found."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-choice",
+          "question": "A quiz app asks a player to guess a secret word, and keeps asking until the guess is right. Explain why a conditional loop suits this task better than a counted loop. [3]",
+          "steps": [
+            "Say what is unknown, then how each loop behaves. One sentence per marking point.",
+            "Name both loops in the comparison, so the examiner sees why one fits and the other doesn't."
+          ],
+          "answer": "The number of guesses the player will need is not known when the loop starts. A conditional loop tests the guess before each repeat, so it stops as soon as the guess is right. A counted loop runs a number of times fixed at the start, so it could stop before the right guess or keep asking after it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "number of guesses unknown at the start; conditional loop tests each time and stops when right; counted loop fixed count stops too early or runs too long",
+            "requires": [
+              [
+                "not known",
+                "unknown"
+              ],
+              [
+                "stops as soon as",
+                "until the guess is right"
+              ],
+              [
+                "fixed"
+              ],
+              [
+                "before the right guess",
+                "too early"
+              ]
+            ],
+            "forbids": [
+              "counted loop is faster",
+              "while loop is faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-loop",
+          "prompt": "Which task needs a conditional loop rather than a counted loop?",
+          "hint": "In which task can't you say, before the loop starts, how many passes there will be?",
+          "options": [
+            {
+              "text": "reading sensor values until one is above a safe limit",
+              "correct": true
+            },
+            {
+              "text": "printing each of the 30 names on a class list",
+              "correct": false
+            },
+            {
+              "text": "adding up the marks of 12 tests",
+              "correct": false
+            },
+            {
+              "text": "showing the 7 days of a weekly timetable",
+              "correct": false
+            }
+          ],
+          "explain": "Only the sensor task stops on an event whose timing is unknown at the start. The other three each have a fixed count (30 names, 12 tests, 7 days), so a counted loop fits them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reading sensor values until one is above a safe limit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conditions-inside",
+      "heading": "Conditions inside loops",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather app looks through a week of morning temperatures. On each day it asks a question: was it below freezing?"
+        },
+        {
+          "type": "text",
+          "text": "An if statement inside a loop body is tested once per pass. This puts [[selection|selection]] inside [[iteration|iteration]], and it gives three patterns you will write again and again: count the items that pass a test, total them, or keep the smallest or largest so far."
+        },
+        {
+          "type": "code",
+          "id": "code-cold-days",
+          "python": "temps = [3, -2, 5, -6, 0, -1, 4]\ncold_days = 0\nlowest = temps[0]\nfor t in temps:\n    if t < 0:\n        cold_days = cold_days + 1\n    if t < lowest:\n        lowest = t\nprint(cold_days, lowest)",
+          "java": "int[] temps = {3, -2, 5, -6, 0, -1, 4};\nint coldDays = 0;\nint lowest = temps[0];\nfor (int t : temps) {\n    if (t < 0) {\n        coldDays = coldDays + 1;\n    }\n    if (t < lowest) {\n        lowest = t;\n    }\n}\nSystem.out.println(coldDays + \" \" + lowest);",
+          "caption": "Counting days below 0 and finding the lowest temperature, without min()."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{t} & \\text{cold\\_days} & \\text{lowest} & \\text{Output} \\\\ \\hline & 0 & 3 & \\\\ 3 & & & \\\\ -2 & 1 & -2 & \\\\ 5 & & & \\\\ -6 & 2 & -6 & \\\\ 0 & & & \\\\ -1 & 3 & & \\\\ 4 & & & \\\\ & & & \\text{3 -6} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "`lowest` starts at the first temperature, not at 0. Started at 0, it would stay 0 for a week that never went below 0, even if no day was exactly 0. The two if statements are separate, so both are tested on every pass."
+        },
+        {
+          "type": "text",
+          "text": "Exams may forbid built-ins such as `min()`, `max()` and `len()`, so learn the loops. For your IA, Python's `min(temps)` and Java's `Collections.min` on a list do the same job."
+        },
+        {
+          "type": "text",
+          "text": "A loop condition can join tests with Boolean operators: Python's `and`, `or` and `not`, which Java writes `&&`, `||` and `!`. With `and`, the loop stops as soon as either test fails."
+        },
+        {
+          "type": "text",
+          "text": "Flood sensors record river levels in centimetres. This loop finds the index of the first level above 25 cm."
+        },
+        {
+          "type": "code",
+          "id": "code-flood",
+          "python": "levels = [12, 18, 9, 31, 22]\ni = 0\nwhile i < len(levels) and levels[i] <= 25:\n    i = i + 1\nprint(i)",
+          "java": "int[] levels = {12, 18, 9, 31, 22};\nint i = 0;\nwhile (i < levels.length && levels[i] <= 25) {\n    i = i + 1;\n}\nSystem.out.println(i);",
+          "caption": "A while loop that stops at the first level above 25, or at the end of the list."
+        },
+        {
+          "type": "check",
+          "id": "check-flood-output",
+          "prompt": "What does the flood program print?",
+          "hint": "Indexes start at 0. Add 1 to `i` while the level at `i` is 25 or less.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "12, 18 and 9 are all 25 or less, so `i` moves to 3. `levels[3]` is 31, so the second test fails and the loop stops with `i` = 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-flood"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Order matters in that condition. Python's `and` and Java's `&&` stop at the first false part, so `levels[i]` is only read once `i < len(levels)` has passed."
+        },
+        {
+          "type": "check",
+          "id": "check-flood-swap",
+          "prompt": "The two tests are swapped, so the condition reads `levels[i] <= 25 and i < len(levels)`. What happens when no level is above 25?",
+          "hint": "When `i` reaches 5, which test is evaluated first?",
+          "options": [
+            {
+              "text": "an index error when the loop reads past the last item",
+              "correct": true
+            },
+            {
+              "text": "it prints 5, the same as before",
+              "correct": false
+            },
+            {
+              "text": "it loops for ever",
+              "correct": false
+            },
+            {
+              "text": "it prints 4, the last index",
+              "correct": false
+            }
+          ],
+          "explain": "When `i` is 5, `levels[5]` is evaluated first, but the last index is 4, so the program crashes. In the original order `i < len(levels)` fails first and `levels[5]` is never read. It isn't an infinite loop: it stops by crashing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an index error when the loop reads past the last item"
+          }
+        },
+        {
+          "type": "text",
+          "text": "With `or` (Java `||`), a loop keeps going while either test is true. That suits [[input-validation|input validation]]: a game wants a level from 1 to 10 and asks again while the entry is too low or too high. A real program reads each entry with `input()` (Java: a `Scanner`); here the entries come from a list you can trace."
+        },
+        {
+          "type": "code",
+          "id": "code-valid-level",
+          "python": "typed = [12, 0, 7, 3]\nk = 0\nlevel = typed[k]\nwhile level < 1 or level > 10:\n    print(\"Try again\")\n    k = k + 1\n    level = typed[k]\nprint(\"Level\", level)",
+          "java": "int[] typed = {12, 0, 7, 3};\nint k = 0;\nint level = typed[k];\nwhile (level < 1 || level > 10) {\n    System.out.println(\"Try again\");\n    k = k + 1;\n    level = typed[k];\n}\nSystem.out.println(\"Level \" + level);",
+          "caption": "Re-asking until the level is from 1 to 10. It prints Try again twice, then Level 7."
+        },
+        {
+          "type": "check",
+          "id": "check-valid-and",
+          "prompt": "A student writes the validation condition as `level < 1 and level > 10` (Java: `level < 1 && level > 10`). What happens when the first entry is 12?",
+          "hint": "Can one number be below 1 and above 10 at the same time?",
+          "options": [
+            {
+              "text": "12 is accepted, because the condition can never be true",
+              "correct": true
+            },
+            {
+              "text": "it asks again, the same as with or",
+              "correct": false
+            },
+            {
+              "text": "it asks again for ever, an infinite loop",
+              "correct": false
+            },
+            {
+              "text": "only entries from 1 to 10 are ever accepted",
+              "correct": false
+            }
+          ],
+          "explain": "No number is both below 1 and above 10, so the `and` condition is always false, the body never runs and any entry, 12 included, is accepted. Asking again needs one test to be true, which is what `or` gives. It can't loop for ever, because the body never runs. Accepting only 1 to 10 is what the `or` version does.",
+          "verify": {
+            "kind": "choice",
+            "truth": "12 is accepted, because the condition can never be true"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Both languages also have `break`, which leaves a loop at once. A loop condition that states the stopping rule is easier to trace, so prefer it in exam answers."
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 often asks you to construct a method: a named block that takes values in and returns a result. {{lesson:6.12}} covers methods fully. Here, read `def longest_dry(rain):` as \"a method named `longest_dry` that is given an array `rain`\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-longest-dry",
+          "question": "A weather station stores each day's rainfall, in whole millimetres, in an array `rain`. A dry day has 0 mm. Construct a method `longest_dry(rain)` (Java: `longestDry`, returning an `int`) that returns the greatest number of dry days in a row. [6]",
+          "steps": [
+            "Keep two counters: `run`, the dry days in the current streak, and `best`, the longest streak so far. Set both to 0 before the loop. (1 mark)",
+            "Loop through every day in `rain`. (1 mark)",
+            "Test whether the day is dry: `mm == 0`. (1 mark)",
+            "On a dry day add 1 to `run`; on a wet day reset `run` to 0. (1 mark)",
+            "After adding 1, compare `run` with `best` and copy it if it is bigger. Doing this inside the loop catches a streak that lasts to the last day. (1 mark)",
+            "Return `best` after the loop ends. (1 mark) The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `run` and `best` to 0 and loops through every day in `rain`. On a dry day it adds 1 to `run` and copies `run` into `best` if it is bigger; on a wet day it resets `run` to 0. After the loop it returns `best`. It earns all 6 marks: the counters set up, the loop, the dry-day test, adding to and resetting `run`, updating `best`, and returning after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "run and best initialised; loop over every day; test for 0; add or reset run; update best when bigger; return after the loop; 6 marks",
+            "requires": [
+              [
+                "`run` and `best` to 0",
+                "both to 0"
+              ],
+              [
+                "loops through every day",
+                "loop through every day"
+              ],
+              [
+                "dry day"
+              ],
+              [
+                "resets `run` to 0",
+                "reset"
+              ],
+              [
+                "after the loop"
+              ],
+              [
+                "6 marks"
+              ]
+            ],
+            "forbids": [
+              "max(",
+              "inside the loop it returns"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-longest-dry",
+          "python": "def longest_dry(rain):\n    run = 0\n    best = 0\n    for mm in rain:\n        if mm == 0:\n            run = run + 1\n            if run > best:\n                best = run\n        else:\n            run = 0\n    return best",
+          "java": "public static int longestDry(int[] rain) {\n    int run = 0;\n    int best = 0;\n    for (int mm : rain) {\n        if (mm == 0) {\n            run = run + 1;\n            if (run > best) {\n                best = run;\n            }\n        } else {\n            run = 0;\n        }\n    }\n    return best;\n}",
+          "caption": "Answer to the example above: a counter that resets, and a best-so-far."
+        },
+        {
+          "type": "check",
+          "id": "check-longest-new",
+          "prompt": "`rain` holds `[0, 0, 3, 0, 0, 0, 0, 1, 0]`. What does `print(longest_dry(rain))` print?",
+          "hint": "Track `run` day by day and note the largest value it reaches.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "`run` reaches 2, resets at the 3, then reaches 4 over the next four dry days. It resets at the 1 and only reaches 1 again, so `best` stays 4.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-longest-dry",
+            "python": "rain = [0, 0, 3, 0, 0, 0, 0, 1, 0]\nprint(longest_dry(rain))",
+            "java": "int[] rain = {0, 0, 3, 0, 0, 0, 0, 1, 0};\nSystem.out.println(longestDry(rain));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-drill",
+          "question": "A basketball drill ends when a player has scored 5 baskets or has taken 20 shots, whichever comes first. Without writing code, describe the steps of an algorithm that records the drill and outputs Passed if the player scored 5 baskets, or Failed otherwise. [5]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question wants numbered steps in words, one marking point each.",
+            "The loop has two ways to stop, so its condition joins two tests with and: keep going while fewer than 5 baskets have been scored and fewer than 20 shots have been taken.",
+            "Say where the loop goes back to, and put the final output after the loop."
+          ],
+          "answer": "1. Set baskets to 0 and shots to 0. 2. Input the result of the next shot and add 1 to shots. 3. If the shot scored, add 1 to baskets. 4. Repeat from step 2 while baskets is less than 5 and shots is less than 20. 5. After the loop, output Passed if baskets is 5, and Failed otherwise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise both counters; input a shot and count it; count baskets; repeat while baskets < 5 and shots < 20; output after the loop",
+            "requires": [
+              [
+                "baskets to 0",
+                "shots to 0"
+              ],
+              [
+                "add 1 to shots"
+              ],
+              [
+                "add 1 to baskets"
+              ],
+              [
+                "repeat from step 2"
+              ],
+              [
+                "less than 5"
+              ],
+              [
+                "less than 20"
+              ],
+              [
+                "after the loop"
+              ]
+            ],
+            "forbids": [
+              "exactly 20 times",
+              "repeat 20 times"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Counted loop: Python `for i in range(a, b, s)` starts at a, adds s each pass and stops before reaching b. For a positive step, Java's `for (int i = a; i < b; i += s)` gives the same values; for a negative step, Java's condition is `i > b`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Conditional loop: `while` tests its condition before every pass, so the body may run zero times. If the condition starts true, the body must eventually make it false (or leave with `break`), or the loop never ends."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Which loop: a counted loop when the number of passes is known as the loop starts (each item of a list, n times); a conditional loop when it depends on what happens inside (until valid, until found, until a target)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Smallest or largest so far in a non-empty list: start it at the first item, not 0, then compare every item with it inside the loop. Counters and totals are set before the loop, not inside it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In `while i < len(items) and items[i] <= x` (Java `&&`, `.length`), the index test must come first: an `and` (Java `&&`) stops at its first false part, so `items[i]` is never read past the end."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Setting a counter or total to 0 inside the loop. It then restarts on every pass; set it once, before the loop.",
+    "Starting a running smallest value at 0. If every value is above 0 the answer is wrongly 0; start at the first item instead.",
+    "Changing a `while` loop's variable only inside an if, or not at all. When the if is false the condition never changes, giving an infinite loop.",
+    "Printing the result inside the loop when the question wants one output. Put the output or `return` after the loop ends."
+  ],
+  "examTips": [
+    "In a Paper 2 \"construct\" question with a loop, marks go to each part: setting up counters before the loop, the loop itself, the test inside, the update, and the output or `return` after the loop. Write every part, even if one is shaky.",
+    "In a \"trace\" question, give one column per variable plus an Output column, add a row each pass, and leave unchanged cells blank. Copy the printed text exactly as the code prints it.",
+    "If a question forbids `len()` or `.length`, use the array size the question gives as the loop bound.",
+    "In a \"describe the steps\" answer, number the steps and state both where the loop repeats from and the condition that makes it stop."
+  ],
+  "readingMinutes": 31
+}

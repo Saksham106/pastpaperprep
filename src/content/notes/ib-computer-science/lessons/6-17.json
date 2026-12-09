@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.17",
+  "slug": "tracing-recursive-algorithms",
+  "title": "Tracing recursive algorithms",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "To trace a [[recursion|recursive]] method, follow the calls down to the [[base-case|base case]], then carry each returned value back up through the calls still waiting. Paper 2 asks you to trace, state the output of, construct and fix recursive methods that make one recursive call at a time, in Python or Java.",
+  "goals": [
+    {
+      "text": "Trace a recursive method in a [[trace-table|trace table]] and as a chain of calls, down to the base case and back up.",
+      "bullets": [
+        "B2.4.5"
+      ]
+    },
+    {
+      "text": "State the output of recursive methods that print or build strings before or after the recursive call.",
+      "bullets": [
+        "B2.4.5"
+      ]
+    },
+    {
+      "text": "Construct a simple recursive method in Python or Java, including rewriting a loop as recursion.",
+      "bullets": [
+        "B2.4.5"
+      ]
+    },
+    {
+      "text": "Describe the steps of a recursive algorithm without writing code.",
+      "bullets": [
+        "B2.4.5"
+      ]
+    },
+    {
+      "text": "Explain why a call that never reaches its base case causes a stack overflow, and fix the method.",
+      "bullets": [
+        "B2.4.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.2",
+    "6.2",
+    "6.12",
+    "6.16"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "recursion trace table",
+    "trace a recursive function",
+    "recursive method java",
+    "recursive function python",
+    "stack overflow recursion",
+    "convert a loop to recursion"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-slice-rest",
+      "prompt": "In Python, `word[1:]`; in Java, `word.substring(1)`. Which part of the string `word` does each give?",
+      "hint": "Indexes start at 0, and the slice starts at index 1.",
+      "options": [
+        {
+          "text": "every character except the first",
+          "correct": true
+        },
+        {
+          "text": "the first character only",
+          "correct": false
+        },
+        {
+          "text": "every character except the last",
+          "correct": false
+        },
+        {
+          "text": "the second character only",
+          "correct": false
+        }
+      ],
+      "explain": "Index 0 is the first character, and both forms run from index 1 to the end, so only the first character is left out. Revise it in {{lesson:6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "every character except the first"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-return-use",
+      "prompt": "A function is `def triple(n): return 3 * n` (Java: `static int triple(int n) { return 3 * n; }`). What is the value of `triple(4) + 1`?",
+      "hint": "Work out the returned value first, then use it in the expression.",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "explain": "`triple(4)` returns 12, and the expression then adds 1, giving 13. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*4 + 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-base-case-job",
+      "prompt": "What does the base case of a recursive method do?",
+      "hint": "Think about how the chain of calls ever ends.",
+      "options": [
+        {
+          "text": "it ends the call without calling the method again",
+          "correct": true
+        },
+        {
+          "text": "it is the first call the main program makes",
+          "correct": false
+        },
+        {
+          "text": "it makes the input smaller before the next call",
+          "correct": false
+        },
+        {
+          "text": "it repeats the method until a loop ends",
+          "correct": false
+        }
+      ],
+      "explain": "The base case is the input that is solved directly, so it ends without another call and the chain stops. Making the input smaller is the job of the recursive call. Revise it in {{lesson:6.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it ends the call without calling the method again"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "calls",
+      "heading": "Tracing calls and returns",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the back of a long queue you ask how many people are ahead of you. Each person asks the one in front and waits. The person at the front answers 0, and each answer comes back one person at a time, plus one."
+        },
+        {
+          "type": "text",
+          "text": "That is [[recursion|recursion]], taught in {{lesson:6.16}}: a method calls itself on a smaller input until a [[base-case|base case]] returns an answer without another call. This lesson is about tracing and writing methods with one recursive call each time."
+        },
+        {
+          "type": "text",
+          "text": "Each call is a separate run of the method, with its own copy of the parameters. When a call reaches the recursive line, it pauses and waits for the value that call returns."
+        },
+        {
+          "type": "text",
+          "text": "So a trace has two halves. Going down, you write each new call until the base case. Coming back up, each waiting call finishes its line with the value returned to it."
+        },
+        {
+          "type": "code",
+          "id": "code-power",
+          "python": "def power(base, exp):\n    if exp == 0:\n        return 1\n    return base * power(base, exp - 1)",
+          "java": "public static int power(int base, int exp) {\n    if (exp == 0) {\n        return 1;\n    }\n    return base * power(base, exp - 1);\n}",
+          "caption": "`power(base, exp)` returns base to the power exp, for exp of 0 or more."
+        },
+        {
+          "type": "text",
+          "text": "Waiting calls are kept on the call stack, a [[stack|stack]] in memory. The newest call sits on top and is the first to finish, which is why the values come back in reverse order."
+        },
+        {
+          "type": "figure",
+          "id": "6-17-power-calls",
+          "alt": "Five boxes in a staircase going down to the right, one for each call of power. Top: power(3, 4), which works out 3 * power(3, 3). Below and to the right of it: power(3, 3), which works out 3 * power(3, 2). Then power(3, 2), which works out 3 * power(3, 1). Then power(3, 1), which works out 3 * power(3, 0). Bottom, highlighted: power(3, 0), labelled base case: 1. From each box an arrow labelled calls runs right and then down to the next box. From each lower box an arrow runs left and then up to the box above it, labelled with the value returned: returns 1 from power(3, 0), returns 3 from power(3, 1), returns 9 from power(3, 2) and returns 27 from power(3, 3). From the top box an arrow labelled returns 81 points left to a box labelled Output: 81.",
+          "caption": "Calls go down to the base case; values come back up, each multiplied by 3."
+        },
+        {
+          "type": "text",
+          "text": "The same trace as a [[trace-table|trace table]], for `print(power(3, 4))`. Fill the first four columns going down. Fill the last column going back up, from the base case."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} \\text{call} & \\text{exp} & \\text{exp == 0?} & \\text{returns} & \\text{value returned} \\\\ \\hline 1 & 4 & \\text{no} & \\text{3 * power(3, 3)} & 81 \\\\ 2 & 3 & \\text{no} & \\text{3 * power(3, 2)} & 27 \\\\ 3 & 2 & \\text{no} & \\text{3 * power(3, 1)} & 9 \\\\ 4 & 1 & \\text{no} & \\text{3 * power(3, 0)} & 3 \\\\ 5 & 0 & \\text{yes} & 1 & 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The base case returns 1, and each call above it multiplies by 3: 3, 9, 27, 81. Only call 1 returns to `print`, so the output is 81."
+        },
+        {
+          "type": "text",
+          "text": "For \"show all your working\", you can also write the calls as one chain: $\\text{power(3, 4)} = 3 \\times \\text{power(3, 3)} = 3 \\times 3 \\times \\text{power(3, 2)} = \\ldots = 3 \\times 3 \\times 3 \\times 3 \\times 1 = 81$."
+        },
+        {
+          "type": "mistake",
+          "text": "Giving the base case's value as the answer. The base case is only the bottom of the trace: every waiting call still has to finish its line on the way back up."
+        },
+        {
+          "type": "text",
+          "text": "The function below counts how many times a whole number can be halved, dropping any remainder, before it reaches 1. Python halves with `n // 2`; Java's `n / 2` on an `int` also drops the remainder."
+        },
+        {
+          "type": "code",
+          "id": "code-halvings",
+          "python": "def halvings(n):\n    if n <= 1:\n        return 0\n    return 1 + halvings(n // 2)",
+          "java": "public static int halvings(int n) {\n    if (n <= 1) {\n        return 0;\n    }\n    return 1 + halvings(n / 2);\n}",
+          "caption": "`halvings(n)`: a recursive count."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-halvings",
+          "question": "Trace `halvings(100)` in a trace table, then state what `print(halvings(100))` outputs. [4]",
+          "steps": [
+            "Going down: each call halves `n` with whole-number division, so 100, 50, 25, 12, 6, 3, 1. The remainders of 25 and 3 are dropped.",
+            "The call with `n` equal to 1 meets `n <= 1`, so it is the base case and returns 0.",
+            "$\\begin{array}{c|c|c|c|c} \\text{call} & \\text{n} & \\text{n <= 1?} & \\text{returns} & \\text{value returned} \\\\ \\hline 1 & 100 & \\text{no} & \\text{1 + halvings(50)} & 6 \\\\ 2 & 50 & \\text{no} & \\text{1 + halvings(25)} & 5 \\\\ 3 & 25 & \\text{no} & \\text{1 + halvings(12)} & 4 \\\\ 4 & 12 & \\text{no} & \\text{1 + halvings(6)} & 3 \\\\ 5 & 6 & \\text{no} & \\text{1 + halvings(3)} & 2 \\\\ 6 & 3 & \\text{no} & \\text{1 + halvings(1)} & 1 \\\\ 7 & 1 & \\text{yes} & 0 & 0 \\end{array}$",
+            "Going back up, each call adds 1 to the value returned to it: 1, 2, 3, 4, 5 and then 6 for the first call."
+          ],
+          "answer": "It prints 6.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-halvings",
+            "python": "print(halvings(100))",
+            "java": "System.out.println(halvings(100));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halvings-purpose",
+          "prompt": "Exam questions often ask you to state the purpose of a recursive method. What does `halvings(n)` return for a whole number `n` greater than 1?",
+          "hint": "Look at what each call adds, and how many calls there are before the base case.",
+          "options": [
+            {
+              "text": "how many times n can be halved, dropping remainders, before it reaches 1",
+              "correct": true
+            },
+            {
+              "text": "half of n, with the remainder dropped",
+              "correct": false
+            },
+            {
+              "text": "the number of digits in n",
+              "correct": false
+            },
+            {
+              "text": "the sum of n and every half of n",
+              "correct": false
+            }
+          ],
+          "explain": "Each call adds 1 and halves `n`, and the base case adds nothing, so the result counts the halvings. Half of `n` is only the first call's argument. Counting digits would divide by 10, and a sum would add `n` itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "how many times n can be halved, dropping remainders, before it reaches 1"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-squares",
+          "python": "def squares(n):\n    if n == 0:\n        return 0\n    return n * n + squares(n - 1)",
+          "java": "public static int squares(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n * n + squares(n - 1);\n}",
+          "caption": "`squares(n)`: one recursive call per run."
+        },
+        {
+          "type": "example",
+          "id": "ex-squares-working",
+          "question": "Using the function `squares` above, determine the value returned by `squares(4)`. Show all your working. [4]",
+          "steps": [
+            "Write each call as its line from the code: $\\text{squares(4)} = 4 \\times 4 + \\text{squares(3)}$.",
+            "Keep expanding: $= 16 + 3 \\times 3 + \\text{squares(2)} = 16 + 9 + 4 + \\text{squares(1)}$.",
+            "$= 16 + 9 + 4 + 1 + \\text{squares(0)}$, and `squares(0)` is the base case, which returns 0.",
+            "Add up on the way back: $16 + 9 + 4 + 1 + 0 = 30$. Each call in the chain earns working marks, so write every one."
+          ],
+          "answer": "It returns 30.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-squares",
+            "python": "print(squares(4))",
+            "java": "System.out.println(squares(4));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-power-output",
+          "prompt": "What does `print(power(2, 6))` (Java: `System.out.println(power(2, 6));`) print?",
+          "hint": "Go down to `power(2, 0)`, then multiply by 2 once for each call on the way back.",
+          "answer": {
+            "value": 64,
+            "tolerance": 0
+          },
+          "explain": "The base case returns 1, and six waiting calls each multiply by 2: 2, 4, 8, 16, 32, 64.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-power",
+            "python": "print(power(2, 6))",
+            "java": "System.out.println(power(2, 6));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "Work before and after the call",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk down a staircase calling out each step number, then walk back up calling them out again. The same steps come out in the opposite order."
+        },
+        {
+          "type": "text",
+          "text": "Rule for tracing. Lines before the recursive call run on the way down, in the order the calls are made. Lines after the recursive call run on the way back up, starting with the deepest call."
+        },
+        {
+          "type": "code",
+          "id": "code-count",
+          "python": "def count_down(n):\n    if n > 0:\n        print(n)\n        count_down(n - 1)\n\n\ndef count_up(n):\n    if n > 0:\n        count_up(n - 1)\n        print(n)",
+          "java": "public static void countDown(int n) {\n    if (n > 0) {\n        System.out.println(n);\n        countDown(n - 1);\n    }\n}\n\npublic static void countUp(int n) {\n    if (n > 0) {\n        countUp(n - 1);\n        System.out.println(n);\n    }\n}",
+          "caption": "The same two lines in a different order: print, then call; or call, then print."
+        },
+        {
+          "type": "text",
+          "text": "Neither method has a separate base case line. When `n` is 0 the `if` is false, so that call does nothing and returns: that is the base case."
+        },
+        {
+          "type": "text",
+          "text": "`count_down(3)` prints 3 before calling `count_down(2)`, so it prints 3, 2, 1. `count_up(3)` must wait for `count_up(2)` to finish before it prints. Here is its trace:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{call} & \\text{n} & \\text{n > 0?} & \\text{Output} \\\\ \\hline 1 & 3 & \\text{yes} &  \\\\ 2 & 2 & \\text{yes} &  \\\\ 3 & 1 & \\text{yes} &  \\\\ 4 & 0 & \\text{no} &  \\\\ 3 & 1 &  & 1 \\\\ 2 & 2 &  & 2 \\\\ 1 & 3 &  & 3 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Rows 1 to 4 go down and print nothing. Rows 5 to 7 come back up, deepest call first, so `count_up(3)` prints 1, 2, 3."
+        },
+        {
+          "type": "check",
+          "id": "check-count-up",
+          "prompt": "What does `count_up(4)` (Java: `countUp(4)`) print?",
+          "hint": "Which call reaches its `print` line first?",
+          "options": [
+            {
+              "text": "1 2 3 4",
+              "correct": true
+            },
+            {
+              "text": "4 3 2 1",
+              "correct": false
+            },
+            {
+              "text": "0 1 2 3 4",
+              "correct": false
+            }
+          ],
+          "explain": "Every call waits before printing, and the deepest call that prints has `n` equal to 1, so the numbers come out rising. 4 3 2 1 is `count_down`'s order, and the call with 0 prints nothing.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count",
+            "python": "count_up(4)",
+            "java": "countUp(4);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A recursive method can also build a string. The method below puts the first character after the reversed rest of the string."
+        },
+        {
+          "type": "code",
+          "id": "code-backwards",
+          "python": "def backwards(text):\n    if text == \"\":\n        return \"\"\n    return backwards(text[1:]) + text[0]",
+          "java": "public static String backwards(String text) {\n    if (text.equals(\"\")) {\n        return \"\";\n    }\n    return backwards(text.substring(1)) + text.charAt(0);\n}",
+          "caption": "`backwards(text)` reverses a string."
+        },
+        {
+          "type": "text",
+          "text": "Language differences. Python takes the rest with `text[1:]` and the first character with `text[0]`. Java uses `text.substring(1)` and `text.charAt(0)`, and compares strings with `.equals(\"\")`, never `==`."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-backwards",
+          "question": "Trace `backwards(\"STAR\")` in a trace table, then state what `print(backwards(\"STAR\"))` outputs. [4]",
+          "steps": [
+            "Going down, each call removes the first character and saves it for later: \"STAR\", \"TAR\", \"AR\", \"R\", then the empty string.",
+            "The empty string is the base case, so that call returns an empty string.",
+            "$\\begin{array}{c|c|c|c} \\text{call} & \\text{text} & \\text{returns} & \\text{value returned} \\\\ \\hline 1 & \\text{\"STAR\"} & \\text{backwards(\"TAR\") + \"S\"} & \\text{\"RATS\"} \\\\ 2 & \\text{\"TAR\"} & \\text{backwards(\"AR\") + \"T\"} & \\text{\"RAT\"} \\\\ 3 & \\text{\"AR\"} & \\text{backwards(\"R\") + \"A\"} & \\text{\"RA\"} \\\\ 4 & \\text{\"R\"} & \\text{backwards(\"\") + \"R\"} & \\text{\"R\"} \\\\ 5 & \\text{\"\"} & \\text{\"\"} & \\text{\"\"} \\end{array}$",
+            "Going back up, each call adds its saved first character to the end: \"R\", then \"RA\", \"RAT\" and \"RATS\"."
+          ],
+          "answer": "It prints RATS.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-backwards",
+            "python": "print(backwards(\"STAR\"))",
+            "java": "System.out.println(backwards(\"STAR\"));"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-echo",
+          "python": "def echo(n):\n    print(n)\n    if n > 1:\n        echo(n - 1)\n    print(n)",
+          "java": "public static void echo(int n) {\n    System.out.println(n);\n    if (n > 1) {\n        echo(n - 1);\n    }\n    System.out.println(n);\n}",
+          "caption": "`echo(n)` prints before and after its recursive call."
+        },
+        {
+          "type": "example",
+          "id": "ex-echo-output",
+          "question": "Using the method `echo` above, state the output of `echo(3)`. [3]",
+          "steps": [
+            "Going down: each call prints `n` first, so 3, then 2, then 1.",
+            "The call with `n` equal to 1 does not call again, because `n > 1` is false. It goes straight to its last line and prints 1 again.",
+            "Coming back up: the call with 2 finishes and prints 2, then the call with 3 prints 3."
+          ],
+          "answer": "It prints 3 2 1 1 2 3.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-echo",
+            "python": "echo(3)",
+            "java": "echo(3);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-backwards-loop",
+          "prompt": "What does `print(backwards(\"LOOP\"))` print?",
+          "hint": "Each call adds its first character after the result of the call it makes.",
+          "options": [
+            {
+              "text": "POOL",
+              "correct": true
+            },
+            {
+              "text": "LOOP",
+              "correct": false
+            },
+            {
+              "text": "OOPL",
+              "correct": false
+            }
+          ],
+          "explain": "The deepest non-empty call returns \"P\", and the waiting calls add \"O\", \"O\" and \"L\" behind it. LOOP is the input unchanged, and OOPL moves only the first character to the end.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-backwards",
+            "python": "print(backwards(\"LOOP\"))",
+            "java": "System.out.println(backwards(\"LOOP\"));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct",
+      "heading": "Constructing a recursive method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To count the letter A in a word, check the first letter, then ask the same question about the rest of the word. Writing that down is a recursive method."
+        },
+        {
+          "type": "text",
+          "text": "1. Base case. Pick the smallest input whose answer you know without recursion: 0, an empty string, or an index past the end."
+        },
+        {
+          "type": "text",
+          "text": "2. Recursive call. Call the method on a smaller input that moves towards the base case: `n - 1`, the rest of the string, the next index."
+        },
+        {
+          "type": "text",
+          "text": "3. Combine. Use the value that call returns with the current item, and return the result. In a method that returns a value, every path must return one."
+        },
+        {
+          "type": "code",
+          "id": "code-multiply-loop",
+          "python": "def multiply_loop(a, b):\n    total = 0\n    while b > 0:\n        total = total + a\n        b = b - 1\n    return total",
+          "java": "public static int multiplyLoop(int a, int b) {\n    int total = 0;\n    while (b > 0) {\n        total = total + a;\n        b = b - 1;\n    }\n    return total;\n}",
+          "caption": "`multiply_loop(a, b)`: multiplication by repeated addition, with a loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-multiply",
+          "question": "The method `multiply_loop(a, b)` (Java: `multiplyLoop`) above multiplies two whole numbers, with `b` at least 0, by adding `a` to a total `b` times. Construct a recursive method `multiply(a, b)` that returns the same result without a loop. [4]",
+          "steps": [
+            "Base case: when `b` is 0, nothing is added, so return 0. (1 mark)",
+            "Recursive call: `multiply(a, b - 1)`. `b` falls by 1 each call, so it reaches 0. (1 mark)",
+            "Combine: add `a` to the value returned, and return the sum. (1 mark)",
+            "A fully correct method earns the last mark. It is in the code block below."
+          ],
+          "answer": "The method returns 0 when `b` is 0, which is the base case. Otherwise it calls `multiply(a, b - 1)`, so `b` falls by 1 each time and reaches the base case. It adds `a` to the value returned by that call and returns the sum. It earns all 4 marks: base case, a recursive call that leads to it, the returned sum and a completely correct method.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "base case b == 0 returns 0; recursive call with b - 1 leads to the base case; adds a to the returned value and returns it; 4 marks",
+            "requires": [
+              [
+                "returns 0 when",
+                "return 0"
+              ],
+              "b - 1",
+              [
+                "base case"
+              ],
+              [
+                "adds `a`",
+                "adds a"
+              ],
+              "4 marks"
+            ],
+            "forbids": [
+              "while",
+              "loop through"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-multiply",
+          "python": "def multiply(a, b):\n    if b == 0:\n        return 0\n    return a + multiply(a, b - 1)",
+          "java": "public static int multiply(int a, int b) {\n    if (b == 0) {\n        return 0;\n    }\n    return a + multiply(a, b - 1);\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-multiply-return",
+          "prompt": "`multiply(9, 3)` runs. What value does the call `multiply(9, 1)` return to the call that made it?",
+          "hint": "Go down from `multiply(9, 1)` to the base case and back.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "`multiply(9, 0)` returns 0, so `multiply(9, 1)` returns $9 + 0 = 9$. The final answer, 27, is returned only by the first call.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-multiply",
+            "python": "print(multiply(9, 1))",
+            "java": "System.out.println(multiply(9, 1));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-count-char",
+          "question": "Construct a recursive method `count_char(text, ch)` (Java: `countChar(String text, char ch)`) that returns how many times the character `ch` appears in the string `text`. For example, `count_char(\"BANANA\", \"A\")` returns 3. Don't use a loop or a built-in count method. [5]",
+          "steps": [
+            "Base case: an empty string holds no characters, so return 0. (1 mark)",
+            "Recursive call on the rest of the string, `text[1:]` (Java: `text.substring(1)`). It gets shorter each call. (1 mark)",
+            "Compare the first character, `text[0]` (Java: `text.charAt(0)`), with `ch`. (1 mark)",
+            "If they match, add 1 to the count returned for the rest. (1 mark)",
+            "Return the count on every path. (1 mark) In Java, `charAt` gives a `char`, so `==` is correct here; strings would need `.equals()`."
+          ],
+          "answer": "The method returns 0 when the text is empty, which is the base case. Otherwise it calls itself on the rest of the string, without the first character, and stores the count returned. It compares the first character with `ch`. If they match it returns that count plus 1; if not, it returns the count unchanged. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty string returns 0; recursive call on the rest of the string; compare first character with ch; add 1 on a match; return the count on every path",
+            "requires": [
+              [
+                "returns 0 when the text is empty",
+                "empty"
+              ],
+              [
+                "rest of the string",
+                "without the first character"
+              ],
+              [
+                "compares the first character",
+                "compare the first character"
+              ],
+              [
+                "plus 1",
+                "adds 1"
+              ],
+              [
+                "unchanged",
+                "returns the count"
+              ]
+            ],
+            "forbids": [
+              "loop through",
+              "uses count("
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-count-char",
+          "python": "def count_char(text, ch):\n    if text == \"\":\n        return 0\n    rest = count_char(text[1:], ch)\n    if text[0] == ch:\n        return rest + 1\n    return rest",
+          "java": "public static int countChar(String text, char ch) {\n    if (text.equals(\"\")) {\n        return 0;\n    }\n    int rest = countChar(text.substring(1), ch);\n    if (text.charAt(0) == ch) {\n        return rest + 1;\n    }\n    return rest;\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-count-char-output",
+          "prompt": "What does `print(count_char(\"MISSISSIPPI\", \"S\"))` print? (Java: `System.out.println(countChar(\"MISSISSIPPI\", 'S'));`)",
+          "hint": "Only the calls whose first character is S add 1.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The string has S at indexes 2, 3, 5 and 6, so four calls add 1 and every other call passes the count on unchanged.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-char",
+            "python": "print(count_char(\"MISSISSIPPI\", \"S\"))",
+            "java": "System.out.println(countChar(\"MISSISSIPPI\", 'S'));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-largest",
+          "question": "Without writing code, describe the steps of a recursive algorithm that returns the largest value in a non-empty array of numbers, starting from index 0. [5]",
+          "steps": [
+            "Paper 2's no-code question wants numbered sentences, one marking point each. Code alone earns few or no marks.",
+            "Say what the method is given, the base case, the recursive call, when the calls stop, and how each result is combined."
+          ],
+          "answer": "1. The method is given the array and an index, which starts at 0. 2. If the index is the last index of the array, it returns the item at that index: this is the base case. 3. Otherwise it calls itself with the same array and the index plus 1, and that call returns the largest of the later items. 4. Each new call repeats from step 2 with the next index, until a call reaches the last index. 5. Each waiting call then compares the item at its own index with the value returned and returns the larger one, so the first call returns the largest value.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "array and index parameters; base case at the last index returns that item; recursive call with index plus 1; repeats until the last index; compares own item with the returned value and returns the larger",
+            "requires": [
+              "base case",
+              "last index",
+              "index plus 1",
+              [
+                "repeats",
+                "until"
+              ],
+              "compares",
+              "larger"
+            ],
+            "forbids": [
+              "loop through",
+              "max("
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-total-base",
+          "prompt": "A recursive method `total_from(items, i)` returns the sum of `items[i]` and every item after it. The first call is `total_from(items, 0)`, and each call uses `i + 1`. Which base case is correct?",
+          "hint": "Which value of `i` does every chain of calls reach, and is there an item at that index?",
+          "options": [
+            {
+              "text": "when i equals the array's length, return 0",
+              "correct": true
+            },
+            {
+              "text": "when i equals 0, return 0",
+              "correct": false
+            },
+            {
+              "text": "when i equals the array's length, return the item at index i",
+              "correct": false
+            },
+            {
+              "text": "when the item at index i is 0, return 0",
+              "correct": false
+            }
+          ],
+          "explain": "`i` rises by 1 each call, so it always reaches the length, one past the last index, where no items are left: return 0. Testing for 0 stops the first call at once. There is no item at index length, so reading it crashes. An item of 0 may never appear, or may stop the sum early.",
+          "verify": {
+            "kind": "choice",
+            "truth": "when i equals the array's length, return 0"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-product-to",
+          "python": "def product_to(items, k):\n    if k == 0:\n        return items[0]\n    return items[k] * product_to(items, k - 1)",
+          "java": "public static int productTo(int[] items, int k) {\n    if (k == 0) {\n        return items[0];\n    }\n    return items[k] * productTo(items, k - 1);\n}",
+          "caption": "`product_to(items, k)` multiplies `items[0]` up to `items[k]`, with the index falling by 1 each call."
+        },
+        {
+          "type": "check",
+          "id": "check-product-to",
+          "prompt": "`nums` holds `[3, 1, 4, 2]` (Java: `int[] nums = {3, 1, 4, 2};`). What does `print(product_to(nums, 2))` print? (Java: `System.out.println(productTo(nums, 2));`)",
+          "hint": "Indexes start at 0. List the calls down to `k` equal to 0, then multiply on the way back.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "The calls have `k` equal to 2, 1 and 0. The base case returns `nums[0]`, which is 3. Going back up, the call with 1 returns $1 \\times 3 = 3$, and the first call returns $4 \\times 3 = 12$. The item at index 3 is never used, so 24 is wrong.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-product-to",
+            "python": "nums = [3, 1, 4, 2]\nprint(product_to(nums, 2))",
+            "java": "int[] nums = {3, 1, 4, 2};\nSystem.out.println(productTo(nums, 2));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "heading": "When the calls never stop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two mirrors facing each other show a reflection inside a reflection, with no end. A recursive method with no reachable base case behaves the same way."
+        },
+        {
+          "type": "text",
+          "text": "Every call that has not returned holds a frame on the call stack ({{lesson:6.16}}): at its deepest point `power(3, 4)` holds five."
+        },
+        {
+          "type": "text",
+          "text": "If the base case is never reached, calls pile up until the call stack is full, and the program stops with a run-time error called a stack overflow (Python: `RecursionError`, by default after about 1000 nested calls; Java: `StackOverflowError`). A correct base case doesn't always prevent it: `squares(5000)` needs over 5000 calls waiting at once, past Python's default limit."
+        },
+        {
+          "type": "text",
+          "text": "Three causes. The method has no base case. The recursive call doesn't change its argument. Or the argument moves away from the base case, or steps past it, as in the method below."
+        },
+        {
+          "type": "code",
+          "id": "code-drop",
+          "python": "def drop(n):\n    if n == 0:\n        return 0\n    return n + drop(n - 2)",
+          "java": "public static int drop(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    return n + drop(n - 2);\n}",
+          "caption": "`drop(n)` adds `n`, `n - 2`, `n - 4` and so on, down to 0."
+        },
+        {
+          "type": "check",
+          "id": "check-drop-even",
+          "prompt": "What does `print(drop(8))` (Java: `System.out.println(drop(8));`) print?",
+          "hint": "List the arguments until the base case, then add them.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "The calls are `drop(8)`, `drop(6)`, `drop(4)`, `drop(2)` and `drop(0)`, which returns 0. So it prints $8 + 6 + 4 + 2 + 0 = 20$.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-drop",
+            "python": "print(drop(8))",
+            "java": "System.out.println(drop(8));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-drop",
+          "question": "Using the method `drop` above, explain why the call `drop(7)` causes a run-time error. [3]",
+          "steps": [
+            "Write the arguments the calls receive: 7, 5, 3, 1, -1, -3, and so on.",
+            "Then link the cause to the error: the base case is skipped, the calls are stored, memory runs out."
+          ],
+          "answer": "The argument falls by 2 each call, so `drop(7)` calls `drop(5)`, `drop(3)`, `drop(1)` and then `drop(-1)`, stepping past 0. So `n == 0` is never true, the base case is never reached and the calls never stop. Each unfinished call is stored on the call stack, so memory fills up and the program fails with a stack overflow.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "argument goes 7, 5, 3, 1, -1, past 0; base case never reached; each call stored on the call stack until memory runs out: stack overflow",
+            "requires": [
+              [
+                "past 0",
+                "skips 0"
+              ],
+              "never reached",
+              "call stack",
+              "stack overflow"
+            ],
+            "forbids": [
+              "syntax error",
+              "returns 0"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drop-fix",
+          "prompt": "Which single change lets `drop(7)` finish and still gives the same results for even inputs?",
+          "hint": "The argument for an odd input passes from 1 to -1. Which test catches it?",
+          "options": [
+            {
+              "text": "change the base case test to n <= 0",
+              "correct": true
+            },
+            {
+              "text": "change n - 2 to n + 2",
+              "correct": false
+            },
+            {
+              "text": "change the base case test to n == 1",
+              "correct": false
+            },
+            {
+              "text": "remove the base case",
+              "correct": false
+            }
+          ],
+          "explain": "With `n <= 0`, the call `drop(-1)` returns 0, so `drop(7)` returns 16, and even inputs still stop at 0. Using `n + 2` moves away from the base case. Testing `n == 1` makes even inputs skip it instead. With no base case, every call overflows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "change the base case test to n <= 0"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-power-overflow",
+          "prompt": "Which call of `power` (from the first section) causes a stack overflow?",
+          "hint": "Which argument must reach 0, and can it get there by falling 1 at a time?",
+          "options": [
+            {
+              "text": "power(2, -1)",
+              "correct": true
+            },
+            {
+              "text": "power(-2, 3)",
+              "correct": false
+            },
+            {
+              "text": "power(0, 5)",
+              "correct": false
+            },
+            {
+              "text": "power(5, 0)",
+              "correct": false
+            }
+          ],
+          "explain": "`exp` starts at -1 and falls to -2, -3 and so on, so it never equals 0. A negative base is fine (it returns -8), a base of 0 returns 0, and `power(5, 0)` is the base case at once.",
+          "verify": {
+            "kind": "choice",
+            "truth": "power(2, -1)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Not every bad input crashes. If a call meets the base case straight away and returns a wrong value, the program runs on with a logic error."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tracing recursion: going down, write each call and its arguments until the base case; coming back up, each waiting call finishes its line with the value returned to it. Only the first call returns to the caller."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Output order, with one recursive call per run: lines before the recursive call run in call order (outermost first); lines after it run on the way back, deepest call first."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Constructing a recursive method that returns a value: a base case that returns without calling again, one recursive call on an input that moves towards that base case, and a return on every path, combining the returned value with the current item."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stack overflow: unfinished calls fill the call stack until memory runs out. It happens when the base case is never reached (no base case, an unchanged argument, or a step past it), or when a very large input makes the calls too deep. Python raises RecursionError; Java throws StackOverflowError."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Listing the output of a print-after-the-call method in call order. Those prints run on the way back, deepest call first, so the order is reversed.",
+    "Writing the recursive call without using its result. With no `return` before `base * power(base, exp - 1)`, Java won't compile, and in Python a call returns `None`, so the call above it crashes on `base * None`; with no `base *`, every call returns 1. Return the combined value.",
+    "Answering a \"describe the steps\" question with code only. Mark schemes cap code-only answers, and give them nothing when the question says not to write code; write numbered sentences that name the base case, the recursive call and how results are combined."
+  ],
+  "examTips": [
+    "\"Trace\" or \"determine, showing all working\" (Paper 2): write every call with its arguments, the base case's value, and each value returned on the way back. Marks go to the intermediate calls and returns, not just the final answer.",
+    "\"Construct\" a recursive method (Paper 2): mark schemes reward a base case, a recursive call that leads to it, returning the combined value, and a fully correct method. Write the base case first.",
+    "\"Explain why a run-time error might occur\": say that each call is stored on the call stack, that the base case is never reached or a large input makes the calls very deep, and that the stack runs out of memory (stack overflow). Name the values the argument takes."
+  ],
+  "readingMinutes": 32
+}

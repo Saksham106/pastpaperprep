@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.12",
+  "slug": "what-an-operating-system-does",
+  "title": "What an operating system does",
+  "level": "SL",
+  "topic": 1,
+  "summary": "The [[operating-system|operating system]] sits between your apps and the hardware. It hides how each device works, so programs only make simple requests, and it shares the processor, memory, storage and devices between everything that is running.",
+  "goals": [
+    {
+      "text": "Describe the role of an operating system: hiding hardware complexity and managing resources.",
+      "bullets": [
+        "A1.3.1"
+      ]
+    },
+    {
+      "text": "Describe [[memory-management|memory management]], including protection and [[virtual-memory|virtual memory]].",
+      "bullets": [
+        "A1.3.2"
+      ]
+    },
+    {
+      "text": "Describe how the OS manages files and devices.",
+      "bullets": [
+        "A1.3.2"
+      ]
+    },
+    {
+      "text": "Outline the scheduling, security and accounting functions.",
+      "bullets": [
+        "A1.3.2"
+      ]
+    },
+    {
+      "text": "Outline the [[graphical-user-interface|GUI]], [[virtualization|virtualization]] and networking functions.",
+      "bullets": [
+        "A1.3.2"
+      ]
+    },
+    {
+      "text": "Explain how the OS keeps the system stable during background operations.",
+      "bullets": [
+        "A1.3.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "1.5",
+    "1.7"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "functions of an operating system",
+    "what does an OS do",
+    "virtual memory and paging",
+    "device driver",
+    "memory management",
+    "virtualization and virtual machines"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-program-into-ram",
+      "prompt": "A game is stored on a laptop's SSD. Where must its instructions be before the [[central-processing-unit|CPU]] can execute them?",
+      "hint": "The CPU fetches only from [[primary-memory|primary memory]].",
+      "options": [
+        {
+          "text": "copied into RAM",
+          "correct": true
+        },
+        {
+          "text": "read straight from the SSD",
+          "correct": false
+        },
+        {
+          "text": "copied into ROM",
+          "correct": false
+        },
+        {
+          "text": "kept in the keyboard's buffer",
+          "correct": false
+        }
+      ],
+      "explain": "The CPU reaches only primary memory directly, so the game is copied into RAM first. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "copied into RAM"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-one-core",
+      "prompt": "A single-core laptop has a browser, a music player and a chat app open. For how many of them is the core executing instructions at any one instant?",
+      "hint": "One core runs one stream of instructions.",
+      "options": [
+        {
+          "text": "one, switching between them very quickly",
+          "correct": true
+        },
+        {
+          "text": "all three at exactly the same time",
+          "correct": false
+        },
+        {
+          "text": "none until two are closed",
+          "correct": false
+        },
+        {
+          "text": "two, because music needs no processor",
+          "correct": false
+        }
+      ],
+      "explain": "One core runs one program at a time, switching so fast that all three seem to run together. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one, switching between them very quickly"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "role",
+      "heading": "The role of an operating system",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a hotel you ask reception for a clean room and never see the cleaners' rota. An app asks the [[operating-system|operating system]] for things in the same way, and the operating system deals with the hardware."
+        },
+        {
+          "type": "definition",
+          "term": "operating system (OS)",
+          "statement": "System software that manages a computer's hardware and resources, and provides services that let users and application software use the hardware without dealing with its details.",
+          "plain": "The software layer between your apps and the hardware."
+        },
+        {
+          "type": "text",
+          "text": "Hiding the hardware (abstraction). Every model of drive, printer and network card works differently. Programs make simple requests, such as \"save this file\", and the OS turns each into the exact commands the hardware needs."
+        },
+        {
+          "type": "text",
+          "text": "Managing resources. Programs share the processor, memory, storage, devices and network connection. The OS decides which program gets each resource, when and for how long, and stops programs getting in each other's way."
+        },
+        {
+          "type": "definition",
+          "term": "process",
+          "statement": "A program in execution: the program's instructions together with the memory, data and other resources the operating system has allocated to it while it runs.",
+          "plain": "A running program."
+        },
+        {
+          "type": "text",
+          "text": "Open the same text editor twice and the OS runs two [[process|processes]] from one program, each with its own memory."
+        },
+        {
+          "type": "figure",
+          "id": "1-12-os-layers",
+          "alt": "Four boxes stacked from top to bottom, each joined to the next by a two-headed vertical arrow. Top: User. Below it: Application software. Below that: Operating system. Bottom: Hardware: CPU, RAM, storage, input and output devices. The arrow between User and Application software is labelled clicks, taps and typing. The arrow between Application software and Operating system is labelled simple requests, such as save a file. The arrow between Operating system and Hardware is labelled detailed commands, through device drivers.",
+          "caption": "Apps never talk to the hardware directly."
+        },
+        {
+          "type": "example",
+          "id": "ex-hide-hardware",
+          "question": "A photo app saves a picture to a phone's storage. Explain how the operating system hides the hardware's complexity from the app. [3]",
+          "steps": [
+            "What does the app send, and what does the OS do with the hardware?",
+            "End with the effect on the app's programmers."
+          ],
+          "answer": "The app only sends the operating system a simple request to save the picture as a file. The operating system finds free space on the storage and sends the storage hardware the detailed commands that write the data there. So the app's programmers never need to know how that storage device works, and the same app runs on phones with different storage hardware.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "app sends a simple request; OS finds space and sends detailed commands; programmers need not know the hardware",
+            "requires": [
+              [
+                "simple request",
+                "request to save"
+              ],
+              [
+                "free space",
+                "finds space"
+              ],
+              [
+                "detailed commands",
+                "commands"
+              ],
+              [
+                "never need to know",
+                "do not need to know"
+              ]
+            ],
+            "forbids": [
+              "the app writes directly to the storage",
+              "the app controls the hardware"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-job",
+          "prompt": "A music app and a video call both play sound through one pair of speakers, and the OS shares the speakers between them. Which part of its role is this?",
+          "hint": "Is the OS hiding detail here, or sharing something out?",
+          "options": [
+            {
+              "text": "managing resources shared between processes",
+              "correct": true
+            },
+            {
+              "text": "hiding the hardware's complexity",
+              "correct": false
+            },
+            {
+              "text": "storing the music permanently",
+              "correct": false
+            },
+            {
+              "text": "translating the apps into machine code",
+              "correct": false
+            }
+          ],
+          "explain": "Two processes want one device, so the OS shares out a resource. Hiding complexity is about simple requests; storing and translating aren't sharing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "managing resources shared between processes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "heading": "Memory management and virtual memory",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shared fridge works only if each flatmate has a shelf, nobody raids another's, and a leaver's shelf is cleared. [[memory-management|Memory management]] shares RAM between processes the same way."
+        },
+        {
+          "type": "definition",
+          "term": "memory management",
+          "statement": "The operating system function that allocates RAM to each process, frees it when the process ends, keeps track of which memory is in use and by which process, and stops any process reaching memory allocated to another.",
+          "plain": "Sharing RAM out fairly and safely."
+        },
+        {
+          "type": "text",
+          "text": "Allocation and tracking. When a program starts, the OS finds free space in [[random-access-memory|RAM]] and loads the program there. It records which memory belongs to which process and which is free."
+        },
+        {
+          "type": "text",
+          "text": "Deallocation. When a process ends, the OS frees its memory for other processes."
+        },
+        {
+          "type": "text",
+          "text": "Protection. A process may use only its own memory. If it tries to reach another process's memory, the OS blocks it, usually by ending the offending process, so a faulty program can't corrupt another program's data."
+        },
+        {
+          "type": "text",
+          "text": "Address mapping. Each program uses its own addresses, which the OS, helped by the hardware, maps on to the real RAM locations it allocated."
+        },
+        {
+          "type": "definition",
+          "term": "virtual memory",
+          "statement": "Part of [[secondary-storage|secondary storage]] that the operating system uses as an extension of RAM when RAM is full. Parts of processes not in use are moved out to it, and moved back into RAM when they are needed.",
+          "plain": "Borrowing drive space so RAM seems bigger."
+        },
+        {
+          "type": "text",
+          "text": "The OS splits each process's memory into equal-sized blocks called pages. When RAM is full, it moves pages not used recently out to the drive. When one is needed again, the OS moves it back into RAM, moving another out to make room. This paging, or swapping, is how [[virtual-memory|virtual memory]] works."
+        },
+        {
+          "type": "figure",
+          "id": "1-12-virtual-memory",
+          "alt": "Diagram of virtual memory. On the left, a dashed frame labelled RAM (full) holds three boxes stacked from top to bottom: operating system, browser, and video editor: pages in use. On the right is a cylinder labelled secondary storage: video editor pages not in use. A two-headed arrow labelled swapped out and back in joins the video editor box in RAM to the cylinder.",
+          "caption": "A page on the drive must come back into RAM before the CPU uses it."
+        },
+        {
+          "type": "text",
+          "text": "Advantage. More programs, or larger ones, can run than RAM alone could hold."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantage. Secondary storage is much slower than RAM, so each page moved back makes a program wait. If RAM is far too small, the OS spends most of its time moving pages (thrashing)."
+        },
+        {
+          "type": "example",
+          "id": "ex-manage-two-programs",
+          "question": "A laptop runs a web browser and a spreadsheet at the same time. Outline two ways the operating system manages RAM for these two processes. [4]",
+          "steps": [
+            "Name a function, then add a sentence on what it achieves. Repeat for a second."
+          ],
+          "answer": "The operating system allocates each process its own area of RAM when it starts. This means each program has the memory it needs to run. The operating system also protects each area, so the browser cannot read or change memory allocated to the spreadsheet. This stops a fault in one program from corrupting the other program's data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "allocation, so each has memory it needs; protection, so a fault in one can't corrupt the other",
+            "requires": [
+              [
+                "allocates",
+                "allocation"
+              ],
+              "memory it needs",
+              [
+                "protects",
+                "protection"
+              ],
+              [
+                "cannot read or change",
+                "cannot access"
+              ],
+              "corrupting"
+            ],
+            "forbids": [
+              "both programs share the same memory area"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-virtual-memory-slow",
+          "question": "A user edits a long video with a browser of many tabs open, and together they need more than the computer's 8 GB of RAM. Explain how virtual memory lets both programs keep running, and why the computer may become slow. [4]",
+          "steps": [
+            "What does the OS do when RAM is full, and before a page on the drive is used?",
+            "Compare the speeds of the two kinds of storage."
+          ],
+          "answer": "When RAM is full, the operating system moves pages that are not being used at the moment out to secondary storage. This frees RAM, so both programs stay open even though they need more memory than is installed. When a page on the drive is needed again, it must be moved back into RAM before the CPU can use it. Secondary storage is much slower than RAM, so each of these transfers delays the programs and the computer slows down.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pages not in use moved to secondary storage, freeing RAM; pages moved back before use; storage much slower so it slows",
+            "requires": [
+              "pages",
+              "secondary storage",
+              "frees RAM",
+              "back into RAM",
+              [
+                "much slower",
+                "slower than RAM"
+              ]
+            ],
+            "forbids": [
+              "virtual memory is faster",
+              "runs the pages directly from the drive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-virtual-gb",
+          "prompt": "A computer has 16 GB of RAM. The OS needs 3 GB, a video editor 9 GB and a game 7 GB, and all three are running. At least how many GB must the OS hold in virtual memory? (All sizes use decimal gigabytes.)",
+          "hint": "Add up what is needed, then compare with the RAM.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "They need 3 + 9 + 7 = 19 GB but RAM holds 16 GB, so at least 3 GB of pages must be on the drive.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 9 + 7 - 16",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reduce-paging",
+          "prompt": "A computer keeps pausing while its drive works non-stop. Which change would most reduce how often it swaps pages?",
+          "hint": "Pages move to the drive only when something is short.",
+          "options": [
+            {
+              "text": "installing more RAM",
+              "correct": true
+            },
+            {
+              "text": "making the virtual memory area larger",
+              "correct": false
+            },
+            {
+              "text": "fitting a larger hard disk drive",
+              "correct": false
+            },
+            {
+              "text": "using a faster internet connection",
+              "correct": false
+            }
+          ],
+          "explain": "More RAM holds more pages, so fewer are swapped. A bigger swap area or drive only stores more swapped pages; the internet isn't involved.",
+          "verify": {
+            "kind": "choice",
+            "truth": "installing more RAM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "files-devices",
+      "heading": "File system and device management",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library works because every book has a catalogue entry and a shelf place."
+        },
+        {
+          "type": "definition",
+          "term": "file system",
+          "statement": "The part of the operating system that organises data on storage into named files and folders (directories), records where each file's data is stored and its details, and controls how files are created, read, changed and deleted.",
+          "plain": "The catalogue of everything on a drive."
+        },
+        {
+          "type": "text",
+          "text": "When you save, the [[file-system|file system]] finds free space, writes the data and records the file's name, folder and location. It also stores each file's size, dates, owner and access rights. Deleting a file usually just marks its space as free."
+        },
+        {
+          "type": "text",
+          "text": "Device management. The OS controls every input, output and storage device and gives programs one simple way to use them. It needs a device driver for each."
+        },
+        {
+          "type": "text",
+          "text": "Device driver. A small program, usually from the device's maker, that translates the OS's general commands, such as \"print this page\", into the signals one model of device understands. Without it, the OS can't use the device."
+        },
+        {
+          "type": "text",
+          "text": "The OS also allocates devices to processes: if three programs print at once, it queues the jobs and sends them one at a time. Devices signal that they need attention with an [[interrupt|interrupt]] ({{lesson:1.14}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-new-printer",
+          "question": "A school connects a new label printer to a computer. Explain how the operating system lets a word processor print labels on it. [3]",
+          "steps": [
+            "What must be added to the OS? Then follow the print request to the printer."
+          ],
+          "answer": "The printer's device driver is installed into the operating system. The word processor sends the operating system a general request to print the labels, and the operating system passes it to the driver. The driver translates the request into the specific commands this model of printer understands.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "driver installed; app sends general request via OS; driver translates into this printer's commands",
+            "requires": [
+              "device driver",
+              "general request",
+              [
+                "translates",
+                "converts"
+              ],
+              [
+                "this model",
+                "specific commands"
+              ]
+            ],
+            "forbids": [
+              "the word processor sends signals straight to the printer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rename-folder",
+          "prompt": "A user renames a folder and moves three files into it. Which OS function records the change?",
+          "hint": "Which function keeps the catalogue of names and locations?",
+          "options": [
+            {
+              "text": "the file system",
+              "correct": true
+            },
+            {
+              "text": "memory management",
+              "correct": false
+            },
+            {
+              "text": "device management",
+              "correct": false
+            },
+            {
+              "text": "accounting",
+              "correct": false
+            }
+          ],
+          "explain": "Names, folders and locations are the file system's records; the others deal with RAM, hardware and usage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the file system"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tablet-driver",
+          "prompt": "A new drawing tablet is plugged in. The cable works, but no program can read the pen. What is the most likely cause?",
+          "hint": "How does the OS learn to talk to one model of device?",
+          "options": [
+            {
+              "text": "the right device driver is not installed",
+              "correct": true
+            },
+            {
+              "text": "the file system is full",
+              "correct": false
+            },
+            {
+              "text": "there is not enough virtual memory",
+              "correct": false
+            },
+            {
+              "text": "the GUI is switched off",
+              "correct": false
+            }
+          ],
+          "explain": "Without its driver, the OS can't talk to the tablet. A full drive, low memory or the GUI would affect everything, not just the pen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the right device driver is not installed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheduling-security-accounting",
+      "heading": "Scheduling, security and accounting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school sports hall needs a timetable, a key holder and a log of who used it. The OS does all three jobs."
+        },
+        {
+          "type": "text",
+          "text": "Scheduling. A core executes one process at a time. [[scheduling|Scheduling]] decides which ready process runs next and for how long, switching so fast that all seem to run at once ({{lesson:1.13}})."
+        },
+        {
+          "type": "text",
+          "text": "Security. User accounts with authentication, such as a password or fingerprint, let only known users log in. Access rights on each file and folder say which users may read, change or delete it."
+        },
+        {
+          "type": "text",
+          "text": "Memory protection keeps processes out of each other's memory, and security updates close known weaknesses. A backup is not security: it recovers lost data but stops nobody reading it."
+        },
+        {
+          "type": "text",
+          "text": "Accounting. The OS records how much processor time, memory, storage, printing and network data each user and process uses. The records show what slows the system, let shared computers charge users, and help audit activity, such as spotting a break-in."
+        },
+        {
+          "type": "example",
+          "id": "ex-shared-files",
+          "question": "Students share one library computer. Explain how the operating system keeps each student's files private. [4]",
+          "steps": [
+            "How does the OS know who is logged in? What does it store for each file, and when does it check?"
+          ],
+          "answer": "Each student logs in with their own user account and password, so the operating system knows who is using the computer. The operating system stores access rights for every file and folder, recording which users may read or change it. When a program asks to open a file, the operating system checks the user's rights first and refuses if they are not allowed. So one student cannot open or alter another student's files.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "own account and password; access rights per file; OS checks rights before opening; others refused",
+            "requires": [
+              "user account",
+              "password",
+              "access rights",
+              [
+                "checks",
+                "check"
+              ],
+              [
+                "refuses",
+                "refused",
+                "denies"
+              ]
+            ],
+            "forbids": [
+              "backs up the files",
+              "backing up"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-accounting-charge",
+          "question": "A university's research computer is shared by several departments, and each department pays for the processor time its staff use. Outline how the operating system's accounting function makes this possible. [2]",
+          "steps": [
+            "What is recorded, and how does the university use it?"
+          ],
+          "answer": "The operating system records how much processor time, memory and storage each user's processes use. These records show how much each department's staff used, so the university can charge each department for its share.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "records each user's resource use; records used to charge each department",
+            "requires": [
+              [
+                "records",
+                "logs"
+              ],
+              "processor time",
+              [
+                "charge",
+                "bill"
+              ]
+            ],
+            "forbids": [
+              "decides which process runs next",
+              "financial accounts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overnight-log",
+          "prompt": "A school's logs show one account used 6 hours of processor time overnight, with the room locked. Which OS function produced this record?",
+          "hint": "Deciding and recording are different jobs.",
+          "options": [
+            {
+              "text": "accounting",
+              "correct": true
+            },
+            {
+              "text": "scheduling",
+              "correct": false
+            },
+            {
+              "text": "the file system",
+              "correct": false
+            },
+            {
+              "text": "virtualization",
+              "correct": false
+            }
+          ],
+          "explain": "Accounting records resource use. Scheduling decides who runs next but doesn't produce usage logs; the file system and virtualization don't measure processor time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "accounting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gui-virtualization-networking",
+      "heading": "GUI, virtualization and networking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A small child uses a tablet without a manual, tapping pictures, not typing commands."
+        },
+        {
+          "type": "definition",
+          "term": "graphical user interface (GUI)",
+          "statement": "A user interface in which the user controls the computer through windows, icons, menus and a pointer or touch, instead of typing commands.",
+          "plain": "Point and tap instead of typing commands."
+        },
+        {
+          "type": "text",
+          "text": "The OS draws the [[graphical-user-interface|GUI]] and passes each click to the right program. In a command line, users type commands instead. A GUI is easier to learn; a command line uses fewer resources, and its commands can be saved in a script that repeats a task."
+        },
+        {
+          "type": "definition",
+          "term": "virtualization",
+          "statement": "Using software to create virtual versions of hardware, such as whole computers, so that one physical computer runs several [[virtual-machine|virtual machines]], each with its own operating system and kept isolated from the others.",
+          "plain": "One real computer pretending to be several."
+        },
+        {
+          "type": "text",
+          "text": "In [[virtualization|virtualization]], a program called a hypervisor shares the real [[central-processing-unit|CPU]], RAM and storage between the virtual machines. If one crashes, the others carry on. Cloud providers rely on this ({{lesson:1.7}})."
+        },
+        {
+          "type": "figure",
+          "id": "1-12-vm-layers",
+          "alt": "Diagram of virtualization on one physical computer. At the bottom is a wide box labelled physical hardware: CPU, RAM, storage. Above it is a wide box labelled hypervisor (virtualization software), joined to the hardware by a two-headed arrow labelled shares out. Above the hypervisor are three dashed frames side by side, labelled virtual machine 1, virtual machine 2 and virtual machine 3. Each frame holds two boxes, one above the other: apps on top, and an operating system below, labelled operating system A, operating system B and operating system C. A two-headed arrow joins each operating system box to the hypervisor.",
+          "caption": "Three operating systems on one computer."
+        },
+        {
+          "type": "text",
+          "text": "Uses: testing an app on several operating systems with one computer, running old software that needs an old OS, and opening risky files safely. Drawbacks: each virtual machine gets only a share of the hardware, and if the physical machine fails, all of them stop."
+        },
+        {
+          "type": "text",
+          "text": "Networking. The OS runs the network card's driver, follows the [[protocol|protocols]] that send and receive data in packets ({{lesson:2.3}}), holds settings such as the IP address, and shares files and printers with other computers."
+        },
+        {
+          "type": "example",
+          "id": "ex-vm-malware",
+          "question": "A security analyst must open email attachments that may contain malware. Explain why she opens them inside a virtual machine rather than directly on her computer. [3]",
+          "steps": [
+            "What separates the virtual machine from the real computer? Where does damage stay?"
+          ],
+          "answer": "The virtual machine runs its own operating system, kept isolated from the real computer's operating system and files. If an attachment contains malware, the malware usually stays inside the virtual machine. The analyst can then delete the virtual machine or restore a saved copy of it, so her real computer and files stay safe.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "own isolated OS; malware stays inside the VM; delete or restore the VM, real computer safe",
+            "requires": [
+              "own operating system",
+              "isolated",
+              "stays inside the virtual machine",
+              [
+                "restore",
+                "delete"
+              ]
+            ],
+            "forbids": [
+              "removes the malware",
+              "cannot be infected"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-os",
+          "prompt": "A designer must test her website on three operating systems but has one laptop. What lets her do this most easily?",
+          "hint": "She needs three operating systems running on one set of hardware.",
+          "options": [
+            {
+              "text": "run each operating system in its own virtual machine",
+              "correct": true
+            },
+            {
+              "text": "install three browsers on her one operating system",
+              "correct": false
+            },
+            {
+              "text": "turn on virtual memory",
+              "correct": false
+            },
+            {
+              "text": "add more RAM to the laptop",
+              "correct": false
+            }
+          ],
+          "explain": "Virtual machines give her three operating systems on one laptop. Three browsers still test one OS; memory adds none.",
+          "verify": {
+            "kind": "choice",
+            "truth": "run each operating system in its own virtual machine"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cli-script",
+          "prompt": "A technician must make one settings change on 300 computers. Why might she use a command line rather than a GUI?",
+          "hint": "Which interface lets a task be written down once and repeated?",
+          "options": [
+            {
+              "text": "commands can be saved in a script and run on every computer",
+              "correct": true
+            },
+            {
+              "text": "a command line is easier for beginners",
+              "correct": false
+            },
+            {
+              "text": "a command line shows an icon per setting",
+              "correct": false
+            },
+            {
+              "text": "a GUI cannot change settings",
+              "correct": false
+            }
+          ],
+          "explain": "A script repeats the commands without 300 rounds of clicking. Command lines are harder for beginners and have no icons, and GUIs can change settings, just slowly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "commands can be saved in a script and run on every computer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "heading": "Keeping the system stable",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A supermarket restocks shelves while customers shop, without blocking the aisles. The OS does its housekeeping the same way."
+        },
+        {
+          "type": "text",
+          "text": "Background operations are jobs the user doesn't see: updates, malware scans, file indexing, backups and logging. Keeping integrity means they never leave the system or its data damaged or unresponsive."
+        },
+        {
+          "type": "text",
+          "text": "Low priority. Background jobs get the processor mainly when the user's programs don't need it, so the computer stays responsive."
+        },
+        {
+          "type": "text",
+          "text": "Isolation. Each job is a separate process with protected memory. If one crashes, the OS ends only that process; everything else keeps running."
+        },
+        {
+          "type": "text",
+          "text": "Trusted code only. Only the OS's own trusted code may control hardware directly, and changing system files needs administrator rights, so a faulty app can't damage the OS."
+        },
+        {
+          "type": "text",
+          "text": "Safe updates. New files are written in full before the old ones are replaced, and a failed update can be rolled back. Many file systems first log each change to their records, so after a power cut a half-finished change can be completed or undone."
+        },
+        {
+          "type": "example",
+          "id": "ex-hospital-stable",
+          "question": "A hospital's ward computers show patients' records all day. The operating system installs updates and scans for malware in the background. Explain how the operating system keeps these computers stable and their records safe while the background operations run. [4]",
+          "steps": [
+            "One point per sentence, each tied to the ward: responsiveness, crashes, updates, power cuts."
+          ],
+          "answer": "The operating system gives the update and the malware scan a low priority, so the nurses' records program gets the processor first and stays responsive. Each background task runs as a separate process in its own protected memory, so if the scan crashes, the operating system ends only that process and the records program keeps running. An update's new files are written in full before the old ones are replaced, and a faulty update can be rolled back, so the ward is not left without working computers. The file system logs each change to its records before making it, so after a power cut a half-finished change can be completed or undone, and the drive is not left corrupted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low priority keeps records responsive; separate protected processes; update written in full first and can be rolled back; file-system log completes or undoes half-finished changes after power cut",
+            "requires": [
+              "low priority",
+              "protected memory",
+              [
+                "ends only that process",
+                "only that process"
+              ],
+              "written in full",
+              [
+                "rolled back",
+                "roll back"
+              ],
+              "power cut"
+            ],
+            "forbids": [
+              "restarts the whole computer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-power-cut-update",
+          "prompt": "A laptop loses power halfway through an update. Why does it usually still start?",
+          "hint": "When are the old system files replaced?",
+          "options": [
+            {
+              "text": "old system files are replaced only after the new ones are complete",
+              "correct": true
+            },
+            {
+              "text": "RAM keeps the update safe without power",
+              "correct": false
+            },
+            {
+              "text": "the update is stored in the CPU's registers",
+              "correct": false
+            },
+            {
+              "text": "the GUI finishes the update without power",
+              "correct": false
+            }
+          ],
+          "explain": "The old version stays until the new files are complete. RAM, registers and the GUI hold nothing without power.",
+          "verify": {
+            "kind": "choice",
+            "truth": "old system files are replaced only after the new ones are complete"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crash-backup",
+          "prompt": "A photo app crashes while a background backup is running. What does memory protection let the OS do?",
+          "hint": "Each process has its own protected memory.",
+          "options": [
+            {
+              "text": "end the photo app only, while the backup carries on",
+              "correct": true
+            },
+            {
+              "text": "restart the whole computer to be safe",
+              "correct": false
+            },
+            {
+              "text": "move the backup into virtual memory",
+              "correct": false
+            },
+            {
+              "text": "delete the photo app's files",
+              "correct": false
+            }
+          ],
+          "explain": "The crash can't reach the backup's memory, so only the photo app ends. No restart is needed, paging doesn't help, and its files are untouched.",
+          "verify": {
+            "kind": "choice",
+            "truth": "end the photo app only, while the backup carries on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Operating system: hides the hardware's complexity, so programs make simple requests (abstraction), and manages shared resources: processor time, memory, storage, devices, network."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Virtual memory: when RAM is full, the OS moves pages not in use to secondary storage and back into RAM when needed. More programs can run, but storage is much slower than RAM, so the computer slows."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Memory management: allocate RAM to each process, free it when the process ends, track who uses what, and protect each process's memory from the others."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A device driver translates the OS's general commands into the signals one model of device understands; without it the OS can't use the device."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Scheduling decides which process gets the processor next; accounting records each user's and process's resource use, for charging, performance checks and auditing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Virtualization: a hypervisor shares one physical computer between isolated virtual machines, each with its own OS; each gets only a share of the hardware."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that virtual memory makes a computer faster. It lets more programs run, but secondary storage is much slower than RAM, so it slows things down.",
+    "Giving a backup as a security measure. A backup recovers lost data but stops nobody reading it; name passwords or access rights.",
+    "Naming a function with no expansion, such as \"memory management\". Add what it does and why: each process gets its own RAM, so programs can't overwrite each other."
+  ],
+  "examTips": [
+    "\"Outline two functions\" of an OS (Paper 1, section A): name each function, then add a sentence on what it does and why. Mark schemes usually pair a function with its expansion.",
+    "\"Explain\" virtual memory: give the cause (RAM is full), the mechanism (pages moved to and from secondary storage) and the effect (more programs run, but more slowly).",
+    "Case-study questions (Paper 1, section B): tie each OS function to the scenario, such as access rights on patient records, rather than listing functions."
+  ],
+  "readingMinutes": 31
+}

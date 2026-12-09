@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.6",
+  "slug": "inheritance",
+  "title": "Inheritance",
+  "level": "AHL",
+  "topic": 7,
+  "summary": "[[inheritance|Inheritance]] lets a [[child-class|child class]] build on a [[parent-class|parent class]]: the shared code is written once, and each child adds only what is new. You'll extend a parent in Python and Java, pass values up with `super`, and see which parent members each Java access level lets a child use.",
+  "goals": [
+    {
+      "text": "Explain how inheritance builds a hierarchy of parent and child classes, and when an is-a link fits.",
+      "bullets": [
+        "B3.2.1"
+      ]
+    },
+    {
+      "text": "Construct a child class that extends a parent: the header, a [[constructor|constructor]] that calls `super`, and only the new attributes and methods.",
+      "bullets": [
+        "B3.2.1"
+      ]
+    },
+    {
+      "text": "Work out which [[class|class]]'s code runs when an inherited or a new method is called, and state the output.",
+      "bullets": [
+        "B3.2.1"
+      ]
+    },
+    {
+      "text": "Explain what a child class can use from its parent under private, public, protected and default access.",
+      "bullets": [
+        "B3.2.1"
+      ]
+    },
+    {
+      "text": "Outline the advantages and limits of inheritance for reusing code.",
+      "bullets": [
+        "B3.2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.5"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "extends keyword Java",
+    "superclass and subclass",
+    "super constructor call",
+    "protected vs private",
+    "default package access Java",
+    "inheritance in Python"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-private",
+      "prompt": "In Java, the class Pen declares `private int ink;`. Code in another class writes `p.ink = 50;`, where `p` is a Pen [[object|object]]. What happens?",
+      "hint": "Who may use a private member?",
+      "options": [
+        {
+          "text": "it does not compile",
+          "correct": true
+        },
+        {
+          "text": "ink becomes 50",
+          "correct": false
+        },
+        {
+          "text": "it compiles but crashes when it runs",
+          "correct": false
+        },
+        {
+          "text": "ink stays at its default of 0 with no error",
+          "correct": false
+        }
+      ],
+      "explain": "A private member can be used only by code inside its own class, and the compiler checks this, so the line is a compile error. The other options all assume the line compiles. Revise it in {{lesson:7.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it does not compile"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-constructor",
+      "prompt": "The class Lamp has a constructor: Python `def __init__(self, watts):`, Java `public Lamp(int watts)`. When does its code run?",
+      "hint": "Think about what `new Lamp(60)` or `Lamp(60)` does.",
+      "options": [
+        {
+          "text": "once, each time a Lamp object is created",
+          "correct": true
+        },
+        {
+          "text": "every time a Lamp method is called",
+          "correct": false
+        },
+        {
+          "text": "once, when the program starts",
+          "correct": false
+        },
+        {
+          "text": "only when the code calls it by name as a method",
+          "correct": false
+        }
+      ],
+      "explain": "A constructor runs automatically, once for each new object, to set its starting values. It doesn't run on other method calls or at start-up, and it is never called like an ordinary method. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "once, each time a Lamp object is created"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "parent-child",
+      "heading": "Parent and child classes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A delivery company sends ordinary parcels, express parcels and chilled parcels. Every one has a tracking code and a weight, and every one needs a price. Writing those parts three times would triple the work, and triple the bugs."
+        },
+        {
+          "type": "text",
+          "text": "[[inheritance|Inheritance]] ({{lesson:7.1}}) avoids this. You write the shared parts once, in one [[class|class]], and the other classes build on it."
+        },
+        {
+          "type": "definition",
+          "term": "parent class",
+          "statement": "A class whose attributes and methods are passed on to the classes that inherit from it. It holds the data and behaviour that all of them share. It is also called a superclass or base class.",
+          "plain": "The general class that the others build on."
+        },
+        {
+          "type": "definition",
+          "term": "child class",
+          "statement": "A class that inherits from a parent class. Each of its objects has the parent's attributes and methods as well as the members the child class adds, and the child class can redefine inherited methods. It is also called a subclass or derived class.",
+          "plain": "A more specific version of the parent."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-inheritance",
+          "question": "Define the term inheritance. [2]",
+          "steps": [
+            "Name the process, what passes on, and what the two classes are called. Three points for 2 marks leaves a spare if one isn't accepted.",
+            "Don't add uses or advantages: \"define\" asks only what inheritance is."
+          ],
+          "answer": "Inheritance creates a new class based on an existing class. The new class gets all the attributes and methods of the existing class without writing them again. The new class is called the subclass or child class, and the existing class is the superclass or parent class.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a new class is based on an existing class; it gets the existing class's attributes and methods; they are the subclass/child and superclass/parent",
+            "requires": [
+              [
+                "new class based on an existing class",
+                "new class from an existing class"
+              ],
+              "attributes and methods",
+              [
+                "subclass",
+                "child class"
+              ],
+              [
+                "superclass",
+                "parent class"
+              ]
+            ],
+            "forbids": [
+              "copies the parent's code",
+              "parent class inherits"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Is-a. Inheritance models an is-a relationship. An express parcel is a parcel, so ExpressParcel can be a child of Parcel. Test a pair by saying it aloud: \"a lorry is a vehicle\" works; \"an engine is a car\" doesn't."
+        },
+        {
+          "type": "text",
+          "text": "Hierarchy. The classes form a tree, with the most general class at the top. A child class can be a parent too: OvernightParcel extends ExpressParcel, so it inherits everything ExpressParcel has, including what ExpressParcel inherited from Parcel."
+        },
+        {
+          "type": "figure",
+          "id": "7-6-parcel-hierarchy",
+          "alt": "Class hierarchy for a delivery company, drawn as a UML class diagram with class names only. At the top is the parent class Parcel. Below it, side by side, are two child classes: ExpressParcel on the left and ChilledParcel on the right. Below ExpressParcel is one more class, OvernightParcel. An arrow with a hollow triangle head runs from ExpressParcel up to Parcel, another from ChilledParcel up to Parcel, and a third from OvernightParcel up to ExpressParcel. Each arrow points from a child class to its parent class.",
+          "caption": "A class hierarchy. Each arrow points from a child class to its parent."
+        },
+        {
+          "type": "text",
+          "text": "In a [[unified-modeling-language-class-diagram|UML class diagram]] ({{lesson:7.2}}), inheritance is an arrow with a hollow triangle at the parent's end. A child's box lists only what it adds or overrides. A Java class can extend only one parent."
+        },
+        {
+          "type": "text",
+          "text": "A child object is also a parent object, so an ExpressParcel can be stored in a Parcel variable or array. {{lesson:7.7}} uses this to handle every kind of parcel in one loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-course-design",
+          "question": "An online school sells two kinds of course. Every course has a title, a teacher's name and a price. A live course also has a weekly session time. A recorded course also has a total video length in minutes. Explain how inheritance could be used to design the classes LiveCourse and RecordedCourse. [3]",
+          "steps": [
+            "Find what every course shares: it goes in the parent class.",
+            "Find what only one kind of course has: it goes in that child class.",
+            "Name the question's classes in every point. A general answer about inheritance doesn't earn the marks."
+          ],
+          "answer": "A parent class Course would hold the attributes every course shares (title, teacher and price) and the methods that use them. LiveCourse and RecordedCourse would each be a child class that extends Course, so both inherit those attributes and methods without writing them again. Each child class adds only its own attribute: LiveCourse the session time, RecordedCourse the video length. The program would then create LiveCourse and RecordedCourse objects rather than plain Course objects.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Course is the parent with the shared attributes; LiveCourse and RecordedCourse extend it, inherit them and add their own",
+            "requires": [
+              "parent class Course",
+              "extends Course",
+              [
+                "without writing them again",
+                "without rewriting"
+              ],
+              "adds only its own"
+            ],
+            "forbids": [
+              "Course extends LiveCourse"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sameday",
+          "prompt": "The company adds SameDayParcel, which extends OvernightParcel in the hierarchy above. Which classes does SameDayParcel inherit from?",
+          "hint": "Follow the arrows up from OvernightParcel to the top.",
+          "options": [
+            {
+              "text": "OvernightParcel, ExpressParcel and Parcel",
+              "correct": true
+            },
+            {
+              "text": "OvernightParcel only",
+              "correct": false
+            },
+            {
+              "text": "OvernightParcel and Parcel",
+              "correct": false
+            },
+            {
+              "text": "every class in the diagram",
+              "correct": false
+            }
+          ],
+          "explain": "It inherits from its parent, OvernightParcel, and from every class above it: ExpressParcel and Parcel. \"OvernightParcel only\" forgets that inherited members pass on down; skipping ExpressParcel breaks the chain; ChilledParcel is a sibling branch, not an ancestor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "OvernightParcel, ExpressParcel and Parcel"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-is-a",
+          "prompt": "Which pair suits inheritance, with the first class as the child class?",
+          "hint": "Say \"a … is a …\" for each pair.",
+          "options": [
+            {
+              "text": "Lorry and Vehicle",
+              "correct": true
+            },
+            {
+              "text": "Engine and Car",
+              "correct": false
+            },
+            {
+              "text": "Vehicle and Lorry",
+              "correct": false
+            },
+            {
+              "text": "Driver and Lorry",
+              "correct": false
+            }
+          ],
+          "explain": "A lorry is a vehicle, so Lorry can extend Vehicle. A car has an engine: that is a has-a link, modelled by aggregation or composition ({{lesson:7.9}}). \"Vehicle and Lorry\" has the right classes the wrong way round: the general class is the parent. A driver uses a lorry but isn't one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Lorry and Vehicle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extending",
+      "heading": "Extending a class",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The company launches an express service. Express parcels do everything ordinary parcels do, and they also carry a delivery deadline in hours. You don't rewrite Parcel: you extend it."
+        },
+        {
+          "type": "figure",
+          "id": "7-6-parcel-uml",
+          "alt": "UML class diagram of Parcel and ExpressParcel. The top box is the parent class Parcel. Its attributes are code of type String, marked with a minus sign for private, and kg of type int, marked with a hash sign for protected. Its methods, each marked with a plus sign for public, are the constructor Parcel, taking code as a String and kg as an int; getCode, returning String; cost, returning int; and label, returning String. The bottom box is the child class ExpressParcel. It lists only what it adds: the private attribute hours of type int, and the public methods ExpressParcel, the constructor, taking code as a String, kg as an int and hours as an int; expressCost, returning int; and tag, returning String. An arrow with a hollow triangle head runs from ExpressParcel up to Parcel, meaning ExpressParcel inherits from Parcel.",
+          "caption": "ExpressParcel lists only what it adds to Parcel."
+        },
+        {
+          "type": "text",
+          "text": "Here is the code. ExpressParcel extends Parcel and adds one attribute and two methods."
+        },
+        {
+          "type": "code",
+          "id": "parcel-classes",
+          "python": "class Parcel:\n    def __init__(self, code, kg):\n        self.__code = code\n        self._kg = kg\n\n    def get_code(self):\n        return self.__code\n\n    def cost(self):\n        return 5 + 2 * self._kg\n\n    def label(self):\n        return self.__code + \" \" + str(self._kg) + \"kg\"\n\n\nclass ExpressParcel(Parcel):\n    def __init__(self, code, kg, hours):\n        super().__init__(code, kg)\n        self.__hours = hours\n\n    def express_cost(self):\n        return self.cost() + 3 * self._kg\n\n    def tag(self):\n        return self.get_code() + \" in \" + str(self.__hours) + \"h\"",
+          "java": "public class Parcel {\n    private String code;\n    protected int kg;\n\n    public Parcel(String code, int kg) {\n        this.code = code;\n        this.kg = kg;\n    }\n\n    public String getCode() {\n        return code;\n    }\n\n    public int cost() {\n        return 5 + 2 * kg;\n    }\n\n    public String label() {\n        return code + \" \" + kg + \"kg\";\n    }\n}\n\npublic class ExpressParcel extends Parcel {\n    private int hours;\n\n    public ExpressParcel(String code, int kg, int hours) {\n        super(code, kg);\n        this.hours = hours;\n    }\n\n    public int expressCost() {\n        return cost() + 3 * kg;\n    }\n\n    public String tag() {\n        return getCode() + \" in \" + hours + \"h\";\n    }\n}",
+          "caption": "Parcel and its child class ExpressParcel."
+        },
+        {
+          "type": "text",
+          "text": "Header. Java writes `public class ExpressParcel extends Parcel`. Python puts the parent in brackets: `class ExpressParcel(Parcel):`. That one line gives ExpressParcel every attribute and method of Parcel."
+        },
+        {
+          "type": "text",
+          "text": "Constructor. The child's [[constructor|constructor]] first passes the shared values to the parent's constructor: `super(code, kg);` in Java, `super().__init__(code, kg)` in Python. Then it sets its own attribute, hours. In Java, put the `super(...)` call on the constructor's first line: Java required this before version 25, and mark schemes expect it."
+        },
+        {
+          "type": "text",
+          "text": "Java constructors are not inherited. If a child constructor doesn't call `super(...)`, Java calls the parent's constructor with no parameters; Parcel has none, so the class won't compile. A Python child class with no `__init__` of its own uses its parent's."
+        },
+        {
+          "type": "text",
+          "text": "Reuse. ExpressParcel never mentions `cost` or `label`, yet every ExpressParcel object has them. `express_cost` (Java `expressCost`) calls the inherited `cost()` and adds 3 for each kg."
+        },
+        {
+          "type": "text",
+          "text": "Extend. `express_cost` and `tag` exist only in ExpressParcel, so a plain Parcel object can't call them. In the UML, code is private (minus) and kg protected (hash): the child reads kg directly but asks `getCode()` for the code. The access section explains why."
+        },
+        {
+          "type": "code",
+          "id": "parcel-driver",
+          "python": "box = Parcel(\"P41\", 3)\nfast = ExpressParcel(\"E07\", 2, 6)\nprint(box.label())\nprint(fast.label())\nprint(fast.cost())\nprint(fast.express_cost())\nprint(fast.tag())",
+          "java": "Parcel box = new Parcel(\"P41\", 3);\nExpressParcel fast = new ExpressParcel(\"E07\", 2, 6);\nSystem.out.println(box.label());\nSystem.out.println(fast.label());\nSystem.out.println(fast.cost());\nSystem.out.println(fast.expressCost());\nSystem.out.println(fast.tag());",
+          "caption": "Driver code: a Parcel and an ExpressParcel."
+        },
+        {
+          "type": "text",
+          "text": "Which code runs? A call looks in the object's own class first, then in its parent, then further up the hierarchy. Trace (Java: `expressCost`, `getCode`):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|l} \\text{Line} & \\text{Call} & \\text{Code that runs} & \\text{Output} \\\\ \\hline 1 & \\text{Parcel(\"P41\", 3)} & \\text{Parcel's constructor} & \\\\ 2 & \\text{ExpressParcel(\"E07\", 2, 6)} & \\text{ExpressParcel's constructor, which first runs Parcel's} & \\\\ 3 & \\text{box.label()} & \\text{Parcel's label} & \\text{\"P41 3kg\"} \\\\ 4 & \\text{fast.label()} & \\text{Parcel's label (inherited)} & \\text{\"E07 2kg\"} \\\\ 5 & \\text{fast.cost()} & \\text{Parcel's cost (inherited)} & 9 \\\\ 6 & \\text{fast.express\\_cost()} & \\text{ExpressParcel's; it calls cost} & 15 \\\\ 7 & \\text{fast.tag()} & \\text{ExpressParcel's; it calls get\\_code} & \\text{\"E07 in 6h\"} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-trip-output",
+          "question": "Using the classes above, state the output of this driver code. Python: `trip = ExpressParcel(\"E30\", 5, 12)`, then `print(trip.express_cost())` and `print(trip.label())`. Java: `ExpressParcel trip = new ExpressParcel(\"E30\", 5, 12);`, then `System.out.println(trip.expressCost());` and `System.out.println(trip.label());`.",
+          "steps": [
+            "`express_cost` is in ExpressParcel. It calls the inherited `cost()`: 5 + 2 × 5 = 15. Then it adds 3 × 5 = 15, giving 30. The hours, 12, play no part.",
+            "`label` isn't in ExpressParcel, so Parcel's version runs. It joins the code, a space, the weight and \"kg\"."
+          ],
+          "answer": "It prints two lines: 30, E30 5kg.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "parcel-classes",
+            "python": "trip = ExpressParcel(\"E30\", 5, 12)\nprint(trip.express_cost())\nprint(trip.label())",
+            "java": "ExpressParcel trip = new ExpressParcel(\"E30\", 5, 12);\nSystem.out.println(trip.expressCost());\nSystem.out.println(trip.label());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-e52-cost",
+          "prompt": "An object is created with `ExpressParcel(\"E52\", 7, 3)` (Java: with `new`). What does calling `cost()` on it return?",
+          "hint": "ExpressParcel has no `cost` method of its own. Where does the call look next?",
+          "answer": {
+            "value": 19,
+            "tolerance": 0
+          },
+          "explain": "The call finds `cost` in Parcel: 5 + 2 × 7 = 19. The express charge of 3 per kg is added only by `express_cost`; adding it here would give 40.",
+          "verify": {
+            "kind": "output",
+            "truth": "parcel-classes",
+            "python": "x = ExpressParcel(\"E52\", 7, 3)\nprint(x.cost())",
+            "java": "ExpressParcel x = new ExpressParcel(\"E52\", 7, 3);\nSystem.out.println(x.cost());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-express-steps",
+          "question": "List, in order, what happens when this line runs: `ExpressParcel fast = new ExpressParcel(\"E07\", 2, 6);` (Python: `fast = ExpressParcel(\"E07\", 2, 6)`). [5]",
+          "steps": [
+            "No code is needed: give one marking point per operation, in the order they happen.",
+            "Remember the super call: the parent's constructor runs inside the child's."
+          ],
+          "answer": "Memory is allocated on the heap for a new ExpressParcel object, which will hold code, kg and hours. The ExpressParcel constructor is called with \"E07\", 2 and 6. Its first line, the super call, runs the Parcel constructor, which sets code to \"E07\" and kg to 2. Back in the ExpressParcel constructor, hours is set to 6. A reference to the new object is stored in fast.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "memory allocated; child constructor called; super runs the parent constructor, setting code and kg; hours set; reference stored",
+            "requires": [
+              "memory is allocated",
+              "ExpressParcel constructor is called",
+              "runs the Parcel constructor",
+              "hours is set to 6",
+              "reference to the new object"
+            ],
+            "forbids": [
+              "copy of the Parcel class"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-super",
+          "prompt": "A student writes ExpressParcel's constructor with only `self.__hours = hours` in its body (Java: only `this.hours = hours;`). What goes wrong?",
+          "hint": "Which constructor sets code and kg?",
+          "options": [
+            {
+              "text": "the parent's constructor never sets code and kg",
+              "correct": true
+            },
+            {
+              "text": "hours is never stored in the object",
+              "correct": false
+            },
+            {
+              "text": "the child needs its own code and kg attributes",
+              "correct": false
+            },
+            {
+              "text": "nothing: the parent's constructor gets the values automatically",
+              "correct": false
+            }
+          ],
+          "explain": "Without the super call, Parcel's constructor never gets the code and weight: Java finds no Parcel constructor with no parameters and won't compile, and Python never runs Parcel's `__init__`, so `label()` crashes later. hours is stored fine; copying code and kg into the child duplicates the parent; nothing passes values up automatically.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the parent's constructor never sets code and kg"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-chilled",
+          "question": "Construct the class ChilledParcel, a child class of Parcel, without repeating Parcel's attributes or methods. It has a private int attribute maxTemp (Python `__max_temp`), the highest safe temperature, set from a third constructor parameter. Its method isSafe(temp) (Python `is_safe`) returns whether temp is at or below maxTemp. Its method chilledCost() (Python `chilled_cost`) returns the inherited cost plus 8. [6]",
+          "steps": [
+            "Header: name Parcel as the parent.",
+            "Constructor: pass code and kg to the parent with super, then set the new attribute.",
+            "Methods: reuse `cost()` rather than copying its formula. The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 6 marks: 1 for the header naming Parcel as the parent (Java `public class ChilledParcel extends Parcel`, Python `class ChilledParcel(Parcel):`); 1 for declaring only the new attribute, maxTemp, and not code or kg again; 1 for a constructor that passes code and kg to the parent with `super(code, kg)` (Python `super().__init__(code, kg)`); 1 for setting maxTemp from the third parameter; 1 for isSafe returning `temp <= maxTemp`; 1 for chilledCost returning `cost() + 8`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extends Parcel, only the new attribute, super(code, kg), maxTemp set, comparison returned, cost() + 8",
+            "requires": [
+              "extends Parcel",
+              "super(code, kg)",
+              "temp <= maxTemp",
+              "cost() + 8",
+              "not code or kg again"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "chilled-class",
+          "python": "class ChilledParcel(Parcel):\n    def __init__(self, code, kg, max_temp):\n        super().__init__(code, kg)\n        self.__max_temp = max_temp\n\n    def is_safe(self, temp):\n        return temp <= self.__max_temp\n\n    def chilled_cost(self):\n        return self.cost() + 8",
+          "java": "public class ChilledParcel extends Parcel {\n    private int maxTemp;\n\n    public ChilledParcel(String code, int kg, int maxTemp) {\n        super(code, kg);\n        this.maxTemp = maxTemp;\n    }\n\n    public boolean isSafe(int temp) {\n        return temp <= maxTemp;\n    }\n\n    public int chilledCost() {\n        return cost() + 8;\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-chilled-cost",
+          "prompt": "Using ChilledParcel: `milk = ChilledParcel(\"C12\", 4, 5)` (Java: `ChilledParcel milk = new ChilledParcel(\"C12\", 4, 5);`). What does printing `milk.chilled_cost()` (Java `milk.chilledCost()`) show?",
+          "hint": "chilled_cost starts from the inherited cost. Which values does cost use?",
+          "options": [
+            {
+              "text": "21",
+              "correct": true
+            },
+            {
+              "text": "13",
+              "correct": false
+            },
+            {
+              "text": "12",
+              "correct": false
+            },
+            {
+              "text": "33",
+              "correct": false
+            }
+          ],
+          "explain": "The inherited cost gives 5 + 2 × 4 = 13, and adding 8 gives 21. 13 is cost alone, with the 8 forgotten. 12 adds 8 to the weight instead of the cost. 33 also adds ExpressParcel's 3 per kg, but ChilledParcel is not a child of ExpressParcel.",
+          "verify": {
+            "kind": "output",
+            "truth": "chilled-class",
+            "uses": [
+              "parcel-classes"
+            ],
+            "python": "milk = ChilledParcel(\"C12\", 4, 5)\nprint(milk.chilled_cost())",
+            "java": "ChilledParcel milk = new ChilledParcel(\"C12\", 4, 5);\nSystem.out.println(milk.chilledCost());"
+          }
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "heading": "Access to parent members",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new employee inherits a desk with a locked drawer: it is theirs to have but not to open. Likewise, each child object holds all its parent's attributes, but the parent's [[access-modifier|access modifiers]] ({{lesson:7.5}}) decide which ones the child's code may name directly."
+        },
+        {
+          "type": "text",
+          "text": "Java has four access levels. A package is a named group of related classes, usually one folder. This table shows which code can use a member with each modifier:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} \\text{Modifier} & \\text{Same class} & \\text{Same package} & \\text{Child class, other package} & \\text{Any other class} \\\\ \\hline \\text{public} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{yes} \\\\ \\text{protected} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{no} \\\\ \\text{default (no keyword)} & \\text{yes} & \\text{yes} & \\text{no} & \\text{no} \\\\ \\text{private} & \\text{yes} & \\text{no} & \\text{no} & \\text{no} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "private. Only Parcel's own code can use code. Java's rules say private members are not inherited: every ExpressParcel object still holds a code, but the child's code must ask for it through a public or protected method such as `getCode()`."
+        },
+        {
+          "type": "text",
+          "text": "protected. Parcel's code, the code of every child class (in any package) and any class in Parcel's package can use kg. That's why `expressCost` reads kg directly."
+        },
+        {
+          "type": "text",
+          "text": "default. A member with no modifier at all can be used only by classes in the same package. A child class in another package can't use it."
+        },
+        {
+          "type": "text",
+          "text": "public. Any code can use getCode, cost and label. UML marks the levels + public, - private, # protected, ~ default."
+        },
+        {
+          "type": "text",
+          "text": "Python has no access modifiers and checks nothing. One underscore, as in `self._kg`, marks a member as internal: for the class and its children, not for outside code. Python still runs any code that uses it."
+        },
+        {
+          "type": "text",
+          "text": "Two underscores, as in `self.__code`, make Python rename the attribute with the class's name. Inside ExpressParcel, `self.__code` looks for a different, renamed attribute and fails, so the child must use `get_code()`. The IB specimen papers write private attributes with one underscore or two."
+        },
+        {
+          "type": "text",
+          "text": "A student adds this method to ExpressParcel. A comment labels each line."
+        },
+        {
+          "type": "code",
+          "id": "summary-attempt",
+          "python": "def summary(self):\n    a = self.get_code()    # line A\n    b = self._kg           # line B\n    c = self.cost()        # line C\n    d = self.__code        # line D\n    return a + str(b) + str(c) + d",
+          "java": "public String summary() {\n    String a = getCode();  // line A\n    int b = kg;            // line B\n    int c = cost();        // line C\n    String d = code;       // line D\n    return a + b + c + d;\n}",
+          "caption": "A method added to ExpressParcel. One line breaks the access rules."
+        },
+        {
+          "type": "check",
+          "id": "check-which-line",
+          "prompt": "Which line of the method stops it working: a compile error in Java, an AttributeError in Python when it runs?",
+          "hint": "Look up each member's modifier in Parcel's UML box.",
+          "options": [
+            {
+              "text": "line D",
+              "correct": true
+            },
+            {
+              "text": "line B",
+              "correct": false
+            },
+            {
+              "text": "line A",
+              "correct": false
+            },
+            {
+              "text": "line C",
+              "correct": false
+            }
+          ],
+          "explain": "Line D uses code, which is private in Parcel, so only Parcel's own code may name it (Python's renamed `__code` isn't found). Line B is fine: kg is protected (one underscore in Python). Lines A and C call public methods that ExpressParcel inherits.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line D"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-protected-effect",
+          "question": "In the Java version, explain the effect on ExpressParcel if kg were declared private in Parcel instead of protected. [3]",
+          "steps": [
+            "Say who may use a private member.",
+            "Find the ExpressParcel code that uses kg, and say what happens to it.",
+            "Give the fix that keeps kg private."
+          ],
+          "answer": "ExpressParcel's code could no longer use kg directly, because a private member can be used only by code inside Parcel. The line in expressCost that reads kg would not compile. Parcel would need a public or protected getter such as getKg(), and expressCost would call it instead. Each ExpressParcel object would still hold its own kg value.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "child loses direct access; expressCost no longer compiles; use a getter; the object still holds kg",
+            "requires": [
+              "only by code inside Parcel",
+              "not compile",
+              "getter",
+              "still hold"
+            ],
+            "forbids": [
+              "no longer has a kg",
+              "kg is deleted"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-private-protected",
+          "question": "Distinguish between private and protected access to an attribute of a parent class in Java. [2]",
+          "steps": [
+            "Name both modifiers in every point, joined by \"whereas\".",
+            "One point for the child class, one for the package."
+          ],
+          "answer": "A private attribute can be used only by code inside the parent class itself, whereas a protected attribute can also be used directly by the code of every child class. A protected attribute is also visible to the other classes in the parent's package, whereas a private one is not.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "private: parent's own code only; protected: also every child class and the package",
+            "requires": [
+              "only by code inside the parent class",
+              "every child class",
+              "package",
+              "whereas"
+            ],
+            "forbids": [
+              "protected means the same as private"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-default-child",
+          "prompt": "Parcel gains a method `weighIn()` written with no access modifier. ExpressParcel is moved into a different package from Parcel. Can ExpressParcel's code call `weighIn()`?",
+          "hint": "What does no modifier at all mean in Java?",
+          "options": [
+            {
+              "text": "no, because default access stops at the package",
+              "correct": true
+            },
+            {
+              "text": "yes, because a child class can use every inherited member",
+              "correct": false
+            },
+            {
+              "text": "yes, because no modifier means public",
+              "correct": false
+            },
+            {
+              "text": "no, because a child class can never call a parent method",
+              "correct": false
+            }
+          ],
+          "explain": "No modifier gives default (package) access, so only classes in Parcel's package can use `weighIn`, and being a child class doesn't help. A child can't use every inherited member (private and, across packages, default ones are closed). Child classes call public and protected parent methods all the time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no, because default access stops at the package"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuse",
+      "heading": "Why inheritance helps, and its limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Next year the courier adds signed, oversized and overseas parcels. Each new class takes a few lines, because Parcel does the rest."
+        },
+        {
+          "type": "text",
+          "text": "Code reuse. The shared attributes and methods are written once, in the [[parent-class|parent class]]. Each [[child-class|child class]] holds only what is new, so there's less code to write."
+        },
+        {
+          "type": "text",
+          "text": "Extensibility. A new kind of parcel is one new child class. Parcel and the other children aren't changed, so code that already works stays as it is."
+        },
+        {
+          "type": "text",
+          "text": "Easier debugging. Parcel's methods are tested once. A new child class reuses that tested code, so a new bug is most likely in the few lines the child adds."
+        },
+        {
+          "type": "text",
+          "text": "Easier maintenance. A change to a parent method reaches every child class, as the example below shows."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Every child depends on its parent, so a careless change to Parcel can break all the child classes at once. A deep hierarchy is hard to follow, because a method may come from several levels up. And inheritance fits only is-a links; for has-a, use aggregation or composition ({{lesson:7.9}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-advantages",
+          "question": "Outline two advantages of creating ExpressParcel and ChilledParcel as child classes of Parcel. [4]",
+          "steps": [
+            "Each advantage earns 1 mark and its expansion another, so give 2 advantages with a reason each.",
+            "Tie each reason to the parcel classes; \"easier\" or \"faster\" alone earns nothing."
+          ],
+          "answer": "Code reuse: the code, weight, cost and label are written once in Parcel, and both child classes inherit them, so neither child class repeats that code. Easier maintenance: if the price rule in Parcel's cost method changes, the one edit applies to ExpressParcel and ChilledParcel objects automatically, with no changes to either child class.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "code reuse (shared members written once in Parcel and inherited); maintenance (a change to Parcel reaches both children)",
+            "requires": [
+              "code reuse",
+              "written once in Parcel",
+              "maintenance",
+              "automatically"
+            ],
+            "forbids": [
+              "runs faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-rate",
+          "prompt": "The company changes Parcel's `cost` to return `6 + 2 * kg` and edits no other class. What does `express_cost()` (Java `expressCost()`) now return for an ExpressParcel with code \"E07\", weight 2 kg and deadline 6 hours?",
+          "hint": "express_cost calls cost. Which version of cost does it get now?",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "`express_cost` calls the inherited `cost`, which now gives 6 + 2 × 2 = 10; adding 3 × 2 gives 16. The old answer, 15, would need ExpressParcel to keep its own copy of the old formula: the change in the parent reaches the child without editing it.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6 + 2*2 + 3*2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-signed",
+          "prompt": "The courier adds SignedParcel, a parcel that also stores who must sign for it. What does the new class's code need?",
+          "hint": "What does Parcel already provide?",
+          "options": [
+            {
+              "text": "an extends header, a constructor, and the new attribute with its methods",
+              "correct": true
+            },
+            {
+              "text": "copies of Parcel's attributes and methods, plus the new attribute",
+              "correct": false
+            },
+            {
+              "text": "only an extends header, with no constructor",
+              "correct": false
+            },
+            {
+              "text": "nothing new, because Parcel objects can already store a signer",
+              "correct": false
+            }
+          ],
+          "explain": "Only what's new: the header, a constructor that passes code and kg up with super and sets the signer, and the signer's attribute and methods. Copying Parcel's members throws away the reuse; with no constructor there's nowhere to set the signer; Parcel has no signer attribute.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an extends header, a constructor, and the new attribute with its methods"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inheritance models is-a: a child class extends a parent class (Java `class B extends A`, Python `class B(A):`), inherits its attributes and methods and adds only what is new. In Java, the child's code can't use the parent's private members directly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Java access from a child class: public and protected parent members can be used directly; private ones only through the parent's public or protected methods; default (no keyword) ones only when the child is in the parent's package."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A child constructor passes the shared values to the parent's constructor: Java `super(code, kg);` as its first line, Python `super().__init__(code, kg)`. Java constructors are not inherited."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A method call runs the version in the object's own class if there is one, otherwise the nearest version up the hierarchy."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Advantages of inheritance: code reuse (shared code written and tested once in the parent), extensibility (a new child class leaves the parent unchanged), easier maintenance (a parent change reaches every child). Limit: the children depend on the parent, so one parent change can break them all."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python has no access modifiers. One underscore (`_kg`) marks a member as internal by convention only; two underscores (`__code`) make Python rename it, so even a child class's `self.__code` can't reach it."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Repeating the parent's attributes in the child class. Declare only the new ones; the inherited ones come with `extends` (or the parent in brackets).",
+    "Using a private parent attribute in a child class, such as `code` instead of `getCode()`. Private members can be used only inside their own class: call a getter, or make the attribute protected.",
+    "Answering \"how is the relationship written in code?\" with just the word extends. Write the whole header with both class names: `class ExpressParcel extends Parcel`."
+  ],
+  "examTips": [
+    "\"Explain how inheritance could be used\" (Paper 2): name the question's parent class and each child class, say which shared attributes and methods go in the parent, and what each child adds.",
+    "\"Construct the class … without duplicating\": marks go for the header with extends (Python: the parent in brackets), only the new attributes, a constructor that calls super with the shared values and then sets the new ones, and the new methods.",
+    "\"Outline two advantages of inheritance\": each advantage earns a mark and its expansion a second. Give the reason, such as \"written and tested once in the parent class\", not just \"easier\"."
+  ],
+  "readingMinutes": 33
+}

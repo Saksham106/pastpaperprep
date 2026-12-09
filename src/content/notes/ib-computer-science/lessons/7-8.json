@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.8",
+  "slug": "abstraction-and-abstract-classes",
+  "title": "Abstraction and abstract classes",
+  "level": "AHL",
+  "topic": 7,
+  "summary": "Abstraction lets other code use a class through what it does, without knowing how it does it, so a program can be built from separate modules. An [[abstract-class|abstract class]] takes this further: it can't make objects itself, but it fixes the methods every [[child-class|child class]] must have, so one piece of code works with all of them.",
+  "goals": [
+    {
+      "text": "Explain abstraction in OOP: a class's interface shows what it does and hides how it does it.",
+      "bullets": [
+        "B3.2.3"
+      ]
+    },
+    {
+      "text": "Explain why abstraction matters when a program is built from separate modules.",
+      "bullets": [
+        "B3.2.3"
+      ]
+    },
+    {
+      "text": "Read and write abstract classes and abstract methods in Python and Java.",
+      "bullets": [
+        "B3.2.3"
+      ]
+    },
+    {
+      "text": "State what an abstract class can and can't do, and what each child class must do.",
+      "bullets": [
+        "B3.2.3"
+      ]
+    },
+    {
+      "text": "Use an abstract class as a common interface, and construct a new child class that fits it.",
+      "bullets": [
+        "B3.2.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "6.12",
+    "7.1",
+    "7.6",
+    "7.7"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "abstract class Java",
+    "abstract method Python abc",
+    "ABC abstractmethod",
+    "can you instantiate an abstract class",
+    "abstraction in OOP",
+    "abstraction vs encapsulation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-abstraction",
+      "prompt": "You call `print` without knowing how it puts characters on the screen. Which idea is this?",
+      "hint": "Which idea is about hiding detail?",
+      "options": [
+        {
+          "text": "abstraction",
+          "correct": true
+        },
+        {
+          "text": "decomposition",
+          "correct": false
+        },
+        {
+          "text": "pattern recognition",
+          "correct": false
+        },
+        {
+          "text": "iteration",
+          "correct": false
+        }
+      ],
+      "explain": "The details of how `print` works are hidden behind its name: that is abstraction. Decomposition splits a problem into parts, pattern recognition spots similarities, and iteration repeats steps. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "abstraction"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-extends",
+      "prompt": "A program has `class Kitten(Pet):` in Python, or `class Kitten extends Pet` in Java. Which statement is right?",
+      "hint": "Which class is written first, and which one builds on it?",
+      "options": [
+        {
+          "text": "Kitten is the child class and inherits Pet's methods",
+          "correct": true
+        },
+        {
+          "text": "Pet is the child class and inherits Kitten's methods",
+          "correct": false
+        },
+        {
+          "text": "Kitten must rewrite every method of Pet",
+          "correct": false
+        },
+        {
+          "text": "Pet and Kitten share no methods",
+          "correct": false
+        }
+      ],
+      "explain": "Kitten inherits from Pet, so it gets Pet's attributes and methods without rewriting them. It can add its own or redefine some, but it doesn't have to rewrite them all. Revise it in {{lesson:7.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Kitten is the child class and inherits Pet's methods"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-override",
+      "prompt": "Pet's `sound()` returns \"...\". Kitten overrides it to return \"mew\". A variable `p` refers to a Kitten object. Which version runs when `p.sound()` is called?",
+      "hint": "Which class does the object belong to?",
+      "options": [
+        {
+          "text": "Kitten's version",
+          "correct": true
+        },
+        {
+          "text": "Pet's version",
+          "correct": false
+        },
+        {
+          "text": "both versions, Pet's first",
+          "correct": false
+        },
+        {
+          "text": "neither: the call fails",
+          "correct": false
+        }
+      ],
+      "explain": "The object is a Kitten, so Kitten's overriding version runs. Pet's version runs only for objects whose class doesn't override it. Revise it in {{lesson:7.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Kitten's version"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "abstraction-modules",
+      "heading": "Abstraction and modular code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library's self-service kiosk asks the catalogue one question: \"Do we hold this title?\" It never needs to know whether the titles are kept in a list, a table or a database."
+        },
+        {
+          "type": "text",
+          "text": "[[abstraction|Abstraction]] means hiding the details that don't matter and keeping the essential ones ({{lesson:5.1}}). In OOP, a [[class|class]] shows other code only what it does: its public [[method|methods]]. It hides how it does it."
+        },
+        {
+          "type": "text",
+          "text": "Interface and implementation. A class's interface is its public method headers: each method's name, its parameters and what it returns. Its implementation is everything behind them: the attributes and the method bodies. Other code uses only the interface."
+        },
+        {
+          "type": "code",
+          "id": "catalogue-class",
+          "python": "class Catalogue:\n    def __init__(self):\n        self._titles = []\n\n    def add(self, title):\n        if not self.holds(title):\n            self._titles.append(title)\n\n    def holds(self, title):\n        for t in self._titles:\n            if t == title:\n                return True\n        return False\n\n    def count(self):\n        return len(self._titles)",
+          "java": "public class Catalogue {\n    private ArrayList<String> titles;\n\n    public Catalogue() {\n        titles = new ArrayList<String>();\n    }\n\n    public void add(String title) {\n        if (!holds(title)) {\n            titles.add(title);\n        }\n    }\n\n    public boolean holds(String title) {\n        for (String t : titles) {\n            if (t.equals(title)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public int count() {\n        return titles.size();\n    }\n}",
+          "caption": "The Catalogue class."
+        },
+        {
+          "type": "text",
+          "text": "Catalogue's interface is three methods: `add(title)`, `holds(title)` and `count()`. The list of titles is private in Java; Python marks it with an underscore, by convention. No other code touches it. `add` ignores a title the catalogue already holds."
+        },
+        {
+          "type": "text",
+          "text": "Why it matters. Each class is a module ([[modularization|modularization]], {{lesson:6.12}}) that other modules reach only through its interface. That gives four benefits."
+        },
+        {
+          "type": "text",
+          "text": "Built side by side. Once the interfaces are agreed, one programmer can write Catalogue while another writes the kiosk that calls it. Each module can also be tested on its own, by calling its methods with test data."
+        },
+        {
+          "type": "text",
+          "text": "Changed safely. Catalogue's implementation can be rewritten, say to store the titles in a faster structure. Every caller still works, as long as the method headers stay the same."
+        },
+        {
+          "type": "text",
+          "text": "Reused. A module with a clear interface can go into another program, such as a book-swap app, without anyone reading its code."
+        },
+        {
+          "type": "text",
+          "text": "Less to think about. Writing the kiosk, you keep three method headers in mind, not the search loop inside `holds`."
+        },
+        {
+          "type": "text",
+          "text": "Abstraction versus encapsulation. They are linked but not the same. Abstraction decides what a class shows: its essential operations. [[encapsulation|Encapsulation]] is how the rest is kept out of reach: data and methods bundled in one class, with the attributes private. Encapsulation enforces the abstraction."
+        },
+        {
+          "type": "example",
+          "id": "ex-abstraction-vs-encapsulation",
+          "question": "Distinguish between abstraction and encapsulation in OOP. [2]",
+          "steps": [
+            "Point 1: what each does to Catalogue. Abstraction chooses what it shows; encapsulation bundles the data with the methods.",
+            "Point 2: abstraction is the design choice; encapsulation enforces it with private access. Name both in each sentence, joined by \"whereas\"."
+          ],
+          "answer": "Abstraction decides what Catalogue shows to other code, its essential operations `add`, `holds` and `count` but not how they work, whereas encapsulation bundles the list of titles together with those methods inside the Catalogue class. Abstraction is the design choice of which details other code needs, whereas encapsulation enforces that choice by making the list of titles private, so no other code can read or change it directly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "abstraction chooses what Catalogue shows (essential operations) whereas encapsulation bundles data with methods; abstraction is the design choice whereas encapsulation enforces it by making the data private",
+            "requires": [
+              [
+                "shows",
+                "essential operations"
+              ],
+              "bundles",
+              "private",
+              "enforces",
+              "whereas"
+            ],
+            "forbids": [
+              "abstraction makes the list private",
+              "they mean the same"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-catalogue-count",
+          "prompt": "This code uses the Catalogue class: `cat = Catalogue()` (Java: `Catalogue cat = new Catalogue();`), then `cat.add(\"Dune\")`, `cat.add(\"Emma\")`, `cat.add(\"Dune\")` and `cat.add(\"Holes\")`. What does `cat.count()` return?",
+          "hint": "Look at what `add` does with a title the catalogue already holds.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "`add` calls `holds` first, so the second \"Dune\" is ignored. The catalogue holds Dune, Emma and Holes.",
+          "verify": {
+            "kind": "output",
+            "truth": "catalogue-class",
+            "python": "cat = Catalogue()\ncat.add(\"Dune\")\ncat.add(\"Emma\")\ncat.add(\"Dune\")\ncat.add(\"Holes\")\nprint(cat.count())",
+            "java": "Catalogue cat = new Catalogue();\ncat.add(\"Dune\");\ncat.add(\"Emma\");\ncat.add(\"Dune\");\ncat.add(\"Holes\");\nSystem.out.println(cat.count());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-what-breaks",
+          "prompt": "Two programs use Catalogue. The kiosk calls only `holds`. A report program reads the list of titles directly (in Python `cat._titles`; in Java, imagine `titles` had been made public). The library then rewrites Catalogue to store titles in a set, keeping all three method headers. Which program must be changed?",
+          "hint": "Which program depends on more than the interface?",
+          "options": [
+            {
+              "text": "the report program only",
+              "correct": true
+            },
+            {
+              "text": "the kiosk only",
+              "correct": false
+            },
+            {
+              "text": "both programs",
+              "correct": false
+            },
+            {
+              "text": "neither program",
+              "correct": false
+            }
+          ],
+          "explain": "The kiosk uses only the interface, which hasn't changed, so it still works. The report reached past the interface into the implementation, so it breaks when the list becomes a set. \"Both\" and \"neither\" miss that only code tied to the hidden details is affected.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the report program only"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-library-modules",
+          "question": "Three students are writing a school library system as separate classes, including Catalogue and a Kiosk class that calls it. Explain how abstraction helps them develop the system as separate modules. [4]",
+          "steps": [
+            "Start with what abstraction shows and hides: the interface versus the implementation.",
+            "Then give three effects on the team's modules, one per sentence: building and testing, changing, reusing."
+          ],
+          "answer": "Each class is used only through its interface, its public method headers such as `holds(title)`, so the Kiosk's programmer needs to know what Catalogue does, not how it does it. Once the interfaces are agreed, the three students can write and test their classes at the same time. Catalogue's implementation can later be changed, for example to store titles more efficiently, without changing the Kiosk code, as long as the interface stays the same. A class with a clear interface, such as Catalogue, can be reused in another program without being rewritten.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "used only through its interface; modules built and tested at the same time; implementation changed without changing callers; reused",
+            "requires": [
+              "interface",
+              [
+                "at the same time",
+                "in parallel"
+              ],
+              [
+                "without changing the Kiosk code",
+                "without changing the code that calls it"
+              ],
+              [
+                "reused",
+                "reuse"
+              ]
+            ],
+            "forbids": [
+              "makes the program run faster"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstract-classes",
+      "heading": "Abstract classes and abstract methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The library lends books and laptops. Every late loan gets a fine, but books and laptops are fined by different rules. And no loan is just a \"loan\": each one is a book loan or a laptop loan."
+        },
+        {
+          "type": "definition",
+          "term": "abstract class",
+          "statement": "A class that can't be instantiated and exists only to be a [[parent-class|parent class]]. It can declare abstract methods (a header with no body), which a child class must override before objects of that child can be created. It can also hold attributes, a constructor and complete methods, which its child classes inherit.",
+          "plain": "A shared template that fixes what every child class must do, but never makes objects itself."
+        },
+        {
+          "type": "text",
+          "text": "Abstract method. A method with a header but no body. It says that every [[child-class|child class]] must have this method, without saying how it works. In Java, a class with an abstract method must itself be declared abstract."
+        },
+        {
+          "type": "text",
+          "text": "Here, Loan is the abstract parent class. `fine` is abstract: every loan has a fine, but only the child class knows its rule. `notice` is a complete method, written once in Loan and inherited by both children. Fines are in cents, so they stay whole numbers."
+        },
+        {
+          "type": "figure",
+          "id": "7-8-loan-uml",
+          "alt": "UML class diagram of the library loans. At the top is the abstract class Loan, its name compartment reading «abstract» Loan. Its middle compartment lists two protected attributes, each marked with a hash sign: item of type String and daysLate of type int. Its bottom compartment lists three public methods, each marked with a plus sign: the constructor Loan, taking item as a String and daysLate as an int; fine, returning int and marked {abstract}; and notice, returning String. Below it are two classes side by side, BookLoan and LaptopLoan. Each has an empty attribute compartment and one public method, fine, returning int. An arrow with a hollow triangle head runs from each of the two classes up to Loan, meaning each one inherits from Loan.",
+          "caption": "Loan is abstract; BookLoan and LaptopLoan each override fine. (Their Java constructors are left out of the diagram.)"
+        },
+        {
+          "type": "code",
+          "id": "loan-classes",
+          "python": "from abc import ABC, abstractmethod\n\nclass Loan(ABC):\n    def __init__(self, item, days_late):\n        self._item = item\n        self._days_late = days_late\n\n    @abstractmethod\n    def fine(self):\n        pass\n\n    def notice(self):\n        return self._item + \" is \" + str(self._days_late) + \" days late, fine \" + str(self.fine())\n\n\nclass BookLoan(Loan):\n    def fine(self):\n        return self._days_late * 20\n\n\nclass LaptopLoan(Loan):\n    def fine(self):\n        return 500 + self._days_late * 100",
+          "java": "public abstract class Loan {\n    protected String item;\n    protected int daysLate;\n\n    public Loan(String item, int daysLate) {\n        this.item = item;\n        this.daysLate = daysLate;\n    }\n\n    public abstract int fine();\n\n    public String notice() {\n        return item + \" is \" + daysLate + \" days late, fine \" + fine();\n    }\n}\n\npublic class BookLoan extends Loan {\n    public BookLoan(String item, int daysLate) {\n        super(item, daysLate);\n    }\n\n    @Override\n    public int fine() {\n        return daysLate * 20;\n    }\n}\n\npublic class LaptopLoan extends Loan {\n    public LaptopLoan(String item, int daysLate) {\n        super(item, daysLate);\n    }\n\n    @Override\n    public int fine() {\n        return 500 + daysLate * 100;\n    }\n}",
+          "caption": "The abstract class Loan and two child classes."
+        },
+        {
+          "type": "text",
+          "text": "Java. The keyword `abstract` goes on the class header and on each abstract method, and an abstract method ends with a semicolon instead of a body. Each child class `extends Loan`, passes its values to Loan's constructor with `super(...)`, and gives `fine` a body. `protected` lets the children use `item` and `daysLate` ({{lesson:7.6}}); `@Override` makes the compiler check that `fine` really overrides a parent method."
+        },
+        {
+          "type": "text",
+          "text": "Python. Python has no `abstract` keyword: the standard `abc` module supplies it. The class inherits from `ABC`, and each abstract method has `@abstractmethod` on the line above it and `pass` as its body. Without `ABC` as a parent, the decorator enforces nothing. The child classes inherit Loan's `__init__` as it is."
+        },
+        {
+          "type": "text",
+          "text": "The rules, in both languages:"
+        },
+        {
+          "type": "text",
+          "text": "1. An abstract class can't be instantiated. `new Loan(\"Dune\", 3)` doesn't compile in Java; in Python, `Loan(\"Dune\", 3)` raises a `TypeError` when it runs."
+        },
+        {
+          "type": "text",
+          "text": "2. A child class must override every abstract method, or it can't make objects either. Java won't compile such a child unless it is declared abstract too. Python accepts the class but raises a `TypeError` when you try to create one of its objects."
+        },
+        {
+          "type": "text",
+          "text": "3. An abstract class can still have attributes, a constructor and complete methods. Loan's constructor runs whenever a BookLoan or LaptopLoan is created."
+        },
+        {
+          "type": "text",
+          "text": "4. A variable of the abstract type can refer to an object of any child class: `Loan a = new BookLoan(\"Dune\", 3);` in Java."
+        },
+        {
+          "type": "text",
+          "text": "When `notice` calls `fine()` (Python: `self.fine()`), the version in the object's own class runs. That is [[method-overriding|method overriding]] ({{lesson:7.7}}). An [[abstract-class|abstract class]] is abstraction applied to a family of classes: it keeps what every loan shares and leaves the details to each child."
+        },
+        {
+          "type": "code",
+          "id": "loan-driver",
+          "python": "a = BookLoan(\"Dune\", 3)\nb = LaptopLoan(\"Laptop A\", 2)\nprint(a.notice())\nprint(b.notice())",
+          "java": "Loan a = new BookLoan(\"Dune\", 3);\nLoan b = new LaptopLoan(\"Laptop A\", 2);\nSystem.out.println(a.notice());\nSystem.out.println(b.notice());",
+          "caption": "Driver code: two loans."
+        },
+        {
+          "type": "example",
+          "id": "ex-loan-notices",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "`notice` is inherited from Loan, but its call to `fine` runs the version in each object's own class.",
+            "a is a BookLoan: 3 days at 20 each. b is a LaptopLoan: 500 plus 2 days at 100 each."
+          ],
+          "answer": "It prints two lines: Dune is 3 days late, fine 60, Laptop A is 2 days late, fine 700.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "loan-driver",
+            "uses": [
+              "loan-classes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-line",
+          "prompt": "Which line stops this code from running? Line 1: `x = BookLoan(\"Emma\", 1)`. Line 2: `y = Loan(\"Holes\", 4)`. Line 3: `z = LaptopLoan(\"Laptop B\", 0)`. Line 4: `print(z.fine())`. (Java: the same with `new`.)",
+          "hint": "Which class can't make objects?",
+          "options": [
+            {
+              "text": "line 2, because Loan is abstract",
+              "correct": true
+            },
+            {
+              "text": "line 3, because 0 days late has no fine",
+              "correct": false
+            },
+            {
+              "text": "line 4, because fine has no body in Loan",
+              "correct": false
+            },
+            {
+              "text": "none: all four lines run",
+              "correct": false
+            }
+          ],
+          "explain": "Loan is abstract, so line 2 is refused: Java won't compile it and Python raises a TypeError. Line 3 is fine: 0 days late is a valid value. Line 4 runs LaptopLoan's `fine`, which has a body, so the missing body in Loan doesn't matter.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 2, because Loan is abstract"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-fine",
+          "prompt": "A programmer adds a class DvdLoan that inherits from Loan but forgets to write a `fine` method. What happens?",
+          "hint": "What does an abstract method demand of every child class?",
+          "options": [
+            {
+              "text": "no DvdLoan object can be created",
+              "correct": true
+            },
+            {
+              "text": "DvdLoan objects get a fine of 0",
+              "correct": false
+            },
+            {
+              "text": "DvdLoan objects use the body of Loan's fine",
+              "correct": false
+            },
+            {
+              "text": "DvdLoan objects use BookLoan's fine",
+              "correct": false
+            }
+          ],
+          "explain": "A child that doesn't override every abstract method can't make objects: Java refuses to compile it (unless it is declared abstract) and Python raises a TypeError when one is created. There is no default of 0, Loan's `fine` has no body to use, and a class never borrows a sibling's method.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no DvdLoan object can be created"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-abstract",
+          "question": "Explain why Loan is declared abstract, with `fine` as an abstract method, rather than as an ordinary class whose `fine` method returns 0. [3]",
+          "steps": [
+            "Ask what rule a plain Loan's `fine` could use.",
+            "Ask what happens with each design when a new kind of loan forgets its own `fine`.",
+            "Ask whether a plain Loan object would make sense."
+          ],
+          "answer": "There is no single fine rule for all loans, so any body written in Loan would be wrong for some kind of loan. Declaring `fine` abstract forces every child class to override it, so a new kind of loan that forgets its rule is caught by the compiler or the interpreter instead of silently charging 0. Declaring Loan abstract also stops plain Loan objects being created, which would have no real fine.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no single rule; abstract method forces every child to override it, so a missing rule is caught not silently 0; plain Loan objects can't be created",
+            "requires": [
+              [
+                "no single fine rule",
+                "no single rule"
+              ],
+              [
+                "forces every child class to override",
+                "must override"
+              ],
+              [
+                "silently",
+                "instead of"
+              ],
+              [
+                "stops plain Loan objects being created",
+                "can't be instantiated"
+              ]
+            ],
+            "forbids": [
+              "abstract classes can't have constructors"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "common-interface",
+      "heading": "A common interface for child classes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every plug fits every wall socket, whatever the appliance. The socket fixes the shape; each appliance does its own job behind it."
+        },
+        {
+          "type": "text",
+          "text": "An abstract class works the same way. It fixes the methods every child class must have, with the same names, parameters and return types: a common interface. Code written for the abstract type then works with every child class, including ones added later."
+        },
+        {
+          "type": "text",
+          "text": "Interface here means the set of public method headers. Java also has an `interface` keyword, for a type that mainly lists method headers; the guide asks only for abstract classes."
+        },
+        {
+          "type": "code",
+          "id": "total-fines",
+          "python": "def total_fines(loans):\n    total = 0\n    for loan in loans:\n        total = total + loan.fine()\n    return total",
+          "java": "public static int totalFines(Loan[] loans) {\n    int total = 0;\n    for (Loan loan : loans) {\n        total = total + loan.fine();\n    }\n    return total;\n}",
+          "caption": "Total fine for any mix of loans."
+        },
+        {
+          "type": "text",
+          "text": "The loop never checks which kind of loan it holds. Each call `loan.fine()` runs the version in the object's own class: [[polymorphism|polymorphism]]. In Java the parameter's type is `Loan[]`, one array for every kind of loan."
+        },
+        {
+          "type": "text",
+          "text": "A trace of `print(total_fines(overdue))` (Java: `System.out.println(totalFines(overdue));`), where `overdue` holds `BookLoan(\"Dune\", 3)`, `LaptopLoan(\"Laptop A\", 2)` and `BookLoan(\"Emma\", 5)`. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|c|c|l} \\text{Pass} & \\text{loan} & \\text{fine() used} & \\text{fine()} & \\text{total} & \\text{Output} \\\\ \\hline \\text{start} & & & & 0 & \\\\ 1 & \\text{BookLoan \"Dune\", 3} & \\text{BookLoan: } 3 \\times 20 & 60 & 60 & \\\\ 2 & \\text{LaptopLoan \"Laptop A\", 2} & \\text{LaptopLoan: } 500 + 2 \\times 100 & 700 & 760 & \\\\ 3 & \\text{BookLoan \"Emma\", 5} & \\text{BookLoan: } 5 \\times 20 & 100 & 860 & \\\\ \\text{end} & & & & & 860 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-total-mix",
+          "prompt": "`total_fines` (Java: `totalFines`) is called with a list (Java: an array) holding `LaptopLoan(\"Laptop B\", 0)` and `BookLoan(\"Holes\", 4)`. What does it return?",
+          "hint": "Work out each object's fine with its own class's rule. Is a laptop returned on time free?",
+          "answer": {
+            "value": 580,
+            "tolerance": 0
+          },
+          "explain": "The laptop's fine is 500 + 0 × 100 = 500, because LaptopLoan's rule has a fixed 500 part. The book's is 4 × 20 = 80. The total is 580.",
+          "verify": {
+            "kind": "output",
+            "truth": "total-fines",
+            "uses": [
+              "loan-classes"
+            ],
+            "python": "print(total_fines([LaptopLoan(\"Laptop B\", 0), BookLoan(\"Holes\", 4)]))",
+            "java": "Loan[] mix = {new LaptopLoan(\"Laptop B\", 0), new BookLoan(\"Holes\", 4)};\nSystem.out.println(totalFines(mix));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Adding a kind of loan. A new child class joins without any change to `total_fines`. It is sure to have a `fine` method, because Loan's abstract method forces one. This is the modular code from the first section: the loop depends only on Loan's interface."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-dvd",
+          "question": "The library starts lending DVDs. A DVD loan's fine is 150 for each day late, but never more than 600. Construct the class DvdLoan as a child class of Loan. [4]",
+          "steps": [
+            "Header: DvdLoan inherits from Loan, so it gets the item, the days late and `notice` without rewriting them.",
+            "Loan's only abstract method is `fine`, so DvdLoan must override it with the same header.",
+            "Work out the amount, then cap it with an `if`: some questions forbid `min`. The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 4 marks: 1 for a class header that inherits from Loan (Java `public class DvdLoan extends Loan`, Python `class DvdLoan(Loan):`); 1 for overriding fine with the abstract method's header (Java `public int fine()`, Python `def fine(self):`); 1 for multiplying the days late by 150; 1 for capping the fine at 600 and returning it. In Java the class also needs the constructor that passes both values to `super`, or it won't compile, because Loan has no constructor without parameters. Python needs no constructor: DvdLoan inherits Loan's `__init__`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inherits from Loan, overrides fine with the same header, days late times 150, capped at 600; Java constructor calls super",
+            "requires": [
+              [
+                "extends Loan",
+                "DvdLoan(Loan)"
+              ],
+              [
+                "public int fine()",
+                "def fine(self)"
+              ],
+              "150",
+              "600",
+              "super"
+            ],
+            "forbids": [
+              "new Loan"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "dvd-loan",
+          "python": "class DvdLoan(Loan):\n    def fine(self):\n        amount = self._days_late * 150\n        if amount > 600:\n            amount = 600\n        return amount",
+          "java": "public class DvdLoan extends Loan {\n    public DvdLoan(String item, int daysLate) {\n        super(item, daysLate);\n    }\n\n    @Override\n    public int fine() {\n        int amount = daysLate * 150;\n        if (amount > 600) {\n            amount = 600;\n        }\n        return amount;\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-dvd-total",
+          "prompt": "With DvdLoan added, `total_fines` (Java: `totalFines`) is called with `DvdLoan(\"Heat\", 6)`, `DvdLoan(\"Up\", 2)` and `BookLoan(\"Dune\", 1)`. What does it return?",
+          "hint": "One DVD hits the cap; the other doesn't.",
+          "answer": {
+            "value": 920,
+            "tolerance": 0
+          },
+          "explain": "Heat: 6 × 150 = 900, capped at 600. Up: 2 × 150 = 300. Dune: 1 × 20 = 20. The total is 920; `total_fines` needed no change to handle DVDs.",
+          "verify": {
+            "kind": "output",
+            "truth": "dvd-loan",
+            "uses": [
+              "loan-classes",
+              "total-fines"
+            ],
+            "python": "print(total_fines([DvdLoan(\"Heat\", 6), DvdLoan(\"Up\", 2), BookLoan(\"Dune\", 1)]))",
+            "java": "Loan[] mixed = {new DvdLoan(\"Heat\", 6), new DvdLoan(\"Up\", 2), new BookLoan(\"Dune\", 1)};\nSystem.out.println(totalFines(mixed));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-interface",
+          "question": "Explain how declaring Loan abstract lets `total_fines` (Java: `totalFines`) work with DvdLoan objects without any change to its code. [3]",
+          "steps": [
+            "Why can a DvdLoan go in a collection of Loans?",
+            "What guarantees that it has a `fine` method?",
+            "Which version runs when the loop calls it?"
+          ],
+          "answer": "The method works on Loan references, and DvdLoan is a child class of Loan, so DvdLoan objects can be passed in with the other loans. Loan declares `fine` as an abstract method, so every child class that makes objects, DvdLoan included, must override it with the same header. When the loop calls `loan.fine()`, the version in the object's own class runs, so each DvdLoan is fined by DvdLoan's rule.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DvdLoan is a child of Loan so fits Loan references; abstract fine guarantees it overrides fine; the object's own version runs",
+            "requires": [
+              [
+                "child class of Loan",
+                "inherits from Loan"
+              ],
+              [
+                "must override",
+                "forces"
+              ],
+              [
+                "object's own class",
+                "own class runs"
+              ]
+            ],
+            "forbids": [
+              "checks which kind of loan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Abstract class: a class that can't be instantiated. Its abstract methods (header, no body) must be overridden by every child class that makes objects; it can also hold attributes, a constructor and complete methods that its children inherit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Abstraction in OOP: a class shows its interface (public method names, parameters, return types) and hides its implementation, so modules can be built and tested separately, changed without changing their callers, and reused."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Syntax. Java: `public abstract class Loan` and `public abstract int fine();` with no body. Python: `from abc import ABC, abstractmethod`, then `class Loan(ABC):` and `@abstractmethod` above each abstract method."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Common interface: a variable or array of the abstract type can hold any child object, and calling an abstract method runs the object's own class's version, so new child classes join without changing the calling code."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Abstraction decides what a class shows; encapsulation bundles data with its methods and makes the attributes private, which enforces that abstraction."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Trying to create an object of an abstract class, such as `new Loan(\"Dune\", 3)`. Create an object of a child class; a variable of the abstract type can refer to it.",
+    "Thinking an abstract class can't have a constructor or complete methods. It can, and its children inherit them; a Java child calls the constructor with `super(...)`.",
+    "Giving a Java abstract method a body, or leaving out `abstract` on the class. An abstract method ends with a semicolon, and its class must be declared abstract.",
+    "Using `@abstractmethod` in a Python class that doesn't inherit from `ABC`. Nothing is enforced: objects can be created and the empty method runs.",
+    "Writing a child class that misses one abstract method. Java won't compile it unless it is abstract too, and Python won't create its objects.",
+    "Treating abstraction and encapsulation as the same thing. Abstraction is what a class shows; encapsulation is how its data is bundled and kept private."
+  ],
+  "examTips": [
+    "\"Explain the concept of abstraction\" (Paper 2): say what is shown (the interface: method names, parameters, return types), what is hidden (the implementation), and the effect on modular code, one point per sentence.",
+    "\"Construct\" a child class: mark schemes reward the header that inherits (`extends` in Java), a Java constructor that calls `super(...)` with the parent's parameters, and each required method. With an abstract parent, override every abstract method with the same header.",
+    "\"Identify the error\" in code using an abstract class: check for an attempt to instantiate it, and for a child class that misses one of its abstract methods.",
+    "Name the question's own classes and methods in every point, such as \"Loan's abstract `fine` method\", rather than writing about abstract classes in general."
+  ],
+  "readingMinutes": 28
+}

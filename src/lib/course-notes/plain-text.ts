@@ -147,7 +147,7 @@ export function texToText(tex: string): string {
 /** Inline notes markup as plain text: glossary terms keep their label, maths becomes Unicode text. */
 export function inlineToPlainText(text: string, lessonName: (item: string) => string = (item) => `lesson ${item}`): string {
   return parseInline(text)
-    .map((node) => (node.kind === "text" ? node.value : node.kind === "term" ? node.label : node.kind === "math" ? texToText(node.tex) : lessonName(node.item)))
+    .map((node) => (node.kind === "text" || node.kind === "code" ? node.value : node.kind === "term" ? node.label : node.kind === "math" ? texToText(node.tex) : lessonName(node.item)))
     .join("")
     .replace(/\s+/g, " ")
     .trim();

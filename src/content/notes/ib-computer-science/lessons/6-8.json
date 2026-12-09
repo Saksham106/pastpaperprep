@@ -1,0 +1,741 @@
+{
+ "schemaVersion": 1,
+ "edition": "ib-computer-science-2027",
+ "item": "6.8",
+ "slug": "stacks",
+ "title": "Stacks",
+ "level": "SL",
+ "topic": 6,
+ "summary": "A [[stack|stack]] is a [[data-structure|data structure]] where items go on and come off at one end, the top, so the last item added is the first one removed (LIFO). Its four operations, [[push|push]], [[pop|pop]], [[peek|peek]] and isEmpty, each take the same short time however big the stack is. You need to trace and build a stack in Python or Java, and to say when a problem calls for one.",
+ "goals": [
+  {
+   "text": "Explain last in, first out, and sketch a stack after a list of push, pop and peek operations.",
+   "bullets": [
+    "B2.2.3"
+   ]
+  },
+  {
+   "text": "Trace and write a fixed-size stack built from an array and a `top` index, in Python or Java.",
+   "bullets": [
+    "B2.2.3"
+   ]
+  },
+  {
+   "text": "Explain why push, pop, peek and isEmpty are O(1), and what a stack costs in memory, static or dynamic.",
+   "bullets": [
+    "B2.2.3"
+   ]
+  },
+  {
+   "text": "Describe a stack algorithm without code, with a loop that stops when the stack is empty.",
+   "bullets": [
+    "B2.2.3"
+   ]
+  },
+  {
+   "text": "Choose a stack for a problem, and construct a method that uses one.",
+   "bullets": [
+    "B2.2.3"
+   ]
+  }
+ ],
+ "prerequisites": [
+  "6.5",
+  "6.6"
+ ],
+ "papers": [
+  "P2"
+ ],
+ "synonyms": [
+  "LIFO",
+  "stack push pop peek",
+  "stack data structure python",
+  "stack java",
+  "array implementation of a stack",
+  "when to use a stack"
+ ],
+ "before": [
+  {
+   "type": "check",
+   "id": "before-array-size",
+   "prompt": "A program creates an array with room for 50 whole numbers. What happens to the array's size while the program runs?",
+   "hint": "Think about when the memory for an array is set aside.",
+   "options": [
+    {
+     "text": "it stays fixed at 50 slots",
+     "correct": true
+    },
+    {
+     "text": "it grows by one slot each time a value is stored",
+     "correct": false
+    },
+    {
+     "text": "it shrinks when a slot is set back to 0",
+     "correct": false
+    }
+   ],
+   "explain": "An array is a static data structure: its size is set when it is created and can't change. Revise it in {{lesson:6.5}}.",
+   "verify": {
+    "kind": "choice",
+    "truth": "it stays fixed at 50 slots"
+   }
+  },
+  {
+   "type": "check",
+   "id": "before-last-index",
+   "prompt": "An array `codes` holds 6 items. In both Python and Java, what is the index of its last item?",
+   "hint": "Which index does the first item have?",
+   "options": [
+    {
+     "text": "5, because indexes start at 0",
+     "correct": true
+    },
+    {
+     "text": "6, the number of items",
+     "correct": false
+    },
+    {
+     "text": "1, counting back from the end",
+     "correct": false
+    }
+   ],
+   "explain": "Indexes run from 0 to one less than the number of items, so 0 to 5. Revise it in {{lesson:6.6}}.",
+   "verify": {
+    "kind": "choice",
+    "truth": "5, because indexes start at 0"
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "lifo",
+   "heading": "Last in, first out",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Returned books pile up on a library desk. The librarian always takes the book on top, which is the one returned most recently. The first book returned waits at the bottom until every book above it has gone."
+    },
+    {
+     "type": "definition",
+     "term": "stack",
+     "statement": "A data structure in which items are added and removed at one end only, called the top, so the last item added is the first one removed: last in, first out (LIFO).",
+     "plain": "A pile: you only ever touch the top."
+    },
+    {
+     "type": "text",
+     "text": "A program uses a [[stack|stack]] through four operations. It never reaches into the middle."
+    },
+    {
+     "type": "text",
+     "text": "[[push|Push]]. `push(x)` adds `x` to the top of the stack, above every item already there."
+    },
+    {
+     "type": "text",
+     "text": "[[pop|Pop]]. `pop()` removes the top item and returns it. The item below becomes the new top."
+    },
+    {
+     "type": "text",
+     "text": "[[peek|Peek]]. `peek()` returns the top item without removing it, so the stack doesn't change."
+    },
+    {
+     "type": "text",
+     "text": "isEmpty. `isEmpty()` returns true if the stack holds no items, else false. Test it first: popping or peeking an empty stack is an error, stack underflow."
+    },
+    {
+     "type": "figure",
+     "id": "6-8-push-pop",
+     "alt": "Three stacks drawn as columns of cells, side by side, each with an arrow labelled top pointing at its highest cell, which is highlighted. The first column, labelled after push 14, 27, 9, holds 14 at the bottom, 27 above it and 9 at the top. The second column, labelled after pop, holds 14 at the bottom and 27 at the top: 9 has gone. The third column, labelled after push 31, holds 14 at the bottom, 27 above it and 31 at the top.",
+     "caption": "Figure 1: push 14, 27 and 9, then pop (which returns 9), then push 31."
+    },
+    {
+     "type": "text",
+     "text": "In Figure 1, `pop()` returns 9, the last item pushed. 14 went in first, so it will come out last."
+    },
+    {
+     "type": "example",
+     "id": "ex-sketch-stack",
+     "question": "An empty stack carries out these operations in order: `push(63)`, `push(18)`, `pop()`, `push(44)`, `push(7)`, `peek()`, `push(26)`, `pop()`, `pop()`, `push(91)`. Sketch the stack after the last operation, and show which item is the top. [2]",
+     "steps": [
+      "Keep a running list from bottom to top, and change it at each push or pop.",
+      "`push(63)`, `push(18)`: 63, 18. `pop()` removes 18: 63. `push(44)`, `push(7)`: 63, 44, 7.",
+      "`peek()` returns 7 but changes nothing. `push(26)`: 63, 44, 7, 26.",
+      "`pop()` removes 26, then `pop()` removes 7: 63, 44. `push(91)`: 63, 44, 91.",
+      "Draw the three items in a column with 91 at the top, and label the top."
+     ],
+     "answer": "91 is at the top. 44 is below 91. 63 is at the bottom.",
+     "video": null,
+     "verify": {
+      "kind": "explanation",
+      "truth": "bottom to top: 63, 44, 91; top is 91",
+      "requires": [
+       "91 is at the top",
+       "44 is below 91",
+       "63 is at the bottom"
+      ],
+      "forbids": [
+       "7 is",
+       "26 is",
+       "18 is"
+      ]
+     }
+    },
+    {
+     "type": "examTip",
+     "text": "To \"sketch\" a stack (Paper 2), draw the items in order and label the top. A peek changes nothing."
+    },
+    {
+     "type": "check",
+     "id": "check-last-pop",
+     "prompt": "An empty stack runs `push(3)`, `push(8)`, `push(5)`, `pop()`, `push(6)`, `pop()`, `pop()`. What does the last `pop()` return?",
+     "hint": "Write the stack from bottom to top after each operation.",
+     "options": [
+      {
+       "text": "8, the second item pushed",
+       "correct": true
+      },
+      {
+       "text": "3, the first item pushed",
+       "correct": false
+      },
+      {
+       "text": "6, the last item pushed",
+       "correct": false
+      },
+      {
+       "text": "5, the first item popped",
+       "correct": false
+      }
+     ],
+     "explain": "After the first pop the stack is 3, 8; push 6 gives 3, 8, 6. The next pop takes 6, so the last pop takes 8. 3 is first in, so it comes out last; 6 was popped already; 5 was popped first.",
+     "verify": {
+      "kind": "choice",
+      "truth": "8, the second item pushed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "array-stack",
+   "heading": "A stack built from an array",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A spring-loaded plate dispenser in a canteen holds at most 20 plates. A stack built from an array works the same way: it has a fixed number of slots, filled from the bottom."
+    },
+    {
+     "type": "text",
+     "text": "The stack keeps two things: an [[array|array]] `items` of fixed size, its capacity, and an integer `top`, the index of the top item. Index 0 is the bottom. An empty stack has `top` = -1, since no index holds an item yet."
+    },
+    {
+     "type": "code",
+     "id": "code-stack",
+     "python": "class Stack:\n    def __init__(self, capacity):\n        self.items = [0] * capacity   # a fixed block of slots\n        self.top = -1                 # index of the top item; -1 means empty\n\n    def is_empty(self):\n        return self.top == -1\n\n    def is_full(self):\n        return self.top == len(self.items) - 1\n\n    def push(self, item):\n        if self.is_full():\n            raise RuntimeError(\"stack is full\")\n        self.top = self.top + 1\n        self.items[self.top] = item\n\n    def pop(self):\n        if self.is_empty():\n            raise RuntimeError(\"stack is empty\")\n        item = self.items[self.top]\n        self.top = self.top - 1\n        return item\n\n    def peek(self):\n        if self.is_empty():\n            raise RuntimeError(\"stack is empty\")\n        return self.items[self.top]",
+     "java": "class Stack {\n    private int[] items;   // a fixed block of slots\n    private int top;       // index of the top item; -1 means empty\n\n    Stack(int capacity) {\n        items = new int[capacity];\n        top = -1;\n    }\n\n    boolean isEmpty() {\n        return top == -1;\n    }\n\n    boolean isFull() {\n        return top == items.length - 1;\n    }\n\n    void push(int item) {\n        if (isFull()) {\n            throw new RuntimeException(\"stack is full\");\n        }\n        top = top + 1;\n        items[top] = item;\n    }\n\n    int pop() {\n        if (isEmpty()) {\n            throw new RuntimeException(\"stack is empty\");\n        }\n        int item = items[top];\n        top = top - 1;\n        return item;\n    }\n\n    int peek() {\n        if (isEmpty()) {\n            throw new RuntimeException(\"stack is empty\");\n        }\n        return items[top];\n    }\n}",
+     "caption": "A fixed-size stack: an array `items` and the index `top`."
+    },
+    {
+     "type": "text",
+     "text": "You only need to call these methods, as in `s.push(14)`; {{lesson:7.3}} teaches classes. Python names the test `is_empty()`, Java `isEmpty()`."
+    },
+    {
+     "type": "text",
+     "text": "Push checks the stack is not full, adds 1 to `top`, then stores the item at that index. `top` must move up before the item is stored."
+    },
+    {
+     "type": "text",
+     "text": "Pop first checks the stack is not empty. It reads `items[top]`, subtracts 1 from `top` and returns the item. Peek reads `items[top]` and leaves `top` alone."
+    },
+    {
+     "type": "text",
+     "text": "The stack is empty when `top` is -1, and full when `top` equals the capacity minus 1, the last index. Pushing onto a full stack or popping an empty one raises an error ({{lesson:6.3}})."
+    },
+    {
+     "type": "text",
+     "text": "Trace `s = Stack(4)`, then `s.push(14)`, `s.push(27)`, `s.push(9)`, `print(s.pop())`, `s.push(31)` and `print(s.peek())`. This is Figure 1 again. In the [[trace-table|trace table]], blank cells didn't change."
+    },
+    {
+     "type": "text",
+     "text": "$\\begin{array}{l|c|c|c|c|c|c} \\text{call} & \\text{top} & \\text{items[0]} & \\text{items[1]} & \\text{items[2]} & \\text{items[3]} & \\text{Output} \\\\ \\hline \\text{Stack(4)} & -1 & 0 & 0 & 0 & 0 & \\\\ \\text{push(14)} & 0 & 14 & & & & \\\\ \\text{push(27)} & 1 & & 27 & & & \\\\ \\text{push(9)} & 2 & & & 9 & & \\\\ \\text{print(pop())} & 1 & & & & & 9 \\\\ \\text{push(31)} & 2 & & & 31 & & \\\\ \\text{print(peek())} & & & & & & 31 \\end{array}$"
+    },
+    {
+     "type": "figure",
+     "id": "6-8-array-stack",
+     "alt": "One row of four array cells, labelled items, with the indexes 0 to 3 written above them, holding 14, 27, 9 and 0. The cells at indexes 0 and 1, holding 14 and 27, are the stack. The cells at indexes 2 and 3, holding 9 and 0, are greyed out because they are not part of the stack. An arrow labelled top points up at index 1, the cell holding 27, which is highlighted.",
+     "caption": "Figure 2: the array just after `pop()` returned 9."
+    },
+    {
+     "type": "text",
+     "text": "In the pop row only `top` changed. 9 is still in `items[2]`, but the stack is only `items[0]` to `items[top]`, so 9 is no longer in it. The next push writes 31 over it."
+    },
+    {
+     "type": "mistake",
+     "text": "Thinking a pop erases the value from the array. It only moves `top` down; the old value stays in its slot, outside the stack, until a push overwrites it."
+    },
+    {
+     "type": "example",
+     "id": "ex-trace-stack",
+     "question": "Using the `Stack` class above, trace this code in a trace table, then state what it prints: `s = Stack(5)`, `s.push(8)`, `s.push(3)`, `s.push(15)`, `print(s.pop())`, `s.push(6)`, `print(s.pop())`, `print(s.pop())`, `print(s.peek())`. (Java prints with `System.out.println`.) [4]",
+     "steps": [
+      "`top` starts at -1. Each push adds 1 to `top` and then stores; each pop reads `items[top]` and then subtracts 1.",
+      "$\\begin{array}{l|c|c|c|c|c} \\text{call} & \\text{top} & \\text{items[0]} & \\text{items[1]} & \\text{items[2]} & \\text{Output} \\\\ \\hline \\text{Stack(5)} & -1 & 0 & 0 & 0 & \\\\ \\text{push(8)} & 0 & 8 & & & \\\\ \\text{push(3)} & 1 & & 3 & & \\\\ \\text{push(15)} & 2 & & & 15 & \\\\ \\text{print(pop())} & 1 & & & & 15 \\\\ \\text{push(6)} & 2 & & & 6 & \\\\ \\text{print(pop())} & 1 & & & & 6 \\\\ \\text{print(pop())} & 0 & & & & 3 \\\\ \\text{print(peek())} & & & & & 8 \\end{array}$",
+      "`items[3]` and `items[4]` never change, so they are left out. The second push to index 2 overwrites 15 with 6.",
+      "The pops return 15, 6 and 3, newest first. The peek returns 8, the only item left, and leaves it in place."
+     ],
+     "answer": "It prints 15, 6, 3, 8.",
+     "video": null,
+     "verify": {
+      "kind": "output",
+      "truth": "code-stack",
+      "python": "s = Stack(5)\ns.push(8)\ns.push(3)\ns.push(15)\nprint(s.pop())\ns.push(6)\nprint(s.pop())\nprint(s.pop())\nprint(s.peek())",
+      "java": "Stack s = new Stack(5);\ns.push(8);\ns.push(3);\ns.push(15);\nSystem.out.println(s.pop());\ns.push(6);\nSystem.out.println(s.pop());\nSystem.out.println(s.pop());\nSystem.out.println(s.peek());"
+     }
+    },
+    {
+     "type": "example",
+     "id": "ex-explain-array-stack",
+     "question": "Explain how a stack with a fixed capacity can be built from a one-dimensional array and an integer `top`. Include push, pop, and the tests for an empty and a full stack. [6]",
+     "steps": [
+      "One sentence per marking point: the array, `top`, push, pop, empty, full."
+     ],
+     "answer": "An array is created with a fixed number of slots, the stack's capacity, and index 0 is the bottom of the stack. An integer `top` holds the index of the top item, and starts at -1 when the stack is empty. Push checks that the stack is not full, adds 1 to `top`, then stores the new item at `items[top]`. Pop checks that the stack is not empty, takes the item at `items[top]`, subtracts 1 from `top` and returns the item. The stack is empty when `top` is -1. The stack is full when `top` equals the capacity minus 1, the last index of the array.",
+     "video": null,
+     "verify": {
+      "kind": "explanation",
+      "truth": "fixed-size array; top holds the index of the top item, -1 when empty; push: check full, top + 1, store; pop: check empty, take items[top], top - 1; empty when top = -1; full when top = capacity - 1",
+      "requires": [
+       "fixed number of slots",
+       "index of the top item",
+       [
+        "adds 1 to `top`",
+        "adds 1 to top"
+       ],
+       [
+        "subtracts 1 from `top`",
+        "subtracts 1 from top"
+       ],
+       "empty when",
+       "full when",
+       "capacity minus 1"
+      ],
+      "forbids": [
+       "moves every item",
+       "shifts the items"
+      ]
+     }
+    },
+    {
+     "type": "check",
+     "id": "check-pop-plus-peek",
+     "prompt": "Using the `Stack` class, `s = Stack(3)` runs `s.push(4)`, `s.push(11)`, `s.pop()`, `s.push(20)`. What does `print(s.pop() + s.peek())` print?",
+     "hint": "Write the stack after each call. The `pop()` in the last line runs before the `peek()`.",
+     "answer": {
+      "value": 24,
+      "tolerance": 0
+     },
+     "explain": "The stack goes 4; 4, 11; 4; 4, 20. Then `pop()` returns 20 and leaves 4, so `peek()` returns 4, and 20 + 4 = 24.",
+     "verify": {
+      "kind": "output",
+      "truth": "code-stack",
+      "python": "s = Stack(3)\ns.push(4)\ns.push(11)\ns.pop()\ns.push(20)\nprint(s.pop() + s.peek())",
+      "java": "Stack s = new Stack(3);\ns.push(4);\ns.push(11);\ns.pop();\ns.push(20);\nSystem.out.println(s.pop() + s.peek());"
+     }
+    },
+    {
+     "type": "text",
+     "text": "This version of push has one bug."
+    },
+    {
+     "type": "code",
+     "id": "code-push-bug",
+     "python": "def push(self, item):\n    if self.is_full():\n        raise RuntimeError(\"stack is full\")\n    self.items[self.top] = item\n    self.top = self.top + 1",
+     "java": "void push(int item) {\n    if (isFull()) {\n        throw new RuntimeException(\"stack is full\");\n    }\n    items[top] = item;\n    top = top + 1;\n}",
+     "caption": "A push method with one bug."
+    },
+    {
+     "type": "check",
+     "id": "check-push-bug",
+     "prompt": "What is wrong with this `push`?",
+     "hint": "Trace the first push onto an empty stack, where `top` is -1.",
+     "options": [
+      {
+       "text": "it stores the item before moving top up",
+       "correct": true
+      },
+      {
+       "text": "it tests for a full stack before storing",
+       "correct": false
+      },
+      {
+       "text": "it adds 1 to top instead of subtracting 1",
+       "correct": false
+      },
+      {
+       "text": "it should test for an empty stack instead",
+       "correct": false
+      }
+     ],
+     "explain": "With `top` at -1, the first item goes to index -1: Java throws an exception, and Python writes to the last slot. Testing for full first is right, push must add 1, and push never needs a non-empty stack.",
+     "verify": {
+      "kind": "choice",
+      "truth": "it stores the item before moving top up"
+     }
+    },
+    {
+     "type": "text",
+     "text": "For your IA, built-in stacks exist. In Python, a list's `append()` pushes and `pop()` pops; in Java, an `ArrayDeque` has `push()`, `pop()`, `peek()` and `isEmpty()`. Exams can forbid built-ins, so learn the array version."
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "heading": "Performance and memory",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A drawing app keeps 5,000 changes for Undo. Reaching the latest one is as quick as if it kept 5."
+    },
+    {
+     "type": "text",
+     "text": "Speed. Push, pop, peek and isEmpty each use only `top` and at most one slot. With no loop, search or shifting, their steps don't depend on the stack's size. Each is O(1) in [[big-o-notation|Big O notation]]: constant time."
+    },
+    {
+     "type": "text",
+     "text": "The cost is access. To read an item lower down, you must pop every item above it: up to n pops for n items, O(n). Those items are lost unless you push them onto a second stack and back."
+    },
+    {
+     "type": "text",
+     "text": "$\\begin{array}{l|c} \\text{task} & \\text{time} \\\\ \\hline \\text{push, pop, peek or isEmpty} & O(1) \\\\ \\text{read or find an item below the top} & O(n) \\end{array}$"
+    },
+    {
+     "type": "text",
+     "text": "Memory, static. An array stack is a [[static-data-structure|static data structure]]. Its whole capacity is reserved at creation, even while it holds few items, and a push onto a full stack fails: stack overflow."
+    },
+    {
+     "type": "text",
+     "text": "Memory, dynamic. A stack built on a Python list or a Java `ArrayList` is a [[dynamic-data-structure|dynamic data structure]]. It grows as items are pushed, limited only by available memory. Growing sometimes copies every item to a bigger block, so the occasional push is slower, though push is still O(1) on average."
+    },
+    {
+     "type": "text",
+     "text": "Either way, n items need O(n) space. The four operations themselves use only O(1) extra memory."
+    },
+    {
+     "type": "example",
+     "id": "ex-why-constant",
+     "question": "Explain why the push and pop operations take the same time however many items a stack holds. [3]",
+     "steps": [
+      "Say where the operations work, how that place is found, and what doesn't happen to the other items."
+     ],
+     "answer": "Push and pop only ever work on the top of the stack. The index of the top is kept in `top`, so the top is found straight away, without a search. No other item is moved or examined, so the number of steps stays the same as the stack grows, and both operations are O(1).",
+     "video": null,
+     "verify": {
+      "kind": "explanation",
+      "truth": "work only at the top; top index stored so no search; no other item moved; constant, O(1)",
+      "requires": [
+       "top of the stack",
+       [
+        "without a search",
+        "straight away"
+       ],
+       [
+        "no other item is moved",
+        "not moved"
+       ],
+       "O(1)"
+      ],
+      "forbids": [
+       "O(n)",
+       "O(log n)"
+      ]
+     }
+    },
+    {
+     "type": "example",
+     "id": "ex-steps-count",
+     "question": "A stack `orders` holds an unknown number of items. Without writing code, describe the steps that count its items, using only push, pop, peek and isEmpty, and leave `orders` holding the same items in the same order. [5]",
+     "steps": [
+      "Number the steps, one per mark, and give each loop its stopping condition.",
+      "Popping reverses the order, so pop into a second stack, then back again.",
+      "That is 2n pops and 2n pushes, O(n) time, and the second stack needs O(n) extra memory."
+     ],
+     "answer": "1. Create an empty second stack, `spare`, and set a counter to 0. 2. While `orders` is not empty, pop an item from `orders`, push it onto `spare` and add 1 to the counter. 3. Stop this loop when isEmpty on `orders` returns true. 4. Then, while `spare` is not empty, pop an item from `spare` and push it back onto `orders`. 5. Stop when `spare` is empty: `orders` is back in its original order, and the counter holds the number of items.",
+     "video": null,
+     "verify": {
+      "kind": "explanation",
+      "truth": "empty second stack and counter 0; while not empty pop, push onto spare, count; stop when empty; pop spare and push back until spare empty; output counter",
+      "requires": [
+       "second stack",
+       "counter to 0",
+       "pop an item",
+       "push it onto",
+       "add 1 to the counter",
+       "isEmpty",
+       "push it back onto",
+       "original order"
+      ],
+      "forbids": [
+       "orders[",
+       "index"
+      ]
+     }
+    },
+    {
+     "type": "check",
+     "id": "check-find-value",
+     "prompt": "A method decides whether a value is anywhere in a stack of n items. It may only push, pop, peek and test isEmpty, and it must restore the stack afterwards. What is its worst-case time complexity?",
+     "hint": "Where might the value be, and what must happen to every item above it?",
+     "options": [
+      {
+       "text": "linear, O(n)",
+       "correct": true
+      },
+      {
+       "text": "constant, O(1)",
+       "correct": false
+      },
+      {
+       "text": "logarithmic, O(log n)",
+       "correct": false
+      },
+      {
+       "text": "quadratic, O(n²)",
+       "correct": false
+      }
+     ],
+     "explain": "At worst the value is at the bottom or missing, so all n items are popped and pushed back: about 2n steps, O(n). O(1) is one push or pop, not a search; a stack can't be halved; and restoring is a second loop after the first, not inside it, so not O(n²).",
+     "verify": {
+      "kind": "choice",
+      "truth": "linear, O(n)"
+     }
+    },
+    {
+     "type": "check",
+     "id": "check-full-push",
+     "prompt": "Using the `Stack` class, `s = Stack(3)` runs `s.push(5)`, `s.push(9)`, `s.push(2)`, `s.push(7)`. What happens at the fourth push?",
+     "hint": "After three pushes, what is `top`, and what is the capacity minus 1?",
+     "options": [
+      {
+       "text": "an error, because the stack is full",
+       "correct": true
+      },
+      {
+       "text": "the array grows to four slots",
+       "correct": false
+      },
+      {
+       "text": "7 overwrites 2 at the top",
+       "correct": false
+      },
+      {
+       "text": "7 is placed at the bottom",
+       "correct": false
+      }
+     ],
+     "explain": "`top` is 2, the last index, so `is_full()` is true and push raises an error: stack overflow. A static array can't grow, push never overwrites, and nothing goes in at the bottom.",
+     "verify": {
+      "kind": "choice",
+      "truth": "an error, because the stack is full"
+     }
+    }
+   ]
+  },
+  {
+   "id": "choosing",
+   "heading": "When a stack fits a problem",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A web browser's Back button returns you to the page you were on just before this one, then the one before that. The pages come back in the reverse of the order you visited them."
+    },
+    {
+     "type": "text",
+     "text": "A stack fits a problem when the newest item must be dealt with first: when an order must be reversed, or a program must remember where to return after something nested."
+    },
+    {
+     "type": "text",
+     "text": "Undo and Back. Each action or page is pushed as it happens; Undo or Back pops the most recent one."
+    },
+    {
+     "type": "text",
+     "text": "Matching brackets. Each opening bracket is pushed. A closing bracket must match the most recent unclosed opener, which is the one on top."
+    },
+    {
+     "type": "text",
+     "text": "Method calls. Each call pushes a record of its local variables and return address onto the call stack; when the method ends, the record is popped and the program carries on where it left off. Calls nested too deeply fill this memory: a stack overflow (Java throws a `StackOverflowError`; Python stops sooner, at a depth limit, with a `RecursionError`)."
+    },
+    {
+     "type": "hlNote",
+     "text": "At HL, recursion relies on the call stack: each call of a method to itself pushes a new record, and the records are popped in reverse as the calls return.",
+     "lesson": "6.16"
+    },
+    {
+     "type": "text",
+     "text": "A stack doesn't fit when items must be handled in arrival order, such as print jobs: the newest would always go first. That needs a [[queue|queue]] ({{lesson:6.9}}). For any item by position or search, use an array or list."
+    },
+    {
+     "type": "example",
+     "id": "ex-undo",
+     "question": "A photo-editing app lets the user undo changes, most recent first, as many times as they like. Explain why a stack is a suitable structure for the list of changes. [4]",
+     "steps": [
+      "Link LIFO order to what Undo must do, one point per sentence, then add speed."
+     ],
+     "answer": "Each change is pushed onto the stack as the user makes it, so the most recent change is always on top. Undo pops the top change and reverses it, so the latest change is undone first. Pressing Undo again pops the next most recent change, so changes are undone in the reverse of the order they were made. Push and pop are O(1), so Undo stays fast however long the history grows.",
+     "video": null,
+     "verify": {
+      "kind": "explanation",
+      "truth": "changes pushed so latest on top; undo pops the latest; repeated pops undo in reverse order; O(1) operations",
+      "requires": [
+       "pushed onto the stack",
+       "on top",
+       "pops the top",
+       "reverse of the order",
+       "O(1)"
+      ],
+      "forbids": [
+       "first change is undone first",
+       "dequeue"
+      ]
+     }
+    },
+    {
+     "type": "example",
+     "id": "ex-construct-balanced",
+     "question": "A text uses three kinds of bracket: ( ), [ ] and { }. It is balanced when every closing bracket closes the most recent unclosed opening bracket of the same kind, and none is left open. Using the `Stack` class, construct a method `is_balanced(text)` (Java: `isBalanced`) that returns whether `text` is balanced. Other characters are ignored. [6]",
+     "steps": [
+      "Each closer must match the most recent unclosed opener, so use a stack of openers.",
+      "Marks: the stack, the loop, pushing openers, the empty test, the pop and match, the final test.",
+      "The code is in the block below."
+     ],
+     "answer": "The method creates a stack and loops over each character of `text`. It pushes each opening bracket. For a closing bracket, it returns false if the stack is empty; otherwise it pops the top opener and returns false if it is not the same kind. After the loop it returns whether the stack is empty, since a leftover opener was never closed. It earns all 6 marks: the stack, the loop, the push, the empty test, the pop and match, and the final test.",
+     "video": null,
+     "verify": {
+      "kind": "explanation",
+      "truth": "create stack; loop over characters; push openers; closer: false if empty, pop and compare; after loop return isEmpty; 6 marks",
+      "requires": [
+       "creates a stack",
+       "loops over each character",
+       "pushes each opening bracket",
+       "stack is empty",
+       "pops the top opener",
+       "same kind",
+       "after the loop",
+       "6 marks"
+      ],
+      "forbids": [
+       "counter",
+       "counts the brackets"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "id": "code-balanced",
+     "python": "def is_balanced(text):\n    stack = Stack(len(text))\n    for ch in text:\n        if ch in \"([{\":\n            stack.push(ch)\n        elif ch in \")]}\":\n            if stack.is_empty():\n                return False          # a closer with nothing open\n            opener = stack.pop()\n            if \"([{\".index(opener) != \")]}\".index(ch):\n                return False          # wrong kind of bracket\n    return stack.is_empty()           # anything left was never closed",
+     "java": "public static boolean isBalanced(String text) {\n    Stack stack = new Stack(text.length());\n    for (int i = 0; i < text.length(); i++) {\n        char ch = text.charAt(i);\n        if (\"([{\".indexOf(ch) >= 0) {\n            stack.push(ch);\n        } else if (\")]}\".indexOf(ch) >= 0) {\n            if (stack.isEmpty()) {\n                return false;         // a closer with nothing open\n            }\n            int opener = stack.pop();\n            if (\"([{\".indexOf(opener) != \")]}\".indexOf(ch)) {\n                return false;         // wrong kind of bracket\n            }\n        }\n    }\n    return stack.isEmpty();           // anything left was never closed\n}",
+     "caption": "Answer to the example above. In Java the stack holds `int` values, so each bracket is stored as its character code, which `indexOf` accepts."
+    },
+    {
+     "type": "text",
+     "text": "Why not count brackets? `{(})` has equal numbers, yet `}` arrives while `(` is still open. Only the stack knows the most recent opener."
+    },
+    {
+     "type": "check",
+     "id": "check-balanced-count",
+     "prompt": "How many of these four texts does `is_balanced` (Java: `isBalanced`) return true for: `[a(b)c]`, `{(})`, `(()`, `{x}[y]`?",
+     "hint": "Trace each with the stack written out. Check the very end of each text too.",
+     "answer": {
+      "value": 2,
+      "tolerance": 0
+     },
+     "explain": "`[a(b)c]` and `{x}[y]` are balanced. In `{(})` the `}` pops `(`, the wrong kind. `(()` ends with one `(` still on the stack.",
+     "verify": {
+      "kind": "output",
+      "truth": "code-balanced",
+      "uses": [
+       "code-stack"
+      ],
+      "python": "count = 0\nfor text in [\"[a(b)c]\", \"{(})\", \"(()\", \"{x}[y]\"]:\n    if is_balanced(text):\n        count = count + 1\nprint(count)",
+      "java": "String[] texts = {\"[a(b)c]\", \"{(})\", \"(()\", \"{x}[y]\"};\nint count = 0;\nfor (String text : texts) {\n    if (isBalanced(text)) {\n        count = count + 1;\n    }\n}\nSystem.out.println(count);"
+     }
+    },
+    {
+     "type": "check",
+     "id": "check-which-task",
+     "prompt": "Which task is a stack best suited to?",
+     "hint": "Which task needs the most recent item first?",
+     "options": [
+      {
+       "text": "undoing a player's last moves in a puzzle game",
+       "correct": true
+      },
+      {
+       "text": "serving customers in the order they joined a line",
+       "correct": false
+      },
+      {
+       "text": "finding a student's record from their ID number",
+       "correct": false
+      },
+      {
+       "text": "printing every score from the first entry to the last",
+       "correct": false
+      }
+     ],
+     "explain": "Undo needs the latest move first: LIFO. Arrival order is first in, first out, a queue. Finding by ID needs a search, and the first entry sits at the bottom of a stack.",
+     "verify": {
+      "kind": "choice",
+      "truth": "undoing a player's last moves in a puzzle game"
+     }
+    }
+   ]
+  },
+  {
+   "id": "takeaways",
+   "heading": "Key takeaways",
+   "blocks": [
+    {
+     "type": "fact",
+     "tag": "learn",
+     "cheatSheet": true,
+     "text": "Stack: last in, first out (LIFO), with every item added and removed at the top. push(x) adds x to the top; pop() removes and returns the top item; peek() returns the top item without removing it; isEmpty() is true when the stack holds no items."
+    },
+    {
+     "type": "fact",
+     "tag": "learn",
+     "cheatSheet": true,
+     "text": "Push, pop, peek and isEmpty are O(1): they use only the top, with no search and no shifting (on a growable list, push is O(1) on average, as a resize sometimes copies every item). Reaching an item below the top means popping every item above it, O(n)."
+    },
+    {
+     "type": "fact",
+     "tag": "learn",
+     "cheatSheet": true,
+     "text": "Array stack: `top` is the index of the top item, -1 when empty, and the stack is full when `top` equals the capacity minus 1. Push: check not full, add 1 to `top`, then store. Pop: check not empty, read `items[top]`, then subtract 1 from `top`."
+    },
+    {
+     "type": "fact",
+     "tag": "learn",
+     "cheatSheet": true,
+     "text": "A fixed-size array stack reserves its whole capacity at creation and overflows when a push finds it full; a dynamic stack (Python list, Java ArrayList) grows as items are pushed, limited only by available memory."
+    },
+    {
+     "type": "fact",
+     "tag": "learn",
+     "cheatSheet": true,
+     "text": "Use a stack when the newest item must be handled first: undo, Back buttons, matching brackets, method calls. Items handled in arrival order need a queue (FIFO)."
+    }
+   ]
+  }
+ ],
+ "mistakes": [
+  "Saying pop only reads the top item. Pop removes it and returns it; peek is the operation that reads without removing.",
+  "Storing the new item before adding 1 to `top` in an array push. The first push then writes to index -1 (Java throws an error; Python writes to the last slot), and `top` ends one slot above the newest item, so pop and peek read the wrong slot.",
+  "Popping or peeking without testing isEmpty first. An empty stack has no top, so the program fails with stack underflow.",
+  "Reading an item in the middle of a stack by its position. A stack gives access only to the top; to reach a lower item, pop the items above it.",
+  "Choosing a stack for jobs that must be done in arrival order, such as print jobs. The newest job would always jump the line; use a queue."
+ ],
+ "examTips": [
+  "\"Describe\" a stack operation (Paper 2): name it and say what it does to the top item and what it returns, so pop and peek can't be confused.",
+  "When a Paper 2 question says to use the stack's access methods, use only push, pop, peek and isEmpty. Loop with `while not s.is_empty()` (Java: `while (!s.isEmpty())`), never with an index into the stack.",
+  "In the no-code question, number your steps and give each loop its stopping condition, such as \"until the stack is empty\". Mark schemes give a mark for the loop."
+ ],
+ "readingMinutes": 30
+}

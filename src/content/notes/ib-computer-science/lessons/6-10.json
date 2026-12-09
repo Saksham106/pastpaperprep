@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.10",
+  "slug": "sequence-and-selection",
+  "title": "Sequence and selection",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A program runs its lines in order, so moving one line can change the result with no error message. [[selection|Selection]] (`if`, `elif` or `else if`, `else`) chooses which block runs, from conditions built with [[relational-operator|relational operators]] and [[boolean-operator|Boolean operators]]. You need to trace and construct both, and to spot the order mistakes behind [[infinite-loop|infinite loops]], deadlock and wrong output.",
+  "goals": [
+    {
+      "text": "Explain how the order of instructions changes what a program does, and trace a sequence of statements.",
+      "bullets": [
+        "B2.3.1"
+      ]
+    },
+    {
+      "text": "Construct and trace `if`, `else` and `elif` (Java: `else if`) structures, with the conditions in the right order.",
+      "bullets": [
+        "B2.3.2"
+      ]
+    },
+    {
+      "text": "Write conditions with relational operators and the Boolean operators AND, OR and NOT, in Python and in Java.",
+      "bullets": [
+        "B2.3.2"
+      ]
+    },
+    {
+      "text": "Find and fix infinite loops and incorrect output, and explain how deadlock arises and how instruction order prevents it.",
+      "bullets": [
+        "B2.3.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.10",
+    "1.11",
+    "5.2",
+    "6.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "if else python",
+    "else if java",
+    "elif",
+    "selection statement",
+    "infinite loop",
+    "order of instructions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-relational",
+      "prompt": "What is the result of the comparison `15 >= 15`?",
+      "hint": "Does `>=` include the case where both sides are equal?",
+      "options": [
+        {
+          "text": "true",
+          "correct": true
+        },
+        {
+          "text": "false",
+          "correct": false
+        },
+        {
+          "text": "an error, because the values are equal",
+          "correct": false
+        }
+      ],
+      "explain": "`>=` means greater than or equal to, and 15 equals 15, so the result is true. \"false\" forgets that `>=` includes equality, and comparing equal values is not an error. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "true"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-and-gate",
+      "prompt": "An [[and-gate|AND gate]] has inputs A = 1 and B = 0. What is its output?",
+      "hint": "When is the output of AND equal to 1?",
+      "options": [
+        {
+          "text": "0, because AND needs both inputs to be 1",
+          "correct": true
+        },
+        {
+          "text": "1, because one input is 1",
+          "correct": false
+        },
+        {
+          "text": "1, because the inputs are different",
+          "correct": false
+        }
+      ],
+      "explain": "AND outputs 1 only when both inputs are 1. The other two options describe OR and XOR. Revise it in {{lesson:1.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "0, because AND needs both inputs to be 1"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-decision-symbol",
+      "prompt": "Which [[flowchart|flowchart]] symbol holds a question with Yes and No exits?",
+      "hint": "It is the only symbol with more than one way out.",
+      "options": [
+        {
+          "text": "a diamond (decision)",
+          "correct": true
+        },
+        {
+          "text": "a rectangle (process)",
+          "correct": false
+        },
+        {
+          "text": "a parallelogram (input or output)",
+          "correct": false
+        },
+        {
+          "text": "a rounded box (terminal)",
+          "correct": false
+        }
+      ],
+      "explain": "A decision is drawn as a diamond, with its exits labelled Yes and No. Revise it in {{lesson:5.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a diamond (decision)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sequence",
+      "heading": "Sequence: the order of instructions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Shoes, then socks: the right steps in the wrong order. A program is the same."
+        },
+        {
+          "type": "definition",
+          "term": "sequence",
+          "statement": "The order in which a program carries out its instructions: one after another, from the top down, unless [[selection|selection]], a loop or a method call changes which line runs next.",
+          "plain": "Lines run in the order they are written."
+        },
+        {
+          "type": "text",
+          "text": "Each line uses the values that earlier lines left in the [[variable|variables]]. Swap two lines that read or change the same variable, and the output can change."
+        },
+        {
+          "type": "text",
+          "text": "A game doubles your coins, then adds a daily gift of 15."
+        },
+        {
+          "type": "code",
+          "id": "code-coins",
+          "python": "coins = 40\ncoins = coins * 2\ncoins = coins + 15\nprint(coins)",
+          "java": "int coins = 40;\ncoins = coins * 2;\ncoins = coins + 15;\nSystem.out.println(coins);",
+          "caption": "Double the coins, then add the gift."
+        },
+        {
+          "type": "text",
+          "text": "In a [[trace-table|trace table]], each row is one change to a variable, and the last row shows the output."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{coins} & \\text{Output} \\\\ \\hline 40 & \\\\ 80 & \\\\ 95 & \\\\ & 95 \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-coins-swapped",
+          "python": "coins = 40\ncoins = coins + 15\ncoins = coins * 2\nprint(coins)",
+          "java": "int coins = 40;\ncoins = coins + 15;\ncoins = coins * 2;\nSystem.out.println(coins);",
+          "caption": "Lines 2 and 3 swapped: the gift comes first."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-coins-swapped",
+          "question": "Trace the swapped program above in a trace table, and state what it prints. [2]",
+          "steps": [
+            "Line 2 now adds the gift first: 40 + 15 = 55. Line 3 doubles that: 55 × 2 = 110.",
+            "$\\begin{array}{c|c} \\text{coins} & \\text{Output} \\\\ \\hline 40 & \\\\ 55 & \\\\ 110 & \\\\ & 110 \\end{array}$",
+            "The gift is doubled too, so the player gets 15 more coins. Same lines, different order, different output."
+          ],
+          "answer": "It prints `110`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-coins-swapped"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Order mistakes usually give no error message. This program should print the whole-number mean of three runs, in minutes. It holds the total and count of two runs, then adds a third run of 32 minutes."
+        },
+        {
+          "type": "code",
+          "id": "code-mean-bug",
+          "python": "total = 43\ncount = 2\nmean = total // count\ntotal = total + 32\ncount = count + 1\nprint(mean)",
+          "java": "int total = 43;\nint count = 2;\nint mean = total / count;\ntotal = total + 32;\ncount = count + 1;\nSystem.out.println(mean);",
+          "caption": "A program that prints the wrong mean."
+        },
+        {
+          "type": "check",
+          "id": "check-mean-output",
+          "prompt": "What does this program print?",
+          "hint": "Which values do `total` and `count` hold at the moment line 3 runs?",
+          "answer": {
+            "value": 21,
+            "tolerance": 0
+          },
+          "explain": "Line 3 runs while `total` is 43 and `count` is 2, so `mean` is 43 // 2 = 21 (Java: `43 / 2` on two `int`s also gives 21). No later line works out `mean` again.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-mean-bug"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-mean-order",
+          "question": "The program should print 25, the whole-number mean of all three runs. Explain why it prints the wrong value, and how reordering the lines fixes it. [3]",
+          "steps": [
+            "Find the line that uses values too early (line 3), say what they hold then, and state the fix as a move."
+          ],
+          "answer": "Line 3 works out `mean` while `total` and `count` still hold only the first two runs. Lines 4 and 5 then add the third run, but `mean` is not worked out again, so the printed value ignores the 32-minute run. Moving line 3 to after line 5 makes `mean` use all three runs, so the program prints the correct mean.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mean calculated before the third run is added; not recalculated; move the calculation after the updates",
+            "requires": [
+              [
+                "only the first two",
+                "before the third"
+              ],
+              [
+                "not worked out again",
+                "not recalculated",
+                "not updated"
+              ],
+              [
+                "after line 5",
+                "after lines 4 and 5"
+              ]
+            ],
+            "forbids": [
+              "syntax error",
+              "change // to /"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "heading": "Selection: if, else and elif (else if)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone warns you when the battery is low and stays quiet otherwise. The program must choose which line to run."
+        },
+        {
+          "type": "definition",
+          "term": "selection",
+          "statement": "A construct that tests a condition and uses the result, true or false, to decide which block of code runs. The blocks that are not chosen are skipped.",
+          "plain": "The program picks a path depending on a condition."
+        },
+        {
+          "type": "text",
+          "text": "[[selection|Selection]] is written with `if`. An `if` statement has a condition, a block that runs when it is true, and an optional `else` block that runs when it is false. Then the program carries on in sequence."
+        },
+        {
+          "type": "code",
+          "id": "code-battery",
+          "python": "battery = 14\nif battery < 20:\n    print(\"Low battery\")\nelse:\n    print(\"Battery OK\")\nprint(\"Done\")",
+          "java": "int battery = 14;\nif (battery < 20) {\n    System.out.println(\"Low battery\");\n} else {\n    System.out.println(\"Battery OK\");\n}\nSystem.out.println(\"Done\");",
+          "caption": "One test, two possible paths."
+        },
+        {
+          "type": "text",
+          "text": "14 < 20 is true, so it prints `Low battery`, skips the `else` block, then prints `Done`, which comes after the whole `if` statement."
+        },
+        {
+          "type": "text",
+          "text": "Python ends the condition with a colon and indents each block. Java puts the condition in brackets and each block in braces."
+        },
+        {
+          "type": "text",
+          "text": "For more than two paths, chain the tests: `elif` in Python, `else if` in Java. They are tested from the top, only the first true one runs its block, and `else` runs only if every condition was false."
+        },
+        {
+          "type": "text",
+          "text": "A delivery app charges by whole kilometres: nothing up to 2 km, 3 up to 5 km, 6 up to 10 km and 9 beyond."
+        },
+        {
+          "type": "code",
+          "id": "code-delivery-fee",
+          "python": "def delivery_fee(km):\n    if km <= 2:\n        fee = 0\n    elif km <= 5:\n        fee = 3\n    elif km <= 10:\n        fee = 6\n    else:\n        fee = 9\n    return fee",
+          "java": "public static int deliveryFee(int km) {\n    int fee;\n    if (km <= 2) {\n        fee = 0;\n    } else if (km <= 5) {\n        fee = 3;\n    } else if (km <= 10) {\n        fee = 6;\n    } else {\n        fee = 9;\n    }\n    return fee;\n}",
+          "caption": "An `if`–`elif`–`else` chain (Java: `else if`)."
+        },
+        {
+          "type": "figure",
+          "id": "6-10-fee-chain",
+          "alt": "Flowchart of the delivery fee method. Start leads down to an input box, Input km, then to a decision, km <= 2? Yes goes right to a process box, fee = 0. No goes down to a second decision, km <= 5? Yes goes right to fee = 3. No goes down to a third decision, km <= 10? Yes goes right to fee = 6. No goes down to fee = 9. Lines from fee = 0, fee = 3 and fee = 6 run out to the right, join one line down the right-hand side, and enter an output box, Output fee, from the right. fee = 9 leads straight down into Output fee, which leads down to Stop.",
+          "caption": "The same chain as a flowchart: each \"No\" leads to the next test, and exactly one fee is set."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(delivery_fee(7))`, one row per test, in the order they are made."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|c} \\text{km} & \\text{km <= 2} & \\text{km <= 5} & \\text{km <= 10} & \\text{fee} & \\text{Output} \\\\ \\hline 7 & \\text{False} & & & & \\\\ & & \\text{False} & & & \\\\ & & & \\text{True} & 6 & \\\\ & & & & & 6 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-fee-boundary",
+          "question": "Using `delivery_fee` above, state what `print(delivery_fee(5))` outputs, and explain which branch runs. [2]",
+          "steps": [
+            "5 <= 2 is false, so move to the `elif`.",
+            "5 <= 5 is true, because `<=` includes the boundary value. `fee` becomes 3 and the rest of the chain is skipped."
+          ],
+          "answer": "It prints `3`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-delivery-fee",
+            "python": "print(delivery_fee(5))",
+            "java": "System.out.println(deliveryFee(5));"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-fee-ifs",
+          "python": "def fee_with_ifs(km):\n    if km <= 2:\n        fee = 0\n    if km <= 5:\n        fee = 3\n    if km <= 10:\n        fee = 6\n    else:\n        fee = 9\n    return fee",
+          "java": "public static int feeWithIfs(int km) {\n    int fee;\n    if (km <= 2) {\n        fee = 0;\n    }\n    if (km <= 5) {\n        fee = 3;\n    }\n    if (km <= 10) {\n        fee = 6;\n    } else {\n        fee = 9;\n    }\n    return fee;\n}",
+          "caption": "The same fees with separate `if` statements: every test runs."
+        },
+        {
+          "type": "check",
+          "id": "check-fee-ifs",
+          "prompt": "What does `print(fee_with_ifs(1))` print? (Java: `System.out.println(feeWithIfs(1));`)",
+          "hint": "Separate `if` statements are not a chain. Which of the three tests are true for 1 km?",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "All three tests run: `fee` becomes 0, then 3, then 6. The `else` belongs only to the last `if`. 0 is what the chain would return.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-fee-ifs",
+            "python": "print(fee_with_ifs(1))",
+            "java": "System.out.println(feeWithIfs(1));"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-wind-bug",
+          "python": "def wind_warning(speed):\n    if speed >= 50:\n        return \"Amber\"\n    elif speed >= 90:\n        return \"Red\"\n    else:\n        return \"None\"",
+          "java": "public static String windWarning(int speed) {\n    if (speed >= 50) {\n        return \"Amber\";\n    } else if (speed >= 90) {\n        return \"Red\";\n    } else {\n        return \"None\";\n    }\n}",
+          "caption": "Should return Red from 90 km/h, Amber from 50 km/h."
+        },
+        {
+          "type": "check",
+          "id": "check-wind-bug",
+          "prompt": "For a 100 km/h gust, `wind_warning` (Java: `windWarning`) returns Amber, not Red. Which part is wrong?",
+          "hint": "Trace it for 100. Which test is true first?",
+          "options": [
+            {
+              "text": "the order of the first two conditions",
+              "correct": true
+            },
+            {
+              "text": "the final else branch",
+              "correct": false
+            },
+            {
+              "text": "using >= instead of >",
+              "correct": false
+            },
+            {
+              "text": "returning a string instead of printing",
+              "correct": false
+            }
+          ],
+          "explain": "100 >= 50 is true first, so `Red` can never be returned. Test `speed >= 90` first. Changing the `else`, the operators or the returns still leaves `speed >= 50` tested first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the order of the first two conditions"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-tank",
+          "question": "A garden's rain-water tank reports how many whole litres it holds. Construct a method `tank_message(litres)` (Java: `tankMessage`) that returns `Refill now` when the tank holds less than 50 litres, `Getting low` when it holds at least 50 but less than 200 litres, and `Full enough` otherwise. [4]",
+          "steps": [
+            "Three outcomes: one `if`, one `elif` (Java: `else if`), one `else`.",
+            "Marks: the first condition with its return; the second condition, in the right order; the `else`; the three exact messages.",
+            "The `elif` is reached only when `litres` is at least 50, so it needs no second comparison. The full method is in the code block below."
+          ],
+          "answer": "The method tests `litres < 50` first and returns `Refill now`. An `elif` (Java: `else if`) then tests `litres < 200` and returns `Getting low`; it is reached only when `litres` is at least 50. The `else` returns `Full enough` for every other amount. It earns all 4 marks: the first condition with its return, the second condition in the right order, the else branch and the three correct messages.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "if litres < 50 return Refill now; elif litres < 200 return Getting low; else Full enough; 4 marks",
+            "requires": [
+              "litres < 50",
+              [
+                "elif",
+                "else if"
+              ],
+              "litres < 200",
+              [
+                "at least 50",
+                "only when"
+              ],
+              "else",
+              "4 marks"
+            ],
+            "forbids": [
+              "separate if statements"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-tank-message",
+          "python": "def tank_message(litres):\n    if litres < 50:\n        return \"Refill now\"\n    elif litres < 200:\n        return \"Getting low\"\n    else:\n        return \"Full enough\"",
+          "java": "public static String tankMessage(int litres) {\n    if (litres < 50) {\n        return \"Refill now\";\n    } else if (litres < 200) {\n        return \"Getting low\";\n    } else {\n        return \"Full enough\";\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-tank-200",
+          "prompt": "What does `print(tank_message(200))` print?",
+          "hint": "Test each condition in order with 200. Does `<` include the boundary value?",
+          "options": [
+            {
+              "text": "Full enough",
+              "correct": true
+            },
+            {
+              "text": "Getting low",
+              "correct": false
+            },
+            {
+              "text": "Refill now",
+              "correct": false
+            }
+          ],
+          "explain": "200 < 50 is false and 200 < 200 is false, so the `else` runs. \"Getting low\" treats `<` as if it were `<=`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-tank-message",
+            "python": "print(tank_message(200))",
+            "java": "System.out.println(tankMessage(200));"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 2 \"construct\" question with ranges, mark schemes give marks for correct conditions, the right actions and a correct `if`–`else` structure. Write every branch, even a shaky one."
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "heading": "Conditions with relational and Boolean operators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library lends a book only if you have a card, owe less than 5 in fines and have fewer than 6 books out: three tests in one condition."
+        },
+        {
+          "type": "text",
+          "text": "Each test uses a [[relational-operator|relational operator]] from {{lesson:6.1}} (`<`, `<=`, `>`, `>=`, `==`, `!=`) and gives true or false. `==` compares; a single `=` assigns."
+        },
+        {
+          "type": "text",
+          "text": "[[boolean-operator|Boolean operators]] join tests. AND is true only when both sides are true, OR when at least one is, and NOT flips true and false."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Operator} & \\text{Python} & \\text{Java} \\\\ \\hline \\text{AND} & \\texttt{and} & \\texttt{\\&\\&} \\\\ \\text{OR} & \\texttt{or} & \\texttt{||} \\\\ \\text{NOT} & \\texttt{not} & \\texttt{!} \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-can-borrow",
+          "python": "def can_borrow(has_card, fines, books_out):\n    if has_card and fines < 5 and books_out < 6:\n        return \"Borrow\"\n    elif not has_card:\n        return \"Get a card first\"\n    else:\n        return \"Not today\"",
+          "java": "public static String canBorrow(boolean hasCard, int fines, int booksOut) {\n    if (hasCard && fines < 5 && booksOut < 6) {\n        return \"Borrow\";\n    } else if (!hasCard) {\n        return \"Get a card first\";\n    } else {\n        return \"Not today\";\n    }\n}",
+          "caption": "One condition built from three tests."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-borrow",
+          "question": "State what `print(can_borrow(True, 7, 1))` outputs (Java: `System.out.println(canBorrow(true, 7, 1));`), showing each test. [3]",
+          "steps": [
+            "`has_card` is true, but 7 < 5 is false, so the whole AND is false.",
+            "`not has_card` is false, so the `else` block runs."
+          ],
+          "answer": "It prints `Not today`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-can-borrow",
+            "python": "print(can_borrow(True, 7, 1))",
+            "java": "System.out.println(canBorrow(true, 7, 1));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Of the three Boolean operators, both languages apply NOT first, then AND, then OR. Use brackets when you mean something else."
+        },
+        {
+          "type": "text",
+          "text": "Python allows a range test such as `18 <= t <= 24`. Java doesn't: write `t >= 18 && t <= 24`."
+        },
+        {
+          "type": "text",
+          "text": "Strings differ too. Python compares their text with `==`. In Java, `==` on two strings asks whether they are the same object, so it can be false for matching text: use `.equals()`."
+        },
+        {
+          "type": "code",
+          "id": "code-welcome",
+          "python": "def welcome(code):\n    if code == \"VIP\":\n        return \"Lounge access\"\n    else:\n        return \"Standard entry\"",
+          "java": "public static String welcome(String code) {\n    if (code.equals(\"VIP\")) {\n        return \"Lounge access\";\n    } else {\n        return \"Standard entry\";\n    }\n}",
+          "caption": "A condition on a string: `==` in Python, `.equals()` in Java."
+        },
+        {
+          "type": "check",
+          "id": "check-welcome",
+          "prompt": "What does `print(welcome(\"vip\"))` print? (Java: `System.out.println(welcome(\"vip\"));`)",
+          "hint": "String comparison checks every character exactly, including capitals.",
+          "options": [
+            {
+              "text": "Standard entry",
+              "correct": true
+            },
+            {
+              "text": "Lounge access",
+              "correct": false
+            }
+          ],
+          "explain": "`\"vip\"` and `\"VIP\"` differ in case, so the test is false in both languages and the `else` runs. \"Lounge access\" assumes the comparison ignores capitals; it doesn't.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-welcome",
+            "python": "print(welcome(\"vip\"))",
+            "java": "System.out.println(welcome(\"vip\"));"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-gate",
+          "python": "staff = True\nweekend = False\nbooked = False\nif staff or weekend and booked:\n    print(\"Open\")\nelse:\n    print(\"Closed\")",
+          "java": "boolean staff = true;\nboolean weekend = false;\nboolean booked = false;\nif (staff || weekend && booked) {\n    System.out.println(\"Open\");\n} else {\n    System.out.println(\"Closed\");\n}",
+          "caption": "A gate that mixes OR and AND."
+        },
+        {
+          "type": "check",
+          "id": "check-gate",
+          "prompt": "What does this program print?",
+          "hint": "Which operator is applied first, AND or OR?",
+          "options": [
+            {
+              "text": "Open",
+              "correct": true
+            },
+            {
+              "text": "Closed",
+              "correct": false
+            },
+            {
+              "text": "Open and Closed, on two lines",
+              "correct": false
+            }
+          ],
+          "explain": "AND is applied first: `weekend and booked` is false. Then `staff or false` is true, because `staff` is true, so it prints Open. Reading it left to right as `(staff or weekend) and booked` gives Closed, and an `if`–`else` never prints both messages.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-gate"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Both languages stop once the answer is certain: AND at the first false part, OR at the first true part. So order matters inside a condition too."
+        },
+        {
+          "type": "code",
+          "id": "code-safe-mean",
+          "python": "total = 0\ncount = 0\nif count != 0 and total // count >= 50:\n    print(\"Target met\")\nelse:\n    print(\"No target yet\")",
+          "java": "int total = 0;\nint count = 0;\nif (count != 0 && total / count >= 50) {\n    System.out.println(\"Target met\");\n} else {\n    System.out.println(\"No target yet\");\n}",
+          "caption": "The safety test comes first."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-short-circuit",
+          "question": "With `count` equal to 0, the program above prints `No target yet`. Explain why it runs safely, and what would happen if the two tests in the condition were swapped. [3]",
+          "steps": [
+            "Work through the condition from the left, both ways round.",
+            "Dividing by zero is a run-time error: ZeroDivisionError in Python, ArithmeticException in Java."
+          ],
+          "answer": "The condition tests `count != 0` first, and it is false. AND stops at the first false part, so the division is never carried out and the `else` block runs. If the tests were swapped, the division by `count` would be done first, while `count` is 0. Dividing by zero causes a run-time error, so the program would crash instead of printing a message.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "count != 0 tested first and false; AND stops so no division; swapped order divides by zero first; run-time error / crash",
+            "requires": [
+              "first",
+              [
+                "stops",
+                "never carried out",
+                "not evaluated"
+              ],
+              [
+                "divides by zero",
+                "dividing by zero",
+                "division by zero"
+              ],
+              [
+                "crash",
+                "run-time error",
+                "runtime error"
+              ]
+            ],
+            "forbids": [
+              "prints Target met",
+              "syntax error"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "NOT on a bracket turns AND into OR and reverses each test: De Morgan's laws, from {{lesson:1.11}}."
+        },
+        {
+          "type": "check",
+          "id": "check-not-range",
+          "prompt": "A cinema app tests `not (age >= 13 and age <= 19)` (Java: `!(age >= 13 && age <= 19)`). Which condition gives the same result for every whole-number age?",
+          "hint": "Apply NOT to each test, and swap AND for OR.",
+          "options": [
+            {
+              "text": "age < 13 or age > 19",
+              "correct": true
+            },
+            {
+              "text": "age < 13 and age > 19",
+              "correct": false
+            },
+            {
+              "text": "age <= 13 or age >= 19",
+              "correct": false
+            },
+            {
+              "text": "age > 13 or age < 19",
+              "correct": false
+            }
+          ],
+          "explain": "NOT (a AND b) is (NOT a) OR (NOT b), and NOT `age >= 13` is `age < 13`. Keeping AND gives a test no age passes; `<=` and `>=` wrongly include 13 and 19; the last option is true for every age.",
+          "verify": {
+            "kind": "choice",
+            "truth": "age < 13 or age > 19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avoiding-errors",
+      "heading": "Avoiding infinite loops, deadlock and incorrect output",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A washing machine that never reaches its \"stop\" step spins until someone pulls the plug."
+        },
+        {
+          "type": "text",
+          "text": "A `while` loop repeats its block as long as its condition is true, testing it before each pass ({{lesson:6.11}} covers loops in full)."
+        },
+        {
+          "type": "definition",
+          "term": "infinite loop",
+          "statement": "A loop that never ends: its condition never becomes false and nothing in its body leaves the loop, so it repeats until the program is stopped from outside.",
+          "plain": "A loop with no way out."
+        },
+        {
+          "type": "text",
+          "text": "So the loop body must change a value in the condition, towards making it false. This countdown should print 9, 7, 5, 3, 1 and stop."
+        },
+        {
+          "type": "code",
+          "id": "code-countdown-bug",
+          "python": "n = 9\nwhile n != 0:\n    print(n)\n    n = n - 2",
+          "java": "int n = 9;\nwhile (n != 0) {\n    System.out.println(n);\n    n = n - 2;\n}",
+          "caption": "A countdown that never stops."
+        },
+        {
+          "type": "text",
+          "text": "`n` goes 9, 7, 5, 3, 1, −1, −3, … and jumps over 0, so `n != 0` stays true: an [[infinite-loop|infinite loop]]."
+        },
+        {
+          "type": "check",
+          "id": "check-countdown-fix",
+          "prompt": "Which single change makes the countdown print 9, 7, 5, 3 and 1, then stop?",
+          "hint": "The loop must stop once `n` has gone past the last value you want printed.",
+          "options": [
+            {
+              "text": "change the condition to n > 0",
+              "correct": true
+            },
+            {
+              "text": "change the condition to n != 1",
+              "correct": false
+            },
+            {
+              "text": "change n - 2 to n + 2",
+              "correct": false
+            },
+            {
+              "text": "move the print line below the subtraction",
+              "correct": false
+            }
+          ],
+          "explain": "With `n > 0`, it prints 1, `n` becomes −1, and the loop stops. `n != 1` stops before printing 1; `n + 2` moves away from 0; moving the print still lets `n` skip 0.",
+          "verify": {
+            "kind": "choice",
+            "truth": "change the condition to n > 0"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-attempts-bug",
+          "python": "attempts = 0\nwhile attempts < 3:\n    print(\"Try again\")\nattempts = attempts + 1",
+          "java": "int attempts = 0;\nwhile (attempts < 3) {\n    System.out.println(\"Try again\");\n}\nattempts = attempts + 1;",
+          "caption": "Meant to print the message three times."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-attempts",
+          "question": "This program should print `Try again` three times and then stop. Explain why it never stops, and how to fix it. [3]",
+          "steps": [
+            "The loop body is the indented lines in Python, and the lines inside the braces in Java.",
+            "Follow `attempts` through each pass, then state the fix."
+          ],
+          "answer": "The line that adds 1 to `attempts` is outside the loop body, after it, so it never runs while the loop repeats. `attempts` stays 0, so `attempts < 3` is always true and the condition never becomes false. Indenting that line (Java: moving it inside the braces) makes `attempts` go up on each pass, so the loop stops after three passes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "increment outside the loop body; attempts stays 0; condition always true; move the increment inside",
+            "requires": [
+              "outside the loop",
+              [
+                "stays 0",
+                "never changes"
+              ],
+              [
+                "always true",
+                "never becomes false"
+              ],
+              [
+                "inside the braces",
+                "indenting",
+                "inside the loop"
+              ]
+            ],
+            "forbids": [
+              "syntax error"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-keypad",
+          "question": "A door keypad gives a user at most three tries to type the correct PIN. Without writing code, describe the steps an algorithm follows to open the door or lock the keypad. [5]",
+          "steps": [
+            "Paper 2's no-code question wants numbered steps, one mark each, including the loop and what stops it.",
+            "The limit of three tries makes sure the loop ends even if the right PIN is never typed."
+          ],
+          "answer": "1. Set the number of tries to 0 and a flag, unlocked, to false. 2. Input a PIN and add 1 to the number of tries. 3. If the PIN matches the stored PIN, set unlocked to true. 4. Repeat from step 2 until unlocked is true or the number of tries has reached 3. 5. After the loop, open the door if unlocked is true; otherwise lock the keypad.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tries 0 and flag false; input and count; compare with stored PIN; repeat until unlocked or 3 tries; open or lock after the loop",
+            "requires": [
+              "tries to 0",
+              "add 1",
+              "matches",
+              "repeat from step 2",
+              [
+                "reached 3",
+                "tries is 3"
+              ],
+              [
+                "otherwise lock",
+                "lock the keypad"
+              ]
+            ],
+            "forbids": [
+              "until the PIN is correct"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Deadlock freezes programs with no loop at all. Two programs running at the same time each hold a resource the other needs, and each waits for the other to let go, for ever."
+        },
+        {
+          "type": "text",
+          "text": "Program A holds a shared file and asks for the printer. Program B holds the printer and asks for the file."
+        },
+        {
+          "type": "text",
+          "text": "Instruction order prevents it. If every program asks for shared resources in the same order (file, then printer), one gets both, finishes and releases them. Releasing resources early and giving up after a time limit also help."
+        },
+        {
+          "type": "check",
+          "id": "check-deadlock-fix",
+          "prompt": "Which change stops programs A and B deadlocking again?",
+          "hint": "Each holds one thing and waits for the other.",
+          "options": [
+            {
+              "text": "both programs ask for the file first, then the printer",
+              "correct": true
+            },
+            {
+              "text": "run both programs on a faster processor",
+              "correct": false
+            },
+            {
+              "text": "make program B keep asking for the file in a loop",
+              "correct": false
+            },
+            {
+              "text": "give each program more memory",
+              "correct": false
+            }
+          ],
+          "explain": "In the same order, no program can hold the printer while waiting for the file, so the circle of waiting can't form. Speed, memory and asking again in a loop don't change who waits for whom.",
+          "verify": {
+            "kind": "choice",
+            "truth": "both programs ask for the file first, then the printer"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, deadlock between processes that an operating system runs is studied in detail, with the four conditions that cause it.",
+          "lesson": "1.15"
+        },
+        {
+          "type": "text",
+          "text": "Incorrect output is a [[logic-error|logic error]]: the program finishes but gives a wrong answer. Here the causes were lines in the wrong order, conditions in the wrong order, and separate `if` statements where a chain was needed."
+        },
+        {
+          "type": "text",
+          "text": "Trace with test values ({{lesson:6.4}}), especially just below, on and just above each value a condition compares with, where `<` and `<=` differ."
+        },
+        {
+          "type": "check",
+          "id": "check-boundary-tests",
+          "prompt": "A ticket method should return `Adult` when `age >= 18` and `Child` otherwise. Which set of test ages checks the boundary best?",
+          "hint": "Where does the answer change from Child to Adult?",
+          "options": [
+            {
+              "text": "17, 18 and 19",
+              "correct": true
+            },
+            {
+              "text": "5, 30 and 60",
+              "correct": false
+            },
+            {
+              "text": "18 only",
+              "correct": false
+            },
+            {
+              "text": "0 and 100",
+              "correct": false
+            }
+          ],
+          "explain": "The answer changes between 17 and 18, so test 17, 18 and 19; that catches `>` written for `>=`. The other sets never test both sides of 18.",
+          "verify": {
+            "kind": "choice",
+            "truth": "17, 18 and 19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Selection: in an `if`–`elif`–`else` chain (Java: `else if`), the conditions are tested from the top, only the first true one runs its block, and `else` runs only when every condition above it is false. Separate `if` statements are all tested."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sequence: lines run from the top down, each using the values earlier lines left. Swapping two lines that read or change the same variable can change the output, with no error message."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Boolean operators: Python `and`, `or`, `not`; Java `&&`, `||`, `!`. Of the three, NOT is applied first, then AND, then OR. AND stops at the first false part and OR at the first true part, so put a safety test first: `count != 0 and total // count >= 50` (Java: `count != 0 && total / count >= 50`)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Infinite loop: the loop's condition never becomes false and nothing in the body leaves the loop. Change a variable in the condition inside the loop body, towards the stopping value, and test with `>` or `<` rather than `!=` when the step can jump past that value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Deadlock: two or more programs each hold a resource and wait for one held by another, so none can continue. Prevent it by making every program request shared resources in the same order."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using separate `if` statements where only one branch should run. Every `if` is tested, so a later one can overwrite an earlier result; use `elif` (Java: `else if`).",
+    "Putting a condition that catches more values before one that catches fewer, such as `speed >= 50` before `speed >= 90`. The first true branch wins, so the later one never runs. Test the narrower condition first.",
+    "Writing `=` in a condition. `=` assigns and `==` compares; in Java, compare strings with `.equals()`, not `==`.",
+    "Writing a range test as `18 <= t <= 24` in Java. Only Python allows it; Java needs `t >= 18 && t <= 24`.",
+    "Forgetting to change the loop variable inside the loop, or changing it after the loop because of wrong indentation. The condition never becomes false, so the loop never ends."
+  ],
+  "examTips": [
+    "To \"trace\" selection code on Paper 2, record each condition's result in the order the program tests them, then the branch that runs. A chain stops at its first true condition.",
+    "To \"explain\" a wrong output, name the line, say what values it uses at that moment, and state the fix: which line to move, change or add.",
+    "In the no-code algorithmic-thinking question, number your steps and include the repeat and its stopping condition (\"repeat from step 2 until …\"). Mark schemes give a mark for each."
+  ],
+  "readingMinutes": 31
+}

@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.1",
+  "slug": "networks-and-digital-infrastructure",
+  "title": "Networks and digital infrastructure",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A network links devices so they can share data and resources. Networks are named by the area they cover: a PAN around one person, a LAN on one site, a WAN across cities. A VPN carries private data safely across the public [[internet|internet]]. Larger systems are built on networks, from the web and the cloud to blockchains, smart traffic lights and mobile phones, each with benefits and limitations.",
+  "goals": [
+    {
+      "text": "Describe a LAN, a WAN and a PAN, and distinguish between them.",
+      "bullets": [
+        "A2.1.1"
+      ]
+    },
+    {
+      "text": "Explain how a VPN gives secure access to a private network across the internet, and state its limitations.",
+      "bullets": [
+        "A2.1.1"
+      ]
+    },
+    {
+      "text": "Distinguish the internet from the [[world-wide-web|World Wide Web]], and describe the benefits and limitations of the internet and [[cloud-computing|cloud computing]].",
+      "bullets": [
+        "A2.1.2"
+      ]
+    },
+    {
+      "text": "Weigh the benefits and limitations of [[distributed-system|distributed systems]] and [[edge-computing|edge computing]], using blockchains and smart traffic lights.",
+      "bullets": [
+        "A2.1.2"
+      ]
+    },
+    {
+      "text": "Describe how a mobile network connects moving devices, and explain why its speed varies.",
+      "bullets": [
+        "A2.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.7"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "LAN vs WAN",
+    "what is a VPN",
+    "personal area network PAN",
+    "internet vs world wide web",
+    "edge computing vs cloud",
+    "distributed system blockchain"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-latency",
+      "prompt": "A web page shows nothing for a moment, then loads quickly. What is that first delay called?",
+      "hint": "It is about when data starts, not how much arrives.",
+      "options": [
+        {
+          "text": "latency",
+          "correct": true
+        },
+        {
+          "text": "clock speed",
+          "correct": false
+        },
+        {
+          "text": "storage capacity",
+          "correct": false
+        },
+        {
+          "text": "cache size",
+          "correct": false
+        }
+      ],
+      "explain": "[[latency|Latency]] is the delay between a request and the data starting to arrive. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "latency"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-server",
+      "prompt": "Your phone asks a computer in a data centre for a film, and it sends the film. What is that computer called?",
+      "hint": "Which one asks, and which one answers?",
+      "options": [
+        {
+          "text": "a server",
+          "correct": true
+        },
+        {
+          "text": "a client",
+          "correct": false
+        },
+        {
+          "text": "a virtual private network",
+          "correct": false
+        },
+        {
+          "text": "a cache",
+          "correct": false
+        }
+      ],
+      "explain": "The [[server|server]] provides the service; your phone is the [[client|client]]. Revise it in {{lesson:1.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a server"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "lan-wan-pan",
+      "heading": "LAN, WAN and PAN",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school links its laptops, printers and file server, so any pupil can print from any room. Networks exist to share files, hardware, software, an internet connection and messages."
+        },
+        {
+          "type": "definition",
+          "term": "local area network (LAN)",
+          "statement": "A network that connects devices within a small geographical area, such as one building or one site, and is usually owned and managed by a single organisation.",
+          "plain": "One site's own network."
+        },
+        {
+          "type": "text",
+          "text": "A [[local-area-network|LAN]] runs on the organisation's own cables, switches and Wi-Fi access points, so it controls the equipment and its security. Its links are short, so data moves fast with few errors."
+        },
+        {
+          "type": "definition",
+          "term": "wide area network (WAN)",
+          "statement": "A network that connects devices, and usually whole LANs, across a large geographical area, such as several cities or countries, often over communication links leased from telecommunications providers.",
+          "plain": "A network of networks over long distances."
+        },
+        {
+          "type": "text",
+          "text": "A [[wide-area-network|WAN]]'s long links pass through equipment the organisation does not own. It costs more to run, has higher [[latency|latency]] than a LAN, and its security depends partly on the providers. The internet is the largest WAN."
+        },
+        {
+          "type": "definition",
+          "term": "personal area network (PAN)",
+          "statement": "A network that connects the devices of one person over a very short range, usually within about 10 metres, for example by Bluetooth or a USB cable.",
+          "plain": "The network you carry around."
+        },
+        {
+          "type": "text",
+          "text": "A [[personal-area-network|PAN]] links a phone to earbuds or a smartwatch. A Bluetooth PAN uses little power, but it carries less data per second than a LAN and usually reaches only about 10 metres."
+        },
+        {
+          "type": "definition",
+          "term": "bandwidth",
+          "statement": "The maximum amount of data that a connection can carry per second, measured in bits per second (bps).",
+          "plain": "How much data the link can carry each second."
+        },
+        {
+          "type": "text",
+          "text": "[[bandwidth|Bandwidth]] is not latency, the delay before data starts to arrive. A satellite link can have high bandwidth and still a long latency."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} & \\text{PAN} & \\text{LAN} & \\text{WAN} \\\\ \\hline \\text{Area} & \\text{about 10 metres} & \\text{one building or site} & \\text{cities or countries} \\\\ \\text{Run by} & \\text{one person} & \\text{one organisation} & \\text{often several providers} \\\\ \\text{Typical links} & \\text{Bluetooth, USB} & \\text{Ethernet cable, Wi-Fi} & \\text{leased fibre lines} \\\\ \\text{Latency} & \\text{low} & \\text{low} & \\text{higher} \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "2-1-network-scales",
+          "alt": "Diagram of three sizes of network. On the left, a dashed frame labelled LAN: north campus holds a laptop and a printer at the top, each joined by a two-headed arrow to a switch below them, and the switch is joined by a two-headed arrow to a router at the bottom. On the right, a dashed frame labelled LAN: south campus holds two PCs at the top, each joined by a two-headed arrow to a switch, and the switch is joined by a two-headed arrow to a router at the bottom. Between the two frames, at the bottom, a cloud labelled WAN: leased lines is joined by a two-headed arrow to each router. At the top middle, a smaller dashed frame labelled PAN: one person holds a phone and a smartwatch, joined by a two-headed arrow labelled Bluetooth.",
+          "caption": "Two LANs joined by a WAN. The PAN links one person's own devices."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-lan-wan",
+          "question": "A garden-centre chain has one shop in each of five towns. Distinguish between the network inside one shop and the network that joins all five shops. [4]",
+          "steps": [
+            "Name each network type first: one site, then several towns.",
+            "Each further point names both networks, joined by \"whereas\": who owns the links, latency, security."
+          ],
+          "answer": "The network inside one shop is a LAN, which covers a single site, whereas the network joining the shops is a WAN, which covers several towns. The LAN runs on cables and access points that the chain owns, whereas the WAN runs over links leased from a telecommunications provider. The LAN has low latency because its links are short, whereas the WAN has higher latency because data travels much further. The chain controls the LAN's security itself, whereas the WAN's security depends partly on the provider.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "LAN one site, WAN several towns; owned versus leased links; low versus higher latency; own versus shared security",
+            "requires": [
+              [
+                "single site",
+                "one site"
+              ],
+              "several towns",
+              "whereas",
+              [
+                "leased",
+                "telecommunications provider"
+              ],
+              "higher latency"
+            ],
+            "forbids": [
+              "WAN is faster",
+              "LAN covers several towns"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-school-lan",
+          "question": "A secondary school is replacing its stand-alone computers with a LAN that it runs itself. Outline two benefits of the LAN for the school. [4]",
+          "steps": [
+            "Each benefit takes two sentences: the point, then what it saves or gives the school.",
+            "Benefit 1: what the connected computers can share.",
+            "Benefit 2: where software is installed and updated. Monitoring the school's own traffic and controlling who logs in would also earn marks."
+          ],
+          "answer": "One benefit is that every computer on the LAN can share the same printers, files on a file server and software licences. So the school buys fewer printers and licences than it would for stand-alone computers. A second benefit is that software is installed and updated once on the server instead of on every computer. This saves the technicians time, and every room runs the same version.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "shared printers, files and licences, so fewer bought; software installed and updated once on the server, saving time",
+            "requires": [
+              "share",
+              [
+                "printers",
+                "printer"
+              ],
+              "fewer",
+              [
+                "updated once",
+                "installed and updated once"
+              ],
+              [
+                "saves",
+                "save"
+              ]
+            ],
+            "forbids": [
+              "cannot be hacked",
+              "no viruses",
+              "faster internet"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-transfer-time",
+          "prompt": "A clinic's LAN link has a bandwidth of 40 Mbps (40 million bits per second). How many seconds, at least, does it take to send a 250 MB scan, where 1 MB is 1 000 000 bytes?",
+          "hint": "Turn the bytes into bits first: 1 byte is 8 bits.",
+          "answer": {
+            "value": 50,
+            "tolerance": 0
+          },
+          "explain": "250 × 8 = 2000 million bits, and 2000 ÷ 40 = 50 s. Forgetting the × 8 gives 6.25 s.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "250*8/40",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-latency-not-bandwidth",
+          "prompt": "On a video call between two continents, the picture is sharp but every reply arrives after a pause. What causes the pause?",
+          "hint": "A sharp picture means plenty of data arrives each second.",
+          "options": [
+            {
+              "text": "high latency",
+              "correct": true
+            },
+            {
+              "text": "low bandwidth",
+              "correct": false
+            },
+            {
+              "text": "a slow processor clock",
+              "correct": false
+            }
+          ],
+          "explain": "The pause is the delay before data arrives, from the long distance. Low bandwidth would blur or freeze the picture instead.",
+          "verify": {
+            "kind": "choice",
+            "truth": "high latency"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "heading": "Virtual private networks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An architect in a café needs drawings from her office's file server. The only route is the public internet, where others could capture her traffic."
+        },
+        {
+          "type": "definition",
+          "term": "virtual private network (VPN)",
+          "statement": "A secure connection across a public network, such as the internet, that authenticates the user and encrypts all data sent between their device and a private network, so the device can use the private network as though it were connected to it directly.",
+          "plain": "A private, locked tunnel through the public internet."
+        },
+        {
+          "type": "text",
+          "text": "1. VPN client software on the laptop contacts a VPN server at the edge of the office network, which checks who the user is (authentication)."
+        },
+        {
+          "type": "text",
+          "text": "2. Everything the laptop sends is encrypted before it leaves, and travels to the VPN server inside this \"tunnel\"."
+        },
+        {
+          "type": "text",
+          "text": "3. The VPN server decrypts the data and passes it into the office LAN. Replies return the same way, encrypted. A VPN can also join two sites' LANs, such as an office and its branch."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-vpn-tunnel",
+          "alt": "Diagram of a VPN connection. On the left, a dashed frame labelled Café Wi-Fi holds a box labelled laptop with VPN client. A two-headed arrow labelled encrypted joins the laptop to a cloud in the middle labelled internet, and a second two-headed arrow labelled encrypted joins the internet to a box labelled VPN server on the right. The VPN server sits inside a dashed frame labelled Office LAN, which also holds a file server and a printer. A two-headed arrow labelled decrypted joins the VPN server to the file server below it, and a two-headed arrow joins the file server to the printer beside it.",
+          "caption": "Anyone watching the café Wi-Fi or the internet sees only scrambled data."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. A [[virtual-private-network|VPN]] means captured data can't be read without the key. Staff reach the same files and systems from anywhere. If all traffic goes through the VPN, websites see the VPN server's IP address, not the user's."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Encryption and the detour through the server add latency. A VPN protects data only in transit: it does not stop malware, phishing or a stolen password. If the VPN server fails, remote users lose access."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-vpn",
+          "question": "A design firm's staff often work from cafés and hotels. Explain how a VPN lets them use the firm's file server securely. [4]",
+          "steps": [
+            "Start with the connection and the check on who the user is.",
+            "Then say what happens to the data in transit, and what an eavesdropper gets.",
+            "Finish at the firm's end: decryption, then access as if in the office."
+          ],
+          "answer": "VPN client software on each laptop sets up a connection across the internet to a VPN server on the firm's network, which first authenticates the user. All data between the laptop and the VPN server is encrypted, so anyone who intercepts it on the café's Wi-Fi cannot read it. The VPN server decrypts the data and passes it into the firm's LAN. So the laptop works as though it were plugged into the office network, with full access to the file server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "client connects to VPN server, user authenticated; data encrypted so interception is unreadable; server decrypts into the LAN; access as though on the office network",
+            "requires": [
+              [
+                "authenticates",
+                "authenticated"
+              ],
+              "encrypted",
+              [
+                "cannot read",
+                "can't read"
+              ],
+              "decrypts",
+              [
+                "as though",
+                "as if"
+              ]
+            ],
+            "forbids": [
+              "cannot be intercepted",
+              "stops interception",
+              "prevents interception"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vpn-captured",
+          "prompt": "An attacker on hotel Wi-Fi captures data a guest sends through a VPN. What does the attacker get?",
+          "hint": "Encryption changes what the data looks like, not whether it can be captured.",
+          "options": [
+            {
+              "text": "scrambled data they cannot read",
+              "correct": true
+            },
+            {
+              "text": "nothing, because a VPN stops capture",
+              "correct": false
+            },
+            {
+              "text": "readable data, because a VPN only hides the IP address",
+              "correct": false
+            }
+          ],
+          "explain": "VPN data can still be captured, but it is encrypted, so it is unreadable without the key. The VPN encrypts all the data, not only the address.",
+          "verify": {
+            "kind": "choice",
+            "truth": "scrambled data they cannot read"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vpn-limit",
+          "prompt": "A firm gives every remote worker a VPN. Which threat does the VPN not protect against?",
+          "hint": "A VPN protects data while it travels. What about harm inside the data?",
+          "options": [
+            {
+              "text": "an email attachment that contains malware",
+              "correct": true
+            },
+            {
+              "text": "someone on café Wi-Fi reading a download",
+              "correct": false
+            },
+            {
+              "text": "an eavesdropper reading messages to the office",
+              "correct": false
+            }
+          ],
+          "explain": "Malware arrives through the encrypted connection like any other data. The other two are eavesdropping on data in transit, which the encryption defeats.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an email attachment that contains malware"
+          }
+        }
+      ]
+    },
+    {
+      "id": "internet-web-cloud",
+      "heading": "The internet, the web and the cloud",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Roads carry buses, vans and bikes. The internet is the road network, and the web is one kind of traffic on it."
+        },
+        {
+          "type": "definition",
+          "term": "internet",
+          "statement": "The global network of interconnected networks, which all use the TCP/IP family of protocols so that any connected device can exchange data with any other.",
+          "plain": "The worldwide network of networks."
+        },
+        {
+          "type": "text",
+          "text": "No single organisation owns the [[internet|internet]]. Internet service providers, firms, universities and governments run its networks, joined by routers ({{lesson:2.2}})."
+        },
+        {
+          "type": "definition",
+          "term": "World Wide Web",
+          "statement": "A collection of linked web pages and other resources, each identified by a URL, that browsers request from web servers over the internet using HTTP or HTTPS.",
+          "plain": "Web pages and their links: one service on the internet."
+        },
+        {
+          "type": "text",
+          "text": "Email apps, online games and video calls also use the internet without being part of the [[world-wide-web|web]] ({{lesson:2.6}})."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. People communicate and find information worldwide, almost instantly and cheaply. There are many routes between networks, so data can go round a failed link."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Any connected device can be targeted by attackers anywhere in the world. Some people have no access at all, the digital divide. No central body checks what is published, so false information spreads easily."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-internet-web",
+          "question": "Distinguish between the internet and the World Wide Web. [2]",
+          "steps": [
+            "Say what each one is, joined by \"whereas\".",
+            "Second difference: how many services each covers."
+          ],
+          "answer": "The internet is the global network of interconnected networks that carries data between devices, whereas the World Wide Web is a collection of linked web pages that runs on the internet. The internet carries many services, such as email and video calls, whereas the web is only one of them, reached through a browser with HTTP or HTTPS.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "internet is the network of networks; web is linked pages running on it, one service among many",
+            "requires": [
+              "network of interconnected networks",
+              "whereas",
+              "web pages",
+              [
+                "only one of them",
+                "one service"
+              ]
+            ],
+            "forbids": [
+              "the web is the internet",
+              "the same thing"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[cloud-computing|Cloud computing]] runs on the internet too: a provider's [[server|servers]] store data and run software that [[client|clients]] reach on demand ({{lesson:1.7}}). It saves buying and maintaining servers, but with no internet connection nothing in the cloud can be reached."
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-outage",
+          "prompt": "A school keeps its lesson files in cloud storage. One morning its internet connection fails, but its LAN still works. What can teachers do?",
+          "hint": "Which resources sit inside the school, and which sit in a data centre?",
+          "options": [
+            {
+              "text": "print and share local files, but not open cloud files",
+              "correct": true
+            },
+            {
+              "text": "open the cloud files, which every PC holds a copy of",
+              "correct": false
+            },
+            {
+              "text": "nothing, because a LAN needs the internet",
+              "correct": false
+            }
+          ],
+          "explain": "The LAN still links the school's own devices. Cloud files sit on the provider's servers, reached only over the internet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "print and share local files, but not open cloud files"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-web-or-not",
+          "prompt": "Which of these uses the internet but is not part of the World Wide Web?",
+          "hint": "Does it fetch web pages in a browser?",
+          "options": [
+            {
+              "text": "sending a message from a phone's email app",
+              "correct": true
+            },
+            {
+              "text": "reading a news page in a browser",
+              "correct": false
+            },
+            {
+              "text": "following a link between web pages",
+              "correct": false
+            }
+          ],
+          "explain": "An email app uses mail protocols, not web pages. The other two request pages from web servers, so they are the web.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sending a message from a phone's email app"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distributed",
+      "heading": "Distributed systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If one shop keeps the only copy of a town's records and burns down, every record is lost. If every shop keeps a copy, nothing is lost."
+        },
+        {
+          "type": "definition",
+          "term": "distributed system",
+          "statement": "A system whose components run on several networked computers that communicate and coordinate by passing messages, so that together they act as a single system for the user.",
+          "plain": "Many computers working as one."
+        },
+        {
+          "type": "text",
+          "text": "A search engine spread over thousands of servers, or an online game with servers on several continents, is a [[distributed-system|distributed system]]."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. When work and data are copied across computers, there is no single point of failure: if one fails, the others carry on. It scales by adding computers. Computers near their users cut latency."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. It is harder to design, test and debug. Keeping every copy of the data the same takes time and messages. Slow or broken links delay the whole system, and more computers give attackers more targets."
+        },
+        {
+          "type": "text",
+          "text": "Blockchain. A cryptocurrency's ledger of payments is copied on thousands of computers, called nodes. New payments are added in blocks once the nodes agree. Each block stores a code calculated from the block before it, so changing an old record breaks the chain."
+        },
+        {
+          "type": "text",
+          "text": "No bank is in charge, so no single failure or owner can stop it. The cost is speed: thousands of nodes take time to agree, and some ways of agreeing use a lot of electricity."
+        },
+        {
+          "type": "example",
+          "id": "ex-blockchain-distributed",
+          "question": "A cryptocurrency keeps its ledger as a blockchain on thousands of nodes. Explain one benefit and one limitation of running the ledger as a distributed system rather than on one central server. [4]",
+          "steps": [
+            "Benefit: what each node holds, then what that means when some nodes fail.",
+            "Limitation: what the nodes must do before a payment is added, then the effect on speed."
+          ],
+          "answer": "One benefit is that every node holds a full copy of the ledger, so if some nodes fail or are attacked, the others still hold the whole record. There is therefore no single point of failure and no single owner who could shut the ledger down. One limitation is that the nodes must reach agreement by exchanging messages over the network before a payment is added. So each payment takes longer to confirm than it would on a single central server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefit: copies on every node, no single point of failure; limitation: agreement over the network makes confirmation slower",
+            "requires": [
+              [
+                "full copy of the ledger",
+                "copy of the ledger"
+              ],
+              "single point of failure",
+              [
+                "reach agreement",
+                "agree"
+              ],
+              [
+                "takes longer",
+                "slower"
+              ]
+            ],
+            "forbids": [
+              "cannot be hacked",
+              "can never fail"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-distributed-limit",
+          "prompt": "An online shop moves from one server to 12 servers in three countries. Which new problem is it most likely to face?",
+          "hint": "The same stock count is now stored in several places.",
+          "options": [
+            {
+              "text": "keeping the stock count the same on every server",
+              "correct": true
+            },
+            {
+              "text": "a single point of failure if one server breaks",
+              "correct": false
+            },
+            {
+              "text": "no way to add servers as sales grow",
+              "correct": false
+            }
+          ],
+          "explain": "Copies on many servers must be kept in step, which takes messages and time. The other two are problems of the one-server design.",
+          "verify": {
+            "kind": "choice",
+            "truth": "keeping the stock count the same on every server"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "heading": "Edge computing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A smart traffic light must react within a second when a bus approaches. Sending video to a distant data centre and back takes too long."
+        },
+        {
+          "type": "definition",
+          "term": "edge computing",
+          "statement": "Processing data on or near the device that collects it, at the edge of the network, instead of sending it all to a distant central data centre, so that results come back faster and less data crosses the network.",
+          "plain": "Do the thinking where the data is made."
+        },
+        {
+          "type": "text",
+          "text": "In [[edge-computing|edge computing]] at a junction, a controller beside the road analyses the camera's video and changes the lights at once. It sends only summaries, such as hourly vehicle counts, to the cloud for city-wide planning."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-edge-traffic",
+          "alt": "Diagram of edge computing at a road junction. On the left, a dashed frame labelled At the junction holds a box labelled camera at the top, a box labelled edge controller in the middle and a box labelled traffic lights at the bottom. An arrow labelled video points down from the camera to the edge controller, and an arrow labelled change light points down from the edge controller to the traffic lights. From the edge controller, an arrow labelled hourly counts only points right to a cloud labelled internet, and an arrow points right from the internet to a box labelled cloud data centre, city-wide planning.",
+          "caption": "The decision is made at the junction. Only summaries travel to the cloud."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. Latency is lower, because data doesn't travel to a distant server and back. Less bandwidth is used, because only results are sent. It keeps working if the internet link fails, and sensitive raw data need not leave the site."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Edge devices have far less processing power than a data centre, so heavy analysis stays in the cloud. Every device must be maintained, updated and physically protected, and each is a possible point of attack."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-edge-lights",
+          "question": "A city wants its traffic lights to adapt to the traffic, using a camera at each junction. Evaluate processing the video at each junction (edge computing) rather than in one cloud data centre. [6]",
+          "steps": [
+            "Give three benefits, each with its effect on the lights: latency, bandwidth, a failed link.",
+            "Give two limitations: processing power, and looking after many devices.",
+            "End with a judgement for this city, with a reason."
+          ],
+          "answer": "Processing at each junction gives low latency, because the video doesn't travel to a distant data centre and back, so the lights react at once to an approaching bus. It also uses much less bandwidth, because only small summaries, not continuous video, cross the city's network. If the internet link fails, each junction still controls its own lights, which matters for safety. However, each edge controller has limited processing power, so complex analysis, such as planning across the whole city, still needs the cloud. The city must also maintain, update and physically protect a device at every junction, and each one is a possible point of attack. On balance, edge computing is the better choice for controlling the lights, because a fast and reliable response is a safety need, while the cloud can still do the city-wide planning.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low latency, less bandwidth, works when the link fails; limited processing power, many devices to maintain and secure; judgement for the city",
+            "requires": [
+              "latency",
+              "bandwidth",
+              [
+                "link fails",
+                "connection fails"
+              ],
+              "limited processing power",
+              [
+                "maintain",
+                "update"
+              ],
+              "on balance"
+            ],
+            "forbids": [
+              "no limitations",
+              "never needs the cloud"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-edge-benefit",
+          "prompt": "A sensor on each factory machine takes 1000 readings a second. A small computer beside each machine checks them and sends only warnings to the cloud. What is the main benefit?",
+          "hint": "Compare how much data crosses the network with and without the small computers.",
+          "options": [
+            {
+              "text": "less bandwidth used",
+              "correct": true
+            },
+            {
+              "text": "more processing power than the cloud",
+              "correct": false
+            },
+            {
+              "text": "no need for security",
+              "correct": false
+            }
+          ],
+          "explain": "Only warnings leave the factory, so far less data travels. Edge devices have less processing power than a data centre, and they still need securing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "less bandwidth used"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-not-edge",
+          "prompt": "Which task suits a cloud data centre better than edge devices?",
+          "hint": "Which task needs heavy processing but no instant reply?",
+          "options": [
+            {
+              "text": "training a traffic model on a year of city data",
+              "correct": true
+            },
+            {
+              "text": "braking a self-driving car for a child",
+              "correct": false
+            },
+            {
+              "text": "switching lights as an ambulance approaches",
+              "correct": false
+            }
+          ],
+          "explain": "Training needs heavy processing but no instant answer, which suits the cloud. The other two need a reply within a second.",
+          "verify": {
+            "kind": "choice",
+            "truth": "training a traffic model on a year of city data"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "heading": "Mobile networks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a moving train you can stream a song without a break, as your phone passes from one mast's area to the next."
+        },
+        {
+          "type": "definition",
+          "term": "mobile network",
+          "statement": "A wide-area wireless network, run by an operator, that divides an area into cells, each served by a base station that connects mobile devices by radio and links them to the operator's core network and the internet.",
+          "plain": "The network your phone uses away from Wi-Fi."
+        },
+        {
+          "type": "text",
+          "text": "As you move, your connection is handed over from one base station to the next."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-mobile-cells",
+          "alt": "Diagram of a mobile network. Two boxes labelled base station, cell A and base station, cell B sit side by side near the top. Below them, a box labelled phone, moving right, is joined by a two-headed arrow labelled radio to base station A, and a dashed arrow labelled handover points from base station A to base station B. Each base station is joined by a two-headed arrow to a box labelled operator's core network in the middle below them, and the core network is joined by a two-headed arrow to a cloud labelled internet at the bottom right.",
+          "caption": "As the phone moves from cell A into cell B, its connection is handed over."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. Calls and internet access almost anywhere, on the move. Areas are covered without a cable to every home, which suits remote places."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Coverage has gaps in remote areas, underground and in thick-walled buildings. Radio signals can be picked up by anyone nearby, so they must be encrypted."
+        },
+        {
+          "type": "text",
+          "text": "Why speed varies. A base station's bandwidth is shared among the active users in its cell, so a crowded cell gives each user less. The signal weakens with distance from the mast and through walls and hills, and a weak signal carries data more slowly."
+        },
+        {
+          "type": "example",
+          "id": "ex-mobile-speed",
+          "question": "A delivery driver's tablet uploads a photo at every drop-off over the mobile network. Uploads are quick in some streets and very slow in others. Explain two reasons for the difference. [4]",
+          "steps": [
+            "Reason 1: who else shares the base station, and the effect on the tablet.",
+            "Reason 2: what happens to the signal, and the effect on speed."
+          ],
+          "answer": "A base station's bandwidth is shared among all the active users in its cell. In a busy street many users share it, so the tablet gets a smaller share and uploads slowly. The signal also weakens with distance from the base station and when buildings block it. Where the tablet is far from the mast, the weaker signal carries data more slowly than near the mast.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bandwidth shared among users in the cell, busy cell gives less; signal weakens with distance and obstacles, weaker signal is slower",
+            "requires": [
+              "shared",
+              [
+                "busy street",
+                "many users"
+              ],
+              [
+                "distance",
+                "far from the mast"
+              ],
+              [
+                "weaker signal",
+                "signal also weakens"
+              ]
+            ],
+            "forbids": [
+              "photo is bigger"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mobile-crowd",
+          "prompt": "At a sold-out concert, phones load pages slowly during the show, even right beside a mast. What is the most likely cause?",
+          "hint": "Being near the mast rules out one cause.",
+          "options": [
+            {
+              "text": "thousands of phones share the cell's bandwidth",
+              "correct": true
+            },
+            {
+              "text": "the phones are too far from the mast",
+              "correct": false
+            },
+            {
+              "text": "each phone's PAN blocks the mobile signal",
+              "correct": false
+            }
+          ],
+          "explain": "Many phones in one cell share its bandwidth, so each gets a small share. The phones are close to the mast, and a PAN doesn't block a mobile signal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "thousands of phones share the cell's bandwidth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "LAN: one building or site, usually owned and managed by one organisation, low latency. WAN: a large area, usually joining LANs over leased links, higher latency; the internet is the largest WAN. PAN: one person's devices within about 10 metres."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "VPN: authenticates the user and encrypts all data between their device and the VPN server across a public network, so the device works as though on the private network. Captured data can't be read without the key; a VPN doesn't stop malware."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The internet is the global network of networks using TCP/IP. The World Wide Web is linked web pages reached with HTTP or HTTPS: one service on the internet, like email."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Distributed system: networked computers coordinating to act as one. Copies across computers remove the single point of failure, and it scales by adding computers; but it is complex and copies are hard to keep consistent."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Edge computing processes data on or near the device that collects it: lower latency, less bandwidth, local decisions continue if the link fails; but limited processing power and many devices to secure."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mobile network speed varies because a cell's bandwidth is shared among its active users, and the signal weakens with distance and obstacles."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using \"internet\" and \"World Wide Web\" as the same thing. The web is one service that runs on the internet.",
+    "Writing that a VPN stops data being intercepted. Data can still be captured; the encryption means it can't be read without the key.",
+    "Defining a LAN as just \"a small network\". Say it covers a small geographical area, such as one building, run by one organisation.",
+    "Treating bandwidth and latency as one thing. Bandwidth is how much data a link carries per second; latency is the delay before data arrives.",
+    "Saying edge computing replaces the cloud. Edge devices make quick local decisions; heavy processing usually stays in the cloud."
+  ],
+  "examTips": [
+    "\"Describe the characteristics\" of a network type (Paper 1, section A): give the area it covers, who owns it, and its typical links or latency.",
+    "\"Explain how a VPN\" gives secure access: chain authentication, encryption in transit, decryption at the VPN server, then access as though on the private network.",
+    "\"Outline a benefit\" or \"a limitation\" of an infrastructure: name the point, then give its effect in the scenario (\"lower latency, so the lights react at once\"). A bare \"faster\" or \"cheaper\" is too vague.",
+    "\"Evaluate\" edge or cloud processing in a case study (Paper 1, section B): weigh benefits against limitations for its users, then give a justified judgement."
+  ],
+  "readingMinutes": 32
+}

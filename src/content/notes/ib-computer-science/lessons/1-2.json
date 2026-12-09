@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.2",
+  "slug": "gpus",
+  "title": "GPUs",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A [[graphics-processing-unit|graphics processing unit (GPU)]] is a processor with hundreds or thousands of simple cores that carry out the same operation on many pieces of data at once. That suits any job that repeats one calculation over millions of independent items: drawing game graphics, training AI models and running large simulations. On a single chain of dependent steps, the [[central-processing-unit|CPU]] is still faster.",
+  "goals": [
+    {
+      "text": "Explain [[parallel-processing|parallel processing]], and decide whether a task can be split into parts that run at once.",
+      "bullets": [
+        "A1.1.2"
+      ]
+    },
+    {
+      "text": "Describe the role of a GPU as a [[co-processor|co-processor]] that takes parallel work off the CPU.",
+      "bullets": [
+        "A1.1.2"
+      ]
+    },
+    {
+      "text": "Explain how a GPU's many simple cores, shared control units and fast graphics memory suit large parallel computations.",
+      "bullets": [
+        "A1.1.2"
+      ]
+    },
+    {
+      "text": "Explain why a GPU helps in games, AI and machine learning, and large simulations.",
+      "bullets": [
+        "A1.1.2"
+      ]
+    },
+    {
+      "text": "Explain how a CPU and a GPU differ in design philosophy, uses, cores, processing power, memory access and power efficiency.",
+      "bullets": [
+        "A1.1.3"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Describe how a CPU and a GPU divide tasks, share data and coordinate execution.",
+      "bullets": [
+        "A1.1.3"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what does a GPU do",
+    "graphics card",
+    "CPU vs GPU",
+    "why GPUs are used for AI",
+    "parallel processing",
+    "graphics processing unit"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-one-sequence",
+      "prompt": "A program is one chain of steps, each needing the result of the step before. On a quad-core processor, how many cores can work on it at once?",
+      "hint": "Can two steps of this chain run at the same time?",
+      "options": [
+        {
+          "text": "one core",
+          "correct": true
+        },
+        {
+          "text": "all four cores",
+          "correct": false
+        },
+        {
+          "text": "two cores",
+          "correct": false
+        },
+        {
+          "text": "it depends on the clock speed",
+          "correct": false
+        }
+      ],
+      "explain": "Each step waits for the one before, so only one core has work. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one core"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-coprocessor",
+      "prompt": "A phone has a separate chip that only encrypts and decrypts data, taking that job off the main processor. What is this chip?",
+      "hint": "It is a specialist helper, not part of the main processor.",
+      "options": [
+        {
+          "text": "a co-processor",
+          "correct": true
+        },
+        {
+          "text": "a multi-core processor",
+          "correct": false
+        },
+        {
+          "text": "a register",
+          "correct": false
+        },
+        {
+          "text": "the control unit",
+          "correct": false
+        }
+      ],
+      "explain": "A processor built for one specialised task, working alongside the CPU, is a co-processor. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a co-processor"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "parallel",
+      "heading": "Parallel processing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One painter takes all day to paint a long fence. Twenty painters, each on their own stretch, finish before lunch, because no stretch has to wait for another."
+        },
+        {
+          "type": "definition",
+          "term": "parallel processing",
+          "statement": "Carrying out several parts of one task at the same time, on separate cores or processors, so that the whole task finishes sooner. It helps only when those parts don't depend on each other's results.",
+          "plain": "Many workers on one job at once."
+        },
+        {
+          "type": "text",
+          "text": "So before using [[parallel-processing|parallel processing]], ask whether the parts are independent. Brightening a photo is: each pixel's new value depends only on its own old value. Every pixel could be brightened at the same moment."
+        },
+        {
+          "type": "text",
+          "text": "A running total is not. Each step adds to the total from the step before, so the steps must run in order, however many cores there are."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-parallel-timeline",
+          "alt": "Timeline in three panels, with time running from left to right. Top panel, labelled 8 independent jobs on 1 core: done after 8 time slots: a box labelled Core 1, then eight boxes in a row labelled Job 1 to Job 8, one after another. Middle panel, labelled The same 8 jobs on 8 cores: done after 1 time slot: eight rows, one per core, labelled Core 1 to Core 8; each row has a single box, Job 1 to Job 8, all in the first time slot, one above the other. Bottom panel, labelled A running total on 8 cores: still 8 time slots: a box labelled Core 1, then eight boxes in a row labelled + item 1 to + item 8, with an arrow pointing right from each box to the next. Below them, an empty dashed frame labelled Cores 2 to 8: idle, as each step needs the total from the step before.",
+          "caption": "Time runs left to right. Extra cores speed up a task only when its parts don't wait for each other's results."
+        },
+        {
+          "type": "text",
+          "text": "Most parallel work in graphics, AI and science has one shape: the same operation applied to a huge number of data items. A [[graphics-processing-unit|GPU]] is built for exactly this."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallel-or-not",
+          "question": "A photo app resizes every image in an album of 8000 photos. A bank's program works out a loan balance month by month, where each month starts from the previous month's balance. Explain why parallel processing can speed up the photo app but not the loan program. [4]",
+          "steps": [
+            "Photos: does resizing one photo need another photo's result? What does that let the cores do?",
+            "Loan: what must each month wait for? What does that leave the extra cores to do?"
+          ],
+          "answer": "Resizing one photo does not depend on the result of resizing any other photo. So the photos can be shared out between many cores and resized at the same time, which shortens the total time. In the loan program, each month needs the balance from the month before, so it must wait for that step to finish. Only one step can run at a time, so extra cores have nothing to work on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "photos independent so shared between cores at the same time; each month waits for the previous one so one step at a time",
+            "requires": [
+              [
+                "does not depend",
+                "independent"
+              ],
+              [
+                "at the same time",
+                "simultaneously"
+              ],
+              [
+                "wait",
+                "needs the balance"
+              ],
+              [
+                "only one step",
+                "one at a time",
+                "nothing to work on"
+              ]
+            ],
+            "forbids": [
+              "loan program runs faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rounds-of-pixels",
+          "prompt": "In a simplified model, a GPU updates 1024 pixels at a time, and each round of 1024 takes the same time. How many rounds does it need to update every pixel of a 1920 × 1080 image once?",
+          "hint": "First work out how many pixels the image has.",
+          "answer": {
+            "value": 2025,
+            "tolerance": 0
+          },
+          "explain": "The image has $1920 \\times 1080 = 2\\,073\\,600$ pixels, and $2\\,073\\,600 \\div 1024 = 2025$ rounds.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1920*1080/1024",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-least-parallel",
+          "prompt": "Which task gains least from parallel processing?",
+          "hint": "In which task must each step wait for the one before?",
+          "options": [
+            {
+              "text": "following a trail of clues, where each clue gives the place of the next",
+              "correct": true
+            },
+            {
+              "text": "blurring every frame of a film",
+              "correct": false
+            },
+            {
+              "text": "marking 50 000 exam answers with one mark scheme",
+              "correct": false
+            },
+            {
+              "text": "colouring each pixel of a game frame",
+              "correct": false
+            }
+          ],
+          "explain": "Each clue waits for the one before, so the clues are found in order. Frames, answers and pixels are independent, so they can be split between cores.",
+          "verify": {
+            "kind": "choice",
+            "truth": "following a trail of clues, where each clue gives the place of the next"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpu-design",
+      "heading": "What a GPU is, and why its design suits parallel work",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A game redraws the whole screen many times a second. At 1920 × 1080, that is about two million pixels per frame, and every pixel needs its own colour calculation."
+        },
+        {
+          "type": "definition",
+          "term": "graphics processing unit (GPU)",
+          "statement": "A specialised processor with many simple cores that carry out the same operation on many data items at the same time. It works alongside the CPU and takes over highly parallel work, such as rendering graphics.",
+          "plain": "A processor built to do thousands of small, identical jobs at once."
+        },
+        {
+          "type": "text",
+          "text": "A GPU is a [[co-processor|co-processor]]: it works alongside the CPU, not instead of it. The CPU runs the operating system and the program, and hands the GPU the parallel work."
+        },
+        {
+          "type": "text",
+          "text": "Many simple cores. A GPU has hundreds or thousands of small cores. Each one is much simpler than a CPU core, so far more of them fit on one chip."
+        },
+        {
+          "type": "text",
+          "text": "Shared control. The cores are grouped, and each group shares one control unit. So the whole group carries out the same instruction at the same time, each core on its own data item, such as its own pixel. Less of the chip goes on control, and more goes on cores."
+        },
+        {
+          "type": "text",
+          "text": "Fast graphics memory. A separate GPU usually has its own graphics memory (VRAM), with a very wide, fast connection that feeds thousands of cores at once. A GPU built into the CPU's chip (an integrated GPU) shares main memory instead."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-gpu-layout",
+          "alt": "Block diagram of a GPU. A dashed frame labelled GPU holds four dashed frames side by side, labelled core group 1 to core group 4. Each core group has, from top to bottom, a box labelled control unit, eight small boxes labelled core in two rows of four, and a box labelled small cache. Below the GPU frame is a wide box labelled graphics memory (VRAM). Four two-headed arrows join the small cache of each core group to the graphics memory.",
+          "caption": "A real GPU has many more groups and cores. All the cores in a group carry out the same instruction at the same time, each on its own data."
+        },
+        {
+          "type": "text",
+          "text": "The trade-off. Each GPU core is slow on its own, and a group copes badly when its items need different decisions. So a GPU is fast only when one operation repeats over a lot of data."
+        },
+        {
+          "type": "example",
+          "id": "ex-role-of-gpu",
+          "question": "Describe the role of a GPU in a computer. [4]",
+          "steps": [
+            "What kind of processor is it, and what does it work alongside?",
+            "Which work is handed to it? How do its cores handle that work, and what is the result?"
+          ],
+          "answer": "A GPU is a specialised processor that works alongside the CPU as a co-processor. The CPU hands it highly parallel work, such as rendering the images shown on the screen. Its many simple cores carry out the same operation on many data items at the same time. So this work finishes far sooner than it would on the CPU, and the CPU is left free for other tasks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "co-processor alongside the CPU; given parallel work such as rendering; many cores do the same operation on many data items at once; faster and frees the CPU",
+            "requires": [
+              [
+                "co-processor",
+                "alongside the CPU"
+              ],
+              [
+                "rendering",
+                "graphics"
+              ],
+              "same operation",
+              [
+                "at the same time",
+                "simultaneously"
+              ],
+              [
+                "left free",
+                "frees"
+              ]
+            ],
+            "forbids": [
+              "replaces the CPU"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-gpu-game-frames",
+          "question": "Explain why the architecture of a GPU makes it suitable for rendering the frames of a video game. [3]",
+          "steps": [
+            "What has to be calculated for each frame, and how many times?",
+            "Do those calculations depend on each other? Link that to the GPU's cores."
+          ],
+          "answer": "Each frame needs a colour calculated for every one of millions of pixels. The calculation is the same for each pixel and does not depend on the results for the other pixels. A GPU's thousands of simple cores carry out that same calculation on many pixels at the same time, so each frame is finished quickly enough for smooth motion.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "millions of pixels per frame; same, independent calculation per pixel; many cores do it at the same time so frames are fast",
+            "requires": [
+              [
+                "every one of millions",
+                "millions of pixels"
+              ],
+              [
+                "does not depend",
+                "independent"
+              ],
+              [
+                "at the same time",
+                "simultaneously"
+              ],
+              [
+                "quickly",
+                "faster"
+              ]
+            ],
+            "forbids": [
+              "higher clock speed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-full-mark-gpu",
+          "prompt": "A student writes: \"A GPU renders graphics faster than a CPU because it has more cores.\" Which addition would turn this into a full explanation?",
+          "hint": "More cores only help if they all have something to do.",
+          "options": [
+            {
+              "text": "the cores carry out the same calculation on many independent pixels at the same time",
+              "correct": true
+            },
+            {
+              "text": "each GPU core runs at a higher clock speed than a CPU core",
+              "correct": false
+            },
+            {
+              "text": "each GPU core has a larger cache than a CPU core",
+              "correct": false
+            },
+            {
+              "text": "the GPU fetches instructions from main memory faster",
+              "correct": false
+            }
+          ],
+          "explain": "The marks go for the mechanism: many cores working on independent pixels at once. One by one, GPU cores usually have a lower clock speed and less cache than a CPU core, and fetch speed is not the reason.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the cores carry out the same calculation on many independent pixels at the same time"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpu-uses",
+      "heading": "Where GPUs are used: games, AI and simulations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather forecast splits the sky into millions of small boxes and updates every box with the same equations, again and again. Different job, same shape as drawing a frame."
+        },
+        {
+          "type": "text",
+          "text": "Video games. For each frame, the GPU works out where every corner of every 3D shape lands on screen, then each pixel's colour, with lighting and shadows. Each is a separate, identical calculation."
+        },
+        {
+          "type": "text",
+          "text": "AI and machine learning. Training a [[machine-learning|machine learning]] model, such as a neural network, means multiplying large tables of numbers (matrices), millions of times over. The multiplications are independent, so a GPU's cores do thousands at once. Other AI hardware is in {{lesson:4.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Large simulations. Weather, fluid flow and molecules are modelled as millions of cells or particles. At each time step, every cell is updated by the same rule from the previous step's values, so all of them can be updated in parallel."
+        },
+        {
+          "type": "text",
+          "text": "Other uses. Video editing and encoding, image processing and the rendering of animated films all repeat one calculation over every pixel or frame."
+        },
+        {
+          "type": "text",
+          "text": "The pattern, not graphics as such, is what makes a GPU the right tool: one calculation repeated over a huge number of independent items."
+        },
+        {
+          "type": "example",
+          "id": "ex-fire-simulation",
+          "question": "A research team models how a forest fire spreads across a map divided into 4 million grid squares. At each time step, every square's state is updated from the previous step using the same spreading rule. Outline why the team runs the model on a GPU. [2]",
+          "steps": [
+            "Which calculation repeats, and over what?",
+            "Link that to what the GPU's cores can do."
+          ],
+          "answer": "At each time step the same spreading rule is applied to every one of the 4 million squares, and each square uses only the previous step's values. The GPU's many cores can update thousands of squares at the same time, so each step, and the whole model, finishes much faster than on the CPU.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same rule over 4 million independent squares; many cores update thousands at once so it is faster",
+            "requires": [
+              [
+                "same spreading rule",
+                "same rule"
+              ],
+              [
+                "at the same time",
+                "simultaneously",
+                "in parallel"
+              ],
+              "faster"
+            ],
+            "forbids": [
+              "higher clock speed"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-wildlife-training",
+          "question": "A wildlife charity is training a machine learning model to recognise animal species in 300 000 camera-trap photos. Training repeats millions of multiplications on large tables of numbers, over every photo, many times. Explain two reasons why the charity should train the model on a GPU. [4]",
+          "steps": [
+            "Reason 1: what is it about the multiplications that suits a GPU's cores?",
+            "Reason 2: think about the size of the data set, and what faster training lets the charity do."
+          ],
+          "answer": "The multiplications in each training pass are independent of one another. So the GPU's thousands of cores can carry out many of them at the same time, which makes each pass much faster. With 300 000 photos and many passes, the total amount of calculation is enormous, so training on the CPU alone would take far longer. Faster training lets the charity test and improve several versions of the model in the same time, so it can reach a more accurate model sooner.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "independent multiplications run at once on many cores; huge data set so CPU alone too slow; faster training allows more versions and a better model",
+            "requires": [
+              [
+                "independent"
+              ],
+              [
+                "at the same time",
+                "simultaneously",
+                "in parallel"
+              ],
+              [
+                "far longer",
+                "too slow",
+                "much longer"
+              ],
+              [
+                "several versions",
+                "more versions",
+                "retrain"
+              ]
+            ],
+            "forbids": [
+              "GPU has a higher clock speed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-least-gpu",
+          "prompt": "Which job is least suited to a GPU?",
+          "hint": "Which job is a short chain of steps, each needing a decision based on the last?",
+          "options": [
+            {
+              "text": "reading one order, checking the stock, then printing one invoice",
+              "correct": true
+            },
+            {
+              "text": "colour-correcting every frame of a film",
+              "correct": false
+            },
+            {
+              "text": "training a model on a million labelled images",
+              "correct": false
+            },
+            {
+              "text": "moving 2 million stars, each pulled by gravity",
+              "correct": false
+            }
+          ],
+          "explain": "The order is a short chain of dependent decisions, which suits the CPU. The others repeat one calculation over many independent items.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reading one order, checking the stock, then printing one invoice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-vs-gpu",
+      "heading": "CPU versus GPU",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sports car moves two people fast; a bus moves sixty, more slowly. For one passenger in a hurry, the car wins; for a crowd, the bus does."
+        },
+        {
+          "type": "text",
+          "text": "A CPU is the car: built for low [[latency|latency]], finishing one task with as little delay as possible. A GPU is the bus: built for high throughput, the total work done per second."
+        },
+        {
+          "type": "text",
+          "text": "Design philosophy. A CPU is designed to run any program and finish each sequence of instructions quickly, whereas a GPU is designed to get through the most total work when one operation repeats over a lot of data."
+        },
+        {
+          "type": "text",
+          "text": "Usage scenarios. A CPU runs general-purpose work: the operating system, applications and decisions. A GPU runs highly parallel work: rendering, AI models and simulations."
+        },
+        {
+          "type": "text",
+          "text": "Core architecture. A CPU has a few powerful cores, each with complex control, so each can run a different program. A GPU has hundreds or thousands of simpler cores in groups that share a control unit."
+        },
+        {
+          "type": "text",
+          "text": "Processing power. A CPU core usually has a higher [[clock-speed|clock speed]] and is faster on one sequence of instructions. A GPU's cores together do far more operations per second, but only on work that splits up."
+        },
+        {
+          "type": "text",
+          "text": "Memory access. A CPU relies on large [[cache-memory|caches]] to reach data in main memory quickly. A separate GPU has small caches but its own graphics memory, which moves far more data per second. While one group of cores waits for data, the GPU runs another whose data is ready."
+        },
+        {
+          "type": "text",
+          "text": "Power efficiency. On parallel work, a GPU does more operations per unit of energy than a CPU. But a busy GPU draws much more power in total, so light or sequential work is more efficient on the CPU."
+        },
+        {
+          "type": "example",
+          "id": "ex-core-architecture",
+          "question": "Explain two differences between the core architecture of a CPU and that of a GPU. [4]",
+          "steps": [
+            "Difference 1: how many cores, and how powerful, for both. Then what each suits.",
+            "Difference 2: how the cores are controlled. Then what that means for their instructions."
+          ],
+          "answer": "A CPU has a small number of powerful cores, whereas a GPU has hundreds or thousands of simpler cores. So a CPU suits a few demanding sequences of instructions, whereas a GPU suits a huge number of small identical jobs. Each CPU core has its own complex control logic, whereas GPU cores are grouped and each group shares one control unit. So each CPU core can run a different program, whereas all the cores in a GPU group run the same instruction at the same time on different data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "few powerful cores versus many simple cores; own control per CPU core versus shared control per GPU group, so same instruction on different data",
+            "requires": [
+              [
+                "small number",
+                "few"
+              ],
+              [
+                "hundreds or thousands",
+                "many"
+              ],
+              "whereas",
+              [
+                "shares one control unit",
+                "shared control"
+              ],
+              "same instruction"
+            ],
+            "forbids": [
+              "GPU cores are more powerful"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-power-efficiency",
+          "prompt": "Which statement about the power use of CPUs and GPUs is correct?",
+          "hint": "Think about the amount of work done for the energy used, and about the total power drawn.",
+          "options": [
+            {
+              "text": "a GPU does more work per unit of energy on parallel tasks, but draws more power in total when busy",
+              "correct": true
+            },
+            {
+              "text": "a GPU always uses less power than a CPU",
+              "correct": false
+            },
+            {
+              "text": "a CPU is always more efficient because it has fewer cores",
+              "correct": false
+            },
+            {
+              "text": "both do the same work per unit of energy on every task",
+              "correct": false
+            }
+          ],
+          "explain": "Per operation, a GPU wins on parallel work, yet its total draw is high. \"Always\" fails both ways: a GPU wastes energy on sequential work, and a CPU on parallel work.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a GPU does more work per unit of energy on parallel tasks, but draws more power in total when busy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "working-together",
+      "heading": "How a CPU and a GPU work together",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a restaurant, the manager takes orders and plans, while the kitchen cooks hundreds of plates at once. Neither could run it alone."
+        },
+        {
+          "type": "text",
+          "text": "Task division. The CPU runs the operating system and the program's logic, and passes the large parallel calculations to the GPU. In a game, the CPU works out where every object is; the GPU draws the frame."
+        },
+        {
+          "type": "text",
+          "text": "Data sharing. A separate GPU works on data in its own graphics memory. So its data is copied there from main memory over a bus, and results the CPU needs are copied back. An integrated GPU shares main memory with the CPU, so it copies less but competes for that memory."
+        },
+        {
+          "type": "text",
+          "text": "Coordinating execution. The CPU sends the GPU a queue of commands, and the GPU works through them while the CPU carries on with other work. When the CPU needs a result, it waits for the GPU's signal that it has finished. This is synchronisation."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-cpu-gpu-together",
+          "alt": "Block diagram of a CPU and a GPU working together. On the left, a box labelled CPU: runs the program and splits the work, above a box labelled main memory (RAM), joined by a two-headed arrow. On the right, a dashed frame labelled graphics card holds a box labelled GPU: runs the parallel calculations, above a box labelled graphics memory (VRAM), joined by a two-headed arrow labelled very fast link. A one-way arrow labelled commands points right from the CPU to the GPU. A two-headed arrow labelled data and results copied over a bus joins main memory and graphics memory.",
+          "caption": "The copies between main memory and graphics memory take time, so only large parallel jobs are worth sending to the GPU."
+        },
+        {
+          "type": "text",
+          "text": "Copying costs time. For a small job, moving the data to the GPU and back can take longer than doing it on the CPU. And when one side waits for the other, the slower one sets the pace."
+        },
+        {
+          "type": "example",
+          "id": "ex-video-call-blur",
+          "question": "A video-calling app blurs the background behind the user in every camera frame, while also running the call over the network. Describe how the CPU and the GPU could divide this work and coordinate it. [4]",
+          "steps": [
+            "Which processor takes which job, and why?",
+            "Follow one frame: where is it copied, and how does the CPU know the GPU has finished?"
+          ],
+          "answer": "The CPU runs the app, handles the network connection and passes each frame's blurring to the GPU, because the blur repeats one calculation over every pixel. The CPU copies each frame from main memory into the GPU's graphics memory. It then sends the GPU the commands to blur the background pixels, which the GPU's cores carry out at the same time. Meanwhile the CPU carries on sending and receiving the call, and it waits for the GPU's signal that the frame is finished before copying the result back and sending it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CPU runs the app and network, GPU blurs pixels; frame copied to graphics memory; CPU sends commands, GPU cores work in parallel; CPU waits for the finished signal and copies the result back",
+            "requires": [
+              [
+                "network"
+              ],
+              [
+                "copies",
+                "copied"
+              ],
+              "graphics memory",
+              "commands",
+              [
+                "at the same time",
+                "in parallel"
+              ],
+              [
+                "signal",
+                "waits"
+              ]
+            ],
+            "forbids": [
+              "GPU runs the app"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gpu-route-time",
+          "prompt": "A CPU alone takes 2.6 s to process a data set. Instead, 3 GB of data could be copied to the GPU at 12 GB per second, processed there in 0.4 s, and 0.6 GB of results copied back at 12 GB per second. How many seconds does the GPU route take in total?",
+          "hint": "Work out each copy time as data size ÷ transfer rate, then add the three stages.",
+          "answer": {
+            "value": 0.7,
+            "tolerance": 0.005
+          },
+          "explain": "Copying in takes $3 \\div 12 = 0.25$ s and copying back takes $0.6 \\div 12 = 0.05$ s. In total, $0.25 + 0.4 + 0.05 = 0.7$ s, well under the CPU's 2.6 s.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3/12 + 0.4 + Rational(6,10)/12",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-game-bottleneck",
+          "prompt": "In a graphics-heavy game scene, a faster CPU doesn't raise the number of frames per second, but a faster GPU does. What is the most likely reason?",
+          "hint": "Which processor is the slower stage for this scene?",
+          "options": [
+            {
+              "text": "the GPU's drawing is the slowest stage, so the CPU waits for it",
+              "correct": true
+            },
+            {
+              "text": "the CPU draws each frame, and the GPU only stores it",
+              "correct": false
+            },
+            {
+              "text": "the GPU runs the game's logic, so the CPU is idle",
+              "correct": false
+            },
+            {
+              "text": "frames go from the GPU to the CPU before being shown",
+              "correct": false
+            }
+          ],
+          "explain": "The slower side sets the pace: the GPU is still drawing when the CPU is ready, so only a faster GPU helps. The CPU runs the logic, the GPU draws, and frames go from the GPU to the screen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the GPU's drawing is the slowest stage, so the CPU waits for it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "GPU: a co-processor with hundreds or thousands of simple cores in groups, each group running the same instruction on different data at once. Fast only when one calculation repeats over many independent items; a chain of dependent steps runs faster on the CPU."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parallel processing speeds up a task only when it splits into parts that don't need each other's results: pixels, grid cells and separate multiplications can run at once; a running total can't."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "GPU uses: game graphics (every pixel of each frame), AI and machine learning (millions of independent multiplications in training), large simulations (every cell updated by the same rule each time step)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HL: CPU versus GPU. A CPU has a few powerful cores with complex control and large caches, for low latency on any program; a GPU has many simple cores with shared control and fast graphics memory, for high throughput on parallel work. On parallel tasks a GPU does more work per unit of energy, but draws more power in total.",
+          "level": "AHL"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HL: working together. The CPU runs the program, copies data to graphics memory and queues commands; the GPU runs them in parallel while the CPU carries on; the CPU waits for the finished signal, then copies results back. Copying takes time, so only large parallel jobs are worth sending.",
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a GPU is faster than a CPU. It is faster only at parallel work; a single chain of dependent steps runs faster on the CPU.",
+    "Stopping at \"a GPU has more cores\". Add how they are used: the same operation on many independent data items at once.",
+    "Writing that the GPU replaces the CPU. It is a co-processor: the CPU still runs the program and hands the GPU the parallel work.",
+    "HL: Calling a GPU more power efficient with no condition. It does more work per unit of energy only on parallel tasks, and a busy GPU draws more power in total.",
+    "HL: Forgetting the copy. A separate GPU's data must be copied into its graphics memory and the results copied back, which takes time."
+  ],
+  "examTips": [
+    "\"Describe the role of a GPU\" (Paper 1, section A): say what it is (a co-processor with many simple cores), what it does (the parallel work the CPU hands it, such as rendering) and how (the same operation on many data items at once), then name a use.",
+    "\"Outline why a GPU is used\" in a scenario: name the calculation that repeats over many independent items there (pixels, grid squares, training multiplications), then link it to many cores working at once.",
+    "HL: when asked to explain how a CPU and a GPU differ, make each point a pair joined by \"whereas\", then add why it matters, such as low latency on one task versus high throughput on many."
+  ],
+  "readingMinutes": 31
+}

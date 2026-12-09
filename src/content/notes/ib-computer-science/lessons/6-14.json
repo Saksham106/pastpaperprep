@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.14",
+  "slug": "linear-search-and-binary-search",
+  "title": "Linear search and binary search",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[linear-search|linear search]] checks the items of a [[list|list]] one by one, so it works on any list but slows down as the list grows. A [[binary-search|binary search]] keeps halving a sorted list, so among a million sorted items it checks at most 20. You need to write and trace both in Python or Java, and to choose the right one for a task.",
+  "goals": [
+    {
+      "text": "Construct and trace a [[linear-search|linear search]], including the case where the target is missing.",
+      "bullets": [
+        "B2.4.2"
+      ]
+    },
+    {
+      "text": "Construct and trace a [[binary-search|binary search]] on sorted data, keeping `low`, `high` and `mid` correct.",
+      "bullets": [
+        "B2.4.2"
+      ]
+    },
+    {
+      "text": "Describe the steps of a binary search without writing code.",
+      "bullets": [
+        "B2.4.2"
+      ]
+    },
+    {
+      "text": "Compare and contrast the efficiency of the two searches, in Big O and in comparisons for a given list size.",
+      "bullets": [
+        "B2.4.2"
+      ]
+    },
+    {
+      "text": "Choose a search for a task from how the data is ordered and how often it is searched.",
+      "bullets": [
+        "B2.4.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "5.2",
+    "6.6",
+    "6.11",
+    "6.13"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "sequential search",
+    "binary search python",
+    "binary search java",
+    "linear vs binary search",
+    "binary search trace table",
+    "search algorithm big o"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-list-index",
+      "prompt": "In Python, `scores = [12, 7, 15]`. In Java, `int[] scores = {12, 7, 15};`. Which item is `scores[1]`?",
+      "hint": "Indexes start at 0 in both languages.",
+      "options": [
+        {
+          "text": "the second item",
+          "correct": true
+        },
+        {
+          "text": "the first item",
+          "correct": false
+        },
+        {
+          "text": "the third item",
+          "correct": false
+        }
+      ],
+      "explain": "The first item has index 0, so index 1 is the second item, 7. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the second item"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-loop-values",
+      "prompt": "Which values does `i` take in Python's `for i in range(5)`, or Java's `for (int i = 0; i < 5; i++)`?",
+      "hint": "The loop stops before `i` reaches the end value.",
+      "options": [
+        {
+          "text": "from 0 up to 4",
+          "correct": true
+        },
+        {
+          "text": "from 1 up to 5",
+          "correct": false
+        },
+        {
+          "text": "from 0 up to 5",
+          "correct": false
+        }
+      ],
+      "explain": "Both loops start at 0 and stop once `i` would equal 5, so `i` takes 0, 1, 2, 3 and 4. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from 0 up to 4"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-big-o-loop",
+      "prompt": "An [[algorithm|algorithm]] loops once over all n items and does a fixed amount of work for each. Which Big O describes its [[time-complexity|time complexity]]?",
+      "hint": "Double n and think about what happens to the number of steps.",
+      "options": [
+        {
+          "text": "linear, O(n)",
+          "correct": true
+        },
+        {
+          "text": "constant, O(1)",
+          "correct": false
+        },
+        {
+          "text": "quadratic, O(n²)",
+          "correct": false
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        }
+      ],
+      "explain": "The work grows in proportion to n, so it is O(n). Revise it in {{lesson:6.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "linear, O(n)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "linear",
+      "heading": "Linear search",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cinema keeps a list of the seat codes it has sold, in the order people bought them. To check one seat, the program has no choice but to look at the codes one at a time."
+        },
+        {
+          "type": "definition",
+          "term": "linear search",
+          "statement": "A search that compares the target with each item of a list in turn, from the first, until it finds a match or has checked every item. It works whether or not the list is sorted.",
+          "plain": "Check every item in order until you find it or run out."
+        },
+        {
+          "type": "text",
+          "text": "The [[linear-search|linear search]] below returns the [[index-array|index]] of the first match as soon as it finds it. It returns `-1`, which is never a real index, only after checking every item."
+        },
+        {
+          "type": "code",
+          "id": "code-linear-search",
+          "python": "def linear_search(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1",
+          "java": "public static int linearSearch(int[] items, int target) {\n    for (int i = 0; i < items.length; i++) {\n        if (items[i] == target) {\n            return i;\n        }\n    }\n    return -1;\n}",
+          "caption": "Linear search: returns the index of the first match, or -1."
+        },
+        {
+          "type": "text",
+          "text": "Trace `print(linear_search(points, 31))` with `points = [47, 13, 82, 31, 66]`. Indexes start at 0, so `i` begins at 0. The returned index is printed, so it appears in the Output column."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} i & \\text{items[i]} & \\text{match?} & \\text{Output} \\\\ \\hline 0 & 47 & \\text{no} & \\\\ 1 & 13 & \\text{no} & \\\\ 2 & 82 & \\text{no} & \\\\ 3 & 31 & \\text{yes} & 3 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The match is at index 3, so it prints `3`. The last item, 66, is never checked."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing `else: return -1` inside the loop. The method then gives up after the first item that doesn't match. Put `return -1` after the loop, once every item has been checked."
+        },
+        {
+          "type": "text",
+          "text": "How long it takes depends on where the target is. Best case: it is the first item, so one comparison, O(1). Worst case: it is last or missing, so all n items are compared, O(n). On average a found item is about halfway, which is still O(n)."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-linear-missing",
+          "question": "The list `lockers` holds `[208, 115, 342, 97, 160, 251]`. Trace `linear_search(lockers, 300)` in a [[trace-table|trace table]], then state what `print(linear_search(lockers, 300))` outputs. [3]",
+          "steps": [
+            "Indexes start at 0, so `i` runs from 0 to 5: six items.",
+            "Compare each item with 300 and record the result.",
+            "$\\begin{array}{c|c|c|c} i & \\text{items[i]} & \\text{match?} & \\text{Output} \\\\ \\hline 0 & 208 & \\text{no} & \\\\ 1 & 115 & \\text{no} & \\\\ 2 & 342 & \\text{no} & \\\\ 3 & 97 & \\text{no} & \\\\ 4 & 160 & \\text{no} & \\\\ 5 & 251 & \\text{no} & \\\\ & & & -1 \\end{array}$",
+            "No item matched, so the loop ends after checking all six items and the method returns `-1`. This is the worst case: every item was compared."
+          ],
+          "answer": "It prints `-1`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-linear-search",
+            "python": "lockers = [208, 115, 342, 97, 160, 251]\nprint(linear_search(lockers, 300))",
+            "java": "int[] lockers = {208, 115, 342, 97, 160, 251};\nSystem.out.println(linearSearch(lockers, 300));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-check-ticket",
+          "question": "A theatre stores the codes of the tickets sold for tonight in an unsorted [[array|array]] `sold` of whole numbers. Construct a method `check_ticket(sold, code)` (Java: `checkTicket`) that searches `sold` for `code`. It prints a message such as `Ticket 4417 is valid` if the code is there, or `Ticket 4417 was not sold` if it is not. [5]",
+          "steps": [
+            "The array is unsorted, so a binary search won't work. Use a linear search.",
+            "Set a flag `found` to false and an index `i` to 0. (1 mark: initialisation)",
+            "Loop while `i` is still inside the array and `found` is false. (1 mark: the loop)",
+            "In the loop, compare `sold[i]` with `code`. On a match, set `found` to true. Then add 1 to `i`. (1 mark: the comparison; 1 mark: updating the flag)",
+            "After the loop, print one message if `found` is true and the other if not. (1 mark: both outputs, after the loop)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `found` to false and `i` to 0, then loops while `i` is inside the array and `found` is false. Each pass compares `sold[i]` with `code`, sets `found` to true on a match, and adds 1 to `i`. After the loop it prints the valid message if `found` is true, and the not-sold message otherwise. It earns all 5 marks: initialisation, the loop, the comparison, the flag update and both outputs after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flag and index initialised; loop while inside the array and not found; compare sold[i] with code and set the flag; output after the loop; 5 marks",
+            "requires": [
+              [
+                "false and `i` to 0",
+                "found to false"
+              ],
+              [
+                "loops while",
+                "loop while"
+              ],
+              [
+                "compares",
+                "compare"
+              ],
+              "after the loop",
+              "5 marks"
+            ],
+            "forbids": [
+              "binary search",
+              "sorted"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-check-ticket",
+          "python": "def check_ticket(sold, code):\n    found = False\n    i = 0\n    while i < len(sold) and not found:\n        if sold[i] == code:\n            found = True\n        i = i + 1\n    if found:\n        print(\"Ticket\", code, \"is valid\")\n    else:\n        print(\"Ticket\", code, \"was not sold\")",
+          "java": "public static void checkTicket(int[] sold, int code) {\n    boolean found = false;\n    int i = 0;\n    while (i < sold.length && !found) {\n        if (sold[i] == code) {\n            found = true;\n        }\n        i = i + 1;\n    }\n    if (found) {\n        System.out.println(\"Ticket \" + code + \" is valid\");\n    } else {\n        System.out.println(\"Ticket \" + code + \" was not sold\");\n    }\n}",
+          "caption": "Model answer: a linear search with a flag, printing after the loop."
+        },
+        {
+          "type": "examTip",
+          "text": "Mark schemes for a search give separate marks for setting up variables, the loop, the comparison, updating the flag or index, and the output after the loop. Write every part, even if one is shaky."
+        },
+        {
+          "type": "check",
+          "id": "check-ticket-output",
+          "prompt": "`sold` holds `[5106, 4417, 7380, 2259]`. What does `check_ticket(sold, 2259)` print?",
+          "hint": "Does the loop condition let `i` reach the last index, 3?",
+          "options": [
+            {
+              "text": "Ticket 2259 is valid",
+              "correct": true
+            },
+            {
+              "text": "Ticket 2259 was not sold",
+              "correct": false
+            },
+            {
+              "text": "Ticket 3 is valid",
+              "correct": false
+            }
+          ],
+          "explain": "The loop runs while `i` is less than 4, so it reaches index 3, finds 2259 and sets `found` to true. The message prints `code`, not the index.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-check-ticket",
+            "python": "sold = [5106, 4417, 7380, 2259]\ncheck_ticket(sold, 2259)",
+            "java": "int[] sold = {5106, 4417, 7380, 2259};\ncheckTicket(sold, 2259);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-linear-duplicate",
+          "prompt": "`codes = [5, 17, 9, 17, 4]`. What does `print(linear_search(codes, 17))` print?",
+          "hint": "The method returns the moment it finds a match.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "It checks index 0 (5), then index 1 (17): a match, so it returns 1 at once. It never reaches the second 17 at index 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-linear-search",
+            "python": "codes = [5, 17, 9, 17, 4]\nprint(linear_search(codes, 17))",
+            "java": "int[] codes = {5, 17, 9, 17, 4};\nSystem.out.println(linearSearch(codes, 17));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-linear-worst",
+          "prompt": "A linear search looks for a value that is not in a list of n items. Which describes its time complexity?",
+          "hint": "How many items must it check before it can say the value is missing?",
+          "options": [
+            {
+              "text": "O(n): it compares every item",
+              "correct": true
+            },
+            {
+              "text": "O(log n): it halves the list each time",
+              "correct": false
+            },
+            {
+              "text": "O(1): it stops after one comparison",
+              "correct": false
+            },
+            {
+              "text": "O(n²): it compares every pair of items",
+              "correct": false
+            }
+          ],
+          "explain": "It can only report \"not found\" after comparing all n items, so the work grows in proportion to n.",
+          "verify": {
+            "kind": "choice",
+            "truth": "O(n): it compares every item"
+          }
+        }
+      ]
+    },
+    {
+      "id": "binary",
+      "heading": "Binary search",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Think of guessing a number from 1 to 100 when you are told \"higher\" or \"lower\". Guessing 50 first rules out half the numbers at once. A binary search does the same to a sorted list."
+        },
+        {
+          "type": "definition",
+          "term": "binary search",
+          "statement": "A search of a sorted list that compares the target with the middle item of the part still being searched. If they differ, it discards the half that cannot contain the target and repeats, until it finds the target or no items are left.",
+          "plain": "Look in the middle, throw away the wrong half, repeat."
+        },
+        {
+          "type": "text",
+          "text": "A [[binary-search|binary search]] needs a sorted list. Only then does \"the target is bigger than the middle item\" prove that it can't be in the lower half."
+        },
+        {
+          "type": "text",
+          "text": "Three variables hold the search's state. `low` and `high` are the first and last indexes still in play, and `mid` is the index halfway between them."
+        },
+        {
+          "type": "text",
+          "text": "Find `mid` with whole-number division. Python uses `//`, as in `(low + high) // 2`. In Java, `(low + high) / 2` already gives a whole number, because both values are `int`."
+        },
+        {
+          "type": "code",
+          "id": "code-binary-search",
+          "python": "def binary_search(items, target):\n    low = 0\n    high = len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+          "java": "public static int binarySearch(int[] items, int target) {\n    int low = 0;\n    int high = items.length - 1;\n    while (low <= high) {\n        int mid = (low + high) / 2;\n        if (items[mid] == target) {\n            return mid;\n        } else if (items[mid] < target) {\n            low = mid + 1;\n        } else {\n            high = mid - 1;\n        }\n    }\n    return -1;\n}",
+          "caption": "Binary search on a sorted array: returns the index of the target, or -1."
+        },
+        {
+          "type": "text",
+          "text": "If the middle item is too small, the target must be to its right, so `low` becomes `mid + 1`. If it is too big, `high` becomes `mid - 1`; `mid` itself has already been checked. When `low` passes `high`, no items are left, so it returns `-1`."
+        },
+        {
+          "type": "figure",
+          "id": "6-14-binary-search-steps",
+          "alt": "Three rows of cells, one for each step of a binary search for 19 in a sorted array of 11 numbers. The indexes 0 to 10 are written above the first row, and the values are 3, 8, 13, 19, 26, 34, 41, 47, 53, 72 and 88. Step 1 shows all 11 cells, none greyed out: an arrow labelled low points up at index 0, an arrow labelled mid points up at index 5, value 34, which is highlighted, and an arrow labelled high points up at index 10. Step 2 shows all 11 cells with indexes 5 to 10 (34 to 88) greyed out as discarded: low points at index 0, mid at index 2, value 13, which is highlighted, and high at index 4. Step 3 shows all 11 cells with indexes 0 to 2 (3, 8 and 13) and 5 to 10 (34 to 88) greyed out: one arrow labelled low and mid points at index 3, value 19, which is highlighted, and high points at index 4.",
+          "caption": "A binary search for 19. Grey cells are discarded; each step checks the middle of what is left."
+        },
+        {
+          "type": "text",
+          "text": "Here is the same search as a trace table, for `print(binary_search(levels, 19))` with `levels = [3, 8, 13, 19, 26, 34, 41, 47, 53, 72, 88]`. Indexes start at 0, so `high` starts at 10. Blank cells mean the value didn't change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} \\text{low} & \\text{high} & \\text{mid} & \\text{items[mid]} & \\text{Output} \\\\ \\hline 0 & 10 & 5 & 34 & \\\\ & 4 & 2 & 13 & \\\\ 3 & & 3 & 19 & 3 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Row 1: 34 is bigger than 19, so `high` becomes 4. Row 2: 13 is smaller, so `low` becomes 3. Row 3: `mid` is `(3 + 4) // 2`, which is 3, and `levels[3]` is 19, so it prints `3`."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing `mid = (low + high) / 2` in Python. That gives a decimal such as 5.0, which can't be used as an index. Use `//` in Python; in Java, `/` on two `int` values already drops the remainder."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-binary-missing",
+          "question": "Using `levels` above, trace `binary_search(levels, 50)` in a trace table, then state what `print(binary_search(levels, 50))` outputs. [4]",
+          "steps": [
+            "Start with `low` = 0 and `high` = 10. Each row shows `mid` and the item there; blank cells are unchanged.",
+            "$\\begin{array}{c|c|c|c|c} \\text{low} & \\text{high} & \\text{mid} & \\text{items[mid]} & \\text{Output} \\\\ \\hline 0 & 10 & 5 & 34 & \\\\ 6 & & 8 & 53 & \\\\ & 7 & 6 & 41 & \\\\ 7 & & 7 & 47 & \\\\ 8 & & & & -1 \\end{array}$",
+            "Row 1: 34 < 50, so `low` = 6. Row 2: 53 > 50, so `high` = 7. Row 3: 41 < 50, so `low` = 7. Row 4: 47 < 50, so `low` = 8.",
+            "Now `low` (8) is greater than `high` (7), so the loop stops and the method returns `-1`. Only four middle items were checked, not all eleven."
+          ],
+          "answer": "It prints `-1`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-binary-search",
+            "python": "levels = [3, 8, 13, 19, 26, 34, 41, 47, 53, 72, 88]\nprint(binary_search(levels, 50))",
+            "java": "int[] levels = {3, 8, 13, 19, 26, 34, 41, 47, 53, 72, 88};\nSystem.out.println(binarySearch(levels, 50));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-binary",
+          "question": "A sorted array `codes` holds product codes. Without writing code, describe the steps a binary search follows to decide whether a given code is in the array. [5]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question asks for steps like these in words. Number them, and use one sentence for each mark.",
+            "Name the variables you track (`low`, `high`, `mid`): it keeps each step precise."
+          ],
+          "answer": "1. Set low to the first index, 0, and high to the last index. 2. While low is not greater than high, set the middle index to the whole-number average of low and high. 3. Compare the item at the middle index with the target: if they are equal, the code is found and the search stops. 4. If the target is larger than the middle item, set low to one more than the middle index; if it is smaller, set high to one less than the middle index; then repeat from step 2. 5. If low becomes greater than high, no items are left, so the code is not in the array.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low and high at the ends; middle index from their average; compare middle item, stop if equal; move low to mid + 1 or high to mid - 1; not found when low passes high",
+            "requires": [
+              [
+                "first index",
+                "low to"
+              ],
+              [
+                "middle index",
+                "middle item"
+              ],
+              [
+                "equal",
+                "matches"
+              ],
+              "one more than the middle",
+              "one less than the middle",
+              [
+                "greater than high",
+                "no items are left"
+              ]
+            ],
+            "forbids": [
+              "unsorted",
+              "every item",
+              "each item in turn"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-binary-next-mid",
+          "prompt": "A binary search for 8 in `levels` starts as the figure's step 1: `low` = 0, `high` = 10, `mid` = 5, and `levels[5]` is 34. What is `mid` in the second row of the trace table?",
+          "hint": "34 is bigger than 8, so which variable changes, and to what? Then work out `mid` again.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "34 > 8, so `high` becomes 5 − 1 = 4. Then `mid` = (0 + 4) // 2 = 2.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "floor((0 + 5 - 1)/2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-binary-output",
+          "prompt": "What does `print(binary_search(levels, 72))` print?",
+          "hint": "Trace it: the first `mid` is 5. Write down `low`, `high` and `mid` each time.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "`mid` = 5 (34 < 72), so `low` = 6. `mid` = 8 (53 < 72), so `low` = 9. `mid` = (9 + 10) // 2 = 9, and `levels[9]` is 72, so it prints 9.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-binary-search",
+            "python": "levels = [3, 8, 13, 19, 26, 34, 41, 47, 53, 72, 88]\nprint(binary_search(levels, 72))",
+            "java": "int[] levels = {3, 8, 13, 19, 26, 34, 41, 47, 53, 72, 88};\nSystem.out.println(binarySearch(levels, 72));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The version below has one bug. Search it for 26 in `levels` and it returns `-1`, although 26 is at index 4."
+        },
+        {
+          "type": "code",
+          "id": "code-binary-bug",
+          "python": "def find_index(items, target):\n    low = 0\n    high = len(items) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        elif items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
+          "java": "public static int findIndex(int[] items, int target) {\n    int low = 0;\n    int high = items.length - 1;\n    while (low < high) {\n        int mid = (low + high) / 2;\n        if (items[mid] == target) {\n            return mid;\n        } else if (items[mid] < target) {\n            low = mid + 1;\n        } else {\n            high = mid - 1;\n        }\n    }\n    return -1;\n}",
+          "caption": "A binary search with one bug."
+        },
+        {
+          "type": "check",
+          "id": "check-binary-bug",
+          "prompt": "Which part of `find_index` (Java: `findIndex`) is wrong?",
+          "hint": "Trace the search for 26. What are `low` and `high` when the loop stops?",
+          "options": [
+            {
+              "text": "the loop condition",
+              "correct": true
+            },
+            {
+              "text": "the calculation of mid",
+              "correct": false
+            },
+            {
+              "text": "the update to low",
+              "correct": false
+            },
+            {
+              "text": "the value returned when the target is missing",
+              "correct": false
+            }
+          ],
+          "explain": "After `low` becomes 4, `low` and `high` are both 4: one item is left, but `low < high` is false, so the loop stops without checking it. The condition must be `low <= high`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the loop condition"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also meet recursion. A binary search can be written as a method that calls itself on the half that is left.",
+          "lesson": "6.16"
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Efficiency, and which search to use",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone's contacts list is sorted by name. Finding \"Okafor\" is quick, but finding who owns an unknown number means reading every contact."
+        },
+        {
+          "type": "text",
+          "text": "Count the worst-case comparisons. A linear search may check every one of the n items. A binary search halves the part in play each time, so it checks about as many middle items as the number of times n can be halved."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{binary search, worst case: } \\lfloor \\log_{2} n \\rfloor + 1 \\text{ middle items checked}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $\\lfloor \\log_{2} n \\rfloor$ is the largest whole number $k$ with $2^{k} \\le n$. For 1000 items, $2^{9} = 512 \\le 1000 < 1024 = 2^{10}$, so $k = 9$ and at most 10 items are checked."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{r|r|r} n & \\text{linear search} & \\text{binary search} \\\\ \\hline 10 & 10 & 4 \\\\ 1000 & 1000 & 10 \\\\ 1\\,000\\,000 & 1\\,000\\,000 & 20 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Making the list 1000 times bigger adds about 10 checks to a binary search, but makes a linear search 1000 times slower."
+        },
+        {
+          "type": "text",
+          "text": "In [[big-o-notation|Big O notation]], both searches have a best case of O(1): the target is the first item checked. The worst case is O(n) for a linear search and O(log n) for a binary search. Beyond the list itself, their [[space-complexity|space complexity]] is O(1): the loop versions above need only a few index variables, whatever n is."
+        },
+        {
+          "type": "text",
+          "text": "A binary search has two conditions. The list must be sorted by the value being searched for. The program must also be able to jump straight to any index, as it can in an array or list."
+        },
+        {
+          "type": "text",
+          "text": "Sorting has a cost. Bubble sort and selection sort take O(n²) time in the worst case ({{lesson:6.15}}), far more than one linear search. So for a single search of unsorted data, a linear search is the better choice. If the same data is searched many times, sort it once, or keep it sorted, and use binary searches."
+        },
+        {
+          "type": "text",
+          "text": "Data sorted by one field can't be assumed sorted by any other field. A contacts list sorted by surname allows a binary search for a surname, to find a number. Searching by phone number, to find a name, needs a linear search, unless a second copy sorted by number is kept."
+        },
+        {
+          "type": "example",
+          "id": "ex-binary-max-checks",
+          "question": "A sorted array holds 500 student ID numbers. Calculate the greatest number of middle items a binary search checks before it stops.",
+          "steps": [
+            "Find the largest power of 2 that is not more than 500: $2^{8} = 256 \\le 500 < 512 = 2^{9}$, so $\\lfloor \\log_{2} 500 \\rfloor = 8$.",
+            "Add 1 for the last item checked: $8 + 1 = 9$.",
+            "Check by halving: 500, 250, 125, 62, 31, 15, 7, 3, 1 is nine sizes, one check at each."
+          ],
+          "answer": "$\\text{greatest number of checks} = 9$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "floor(log(500, 2)) + 1"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-pharmacy",
+          "question": "A pharmacy's app holds 80,000 medicine records in an array sorted by product code. Pharmacists look up a medicine by its code many times an hour. Once a month, a manager lists every medicine from one supplier. Evaluate using a binary search and a linear search for these two tasks. [6]",
+          "steps": [
+            "Take each task in turn and weigh both searches for it, naming both in each point.",
+            "Use the array's order: it is sorted by product code, not by supplier.",
+            "Work out the binary search's worst case for the code look-up: $2^{16} = 65\\,536 \\le 80\\,000 < 2^{17}$, so at most $16 + 1 = 17$ checks.",
+            "End with a judgement for each task."
+          ],
+          "answer": "For the code look-up, a binary search suits the data because the array is already sorted by product code. Each comparison discards half the remaining records, so it checks at most 17 records out of 80,000, whereas a linear search may check all 80,000. Look-ups happen many times an hour, so the binary search saves the most time here. For the supplier list, a binary search cannot be used, because the records are not sorted by supplier. A linear search works on this unsorted order and, by checking each record, finds every medicine from that supplier. Sorting a copy by supplier first would take longer than one linear pass, and a single O(n) pass is acceptable for a task done once a month. So the app should use a binary search for code look-ups and a linear search for the monthly supplier list.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "binary for code look-up as sorted by code; halves so about 17 checks vs up to 80,000; many look-ups so time matters; supplier not sorted so binary impossible; linear works unsorted and finds every match; sorting costs more than one linear pass; judgement",
+            "requires": [
+              "sorted by product code",
+              [
+                "discards half",
+                "halves"
+              ],
+              [
+                "not sorted by supplier",
+                "unsorted"
+              ],
+              [
+                "each record",
+                "every medicine"
+              ],
+              [
+                "sorting",
+                "sort"
+              ],
+              [
+                "should use",
+                "so the app"
+              ]
+            ],
+            "forbids": [
+              "binary search works on unsorted",
+              "always faster",
+              "always better"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-binary-big-o",
+          "prompt": "Which is the worst-case time complexity of a binary search on a sorted list of n items?",
+          "hint": "Each comparison halves the part of the list still in play.",
+          "options": [
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": true
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": false
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "linearithmic, O(n log n)",
+              "correct": false
+            }
+          ],
+          "explain": "The part in play halves at each step, so about log₂ n steps are needed: O(log n). O(1) is its best case, and O(n) is the linear search's worst case.",
+          "verify": {
+            "kind": "choice",
+            "truth": "logarithmic, O(log n)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-search",
+          "prompt": "A club's 3,000 members are stored in order of joining date. The secretary needs, just once, to find the member with email address `kim.r@mail.test`. Which search should the program use?",
+          "hint": "What order are the records in, and is it the order of the field being searched?",
+          "options": [
+            {
+              "text": "a linear search, because the data is not sorted by email address",
+              "correct": true
+            },
+            {
+              "text": "a binary search, because 3,000 records is a large list",
+              "correct": false
+            },
+            {
+              "text": "a binary search, after sorting the members by joining date",
+              "correct": false
+            },
+            {
+              "text": "a linear search, because binary search only works on numbers",
+              "correct": false
+            }
+          ],
+          "explain": "The members are ordered by date, not email, so a binary search on email could miss the member and report them missing. Sorting first costs more than one linear search for a single look-up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a linear search, because the data is not sorted by email address"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-doubling",
+          "prompt": "A sorted list grows from 1000 items to 2000 items. By how many does the worst-case number of middle items a binary search checks go up?",
+          "hint": "Use $\\lfloor \\log_{2} n \\rfloor + 1$ for both sizes, or think about one extra halving.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "For 1000 items it is $9 + 1 = 10$; for 2000 items it is $10 + 1 = 11$, since $2^{10} = 1024 \\le 2000 < 2048$. Doubling the list adds one check.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(floor(log(2000, 2)) + 1) - (floor(log(1000, 2)) + 1)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "For your IA, built-ins exist: Python's `items.index(x)` and Java's `list.indexOf(x)` search linearly, and Java's `Arrays.binarySearch` searches a sorted array. Exams can forbid them, so learn the loops."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary search: the list must be sorted by the value searched for, with any index reachable directly (array or list). Best case O(1), worst case O(log n): at most $\\lfloor \\log_{2} n \\rfloor + 1$ middle items checked."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linear search: works on sorted or unsorted data. Best case O(1) (first item), worst case O(n) (last item or not there)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary search loop: `mid = (low + high) // 2` in Python, `(low + high) / 2` on `int` values in Java. Target bigger than `items[mid]`: `low = mid + 1`. Target smaller: `high = mid - 1`. Loop while `low <= high`; when `low > high` the target is missing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Which search: one search of unsorted data, use a linear search. Many searches of data kept sorted by the searched field, use a binary search. Data sorted by one field can't be assumed sorted by any other."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A linear search returns \"not found\" (`-1` or false) only after the loop has checked every item, never inside the loop."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using a binary search on unsorted data. It can then discard the half that holds the target and wrongly report it missing. Use a linear search, or sort the data first.",
+    "Setting `low = mid` or `high = mid` instead of `mid + 1` and `mid - 1`. `mid` has already been checked, and the loop can get stuck on the same index for ever.",
+    "Looping while `low < high`. The loop can then stop with one item still unchecked; use `low <= high`.",
+    "Saying a binary search is always better. It needs sorted data, and sorting costs more than a single linear search."
+  ],
+  "examTips": [
+    "In a Paper 2 \"trace\" question, give one column per variable and an Output column, and add a row each time a value changes. Remember that indexes start at 0.",
+    "Before you \"construct\" a search, check whether the data is sorted. Mark schemes have refused a binary search on an unsorted array, because it does not work there.",
+    "If a question forbids `len()` or `.length`, use the array size the question gives you as the loop bound.",
+    "To \"evaluate\" the two searches for a scenario, name both in each point (sorted or unsorted data, speed on large lists, cost of sorting) and end with a judgement for that scenario."
+  ],
+  "readingMinutes": 29
+}

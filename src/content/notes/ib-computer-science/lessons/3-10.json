@@ -1,0 +1,895 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.10",
+  "slug": "sql-changing-data",
+  "title": "SQL: changing data",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[sql|SQL]] changes the data in a table with three DML commands: INSERT INTO adds [[record|records]], UPDATE with SET changes fields in records that already exist, and DELETE removes records. A [[where-clause|WHERE clause]] picks which records change. Changes must also update the table's [[index-database|indexes]], so an index speeds up searches but slows changes, and after big batches it may need reorganising or rebuilding.",
+  "goals": [
+    {
+      "text": "Construct INSERT INTO statements that add records, with or without a field list.",
+      "bullets": [
+        "A3.3.3"
+      ]
+    },
+    {
+      "text": "Construct UPDATE statements that use SET and WHERE to change chosen fields in chosen records.",
+      "bullets": [
+        "A3.3.3"
+      ]
+    },
+    {
+      "text": "Construct DELETE statements, and explain why [[referential-integrity|referential integrity]] can refuse one.",
+      "bullets": [
+        "A3.3.3"
+      ]
+    },
+    {
+      "text": "State what a table holds after a series of changes.",
+      "bullets": [
+        "A3.3.3"
+      ]
+    },
+    {
+      "text": "Explain how inserts, updates and deletes affect the performance of indexed fields, and when an index is reorganised or rebuilt.",
+      "bullets": [
+        "A3.3.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.8"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "SQL insert update delete",
+    "INSERT INTO VALUES",
+    "UPDATE SET WHERE",
+    "delete a record in SQL",
+    "rebuild or reorganise an index",
+    "how updates affect indexes"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-where-clause",
+      "prompt": "A [[query|query]] reads `SELECT Name FROM Animal WHERE Species = 'Cat';`. Which records does its WHERE clause let through?",
+      "hint": "WHERE tests a condition on each record.",
+      "options": [
+        {
+          "text": "only the records whose Species is Cat",
+          "correct": true
+        },
+        {
+          "text": "every record, showing only the Species field",
+          "correct": false
+        },
+        {
+          "text": "only the first record whose Species is Cat",
+          "correct": false
+        },
+        {
+          "text": "every record except the cats",
+          "correct": false
+        }
+      ],
+      "explain": "WHERE keeps every record that meets the condition, not just the first, and SELECT, not WHERE, chooses the fields. Revise it in {{lesson:3.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "only the records whose Species is Cat"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-primary-key",
+      "prompt": "In a table of animals, why is AnimalID a better primary key than Name?",
+      "hint": "What must be true of a primary key value in every record?",
+      "options": [
+        {
+          "text": "every animal has a different AnimalID",
+          "correct": true
+        },
+        {
+          "text": "AnimalID is a number, and keys must be numbers",
+          "correct": false
+        },
+        {
+          "text": "AnimalID is the first field in the table",
+          "correct": false
+        },
+        {
+          "text": "names are too long to use as keys",
+          "correct": false
+        }
+      ],
+      "explain": "A primary key must uniquely identify each record, and two animals can share a name. Keys needn't be numbers or come first. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "every animal has a different AnimalID"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-index",
+      "prompt": "A table has an index on its Name field. What is the index there to speed up?",
+      "hint": "An index is a sorted list of one field's values with pointers to the records.",
+      "options": [
+        {
+          "text": "searching and sorting by Name",
+          "correct": true
+        },
+        {
+          "text": "adding new records",
+          "correct": false
+        },
+        {
+          "text": "deleting old records",
+          "correct": false
+        }
+      ],
+      "explain": "Sorted names are found without reading every record; adding and deleting get slower, not faster. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "searching and sorting by Name"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "insert",
+      "heading": "Adding records: INSERT INTO",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A puppy arrives at an animal shelter. Until someone adds a record for her, no search of the shelter's database can find her."
+        },
+        {
+          "type": "text",
+          "text": "The shelter's Animal table runs through this lesson. AnimalID is its [[primary-key|primary key]]. Only Age may be left empty, and no field has a default."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l} \\text{AnimalID} & \\text{Name} & \\text{Species} & \\text{Age} & \\text{Status} \\\\ \\hline \\text{101} & \\text{Biscuit} & \\text{Dog} & \\text{4} & \\text{Available} \\\\ \\text{102} & \\text{Juniper} & \\text{Cat} & \\text{2} & \\text{Reserved} \\\\ \\text{103} & \\text{Mango} & \\text{Rabbit} & \\text{1} & \\text{Available} \\\\ \\text{104} & \\text{Otis} & \\text{Dog} & \\text{9} & \\text{Available} \\\\ \\text{105} & \\text{Saffron} & \\text{Cat} & \\text{6} & \\text{Adopted} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "INSERT, UPDATE and DELETE, together with SELECT, make up SQL's [[data-manipulation-language|data manipulation language (DML)]]. SELECT only reads data; these three change it."
+        },
+        {
+          "type": "definition",
+          "term": "INSERT INTO",
+          "statement": "The SQL command that adds one or more new records to a table, with a value for each listed field, or for every field if none are listed.",
+          "plain": "It adds new rows to a table."
+        },
+        {
+          "type": "text",
+          "text": "The pattern is `INSERT INTO Animal (AnimalID, Name) VALUES (106, 'Pip');`. Values are matched to the listed fields by position: the first value goes into the first field, and so on."
+        },
+        {
+          "type": "text",
+          "text": "Text and dates go in single quotes, as in `'Dog'`; numbers don't. Each value must suit its field's [[data-type|data type]]."
+        },
+        {
+          "type": "text",
+          "text": "If you leave out the field list, you must give a value for every field, in the table's own order."
+        },
+        {
+          "type": "text",
+          "text": "A field left out of the list gets NULL, meaning no value, or a default if the table sets one. The database management system (DBMS) refuses the insert if it would repeat a primary key value or leave a NOT NULL field empty."
+        },
+        {
+          "type": "example",
+          "id": "ex-insert-clover",
+          "question": "A rabbit called Clover, aged 3, arrives at the shelter and is available for adoption. She is given AnimalID 107. Construct an SQL statement to add her record to the Animal table. [3]",
+          "steps": [
+            "Start with the command and the table: `INSERT INTO Animal`.",
+            "List the fields, then the values in the same order, with the text values in single quotes. The full answer is in the code block below, with a SELECT added to check it."
+          ],
+          "answer": "The INSERT in the code block below earns all 3 marks: 1 for `INSERT INTO Animal`, 1 for the field list (or a value for every field, in the table's order), and 1 for `VALUES (107, 'Clover', 'Rabbit', 3, 'Available')` in the order of the fields.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "INSERT INTO Animal, the field list, the values in the same order",
+            "requires": [
+              "INSERT INTO Animal",
+              "field list",
+              "VALUES (107, 'Clover', 'Rabbit', 3, 'Available')",
+              [
+                "same order",
+                "order of the fields"
+              ]
+            ],
+            "forbids": [
+              "WHERE AnimalID"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "insert-clover-answer",
+          "sql": "INSERT INTO Animal (AnimalID, Name, Species, Age, Status)\nVALUES (107, 'Clover', 'Rabbit', 3, 'Available');\n\nSELECT Name FROM Animal WHERE Species = 'Rabbit' ORDER BY Name;",
+          "caption": "Answer to the example above, with a SELECT to check the result."
+        },
+        {
+          "type": "check",
+          "id": "check-clover-output",
+          "prompt": "The code block above runs on the Animal table as shown at the top of this section. What does its SELECT print?",
+          "hint": "How many rabbits are there once Clover is added, and in what order does ORDER BY put them?",
+          "options": [
+            {
+              "text": "Clover Mango",
+              "correct": true
+            },
+            {
+              "text": "Mango Clover",
+              "correct": false
+            },
+            {
+              "text": "Clover",
+              "correct": false
+            },
+            {
+              "text": "Mango",
+              "correct": false
+            }
+          ],
+          "explain": "Mango was already a rabbit and Clover is added; ORDER BY Name puts Clover first. Mango then Clover is the order they were added, Clover alone forgets Mango, and Mango alone ignores the insert.",
+          "verify": {
+            "kind": "output",
+            "truth": "insert-clover-answer",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "insert-without-age",
+          "sql": "INSERT INTO Animal (AnimalID, Name, Species, Status)\nVALUES (108, 'Rocket', 'Dog', 'Available');\n\nSELECT Name, Age FROM Animal WHERE AnimalID = 108;"
+        },
+        {
+          "type": "check",
+          "id": "check-rocket-null",
+          "prompt": "Rocket's age is unknown, so the block above leaves Age out. The output shows NULL for a field with no value. What does the SELECT print?",
+          "hint": "Which field got no value?",
+          "options": [
+            {
+              "text": "Rocket NULL",
+              "correct": true
+            },
+            {
+              "text": "Rocket 0",
+              "correct": false
+            },
+            {
+              "text": "Rocket Available",
+              "correct": false
+            }
+          ],
+          "explain": "Age wasn't listed and has no default, so it is NULL, which isn't the same as 0. The values don't slide into the wrong fields: they match the listed fields by position.",
+          "verify": {
+            "kind": "output",
+            "truth": "insert-without-age",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insert-refused",
+          "prompt": "A volunteer runs `INSERT INTO Animal (AnimalID, Name, Species, Status) VALUES (103, 'Bramble', 'Dog', 'Available');` on the Animal table as shown at the top of this section. The DBMS refuses it. Why?",
+          "hint": "Check each listed value against the rules for its field, and the leftover field against its rule.",
+          "options": [
+            {
+              "text": "AnimalID 103 already belongs to Mango, and a primary key value can't repeat",
+              "correct": true
+            },
+            {
+              "text": "Age is left out, and every field needs a value",
+              "correct": false
+            },
+            {
+              "text": "the field list skips Age, so the values no longer line up with the fields",
+              "correct": false
+            },
+            {
+              "text": "Bramble is a dog, and record 103 holds a rabbit",
+              "correct": false
+            }
+          ],
+          "explain": "AnimalID is the primary key and 103 is Mango's, so a second 103 is refused. Age is the one field that may be empty, so leaving it out just gives NULL, as for Rocket. Values match the listed fields by position, not the table's order. An INSERT adds a new record; it never changes record 103.",
+          "verify": {
+            "kind": "choice",
+            "truth": "AnimalID 103 already belongs to Mango, and a primary key value can't repeat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "heading": "Changing records: UPDATE and SET",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Juniper the cat goes home with a new family. Her record stays, but its Status must change from Reserved to Adopted."
+        },
+        {
+          "type": "definition",
+          "term": "UPDATE",
+          "statement": "The SQL command that changes the values of chosen fields in the existing records of a table that meet a condition. With no condition, it changes every record.",
+          "plain": "It edits rows that are already there."
+        },
+        {
+          "type": "text",
+          "text": "The pattern is `UPDATE Animal SET Status = 'Adopted' WHERE AnimalID = 102;`. SET names each field to change and its new value, separated by commas: `SET Age = 3, Status = 'Reserved'`."
+        },
+        {
+          "type": "text",
+          "text": "The [[where-clause|WHERE clause]] picks the records, just as it does in a SELECT query. Fields not named in SET keep their values."
+        },
+        {
+          "type": "text",
+          "text": "A new value can use the old one: `SET Age = Age + 1` adds 1 to each picked record's age."
+        },
+        {
+          "type": "example",
+          "id": "ex-update-otis",
+          "question": "Otis, AnimalID 104, has been reserved by a family. Construct an SQL statement to record this in the Animal table. [3]",
+          "steps": [
+            "Name the table after UPDATE, and SET only the field that changes.",
+            "Pick Otis's record by its primary key, not his name, which another animal could share. The full answer is in the code block below, with a SELECT added to check it."
+          ],
+          "answer": "The statement in the code block below earns all 3 marks: 1 for `UPDATE Animal`, 1 for `SET Status = 'Reserved'`, and 1 for `WHERE AnimalID = 104`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "UPDATE Animal SET Status = 'Reserved' WHERE AnimalID = 104",
+            "requires": [
+              "UPDATE Animal",
+              "SET Status = 'Reserved'",
+              "WHERE AnimalID = 104"
+            ],
+            "forbids": [
+              "INSERT INTO"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "update-otis-answer",
+          "sql": "UPDATE Animal\nSET Status = 'Reserved'\nWHERE AnimalID = 104;\n\nSELECT Name FROM Animal WHERE Status = 'Reserved' ORDER BY Name;",
+          "caption": "Answer to the example above, with a SELECT to check the result."
+        },
+        {
+          "type": "check",
+          "id": "check-otis-output",
+          "prompt": "The code block above runs on the Animal table as shown in the first section. What does its SELECT print?",
+          "hint": "Was anyone already reserved before the UPDATE?",
+          "options": [
+            {
+              "text": "Juniper Otis",
+              "correct": true
+            },
+            {
+              "text": "Otis",
+              "correct": false
+            },
+            {
+              "text": "Juniper",
+              "correct": false
+            },
+            {
+              "text": "Otis Juniper",
+              "correct": false
+            }
+          ],
+          "explain": "Juniper was already Reserved and the UPDATE adds Otis; ORDER BY Name lists Juniper first. Otis alone forgets Juniper, Juniper alone ignores the UPDATE, and Otis then Juniper isn't alphabetical.",
+          "verify": {
+            "kind": "output",
+            "truth": "update-otis-answer",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "update-dog-ages",
+          "sql": "UPDATE Animal\nSET Age = Age + 1\nWHERE Species = 'Dog';\n\nSELECT Name, Age FROM Animal WHERE Age > 4 ORDER BY Age;"
+        },
+        {
+          "type": "example",
+          "id": "ex-update-ages-output",
+          "question": "Each New Year the shelter runs the code block above on the Animal table, as shown in the first section. State the output. [2]",
+          "steps": [
+            "The UPDATE changes the dogs only: Biscuit goes from 4 to 5, and Otis from 9 to 10.",
+            "The SELECT runs on the changed table. Ages over 4 are now Biscuit 5, Saffron 6 and Otis 10; Biscuit gets in only because of the UPDATE.",
+            "ORDER BY Age lists the smallest age first."
+          ],
+          "answer": "It prints Biscuit 5, Saffron 6, Otis 10.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "update-dog-ages",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "update-no-where",
+          "sql": "UPDATE Animal\nSET Status = 'Adopted';\n\nSELECT Status FROM Animal WHERE AnimalID = 101;"
+        },
+        {
+          "type": "check",
+          "id": "check-no-where",
+          "prompt": "A volunteer meant to mark only Mango as adopted, but ran the code block above on the original Animal table. What does the SELECT print for Biscuit, AnimalID 101?",
+          "hint": "Which records does an UPDATE change when it has no WHERE clause?",
+          "options": [
+            {
+              "text": "Adopted",
+              "correct": true
+            },
+            {
+              "text": "Available",
+              "correct": false
+            },
+            {
+              "text": "NULL",
+              "correct": false
+            }
+          ],
+          "explain": "With no WHERE clause the UPDATE changes every record, Biscuit included. Available assumes only Mango changed, and nothing sets Status to NULL.",
+          "verify": {
+            "kind": "output",
+            "truth": "update-no-where",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, several changes that belong together, such as an UPDATE to two bank accounts, can be grouped so that they all succeed or all fail as one unit.",
+          "lesson": "3.13"
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "heading": "Removing records: DELETE",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An animal moves to another shelter, so its whole row has to go."
+        },
+        {
+          "type": "definition",
+          "term": "DELETE",
+          "statement": "The SQL command that removes whole records from a table: every record that meets the WHERE condition, or every record if there is no condition.",
+          "plain": "It removes rows from a table."
+        },
+        {
+          "type": "text",
+          "text": "The pattern is `DELETE FROM Animal WHERE AnimalID = 103;`. There is no field list, because DELETE always removes complete records."
+        },
+        {
+          "type": "text",
+          "text": "`DELETE FROM Animal;` with no WHERE removes every record but keeps the empty table. `DROP TABLE Animal;` removes the table itself; it is a [[data-definition-language|data definition language (DDL)]] command, because it changes structure, not data."
+        },
+        {
+          "type": "example",
+          "id": "ex-delete-mango",
+          "question": "Mango, AnimalID 103, has moved to another shelter. Construct an SQL statement to remove Mango's record from the Animal table. [2]",
+          "steps": [
+            "DELETE needs no field list: `DELETE FROM Animal`.",
+            "Pick the record by its primary key. The full answer is in the code block below, with a SELECT added to check it."
+          ],
+          "answer": "The statement in the code block below earns both marks: 1 for `DELETE FROM Animal` and 1 for `WHERE AnimalID = 103`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DELETE FROM Animal WHERE AnimalID = 103",
+            "requires": [
+              "DELETE FROM Animal",
+              "WHERE AnimalID = 103"
+            ],
+            "forbids": [
+              "DROP TABLE"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "delete-mango-answer",
+          "sql": "DELETE FROM Animal\nWHERE AnimalID = 103;\n\nSELECT Name FROM Animal ORDER BY AnimalID;",
+          "caption": "Answer to the example above, with a SELECT to check the result."
+        },
+        {
+          "type": "check",
+          "id": "check-mango-output",
+          "prompt": "The code block above runs on the Animal table as shown in the first section. What does its SELECT print?",
+          "hint": "ORDER BY AnimalID lists the records from 101 upwards.",
+          "options": [
+            {
+              "text": "Biscuit Juniper Otis Saffron",
+              "correct": true
+            },
+            {
+              "text": "Biscuit Juniper Mango Otis Saffron",
+              "correct": false
+            },
+            {
+              "text": "Juniper Otis Saffron",
+              "correct": false
+            }
+          ],
+          "explain": "Only Mango, 103, is removed. Keeping Mango ignores the DELETE; losing Biscuit removes a record the WHERE clause didn't pick.",
+          "verify": {
+            "kind": "output",
+            "truth": "delete-mango-answer",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Deleting can break links between tables. The shelter's Adoption table has an AnimalID field that is a [[foreign-key|foreign key]] referring to the Animal table."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{AdoptionID} & \\text{AnimalID} & \\text{AdopterName} & \\text{AdoptedOn} \\\\ \\hline \\text{A31} & \\text{105} & \\text{Wren Achterberg} & \\text{2026-11-14} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "[[referential-integrity|Referential integrity]] means every foreign key value must match an existing primary key value (or be NULL). A DBMS that enforces it refuses to delete a record whose primary key is still referred to. Some databases are set instead to cascade the delete, removing the records that refer to it as well, or to set their foreign keys to NULL."
+        },
+        {
+          "type": "example",
+          "id": "ex-delete-refused",
+          "question": "The DBMS enforces referential integrity between the two tables. Explain why it rejects `DELETE FROM Animal WHERE AnimalID = 105;`. [3]",
+          "steps": [
+            "Find 105 in the Adoption table, say what the delete would leave behind, then name the rule it breaks."
+          ],
+          "answer": "The Adoption table has a record, A31, whose foreign key AnimalID is 105, which refers to Saffron's record in the Animal table. Deleting Saffron's record would leave that adoption record referring to an animal that does not exist. That would break referential integrity, which the DBMS enforces, so it refuses the delete.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "105 is used as a foreign key in Adoption; deleting it would leave a reference to a missing record, breaking referential integrity",
+            "requires": [
+              "foreign key",
+              [
+                "does not exist",
+                "no longer exists"
+              ],
+              "referential integrity"
+            ],
+            "forbids": [
+              "not unique"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "delete-or",
+          "sql": "DELETE FROM Animal\nWHERE Species = 'Dog' OR Age < 2;\n\nSELECT AnimalID FROM Animal WHERE Status <> 'Adopted';"
+        },
+        {
+          "type": "check",
+          "id": "check-delete-or",
+          "prompt": "The code block above runs on the original Animal table, with no Adoption table. `<>` means \"is not equal to\". What number does the SELECT print?",
+          "hint": "OR deletes a record that meets either condition. Then look at the Status of what is left.",
+          "answer": {
+            "value": 102,
+            "tolerance": 0
+          },
+          "explain": "The DELETE removes both dogs and Mango (age 1). Juniper (102, Reserved) and Saffron (105, Adopted) are left, and only Juniper isn't Adopted.",
+          "verify": {
+            "kind": "output",
+            "truth": "delete-or",
+            "setup": "CREATE TABLE Animal (AnimalID INTEGER PRIMARY KEY, Name VARCHAR(30) NOT NULL, Species VARCHAR(20) NOT NULL, Age INTEGER, Status VARCHAR(12) NOT NULL);\nINSERT INTO Animal VALUES (101, 'Biscuit', 'Dog', 4, 'Available'), (102, 'Juniper', 'Cat', 2, 'Reserved'), (103, 'Mango', 'Rabbit', 1, 'Available'), (104, 'Otis', 'Dog', 9, 'Available'), (105, 'Saffron', 'Cat', 6, 'Adopted');"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clear-age",
+          "prompt": "Juniper's age was typed wrongly and nobody knows the right one. Staff want to clear it but keep her record. Which statement does that?",
+          "hint": "Is the record being removed, or one of its fields changed?",
+          "options": [
+            {
+              "text": "an UPDATE setting Age to NULL for AnimalID 102",
+              "correct": true
+            },
+            {
+              "text": "a DELETE of the Age field for AnimalID 102",
+              "correct": false
+            },
+            {
+              "text": "a DELETE of record 102",
+              "correct": false
+            },
+            {
+              "text": "a DROP TABLE on Animal",
+              "correct": false
+            }
+          ],
+          "explain": "Changing a field in a record that stays is an UPDATE. DELETE can't remove one field, deleting record 102 loses Juniper, and DROP TABLE removes the whole table.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an UPDATE setting Age to NULL for AnimalID 102"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indexes",
+      "heading": "Every change updates the indexes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cookbook's index lists recipes alphabetically with page numbers. Add a recipe and the index needs a new line; rename one and its line moves."
+        },
+        {
+          "type": "text",
+          "text": "A database [[index-database|index]] is the same idea: the indexed field's values kept in sorted order, each with a pointer to its record, so a search on that field needn't read every record ({{lesson:3.4}}). Most DBMSs index the primary key automatically."
+        },
+        {
+          "type": "text",
+          "text": "So each change updates the indexes too:"
+        },
+        {
+          "type": "text",
+          "text": "INSERT. The new record's value is added to every index on the table, each in its sorted place."
+        },
+        {
+          "type": "text",
+          "text": "DELETE. The record's entry is removed from every index."
+        },
+        {
+          "type": "text",
+          "text": "UPDATE. When an indexed field changes, its old entry is removed and a new one is added where the new value sorts. An update that changes only unindexed fields usually leaves the indexes as they are."
+        },
+        {
+          "type": "figure",
+          "id": "3-10-index-update",
+          "alt": "Two rows of cells showing an index on the Name field before and after an UPDATE renames Juniper, AnimalID 102, to Willow. Each cell holds a name and the AnimalID of its record, in alphabetical order of name. The top row, labelled before, holds Biscuit 101, Juniper 102, Mango 103, Otis 104 and Saffron 105; the Juniper 102 cell is highlighted, and an arrow below it points up at it, labelled entry removed. The bottom row, labelled after, holds Biscuit 101, Mango 103, Otis 104, Saffron 105 and Willow 102; the Willow 102 cell, now last, is highlighted, and an arrow below it points up at it, labelled entry inserted.",
+          "caption": "The index on Name after `UPDATE Animal SET Name = 'Willow' WHERE AnimalID = 102;`. The record stays where it is; its index entry moves."
+        },
+        {
+          "type": "text",
+          "text": "Each index is a trade-off. Searches and sorts on its field get faster. But every INSERT and DELETE, and every UPDATE of that field, does extra reads and writes, so takes longer, and the index uses storage."
+        },
+        {
+          "type": "text",
+          "text": "The more indexes a table has, the more each change costs. Index fields that are searched often and changed rarely."
+        },
+        {
+          "type": "example",
+          "id": "ex-index-slows-insert",
+          "question": "The shelter adds an index on the Species field of the Animal table. Explain why adding new animals then takes longer. [3]",
+          "steps": [
+            "Give cause, mechanism and effect, one per sentence: the extra entry, where it goes, and the time taken."
+          ],
+          "answer": "Each INSERT must now also add an entry for the new animal's species to the Species index. The entry has to be placed in its sorted position, which takes extra reads and writes on top of storing the record. So every insert does more work than before, and takes longer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "each insert must also add an entry to the index in sorted position, extra reads and writes, so slower",
+            "requires": [
+              [
+                "also add an entry",
+                "add an entry"
+              ],
+              [
+                "sorted position",
+                "sorted order"
+              ],
+              [
+                "extra reads and writes",
+                "more work"
+              ],
+              [
+                "takes longer",
+                "slower"
+              ]
+            ],
+            "forbids": [
+              "the index makes inserts faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-changes-index",
+          "prompt": "The Animal table has indexes on AnimalID and Name only. Which statement makes the DBMS change the Name index?",
+          "hint": "Which of these changes the value of an indexed field?",
+          "options": [
+            {
+              "text": "an UPDATE that renames Otis to Bruno",
+              "correct": true
+            },
+            {
+              "text": "an UPDATE that sets Otis's Status to Reserved",
+              "correct": false
+            },
+            {
+              "text": "a SELECT of every name starting with M",
+              "correct": false
+            },
+            {
+              "text": "none, because indexes change only when rebuilt",
+              "correct": false
+            }
+          ],
+          "explain": "Renaming changes an indexed value, so its entry moves. Status has no index, a SELECT only reads, and indexes are updated with every change, not just at a rebuild.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an UPDATE that renames Otis to Bruno"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-index-moves",
+          "prompt": "A Customer table has indexes on its primary key, Surname and Town. One UPDATE changes the Town of 3 records and nothing else. In this DBMS an UPDATE touches only the indexes of fields it changes. How many index entries must move?",
+          "hint": "Which index belongs to the field that changed, and how many records changed?",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Only the Town index changes, one entry per record. Counting all three indexes gives 9.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3*1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "rebuild",
+      "heading": "After big changes: reorganise or rebuild",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A diary with pages torn out and sheets taped in still works, but finding a date takes longer. Big batches of changes do the same to an index."
+        },
+        {
+          "type": "definition",
+          "term": "index fragmentation",
+          "statement": "The state of an index after many inserts, updates and deletes, when its pages are partly empty and out of key order, so a search must read more pages.",
+          "plain": "The index has become bloated and out of order."
+        },
+        {
+          "type": "text",
+          "text": "How it happens. An insert into a full page splits it into two half-full pages, often stored far apart. Deletes leave gaps. The index grows, and each search reads more pages."
+        },
+        {
+          "type": "text",
+          "text": "Reorganise. Tidy the existing index in place: pack its entries into fewer pages and put the pages back in order. It uses fewer resources than a rebuild and the index stays usable, so it suits light fragmentation."
+        },
+        {
+          "type": "text",
+          "text": "Rebuild. Build the index again from scratch from the table's data. It removes all fragmentation and frees wasted space, but is heavier work and can block changes to the table, so it suits heavy fragmentation and is run at quiet times."
+        },
+        {
+          "type": "text",
+          "text": "Huge batches. Dropping an index, making the changes, then building it once is often quicker than updating it each time."
+        },
+        {
+          "type": "example",
+          "id": "ex-parcel-index",
+          "question": "A parcel company's Parcel table holds a record for each of the thousands of parcels it is delivering. Scanners in its depots update each parcel's Status field (Collected, In depot, Out for delivery, Delivered) several times a day. Managers search by Status a few times an hour. Each night, delivered parcels are copied to an archive and deleted. Discuss whether the company should keep an index on the Status field. [6]",
+          "steps": [
+            "For: what managers gain. Against: what each scan costs, how often scans happen, and what the nightly delete does to the index.",
+            "End with a judgement for this company, with its reason."
+          ],
+          "answer": "An index on Status lets managers find parcels with a given status without reading every record, so their searches are faster. However, each status change by a scanner must also remove the parcel's old index entry and add a new one. Scans happen many times more often than managers' searches, so the extra write cost is paid far more often than the search benefit is gained. The nightly delete also removes a large share of the entries at once, leaving the index fragmented. The company would then need to reorganise or rebuild it regularly, for example after each nightly delete. On balance the company should not index Status, because updates greatly outnumber searches; it should add the index only if managers' searches become too slow.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "faster searches vs slower frequent updates of the indexed field and fragmentation from nightly deletes; judgement: don't index unless searches too slow",
+            "requires": [
+              [
+                "searches are faster",
+                "faster"
+              ],
+              [
+                "old index entry",
+                "remove the parcel's old index entry"
+              ],
+              [
+                "far more often",
+                "more often"
+              ],
+              "fragmented",
+              [
+                "reorganise or rebuild",
+                "rebuild"
+              ],
+              "on balance"
+            ],
+            "forbids": [
+              "an index makes updates faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rebuild-or-reorganise",
+          "prompt": "A school deletes the records of students who left over ten years ago, most of a large table. Searches by Surname are now much slower, and the system can go offline on Sunday night. What should the school do to the Surname index?",
+          "hint": "Is the fragmentation light or heavy, and is there a quiet time to work in?",
+          "options": [
+            {
+              "text": "rebuild it on Sunday night",
+              "correct": true
+            },
+            {
+              "text": "reorganise it during school hours",
+              "correct": false
+            },
+            {
+              "text": "add a second index on Surname",
+              "correct": false
+            },
+            {
+              "text": "delete the index for good",
+              "correct": false
+            }
+          ],
+          "explain": "Deleting most of the table leaves heavy fragmentation, which a rebuild fixes, at a quiet time. Reorganising suits light fragmentation, a second index adds cost without fixing the first, and with no index every search reads the whole table.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rebuild it on Sunday night"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`UPDATE Table SET Field = value WHERE condition;` changes the named fields in every record the condition matches; other fields keep their values. With no WHERE, every record changes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An index speeds up searches and sorts on its field, but every INSERT and DELETE, and every UPDATE that changes the indexed field, must also update the index, so those changes are slower and the index needs storage."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`INSERT INTO Table (Field1, Field2) VALUES (value1, value2);` adds a record, matching values to the listed fields by position, with text and dates in single quotes. With no field list, give every field a value, in the table's order."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`DELETE FROM Table WHERE condition;` removes whole records; with no WHERE it empties the table but keeps it (DROP TABLE removes the table). A DBMS enforcing referential integrity refuses to delete a record whose primary key a foreign key still refers to, unless it is set to cascade the delete or set the foreign key to NULL."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "After many inserts, updates or deletes an index becomes fragmented and searches slow down. Reorganise it (tidy in place, lighter work, stays usable) for light fragmentation; rebuild it (from scratch, heavier work, can block the table) for heavy fragmentation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out WHERE in an UPDATE or DELETE. Every record changes or is deleted. Write the WHERE clause first, and run it as a SELECT to see which records it picks.",
+    "Using DELETE to clear one field, as in `DELETE Age FROM Animal`. DELETE removes whole records; clear a field with `UPDATE Animal SET Age = NULL WHERE AnimalID = 102;`.",
+    "Giving INSERT values in a different order from the field list, or leaving text without quotes. Values go into fields by position, and text and dates need single quotes.",
+    "Saying an index makes the whole database faster. It speeds up searches on its field but slows every insert and delete, and every update of that field."
+  ],
+  "examTips": [
+    "\"Construct an SQL statement\" to change data (Paper 1): write the command and table, the SET or VALUES part and the WHERE condition. SQL mark schemes mark these parts separately, so write every part even if unsure of one.",
+    "When a question means one record and gives its primary key, put the key in the WHERE clause: a name may match several records.",
+    "\"Explain\" the effect of changing indexed data in cause, mechanism and effect sentences: the change must also update the index, which takes extra reads and writes, so it is slower.",
+    "\"Discuss\" or \"evaluate\" an index for a scenario: compare how often the field is searched with how often it changes, mention fragmentation after large batches of changes, and end with a judgement for that scenario."
+  ],
+  "readingMinutes": 31
+}
