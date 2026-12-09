@@ -21,7 +21,7 @@ import { AnswerPlacementPrompt } from "@/components/AnswerPlacementPrompt";
 import { LargeExportConfirm } from "@/components/LargeExportConfirm";
 import { LARGE_PDF_QUESTIONS } from "@/lib/export-limits";
 import { suggestWorksheetTitle } from "@/lib/worksheet-title";
-import { MAX_SET_QUESTIONS, partSizesInWords, setPartTitle, splitIntoSets } from "@/lib/worksheet-split";
+import { MAX_SET_QUESTIONS, partSizesInWords, splitIntoSets } from "@/lib/worksheet-split";
 import { PeriodicTableButton } from "@/components/PeriodicTableButton";
 import { FormulaListButton } from "@/components/FormulaListButton";
 import { hasPeriodicTable } from "@/lib/periodic-table";
@@ -487,6 +487,8 @@ access: ExplorerAccess;
   const savedEditsRef = useRef(new Map<string, boolean>());
   const worksheetUnsavedDialogRef = useRef<HTMLElement>(null);
   const worksheetSplitDialogRef = useRef<HTMLElement>(null);
+  /** The split being saved and its operation id, kept while the plan is unchanged so a retry can be replayed safely. */
+  const splitPlanRef = useRef<{ plan: string; operationId: string } | null>(null);
   const explorerRootRef = useRef<HTMLElement>(null);
 
   const bank = bankSlug ?? questions[0]?.bankSlug;
@@ -1496,49 +1498,46 @@ access: ExplorerAccess;
     setWorksheetStatus("");
   };
   /**
-   * Saves a selection bigger than one set as even sets named "(1 of 2)". New sets are created first and an
-   * edited set is updated last, so a failure part-way leaves the edited set as it was; the questions already
-   * saved leave the selection, so trying again saves only the rest.
+   * Saves a selection bigger than one set as even sets named "(1 of 2)", in one all-or-nothing request; an
+   * edited set becomes part 1 at its loaded revision. Nothing here changes until the server confirms, so a
+   * failure leaves the selection, name and unsaved state as they were. The same plan keeps the same operation
+   * id, so retrying after a lost response returns the sets already made instead of duplicating them.
    */
   const saveSplitSets = async (): Promise<boolean> => {
     titleLookupRef.current += 1;
     if (!scopeIsCurrent()) return false;
     if (!bank || !splitParts || !resolvedAccess.canExportPdf || !worksheetName.trim() || !worksheetReady || worksheetLoadFailed || worksheetSavingRef.current) return false;
+    const editingId = worksheetId;
+    const parts = splitParts.map((part) => part.map((question) => question.id));
+    const plan = JSON.stringify({ bank, editingId, revision: editingId ? worksheetRevision : null, name: worksheetName.trim(), content: pdfContent, parts });
+    if (splitPlanRef.current?.plan !== plan) splitPlanRef.current = { plan, operationId: crypto.randomUUID() };
+    const { operationId } = splitPlanRef.current;
     worksheetSavingRef.current = true;
     setWorksheetSaving(true);
-    const name = worksheetName.trim();
-    const count = splitParts.length;
-    const editingId = worksheetId;
-    const order = editingId ? [...splitParts.keys()].slice(1).concat(0) : [...splitParts.keys()];
-    const savedIds = new Set<string>();
-    let first: { id: string; title: string; question_ids: string[]; content_mode: PdfContent; revision: number } | null = null;
-    setWorksheetStatus(`Saving ${count} sets…`);
+    setWorksheetStatus(`Saving ${parts.length} sets…`);
     try {
-      for (const index of order) {
-        const questionIds = splitParts[index].map((question) => question.id);
-        const updating = Boolean(editingId) && index === 0;
-        const response = await fetch(updating ? `/api/worksheets/${encodeURIComponent(editingId!)}` : "/api/worksheets", {
-          method: updating ? "PATCH" : "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ bank, name: setPartTitle(name, index + 1, count), questionIds, contentMode: pdfContent, ...(updating ? { revision: worksheetRevision } : {}) }),
-        });
-        if (!scopeIsCurrent()) return false;
-        const payload = await response.json();
-        if (!scopeIsCurrent()) return false;
-        if (!response.ok) throw new Error(payload.error || "Worksheet could not be saved. Try again.");
-        for (const id of questionIds) savedIds.add(id);
-        if (index === 0) first = payload.worksheet;
-      }
-      trackProductEvent("worksheet_split_save", { bank, questionCount: pickedQuestions.length, sets: count, source: editingId ? "edit" : "save_dialog" });
+      const response = await fetch("/api/worksheets/split", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ bank, name: worksheetName, contentMode: pdfContent, parts, operationId, ...(editingId ? { source: { id: editingId, revision: worksheetRevision } } : {}) }),
+      });
+      if (!scopeIsCurrent()) return false;
+      const payload = await response.json();
+      if (!scopeIsCurrent()) return false;
+      if (!response.ok) throw new Error(payload.error || "Worksheets could not be saved. Try again.");
+      const saved = payload.worksheets as { id: string; title: string; question_ids: string[]; content_mode: PdfContent; revision: number }[];
+      const first = saved[0];
+      splitPlanRef.current = null;
+      trackProductEvent("worksheet_split_save", { bank, questionCount: pickedQuestions.length, sets: saved.length, source: editingId ? "edit" : "save_dialog" });
       setSplitPrompt(false);
-      if (editingId && first) {
+      if (editingId) {
         setWorksheetName(first.title);
         setWorksheetRevision(first.revision);
         setSelectedIds(new Set(first.question_ids)); setSelectionIsExplicit(true);
         setWorksheetBaseline(JSON.stringify({ name: first.title, ids: first.question_ids, content: first.content_mode }));
-        setWorksheetStatus(`Saved as ${count} sets. The ${count === 2 ? "other one is" : "others are"} in My Worksheets.`);
+        setWorksheetStatus(`Saved as ${saved.length} sets. The ${saved.length === 2 ? "other one is" : "others are"} in My Worksheets.`);
         if (pendingWorksheetAction) finishWorksheetAction(pendingWorksheetAction);
-      } else if (first) {
-        setSavedWorksheet({ href: `/banks/${encodeURIComponent(bank)}?worksheet=${encodeURIComponent(first.id)}`, title: name, sets: count });
+      } else {
+        setSavedWorksheet({ href: `/banks/${encodeURIComponent(bank)}?worksheet=${encodeURIComponent(first.id)}`, title: worksheetName.trim(), sets: saved.length });
         setSelectedIds(new Set()); setSelectionIsExplicit(false);
         setWorksheetName(""); setWorksheetBaseline("");
         setWorksheetStatus("");
@@ -1546,13 +1545,7 @@ access: ExplorerAccess;
       }
       return true;
     } catch (error) {
-      if (!scopeIsCurrent()) return false;
-      const message = error instanceof Error ? error.message : "Worksheet could not be saved. Try again.";
-      if (savedIds.size) {
-        setSelectedIds((current) => new Set([...current].filter((id) => !savedIds.has(id))));
-        const done = order.filter((index) => splitParts[index].every((question) => savedIds.has(question.id))).length;
-        setWorksheetStatus(`Saved ${done} of ${count} sets to My Worksheets. ${message} The rest are still here, so try again.`);
-      } else setWorksheetStatus(message);
+      if (scopeIsCurrent()) setWorksheetStatus(error instanceof Error ? error.message : "Worksheets could not be saved. Try again.");
       return false;
     } finally {
       worksheetSavingRef.current = false;

@@ -12,22 +12,23 @@ import { loadBankQuestions } from "@/lib/question-fixtures";
 
 const fullAccess = { authenticated: true, bankAccess: true, canExportPdf: true };
 const paid = [{ productId: "bank_ib_sl" as const, status: "active" as const, startsAt: "2026-01-01T00:00:00Z", expiresAt: null }];
-type Write = { method: string; url: string; body: { name: string; questionIds: string[]; revision?: number } };
+type Split = { bank: string; name: string; contentMode: string; parts: string[][]; operationId: string; source?: { id: string; revision: number } };
 
-function stubFetch(writes: Write[], { failPost = 0, saved }: { failPost?: number; saved?: { id: string; ids: string[] } } = {}) {
-  let posts = 0;
+/** Scripted /api/worksheets/split responses, in order; the last one repeats. */
+function stubFetch(splits: Split[], responses: Array<{ status: number; error?: string }> = [{ status: 201 }], saved?: { id: string; ids: string[] }) {
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     const method = init?.method ?? "GET";
     if (url === "/api/worksheets" && method === "GET") return Response.json({ worksheets: [] });
-    if (url.startsWith("/api/worksheets")) {
-      if (method === "GET" && saved) return Response.json({ worksheet: { id: saved.id, bank_slug: "ib-sl", title: "Big set", question_ids: saved.ids, content_mode: "questions", revision: 3 } });
-      const body = JSON.parse(String(init?.body));
-      writes.push({ method, url, body });
-      if (method === "POST" && ++posts === failPost) return Response.json({ error: "Worksheet could not be saved" }, { status: 503 });
-      const id = method === "PATCH" ? saved!.id : `wk-${writes.length}`;
-      return Response.json({ worksheet: { id, bank_slug: "ib-sl", title: body.name.trim(), question_ids: body.questionIds, content_mode: body.contentMode, revision: 4 } }, { status: method === "POST" ? 201 : 200 });
+    if (url === "/api/worksheets/split") {
+      const body = JSON.parse(String(init?.body)) as Split;
+      splits.push(body);
+      const scripted = responses[Math.min(splits.length - 1, responses.length - 1)];
+      if (scripted.status >= 400) return Response.json({ error: scripted.error ?? "Worksheets could not be saved" }, { status: scripted.status });
+      const count = body.parts.length;
+      return Response.json({ worksheets: body.parts.map((questionIds, index) => ({ id: index === 0 && body.source ? body.source.id : `wk-${index + 1}`, bank_slug: "ib-sl", title: `${body.name.trim()} (${index + 1} of ${count})`, question_ids: questionIds, content_mode: body.contentMode, revision: index === 0 && body.source ? body.source.revision + 1 : 1 })) }, { status: 201 });
     }
+    if (url.startsWith("/api/worksheets/") && method === "GET" && saved) return Response.json({ worksheet: { id: saved.id, bank_slug: "ib-sl", title: "Big set", question_ids: saved.ids, content_mode: "questions", revision: 3 } });
     if (url === "/api/study-state") return new Response("{}", { status: 200 });
     return Response.json({ expiresIn: 600, assets: [] });
   }));
@@ -45,68 +46,92 @@ function pickFive() {
   return { dialog, questions };
 }
 
+function openEditedSet(splits: Split[], responses?: Array<{ status: number; error?: string }>) {
+  const questions = prepareQuestionsForDelivery(loadBankQuestions("ib-sl").slice(0, 4), paid);
+  const ids = [questions[0].id, questions[1].id];
+  stubFetch(splits, responses, { id: "wk-big", ids });
+  window.history.replaceState({}, "", "/banks/ib-sl?worksheet=wk-big&mode=edit");
+  render(<QuestionExplorer questions={questions} bankSlug="ib-sl" access={fullAccess} />);
+  return { questions, ids };
+}
+async function growPastLimit(questions: ReturnType<typeof prepareQuestionsForDelivery>) {
+  await waitFor(() => expect(screen.getByRole("textbox", { name: "Worksheet name" })).toHaveValue("Big set"));
+  fireEvent.click(screen.getByRole("button", { name: "+ Add questions" }));
+  fireEvent.click(screen.getAllByRole("checkbox", { name: /add question/i })[2]);
+  fireEvent.click(screen.getByRole("button", { name: "Done adding" }));
+  return questions[2].id;
+}
+
 describe("QuestionExplorer split into sets", () => {
   afterEach(() => { vi.unstubAllGlobals(); track.mockClear(); });
 
-  it("offers to split a selection bigger than one set and saves even sets in order", async () => {
-    const writes: Write[] = [];
-    stubFetch(writes);
+  it("offers to split a selection bigger than one set and saves even sets in one request", async () => {
+    const splits: Split[] = [];
+    stubFetch(splits);
     const { dialog } = pickFive();
     expect(within(dialog).getByText(/split these into 3 sets of 2, 2 and 1/i)).toBeInTheDocument();
     expect(within(dialog).queryByRole("button", { name: "Download PDF without saving" })).not.toBeInTheDocument();
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Save 3 sets" }));
     await waitFor(() => expect(screen.getByText("Saved “Mixed revision” as 3 sets in My Worksheets")).toBeInTheDocument());
-    expect(writes.map((write) => [write.method, write.body.name, write.body.questionIds.length])).toEqual([
-      ["POST", "Mixed revision (1 of 3)", 2], ["POST", "Mixed revision (2 of 3)", 2], ["POST", "Mixed revision (3 of 3)", 1],
-    ]);
-    expect(new Set(writes.flatMap((write) => write.body.questionIds)).size).toBe(5);
+    expect(splits).toHaveLength(1);
+    expect(splits[0].parts.map((part) => part.length)).toEqual([2, 2, 1]);
+    expect(new Set(splits[0].parts.flat()).size).toBe(5);
+    expect(splits[0].name).toBe("Mixed revision");
+    expect(splits[0]).not.toHaveProperty("source");
     expect(screen.getByRole("link", { name: "Open" })).toHaveAttribute("href", "/banks/ib-sl?worksheet=wk-1");
     expect(track).toHaveBeenCalledWith("worksheet_split_save", expect.objectContaining({ questionCount: 5, sets: 3, source: "save_dialog" }));
   });
 
-  it("keeps only the unsaved questions selected when a later set fails", async () => {
-    const writes: Write[] = [];
-    stubFetch(writes, { failPost: 2 });
+  it("keeps everything as it was after a failure and retries the same operation", async () => {
+    const splits: Split[] = [];
+    stubFetch(splits, [{ status: 503 }, { status: 201 }]);
     const { dialog } = pickFive();
     fireEvent.click(within(dialog).getByRole("button", { name: "Save 3 sets" }));
-    expect(await within(dialog).findByText(/saved 1 of 3 sets to my worksheets/i)).toBeInTheDocument();
-    expect(screen.getByRole("dialog", { name: /save 3 questions as 2 sets/i })).toBe(dialog);
-    const firstSaved = writes[0].body.questionIds;
-    fireEvent.click(within(dialog).getByRole("button", { name: "Save 2 sets" }));
-    await waitFor(() => expect(screen.getByText("Saved “Mixed revision” as 2 sets in My Worksheets")).toBeInTheDocument());
-    const retried = writes.slice(2).flatMap((write) => write.body.questionIds);
-    expect(retried).toHaveLength(3);
-    expect(retried.some((id) => firstSaved.includes(id))).toBe(false);
+    expect(await within(dialog).findByText("Worksheets could not be saved")).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: /save 5 questions as 3 sets/i })).toBe(dialog);
+    expect(within(dialog).getByRole("textbox", { name: "PDF name" })).toHaveValue("Mixed revision");
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save 3 sets" }));
+    await waitFor(() => expect(screen.getByText("Saved “Mixed revision” as 3 sets in My Worksheets")).toBeInTheDocument());
+    expect(splits).toHaveLength(2);
+    expect(splits[1].operationId).toBe(splits[0].operationId);
+    expect(splits[1].parts).toEqual(splits[0].parts);
   });
 
-  it("asks before splitting an edited set, creating the new sets before updating this one", async () => {
-    const questions = prepareQuestionsForDelivery(loadBankQuestions("ib-sl").slice(0, 4), paid);
-    const ids = [questions[0].id, questions[1].id];
-    const writes: Write[] = [];
-    stubFetch(writes, { saved: { id: "wk-big", ids } });
-    window.history.replaceState({}, "", "/banks/ib-sl?worksheet=wk-big&mode=edit");
-    render(<QuestionExplorer questions={questions} bankSlug="ib-sl" access={fullAccess} />);
-    await waitFor(() => expect(screen.getByRole("textbox", { name: "Worksheet name" })).toHaveValue("Big set"));
-    fireEvent.click(screen.getByRole("button", { name: "+ Add questions" }));
-    fireEvent.click(screen.getAllByRole("checkbox", { name: /add question/i })[2]);
-    fireEvent.click(screen.getByRole("button", { name: "Done adding" }));
+  it("asks before splitting an edited set and sends it as part 1 at its loaded revision", async () => {
+    const splits: Split[] = [];
+    const { questions, ids } = openEditedSet(splits);
+    const added = await growPastLimit(questions);
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     const prompt = screen.getByRole("dialog", { name: "Split into 2 sets?" });
-    expect(writes).toHaveLength(0);
+    expect(splits).toHaveLength(0);
     fireEvent.click(within(prompt).getByRole("button", { name: "Keep editing" }));
     expect(screen.queryByRole("dialog", { name: "Split into 2 sets?" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     fireEvent.click(within(screen.getByRole("dialog", { name: "Split into 2 sets?" })).getByRole("button", { name: "Split into 2 sets" }));
-    await waitFor(() => expect(writes).toHaveLength(2));
-    expect(writes.map((write) => [write.method, write.url, write.body.name, write.body.questionIds])).toEqual([
-      ["POST", "/api/worksheets", "Big set (2 of 2)", [questions[2].id]],
-      ["PATCH", "/api/worksheets/wk-big", "Big set (1 of 2)", ids],
-    ]);
-    expect(writes[1].body.revision).toBe(3);
+    await waitFor(() => expect(splits).toHaveLength(1));
+    expect(splits[0]).toEqual(expect.objectContaining({ name: "Big set", parts: [ids, [added]], source: { id: "wk-big", revision: 3 } }));
     expect(await screen.findByText("Saved as 2 sets. The other one is in My Worksheets.")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Worksheet name" })).toHaveValue("Big set (1 of 2)");
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+  });
+
+  it("keeps the prompt, the draft and the unsaved warning when the edited set changed elsewhere", async () => {
+    const splits: Split[] = [];
+    const { questions } = openEditedSet(splits, [{ status: 409, error: "Worksheet changed elsewhere; reload before saving" }]);
+    await growPastLimit(questions);
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    const prompt = screen.getByRole("dialog", { name: "Split into 2 sets?" });
+    fireEvent.click(within(prompt).getByRole("button", { name: "Split into 2 sets" }));
+    expect(await within(prompt).findByText("Worksheet changed elsewhere; reload before saving")).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Split into 2 sets?" })).toBe(prompt);
+
+    fireEvent.click(within(prompt).getByRole("button", { name: "Keep editing" }));
+    expect(screen.getByRole("textbox", { name: "Worksheet name" })).toHaveValue("Big set");
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled();
+    expect(document.querySelectorAll(".worksheet-edit-list li")).toHaveLength(3);
   });
 });
