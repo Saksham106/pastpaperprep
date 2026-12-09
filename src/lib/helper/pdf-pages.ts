@@ -5,6 +5,9 @@ import { HELPER_MAX_PDF_PAGES, type HelperFile } from "@/lib/helper/files";
 /** How long one PDF may take to open before it counts as unreadable. */
 export const PDF_READ_MS = 3_000;
 
+/** Shown when the server can't open PDFs at all (pdf.js failed to load). */
+export const PDF_UNAVAILABLE = "PDFs can't be opened right now. Attach photos of the pages instead.";
+
 type PdfJs = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
 let loading: Promise<PdfJs> | null = null;
 
@@ -19,6 +22,7 @@ let loading: Promise<PdfJs> | null = null;
 export function loadPdfJs(): Promise<PdfJs> {
   loading ??= (async () => {
     const scope = globalThis as { DOMMatrix?: unknown; pdfjsWorker?: unknown };
+    // It stays for the life of the server instance; nothing else on the server checks for DOMMatrix.
     scope.DOMMatrix ??= class DOMMatrix {
       a = 1; b = 0; c = 0; d = 1; e = 0; f = 0;
     };
@@ -80,6 +84,14 @@ export async function countPdfPages(bytes: Uint8Array, timeoutMs = PDF_READ_MS):
 export async function pdfPagesProblem(files: readonly HelperFile[], timeoutMs = PDF_READ_MS): Promise<string | null> {
   let total = 0;
   const pdfs = files.filter((file) => file.kind === "pdf");
+  if (!pdfs.length) return null;
+  try {
+    await loadPdfJs();
+  } catch (error) {
+    // Our fault, not the file's: re-saving it wouldn't help.
+    console.error("pdf.js failed to load", error);
+    return PDF_UNAVAILABLE;
+  }
   for (const file of pdfs) {
     const pages = await countPdfPages(Buffer.from(file.data, "base64"), timeoutMs);
     if (pages === null) return `"${file.name}" couldn't be read. Try saving it as a PDF again, or attach photos of the pages.`;
