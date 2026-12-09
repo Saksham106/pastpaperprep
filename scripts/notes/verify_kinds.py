@@ -1192,19 +1192,21 @@ _DIGITS = {2: "01", 8: "0-7", 10: "0-9", 16: "0-9A-Fa-f"}
 
 
 def _numerals(text, base):
-    """[(digits, marked)] for each numeral in `text` readable in `base`; marked = it carries the base as a subscript
-    (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x). Digit groups split by single spaces (1011 0110, 1001 111, B6 3F, 65 535) join up."""
+    """[(digits, marked, negative)] for each numeral in `text` readable in `base`; marked = it carries the base as a
+    subscript (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x); negative = a minus sign (- or −) comes right before it.
+    Digit groups split by single spaces (1011 0110, 1001 111, B6 3F, 65 535) join up."""
     text = str(text).replace("$", " ").replace("\\,", " ").replace("\\;", " ").replace("\\ ", " ").replace("~", " ")
     text = re.sub(r"\\(?:text|mathrm|texttt)\s*\{([^{}]*)\}", r"\1", text)
     text = re.sub("[₀-₉]+", lambda m: "_{" + "".join(_SUBSCRIPT[ch] for ch in m.group(0)) + "}", text)
     digits = _DIGITS[base]
     prefix = {2: "0b", 8: "0o", 16: "0x"}.get(base, "")
     group = {2: "{1,4}", 8: "{1,3}", 10: "{3}", 16: "{1,4}"}[base]
+    sign = r"((?<![\w.)\]])[-−])?"  # a minus sign (hyphen or U+2212), not the dash of a range like 0-255
     pattern = re.compile(
-        rf"(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
-        else rf"(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
+        rf"{sign}(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
+        else rf"{sign}(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
     )
-    return [(m.group(2).replace(" ", ""), bool(m.group(1) or m.group(3))) for m in pattern.finditer(text)]
+    return [(m.group(3).replace(" ", ""), bool(m.group(2) or m.group(4)), bool(m.group(1))) for m in pattern.finditer(text)]
 
 
 def k_base(text, truth, opts):
@@ -1217,16 +1219,17 @@ def k_base(text, truth, opts):
     if not (getattr(value, "is_integer", False) and value >= 0):
         raise ValueError(f"base truth must be a whole number >= 0, got {truth}")
     found = _numerals(text, base)
-    marked = [digits for digits, is_marked in found if is_marked]
-    alone = len(found) == 1 and re.fullmatch(r"[\s$]*[0-9A-Fa-f ]+[\s$]*", str(text)) is not None
+    marked = [(digits, negative) for digits, is_marked, negative in found if is_marked]
+    alone = len(found) == 1 and re.fullmatch(r"[\s$]*[-−]?[0-9A-Fa-f ]+[\s$]*", str(text)) is not None
     if marked:
-        digits = marked[-1]
+        digits, negative = marked[-1]
     elif found and (alone or base == 10):
-        digits = found[-1][0]
+        digits, _, negative = found[-1]
     else:
         raise ValueError(f"no base-{base} answer marked with its base in {text!r} (write it like $1011\\,0110_2$ or $B6_{{16}}$)")
-    if int(digits, base) != int(value):
-        raise AssertionError(f"{digits} (base {base}) is {int(digits, base)}, not {int(value)}")
+    got = -int(digits, base) if negative else int(digits, base)
+    if got != int(value):
+        raise AssertionError(f"{'-' if negative else ''}{digits} (base {base}) is {got}, not {int(value)}")
     if "bits" in opts and len(digits) != opts["bits"]:
         raise AssertionError(f"{digits} has {len(digits)} binary digits, not {opts['bits']}")
 
@@ -1273,13 +1276,15 @@ def k_output(published, outputs, opts, mode, tolerance=None):
     """What a code block prints (cs_run.output: the block run with the verify's python / java lines, or its SQL after
     `setup`). Python and Java must print the same. An example's answer must contain the output as one run of tokens
     (white space, commas and sentence punctuation ignored) and no other numbers; a multiple-choice option must BE the output; a numeric
-    check's value must equal the single number printed (to `dp` places when given, else exactly)."""
+    check's value must equal the single number printed (to `dp` places when given, else exactly). The two languages are
+    compared line by line with spaces kept (cs_run.lines); answers are compared as tokens, since an option or a sentence
+    shows several printed lines on one line."""
     import cs_run
     texts = [text for text in outputs.values() if text is not None]
     if not texts:
         raise ValueError("nothing ran")
-    if "python" in outputs and outputs.get("java") is not None and cs_run.tokens(outputs["python"]) != cs_run.tokens(outputs["java"]):
-        raise ValueError(f"the Python and Java versions print different output: {outputs['python']!r} vs {outputs['java']!r}")
+    if "python" in outputs and outputs.get("java") is not None and cs_run.lines(outputs["python"]) != cs_run.lines(outputs["java"]):
+        raise ValueError(f"the Python and Java versions print different output (line by line, spaces kept): {outputs['python']!r} vs {outputs['java']!r}")
     want = cs_run.tokens(texts[0])
     if mode == "numeric":
         if len(want) != 1:

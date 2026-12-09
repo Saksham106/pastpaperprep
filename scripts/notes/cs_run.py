@@ -180,6 +180,16 @@ def tokens(text):
     return out
 
 
+def lines(text):
+    """Printed output as its lines, for comparing the Python and Java runs: Windows line ends read as \\n and one final
+    newline dropped; every other line break and space kept (two lines never equal one, a padded line never equals a
+    trimmed one). Only True/False as whole words compare case-blind, since Python and Java spell them differently."""
+    text = str(text).replace("\r\n", "\n")
+    if text.endswith("\n"):
+        text = text[:-1]
+    return [re.sub(r"\b(True|False)\b", lambda m: m.group(0).lower(), line) for line in text.split("\n")]
+
+
 def contains_run(haystack, needle):
     if not needle:
         return False

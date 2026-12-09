@@ -617,7 +617,7 @@
         {
           "type": "code",
           "id": "code-load-scores",
-          "python": "def load_scores(file_name):\n    file = None\n    try:\n        file = open(file_name)\n        print(\"First line:\", file.readline().strip())\n    except FileNotFoundError:\n        print(\"Cannot find\", file_name)\n    finally:\n        if file is not None:\n            file.close()\n        print(\"Load attempt finished\")",
+          "python": "def load_scores(file_name):\n    file = None\n    try:\n        file = open(file_name)\n        print(\"First line:\", file.readline().rstrip(\"\\n\"))\n    except FileNotFoundError:\n        print(\"Cannot find\", file_name)\n    finally:\n        if file is not None:\n            file.close()\n        print(\"Load attempt finished\")",
           "java": "public static void loadScores(String fileName) {\n    Scanner reader = null;\n    try {\n        reader = new Scanner(new File(fileName));\n        System.out.println(\"First line: \" + reader.nextLine());\n    } catch (FileNotFoundException e) {\n        System.out.println(\"Cannot find \" + fileName);\n    } finally {\n        if (reader != null) {\n            reader.close();\n        }\n        System.out.println(\"Load attempt finished\");\n    }\n}",
           "caption": "The finally block closes the file, if it was opened, and always reports."
         },

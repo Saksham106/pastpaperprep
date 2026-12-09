@@ -53,6 +53,16 @@ def test_base_rejects_wrong_values_and_lengths():
     wrong("base", "4 + 1", r"$101_2$", base=2, bits=8)
 
 
+def test_base_checks_the_sign():
+    wrong("base", "128 + 64 + 16 + 2 + 1", r"$-211$", base=10)
+    wrong("base", "128 + 64 + 16 + 2 + 1", "So 1101 0011₂ = −211", base=10)
+    wrong("base", "11*16 + 6", r"$-B6_{16}$", base=16)
+    wrong("base", "128 + 64 + 16 + 2 + 1", "−211", base=10)  # an option that is the numeral alone
+    passes("base", "128 + 64 + 16 + 2 + 1", "So 1101 0011₂ = 211", base=10)
+    passes("base", "2**8 - 1", "The range is 0-255", base=10)  # a range's dash is not a sign
+    wrong("base", "128 + 64 + 16 + 2 + 2", "211", base=10)
+
+
 def test_base_needs_a_marked_answer_in_prose():
     fails(lambda: passes("base", "2*91", "The answer is 10110110 in binary", base=2), ValueError)
 
@@ -148,6 +158,16 @@ def test_code_that_crashes_fails_the_gate():
 def test_python_and_java_must_agree():
     fails(lambda: vk.check({"kind": "output", "truth": "x"}, "1", outputs={"python": "1\n", "java": "2\n"}, mode="choice"), ValueError)
     vk.check({"kind": "output", "truth": "x"}, "True", outputs={"python": "True\n", "java": "true\n"}, mode="choice")
+
+
+def test_python_and_java_must_agree_line_by_line_with_spaces():
+    agree = lambda py, java: vk.check({"kind": "output", "truth": "x"}, "1 Mill Road", outputs={"python": py, "java": java}, mode="example")
+    fails(lambda: agree("1 Mill Road\n", "1  Mill Road \n"), ValueError)  # a padded line is not the trimmed one
+    fails(lambda: agree("1 Mill Road\n", "1\nMill Road\n"), ValueError)  # two lines are not one
+    fails(lambda: agree("1 Mill Road\n", "1 Mill Road\n\n"), ValueError)  # an extra blank line counts
+    agree("1 Mill Road\n", "1 Mill Road\r\n")  # only the final newline (and Windows line ends) are dropped
+    agree("1 Mill Road", "1 Mill Road\n")
+    assert cs_run.lines("a \n\nb\n") == ["a ", "", "b"]
 
 
 def test_sql_runs_in_sqlite():

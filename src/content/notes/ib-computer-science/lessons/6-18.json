@@ -290,7 +290,7 @@
         {
           "type": "code",
           "id": "code-show-lines",
-          "python": "def show_lines(file_name):\n    data = open(file_name, \"r\")\n    number = 1\n    line = data.readline()\n    while line != \"\":\n        print(number, line.strip())\n        number = number + 1\n        line = data.readline()\n    data.close()",
+          "python": "def show_lines(file_name):\n    data = open(file_name, \"r\")\n    number = 1\n    line = data.readline()\n    while line != \"\":\n        print(number, line.rstrip(\"\\n\"))\n        number = number + 1\n        line = data.readline()\n    data.close()",
           "java": "public static void showLines(String fileName) throws IOException {\n    BufferedReader data = new BufferedReader(new FileReader(fileName));\n    int number = 1;\n    String line = data.readLine();\n    while (line != null) {\n        System.out.println(number + \" \" + line);\n        number = number + 1;\n        line = data.readLine();\n    }\n    data.close();\n}",
           "caption": "Prints each line of a file with its line number."
         },
@@ -300,7 +300,7 @@
         },
         {
           "type": "text",
-          "text": "Python's `readline()` keeps the newline at the end of each line, so `strip()` removes it before printing. Java's `readLine()` leaves it out. A blank line is not the end of the file: Python reads it as `\"\\n\"`, and Java as `\"\"`."
+          "text": "Python's `readline()` keeps the newline at the end of each line, so `rstrip(\"\\n\")` removes it before printing (`strip()` would also remove spaces at the ends). Java's `readLine()` leaves it out. A blank line is not the end of the file: Python reads it as `\"\\n\"`, and Java as `\"\"`."
         },
         {
           "type": "text",
@@ -660,7 +660,7 @@
         {
           "type": "code",
           "id": "code-copy-passes",
-          "python": "def copy_passes(source, target, pass_mark):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if int(line) >= pass_mark:\n            writer.write(line.strip() + \"\\n\")\n            count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()\n    return count",
+          "python": "def copy_passes(source, target, pass_mark):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if int(line) >= pass_mark:\n            writer.write(line.rstrip(\"\\n\") + \"\\n\")\n            count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()\n    return count",
           "java": "public static int copyPasses(String source, String target, int passMark) throws IOException {\n    Scanner reader = new Scanner(new File(source));\n    FileWriter writer = new FileWriter(target);\n    int count = 0;\n    while (reader.hasNextLine()) {\n        String line = reader.nextLine();\n        if (Integer.parseInt(line) >= passMark) {\n            writer.write(line + \"\\n\");\n            count = count + 1;\n        }\n    }\n    reader.close();\n    writer.close();\n    return count;\n}",
           "caption": "Answer to the example above: copies every passing score to a new file."
         },
@@ -688,7 +688,7 @@
         {
           "type": "code",
           "id": "code-copy-field",
-          "python": "def copy_field(source, target, field):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if count % 3 == field:\n            writer.write(line.strip() + \"\\n\")\n        count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()",
+          "python": "def copy_field(source, target, field):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if count % 3 == field:\n            writer.write(line.rstrip(\"\\n\") + \"\\n\")\n        count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()",
           "java": "public static void copyField(String source, String target, int field) throws IOException {\n    Scanner reader = new Scanner(new File(source));\n    FileWriter writer = new FileWriter(target);\n    int count = 0;\n    while (reader.hasNextLine()) {\n        String line = reader.nextLine();\n        if (count % 3 == field) {\n            writer.write(line + \"\\n\");\n        }\n        count = count + 1;\n    }\n    reader.close();\n    writer.close();\n}",
           "caption": "Copies one field of every three-line record to a new file."
         },
