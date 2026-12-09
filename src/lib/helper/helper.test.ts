@@ -129,8 +129,8 @@ describe("prompt building", () => {
 
   it("asks for short replies by default and explains topics without asking for the course first", () => {
     // Owner 2026-12-09: replies were long (chat median ~390 output tokens) and students skim them.
-    expect(PEPPER_SYSTEM_PROMPT).toContain("Short by default. Answer in your first sentence");
-    expect(PEPPER_SYSTEM_PROMPT).toContain("Go longer only when the request needs it");
+    // The goal and why, not a list of things to cut: Pepper judges what each reply needs.
+    expect(PEPPER_SYSTEM_PROMPT).toContain("Match the length to what was asked");
     expect(PEPPER_SYSTEM_PROMPT).toContain("explain it straight away");
   });
 });
