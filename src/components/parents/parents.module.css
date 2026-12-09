@@ -63,14 +63,20 @@
 @keyframes sheetIn { from { opacity: 0; transform: translateY(8px) scale(.985); } }
 @media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } }
 .dialog h2 { margin: 0 0 2px; padding-right: 32px; font-family: var(--font-serif); font-weight: 400; font-size: 1.55rem; line-height: 1.2; }
-.planRow { display: grid; gap: 2px; margin: 18px 0 6px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-.planRow strong { color: var(--ink); font-size: 1rem; }
-.planRow span { color: var(--muted); font-size: .88rem; }
+.planRow { display: grid; gap: 4px; margin: 18px 0 4px; padding: 16px 18px; border-radius: 14px; background: var(--cobalt-soft); }
+.planRowName { color: var(--ink); font-size: .95rem; font-weight: 700; }
+.planRowPrice { color: var(--muted); font-size: .95rem; }
+.planRowPrice strong { margin-right: 2px; color: var(--ink); font: 400 2rem/1.1 var(--font-serif); letter-spacing: -.02em; }
+.planRowSub { color: var(--muted); font-size: .88rem; }
+.quiet { min-height: 40px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.quiet:hover { background: var(--paper); }
+.quiet:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.quiet:disabled { opacity: .6; cursor: default; }
 .field { display: grid; gap: 6px; margin-top: 14px; color: var(--ink); font-size: .9rem; font-weight: 600; }
 .hint { margin-top: -4px; color: var(--muted); font-size: .8rem; font-weight: 400; }
 .field input { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; font-size: 1rem; transition: border-color .15s ease, box-shadow .15s ease; }
 .field input:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-soft); }
-.actions { display: grid; gap: 10px; margin-top: 18px; }
+.actions { display: grid; gap: 4px; margin-top: 20px; }
 .banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--success-soft); font-size: .92rem; }
 .banner .lede { margin: 2px 0 0; font-size: .85rem; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 16px; color: var(--muted); font-size: .88rem; }

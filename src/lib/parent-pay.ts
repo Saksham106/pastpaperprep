@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { BANK_CATALOG } from "@/lib/catalog";
 import {
-  EXAM_PASS_MAX_MONTHS, examPassMonths, examPassSession, examPassTotalCents, formatExamPassDate, formatPassCents, resolveExamPass,
+  EXAM_PASS_MAX_MONTHS, examPassMonths, examPassPerMonthCents, examPassSession, examPassTotalCents, formatExamPassDate, formatPassCents, resolveExamPass,
   type ExamPassProductId, type ExamPassSessionId, type ResolvedExamPass,
 } from "@/lib/exam-pass";
 import { formatPrice, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
@@ -98,19 +98,22 @@ export function describeParentPlan(snapshot: ParentPlanSnapshot, now = new Date(
     const session = examPassSession(snapshot.passSession)!;
     const all = snapshot.productId === "exam_pass_all";
     const months = Math.min(examPassMonths(session, now), EXAM_PASS_MAX_MONTHS);
-    const priceCents = examPassTotalCents(all ? "all" : snapshot.selectedBankIds.length, months);
+    const banks = all ? "all" as const : snapshot.selectedBankIds.length;
+    const priceCents = examPassTotalCents(banks, months);
     const one = !all && snapshot.selectedBankIds.length === 1;
-    const amount = formatPassCents(priceCents);
+    // As on the pass cards: the monthly rate big, the one payment under it.
+    const amount = formatPassCents(examPassPerMonthCents(banks, months));
+    const until = formatExamPassDate(session.accessUntil);
     return {
       title: all ? "Exam pass · All Access" : one ? `Exam pass · ${bankNameBySlug(snapshot.selectedBankIds[0])}` : `Exam pass · ${snapshot.selectedBankIds.length} question banks`,
       detail: `${all ? ALL_BANKS_DETAIL.slice(0, -1) : one ? "One question bank" : snapshot.selectedBankIds.map(bankNameBySlug).join(", ")}, for ${session.label} exams.`,
       priceCents,
-      priceLabel: `${amount} one payment`,
-      billingLabel: `Access until ${formatExamPassDate(session.accessUntil)}`,
+      priceLabel: `${amount} a month`,
+      billingLabel: `${formatPassCents(priceCents)} once`,
       intervalLabel: "Exam pass",
       amount,
-      amountSuffix: "one payment",
-      billingLine: `Access until ${formatExamPassDate(session.accessUntil)} · never renews`,
+      amountSuffix: "a month",
+      billingLine: `${formatPassCents(priceCents)} once · until ${until}`,
     };
   }
   const count = snapshot.productId === "bundle_all" ? 6 : snapshot.productId === "bundle_custom" ? snapshot.selectedBankIds.length : 1;
