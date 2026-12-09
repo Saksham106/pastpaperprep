@@ -97,7 +97,7 @@
       "prompt": "A cyclist travels $\\pu{750 m}$ in $\\pu{150 s}$. Calculate the average speed in $\\text{m s}^{-1}$, to 2 significant figures.",
       "hint": "Speed is distance divided by time.",
       "answer": {
-        "value": 5.0,
+        "value": 5,
         "tolerance": 0.05
       },
       "explain": "$v = \\frac{750}{150} = \\pu{5.0 m s-1}$.",
@@ -357,7 +357,7 @@
             "Reaction time adds about 0.2 s of error to the total, however long it is.",
             "Shared over 25 oscillations, that is under 0.01 s each, tiny compared with the period."
           ],
-          "answer": "$T = \\frac{31.5}{25} = 1.26\\text{ s}$",
+          "answer": "Reaction time, about $\\pu{0.2 s}$, affects the total only once. Spread over 25 oscillations it is under $\\pu{0.01 s}$ per period, so the percentage uncertainty is 25 times smaller than timing one oscillation. $T = \\frac{31.5}{25} = 1.26\\text{ s}$",
           "video": null,
           "verify": {
             "kind": "exact",
@@ -398,56 +398,60 @@
         },
         {
           "type": "check",
-          "id": "check-coin-thickness",
-          "prompt": "Which instrument should you use to measure the thickness of a coin, about 2 mm, to the nearest 0.01 mm?",
-          "hint": "Compare each instrument's resolution with 0.01 mm.",
+          "id": "check-pipe-diameter",
+          "prompt": "A student must record the internal diameter of a copper pipe, about $\\pu{22 mm}$, to the nearest $\\pu{0.1 mm}$. Which method should they use?",
+          "hint": "Check each method's resolution, and whether it measures the inside of the pipe.",
           "options": [
             {
-              "text": "micrometer screw gauge",
+              "text": "vernier calipers",
               "correct": true
             },
             {
-              "text": "metre rule",
+              "text": "a micrometer screw gauge",
               "correct": false
             },
             {
-              "text": "tape measure",
+              "text": "a 30 cm ruler, averaging five readings",
               "correct": false
             },
             {
-              "text": "protractor",
+              "text": "a tape measure wrapped round the pipe",
               "correct": false
             }
           ],
-          "explain": "A micrometer reads to 0.01 mm; a rule or tape only to 1 mm.",
+          "explain": "Vernier calipers read to $\\pu{0.1 mm}$ and have inside jaws for an internal width. A micrometer is precise enough, but its jaws only close on the outside of an object. Averaging ruler readings reduces scatter, not the $\\pu{1 mm}$ resolution, and a tape round the pipe measures the outside.",
           "verify": {
             "kind": "choice",
-            "truth": "micrometer screw gauge"
+            "truth": "vernier calipers"
           }
         },
         {
           "type": "check",
           "id": "check-voltmeter",
-          "prompt": "How should a voltmeter be connected to measure the potential difference across a lamp?",
-          "hint": "A voltmeter compares the two ends of the component.",
+          "prompt": "A cell, a variable resistor and a lamp are connected in series. To find the lamp's resistance, how should the two meters be connected?",
+          "hint": "Each meter must measure the lamp alone: one the charge flowing through it, the other the difference between its two ends.",
           "options": [
             {
-              "text": "in parallel with the lamp",
+              "text": "ammeter in series with the lamp; voltmeter in parallel across the lamp",
               "correct": true
             },
             {
-              "text": "in series with the lamp",
+              "text": "ammeter in parallel across the lamp; voltmeter in series with the lamp",
               "correct": false
             },
             {
-              "text": "in series with the cell, on the far side of the circuit",
+              "text": "ammeter in series with the lamp; voltmeter in parallel across the cell",
+              "correct": false
+            },
+            {
+              "text": "ammeter and voltmeter both in series with the lamp",
               "correct": false
             }
           ],
-          "explain": "A voltmeter goes across the lamp, in parallel. An ammeter goes in series.",
+          "explain": "The ammeter goes in series so the lamp's current passes through it, and the voltmeter goes across the lamp's two ends. A voltmeter across the cell reads the p.d. across the lamp and the variable resistor together, which is too large.",
           "verify": {
             "kind": "choice",
-            "truth": "in parallel with the lamp"
+            "truth": "ammeter in series with the lamp; voltmeter in parallel across the lamp"
           }
         }
       ]
@@ -1020,5 +1024,5 @@
     "\"Suggest\" a precaution: give the control measure and the hazard it deals with, joined by \"because\".",
     "Give every final answer with a unit, in scientific notation when it is very large or small, and to the significant figures of the least precise datum (decimal places for sums and differences)."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

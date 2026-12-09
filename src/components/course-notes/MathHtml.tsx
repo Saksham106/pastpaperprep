@@ -99,6 +99,8 @@ function fallback(tex: string | undefined, text: string | undefined, links: Prop
         return node.value;
       case "math":
         return <code key={i}>{node.tex}</code>;
+      case "code":
+        return <code key={i}>{node.value}</code>;
       case "term":
         return node.label;
       case "lesson": {

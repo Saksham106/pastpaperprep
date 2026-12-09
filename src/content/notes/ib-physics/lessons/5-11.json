@@ -243,6 +243,25 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-plutonium-binding-energy",
+          "question": "A plutonium-239 nucleus absorbs a neutron and splits: $^{1}_{0}\\text{n} + {}^{239}_{94}\\text{Pu} \\rightarrow {}^{134}_{52}\\text{Te} + {}^{104}_{42}\\text{Mo} + 2\\,{}^{1}_{0}\\text{n}$. The binding energies per nucleon are plutonium-239: 7.56 MeV, tellurium-134: 8.38 MeV, molybdenum-104: 8.56 MeV. Determine the energy released, in MeV.",
+          "steps": [
+            "Total binding energy before: only the plutonium nucleus is bound. $239 \\times 7.56 = 1806.84\\ \\text{MeV}$.",
+            "Total binding energy after: $134 \\times 8.38 + 104 \\times 8.56 = 1122.92 + 890.24 = 2013.16\\ \\text{MeV}$.",
+            "Free neutrons have no binding energy, because there is nothing for them to be bound to. So the neutrons on either side add nothing.",
+            "Energy released: $2013.16 - 1806.84 = 206.32\\ \\text{MeV}$. Round to 3 significant figures, like the data."
+          ],
+          "answer": "$E \\approx 206\\ \\text{MeV}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "134*8.38 + 104*8.56 - 239*7.56",
+            "sf": 3,
+            "unit": "MeV"
+          }
+        },
+        {
           "type": "check",
           "id": "check-neutrons-lanthanum",
           "prompt": "A uranium-235 nucleus absorbs one neutron and splits into lanthanum-147 and bromine-87, plus some neutrons. How many neutrons are released?",
@@ -756,5 +775,5 @@
     "In 1A, match each part to its one job: moderator slows neutrons, control rods absorb them, heat exchanger transfers energy, shielding absorbs radiation.",
     "\"Explain\" a chain reaction: neutrons from one fission cause further fissions; steady means exactly one per fission on average."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 28
 }

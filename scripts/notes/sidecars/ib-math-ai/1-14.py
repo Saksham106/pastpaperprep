@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-from sympy import Matrix, Rational, simplify
+from sympy import Matrix, Rational, expand, simplify, symbols, sympify
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from mathparse import parse_matrices  # noqa: E402
@@ -60,6 +60,32 @@ def product_order(a, b):
     return order(a[0], b[1])
 
 
+_NONCOMMUTING = dict(zip("ABCD", symbols("A B C D", commutative=False)))
+_FACTOR_END, _FACTOR_START = r"[A-D0-9)]", r"[A-D(]"
+
+
+def _noncommutative(side):
+    """One side of a matrix identity (`(A + B)^{2}`, `A(B + C)D`) as a SymPy expression in non-commuting A, B, C, D, with
+    every implied product written out in the order printed, so AB and BA stay different."""
+    text = re.sub(r"\\left|\\right|\s+", "", side)
+    text = re.sub(r"\^\{(\d+)\}", r"**\1", text)
+    if re.search(r"[^A-D0-9()+\-*]", text):
+        raise ValueError(f"{side!r} is not a sum of products of A, B, C and D")
+    text = re.sub(rf"(?<={_FACTOR_END})(?={_FACTOR_START})", "*", text)
+    return sympify(text, locals=_NONCOMMUTING)
+
+
+def always_true(tex):
+    """The published option is an identity that holds for ALL square matrices of one order: both sides expand to the
+    same non-commutative polynomial. An identity that needs AB = BA (or anything else) is a wrong answer."""
+    body = tex.strip().strip("$")
+    if body.count("=") != 1:
+        raise ValueError(f"{tex!r} is not one equation")
+    left, right = body.split("=")
+    if expand(_noncommutative(left) - _noncommutative(right)) != 0:
+        raise AssertionError(f"{tex!r} is not true for all matrices")
+
+
 def q(text):
     """An exact decimal from its text, so 3.20 is 16/5."""
     return Rational(text)
@@ -79,6 +105,8 @@ P_CINEMA = Matrix([[11, 7, 9]])
 W1 = Matrix([[120, 95], [64, 80], [30, 22]])
 W2 = Matrix([[134, 88], [70, 91], [25, 30]])
 A_INV = Matrix([[5, 3], [4, 2]])
+A_CAFE = Matrix([[3, 1], [2, 4]])  # columns order 1, order 2; rows teas, coffees
+B_CAFE = Matrix([[q("13.50"), q("15.00")]])
 K_ROAD = Matrix([[3, 1], [5, 2]])
 ROAD = Matrix([[18, 1], [15, 4]])  # columns RO, AD with A = 1, ..., Z = 26
 K_MAPS = Matrix([[2, 3], [1, 2]])
@@ -95,8 +123,12 @@ CHECKS = {
     "ex-pizza-prices": matrices(q("1.06") * PIZZA),
     "ex-furniture-suppliers": matrices(ORDER * (M_FURN * C_FURN)),
     "ex-swap-order": matrices(A_SWAP * B_SWAP, B_SWAP * A_SWAP),
+    # A, B, C, D are 2 x 2 matrices: the option must hold without AB = BA
+    "check-always-true": always_true,
     "ex-cinema-two-weeks": matrices(P_CINEMA * (W1 + W2)),
     "ex-inverse-2x2": matrices(A_INV.inv()),
+    # X A = B with X = (t  c) the tea and coffee prices: X = B A^-1, inverse on the right
+    "ex-cafe-orders": matrices(B_CAFE * A_CAFE.inv()),
     # system 4x - y = 9, x + 3y = 12: coefficients row by row
     "check-coefficient-matrix": matrices(Matrix([[4, -1], [1, 3]])),
     "ex-encode-road": matrices(K_ROAD * ROAD),

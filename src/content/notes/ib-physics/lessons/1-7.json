@@ -73,18 +73,19 @@
     },
     {
       "type": "check",
-      "id": "before-cart-energy",
-      "prompt": "A $\\pu{2.0 kg}$ cart moves at $\\pu{3.0 m s-1}$. What is its kinetic energy, in joules? Give 2 significant figures.",
-      "hint": "Use $E_\\text{k} = \\tfrac{1}{2}mv^{2}$. Square the speed first.",
+      "id": "before-ball-rebound",
+      "prompt": "A $\\pu{0.40 kg}$ ball hits a wall at $\\pu{5.0 m s-1}$ and bounces straight back at $\\pu{3.0 m s-1}$. Taking its first direction as positive, what is its change in momentum, in $\\pu{kg m s-1}$? Give 2 significant figures, with the sign.",
+      "hint": "Change in momentum is $mv - mu$. Give each velocity its sign first.",
       "answer": {
-        "value": 9.0,
+        "value": -3.2,
         "tolerance": 0.05
       },
-      "explain": "$E_\\text{k} = \\tfrac{1}{2}(2.0)(3.0)^{2} = \\pu{9.0 J}$. Revise it in {{lesson:1.10}}.",
+      "explain": "$\\Delta p = mv - mu = 0.40 \\times (-3.0) - 0.40 \\times 5.0 = \\pu{-3.2 kg m s-1}$. Forgetting the sign of the rebound gives $\\pu{-0.80 kg m s-1}$. Revise it in {{lesson:1.6}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "Rational(1, 2)*2.0*3.0**2",
-        "sf": 2
+        "truth": "0.40*(-3.0) - 0.40*5.0",
+        "sf": 2,
+        "signed": true
       }
     },
     {
@@ -278,6 +279,10 @@
           "text": "Total energy is always conserved. But kinetic energy can be transferred to [[internal-energy|internal energy]] (the bodies warm up), sound and permanent deformation."
         },
         {
+          "type": "text",
+          "text": "Kinetic energy is the energy a body has because it is moving. It depends on the mass and the square of the speed, so doubling the speed gives four times the energy. {{lesson:1.10}} covers it in full."
+        },
+        {
           "type": "formula",
           "tex": "E_\\text{k} = \\tfrac{1}{2}mv^{2} = \\frac{p^{2}}{2m}",
           "tag": "booklet",
@@ -467,7 +472,7 @@
           "check": {
             "type": "check",
             "id": "check-spring-energy",
-            "prompt": "Now you try: all the elastic potential energy stored in the spring becomes kinetic energy of the trolleys. How much energy did the spring store?",
+            "prompt": "Now you try: all the energy stored in the compressed spring becomes kinetic energy of the trolleys. How much energy did the spring store?",
             "hint": "Add the kinetic energies of both trolleys. Kinetic energy is never negative.",
             "options": [
               {

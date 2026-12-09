@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.1",
+  "slug": "benefits-of-international-trade",
+  "title": "The benefits of international trade",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Countries trade because it brings competition, lower prices, more choice, resources they lack, foreign currency, bigger markets and [[economies-of-scale|economies of scale]], so resources are used more efficiently. Under [[free-trade|free trade]] a small country takes the [[world-price|world price]] as given. When that price is below its own equilibrium price it buys [[imports|imports]]; when it is above, it sells [[exports|exports]]. Consumers and producers don't gain equally, which is where the evaluation starts.",
+  "goals": [
+    {
+      "text": "Explain the benefits of international trade, each as a full chain from trade to the gain.",
+      "bullets": [
+        "4.1.1"
+      ]
+    },
+    {
+      "text": "Draw the free-trade diagram for an imported good, where the [[world-price|world price]] lies below the price without trade.",
+      "bullets": [
+        "4.1.D1"
+      ]
+    },
+    {
+      "text": "Draw the free-trade diagram for an exported good, where the world price lies above the price without trade.",
+      "bullets": [
+        "4.1.D1"
+      ]
+    },
+    {
+      "text": "Evaluate who gains and who loses from free trade, using stakeholders, time and real-world examples.",
+      "bullets": [
+        "4.1.1",
+        "4.1.D1"
+      ]
+    },
+    {
+      "text": "Calculate, from a diagram, the quantity of imports or exports, import expenditure and export revenue.",
+      "bullets": [
+        "4.1.C1"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "2.3",
+    "2.4",
+    "3.12"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "benefits of trade",
+    "why countries trade",
+    "free trade diagram",
+    "world price diagram",
+    "import expenditure calculation",
+    "export revenue calculation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-equilibrium",
+      "prompt": "A market has this schedule: $\\begin{array}{c|c|c} \\text{Price (dollars)} & \\text{Quantity demanded} & \\text{Quantity supplied} \\\\ \\hline 4 & 90 & 30 \\\\ 6 & 70 & 50 \\\\ 8 & 60 & 60 \\\\ 10 & 50 & 75 \\end{array}$ What is the equilibrium price?",
+      "hint": "Find the row where buyers and sellers want the same quantity.",
+      "options": [
+        {
+          "text": "8 dollars",
+          "correct": true
+        },
+        {
+          "text": "6 dollars",
+          "correct": false
+        },
+        {
+          "text": "10 dollars",
+          "correct": false
+        }
+      ],
+      "explain": "At 8 dollars both quantities are 60. At 6 dollars there is excess demand; at 10 dollars excess supply. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "8 dollars"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-exports-flow",
+      "prompt": "In the circular flow of income, what are exports?",
+      "hint": "Ask who pays for exports, and where that money goes.",
+      "options": [
+        {
+          "text": "an injection: foreign spending flows in",
+          "correct": true
+        },
+        {
+          "text": "a leakage: spending flows out of the country",
+          "correct": false
+        },
+        {
+          "text": "neither, because the goods leave the country",
+          "correct": false
+        }
+      ],
+      "explain": "Foreign buyers pay domestic firms, so income flows in. Imports are the leakage. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an injection: foreign spending flows in"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-consumer-surplus",
+      "prompt": "The price of a good falls and buyers buy more. What happens to consumer surplus?",
+      "hint": "Consumer surplus is the area below demand and above the price.",
+      "options": [
+        {
+          "text": "it rises",
+          "correct": true
+        },
+        {
+          "text": "it falls",
+          "correct": false
+        },
+        {
+          "text": "it stays the same, because demand has not shifted",
+          "correct": false
+        }
+      ],
+      "explain": "Buyers pay less for each unit and buy more units, so the area grows. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it rises"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-trade",
+      "heading": "Why countries trade: benefits for consumers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop in Norway sells bananas all year and phones built in Asia. None could be made at home as cheaply, or at all. That is international trade: buying [[imports|imports]] from, and selling [[exports|exports]] to, other countries."
+        },
+        {
+          "type": "definition",
+          "term": "free trade",
+          "statement": "International trade in which governments place no barriers, such as tariffs, quotas, subsidies to domestic producers or administrative rules, on the goods and services that cross borders.",
+          "plain": "Buying and selling across borders with no taxes or limits in the way."
+        },
+        {
+          "type": "text",
+          "text": "Trade has grown with [[globalization|globalization]]. Each benefit below is possible, not certain, so give each its chain from trade to the gain."
+        },
+        {
+          "type": "text",
+          "text": "1. Competition. Domestic firms now face foreign rivals, so they must cut costs and improve quality, or lose sales."
+        },
+        {
+          "type": "text",
+          "text": "2. Lower prices. Goods come from lower-cost producers and competition squeezes profit margins, so consumers pay less and their real incomes rise."
+        },
+        {
+          "type": "text",
+          "text": "3. Choice. Consumers can buy goods not made at home, so more of their wants are met."
+        },
+        {
+          "type": "check",
+          "id": "check-benefit-case",
+          "prompt": "Foreign firms were allowed to sell washing machines in Velmara. $\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Brands on sale} & 2 & 9 \\\\ \\text{Average price (dollars)} & 640 & 470 \\\\ \\text{Domestic firms' average cost (dollars)} & 590 & 430 \\end{array}$ Which change shows that competition made domestic firms more efficient?",
+          "hint": "Efficiency is about what it costs a firm to produce, not what buyers pay.",
+          "options": [
+            {
+              "text": "average cost fell from 590 to 430 dollars",
+              "correct": true
+            },
+            {
+              "text": "brands rose from 2 to 9",
+              "correct": false
+            },
+            {
+              "text": "the average price fell from 640 to 470 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "A lower average cost means fewer resources per machine. More brands is the choice benefit; the lower price could come from cheaper imports alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "average cost fell from 590 to 430 dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "producers-economy",
+      "heading": "Benefits for producers and the whole economy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car maker in a country of 5 million people sells only a few thousand cars at home. Selling abroad lets it build far more, and each car costs less."
+        },
+        {
+          "type": "definition",
+          "term": "economies of scale",
+          "statement": "Falls in long-run average cost (cost per unit) that a firm or industry gains as it increases its scale of production, for example through bulk buying, specialized machinery or spreading fixed costs over more units.",
+          "plain": "The bigger the operation, the cheaper each unit is to make."
+        },
+        {
+          "type": "text",
+          "text": "4. Resources. Countries buy resources they lack (oil, minerals, machinery), so firms can make goods they otherwise could not."
+        },
+        {
+          "type": "text",
+          "text": "5. Foreign exchange. Exports earn foreign currency, so the country can pay for imports, including capital goods."
+        },
+        {
+          "type": "text",
+          "text": "6. Larger markets. Firms sell to the world, not just the home market, so demand for their output rises."
+        },
+        {
+          "type": "text",
+          "text": "7. Economies of scale. Larger output spreads fixed costs, so average cost falls, so prices can fall too."
+        },
+        {
+          "type": "text",
+          "text": "8. More efficient resource allocation. Each country concentrates on goods it makes at relatively low cost and imports the rest, so resources move to their most productive uses."
+        },
+        {
+          "type": "text",
+          "text": "9. More efficient production. Competition and foreign technology push firms to cut waste, so more output comes from the same inputs."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you explain point 8 with comparative advantage: countries gain by specializing where their opportunity cost is lower.",
+          "lesson": "4.2"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-benefits-10",
+          "question": "Explain how international trade can benefit a country's consumers and its firms. [10]",
+          "steps": [
+            "Plan, define: international trade; free trade.",
+            "Plan, consumers: lower prices and more choice, with the free-trade import diagram (next section).",
+            "Plan, firms: larger markets, then economies of scale.",
+            "Plan, the economy (a second diagram if you are stuck): exports are an injection, so net exports rise, AD shifts right on an AD/AS diagram and real GDP rises ({{lesson:3.3}}).",
+            "Write a full paragraph for each group. The one for firms is below."
+          ],
+          "answer": "Paragraph for firms: Trade lets domestic firms sell to buyers abroad as well as at home, so their market is larger. Demand for their output rises, so they increase production. Fixed costs such as design and machinery are spread over more units, and inputs are bought in bulk, so they gain economies of scale and long-run average cost falls. (9–10 band: theory clearly explained as a chain, terms used throughout.)\n\nA second diagram: exports are an injection into the circular flow. If exports rise by more than imports, net exports (X − M) rise, so aggregate demand increases and AD shifts right on an AD/AS diagram, raising real GDP in the short run.\n\nConclusion: trade benefits consumers through lower prices and wider choice, and firms through larger markets and lower average costs. (9–10 band: the question's demands met, both groups it names addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "firms: larger markets, more output, economies of scale, lower average cost; consumers: lower prices, more choice; economy: net exports raise AD, AD shifts right, real GDP rises",
+            "requires": [
+              "larger",
+              "economies of scale",
+              "average cost falls",
+              "lower prices",
+              "choice",
+              [
+                "AD shifts right",
+                "aggregate demand increases"
+              ],
+              "real GDP"
+            ],
+            "forbids": [
+              "everyone gains",
+              "always benefits"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broken-chain",
+          "prompt": "Which chain of reasoning about a benefit of trade is complete and correct?",
+          "hint": "A full chain names the cause, the mechanism and the effect.",
+          "options": [
+            {
+              "text": "Exports raise output, so fixed costs are spread over more units, so average cost falls.",
+              "correct": true
+            },
+            {
+              "text": "Trade brings economies of scale, so the country is better off.",
+              "correct": false
+            },
+            {
+              "text": "Imports raise the price of goods, so consumers have more choice.",
+              "correct": false
+            }
+          ],
+          "explain": "The second skips the mechanism. The third is wrong at the first link: imports from lower-cost producers usually lower prices.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Exports raise output, so fixed costs are spread over more units, so average cost falls."
+          }
+        }
+      ]
+    },
+    {
+      "id": "imports-diagram",
+      "heading": "Free trade with imports: world price below the domestic price",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Without trade, rice in Kestria sells at whatever its own farmers and consumers settle on. Open the border and rice arrives from the world market more cheaply."
+        },
+        {
+          "type": "definition",
+          "term": "world price",
+          "statement": "The price at which a good is bought and sold on international markets; a country too small to affect it can buy or sell any quantity at this price, so world supply to it, and world demand for its exports, are perfectly elastic.",
+          "plain": "The going price on the world market, which a small country has to accept."
+        },
+        {
+          "type": "text",
+          "text": "The diagram assumes a small country with no transport costs or trade barriers. So world supply to it is a horizontal line, Sworld, at the world price Pw: [[perfectly-elastic|perfectly elastic]]. Where Ddomestic and Sdomestic cross is the [[market-equilibrium|market equilibrium]] without trade, Pe and Qe."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-imports",
+          "alt": "Free-trade diagram for a small country that imports a good. Price on the vertical axis, quantity on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. They cross at the domestic equilibrium without trade, price Pe and quantity Qe, marked with dotted lines to both axes. A horizontal world supply line, Sworld, lies below Pe at the world price Pw. At Pw, domestic firms supply Q1, where Sworld meets Sdomestic, and consumers buy Q2, where Sworld meets Ddomestic. Q1 is less than Qe and Q2 is greater than Qe. A two-headed arrow below Pw, from Q1 to Q2, is labelled imports.",
+          "caption": "When Pw is below the domestic price Pe, domestic firms supply Q₁, consumers buy Q₂, and imports fill the gap."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Price and Quantity. Draw Ddomestic and Sdomestic, and mark Pe and Qe with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw Sworld horizontal at Pw, below Pe."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark Q₁ where Sworld meets Sdomestic (domestic production) and Q₂ where it meets Ddomestic (consumption)."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw a two-headed arrow from Q₁ to Q₂ labelled \"imports\"."
+        },
+        {
+          "type": "text",
+          "text": "The chain: free trade lowers the domestic price from Pe to Pw. So quantity demanded rises from Qe to Q₂, a movement along Ddomestic. So higher-cost domestic firms cut quantity supplied from Qe to Q₁, a movement along Sdomestic. Imports fill the gap, Q₂ − Q₁."
+        },
+        {
+          "type": "text",
+          "text": "Consumers pay less and buy more, so [[consumer-surplus|consumer surplus]] rises. Domestic producers sell less at a lower price, so [[producer-surplus|producer surplus]] falls. With straight-line curves and no externalities, consumers gain more than producers lose, so the country gains overall."
+        },
+        {
+          "type": "example",
+          "id": "ex-imports-diagram",
+          "question": "Kestria opens its rice market to free trade, and the world price is below Kestria's domestic price. Using a diagram, explain the effect on Kestrian rice production and on rice imports. [4]",
+          "steps": [
+            "Draw the imports diagram with Pe, Qe, Sworld at Pw, Q₁ and Q₂, and the imports arrow.",
+            "Explain the price, then production, then consumption, then imports.",
+            "A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Rice can now be bought at the world price Pw, below the domestic price Pe, so the price in Kestria falls to Pw. Kestrian farmers cut quantity supplied from Qe to Q₁, a movement along Sdomestic, because higher-cost farms can't cover their costs. Consumers increase quantity demanded from Qe to Q₂. Kestria imports the gap, Q₂ − Q₁.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price falls from Pe to Pw; quantity supplied falls Qe to Q1; quantity demanded rises to Q2; imports are Q2 − Q1",
+            "requires": [
+              "Pw",
+              "quantity supplied",
+              "movement along",
+              "quantity demanded",
+              [
+                "Q₂ − Q₁",
+                "Q2 − Q1"
+              ]
+            ],
+            "forbids": [
+              "supply shifts",
+              "demand shifts",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-world-price-falls",
+          "prompt": "Kestria imports steel. The world price of steel falls. On Kestria's free-trade diagram, what happens?",
+          "hint": "Only the world price line moves; follow the new price along both domestic curves.",
+          "options": [
+            {
+              "text": "Sworld moves down, domestic production falls, consumption rises and imports increase",
+              "correct": true
+            },
+            {
+              "text": "Sdomestic shifts left and imports increase",
+              "correct": false
+            },
+            {
+              "text": "Ddomestic shifts right and imports increase",
+              "correct": false
+            },
+            {
+              "text": "Sworld moves down and imports fall",
+              "correct": false
+            }
+          ],
+          "explain": "The lower world price causes movements down both domestic curves: Q₁ falls and Q₂ rises, so the imports gap widens at both ends. Neither domestic curve shifts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Sworld moves down, domestic production falls, consumption rises and imports increase"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-imports-loser",
+          "prompt": "Use the imports figure. Which group is made worse off when the country opens to free trade in this good?",
+          "hint": "Compare each group's price and quantity before and after.",
+          "options": [
+            {
+              "text": "domestic producers of the good",
+              "correct": true
+            },
+            {
+              "text": "domestic consumers of the good",
+              "correct": false
+            },
+            {
+              "text": "foreign producers of the good",
+              "correct": false
+            }
+          ],
+          "explain": "Domestic firms sell less (Q₁, not Qe) at a lower price (Pw, not Pe). Consumers pay less and buy more; foreign firms gain a market.",
+          "verify": {
+            "kind": "choice",
+            "truth": "domestic producers of the good"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exports-diagram",
+      "heading": "Free trade with exports: world price above the domestic price",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lorvian apples fetch more on the world market than at home, so growers would rather sell abroad."
+        },
+        {
+          "type": "text",
+          "text": "Here Pw is above Pe. Domestic producers can sell any quantity abroad at Pw, so they won't sell at home for less: the domestic price rises to Pw."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-exports",
+          "alt": "Free-trade diagram for a small country that exports a good. Price on the vertical axis, quantity on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. They cross at the domestic equilibrium without trade, price Pe and quantity Qe, marked with dotted lines to both axes. A horizontal world supply line, Sworld, lies above Pe at the world price Pw. At Pw, domestic consumers buy Q1, where Sworld meets Ddomestic, and domestic firms supply Q2, where Sworld meets Sdomestic. Q1 is less than Qe and Q2 is greater than Qe. A two-headed arrow above Pw, from Q1 to Q2, is labelled exports.",
+          "caption": "When Pw is above the domestic price Pe, consumers buy Q₁, domestic firms supply Q₂, and the surplus is exported."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes, Ddomestic, Sdomestic, Pe and Qe as for imports."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw Sworld horizontal at Pw, above Pe."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark Q₁ where Sworld meets Ddomestic (consumption) and Q₂ where it meets Sdomestic (production)."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw a two-headed arrow from Q₁ to Q₂ labelled \"exports\"."
+        },
+        {
+          "type": "text",
+          "text": "The chain: free trade raises the domestic price from Pe to Pw. So producers increase quantity supplied from Qe to Q₂. So consumers cut quantity demanded from Qe to Q₁. The surplus, Q₂ − Q₁, is exported. Producers gain, domestic consumers lose, and with no externalities producers gain more than consumers lose."
+        },
+        {
+          "type": "example",
+          "id": "ex-exports-diagram",
+          "question": "Using a diagram, explain why Lorvia exports apples when the world price is above its domestic price, and how this affects Lorvian consumers. [4]",
+          "steps": [
+            "Draw the exports diagram: Sworld at Pw above Pe, Q₁ (consumption), Q₂ (production) and the exports arrow.",
+            "Explain producers' price and output, then consumers, then the gap."
+          ],
+          "answer": "Growers can sell abroad at Pw, above the domestic price Pe, so the domestic price rises to Pw. Growers increase quantity supplied from Qe to Q₂, a movement along Sdomestic. Consumers now pay Pw, so quantity demanded falls from Qe to Q₁. The surplus, Q₂ − Q₁, is exported. Lorvian consumers lose: they pay more and buy fewer apples.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "domestic price rises to Pw; quantity supplied rises to Q2; quantity demanded falls to Q1; exports Q2 − Q1; consumers pay more, buy less",
+            "requires": [
+              "Pw",
+              "quantity supplied",
+              "quantity demanded",
+              [
+                "Q₂ − Q₁",
+                "Q2 − Q1"
+              ],
+              "consumers lose"
+            ],
+            "forbids": [
+              "demand falls",
+              "supply shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-exports-distance",
+          "prompt": "Use the exports figure. Which distance shows the quantity domestic consumers buy under free trade?",
+          "hint": "Consumers buy where the price they now pay meets their demand curve.",
+          "options": [
+            {
+              "text": "from 0 to Q₁",
+              "correct": true
+            },
+            {
+              "text": "from 0 to Q₂",
+              "correct": false
+            },
+            {
+              "text": "from Q₁ to Q₂",
+              "correct": false
+            },
+            {
+              "text": "from 0 to Qe",
+              "correct": false
+            }
+          ],
+          "explain": "0 to Q₂ is domestic production, Q₁ to Q₂ is exports, and 0 to Qe is consumption before trade.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from 0 to Q₁"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-diagram",
+          "prompt": "Without trade, honey in Damaris costs 9 dollars a kilo. The world price is 6 dollars. Damaris is small and has no trade barriers. Which is correct?",
+          "hint": "Compare the world price with the domestic price first.",
+          "options": [
+            {
+              "text": "Sworld lies below the domestic equilibrium, and Damaris imports honey",
+              "correct": true
+            },
+            {
+              "text": "Sworld lies above the domestic equilibrium, and Damaris exports honey",
+              "correct": false
+            },
+            {
+              "text": "Sworld lies below the domestic equilibrium, and Damaris exports honey",
+              "correct": false
+            }
+          ],
+          "explain": "6 dollars is below 9 dollars, so the price falls, consumption rises, production falls and the gap is imported.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Sworld lies below the domestic equilibrium, and Damaris imports honey"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-calculate",
+      "heading": "Calculating trade flows, spending and revenue",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you read quantities off a free-trade diagram and turn them into money."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Imports} = Q_d - Q_s, \\qquad \\text{import expenditure} = P_w \\times (Q_d - Q_s) \\quad (P_w < \\text{domestic price})",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Exports} = Q_s - Q_d, \\qquad \\text{export revenue} = P_w \\times (Q_s - Q_d) \\quad (P_w > \\text{domestic price})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Key: $P_w$ is the world price; $Q_d$ and $Q_s$ are domestic quantity demanded and supplied, both read at $P_w$. Import expenditure is paid to foreign firms; export revenue is paid by foreign buyers."
+        },
+        {
+          "type": "text",
+          "text": "The figure shows the wheat market in Kestria, which imports wheat."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-import-data",
+          "alt": "Free-trade diagram with numbers for the wheat market in Kestria, which imports wheat. Price in dollars per tonne on the vertical axis, quantity in thousand tonnes per year on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. They cross at a price of 210 dollars, the equilibrium price without trade, marked with a dotted line to the price axis. Sworld is horizontal at the world price of 130 dollars. At 130 dollars, domestic firms supply 35 thousand tonnes and consumers buy 115 thousand tonnes. Dotted lines drop from both of these points to the quantity axis. Two rectangles are shaded below the world price. Area b runs from 0 to 35 thousand tonnes and from 0 to 130 dollars. Area a runs from 35 to 115 thousand tonnes and from 0 to 130 dollars.",
+          "caption": "Kestria's wheat market under free trade: Pw = \\$130 a tonne. Area b is domestic farmers' revenue; area a is import expenditure.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-import-expenditure",
+          "question": "Use the figure. Calculate Kestria's imports of wheat and its import expenditure per year.",
+          "steps": [
+            "At \\$130, domestic firms supply 35 thousand tonnes and consumers buy 115 thousand tonnes.",
+            "Imports $= 115 - 35 = 80$ thousand tonnes.",
+            "Import expenditure $= 130 \\times 80{,}000 = \\$10{,}400{,}000$, rectangle a.",
+            "Check: consumers spend $130 \\times 115{,}000 = \\$14{,}950{,}000$ (a + b); farmers get $130 \\times 35{,}000 = \\$4{,}550{,}000$ (b). The difference goes abroad."
+          ],
+          "answer": "$\\text{Import expenditure} = \\$10{,}400{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "130*(115 - 35)*1000",
+            "dp": 0
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "Lorvia exports apples:"
+        },
+        {
+          "type": "figure",
+          "id": "4-1-export-data",
+          "alt": "Free-trade diagram with numbers for the apple market in Lorvia, which exports apples. Price in dollars per tonne on the vertical axis, quantity in thousand tonnes per year on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. They cross at a price of 420 dollars, the equilibrium price without trade, marked with a dotted line to the price axis. Sworld is horizontal at the world price of 600 dollars. At 600 dollars, domestic consumers buy 50 thousand tonnes and domestic firms supply 125 thousand tonnes. Dotted lines drop from both of these points to the quantity axis. Two rectangles are shaded below the world price. Area d runs from 0 to 50 thousand tonnes and from 0 to 600 dollars. Area c runs from 50 to 125 thousand tonnes and from 0 to 600 dollars.",
+          "caption": "Lorvia's apple market under free trade: Pw = \\$600 a tonne. Area d is domestic consumers' spending; area c is export revenue.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-export-revenue",
+          "question": "Use the figure. Calculate Lorvia's exports of apples and its export revenue per year.",
+          "steps": [
+            "At \\$600, consumers buy 50 thousand tonnes and domestic firms supply 125 thousand tonnes.",
+            "Exports $= 125 - 50 = 75$ thousand tonnes.",
+            "Export revenue $= 600 \\times 75{,}000 = \\$45{,}000{,}000$, rectangle c."
+          ],
+          "answer": "$\\text{Export revenue} = \\$45{,}000{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "600*(125 - 50)*1000",
+            "dp": 0
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-consumer-spending",
+          "prompt": "Use the Lorvia figure. Calculate Lorvian consumers' spending on apples under free trade, in thousand dollars per year.",
+          "hint": "Consumers pay the world price for what they buy.",
+          "answer": {
+            "value": 30000,
+            "tolerance": 0
+          },
+          "explain": "$600 \\times 50 = 30{,}000$ thousand dollars, that is \\$30,000,000 (area d).",
+          "verify": {
+            "kind": "numeric",
+            "truth": "600*50",
+            "dp": 0
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Talvera, olive oil} & \\text{World price 4 euros per litre} & \\text{World price 3 euros per litre} \\\\ \\hline \\text{Domestic production (million litres)} & 12 & 8 \\\\ \\text{Domestic consumption (million litres)} & 30 & 34 \\end{array}$",
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-table-expenditure",
+          "prompt": "Use the Talvera table. Calculate import expenditure on olive oil at a world price of 4 euros per litre, in million euros.",
+          "hint": "Work out imports at that price first.",
+          "answer": {
+            "value": 72,
+            "tolerance": 0
+          },
+          "explain": "Imports $= 30 - 12 = 18$ million litres, so expenditure $= 4 \\times 18 = 72$ million euros.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*(30 - 12)",
+            "dp": 0
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-expenditure-change",
+          "prompt": "Use the Talvera table. The world price falls from 4 to 3 euros per litre. Calculate the change in import expenditure, in million euros. Use a minus sign for a fall.",
+          "hint": "Work out import expenditure at each price, then new minus old.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "At 3 euros, imports are 26 million litres, so expenditure is 78 million euros, against 72: a rise of 6. Imports rose enough to outweigh the lower price.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3*(34 - 8) - 4*(30 - 12)",
+            "dp": 0
+          },
+          "level": "AHL"
+        }
+      ]
+    },
+    {
+      "id": "evaluate-apply",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Essay technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.3}} (Paper 2). Points to weigh:"
+        },
+        {
+          "type": "text",
+          "text": "Stakeholders. Consumers of imports and producers of exports gain. Domestic producers of imported goods, their workers, and consumers of exported goods can lose. Total welfare rises only if gains exceed losses, and losers are rarely compensated."
+        },
+        {
+          "type": "text",
+          "text": "Short run versus long run. Workers in shrinking industries face structural unemployment, often in a few regions. Over time resources move to growing industries, but retraining and moving take years."
+        },
+        {
+          "type": "text",
+          "text": "Assumptions and alternatives. The diagram assumes a small country and no externalities. Reliance on a few exports leaves a country exposed to falling world prices. A government may protect a new industry with a [[tariff|tariff]] ({{lesson:4.3}}), at a cost to consumers."
+        },
+        {
+          "type": "text",
+          "text": "Example 1, wine in Japan. The EU–Japan Economic Partnership Agreement took effect on 1 February 2019. Japan scrapped its tariff on EU wine, then 15%, from that day, and major Japanese retailers cut prices on European wine."
+        },
+        {
+          "type": "text",
+          "text": "Example 2, the \"China shock\". Autor, Dorn and Hanson (American Economic Review, 2013) found that rising imports from China in 1990–2007 explained about a quarter of the fall in US manufacturing employment. The most exposed local areas had higher unemployment and lower wages."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-free-trade-15",
+          "question": "Using real-world examples, discuss the extent to which every group in a country benefits from free trade. [15]",
+          "steps": [
+            "Plan, define: free trade; stakeholders. Diagram: the imports diagram, consumers gaining and domestic producers losing.",
+            "Plan, gains: lower prices and choice; larger markets for exporters (EU wine in Japan, 2019).",
+            "Plan, losses: import-competing workers, regional structural unemployment (the China shock).",
+            "Plan, evaluation: short run versus long run; compensation; assumptions."
+          ],
+          "answer": "Evaluation paragraph: The diagram shows consumers gaining more than domestic producers lose, but that does not mean every group gains. When Japan removed its tariff on EU wine in 2019, Japanese consumers gained lower prices and EU wine makers a larger market, while Japanese drink makers faced more competition. In the US, imports from China explained about a quarter of the fall in manufacturing jobs in 1990–2007, concentrated in particular regions. In the short run these workers faced structural unemployment and lower wages; in the long run resources can move, but only if workers retrain and relocate. (Top band: real-world examples developed and used in balanced evaluation.)\n\nJudgement: free trade usually raises total welfare, but not every group benefits. The claim holds only where the government compensates and retrains the losers. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "total welfare rises but not every group gains; Japan wine 2019; China shock quarter of US manufacturing job loss; short vs long run; judgement: holds only with compensation",
+            "requires": [
+              "wine",
+              "Japan",
+              "China",
+              "short run",
+              "long run",
+              "structural unemployment",
+              "not every group",
+              "Judgement"
+            ],
+            "forbids": [
+              "everyone gains",
+              "no one loses"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) must use the text. An invented extract: \"Nerovia removed its tariffs on imported clothing and machinery in 2023. By 2025 clothing prices had fallen by 18% and shops stocked more foreign brands. Two of five textile mills closed, with 2,400 jobs lost in the north. Food processors, now importing cheaper machinery, raised exports by 30%.\""
+        },
+        {
+          "type": "example",
+          "id": "ex-nerovia-evaluate",
+          "question": "Using the extract and your economic knowledge, discuss whether Nerovia has benefited from removing these tariffs. [15]",
+          "steps": [
+            "Plan: define free trade; draw the imports diagram for clothing.",
+            "Plan, for: prices down 18%, more brands; exports up 30% with cheaper machinery. Against: 2,400 jobs lost in the north."
+          ],
+          "answer": "Evaluation paragraph: Consumers gained: clothing prices fell by 18% and choice widened, so real incomes rose. Food processors gained from cheaper imported machinery, raising exports by 30%. Against this, 2,400 textile jobs were lost, all in the north. In the short run these workers face structural unemployment, because their skills don't match the growing industries. The text doesn't say whether new jobs are in the north, so the losses may last into the long run. (Top band: the text used as evidence, balanced evaluation.)\n\nJudgement: Nerovia as a whole has probably gained, but the north has lost; retraining mill workers for the expanding food industry would spread the gain. (Top band: a judgement supported by the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "consumers gain from 18% lower prices and choice; exporters gain 30%; 2,400 jobs lost in north; structural unemployment; judgement: net gain, regional losers",
+            "requires": [
+              "18%",
+              "30%",
+              "2,400",
+              "structural unemployment",
+              "short run",
+              "long run",
+              "Judgement"
+            ],
+            "forbids": [
+              "everyone gains",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-best-point",
+          "prompt": "A student uses the Nerovia extract to argue that free trade raised living standards there. Which point from the extract evaluates this best?",
+          "hint": "Evaluation tests the claim against a group or cost it ignores.",
+          "options": [
+            {
+              "text": "2,400 textile jobs were lost in the north",
+              "correct": true
+            },
+            {
+              "text": "clothing prices fell by 18%",
+              "correct": false
+            },
+            {
+              "text": "food processors raised exports by 30%",
+              "correct": false
+            }
+          ],
+          "explain": "The other two support the claim. The job losses show a group whose living standards may have fallen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2,400 textile jobs were lost in the north"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: free trade with imports (small country, Pw below the domestic price Pe). Axes Price and Quantity; Ddomestic, Sdomestic and a horizontal Sworld at Pw. Domestic firms supply Q₁, consumers buy Q₂, imports = Q₂ − Q₁."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: free trade with exports (small country, Pw above the domestic price Pe). Axes Price and Quantity; Ddomestic, Sdomestic and a horizontal Sworld at Pw. Consumers buy Q₁, domestic firms supply Q₂, exports = Q₂ − Q₁."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Import expenditure = Pw × quantity imported; export revenue = Pw × quantity exported, where Pw is the world price and both quantities are read at Pw."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Trade can bring consumers lower prices, wider choice and tougher competition, and bring firms resources, foreign-currency earnings, bigger markets and economies of scale, so resources are used more efficiently. These are possible gains, not certain ones."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Opening a small country to trade (no externalities): with imports, consumers gain and domestic producers lose; with exports, producers gain and domestic consumers lose. Either way the winners gain more than the losers lose."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Shifting Ddomestic or Sdomestic when trade opens. Neither moves: the price changes to Pw, causing movements along both.",
+    "Measuring imports from 0 to Q₂. That is consumption; imports are consumption minus domestic production at Pw.",
+    "Drawing Sworld above Pe for an imported good. It lies below Pe for imports and above it for exports.",
+    "Writing that free trade makes every group better off. Domestic producers of imported goods, their workers and consumers of exported goods can lose.",
+    "HL: Using total consumption, or Pe, for import expenditure. It is Pw × (Qd − Qs)."
+  ],
+  "examTips": [
+    "Paper 1 (a) [10], \"explain two benefits\": give each benefit a full chain. Mark schemes have capped answers that explain only one at 6.",
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" [4]: label Ddomestic, Sdomestic and Sworld (or Pw), mark Q₁, Q₂ and the trade gap, and explain the chain. A diagram or an explanation alone stays in the 1–2 band.",
+    "Paper 1 (b) and Paper 2 (g) [15]: \"discuss\" stakeholder by stakeholder, weigh short-run losses against long-run gains, and end with a judgement.",
+    "HL: in \"calculate\", read both quantities at Pw, subtract, multiply by Pw, and give units."
+  ],
+  "readingMinutes": 30
+}

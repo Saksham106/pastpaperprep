@@ -496,6 +496,35 @@
         },
         {
           "type": "check",
+          "id": "check-labelled-graph",
+          "prompt": "A coil turns at a steady rate in a simple generator. On its e.m.f.–time graph, P is a point where the e.m.f. is zero, Q is the next peak, R is the next zero, S is the trough after that and T is the next zero. At which points is the plane of the coil parallel to the magnetic field lines?",
+          "hint": "When the coil is parallel to the field, how fast are its sides cutting field lines? Find every point on the graph that matches.",
+          "options": [
+            {
+              "text": "Q and S",
+              "correct": true
+            },
+            {
+              "text": "P, R and T",
+              "correct": false
+            },
+            {
+              "text": "Q only",
+              "correct": false
+            },
+            {
+              "text": "S only",
+              "correct": false
+            }
+          ],
+          "explain": "Parallel to the field, the sides move straight across the field lines and cut them fastest, so the e.m.f. is at a peak or a trough: Q and S. The trough is as big as the peak, just in the opposite direction, so S counts too. P, R and T are zeros, where the coil is at right angles to the field.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q and S"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-same-frequency",
           "prompt": "Which change makes the peak e.m.f. of a generator larger but leaves its frequency the same?",
           "hint": "Frequency depends only on how many turns the coil makes each second.",
@@ -600,5 +629,5 @@
     "\"Explain\" the job of slip rings and brushes: they keep a continuous connection between the turning coil and the circuit, without the wires twisting.",
     "Asked how to increase a generator's output, \"state\" separate changes to the generator, each with a direction word: turn the coil faster, use a stronger magnet, or put more turns on the coil."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

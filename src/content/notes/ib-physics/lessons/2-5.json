@@ -630,6 +630,10 @@
           "text": "So, for the surface in equilibrium: absorbed solar intensity + intensity from the atmosphere = intensity the surface radiates."
         },
         {
+          "type": "text",
+          "text": "For the atmosphere in equilibrium: intensity it absorbs (the surface's infrared, plus any sunlight) = intensity it radiates up to space + intensity it radiates down to the surface."
+        },
+        {
           "type": "example",
           "id": "ex-at-surface-t",
           "question": "In a model of a planet, the surface absorbs a mean solar intensity of $\\pu{172 W m-2}$. The atmosphere radiates $\\pu{221 W m-2}$ down to the surface. The surface has an emissivity of $0.95$. Assuming it loses energy only by radiation, determine its equilibrium temperature.",
@@ -645,6 +649,27 @@
             "kind": "standard-form",
             "truth": "((172 + 221)/(0.95*sigma))**Rational(1, 4)",
             "sf": 2,
+            "unit": "K"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-at-two-layer",
+          "question": "In a simple model of a planet, the surface is a black body at $\\pu{291 K}$. The atmosphere is one layer at a uniform temperature $T_\\text{a}$. It absorbs a fraction $0.80$ of the infrared emitted by the surface and none of the sunlight. It radiates with emissivity $0.80$, sending equal intensities up to space and down to the surface. Determine $T_\\text{a}$.",
+          "steps": [
+            "Surface emission: $\\sigma T_\\text{s}^{4} = (5.67 \\times 10^{-8})(291)^{4} = \\pu{406.6 W m-2}$.",
+            "The atmosphere absorbs $0.80 \\times 406.6 = \\pu{325.3 W m-2}$.",
+            "It radiates $0.80\\sigma T_\\text{a}^{4}$ from each face, so it emits $2 \\times 0.80\\sigma T_\\text{a}^{4}$ in total.",
+            "Atmosphere in equilibrium: $2 \\times 0.80\\sigma T_\\text{a}^{4} = 325.3$, so $T_\\text{a}^{4} = \\dfrac{325.3}{1.60 \\times 5.67 \\times 10^{-8}}$.",
+            "$T_\\text{a} = \\pu{244.7 K}$. Give 3 significant figures, like the surface temperature.",
+            "The surface balance follows: the atmosphere sends down $\\frac{325.3}{2} = \\pu{162.6 W m-2}$, so the surface must absorb $406.6 - 162.6 = \\pu{244 W m-2}$ of sunlight."
+          ],
+          "answer": "$T_\\text{a} \\approx \\pu{245 K}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(0.80*sigma*291**4/(2*0.80*sigma))**Rational(1, 4)",
+            "sf": 3,
             "unit": "K"
           }
         },
@@ -689,6 +714,22 @@
           "verify": {
             "kind": "numeric",
             "truth": "sigma*284**4 - 155",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-at-layer-down",
+          "prompt": "A planet's surface acts as a black body at $\\pu{270 K}$. Its atmosphere absorbs a fraction $0.60$ of the surface's infrared and none of the sunlight. It radiates equal intensities up to space and down to the surface. Assuming the atmosphere is in equilibrium, calculate the intensity it radiates down to the surface, in $\\text{W m}^{-2}$ to 3 significant figures.",
+          "hint": "Balance the atmosphere layer: what it absorbs must equal what it emits, and it emits from two faces.",
+          "answer": {
+            "value": 90.4,
+            "tolerance": 0.05
+          },
+          "explain": "The surface emits $(5.67 \\times 10^{-8})(270)^{4} = \\pu{301.3 W m-2}$, and the atmosphere absorbs $0.60 \\times 301.3 = \\pu{180.8 W m-2}$. It emits the same intensity, split equally: $\\frac{180.8}{2} \\approx \\pu{90.4 W m-2}$ down. Sending all $\\pu{180.8 W m-2}$ down forgets the half radiated to space.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.60*sigma*270**4/2",
             "sf": 3
           }
         },
@@ -788,5 +829,5 @@
     "Paper 1A energy-balance diagrams: apply conservation of energy to one layer at a time. What goes into the surface (or the atmosphere) must equal what comes out.",
     "\"Explain\" a change in surface temperature: say what happens to the absorbed and emitted power, use conservation of energy, and end with the new equilibrium. Write \"radiation\" or \"energy\", not \"heat\"."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 33
 }

@@ -239,6 +239,9 @@ CHECKS = {
     "ex-negative-powers": de_moivre_negative,
     "check-negative-power": lambda tex: same(tex, expand_complex((cos(pi / 9) + I * sin(pi / 9)) ** -3)),
     "check-z-plus-inverse": z_plus_inverse,
+    # powers of cos and sin, checked as identities in theta (exponential rewrite), not by the z + 1/z method
+    "ex-cos-cubed": lambda tex: same_identity(tex, cos(theta) ** 3),
+    "check-sin-cubed": lambda tex: same_identity(tex, sin(theta) ** 3),
     "ex-fourth-roots": lambda tex: same_roots(tex, all_roots(z**4 - (-8 - 8 * sqrt(3) * I))),
     "check-cube-roots-minus-27i": lambda tex: same_roots(tex, all_roots(z**3 + 27 * I)),
     "ex-cube-roots-calculator": lambda tex: rounded_complex_roots(tex, z**3 - (2 + 11 * I)),

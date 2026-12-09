@@ -75,6 +75,12 @@ def parallel_to(tex, direction):
 
 # ---------------------------------------------------------------------------------------------------- truths
 
+def ratio_point(start, end, m, n):
+    """P on [AB] with AP : PB = m : n, solved from n (p - a) = m (b - p)."""
+    pp = symbols("pp")
+    return solve(n * (pp - start) - m * (end - pp), pp)[0]
+
+
 def distance(p, q):
     return sqrt(sum((x - y) ** 2 for x, y in zip(p, q)))
 
@@ -174,6 +180,7 @@ CHECKS = {
     "ex-diagonals-bisect": lambda tex: combination_is(tex, u + (w - u) / 2),
     # G = (2/3) M with M = (a + b)/2 the midpoint of [AB].
     "check-centroid": lambda tex: combination_is(tex, Rational(2, 3) * (a + b) / 2),
+    "check-ratio-point": lambda tex: combination_is(tex, ratio_point(a, b, 2, 1)),
     "check-collinear-proof": collinear_proof,
 }
 

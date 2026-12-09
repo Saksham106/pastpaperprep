@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.4",
+  "slug": "static-and-instance-members",
+  "title": "Static and instance members",
+  "level": "SL",
+  "topic": 7,
+  "summary": "An [[instance-variable|instance variable]] belongs to one [[object|object]], so every object keeps its own value. A [[static-variable|static variable]] belongs to the class, so there is one copy that every object shares. You'll learn which to choose, and how [[static-method|static methods]] run without any object at all.",
+  "goals": [
+    {
+      "text": "Distinguish instance variables from static variables: who owns them, how many copies exist, how long they last and their [[scope|scope]].",
+      "bullets": [
+        "B3.1.3"
+      ]
+    },
+    {
+      "text": "Write and call static methods, and explain why a static method can't use instance variables directly.",
+      "bullets": [
+        "B3.1.3"
+      ]
+    },
+    {
+      "text": "Trace code in which several objects share a static variable.",
+      "bullets": [
+        "B3.1.3"
+      ]
+    },
+    {
+      "text": "Decide whether each value or method in a design should be instance or static, and justify the choice.",
+      "bullets": [
+        "B3.1.3"
+      ]
+    },
+    {
+      "text": "Construct a class that uses a static counter to number its objects.",
+      "bullets": [
+        "B3.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1",
+    "7.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "static vs non-static",
+    "class variable vs instance variable",
+    "static keyword Java",
+    "Python class attribute",
+    "staticmethod Python",
+    "count objects created"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-local-scope",
+      "prompt": "A Java method declares `int bonus = 5;` inside its body (Python: `bonus = 5`). Where can `bonus` be used?",
+      "hint": "Think about where it was declared.",
+      "options": [
+        {
+          "text": "only inside that method",
+          "correct": true
+        },
+        {
+          "text": "anywhere in the class",
+          "correct": false
+        },
+        {
+          "text": "anywhere in the program",
+          "correct": false
+        },
+        {
+          "text": "only after the method returns",
+          "correct": false
+        }
+      ],
+      "explain": "It is a [[local-variable|local variable]]: it exists only while that method runs, so its [[scope|scope]] is that method. The other methods of the class can't see it. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "only inside that method"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-two-objects",
+      "prompt": "Two objects are made from one class: `k1 = Kettle()` and `k2 = Kettle()` (Java: `new Kettle()`). Then `k1.fill(2)` sets the water attribute of `k1` to 2. What happens to the water attribute of `k2`?",
+      "hint": "How many constructor calls were there?",
+      "options": [
+        {
+          "text": "it does not change",
+          "correct": true
+        },
+        {
+          "text": "it also becomes 2",
+          "correct": false
+        },
+        {
+          "text": "it is reset to its starting value",
+          "correct": false
+        },
+        {
+          "text": "it is deleted",
+          "correct": false
+        }
+      ],
+      "explain": "Two constructor calls make two separate objects, each with its own attributes. `k1.fill(2)` changes only `k1`. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it does not change"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "instance-and-static-variables",
+      "heading": "Instance variables and static variables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike-hire scheme runs dozens of bikes. Each bike has its own code and its own distance ridden. The hourly price and the number of bikes in the fleet are different: they are single facts about the whole scheme, not about any one bike."
+        },
+        {
+          "type": "definition",
+          "term": "instance variable",
+          "statement": "A variable that belongs to one object: every object of the class gets its own copy when it is instantiated, so different objects can hold different values. Methods reach it through the object, as `self.x` in Python or `this.x` in Java.",
+          "plain": "Each object keeps its own value."
+        },
+        {
+          "type": "definition",
+          "term": "static variable",
+          "statement": "A variable that belongs to the class rather than to any object (also called a class variable). Only one copy exists, shared by every object of the class, so a change to it is seen by all of them. It exists before any object is created, and is reached through the class name.",
+          "plain": "One value for the whole class, shared by all its objects."
+        },
+        {
+          "type": "text",
+          "text": "Java marks a static variable with the keyword `static`: `private static int fleetSize = 0;`. Python has no keyword. A variable assigned in the class body, outside every method, is a class variable."
+        },
+        {
+          "type": "text",
+          "text": "This Bike [[class|class]] has two [[instance-variable|instance variables]] (the code and the kilometres ridden) and two [[static-variable|static variables]] (the fleet size and the hourly rate)."
+        },
+        {
+          "type": "code",
+          "id": "bike-class",
+          "python": "class Bike:\n    _fleet_size = 0\n    _hourly_rate = 3\n\n    def __init__(self, code):\n        self._code = code\n        self._km = 0\n        Bike._fleet_size = Bike._fleet_size + 1\n\n    def ride(self, distance):\n        self._km = self._km + distance\n\n    def describe(self):\n        return self._code + \" \" + str(self._km) + \"km\"\n\n    @staticmethod\n    def get_fleet_size():\n        return Bike._fleet_size\n\n    @staticmethod\n    def set_hourly_rate(rate):\n        Bike._hourly_rate = rate\n\n    @staticmethod\n    def hire_cost(hours):\n        return hours * Bike._hourly_rate",
+          "java": "public class Bike {\n    private static int fleetSize = 0;\n    private static int hourlyRate = 3;\n\n    private String code;\n    private int km;\n\n    public Bike(String code) {\n        this.code = code;\n        this.km = 0;\n        fleetSize = fleetSize + 1;\n    }\n\n    public void ride(int distance) {\n        km = km + distance;\n    }\n\n    public String describe() {\n        return code + \" \" + km + \"km\";\n    }\n\n    public static int getFleetSize() {\n        return fleetSize;\n    }\n\n    public static void setHourlyRate(int rate) {\n        hourlyRate = rate;\n    }\n\n    public static int hireCost(int hours) {\n        return hours * hourlyRate;\n    }\n}",
+          "caption": "The Bike class: two static variables, two instance variables."
+        },
+        {
+          "type": "text",
+          "text": "Instance variables. The [[constructor|constructor]] sets `code` and `km` through `self` or `this`, so each new bike gets its own pair."
+        },
+        {
+          "type": "text",
+          "text": "Static variables. `fleetSize` and `hourlyRate` sit in the class, outside every method. They are created once, with the class, before any bike exists. Each time a bike is made, the constructor adds 1 to the one shared fleet size, so it counts the bikes."
+        },
+        {
+          "type": "text",
+          "text": "Class name. Python must update a class variable through the class, normally by its name: `Bike._fleet_size = Bike._fleet_size + 1`. The second check below shows why. Java code inside the class can write `fleetSize` alone, or `Bike.fleetSize`."
+        },
+        {
+          "type": "text",
+          "text": "The three methods marked static (`get_fleet_size`, `set_hourly_rate` and `hire_cost`) are [[static-method|static methods]], explained in the next section. For now, read `get_fleet_size` as \"return the shared count\"."
+        },
+        {
+          "type": "text",
+          "text": "This driver code makes two bikes and rides them:"
+        },
+        {
+          "type": "code",
+          "id": "bike-driver",
+          "python": "a = Bike(\"B1\")\nb = Bike(\"B2\")\na.ride(5)\nb.ride(3)\na.ride(4)\nprint(a.describe())\nprint(b.describe())\nprint(Bike.get_fleet_size())",
+          "java": "Bike a = new Bike(\"B1\");\nBike b = new Bike(\"B2\");\na.ride(5);\nb.ride(3);\na.ride(4);\nSystem.out.println(a.describe());\nSystem.out.println(b.describe());\nSystem.out.println(Bike.getFleetSize());",
+          "caption": "Driver code: two Bike objects."
+        },
+        {
+          "type": "text",
+          "text": "The trace has one column for the static fleet size, shared by both bikes, and one km column per object. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|l} \\text{Line} & \\text{fleet size} & \\text{a km} & \\text{b km} & \\text{Output} \\\\ \\hline 1 & 1 & 0 & & \\\\ 2 & 2 & & 0 & \\\\ 3 & & 5 & & \\\\ 4 & & & 3 & \\\\ 5 & & 9 & & \\\\ 6 & & & & \\text{\"B1 9km\"} \\\\ 7 & & & & \\text{\"B2 3km\"} \\\\ 8 & & & & 2 \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "7-4-bike-memory",
+          "alt": "Two Bike objects and the Bike class in memory after the driver code runs. On the left are two variables, a and b. An arrow labelled reference runs from a to the first object box, which holds code B1 and km 9. A second arrow labelled reference runs from b to the second object box, which holds code B2 and km 3. Both object boxes sit inside a dashed frame labelled Heap, and neither holds fleetSize or hourlyRate. On the right is one box for the Bike class, stored once, holding the static variables fleetSize equal to 2 and hourlyRate equal to 3, and the method code. A dashed arrow labelled instance of runs from each object box to the Bike class box.",
+          "caption": "Each object holds only its instance variables; the static variables are stored once, with the class."
+        },
+        {
+          "type": "example",
+          "id": "ex-bike-output",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "Follow each bike's km separately: a rides 5 then 4; b rides 3.",
+            "The fleet size is shared: each constructor call adds 1 to the same variable, so two bikes give 2."
+          ],
+          "answer": "It prints three lines: B1 9km, B2 3km, 2.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "bike-driver",
+            "uses": [
+              "bike-class"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lifetime and scope. The table compares the two kinds with a [[local-variable|local variable]] from {{lesson:6.1}}:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} & \\text{local variable} & \\text{instance variable} & \\text{static variable} \\\\ \\hline \\text{belongs to} & \\text{one method call} & \\text{one object} & \\text{the class} \\\\ \\text{copies} & \\text{one per call} & \\text{one per object} & \\text{one} \\\\ \\text{exists} & \\text{while the method runs} & \\text{while its object exists} & \\text{until the program ends} \\\\ \\text{used in} & \\text{that method only} & \\text{instance methods} & \\text{every method of the class} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A static variable exists from when the class is loaded, before any object, until the program ends. Inside the class, every method can use it. Instance variables can be used only by the constructor and the instance methods, because those run on an object."
+        },
+        {
+          "type": "text",
+          "text": "Outside the class, `private` hides both kinds ({{lesson:7.5}}). A public one is reached through an object for an instance variable (`a.km`) or through the class name for a static one (`Bike.fleetSize`)."
+        },
+        {
+          "type": "example",
+          "id": "ex-static-effect",
+          "question": "Describe the effect of declaring `fleetSize` as a static variable rather than as an instance variable of Bike. [2]",
+          "steps": [
+            "Say who owns it and how many copies there are.",
+            "Say what that means when one bike changes it, and how other code reaches it."
+          ],
+          "answer": "Only one copy of fleetSize is stored, and it belongs to the Bike class rather than to any one Bike object. Every Bike object shares that copy, so when a constructor adds 1 the change is seen by all bikes, and the value can be read through the class name without creating an object.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one copy owned by the class; shared by every object, so changes are seen by all; reached via the class name",
+            "requires": [
+              [
+                "one copy",
+                "only one copy"
+              ],
+              [
+                "belongs to the Bike class",
+                "belongs to the class"
+              ],
+              [
+                "shares",
+                "shared"
+              ],
+              [
+                "class name",
+                "without creating an object"
+              ]
+            ],
+            "forbids": [
+              "cannot be changed",
+              "is a constant"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-static-vs-instance",
+          "question": "Outline one difference between how the static variable `fleetSize` and the instance variable `code` are used in the Bike class. [2]",
+          "steps": [
+            "Pick one difference: how many copies exist, and when each is created.",
+            "Name both variables in each sentence. A point about only one side earns nothing in a comparison."
+          ],
+          "answer": "code is created each time a Bike object is instantiated, so every bike has its own copy, whereas fleetSize is created only once, with the class, and that one copy is shared. So changing one bike's code would leave every other bike's code unchanged, whereas a change to fleetSize made through any bike is seen by every bike.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "code: one copy per object, made at instantiation, changes stay in that object; fleetSize: one copy made with the class, shared, changes seen by every object",
+            "requires": [
+              [
+                "instantiated",
+                "each object",
+                "each bike"
+              ],
+              [
+                "own copy",
+                "its own"
+              ],
+              [
+                "once",
+                "one copy"
+              ],
+              [
+                "shared",
+                "shares"
+              ],
+              [
+                "other bike's code unchanged",
+                "doesn't affect"
+              ],
+              [
+                "seen by every",
+                "every bike"
+              ]
+            ],
+            "forbids": [
+              "code is shared",
+              "fleetSize is a constant",
+              "cannot be changed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bikes-loop",
+          "prompt": "A new program runs this loop, then prints `Bike.get_fleet_size()` (Java: `Bike.getFleetSize()`). Python: `for i in range(4):` with the body `bike = Bike(\"D\" + str(i))`. Java: `for (int i = 0; i < 4; i++) { Bike bike = new Bike(\"D\" + i); }`. What is printed?",
+          "hint": "Count constructor calls, not variable names.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The constructor runs once per pass, 4 times, and each run adds 1 to the one static fleet size. The variable `bike` only ever names the newest bike, but every bike was still counted.",
+          "verify": {
+            "kind": "output",
+            "truth": "bike-class",
+            "python": "for i in range(4):\n    bike = Bike(\"D\" + str(i))\nprint(Bike.get_fleet_size())",
+            "java": "for (int i = 0; i < 4; i++) {\n    Bike bike = new Bike(\"D\" + i);\n}\nSystem.out.println(Bike.getFleetSize());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-python-self-trap",
+          "prompt": "Python version only. A student writes the last line of Bike's constructor as `self._fleet_size = self._fleet_size + 1`. Two bikes are then created. What happens?",
+          "hint": "Reading through `self` falls back to the class. What does assigning through `self` create?",
+          "options": [
+            {
+              "text": "each bike gets its own count of 1, and the shared count stays at 0",
+              "correct": true
+            },
+            {
+              "text": "the shared count becomes 2, as before",
+              "correct": false
+            },
+            {
+              "text": "the shared count becomes 1",
+              "correct": false
+            },
+            {
+              "text": "the program crashes, because self can't read a class variable",
+              "correct": false
+            }
+          ],
+          "explain": "The new object has no `_fleet_size` of its own, so reading `self._fleet_size` finds the class variable, 0. Assigning to `self._fleet_size` then creates a new instance variable in that object, set to 1. The class variable never changes, so `Bike.get_fleet_size()` still returns 0. It doesn't crash, and the count isn't 1 or 2. Java has no such trap: inside Bike, `fleetSize` always means the one static variable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each bike gets its own count of 1, and the shared count stays at 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "static-methods",
+      "heading": "Static methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A calculator's square-root key works on whatever number you type. It doesn't belong to any one person or thing. Methods that need no object's data work the same way."
+        },
+        {
+          "type": "definition",
+          "term": "static method",
+          "statement": "A method that belongs to the class rather than to an object. It is called through the class name, without creating an object, and it has no `self` or `this`, so it can use its parameters and the class's static variables, but not instance variables unless it is given an object to reach them through.",
+          "plain": "A method you call on the class itself, not on one object."
+        },
+        {
+          "type": "text",
+          "text": "Java writes `static` in the header: `public static int getFleetSize()`. Python writes `@staticmethod` on the line above the header, and the method has no `self` parameter. Call it on the class name: `Bike.get_fleet_size()` in Python, `Bike.getFleetSize()` in Java."
+        },
+        {
+          "type": "text",
+          "text": "An instance method, such as `describe`, is called on one object: in `a.describe()`, `self` or `this` is bike a. So an instance method can use that object's [[instance-variable|instance variables]] and the class's [[static-variable|static variables]]."
+        },
+        {
+          "type": "text",
+          "text": "A static method has no object. It can even run before any bike exists, so a line that reads `km` inside it has no bike to read from. Java refuses to compile it. In Python the method has no `self` parameter, so the line fails with an error when the method runs."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{It uses} & \\text{in a static method} & \\text{in an instance method} \\\\ \\hline \\text{a static variable} & \\text{yes} & \\text{yes} \\\\ \\text{an instance variable} & \\text{no} & \\text{yes} \\\\ \\text{a static method} & \\text{yes} & \\text{yes} \\\\ \\text{an instance method} & \\text{no} & \\text{yes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "\"No\" means not directly. A static method that is passed an object as a [[parameter|parameter]], say `p`, can still call `p.describe()`."
+        },
+        {
+          "type": "text",
+          "text": "You have used static methods already. Java's `main` is static, which is why the methods it called in {{lesson:6.12}} were declared `static`. Library helpers such as Java's `Math.max(a, b)` are static too: called on the class name, with no object."
+        },
+        {
+          "type": "example",
+          "id": "ex-hire-cost",
+          "question": "The hourly rate starts at 3. State the output of these lines, which use the Bike class. Python: `print(Bike.hire_cost(4))`, then `Bike.set_hourly_rate(5)`, then `print(Bike.hire_cost(4))`. Java: `System.out.println(Bike.hireCost(4));`, then `Bike.setHourlyRate(5);`, then `System.out.println(Bike.hireCost(4));`.",
+          "steps": [
+            "No Bike object is needed: every call goes through the class name.",
+            "The first call multiplies 4 hours by the shared rate, 3.",
+            "`set_hourly_rate` changes the one static rate, so the second call multiplies by 5."
+          ],
+          "answer": "It prints two lines: 12, 20.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "bike-class",
+            "python": "print(Bike.hire_cost(4))\nBike.set_hourly_rate(5)\nprint(Bike.hire_cost(4))",
+            "java": "System.out.println(Bike.hireCost(4));\nBike.setHourlyRate(5);\nSystem.out.println(Bike.hireCost(4));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-static",
+          "question": "Explain why `hire_cost` (Java: `hireCost`) can be a static method but `describe` cannot. [3]",
+          "steps": [
+            "List what each method reads.",
+            "Ask of each value: does it belong to the class, or to one bike?"
+          ],
+          "answer": "hire_cost uses only its parameter, hours, and the hourly rate, which is a static variable belonging to the class. So it needs no object and can be called through the class name. describe returns one bike's code and kilometres, which are instance variables. A static method has no self or this, so it could not tell which bike's values to use.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hire_cost needs only its parameter and a static variable; describe reads instance variables, and a static method has no object",
+            "requires": [
+              "parameter",
+              "static variable",
+              "instance variables",
+              [
+                "which bike",
+                "no object",
+                "no self or this"
+              ]
+            ],
+            "forbids": [
+              "static methods cannot use static variables"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The Pool class below has one error."
+        },
+        {
+          "type": "code",
+          "id": "pool-bug",
+          "python": "class Pool:\n    _max_swimmers = 30\n\n    def __init__(self, name):\n        self._name = name\n        self._swimmers = 0\n\n    def enter(self):\n        if self._swimmers < Pool._max_swimmers:\n            self._swimmers = self._swimmers + 1\n\n    @staticmethod\n    def is_full():\n        return self._swimmers == Pool._max_swimmers",
+          "java": "public class Pool {\n    private static int maxSwimmers = 30;\n\n    private String name;\n    private int swimmers;\n\n    public Pool(String name) {\n        this.name = name;\n        this.swimmers = 0;\n    }\n\n    public void enter() {\n        if (swimmers < maxSwimmers) {\n            swimmers = swimmers + 1;\n        }\n    }\n\n    public static boolean isFull() {\n        return swimmers == maxSwimmers;\n    }\n}",
+          "caption": "A Pool class with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-pool-error",
+          "prompt": "Which method of Pool has the error, and why?",
+          "hint": "For each method, ask: does it run on one pool, and does it need to?",
+          "options": [
+            {
+              "text": "isFull, because it reads an instance variable but has no object",
+              "correct": true
+            },
+            {
+              "text": "enter, because an instance method can't use a static variable",
+              "correct": false
+            },
+            {
+              "text": "the constructor, because it doesn't set the maximum",
+              "correct": false
+            },
+            {
+              "text": "isFull, because a static method can't use a static variable",
+              "correct": false
+            }
+          ],
+          "explain": "`swimmers` belongs to each pool, but `isFull` (Python `is_full`) is static, so there is no pool to read it from: Java won't compile it and Python has no `self`. Fix: remove `static` (or `@staticmethod`) and, in Python, add `self`. An instance method may use static variables, so `enter` is fine. The maximum is static, set once in the class, so the constructor needn't set it. A static method can use static variables.",
+          "verify": {
+            "kind": "choice",
+            "truth": "isFull, because it reads an instance variable but has no object"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rate-and-fleet",
+          "prompt": "A new program creates one bike, `a`, then calls `Bike.set_hourly_rate(6)`, then creates a second bike, `b`. It then prints `Bike.hire_cost(2) + Bike.get_fleet_size()` (Java: `Bike.hireCost(2) + Bike.getFleetSize()`). What is printed?",
+          "hint": "The rate and the count each have one copy. Work out each call, then add.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "explain": "The rate is 6 for every later call, whichever bikes exist, so `hire_cost(2)` gives 12. Two constructor calls make the fleet size 2. The sum is 14.",
+          "verify": {
+            "kind": "output",
+            "truth": "bike-class",
+            "python": "a = Bike(\"A\")\nBike.set_hourly_rate(6)\nb = Bike(\"B\")\nprint(Bike.hire_cost(2) + Bike.get_fleet_size())",
+            "java": "Bike a = new Bike(\"A\");\nBike.setHourlyRate(6);\nBike b = new Bike(\"B\");\nSystem.out.println(Bike.hireCost(2) + Bike.getFleetSize());"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing instance or static",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school timetable app stores hundreds of lessons. Each lesson has its own room, but a period lasts the same length for every lesson. Two questions decide which kind of variable each value needs."
+        },
+        {
+          "type": "text",
+          "text": "1. Can the value differ from one object to another? Then it is an [[instance-variable|instance variable]]: a bike's code, a lesson's room."
+        },
+        {
+          "type": "text",
+          "text": "2. Is it one value for the whole class, which every object should see? Then it is a [[static-variable|static variable]]: a count of the objects made, the next ID to hand out, a setting shared by all objects, or a [[constant|constant]] such as a maximum."
+        },
+        {
+          "type": "text",
+          "text": "Methods follow the data. A method that uses any instance variable must be an instance method. A method that needs only its parameters and static variables can be a [[static-method|static method]]."
+        },
+        {
+          "type": "text",
+          "text": "Why not make everything static? Every bike would then share one code and one km, so the objects could no longer differ. Why not give each object its own copy of a shared value? A price change would then have to be made in every object, the copies could drift apart, and the value would take memory once per object instead of once."
+        },
+        {
+          "type": "text",
+          "text": "Static is not constant. A static variable can change: the fleet size rises with every bike. Java adds `final` to stop a value changing: `public static final int MAX_BIKES = 40;`. Python has no `final` keyword and never stops a change; a capitalised name, such as `MAX_BIKES = 40` in the class body, tells programmers not to change it."
+        },
+        {
+          "type": "text",
+          "text": "In a UML class diagram ({{lesson:7.2}}), a static variable or method is shown underlined."
+        },
+        {
+          "type": "example",
+          "id": "ex-thermostat",
+          "question": "A smart building has a Thermostat class, with one object for each room. Each room has its own target temperature. The building manager sets one maximum temperature that no room may exceed. Identify which of these two values should be an instance variable and which a static variable, and justify each choice. [4]",
+          "steps": [
+            "Ask of each value: can it differ between rooms?",
+            "Give the reason in the scenario's terms, one sentence per point."
+          ],
+          "answer": "The target temperature should be an instance variable. Each room's thermostat needs its own value, and the values can differ between rooms. The maximum temperature should be a static variable. One value applies to every thermostat, so storing it once in the class means a change by the manager is seen by all thermostats at once.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "target: instance, since each room has its own; maximum: static, since one value applies to all thermostats",
+            "requires": [
+              "target temperature should be an instance variable",
+              "maximum temperature should be a static variable",
+              [
+                "its own value",
+                "own value"
+              ],
+              [
+                "every thermostat",
+                "all thermostats"
+              ]
+            ],
+            "forbids": [
+              "cannot be changed",
+              "is a constant"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-order",
+          "question": "A café numbers its orders. The first order is number 101, the next 102, and so on. Construct a class Order with: a static variable `count` (Python `_count`) that starts at 0; instance variables for the customer's name and the order number; a constructor that takes the customer's name, adds 1 to the count, and sets the order number to 100 plus the new count; and a static method `getCount` (Python `get_count`) that returns the count. [5]",
+          "steps": [
+            "Static count: declare it once in the class, outside every method, starting at 0.",
+            "Constructor: take only the name. The order number is worked out, not passed in.",
+            "Add 1 to the shared count first, then use it, so the first order gets 100 + 1 = 101.",
+            "`getCount` needs no object, so make it static. The full answer is in the code block below; its `label` method is extra, so you can test it."
+          ],
+          "answer": "The code block below earns all 5 marks: 1 for the static count declared once in the class and set to 0 (Java `private static int count = 0;`, Python `_count = 0` in the class body); 1 for the two instance variables, set through this. or self. in the constructor; 1 for the constructor header taking only the customer's name; 1 for adding 1 to the count through the class (Java `count = count + 1;`, Python `Order._count = Order._count + 1`) and then setting the order number to 100 plus the count; 1 for the static method returning the count with no self or this (Java `public static int getCount()`, Python `@staticmethod` above `def get_count():`).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "static count at 0; instance name and number; constructor increments the count via the class and sets number = 100 + count; static getter",
+            "requires": [
+              "private static int count = 0",
+              "_count = 0",
+              "Order._count = Order._count + 1",
+              "public static int getCount()",
+              "@staticmethod",
+              "100 plus the count"
+            ],
+            "forbids": [
+              "self.count = self.count + 1"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "order-class",
+          "python": "class Order:\n    _count = 0\n\n    def __init__(self, customer):\n        Order._count = Order._count + 1\n        self._customer = customer\n        self._number = 100 + Order._count\n\n    def label(self):\n        return self._customer + \" #\" + str(self._number)\n\n    @staticmethod\n    def get_count():\n        return Order._count",
+          "java": "public class Order {\n    private static int count = 0;\n\n    private String customer;\n    private int number;\n\n    public Order(String customer) {\n        count = count + 1;\n        this.customer = customer;\n        this.number = 100 + count;\n    }\n\n    public String label() {\n        return customer + \" #\" + number;\n    }\n\n    public static int getCount() {\n        return count;\n    }\n}",
+          "caption": "Answer to the example above, with a label method added for testing."
+        },
+        {
+          "type": "check",
+          "id": "check-order-label",
+          "prompt": "Using the Order class above, a program creates `Order(\"Ravi\")`, then `Order(\"Mei\")`, then `o3 = Order(\"Tom\")` (Java: `new Order(...)`, with `Order o3 = new Order(\"Tom\");` last). What does printing `o3.label()` show?",
+          "hint": "The count is shared. What is it after the third constructor call?",
+          "options": [
+            {
+              "text": "Tom #103",
+              "correct": true
+            },
+            {
+              "text": "Tom #101",
+              "correct": false
+            },
+            {
+              "text": "Tom #3",
+              "correct": false
+            },
+            {
+              "text": "Tom #102",
+              "correct": false
+            }
+          ],
+          "explain": "The count goes 1, 2, 3, one step per order, so Tom's number is 100 + 3 = 103. Tom #101 treats the count as an instance variable that restarts for each order. Tom #3 forgets the 100. Tom #102 would come from using the count before adding 1.",
+          "verify": {
+            "kind": "output",
+            "truth": "order-class",
+            "python": "Order(\"Ravi\")\nOrder(\"Mei\")\no3 = Order(\"Tom\")\nprint(o3.label())",
+            "java": "new Order(\"Ravi\");\nnew Order(\"Mei\");\nOrder o3 = new Order(\"Tom\");\nSystem.out.println(o3.label());"
+          }
+        },
+        {
+          "type": "text",
+          "text": "This Runner class records race results:"
+        },
+        {
+          "type": "code",
+          "id": "runner-class",
+          "python": "class Runner:\n    _name = \"\"\n\n    def __init__(self, name, seconds):\n        Runner._name = name\n        self._seconds = seconds\n\n    def result(self):\n        return Runner._name + \" \" + str(self._seconds)",
+          "java": "public class Runner {\n    private static String name = \"\";\n\n    private int seconds;\n\n    public Runner(String name, int seconds) {\n        Runner.name = name;\n        this.seconds = seconds;\n    }\n\n    public String result() {\n        return name + \" \" + seconds;\n    }\n}",
+          "caption": "A Runner class for race results."
+        },
+        {
+          "type": "check",
+          "id": "check-runner-names",
+          "prompt": "A program runs `first = Runner(\"Ola\", 58)` and then `second = Runner(\"Kim\", 61)` (Java: with `new`). What does printing `first.result()` show?",
+          "hint": "Check which of the two variables is static.",
+          "options": [
+            {
+              "text": "Kim 58",
+              "correct": true
+            },
+            {
+              "text": "Ola 58",
+              "correct": false
+            },
+            {
+              "text": "Kim 61",
+              "correct": false
+            },
+            {
+              "text": "Ola 61",
+              "correct": false
+            }
+          ],
+          "explain": "The name was made static, so both runners share one name, and Kim's constructor overwrote Ola. The seconds are an instance variable, so first keeps 58. Ola 58 is what the class should print, once the name is an instance variable. The 61 options mix up the two runners' instance variables.",
+          "verify": {
+            "kind": "output",
+            "truth": "runner-class",
+            "python": "first = Runner(\"Ola\", 58)\nsecond = Runner(\"Kim\", 61)\nprint(first.result())",
+            "java": "Runner first = new Runner(\"Ola\", 58);\nRunner second = new Runner(\"Kim\", 61);\nSystem.out.println(first.result());"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Instance variable: one copy per object, set through `self` or `this`, so objects can hold different values. Static (class) variable: one copy belonging to the class, shared by every object and reached through the class name, so a change to it is seen by all objects."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A static method is called on the class name with no object and has no `self` or `this`: it can use its parameters and static variables, but not instance variables unless it is given an object. An instance method can use both kinds."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing: a value that can differ between objects is an instance variable; one value for the whole class (a count of objects, a shared setting, a constant) is static."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Static does not mean constant: a static variable can change. In Java, `final` makes a value constant (`static final`); Python only marks a constant, with a capitalised name, and doesn't enforce it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python: a class variable is assigned in the class body and updated through the class name (`Bike._fleet_size = Bike._fleet_size + 1`); assigning through `self` creates a new instance variable instead. Java: write `static` in the declaration."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that static means a value can't be changed. Static means one copy that belongs to the class and is shared by every object; only `final` (Java) makes a value constant.",
+    "Using an instance variable inside a static method. There is no object, so Java won't compile it and Python has no `self`: make it an instance method, or pass the object in as a parameter.",
+    "In Python, updating a class variable through `self`, as in `self.count = self.count + 1`. That gives one object a new instance variable and leaves the shared count unchanged; write the class name instead.",
+    "Calling an instance method on the class name, such as `Bike.describe()`. It needs an object to run on: `a.describe()`.",
+    "Making a value static that should differ between objects. All objects then show the last value assigned."
+  ],
+  "examTips": [
+    "Paper 2, \"Outline\" or \"Describe\" what static does to a variable: say it belongs to the class, not to an object; that one copy is shared, so a change is seen by every object; and that it is reached through the class name with no object. \"It is constant\" earns nothing.",
+    "To count the objects of a class, describe a static count in the class that the constructor adds 1 to each time an object is instantiated, read back through a static method.",
+    "\"Justify\" a choice of instance or static in the scenario's own terms: \"each room has its own target, so instance\"; \"one maximum for the whole building, so static\". Name the value and give the reason.",
+    "\"State the output\" with static data: give each static variable one column in your trace table, not one per object."
+  ],
+  "readingMinutes": 30
+}

@@ -227,31 +227,31 @@
         },
         {
           "type": "check",
-          "id": "check-gas-which",
-          "prompt": "Which of these gases is a greenhouse gas?",
-          "hint": "Nitrogen and oxygen make up most of the air, yet they absorb almost no infrared.",
+          "id": "check-gas-absorber",
+          "prompt": "A gas in a planet's atmosphere absorbs strongly between $5\\ \\mu\\text{m}$ and $20\\ \\mu\\text{m}$, and hardly at all below $2\\ \\mu\\text{m}$. The planet's surface is at about $\\pu{260 K}$, and its star's surface is at about $\\pu{5800 K}$. Which statement about the gas is correct?",
+          "hint": "Use Wien's displacement law to find where each body's emission peaks, then compare with the gas's absorption band.",
           "options": [
             {
-              "text": "nitrous oxide",
+              "text": "it is a greenhouse gas, because it absorbs the surface's radiation but not the star's",
               "correct": true
             },
             {
-              "text": "nitrogen",
+              "text": "it is not a greenhouse gas, because it absorbs none of the star's visible radiation",
               "correct": false
             },
             {
-              "text": "oxygen",
+              "text": "it is a greenhouse gas, because it absorbs the star's radiation before it reaches the surface",
               "correct": false
             },
             {
-              "text": "argon",
+              "text": "it is not a greenhouse gas, because a surface at 260 K emits mostly visible light",
               "correct": false
             }
           ],
-          "explain": "Nitrous oxide, $\\ce{N2O}$, is one of the four main greenhouse gases. The others absorb almost no infrared.",
+          "explain": "The surface peaks at $\\frac{2.9 \\times 10^{-3}}{260} \\approx 11\\ \\mu\\text{m}$, inside the band, so the gas absorbs the surface's infrared. The star peaks near $0.50\\ \\mu\\text{m}$, where the gas hardly absorbs, so starlight passes through. That is what makes a greenhouse gas. It does not need to absorb starlight; absorbing it high up would not warm the surface.",
           "verify": {
             "kind": "choice",
-            "truth": "nitrous oxide"
+            "truth": "it is a greenhouse gas, because it absorbs the surface's radiation but not the star's"
           }
         },
         {
@@ -741,5 +741,5 @@
     "\"Explain\" the effect of more greenhouse gas: more infrared absorbed, more re-radiated down, surface absorbs more than it emits, temperature rises to a new equilibrium.",
     "Paper 1A can ask which gas is a greenhouse gas, or what mainly causes the enhanced effect: burning fossil fuels, not volcanoes or melting ice."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

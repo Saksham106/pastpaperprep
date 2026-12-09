@@ -35,6 +35,12 @@
       ]
     },
     {
+      "text": "Multiply and divide in Cartesian form, using $\\mathrm{i}^{2} = -1$ and the conjugate of the bottom.",
+      "bullets": [
+        "1.13-b3"
+      ]
+    },
+    {
       "text": "Add and subtract complex numbers in any form, and describe the result on an Argand diagram.",
       "bullets": [
         "1.13-b3"
@@ -497,6 +503,53 @@
         {
           "type": "mistake",
           "text": "Multiplying imaginary parts to get the imaginary part of a product. With $z = w = \\mathrm{i}$, $\\mathrm{Im}(zw) = \\mathrm{Im}(-1) = 0$, not $1 \\times 1$. Work out the product first, then read off its imaginary part."
+        },
+        {
+          "type": "text",
+          "text": "In Cartesian form, multiply out the brackets as in algebra. Then replace $\\mathrm{i}^{2}$ with $-1$ and collect the parts: $(2 + 3\\mathrm{i})(4 - \\mathrm{i}) = 8 - 2\\mathrm{i} + 12\\mathrm{i} - 3\\mathrm{i}^{2} = 11 + 10\\mathrm{i}$."
+        },
+        {
+          "type": "text",
+          "text": "To divide, multiply the top and the bottom by the [[complex-conjugate|conjugate]] of the bottom. The bottom becomes $ww^{*} = \\lvert w\\rvert^{2}$, a real number, as in {{lesson:1.12}}. Then divide each part by it."
+        },
+        {
+          "type": "example",
+          "id": "ex-divide-cartesian",
+          "question": "Without a calculator, write $\\frac{4 + 7\\mathrm{i}}{2 - 3\\mathrm{i}}$ in the form $a + b\\mathrm{i}$.",
+          "steps": [
+            "The conjugate of the bottom is $2 + 3\\mathrm{i}$. Multiply the top and the bottom by it.",
+            "Bottom: $(2 - 3\\mathrm{i})(2 + 3\\mathrm{i}) = 4 + 9 = 13$.",
+            "Top: $(4 + 7\\mathrm{i})(2 + 3\\mathrm{i}) = 8 + 12\\mathrm{i} + 14\\mathrm{i} + 21\\mathrm{i}^{2} = -13 + 26\\mathrm{i}$.",
+            "Divide each part by $13$: $\\frac{-13 + 26\\mathrm{i}}{13} = -1 + 2\\mathrm{i}$.",
+            "Check by multiplying back: $(-1 + 2\\mathrm{i})(2 - 3\\mathrm{i}) = -2 + 3\\mathrm{i} + 4\\mathrm{i} - 6\\mathrm{i}^{2} = 4 + 7\\mathrm{i}$."
+          ],
+          "answer": "$\\frac{4 + 7\\mathrm{i}}{2 - 3\\mathrm{i}} = -1 + 2\\mathrm{i}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-divide-cartesian",
+          "prompt": "Without a calculator, write $\\frac{1 + 8\\mathrm{i}}{2 + \\mathrm{i}}$ in the form $a + b\\mathrm{i}$.",
+          "hint": "Multiply the top and the bottom by the conjugate of the bottom.",
+          "options": [
+            {
+              "text": "$\\frac{1}{2} + 8\\mathrm{i}$",
+              "correct": false
+            },
+            {
+              "text": "$2 + 3\\mathrm{i}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{6}{5} + \\frac{17}{5}\\mathrm{i}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{10}{3} + 5\\mathrm{i}$",
+              "correct": false
+            }
+          ],
+          "explain": "Multiply by $2 - \\mathrm{i}$: the top is $(1 + 8\\mathrm{i})(2 - \\mathrm{i}) = 2 - \\mathrm{i} + 16\\mathrm{i} - 8\\mathrm{i}^{2} = 10 + 15\\mathrm{i}$ and the bottom is $4 + 1 = 5$. So the answer is $2 + 3\\mathrm{i}$. Taking the bottom as $4 - 1 = 3$ gives $\\frac{10}{3} + 5\\mathrm{i}$."
         }
       ]
     },

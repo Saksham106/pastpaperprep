@@ -1,0 +1,888 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.10",
+  "slug": "government-debt",
+  "title": "Government debt",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "Each year's [[budget-deficit|budget deficit]] is borrowed and added to [[government-debt|government debt]], the total the government owes. Debt is measured as a percentage of GDP, and it is sustainable when the government can keep paying for it without a crisis. High debt has costs: interest payments ([[debt-servicing|debt servicing]]), the risk of a lower [[credit-rating|credit rating]], and higher taxes or lower spending later.",
+  "goals": [
+    {
+      "text": "Explain the difference between a budget deficit and government debt, and how each year's deficit adds to the debt.",
+      "bullets": [
+        "3.3.12"
+      ]
+    },
+    {
+      "text": "Calculate government debt as a percentage of GDP, and explain what makes a level of debt sustainable.",
+      "bullets": [
+        "3.3.12"
+      ]
+    },
+    {
+      "text": "Explain how debt servicing costs and credit ratings raise the cost of high debt.",
+      "bullets": [
+        "3.3.13"
+      ]
+    },
+    {
+      "text": "Explain, with an AD/AS diagram, how high debt can mean higher taxes and lower government spending in the future.",
+      "bullets": [
+        "3.3.13"
+      ]
+    },
+    {
+      "text": "Evaluate how harmful high government debt is, and how fast to reduce it, using real-world examples.",
+      "bullets": [
+        "3.3.12",
+        "3.3.13"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.3",
+    "3.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "national debt",
+    "debt to GDP ratio",
+    "sovereign debt",
+    "debt servicing costs",
+    "credit rating downgrade",
+    "budget deficit and debt"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nominal",
+      "prompt": "A government's debt is measured in the prices of the day. Which measure of GDP is also measured in the prices of the day?",
+      "hint": "One of these measures has been adjusted for inflation.",
+      "options": [
+        {
+          "text": "nominal GDP",
+          "correct": true
+        },
+        {
+          "text": "real GDP",
+          "correct": false
+        },
+        {
+          "text": "real GDP per capita",
+          "correct": false
+        }
+      ],
+      "explain": "Nominal GDP is at current prices; real GDP is adjusted for inflation. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "nominal GDP"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ad-left",
+      "prompt": "Which change shifts the aggregate demand (AD) curve to the left?",
+      "hint": "AD is C + I + G + (X − M). Which change lowers one of these at every price level?",
+      "options": [
+        {
+          "text": "a cut in government spending on schools",
+          "correct": true
+        },
+        {
+          "text": "a rise in the average price level",
+          "correct": false
+        },
+        {
+          "text": "a rise in spending on exports",
+          "correct": false
+        }
+      ],
+      "explain": "Government spending is part of AD, so a cut shifts AD left. A price-level change is a movement along AD. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a cut in government spending on schools"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gap",
+      "prompt": "Real GDP is below potential output, and unemployment is above its natural rate. What is this called?",
+      "hint": "Think about which way real GDP is from potential output.",
+      "options": [
+        {
+          "text": "a deflationary gap",
+          "correct": true
+        },
+        {
+          "text": "an inflationary gap",
+          "correct": false
+        },
+        {
+          "text": "long-run equilibrium",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP below potential output is a deflationary (recessionary) gap. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a deflationary gap"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "debt-and-deficits",
+      "heading": "Deficits, debt and the debt-to-GDP ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You overspend by \\$50 this month and put it on a credit card. The \\$50 is this month's shortfall; the card balance is everything you owe so far."
+        },
+        {
+          "type": "text",
+          "text": "A [[budget-deficit|budget deficit]] is the amount by which government spending is greater than government revenue (mostly taxes) in one year. A budget surplus is the reverse ({{lesson:3.16}})."
+        },
+        {
+          "type": "text",
+          "text": "[[government-debt|Government (national) debt]] is the total the government owes at a point in time: all its past borrowing that it has not yet repaid."
+        },
+        {
+          "type": "text",
+          "text": "So a deficit is a flow over a year, and debt is a stock on a date. Each deficit is borrowed, mostly by selling bonds: promises to pay interest each year and repay the sum on a set date."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Debt at end of year} = \\text{debt at start of year} + \\text{budget deficit for the year} \\\\ \\text{when the deficit is financed by borrowing; a surplus used to repay debt counts as a negative deficit}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "So debt rises in every year with a deficit, even a shrinking one."
+        },
+        {
+          "type": "text",
+          "text": "A debt of 500 billion is huge for a small economy and modest for a large one, so debt is compared with GDP, the income that taxes come from."
+        },
+        {
+          "type": "definition",
+          "term": "debt-to-GDP ratio",
+          "statement": "Government debt at a point in time expressed as a percentage of the country's nominal GDP for a year.",
+          "plain": "How big the government's debt is compared with everything the economy produces in a year."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Debt-to-GDP ratio} = \\dfrac{\\text{government debt}}{\\text{nominal GDP}} \\times 100 \\\\ \\text{debt at the end of the year; nominal GDP for that year, in the same currency; answer in \\%}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Divide by [[nominal-gdp|nominal GDP]], not real GDP: the debt is in the prices of the day, so GDP must be too ({{lesson:3.1}})."
+        },
+        {
+          "type": "text",
+          "text": "The ratio rises when debt grows faster, in percentage terms, than nominal GDP, and falls when nominal GDP grows faster, even with a small deficit."
+        },
+        {
+          "type": "example",
+          "id": "ex-ratio-after-deficit",
+          "question": "At the start of 2025 the government of Marrovia owes 450 billion lira. In 2025 it runs a budget deficit of 36 billion lira, and nominal GDP is 945 billion lira. Calculate the government's debt as a percentage of GDP at the end of 2025. Give your answer to 1 decimal place. [2]",
+          "steps": [
+            "Debt at the end of 2025 $= 450 + 36 = 486$ billion lira.",
+            "Debt-to-GDP ratio $= \\dfrac{486}{945} \\times 100 = 51.428\\ldots\\%$.",
+            "Round only at the end: about 51.4%."
+          ],
+          "answer": "$\\text{Debt-to-GDP ratio} \\approx 51.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(450+36)/945*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Kestria's public finances, in billion crowns:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Year} & \\text{Budget balance} & \\text{Nominal GDP} & \\text{Debt at end of year} \\\\ \\hline 2022 & & 560 & 300 \\\\ 2023 & \\text{deficit of } 30 & 600 & \\\\ 2024 & \\text{deficit of } 15 & 660 & \\\\ 2025 & \\text{surplus of } 5 & 680 & \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-ratio-falls",
+          "prompt": "Using the Kestria table, in which year did the debt-to-GDP ratio fall even though the government ran a budget deficit?",
+          "hint": "Find the debt at the end of each year first, then divide by that year's nominal GDP.",
+          "options": [
+            {
+              "text": "during 2024",
+              "correct": true
+            },
+            {
+              "text": "during 2023",
+              "correct": false
+            },
+            {
+              "text": "during 2025",
+              "correct": false
+            },
+            {
+              "text": "in none of the years",
+              "correct": false
+            }
+          ],
+          "explain": "Debt ends 2023–2025 at 330, 345 and 340, so the ratio goes 53.6%, 55.0%, 52.3%, 50.0%: in 2024 debt grew 4.5% but nominal GDP 10%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "during 2024"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ratio-2024",
+          "prompt": "Using the Kestria table, calculate the debt-to-GDP ratio at the end of 2024, in %, to 1 decimal place.",
+          "hint": "Add each year's deficit to the 2022 debt.",
+          "answer": {
+            "value": 52.3,
+            "tolerance": 0.05
+          },
+          "explain": "Debt at the end of 2024 $= 300 + 30 + 15 = 345$, so the ratio is $\\tfrac{345}{660} \\times 100 \\approx 52.3\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(300+30+15)/660*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deficit-share-of-gdp",
+          "prompt": "Real data usually give the deficit as a percentage of GDP. Ardenne's government owes 507 billion dinars at the start of 2026. In 2026 nominal GDP is 750 billion dinars and the budget deficit is 4.8% of nominal GDP. Calculate the debt-to-GDP ratio at the end of 2026, in %, to 1 decimal place.",
+          "hint": "The debt is in dinars, so the deficit must be in dinars too before you add them.",
+          "answer": {
+            "value": 72.4,
+            "tolerance": 0.05
+          },
+          "explain": "Deficit $= 0.048 \\times 750 = 36$ billion dinars. Debt at the end of 2026 $= 507 + 36 = 543$ billion dinars, so the ratio is $\\tfrac{543}{750} \\times 100 = 72.4\\%$. Adding 4.8 straight to 507 skips the conversion.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(507+Rational(48,1000)*750)/750*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "A family can carry a large mortgage if its income is secure and the repayments are affordable."
+        },
+        {
+          "type": "definition",
+          "term": "sustainable government debt",
+          "statement": "A level of government debt that the government can keep servicing from its future revenue (paying the interest, and repaying or refinancing the debt as it falls due) without defaulting or needing sudden large tax rises or spending cuts.",
+          "plain": "Debt the government can keep paying for, year after year, without a crisis."
+        },
+        {
+          "type": "text",
+          "text": "There is no single safe level; the usual sign is a debt-to-GDP ratio that is stable or falling. EU fiscal rules use reference values of 60% of GDP for debt and 3% for the yearly deficit."
+        },
+        {
+          "type": "text",
+          "text": "Three things move the ratio. 1. The deficit adds debt each year. 2. Nominal GDP growth, from real growth or moderate inflation, raises the bottom of the ratio and the tax base. 3. Higher interest payments widen the deficit."
+        },
+        {
+          "type": "text",
+          "text": "So debt is easier to sustain when nominal GDP grows faster than the interest rate on the debt. If the rate is higher, the ratio rises unless the budget before interest is in a large enough surplus."
+        },
+        {
+          "type": "check",
+          "id": "check-ratio-keeps-rising",
+          "prompt": "Which economy's debt-to-GDP ratio is most likely to keep rising?",
+          "hint": "Compare how fast the debt grows (deficit ÷ debt) with how fast nominal GDP grows.",
+          "options": [
+            {
+              "text": "debt of 80% of GDP, a deficit of 6% of GDP, nominal GDP growing 2% a year",
+              "correct": true
+            },
+            {
+              "text": "debt of 120% of GDP, a small budget surplus, nominal GDP growing 4% a year",
+              "correct": false
+            },
+            {
+              "text": "debt of 90% of GDP, a deficit of 1% of GDP, nominal GDP growing 6% a year",
+              "correct": false
+            }
+          ],
+          "explain": "First: debt grows about $\\tfrac{6}{80} = 7.5\\%$ a year against 2% growth, so the ratio rises. Second: debt falls. Third: debt grows about 1.1%, slower than GDP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "debt of 80% of GDP, a deficit of 6% of GDP, nominal GDP growing 2% a year"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-debt-rises-deficit-falls",
+          "question": "Explain why a government's debt can keep rising even though its budget deficit is falling. [4]",
+          "steps": [
+            "Define both terms, then link them, one marking point per sentence."
+          ],
+          "answer": "A budget deficit is the amount by which government spending is greater than government revenue in one year. Government debt is the total amount the government owes from past borrowing. Each deficit is financed by borrowing, so it is added to the debt. If the deficit falls from 5% to 2% of GDP, the government still borrows, so the debt rises more slowly. The debt falls only with a surplus used to repay borrowing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "deficit is a yearly flow, debt the accumulated stock; each deficit is borrowed and added to debt; a smaller deficit still adds to debt, so debt rises more slowly; only a surplus reduces it",
+            "requires": [
+              [
+                "in one year"
+              ],
+              [
+                "total amount",
+                "total"
+              ],
+              [
+                "borrowing",
+                "borrow"
+              ],
+              [
+                "added to the debt"
+              ],
+              [
+                "more slowly"
+              ],
+              [
+                "surplus"
+              ]
+            ],
+            "forbids": [
+              "debt falls when the deficit falls"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "servicing-and-ratings",
+      "heading": "Debt servicing costs and credit ratings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family with a large credit-card balance spends part of every pay cheque on interest before it buys anything else."
+        },
+        {
+          "type": "definition",
+          "term": "debt servicing",
+          "statement": "The payments a borrower makes on its debt: the interest due, and repayments of the principal (the amount originally borrowed).",
+          "plain": "What it costs, each year, to keep up with what you owe."
+        },
+        {
+          "type": "text",
+          "text": "For a government, interest is paid every year. A bond that falls due is usually repaid by selling new bonds: the debt is refinanced at the interest rate of the day."
+        },
+        {
+          "type": "text",
+          "text": "A year's interest is roughly the debt times the average interest rate on it. It has an [[opportunity-cost|opportunity cost]]: money paid in interest is not spent on schools or hospitals, or returned to taxpayers."
+        },
+        {
+          "type": "text",
+          "text": "Solenca's public finances:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Solenca (billion pesos)} & 2025 & 2028 \\\\ \\hline \\text{Government debt} & 1200 & 1300 \\\\ \\text{Average interest rate on the debt} & 3.5\\% & 5\\% \\\\ \\text{Tax revenue} & 420 & 460 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-interest-share",
+          "question": "Using the Solenca table, calculate the government's interest payments in 2025 as a percentage of its tax revenue. [2]",
+          "steps": [
+            "Interest in 2025 $= 1200 \\times 0.035 = 42$ billion pesos.",
+            "As a share of tax revenue: $\\dfrac{42}{420} \\times 100$, one peso in every ten."
+          ],
+          "answer": "$\\dfrac{\\text{interest}}{\\text{tax revenue}} \\times 100 = 10\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1200*Rational(35,1000)/420*100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-interest-share-2028",
+          "prompt": "Using the Solenca table, calculate interest payments in 2028 as a percentage of tax revenue, to 1 decimal place.",
+          "hint": "Debt times the 2028 interest rate gives the interest; then divide by 2028 tax revenue.",
+          "answer": {
+            "value": 14.1,
+            "tolerance": 0.05
+          },
+          "explain": "Interest $= 1300 \\times 0.05 = 65$ billion pesos, and $\\tfrac{65}{460} \\times 100 \\approx 14.1\\%$, up from 10%, mostly because of the higher rate.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1300*Rational(5,100)/460*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Before lending to a government, banks and pension funds ask how likely they are to be repaid."
+        },
+        {
+          "type": "definition",
+          "term": "credit rating",
+          "statement": "An assessment by a credit rating agency of how able and willing a borrower, such as a government, is to repay its debt in full and on time, given as a grade from AAA (the safest) downwards.",
+          "plain": "A grade for how safe it is to lend to this borrower."
+        },
+        {
+          "type": "text",
+          "text": "The largest agencies are S&P Global, Moody's and Fitch. Grades from BBB− (Baa3 at Moody's) up are investment grade; lower grades are junk. How a downgrade raises the cost of debt:"
+        },
+        {
+          "type": "text",
+          "text": "1. High or fast-rising debt makes lenders doubt they will be repaid, so an agency lowers the rating."
+        },
+        {
+          "type": "text",
+          "text": "2. Lenders now see a higher risk of default, so they demand a higher interest rate (yield) on new government bonds."
+        },
+        {
+          "type": "text",
+          "text": "3. New borrowing, and maturing debt that is refinanced, now cost more, so debt servicing costs rise."
+        },
+        {
+          "type": "text",
+          "text": "4. Higher interest payments widen the deficit, so debt grows faster, which can lead to a further downgrade."
+        },
+        {
+          "type": "text",
+          "text": "This loop is called a debt spiral, or debt trap. Higher bond yields also tend to raise interest rates for firms and households, cutting investment and consumption."
+        },
+        {
+          "type": "text",
+          "text": "Even the biggest borrowers are rated. On 16 May 2025 Moody's cut the United States from Aaa to Aa1, citing more than a decade of rising government debt and interest payments."
+        },
+        {
+          "type": "check",
+          "id": "check-missing-link-rating",
+          "prompt": "A student writes: \"Country X's credit rating is cut, so its debt servicing costs rise.\" Which link is missing?",
+          "hint": "What do lenders do when lending looks riskier?",
+          "options": [
+            {
+              "text": "lenders see a higher risk of default, so they demand a higher interest rate on new bonds",
+              "correct": true
+            },
+            {
+              "text": "the government must repay all of its debt at once",
+              "correct": false
+            },
+            {
+              "text": "the central bank raises the money supply, so inflation rises",
+              "correct": false
+            },
+            {
+              "text": "tax revenue rises, so the deficit shrinks",
+              "correct": false
+            }
+          ],
+          "explain": "Lenders want a higher yield for more risk, and it applies as the government borrows and refinances.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lenders see a higher risk of default, so they demand a higher interest rate on new bonds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-tax-spending",
+      "heading": "Future taxation and government spending",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A household that borrows heavily must later earn more or spend less. Government interest and repayments come out of future tax revenue, so high debt today usually means:"
+        },
+        {
+          "type": "text",
+          "text": "1. Higher taxes, which can weaken incentives to work and invest."
+        },
+        {
+          "type": "text",
+          "text": "2. Lower government spending, often on [[capital-expenditure|capital expenditure]] such as roads, which is easier to delay than wages. That can slow long-term growth."
+        },
+        {
+          "type": "text",
+          "text": "3. Less room in the next recession: a heavily indebted government may not be able to borrow cheaply for [[expansionary-fiscal-policy|expansionary fiscal policy]]. Future taxpayers also pay for today's spending, a question of equity between generations."
+        },
+        {
+          "type": "text",
+          "text": "Raising taxes or cutting spending to reduce a budget deficit is called fiscal consolidation, or austerity. It is [[contractionary-fiscal-policy|contractionary fiscal policy]], so it reduces [[aggregate-demand|aggregate demand (AD)]] in the short run."
+        },
+        {
+          "type": "figure",
+          "id": "3-10-fiscal-consolidation",
+          "alt": "Fiscal consolidation to cut a budget deficit, on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes upward. AD1 slopes downward and meets SRAS on LRAS, at price level P1 and real GDP Yp. An arrow labelled spending cuts or tax rises shows AD shifting left from AD1 to AD2. AD2 meets SRAS at the lower price level P2 and the lower real GDP Y2, to the left of Yp. Dotted lines run from the first equilibrium to P1 and from the second to P2 and Y2. A two-way arrow from Y2 to Yp, just above the real GDP axis, is labelled deflationary gap.",
+          "caption": "Fiscal consolidation shifts AD₁ to AD₂. In the short run real GDP falls from Yp to Y₂ and the average price level from P₁ to P₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: average price level (vertical), real GDP (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. LRAS vertical at potential output, Yp; SRAS sloping upward."
+        },
+        {
+          "type": "text",
+          "text": "3. AD₁ through the point where SRAS meets LRAS; dotted line to P₁."
+        },
+        {
+          "type": "text",
+          "text": "4. AD₂ to the left of AD₁, with an arrow labelled \"spending cuts or tax rises\"."
+        },
+        {
+          "type": "text",
+          "text": "5. The new equilibrium where AD₂ meets SRAS; dotted lines to P₂ and Y₂."
+        },
+        {
+          "type": "text",
+          "text": "6. Label the distance from Y₂ to Yp as the deflationary gap."
+        },
+        {
+          "type": "text",
+          "text": "Chain: the government cuts spending or raises taxes, so government purchases or disposable income fall, so AD shifts left. Firms sell less, so they cut output and jobs, so real GDP falls below potential and cyclical unemployment rises. Lower incomes also cut tax revenue, so the deficit falls by less than planned."
+        },
+        {
+          "type": "check",
+          "id": "check-figure-outcome",
+          "prompt": "In the figure, the government cuts spending to reduce its deficit. Which statement describes the short-run outcome?",
+          "hint": "Read both the price axis and the real GDP axis at the new equilibrium.",
+          "options": [
+            {
+              "text": "real GDP falls from Yp to Y₂ and the average price level falls from P₁ to P₂",
+              "correct": true
+            },
+            {
+              "text": "real GDP stays at Yp, because LRAS is vertical",
+              "correct": false
+            },
+            {
+              "text": "real GDP falls and the average price level rises",
+              "correct": false
+            },
+            {
+              "text": "AD and SRAS both shift to the left",
+              "correct": false
+            }
+          ],
+          "explain": "Only AD shifts. Where AD₂ meets SRAS, real GDP is Y₂ and the price level P₂. LRAS fixes output only in the long run, in the monetarist/new classical view.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP falls from Yp to Y₂ and the average price level falls from P₁ to P₂"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-consolidation",
+          "question": "Using an AD/AS diagram, explain how cutting government spending to reduce government debt may lower real GDP in the short run. [4]",
+          "steps": [
+            "Draw the figure above with every label: a correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4.",
+            "Then write the chain, one marking point per sentence."
+          ],
+          "answer": "Government spending is a component of aggregate demand, so a cut shifts AD to the left from AD₁ to AD₂. Firms in the public supply chain sell less, so they cut output and jobs. Lower incomes reduce consumption, so AD falls further. At the new equilibrium where AD₂ meets SRAS, real GDP falls from Yp to Y₂ and the average price level falls from P₁ to P₂. This creates a deflationary gap and raises cyclical unemployment in the short run.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "G is part of AD; a cut shifts AD left; output, jobs and incomes fall; real GDP falls from Yp to Y2 and price level P1 to P2; deflationary gap",
+            "requires": [
+              [
+                "component of aggregate demand",
+                "part of AD"
+              ],
+              [
+                "shifts AD to the left",
+                "AD shifts left"
+              ],
+              [
+                "cut output"
+              ],
+              [
+                "Y₂"
+              ],
+              [
+                "P₂"
+              ],
+              [
+                "deflationary gap"
+              ]
+            ],
+            "forbids": [
+              "SRAS shifts left",
+              "price level rises"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Points for judging how harmful high debt is, and how fast to cut it. Essay technique: {{lesson:5.2}} (Paper 1), {{lesson:5.3}} (Paper 2) and {{lesson:5.4}} (Paper 3)."
+        },
+        {
+          "type": "text",
+          "text": "1. What the borrowing paid for. Infrastructure or education can raise potential output and future tax revenue; day-to-day spending leaves only the interest bill."
+        },
+        {
+          "type": "text",
+          "text": "2. Interest rate versus growth. If nominal GDP grows faster than the interest rate on the debt, the ratio can fall without harsh cuts."
+        },
+        {
+          "type": "text",
+          "text": "3. The currency of the debt. A government borrowing in its own currency is less exposed. Foreign-currency debt grows in domestic-currency terms when the exchange rate depreciates."
+        },
+        {
+          "type": "text",
+          "text": "4. Short run versus long run. Cutting the deficit in a recession reduces AD, real GDP and tax revenue, so the ratio may rise at first. Monetarist/new classical economists stress that a credible plan can lower interest rates; Keynesians stress the fall in AD."
+        },
+        {
+          "type": "text",
+          "text": "5. Stakeholders. Bondholders, such as pension funds, receive the interest. Taxpayers, future generations and users of public services carry the cost; interest paid abroad leaves the economy."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, Greece, 2010. With government debt already well above 100% of GDP, Standard & Poor's cut Greece's credit rating from BBB+ to BB+ (below investment grade) on 27 April 2010, and Greek bond yields rose to record highs."
+        },
+        {
+          "type": "text",
+          "text": "In May 2010 Greece agreed a 110 billion euro loan package from euro-area countries and the IMF, conditional on spending cuts and tax rises. Greek real GDP fell every year from 2010 to 2013."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, Japan. In 2026 the IMF estimated Japan's gross government debt at about 207% of GDP in late 2025, the highest among advanced economies. Almost all of it is in yen, at an average interest rate of only about 0.7% in 2025, so servicing stayed affordable."
+        },
+        {
+          "type": "text",
+          "text": "But the IMF expects Japan's interest payments to roughly double from 2025 to 2031, as old debt is refinanced at higher rates."
+        },
+        {
+          "type": "text",
+          "text": "Two countries in the same year:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Debt (\\% of GDP)} & \\text{Average interest rate on the debt} & \\text{Currency of the debt} \\\\ \\hline \\text{Hollin} & 160 & 1\\% & \\text{its own} \\\\ \\text{Varesh} & 60 & 7\\% & \\text{mostly US dollars} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-two-countries",
+          "prompt": "Using the table, which statement is correct?",
+          "hint": "Multiply each debt ratio by its interest rate to get interest as a share of GDP.",
+          "options": [
+            {
+              "text": "Varesh spends a larger share of its GDP on interest than Hollin",
+              "correct": true
+            },
+            {
+              "text": "Hollin spends a larger share of its GDP on interest, because its debt ratio is higher",
+              "correct": false
+            },
+            {
+              "text": "the two countries spend the same share of GDP on interest",
+              "correct": false
+            },
+            {
+              "text": "Varesh spends about 7 times as much of its GDP on interest as Hollin",
+              "correct": false
+            }
+          ],
+          "explain": "Hollin pays about $160 \\times 0.01 = 1.6\\%$ of GDP; Varesh pays $60 \\times 0.07 = 4.2\\%$, about 2.6 times as much, and its dollar debt costs more if its currency depreciates.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Varesh spends a larger share of its GDP on interest than Hollin"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-evaluation",
+          "prompt": "A student argues: \"Government debt of 100% of GDP will harm long-term growth.\" Which point evaluates this argument best?",
+          "hint": "Evaluation weighs the claim against a condition it ignores; analysis only restates it.",
+          "options": [
+            {
+              "text": "the harm is smaller if the borrowing paid for infrastructure that raises potential output",
+              "correct": true
+            },
+            {
+              "text": "interest payments have an opportunity cost",
+              "correct": false
+            },
+            {
+              "text": "a credit-rating downgrade raises borrowing costs",
+              "correct": false
+            },
+            {
+              "text": "debt is measured as a percentage of nominal GDP",
+              "correct": false
+            }
+          ],
+          "explain": "The others support or describe the claim. What the debt financed is a condition that could reverse it, so it is evaluation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the harm is smaller if the borrowing paid for infrastructure that raises potential output"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-cut-quickly",
+          "question": "Using real-world examples, discuss whether a government with a high debt-to-GDP ratio should cut its budget deficit quickly. [15]",
+          "steps": [
+            "Plan. Terms: debt-to-GDP ratio, credit rating, fiscal consolidation. Analysis: servicing costs, ratings, future taxes; the AD/AS figure above.",
+            "Evaluation: lenders' confidence against the deflationary gap and cheap own-currency borrowing. Examples: Greece in 2010; Japan in 2025.",
+            "Write one evaluation paragraph in full, then the judgement (below)."
+          ],
+          "answer": "Evaluation paragraph: whether quick cuts are needed depends on whether lenders still trust the government. In April 2010 Greece's credit rating was cut to junk and its bond yields hit record highs. The 110 billion euro loan package it accepted in May required spending cuts and tax rises, and real GDP fell every year until 2013. Japan's debt, about 207% of GDP, is far higher, yet with the debt in yen and an average interest rate of about 0.7%, servicing stayed affordable without sudden cuts. (Top band: real-world examples support a balanced argument.) Judgement: cut quickly only when borrowing costs are rising fast, as in Greece. Otherwise a gradual, credible plan is better, because fast cuts in a deflationary gap shrink AD and real GDP and can raise the ratio they aim to cut. (Top band: a judgement that follows from the argument.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "depends on lenders' trust: Greece 2010 downgrade to junk, record yields, 110 billion euro package with cuts; Japan 207% but yen debt and 0.7% rate; judgement: fast cuts only if borrowing costs spiral, otherwise gradual credible plan",
+            "requires": [
+              [
+                "Evaluation paragraph"
+              ],
+              [
+                "Greece"
+              ],
+              [
+                "credit rating"
+              ],
+              [
+                "Japan"
+              ],
+              [
+                "interest rate"
+              ],
+              [
+                "depends on"
+              ],
+              [
+                "Judgement"
+              ],
+              [
+                "deflationary gap"
+              ]
+            ],
+            "forbids": [
+              "debt is always harmful"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Extract (invented). Talvia's government debt has risen from 62% to 94% of GDP in five years. In March a rating agency cut Talvia's credit rating to BB, and the interest rate on new ten-year government bonds rose from 4.1% to 5.6%. Interest payments now take 14% of tax revenue. Real GDP grew by only 0.5% last year, and unemployment is 8%. The finance minister plans to cancel a new railway line and raise the sales tax rate from 15% to 17%."
+        },
+        {
+          "type": "example",
+          "id": "ex-extract-talvia",
+          "question": "Using information from the extract and your knowledge of economics, evaluate the finance minister's plan to reduce Talvia's budget deficit. [15]",
+          "steps": [
+            "Plan. Use the data: debt 62% → 94% of GDP; BB rating; yields 4.1% → 5.6%; interest 14% of tax revenue; growth 0.5%; unemployment 8%.",
+            "Diagram: AD/AS, the tax rise and cancelled railway shifting AD₁ left to AD₂. Evaluation: lenders' confidence against the fall in AD; capital spending and long-run growth.",
+            "Write one paragraph in full, then the judgement (below)."
+          ],
+          "answer": "Evaluation paragraph: with debt at 94% of GDP, interest taking 14% of tax revenue and a BB credit rating, cutting the deficit could stop yields rising beyond 5.6%. However, growth of 0.5% and unemployment of 8% suggest a deflationary gap. The sales tax rise cuts disposable income and the cancelled railway cuts government spending, so AD shifts left and real GDP falls further. Tax revenue then falls, so the debt-to-GDP ratio could even rise. The railway is also capital expenditure, so cancelling it may lower potential output. (Top band: balanced evaluation using the extract's data.) Judgement: some deficit reduction is needed, because borrowing costs are rising fast. But phasing in the tax rise and keeping the railway would limit the fall in AD and protect long-run growth, while a published plan reassures lenders. (Top band: a judgement supported by the analysis and the data.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "uses extract data: debt 94%, interest 14% of revenue, BB rating, yields 5.6% support cuts; but 0.5% growth and 8% unemployment mean a deflationary gap, AD shifts left, revenue falls, ratio may rise; railway is capital spending; sales tax burden; judgement: phase in, protect capital spending, credible plan",
+            "requires": [
+              [
+                "Evaluation paragraph"
+              ],
+              [
+                "94%"
+              ],
+              [
+                "14%"
+              ],
+              [
+                "5.6%"
+              ],
+              [
+                "0.5%"
+              ],
+              [
+                "8%"
+              ],
+              [
+                "deflationary gap"
+              ],
+              [
+                "AD shifts left"
+              ],
+              [
+                "capital expenditure"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "debt is always harmful"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Debt-to-GDP ratio} = \\dfrac{\\text{government debt}}{\\text{nominal GDP}} \\times 100 \\\\ \\text{debt at the end of the year; nominal GDP for that year, in the same currency; answer in \\%}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Debt at end of year} = \\text{debt at start of year} + \\text{budget deficit for the year} \\\\ \\text{when the deficit is financed by borrowing; a surplus used to repay debt counts as a negative deficit}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The debt-to-GDP ratio falls when nominal GDP grows faster, in percentage terms, than government debt, even if the budget is still in a small deficit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A credit-rating downgrade usually makes lenders demand a higher interest rate, so new and refinanced government debt costs more, so debt servicing costs and the deficit rise.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: AD/AS (average price level against real GDP), SRAS upward-sloping, LRAS vertical at Yp. Fiscal consolidation shifts AD₁ left to AD₂: in the short run real GDP falls from Yp to Y₂ and the price level from P₁ to P₂.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up deficit and debt. The deficit is one year's shortfall (a flow); the debt is the total owed (a stock).",
+    "Saying debt falls when the deficit falls. A smaller deficit still adds to the debt; only a surplus (or a one-off receipt such as an asset sale) cuts it.",
+    "Dividing debt by real GDP. Debt is in the prices of the day, so use nominal GDP.",
+    "Claiming a downgrade raises the interest on all existing debt at once. Fixed-rate bonds keep their rate; new and refinanced debt costs more.",
+    "Calling all high debt harmful. Sustainability depends on interest rates, growth, the currency of the debt and what it paid for."
+  ],
+  "examTips": [
+    "\"Define\" debt servicing (Paper 2 (a), 2 marks): the interest payments, or the repayment of the principal, on a debt; mark schemes accept either.",
+    "\"Explain\" why sustainable debt matters (Paper 1 (a), 10 marks): link deficits to debt and the debt-to-GDP ratio, then explain servicing costs, credit ratings and future taxes and spending.",
+    "\"Calculate\" a debt-to-GDP ratio (Paper 2 (b), Paper 3 (a)): add the year's deficit to the starting debt, converting a deficit given as a % of GDP into money first, then divide by nominal GDP and multiply by 100. Show each line and the % sign.",
+    "\"Discuss\" or \"Evaluate\" debt policy (Paper 1 (b), Paper 2 (g)): weigh lenders' confidence against the short-run fall in AD, with a real-world example or the extract's data."
+  ],
+  "readingMinutes": 30
+}

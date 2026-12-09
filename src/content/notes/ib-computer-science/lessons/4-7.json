@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.7",
+  "slug": "evaluating-and-choosing-models",
+  "title": "Evaluating and choosing models",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A trained [[model|model]] must be tested before anyone relies on it. This lesson shows the four scores that judge a classifier, how to set an algorithm's dials before training, how to spot a model that memorises instead of learning, and why the best model depends on the problem and the data.",
+  "goals": [
+    {
+      "text": "Build a confusion matrix and calculate the four scores used to judge a classifier from it.",
+      "bullets": [
+        "A4.3.3"
+      ]
+    },
+    {
+      "text": "Choose the score that matters in a scenario, and explain why [[accuracy|accuracy]] can mislead when one class is rare.",
+      "bullets": [
+        "A4.3.3"
+      ]
+    },
+    {
+      "text": "Recognise [[overfitting|overfitting]] and [[underfitting|underfitting]] from training and test scores, with causes and fixes.",
+      "bullets": [
+        "A4.3.3"
+      ]
+    },
+    {
+      "text": "Explain the role of [[hyperparameter|hyperparameter]] tuning, using a validation set, in a model's performance.",
+      "bullets": [
+        "A4.3.3"
+      ]
+    },
+    {
+      "text": "Explain why model choice depends on the problem, the data and the outcome wanted, and compare models fairly.",
+      "bullets": [
+        "A4.3.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.3",
+    "4.5",
+    "4.6"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "precision vs recall",
+    "F1 score formula",
+    "confusion matrix",
+    "overfitting vs underfitting",
+    "hyperparameter tuning",
+    "how to choose a machine learning model"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-test-set",
+      "prompt": "Why is a trained model scored on a test set that it never saw during training?",
+      "hint": "Think about what the model will meet once it is in use.",
+      "options": [
+        {
+          "text": "to estimate how well it works on new data",
+          "correct": true
+        },
+        {
+          "text": "to make the training run faster",
+          "correct": false
+        },
+        {
+          "text": "to add more examples to the training data",
+          "correct": false
+        }
+      ],
+      "explain": "A model must handle new inputs, so it is judged on data it hasn't learned from. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "to estimate how well it works on new data"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-knn-vote",
+      "prompt": "In K-nearest neighbours with K = 5, how is a new point classified?",
+      "hint": "The K says how many neighbours take part.",
+      "options": [
+        {
+          "text": "by the majority class of its 5 closest labelled points",
+          "correct": true
+        },
+        {
+          "text": "by the class of its single closest point",
+          "correct": false
+        },
+        {
+          "text": "by splitting the data into 5 groups first",
+          "correct": false
+        }
+      ],
+      "explain": "The 5 nearest labelled points vote, and the most common class wins. Revise it in {{lesson:4.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "by the majority class of its 5 closest labelled points"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-regression-output",
+      "prompt": "A model predicts tomorrow's rainfall in millimetres. What kind of output is this?",
+      "hint": "Can the output take any value in a range?",
+      "options": [
+        {
+          "text": "a continuous value, as linear regression predicts",
+          "correct": true
+        },
+        {
+          "text": "a class label, as a decision tree classifier predicts",
+          "correct": false
+        },
+        {
+          "text": "a group of similar days, as clustering finds",
+          "correct": false
+        }
+      ],
+      "explain": "Rainfall can take any value in a range, the kind of output regression predicts. Revise it in {{lesson:4.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a continuous value, as linear regression predicts"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "confusion-accuracy",
+      "heading": "The confusion matrix and accuracy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A factory camera checks solar panels for cracks. Some cracked panels slip through, and some good panels are thrown away. A fair score counts both kinds of mistake."
+        },
+        {
+          "type": "text",
+          "text": "These measures judge [[supervised-learning|supervised learning]] models that do [[classification|classification]] into two classes. The class being detected is positive (cracked); the other is negative. Positive doesn't mean \"good\"."
+        },
+        {
+          "type": "text",
+          "text": "True positive (TP). Predicted positive and really positive: a cracked panel caught."
+        },
+        {
+          "type": "text",
+          "text": "False positive (FP). Predicted positive but really negative: a good panel rejected. It is a false alarm."
+        },
+        {
+          "type": "text",
+          "text": "False negative (FN). Predicted negative but really positive: a cracked panel missed."
+        },
+        {
+          "type": "text",
+          "text": "True negative (TN). Predicted negative and really negative: a good panel passed."
+        },
+        {
+          "type": "definition",
+          "term": "confusion matrix",
+          "statement": "A table that counts a classification model's predictions on labelled data, such as a test set, by actual class and predicted class: the numbers of true positives, false positives, false negatives and true negatives.",
+          "plain": "A tally of which answers were right, which were wrong, and in which direction."
+        },
+        {
+          "type": "text",
+          "text": "The camera's model is run on 200 labelled test panels that it never saw in training: 24 cracked and 176 not."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{predicted cracked} & \\text{predicted not cracked} \\\\ \\hline \\text{actually cracked} & \\text{TP} = 18 & \\text{FN} = 6 \\\\ \\text{actually not cracked} & \\text{FP} = 10 & \\text{TN} = 166 \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "accuracy",
+          "statement": "The proportion of all a model's predictions that are correct: $\\text{accuracy} = \\frac{\\text{TP} + \\text{TN}}{\\text{TP} + \\text{TN} + \\text{FP} + \\text{FN}}$.",
+          "plain": "Out of everything it judged, the fraction it got right."
+        },
+        {
+          "type": "example",
+          "id": "ex-accuracy-panels",
+          "question": "A crack-detection model is tested on 200 solar panels, with cracked as positive. The results are TP = 18, FN = 6, FP = 10 and TN = 166. Calculate the model's accuracy. [2]",
+          "steps": [
+            "Add the correct predictions, the true positives and true negatives: $18 + 166 = 184$.",
+            "Divide by all the predictions: $18 + 6 + 10 + 166 = 200$, so the fraction is $\\frac{184}{200}$.",
+            "As a percentage, that is 92%."
+          ],
+          "answer": "$\\text{accuracy} = \\frac{184}{200} = 0.92$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(18 + 166)/(18 + 6 + 10 + 166)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "92% sounds excellent, yet the model missed 6 of the 24 cracked panels. The 166 easy negatives dominate the total and hide this."
+        },
+        {
+          "type": "text",
+          "text": "So [[accuracy|accuracy]] misleads when one class is much rarer than the other (imbalanced data)."
+        },
+        {
+          "type": "example",
+          "id": "ex-accuracy-misleads",
+          "question": "A bank tests a fraud-detection model on 8,000 card payments, of which 40 are fraudulent. The model labels every payment as genuine. Explain why its accuracy of 99.5% is misleading. [3]",
+          "steps": [
+            "Say how the two classes compare in size.",
+            "Show where the 99.5% comes from: the 7,960 genuine payments are all correct, and $\\frac{7960}{8000} = 0.995$.",
+            "Say what the model fails to do, which is the job it was built for."
+          ],
+          "answer": "Only 40 of the 8,000 payments are fraud, so the data is heavily imbalanced. Labelling every payment genuine is correct for all 7,960 genuine payments, which gives the 99.5% accuracy. Yet the model detects none of the 40 frauds, so it is useless for catching fraud.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "classes imbalanced; always predicting genuine is right for the 7,960 genuine payments; finds none of the frauds",
+            "requires": [
+              [
+                "imbalanced",
+                "rare"
+              ],
+              [
+                "7,960",
+                "7960"
+              ],
+              [
+                "none of the 40",
+                "detects none",
+                "finds none"
+              ]
+            ],
+            "forbids": [
+              "accuracy is a good measure",
+              "detects most of the frauds"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A regression model predicts a number, not a class, so it is judged by how close its predictions are instead, for example with [[r-squared-r2|r-squared (r²)]] ({{lesson:4.5}})."
+        },
+        {
+          "type": "check",
+          "id": "check-accuracy-leaves",
+          "prompt": "A model screens 400 leaf photos for a plant disease, with diseased as positive. Its results are TP = 52, FP = 8, FN = 28 and TN = 312. What is its accuracy, as a decimal to 2 decimal places?",
+          "hint": "The correct predictions are the true positives and the true negatives.",
+          "answer": {
+            "value": 0.91,
+            "tolerance": 0.005
+          },
+          "explain": "$\\frac{52 + 312}{400} = \\frac{364}{400} = 0.91$. FP and FN are wrong predictions, so they belong only in the total.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(52 + 312)/(52 + 8 + 28 + 312)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-outcome-scanner",
+          "prompt": "An airport scanner's model treats \"contains a banned item\" as positive. It passes a bag holding a banned item as safe. Which outcome is this?",
+          "hint": "First decide what the model predicted, then whether it was right.",
+          "options": [
+            {
+              "text": "false negative",
+              "correct": true
+            },
+            {
+              "text": "false positive",
+              "correct": false
+            },
+            {
+              "text": "true negative",
+              "correct": false
+            }
+          ],
+          "explain": "It predicted negative (safe) and was wrong: a false negative. A false positive would be a safe bag flagged, and a true negative is a correct \"safe\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "false negative"
+          }
+        }
+      ]
+    },
+    {
+      "id": "precision-recall",
+      "heading": "Precision, recall and the F1 score",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fire lookout who shouts at every wisp of mist misses no fires, but nobody trusts the alarms. One who shouts only when certain misses real fires. [[precision|Precision]] and [[recall|recall]] measure these two failings."
+        },
+        {
+          "type": "definition",
+          "term": "precision",
+          "statement": "The proportion of the cases a model predicts as positive that really are positive: $\\text{precision} = \\frac{\\text{TP}}{\\text{TP} + \\text{FP}}$.",
+          "plain": "When it says yes, how often is it right?"
+        },
+        {
+          "type": "definition",
+          "term": "recall",
+          "statement": "The proportion of the actual positive cases that the model correctly predicts as positive: $\\text{recall} = \\frac{\\text{TP}}{\\text{TP} + \\text{FN}}$. It is also called sensitivity.",
+          "plain": "Of all the real yeses, how many did it find?"
+        },
+        {
+          "type": "text",
+          "text": "Both have TP on top. Precision divides by everything predicted positive, $\\text{TP} + \\text{FP}$, so false alarms lower it; recall divides by everything really positive, $\\text{TP} + \\text{FN}$, so misses lower it."
+        },
+        {
+          "type": "text",
+          "text": "The two often pull against each other: flagging more cases tends to raise recall but adds false alarms, lowering precision."
+        },
+        {
+          "type": "definition",
+          "term": "F1 score",
+          "statement": "The harmonic mean of precision and recall, a single score from 0 to 1: $F_1 = \\frac{2 \\times \\text{precision} \\times \\text{recall}}{\\text{precision} + \\text{recall}}$.",
+          "plain": "One number that is high only when precision and recall are both high."
+        },
+        {
+          "type": "text",
+          "text": "Why not a plain average? Precision 1 and recall 0.02 average 0.51, yet the model misses 98% of the positives. Its [[f1-score|F1 score]], $\\frac{2 \\times 1 \\times 0.02}{1 + 0.02} \\approx 0.04$, exposes it."
+        },
+        {
+          "type": "example",
+          "id": "ex-f1-panels",
+          "question": "The crack-detection model was tested on 200 panels with TP = 18, FN = 6, FP = 10 and TN = 166. Calculate its F1 score, to 2 decimal places. [3]",
+          "steps": [
+            "Precision: $\\frac{18}{18 + 10} = \\frac{18}{28} \\approx 0.643$. Keep the unrounded value for the next step.",
+            "Recall: $\\frac{18}{18 + 6} = \\frac{18}{24} = 0.75$.",
+            "F1: $\\frac{2 \\times \\frac{18}{28} \\times 0.75}{\\frac{18}{28} + 0.75} \\approx 0.692$. Round only now.",
+            "Its accuracy was 0.92, but F1 shows the model is much weaker at its real job: catching cracked panels without rejecting good ones."
+          ],
+          "answer": "$F_1 \\approx 0.69$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "2*Rational(18, 28)*Rational(18, 24)/(Rational(18, 28) + Rational(18, 24))",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-f1-reviews",
+          "question": "An online shop trains a model to flag product reviews that are fake, with fake as positive. Describe how an F1 score could be used to evaluate this model. [3]",
+          "steps": [
+            "Start from labelled test data that the model never saw, counted in a confusion matrix.",
+            "Calculate the two scores that F1 combines, then combine them.",
+            "Say what a low score leads to. Each sentence of the answer is one marking point; any three earn full marks."
+          ],
+          "answer": "Run the model on a labelled test set of reviews it never saw in training, and count the results in a confusion matrix: TP, FP, FN and TN. Calculate precision as $\\frac{\\text{TP}}{\\text{TP} + \\text{FP}}$, the share of flagged reviews that really are fake. Calculate recall as $\\frac{\\text{TP}}{\\text{TP} + \\text{FN}}$, the share of fake reviews that the model flags. Combine them into $F_1 = \\frac{2 \\times \\text{precision} \\times \\text{recall}}{\\text{precision} + \\text{recall}}$, their harmonic mean. If F1 is too low, adjust the model or rebalance the data, for example by adding more fake reviews, then retest it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "confusion matrix from labelled test data; precision TP/(TP+FP); recall TP/(TP+FN); F1 = harmonic mean; low F1: adjust or rebalance, then retest",
+            "requires": [
+              "confusion matrix",
+              "precision",
+              "recall",
+              "harmonic mean",
+              [
+                "retest",
+                "test it again"
+              ]
+            ],
+            "forbids": [
+              "ordinary average",
+              "average of precision and recall",
+              "on the training data"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-recall-wildfire",
+          "question": "A wildfire-warning system scans images from forest cameras and alerts a ranger whenever it predicts smoke. Checking an alert takes a ranger a few minutes. Explain whether precision or recall is more important for this model. [3]",
+          "steps": [
+            "Name each error here: a false negative is a fire with no alert; a false positive is an alert with no fire.",
+            "Weigh the cost of each.",
+            "Pick the metric the costlier error lowers: false negatives lower recall."
+          ],
+          "answer": "Recall is more important for this model. A false negative means a real fire goes unreported and can spread out of control. A false positive only costs a ranger a few minutes, so some loss of precision is acceptable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "recall: a false negative is a missed fire that can spread; a false positive only costs a short check",
+            "requires": [
+              [
+                "recall is more important",
+                "recall matters more"
+              ],
+              "false negative",
+              "false positive",
+              [
+                "spread",
+                "out of control"
+              ]
+            ],
+            "forbids": [
+              "precision is more important"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-precision-spam",
+          "prompt": "A spam filter is tested on 500 emails, with spam as positive: TP = 90, FP = 30, FN = 10 and TN = 370. What is its precision, to 2 decimal places?",
+          "hint": "Divide by everything the filter predicted as spam.",
+          "answer": {
+            "value": 0.75,
+            "tolerance": 0.005
+          },
+          "explain": "$\\frac{90}{90 + 30} = \\frac{90}{120} = 0.75$. Dividing by $90 + 10$ instead gives the recall, 0.9.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "90/(90 + 30)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-metric-junk-folder",
+          "prompt": "A school's email system moves anything it predicts is spam into a junk folder that students almost never open. Which metric matters most for this filter?",
+          "hint": "Which mistake hurts more: spam in the inbox, or a real email in the junk folder?",
+          "options": [
+            {
+              "text": "precision, since false positives hide real emails",
+              "correct": true
+            },
+            {
+              "text": "recall, since every spam email must be caught",
+              "correct": false
+            },
+            {
+              "text": "accuracy, since it counts every email equally",
+              "correct": false
+            }
+          ],
+          "explain": "A false positive hides a real email where nobody looks, and false positives lower precision. Missed spam, which recall counts, is only a nuisance. Accuracy is dominated by the many ordinary emails.",
+          "verify": {
+            "kind": "choice",
+            "truth": "precision, since false positives hide real emails"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-f1-low-recall",
+          "prompt": "A model has precision 0.9 and recall 0.3. What is its F1 score, to 2 decimal places?",
+          "hint": "Use the harmonic mean formula, not the ordinary average.",
+          "answer": {
+            "value": 0.45,
+            "tolerance": 0.005
+          },
+          "explain": "$\\frac{2 \\times 0.9 \\times 0.3}{0.9 + 0.3} = \\frac{0.54}{1.2} = 0.45$. The plain average, 0.6, would hide the low recall.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*Rational(9, 10)*Rational(3, 10)/(Rational(9, 10) + Rational(3, 10))",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "fitting",
+      "heading": "Overfitting and underfitting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One student memorises last year's paper and is lost when the questions change. Another learns only \"the answer is usually C\". Models fail in the same two ways."
+        },
+        {
+          "type": "definition",
+          "term": "overfitting",
+          "statement": "When a model learns its [[training-data|training data]] too closely, including its noise and one-off quirks, so it performs very well on the training data but much worse on new data.",
+          "plain": "Memorising the examples instead of learning the pattern."
+        },
+        {
+          "type": "definition",
+          "term": "underfitting",
+          "statement": "When a model is too simple to capture the real pattern in the data, so it performs poorly on the training data and on new data.",
+          "plain": "Not learning enough of the pattern to be useful."
+        },
+        {
+          "type": "text",
+          "text": "The aim is a model that generalises: about as good on new data as on its training data. Compare the two scores:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{result} & \\text{training accuracy} & \\text{test accuracy} \\\\ \\hline \\text{underfitting} & \\text{low} & \\text{low} \\\\ \\text{good fit} & \\text{high} & \\text{high, close to training} \\\\ \\text{overfitting} & \\text{very high} & \\text{much lower} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Causes of [[overfitting|overfitting]]. A model too complex for its data: a very deep [[decision-tree|decision tree]] with a leaf for almost every training example, or [[k-nearest-neighbours|K-nearest neighbours (K-NN)]] with K = 1. Little, noisy data and too many features make it worse."
+        },
+        {
+          "type": "text",
+          "text": "Fixes for overfitting. Simplify the model (limit the tree's depth, raise K), gather more training data, clean it, or drop unhelpful features."
+        },
+        {
+          "type": "text",
+          "text": "Causes of [[underfitting|underfitting]]. A model too simple for the pattern: a straight line fitted to a curve, a tree one split deep, or K so large that almost every point gets the majority class. Too few useful features also cause it. Fix it with a more complex model or better features."
+        },
+        {
+          "type": "example",
+          "id": "ex-overfit-gym",
+          "question": "A decision tree predicts whether gym members will cancel their membership. It scores 99% accuracy on its training data but 71% on test data. Explain what has happened and how it could be fixed. [4]",
+          "steps": [
+            "Compare the scores: training far higher is the sign of overfitting.",
+            "The cause in this model: a tree grown too deep.",
+            "A fix for that cause, and why it helps."
+          ],
+          "answer": "The model is overfitting. Its accuracy on the training data is far higher than on new data it has not seen. The tree has grown so deep that it has learned noise and quirks of individual members instead of the general pattern. Limiting the tree's maximum depth would make it simpler, so it should generalise better to new members.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "overfitting: big gap between training and test; deep tree learned noise; limit depth so it generalises",
+            "requires": [
+              "overfitting",
+              [
+                "new data",
+                "unseen",
+                "test data"
+              ],
+              "noise",
+              [
+                "maximum depth",
+                "prune",
+                "limit the tree",
+                "more training data"
+              ]
+            ],
+            "forbids": [
+              "underfitting",
+              "too simple"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diagnose-low-both",
+          "prompt": "A K-NN model scores 63% accuracy on its training data and 61% on its test data. Similar models on this problem reach about 90%. What is the most likely problem?",
+          "hint": "Look at the level of both scores, not only the gap between them.",
+          "options": [
+            {
+              "text": "underfitting, since it is poor on both sets",
+              "correct": true
+            },
+            {
+              "text": "overfitting, since the test score is below the training score",
+              "correct": false
+            },
+            {
+              "text": "a good fit, since the two scores are close",
+              "correct": false
+            }
+          ],
+          "explain": "Low scores on both sets mean the pattern wasn't captured: underfitting. A 2-point gap is normal, not overfitting. Close scores show a good fit only when both are high.",
+          "verify": {
+            "kind": "choice",
+            "truth": "underfitting, since it is poor on both sets"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fix-k1",
+          "prompt": "A K-NN classifier with K = 1 scores 100% on its training data but 74% on its test data. Which change is most likely to help?",
+          "hint": "With K = 1, each training point is its own nearest neighbour.",
+          "options": [
+            {
+              "text": "increase K, for example to 7",
+              "correct": true
+            },
+            {
+              "text": "train it on fewer examples",
+              "correct": false
+            },
+            {
+              "text": "keep K at 1, since 100% on training shows it is correct",
+              "correct": false
+            }
+          ],
+          "explain": "It is overfitting: single noisy points decide. A larger K takes a vote that smooths out noise. Less data makes overfitting worse, and a perfect training score proves nothing about new data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "increase K, for example to 7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuning",
+      "heading": "Hyperparameter tuning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A baker sets the oven temperature and timer; the cake then rises by itself. A learning algorithm's [[hyperparameter|hyperparameters]] are its oven settings."
+        },
+        {
+          "type": "definition",
+          "term": "hyperparameter",
+          "statement": "A setting of a learning algorithm that is chosen before training and is not learned from the data, such as K in K-NN or the maximum depth of a decision tree.",
+          "plain": "A dial you set; training doesn't change it."
+        },
+        {
+          "type": "text",
+          "text": "Values the model learns from its training data are its parameters: the slope and intercept in [[linear-regression|linear regression]], or a decision tree's tests."
+        },
+        {
+          "type": "text",
+          "text": "Other examples: the number of hidden layers in a neural network ({{lesson:4.11}}), a CNN's kernel size and stride ({{lesson:4.12}}), and the learning rate, the size of each training adjustment."
+        },
+        {
+          "type": "text",
+          "text": "Many hyperparameters, such as K and the maximum depth, control how complex a model can become, so they affect whether it underfits or overfits. Tuning searches for the value in between that works best on new data."
+        },
+        {
+          "type": "definition",
+          "term": "validation set",
+          "statement": "Labelled data held back from training and used to compare models or hyperparameter values; it is kept separate from the test set, which measures the final model once.",
+          "plain": "A practice test used while choosing the settings."
+        },
+        {
+          "type": "text",
+          "text": "Why not tune on the test set? Picking the best-scoring value fits the model a little to the data it was scored on. Tuned on the test set, the final score comes out too optimistic."
+        },
+        {
+          "type": "text",
+          "text": "Tuning tries every value in a list (a grid search) or random values (a random search), in the loop below."
+        },
+        {
+          "type": "figure",
+          "id": "4-7-tuning-loop",
+          "alt": "Flowchart of hyperparameter tuning. Start leads down to Split the labelled data into training, validation and test sets, then to Choose the next value of the hyperparameter, then to Train the model on the training set, then to Score the model on the validation set, then to a decision, More values to try? Yes leads out to the left and back up into Choose the next value of the hyperparameter, so the loop repeats. No leads down to Keep the value with the best validation score, then to Measure the chosen model once on the test set, then to End.",
+          "caption": "Hyperparameter tuning. The test set is used once, after the choice is made."
+        },
+        {
+          "type": "example",
+          "id": "ex-tuning-depth",
+          "question": "A team builds a decision tree to predict whether a library book will be returned late. They try four values of the maximum depth: $\\begin{array}{c|c|c} \\text{maximum depth} & \\text{training accuracy} & \\text{validation accuracy} \\\\ \\hline 2 & 71\\% & 70\\% \\\\ 5 & 86\\% & 84\\% \\\\ 9 & 94\\% & 80\\% \\\\ 15 & 100\\% & 74\\% \\end{array}$ Explain the role of hyperparameter tuning in producing this model, using the table. [5]",
+          "steps": [
+            "What the hyperparameter is, and when it is set.",
+            "How each value is judged: train, then score on validation data.",
+            "Read the table for underfitting and overfitting.",
+            "Choose by validation score, then test once."
+          ],
+          "answer": "The maximum depth is a hyperparameter, set before training rather than learned from the data. Each depth is trained on the training set and scored on a separate validation set. Depth 2 underfits, scoring low on both sets, while depth 15 overfits, scoring 100% on training but 74% on validation. Depth 5 has the highest validation accuracy, 84%, so it is chosen. That tree is then measured once on the test set, which played no part in the choice, to estimate its performance on new books.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "depth set before training; each value trained then scored on validation; 2 underfits, 15 overfits; depth 5 best on validation; final test once",
+            "requires": [
+              [
+                "set before training",
+                "chosen before training"
+              ],
+              "validation",
+              "underfits",
+              "overfits",
+              "depth 5",
+              "test set"
+            ],
+            "forbids": [
+              "depth 15 is chosen",
+              "choose depth 15"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-k",
+          "prompt": "A K-NN model is tuned with these results: $\\begin{array}{c|c|c} K & \\text{training accuracy} & \\text{validation accuracy} \\\\ \\hline 1 & 100\\% & 77\\% \\\\ 5 & 92\\% & 85\\% \\\\ 11 & 89\\% & 88\\% \\\\ 41 & 80\\% & 80\\% \\end{array}$ Which value of K should be chosen?",
+          "hint": "Which column estimates performance on new data?",
+          "options": [
+            {
+              "text": "11, the best validation accuracy",
+              "correct": true
+            },
+            {
+              "text": "1, the best training accuracy",
+              "correct": false
+            },
+            {
+              "text": "41, the smallest gap between the two scores",
+              "correct": false
+            }
+          ],
+          "explain": "Validation accuracy estimates performance on new data, and K = 11 is best there. K = 1 scores perfectly in training because it overfits. A small gap means little when both scores are lower, as at K = 41.",
+          "verify": {
+            "kind": "choice",
+            "truth": "11, the best validation accuracy"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-weights-learned",
+          "prompt": "A student says the weights of a neural network are hyperparameters, because they control its output. Why is the student wrong?",
+          "hint": "Ask whether training changes the value.",
+          "options": [
+            {
+              "text": "they are learned from the training data",
+              "correct": true
+            },
+            {
+              "text": "they are set by the programmer before training",
+              "correct": false
+            },
+            {
+              "text": "they only exist in K-NN models",
+              "correct": false
+            }
+          ],
+          "explain": "Training adjusts the weights, so they are learned parameters. Values set before training are hyperparameters. K-NN has no weights to learn.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are learned from the training data"
+          }
+        }
+      ]
+    },
+    {
+      "id": "model-choice",
+      "heading": "Choosing and comparing models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hammer is perfect for nails and useless for screws. Learning algorithms are the same: none suits every problem. Three things guide the choice."
+        },
+        {
+          "type": "definition",
+          "term": "model selection",
+          "statement": "Choosing which learning algorithm, and which hyperparameter values, to use for a problem by comparing candidate models on the same data with measures that suit the problem.",
+          "plain": "Trying several tools and keeping the one that does this job best."
+        },
+        {
+          "type": "text",
+          "text": "1. The type of problem. A number, such as a price, needs regression. A labelled category needs classification, such as K-NN or a decision tree. Groups in unlabelled data need clustering ({{lesson:4.8}}); actions learned from rewards need reinforcement learning ({{lesson:4.9}}). Complexity matters too: a simple pattern suits a simple model, while recognising objects in photos needs a complex one such as a CNN ({{lesson:4.12}})."
+        },
+        {
+          "type": "text",
+          "text": "2. The data's characteristics. Linear regression fits only straight-line relationships, so it underfits a curve. K-NN slows on very large data sets, and its distances mean less with many features ({{lesson:4.6}})."
+        },
+        {
+          "type": "text",
+          "text": "Deep neural networks usually need very large amounts of labelled data. Poor [[data-quality|data quality]] harms some algorithms more than others: K-NN with a small K is thrown by single noisy points."
+        },
+        {
+          "type": "text",
+          "text": "3. The outcome wanted. Which metric matters: recall for a disease screen, precision for a junk folder? Must people follow the reasons? A decision tree's tests can be read out, whereas K-NN only says \"it resembles these neighbours\". Speed and hardware matter too."
+        },
+        {
+          "type": "text",
+          "text": "Comparing fairly. Performance depends on the data, so the best model must be measured, not assumed: tune each candidate on the same validation set, measure each once on the same test set with the metric the problem needs, then weigh the scores against cost and explainability."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-compare",
+          "question": "Explain why a data scientist should compare several machine learning algorithms instead of always using the same one. [4]",
+          "steps": [
+            "Why algorithms differ: their assumptions about the data.",
+            "So results vary with the data.",
+            "So testing is needed, and how to compare fairly."
+          ],
+          "answer": "Different algorithms make different assumptions about the data; linear regression, for example, assumes a straight-line relationship. So one algorithm can do well on one data set and poorly on another, depending on its size, noise and number of features. No single algorithm is best for every problem, so the best one must be found by testing. Comparing candidates on the same test set, with the metric the problem needs, shows which performs best.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "algorithms make different assumptions; performance depends on the data; no single best algorithm; compare on the same test set with the right metric",
+            "requires": [
+              [
+                "assumption",
+                "assumes"
+              ],
+              [
+                "depending on",
+                "depends on"
+              ],
+              [
+                "no single algorithm",
+                "no algorithm is best"
+              ],
+              [
+                "same test set",
+                "same data"
+              ]
+            ],
+            "forbids": [
+              "one algorithm is best for every problem"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-vet",
+          "question": "A chain of vet clinics wants a model that flags pets likely to miss their next vaccination. It has 6,000 past records with 12 features each. Staff must be able to tell owners why a pet was flagged. On the same validation set, a K-NN model scores an F1 of 0.81 and a decision tree scores 0.78. Evaluate which model the clinics should choose. [6]",
+          "steps": [
+            "For K-NN: its score, and what F1 rewards.",
+            "Against K-NN here: no explanations, and the cost of each prediction.",
+            "For the tree: explainable, and is the gap big enough to matter?",
+            "Judge, tied to the scenario's stated need."
+          ],
+          "answer": "K-NN has the higher F1 score, so it balances catching pets who will miss and avoiding false flags slightly better. However, K-NN gives no rules, only that a pet resembles some past pets, so staff can't explain a flag to an owner. It also compares each new pet with all 6,000 stored records, though at this size that is manageable. The decision tree's tests, such as the time since the last visit, can be read out to an owner. Its F1 is only 0.03 lower, a small gap that could reverse on different data. Both should still be measured once on the same test set. Because explanations are a stated need and the scores are close, the clinics should choose the decision tree.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "K-NN higher F1 but unexplainable and compares with every record; tree explainable, gap small; confirm on test set; choose the decision tree",
+            "requires": [
+              "F1",
+              [
+                "explain",
+                "explained"
+              ],
+              [
+                "all 6,000",
+                "every stored",
+                "each new pet with"
+              ],
+              [
+                "small gap",
+                "only 0.03",
+                "scores are close"
+              ],
+              "test set",
+              [
+                "choose the decision tree",
+                "decision tree is the better"
+              ]
+            ],
+            "forbids": [
+              "choose K-NN because"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-type",
+          "prompt": "A used-car website wants to predict each car's selling price from its age, mileage and engine size, using thousands of past sales. Which type of model fits?",
+          "hint": "What kind of value is the output?",
+          "options": [
+            {
+              "text": "regression, since the output is a continuous number",
+              "correct": true
+            },
+            {
+              "text": "classification, since every past sale is labelled",
+              "correct": false
+            },
+            {
+              "text": "clustering, since the cars form natural groups",
+              "correct": false
+            }
+          ],
+          "explain": "A price is a continuous number, so this is regression. Labelled data alone doesn't make it classification, which predicts categories. Clustering would ignore the labelled prices.",
+          "verify": {
+            "kind": "choice",
+            "truth": "regression, since the output is a continuous number"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fair-compare",
+          "prompt": "Team A reports that its decision tree scored 96% accuracy on its training data. Team B reports that its K-NN model scored 88% on a held-out test set. What can you conclude?",
+          "hint": "Were the two scores measured on the same data?",
+          "options": [
+            {
+              "text": "nothing yet: score both on the same test set and metric",
+              "correct": true
+            },
+            {
+              "text": "the decision tree is better, since 96% is higher",
+              "correct": false
+            },
+            {
+              "text": "K-NN is better, since a lower score means less overfitting",
+              "correct": false
+            }
+          ],
+          "explain": "Overfitting can inflate a training score, so it can't be set against a test score, and a lower score alone doesn't show less overfitting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nothing yet: score both on the same test set and metric"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a two-class classification model: $\\text{precision} = \\frac{\\text{TP}}{\\text{TP} + \\text{FP}}$, the fraction of predicted positives that are really positive; $\\text{recall} = \\frac{\\text{TP}}{\\text{TP} + \\text{FN}}$, the fraction of actual positives found (TP true positives, FP false positives, FN false negatives)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Overfitting: very high score on training data but much lower on new (validation or test) data, from a model too complex for its data. Underfitting: low on both, from a model too simple for the pattern."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$F_1 = \\frac{2 \\times \\text{precision} \\times \\text{recall}}{\\text{precision} + \\text{recall}}$, the harmonic mean of the two, from 0 to 1. It is high only when precision and recall are both high."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\text{accuracy} = \\frac{\\text{TP} + \\text{TN}}{\\text{all predictions}}$ (TP true positives, TN true negatives). It can mislead when one class is rare, because always predicting the common class scores highly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hyperparameters (K in K-NN, a decision tree's maximum depth) are set before training, not learned. Tune them on a validation set; measure the chosen model once on a separate test set."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choose a model by the problem (number: regression; labelled category: classification; unlabelled groups: clustering), the data (size, features, noise, linear or not) and the outcome wanted (metric, explainability, speed). Compare candidates on the same test set and metric."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Swapping the bottoms of precision and recall. Precision divides by TP + FP (predicted positive); recall by TP + FN (really positive).",
+    "Trusting high accuracy on imbalanced data. Always predicting the common class scores highly; check precision and recall.",
+    "Judging a model by its training score. Overfitting shows only on new data, so quote the validation or test score.",
+    "Tuning on the test set. Its score then flatters the model; tune on a validation set and test once.",
+    "Writing that overfitting means \"too accurate\". It fits the training data, noise included, too closely and does worse on new data.",
+    "Taking F1 as the ordinary average. The harmonic mean stays low if either precision or recall is low."
+  ],
+  "examTips": [
+    "\"Describe how to evaluate a classifier with an F1 score\" (Paper 1, section A): one step per sentence, as in the fake-review example: confusion matrix, precision, recall, F1, then adjust and retest.",
+    "\"Explain the role of hyperparameter tuning\": hyperparameters are set before training, each value is compared on validation data, and extreme values underfit or overfit. End with the final test on unseen data.",
+    "Case-study questions (Paper 1, section B) on choosing a model: name the metric that matters in that scenario and why, weigh it against explainability, data size and cost, and end with a judgement for that organisation."
+  ],
+  "readingMinutes": 35
+}

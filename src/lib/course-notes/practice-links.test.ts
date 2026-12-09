@@ -8,7 +8,7 @@ import { parseExplorerState } from "@/lib/explorer-state";
 import { filterQuestions } from "@/lib/question-filter";
 import { publicMetadataToQuestion, type PublicBankIndex } from "@/lib/question-index";
 import { getCourse } from "./course";
-import { groupPracticeHref, groupQuestionCounts, itemPracticeHref, itemQuestionCount, lessonPractice, officialCode, topicQuestionTotals } from "./practice";
+import { FEW_QUESTIONS, groupPracticeHref, groupQuestionCounts, itemPracticeHref, itemQuestionCount, lessonPractice, officialCode, topicQuestionTotals } from "./practice";
 
 const groups = taxonomy.groups as { id: string; studentFacingName: string }[];
 const BANKS = { SL: "ib-sl", HL: "ib-hl" } as const;
@@ -20,18 +20,41 @@ function loadIndex(bank: (typeof BANKS)[keyof typeof BANKS] | "igcse") {
   return index.questions.map((question) => publicMetadataToQuestion(question, bank));
 }
 
+describe("AA lessons with few tagged questions", () => {
+  it("also link their whole taxonomy group, only in the views where the item is thin", () => {
+    const course = getCourse("ib-math-aa")!;
+    let widened = 0;
+    for (const lesson of course.lessons) {
+      const practice = lessonPractice(course, lesson.item);
+      if (!practice) continue;
+      const extra = practice.more?.[0];
+      for (const view of ["base", "extension"] as const) {
+        const level = view === "base" ? "SL" : "HL";
+        const group = groupQuestionCounts(practice.group)[level];
+        const thin = practice.counts[view] < FEW_QUESTIONS && group > practice.counts[view];
+        expect(extra?.counts[view] ?? 0, `${lesson.item} ${view}`).toBe(thin ? group : 0);
+        if (thin) {
+          widened += 1;
+          expect(extra!.hrefs[view]).toBe(groupPracticeHref(practice.group, level));
+        }
+      }
+    }
+    expect(widened).toBeGreaterThan(20);
+  });
+});
+
 describe("practice links match the counts they advertise", () => {
   const indexes = { SL: loadIndex("ib-sl"), HL: loadIndex("ib-hl") };
 
   for (const level of ["SL", "HL"] as const) {
-    it(`every ${level} group link opens exactly the advertised questions (full access, no free filter)`, () => {
+    it(`every ${level} group link opens exactly the advertised questions, for free visitors too`, () => {
       const mismatches: string[] = [];
       for (const group of groups) {
         const url = new URL(groupPracticeHref(group.id, level), "https://example.test");
         expect(url.pathname).toBe(`/banks/${BANKS[level]}`);
-        // Same parse the explorer does; a visitor's free-only default does not apply to members, so
-        // count with full access exactly as the advertised number does.
-        const state = parseExplorerState(Object.fromEntries(url.searchParams));
+        // Parsed as a visitor without the bank (free-only by default): the link must still open the full list.
+        const state = parseExplorerState(Object.fromEntries(url.searchParams), { defaultFreeOnly: true });
+        expect(state.freeOnly, group.id).toBe(false);
         const shown = filterQuestions(indexes[level], { ...state.filters, mainTopicOnly: !state.partialTopics, sort: "paper" }).length;
         const advertised = groupQuestionCounts(group.id)[level];
         if (shown !== advertised) mismatches.push(`${group.id} ${level}: link ${shown} vs advertised ${advertised}`);
@@ -41,14 +64,15 @@ describe("practice links match the counts they advertise", () => {
   }
 
   for (const level of ["SL", "HL"] as const) {
-    it(`every ${level} item link opens exactly the advertised questions (full access, no free filter)`, () => {
+    it(`every ${level} item link opens exactly the advertised questions, for free visitors too`, () => {
       const mismatches: string[] = [];
       let withQuestions = 0;
       for (const { item } of items.items) {
         const url = new URL(itemPracticeHref(item, level), "https://example.test");
         expect(url.pathname).toBe(`/banks/${BANKS[level]}`);
-        const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank: BANKS[level] });
+        const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank: BANKS[level], defaultFreeOnly: true });
         expect(state.filters.officialItems, item).toEqual([item]);
+        expect(state.freeOnly, item).toBe(false);
         const shown = filterQuestions(indexes[level], { ...state.filters, mainTopicOnly: !state.partialTopics, sort: "paper" }).length;
         const advertised = itemQuestionCount(item, level);
         if (advertised > 0) withQuestions += 1;

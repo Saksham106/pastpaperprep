@@ -74,7 +74,7 @@
       "hint": "Count three figures from the first non-zero digit, then look at the next digit.",
       "answer": {
         "value": 47.4,
-        "tolerance": 0.05
+        "tolerance": 0
       },
       "explain": "The first three figures are $4$, $7$ and $3$. The next digit is $8$, so round up: $47.4$. Revise it in {{lesson:1.9}}.",
       "verify": {
@@ -221,6 +221,40 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-combined-mean",
+          "question": "In a test, the mean mark of $12$ boys is $64$ and the mean mark of $18$ girls is $71$. Calculate the mean mark of all $30$ students.",
+          "steps": [
+            "Total for the boys: $12 \\times 64 = 768$.",
+            "Total for the girls: $18 \\times 71 = 1278$.",
+            "Total for everyone: $768 + 1278 = 2046$.",
+            "Divide by the number of students: $2046 \\div 30 = 68.2$.",
+            "Averaging the two means gives $\\frac{64 + 71}{2} = 67.5$, which is wrong. There are more girls, so the girls' mean counts for more."
+          ],
+          "answer": "$\\text{mean} = 68.2$",
+          "verify": {
+            "kind": "exact",
+            "truth": "(12*64 + 18*71)/Integer(30)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-combined-missing-mean",
+          "prompt": "The mean score of $15$ students in a quiz is $8$. Five more students then take the quiz. The mean score of all $20$ students is now $9$. Calculate the mean score of the five new students.",
+          "hint": "Find the total score before and after the new students joined.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "All $20$ scored $20 \\times 9 = 180$ in total, and the first $15$ scored $15 \\times 8 = 120$. So the new five scored $180 - 120 = 60$, a mean of $60 \\div 5 = 12$. The answer $10$ treats the two groups as the same size, as if $9$ were halfway between $8$ and the new mean.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(20*9 - 15*8)/Integer(5)",
+            "dp": 0
+          }
+        },
+        {
           "type": "mistake",
           "text": "To combine two groups of different sizes, don't average their means. Find each group's total, add the totals, then divide by the total number of values."
         }
@@ -284,7 +318,7 @@
           "hint": "Keep the minus signs when you add.",
           "answer": {
             "value": 0.714,
-            "tolerance": 0.0005
+            "tolerance": 0
           },
           "explain": "Total: $3 - 2 + 5 - 6 + 1 + 4 + 0 = 5$. Mean: $5 \\div 7 = 0.71428\\ldots \\approx 0.714$.",
           "verify": {
@@ -735,7 +769,7 @@
           "hint": "The midpoint of $51$–$59$ is $\\frac{51 + 59}{2}$.",
           "answer": {
             "value": 65.1,
-            "tolerance": 0.05
+            "tolerance": 0
           },
           "explain": "Midpoints $55$, $64$ and $73$. $\\sum f \\times \\text{midpoint} = 275 + 768 + 584 = 1627$ and $\\sum f = 25$, so the estimate is $1627 \\div 25 = 65.08 \\approx 65.1$.",
           "verify": {
@@ -857,5 +891,5 @@
     "Leave an exact answer such as $1.6$ as it is. Round to 3 s.f. only when the decimal goes on.",
     "Give a reason why the mean is not suitable: name the extreme value and say it pulls the mean away from most of the data."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 30
 }

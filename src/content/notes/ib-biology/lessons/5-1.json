@@ -249,11 +249,27 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Paper or thin layer chromatography separates the substances in a mixture, such as leaf pigments. Spot the extract on a pencil line, stand the strip in solvent below the line, and let the solvent rise."
+          "text": "Paper or thin layer chromatography separates the substances in a mixture, such as leaf pigments. Spot the extract on a pencil line, stand the strip in solvent below the line in a covered tank, and let the solvent rise. Substances separate because they differ in how soluble they are in the solvent and how strongly the paper or plate attracts them. Mark the solvent front in pencil before it dries."
         },
         {
           "type": "text",
           "text": "With the same solvent and paper, each substance is identified by its $R_f$ value: distance moved by the spot ÷ distance moved by the solvent front ({{lesson:3.6}})."
+        },
+        {
+          "type": "check",
+          "id": "check-rf-origin",
+          "prompt": "On a paper chromatogram, the pencil origin line is 1.5 cm above the bottom edge. The solvent front is 9.5 cm above the bottom edge, and the centre of a yellow spot is 5.1 cm above it. Calculate the $R_f$ value of the yellow pigment, to 2 decimal places.",
+          "hint": "$R_f$ uses the distances moved, so measure from where the substance and the solvent started.",
+          "answer": {
+            "value": 0.45,
+            "tolerance": 0
+          },
+          "explain": "Both distances are measured from the origin line: spot $5.1 - 1.5 = 3.6$ cm, front $9.5 - 1.5 = 8.0$ cm, so $R_f = 3.6 \\div 8.0 = 0.45$, with no units. Measuring from the bottom edge gives $5.1 \\div 9.5 = 0.54$, which is wrong.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(5.1 - 1.5)/(9.5 - 1.5)",
+            "dp": 2
+          }
         },
         {
           "type": "definition",
@@ -572,30 +588,30 @@
         {
           "type": "check",
           "id": "check-image-analysis",
-          "prompt": "A student wants to measure the area of fungus damage on 40 leaves. Which method is most suitable?",
-          "hint": "Which tool measures areas on pictures?",
+          "prompt": "A student wants to compare the area of fungus damage on 40 leaves from two orchards. The damaged patches have irregular shapes. Which method is most suitable?",
+          "hint": "Think about irregular shapes, 40 leaves, and how much each method depends on the student's judgement.",
           "options": [
             {
-              "text": "image analysis of calibrated photographs",
+              "text": "photograph each leaf beside a scale and measure the patches with image analysis software",
               "correct": true
             },
             {
-              "text": "a colorimeter reading of each leaf",
+              "text": "lay a grid of 1 mm squares over each leaf and count the damaged squares by eye",
               "correct": false
             },
             {
-              "text": "a computer simulation of fungal growth",
+              "text": "measure the length and width of each damaged patch with a ruler and multiply them",
               "correct": false
             },
             {
-              "text": "a sensor and data logger on one leaf",
+              "text": "run a computer simulation of fungal spread on a model leaf from each orchard",
               "correct": false
             }
           ],
-          "explain": "Image analysis measures areas on calibrated photographs. A colorimeter reads solutions, a simulation makes model data and a sensor does not measure area.",
+          "explain": "Calibrated image analysis measures each irregular patch objectively and quickly, and the photos are a record that can be re-measured. Counting grid squares can work, but deciding which part-squares count is subjective and slow for 40 leaves. Length × width treats patches as rectangles, so it misjudges irregular areas. A simulation makes model data; it does not measure the real leaves.",
           "verify": {
             "kind": "choice",
-            "truth": "image analysis of calibrated photographs"
+            "truth": "photograph each leaf beside a scale and measure the patches with image analysis software"
           }
         }
       ]
@@ -668,5 +684,5 @@
     "In Paper 1B data questions, \"identify\" a technique by its proper name: chromatography, colorimetry, serial dilution, transect.",
     "\"Calculate\" an actual length with a graticule: find the length of one division at that objective first, then multiply, and give the unit (usually μm)."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

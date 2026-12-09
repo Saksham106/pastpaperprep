@@ -334,15 +334,15 @@
               "correct": false
             },
             {
-              "text": "a wall clock with a seconds hand",
+              "text": "a hand-operated stopwatch, timing it three times and averaging",
               "correct": false
             },
             {
-              "text": "a stopwatch, then dividing the reading by 10",
+              "text": "a hand-operated stopwatch that reads to 0.01 s",
               "correct": false
             }
           ],
-          "explain": "The interval is shorter than a human reaction time (roughly $0.2\\ \\text{s}$), so hand timing can't work. Light gates start and stop the timer automatically.",
+          "explain": "The interval is shorter than a human reaction time (roughly $0.2\\ \\text{s}$), so hand timing can't work. Averaging three hand timings, or a display that reads to $0.01\\ \\text{s}$, can't fix an error as big as the time itself. Light gates start and stop the timer automatically.",
           "verify": {
             "kind": "choice",
             "truth": "a digital timer started and stopped by light gates"
@@ -474,7 +474,7 @@
               "correct": false
             },
             {
-              "text": "a stopwatch cannot measure a time as long as one oscillation",
+              "text": "it removes the reaction-time error completely",
               "correct": false
             },
             {
@@ -482,7 +482,7 @@
               "correct": false
             }
           ],
-          "explain": "The reaction-time error, roughly $0.2\\ \\text{s}$, is the same for one oscillation or $20$. Shared between $20$ oscillations, it becomes about $0.01\\ \\text{s}$ in each period. You should still repeat and average.",
+          "explain": "The reaction-time error, roughly $0.2\\ \\text{s}$, is the same for one oscillation or $20$. It is still there, but shared between $20$ oscillations it becomes about $0.01\\ \\text{s}$ in each period. You should still repeat and average.",
           "verify": {
             "kind": "choice",
             "truth": "the reaction-time error is a much smaller fraction of a longer time"
@@ -570,14 +570,8 @@
             "$F = 8.06\\ \\text{N}$, which is $8.1\\ \\text{N}$ to 2 significant figures.",
             "Direction: $\\tan\\theta = \\frac{4.0}{7.0}$, so $\\theta = 30°$ (to 2 significant figures) north of east."
           ],
-          "answer": "$F \\approx 8.1\\ \\text{N}$",
-          "video": null,
-          "verify": {
-            "kind": "rounded",
-            "truth": "sqrt(7.0**2 + 4.0**2)",
-            "sf": 2,
-            "unit": "N"
-          }
+          "answer": "$F \\approx 8.1\\ \\text{N}$ at $\\theta \\approx 30°$ north of east",
+          "video": null
         },
         {
           "type": "figure",
@@ -596,13 +590,8 @@
             "Measure $\\theta$ with a protractor: about $23°$ east of north.",
             "Check by calculation: $\\sqrt{2.4^2 + 1.0^2} = 2.6\\ \\text{m/s}$."
           ],
-          "answer": "$v = 2.6\\ \\text{m/s}$",
-          "video": null,
-          "verify": {
-            "kind": "exact",
-            "truth": "sqrt(2.4**2 + 1.0**2)",
-            "unit": "m/s"
-          }
+          "answer": "$v = 2.6\\ \\text{m/s}$ at $\\theta \\approx 23°$ east of north",
+          "video": null
         },
         {
           "type": "mistake",
@@ -724,5 +713,5 @@
     "\"Calculate\" a period or an average: show the total, the number you divide by, and the answer with its unit.",
     "\"Determine\" a resultant (Extended): give its size with a unit and its direction, such as \"$8.1\\ \\text{N}$ at $30°$ north of east\"."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

@@ -12,13 +12,16 @@ import sys
 from pathlib import Path
 
 from sympy import (
-    Eq, Interval, Matrix, Rational, S, exp, expand_log, log, oo, simplify, solve, solve_univariate_inequality, symbols,
+    Eq, Interval, Matrix, Rational, S, Symbol, exp, expand_log, log, oo, simplify, solve, solve_univariate_inequality,
+    symbols,
 )
 from sympy.calculus.singularities import is_decreasing, is_strictly_decreasing
 from sympy.calculus.util import function_range
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from mathparse import check_numeric, check_same_set, parse_answer, parse_list, parse_point, proves_zero  # noqa: E402
+from mathparse import (  # noqa: E402
+    check_numeric, check_rounded, check_same_set, parse_answer, parse_list, parse_point, proves_zero,
+)
 
 x = symbols("x")  # mathparse returns plain symbols
 t = symbols("t")
@@ -204,6 +207,19 @@ def interest_model(tex):
             raise AssertionError(f"published {published} differs from {truth} at t = {when}")
 
 
+def population_fit(tex):
+    """ex-population-fit-k: P = 800 e^(kt) with P(5) = 3 x 800 gives k; then P(t) = 50 000 gives t (P increases, so
+    it first exceeds 50 000 at that t). Part (a) exact, part (b) to 3 s.f. in hours."""
+    k = Symbol("k", real=True)
+    (k_value,) = solve(800 * exp(5 * k) - 3 * 800, k)
+    (t_value,) = solve(800 * exp(k_value * r) - 50000, r)
+    pieces = [piece.strip() for piece in tex.strip().strip("$").split(r", \;")]
+    if len(pieces) != 2 or not pieces[0].startswith("k") or not pieces[1].startswith("t"):
+        raise ValueError(f"cannot read k = ... then t ... in {tex!r}")
+    same(f"${pieces[0]}$", k_value)
+    check_rounded(f"${pieces[1]}$", t_value, sf=3, unit="hours")
+
+
 CHECKS = {
     "before-log-value": lambda v, tolerance: check_numeric(v, log_value(), sf=3, tolerance=tolerance),
     "before-power-law": lambda tex: same(tex, (5**x) ** 2),
@@ -222,6 +238,7 @@ CHECKS = {
     "check-cancel": cancel_e,
     "check-solve-exp": lambda tex: roots_are(tex, exp(2 * r) - 5 * exp(r)),
     "ex-depreciation-exact": depreciation_k,
+    "ex-population-fit-k": population_fit,
     "ex-interest-years": interest_years,
     "check-depreciation-value": lambda v, tolerance: check_numeric(
         v, 900 * (1 - Rational(18, 100)) ** 4, sf=3, tolerance=tolerance),

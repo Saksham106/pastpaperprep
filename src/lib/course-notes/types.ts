@@ -73,7 +73,7 @@ export const INTERACTIVE_PROPS: Record<InteractiveId, InteractivePropSpec> = {
 export type VerifyPhrases = (string | string[])[];
 export type Verify = { kind: string; truth: string } & Record<string, string | number | boolean | VerifyPhrases | Record<string, string[]>>;
 
-/** Strings marked "inline" accept `$tex$`, `[[term-id|label]]` and `{{lesson:5.15}}`. */
+/** Strings marked "inline" accept `$tex$`, `[[term-id|label]]`, `{{lesson:5.15}}` and `` `code` `` (inline code). */
 export type CheckBlock = {
   type: "check";
   id: string;
@@ -105,7 +105,18 @@ export type CalculatorBlock =
 export type CalculatorSnippets = Record<string, { title: string; steps: CalculatorSteps }>;
 
 /**
- * `level` (optional on text, formula, example, check, figure, calculator and fact) marks extension-level content in a
+ * Program code (IB Computer Science). Code students write in the exam comes as `python` and `java` together (the
+ * reader picks a language once; the choice is remembered), or as `sql` alone. Each string is the source as shown,
+ * newlines and indentation kept. A verify block of kind `output` runs it (scripts/notes/cs_run.py).
+ */
+export type CodeBlock = { type: "code"; id: string; python?: string; java?: string; sql?: string; caption?: string; level?: Level };
+
+/** The languages a code block can show, in tab order. */
+export const CODE_LANGUAGES = ["python", "java", "sql"] as const;
+export type CodeLanguage = (typeof CODE_LANGUAGES)[number];
+
+/**
+ * `level` (optional on text, formula, example, check, figure, calculator, code and fact) marks extension-level content in a
  * base lesson: it is hidden in the base view. It defaults to the section's level, then the lesson's.
  */
 export type Block =
@@ -121,7 +132,8 @@ export type Block =
   | { type: "hlNote"; text: string; lesson: string }
   | { type: "examTip"; text: string }
   | { type: "mistake"; text: string }
-  | { type: "fact"; text: string; tag: FormulaTag; cheatSheet: true; level?: Level };
+  | { type: "fact"; text: string; tag: FormulaTag; cheatSheet: true; level?: Level }
+  | CodeBlock;
 
 /** `level: <extension>` makes the whole section extension content (hidden in the base view, badged in the other). */
 export type Section = { id: string; heading: string; blocks: Block[]; level?: Level };

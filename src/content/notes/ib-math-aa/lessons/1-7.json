@@ -442,6 +442,35 @@
           "text": "When you \"solve\" a log equation, check every solution in the original logs. Reject any value that makes the inside of a log zero or negative, and say why in a few words."
         },
         {
+          "type": "mistake",
+          "text": "Using $\\log_{a} x^{2} = 2\\log_{a} x$ when $x$ could be negative. The power law needs $x > 0$: $\\ln\\left((-3)^{2}\\right) = \\ln 9$ exists, but $2\\ln(-3)$ does not. Solving through $2\\ln x$ can lose a negative solution."
+        },
+        {
+          "type": "check",
+          "id": "check-log-square",
+          "prompt": "Solve $\\ln(x^{2}) = 4$ for real $x$.",
+          "hint": "Rewrite it as an exponential statement before you do anything to the power.",
+          "options": [
+            {
+              "text": "$x = \\mathrm{e}^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\pm\\mathrm{e}^{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\pm 2$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\pm\\mathrm{e}^{4}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ln(x^{2}) = 4$ means $x^{2} = \\mathrm{e}^{4}$, so $x = \\pm\\mathrm{e}^{2}$. Both work, since $x^{2} > 0$ either way. Writing $2\\ln x = 4$ first gives only $\\mathrm{e}^{2}$: that law needs $x > 0$, so it loses the negative root."
+        },
+        {
           "type": "check",
           "id": "check-combine-logs",
           "prompt": "Simplify $\\log_{3} 20 - 2\\log_{3} 2 + \\log_{3} \\frac{9}{5}$.",

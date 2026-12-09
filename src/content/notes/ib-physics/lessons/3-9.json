@@ -673,26 +673,30 @@
         {
           "type": "check",
           "id": "check-star-rotation",
-          "prompt": "A star is seen side-on. A line at $\\pu{500.000 nm}$ in the laboratory is observed at $\\pu{500.004 nm}$ from one edge of the star and at $\\pu{499.996 nm}$ from the opposite edge. What is the rotation speed of the star's edges?",
-          "hint": "Use half the difference between the two edges.",
+          "prompt": "A star is seen side-on. A line at $\\pu{480.000 nm}$ in the laboratory is observed at $\\pu{480.010 nm}$ from one edge of the star and at $\\pu{479.998 nm}$ from the opposite edge. What is the rotation speed of the star's edges?",
+          "hint": "Separate the two motions: the whole star's motion shifts both edges the same way, while rotation shifts them by equal amounts in opposite directions.",
           "options": [
             {
-              "text": "$2400\\text{ m s}^{-1}$",
+              "text": "$3750\\text{ m s}^{-1}$",
               "correct": true
             },
             {
-              "text": "$4800\\text{ m s}^{-1}$",
+              "text": "$7500\\text{ m s}^{-1}$",
               "correct": false
             },
             {
-              "text": "$0\\text{ m s}^{-1}$",
+              "text": "$6250\\text{ m s}^{-1}$",
+              "correct": false
+            },
+            {
+              "text": "$2500\\text{ m s}^{-1}$",
               "correct": false
             }
           ],
-          "explain": "Half the difference is $\\pu{0.004 nm}$: $v = 3.00 \\times 10^{8} \\times \\frac{0.004}{500.000} = \\pu{2400 m s-1}$. $4800$ uses the whole difference; zero is the average, the motion of the whole star.",
+          "explain": "Rotation is half the difference between the edges: $\\Delta\\lambda = \\frac{480.010 - 479.998}{2} = \\pu{0.006 nm}$, so $v = 3.00 \\times 10^{8} \\times \\frac{0.006}{480.000} = \\pu{3750 m s-1}$. $6250$ uses the redshifted edge alone, which adds the whole star's recession to its rotation. That recession, $2500$, comes from the average, $\\pu{480.004 nm}$. $7500$ uses the whole difference.",
           "verify": {
             "kind": "exact",
-            "truth": "c*((500.004 - 499.996)/2)/500.000",
+            "truth": "c*((480.010 - 479.998)/2)/480.000",
             "unit": "m s-1"
           }
         }
@@ -765,6 +769,26 @@
           "verify": {
             "kind": "rounded",
             "truth": "343*(1 - 885/920)",
+            "sf": 3,
+            "unit": "m s-1"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-horn-approach-recede",
+          "question": "A motorbike rides at constant speed along a straight road past a person standing at the roadside, sounding its horn. The person hears $\\pu{612 Hz}$ as the motorbike approaches and $\\pu{548 Hz}$ as it moves away. The speed of sound in air is $\\pu{340 m s-1}$. Determine the speed of the motorbike.",
+          "steps": [
+            "The source moves. Approaching: $f_\\text{a} = f\\,\\frac{v}{v - u_\\text{s}}$. Receding: $f_\\text{r} = f\\,\\frac{v}{v + u_\\text{s}}$. The horn's own frequency $f$ is unknown.",
+            "Divide the two equations, so $f$ and the top $v$ cancel: $\\frac{f_\\text{a}}{f_\\text{r}} = \\frac{v + u_\\text{s}}{v - u_\\text{s}}$.",
+            "$\\frac{612}{548} = \\frac{340 + u_\\text{s}}{340 - u_\\text{s}}$. Cross-multiply: $612(340 - u_\\text{s}) = 548(340 + u_\\text{s})$.",
+            "$340 \\times (612 - 548) = u_\\text{s}(612 + 548)$, so $u_\\text{s} = \\frac{340 \\times 64}{1160} = 18.75\\ldots\\ \\text{m s}^{-1}$.",
+            "If asked for the horn's frequency too: $f = f_\\text{a}\\,\\frac{v - u_\\text{s}}{v} = 612 \\times \\frac{340 - 18.75\\ldots}{340} \\approx \\pu{578 Hz}$, between the two heard values, as it must be."
+          ],
+          "answer": "$u_\\text{s} \\approx 18.8\\text{ m s}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "340*(612 - 548)/(612 + 548)",
             "sf": 3,
             "unit": "m s-1"
           }
@@ -879,5 +903,5 @@
     "In Paper 1A, constant velocity straight towards the observer gives a constant observed frequency, not a rising one.",
     "HL \"calculate\": write the equation with your chosen sign, substitute, and check that approaching gave a higher frequency."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 33
 }

@@ -315,11 +315,11 @@
         },
         {
           "type": "text",
-          "text": "To factorise fully, first find one factor $(x - a)$ with the factor theorem. Try small integers that divide the constant term: $\\pm 1$, $\\pm 2$, and so on."
+          "text": "To factorise fully, first find one factor $(x - a)$ with the factor theorem. Try small integers that divide the constant term: $\\pm 1$, $\\pm 2$, and so on. If the [[leading-coefficient|leading coefficient]] isn't $1$, also try fractions $\\pm\\frac{p}{q}$, where $p$ divides the constant term and $q$ divides the leading coefficient."
         },
         {
           "type": "text",
-          "text": "Then write $f(x) = (x - a)(\\ldots)$ and find the quadratic in the bracket by comparing coefficients. Long division gives the same quadratic, if you prefer it."
+          "text": "Then write $f(x) = (x - a)(\\ldots)$ and find the quadratic in the bracket by comparing coefficients. Long division gives the same quadratic. The second example below shows it."
         },
         {
           "type": "example",
@@ -333,6 +333,20 @@
             "Factorise the quadratic: $2x^{2} + 5x - 3 = (2x - 1)(x + 3)$."
           ],
           "answer": "$f(x) = (x - 2)(2x - 1)(x + 3)$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-long-division",
+          "question": "Use long division to find the quotient $q(x)$ and the remainder $R$ when $x^{3} - 4x^{2} + 2x + 5$ is divided by $(x - 3)$.",
+          "steps": [
+            "Divide the leading terms: $x^{3} \\div x = x^{2}$. This is the first term of the quotient.",
+            "Multiply back and subtract: $x^{2}(x - 3) = x^{3} - 3x^{2}$, and $(x^{3} - 4x^{2}) - (x^{3} - 3x^{2}) = -x^{2}$. Bring down $+2x$ to get $-x^{2} + 2x$.",
+            "Divide again: $-x^{2} \\div x = -x$. Then $-x(x - 3) = -x^{2} + 3x$, and $(-x^{2} + 2x) - (-x^{2} + 3x) = -x$. Bring down $+5$ to get $-x + 5$.",
+            "Divide once more: $-x \\div x = -1$. Then $-1(x - 3) = -x + 3$, and $(-x + 5) - (-x + 3) = 2$. A constant can't be divided by $x$, so $2$ is the remainder.",
+            "Check with the remainder theorem: with $f(x) = x^{3} - 4x^{2} + 2x + 5$, $f(3) = 27 - 36 + 6 + 5 = 2$. It matches."
+          ],
+          "answer": "$q(x) = x^{2} - x - 1, \\; R = 2$",
           "video": null
         },
         {
@@ -719,5 +733,5 @@
     "“Find the value of $a$ and of $b$”: write each condition as an equation in $a$ and $b$ before you solve. Those equations earn method marks even if the solving slips.",
     "On Paper 1, give exact roots, including complex ones such as $1 \\pm 2\\mathrm{i}$. On Paper 2, write down the equation you solve, then give each root to 3 s.f."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

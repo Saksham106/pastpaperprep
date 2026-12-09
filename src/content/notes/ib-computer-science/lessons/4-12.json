@@ -1,0 +1,788 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.12",
+  "slug": "convolutional-neural-networks",
+  "title": "Convolutional neural networks",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A [[convolutional-neural-network|convolutional neural network (CNN)]] is a [[neural-network|neural network]] built for images. Small grids of learned [[weight|weights]], called kernels, slide across the picture to find edges, and deeper layers combine them into shapes and objects. [[pooling|Pooling]] layers shrink the results, and fully connected layers turn them into a class.",
+  "goals": [
+    {
+      "text": "Describe how a CNN learns a hierarchy of features from images, and why it suits images better than a fully connected network.",
+      "bullets": [
+        "A4.3.9"
+      ]
+    },
+    {
+      "text": "Name and describe the layers of a CNN: input, convolution, activation, pooling, fully connected and output.",
+      "bullets": [
+        "A4.3.9"
+      ]
+    },
+    {
+      "text": "Calculate a value in a feature map, the size of a feature map, and the result of max or average pooling.",
+      "bullets": [
+        "A4.3.9"
+      ]
+    },
+    {
+      "text": "Explain how the number of layers, kernel size, stride, [[activation-function|activation function]] and loss function affect how a CNN processes and classifies images.",
+      "bullets": [
+        "A4.3.9"
+      ]
+    },
+    {
+      "text": "Apply a CNN design, with its training, to a scenario.",
+      "bullets": [
+        "A4.3.9"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "4.1",
+    "4.7",
+    "4.11"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "CNN layers",
+    "convolution kernel filter",
+    "max pooling average pooling",
+    "feature map size stride",
+    "fully connected layer",
+    "image classification deep learning"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pixel-count",
+      "prompt": "A greyscale image is 40 [[pixel|pixels]] wide and 30 pixels high, with one brightness value per pixel. How many values does it hold?",
+      "hint": "One value per pixel: how many pixels are there?",
+      "answer": {
+        "value": 1200,
+        "tolerance": 0
+      },
+      "explain": "$40 \\times 30 = 1200$ pixels, one number each; $40 + 30 = 70$ is not a pixel count. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "40*30",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-relu",
+      "prompt": "A node's weighted sum, including its bias, is $-2.5$. It uses the ReLU activation function. What does it output?",
+      "hint": "ReLU treats negative and positive sums differently.",
+      "answer": {
+        "value": 0,
+        "tolerance": 0
+      },
+      "explain": "ReLU outputs 0 for a negative sum and the sum itself otherwise. Answering $-2.5$ skips the activation. Revise it in {{lesson:4.11}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Max(0, -5/2)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hyperparameter",
+      "prompt": "Which of these is a [[hyperparameter|hyperparameter]], chosen before a neural network is trained?",
+      "hint": "Which one does training never change?",
+      "options": [
+        {
+          "text": "the number of hidden layers",
+          "correct": true
+        },
+        {
+          "text": "the weight on one connection",
+          "correct": false
+        },
+        {
+          "text": "the bias of one node",
+          "correct": false
+        }
+      ],
+      "explain": "The number of layers is fixed before training; weights and biases are learned. Revise it in {{lesson:4.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number of hidden layers"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-cnn",
+      "heading": "What a CNN is and why images need one",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You spot a cat in a photo from small local clues, such as ears and whiskers, wherever in the photo they are. A [[convolutional-neural-network|convolutional neural network (CNN)]] looks for local clues in the same way."
+        },
+        {
+          "type": "text",
+          "text": "A greyscale image reaches a network as a grid of numbers, one brightness per [[pixel|pixel]]. A colour image has three grids, called channels: red, green and blue."
+        },
+        {
+          "type": "text",
+          "text": "A fully connected network ({{lesson:4.11}}) suits images badly. Flattening the grid loses which pixels are neighbours, and linking every pixel to every hidden node takes millions of weights, so it needs huge data sets and [[overfitting|overfits]] easily."
+        },
+        {
+          "type": "definition",
+          "term": "convolutional neural network (CNN)",
+          "statement": "A deep neural network designed for images and other grid-like data. Its convolution layers slide small grids of learned weights, called kernels, across the input to detect local features wherever they appear. Pooling layers shrink the results, and fully connected layers use the features to classify the input or predict a value.",
+          "plain": "A network that scans an image with small learned pattern detectors, then decides what the image shows."
+        },
+        {
+          "type": "text",
+          "text": "Local connections. Each value a convolution layer produces depends only on a small patch of neighbouring pixels, so spatial structure is kept."
+        },
+        {
+          "type": "text",
+          "text": "Shared weights. The same kernel is used at every position, so a feature learned in one place is found anywhere. A 3 by 3 kernel on a greyscale image has only 9 weights, however large the image."
+        },
+        {
+          "type": "text",
+          "text": "Spatial hierarchy. The first convolution layer's kernels respond to simple features: edges, lines and colour changes. The next layer combines those into corners, curves and textures, and deeper layers into parts, such as an eye or a wheel, then whole objects. Each layer sees a wider area of the image than the one before."
+        },
+        {
+          "type": "text",
+          "text": "Learned, not programmed. The kernels start as random numbers. Training on labelled images ([[supervised-learning|supervised learning]]) adjusts them, like any other weight, until they pick out the features that separate the classes. CNNs are a kind of [[deep-learning|deep learning]] ({{lesson:4.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-hierarchy",
+          "question": "Describe how a convolutional neural network learns to recognise objects in images by building up a hierarchy of features. [4]",
+          "steps": [
+            "Go from the first layers to the last: what each level of the network detects.",
+            "Finish with where the kernels come from. One marking point per sentence."
+          ],
+          "answer": "The first convolution layer uses small kernels that detect simple local features, such as edges and lines. Each later convolution layer works on the feature maps of the layer before, so it combines simple features into more complex ones, such as corners, shapes and object parts. The fully connected layers then use these high-level features to classify the whole image. The kernel weights are not programmed but learned, adjusted during training on labelled images until they detect the features that best separate the classes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "first layers detect edges; later layers combine into shapes and parts; fully connected layers classify; kernel weights learned from labelled images",
+            "requires": [
+              [
+                "edges",
+                "lines"
+              ],
+              [
+                "combines",
+                "combine"
+              ],
+              [
+                "shapes",
+                "parts"
+              ],
+              [
+                "fully connected",
+                "classify"
+              ],
+              [
+                "learned",
+                "learnt"
+              ],
+              [
+                "labelled",
+                "training"
+              ]
+            ],
+            "forbids": [
+              "kernels are fixed",
+              "compares the whole image"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fc-weights",
+          "prompt": "A 64 by 64 colour photo (three channels) is flattened into a fully connected layer of 200 nodes. How many weights join the inputs to it?",
+          "hint": "Count the input values, channels included, then link each to every node.",
+          "answer": {
+            "value": 2457600,
+            "tolerance": 0
+          },
+          "explain": "There are $64 \\times 64 \\times 3 = 12\\,288$ input values, each joined to all 200 nodes: $12\\,288 \\times 200 = 2\\,457\\,600$. Forgetting the three channels gives $819\\,200$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "64*64*3*200",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shared-weights",
+          "prompt": "A CNN trained mostly on photos with cats on the left still finds a cat on the right of a new photo. Why?",
+          "hint": "Think about where each kernel is used.",
+          "options": [
+            {
+              "text": "each kernel is used at every position",
+              "correct": true
+            },
+            {
+              "text": "it has a separate kernel for each region",
+              "correct": false
+            },
+            {
+              "text": "its pooling layers sort the pixels",
+              "correct": false
+            },
+            {
+              "text": "its input layer centres the cat",
+              "correct": false
+            }
+          ],
+          "explain": "Each kernel slides over the whole image, so a feature learned on the left is found on the right. Per-region kernels would each relearn it; pooling sorts nothing; the input layer only holds pixels.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each kernel is used at every position"
+          }
+        }
+      ]
+    },
+    {
+      "id": "convolution",
+      "heading": "Convolution layers and activation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Slide a stencil of a shape across a page, marking how well each spot matches. A convolution layer does this with numbers."
+        },
+        {
+          "type": "definition",
+          "term": "convolution layer",
+          "statement": "A CNN layer that slides each of its kernels, small grids of learned weights, across its input. At each position it multiplies each covered value by the weight over it and adds the products, giving a feature map that is high wherever the kernel's feature appears.",
+          "plain": "A layer of small pattern detectors scanned across the image."
+        },
+        {
+          "type": "text",
+          "text": "The kernel (or filter) is often 3 by 3. After each sum it moves along by a step called the stride, row by row. A real layer also adds a bias; these examples skip it."
+        },
+        {
+          "type": "text",
+          "text": "Each kernel makes one feature map: 8 kernels, 8 maps. A later layer's kernel spans the same patch in every map before it, which is how it combines features."
+        },
+        {
+          "type": "figure",
+          "id": "4-12-kernel-window",
+          "alt": "A 5 by 5 grid of greyscale pixel values, drawn as five rows of five cells labelled row 0 to row 4, with column numbers 0 to 4 above the top row. Row 0 reads 2, 1, 1, 7, 8. Row 1 reads 1, 2, 1, 8, 8. Row 2 reads 1, 1, 2, 8, 7. Row 3 reads 2, 1, 1, 7, 9. Row 4 reads 1, 2, 1, 8, 8. The 3 by 3 block of cells in rows 0 to 2 and columns 1 to 3 is highlighted in a different colour: this is the part of the image the kernel covers at one position.",
+          "caption": "A 5 by 5 greyscale image, rows and columns numbered from 0. The highlighted 3 by 3 patch is one kernel position."
+        },
+        {
+          "type": "text",
+          "text": "Take this vertical-edge kernel: $K = \\begin{array}{|c|c|c|} \\hline -1 & 0 & 1 \\\\ \\hline -1 & 0 & 1 \\\\ \\hline -1 & 0 & 1 \\\\ \\hline \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "It subtracts the left column and adds the right, so it is large where a patch is brighter on the right, and about 0 where it is even. At the top-left position (rows 0 to 2, columns 0 to 2): $(1 - 2) + (1 - 1) + (2 - 1) = 0$, no edge."
+        },
+        {
+          "type": "example",
+          "id": "ex-convolve-one",
+          "question": "Using the image in the figure and the kernel $K$ above, with stride 1 and no bias, calculate the feature map value for the highlighted patch (rows 0 to 2, columns 1 to 3).",
+          "steps": [
+            "Line the kernel up with the patch: its $-1$s cover column 1 (1, 2, 1), its 0s cover column 2 and its 1s cover column 3 (7, 8, 8).",
+            "Multiply each value by its weight and add: $-1 - 2 - 1 + 0 + 7 + 8 + 8 = 19$.",
+            "The large positive value shows a dark-to-bright vertical edge here."
+          ],
+          "answer": "$\\text{feature map value} = 19$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-1*1 - 1*2 - 1*1 + 0*(1 + 1 + 2) + 1*7 + 1*8 + 1*8"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sliding the kernel over all nine positions gives this 3 by 3 feature map:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{|c|c|c|} \\hline 0 & 19 & 19 \\\\ \\hline 0 & 19 & 20 \\\\ \\hline 0 & 19 & 20 \\\\ \\hline \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "It is 0 where the image is flat and about 20 along the edge: a map of where one feature appears. It is 3 wide because a 3-wide kernel fits a 5-wide row at only 3 positions. With no padding:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{feature map width} = \\frac{n - k}{s} + 1",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $n$ is the input width, $k$ the kernel width and $s$ the stride; round the fraction down if it isn't whole. Height works the same way. Padding, a border of zeros added round the input (often just enough to keep its size), applies only if a question says so."
+        },
+        {
+          "type": "example",
+          "id": "ex-map-size",
+          "question": "A CNN's first convolution layer applies 12 kernels of size 5 by 5 to a 40 by 40 greyscale image, with stride 1 and no padding. Calculate the width and height of each feature map.",
+          "steps": [
+            "Use $\\frac{n - k}{s} + 1$ with $n = 40$, $k = 5$ and $s = 1$.",
+            "$\\frac{40 - 5}{1} + 1 = 35 + 1 = 36$. The image is square, so the height is the same.",
+            "The layer makes 12 maps of this size, one per kernel."
+          ],
+          "answer": "$\\text{width} = \\text{height} = 36$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(40 - 5)/1 + 1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Activation. Every feature map value then passes through an [[activation-function|activation function]], usually ReLU: negative values become 0 and positive ones pass unchanged. This adds the non-linearity a deep network needs ({{lesson:4.11}}) and keeps only the places where the feature was found."
+        },
+        {
+          "type": "check",
+          "id": "check-convolve-new",
+          "prompt": "The Sobel kernel is $K$ with its middle row doubled to $-2$, 0, 2. On the same image, what value does it give for rows 1 to 3, columns 1 to 3?",
+          "hint": "The middle row now counts twice.",
+          "answer": {
+            "value": 26,
+            "tolerance": 0
+          },
+          "explain": "Column 1 holds 2, 1, 1 and column 3 holds 8, 8, 7, with row 2 counted twice: $-(2 + 2 \\times 1 + 1) + (8 + 2 \\times 8 + 7) = 26$. Forgetting to double gives 19, the value for $K$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-(2 + 2*1 + 1) + (8 + 2*8 + 7)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-relu-flipped",
+          "prompt": "A second kernel is $K$ with every sign flipped: its left column is 1s and its right column is $-1$s. With ReLU after it, what value does it give for the highlighted patch?",
+          "hint": "Find the sum first, then apply ReLU.",
+          "answer": {
+            "value": 0,
+            "tolerance": 0
+          },
+          "explain": "The sum is $1 + 2 + 1 - 7 - 8 - 8 = -19$, and ReLU turns every negative value into 0. This kernel looks for bright-to-dark edges, which this patch doesn't have. Answering $-19$ forgets ReLU; 19 forgets the flipped signs.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Max(0, 1*1 + 1*2 + 1*1 - 7 - 8 - 8)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stride-two",
+          "prompt": "A 41 by 41 image is convolved with a 3 by 3 kernel with stride 2 and no padding. What is the width of the feature map?",
+          "hint": "Use the feature map width formula, and don't forget the last term.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{41 - 3}{2} + 1 = 19 + 1 = 20$. Leaving out the $+1$ gives 19; using stride 1 gives 39.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(41 - 3)/2 + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "pooling-output",
+      "heading": "Pooling, fully connected and output layers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A good summary of a long report keeps the main point of each page and drops the detail. Pooling does the same to a feature map."
+        },
+        {
+          "type": "definition",
+          "term": "pooling",
+          "statement": "A CNN layer that shrinks each feature map by replacing every small region, often 2 by 2, with one value that summarises it: the largest value (max pooling) or the mean (average pooling). It has no weights to learn.",
+          "plain": "Keep one number for each small square of the map."
+        },
+        {
+          "type": "text",
+          "text": "Why pool. Fewer values means less computation and fewer weights later on, and keeping each region's strongest response means a feature shifted by a pixel often gives the same result."
+        },
+        {
+          "type": "text",
+          "text": "[[pooling|Pooling]] 2 by 2 regions with stride 2 halves the width and height, rounding down. It works on each map separately, so the number of maps stays the same."
+        },
+        {
+          "type": "text",
+          "text": "Here is a 4 by 4 feature map after ReLU:"
+        },
+        {
+          "type": "text",
+          "text": "$F = \\begin{array}{|c|c|c|c|} \\hline 3 & 0 & 5 & 1 \\\\ \\hline 2 & 7 & 4 & 4 \\\\ \\hline 0 & 1 & 6 & 2 \\\\ \\hline 8 & 3 & 0 & 5 \\\\ \\hline \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-max-pool",
+          "question": "Apply 2 by 2 max pooling with stride 2 to the feature map $F$. Give the four values of the pooled map, row by row.",
+          "steps": [
+            "Split $F$ into four 2 by 2 regions that don't overlap, and keep the largest value in each.",
+            "Top-left: 3, 0, 2, 7 gives 7. Top-right: 5, 1, 4, 4 gives 5.",
+            "Bottom-left: 0, 1, 8, 3 gives 8. Bottom-right: 6, 2, 0, 5 gives 6. So the 2 by 2 pooled map has 7 and 5 on top, 8 and 6 below."
+          ],
+          "answer": "$\\text{pooled map} = 7, 5, 8, 6$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[Max(3, 0, 2, 7), Max(5, 1, 4, 4), Max(0, 1, 8, 3), Max(6, 2, 0, 5)]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-avg-pool",
+          "prompt": "Apply 2 by 2 average pooling with stride 2 to the same map $F$. What is the top-right value of the pooled map?",
+          "hint": "Average the four values in the top-right region.",
+          "answer": {
+            "value": 3.5,
+            "tolerance": 0
+          },
+          "explain": "The top-right region holds 5, 1, 4 and 4: $\\frac{5 + 1 + 4 + 4}{4} = \\frac{14}{4} = 3.5$. Max pooling would give 5, and dividing by 2 gives 7.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(5 + 1 + 4 + 4)/4",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Fully connected layers. After the last pooling layer, the maps are flattened into one list of values. Fully connected layers are a multi-layer [[perceptron|perceptron]] ({{lesson:4.11}}): every value links to every node, and they combine the features found into evidence for each class."
+        },
+        {
+          "type": "text",
+          "text": "Output layer. One node per class. A function called softmax turns their values into probabilities that add up to 1, and the highest is the prediction. A yes-or-no task can use one node with sigmoid."
+        },
+        {
+          "type": "figure",
+          "id": "4-12-cnn-layers",
+          "alt": "Flow diagram of a convolutional neural network, read from top to bottom, with seven boxes joined by downward arrows. Box 1: input layer, a 50 by 50 pixel greyscale image. Box 2: convolution layer plus ReLU, 8 kernels of 3 by 3, giving 8 feature maps of 48 by 48. Box 3: pooling layer, max, 2 by 2, giving 8 maps of 24 by 24. Box 4: convolution layer plus ReLU, 16 kernels of 3 by 3, giving 16 maps of 22 by 22. Box 5: pooling layer, max, 2 by 2, giving 16 maps of 11 by 11. Boxes 2 to 5 sit inside a dashed frame labelled feature extraction. Box 6: fully connected layer, 1936 values in, 64 nodes out. Box 7: output layer, 4 nodes, one per class. Boxes 6 and 7 sit inside a dashed frame labelled classification. On the right, a note reading finds edges has an arrow pointing left to box 2, and a note reading finds shapes and parts has an arrow pointing left to box 4.",
+          "caption": "A whole CNN that sorts 50 by 50 images into 4 classes. The 16 maps of 11 by 11 are flattened into $16 \\times 11 \\times 11 = 1936$ values for the fully connected layer."
+        },
+        {
+          "type": "text",
+          "text": "So the layers run: input, then convolution, activation and pooling repeated several times, then fully connected layers, then the output layer."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-pool-fc",
+          "question": "Describe the roles of the pooling layers and the fully connected layers in a convolutional neural network. [4]",
+          "steps": [
+            "Two points for pooling: what it does, then why it helps.",
+            "Two for the fully connected layers: their input, then what they do."
+          ],
+          "answer": "A pooling layer shrinks each feature map by replacing each small region with its maximum or average value. This reduces the number of values, so later layers need less computation and fewer weights, and small shifts of a feature in the image matter less. The fully connected layers take the flattened feature maps as input, with every value connected to every node. They combine the detected features into evidence for each class, which the output layer turns into a probability per class.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pooling shrinks maps by max or average; less computation, small shifts matter less; fully connected layers take flattened maps; combine features into class evidence",
+            "requires": [
+              [
+                "shrinks",
+                "reduces the size"
+              ],
+              [
+                "maximum",
+                "average"
+              ],
+              [
+                "computation",
+                "fewer weights"
+              ],
+              "flattened",
+              [
+                "every node",
+                "fully connected"
+              ],
+              "class"
+            ],
+            "forbids": [
+              "pooling learns",
+              "pooling layer learns"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-output-layer",
+          "prompt": "A CNN sorts photos of leaves into 7 species of tree. How should its output layer be designed?",
+          "hint": "How many answers can the network give, and what form should they take?",
+          "options": [
+            {
+              "text": "seven nodes with softmax",
+              "correct": true
+            },
+            {
+              "text": "one node giving the species number",
+              "correct": false
+            },
+            {
+              "text": "one node per pixel",
+              "correct": false
+            },
+            {
+              "text": "two nodes, leaf and not leaf",
+              "correct": false
+            }
+          ],
+          "explain": "7 classes need 7 nodes, and softmax gives one probability per species. A species number would treat species 6 as nearer 7 than 1; one node per pixel is the input layer; two nodes answer another question.",
+          "verify": {
+            "kind": "choice",
+            "truth": "seven nodes with softmax"
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "heading": "Design choices: layers, kernel size, stride, activation and loss",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Zoom a camera in for detail or out for the whole scene, never both. A CNN's design choices trade detail, cost and accuracy in the same way."
+        },
+        {
+          "type": "text",
+          "text": "These choices are [[hyperparameter|hyperparameters]], set before training and tuned on validation data ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Number of layers. More convolution layers build a deeper hierarchy that can recognise more complex objects; too few find only simple features and [[underfitting|underfit]]. But each layer adds weights, so a deeper network needs more labelled data and computing, and overfits a small data set."
+        },
+        {
+          "type": "text",
+          "text": "Kernel size. A 3 by 3 kernel picks out fine local detail with 9 weights. A 7 by 7 kernel covers a wider area at each position, but has 49 weights to learn and needs more calculations. Two stacked 3 by 3 layers cover a 5 by 5 area with 18 weights instead of 25, so CNNs often stack small kernels."
+        },
+        {
+          "type": "text",
+          "text": "Stride. Stride 1 visits every position and keeps the most detail. A larger stride skips positions: maps shrink to about $\\frac{1}{s}$ of the width and height, so later layers are faster, but a small feature can be missed."
+        },
+        {
+          "type": "text",
+          "text": "Activation function. ReLU is the usual choice inside the network: it is fast, and it doesn't flatten out for positive inputs, so training corrections reach the early layers. Sigmoid flattens out for large positive or negative inputs, so in a deep network the corrections shrink and learning slows (the vanishing gradient problem)."
+        },
+        {
+          "type": "text",
+          "text": "Loss function. It measures how far the output is from the correct label; backpropagation adjusts every weight to reduce it ({{lesson:4.11}}). Classification uses cross-entropy loss: small when the correct class gets a high probability, very large when the network is confidently wrong. Predicting a number, such as age from a face, uses mean squared error."
+        },
+        {
+          "type": "text",
+          "text": "The loss decides what the network learns to get right: a loss that charges more for missing a rare class, such as a faulty part, catches more of them but raises more false alarms."
+        },
+        {
+          "type": "text",
+          "text": "Training hardware. Convolution is millions of multiply-and-add operations that don't depend on each other's results. A [[graphics-processing-unit|graphics processing unit (GPU)]] runs them in parallel on its many small cores, so training on a large data set is far faster than on a CPU ({{lesson:1.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-kernel-stride",
+          "question": "A CNN checks photos of circuit boards for hairline cracks only a few pixels wide. To make it faster, an engineer proposes changing its first convolution layer from 3 by 3 kernels with stride 1 to 7 by 7 kernels with stride 3. Explain the effect of this change on how the CNN processes the photos. [4]",
+          "steps": [
+            "Take the stride first: what happens to the feature maps, then what that means for these cracks.",
+            "Then the kernel size: its weights and calculations. End with which effect matters most here."
+          ],
+          "answer": "With stride 3 the kernel moves three pixels at a time, so each feature map is about a third of the width and height, and later layers have far fewer values to process. Skipped positions mean the kernel may never line up with a crack a few pixels wide, so the crack can be missed. Each 7 by 7 kernel has 49 weights instead of 9, so each position needs more calculations and more data is needed to learn the weights. Large kernels suit large features, but these cracks are tiny, so the CNN would likely be faster but less accurate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stride 3: maps about a third of the size, fewer values; skipped positions miss tiny cracks; 7 by 7 has 49 weights: more calculation and data; faster but less accurate here",
+            "requires": [
+              "stride",
+              [
+                "a third",
+                "smaller",
+                "fewer values"
+              ],
+              [
+                "missed",
+                "skipped"
+              ],
+              "49",
+              [
+                "more calculations",
+                "more weights"
+              ],
+              [
+                "less accurate",
+                "accuracy"
+              ]
+            ],
+            "forbids": [
+              "larger stride keeps more detail"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-apply-recycling",
+          "question": "A recycling plant photographs every item on a conveyor belt. It wants a CNN to sort the items into plastic, glass, metal and paper. Explain how a CNN could be designed and trained to do this. [6]",
+          "steps": [
+            "Design: what each layer does with these photos, from input to output.",
+            "Training: the data, the loss, how the weights change and how the plant checks the result. One point per sentence."
+          ],
+          "answer": "The input layer takes each photo as grids of pixel values, one per colour channel. Convolution layers slide learned kernels over the image: early layers detect edges and textures such as shine, and deeper layers combine them into shapes such as bottle necks or can rims. ReLU follows each convolution, and pooling layers shrink the feature maps to cut computation. Fully connected layers combine the features, and the output layer has four nodes with softmax, giving a probability for plastic, glass, metal and paper. The network is trained on many labelled photos of items, and a cross-entropy loss measures each error so that backpropagation can adjust the kernel weights. Hyperparameters such as the depth, the kernel size and the stride are tuned on validation data, and the network is tested on unseen photos to check it is not overfitting.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "input pixel grids; convolution with learned kernels, edges to shapes; ReLU and pooling; fully connected; 4 output nodes with softmax; trained on labelled photos with cross-entropy loss and backpropagation; tuned on validation data, tested for overfitting",
+            "requires": [
+              "input layer",
+              "kernels",
+              "ReLU",
+              "pooling",
+              "fully connected",
+              "four nodes",
+              "softmax",
+              "labelled",
+              "loss",
+              "validation"
+            ],
+            "forbids": [
+              "unlabelled photos"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-depth-small-data",
+          "prompt": "A team has only 600 labelled photos of rare birds. It adds 20 more convolution layers to its CNN. Training accuracy reaches 100%, but accuracy on new photos falls. What is the most likely cause?",
+          "hint": "Compare how it does on photos it has seen with photos it hasn't.",
+          "options": [
+            {
+              "text": "overfitting: too many weights for the data",
+              "correct": true
+            },
+            {
+              "text": "underfitting: the network is too simple",
+              "correct": false
+            },
+            {
+              "text": "the stride is too small",
+              "correct": false
+            },
+            {
+              "text": "the extra layers changed the labels",
+              "correct": false
+            }
+          ],
+          "explain": "Perfect on training data but worse on new data is overfitting: 600 photos can't pin down the weights of 20 extra layers. Underfitting is poor on both; a small stride keeps detail; layers never change labels.",
+          "verify": {
+            "kind": "choice",
+            "truth": "overfitting: too many weights for the data"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-relu-choice",
+          "prompt": "Why do most CNNs use ReLU rather than sigmoid after their convolution layers?",
+          "hint": "Think about what happens to training corrections in a deep network.",
+          "options": [
+            {
+              "text": "it is fast and reduces vanishing gradients",
+              "correct": true
+            },
+            {
+              "text": "it gives probabilities that add up to 1",
+              "correct": false
+            },
+            {
+              "text": "it makes the network linear",
+              "correct": false
+            },
+            {
+              "text": "it shrinks the feature maps",
+              "correct": false
+            }
+          ],
+          "explain": "ReLU is cheap and doesn't flatten out for positive inputs. Probabilities come from softmax; a linear network collapses to one layer; shrinking maps is pooling's job.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is fast and reduces vanishing gradients"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loss",
+          "prompt": "A photo in the training data is labelled glass. Which output from the CNN gives the largest cross-entropy loss?",
+          "hint": "The loss depends on the probability given to the correct class.",
+          "options": [
+            {
+              "text": "glass 0.05, plastic 0.90, metal 0.05",
+              "correct": true
+            },
+            {
+              "text": "glass 0.34, plastic 0.33, metal 0.33",
+              "correct": false
+            },
+            {
+              "text": "glass 0.40, plastic 0.30, metal 0.30",
+              "correct": false
+            },
+            {
+              "text": "glass 0.90, plastic 0.05, metal 0.05",
+              "correct": false
+            }
+          ],
+          "explain": "Cross-entropy grows as the correct class's probability falls, so glass at 0.05, confidently wrong, is worst. The even splits give a moderate loss; glass at 0.90 a small one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "glass 0.05, plastic 0.90, metal 0.05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "CNN layers in order: input → convolution → activation (ReLU) → pooling, with these three repeated → fully connected → output (one node per class with softmax, or one sigmoid node for a yes-or-no task). Convolution and pooling find features; the fully connected layers classify."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Feature map width with no padding $= \\frac{n - k}{s} + 1$ (fraction rounded down) for input width $n$, kernel width $k$ and stride $s$. Each kernel makes one map. Pooling over 2 by 2 with stride 2 halves width and height (rounding down), and learns no weights."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Spatial hierarchy: early kernels detect edges and lines, and deeper layers combine them into shapes, parts and objects. Kernel weights are learned from labelled images and shared across every position."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "More layers: more complex features, but more data, computing and risk of overfitting. Larger kernel: wider area, more weights. Larger stride: smaller maps and faster, but small features can be missed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ReLU inside the network (fast, reduces vanishing gradients); softmax at the output for one class from many. Loss: cross-entropy for classification, mean squared error for predicting a number."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a programmer designs the kernels. Their weights are learned in training; the programmer chooses only how many, their size and the stride.",
+    "Saying a CNN matches the whole image against stored examples. It matches small kernels against local patches, so a feature counts wherever it appears.",
+    "Thinking pooling learns weights. It shrinks each map with a fixed rule, maximum or mean."
+  ],
+  "examTips": [
+    "\"State one layer of a CNN\" (Paper 1, section A): name it exactly, such as pooling layer or fully connected layer.",
+    "\"Explain the effect of\" a design choice: the change, what it does to the maps or weights, then the result for speed or accuracy in the scenario.",
+    "Case-study questions (Paper 1, section B): tie each layer, the output classes, the labelled data and the loss to the scenario, and name a limit such as the GPU power it needs ({{lesson:1.2}})."
+  ],
+  "readingMinutes": 31
+}

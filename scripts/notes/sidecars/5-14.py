@@ -16,7 +16,7 @@ How the truths are computed, independently of the lesson's working:
 import sys
 from pathlib import Path
 
-from sympy import Function, Interval, Rational, S, diff, oo, pi, simplify, sin, solve, sqrt, symbols
+from sympy import Function, Interval, Rational, S, diff, exp, oo, pi, simplify, sin, solve, sqrt, symbols
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import (  # noqa: E402
@@ -203,6 +203,7 @@ CHECKS = {
     "before-stationary": lambda tex: roots_are(tex, diff(x**3 - 6 * x**2 + 9 * x + 4, x)),
     "ex-implicit-ellipse": ellipse_gradient,
     "check-implicit-basic": lambda tex: same(tex, implicit_dydx(y**3 + 3 * y - x**2 - 4 * x)),
+    "check-implicit-exp-product": lambda tex: same(tex, implicit_dydx(exp(x * y) + y**2 - 5 - x)),
     "ex-implicit-tangent": tangent_equation,
     "check-implicit-gradient": lambda v, tolerance: check_numeric(
         v, gradient_at(x**2 - 3 * x * y + y**3 - 5, 4, 1), sf=3, tolerance=tolerance

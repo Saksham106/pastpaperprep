@@ -427,6 +427,35 @@
         },
         {
           "type": "check",
+          "id": "check-coil-turn-direction",
+          "prompt": "A motor coil is seen end-on, with its axle pointing straight at you. Its plane lies along a magnetic field that points to the right. The left side of the coil carries current out of the page, towards you, and the right side carries current into the page. Which way does the coil start to turn, as you look at it?",
+          "hint": "Use the left-hand rule on each side of the coil in turn, then picture the two forces on a clock face.",
+          "options": [
+            {
+              "text": "clockwise",
+              "correct": true
+            },
+            {
+              "text": "anticlockwise",
+              "correct": false
+            },
+            {
+              "text": "it does not turn, because the two forces are equal and opposite",
+              "correct": false
+            },
+            {
+              "text": "it moves to the right, along the field",
+              "correct": false
+            }
+          ],
+          "explain": "Left side: first finger to the right (field), second finger towards you (current), so the thumb points up. The right side's current is the other way, so its force is down. Left side up and right side down turns the coil clockwise. Anticlockwise comes from using the right hand. The forces are equal and opposite, but they act on opposite sides of the axle, so together they turn the coil.",
+          "verify": {
+            "kind": "choice",
+            "truth": "clockwise"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-commutator-job",
           "prompt": "What does the split-ring commutator do in a d.c. motor?",
           "hint": "What has to happen every half turn for the coil to keep going the same way?",
@@ -556,5 +585,5 @@
     "Extended: to \"describe\" how a motor works, write one point per sentence: opposite forces on the two sides, a turning effect, the commutator reversing the current every half turn, the coil turning one way, and the brushes keeping contact.",
     "In a Paper 1/2 multiple-choice question that pairs two changes, check each change on its own. Pick the option where every change increases the turning effect."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

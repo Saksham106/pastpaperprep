@@ -94,7 +94,7 @@
       "hint": "Use $n = \\frac{m}{M}$ with $A_\\text{r}$ values from the data booklet.",
       "answer": {
         "value": 0.045,
-        "tolerance": 5e-05
+        "tolerance": 0.00005
       },
       "explain": "$M = 22.99 + 35.45 = \\pu{58.44 g mol-1}$, so $n = \\frac{2.63}{58.44} \\approx \\pu{0.0450 mol}$. Revise it in {{lesson:1.6}}.",
       "verify": {
@@ -110,7 +110,7 @@
       "hint": "Change the volume to $\\pu{dm3}$ first, then use $n = CV$.",
       "answer": {
         "value": 0.03,
-        "tolerance": 5e-05
+        "tolerance": 0.00005
       },
       "explain": "$V = \\frac{40.0}{1000} = \\pu{0.0400 dm3}$, so $n = 0.750 \\times 0.0400 = \\pu{0.0300 mol}$. Revise it in {{lesson:1.8}}.",
       "verify": {
@@ -340,16 +340,22 @@
           "question": "Most reactions with oxygen are exothermic, but $\\ce{N2(g) + O2(g) -> 2NO(g)}$ is endothermic. Explain this in terms of stability.",
           "steps": [
             "Endothermic means the products sit higher in energy than the reactants.",
-            "The reactants are low because the $\\ce{N#N}$ triple bond is very strong (see {{lesson:2.2}})."
+            "The reactants are low because the $\\ce{N#N}$ triple bond is very strong (see {{lesson:2.2}}).",
+            "Compare the bonds ({{lesson:4.2}}): breaking $\\ce{N#N}$ and $\\ce{O=O}$ absorbs more energy than forming the bonds in two $\\ce{NO}$ molecules releases."
           ],
-          "answer": "The products are less stable than the reactants. Nitrogen is very stable because its triple bond is very strong. So the products have a higher potential energy than the reactants, and energy is absorbed from the surroundings. The reaction is endothermic and $\\Delta H$ is positive.",
+          "answer": "The products are less stable than the reactants. Nitrogen is very stable because its triple bond is very strong. More energy is absorbed breaking the $\\ce{N#N}$ triple bond and the $\\ce{O=O}$ bond than is released forming the bonds in two $\\ce{NO}$ molecules. So the products have a higher potential energy than the reactants, and energy is absorbed from the surroundings. The reaction is endothermic and $\\Delta H$ is positive.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "products less stable; strong N triple bond; products higher potential energy; endothermic",
+            "truth": "products less stable; strong N triple bond; breaking bonds absorbs more than forming NO bonds releases; products higher potential energy; endothermic",
             "requires": [
               "less stable",
               "triple bond",
+              [
+                "more energy is absorbed breaking",
+                "absorbs more energy"
+              ],
+              "released forming",
               "higher potential energy",
               "absorbed",
               "endothermic",
@@ -505,6 +511,26 @@
           "verify": {
             "kind": "rounded",
             "truth": "-(50.0*c_water*(13.1 - 23.6)/1000)/(6.36/Mr('KNO3'))",
+            "sf": 3,
+            "unit": "kJ mol-1",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-acid-alkali-mixing",
+          "question": "$\\pu{25.0 cm3}$ of $\\pu{2.00 mol dm-3}$ hydrochloric acid is mixed with $\\pu{25.0 cm3}$ of $\\pu{2.20 mol dm-3}$ sodium hydroxide solution in a polystyrene cup: $\\ce{HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)}$. The temperature rises from $19.8\\,^\\circ\\text{C}$ to $33.0\\,^\\circ\\text{C}$. Calculate $\\Delta H$, in $\\pu{kJ mol-1}$.",
+          "steps": [
+            "The whole mixture warms, so use both volumes. Assume it has the density of water, $\\pu{1.00 g cm-3}$, and the $c$ of water: $m = 25.0 + 25.0 = \\pu{50.0 g}$.",
+            "$Q = 50.0 \\times 4.18 \\times (33.0 - 19.8) = \\pu{2758.8 J} = \\pu{2.7588 kJ}$.",
+            "$n(\\ce{HCl}) = 2.00 \\times \\frac{25.0}{1000} = \\pu{0.0500 mol}$ and $n(\\ce{NaOH}) = 2.20 \\times \\frac{25.0}{1000} = \\pu{0.0550 mol}$. They react 1 : 1, so $\\ce{HCl}$ is limiting: $n = \\pu{0.0500 mol}$.",
+            "$\\Delta H = -\\frac{2.7588}{0.0500} = \\pu{-55.18 kJ mol-1}$. The mixture warmed, so a negative value fits."
+          ],
+          "answer": "$\\Delta H \\approx \\pu{-55.2 kJ mol-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "-(50.0*c_water*(33.0 - 19.8)/1000)/(2.00*25.0/1000)",
             "sf": 3,
             "unit": "kJ mol-1",
             "signed": true
@@ -695,6 +721,22 @@
             "truth": "(-Hc('methanol')*1000*0.480/Mr('CH3OH'))/(400.0*c_water)",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-extrapolate-rise",
+          "prompt": "Zinc powder is added at $\\pu{3.0 min}$ to copper(II) sulfate solution whose temperature has been steady at $21.0\\,^\\circ\\text{C}$. Later readings are below. From $\\pu{5.0 min}$ the solution cools steadily. $\\begin{array}{l|ccccc} \\text{time} / \\text{min} & 4.0 & 5.0 & 6.0 & 7.0 & 8.0 \\\\ \\hline \\text{temperature} / {}^\\circ\\text{C} & 30.4 & 30.2 & 29.8 & 29.4 & 29.0 \\end{array}$ Extrapolate the cooling line back to the time of mixing to find $\\Delta T$, in K. Give 3 significant figures.",
+          "hint": "Find how fast the solution cools each minute, then run that line back to the time of mixing.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0.05
+          },
+          "explain": "From $\\pu{5.0 min}$ the temperature falls by $\\frac{30.2 - 29.0}{3.0} = 0.40\\,^\\circ\\text{C}$ each minute. Going back $\\pu{2.0 min}$ to the time of mixing gives $30.2 + 2.0 \\times 0.40 = 31.0\\,^\\circ\\text{C}$, so $\\Delta T = 31.0 - 21.0 = \\pu{10.0 K}$. The highest reading, $30.4\\,^\\circ\\text{C}$, gives only $\\pu{9.4 K}$: the solution was already losing heat while the reaction finished.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30.2 + (5.0 - 3.0)*(30.2 - 29.0)/(8.0 - 5.0) - 21.0",
+            "sf": 3
+          }
         }
       ]
     },
@@ -761,5 +803,5 @@
     "In Paper 1A calorimetry questions, options often differ only in sign or by a factor of 1000. Settle both first.",
     "\"Explain\" a low result: heat loss to the surroundings, so a smaller temperature rise. \"Suggest\" a fix that cuts heat loss, not a more precise instrument."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 27
 }

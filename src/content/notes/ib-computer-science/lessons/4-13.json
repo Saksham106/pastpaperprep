@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.13",
+  "slug": "ethics-of-machine-learning",
+  "title": "Ethics of machine learning",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A [[machine-learning|machine learning]] model repeats the patterns in its data, including unfair ones, and its decisions can affect jobs, loans, health and what people see online. Paper 1 asks you to explain these ethical issues and to discuss a scenario: weigh the harms and benefits for the people involved, then reach a justified judgement.",
+  "goals": [
+    {
+      "text": "Explain how biased training data leads to [[algorithmic-bias|algorithmic bias]], how [[fairness|fairness]] is checked, and ways to reduce bias.",
+      "bullets": [
+        "A4.4.1"
+      ]
+    },
+    {
+      "text": "Explain [[transparency|transparency]] and [[accountability|accountability]] for a machine learning system, and why a black-box model makes both harder.",
+      "bullets": [
+        "A4.4.1"
+      ]
+    },
+    {
+      "text": "Explain the [[privacy|privacy]], consent and security risks of collecting data to train a model.",
+      "bullets": [
+        "A4.4.1"
+      ]
+    },
+    {
+      "text": "Describe the environmental and societal impact of machine learning.",
+      "bullets": [
+        "A4.4.1"
+      ]
+    },
+    {
+      "text": "Discuss machine learning in online communication: misinformation, bias, harassment, anonymity and privacy, ending with a justified judgement.",
+      "bullets": [
+        "A4.4.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "algorithmic bias examples",
+    "biased training data",
+    "AI ethics IB computer science",
+    "transparency and accountability in AI",
+    "machine learning misinformation",
+    "privacy and consent in machine learning"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-labelled-emails",
+      "prompt": "A model is trained on thousands of emails, each marked spam or not spam. Which kind of machine learning is this?",
+      "hint": "Do the training examples come with the right answer?",
+      "options": [
+        {
+          "text": "supervised learning",
+          "correct": true
+        },
+        {
+          "text": "unsupervised learning",
+          "correct": false
+        },
+        {
+          "text": "reinforcement learning",
+          "correct": false
+        }
+      ],
+      "explain": "Each email has a label, so the model learns from input–output pairs. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "supervised learning"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-where-patterns",
+      "prompt": "Where does a machine learning model get the patterns it uses to make predictions?",
+      "hint": "Who or what does the model learn from?",
+      "options": [
+        {
+          "text": "from the examples in its training data",
+          "correct": true
+        },
+        {
+          "text": "from a rule a programmer writes for each case",
+          "correct": false
+        },
+        {
+          "text": "from asking the user each time it runs",
+          "correct": false
+        }
+      ],
+      "explain": "A model learns its patterns from training data, not from hand-written rules. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from the examples in its training data"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "bias",
+      "heading": "Bias in training data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new employee learns by watching colleagues. If they cut corners, so will the newcomer. A model learns from its data the same way."
+        },
+        {
+          "type": "definition",
+          "term": "algorithmic bias",
+          "statement": "Systematic error in a machine learning model's outputs that favours or disadvantages particular people or groups, usually because of skewed training data.",
+          "plain": "A model that is unfair in a consistent, repeatable way."
+        },
+        {
+          "type": "text",
+          "text": "A model has no opinions of its own. It repeats the patterns in its [[training-data|training data]], so skewed data gives skewed predictions. [[algorithmic-bias|Algorithmic bias]] gets in four main ways."
+        },
+        {
+          "type": "text",
+          "text": "Unrepresentative data. One group appears much less often, so the model makes more errors for it. A face-unlock feature trained mostly on adults' faces works less well for children."
+        },
+        {
+          "type": "text",
+          "text": "Biased labels. The labels record unfair human decisions. A model trained on a firm's past hiring learns to prefer the kind of applicant the firm used to hire."
+        },
+        {
+          "type": "text",
+          "text": "Proxy features. Deleting a characteristic such as gender is not enough. Another feature, such as a postcode, can be closely linked to it, and the model rebuilds the bias from that proxy."
+        },
+        {
+          "type": "text",
+          "text": "Feedback loops. The model's decisions become new training data. A model that sends more safety inspectors to one district gets more faults recorded there, so once retrained it sends even more."
+        },
+        {
+          "type": "figure",
+          "id": "4-13-bias-loop",
+          "alt": "Cycle diagram of how bias can feed itself. A box on the left, Unfair past decisions, has an arrow pointing right to box 1, Training data records those decisions. An arrow points down and right from box 1 to box 2, Model learns the same skewed pattern. An arrow points down and left from box 2 to box 3, Model's decisions disadvantage the same group. An arrow labelled outcomes become new data points up from box 3 back to box 1, closing the loop.",
+          "caption": "Once a model's decisions become its own training data, the bias can grow with each retraining."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-accent",
+          "question": "A bank's telephone helpline uses a speech-recognition model. The model was trained mostly on recordings of callers from one region of the country. Explain how this could lead to unfair treatment of some customers. [4]",
+          "steps": [
+            "Start with the data: who is missing from it?",
+            "Then the mechanism: what does the model fail to learn?",
+            "Then the effect on a named group of customers, and why it is unfair."
+          ],
+          "answer": "The training data contains few recordings of callers with other regional accents, so it is unrepresentative. The model has had little chance to learn how those accents sound. So it misrecognises these callers' words more often than those of callers from the main region. They must repeat themselves or are sent to the wrong service, so they get a worse service purely because of how they speak.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "unrepresentative data with few other accents; model can't learn them; more recognition errors for those callers; worse service, which is unfair",
+            "requires": [
+              [
+                "unrepresentative",
+                "few recordings"
+              ],
+              [
+                "little chance to learn",
+                "not learned"
+              ],
+              [
+                "misrecognises",
+                "more errors"
+              ],
+              [
+                "worse service",
+                "unfair"
+              ]
+            ],
+            "forbids": [
+              "programmed to",
+              "the model chooses to"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bias-source",
+          "prompt": "A model that picks pupils for extra reading support is trained on one teacher's past referrals. The teacher referred boys far more often than girls with the same reading scores. Where does the model's bias come from?",
+          "hint": "The data includes plenty of boys and girls. What is wrong with it?",
+          "options": [
+            {
+              "text": "biased labels: the data records unfair past decisions",
+              "correct": true
+            },
+            {
+              "text": "unrepresentative data: one group barely appears in the data",
+              "correct": false
+            },
+            {
+              "text": "a feedback loop: the model's own decisions became its data",
+              "correct": false
+            },
+            {
+              "text": "too little computing power during training",
+              "correct": false
+            }
+          ],
+          "explain": "Both groups are in the data, the model has made no decisions yet, and computing power doesn't change what the labels teach.",
+          "verify": {
+            "kind": "choice",
+            "truth": "biased labels: the data records unfair past decisions"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proxy",
+          "prompt": "A loan model was trained with no data on applicants' ethnicity. It still refuses applicants from one ethnic group far more often. What is the most likely cause?",
+          "hint": "Could another feature carry the same information?",
+          "options": [
+            {
+              "text": "another feature, such as postcode, is closely linked to ethnicity",
+              "correct": true
+            },
+            {
+              "text": "nothing: without ethnicity in the data, the refusals must be fair",
+              "correct": false
+            },
+            {
+              "text": "the model guesses each applicant's ethnicity at random",
+              "correct": false
+            },
+            {
+              "text": "the training data was encrypted",
+              "correct": false
+            }
+          ],
+          "explain": "A proxy lets the bias back in. A random guess wouldn't hit one group consistently, and encryption doesn't change what is learned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "another feature, such as postcode, is closely linked to ethnicity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fairness",
+      "heading": "Fairness and reducing bias",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher who marks every essay against the same rubric is fair. One who marks some pupils more harshly is not, even if no one notices."
+        },
+        {
+          "type": "definition",
+          "term": "fairness",
+          "statement": "The principle that a machine learning system's outcomes should not systematically favour or disadvantage people because of characteristics such as gender, ethnicity, age or disability, which is checked by measuring its results for each group separately.",
+          "plain": "Comparable people get comparable outcomes."
+        },
+        {
+          "type": "text",
+          "text": "A model can be right most of the time overall and still be unfair: a small group's high error rate barely moves the overall figure. So [[fairness|fairness]] is measured group by group. Measures such as equal error rates and equal approval rates can't always all be met, so developers must say which they chose."
+        },
+        {
+          "type": "text",
+          "text": "Bias can be reduced at each stage:"
+        },
+        {
+          "type": "text",
+          "text": "1. Data. Collect training data that represents every group the model will serve, and check the labels for unfair past judgements."
+        },
+        {
+          "type": "text",
+          "text": "2. Design. Remove proxy features, and have people from different backgrounds review the design."
+        },
+        {
+          "type": "text",
+          "text": "3. Testing. Measure errors for each group before release, and have independent auditors check the model after it."
+        },
+        {
+          "type": "text",
+          "text": "4. Use. Keep a person in the loop for high-stakes decisions, such as hiring or medical diagnosis, and give people a way to appeal."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-reduce",
+          "question": "A recruitment firm finds that its CV-screening model ranks applicants from some universities unfairly low. Outline one strategy the firm could use to reduce this bias. [2]",
+          "steps": [
+            "Name one action.",
+            "Then say how it removes the unfairness."
+          ],
+          "answer": "The firm could retrain the model on training data that includes successful employees from a wide range of universities. The model would then learn that strong applicants come from many universities, so it would stop ranking those applicants low.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "retrain on representative data from many universities; model learns strong applicants come from many, so stops ranking them low",
+            "requires": [
+              [
+                "retrain",
+                "retrained"
+              ],
+              [
+                "wide range",
+                "representative"
+              ],
+              [
+                "stop ranking",
+                "no longer ranks"
+              ]
+            ],
+            "forbids": [
+              "delete the university feature and the bias is gone"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you check the quality of training data and clean it before training: removing duplicates, fixing wrong values and handling missing data.",
+          "lesson": "4.3"
+        },
+        {
+          "type": "check",
+          "id": "check-fair-test",
+          "prompt": "A skin-check app gives the right result on 95 percent of its test images overall. What should be measured to judge whether it is fair?",
+          "hint": "Could 95 percent overall hide a problem for some users?",
+          "options": [
+            {
+              "text": "its error rate for each skin tone separately",
+              "correct": true
+            },
+            {
+              "text": "its overall result on a larger test set",
+              "correct": false
+            },
+            {
+              "text": "how quickly it runs on an older phone",
+              "correct": false
+            },
+            {
+              "text": "the number of layers in its model",
+              "correct": false
+            }
+          ],
+          "explain": "A small group's high error rate can hide inside a good overall figure. A larger test still mixes the groups, and speed or size says nothing about who it fails.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its error rate for each skin tone separately"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transparency-accountability",
+      "heading": "Transparency and accountability",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a referee gives a penalty, players can watch the replay and know who made the call. With a model's decision, both can be missing."
+        },
+        {
+          "type": "definition",
+          "term": "transparency",
+          "statement": "Openness about how a machine learning system works and reaches its decisions, including its training data, purpose, limitations and the main reasons for an output, so that people affected can understand and question it.",
+          "plain": "People can see how and why the system decides."
+        },
+        {
+          "type": "text",
+          "text": "Many models lack [[transparency|transparency]] because they are a black box. A large [[deep-learning|deep learning]] model holds millions of learned values, so even its developers can't easily trace why one input gave one output. Errors and bias are hard to find, and a refused applicant can't tell what to change. It helps to publish what data the model was trained on and to tell each person the main factors behind their result."
+        },
+        {
+          "type": "definition",
+          "term": "accountability",
+          "statement": "The obligation of the people and organisations who build, deploy and use a machine learning system to answer for its decisions and their effects, including putting right any harm it causes.",
+          "plain": "Someone answers for what the system does."
+        },
+        {
+          "type": "text",
+          "text": "A model can't be blamed or sued. Responsibility is spread across the developer, the organisation using it, the data supplier and whoever acted on its output, so [[accountability|accountability]] must be assigned in advance. It depends on transparency: no one can answer for a decision no one can explain. Safeguards include decision logs, audits, a human who can overrule the model, and appeals."
+        },
+        {
+          "type": "text",
+          "text": "Some laws back this up. In the European Union, the GDPR gives people the right not to be subject to a decision made solely by automated processing that significantly affects them, with some exceptions. Where the exception is a contract or explicit consent, the person can still ask for a human to review it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-letting",
+          "question": "A letting agency uses a deep learning model to accept or reject applications to rent flats. Rejected applicants are told only that they were \"not approved\". Explain two ethical concerns about transparency and accountability in this use. [4]",
+          "steps": [
+            "Concern 1, transparency: can anyone see why an application was rejected? What follows for the applicant?",
+            "Concern 2, accountability: who answers for a wrong rejection, and what can the applicant do?"
+          ],
+          "answer": "The model is a black box, so neither the agency nor the applicant can see why an application was rejected. A rejected applicant can't spot or challenge an error, such as wrongly recorded income, so an unfair rejection stands. The agency may say the model made the decision, but a model can't be held responsible. With no named person answering for decisions and no way to appeal, applicants harmed by a biased or wrong rejection have no one to put it right.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "black box so no one sees why; applicant can't challenge an error; a model can't be held responsible; no named person or appeal, so harm isn't put right",
+            "requires": [
+              "black box",
+              [
+                "challenge",
+                "appeal"
+              ],
+              "held responsible",
+              [
+                "no named person",
+                "no one to put it right"
+              ]
+            ],
+            "forbids": [
+              "the model is responsible",
+              "the model is accountable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-issue",
+          "prompt": "A delivery robot hits a cyclist. The robot's maker, the software firm and the delivery company each say the fault was another's. Which ethical issue does this show most directly?",
+          "hint": "The question is who must answer for the harm, not how the robot decided.",
+          "options": [
+            {
+              "text": "accountability",
+              "correct": true
+            },
+            {
+              "text": "transparency",
+              "correct": false
+            },
+            {
+              "text": "environmental impact",
+              "correct": false
+            },
+            {
+              "text": "consent",
+              "correct": false
+            }
+          ],
+          "explain": "No one accepts responsibility. Transparency is about seeing how it decided, and energy use and consent are not at issue.",
+          "verify": {
+            "kind": "choice",
+            "truth": "accountability"
+          }
+        }
+      ]
+    },
+    {
+      "id": "privacy-consent-security",
+      "heading": "Privacy, consent and security",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You give a shop your email address to get a receipt. You didn't agree to it being used to guess your income."
+        },
+        {
+          "type": "definition",
+          "term": "privacy",
+          "statement": "The right of individuals to control what personal information about them is collected, how it is used and stored, and who it is shared with.",
+          "plain": "You decide who knows what about you."
+        },
+        {
+          "type": "text",
+          "text": "Models need large amounts of data, much of it personal: photos, messages, locations and health records. This threatens [[privacy|privacy]] in three ways."
+        },
+        {
+          "type": "text",
+          "text": "Reuse. Data collected for one purpose, such as delivering parcels, trains a model for another, such as targeted adverts."
+        },
+        {
+          "type": "text",
+          "text": "Inference. A model can work out sensitive facts a person never gave, such as a health condition from their shopping."
+        },
+        {
+          "type": "text",
+          "text": "Sharing and leaks. Data is sold or passed to third parties. Removing names is not always enough: a postcode, a birth date and a gender together can identify a person again."
+        },
+        {
+          "type": "text",
+          "text": "Consent. A person agrees freely, knowing what their data will be used for. It is informed only when the purpose is stated in plain words, not hidden in long terms and conditions, and it can be refused or withdrawn. Text and images taken from public websites are often used for training without anyone being asked."
+        },
+        {
+          "type": "text",
+          "text": "Security. One breach of training data can expose millions of people's personal data. The model itself can also be attacked:"
+        },
+        {
+          "type": "text",
+          "text": "Data poisoning. An attacker slips misleading examples into the training data so the model learns the wrong thing."
+        },
+        {
+          "type": "text",
+          "text": "Adversarial inputs. Small, deliberate changes to an input, such as stickers on a road sign, make a model misclassify it."
+        },
+        {
+          "type": "text",
+          "text": "Defences include [[encryption|encryption]] of stored data ({{lesson:2.15}}), strict access control, checking where training data comes from, and testing the model with attack inputs before release."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-fitness",
+          "question": "A free fitness app records its users' heart rate and location. The company plans to use this data to train a model that predicts which people are likely to become ill, and to sell the model's predictions to health insurers. Explain two ethical concerns about privacy and consent. [4]",
+          "steps": [
+            "Concern 1, consent: what did users agree to when they signed up? Was the agreement informed?",
+            "Concern 2, privacy: what could the insurers or others do with what the model reveals?"
+          ],
+          "answer": "Users gave their data to track their fitness, not to train a model for insurers, so this use goes beyond what they consented to. Agreement hidden in long terms and conditions is not informed consent, because few users read or understand it. The predictions could let insurers raise prices or refuse cover for people the model expects to become ill, using health information the users never chose to share with them. The location data could also reveal where users live and work, which could harm them if it leaked or were sold on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "use goes beyond what users consented to; hidden terms aren't informed consent; insurers could raise prices or refuse cover; location data could leak or be sold",
+            "requires": [
+              [
+                "consented",
+                "agreed"
+              ],
+              "informed consent",
+              [
+                "raise prices",
+                "refuse cover"
+              ],
+              [
+                "leaked",
+                "sold on",
+                "breach"
+              ]
+            ],
+            "forbids": [
+              "removing names makes it safe"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-poisoning",
+          "prompt": "An online shop retrains its recommendation model each week on customer reviews. A rival posts thousands of fake reviews so that the model starts recommending the rival's product. Which threat is this?",
+          "hint": "Is someone changing what the model learns from, or reading data they shouldn't?",
+          "options": [
+            {
+              "text": "data poisoning, a security threat",
+              "correct": true
+            },
+            {
+              "text": "a privacy breach of the shop's customers",
+              "correct": false
+            },
+            {
+              "text": "historical bias in past decisions",
+              "correct": false
+            },
+            {
+              "text": "a lack of transparency",
+              "correct": false
+            }
+          ],
+          "explain": "The attacker corrupts the training data. No customer data is read, the reviews are not past decisions, and openness is not the problem.",
+          "verify": {
+            "kind": "choice",
+            "truth": "data poisoning, a security threat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "environment-society",
+      "heading": "Environmental and societal impact",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every video you stream uses electricity in a data centre you never see. Training a large model uses far more."
+        },
+        {
+          "type": "text",
+          "text": "Environmental impact. Training a large model keeps thousands of processors busy for weeks, using a great deal of electricity, and data centres often use water for cooling. If the electricity comes from fossil fuels, this adds carbon emissions. Answering millions of requests a day uses energy too."
+        },
+        {
+          "type": "text",
+          "text": "Making the hardware ({{lesson:4.2}}) needs mined materials, and replacing it creates electronic waste."
+        },
+        {
+          "type": "text",
+          "text": "To reduce it: reuse a trained model through [[transfer-learning|transfer learning]] instead of training from scratch, use a smaller model where it is good enough, and run data centres on renewable energy."
+        },
+        {
+          "type": "text",
+          "text": "Societal impact. Automating tasks such as sorting documents removes some jobs and creates others. Benefits may go mainly to those who can afford them, widening inequality, and over-reliance can weaken people's own judgement. Against this come earlier diagnosis of disease, instant translation and tools for people with disabilities."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-scratch",
+          "question": "A company plans to train its own large language model from scratch, although a similar pre-trained model is available to fine-tune. Explain the environmental impact of this decision. [3]",
+          "steps": [
+            "How much computation does training from scratch need, and what does it use?",
+            "Where might that energy come from, and what else does the data centre use?",
+            "Compare with the alternative the question gives."
+          ],
+          "answer": "Training from scratch keeps thousands of processors running for weeks, so it uses a large amount of electricity. If that electricity comes from fossil fuels, the training adds carbon emissions, and the data centre also uses water for cooling. Fine-tuning the pre-trained model through transfer learning would need only a small part of this computation, so training from scratch causes avoidable harm to the environment.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "weeks on thousands of processors uses much electricity; fossil fuels add carbon emissions and cooling uses water; transfer learning would need far less, so the harm is avoidable",
+            "requires": [
+              "electricity",
+              [
+                "carbon emissions",
+                "emissions"
+              ],
+              [
+                "transfer learning",
+                "pre-trained"
+              ]
+            ],
+            "forbids": [
+              "training uses no energy once"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-energy",
+          "prompt": "A team needs a model that detects disease in photos of tomato leaves. Which plan uses the least energy to build it?",
+          "hint": "Which plan avoids most of the training computation?",
+          "options": [
+            {
+              "text": "fine-tuning an existing image model on tomato-leaf photos",
+              "correct": true
+            },
+            {
+              "text": "training a new, larger model from scratch",
+              "correct": false
+            },
+            {
+              "text": "retraining from scratch every day on the same photos",
+              "correct": false
+            },
+            {
+              "text": "training from scratch on the photos at a higher resolution",
+              "correct": false
+            }
+          ],
+          "explain": "Fine-tuning reuses learning already done. A larger model, daily retraining and bigger images all need more computation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fine-tuning an existing image model on tomato-leaf photos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "online-communication",
+      "heading": "Machine learning in online communication",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The posts in your feed, the replies shown first and the comments that disappear are chosen by models that rank, moderate and generate content."
+        },
+        {
+          "type": "text",
+          "text": "Misinformation. Ranking models are often trained to maximise engagement: clicks, shares and time spent. False or shocking posts often provoke strong reactions, so the model learns to show them to more people. Generative models make convincing fake images and videos (deepfakes) cheaply. Models can also flag likely false claims for human fact-checkers."
+        },
+        {
+          "type": "text",
+          "text": "Bias. A moderation model trained on biased labels may flag one dialect as offensive more often, silencing its users. Ranking can create filter bubbles of views people already hold."
+        },
+        {
+          "type": "text",
+          "text": "Online harassment. Models can screen every message, at a scale no human team can match, and hide abuse before the target sees it. But they miss abuse in code words and wrongly remove harmless jokes. Generative tools can also create fake images of a real person to harass them."
+        },
+        {
+          "type": "text",
+          "text": "Anonymity. It protects whistle-blowers and people at risk, but also shields harassers. Models can link anonymous accounts to one person by writing style, which can trace a harasser or expose someone who needs to stay hidden."
+        },
+        {
+          "type": "text",
+          "text": "Privacy. Models analyse posts, likes and contacts to profile users for adverts, inferring things they never shared."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-chat",
+          "question": "An online gaming platform for teenagers plans to use a machine learning model to scan in-game text chat. The model will automatically mute any player whose messages it classifies as harassment. Discuss whether the platform should use this model. [6]",
+          "steps": [
+            "Benefits for this platform's players first: scale and protection.",
+            "Then concerns, each tied to the teenagers: wrong mutes, missed abuse, bias, privacy.",
+            "Bands: a bare list stays lowest, points tied to these teenagers reach the middle, the \"On balance… provided…\" conclusion reaches the top."
+          ],
+          "answer": "The model can check every message as it is sent, a scale no team of human moderators could match. Abusive messages are stopped before they reach the target, which protects teenagers from the distress that online harassment causes. However, the model will make mistakes: it may mute players for friendly banter, which is unfair to them, and it may miss abuse written in slang or code words. If its training labels came mainly from one group of players, it may mute players who use other dialects more often, which is biased. Scanning every chat message also intrudes on players' privacy, so players and parents should be told clearly what is scanned and why. On balance, the platform should use the model, because protecting teenagers from harassment outweighs these risks, provided a human reviews mutes and players can appeal.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits: scale, stops abuse reaching teenagers; concerns: false mutes, missed coded abuse, dialect bias, privacy of scanned chat; judgement: use it with human review and appeals",
+            "requires": [
+              [
+                "every message",
+                "scale"
+              ],
+              "harassment",
+              [
+                "banter",
+                "wrongly"
+              ],
+              [
+                "code words",
+                "slang"
+              ],
+              [
+                "dialects",
+                "biased"
+              ],
+              "privacy",
+              [
+                "on balance",
+                "overall"
+              ],
+              [
+                "appeal",
+                "human reviews"
+              ]
+            ],
+            "forbids": [
+              "the model is never wrong"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-engagement",
+          "prompt": "A video app's recommendation model is trained only to maximise watch time. Why might it spread misinformation, although no one programmed it to?",
+          "hint": "What does the model actually learn to reward?",
+          "options": [
+            {
+              "text": "false, shocking videos often keep people watching, so it learns to show them more",
+              "correct": true
+            },
+            {
+              "text": "the model can tell which videos are false and prefers them",
+              "correct": false
+            },
+            {
+              "text": "videos containing misinformation are cheaper to store",
+              "correct": false
+            },
+            {
+              "text": "recommendation models only show videos from accounts you follow",
+              "correct": false
+            }
+          ],
+          "explain": "The model rewards whatever holds attention. It doesn't judge truth, storage cost plays no part, and recommendations go beyond followed accounts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "false, shocking videos often keep people watching, so it learns to show them more"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dialect",
+          "prompt": "A model that removes hateful comments is tested. It wrongly removes 30 percent of harmless comments written in one regional dialect, but only 5 percent of harmless comments in others. Which issue does this show?",
+          "hint": "Who is harmed, and is it random or systematic?",
+          "options": [
+            {
+              "text": "algorithmic bias in moderation",
+              "correct": true
+            },
+            {
+              "text": "misinformation spread by ranking",
+              "correct": false
+            },
+            {
+              "text": "lack of consent to data use",
+              "correct": false
+            },
+            {
+              "text": "environmental impact of training",
+              "correct": false
+            }
+          ],
+          "explain": "One group's harmless posts are removed far more often: a systematic unfairness. Nothing false is spread, and consent and energy are not at issue.",
+          "verify": {
+            "kind": "choice",
+            "truth": "algorithmic bias in moderation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Algorithmic bias: a model's outputs systematically favour or disadvantage a group, usually because its training data is unrepresentative, has labels that record unfair past decisions, or contains proxy features. Deleting a characteristic such as gender does not by itself remove the bias."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reduce bias: representative training data, errors measured for each group separately, no proxy features, independent audits, human review of high-stakes decisions, and appeals."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transparency is openness about a system's data, purpose, limits and the reasons for a decision. Accountability means a named person or organisation answers for its decisions and puts harm right; a model itself can't be held responsible. A black-box model makes both harder."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Privacy and consent: personal data should be used only for the purpose people agreed to, with informed consent they can withdraw. Security threats include breaches of training data, data poisoning and adversarial inputs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Environmental impact: training and running large models use a lot of electricity, cooling water and hardware. Reusing pre-trained models, smaller models and renewable energy reduce it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Online communication: engagement-driven ranking can spread misinformation; moderation models can be biased, miss coded abuse and remove harmless posts; models can break anonymity and profile users."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"the AI is biased\" and stopping. Say where the bias comes from (unrepresentative data, biased labels or a proxy) and which group it harms.",
+    "Assuming that removing gender or ethnicity from the data makes a model fair. Other features, such as a postcode, can stand in for them.",
+    "Saying the model is responsible for a harmful decision. Only people and organisations, such as the developer or the user organisation, can be held accountable.",
+    "Treating encryption as the answer to every privacy concern. It protects data from outsiders, but it doesn't stop the organisation itself using data for a purpose people never agreed to."
+  ],
+  "examTips": [
+    "\"Discuss\" or \"To what extent\" (Paper 1, including the case study in section B): give harms and benefits tied to the scenario's stakeholders, then a conclusion that follows from them. In the specimen mark scheme a bare list stays in the lowest band.",
+    "\"Explain\" an ethical concern: name the issue, how it arises in this scenario and its effect on a named group, one link per sentence. Points with no link to the scenario earn little.",
+    "\"Outline one strategy\" to address a concern: name one action, such as an independent audit, representative data, human review, informed consent or an oversight committee, and say how it reduces the harm."
+  ],
+  "readingMinutes": 30
+}

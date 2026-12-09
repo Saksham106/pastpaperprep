@@ -647,6 +647,40 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-dissociation-table",
+          "question": "The table gives readings from two oxygen dissociation curves for adult haemoglobin. $\\begin{array}{c|cccccc} \\text{partial pressure of oxygen / kPa} & 2 & 4 & 6 & 8 & 10 & 12 \\\\ \\hline \\text{saturation, normal carbon dioxide / \\%} & 22 & 57 & 81 & 90 & 94 & 97 \\\\ \\text{saturation, high carbon dioxide / \\%} & 12 & 40 & 68 & 83 & 91 & 95 \\end{array}$ Blood is loaded with oxygen in the lungs at 12 kPa, where the carbon dioxide concentration is normal. In a muscle the partial pressure of oxygen is 4 kPa. Determine the fall in saturation in the muscle at normal and at high carbon dioxide concentration, and how much greater the fall is at high carbon dioxide.",
+          "steps": [
+            "Loading: read the normal curve at 12 kPa, because carbon dioxide is low in the lungs. Saturation is 97%.",
+            "Muscle: read both curves at 4 kPa. Normal 57%; high carbon dioxide 40%.",
+            "Fall = saturation loaded − saturation left. Normal: $97 - 57 = 40$. High carbon dioxide: $97 - 40 = 57$.",
+            "Extra: $57 - 40 = 17$ percentage points. Saturation is already a percentage, so give the difference in percentage points, not as a percentage change."
+          ],
+          "answer": "$\\text{fall, normal / percentage points} = 40, \\; \\text{fall, high / percentage points} = 57, \\; \\text{extra / percentage points} = 17$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[97-57, 97-40, (97-40)-(97-57)]",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dissociation-table",
+          "prompt": "Use the table in the example above. Blood loaded in the lungs at 12 kPa (normal carbon dioxide) reaches a resting muscle at 6 kPa with normal carbon dioxide, or a hard-working muscle at 2 kPa with high carbon dioxide. How many more percentage points of saturation are released in the hard-working muscle than in the resting one?",
+          "hint": "Find the saturation released in each muscle first. Which curve applies in each place?",
+          "answer": {
+            "value": 69,
+            "tolerance": 0
+          },
+          "explain": "Loaded: 97%. Resting muscle, normal curve at 6 kPa: $97 - 81 = 16$. Hard-working muscle, high carbon dioxide curve at 2 kPa: $97 - 12 = 85$. $85 - 16 = 69$ percentage points. Reading the normal curve at 2 kPa (22%) would give 59: it misses the Bohr shift.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(97-12)-(97-81)",
+            "dp": 0
+          }
+        },
+        {
           "type": "check",
           "id": "check-foetal-curve",
           "prompt": "How does the oxygen dissociation curve of foetal haemoglobin compare with that of adult haemoglobin?",
@@ -675,22 +709,26 @@
           "type": "check",
           "id": "check-s-shape",
           "prompt": "Why is the oxygen dissociation curve of adult haemoglobin S-shaped?",
-          "hint": "What does one bound oxygen do to the other haem groups?",
+          "hint": "Think about how oxygen binding at one haem group affects the others.",
           "options": [
             {
               "text": "each oxygen that binds raises the affinity of the remaining haem groups",
               "correct": true
             },
             {
+              "text": "each oxygen that binds lowers the affinity of the remaining haem groups",
+              "correct": false
+            },
+            {
               "text": "each haem group binds oxygen independently of the others",
               "correct": false
             },
             {
-              "text": "haemoglobin is denatured at high partial pressures of oxygen",
+              "text": "carbon dioxide competes with oxygen for the haem groups",
               "correct": false
             }
           ],
-          "explain": "Cooperative binding makes the curve steep in the middle, after a slow start.",
+          "explain": "Cooperative binding: once one oxygen binds, the others bind more easily, so a slow start is followed by a steep middle. If binding lowered the affinity, or each haem group acted alone, there would be no slow start. Carbon dioxide binds at allosteric sites, not the haem groups, and it shifts the curve rather than giving it its shape.",
           "verify": {
             "kind": "choice",
             "truth": "each oxygen that binds raises the affinity of the remaining haem groups"
@@ -762,5 +800,5 @@
     "Spirometer traces (Paper 1A or 1B): vital capacity runs from the highest peak to the lowest trough, not from zero, and tidal volume is one quiet rise or fall.",
     "HL: \"Describe\" an oxygen dissociation curve: saturation rises with partial pressure, steeply in the middle, then levels off. Call it sigmoid or S-shaped."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 29
 }

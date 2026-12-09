@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-from sympy import Eq, Float, Or, Rational, simplify
+from sympy import Eq, Float, Or, Rational, erf, simplify, sqrt
 from sympy.stats import P, Binomial, FiniteRV, density
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -100,6 +100,16 @@ SPINNERS = TwoStage(
     {t: dict(density(Binomial(f"X{t}", 8, SPINNER_P[t])).dict) for t in SPINNER_P},
 )
 
+# Rods: machine A makes 60%, lengths N(50, 0.4^2); machine B the rest, N(50.3, 0.5^2). The evidence is L > 50.5,
+# whose chance on each branch is the exact normal tail, written with erf.
+def normal_above(bound, mu, sigma):
+    return 1 - (1 + erf((bound - mu) / (sigma * sqrt(2)))) / 2
+
+
+RODS = TwoStage("rods", {"A": R(6, 10), "B": R(4, 10)},
+                {"A": yes_no(normal_above(R(505, 10), 50, R(4, 10))),
+                 "B": yes_no(normal_above(R(505, 10), R(503, 10), R(5, 10)))})
+
 MUSIC = TwoStage("music", {"music": R(65, 100), "silent": R(35, 100)},
                  {"music": yes_no(R(8, 100)), "silent": yes_no(R(8, 100))})
 
@@ -124,7 +134,7 @@ def plain(text):
 
 
 def claim_of(text):
-    """Read an independence option into (independent?, stated P(B | A) or None)."""
+    """Read an independence option into (independent?, stated P(B | A))."""
     t = plain(text)
     m = re.match(r"^(yes|no), because (.*)$", t)
     if not m:
@@ -134,8 +144,6 @@ def claim_of(text):
     value = re.match(r"^p\(b \\mid a\) = ([0-9.]+), which (is not|equals) p\(b\)$", reason)
     if value:
         return independent, Rational(value.group(1))
-    if reason == r"p(a \mid b) + p(a \mid b') < 1":
-        return independent, None
     raise ValueError(f"unreadable reason {reason!r}")
 
 
@@ -172,6 +180,8 @@ CHECKS = {
         tex, SPINNERS.given(lambda f, s: f == 3, lambda f, s: s == 5), sf=3),
     "check-chips-not-faulty": lambda v, tolerance: check_numeric(
         v, CHIPS.given(lambda f, s: f == 3, lambda f, s: not s), sf=3, tolerance=tolerance),
+    "check-rods-normal": lambda v, tolerance: check_numeric(
+        v, RODS.given(lambda f, s: f == "A", lambda f, s: s), sf=3, tolerance=tolerance),
     # Section 3: independence.
     "ex-music-best": lambda tex: same(tex, MUSIC.given(lambda f, s: f == "music", lambda f, s: s)),
     "ex-determine-independence": lambda tex: same(tex, DEPENDENT.given(lambda f, s: f == "B", lambda f, s: s)),
@@ -185,6 +195,7 @@ NUMERIC = {
     "before-independent": {"sf": 3},
     "check-spam-not-flagged": {"sf": 3},
     "check-chips-not-faulty": {"sf": 3},
+    "check-rods-normal": {"sf": 3},
 }
 
 

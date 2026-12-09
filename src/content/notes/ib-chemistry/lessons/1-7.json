@@ -103,7 +103,7 @@
       "hint": "Find $M$ from the $A_\\text{r}$ values, then use $n = \\frac{m}{M}$.",
       "answer": {
         "value": 0.0625,
-        "tolerance": 5e-05
+        "tolerance": 0.00005
       },
       "explain": "$M = 22.99 + 16.00 + 1.01 = \\pu{40.00 g mol-1}$, so $n = \\frac{2.50}{40.00} = 0.0625$. Revise it in {{lesson:1.6}}.",
       "verify": {
@@ -463,6 +463,25 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-combustion-lactic-acid",
+          "question": "Lactic acid, found in sour milk, contains carbon, hydrogen and oxygen only. A $\\pu{0.450 g}$ sample burns completely, giving $\\pu{0.659 g}$ of $\\ce{CO2}$ and $\\pu{0.270 g}$ of $\\ce{H2O}$. Its molar mass is $\\pu{90.1 g mol-1}$. Determine its molecular formula.",
+          "steps": [
+            "Moles of C $= \\frac{0.659}{44.01} = 0.01497$, so mass of C $= 0.01497 \\times 12.01 = \\pu{0.1798 g}$.",
+            "Moles of H $= 2 \\times \\frac{0.270}{18.02} = 0.02997$, so mass of H $= 0.02997 \\times 1.01 = \\pu{0.0303 g}$.",
+            "Oxygen is not measured directly. Subtract: mass of O $= 0.450 - 0.1798 - 0.0303 = \\pu{0.2399 g}$.",
+            "Moles of O $= \\frac{0.2399}{16.00} = 0.01499$.",
+            "Divide by the smallest: C : H : O $= 0.01497 : 0.02997 : 0.01499 = 1.00 : 2.00 : 1.00$. Empirical formula $\\ce{CH2O}$, with $M = \\pu{30.03 g mol-1}$.",
+            "$n = \\frac{90.1}{30.03} = 3.00$, so multiply $\\ce{CH2O}$ by 3."
+          ],
+          "answer": "Molecular formula: $\\ce{C3H6O3}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 0.659*Ar(\"C\")/Mr(\"CO2\"), \"H\": 0.270*2*Ar(\"H\")/Mr(\"H2O\"), \"O\": 0.450 - 0.659*Ar(\"C\")/Mr(\"CO2\") - 0.270*2*Ar(\"H\")/Mr(\"H2O\")}), 90.1)"
+          }
+        },
+        {
           "type": "mistake",
           "text": "Counting one hydrogen per water molecule. Each $\\ce{H2O}$ holds two H atoms, so double the moles of water."
         },
@@ -563,5 +582,5 @@
     "\"Deduce the molecular formula\": show $n = \\frac{M}{M(\\text{empirical formula})}$, then multiply every subscript by $n$.",
     "In a Paper 1A question that offers empirical formulas, rule out any option whose subscripts share a common factor: it is not the simplest ratio."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 21
 }

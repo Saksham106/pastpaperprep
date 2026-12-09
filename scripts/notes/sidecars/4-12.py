@@ -151,6 +151,21 @@ def bolts():
     return {"\\mu": mu, "\\sigma": sigma}
 
 
+def apples_mu():
+    """check-unknown-both: P(A < 118) = 0.15 and P(A > 163) = 0.1, so P(A < 163) = 0.9; both mu and sigma unknown."""
+    lo, hi = 118, 163
+    sol = solve(
+        [mu_s + zval(R(15, 100)) * sigma_s - lo, mu_s + zval(1 - R(1, 10)) * sigma_s - hi],
+        [mu_s, sigma_s],
+        dict=True,
+    )
+    assert len(sol) == 1
+    mu, sigma = sol[0][mu_s], sol[0][sigma_s]
+    assert sigma > 0
+    holds(mu, sigma, [(lo, R(15, 100)), (hi, 1 - R(1, 10))])
+    return mu
+
+
 def named_rounded(tex, truth, sf=3):
     """`\\mu \\approx 50.6, \\; \\sigma \\approx 1.55`: each named value rounded to sf figures; names must match."""
     pieces = [p.strip() for p in re.split(r",\s*\\;", tex.replace("$", "")) if p.strip()]
@@ -183,6 +198,7 @@ CHECKS = {
     "check-unknown-mean": lambda v, tolerance: check_numeric(v, check_mu(), sf=3, tolerance=tolerance),
     "check-unknown-sigma": lambda tex: check_rounded(tex, game_sigma(), sf=3),
     "ex-unknown-both": lambda tex: named_rounded(tex, bolts(), sf=3),
+    "check-unknown-both": lambda v, tolerance: check_numeric(v, apples_mu(), sf=3, tolerance=tolerance),
 }
 
 NUMERIC = {
@@ -190,6 +206,7 @@ NUMERIC = {
     "check-z-direct": {"sf": 3},
     "check-below-sd": {"sf": 3},
     "check-unknown-mean": {"sf": 3},
+    "check-unknown-both": {"sf": 3},
 }
 
 

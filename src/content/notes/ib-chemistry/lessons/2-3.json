@@ -230,8 +230,8 @@
         {
           "type": "check",
           "id": "check-domains-bcl3",
-          "prompt": "In $\\ce{BCl3}$, boron forms three single bonds and has no lone pairs. What is the electron domain geometry around boron?",
-          "hint": "Add the bonds and the lone pairs on boron.",
+          "prompt": "Boron is in group 13. Deduce the Lewis formula of $\\ce{BCl3}$. What is the electron domain geometry around boron?",
+          "hint": "Count boron's valence electrons. Are any left over once it has bonded to each chlorine?",
           "options": [
             {
               "text": "trigonal planar",
@@ -250,7 +250,7 @@
               "correct": false
             }
           ],
-          "explain": "Three bonds and no lone pairs make three domains, flat at $120^{\\circ}$. Boron has only six valence-shell electrons here, an exception to the [[octet-rule|octet rule]].",
+          "explain": "Boron's 3 valence electrons all go into the three $\\ce{B-Cl}$ bonds, so it has no lone pair: three domains, flat at $120^{\\circ}$. Tetrahedral would give boron an octet it does not have: here it is an exception to the [[octet-rule|octet rule]].",
           "verify": {
             "kind": "choice",
             "truth": "trigonal planar"
@@ -339,17 +339,23 @@
         {
           "type": "example",
           "id": "ex-shape-ncl3",
-          "question": "In $\\ce{NCl3}$, nitrogen forms three single bonds and has one lone pair. Predict the molecular geometry and the Cl–N–Cl bond angle. Explain your answer.",
+          "question": "Deduce the Lewis formula of $\\ce{NCl3}$. Predict its molecular geometry and the Cl–N–Cl bond angle. Explain your answer.",
           "steps": [
-            "Three bonding pairs plus one lone pair: four domains, tetrahedral.",
+            "Valence electrons: $5 + 3(7) = 26$, so 13 pairs.",
+            "Three $\\ce{N-Cl}$ single bonds use 3 pairs. Each chlorine takes 3 lone pairs: 9 pairs.",
+            "$13 - 3 - 9 = 1$ pair left, a lone pair on nitrogen. Four domains: tetrahedral.",
             "Atoms sit at only three corners, a pyramid. The lone pair squeezes the bonds below $109.5^{\\circ}$."
           ],
-          "answer": "Nitrogen has three bonding pairs and one lone pair, so it has four electron domains and a tetrahedral electron domain geometry. The lone pair repels more strongly than the bonding pairs and pushes the bonds closer together. The molecular geometry is trigonal pyramidal, with a Cl–N–Cl bond angle of about $107^{\\circ}$.",
+          "answer": "In the Lewis formula, nitrogen forms a single bond to each chlorine and keeps one lone pair, and each chlorine has three lone pairs. Nitrogen has three bonding pairs and one lone pair, so it has four electron domains and a tetrahedral electron domain geometry. The lone pair repels more strongly than the bonding pairs and pushes the bonds closer together. The molecular geometry is trigonal pyramidal, with a Cl–N–Cl bond angle of about $107^{\\circ}$.",
           "video": null,
           "verify": {
             "kind": "explanation",
             "truth": "trigonal pyramidal, about 107 degrees",
             "requires": [
+              [
+                "one lone pair",
+                "1 lone pair"
+              ],
               [
                 "four electron domains",
                 "4 electron domains"
@@ -411,8 +417,8 @@
         {
           "type": "check",
           "id": "check-shape-nitrite",
-          "prompt": "In $\\ce{NO2^-}$, nitrogen has a double bond to one oxygen, a single bond to the other and one lone pair. What is the molecular geometry of the ion?",
-          "hint": "Count the domains around nitrogen. Then ask which of them hold atoms.",
+          "prompt": "Deduce the Lewis formula of the nitrite ion, $\\ce{NO2^-}$, with nitrogen as the central atom. What is the molecular geometry of the ion?",
+          "hint": "Count the valence electrons, including the charge. Draw the formula, then count the domains on nitrogen.",
           "options": [
             {
               "text": "bent",
@@ -431,7 +437,7 @@
               "correct": false
             }
           ],
-          "explain": "Two bonded atoms plus one lone pair make three domains, trigonal planar. Atoms sit at only two corners, so the ion is bent.",
+          "explain": "$5 + 2(6) + 1 = 18$ electrons, 9 pairs. With one $\\ce{N=O}$ and one $\\ce{N-O}$, the oxygens hold 5 lone pairs, leaving 1 lone pair on nitrogen. Two bonded atoms plus a lone pair make three domains, but atoms sit at only two corners, so the ion is bent. Missing the lone pair gives linear; trigonal planar is the electron domain geometry.",
           "verify": {
             "kind": "choice",
             "truth": "bent"
@@ -678,5 +684,5 @@
     "To deduce a bond angle, give a number. With lone pairs, pick a value below the parent angle, such as about $107^{\\circ}$; mark schemes often accept a sensible range.",
     "In Paper 1A, options often pair an electron domain geometry with a molecular geometry. Work out both before you read the options."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

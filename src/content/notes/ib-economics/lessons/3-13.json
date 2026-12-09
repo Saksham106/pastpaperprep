@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.13",
+  "slug": "taxation-and-policies-to-reduce-inequality",
+  "title": "Taxation and policies to reduce inequality",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Governments reduce [[economic-inequality|economic inequality]] by taxing more of high incomes and by raising what low-income households receive, earn and can do. You'll classify taxes, show redistribution on a [[lorenz-curve|Lorenz curve]], and judge which policies work best.",
+  "goals": [
+    {
+      "text": "Tell [[direct-tax|direct taxes]] on personal income, corporate income and [[wealth|wealth]] from taxes on spending.",
+      "bullets": [
+        "3.4.6"
+      ]
+    },
+    {
+      "text": "Classify a tax as progressive, proportional or regressive using average and [[marginal-tax-rate|marginal tax rates]], and show redistribution on a Lorenz curve.",
+      "bullets": [
+        "3.4.6"
+      ]
+    },
+    {
+      "text": "Explain how investing in people, [[transfer-payment|transfer payments]], targeted spending, a universal basic income, anti-discrimination laws and a legal wage floor can reduce inequality.",
+      "bullets": [
+        "3.4.7"
+      ]
+    },
+    {
+      "text": "Evaluate taxation and other policies to reduce inequality, with real-world examples and data.",
+      "bullets": [
+        "3.4.6",
+        "3.4.7"
+      ]
+    },
+    {
+      "text": "Calculate tax paid on spending from a tax rate, and a person's total tax and the share of income it takes, from given figures.",
+      "bullets": [
+        "3.4.C2"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "2.2",
+    "2.10",
+    "2.11",
+    "3.3",
+    "3.11",
+    "3.12"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "progressive vs regressive tax",
+    "average and marginal tax rate",
+    "direct and indirect taxes",
+    "universal basic income",
+    "transfer payments",
+    "policies to reduce inequality"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lorenz",
+      "prompt": "Country P's Lorenz curve lies further from the line of perfect equality than Country Q's. What does this show?",
+      "hint": "On the diagonal, every fifth of the population has a fifth of income.",
+      "options": [
+        {
+          "text": "income is distributed more unequally in Country P",
+          "correct": true
+        },
+        {
+          "text": "average income is lower in Country P",
+          "correct": false
+        },
+        {
+          "text": "Country P has a lower Gini coefficient",
+          "correct": false
+        }
+      ],
+      "explain": "A curve further from the diagonal means poorer groups get a smaller share, so the Gini coefficient is higher. It says nothing about average income. Revise it in {{lesson:3.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "income is distributed more unequally in Country P"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-min-wage",
+      "prompt": "A [[minimum-wage|minimum wage]] is set above the equilibrium wage. What happens in that labour market?",
+      "hint": "Compare the quantities supplied and demanded at the higher wage.",
+      "options": [
+        {
+          "text": "the quantity of labour supplied is greater than the quantity demanded",
+          "correct": true
+        },
+        {
+          "text": "the demand for labour shifts to the right",
+          "correct": false
+        },
+        {
+          "text": "the quantity of labour demanded rises",
+          "correct": false
+        }
+      ],
+      "explain": "More people want work and firms want fewer workers: a surplus of labour. Neither curve shifts. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the quantity of labour supplied is greater than the quantity demanded"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "direct-indirect",
+      "heading": "Direct and indirect taxes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One worker's tax comes off her payslip. Another's is hidden in the price of his new phone."
+        },
+        {
+          "type": "definition",
+          "term": "redistribution of income",
+          "statement": "Government policy that transfers income from higher-income to lower-income groups, through [[progressive-tax|progressive taxes]], transfer payments and targeted spending, to reduce income inequality.",
+          "plain": "Taking more from the top, giving more to the bottom."
+        },
+        {
+          "type": "definition",
+          "term": "direct tax",
+          "statement": "A tax paid straight to the government by the person or firm it is charged on, out of their income or wealth, such as personal income tax, corporate income tax and wealth tax.",
+          "plain": "A tax on what you earn or own."
+        },
+        {
+          "type": "text",
+          "text": "Personal income tax falls on income from work, rent, interest and dividends, usually above a tax-free allowance. Corporate income tax falls on firms' profits. Wealth taxes fall on what people own: an annual tax on net wealth, property taxes and inheritance taxes."
+        },
+        {
+          "type": "text",
+          "text": "An [[indirect-tax|indirect tax]] is a tax on spending on goods and services, such as VAT, sales taxes and excise taxes on fuel or tobacco. Sellers hand it over and pass part of it on in higher prices ({{lesson:2.11}}). It depends on what someone buys, not on what they earn or own."
+        },
+        {
+          "type": "example",
+          "id": "ex-direct-indirect",
+          "question": "Explain the difference between a direct tax and an indirect tax, giving one example of each. [4]",
+          "steps": [
+            "Define each, give an example, then state the difference."
+          ],
+          "answer": "A direct tax is paid straight to the government out of income or wealth, such as personal income tax taken from a worker's pay. An indirect tax is a tax on spending on goods and services, handed over by sellers, such as value added tax (VAT) in the price of a phone. So a direct tax depends on income or wealth, an indirect tax on spending, whatever the buyer's income.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "direct: paid out of income or wealth (e.g. income tax); indirect: on spending on goods and services, handed over by sellers (e.g. VAT)",
+            "requires": [
+              "income or wealth",
+              [
+                "personal income tax",
+                "corporate income tax",
+                "wealth tax"
+              ],
+              "spending on goods and services",
+              [
+                "VAT",
+                "value added tax",
+                "excise",
+                "sales tax"
+              ],
+              "whatever the buyer's income"
+            ],
+            "forbids": [
+              "indirect taxes are paid by firms only"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-direct-share",
+          "prompt": "What percentage of Veloria's tax revenue comes from direct taxes?\n\n$\\begin{array}{l|c} \\text{Tax} & \\text{Share of tax revenue (\\%)} \\\\ \\hline \\text{Personal income tax} & 34 \\\\ \\text{Corporate income tax} & 11 \\\\ \\text{Value added tax} & 38 \\\\ \\text{Excise taxes on fuel and tobacco} & 12 \\\\ \\text{Annual property tax} & 5 \\end{array}$",
+          "hint": "Is each row charged on income or wealth, or on spending?",
+          "answer": {
+            "value": 50,
+            "tolerance": 0
+          },
+          "explain": "Income tax, corporate tax and the property tax (a tax on wealth) are direct: $34 + 11 + 5 = 50$%. VAT and excise taxes fall on spending.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "34 + 11 + 5",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tax-systems",
+      "heading": "Progressive, proportional and regressive taxes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Is a tax fair to a cleaner and a surgeon? Compare the share of each income it takes, not the amount."
+        },
+        {
+          "type": "definition",
+          "term": "average tax rate",
+          "statement": "Total tax paid divided by total income, expressed as a percentage.",
+          "plain": "The share of your income paid in tax."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Average tax rate} = \\dfrac{\\text{total tax paid}}{\\text{total income}} \\times 100\\%",
+          "tag": "learn"
+        },
+        {
+          "type": "definition",
+          "term": "marginal tax rate",
+          "statement": "The percentage of an extra unit of income (for example, one more dollar) that is paid in tax.",
+          "plain": "The rate on your next dollar."
+        },
+        {
+          "type": "text",
+          "text": "Income taxes are usually set in bands. Each band's rate applies only to the income inside it."
+        },
+        {
+          "type": "definition",
+          "term": "progressive tax",
+          "statement": "A tax whose average tax rate rises as income rises, so higher-income earners pay a larger percentage of their income in tax.",
+          "plain": "The rich pay a bigger share."
+        },
+        {
+          "type": "definition",
+          "term": "proportional tax",
+          "statement": "A tax whose average tax rate is the same at every level of income, so everyone pays the same percentage of their income in tax.",
+          "plain": "Everyone pays the same share."
+        },
+        {
+          "type": "definition",
+          "term": "regressive tax",
+          "statement": "A tax whose average tax rate falls as income rises, so lower-income earners pay a larger percentage of their income in tax, even if they pay less money.",
+          "plain": "The poor pay a bigger share."
+        },
+        {
+          "type": "text",
+          "text": "Marginal rates that rise band by band make an income tax progressive. So does one rate above a tax-free allowance: the allowance covers more of a small income than of a large one."
+        },
+        {
+          "type": "text",
+          "text": "Indirect taxes are usually regressive relative to income, as the example below shows. Exempting food makes VAT less regressive."
+        },
+        {
+          "type": "text",
+          "text": "A progressive tax leaves incomes after tax more equal. Spending its revenue on [[transfer-payment|transfer payments]] to low-income households narrows the gap further."
+        },
+        {
+          "type": "figure",
+          "id": "3-13-lorenz-redistribution",
+          "alt": "Lorenz curve diagram of redistribution. Horizontal axis: cumulative percentage of the population, from the poorest, 0 to 100. Vertical axis: cumulative percentage of income, 0 to 100. The line of perfect equality is a straight diagonal from the origin to the top-right corner, where 100% of the population has 100% of income. Lorenz curve L1, income before taxes and transfers, sags well below the diagonal: the poorest 20% receive 4% of income and the poorest 80% receive 45%. Lorenz curve L2, income after progressive taxes and transfer payments, lies between L1 and the diagonal: the poorest 20% receive 8% and the poorest 80% receive 58%. Both curves start at the origin and end at the top-right corner. An arrow from L1 to L2 shows the curve moving towards the line of perfect equality.",
+          "caption": "Taxes and transfers move the Lorenz curve from $L_1$ towards the line of perfect equality."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Cumulative % of population\" (poorest first) and \"Cumulative % of income\", each 0 to 100. Draw the diagonal: the line of perfect equality."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw $L_1$ sagging below the diagonal, from the origin to the top-right corner."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw $L_2$ between $L_1$ and the diagonal, with an arrow from $L_1$ to $L_2$. Label both curves."
+        },
+        {
+          "type": "text",
+          "text": "Before redistribution, the poorest 20% have 4% of income; after it, 8%. $L_2$ is closer to the diagonal, so the [[gini-coefficient|Gini coefficient]] falls."
+        },
+        {
+          "type": "example",
+          "id": "ex-lorenz-progressive",
+          "question": "Using a Lorenz curve diagram, explain how a more progressive income tax, with its revenue spent on transfer payments, could reduce income inequality. [4]",
+          "steps": [
+            "Draw the axes, the line of perfect equality, $L_1$, and $L_2$ closer to the diagonal, with an arrow. Then write the chain: 3–4 marks need both."
+          ],
+          "answer": "A more progressive income tax raises the average tax rate on high incomes more than on low incomes, so high earners' disposable income falls by a larger share. Its revenue funds transfer payments to low-income households, so their disposable income rises. The poorest groups' share of income rises, so the Lorenz curve moves from $L_1$ towards the line of perfect equality, to $L_2$, and the Gini coefficient falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "higher average rate on high incomes and transfers to low incomes raise the poorest groups' share, so the Lorenz curve moves towards the diagonal and the Gini coefficient falls",
+            "requires": [
+              "average tax rate",
+              "disposable income",
+              "transfer payments",
+              "towards the line of perfect equality",
+              "Gini coefficient falls"
+            ],
+            "forbids": [
+              "away from the line of perfect equality",
+              "Gini coefficient rises"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-vat-regressive",
+          "question": "Explain why a value added tax (VAT) is usually regressive. [4]",
+          "steps": [
+            "Define regressive, then link income to spending and saving, and spending to the tax."
+          ],
+          "answer": "A regressive tax is one whose average tax rate falls as income rises. Low-income households spend almost all of their income, much of it on goods that carry VAT, while high-income households save a larger share, and saving carries no VAT. So VAT takes a larger percentage of a low income than of a high income, though richer households pay more money in VAT.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "average tax rate falls with income because low-income households spend almost all of their income on taxed goods while high-income households save more",
+            "requires": [
+              "average tax rate falls",
+              "spend almost all",
+              "save",
+              "larger percentage of a low income",
+              "more money"
+            ],
+            "forbids": [
+              "because everyone pays the same rate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tax-table",
+          "prompt": "The table shows each tax's average tax rate (%) at three incomes. Which tax is regressive?\n\n$\\begin{array}{l|c|c|c} \\text{Income (dollars per year)} & 10\\,000 & 40\\,000 & 160\\,000 \\\\ \\hline \\text{Tax A} & 10 & 10 & 10 \\\\ \\text{Tax B} & 6 & 3 & 1.5 \\\\ \\text{Tax C} & 0 & 14 & 31 \\end{array}$",
+          "hint": "Follow each row from left to right.",
+          "options": [
+            {
+              "text": "tax B",
+              "correct": true
+            },
+            {
+              "text": "tax A",
+              "correct": false
+            },
+            {
+              "text": "tax C",
+              "correct": false
+            },
+            {
+              "text": "none, because higher incomes pay more money under every tax",
+              "correct": false
+            }
+          ],
+          "explain": "Tax B's average rate falls from 6% to 1.5%: regressive, though the richest pay more money (2,400 dollars against 600). A is proportional, C progressive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tax B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lorenz-reading",
+          "prompt": "Read from the graph: what percentage of income do the richest 20% of the population receive after taxes and transfers?",
+          "hint": "Read $L_2$ at 80% of the population. The richest 20% get what is left of 100%.",
+          "answer": {
+            "value": 42,
+            "tolerance": 3
+          },
+          "explain": "$L_2$ is at about 58% at 80% of the population, so the richest 20% receive about $100 - 58 = 42$%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100 - 58",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculations",
+      "heading": "Calculating tax paid and tax rates (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you calculate tax paid and tax rates from data. First check whether spending already includes the tax."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Indirect tax paid} = \\text{spending} \\times \\dfrac{t}{100 + t} \\;\\text{if prices include the tax}; \\; = \\text{spending} \\times \\dfrac{t}{100} \\;\\text{if it is added to pre-tax spending} \\; (t = \\text{tax rate in \\%})",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-vat-included",
+          "question": "In Arvelia, shop prices include VAT at 15%. Lena spends 690 dollars a month on goods that carry VAT. Calculate the VAT she pays each month. [2]",
+          "steps": [
+            "Prices include VAT, so every 115 dollars spent holds 15 dollars of VAT: VAT $= 690 \\times \\frac{15}{115}$.",
+            "Check: the pre-tax value is $690 - 90 = 600$ dollars, and 15% of 600 is 90.",
+            "Had the 15% been added to pre-tax spending of 690 dollars, the tax would be $0.15 \\times 690 = 103.50$ dollars. If the question doesn't say which, state your assumption."
+          ],
+          "answer": "$\\text{VAT paid} = \\$90.00 \\text{ per month}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "690 * Rational(15, 115)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Kestria: band of yearly income (dollars)} & \\text{Marginal tax rate (\\%)} \\\\ \\hline 0 \\text{ to } 12\\,000 & 0 \\\\ 12\\,001 \\text{ to } 40\\,000 & 20 \\\\ \\text{above } 40\\,000 & 35 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-total-tax",
+          "question": "Using Kestria's table, calculate the income tax paid by Dara, who earns 58,000 dollars a year. [2]",
+          "steps": [
+            "Split the income into bands: 12,000 dollars at 0%, $40\\,000 - 12\\,000 = 28\\,000$ at 20%, and $58\\,000 - 40\\,000 = 18\\,000$ at 35%.",
+            "Add the tax in each band: $0 + 0.20 \\times 28\\,000 + 0.35 \\times 18\\,000 = 5\\,600 + 6\\,300$.",
+            "Her marginal tax rate is 35%, but only her top 18,000 dollars is taxed at it."
+          ],
+          "answer": "$\\text{Income tax} = \\$11{,}900 \\text{ per year}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "0.20 * (40000 - 12000) + 0.35 * (58000 - 40000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-average-rate",
+          "prompt": "Using the example, calculate Dara's average tax rate, as a percentage to 1 decimal place.",
+          "hint": "Divide the total tax by her whole income.",
+          "answer": {
+            "value": 20.5,
+            "tolerance": 0.05
+          },
+          "explain": "$\\frac{11\\,900}{58\\,000} \\times 100 \\approx 20.5$%, well below her 35% marginal rate, because most of her income is taxed at 0% or 20%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100 * (0.20 * (40000 - 12000) + 0.35 * (58000 - 40000)) / 58000",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-pay-rise",
+          "prompt": "Dara's pay rises by 1,000 dollars a year. Using Kestria's table, by how many dollars does her income tax rise?",
+          "hint": "The whole rise falls in her top band.",
+          "answer": {
+            "value": 350,
+            "tolerance": 0
+          },
+          "explain": "$0.35 \\times 1\\,000 = 350$ dollars: the marginal rate applies to the extra income only, so her take-home pay still rises by 650 dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.35 * 1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-total-rate",
+          "prompt": "Omar earns 30,000 dollars a year, taxed under Kestria's table. He spends 24,000 dollars a year on goods whose prices include VAT at 20%. Calculate his average tax rate on income, counting both taxes, as a percentage to 1 decimal place.",
+          "hint": "Total tax is income tax plus VAT. Prices include the VAT, so use $\\frac{20}{120}$.",
+          "answer": {
+            "value": 25.3,
+            "tolerance": 0.05
+          },
+          "explain": "Income tax $= 0.20 \\times 18\\,000 = 3\\,600$ dollars. VAT $= 24\\,000 \\times \\frac{20}{120} = 4\\,000$ dollars. Average tax rate $= \\frac{7\\,600}{30\\,000} \\times 100 \\approx 25.3$%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100 * (0.20 * (30000 - 12000) + 24000 * Rational(20, 120)) / 30000",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-vat-share",
+          "prompt": "Prices include VAT at 20%. Calculate the VAT paid by the low-income household as a percentage of its income, to 1 decimal place.\n\n$\\begin{array}{l|c|c} \\text{Household} & \\text{Income (dollars per year)} & \\text{Spending on goods with VAT (dollars per year)} \\\\ \\hline \\text{Low income} & 15\\,000 & 14\\,400 \\\\ \\text{High income} & 90\\,000 & 36\\,000 \\end{array}$",
+          "hint": "Find the VAT inside its spending, then divide by its income, not its spending.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0.05
+          },
+          "explain": "VAT $= 14\\,400 \\times \\frac{20}{120} = 2\\,400$ dollars, 16.0% of 15,000. The high-income household pays 6,000 dollars, about 6.7% of its income: VAT is regressive here.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100 * 14400 * Rational(20, 120) / 15000",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "other-policies",
+      "heading": "Other policies to reduce inequality",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most other policies work from the bottom: they raise what low-income households receive, earn or can do."
+        },
+        {
+          "type": "definition",
+          "term": "transfer payment",
+          "statement": "A payment of money from the government to individuals, such as low-income or vulnerable groups, for which nothing is produced in return, made to reduce poverty and inequality.",
+          "plain": "Money the government gives, not pays for work."
+        },
+        {
+          "type": "definition",
+          "term": "universal basic income (UBI)",
+          "statement": "A regular cash payment from the government to every adult, of the same amount whatever their income or whether they work, with no conditions attached.",
+          "plain": "Everyone gets the same payment, no questions asked."
+        },
+        {
+          "type": "text",
+          "text": "1. Investing in [[human-capital|human capital]] to reduce [[inequality-of-opportunity|inequality of opportunity]]. Free schooling, early-years care and health care help poor children gain skills and stay healthy, so they become more productive and earn more as adults. This tackles a cause of inequality, but takes many years."
+        },
+        {
+          "type": "text",
+          "text": "2. Transfer payments, such as unemployment and child benefits and pensions, raise low-income households' disposable income at once, so [[relative-poverty|relative poverty]] falls quickly. Means-tested benefits cost less but, withdrawn as earnings rise, can discourage extra work."
+        },
+        {
+          "type": "text",
+          "text": "3. Targeted spending: social housing, free school meals or clinics in poor areas. The help goes on essentials, but deciding who qualifies costs money and misses some people."
+        },
+        {
+          "type": "text",
+          "text": "4. A [[universal-basic-income|universal basic income]]: no one loses it by working more, and no one has to apply. But paying every adult is very costly, so taxes must rise or other benefits be cut, and some goes to people who are not poor."
+        },
+        {
+          "type": "text",
+          "text": "5. Policies against discrimination: laws banning unequal hiring, pay and promotion by gender, ethnicity, religion or disability. Pay then reflects productivity, so unjustified wage gaps narrow. Discrimination is hard to prove, so enforcement is the weak point."
+        },
+        {
+          "type": "text",
+          "text": "6. [[minimum-wage|Minimum wages]], a legal [[price-floor|price floor]] for labour ({{lesson:2.10}}), raise the pay of the lowest-paid. Set well above the equilibrium wage, they cut the quantity of labour demanded, so some low-skilled workers may lose jobs. They don't reach the unemployed or informal workers."
+        },
+        {
+          "type": "text",
+          "text": "Together they support [[equity|equity]]: taxes fund transfers and services, and services raise future incomes."
+        },
+        {
+          "type": "example",
+          "id": "ex-human-capital",
+          "question": "Explain how government spending on early-years education can reduce inequality of opportunity. [4]",
+          "steps": [
+            "Follow the chain: early gap, skills, productivity, earnings. End with the time it takes."
+          ],
+          "answer": "Children from low-income families often start school behind, because their families can't afford early learning. Free early-years education narrows these gaps in skills. More skills raise their productivity, so their future earnings rise. So family income decides less of a child's adult income, and inequality of opportunity falls, though only over many years.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "free early-years education narrows skill gaps for low-income children, raising productivity and future earnings, so family background matters less; slow to work",
+            "requires": [
+              "low-income families",
+              "skills",
+              "productivity",
+              "future earnings",
+              "inequality of opportunity",
+              "many years"
+            ],
+            "forbids": [
+              "immediately"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-policy-match",
+          "prompt": "Which policy targets the main cause of inequality in Merovia's data?\n\n$\\begin{array}{l|c} \\text{Merovia} & \\text{Value} \\\\ \\hline \\text{Children finishing secondary school, richest fifth (\\%)} & 94 \\\\ \\text{Children finishing secondary school, poorest fifth (\\%)} & 41 \\\\ \\text{Women's pay as \\% of men's, same job} & 97 \\\\ \\text{Minimum wage as \\% of median wage} & 58 \\end{array}$",
+          "hint": "Which row shows the biggest gap between groups?",
+          "options": [
+            {
+              "text": "spending on schooling for children from low-income families",
+              "correct": true
+            },
+            {
+              "text": "a stronger law against gender discrimination in pay",
+              "correct": false
+            },
+            {
+              "text": "a large rise in the minimum wage",
+              "correct": false
+            }
+          ],
+          "explain": "Completion of 94% against 41% points to inequality of opportunity. Women earn 97% of men's pay for the same job, and a minimum wage already above half the median risks job losses if raised a lot.",
+          "verify": {
+            "kind": "choice",
+            "truth": "spending on schooling for children from low-income families"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to evaluate these policies: see {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Equity or efficiency. High marginal tax rates may weaken incentives to work, save and invest, and encourage avoidance or moves abroad. The size of these effects is disputed."
+        },
+        {
+          "type": "text",
+          "text": "2. Revenue or fairness. Indirect taxes raise steady revenue but are regressive unless necessities are exempt."
+        },
+        {
+          "type": "text",
+          "text": "3. Short run or long run. Transfers lift incomes at once but leave the causes; human capital and anti-discrimination laws tackle causes but take years."
+        },
+        {
+          "type": "text",
+          "text": "4. Context and values. Where many work informally, income tax reaches few people. How much equality is fair is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "OECD evidence. A 2017 OECD working paper (Causa and Hermansen) found that taxes and transfers cut working-age market-income inequality by slightly over a quarter on average across OECD countries, with cash transfers doing the largest part."
+        },
+        {
+          "type": "text",
+          "text": "Spain: a wealth tax. Law 38/2022 (December 2022) added a temporary yearly tax on taxable net wealth above 3 million euros, at rates rising in bands from 1.7% to 3.5%. It reaches wealth inequality that income tax misses, but wealth is hard to value and can move abroad."
+        },
+        {
+          "type": "text",
+          "text": "Brazil: Bolsa Família. Created in 2003 and relaunched in 2023, it pays monthly benefits to poor families on condition that children attend school and keep up vaccinations and health checks: income now and human capital later. Checking the conditions is hard for local governments."
+        },
+        {
+          "type": "text",
+          "text": "Finland: a basic income experiment. In 2017–2018, 2,000 randomly chosen unemployed people received 560 euros a month, tax-free, even if they found work. The final report (2020) found a small effect on employment but better well-being. A small trial says little about the cost of paying every adult."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-progressive-15",
+          "question": "Discuss the extent to which a progressive income tax is the most effective way to reduce income and wealth inequality. Use real-world examples. [15]",
+          "steps": [
+            "Plan: define progressive tax, income inequality and wealth inequality; draw a Lorenz curve moving towards the line of perfect equality; for: it takes a larger share of high incomes and funds transfers; against: possible disincentives, little reach into informal work, and it misses wealth, which a wealth tax reaches (Spain, 2022). The question says \"most effective\", so weigh other policies.",
+            "Descriptors (13–15 band): terms defined and diagram explained; balanced evaluation with developed real-world examples; a judgement that follows."
+          ],
+          "answer": "Evaluation paragraph (top band: balanced, with real-world examples): A progressive income tax narrows gaps in disposable income, because it takes a larger share of high incomes. But it does nothing for households with no earnings and reaches few people where many work in the informal economy. It also misses wealth inequality, which Spain's 2022 wealth tax targets directly. OECD evidence shows cash transfers, not income taxes, do the largest part of redistribution. Brazil's Bolsa Família links transfers to schooling, building human capital. Judgement (top band: a justified conclusion): a progressive income tax is necessary but not the most effective policy alone; it works best when it funds targeted transfers and education, alongside a wealth tax.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "progressive tax narrows after-tax income gaps but misses wealth (Spain 2022 wealth tax) and needs transfers and human-capital spending (OECD 2017, Bolsa Família); necessary but not most effective alone",
+            "requires": [
+              "Evaluation paragraph",
+              "progressive income tax",
+              "informal economy",
+              "wealth inequality",
+              [
+                "Spain",
+                "wealth tax"
+              ],
+              "OECD",
+              "transfers",
+              "Bolsa Família",
+              "human capital",
+              "Judgement"
+            ],
+            "forbids": [
+              "a progressive tax always reduces work"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-selvaria-g",
+          "question": "Text: \"Selvaria's Gini coefficient for disposable income rose from 0.41 in 2015 to 0.46 in 2025. About two in five workers are informal and pay no income tax. The government will raise VAT from 12% to 16%, keeping food exempt, and double a means-tested child benefit.\" Using the text and your knowledge of economics, evaluate this plan as a way to reduce income inequality. [15]",
+          "steps": [
+            "Plan: define VAT and means-tested benefit; Lorenz curve; analysis: VAT is regressive but food is exempt and it reaches informal workers; the benefit lifts the poorest. Evaluation: does the benefit outweigh the extra VAT, and will informal workers claim it?",
+            "Descriptors (13–15 band in (g)): the text's data used as evidence; a judgement that follows."
+          ],
+          "answer": "Evaluation paragraph (top band: uses the text as evidence): The Gini coefficient's rise from 0.41 to 0.46 shows inequality is growing, so action is justified. A higher VAT is regressive, but exempting food protects poor households' largest spending, and with two in five workers informal, VAT reaches people income tax misses. The means-tested benefit targets the poorest families, so their gain is likely to exceed the extra VAT they pay, but informal workers may not claim it. Judgement (top band: follows from the evidence): the plan is likely to reduce income inequality if take-up is high; in the long run Selvaria needs a wider income tax base.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "VAT is regressive but food exempt and reaches the informal economy; the targeted benefit likely outweighs it if take-up is high; Gini 0.41 to 0.46 justifies action",
+            "requires": [
+              "0.41",
+              "0.46",
+              "regressive",
+              "food",
+              "informal",
+              "means-tested",
+              "take-up",
+              "Judgement"
+            ],
+            "forbids": [
+              "VAT is progressive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-vat-data",
+          "prompt": "Which statement does the data on VAT in Selvaria support?\n\n$\\begin{array}{l|c} \\text{Household income group} & \\text{VAT paid as \\% of income} \\\\ \\hline \\text{Poorest fifth} & 11.2 \\\\ \\text{Middle fifth} & 7.5 \\\\ \\text{Richest fifth} & 3.9 \\end{array}$",
+          "hint": "The table gives shares of income, not amounts of money.",
+          "options": [
+            {
+              "text": "VAT takes a larger share of poorer households' income, so it is regressive",
+              "correct": true
+            },
+            {
+              "text": "VAT is proportional, because every household pays the same rate",
+              "correct": false
+            },
+            {
+              "text": "VAT is progressive, because richer households pay more money",
+              "correct": false
+            }
+          ],
+          "explain": "The share of income falls from 11.2% to 3.9% as income rises: regressive. One rate on purchases is not one rate on income, and shares can't show who pays more money.",
+          "verify": {
+            "kind": "choice",
+            "truth": "VAT takes a larger share of poorer households' income, so it is regressive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Average tax rate} = \\dfrac{\\text{total tax paid}}{\\text{total income}} \\times 100\\%",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Classify a tax by its average tax rate as income rises: rising is progressive, constant is proportional, falling is regressive. A regressive tax can still take more money from the rich."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Marginal tax rate: the percentage of an extra unit of income paid in tax. In a banded income tax, each band's rate applies only to the income inside that band."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Indirect taxes such as VAT are usually regressive relative to income, because low-income households spend a larger share of their income on taxed goods."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: redistribution on a Lorenz curve. Axes cumulative % of population (poorest first) and cumulative % of income; line of perfect equality, $L_1$ and $L_2$. Progressive taxes and transfers to low-income groups move the curve towards the diagonal and lower the Gini coefficient."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Indirect tax paid} = \\text{spending} \\times \\dfrac{t}{100 + t} \\;\\text{if prices include the tax}; \\; = \\text{spending} \\times \\dfrac{t}{100} \\;\\text{if it is added to pre-tax spending} \\; (t = \\text{tax rate in \\%})",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a tax progressive because the rich pay more money. Judge by the average tax rate: if it falls as income rises, the tax is regressive.",
+    "Taxing all of someone's income at their top band's rate. Each rate applies only to the income inside its band.",
+    "Saying indirect taxes are regressive because everyone pays the same rate. They are regressive because poorer households spend a larger share of income on taxed goods.",
+    "Counting transfer payments in G, government spending on goods and services. Nothing is produced in return, so they are not part of G.",
+    "HL: Multiplying spending that already includes VAT by the tax rate. If 690 dollars includes VAT at 15%, the tax is 690 × 15/115, not 690 × 0.15."
+  ],
+  "examTips": [
+    "\"Define\" (2 marks): for a progressive, proportional or regressive tax, say how the average tax rate changes as income rises; for a transfer payment, who pays whom, for nothing in return, and why.",
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" (4 marks): a labelled Lorenz curve moving towards the line of perfect equality plus the chain. Either alone earns at most 2.",
+    "Paper 1 (b), \"the most effective\" policy (15 marks): mark schemes have capped answers at 12 when no other policy is weighed. If the question names income and wealth inequality, cover both.",
+    "HL: in \"Calculate\", work band by band and give the currency and time period."
+  ],
+  "readingMinutes": 30
+}

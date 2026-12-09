@@ -207,6 +207,30 @@
           }
         },
         {
+          "type": "text",
+          "text": "If the vehicle is speeding up, the driving force is bigger than the resistive force. Find the driving force from the power, $F = \\frac{P}{v}$, then use [[newton-s-second-law|Newton's second law]] on the resultant force."
+        },
+        {
+          "type": "example",
+          "id": "ex-car-accelerating-power",
+          "question": "A car of mass $\\pu{1100 kg}$ moves along a level road. At the instant its speed is $\\pu{12 m s-1}$, the engine's useful power output is $\\pu{24 kW}$ and the total resistive force is $\\pu{650 N}$. Calculate the acceleration of the car at this instant.",
+          "steps": [
+            "Take the direction of motion as positive.",
+            "Driving force: $F = \\frac{P}{v} = \\frac{24000}{12} = \\pu{2000 N}$.",
+            "Resultant force: $F_\\text{net} = 2000 - 650 = \\pu{1350 N}$.",
+            "$a = \\frac{F_\\text{net}}{m} = \\frac{1350}{1100} = \\pu{1.227 m s-2}$.",
+            "The data have 2 significant figures, so give 2. The acceleration is in the direction of motion."
+          ],
+          "answer": "$a \\approx \\pu{1.2 m s-2}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(24000/12 - 650)/1100",
+            "sf": 2,
+            "unit": "m s-2"
+          }
+        },
+        {
           "type": "example",
           "id": "ex-constant-speed-explain",
           "question": "A car travels at constant speed along a level road, and its engine keeps developing power. Explain, in terms of work done, what happens to the energy the engine transfers.",
@@ -278,7 +302,7 @@
               "correct": false
             },
             {
-              "text": "$\\pu{4.5 kW}$",
+              "text": "$\\pu{9.0 W}$",
               "correct": false
             },
             {
@@ -286,7 +310,7 @@
               "correct": false
             }
           ],
-          "explain": "$P = Fv = 1.5 \\times 10^{3} \\times 6.0 = \\pu{9.0 kW}$. $0.25$ comes from $\\frac{F}{v}$, $4.5$ from halving as for kinetic energy, and $54$ from $Fv^{2}$.",
+          "explain": "$P = Fv = 1.5 \\times 10^{3} \\times 6.0 = \\pu{9.0 kW}$. $\\pu{9.0 W}$ forgets that the force is in kN, $0.25$ comes from $\\frac{F}{v}$, and $54$ from $Fv^{2}$.",
           "verify": {
             "kind": "exact",
             "truth": "1.5*6.0",
@@ -443,6 +467,22 @@
             "kind": "exact",
             "truth": "300/Rational(1, 4) - 300",
             "unit": "W"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hoist-input",
+          "prompt": "An electric hoist raises a $\\pu{45 kg}$ load vertically at a constant $\\pu{0.80 m s-1}$. The hoist's efficiency is $0.60$. What electrical power does it take in, in W? Give 2 significant figures.",
+          "hint": "At constant speed the upward force equals the weight. Use $P = Fv$ for the useful power, then the efficiency.",
+          "answer": {
+            "value": 590,
+            "tolerance": 5
+          },
+          "explain": "Useful power out $= mgv = 45 \\times 9.8 \\times 0.80 = \\pu{352.8 W}$. Power in $= \\frac{352.8}{0.60} = 588 \\approx \\pu{590 W}$. Multiplying by $0.60$ instead gives $\\pu{210 W}$, less than the useful output, which is impossible.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "45*g*0.80/0.60",
+            "sf": 2
           }
         }
       ]
@@ -698,5 +738,5 @@
     "“Suggest” or “explain” a choice of fuel: name the quantity (energy density or specific energy), compare the values, and link it to the limit that matters, the volume of the tank or the mass the vehicle can carry.",
     "In Paper 1A, check that a power option reduces to $\\pu{J s-1}$, as $Fv$ and $\\frac{mgh}{t}$ do. A unit check rules out wrong options fast."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 27
 }

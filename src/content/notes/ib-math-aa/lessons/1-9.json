@@ -541,12 +541,12 @@
         },
         {
           "type": "text",
-          "text": "A [[constant-term|constant term]] is a term with no $x$ in it, the term in $x^{0}$. When the bracket mixes positive and negative powers of $x$, find it by setting the collected power to $0$."
+          "text": "A [[constant-term|constant term]] is a term with no $x$ in it, the term in $x^{0}$. Exam questions often call it the term independent of $x$. When the bracket mixes positive and negative powers of $x$, find it by setting the collected power to $0$."
         },
         {
           "type": "example",
           "id": "ex-constant-term",
-          "question": "Find the constant term in the expansion of $\\left(x^{2} + \\frac{2}{x}\\right)^{6}$.",
+          "question": "Find the term independent of $x$ in the expansion of $\\left(x^{2} + \\frac{2}{x}\\right)^{6}$.",
           "steps": [
             "The general term is ${}^{6}C_{r}(x^{2})^{6-r}\\left(\\frac{2}{x}\\right)^{r} = {}^{6}C_{r}\\,2^{r}\\,x^{12-2r}\\,x^{-r}$.",
             "Add the indices of $x$: $x^{12-2r-r} = x^{12-3r}$.",
@@ -565,7 +565,7 @@
           "type": "check",
           "id": "check-coefficient-x4",
           "prompt": "When $(3x + 2)^{6}$ is multiplied out, what number multiplies $x^{4}$?",
-          "hint": "The $x^{4}$ comes from $(3x)^{4}$, so the $2$ is raised to the power $6 - 4 = 2$.",
+          "hint": "Write the general term ${}^{6}C_{r}(3x)^{6-r}\\,2^{r}$. Which value of $r$ gives $x^{4}$?",
           "options": [
             {
               "text": "$180$",
@@ -585,6 +585,39 @@
             }
           ],
           "explain": "The term is ${}^{6}C_{2}(3x)^{4}(2)^{2} = 15 \\times 81x^{4} \\times 4 = 4860x^{4}$. Not raising the $3$ gives $180$, and swapping the two powers gives $2160$."
+        },
+        {
+          "type": "text",
+          "text": "Sometimes the binomial is multiplied by another bracket, as in $(2 + x)(1 - 2x)^{5}$. Each term of that bracket pairs with a different term of the expansion. Find every pair that makes the power you want, then add them."
+        },
+        {
+          "type": "example",
+          "id": "ex-product-coefficient",
+          "question": "$(2 + x)(1 - 2x)^{5}$ is multiplied out. What is the coefficient of $x^{3}$?",
+          "steps": [
+            "An $x^{3}$ term comes from two pairs: $2$ times the $x^{3}$ term of $(1 - 2x)^{5}$, and $x$ times its $x^{2}$ term.",
+            "The general term of $(1 - 2x)^{5}$ is ${}^{5}C_{r}(-2x)^{r}$.",
+            "For $x^{3}$, $r = 3$: ${}^{5}C_{3}(-2x)^{3} = 10 \\times (-8x^{3}) = -80x^{3}$.",
+            "For $x^{2}$, $r = 2$: ${}^{5}C_{2}(-2x)^{2} = 10 \\times 4x^{2} = 40x^{2}$.",
+            "Multiply and add: $2 \\times (-80x^{3}) + x \\times 40x^{2} = -160x^{3} + 40x^{3} = -120x^{3}$."
+          ],
+          "answer": "$-120$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Taking only one pair. In $(2 + x)(1 - 2x)^{5}$, using just the $2$ gives $-160$. The $x$ times the $x^{2}$ term adds $40$, so the coefficient is $-120$."
+        },
+        {
+          "type": "check",
+          "id": "check-product-coefficient",
+          "prompt": "When $(3 - x)(1 + 2x)^{6}$ is expanded, what number multiplies $x^{2}$?",
+          "hint": "Which two terms of $(1 + 2x)^{6}$ can pair with the $3$ and the $-x$ to make $x^{2}$?",
+          "answer": {
+            "value": 168,
+            "tolerance": 0
+          },
+          "explain": "The $x^{2}$ term of $(1 + 2x)^{6}$ is ${}^{6}C_{2}(2x)^{2} = 60x^{2}$ and its $x$ term is ${}^{6}C_{1}(2x) = 12x$. So $3 \\times 60x^{2} + (-x)(12x) = 180x^{2} - 12x^{2} = 168x^{2}$. Using only the $3$ gives $180$."
         },
         {
           "type": "text",

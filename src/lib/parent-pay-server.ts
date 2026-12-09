@@ -5,6 +5,7 @@ import { hasBankAccess, type AccessEntitlement } from "@/lib/access";
 import { getEntitlementBanks } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { expireOpenCheckoutSession, oneTimeAccessPaymentBlock } from "@/lib/lifetime-payment-fence";
+import { parentPass } from "@/lib/parent-pay";
 import type { CheckoutSessionLike, ParentCheckoutDeps, ParentLinkRow } from "@/lib/parent-pay-checkout";
 import { getCheckoutReferral } from "@/lib/referral-account";
 import { getBillingPlan, type StripeConfig } from "@/lib/stripe-config";
@@ -12,7 +13,7 @@ import type { createAdminClient } from "@/lib/supabase/admin";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
-export const LINK_COLUMNS = "id, user_id, product_id, billing_interval, selected_bank_ids, display_name, parent_email_masked, status, created_at, expires_at, checkout_session_id, checkout_closed_at";
+export const LINK_COLUMNS = "id, user_id, product_id, billing_interval, selected_bank_ids, pass_session, display_name, parent_email_masked, status, created_at, expires_at, checkout_session_id, checkout_closed_at";
 
 export type ParentLinkView = ParentLinkRow & { display_name: string | null; parent_email_masked: string | null; created_at: string; checkout_closed_at?: string | null };
 /** "settling": Stripe says complete, but the payment or the student's access hasn't landed yet. */
@@ -112,7 +113,7 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
     },
     async retrieveSession(sessionId) {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
-      return { id: session.id, status: session.status, payment_status: session.payment_status, url: session.url, expires_at: session.expires_at, metadata: session.metadata } satisfies CheckoutSessionLike;
+      return { id: session.id, status: session.status, payment_status: session.payment_status, url: session.url, expires_at: session.expires_at, amount_total: session.amount_total, metadata: session.metadata } satisfies CheckoutSessionLike;
     },
     async student(userId) {
       const { data, error } = await admin.auth.admin.getUserById(userId);
@@ -159,8 +160,13 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
       return live || foreign || (await oneTimeAccessPaymentBlock(stripe, customerId)) !== null;
     },
     async expireOpenSessions(customerId) {
-      const sessions = await stripe.checkout.sessions.list({ customer: customerId, status: "open", limit: 100 });
-      await Promise.all(sessions.data.map(({ id }) => expireOpenCheckoutSession(stripe, id)));
+      let after: string | undefined;
+      do {
+        const page = await stripe.checkout.sessions.list({ customer: customerId, status: "open", limit: 100, ...(after ? { starting_after: after } : {}) });
+        await Promise.all(page.data.map(({ id }) => expireOpenCheckoutSession(stripe, id)));
+        after = page.has_more ? page.data.at(-1)?.id : undefined;
+        if (page.has_more && !after) throw new Error("Open Checkout pagination did not advance");
+      } while (after);
     },
     referralCode: (userId) => getCheckoutReferral(userId),
     price(snapshot) {
@@ -168,6 +174,7 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
       if (plan.productId !== snapshot.productId) throw new Error("Plan changed since the link was made");
       return { priceId: plan.priceId, quantity: "quantity" in plan && typeof plan.quantity === "number" ? plan.quantity : 1 };
     },
+    pass: (snapshot) => parentPass(snapshot),
     expireSession: (sessionId) => expireParentSession(stripe, sessionId),
     async createSession(params, idempotencyKey) {
       const session = await stripe.checkout.sessions.create(params as Stripe.Checkout.SessionCreateParams, { idempotencyKey, timeout: 30_000 });

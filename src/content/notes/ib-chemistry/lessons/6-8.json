@@ -202,30 +202,30 @@
         {
           "type": "check",
           "id": "check-which-reduction",
-          "prompt": "Which change is a reduction?",
-          "hint": "OIL RIG.",
+          "prompt": "Iron(III) ions oxidize iodide ions: $\\ce{2Fe^3+(aq) + 2I^-(aq) -> 2Fe^2+(aq) + I2(aq)}$. Which statement is correct?",
+          "hint": "Compare the charge on each iron species, then on each iodine species, before and after.",
           "options": [
             {
-              "text": "gain of electrons",
+              "text": "Iron(III) ions gain electrons, so they are reduced",
               "correct": true
             },
             {
-              "text": "loss of electrons",
+              "text": "Iron(III) ions gain electrons, so they are oxidized",
               "correct": false
             },
             {
-              "text": "gain of oxygen",
+              "text": "Iodide ions lose electrons, so they are reduced",
               "correct": false
             },
             {
-              "text": "loss of hydrogen",
+              "text": "Iodide ions gain electrons, so they are reduced",
               "correct": false
             }
           ],
-          "explain": "Reduction is gain of electrons. The other three describe oxidation.",
+          "explain": "Each $\\ce{Fe^3+}$ gains one electron to become $\\ce{Fe^2+}$: gain of electrons is reduction. Each $\\ce{I^-}$ loses one electron to form $\\ce{I2}$, so iodide is oxidized. Gaining electrons and being oxidized never go together.",
           "verify": {
             "kind": "choice",
-            "truth": "gain of electrons"
+            "truth": "Iron(III) ions gain electrons, so they are reduced"
           }
         },
         {
@@ -496,6 +496,54 @@
           "text": "This surface oxidation of metals is corrosion. It weakens bridges, pipes and car bodies."
         },
         {
+          "type": "example",
+          "id": "ex-rusting-overall",
+          "question": "In neutral water, iron corrodes as dissolved oxygen is reduced to hydroxide ions. Deduce the reduction half-equation, then the overall ionic equation, with state symbols.",
+          "steps": [
+            "Oxygen: $\\ce{O2 -> 4OH^-}$ balances neither O nor H. In neutral solution water supplies both: add $\\ce{2H2O}$ on the left. O: $2 + 2 = 4$; H: $4 = 4$.",
+            "Charge: $0$ on the left, $4-$ on the right, so add $\\ce{4e-}$ on the left: $\\ce{O2 + 2H2O + 4e- -> 4OH^-}$.",
+            "Oxidation: $\\ce{Fe -> Fe^2+ + 2e-}$. Multiply by 2 to match the 4 electrons, add, and cancel $\\ce{4e-}$.",
+            "Check charge: $0$ on the left; $2(+2) + 4(-1) = 0$ on the right."
+          ],
+          "answer": "$\\ce{2Fe(s) + O2(g) + 2H2O(l) -> 2Fe^2+(aq) + 4OH^-(aq)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Fe(s) + O2(g) + H2O(l) -> Fe^2+(aq) + OH^-(aq)",
+            "states": true,
+            "reversible": false
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aluminium-corrosion",
+          "prompt": "In neutral water, aluminium corrodes: $\\ce{Al -> Al^3+ + 3e-}$ and $\\ce{O2 + 2H2O + 4e- -> 4OH^-}$. Which is the overall equation?",
+          "hint": "Find the smallest number of electrons both half-equations can share.",
+          "options": [
+            {
+              "text": "$\\ce{4Al + 3O2 + 6H2O -> 4Al^3+ + 12OH^-}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{2Al + O2 + 2H2O -> 2Al^3+ + 4OH^-}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{4Al + 3O2 + 12H+ -> 4Al^3+ + 6H2O}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{4Al + 3O2 + 6H2O + 12e- -> 4Al^3+ + 12OH^- + 12e-}$",
+              "correct": false
+            }
+          ],
+          "explain": "Twelve electrons: $\\times 4$ for aluminium, $\\times 3$ for oxygen, then cancel them. Charge is $0$ on each side. Copying the iron ratio leaves $2+$ on the right, and $\\ce{H+}$ belongs to acidic, not neutral, solution.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Al + O2 + H2O -> Al^3+ + OH^-"
+          }
+        },
+        {
           "type": "check",
           "id": "check-half-nitrate",
           "prompt": "In acid, nitrate ions are reduced to nitrogen monoxide. Which half-equation is correct?",
@@ -696,5 +744,5 @@
     "Paper 1A agent questions: find each oxidation state change first. The species that is reduced is the oxidizing agent.",
     "\"Deduce\" a redox equation (Paper 2): half-equations, match electrons, then check atoms and charge."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 22
 }

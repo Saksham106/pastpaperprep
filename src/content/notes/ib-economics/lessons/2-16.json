@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.16",
+  "slug": "public-goods",
+  "title": "Public goods",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A [[public-good|public good]], like a lighthouse, is non-rivalrous and non-excludable. People can use it without paying, so firms can't sell it and the free market provides little or none. This lesson explains that [[free-rider-problem|free rider problem]] and how governments respond.",
+  "goals": [
+    {
+      "text": "Explain the two characteristics of a public good, and tell public goods apart from [[merit-good|merit goods]].",
+      "bullets": [
+        "2.9.1"
+      ]
+    },
+    {
+      "text": "Explain the free rider problem and why it causes [[market-failure|market failure]].",
+      "bullets": [
+        "2.9.1"
+      ]
+    },
+    {
+      "text": "Explain [[direct-provision|direct provision]] and [[contracting-out|contracting out]], and show the cost of providing public goods on a PPC.",
+      "bullets": [
+        "2.9.2"
+      ]
+    },
+    {
+      "text": "Evaluate whether governments should produce public goods themselves or pay private firms to, with real-world examples.",
+      "bullets": [
+        "2.9.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "2.9",
+    "2.13",
+    "2.14"
+  ],
+  "papers": [
+    "P1",
+    "P3"
+  ],
+  "synonyms": [
+    "non-rivalrous and non-excludable",
+    "free rider problem",
+    "public goods vs merit goods",
+    "contracting out to the private sector",
+    "government provision of public goods",
+    "why markets fail to provide public goods"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-rivalry",
+      "prompt": "A trawler lands 5 tonnes of cod from an open sea that anyone may fish. Which property of the fish stock does this show?",
+      "hint": "Does one boat's catch leave the same amount for everyone else?",
+      "options": [
+        {
+          "text": "it is rivalrous: the catch leaves less for others",
+          "correct": true
+        },
+        {
+          "text": "it is excludable: the catch leaves less for others",
+          "correct": false
+        },
+        {
+          "text": "it is non-rivalrous: others can still fish",
+          "correct": false
+        }
+      ],
+      "explain": "Fish caught by one boat can't be caught by another, so the stock is rivalrous. [[excludability|Excludability]] is about stopping non-payers, which an open sea can't do. Revise it in {{lesson:2.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is rivalrous: the catch leaves less for others"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-merit-good",
+      "prompt": "Why does a free market underconsume a merit good such as vaccination?",
+      "hint": "Think about what buyers know, and who else gains.",
+      "options": [
+        {
+          "text": "buyers underestimate its benefits, and others gain external benefits",
+          "correct": true
+        },
+        {
+          "text": "no one can be stopped from using it without paying",
+          "correct": false
+        },
+        {
+          "text": "the law fixes its price above equilibrium",
+          "correct": false
+        }
+      ],
+      "explain": "Vaccines are sold at a price, but buyers undervalue them and ignore the protection they give others, so MSB is above MPB. Revise it in {{lesson:2.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "buyers underestimate its benefits, and others gain external benefits"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "characteristics",
+      "heading": "What makes a good public",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lighthouse flashes across the sea at night. Every ship nearby can steer by it, and one more ship doesn't dim the light for the others."
+        },
+        {
+          "type": "text",
+          "text": "You met two properties of goods in {{lesson:2.14}}: [[rivalry|rivalry]] (one person's use leaves less for others) and excludability (non-payers can be stopped from using it)."
+        },
+        {
+          "type": "definition",
+          "term": "public good",
+          "statement": "A good that is non-rivalrous, so one person's consumption does not reduce the amount available to others, and non-excludable, so no one can be stopped from consuming it, even if they don't pay.",
+          "plain": "Once it exists, everyone can use it, and one more user takes nothing from anyone else."
+        },
+        {
+          "type": "text",
+          "text": "Non-rivalrous: a hundred ships see the same light as ten. Non-excludable: once the light shines, its owner can't stop ships that haven't paid from seeing it. National defence, flood barriers and street lighting work the same way."
+        },
+        {
+          "type": "text",
+          "text": "A good is public only with both properties:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Excludable} & \\text{Non-excludable} \\\\ \\hline \\text{Rivalrous} & \\text{private good: a sandwich} & \\text{common pool resource: ocean fish} \\\\ \\text{Non-rivalrous} & \\text{not public: a streaming service} & \\text{public good: a lighthouse} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Some goods change box. An empty road is non-rivalrous, but at rush hour each extra car slows the others. So in an answer, say which property a good has, and when."
+        },
+        {
+          "type": "text",
+          "text": "Government provision doesn't make a good public. A state school place is rivalrous and excludable: it is a merit good ({{lesson:2.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-barrier-public-good",
+          "question": "Explain why a storm-surge barrier that protects a coastal city is a public good. [4]",
+          "steps": [
+            "Define a public good with both characteristics.",
+            "Apply each characteristic to the barrier in its own sentence, then conclude."
+          ],
+          "answer": "A public good is non-rivalrous and non-excludable. The barrier is non-rivalrous: protecting one more household does not reduce the protection other households get. It is non-excludable: once it is built, everyone behind it is protected, so people who refuse to pay cannot be excluded from its benefit. It has both characteristics, so it is a public good.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-rivalrous (one more household protected leaves no less for others) and non-excludable (non-payers are protected too); both make it a public good",
+            "requires": [
+              "non-rivalrous",
+              "non-excludable",
+              "does not reduce",
+              "cannot be excluded",
+              "both characteristics"
+            ],
+            "forbids": [
+              "because the government provides it",
+              "it is a merit good"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-merit-public",
+          "question": "Distinguish between a public good, such as street lighting, and a merit good, such as vaccination. [10]",
+          "steps": [
+            "Plan, terms: public good; merit good (underconsumed because buyers underestimate its benefits, often with external benefits).",
+            "Plan, diagram: the merit good's positive consumption externality from {{lesson:2.13}}, MSB above MPB, Qm below Q*, welfare loss shaded, explained in words.",
+            "Plan, contrast point by point: rivalry, excludability, free riders, whether a market exists, why each is underprovided. Mark schemes have capped answers covering one good only, or not contrasting them, at 6 marks.",
+            "Write one contrast paragraph and the conclusion in full."
+          ],
+          "answer": "Contrast paragraph: Street lighting is non-rivalrous: one more person under a lamp leaves no less light for others. Vaccination is rivalrous: a dose given to one person can't be given to another. Street lighting is also non-excludable, so people benefit without paying, and the free rider problem means firms can't earn enough revenue to supply it. Vaccination is excludable, so firms can sell it and a market exists, but the market underconsumes it: buyers underestimate its benefits and ignore the external benefits, so marginal social benefit (MSB) lies above marginal private benefit. (Top band 9–10: theory fully explained, terms used appropriately.) Conclusion: the free market provides too little of both, for different reasons. A public good may not be provided at all; a merit good is provided, but below the socially optimal quantity. (Top band: the goods are contrasted, not just described.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "public good non-rivalrous and non-excludable, so free riders and no market; merit good rivalrous and excludable, sold but underconsumed (MSB above MPB); both underprovided for different reasons",
+            "requires": [
+              "non-rivalrous",
+              "rivalrous",
+              "non-excludable",
+              "excludable",
+              "free rider",
+              "underconsumes",
+              [
+                "marginal social benefit",
+                "MSB"
+              ],
+              "Conclusion"
+            ],
+            "forbids": [
+              "merit goods are non-excludable",
+              "public goods are rivalrous"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-table",
+          "prompt": "Which of these goods is a public good? $\\begin{array}{l|c|c} \\text{Good} & \\text{Rivalrous?} & \\text{Excludable?} \\\\ \\hline \\text{Uncrowded toll bridge} & \\text{no} & \\text{yes} \\\\ \\text{Tsunami warning siren} & \\text{no} & \\text{no} \\\\ \\text{Fish in an open lake} & \\text{yes} & \\text{no} \\\\ \\text{Place at a state school} & \\text{yes} & \\text{yes} \\end{array}$",
+          "hint": "A public good needs a particular answer in both columns.",
+          "options": [
+            {
+              "text": "the tsunami warning siren",
+              "correct": true
+            },
+            {
+              "text": "the uncrowded toll bridge",
+              "correct": false
+            },
+            {
+              "text": "the fish in the open lake",
+              "correct": false
+            },
+            {
+              "text": "the place at a state school",
+              "correct": false
+            }
+          ],
+          "explain": "Only the siren is non-rivalrous and non-excludable. The toll excludes non-payers from the bridge, the fish are a common pool resource, and a school place is a merit good.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the tsunami warning siren"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-rider",
+      "heading": "The free rider problem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Five households on a dark lane all want a street light. Each hopes a neighbour will pay, since the light will shine on everyone's path anyway."
+        },
+        {
+          "type": "definition",
+          "term": "free rider problem",
+          "statement": "The problem that arises when people can consume a non-excludable good without paying, so each has an incentive not to pay. Firms can't collect enough revenue to cover their costs, so the free market provides too little of the good, or none.",
+          "plain": "If you get it anyway, why pay? And if nobody pays, nobody makes it."
+        },
+        {
+          "type": "text",
+          "text": "1. The good is non-excludable, so anyone can use it, paid or not."
+        },
+        {
+          "type": "text",
+          "text": "2. So each person has an incentive not to pay, or to hide how much they value it, and wait for others to pay."
+        },
+        {
+          "type": "text",
+          "text": "3. So firms can't collect enough revenue to cover their costs, and supply little or none, even when the good's total benefit to society exceeds its cost."
+        },
+        {
+          "type": "text",
+          "text": "4. Resources are not allocated to a good society values: market failure. With no supply at all, it is sometimes called a missing market."
+        },
+        {
+          "type": "example",
+          "id": "ex-flood-barrier-market",
+          "question": "Explain why a free market is unlikely to provide flood barriers along the river through the town of Dellmoor. [4]",
+          "steps": [
+            "Start from non-excludability, then give each link of the free rider chain in its own sentence.",
+            "End with the result: market failure."
+          ],
+          "answer": "Flood barriers are non-excludable: once built, every home behind them is protected, whether its owner pays or not. So each household has an incentive not to pay and to free ride. A private firm therefore cannot collect enough revenue to cover the cost of building the barriers, so it will not build them, even if their total benefit to Dellmoor exceeds their cost. Resources are not allocated to a good society values, so there is market failure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-excludable, so households free ride, so a firm can't cover its costs from revenue, so no supply even though benefit exceeds cost: market failure",
+            "requires": [
+              "non-excludable",
+              [
+                "free ride",
+                "free rider"
+              ],
+              "revenue",
+              "cover the cost",
+              "market failure"
+            ],
+            "forbids": [
+              "demand is low",
+              "the barriers are rivalrous"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-street-light-data",
+          "prompt": "The table shows how much each household on a lane values a street light. Running it costs 1,200 dollars a year. By how many dollars a year does its total value to the lane exceed the cost? $\\begin{array}{l|c} \\text{Household} & \\text{Value (dollars a year)} \\\\ \\hline \\text{A} & 420 \\\\ \\text{B} & 360 \\\\ \\text{C} & 300 \\\\ \\text{D} & 240 \\\\ \\text{E} & 180 \\end{array}$",
+          "hint": "The light is non-rivalrous: every household gets all of it.",
+          "answer": {
+            "value": 300,
+            "tolerance": 0
+          },
+          "explain": "Total value 420 + 360 + 300 + 240 + 180 = 1,500 dollars, so 1,500 − 1,200 = 300 dollars more than the cost. Society gains from the light.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "420+360+300+240+180-1200",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-no-light",
+          "prompt": "Using the same table, why might the light never be bought, though it is worth more than it costs?",
+          "hint": "Compare each household's value with the cost, then ask what happens if a neighbour pays.",
+          "options": [
+            {
+              "text": "each values it below its cost, and can use it free if others pay",
+              "correct": true
+            },
+            {
+              "text": "the light is rivalrous, so households would compete for it",
+              "correct": false
+            },
+            {
+              "text": "households underestimate its benefits, as with a merit good",
+              "correct": false
+            }
+          ],
+          "explain": "The highest single value, 420 dollars, is far below 1,200, so no one pays alone, and each can hide its value and free ride on a shared deal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each values it below its cost, and can use it free if others pay"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-free-rider-chain",
+          "prompt": "A student writes: \"Street lighting is non-excludable, so private firms will not supply it.\" Which link is missing?",
+          "hint": "Why does a firm care whether people can be excluded?",
+          "options": [
+            {
+              "text": "people use it without paying, so revenue can't cover costs",
+              "correct": true
+            },
+            {
+              "text": "street lighting is rivalrous, so it gets crowded",
+              "correct": false
+            },
+            {
+              "text": "consumers underestimate the benefits of lighting",
+              "correct": false
+            }
+          ],
+          "explain": "Non-excludability matters because people free ride, so firms can't earn enough to cover costs. Crowding fits a busy road; underestimated benefits fit a merit good.",
+          "verify": {
+            "kind": "choice",
+            "truth": "people use it without paying, so revenue can't cover costs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "government-responses",
+      "heading": "Government responses: direct provision and contracting out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your street lights are paid for from taxes, but often a private firm hired by the council repairs them."
+        },
+        {
+          "type": "text",
+          "text": "Since firms won't supply a public good, the government arranges it and pays from taxes, which no one can free ride on. The two responses differ in who produces the good, not who pays."
+        },
+        {
+          "type": "text",
+          "text": "Direct provision: the government produces the good itself, such as national defence through its armed forces, or street lights repaired by a council's own team ({{lesson:2.9}})."
+        },
+        {
+          "type": "definition",
+          "term": "contracting out",
+          "statement": "When the government pays a private firm, often chosen by competitive bidding, to produce a good or service on its behalf. The government still decides how much is provided and funds it, usually from taxation.",
+          "plain": "The government stays the buyer and payer; a private firm does the work."
+        },
+        {
+          "type": "text",
+          "text": "Contracting out is not privatization, where the government sells a firm or asset to the [[private-sector|private sector]], which then charges customers."
+        },
+        {
+          "type": "text",
+          "text": "For contracting out: firms bidding for the contract have an incentive to keep costs low, and specialist firms bring skills the government lacks."
+        },
+        {
+          "type": "text",
+          "text": "Against: a firm paid a fixed sum can raise its profit by cutting quality, so the government must monitor the contract, at a cost. If the firm fails, the government must step in."
+        },
+        {
+          "type": "text",
+          "text": "Either way, the tax money has an [[opportunity-cost|opportunity cost]]. A production possibilities curve (PPC, {{lesson:1.2}}) shows it."
+        },
+        {
+          "type": "figure",
+          "id": "2-16-ppc-public-goods",
+          "alt": "Production possibilities curve (PPC) for public goods and private goods. Public goods in units on the horizontal axis, marked at 30, 50 and 70; private goods in units on the vertical axis, marked at 15, 39, 55 and 64. The PPC is concave to the origin, running from 64 units of private goods and no public goods down to 80 units of public goods and no private goods. Point A, at 30 units of public goods and 55 units of private goods, point B, at 50 units of public goods and 39 units of private goods, and point C, at 70 units of public goods and 15 units of private goods, lie on the curve, each with dotted lines to both axes. Arrows along the curve run from A to B and from B to C: each move gains 20 units of public goods, and the private goods given up rise from 16 units to 24 units.",
+          "caption": "Each extra 20 units of public goods costs more private goods: 16 units from A to B, 24 from B to C."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Public goods\" and \"Private goods\" and draw the PPC concave to the origin."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark A and B on the curve with dotted lines to both axes, and draw an arrow along the curve from A to B."
+        },
+        {
+          "type": "text",
+          "text": "With resources fully employed, more public goods means fewer private goods: from A to B, 20 more units of public goods cost 16 units of private goods."
+        },
+        {
+          "type": "example",
+          "id": "ex-ppc-public-goods",
+          "question": "Using a PPC diagram, explain the opportunity cost to Tessaland of providing more public goods, such as flood defences. [4]",
+          "steps": [
+            "Draw the PPC with public goods and private goods on the axes, and a move along it from A to B.",
+            "Explain the trade-off in words. A correct diagram or an accurate explanation alone earns at most 2 marks; both earn up to 4."
+          ],
+          "answer": "Diagram: a PPC concave to the origin, public goods on the horizontal axis and private goods on the vertical axis, with an arrow along the curve from A (30 public, 55 private) to B (50 public, 39 private). On the PPC, Tessaland's resources are scarce and fully employed. To build more flood defences, the government must move workers and materials away from private goods, for example by raising taxes so households buy less. So 20 more units of public goods cost 16 units of private goods given up: that is the opportunity cost.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "move along the PPC from A to B; scarce, fully employed resources move from private to public goods, so 20 units of public goods cost 16 units of private goods given up",
+            "requires": [
+              "PPC",
+              "scarce",
+              "opportunity cost",
+              "private goods",
+              "given up"
+            ],
+            "forbids": [
+              "the PPC shifts outward",
+              "the PPC shifts out"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ppc-b-to-c",
+          "prompt": "Using the figure, how many units of private goods are given up in moving from B to C?",
+          "hint": "Read the private-goods value at each point.",
+          "answer": {
+            "value": 24,
+            "tolerance": 0
+          },
+          "explain": "39 − 15 = 24 units, more than the 16 from A to B for the same 20 extra units of public goods: the opportunity cost rises.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "39-15",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-response",
+          "prompt": "A city hires a private firm, after inviting bids, to maintain its traffic lights for ten years. The city decides where the lights go and pays from taxes. Which response is this?",
+          "hint": "Who pays, and who does the work?",
+          "options": [
+            {
+              "text": "contracting out",
+              "correct": true
+            },
+            {
+              "text": "direct provision",
+              "correct": false
+            },
+            {
+              "text": "privatization",
+              "correct": false
+            }
+          ],
+          "explain": "The city funds the lights and sets the quantity, but a private firm produces the service. Direct provision would use the city's own workers; privatization would sell the service to a firm that charges users.",
+          "verify": {
+            "kind": "choice",
+            "truth": "contracting out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply: who should produce public goods?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) has asked several times since 2022 whether governments should provide public goods. How 15-mark answers are marked: {{lesson:5.2}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Priorities. Tax spent on public goods can't fund schools or hospitals. Which matters more is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "2. How much? No price shows what people value. Surveyed, they may understate it to pay less tax, and future benefits are uncertain, so governments can provide too much or too little."
+        },
+        {
+          "type": "text",
+          "text": "3. Who produces it? Contracting out can cut costs where output can be written into a contract and checked. For critical goods the state keeps control: it produces them itself, or sets and tests a strict standard."
+        },
+        {
+          "type": "text",
+          "text": "4. Short and long run. Today's taxpayers bear the cost; future residents gain much of the benefit."
+        },
+        {
+          "type": "text",
+          "text": "5. Wider gains. Public goods often create positive externalities: a flood barrier also protects firms, ports and rail links. Spending on them adds to [[aggregate-demand|aggregate demand]], and infrastructure or defence research can raise [[long-run-aggregate-supply|long-run aggregate supply]]."
+        },
+        {
+          "type": "text",
+          "text": "The Netherlands. After the 1953 North Sea flood drowned 1,836 people there, the government funded the Delta Works (1954–1997), dams and storm-surge barriers, from taxes, and set the safety standard. Its agency Rijkswaterstaat directed the works and still runs them; private consortia built the major barriers under contract, such as the Maeslantkering (1991–1997)."
+        },
+        {
+          "type": "text",
+          "text": "The UK. Carillion, a firm with about 420 UK public-sector contracts (hospitals, schools, prisons, transport), went into liquidation on 15 January 2018. The government paid to keep the services running; the National Audit Office (2018) put the cost to taxpayers at an estimated £148 million."
+        },
+        {
+          "type": "text",
+          "text": "The UK and Ireland. Lighthouses are funded mainly by light dues, a charge set by law on commercial ships calling at their ports, not by general taxes. The port is where exclusion becomes possible; ships passing without calling still free ride."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-who-produces",
+          "question": "To what extent should governments produce public goods themselves rather than pay private firms to? Use real-world examples. [15]",
+          "steps": [
+            "Plan, terms and theory: public good, free rider problem, so the market provides little or none and the government funds it from taxes; direct provision; contracting out. A diagram isn't expected; a PPC can show the opportunity cost.",
+            "Plan, for direct provision: control of quantity and quality, no contractor to fail. For contracting out: competition cuts costs, and contracting out with public control works even for critical goods (the Delta Works). Against it: quality cuts, monitoring costs, failure (Carillion).",
+            "Plan, evaluation: it depends on the good, on whether a contract can be checked, on the time frame, on other funding (light dues) and on wider gains (externalities, AD and LRAS).",
+            "Write one evaluation paragraph and the judgement in full."
+          ],
+          "answer": "Evaluation paragraph: Contracting out can cut costs, because firms competing for a contract have an incentive to be efficient. But it works only when the output can be monitored. Street-light repairs are easy to check. A flood barrier must work on the one night in decades it is needed, yet the Dutch government contracted out building the Delta Works: it paid from taxes, set the safety standard, and its agency Rijkswaterstaat directed the works and still runs them. Relying on one firm is the risk: when Carillion collapsed in 2018, the UK government had to pay to keep about 420 public-sector contracts running. (Top band: balanced evaluation, real-world examples developed to support the argument.) Judgement: the free rider problem means governments must fund public goods, but not that they must produce them. As the Delta Works show, contracting out can work even for critical goods when the government sets and checks the standard; Carillion shows the risk of relying on one firm for routine services. (Top band: a judgement that follows from the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "contracting out cuts costs only where output can be monitored; the Delta Works show contracting out with public control (state funds, sets the standard, runs them) works for critical goods; Carillion shows the risk of relying on one firm; judgement: governments fund public goods and can contract out production when they set and check the standard",
+            "requires": [
+              "contracting out",
+              "incentive",
+              "monitored",
+              "Delta Works",
+              "standard",
+              "Carillion",
+              "free rider problem",
+              "Judgement"
+            ],
+            "forbids": [
+              "public goods are rivalrous",
+              "markets provide public goods efficiently",
+              "own agency built the Delta Works"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bids-table",
+          "prompt": "A council wants to cut the cost of its street lighting without a large fall in quality. Which choice does the data best support? $\\begin{array}{l|c|c} \\text{Option} & \\text{Cost (million euros a year)} & \\text{Faults fixed in 2 days (\\%)} \\\\ \\hline \\text{Council's own team} & 4.0 & 96 \\\\ \\text{Firm X} & 3.2 & 94 \\\\ \\text{Firm Y} & 2.6 & 71 \\end{array}$",
+          "hint": "Check both columns against both parts of the aim.",
+          "options": [
+            {
+              "text": "contract out to firm X",
+              "correct": true
+            },
+            {
+              "text": "contract out to firm Y",
+              "correct": false
+            },
+            {
+              "text": "keep the council's own team",
+              "correct": false
+            }
+          ],
+          "explain": "Firm X is 20% cheaper than the council's team and almost as reliable (94% against 96%). Firm Y is cheapest but its 71% is a large fall in quality. Keeping the team cuts no cost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "contract out to firm X"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-funding-production",
+          "prompt": "An essay argues: \"Markets fail to provide public goods, so the government must always produce them itself.\" Which reply evaluates this best?",
+          "hint": "Separate who pays from who makes it.",
+          "options": [
+            {
+              "text": "free riders mean the government must pay for them, not that it must produce them",
+              "correct": true
+            },
+            {
+              "text": "public goods are rivalrous, so markets can provide them",
+              "correct": false
+            },
+            {
+              "text": "the free rider problem affects only merit goods",
+              "correct": false
+            }
+          ],
+          "explain": "Free riders stop firms charging, so funding must come from taxes, but a private firm can still produce the good under contract. The other replies get public goods wrong.",
+          "verify": {
+            "kind": "choice",
+            "truth": "free riders mean the government must pay for them, not that it must produce them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Public good: non-rivalrous (one person's use leaves no less for others) AND non-excludable (non-payers can't be stopped from using it). Government provision doesn't make a good public: a state school place is rivalrous and excludable."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Free rider problem: a non-excludable good can be used without paying, so people don't pay, so firms can't cover costs, so the free market provides too little or none."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Direct provision: the government produces the good. Contracting out: the government pays a private firm to produce it. In both, the government sets the quantity and pays, usually from taxes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: PPC with public goods on one axis and private goods on the other; a move along the curve shows the opportunity cost of more public goods."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling anything the government provides a public good. Schooling and health care are rivalrous and excludable, so they are not public goods; they are merit goods.",
+    "Using one property. Non-excludable alone also fits a common pool resource such as a fish stock; a public good is non-rivalrous too.",
+    "Stopping at \"the market underprovides it\". Give the links: non-excludable, so free riders, so firms can't cover costs.",
+    "Treating contracting out as privatization. Under contracting out the government still sets the quantity and pays."
+  ],
+  "examTips": [
+    "\"Define\" a public good (2 marks): name both characteristics and say what each means.",
+    "\"Distinguish\" public and merit goods (Paper 1 (a), 10 marks): contrast them point by point; one good alone has been capped at 6.",
+    "Paper 1 (b) on providing public goods: mark schemes have said no diagram is expected. Marks come from the free rider chain, evaluation and a developed real-world example."
+  ],
+  "readingMinutes": 26
+}

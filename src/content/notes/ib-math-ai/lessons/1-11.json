@@ -230,6 +230,22 @@
           "video": null
         },
         {
+          "type": "check",
+          "id": "check-streams-ratio",
+          "prompt": "A new song is streamed $14\\,000$ times in its first week. Each week after that, its streams are a fixed fraction $r$ of the week before. The model predicts $35\\,000$ streams in total. Find $r$.",
+          "hint": "Substitute what you know into $S_{\\infty} = \\frac{u_{1}}{1 - r}$. Solve for $1 - r$ first, then for $r$.",
+          "answer": {
+            "value": 0.6,
+            "tolerance": 0.0005
+          },
+          "explain": "$\\frac{14\\,000}{1 - r} = 35\\,000$ gives $1 - r = \\frac{14\\,000}{35\\,000} = 0.4$, so $r = 0.6$. This has $\\lvert r\\rvert < 1$ and is positive, as weekly streams must be. Stopping at $0.4$ gives $1 - r$, not $r$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 - Rational(14000, 35000)",
+            "sf": 3
+          }
+        },
+        {
           "type": "mistake",
           "text": "Keeping every ratio you find. For a sum to infinity, reject any $r$ with $\\lvert r\\rvert \\ge 1$, and any the context rules out, and write down why."
         }
@@ -309,26 +325,46 @@
         {
           "type": "check",
           "id": "check-oil-comment",
-          "prompt": "Which is the best comment on the well model's total?",
-          "hint": "What happens when a well's yearly output becomes tiny?",
+          "prompt": "The well's owners use the model's total as the amount of oil the well will produce. Which is the best comment?",
+          "hint": "Compare what the model assumes about the later years with what happens to a real well.",
           "options": [
             {
-              "text": "It is too high: a real well closes once its output stops paying",
+              "text": "It is too high, because 0.88 is close to 1",
+              "correct": false
+            },
+            {
+              "text": "It is too high: a real well closes once its yearly output stops paying",
               "correct": true
             },
             {
-              "text": "It is exact, because the formula adds every year",
+              "text": "It is exact, because the formula adds the output of every year",
               "correct": false
             },
             {
-              "text": "It is too low, because the well produces for ever",
+              "text": "It is too low: a real well's output falls more slowly in later years",
               "correct": false
             }
           ],
-          "explain": "A real well stops after finitely many years, and every term is positive, so its total is less than $S_{\\infty}$.",
+          "explain": "The model adds a positive amount for every year for ever, but a real well stops after finitely many years, so the real total is less than $S_{\\infty}$. A ratio close to 1 makes $S_{\\infty}$ large, but that alone says nothing about whether a real well matches it. Nothing in the data says later output falls more slowly.",
           "verify": {
             "kind": "choice",
-            "truth": "It is too high: a real well closes once its output stops paying"
+            "truth": "It is too high: a real well closes once its yearly output stops paying"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-video-views",
+          "prompt": "An online video gets $1500$ views on its first day. Each day after that, its new views are $85\\%$ of the day before. On which day does its total number of views first pass $9000$?",
+          "hint": "Check that $S_{\\infty}$ is above $9000$. Then solve $S_{n} > 9000$ on your GDC and test the whole numbers either side.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "$S_{\\infty} = \\frac{1500}{0.15} = 10\\,000$, so $9000$ can be reached. $10\\,000(1 - 0.85^{n}) > 9000$ gives $n > 14.16\\ldots$ The total is $8972.3\\ldots$ after day $14$, just short, and $9126.4\\ldots$ after day $15$, so day $15$. Rounding $14.16\\ldots$ to $14$ gives a day when the total is still below $9000$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(log(1 - Rational(9000, 10000))/log(Rational(85, 100)))",
+            "dp": 0
           }
         }
       ]
@@ -502,5 +538,5 @@
     "Determine whether a total of positive terms with $0 < r < 1$ reaches a target: it does only if the target is less than $S_{\\infty}$. Compare them, then answer in words, in context.",
     "Justify a rejected ratio: say $\\lvert r\\rvert \\ge 1$ gives no sum to infinity, or say why the context rules it out."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 21
 }

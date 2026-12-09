@@ -195,6 +195,31 @@
           "text": "Swapping the function for a multiple of $\\pi$, such as writing $\\cos(\\pi - \\theta) = \\sin\\theta$. Only $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$ swap sine and cosine; $\\pi$ and $2\\pi$ keep the function."
         },
         {
+          "type": "check",
+          "id": "check-simplify-pi-three-halves",
+          "prompt": "Simplify $\\sin(\\pi + x) + \\cos\\left(\\frac{3\\pi}{2} - x\\right)$.",
+          "hint": "Use the two-step rule on each term: decide whether the function swaps, then find the quadrant with $x$ acute.",
+          "options": [
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$-\\sin x - \\cos x$",
+              "correct": false
+            },
+            {
+              "text": "$-2\\sin x$",
+              "correct": true
+            },
+            {
+              "text": "$2\\sin x$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\pi + x$ keeps sine and lands in Q3, where sine is negative: $-\\sin x$. $\\frac{3\\pi}{2} - x$ swaps cosine for sine and also lands in Q3, where cosine is negative: $-\\sin x$. The total is $-2\\sin x$. Getting $0$ means one sign was missed; $-\\sin x - \\cos x$ forgets that $\\frac{3\\pi}{2}$ swaps the function."
+        },
+        {
           "type": "text",
           "text": "Exam questions often give one ratio as a letter. Find the ratios you need from it first."
         },

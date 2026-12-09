@@ -1,5 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
 import { BANK_CATALOG } from "@/lib/catalog";
+import {
+  EXAM_PASS_MAX_MONTHS, examPassMonths, examPassSession, examPassTotalCents, formatExamPassDate, formatPassCents, resolveExamPass,
+  type ExamPassProductId, type ExamPassSessionId, type ResolvedExamPass,
+} from "@/lib/exam-pass";
 import { formatPrice, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
 import { getBillingPlan, type StripeConfig } from "@/lib/stripe-config";
 import { EMAIL_FONT, emailButton, emailDocument, emailHeading, emailPanel, emailParagraph, emailQuote, emailTicks, escapeHtml } from "@/lib/email-layout";
@@ -24,24 +28,45 @@ export const PARENT_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 export const newParentToken = (): string => randomBytes(32).toString("base64url");
 export const hashParentToken = (token: string): string => createHash("sha256").update(token, "utf8").digest("hex");
 
-export type ParentPlanSnapshot = {
+export type ParentSubscriptionSnapshot = {
   productId: "bundle_all" | "bundle_custom" | `bank_${string}`;
   interval: BillingInterval;
   selectedBankIds: string[];
 };
+/** An exam pass: one payment until the exam session ends. Priced again when the parent pays (months left then). */
+export type ParentPassSnapshot = {
+  productId: ExamPassProductId;
+  interval: "one_time";
+  passSession: ExamPassSessionId;
+  selectedBankIds: string[];
+};
+export type ParentPlanSnapshot = ParentSubscriptionSnapshot | ParentPassSnapshot;
+
+export const isPassSnapshot = (snapshot: ParentPlanSnapshot): snapshot is ParentPassSnapshot => snapshot.interval === "one_time";
+
+/** The pass a link stands for, priced at `now`. Throws ExamPassInputError once its session is off sale. */
+export function parentPass(snapshot: ParentPassSnapshot, now = new Date(), environment: Record<string, string | undefined> = process.env): ResolvedExamPass {
+  return resolveExamPass({ tier: snapshot.productId === "exam_pass_all" ? "all" : "banks", session: snapshot.passSession, bankIds: snapshot.productId === "exam_pass_all" ? [] : snapshot.selectedBankIds }, now, environment);
+}
 
 /**
- * Today's sellable plans only: one bank, Build your plan (2–5), All Access. Grandfathered pairs and
- * Lifetime are refused. Throws the same errors as checkout for bad input (the route maps them to 400).
+ * Today's sellable plans only: one bank, Build your plan (2–5), All Access, or an exam pass for a session on sale.
+ * Grandfathered pairs and Lifetime are refused. Throws the same errors as checkout for bad input (the route maps
+ * them to 400).
  */
-export function resolveParentPlan(productId: unknown, interval: unknown, selectedBankIds: unknown, config: StripeConfig, environment: Record<string, string | undefined> = process.env): ParentPlanSnapshot {
+export function resolveParentPlan(productId: unknown, interval: unknown, selectedBankIds: unknown, config: StripeConfig, environment: Record<string, string | undefined> = process.env, passSession?: unknown, now = new Date()): ParentPlanSnapshot {
+  if (productId === "exam_pass_all" || productId === "exam_pass_banks") {
+    if (interval !== "one_time") throw new Error("Unknown billing interval");
+    const pass = resolveExamPass({ tier: productId === "exam_pass_all" ? "all" : "banks", session: passSession, bankIds: productId === "exam_pass_all" ? [] : selectedBankIds }, now, environment);
+    return { productId: pass.productId, interval: "one_time", passSession: pass.session.id, selectedBankIds: [...pass.bankIds] };
+  }
   if (productId !== "bundle_all" && productId !== "bundle_custom" && !(typeof productId === "string" && /^bank_[a-z0-9_]{1,60}$/.test(productId))) {
     throw new Error("Unknown billing product");
   }
   const plan = getBillingPlan(productId, interval, config, selectedBankIds, environment);
   if (plan.productId !== "bundle_all" && plan.productId !== "bundle_custom" && !plan.productId.startsWith("bank_")) throw new Error("Unknown billing product");
   return {
-    productId: plan.productId as ParentPlanSnapshot["productId"],
+    productId: plan.productId as ParentSubscriptionSnapshot["productId"],
     interval: plan.interval,
     selectedBankIds: "selectedBankIds" in plan && plan.selectedBankIds ? [...plan.selectedBankIds] : [],
   };
@@ -56,13 +81,38 @@ const bankName = (productId: string) => { const bank = BANK_CATALOG.find((entry)
 const bankNameBySlug = (slug: string) => { const bank = BANK_CATALOG.find((entry) => entry.slug === slug); return bank ? parentBankName(bank) : slug; };
 
 /**
- * `priceLabel` is always per month ("$18 a month"); `billingLabel` says what is actually charged
- * ("$216 billed yearly" or "Billed monthly"), so annual plans read like /pricing.
+ * Subscriptions: `priceLabel` is per month ("$18 a month"); `billingLabel` says what is actually charged ("$216 billed
+ * yearly" or "Billed monthly"), so annual plans read like /pricing. Exam passes: the one payment ("$98 one payment")
+ * and when access ends. `amount` + `amountSuffix` are the big number and its words; `billingLine` sits under them.
  */
-export type ParentPlanSummary = { title: string; detail: string; priceCents: number; priceLabel: string; billingLabel: string; intervalLabel: string };
+export type ParentPlanSummary = {
+  title: string; detail: string; priceCents: number; priceLabel: string; billingLabel: string; intervalLabel: string;
+  amount: string; amountSuffix: string; billingLine: string;
+};
 
-/** What the student and the parent see. Prices come from the pricing model, the same source as /pricing. */
-export function describeParentPlan(snapshot: ParentPlanSnapshot): ParentPlanSummary {
+const ALL_BANKS_DETAIL = "Every IGCSE, IB, A Level and CBSE question bank.";
+
+/** What the student and the parent see. Prices come from the pricing model and exam-pass rules, as on /pricing. */
+export function describeParentPlan(snapshot: ParentPlanSnapshot, now = new Date()): ParentPlanSummary {
+  if (isPassSnapshot(snapshot)) {
+    const session = examPassSession(snapshot.passSession)!;
+    const all = snapshot.productId === "exam_pass_all";
+    const months = Math.min(examPassMonths(session, now), EXAM_PASS_MAX_MONTHS);
+    const priceCents = examPassTotalCents(all ? "all" : snapshot.selectedBankIds.length, months);
+    const one = !all && snapshot.selectedBankIds.length === 1;
+    const amount = formatPassCents(priceCents);
+    return {
+      title: all ? "Exam pass · All Access" : one ? `Exam pass · ${bankNameBySlug(snapshot.selectedBankIds[0])}` : `Exam pass · ${snapshot.selectedBankIds.length} question banks`,
+      detail: `${all ? ALL_BANKS_DETAIL.slice(0, -1) : one ? "One question bank" : snapshot.selectedBankIds.map(bankNameBySlug).join(", ")}, for ${session.label} exams.`,
+      priceCents,
+      priceLabel: `${amount} one payment`,
+      billingLabel: `Access until ${formatExamPassDate(session.accessUntil)}`,
+      intervalLabel: "Exam pass",
+      amount,
+      amountSuffix: "one payment",
+      billingLine: `Access until ${formatExamPassDate(session.accessUntil)} · never renews`,
+    };
+  }
   const count = snapshot.productId === "bundle_all" ? 6 : snapshot.productId === "bundle_custom" ? snapshot.selectedBankIds.length : 1;
   const priceCents = priceForBankCount(snapshot.interval, count);
   const title = snapshot.productId === "bundle_all"
@@ -72,24 +122,29 @@ export function describeParentPlan(snapshot: ParentPlanSnapshot): ParentPlanSumm
       : bankName(snapshot.productId) ?? "One question bank";
   // Which banks, when the title doesn't already say: the pitch covers what each bank includes.
   const detail = snapshot.productId === "bundle_all"
-    ? "Every IGCSE, IB, A Level and CBSE question bank."
+    ? ALL_BANKS_DETAIL
     : snapshot.productId === "bundle_custom"
       ? `${snapshot.selectedBankIds.map(bankNameBySlug).join(", ")}.`
       : "";
+  const amount = formatPrice(snapshot.interval === "monthly" ? priceCents : Math.round(priceCents / 12));
+  const billingLabel = snapshot.interval === "monthly" ? "Billed monthly" : `${formatPrice(priceCents)} billed yearly`;
   return {
     title,
     detail,
     priceCents,
-    priceLabel: `${formatPrice(snapshot.interval === "monthly" ? priceCents : Math.round(priceCents / 12))} a month`,
-    billingLabel: snapshot.interval === "monthly" ? "Billed monthly" : `${formatPrice(priceCents)} billed yearly`,
+    priceLabel: `${amount} a month`,
+    billingLabel,
     intervalLabel: snapshot.interval === "monthly" ? "Monthly" : "Annual",
+    amount,
+    amountSuffix: "a month",
+    billingLine: `${billingLabel} · cancel any time`,
   };
 }
 
 /** The bank slugs a pay link covers, or "all" for All Access. */
 export function parentPlanBankSlugs(snapshot: ParentPlanSnapshot): readonly string[] | "all" {
-  if (snapshot.productId === "bundle_all") return "all";
-  if (snapshot.productId === "bundle_custom") return snapshot.selectedBankIds;
+  if (snapshot.productId === "bundle_all" || snapshot.productId === "exam_pass_all") return "all";
+  if (snapshot.productId === "bundle_custom" || snapshot.productId === "exam_pass_banks") return snapshot.selectedBankIds;
   const slug = BANK_CATALOG.find((bank) => bank.productId === snapshot.productId)?.slug;
   return slug ? [slug] : [];
 }
@@ -132,7 +187,7 @@ export function buildParentPayEmail(input: { to: string; studentName: string | n
   const who = input.studentName ?? "Your child";
   const until = input.expiresAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const subject = `${who} asked you to pay for PastPaperPrep`;
-  const billing = `${input.plan.billingLabel} · cancel any time`;
+  const billing = input.plan.billingLine;
   const text = [
     `${who} asked you to pay for PastPaperPrep`,
     "",
@@ -151,17 +206,16 @@ export function buildParentPayEmail(input: { to: string; studentName: string | n
     "",
     "Questions? hello@pastpaperprep.com",
   ].join("\n");
-  const [amount] = input.plan.priceLabel.split(" a month");
   const F = `font-family:${EMAIL_FONT};`;
   const planPanel = emailPanel(
     `<p style="margin:0;${F}font-size:17px;line-height:1.4;font-weight:700;color:#191917">${escapeHtml(input.plan.title)}</p>`
     + (input.plan.detail ? `<p style="margin:4px 0 0;${F}font-size:15px;line-height:1.5;color:#66645f">${escapeHtml(input.plan.detail)}</p>` : "")
-    + `<p style="margin:14px 0 0;${F}font-size:16px;line-height:1.2;color:#66645f"><span style="font-size:30px;font-weight:700;letter-spacing:-0.02em;color:#191917">${escapeHtml(amount)}</span>&nbsp;a month</p>`
+    + `<p style="margin:14px 0 0;${F}font-size:16px;line-height:1.2;color:#66645f"><span style="font-size:30px;font-weight:700;letter-spacing:-0.02em;color:#191917">${escapeHtml(input.plan.amount)}</span>&nbsp;${escapeHtml(input.plan.amountSuffix)}</p>`
     + `<p style="margin:6px 0 0;${F}font-size:15px;line-height:1.4;color:#66645f">${escapeHtml(billing)}</p>`,
   );
   const html = emailDocument({
     title: subject,
-    preheader: `${input.plan.title} · ${input.plan.priceLabel} · cancel any time`,
+    preheader: `${input.plan.title} · ${input.plan.priceLabel} · ${input.plan.billingLine}`,
     body: emailHeading(`${who} asked you to pay for PastPaperPrep`)
       + emailParagraph("Past-paper practice for IGCSE, IB, A Level and CBSE students.", { muted: true, margin: "0 0 20px" })
       + planPanel

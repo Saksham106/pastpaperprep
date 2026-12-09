@@ -60,7 +60,7 @@
       "hint": "Convert the volume to $\\pu{dm3}$ first, then use $c = \\frac{n}{V}$.",
       "answer": {
         "value": 0.06,
-        "tolerance": 5e-05
+        "tolerance": 0.00005
       },
       "explain": "$\\pu{250 cm3} = \\pu{0.250 dm3}$, so $c = \\frac{0.0150}{0.250} = \\pu{0.0600 mol dm-3}$. Revise it in {{lesson:1.8}}.",
       "verify": {
@@ -231,7 +231,7 @@
           "type": "check",
           "id": "check-dilute-tenfold",
           "prompt": "A strong acid has pH 1.8. It is diluted to ten times its volume. What is the new pH?",
-          "hint": "Dilution divides $[\\ce{H^+}]$ by 10.",
+          "hint": "What does a tenfold dilution do to $[\\ce{H^+}]$, and so to pH?",
           "options": [
             {
               "text": "$2.8$",
@@ -242,15 +242,15 @@
               "correct": false
             },
             {
-              "text": "$18$",
+              "text": "$1.8$",
               "correct": false
             },
             {
-              "text": "$0.18$",
+              "text": "$2.7$",
               "correct": false
             }
           ],
-          "explain": "$[\\ce{H^+}]$ falls tenfold, so pH rises by 1, to 2.8.",
+          "explain": "$[\\ce{H^+}]$ falls tenfold, so pH rises by exactly 1, to 2.8. 0.8 moves the wrong way: a more dilute acid has a higher pH. 1.8 assumes pH stays fixed, but dilution lowers $[\\ce{H^+}]$. 2.7 comes from rounding $[\\ce{H^+}]$ to 0.02 before dividing.",
           "verify": {
             "kind": "exact",
             "truth": "-log(10**(-1.8)/10, 10)"
@@ -682,5 +682,5 @@
     "\"Deduce\" acidic, neutral or basic by comparing $[\\ce{H^+}]$ with $[\\ce{OH^-}]$; compare pH with 7 only at 298 K.",
     "\"Suggest\" a way to measure pH: name the method and the expected result; for a meter, mention calibration."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

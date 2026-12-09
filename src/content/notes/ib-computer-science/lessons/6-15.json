@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.15",
+  "slug": "bubble-sort-and-selection-sort",
+  "title": "Bubble sort and selection sort",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[bubble-sort|bubble sort]] swaps neighbouring items that are out of order, pass after pass, and can stop as soon as a pass makes no swaps. A [[selection-sort|selection sort]] finds the smallest item left and swaps it into place, one pass per position. You need to write and trace both in Python or Java, give their Big O, and say which suits a given data set.",
+  "goals": [
+    {
+      "text": "Construct and trace a [[bubble-sort|bubble sort]], including the flag that stops it early.",
+      "bullets": [
+        "B2.4.3"
+      ]
+    },
+    {
+      "text": "Construct and trace a [[selection-sort|selection sort]], and describe its steps without code.",
+      "bullets": [
+        "B2.4.3"
+      ]
+    },
+    {
+      "text": "Sort parallel [[array|arrays]], or sort into descending order, by changing the comparison and the swap.",
+      "bullets": [
+        "B2.4.3"
+      ]
+    },
+    {
+      "text": "State the best, average and worst-case [[time-complexity|time complexity]] and the [[space-complexity|space complexity]] of each sort.",
+      "bullets": [
+        "B2.4.3"
+      ]
+    },
+    {
+      "text": "Compare and contrast the two sorts and choose one for a data set that is sorted, nearly sorted or random.",
+      "bullets": [
+        "B2.4.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "5.2",
+    "6.6",
+    "6.11",
+    "6.13"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "bubble sort python",
+    "selection sort java",
+    "bubble sort vs selection sort",
+    "bubble sort trace table",
+    "selection sort trace table",
+    "sorting algorithm big o"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-last-index",
+      "prompt": "An [[array|array]] holds n items. What is the index of its last item?",
+      "hint": "The first item has index 0.",
+      "options": [
+        {
+          "text": "one less than the number of items",
+          "correct": true
+        },
+        {
+          "text": "the number of items",
+          "correct": false
+        },
+        {
+          "text": "one more than the number of items",
+          "correct": false
+        }
+      ],
+      "explain": "Indexes run from 0, so n items use the indexes 0 to n − 1. Using index n goes past the end. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one less than the number of items"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nested-count",
+      "prompt": "An outer loop runs 3 times. Inside it, an inner loop runs 5 times and prints one line each time. How many lines are printed in all?",
+      "hint": "The inner loop runs in full once for each pass of the outer loop.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "The inner loop runs in full, 5 lines, on each of the 3 outer passes: 3 × 5 = 15. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*5",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-big-o-nested",
+      "prompt": "A loop over n items holds a second loop over n items, and the inner body does a fixed amount of work. Which Big O describes its [[time-complexity|time complexity]]?",
+      "hint": "Count how many times the inner body runs.",
+      "options": [
+        {
+          "text": "quadratic, O(n²)",
+          "correct": true
+        },
+        {
+          "text": "linear, O(n)",
+          "correct": false
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        },
+        {
+          "text": "constant, O(1)",
+          "correct": false
+        }
+      ],
+      "explain": "The inner body runs n × n = n² times, so the time grows with n². Revise it in {{lesson:6.13}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "quadratic, O(n²)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "bubble",
+      "heading": "Bubble sort",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A class lines up by height. Each pupil looks at the one beside them, and the two swap places if the taller one is on the left. Walk along the line enough times and it ends up in order. A [[bubble-sort|bubble sort]] is an [[algorithm|algorithm]] that does the same to a [[list|list]]."
+        },
+        {
+          "type": "definition",
+          "term": "bubble sort",
+          "statement": "A sorting algorithm that steps through a list, comparing each pair of adjacent items and swapping the pair when the first item should come after the second. It repeats these passes until a pass makes no swaps, or until n − 1 passes are done for n items; the list is then sorted.",
+          "plain": "Swap neighbours that are out of order, and repeat until nothing moves."
+        },
+        {
+          "type": "text",
+          "text": "Swapping two items needs a temporary variable: `temp = items[i]`, then `items[i] = items[i + 1]`, then `items[i + 1] = temp`. Without `temp`, the first assignment overwrites one value before it has been saved."
+        },
+        {
+          "type": "text",
+          "text": "One pass compares indexes 0 and 1, then 1 and 2, and so on up to the last pair. The largest value is carried along by every comparison it meets, so after pass 1 it sits in the last place, its final position. After pass 2 the two largest are in place, and so on."
+        },
+        {
+          "type": "text",
+          "text": "Two changes save work. A flag, `swapped`, records whether a pass made any swap; a pass with none proves the list is sorted, so the sort stops. And since each pass fixes one more item at the end, the inner loop can stop one place earlier each time."
+        },
+        {
+          "type": "code",
+          "id": "code-bubble-sort",
+          "python": "def bubble_sort(items):\n    n = len(items)\n    swapped = True\n    passes = 0\n    while swapped and passes < n - 1:\n        swapped = False\n        for i in range(n - 1 - passes):\n            if items[i] > items[i + 1]:\n                temp = items[i]\n                items[i] = items[i + 1]\n                items[i + 1] = temp\n                swapped = True\n        passes = passes + 1\n    return passes",
+          "java": "public static int bubbleSort(int[] items) {\n    int n = items.length;\n    boolean swapped = true;\n    int passes = 0;\n    while (swapped && passes < n - 1) {\n        swapped = false;\n        for (int i = 0; i < n - 1 - passes; i++) {\n            if (items[i] > items[i + 1]) {\n                int temp = items[i];\n                items[i] = items[i + 1];\n                items[i + 1] = temp;\n                swapped = true;\n            }\n        }\n        passes = passes + 1;\n    }\n    return passes;\n}",
+          "caption": "Bubble sort with a swapped flag; it returns how many passes it made."
+        },
+        {
+          "type": "text",
+          "text": "Each pass is one [[iteration|iteration]] of the outer loop. `passes` counts them: the inner loop uses it to skip the sorted end, and the method returns it so you can check a trace. An exam version usually returns nothing. Python writes `True`, `False` and `len(items)`; Java writes `true`, `false` and `items.length`."
+        },
+        {
+          "type": "figure",
+          "id": "6-15-bubble-passes",
+          "alt": "Five rows of cells showing a bubble sort of the array 29, 12, 41, 8, 35, with the indexes 0 to 4 written above the first row. Row Start: 29, 12, 41, 8, 35, nothing greyed out. Row After pass 1: 12, 29, 8, 35, 41, with 41 at index 4 greyed out as in its final place. Row After pass 2: 12, 8, 29, 35, 41, with 35 and 41 greyed out. Row After pass 3: 8, 12, 29, 35, 41, with 29, 35 and 41 greyed out. Row After pass 4: 8, 12, 29, 35, 41, unchanged, with all five cells greyed out.",
+          "caption": "Bubble sort of 29, 12, 41, 8, 35. Grey cells are in their final place; the passes no longer compare them."
+        },
+        {
+          "type": "text",
+          "text": "Here is pass 1 of `bubble_sort(laps)` as a [[trace-table|trace table]], with `laps = [29, 12, 41, 8, 35]`. Indexes start at 0, and `i` runs from 0 to 3 because the last pair is at indexes 3 and 4. Blank cells mean no change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|l} i & \\text{items[i]} & \\text{items[i+1]} & \\text{swap?} & \\text{swapped} & \\text{items} \\\\ \\hline & & & & \\text{False} & 29, 12, 41, 8, 35 \\\\ 0 & 29 & 12 & \\text{yes} & \\text{True} & 12, 29, 41, 8, 35 \\\\ 1 & 29 & 41 & \\text{no} & & \\\\ 2 & 41 & 8 & \\text{yes} & & 12, 29, 8, 41, 35 \\\\ 3 & 41 & 35 & \\text{yes} & & 12, 29, 8, 35, 41 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Passes 2 and 3 each make one swap. Pass 4 compares only 8 and 12, which are in order, so `swapped` stays `False` and the loop ends. `print(bubble_sort(laps))` prints `4`."
+        },
+        {
+          "type": "mistake",
+          "text": "Looping `i` over every index, with `range(n)` or `i < n`. The last comparison then reads `items[i + 1]` past the end of the array, and the program crashes. The last pair starts at index n − 2, so stop `i` there."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-bubble-passes",
+          "question": "The list `ages` holds `[14, 11, 16, 18, 20, 19]`. Trace `bubble_sort(ages)` one pass per row, then state what `print(bubble_sort(ages))` outputs. [4]",
+          "steps": [
+            "Six items, so the inner loop runs `i` from 0 to 4 on pass 1 (5 comparisons) and from 0 to 3 on pass 2.",
+            "Pass 1: 14 > 11, so swap. 14, 16 and 18 are each in order with their right-hand neighbour. 20 > 19, so swap. `swapped` is `True`.",
+            "Pass 2: every adjacent pair is now in order, so nothing is swapped and `swapped` stays `False`.",
+            "$\\begin{array}{c|c|l|c|c|c} \\text{pass} & i \\text{ runs} & \\text{ages after the pass} & \\text{swapped} & \\text{passes} & \\text{Output} \\\\ \\hline 1 & 0 \\text{ to } 4 & 11, 14, 16, 18, 19, 20 & \\text{True} & 1 & \\\\ 2 & 0 \\text{ to } 3 & & \\text{False} & 2 & \\\\ & & & & & 2 \\end{array}$",
+            "The `while` condition is now false, so the loop ends and the method returns `passes`. Without the flag the sort would make all 5 passes."
+          ],
+          "answer": "It prints `2`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-bubble-sort",
+            "python": "ages = [14, 11, 16, 18, 20, 19]\nprint(bubble_sort(ages))",
+            "java": "int[] ages = {14, 11, 16, 18, 20, 19};\nSystem.out.println(bubbleSort(ages));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bubble-sorted",
+          "prompt": "What does `print(bubble_sort(primes))` print, where `primes = [3, 5, 7, 11, 13]`?",
+          "hint": "What does `swapped` hold at the end of the first pass?",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "Pass 1 compares all four pairs and finds every one in order, so it makes no swap. `swapped` stays false, so the loop stops after one pass.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bubble-sort",
+            "python": "primes = [3, 5, 7, 11, 13]\nprint(bubble_sort(primes))",
+            "java": "int[] primes = {3, 5, 7, 11, 13};\nSystem.out.println(bubbleSort(primes));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swap-bug",
+          "prompt": "A student swaps with two lines and no temporary variable: `items[i] = items[i + 1]`, then `items[i + 1] = items[i]`. The pair at indexes `i` and `i + 1` holds 7 then 3. What does it hold afterwards?",
+          "hint": "Run the two lines in order and write down both cells after each one.",
+          "options": [
+            {
+              "text": "both cells hold 3",
+              "correct": true
+            },
+            {
+              "text": "both cells hold 7",
+              "correct": false
+            },
+            {
+              "text": "3 then 7, as wanted",
+              "correct": false
+            },
+            {
+              "text": "7 then 3, unchanged",
+              "correct": false
+            }
+          ],
+          "explain": "The first line copies 3 over the 7, so the 7 is lost. The second copies that 3 back, so both cells hold 3. Only saving the 7 in `temp` first gives 3 then 7.",
+          "verify": {
+            "kind": "choice",
+            "truth": "both cells hold 3"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-rank",
+          "question": "A quiz app keeps two parallel arrays: `names` holds the players' names and `scores` their whole-number scores, so `names[i]` scored `scores[i]`. Construct a method `rank_players(names, scores)` (Java: `rankPlayers`) that uses a bubble sort to put `scores` into descending order, highest first, keeping each name with its score. Don't use a built-in sort. [6]",
+          "steps": [
+            "Descending order: a pair is out of order when the left score is smaller, so compare with `<`.",
+            "Loop while a flag `swapped` is true, setting it to false at the start of each pass. (1 mark)",
+            "Loop `i` from 0 to the second-last index and compare `scores[i]` with `scores[i + 1]`. (1 mark: bounds; 1 mark: comparison)",
+            "If out of order, swap the scores through `temp`, swap `names[i]` and `names[i + 1]` the same way, and set the flag. (1 mark each)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method loops while a flag `swapped` is true, setting it to false at the start of each pass. Each pass compares each score with the next one, from index 0 to the second-last index. If a score is less than the next one, it swaps the two scores using a temporary variable, swaps the matching names in the same way, and sets the flag to true. It earns all 6 marks: the flag loop, the inner loop's bounds, the comparison, the score swap, the matching name swap and setting the flag.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flag loop; inner loop 0 to second-last; swap when score less than next; temp swap of scores and of names; set flag; 6 marks",
+            "requires": [
+              [
+                "loops while",
+                "loop while"
+              ],
+              "second-last index",
+              "less than the next",
+              "temporary variable",
+              "matching names",
+              "6 marks"
+            ],
+            "forbids": [
+              "selection sort",
+              "break"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-rank-players",
+          "python": "def rank_players(names, scores):\n    n = len(scores)\n    swapped = True\n    while swapped:\n        swapped = False\n        for i in range(n - 1):\n            if scores[i] < scores[i + 1]:\n                temp = scores[i]\n                scores[i] = scores[i + 1]\n                scores[i + 1] = temp\n                name_temp = names[i]\n                names[i] = names[i + 1]\n                names[i + 1] = name_temp\n                swapped = True",
+          "java": "public static void rankPlayers(String[] names, int[] scores) {\n    int n = scores.length;\n    boolean swapped = true;\n    while (swapped) {\n        swapped = false;\n        for (int i = 0; i < n - 1; i++) {\n            if (scores[i] < scores[i + 1]) {\n                int temp = scores[i];\n                scores[i] = scores[i + 1];\n                scores[i + 1] = temp;\n                String nameTemp = names[i];\n                names[i] = names[i + 1];\n                names[i + 1] = nameTemp;\n                swapped = true;\n            }\n        }\n    }\n}",
+          "caption": "Answer to the example above: a descending bubble sort that swaps both parallel arrays."
+        },
+        {
+          "type": "check",
+          "id": "check-rank-output",
+          "prompt": "`names` holds `[\"Ines\", \"Tariq\", \"Mei\", \"Olu\"]` and `scores` holds `[14, 22, 9, 22]`. After `rank_players(names, scores)` (Java: `rankPlayers`), the names are printed in order. What is printed?",
+          "hint": "Trace it pass by pass. Equal scores are not out of order, because 22 < 22 is false.",
+          "options": [
+            {
+              "text": "Tariq Olu Ines Mei",
+              "correct": true
+            },
+            {
+              "text": "Olu Tariq Ines Mei",
+              "correct": false
+            },
+            {
+              "text": "Mei Ines Tariq Olu",
+              "correct": false
+            },
+            {
+              "text": "Ines Tariq Mei Olu",
+              "correct": false
+            }
+          ],
+          "explain": "Pass 1 gives Tariq, Ines, Olu, Mei; pass 2 gives Tariq, Olu, Ines, Mei; pass 3 makes no swap. Equal 22s are never swapped, so Tariq stays ahead of Olu. The other options are ascending order and names that were never swapped.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-rank-players",
+            "python": "names = [\"Ines\", \"Tariq\", \"Mei\", \"Olu\"]\nscores = [14, 22, 9, 22]\nrank_players(names, scores)\nprint(names[0], names[1], names[2], names[3])",
+            "java": "String[] names = {\"Ines\", \"Tariq\", \"Mei\", \"Olu\"};\nint[] scores = {14, 22, 9, 22};\nrankPlayers(names, scores);\nSystem.out.println(names[0] + \" \" + names[1] + \" \" + names[2] + \" \" + names[3]);"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Use the flag in the loop condition to stop a bubble sort early, not a `break`. One mark scheme refused `break` for this."
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "heading": "Selection sort",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some card players sort a hand by moving the lowest card to the left end, then the lowest of the rest next to it, and so on. A [[selection-sort|selection sort]] does the same to a list."
+        },
+        {
+          "type": "definition",
+          "term": "selection sort",
+          "statement": "A sorting algorithm that treats the list as a sorted part at the front and an unsorted part after it. Each pass finds the smallest item in the unsorted part (the largest, for descending order) and swaps it with the first unsorted item, so the sorted part grows by one; after n − 1 passes the list is sorted.",
+          "plain": "Find the smallest item left, swap it to the front of the unsorted part, repeat."
+        },
+        {
+          "type": "text",
+          "text": "The outer loop's `i` is the position being filled, from index 0 to n − 2. Once those are filled, the one item left must be the largest, so it is already in place."
+        },
+        {
+          "type": "text",
+          "text": "The inner loop searches the unsorted part, `j` from `i + 1` to n − 1, and keeps the index of the smallest item seen so far in `smallest`. It compares `items[j]` with `items[smallest]`, not with `items[i]`."
+        },
+        {
+          "type": "text",
+          "text": "After the inner loop, one swap puts the smallest item at index `i`. If it is already there, no swap is needed. So a selection sort makes at most one swap per pass."
+        },
+        {
+          "type": "code",
+          "id": "code-selection-sort",
+          "python": "def selection_sort(items):\n    n = len(items)\n    swaps = 0\n    for i in range(n - 1):\n        smallest = i\n        for j in range(i + 1, n):\n            if items[j] < items[smallest]:\n                smallest = j\n        if smallest != i:\n            temp = items[i]\n            items[i] = items[smallest]\n            items[smallest] = temp\n            swaps = swaps + 1\n    return swaps",
+          "java": "public static int selectionSort(int[] items) {\n    int n = items.length;\n    int swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        int smallest = i;\n        for (int j = i + 1; j < n; j++) {\n            if (items[j] < items[smallest]) {\n                smallest = j;\n            }\n        }\n        if (smallest != i) {\n            int temp = items[i];\n            items[i] = items[smallest];\n            items[smallest] = temp;\n            swaps = swaps + 1;\n        }\n    }\n    return swaps;\n}",
+          "caption": "Selection sort; it returns how many swaps it made."
+        },
+        {
+          "type": "figure",
+          "id": "6-15-selection-passes",
+          "alt": "Five rows of cells showing a selection sort of the array 52, 17, 38, 9, 26, with the indexes 0 to 4 written above the first row. Row Pass 1: 52, 17, 38, 9, 26, nothing greyed out; an arrow labelled i points up at index 0, and an arrow labelled smallest points up at index 3, value 9, which is highlighted. Row Pass 2: 9, 17, 38, 52, 26, with index 0 greyed out; one arrow labelled i, smallest points up at index 1, value 17, which is highlighted. Row Pass 3: 9, 17, 38, 52, 26, with indexes 0 and 1 greyed out; i points at index 2 and smallest points at index 4, value 26, which is highlighted. Row Pass 4: 9, 17, 26, 52, 38, with indexes 0 to 2 greyed out; i points at index 3 and smallest points at index 4, value 38, which is highlighted. Row Sorted: 9, 17, 26, 38, 52, nothing greyed out or highlighted.",
+          "caption": "Selection sort of 52, 17, 38, 9, 26. Grey cells are the sorted part; the highlighted cell is the smallest item the pass finds."
+        },
+        {
+          "type": "text",
+          "text": "Follow `selection_sort(prices)` with `prices = [52, 17, 38, 9, 26]` in the figure. Pass 1 finds 9 at index 3 and swaps it with 52. Pass 2 finds that 17 is already in place, so there is no swap. Passes 3 and 4 each swap, so `print(selection_sort(prices))` prints `3`."
+        },
+        {
+          "type": "mistake",
+          "text": "Swapping inside the inner loop every time a smaller item turns up. That makes many swaps and is not a selection sort. Record the index in `smallest`, and swap once, after the inner loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-selection",
+          "question": "The list `heights` holds `[61, 47, 55, 40]`. Trace `selection_sort(heights)` in a trace table with columns for `i`, `j`, `smallest`, `swaps` and `heights`, then state what `print(selection_sort(heights))` outputs. [5]",
+          "steps": [
+            "Indexes start at 0. Four items, so `i` runs from 0 to 2, and `j` from `i + 1` to 3.",
+            "Add a row each time a value changes; blank cells mean no change.",
+            "$\\begin{array}{c|c|c|c|l|c} i & j & \\text{smallest} & \\text{swaps} & \\text{heights} & \\text{Output} \\\\ \\hline & & & 0 & 61, 47, 55, 40 & \\\\ 0 & & 0 & & & \\\\ & 1 & 1 & & & \\\\ & 2 & & & & \\\\ & 3 & 3 & & & \\\\ & & & 1 & 40, 47, 55, 61 & \\\\ 1 & & 1 & & & \\\\ & 2 & & & & \\\\ & 3 & & & & \\\\ 2 & & 2 & & & \\\\ & 3 & & & & \\\\ & & & & & 1 \\end{array}$",
+            "Pass 1 (`i` = 0): 47 < 61, so `smallest` = 1; 55 is not less than 47; 40 < 47, so `smallest` = 3. Swap indexes 0 and 3.",
+            "Passes 2 and 3 find the smallest item already at index `i`, so they don't swap. The list was sorted after pass 1, but a selection sort can't tell."
+          ],
+          "answer": "It prints `1`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-selection-sort",
+            "python": "heights = [61, 47, 55, 40]\nprint(selection_sort(heights))",
+            "java": "int[] heights = {61, 47, 55, 40};\nSystem.out.println(selectionSort(heights));"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-selection",
+          "question": "A running club stores race times, in seconds, in an array `times`. Without writing code, describe the steps a selection sort follows to put `times` into ascending order. [5]",
+          "steps": [
+            "Paper 2's no-code question asks for steps like these. Number them, one mark each, and include the loop and when it stops."
+          ],
+          "answer": "1. Treat the array as a sorted part at the front, empty at first, and an unsorted part holding every time. 2. Set the position to fill, p, to the first index, 0. 3. Search the unsorted part, from index p to the last index, and record the index of the smallest time. 4. If that smallest time is not already at index p, swap it with the time at index p, so the sorted part now ends at index p. 5. Add 1 to p and repeat from step 3 until p reaches the last index, when the one time left is the largest and the array is sorted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sorted and unsorted parts; position starts at 0; find the smallest in the unsorted part; swap it into the first unsorted position; repeat until one item is left",
+            "requires": [
+              [
+                "sorted part",
+                "sorted and unsorted"
+              ],
+              "smallest time",
+              "swap it",
+              "repeat from step",
+              "until p reaches the last index"
+            ],
+            "forbids": [
+              "adjacent",
+              "neighbour"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-selection-swaps",
+          "prompt": "What does `print(selection_sort(stock))` print, where `stock = [50, 40, 30, 20, 10]`?",
+          "hint": "Rewrite the list after each pass, and count only the passes that swap.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Pass 1 swaps 10 and 50, giving 10, 40, 30, 20, 50. Pass 2 swaps 20 and 40, giving 10, 20, 30, 40, 50. Passes 3 and 4 find their item already in place, so there are 2 swaps.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-selection-sort",
+            "python": "stock = [50, 40, 30, 20, 10]\nprint(selection_sort(stock))",
+            "java": "int[] stock = {50, 40, 30, 20, 10};\nSystem.out.println(selectionSort(stock));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-selection-bug",
+          "prompt": "A student's selection sort turns `[8, 6, 2]` into `[6, 8, 2]`. Their inner loop is `for j in range(i + 1, n - 1):` (Java: `for (int j = i + 1; j < n - 1; j++)`). What is wrong?",
+          "hint": "Which indexes does `j` take when n is 3 and `i` is 0?",
+          "options": [
+            {
+              "text": "the last item is never compared",
+              "correct": true
+            },
+            {
+              "text": "the first item is never compared",
+              "correct": false
+            },
+            {
+              "text": "the swap happens in the wrong place",
+              "correct": false
+            },
+            {
+              "text": "the outer loop stops one pass too early",
+              "correct": false
+            }
+          ],
+          "explain": "`j` stops at n − 2, so the last item, here the 2, is never checked. The first item starts as `smallest`, the swap is correctly after the inner loop, and n − 1 passes are enough.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the last item is never compared"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To sort names, change only the comparison. Python's `<` compares strings letter by letter, capitals before lowercase, so `names[j] < names[smallest]` works. In Java, `<` doesn't compile on a `String` and `.equals()` only tests whether two are equal, so write `names[j].compareTo(names[smallest]) < 0`; `compareTo` returns a negative number when the first string comes first."
+        },
+        {
+          "type": "check",
+          "id": "check-java-names-desc",
+          "prompt": "A Java selection sort puts the `String` array `names` into reverse alphabetical order, Z first. Each pass keeps the index of the name that comes last alphabetically in `last`, starting with `last = i`. Which test goes in the inner loop?",
+          "hint": "Should `last` move to a name that comes before it or after it?",
+          "options": [
+            {
+              "text": "`names[j].compareTo(names[last]) > 0`",
+              "correct": true
+            },
+            {
+              "text": "`names[j].compareTo(names[last]) < 0`",
+              "correct": false
+            },
+            {
+              "text": "`names[j] > names[last]`",
+              "correct": false
+            },
+            {
+              "text": "`!names[j].equals(names[last])`",
+              "correct": false
+            }
+          ],
+          "explain": "`last` must move to a name that comes after it, and `compareTo` is positive then. A negative result finds the name that comes first, which gives A to Z order. Java's `>` doesn't compile on a `String`, and `.equals()` only tells you the names differ, not which comes first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "`names[j].compareTo(names[last]) > 0`"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparing",
+      "heading": "Efficiency, and which sort to use",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A league table re-sorted after each round is nearly in order already. A new playlist arrives in random order. The same sort doesn't suit both."
+        },
+        {
+          "type": "text",
+          "text": "Count comparisons first. A selection sort compares n − 1 items on pass 1, n − 2 on pass 2, and so on down to 1, whatever order the data starts in."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{selection sort comparisons} = (n-1) + (n-2) + \\dots + 1 = \\frac{n(n-1)}{2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For 100 items that is 4950 comparisons. The count grows with n², so in [[big-o-notation|Big O notation]] a selection sort is O(n²) in the best, average and worst case."
+        },
+        {
+          "type": "text",
+          "text": "A bubble sort with the flag depends on the data. On sorted data, pass 1 makes n − 1 comparisons and no swaps, so it stops: best case O(n). On reversed data it swaps at every comparison of every pass: worst case O(n²). The average is O(n²) too. Without the flag, even sorted data takes O(n²)."
+        },
+        {
+          "type": "text",
+          "text": "Count swaps too. A selection sort makes at most n − 1 swaps, one per pass. A bubble sort swaps once for every pair of items that starts in the wrong order, up to n(n − 1)/2. Moves are costly when each item is a large record."
+        },
+        {
+          "type": "text",
+          "text": "Both sort the array in place: besides it they need only `temp`, the loop indexes and a flag or `smallest`, however big n is. So their extra [[space-complexity|space complexity]] is O(1)."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|c} \\text{sort} & \\text{best} & \\text{average} & \\text{worst} & \\text{most swaps} & \\text{extra space} \\\\ \\hline \\text{bubble sort, with flag} & O(n) & O(n^{2}) & O(n^{2}) & n(n-1)/2 & O(1) \\\\ \\text{selection sort} & O(n^{2}) & O(n^{2}) & O(n^{2}) & n-1 & O(1) \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "\"Nearly sorted\" helps a bubble sort only if no item has far to move towards the front. Each pass carries a large item many places towards the end, but moves a small item only one place towards the front. A small item that starts at the end needs a pass for every place it moves."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-sorts",
+          "question": "Compare and contrast bubble sort and selection sort. [4]",
+          "steps": [
+            "\"Compare and contrast\" needs similarities and differences. Name both sorts in every point.",
+            "Cover how each works, their time on different data, their swaps and their memory."
+          ],
+          "answer": "Both sorts use nested loops, and both take O(n²) time in the worst case. Both sort in place, so each needs only O(1) extra memory. Bubble sort compares and swaps adjacent items, whereas selection sort finds the smallest item in the unsorted part and swaps it into place. With a flag, bubble sort stops after a pass with no swaps, so it takes O(n) time on sorted data, whereas selection sort always makes every pass. Selection sort makes at most one swap per pass, whereas bubble sort may swap at every comparison.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both O(n²) worst and in place; bubble swaps adjacent items, selection swaps the smallest into place; bubble stops early with a flag, selection makes every pass; selection makes fewer swaps",
+            "requires": [
+              [
+                "both take",
+                "both sorts"
+              ],
+              [
+                "in place",
+                "O(1) extra"
+              ],
+              "adjacent",
+              "smallest",
+              [
+                "stops after a pass",
+                "stops early"
+              ],
+              "one swap per pass",
+              "whereas"
+            ],
+            "forbids": [
+              "selection sort stops early",
+              "selection sort takes O(n)"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-league",
+          "question": "A league table of 20 teams is stored in an array sorted by points, highest first. After each round, every team gains 0 to 3 points, so most teams move at most a place or two. Evaluate using a bubble sort with a flag, rather than a selection sort, to re-sort the table after each round. [4]",
+          "steps": [
+            "Selection sort's fixed cost: 19 passes and 20 × 19 / 2 = 190 comparisons.",
+            "Weigh a strength and a limitation for this data, then judge."
+          ],
+          "answer": "After a round the table is nearly sorted, because each team is close to its correct place. A bubble sort with a flag stops after the first pass with no swaps, so it needs only a few passes here, whereas a selection sort always makes all 19 passes and 190 comparisons. A team that climbs far up the table moves up only one place per bubble-sort pass, so a big climb costs one extra pass for each place it rises. Big climbs are rare and 20 teams is a small array, so the bubble sort does less work on this data and is the better choice.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "nearly sorted; flag stops early, few passes vs selection's fixed 19 passes and 190 comparisons; limitation: a climbing team moves one place per pass; judgement for bubble sort",
+            "requires": [
+              "nearly sorted",
+              [
+                "stops after the first pass",
+                "stops early"
+              ],
+              [
+                "all 19 passes",
+                "190 comparisons"
+              ],
+              "one place per",
+              "better choice"
+            ],
+            "forbids": [
+              "selection sort stops early",
+              "bubble sort is always faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-comparisons-count",
+          "prompt": "A selection sort sorts an array of 25 items. How many comparisons does it make?",
+          "hint": "Add the comparisons on each pass, from n − 1 down to 1.",
+          "answer": {
+            "value": 300,
+            "tolerance": 0
+          },
+          "explain": "It makes 24 + 23 + … + 1 = 25 × 24 / 2 = 300 comparisons, whatever order the items start in.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "25*24/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bubble-turtle",
+          "prompt": "The list `readings` holds `[20, 30, 40, 50, 10]`, which is nearly sorted. What does `print(bubble_sort(readings))` print?",
+          "hint": "Follow the 10. How far towards the front does it move in one pass?",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Each pass moves the 10 only one place left, so it takes 4 passes, n − 1, to reach index 0.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bubble-sort",
+            "python": "readings = [20, 30, 40, 50, 10]\nprint(bubble_sort(readings))",
+            "java": "int[] readings = {20, 30, 40, 50, 10};\nSystem.out.println(bubbleSort(readings));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-sort",
+          "prompt": "A device stores 300 large records in random order, and moving a record from one place to another is slow. Which sort moves the records least?",
+          "hint": "The data is random, so neither sort can stop early. Count the swaps.",
+          "options": [
+            {
+              "text": "selection sort, because it makes at most one swap per pass",
+              "correct": true
+            },
+            {
+              "text": "bubble sort, because it stops when a pass makes no swaps",
+              "correct": false
+            },
+            {
+              "text": "bubble sort, because it only compares adjacent records",
+              "correct": false
+            },
+            {
+              "text": "selection sort, because its best case is linear",
+              "correct": false
+            }
+          ],
+          "explain": "On random data a bubble sort swaps for every pair out of order, often thousands of moves; a selection sort makes at most 299. The early stop rarely helps on random data, and selection sort is O(n²) even at best.",
+          "verify": {
+            "kind": "choice",
+            "truth": "selection sort, because it makes at most one swap per pass"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you meet quicksort, which usually sorts large unsorted lists far faster, in O(n log n) time on average.",
+          "lesson": "6.16"
+        },
+        {
+          "type": "text",
+          "text": "For your IA, Python's `sorted()` and `list.sort()` and Java's `Arrays.sort()` sort for you. Exams can forbid them, so learn the loops."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Bubble sort (ascending): compare adjacent items and swap them if out of order; each pass puts the largest unsorted item at the end of the unsorted part. With a `swapped` flag it stops after a pass with no swaps: best case O(n) on sorted data, average and worst case O(n²)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Selection sort (ascending): each pass finds the smallest unsorted item and swaps it into the first unsorted place. It always makes n − 1 passes and $\\frac{n(n-1)}{2}$ comparisons, so it is O(n²) in every case, with at most n − 1 swaps."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Both sorts work in place: extra space O(1) (a temporary variable, loop indexes, a flag or `smallest`)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Swap through a temporary variable: `temp = a[i]`, `a[i] = a[j]`, `a[j] = temp`. In parallel arrays, swap every array at the same indexes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Which sort: bubble sort with a flag for data where every item is near its place; selection sort when moving items is costly. For large random data both are slow, at O(n²)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Swapping without a temporary variable. The first assignment overwrites one value, so both cells end up equal. Save one value in `temp` first.",
+    "Sorting only the key array when parallel arrays must stay matched. Each name then ends up beside the wrong score; swap both arrays at the same indexes.",
+    "Saying a selection sort stops early on sorted data. It has no flag and makes every pass, so its best case is still O(n²)."
+  ],
+  "examTips": [
+    "When you \"construct\" a sort, mark schemes reward the nested loops with the right bounds, the right comparison, the swap through a temporary variable, and, for a bubble sort, the flag. Use the sort the question names: another sort, even a correct one, has not been accepted.",
+    "In a Paper 2 \"trace\" question on a sort, add a row each time a variable or array cell changes, and keep going after a slip. Mark schemes have allowed follow-through on later columns.",
+    "For \"compare and contrast\", name both sorts in each point, and give at least one similarity (both O(n²) worst case, both in place) and one difference (early exit, number of swaps)."
+  ],
+  "readingMinutes": 31
+}

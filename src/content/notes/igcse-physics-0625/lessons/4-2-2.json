@@ -257,31 +257,32 @@
         },
         {
           "type": "check",
-          "id": "check-current-unit",
-          "prompt": "Which of these is a unit of electric current?",
-          "hint": "Look for the unit that an ammeter reads.",
+          "id": "check-a-to-ma",
+          "prompt": "A student's notes say the current in an LED is $0.020\\ \\text{A}$. What is this current in milliamperes?",
+          "hint": "Decide whether the number of milliamperes should be bigger or smaller than the number of amperes, then use the conversion above.",
           "options": [
             {
-              "text": "milliampere",
+              "text": "$20\\ \\text{mA}$",
               "correct": true
             },
             {
-              "text": "volt",
+              "text": "$2.0\\ \\text{mA}$",
               "correct": false
             },
             {
-              "text": "ohm",
+              "text": "$200\\ \\text{mA}$",
               "correct": false
             },
             {
-              "text": "watt",
+              "text": "$0.000020\\ \\text{mA}$",
               "correct": false
             }
           ],
-          "explain": "Current is measured in amperes, and $1\\ \\text{mA}$ is a thousandth of an ampere. Volts measure p.d., ohms measure resistance and watts measure power.",
+          "explain": "One milliampere is a thousandth of an ampere, so there are 1000 mA in 1 A. Multiply: $0.020 \\times 1000 = 20\\ \\text{mA}$. Dividing by 1000 instead gives $0.000020$, and moving the decimal point by 2 or 4 places gives $2.0$ or $200$.",
           "verify": {
-            "kind": "choice",
-            "truth": "milliampere"
+            "kind": "exact",
+            "truth": "0.020*1000",
+            "unit": "mA"
           }
         }
       ]
@@ -775,5 +776,5 @@
     "\"Define\" current (Extended): the charge that passes a point per unit time. The equation $I = \\frac{Q}{t}$ alone counts only if you say what $I$, $Q$ and $t$ stand for.",
     "\"Calculate\" with $I = \\frac{Q}{t}$ (Extended): write the equation, substitute in coulombs and seconds, then give the answer with its unit."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

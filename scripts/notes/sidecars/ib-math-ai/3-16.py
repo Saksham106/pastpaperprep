@@ -130,6 +130,26 @@ def postman_open(edges):
     return sum(edges.values()) + best
 
 
+def postman_from(edges, start):
+    """(least weight, finish vertex) of a route along every edge at least once that starts at the odd vertex `start`
+    and may finish anywhere: the finish is another odd vertex, and the remaining odd vertices are paired."""
+    d = least_distances(edges)
+    odd = odd_vertices(edges)
+    if start not in odd:
+        raise ValueError(f"set-up: {start} is not an odd vertex")
+    options = []
+    for end in odd:
+        if end == start:
+            continue
+        rest = [v for v in odd if v not in (start, end)]
+        extra = min(sum(d[a][b] for a, b in p) for p in pairings(rest))
+        options.append((sum(edges.values()) + extra, end))
+    options.sort()
+    if len(options) > 1 and options[0][0] == options[1][0]:
+        raise ValueError("set-up: the best finish is not unique")
+    return options[0]
+
+
 def shortest_route_edges(edges, start, end):
     """The set of edges on the unique shortest route from start to end."""
     adj, d = adjacency(edges), least_distances(edges)
@@ -239,6 +259,21 @@ def number(truth):
             exact(value, truth)
         elif abs(float(value) - truth) > tolerance:
             raise AssertionError(f"{value} is not {truth}")
+    return check
+
+
+def postman_from_answer(edges, start):
+    """The answer's first $...$ span is the least weight, and it names the finish vertex ("finishing at F")."""
+    total, end = postman_from(edges, start)
+
+    def check(text):
+        value = re.match(r"\s*(\$[^$]*\$)", text)
+        finish = re.search(r"finish\w*\s+at\s+([A-Z])\b", text)
+        if not value or not finish:
+            raise AssertionError(f"{text!r} needs a distance and the finish vertex")
+        if finish.group(1) != end:
+            raise AssertionError(f"finish {finish.group(1)} is not {end}")
+        exact(value.group(1), total)
     return check
 
 
@@ -374,6 +409,7 @@ CHECKS = {
     "ex-estate-postman": number(postman_closed(ESTATE)),
     "check-estate-repeats": repeated_edges(ESTATE, "B", "D"),
     "ex-warehouse-postman": number(postman_closed(WAREHOUSE)),
+    "ex-warehouse-start-d": postman_from_answer(WAREHOUSE, "D"),
     "check-warehouse-open": number(postman_open(WAREHOUSE)),
     "ex-tuner-least-distances": least_distance_entries(TUNER),
     "ex-tuner-nearest-neighbour": nn_answer(TUNER, "H"),

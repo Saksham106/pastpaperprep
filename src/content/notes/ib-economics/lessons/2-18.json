@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.18",
+  "slug": "market-structures-revenue-costs-and-profit",
+  "title": "Market structures, revenue, costs and profit",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "How many rivals a firm has, how easily new firms can enter and how different its product is set its market structure, and so its control over price. Every firm maximizes [[profit|profit]] where marginal cost equals marginal revenue (MC = MR). Comparing average revenue with average cost then shows whether it earns [[abnormal-profit|abnormal profit]], [[normal-profit|normal profit]] or a loss.",
+  "goals": [
+    {
+      "text": "Compare the four market structures by the number of firms, [[barriers-to-entry|barriers to entry]] and the type of product.",
+      "bullets": [
+        "2.11.1"
+      ]
+    },
+    {
+      "text": "Calculate profit, AR, AC, MR and MC from data on output, price, revenue and costs.",
+      "bullets": [
+        "2.11.C1",
+        "2.11.2"
+      ]
+    },
+    {
+      "text": "Explain why every firm maximizes profit where MC = MR, and show it on a diagram.",
+      "bullets": [
+        "2.11.2"
+      ]
+    },
+    {
+      "text": "Use AR and AC to tell whether a firm earns abnormal profit, normal profit or a loss, and explain when abnormal profit lasts into the [[long-run|long run]].",
+      "bullets": [
+        "2.11.2",
+        "2.11.1"
+      ]
+    },
+    {
+      "text": "Explain the difference between a [[price-taker|price taker]], which has no control over its price, and a [[price-maker|price maker]].",
+      "bullets": [
+        "2.11.3"
+      ]
+    },
+    {
+      "text": "Evaluate how far real firms aim to maximize profit, using real-world examples.",
+      "bullets": [
+        "2.11.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "1.4",
+    "2.2",
+    "2.4",
+    "2.5",
+    "2.6"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "MC = MR",
+    "abnormal profit and normal profit",
+    "price taker and price maker",
+    "types of market structure",
+    "average revenue and average cost",
+    "profit maximization calculation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-total-revenue",
+      "prompt": "A sandwich stall sells 40 sandwiches a day at 3 florins each. What is its total revenue per day, in florins?",
+      "hint": "Total revenue is what buyers pay in all.",
+      "answer": {
+        "value": 120,
+        "tolerance": 0
+      },
+      "explain": "TR = price × quantity = 3 × 40 = 120 florins. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*40",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-marginal-cost",
+      "prompt": "What does [[marginal-cost|marginal cost (MC)]] measure?",
+      "hint": "\"Marginal\" means one more.",
+      "options": [
+        {
+          "text": "the extra cost of producing one more unit",
+          "correct": true
+        },
+        {
+          "text": "the cost per unit of output",
+          "correct": false
+        },
+        {
+          "text": "the cost of all the units produced",
+          "correct": false
+        }
+      ],
+      "explain": "MC is the change in total cost when output rises by one unit; cost per unit is average cost. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the extra cost of producing one more unit"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "structures",
+      "heading": "Four market structures",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A wheat farm, a hair salon, a mobile network and a city's only water company have very different control over their prices. Economists sort markets by the number of firms, the barriers to entry and the product."
+        },
+        {
+          "type": "definition",
+          "term": "perfect competition",
+          "statement": "A market structure with a very large number of small firms selling an identical (homogeneous) product, with free entry and exit and perfect information, so each firm is a price taker with no [[market-power|market power]].",
+          "plain": "So many sellers of the same thing that none can change the price."
+        },
+        {
+          "type": "definition",
+          "term": "monopolistic competition",
+          "statement": "A market structure with many firms selling differentiated products, with free entry and exit, so each firm has a little market power over the price of its own product.",
+          "plain": "Many small firms, each with its own slightly different version."
+        },
+        {
+          "type": "definition",
+          "term": "oligopoly",
+          "statement": "A market structure dominated by a few large firms, protected by high barriers to entry, in which each firm's decisions affect its rivals, so the firms are interdependent.",
+          "plain": "A handful of big firms, each watching the others."
+        },
+        {
+          "type": "definition",
+          "term": "monopoly",
+          "statement": "A market structure with a single firm, or one dominant firm, selling a product with no close substitutes and protected by high barriers to entry, so it has significant market power.",
+          "plain": "One seller, no close rivals, no easy way in."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Structure} & \\text{Number of firms} & \\text{Barriers to entry} & \\text{Product} \\\\ \\hline \\text{Perfect competition} & \\text{very many, small} & \\text{none} & \\text{identical} \\\\ \\text{Monopolistic competition} & \\text{many} & \\text{low or none} & \\text{differentiated} \\\\ \\text{Oligopoly} & \\text{a few, large} & \\text{high} & \\text{identical or differentiated} \\\\ \\text{Monopoly} & \\text{one, or one dominant} & \\text{high} & \\text{no close substitutes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "[[product-differentiation|Product differentiation]] means making a product different from rivals' (quality, design, location, brand), so its seller can raise the price a little and keep some customers."
+        },
+        {
+          "type": "definition",
+          "term": "barriers to entry",
+          "statement": "Obstacles that make it difficult or costly for new firms to enter a market, such as economies of scale, legal barriers, brand loyalty or control of essential resources.",
+          "plain": "Anything that keeps newcomers out."
+        },
+        {
+          "type": "text",
+          "text": "1. Economies of scale. A large firm has low average costs, so a small entrant can't match its prices."
+        },
+        {
+          "type": "text",
+          "text": "2. Legal barriers. A patent, licence or franchise gives one firm the legal right to supply."
+        },
+        {
+          "type": "text",
+          "text": "3. Control of essential resources. A firm that owns a key input can refuse it to rivals."
+        },
+        {
+          "type": "text",
+          "text": "4. Brand loyalty. Buyers stick with known brands, so an entrant must spend heavily to win them."
+        },
+        {
+          "type": "text",
+          "text": "5. High start-up costs. A rail network costs billions before the first sale, so few firms can afford to enter."
+        },
+        {
+          "type": "text",
+          "text": "6. Aggressive tactics. An existing firm cuts its price whenever a rival enters, so entry looks too risky."
+        },
+        {
+          "type": "text",
+          "text": "Three markets in Arvel:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Market} & \\text{Firms} & \\text{Product} & \\text{Cost of starting up} \\\\ \\hline \\text{X: mobile networks} & 3 & \\text{similar plans} & \\text{a licence and a network} \\\\ \\text{Y: potato farms} & 6\\,000 & \\text{identical potatoes} & \\text{low} \\\\ \\text{Z: hair salons} & 350 & \\text{each salon's own style} & \\text{low} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-structure-table",
+          "prompt": "Using the table, in which market is each firm a price taker?",
+          "hint": "Many firms is not enough. Check the product column too.",
+          "options": [
+            {
+              "text": "market Y, the potato farms",
+              "correct": true
+            },
+            {
+              "text": "market Z, the hair salons",
+              "correct": false
+            },
+            {
+              "text": "market X, the mobile networks",
+              "correct": false
+            }
+          ],
+          "explain": "Y: very many firms, an identical product, easy entry, so perfect competition. Z has many firms but differentiated services (monopolistic competition, a little market power); X is an oligopoly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "market Y, the potato farms"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-pc-mc",
+          "question": "Distinguish between perfect competition and monopolistic competition. [4]",
+          "steps": [
+            "\"Distinguish\" asks for the differences: compare the two feature by feature, then give the consequence for market power."
+          ],
+          "answer": "Both structures have many firms and free entry and exit. In perfect competition the product is identical (homogeneous), while in monopolistic competition each firm's product is differentiated. So a perfectly competitive firm is a price taker with no market power. A monopolistically competitive firm has a little market power: it can raise its price slightly and keep some customers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both many firms and free entry; identical versus differentiated product; price taker with no market power versus a little market power",
+            "requires": [
+              [
+                "many firms"
+              ],
+              [
+                "free entry"
+              ],
+              [
+                "identical",
+                "homogeneous"
+              ],
+              [
+                "differentiated"
+              ],
+              [
+                "price taker"
+              ],
+              [
+                "a little market power",
+                "some market power"
+              ]
+            ],
+            "forbids": [
+              "high barriers to entry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "costs-revenue-profit",
+      "heading": "Costs, revenue and profit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A food stall takes 900 florins and pays 700 in costs. The 200 left is abnormal profit only if it is more than the owner could earn elsewhere."
+        },
+        {
+          "type": "definition",
+          "term": "total cost (TC)",
+          "statement": "The full cost of producing a given level of output, including the opportunity cost of the entrepreneur's own resources (normal profit).",
+          "plain": "Everything it costs to produce, including a fair reward for the owner."
+        },
+        {
+          "type": "definition",
+          "term": "normal profit",
+          "statement": "The minimum profit an entrepreneur needs to keep the firm in its present industry, equal to the opportunity cost of their resources. It is counted as part of total cost.",
+          "plain": "Just enough profit to make staying worthwhile."
+        },
+        {
+          "type": "text",
+          "text": "So profit is TR − TC, where [[total-revenue|total revenue (TR)]] is price × quantity. Zero profit means the owner earns exactly normal profit, what their [[entrepreneurship|entrepreneurship]] would earn elsewhere."
+        },
+        {
+          "type": "text",
+          "text": "[[average-revenue|Average revenue (AR)]] is TR ÷ Q: the price when every unit sells at one price, so the AR curve is the demand curve. [[average-cost|Average cost (AC)]] is TC ÷ Q. [[marginal-revenue|Marginal revenue (MR)]] and [[marginal-cost|marginal cost (MC)]] are the changes in TR and TC from one more unit."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{AR} = \\dfrac{\\text{TR}}{Q} \\qquad \\text{AC} = \\dfrac{\\text{TC}}{Q} \\qquad \\text{MR} = \\dfrac{\\Delta\\text{TR}}{\\Delta Q} \\qquad \\text{MC} = \\dfrac{\\Delta\\text{TC}}{\\Delta Q} \\\\ Q\\text{: output; } \\Delta\\text{: change in; AR equals the price when every unit sells at the same price} \\\\ \\text{A price taker has P = D = AR = MR; a price maker has MR below AR}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Profit per unit is AR − AC, so its sign gives the kind of profit."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Profit} = \\text{TR} - \\text{TC} = (\\text{AR} - \\text{AC}) \\times Q \\\\ \\text{TR: total revenue; TC: total cost, including normal profit; AR, AC: average revenue and cost; } Q\\text{: output} \\\\ \\text{Profit} > 0 \\text{ (AR > AC): abnormal profit; } = 0 \\text{ (AR = AC): normal profit; } < 0 \\text{ (AR < AC): a loss}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "1. Abnormal profit: AR > AC (TR > TC). It attracts new firms, if they can get in."
+        },
+        {
+          "type": "text",
+          "text": "2. Normal profit: AR = AC (TR = TC). The owner earns just enough to stay."
+        },
+        {
+          "type": "text",
+          "text": "3. Loss: AR < AC (TR < TC). If it lasts, firms leave the industry."
+        },
+        {
+          "type": "text",
+          "text": "A pottery workshop in Velland must lower its price to sell more pots. Its daily data:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Output (pots per day)} & \\text{Price (florins)} & \\text{TR (florins)} & \\text{TC (florins)} \\\\ \\hline 0 & \\text{--} & 0 & 20 \\\\ 1 & 30 & 30 & 36 \\\\ 2 & 28 & 56 & 48 \\\\ 3 & 26 & 78 & 58 \\\\ 4 & 24 & 96 & 70 \\\\ 5 & 22 & 110 & 86 \\\\ 6 & 20 & 120 & 108 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-profit-at-five",
+          "question": "Using the pottery table, calculate the workshop's AR and AC at 5 pots per day. Hence calculate its profit and state what kind of profit it is. [3]",
+          "steps": [
+            "AR $= \\tfrac{110}{5} = 22$ florins (the price in the table).",
+            "AC $= \\tfrac{86}{5} = 17.2$ florins.",
+            "Profit $= (22 - 17.2) \\times 5 = 24$ florins. Check: $110 - 86 = 24$.",
+            "AR > AC, so it is abnormal profit."
+          ],
+          "answer": "$\\text{Profit} = 24\\text{ florins}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(Rational(110,5) - Rational(86,5))*5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ferry-ac",
+          "prompt": "A ferry in Corvane carries 400 passengers a day at 15 florins each. Its total cost, including normal profit, is 6,800 florins a day. What is its average cost per passenger, in florins?",
+          "hint": "Average cost spreads total cost over every unit of output.",
+          "answer": {
+            "value": 17,
+            "tolerance": 0
+          },
+          "explain": "AC = 6,800 ÷ 400 = 17 florins. The fare (AR) is 15, so AR < AC: a loss.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6800/400",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mc-sixth",
+          "prompt": "Using the pottery table, what is the marginal cost of the sixth pot, in florins?",
+          "hint": "Marginal cost is a change in total cost between neighbouring outputs.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "MC = 108 − 86 = 22 florins. 108 ÷ 6 = 18 is the average cost, not the marginal cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "108-86",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-normal-profit",
+          "prompt": "A bookshop's total revenue this year exactly equals its total cost, which includes normal profit. Which statement is correct?",
+          "hint": "What is already inside total cost?",
+          "options": [
+            {
+              "text": "it earns normal profit, so the owner has no reason to leave",
+              "correct": true
+            },
+            {
+              "text": "it earns no profit, so the owner will close it",
+              "correct": false
+            },
+            {
+              "text": "it earns abnormal profit, because revenue covers all costs",
+              "correct": false
+            }
+          ],
+          "explain": "TC includes normal profit, so TR = TC (AR = AC) means the owner earns as much as in their next best use.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it earns normal profit, so the owner has no reason to leave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profit-max",
+      "heading": "Profit maximization: MC = MR",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Should the workshop make one more pot a day? Only if that pot adds more to revenue than to cost."
+        },
+        {
+          "type": "text",
+          "text": "This is [[marginal-analysis|marginal analysis]], assuming [[profit-maximization|profit maximization]] ({{lesson:2.5}}). If MR > MC, one more unit adds to profit, so produce it. If MC > MR, the last unit cut profit, so produce less."
+        },
+        {
+          "type": "text",
+          "text": "So profit is greatest where MC = MR, in every market structure (where MC rises through MR)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Profit-maximizing output: } \\text{MC} = \\text{MR} \\\\ \\text{MC: marginal cost; MR: marginal revenue; true for every firm in every market structure,} \\\\ \\text{where MC rises through MR; in a table, produce each unit whose MR is at least its MC}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-profit-max-table",
+          "question": "Using the pottery table, find the workshop's profit-maximizing output by comparing MR and MC, and calculate its profit at that output. [4]",
+          "steps": [
+            "MR of pots 1 to 6 (changes in TR): 30, 26, 22, 18, 14, 10 florins.",
+            "MC of pots 1 to 6 (changes in TC): 16, 12, 10, 12, 16, 22 florins.",
+            "Pot 4: MR 18 > MC 12, so it adds 6 florins of profit. Pot 5: MR 14 < MC 16, so it would cut profit by 2. Stop at 4 pots.",
+            "Profit $= 96 - 70 = 26$ florins. Check: profits at 3, 4 and 5 pots are 20, 26 and 24.",
+            "AR $= 24$ > AC $= \\tfrac{70}{4} = 17.5$, so it is abnormal profit."
+          ],
+          "answer": "$\\text{Profit} = 26\\text{ florins}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "96-70",
+            "dp": 0
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-18-profit-max",
+          "alt": "Profit maximization by a firm with market power. Vertical axis: costs, revenue in dollars. Horizontal axis: output in units per day. Average revenue, labelled AR = D, slopes down from 60 dollars and meets the output axis at 60 units. Marginal revenue, MR, starts at the same point and is twice as steep, meeting the output axis at 30 units. Marginal cost, MC, is U-shaped: it falls to a minimum near 10 units and then rises steeply. Average cost, AC, is U-shaped, and MC cuts it at its lowest point, near 25 units. MC equals MR at an output of 20 units, where MR is 20 dollars. A dotted line rises from 20 units to AR, giving a price of 40 dollars. At 20 units AC is 28 dollars. Shaded rectangle a runs from 0 to 20 units and from AC of 28 dollars up to AR of 40 dollars: the firm's abnormal profit, 12 dollars a unit on 20 units.",
+          "caption": "MC = MR at 20 units; the price, 40 dollars, is read from AR above that output; rectangle a, between AR and AC, is abnormal profit."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: costs, revenue and output. AR = D sloping down; MR from the same point, twice as steep."
+        },
+        {
+          "type": "text",
+          "text": "2. U-shaped MC and AC, with MC cutting AC at its lowest point."
+        },
+        {
+          "type": "text",
+          "text": "3. Where MC = MR, drop a dotted line to the output axis: the profit-maximizing output."
+        },
+        {
+          "type": "text",
+          "text": "4. From that output go up to AR, then across: the price. Mark AC at the same output."
+        },
+        {
+          "type": "text",
+          "text": "5. Shade the rectangle between the price and AC up to that output: abnormal profit (a loss if AC is above AR)."
+        },
+        {
+          "type": "check",
+          "id": "check-figure-profit",
+          "prompt": "Using the figure, what is the firm's abnormal profit per day, in dollars?",
+          "hint": "Profit per unit is the gap between AR and AC at the chosen output.",
+          "answer": {
+            "value": 240,
+            "tolerance": 0
+          },
+          "explain": "At 20 units, AR = 40 and AC = 28, so profit = (40 − 28) × 20 = 240 dollars: rectangle a.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(40-28)*20",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-price",
+          "prompt": "Using the figure, what price, in dollars, does the firm charge?",
+          "hint": "Find the output first, then go up to the curve buyers respond to.",
+          "options": [
+            {
+              "text": "$40$",
+              "correct": true
+            },
+            {
+              "text": "$20$",
+              "correct": false
+            },
+            {
+              "text": "$28$",
+              "correct": false
+            }
+          ],
+          "explain": "MC = MR at 20 units, and AR there is 60 − 20 = 40. 20 is the height of MC = MR, and 28 is AC.",
+          "verify": {
+            "kind": "exact",
+            "truth": "60-20"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loss-table",
+          "prompt": "A bicycle-repair shop in Corvane produces where MC = MR. Using its data at that output, calculate its profit per week, in florins. Use a minus sign for a loss.\n\n$\\begin{array}{l|c} \\text{At the MC = MR output} & \\text{Value} \\\\ \\hline \\text{Output (repairs per week)} & 30 \\\\ \\text{MC = MR (florins)} & 16 \\\\ \\text{AR (florins)} & 21 \\\\ \\text{AC (florins)} & 24 \\end{array}$",
+          "hint": "Profit per unit is AR − AC. Which row is the price?",
+          "answer": {
+            "value": -90,
+            "tolerance": 0
+          },
+          "explain": "Profit = (AR − AC) × Q = (21 − 24) × 30 = −90 florins: a loss of 90 florins a week. On a diagram it is the rectangle from AR up to AC over 30 repairs. Using MR (16) in place of AR overstates the loss.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(21-24)*30",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-price-maker",
+          "question": "Using a diagram, explain how a firm with market power chooses the output and price that maximize its profit. [4]",
+          "steps": [
+            "Draw the figure above, every curve labelled, then write one marking point per sentence. A diagram or an explanation alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "The diagram shows AR = D, MR below it, MC and AC. Below the output where MC = MR, each extra unit has MR > MC, so it raises profit; beyond it MC > MR, so extra units lower profit. So the firm produces where MC = MR and charges the price on the AR curve above that output. AR is above AC there, so it earns abnormal profit, the shaded rectangle between AR and AC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "produce where MC = MR because MR > MC before and MC > MR after; price from AR at that output; AR > AC gives abnormal profit rectangle",
+            "requires": [
+              [
+                "MC = MR"
+              ],
+              [
+                "MR > MC"
+              ],
+              [
+                "MC > MR"
+              ],
+              [
+                "AR curve",
+                "demand curve"
+              ],
+              [
+                "abnormal profit"
+              ],
+              [
+                "rectangle",
+                "shaded"
+              ]
+            ],
+            "forbids": [
+              "price where MC = MR"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "short run",
+          "statement": "In microeconomics, the period in which at least one factor of production is fixed, so firms cannot change their scale of production or enter or leave the industry.",
+          "plain": "Too soon to open a new firm."
+        },
+        {
+          "type": "definition",
+          "term": "long run",
+          "statement": "In microeconomics, the period in which all factors of production are variable, so firms can change their scale and enter or leave the industry.",
+          "plain": "Long enough for firms to arrive and close."
+        },
+        {
+          "type": "text",
+          "text": "In the short run, any firm can earn abnormal profit, normal profit or a loss. The long run depends on barriers to entry."
+        },
+        {
+          "type": "text",
+          "text": "Low barriers (perfect and monopolistic competition). Abnormal profit attracts new firms. In perfect competition entry shifts industry supply right, so the market price falls; in monopolistic competition entrants take customers, so each firm's demand shifts left. Either way price falls until AR = AC: only normal profit is left. Losses work in reverse, through exit."
+        },
+        {
+          "type": "text",
+          "text": "High barriers (oligopoly, monopoly). New firms can't get in, so abnormal profit can last into the long run. Details: {{lesson:2.19}}, {{lesson:2.20}} and {{lesson:2.21}}."
+        },
+        {
+          "type": "check",
+          "id": "check-broken-chain",
+          "prompt": "A student writes: \"Cafés in a town earn abnormal profit, so in the long run they earn only normal profit.\" Which link is missing?",
+          "hint": "What makes the profit disappear?",
+          "options": [
+            {
+              "text": "low barriers let new cafés enter, so each café's demand and price fall until AR = AC",
+              "correct": true
+            },
+            {
+              "text": "the government taxes the abnormal profit away",
+              "correct": false
+            },
+            {
+              "text": "consumers stop buying coffee in the long run",
+              "correct": false
+            }
+          ],
+          "explain": "Entry is the mechanism. With high barriers it breaks, and abnormal profit can last.",
+          "verify": {
+            "kind": "choice",
+            "truth": "low barriers let new cafés enter, so each café's demand and price fall until AR = AC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "market-power",
+      "heading": "Market power: price takers and price makers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A potato farmer who asks 10% above the market price sells nothing: buyers go to the next farm. A famous trainer brand can raise its price and still sell plenty."
+        },
+        {
+          "type": "definition",
+          "term": "market power",
+          "statement": "A firm's ability to influence the price of its product, for example by changing how much it sells.",
+          "plain": "How much say a firm has over its own price."
+        },
+        {
+          "type": "text",
+          "text": "A perfectly competitive firm is too small to affect the market price, so it sells all it wants at that price and nothing above it: a [[price-taker|price taker]]. Each extra unit adds the price to revenue, so P = D = AR = MR, one horizontal line."
+        },
+        {
+          "type": "figure",
+          "id": "2-18-price-taker",
+          "alt": "A price taker's demand curve. Vertical axis: price, revenue in dollars. Horizontal axis: output in kilograms per day. The market price is 8 dollars. The firm's demand curve is a horizontal line at 8 dollars, labelled P = D = AR = MR: the firm can sell any output it can produce at 8 dollars, and each extra kilogram adds 8 dollars to revenue. Dotted lines mark outputs of 100 and 200 kilograms, both sold at the same price of 8 dollars.",
+          "caption": "A price taker sells 100 kg or 200 kg at the same 8 dollars, so each extra kilogram adds 8 dollars to revenue."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: axes price, revenue and output; one horizontal line at the market price, labelled P = D = AR = MR. The market diagram that sets the price is in {{lesson:2.19}}."
+        },
+        {
+          "type": "text",
+          "text": "A [[price-maker|price maker]] faces a downward-sloping AR curve. To sell one more unit it must cut its price on all its units, so MR is below the price. In the pottery table, going from 3 to 4 pots, TR rises from 78 to 96: MR is 18 florins, below the new price of 24."
+        },
+        {
+          "type": "text",
+          "text": "[[imperfect-competition|Imperfect competition]] (monopolistic competition, oligopoly) means price makers with some market power; a monopoly has the most. More close substitutes make a firm's demand more price elastic and its power smaller."
+        },
+        {
+          "type": "check",
+          "id": "check-mr-bakery",
+          "prompt": "A bakery can sell 10 cakes a day at 15 florins each, or 11 at 14 florins each. What is the marginal revenue of the 11th cake, in florins?",
+          "hint": "Work out total revenue at each output first.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "TR rises from 150 to 154, so MR = 4 florins, far below the price of 14: the price is cut on the first 10 cakes too.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "11*14 - 10*15",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Firm} & \\text{Price at 100 units (florins)} & \\text{Price at 200 units (florins)} \\\\ \\hline \\text{A} & 8 & 8 \\\\ \\text{B} & 8 & 6 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-taker-table",
+          "prompt": "Using the table, which statement is correct?",
+          "hint": "Does the firm have to cut its price to sell more?",
+          "options": [
+            {
+              "text": "firm A is a price taker, so its MR equals its price",
+              "correct": true
+            },
+            {
+              "text": "firm B is a price taker, because it sells more as its price falls",
+              "correct": false
+            },
+            {
+              "text": "firm A has more market power, because its price stays high",
+              "correct": false
+            }
+          ],
+          "explain": "Firm A sells twice as much at the same price, so P = AR = MR. Firm B must cut its price to sell more: a price maker, with MR below price.",
+          "verify": {
+            "kind": "choice",
+            "truth": "firm A is a price taker, so its MR equals its price"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-mr-ar",
+          "question": "Explain why marginal revenue equals price for a price taker but is less than price for a price maker. [4]",
+          "steps": [
+            "Give each firm its demand curve, then follow one extra unit through to total revenue."
+          ],
+          "answer": "A price taker can sell any output at the market price, so its demand curve is horizontal. Each extra unit adds exactly the price to total revenue, so P = AR = MR. A price maker faces a downward-sloping demand curve, so to sell one more unit it must lower its price. The lower price applies to all the units it was already selling, so MR is less than the price.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price taker: horizontal demand, extra unit adds the price, P = AR = MR; price maker: downward-sloping demand, must cut price on all units, so MR below price",
+            "requires": [
+              [
+                "horizontal"
+              ],
+              [
+                "P = AR = MR"
+              ],
+              [
+                "downward-sloping"
+              ],
+              [
+                "lower its price"
+              ],
+              [
+                "all the units"
+              ],
+              [
+                "less than the price"
+              ]
+            ],
+            "forbids": [
+              "MR is above"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Do firms really maximize profit? Other objectives: {{lesson:2.5}}; market power, good or bad: {{lesson:2.22}}; technique: {{lesson:5.2}}, {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Information. MC = MR needs data few firms have, so many add a fixed mark-up to average cost, a [[rule-of-thumb|rule of thumb]]."
+        },
+        {
+          "type": "text",
+          "text": "2. Other objectives. [[market-share|Market share]], growth, [[satisficing|satisficing]] or [[corporate-social-responsibility|corporate social responsibility (CSR)]] can come before profit."
+        },
+        {
+          "type": "text",
+          "text": "3. Short run versus long run. Low prices now can win customers or deter entrants and raise profit later, so it may be long-run profit maximization."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, Amazon. Its 1997 letter to shareholders said it would invest for long-term market leadership rather than short-term profitability."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, Patagonia. On 14 September 2022 the founding family gave away the US clothing firm: a trust holds the voting shares and a nonprofit, the Holdfast Collective, the rest, and receives the profits not reinvested."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Pots per day} & \\text{TR (florins)} & \\text{TC (florins)} & \\text{Profit (florins)} \\\\ \\hline 4 & 96 & 70 & 26 \\\\ 6 & 120 & 108 & 12 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-objective-table",
+          "prompt": "The pottery workshop (table above) chooses 6 pots a day instead of 4. Which objective best explains this?",
+          "hint": "Compare what rises and what falls between 4 and 6 pots.",
+          "options": [
+            {
+              "text": "it gives up some profit to sell more and win market share",
+              "correct": true
+            },
+            {
+              "text": "it maximizes profit, because total revenue is highest",
+              "correct": false
+            },
+            {
+              "text": "it makes a loss, because total cost rises",
+              "correct": false
+            }
+          ],
+          "explain": "TR rises but profit falls from 26 to 12 florins: profit traded for sales. Profit is still positive, so it is not a loss.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it gives up some profit to sell more and win market share"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, discuss the extent to which firms aim to maximize profit. [15]",
+          "steps": [
+            "Plan. Define profit maximization, MC and MR. Diagram: MC = MR output and price from AR, plus a larger, lower-profit output. For: rational producers, owners demand profit, losses can't last. Against: information, market share (Amazon), mission-led owners (Patagonia), CSR. Write one evaluation paragraph and the judgement in full (below)."
+          ],
+          "answer": "Evaluation paragraph: Many firms trade some profit for other aims. In its 1997 letter, Amazon put long-term market leadership ahead of short-term profitability and it made no annual profit until 2003. That may still be profit maximization in the long run, if market share later brings economies of scale. Patagonia is a stronger challenge: since 2022 a nonprofit receives the profits not reinvested, so the founding family gave up its claim on the profit. (Top band: balanced evaluation, examples developed.) Judgement: most firms aim for profit, because owners expect it and losses can't last. But few know MC and MR exactly, so exact profit maximization is a simplifying assumption, not a description of every firm. (Top band: a judgement that follows from the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Amazon 1997 long-term market leadership, possibly long-run profit maximization; Patagonia 2022 nonprofit receives profits; judgement: most firms aim for profit, exact maximization a simplifying assumption",
+            "requires": [
+              "Evaluation paragraph",
+              "Amazon",
+              "1997",
+              "long-term market leadership",
+              "in the long run",
+              "Patagonia",
+              "nonprofit",
+              "Judgement",
+              "Top band"
+            ],
+            "forbids": [
+              "firms always maximize profit"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A Paper 2 (g) answer must use the text. An invented extract:"
+        },
+        {
+          "type": "text",
+          "text": "Text C. Bubble-tea shops opened in Port Ardel three years ago, and the first ones had long queues. A shop needs only a small rented unit and two machines, and suppliers sell to anyone. There are now 60 shops, many offering discounts and new flavours. Two closed this year."
+        },
+        {
+          "type": "check",
+          "id": "check-text-evidence",
+          "prompt": "Which line of Text C is the best evidence that barriers to entry are low?",
+          "hint": "Barriers are about how hard it is to start.",
+          "options": [
+            {
+              "text": "a shop needs only a small rented unit and two machines",
+              "correct": true
+            },
+            {
+              "text": "the first shops had long queues",
+              "correct": false
+            },
+            {
+              "text": "two shops closed this year",
+              "correct": false
+            }
+          ],
+          "explain": "Low start-up costs mean anyone can enter. Queues show early abnormal profit and closures show losses: effects, not the barrier.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a shop needs only a small rented unit and two machines"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Using information from Text C and your knowledge of economics, discuss whether bubble-tea shops in Port Ardel will keep earning abnormal profit. [15]",
+          "steps": [
+            "Plan. Define abnormal profit and barriers to entry. Diagram: a shop's AR above AC, then AR shifting left until AR = AC ({{lesson:2.21}}). Quote the text as evidence in one paragraph, then the judgement."
+          ],
+          "answer": "Evaluation paragraph: The long queues suggest early abnormal profit, with AR above AC. But a shop needs only a small unit and two machines, so barriers to entry are low, and entry followed: 60 shops. Each shop's demand has fallen, and the discounts push prices towards AC. The closures suggest losses, so exit follows. This is monopolistic competition, and shops are differentiated: one with the best location may keep some abnormal profit for a while. (Top band: evaluation using the text's evidence.) Judgement: in the long run, entry and exit leave typical shops with only normal profit; a lasting difference, such as a prime location, may protect a few. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "queues show early abnormal profit; low barriers (small unit, two machines) bring entry to 60 shops; demand falls, discounts; closures show losses and exit; differentiation may protect a few; judgement normal profit in the long run",
+            "requires": [
+              "Evaluation paragraph",
+              "queues",
+              "two machines",
+              "barriers to entry are low",
+              "60 shops",
+              "discounts",
+              "closures",
+              "monopolistic competition",
+              "differentiated",
+              "Judgement",
+              "normal profit"
+            ],
+            "forbids": [
+              "high barriers to entry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Profit-maximizing output: } \\text{MC} = \\text{MR} \\\\ \\text{MC: marginal cost; MR: marginal revenue; true for every firm in every market structure,} \\\\ \\text{where MC rises through MR; in a table, produce each unit whose MR is at least its MC}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Profit} = \\text{TR} - \\text{TC} = (\\text{AR} - \\text{AC}) \\times Q \\\\ \\text{TR: total revenue; TC: total cost, including normal profit; AR, AC: average revenue and cost; } Q\\text{: output} \\\\ \\text{Profit} > 0 \\text{ (AR > AC): abnormal profit; } = 0 \\text{ (AR = AC): normal profit; } < 0 \\text{ (AR < AC): a loss}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{AR} = \\dfrac{\\text{TR}}{Q} \\qquad \\text{AC} = \\dfrac{\\text{TC}}{Q} \\qquad \\text{MR} = \\dfrac{\\Delta\\text{TR}}{\\Delta Q} \\qquad \\text{MC} = \\dfrac{\\Delta\\text{TC}}{\\Delta Q} \\\\ Q\\text{: output; } \\Delta\\text{: change in; AR equals the price when every unit sells at the same price} \\\\ \\text{A price taker has P = D = AR = MR; a price maker has MR below AR}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Market structures: perfect competition (very many small firms, no barriers to entry, identical product); monopolistic competition (many firms, low barriers, differentiated products); oligopoly (a few large firms, high barriers, interdependent); monopoly (one or one dominant firm, high barriers, no close substitutes)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Long run: where barriers to entry are low (perfect and monopolistic competition), entry removes abnormal profit and exit removes losses until AR = AC, leaving normal profit. Where barriers are high (oligopoly, monopoly), abnormal profit can last."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: profit maximization by a price maker. Axes Costs, revenue and Output; AR = D sloping down, MR below it (twice as steep if straight), U-shaped MC and AC. Output where MC = MR; price read from AR above it; if AR is above AC there, abnormal profit is the rectangle between AR and AC up to that output."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading the price off the MC = MR point. That point gives the output; the price is on AR directly above it.",
+    "Saying a firm with TR = TC makes no profit and will close. Total cost includes normal profit, so it earns normal profit and stays.",
+    "Choosing the output where MR = 0 or where AR − AC is largest. MR = 0 maximizes revenue; total profit is greatest where MC = MR.",
+    "Calling any market with many firms perfect competition. With differentiated products it is monopolistic competition.",
+    "Drawing MR on top of AR for a price maker. MR lies below AR, twice as steep if AR is straight; only a price taker has AR = MR."
+  ],
+  "examTips": [
+    "\"Define\" a market structure (Paper 2 (a), 2 marks): give the number of firms, the barriers to entry and the type of product.",
+    "\"Calculate\" profit, AR, AC, MR or MC (Paper 2 (b), Paper 3 (a)): write the formula with its numbers, then the answer with its currency. MR and MC use the change between neighbouring outputs.",
+    "Paper 1 (a), 10 marks, on why abnormal profit lasts or not: draw MC = MR with the price from AR and the profit rectangle, then write the chain through barriers to entry, entry and AR = AC. Technique: {{lesson:5.2}}."
+  ],
+  "readingMinutes": 31
+}

@@ -26,6 +26,12 @@ describe.skipIf(!python)("mathparse.py", () => {
     expect(run.status).toBe(0);
   });
 
+  it("passes scripts/notes/test_cs.py (Boolean parser, base numerals, running code for output checks)", () => {
+    const run = spawnSync(python!, [resolve(process.cwd(), "scripts/notes/test_cs.py")], { encoding: "utf8" });
+    expect(run.stdout.split("\n").filter((line) => line.startsWith("FAIL")), run.stdout + run.stderr).toEqual([]);
+    expect(run.status).toBe(0);
+  });
+
   it("passes scripts/notes/test_stats.py (GDC statistics, distributions, tests and TVM helpers in truths)", () => {
     const run = spawnSync(python!, [resolve(process.cwd(), "scripts/notes/test_stats.py")], { encoding: "utf8" });
     expect(run.stdout.split("\n").filter((line) => line.startsWith("FAIL")), run.stdout + run.stderr).toEqual([]);

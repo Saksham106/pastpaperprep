@@ -204,6 +204,36 @@
             "truth": "200000*0.012",
             "sf": 2
           }
+        },
+        {
+          "type": "check",
+          "id": "check-box-area-cm2",
+          "prompt": "A box of weight $45\\ \\text{N}$ rests on a table. Its base has an area of $180\\ \\text{cm}^2$. What pressure does it exert on the table, in Pa?",
+          "hint": "Pa means N/m². Which unit must each quantity be in before you divide?",
+          "options": [
+            {
+              "text": "$2500\\ \\text{Pa}$",
+              "correct": true
+            },
+            {
+              "text": "$25\\ \\text{Pa}$",
+              "correct": false
+            },
+            {
+              "text": "$0.25\\ \\text{Pa}$",
+              "correct": false
+            },
+            {
+              "text": "$0.81\\ \\text{Pa}$",
+              "correct": false
+            }
+          ],
+          "explain": "$A = 180\\ \\text{cm}^2 = \\frac{180}{10\\,000} = 0.0180\\ \\text{m}^2$, so $p = \\frac{45}{0.0180} = 2500\\ \\text{Pa}$. $0.25$ is the pressure in N/cm², not Pa. $25$ comes from dividing the area by 100 instead of 10 000, and $0.81$ from multiplying the force by the area.",
+          "verify": {
+            "kind": "exact",
+            "truth": "45/(180/10000)",
+            "unit": "Pa"
+          }
         }
       ]
     },
@@ -451,6 +481,10 @@
           "text": "Measured from the surface, $\\Delta h$ is the depth and $\\Delta p$ is the pressure due to the liquid alone. Between two points in the liquid, $\\Delta h$ is the vertical distance between them."
         },
         {
+          "type": "text",
+          "text": "The air above the liquid presses on its surface too. So the total pressure at a depth is the atmospheric pressure plus the pressure due to the liquid: $p_\\text{total} = p_\\text{atm} + \\rho g \\Delta h$. A question gives the atmospheric pressure when you need it."
+        },
+        {
           "type": "example",
           "id": "ex-diving-pool",
           "question": "A diving pool is filled with water of density $1000\\ \\text{kg/m}^3$ to a depth of $3.5\\ \\text{m}$. Calculate the pressure due to the water at the bottom of the pool. Take $g = 9.8\\ \\text{N/kg}$.",
@@ -488,6 +522,25 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-seabed-total-pressure",
+          "question": "A pressure sensor on the sea bed measures a total pressure of $2.5 \\times 10^5\\ \\text{Pa}$. Atmospheric pressure is $1.0 \\times 10^5\\ \\text{Pa}$ and the density of sea water is $1020\\ \\text{kg/m}^3$. Calculate the depth of the sea at this point. Take $g = 9.8\\ \\text{N/kg}$.",
+          "steps": [
+            "The sensor measures the total pressure, so take away the atmospheric pressure: $\\Delta p = 2.5 \\times 10^5 - 1.0 \\times 10^5 = 1.5 \\times 10^5\\ \\text{Pa}$.",
+            "Rearrange $\\Delta p = \\rho g \\Delta h$ for the depth: $\\Delta h = \\frac{\\Delta p}{\\rho g}$.",
+            "Substitute: $\\Delta h = \\frac{1.5 \\times 10^5}{1020 \\times 9.8} = 15.0$, in m.",
+            "Give 2 significant figures. Forgetting to subtract the atmospheric pressure gives $25\\ \\text{m}$, which is too deep."
+          ],
+          "answer": "$\\Delta h \\approx 15\\ \\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(2.5*10**5 - 1.0*10**5)/(1020*g)",
+            "sf": 2,
+            "unit": "m"
+          }
+        },
+        {
           "type": "mistake",
           "text": "Putting a depth in cm into $\\Delta p = \\rho g \\Delta h$. With $\\rho$ in kg/m³, the depth must be in metres for the answer to be in Pa."
         },
@@ -520,6 +573,22 @@
           "verify": {
             "kind": "numeric",
             "truth": "49000/(1000*g)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lake-total-pressure",
+          "prompt": "A fresh-water lake (density $1000\\ \\text{kg/m}^3$) is $18\\ \\text{m}$ deep. Atmospheric pressure is $1.0 \\times 10^5\\ \\text{Pa}$. What is the total pressure at the bottom of the lake, in Pa? Use $g = 9.8\\ \\text{N/kg}$ and give 2 significant figures.",
+          "hint": "Find the pressure due to the water, then think about what presses on the lake's surface.",
+          "answer": {
+            "value": 280000,
+            "tolerance": 5000
+          },
+          "explain": "Pressure due to the water: $\\Delta p = 1000 \\times 9.8 \\times 18 = 176\\,400\\ \\text{Pa}$. Total: $1.0 \\times 10^5 + 176\\,400 = 276\\,400 \\approx 2.8 \\times 10^5\\ \\text{Pa}$. Leaving out the atmospheric pressure gives $1.8 \\times 10^5\\ \\text{Pa}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.0*10**5 + 1000*g*18",
             "sf": 2
           }
         }
@@ -576,5 +645,5 @@
     "\"Explain\" an everyday example in linked steps: what stays the same (usually the force or weight), what changes (the area), what happens to the pressure, and what that does (sinks less, cuts more easily).",
     "For a liquid question, look only at the depth and the density of the liquid. Ignore the container's shape, the volume of liquid (except where it changes the depth) and the mass of any object in it."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 24
 }

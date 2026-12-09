@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "8.2",
+  "slug": "linked-lists",
+  "title": "Linked lists",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "A [[linked-list|linked list]] stores items in [[node|nodes]], each holding its data and a [[reference|reference]] to the next node. It grows, shrinks and reorders by changing references, not by moving data. You need to sketch its three types and their operations, and weigh them against arrays.",
+  "goals": [
+    {
+      "text": "Describe the structure of a [[singly-linked-list|singly linked list]]: nodes, data, references, the head and the null end.",
+      "bullets": [
+        "B4.1.2"
+      ]
+    },
+    {
+      "text": "Describe doubly and [[circular-linked-list|circular linked lists]], and choose the type that suits a scenario.",
+      "bullets": [
+        "B4.1.2"
+      ]
+    },
+    {
+      "text": "Sketch how [[traversal|traversal]], search, insertion and deletion change a linked list, and describe their steps without code.",
+      "bullets": [
+        "B4.1.2"
+      ]
+    },
+    {
+      "text": "Evaluate a linked list against an array for memory use and speed in a given scenario.",
+      "bullets": [
+        "B4.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.5",
+    "6.6",
+    "8.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "singly vs doubly linked list",
+    "circular linked list",
+    "linked list vs array",
+    "insert a node into a linked list",
+    "delete a node from a linked list",
+    "advantages and disadvantages of linked lists"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-array-index",
+      "prompt": "A Java array holds 1,000 numbers. How long does reading index 700 take, compared with index 3?",
+      "hint": "How does the computer find the address of a slot?",
+      "options": [
+        {
+          "text": "much longer: it steps through each slot from index 0",
+          "correct": false
+        },
+        {
+          "text": "the same time: one address calculation finds any slot",
+          "correct": true
+        },
+        {
+          "text": "it depends on the number stored there",
+          "correct": false
+        }
+      ],
+      "explain": "Slots sit side by side, so one calculation finds any slot. Stepping from index 0 is how a linked list reaches a position. Revise it in {{lesson:6.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same time: one address calculation finds any slot"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-traversal",
+      "prompt": "A loop visits every item of a list once, in order, adding each to a total. What is this called?",
+      "hint": "It touches every item.",
+      "options": [
+        {
+          "text": "a binary search",
+          "correct": false
+        },
+        {
+          "text": "a traversal",
+          "correct": true
+        },
+        {
+          "text": "a recursion",
+          "correct": false
+        }
+      ],
+      "explain": "Visiting every item once, in order, is a traversal. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a traversal"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-list-adt",
+      "prompt": "A program uses only the list ADT's operations: add, get and remove. Which statement is true?",
+      "hint": "What does an ADT hide from the code that uses it?",
+      "options": [
+        {
+          "text": "the list must be stored in an array",
+          "correct": false
+        },
+        {
+          "text": "it works whether the list is stored in an array or in linked nodes",
+          "correct": true
+        },
+        {
+          "text": "it must read the array inside the list",
+          "correct": false
+        }
+      ],
+      "explain": "An ADT fixes what the operations do, not how the data is stored, so either implementation works. Revise it in {{lesson:8.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it works whether the list is stored in an array or in linked nodes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "structure",
+      "heading": "Nodes and references",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A delivery van's stops are added, cancelled and swapped all day. Shifting later stops along an array each time is slow; a [[linked-list|linked list]] changes a reference or two instead."
+        },
+        {
+          "type": "definition",
+          "term": "linked list",
+          "statement": "A [[dynamic-data-structure|dynamic data structure]] that stores a sequence of items in nodes, where each node holds its data and a reference to the next node, so the order comes from the references, not from positions in memory.",
+          "plain": "A chain of nodes, each pointing to the next one."
+        },
+        {
+          "type": "definition",
+          "term": "node",
+          "statement": "One element of a linked list (or of a tree), holding a data item and one or more references to other nodes.",
+          "plain": "A box holding one item and its links."
+        },
+        {
+          "type": "definition",
+          "term": "reference",
+          "statement": "A value that holds the memory address of an object, so the program can reach the object through it; it is also called a pointer.",
+          "plain": "Where to find a node, not the node itself."
+        },
+        {
+          "type": "text",
+          "text": "An external [[reference|reference]], usually called `head`, refers to the first node. The last node's `next` reference is empty: `None` in Python, `null` in Java. That empty reference marks the end of the list."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-route-list",
+          "alt": "A singly linked list of four delivery stops, drawn left to right. A box labelled head has an arrow to the first node, Elm. An arrow labelled next goes from Elm to Kiln, then arrows go from Kiln to Moss and from Moss to Reed. An arrow goes from Reed to a rounded box labelled None or null, which marks the end of the list. Every arrow points to the right.",
+          "caption": "Figure 1: a delivery route as a singly linked list."
+        },
+        {
+          "type": "text",
+          "text": "Each [[node|node]] is made when needed and can sit anywhere in memory, not side by side like an array's slots ({{lesson:6.5}})."
+        },
+        {
+          "type": "text",
+          "text": "A linked list is one way to implement the list [[abstract-data-type|abstract data type (ADT)]] from {{lesson:8.1}}: the ADT says what the operations do, the linked list how items are stored."
+        },
+        {
+          "type": "text",
+          "text": "In code, a node is a small class. Below, the route in Figure 1 is built by hand."
+        },
+        {
+          "type": "code",
+          "id": "node-class",
+          "python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None    # reference to the next node; None marks the end\n",
+          "java": "class Node {\n    String data;\n    Node next;    // reference to the next node; null marks the end\n\n    Node(String data) {\n        this.data = data;\n        this.next = null;\n    }\n}\n",
+          "caption": "The node class used throughout the lesson."
+        },
+        {
+          "type": "code",
+          "id": "build-route",
+          "python": "elm = Node(\"Elm\")\nkiln = Node(\"Kiln\")\nmoss = Node(\"Moss\")\nreed = Node(\"Reed\")\nhead = elm          # head refers to the first node\nelm.next = kiln\nkiln.next = moss\nmoss.next = reed    # reed.next stays None\n",
+          "java": "Node elm = new Node(\"Elm\");\nNode kiln = new Node(\"Kiln\");\nNode moss = new Node(\"Moss\");\nNode reed = new Node(\"Reed\");\nNode head = elm;    // head refers to the first node\nelm.next = kiln;\nkiln.next = moss;\nmoss.next = reed;   // reed.next stays null\n",
+          "caption": "Building the route in Figure 1."
+        },
+        {
+          "type": "text",
+          "text": "To [[traversal|traverse]] the list, a temporary reference starts at `head` and follows `next` until it is empty. Every operation finds its node this way: there is no index to jump to."
+        },
+        {
+          "type": "code",
+          "id": "print-all",
+          "python": "def print_all(head):\n    current = head                  # start at the first node\n    while current is not None:      # stop after the last node\n        print(current.data)\n        current = current.next      # follow the reference\n",
+          "java": "static void printAll(Node head) {\n    Node current = head;               // start at the first node\n    while (current != null) {          // stop after the last node\n        System.out.println(current.data);\n        current = current.next;        // follow the reference\n    }\n}\n",
+          "caption": "Traversal: print every stop in order."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `print_all(head)` (Java: `printAll(head)`) on Figure 1. $\\begin{array}{c|c} \\text{current} & \\text{Output} \\\\ \\hline \\text{node Elm} & \\text{\"Elm\"} \\\\ \\text{node Kiln} & \\text{\"Kiln\"} \\\\ \\text{node Moss} & \\text{\"Moss\"} \\\\ \\text{node Reed} & \\text{\"Reed\"} \\\\ \\text{None / null} & \\end{array}$ The loop ends when `current` is empty."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-singly",
+          "question": "A delivery app stores each driver's stops in a singly linked list. Describe how the stops are stored. [3]",
+          "steps": [
+            "Say what one node holds.",
+            "Say how the program finds the first node, and how it knows where the list ends."
+          ],
+          "answer": "Each stop is stored in its own node, which holds the stop's data and a reference to the next node. An external reference, head, refers to the node of the first stop. The last node's next reference is null, which marks the end of the list.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "node holds data and a reference to the next node; head refers to the first node; last node's next is null",
+            "requires": [
+              [
+                "its own node",
+                "a node"
+              ],
+              "reference to the next node",
+              "head",
+              [
+                "null",
+                "None"
+              ]
+            ],
+            "forbids": [
+              "side by side",
+              "contiguous"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-move-head",
+          "prompt": "The route in Figure 1 is built with the code above. Then `head = kiln` runs (Java: `head = kiln;`), followed by `print_all(head)` (Java: `printAll(head);`). What is printed?",
+          "hint": "`head` is just a reference. Where does the traversal start now?",
+          "options": [
+            {
+              "text": "Elm Kiln Moss Reed",
+              "correct": false
+            },
+            {
+              "text": "Kiln Moss Reed",
+              "correct": true
+            },
+            {
+              "text": "Kiln",
+              "correct": false
+            },
+            {
+              "text": "Elm Moss Reed",
+              "correct": false
+            }
+          ],
+          "explain": "`head` now refers to Kiln, so the traversal starts there; nothing refers to Elm, so it is skipped. \"Elm Kiln Moss Reed\" treats `head` as fixed; \"Kiln\" ignores Kiln's unchanged link; \"Elm Moss Reed\" confuses moving `head` with deleting Kiln.",
+          "verify": {
+            "kind": "output",
+            "truth": "print-all",
+            "uses": [
+              "node-class",
+              "build-route"
+            ],
+            "python": "head = kiln\nprint_all(head)",
+            "java": "head = kiln;\nprintAll(head);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-count",
+          "question": "Using the node class above, construct a method `count_nodes(head)` (Java: `countNodes(Node head)`) that returns how many nodes a singly linked list holds. Don't use a built-in length function. [4]",
+          "steps": [
+            "Start a counter at 0 and a temporary reference at `head`.",
+            "Loop until the reference is empty, adding 1 and moving on each pass; return the counter. The full answer is in the code block below."
+          ],
+          "answer": "The code below earns all 4 marks: 1 for `count` at 0 and `current` at `head`; 1 for looping while `current` is not None (Java: not null); 1 for adding 1 and moving to `current.next` each pass; 1 for returning `count` after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "counter 0 and current = head; loop while not null; count + 1 and current = current.next; return count",
+            "requires": [
+              "count",
+              "current.next",
+              [
+                "not None",
+                "not null"
+              ],
+              "returning"
+            ],
+            "forbids": [
+              "len(",
+              ".size()"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "count-nodes",
+          "python": "def count_nodes(head):\n    count = 0\n    current = head\n    while current is not None:\n        count = count + 1\n        current = current.next\n    return count\n",
+          "java": "static int countNodes(Node head) {\n    int count = 0;\n    Node current = head;\n    while (current != null) {\n        count = count + 1;\n        current = current.next;\n    }\n    return count;\n}\n",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-count-after",
+          "prompt": "The route in Figure 1 is built. Then `kiln.next = reed` runs (Java: `kiln.next = reed;`). What does `print(count_nodes(head))` (Java: `System.out.println(countNodes(head));`) print?",
+          "hint": "Follow the references from `head` after the change.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Kiln now refers straight to Reed, so the traversal visits Elm, Kiln and Reed: 3 nodes. Nothing refers to Moss, so it is never reached.",
+          "verify": {
+            "kind": "output",
+            "truth": "count-nodes",
+            "uses": [
+              "node-class",
+              "build-route"
+            ],
+            "python": "kiln.next = reed\nprint(count_nodes(head))",
+            "java": "kiln.next = reed;\nSystem.out.println(countNodes(head));"
+          }
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "Singly, doubly and circular linked lists",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A playlist needs Next and Previous buttons. With forward links only, as in a [[singly-linked-list|singly linked list]], Previous walks from the head again; a second reference in each node fixes that."
+        },
+        {
+          "type": "definition",
+          "term": "singly linked list",
+          "statement": "A linked list in which each node holds one reference, to the next node, so it can be traversed in one direction only, starting from the head.",
+          "plain": "One-way links."
+        },
+        {
+          "type": "definition",
+          "term": "doubly linked list",
+          "statement": "A linked list in which each node holds two references, one to the next node and one to the previous node, so it can be traversed in both directions.",
+          "plain": "Links both ways."
+        },
+        {
+          "type": "text",
+          "text": "A [[doubly-linked-list|doubly linked list]] usually keeps two external references: `head` refers to the first node and `tail` to the last. The first node's `prev` reference is null, and the last node's `next` reference is null."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-doubly-songs",
+          "alt": "A doubly linked list of three songs, drawn left to right: Aria, Bolero and Canon. A box labelled head above Aria has an arrow down to Aria, and a box labelled tail above Canon has an arrow down to Canon. Aria and Bolero are joined by a two-headed arrow labelled next and prev, and so are Bolero and Canon. An arrow labelled prev goes left from Aria to a rounded box labelled null, and an arrow labelled next goes right from Canon to another rounded box labelled null.",
+          "caption": "Figure 2: a playlist as a doubly linked list."
+        },
+        {
+          "type": "text",
+          "text": "The cost: an extra reference per node, and both directions to update on every change. The gain: moving backwards in one step."
+        },
+        {
+          "type": "definition",
+          "term": "circular linked list",
+          "statement": "A linked list in which the last node's next reference refers back to the first node instead of being null, so following the references loops round the list without end.",
+          "plain": "The chain closes into a ring."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-circular-turns",
+          "alt": "A circular singly linked list of four players in a board game's turn order, arranged in a square. Ines is top left, Kofi top right, Lena bottom right and Omar bottom left. Arrows go from Ines to Kofi, from Kofi down to Lena, from Lena to Omar, and from Omar up to Ines, so the links form a loop with no null. A box labelled head on the left has an arrow to Ines, and a box labelled tail on the left has an arrow to Omar. The arrow from Omar back to Ines is labelled last node's next is the first node.",
+          "caption": "Figure 3: a board game's turn order as a circular singly linked list."
+        },
+        {
+          "type": "text",
+          "text": "No reference in a [[circular-linked-list|circular list]] is null, so a traversal stops when it gets back to its start node, usually the head. A circular list can also be doubly linked: then the first node's `prev` refers to the last node."
+        },
+        {
+          "type": "text",
+          "text": "A `tail` reference is handy here, because `tail.next` is the head. Round robin scheduling ({{lesson:1.13}}) loops like this too."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{type} & \\text{references per node} & \\text{suits} \\\\ \\hline \\text{singly} & \\text{next} & \\text{data read forwards only: a print queue, a route} \\\\ \\text{doubly} & \\text{next and prev} & \\text{moving both ways: browser back and forward, undo and redo} \\\\ \\text{circular} & \\text{last node's next is the first} & \\text{taking turns without end: players, time slices} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-doubly",
+          "question": "A photo-editing app keeps its undo history in a doubly linked list. Describe how the history is stored. [4]",
+          "steps": [
+            "Say what one node holds, naming both references.",
+            "Say which external references the list keeps, and how each end is marked."
+          ],
+          "answer": "Each edit is stored in a node that holds the edit's data and two references. One reference refers to the next node and the other to the previous node. The external reference head refers to the first node and tail refers to the last node. The first node's previous reference is null and the last node's next reference is null.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "node: data, next and previous references; head and tail; null at both ends",
+            "requires": [
+              "two references",
+              "next node",
+              "previous node",
+              "head",
+              "tail",
+              "null"
+            ],
+            "forbids": [
+              "contiguous",
+              "side by side"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-type",
+          "prompt": "A train display shows one station at a time: Left shows the station before, Right the station after. The line has two ends. Which structure suits it best?",
+          "hint": "Which buttons must work in one step, and does the line loop?",
+          "options": [
+            {
+              "text": "a singly linked list",
+              "correct": false
+            },
+            {
+              "text": "a doubly linked list",
+              "correct": true
+            },
+            {
+              "text": "a circular linked list",
+              "correct": false
+            },
+            {
+              "text": "a stack",
+              "correct": false
+            }
+          ],
+          "explain": "Left and Right each need one step, so nodes need `next` and `prev`. A singly linked list makes Left walk from the head; a circular list would wrap past the line's two ends; a stack only reaches its top.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a doubly linked list"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-circular-loop",
+          "prompt": "Starting at `head`, a loop prints each name in Figure 3 and moves `current` to `current.next` while `current is not None` (Java: `current != null`). What happens?",
+          "hint": "Is any `next` reference in Figure 3 ever empty?",
+          "options": [
+            {
+              "text": "it prints each player once and stops after Omar",
+              "correct": false
+            },
+            {
+              "text": "it never ends: Ines, Kofi, Lena and Omar repeat forever",
+              "correct": true
+            },
+            {
+              "text": "it stops at once, because head is null",
+              "correct": false
+            },
+            {
+              "text": "it prints every player except Omar",
+              "correct": false
+            }
+          ],
+          "explain": "Omar's `next` refers back to Ines, so `current` is never empty and the loop never stops: stop when `current` is back at `head` instead. Stopping after Omar needs a null end; `head` refers to Ines, not null; nothing skips Omar.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it never ends: Ines, Kofi, Lena and Omar repeat forever"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "heading": "Sketching traversal, search, insertion and deletion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The driver must add a stop at Lark between Kiln and Moss, then cancel Moss. On paper, each change is a few redrawn arrows."
+        },
+        {
+          "type": "text",
+          "text": "[[traversal|Traversal]]. Follow `next` from `head`, as `print_all` does, and stop at null (in a circular list, when back at `head`). Every node is visited once, so a traversal is O(n)."
+        },
+        {
+          "type": "text",
+          "text": "Search. Traverse from `head`, comparing each node's data with the target. Stop when they match (found) or the reference becomes null (not in the list). This linear search is O(n) in the worst case. Binary search doesn't help, even on sorted data: reaching the middle node means following links one by one, so it is still O(n)."
+        },
+        {
+          "type": "text",
+          "text": "Trace of a search of Figure 1 for \"Moss\". $\\begin{array}{c|c|c} \\text{current} & \\text{data = \"Moss\"?} & \\text{Output} \\\\ \\hline \\text{node Elm} & \\text{no} & \\\\ \\text{node Kiln} & \\text{no} & \\\\ \\text{node Moss} & \\text{yes} & \\text{\"found\"} \\end{array}$ A search for \"Pine\" would compare all four nodes, reach null and report that it is not in the list."
+        },
+        {
+          "type": "text",
+          "text": "Insertion after a [[node|node]]. To add Lark after Kiln (Figure 4): 1. Search for Kiln, and call that node `previous`. 2. Make a new node holding Lark. 3. Set the new node's `next` to `previous.next`, so Lark refers to Moss. 4. Set `previous.next` to the new node. No other node moves."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-insert-lark",
+          "alt": "Inserting Lark into the route Elm, Kiln, Moss, Reed. The four nodes sit in a row: head has an arrow to Elm, Elm has an arrow to Kiln, Moss has an arrow to Reed, and Reed has an arrow to a rounded box labelled null. The old arrow from Kiln to Moss is dashed and labelled old link. A new node labelled Lark, new node, sits below, between Kiln and Moss. An arrow labelled step 3 goes from Lark up to Moss, and an arrow labelled step 4 goes from Kiln down to Lark. Following the arrows from head now gives Elm, Kiln, Lark, Moss, Reed.",
+          "caption": "Figure 4: inserting Lark after Kiln. Steps 3 and 4 are the two reference changes."
+        },
+        {
+          "type": "text",
+          "text": "Order matters. If step 4 runs first, Kiln's link to Moss is overwritten before Lark copies it, and the rest of the list is lost. At the front, `head` plays the part of `previous.next`. At the end, a traversal finds the last node, unless a `tail` reference is kept."
+        },
+        {
+          "type": "text",
+          "text": "Deletion. To cancel Moss (Figure 5), traverse with two references, `previous` and `current`, until `current` holds Moss. Then set `previous.next` to `current.next`, so Lark refers to Reed. Once nothing refers to Moss, the garbage collector can free it. Deleting the first node is one step: `head` becomes `head.next`."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-delete-moss",
+          "alt": "Deleting Moss from the route Elm, Kiln, Lark, Moss, Reed. Head has an arrow to Elm, Elm to Kiln, and Kiln to Lark, which is labelled previous. The node Moss, labelled current, sits lower down. A dashed arrow goes from Lark down to Moss and a dashed arrow goes from Moss up to Reed: these are the old links. A solid arrow labelled new link goes straight from Lark to Reed, skipping Moss. Reed has an arrow to a rounded box labelled null.",
+          "caption": "Figure 5: deleting Moss. Lark's `next` now skips straight to Reed."
+        },
+        {
+          "type": "text",
+          "text": "In a doubly linked list, inserting between two nodes sets four references: the new node's `next` and `prev`, the node before's `next` and the node after's `prev`. In a circular list, changing the first node also updates the last node's `next`, so the ring stays closed."
+        },
+        {
+          "type": "example",
+          "id": "ex-steps-delete",
+          "question": "Without writing code, describe the steps to delete the node holding a given value from a singly linked list. The value may be in any node, or in none. [6]",
+          "steps": [
+            "Name the two references and where each starts, then the loop with both ways it stops.",
+            "Handle the three outcomes: not found, the first node, any other node."
+          ],
+          "answer": "Set a temporary reference, current, to head, and a second reference, previous, to null. Repeat while current is not null: if current's data equals the value, stop the loop; otherwise set previous to current and move current to current's next. If the loop ends with current null, the value is not in the list, so report that and change nothing. If previous is still null, the value is in the first node, so set head to head's next. Otherwise set previous's next to current's next, so the list skips the deleted node.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current from head, previous null; repeat while current not null until found; not found; first node: head = head.next; else previous.next = current.next",
+            "requires": [
+              "current, to head",
+              "Repeat while current is not null",
+              "not in the list",
+              "first node",
+              "set head to head's next",
+              "previous's next to current's next"
+            ],
+            "forbids": [
+              "shift"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-steps-insert-ordered",
+          "question": "A quiz app keeps its leaderboard in a singly linked list in descending order of score, highest first. Each node holds a name, a score and next. Without writing code, describe the steps to insert a new player's node so the order is kept. A new player goes behind anyone with the same score, and the list holds at least one node. [6]",
+          "steps": [
+            "Walk with two references until current reaches the first node with a lower score than the new one, or the end.",
+            "Copy the old link into the new node, then relink; at the front, head changes too."
+          ],
+          "answer": "Set a temporary reference, current, to head, and a second reference, previous, to null. Repeat while current is not null and current's score is at least the new node's score: set previous to current and move current to current's next. If previous is still null, the new node belongs at the front, so set the new node's next to head, then set head to the new node. Otherwise set the new node's next to previous's next, then set previous's next to the new node. If the loop reached the end, previous is the last node and current is null, so the same two steps add the new node at the end with next null.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current from head, previous null; advance while current not null and current.score >= new.score; front: new.next = head, head = new; else new.next = previous.next, previous.next = new; end case covered",
+            "requires": [
+              "current, to head",
+              "previous, to null",
+              "Repeat while current is not null",
+              "score is at least the new node's score",
+              "set the new node's next to head, then set head to the new node",
+              "set the new node's next to previous's next, then set previous's next to the new node",
+              "at the end"
+            ],
+            "forbids": [
+              "shift",
+              "sort the list",
+              "set previous's next to the new node, then"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-doubly",
+          "question": "Bolero is deleted from the doubly linked list in Figure 2. Then a new song, Dirge, is inserted at the end. Sketch the list after both operations, giving head, tail and each node's next and prev. [4]",
+          "steps": [
+            "Delete Bolero: Aria's next becomes Canon, and Canon's prev becomes Aria.",
+            "Insert Dirge at the end: its prev is Canon and its next is null; Canon's next becomes Dirge; tail moves to Dirge."
+          ],
+          "answer": "Head refers to Aria, and Aria's prev is null. Aria's next is Canon and Canon's prev is Aria. Canon's next is Dirge and Dirge's prev is Canon. Dirge's next is null, and tail refers to Dirge.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "head Aria; Aria <-> Canon <-> Dirge; null at both ends; tail Dirge",
+            "requires": [
+              "Head refers to Aria",
+              "Aria's next is Canon",
+              "Canon's prev is Aria",
+              "Canon's next is Dirge",
+              "Dirge's prev is Canon",
+              "Dirge's next is null",
+              "tail refers to Dirge"
+            ],
+            "forbids": [
+              "Aria's next is Bolero",
+              "tail refers to Canon"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-front-and-end",
+          "prompt": "The route in Figure 1 is built. Then these lines run: `pine = Node(\"Pine\")`, `pine.next = head`, `head = pine`, `moss.next = None` (Java: `Node pine = new Node(\"Pine\");`, `pine.next = head;`, `head = pine;`, `moss.next = null;`). What does `print_all(head)` (Java: `printAll(head);`) print?",
+          "hint": "Redraw the arrows one line at a time, then follow them from `head`.",
+          "options": [
+            {
+              "text": "Elm Kiln Moss Pine",
+              "correct": false
+            },
+            {
+              "text": "Pine Elm Kiln Moss Reed",
+              "correct": false
+            },
+            {
+              "text": "Pine Elm Kiln Moss",
+              "correct": true
+            },
+            {
+              "text": "Elm Kiln Moss",
+              "correct": false
+            }
+          ],
+          "explain": "The first three lines insert Pine at the front; `moss.next = None` makes Moss the last node, cutting off Reed. The others put Pine at the end, ignore the last line, or forget that `head` moved.",
+          "verify": {
+            "kind": "output",
+            "truth": "print-all",
+            "uses": [
+              "node-class",
+              "build-route"
+            ],
+            "python": "pine = Node(\"Pine\")\npine.next = head\nhead = pine\nmoss.next = None\nprint_all(head)",
+            "java": "Node pine = new Node(\"Pine\");\npine.next = head;\nhead = pine;\nmoss.next = null;\nprintAll(head);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrong-order",
+          "prompt": "To insert a new node `lark` after `kiln` in Figure 1, a student writes `kiln.next = lark` and then `lark.next = kiln.next`. What is wrong afterwards?",
+          "hint": "When the second line runs, what does `kiln.next` already refer to?",
+          "options": [
+            {
+              "text": "nothing: the list is Elm, Kiln, Lark, Moss, Reed",
+              "correct": false
+            },
+            {
+              "text": "Lark's next refers to Lark itself, so Moss and Reed can't be reached",
+              "correct": true
+            },
+            {
+              "text": "Lark ends up before Kiln",
+              "correct": false
+            },
+            {
+              "text": "Lark is added after Reed, at the end",
+              "correct": false
+            }
+          ],
+          "explain": "After the first line, `kiln.next` is Lark, so the second sets Lark's `next` to Lark, and the link to Moss is gone. Swapping the two lines fixes it. Lark can't move before Kiln or past Reed: only Kiln's and Lark's references change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Lark's next refers to Lark itself, so Moss and Reed can't be reached"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Linked lists versus arrays",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A concert hall's seats never change; its waiting list for returned tickets grows and shrinks all week. The seats suit an array, the waiting list a [[linked-list|linked list]]."
+        },
+        {
+          "type": "text",
+          "text": "Memory allocation. An array gets one block of memory when it is created, whereas a linked list allocates each node while the program runs. So a linked list has no fixed size to fill and reserves no empty slots."
+        },
+        {
+          "type": "text",
+          "text": "Memory per item. An array slot holds only the data, whereas each node also holds a reference (two in a doubly linked list). So a linked list saves memory only when the array's unused slots take more space than all the references together. With small items such as numbers, that needs a mostly empty array; with large records it can happen even in a fairly full one."
+        },
+        {
+          "type": "text",
+          "text": "Access by position. An array reaches the item at index i in O(1), by one address calculation, whereas a linked list must follow i references from the head, which is O(n)."
+        },
+        {
+          "type": "text",
+          "text": "Inserting and deleting. An array shifts every later item, O(n), whereas a linked list changes a fixed number of references, O(1), once the position is found. Finding it is still a traversal, so the gain is biggest at the head or at a node already held."
+        },
+        {
+          "type": "text",
+          "text": "Worst-case time complexity of common operations. $\\begin{array}{l|c|c} \\text{operation} & \\text{array} & \\text{singly linked list} \\\\ \\hline \\text{read the item at position } i & O(1) & O(n) \\\\ \\text{insert or delete at the front} & O(n) & O(1) \\\\ \\text{insert or delete after a node you hold} & O(n) & O(1) \\\\ \\text{search unsorted data} & O(n) & O(n) \\\\ \\text{search sorted data} & O(\\log n) & O(n) \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Other points. An array is simpler to code and to sort, as any item is reached directly, whereas one wrong reference in linked-list code loses part of the list. An array's neighbouring items are also cached together; scattered nodes read more slowly."
+        },
+        {
+          "type": "example",
+          "id": "ex-adv-disadv",
+          "question": "A charity's app records volunteers as they sign up for a fun run, and nobody knows how many will sign up. Outline one advantage and one disadvantage of storing them in a linked list rather than a fixed-size array. [4]",
+          "steps": [
+            "Give each point with its own reason, naming both structures."
+          ],
+          "answer": "Advantage: a linked list allocates a node for each volunteer while the program runs, so it grows to any number of sign-ups. A fixed-size array must guess its size, so it can fill up or leave slots empty. Disadvantage: to reach the volunteer at a given position, a linked list follows the references from the head, one by one. An array reaches any index directly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: grows at run time, whereas array fixed (fills up or wastes); disadvantage: sequential access from head, whereas array direct",
+            "requires": [
+              [
+                "while the program runs",
+                "at run time"
+              ],
+              [
+                "fill up",
+                "overflow"
+              ],
+              "from the head",
+              "directly"
+            ],
+            "forbids": [
+              "less memory"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-waitlist",
+          "question": "A library keeps a waiting list for each popular book. Readers join at the end and are served from the front, and many cancel while waiting, from anywhere in the list. Evaluate using a singly linked list with head and tail references, rather than an array, for each waiting list. [6]",
+          "steps": [
+            "Judge each operation the scenario uses (join, serve, cancel, read in order) on both structures, then weigh memory.",
+            "End with a judgement that names the deciding operations."
+          ],
+          "answer": "Joining at the end and serving from the front are both O(1), using the tail and head references. A cancellation changes one reference once the previous node is found (and moves tail if the last reader cancels), whereas an array must shift every later reader back. Nodes are allocated only as readers join, so no empty slots are reserved for quiet books. However, each node stores a reference beside the reader's data, so it uses more memory per reader than an array. Finding the reader who cancels is still a linear search, O(n), as there is no direct access by position. Overall, a linked list suits this system: its operations are at the ends and in the middle, and the list is only read in order.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "O(1) at both ends; cancel relinks vs shifting; no empty slots; extra reference memory; O(n) to find; judgement: linked list suits",
+            "requires": [
+              "O(1)",
+              "shift",
+              "empty slots",
+              "more memory",
+              [
+                "linear search",
+                "O(n)"
+              ],
+              "Overall"
+            ],
+            "forbids": [
+              "binary search"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-memory",
+          "prompt": "A program stores 25 sensor readings. Option A is an array of 60 integers, 4 bytes each. Option B is a singly linked list in which each node holds a 4-byte integer and an 8-byte reference. Ignoring any other overhead, how many more bytes does option B use than option A?",
+          "hint": "Total each option: slots times bytes per slot, nodes times bytes per node.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "A uses $60 \\times 4 = 240$ B and B uses $25 \\times (4 + 8) = 300$ B: 60 B more. Even with 35 empty slots the array is smaller, because every node carries a reference.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "25*(4 + 8) - 60*4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-structure",
+          "prompt": "Which task suits an array better than a linked list?",
+          "hint": "Which operation is O(1) for an array but O(n) for a linked list?",
+          "options": [
+            {
+              "text": "adding at the front of a list of unknown length",
+              "correct": false
+            },
+            {
+              "text": "reading any score by its position, many times a second",
+              "correct": true
+            },
+            {
+              "text": "removing items from the middle while walking through",
+              "correct": false
+            },
+            {
+              "text": "players joining and leaving a turn ring",
+              "correct": false
+            }
+          ],
+          "explain": "Reading by position is O(1) in an array but O(n) in a linked list. The others favour a linked list: adding at the front shifts an array, removing mid-walk only relinks, and joining or leaving a ring only relinks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reading any score by its position, many times a second"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linked list versus array, worst case: reading position i is O(n) versus O(1); inserting or deleting at the head, or after a node you already hold, is O(1) versus O(n) for shifting; searching unsorted data is O(n) for both, and only a sorted array allows binary search, O(log n)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Singly linked list: to insert a new node after node p, set the new node's next to p.next first, then set p.next to the new node (the other order loses the rest of the list). To delete the node after p, set p.next to p.next.next. At the front, change head itself."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linked list: each node holds data and a reference to the next node; head refers to the first node, and the last node's next is null (None in Python). Nodes are allocated while the program runs, anywhere in memory."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Singly linked: next only, one direction. Doubly linked: next and prev, both directions, one more reference per node. Circular: the last node's next refers to the first, so a traversal stops back at its start node, never at null."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Memory: a linked list reserves no unused slots but stores a reference in every node (two if doubly linked); a fixed-size array stores only data but can fill up or leave slots empty."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Setting the previous node's next to the new node before the new node copies that old link. The rest of the list is lost: copy the link first, then relink.",
+    "Saying a linked list always uses less memory than an array. Every node also stores a reference, so it uses less only when the array's unused slots take more space than all those references together.",
+    "Saying linked-list insertion is always O(1). It is O(1) once you hold the node before the position; finding that node is an O(n) traversal.",
+    "Traversing a circular linked list until null. No reference is null in a circular list: stop when you are back at the start node.",
+    "Forgetting special cases: a change at the first node updates head (and, in a circular list, the last node's next); a doubly linked list updates prev too."
+  ],
+  "examTips": [
+    "\"Sketch\" a linked list (Paper 2): draw head, each node as a box with its data, an arrow for every reference, and the end (null, or the arrow back to the first node). Marks go to head on the right node, each link and the correct last node.",
+    "\"Describe the steps\" without code (Paper 2): name the temporary reference and where it starts, the loop and its stopping condition, then the reference changes in order. Cover the not-found and first-node cases.",
+    "\"Outline\" or \"evaluate\" against an array: name both structures in each point, joined by \"whereas\", each claim with its own reason (mark schemes don't join halves of different points). End an evaluation with a judgement."
+  ],
+  "readingMinutes": 35
+}

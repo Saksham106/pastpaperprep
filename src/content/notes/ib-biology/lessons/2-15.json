@@ -618,6 +618,35 @@
         },
         {
           "type": "check",
+          "id": "check-hip-dimensions",
+          "prompt": "A student measured the mean range of motion at the hip in three dimensions for 12 gymnasts and 12 non-gymnasts of the same age. $\\begin{array}{l|c|c} \\text{movement at the hip} & \\text{gymnasts / °} & \\text{non-gymnasts / °} \\\\ \\hline \\text{flexion} & 138 & 121 \\\\ \\text{abduction} & 64 & 41 \\\\ \\text{rotation} & 88 & 86 \\end{array}$ Which conclusion do these data support?",
+          "hint": "Compare each dimension separately, and ask what means alone can and can't show.",
+          "options": [
+            {
+              "text": "gymnasts have a greater range of flexion and abduction, but rotation is similar",
+              "correct": true
+            },
+            {
+              "text": "gymnasts have a greater range of motion in every dimension at the hip",
+              "correct": false
+            },
+            {
+              "text": "gymnastics training causes the greater range of abduction",
+              "correct": false
+            },
+            {
+              "text": "the difference in flexion is significant, but the difference in rotation is not",
+              "correct": false
+            }
+          ],
+          "explain": "Flexion differs by 17° and abduction by 23°, but rotation by only 2°, so the groups differ in some dimensions, not all. A 2° gap is too small to call greater without a test. Means alone can't show significance, and a comparison of two groups can't show that training is the cause: people with flexible hips may choose gymnastics.",
+          "verify": {
+            "kind": "choice",
+            "truth": "gymnasts have a greater range of flexion and abduction, but rotation is similar"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-tendon-ligament",
           "prompt": "Which statement about the hip joint is correct?",
           "hint": "One joins two bones; the other joins a muscle to a bone.",
@@ -660,11 +689,11 @@
               "correct": false
             },
             {
-              "text": "the image-analysis software",
+              "text": "the number of years each person has swum",
               "correct": false
             }
           ],
-          "explain": "The student measures the angle of rotation, so that is the dependent variable. Degrees are only its unit, and swimming or not is the independent variable.",
+          "explain": "The student measures the angle of rotation, so that is the dependent variable. Degrees are only its unit. Swimming or not is the independent variable; years of swimming is a different variable the student did not record, and could be controlled or used in another study.",
           "verify": {
             "kind": "choice",
             "truth": "the angle of shoulder rotation"
@@ -854,5 +883,5 @@
     "\"Outline\" the roles at a joint: name each structure and give its job in one phrase, such as \"synovial fluid lubricates, reducing friction\".",
     "In Paper 1B range-of-motion data, compare like with like: the same joint, movement and units. Describe a method with the goniometer centred on the joint, its arms along the bones, and repeated readings."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

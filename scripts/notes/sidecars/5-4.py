@@ -17,7 +17,7 @@ from mathparse import (  # noqa: E402
     check_numeric, check_rounded, check_rounded_list, check_same_equation, parse_answer, parse_point,
 )
 
-x, y, m = symbols("x y m")
+x, y, m, k, a = symbols("x y m k a")
 
 
 def point_and_gradient(f, a):
@@ -92,6 +92,19 @@ def other_intersections(f, a):
     return [r for r in solve(curve_minus_normal, x) if simplify(r - a) != 0]
 
 
+def tangent_constant(f, line_gradient):
+    """c in y = (line_gradient) x + c, when that line is a tangent to y = f(x): touch where f'(x) = line_gradient."""
+    (x0,) = solve(diff(f, x) - line_gradient, x)
+    return f.subs(x, x0) - line_gradient * x0
+
+
+def tangent_coefficient():
+    """k when y = 5x - 8 is a tangent to y = kx^2 - 3x: solve the gradient and point conditions at x = a together."""
+    f = k * x**2 - 3 * x
+    (solution,) = solve([diff(f, x).subs(x, a) - 5, f.subs(x, a) - (5 * a - 8)], [k, a], dict=True)
+    return solution[k]
+
+
 F_GDC_TANGENT = 10 / (1 + x**2)
 F_GDC_NORMAL = Rational(1, 2) * x**3 - x**2 + 2
 F_GDC_CHECK = 12 / (x**2 + 2)
@@ -104,6 +117,8 @@ CHECKS = {
     "ex-tangent-integer-form": lambda tex: check_same_equation(tex, tangent(2 * x**3 - 8 / x, 2)),
     "check-tangent-cubic": lambda tex: check_same_equation(tex, tangent(x**3 - 4 * x, 1)),
     "check-gradient-point": lambda tex: point_is(tex, gradient_point(x**2 - 6 * x + 1, 4)),
+    "ex-tangent-find-c": lambda tex: same(tex, tangent_constant(x**2 - 2 * x + 3, 4)),
+    "check-tangent-find-k": lambda v, tolerance: check_numeric(v, tangent_coefficient(), sf=3, tolerance=tolerance),
     "ex-normal-quadratic": lambda tex: check_same_equation(tex, normal(x**2 - 4 * x + 5, 3)),
     "ex-normal-triangle": lambda tex: same(tex, triangle_area()),
     "check-normal-vertical": lambda tex: check_same_equation(tex, normal_any(x**2 - 6 * x + 11, 3)),
@@ -115,7 +130,9 @@ CHECKS = {
 }
 
 # Required precision of every numeric check; the prompts say "to 3 s.f.".
-NUMERIC = {"check-normal-intercept": {"sf": 3}, "check-gdc-intercept": {"sf": 3}}
+NUMERIC = {
+    "check-normal-intercept": {"sf": 3}, "check-gdc-intercept": {"sf": 3}, "check-tangent-find-k": {"sf": 3},
+}
 
 
 def verify(id, value, tolerance=None):

@@ -251,6 +251,35 @@
             "kind": "exact",
             "truth": "Rational(52 + 37 - (90 - 11), 90)"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-commuters-region",
+          "prompt": "Use the commuters Venn diagram ($150$ commuters, $B$ = owns a bike, $C$ = owns a car). One commuter is chosen at random. Find $\\mathrm{P}(B \\cup C')$.",
+          "hint": "Shade $C'$ first: every region outside circle $C$. Then add any region of $B$ that isn't shaded yet.",
+          "options": [
+            {
+              "text": "$\\frac{119}{150}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{93}{150}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{58}{150}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{35}{150}$",
+              "correct": false
+            }
+          ],
+          "explain": "$C'$ is bike only ($58$) and neither ($35$). $B$ adds the overlap ($26$). So $B \\cup C'$ is every region except car only: $150 - 31 = 119$, giving $\\frac{119}{150}$. $\\frac{93}{150}$ is $C'$ alone, missing the overlap, which is in $B$. $\\frac{58}{150}$ is $B \\cap C'$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(150 - (57 - 26), 150)"
+          }
         }
       ]
     },
@@ -331,15 +360,19 @@
               "correct": true
             },
             {
-              "text": "Yes, the probabilities are different",
+              "text": "Yes, because 0.57 and 0.49 are both less than 1",
               "correct": false
             },
             {
-              "text": "Yes, each probability is below 1",
+              "text": "Yes, if every adult reads the news in at least one of the two ways",
+              "correct": false
+            },
+            {
+              "text": "No, because reading news online and reading a printed paper are independent",
               "correct": false
             }
           ],
-          "explain": "Mutually exclusive would give $\\mathrm{P}(\\text{online or printed}) = 0.57 + 0.49 = 1.06 > 1$, which is impossible.",
+          "explain": "Mutually exclusive would give $\\mathrm{P}(\\text{online or printed}) = 0.57 + 0.49 = 1.06 > 1$, which is impossible. So at least $0.06$ of adults must do both. Every adult reading the news one way or another doesn't stop the two events overlapping, and independence is a different idea: independent events with non-zero probabilities always overlap.",
           "verify": {
             "kind": "choice",
             "truth": "No, the probabilities add up to more than 1"
@@ -705,22 +738,26 @@
           "type": "check",
           "id": "check-instrument-sport",
           "prompt": "For a student at a school, the probability of playing a musical instrument is $0.3$, of playing a team sport is $0.45$, and of playing an instrument or a team sport is $0.615$. Are the two events independent?",
-          "hint": "Find the probability of both with the addition rule, then compare it with $0.3 \\times 0.45$.",
+          "hint": "Which probability do you compare with $\\mathrm{P}(A) \\times \\mathrm{P}(B)$ to test independence? The addition rule can give it.",
           "options": [
             {
               "text": "Yes, the probability of both equals the product",
               "correct": true
             },
             {
-              "text": "No, a student can do both",
+              "text": "No, because the probability of both is not 0",
               "correct": false
             },
             {
-              "text": "No, the probabilities don't add up to 1",
+              "text": "No, because 0.3 × 0.45 is not 0.615",
+              "correct": false
+            },
+            {
+              "text": "You can't tell without the probability of a sport player playing an instrument",
               "correct": false
             }
           ],
-          "explain": "$\\mathrm{P}(\\text{both}) = 0.3 + 0.45 - 0.615 = 0.135 = 0.3 \\times 0.45$, so they are independent. Doing both rules out mutually exclusive, not independent.",
+          "explain": "$\\mathrm{P}(\\text{both}) = 0.3 + 0.45 - 0.615 = 0.135 = 0.3 \\times 0.45$, so they are independent. A non-zero probability of both rules out mutually exclusive, not independent. The product is compared with $\\mathrm{P}(\\text{both})$, not with $\\mathrm{P}(\\text{instrument or sport}) = 0.615$. And the conditional probability isn't needed: $\\mathrm{P}(A \\cap B) = \\mathrm{P}(A)\\,\\mathrm{P}(B)$ settles it.",
           "verify": {
             "kind": "choice",
             "truth": "Yes, the probability of both equals the product"
@@ -816,5 +853,5 @@
     "Determine whether events are independent: write $\\mathrm{P}(A)\\,\\mathrm{P}(B)$ and $\\mathrm{P}(A \\cap B)$ as numbers, compare them, then conclude.",
     "Solve for an unknown probability with the GDC: write the equation first, then reject any root outside $0$ to $1$, saying why."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

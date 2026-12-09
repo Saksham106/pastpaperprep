@@ -255,7 +255,7 @@ CHECKS = {
         v, solve(3 * x - 4 - 11, x)[0], dp=0, tolerance=tolerance),
     "ex-intercepts-quadratic": lambda tex: exact_points(tex, intercepts(F_INTERCEPTS)),
     "ex-zeros-gdc": lambda tex: check_rounded_list(tex, real_roots(F_ZEROS), sf=3),
-    "check-y-intercept": lambda tex: same_point(parse_point(tex), (0, ((x - 4) * (2 * x + 3)).subs(x, 0))),
+    "check-axes-exponential": lambda tex: exact_points(tex, intercepts(3**x - 9)),
     "check-zero-gdc": lambda v, tolerance: check_numeric(v, zero_gdc_truth(), sf=3, tolerance=tolerance),
     "ex-max-on-domain": max_on_domain,
     "ex-vertex-symmetry": lambda tex: same_point(parse_point(tex), parabola_vertex(F_VERTEX)),

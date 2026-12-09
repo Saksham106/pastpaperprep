@@ -452,6 +452,31 @@
           }
         },
         {
+          "type": "text",
+          "text": "A small body moving in a straight line can also carry angular momentum about an axis. If a point mass $m$ moves at speed $v$ at right angles to the line joining it to the axis, at distance $r$, treat it as $I = mr^{2}$ turning at $\\omega = \\frac{v}{r}$. Then $L = mr^{2} \\times \\frac{v}{r} = mvr$."
+        },
+        {
+          "type": "example",
+          "id": "ex-child-runs-on",
+          "question": "A roundabout with moment of inertia $\\pu{300 kg m2}$ is at rest. A child of mass $\\pu{25 kg}$ runs at $\\pu{4.0 m s-1}$ along a line tangent to its rim and jumps onto the rim, $\\pu{1.6 m}$ from the axis. Treat the child as a point mass. Calculate the angular speed of the roundabout and child just afterwards.",
+          "steps": [
+            "The roundabout turns freely, so there is no resultant external torque about the axis. Angular momentum is conserved.",
+            "Before: only the child has angular momentum. She moves at right angles to her distance from the axis, so $L = mvr = 25 \\times 4.0 \\times 1.6 = 160\\ \\text{kg m}^{2}\\ \\text{s}^{-1}$.",
+            "After: $I = 300 + mr^{2} = 300 + 25 \\times 1.6^{2} = \\pu{364 kg m2}$.",
+            "$\\omega = \\frac{L}{I} = \\frac{160}{364} = 0.440\\ \\text{rad s}^{-1}$.",
+            "Kinetic energy is not conserved: it falls from $\\frac{1}{2} \\times 25 \\times 4.0^{2} = \\pu{200 J}$ to $\\frac{L^{2}}{2I} = \\pu{35 J}$, as in an inelastic collision.",
+            "The data have 2 significant figures, so give 2."
+          ],
+          "answer": "$\\omega \\approx 0.44\\ \\text{rad s}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "25*4.0*1.6/(300 + 25*1.6**2)",
+            "sf": 2,
+            "unit": "rad s-1"
+          }
+        },
+        {
           "type": "check",
           "id": "check-roundabout-jump",
           "prompt": "A playground roundabout spins freely. A child, standing still on the ground, steps straight onto its edge. What happens to the roundabout's angular speed?",
@@ -489,6 +514,22 @@
           "verify": {
             "kind": "numeric",
             "truth": "9.0*1.8/3.6",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-putty-rod",
+          "prompt": "A rod with moment of inertia $\\pu{0.12 kg m2}$ is at rest and can turn freely in a horizontal plane about a vertical axle through one end. A $\\pu{0.20 kg}$ lump of putty moving horizontally at $\\pu{5.0 m s-1}$, at right angles to the rod, hits it $\\pu{0.40 m}$ from the axle and sticks. What is the angular speed just afterwards, in rad s⁻¹? Give 2 significant figures.",
+          "hint": "Find the putty's angular momentum about the axle first. After the impact the putty turns with the rod, so it adds to the moment of inertia.",
+          "answer": {
+            "value": 2.6,
+            "tolerance": 0.05
+          },
+          "explain": "$L = mvr = 0.20 \\times 5.0 \\times 0.40 = 0.40\\ \\text{kg m}^{2}\\ \\text{s}^{-1}$. After: $I = 0.12 + 0.20 \\times 0.40^{2} = \\pu{0.152 kg m2}$, so $\\omega = \\frac{0.40}{0.152} = 2.63 \\approx 2.6\\ \\text{rad s}^{-1}$. Leaving out the putty's own $mr^{2}$ gives $3.3\\ \\text{rad s}^{-1}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.20*5.0*0.40/(0.12 + 0.20*0.40**2)",
             "sf": 2
           }
         }
@@ -708,5 +749,5 @@
     "In Paper 1A ratio questions, pick the form that holds one quantity fixed: $\\frac{L^{2}}{2I}$ when $L$ is the same, $\\frac{1}{2}I\\omega^{2}$ when $\\omega$ is.",
     "In \"show that\" rolling questions, write the energy equation with both kinetic terms, substitute $\\omega = \\frac{v}{R}$, and give one more significant figure than the stated value."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 28
 }

@@ -167,31 +167,31 @@
         },
         {
           "type": "check",
-          "id": "check-five-orbitals",
-          "prompt": "Which type of sublevel is made of five orbitals?",
-          "hint": "The orbital counts go up by two each time: s, then p, then d, then f.",
+          "id": "check-orbitals-n3",
+          "prompt": "How many orbitals does the $n = 3$ main energy level contain in total?",
+          "hint": "List the sublevels in level 3 first, as in the example for $n = 4$, then count the orbitals in each.",
           "options": [
             {
-              "text": "s",
-              "correct": false
-            },
-            {
-              "text": "p",
-              "correct": false
-            },
-            {
-              "text": "d",
+              "text": "$9$",
               "correct": true
             },
             {
-              "text": "f",
+              "text": "$18$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$3$",
               "correct": false
             }
           ],
-          "explain": "s has 1 orbital, p has 3, d has 5 and f has 7. So a d sublevel, which holds up to 10 electrons, has five.",
+          "explain": "Level 3 has 3s, 3p and 3d: $1 + 3 + 5 = 9$ orbitals. 18 is the number of electrons they hold, not orbitals. 4 leaves out 3d, which belongs to level 3 even though it fills after 4s. 3 counts sublevels.",
           "verify": {
-            "kind": "choice",
-            "truth": "d"
+            "kind": "exact",
+            "truth": "1 + 3 + 5"
           }
         },
         {
@@ -230,18 +230,31 @@
         },
         {
           "type": "check",
-          "id": "check-4f-electrons",
-          "prompt": "What is the maximum number of electrons a 4f sublevel can hold?",
-          "hint": "Count the orbitals in an f sublevel first.",
-          "answer": {
-            "value": 14,
-            "tolerance": 0
-          },
-          "explain": "An f sublevel has 7 orbitals, each holding 2 electrons, so $7 \\times 2 = 14$.",
+          "id": "check-sublevel-exists",
+          "prompt": "Which of these sublevels does not exist?",
+          "hint": "For each option, count how many sublevels its main level has, starting from s.",
+          "options": [
+            {
+              "text": "3f sublevel",
+              "correct": true
+            },
+            {
+              "text": "4d sublevel",
+              "correct": false
+            },
+            {
+              "text": "3d sublevel",
+              "correct": false
+            },
+            {
+              "text": "2p sublevel",
+              "correct": false
+            }
+          ],
+          "explain": "Level 3 has only three sublevels, 3s, 3p and 3d, so there is no 3f; f sublevels start at level 4. 3d does exist: it belongs to level 3, even though it fills after 4s.",
           "verify": {
-            "kind": "numeric",
-            "truth": "7*2",
-            "dp": 0
+            "kind": "choice",
+            "truth": "3f sublevel"
           }
         },
         {

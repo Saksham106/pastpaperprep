@@ -304,6 +304,41 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-rf-combine",
+          "question": "Four students spin the same spinner and count how often it lands on blue. $\\begin{array}{c|cccc} \\text{Student} & \\text{Ana} & \\text{Ben} & \\text{Chloe} & \\text{Dev} \\\\ \\hline \\text{Spins} & 20 & 50 & 80 & 150 \\\\ \\text{Blue} & 6 & 14 & 22 & 39 \\end{array}$ Use all the results to give the best estimate of the probability that the spinner lands on blue.",
+          "steps": [
+            "On its own, Dev's result is the most reliable: $\\frac{39}{150} = 0.26$.",
+            "Putting all four together uses every spin, so it is better still.",
+            "Total blue: $6 + 14 + 22 + 39 = 81$.",
+            "Total spins: $20 + 50 + 80 + 150 = 300$.",
+            "Best estimate $= \\frac{81}{300} = \\frac{27}{100} = 0.27$.",
+            "Don't average the four relative frequencies: that gives Ana's $20$ spins as much weight as Dev's $150$."
+          ],
+          "answer": "$\\text{best estimate} = 0.27$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(6 + 14 + 22 + 39, 20 + 50 + 80 + 150)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-rf-combine",
+          "prompt": "Three students test the same spinner. Priya gets $93$ reds in $300$ spins, Tom gets $4$ reds in $10$ spins and Ali gets $17$ reds in $50$ spins. Use all their results to work out the best estimate of the probability of red. Give your answer to 2 decimal places.",
+          "hint": "Treat the three sets of results as one big experiment before you divide.",
+          "answer": {
+            "value": 0.32,
+            "tolerance": 0
+          },
+          "explain": "There are $93 + 4 + 17 = 114$ reds in $300 + 10 + 50 = 360$ spins, so $\\frac{114}{360} = 0.3166\\ldots \\approx 0.32$. Priya's $0.31$ alone leaves out $60$ spins. Averaging the three relative frequencies, $0.31$, $0.4$ and $0.34$, gives $0.35$: it counts Tom's $10$ spins as much as Priya's $300$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(93 + 4 + 17, 300 + 10 + 50)",
+            "dp": 2
+          }
+        },
+        {
           "type": "check",
           "id": "check-fair-spinner",
           "prompt": "A spinner has five equal sections numbered $1$ to $5$. In $500$ spins it lands on $3$ a total of $180$ times. What does this suggest?",
@@ -449,7 +484,7 @@
         },
         {
           "type": "fact",
-          "text": "Relative frequency estimates probability. More trials usually give a better estimate. Relative frequencies of all outcomes add to $1$.",
+          "text": "Relative frequency estimates probability. More trials usually give a better estimate, so combine all the results you have. Relative frequencies of all outcomes add to $1$.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -478,7 +513,7 @@
   "examTips": [
     "Write down the relative frequency as a fraction, decimal or percentage, never as a ratio or in words such as \"$9$ out of $50$\".",
     "Work out an expected number: write the multiplication, such as $0.08 \\times 250$, before the answer. Don't round it to a whole number unless the question asks.",
-    "Explain which estimate is more reliable by naming the one with more trials and saying more trials give a better estimate."
+    "Explain which estimate is more reliable by naming the one with more trials and saying more trials give a better estimate. For the best estimate, combine everyone's results: total successes $\\div$ total trials."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 19
 }

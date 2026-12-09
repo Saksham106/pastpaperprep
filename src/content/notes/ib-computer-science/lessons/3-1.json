@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.1",
+  "slug": "relational-databases",
+  "title": "Relational databases",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[relational-database|relational database]] stores data in [[table|tables]], one for each kind of thing, linked by keys. A [[primary-key|primary key]] picks out exactly one [[record|record]], and a [[foreign-key|foreign key]] points to a record in another table, so each fact need be stored only once. That keeps data consistent and lets many users share it, but fixed tables struggle with huge, shapeless or tree-like data.",
+  "goals": [
+    {
+      "text": "Describe the parts of a table and what each one stores.",
+      "bullets": [
+        "A3.1.1"
+      ]
+    },
+    {
+      "text": "Choose a primary key for a table, and say how a [[secondary-key|secondary key]] differs.",
+      "bullets": [
+        "A3.1.1"
+      ]
+    },
+    {
+      "text": "Explain how a foreign key creates a [[relationship|relationship]] between two tables.",
+      "bullets": [
+        "A3.1.1"
+      ]
+    },
+    {
+      "text": "Explain when a [[composite-key|composite key]] is needed, and choose one that is unique.",
+      "bullets": [
+        "A3.1.1"
+      ]
+    },
+    {
+      "text": "Outline the benefits of a relational database for a given scenario.",
+      "bullets": [
+        "A3.1.1"
+      ]
+    },
+    {
+      "text": "Explain the limitations, and evaluate whether a relational database suits a scenario.",
+      "bullets": [
+        "A3.1.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5",
+    "1.6"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "primary key and foreign key",
+    "what is a composite key",
+    "records and fields",
+    "advantages of relational databases",
+    "limitations of relational databases",
+    "database vs spreadsheet"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-database-storage",
+      "prompt": "A shop must keep every order after its server is switched off and on again. Where must the orders be stored?",
+      "hint": "Which kind of storage keeps its contents without power?",
+      "options": [
+        {
+          "text": "on secondary storage, such as an SSD",
+          "correct": true
+        },
+        {
+          "text": "in RAM only",
+          "correct": false
+        },
+        {
+          "text": "in the CPU's registers",
+          "correct": false
+        },
+        {
+          "text": "in cache memory",
+          "correct": false
+        }
+      ],
+      "explain": "[[secondary-storage|Secondary storage]] is non-volatile, so data survives without power; RAM, cache and registers lose it. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "on secondary storage, such as an SSD"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-repeated-address",
+      "prompt": "A spreadsheet repeats a customer's full address on every row of every order they place. What is the repeated address an example of?",
+      "hint": "Is the extra copy needed?",
+      "options": [
+        {
+          "text": "data redundancy",
+          "correct": true
+        },
+        {
+          "text": "lossless compression",
+          "correct": false
+        },
+        {
+          "text": "encryption",
+          "correct": false
+        },
+        {
+          "text": "a checksum",
+          "correct": false
+        }
+      ],
+      "explain": "One copy would do, so the repeats are redundant data. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "data redundancy"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "tables",
+      "heading": "Tables, records and fields",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school office once kept a card for each student, with the same headings on every card. A [[database|database]] does this job electronically, and searches thousands of cards in a moment."
+        },
+        {
+          "type": "definition",
+          "term": "database",
+          "statement": "A structured collection of related data, organised so that it can be searched, updated and managed efficiently.",
+          "plain": "An organised electronic store of facts, such as a library's books and borrowers."
+        },
+        {
+          "type": "text",
+          "text": "A database is held on [[secondary-storage|secondary storage]], so it survives without power. Database software stores the data, answers requests for it and controls who may change it."
+        },
+        {
+          "type": "definition",
+          "term": "relational database",
+          "statement": "A database that stores its data in tables, one for each kind of thing, and links the tables through keys.",
+          "plain": "Several simple tables joined together by shared ID values."
+        },
+        {
+          "type": "definition",
+          "term": "table",
+          "statement": "A set of data about one kind of thing, arranged in rows and columns.",
+          "plain": "A grid, like a spreadsheet, for one kind of thing."
+        },
+        {
+          "type": "text",
+          "text": "A community tool library lends tools to its members. Here is its TOOL [[table|table]]."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{ToolID} & \\text{ToolName} & \\text{Category} \\\\ \\hline \\text{T01} & \\text{Cordless drill} & \\text{Power} \\\\ \\text{T02} & \\text{Jigsaw} & \\text{Power} \\\\ \\text{T03} & \\text{Spirit level} & \\text{Hand} \\\\ \\text{T04} & \\text{Cordless drill} & \\text{Power} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "[[record|Record]]. One row of a table: all the data about one item, such as one tool."
+        },
+        {
+          "type": "text",
+          "text": "[[field|Field]]. One column of a table: the same kind of data for every record, such as every tool's name."
+        },
+        {
+          "type": "text",
+          "text": "An [[entity|entity]] is the thing a table stores data about: here, a tool. An [[attribute|attribute]] is one property of it, such as its name; each attribute becomes a field."
+        },
+        {
+          "type": "text",
+          "text": "TOOL has 4 records and 3 fields. In short form a table is written as its name with its fields in brackets: TOOL(ToolID, ToolName, Category)."
+        },
+        {
+          "type": "example",
+          "id": "ex-record-field",
+          "question": "Distinguish between a record and a field in a database table. [2]",
+          "steps": [
+            "First difference: where each one sits in the table.",
+            "Second difference: what each one holds. Name both in each sentence, joined by \"whereas\"."
+          ],
+          "answer": "A record is one row of a table, whereas a field is one column. A record holds all the data about one item, such as one tool, whereas a field holds one attribute, such as the name, for every record.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "record is a row holding all data on one item; field is a column holding one attribute for every record",
+            "requires": [
+              [
+                "row"
+              ],
+              [
+                "column"
+              ],
+              [
+                "all the data"
+              ],
+              [
+                "attribute"
+              ],
+              [
+                "whereas"
+              ]
+            ],
+            "forbids": [
+              "a field is a row",
+              "a record is a column"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-entity-attribute",
+          "prompt": "A vet's database stores each pet's name, species and date of birth. Which of these is the entity, not an attribute?",
+          "hint": "Which one is the thing the data is about?",
+          "options": [
+            {
+              "text": "the pet",
+              "correct": true
+            },
+            {
+              "text": "the species",
+              "correct": false
+            },
+            {
+              "text": "the date of birth",
+              "correct": false
+            },
+            {
+              "text": "the name",
+              "correct": false
+            }
+          ],
+          "explain": "The pet is the thing data is stored about, so it is the entity and gets its own table. Its name, species and date of birth are attributes, which become fields.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the pet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "primary-keys",
+      "heading": "Primary keys and secondary keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The library owns two identical drills. \"I have the cordless drill\" doesn't say which one. Every record needs a value no other record shares."
+        },
+        {
+          "type": "definition",
+          "term": "primary key",
+          "statement": "A field, or a combination of fields, whose value uniquely identifies each record in a table. It can never be null (empty), and no two records can have the same value.",
+          "plain": "The ID that picks out exactly one row."
+        },
+        {
+          "type": "text",
+          "text": "In TOOL, ToolID is the [[primary-key|primary key]]. ToolName can't be: two records hold Cordless drill. In short form the primary key is underlined: TOOL($\\underline{\\text{ToolID}}$, ToolName, Category)."
+        },
+        {
+          "type": "text",
+          "text": "Names, dates of birth and addresses make poor primary keys: people share them, and names and addresses can change. So designers usually add an ID field."
+        },
+        {
+          "type": "text",
+          "text": "The library's MEMBER table has MemberID as its primary key."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{MemberID} & \\text{FirstName} & \\text{Surname} & \\text{JoinYear} \\\\ \\hline \\text{M1} & \\text{Priya} & \\text{Shah} & \\text{2023} \\\\ \\text{M2} & \\text{Tom} & \\text{Okafor} & \\text{2024} \\\\ \\text{M3} & \\text{Lena} & \\text{Shah} & \\text{2024} \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "secondary key",
+          "statement": "A field other than the primary key that is used to search for or sort records. Its values do not have to be unique.",
+          "plain": "A field for finding records, such as a surname."
+        },
+        {
+          "type": "text",
+          "text": "Staff look members up by Surname, a [[secondary-key|secondary key]]. A search for Shah returns two records, which is fine."
+        },
+        {
+          "type": "example",
+          "id": "ex-member-pk",
+          "question": "Look at the MEMBER table above. Identify a suitable primary key for MEMBER, and outline why Surname would not be suitable. [3]",
+          "steps": [
+            "Name the field, then justify it: what is true of its values?",
+            "For Surname, point to values in the table that break the rule."
+          ],
+          "answer": "MemberID is a suitable primary key. Each member has a different MemberID, so it uniquely identifies each record. Surname is not suitable because two members, M1 and M3, share the surname Shah, so the value would be repeated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "MemberID; unique so identifies each record; Surname repeats (Shah twice)",
+            "requires": [
+              "MemberID is a suitable primary key",
+              [
+                "uniquely identifies",
+                "unique"
+              ],
+              [
+                "share",
+                "repeated",
+                "duplicate"
+              ]
+            ],
+            "forbids": [
+              "Surname is a suitable primary key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-driver-pk",
+          "prompt": "A bus company's DRIVER table has the fields LicenceNumber, FirstName, Surname, HomeDepot and DateOfBirth. No two drivers have the same licence number. Which field should be the primary key?",
+          "hint": "Which field's values can never repeat?",
+          "options": [
+            {
+              "text": "LicenceNumber",
+              "correct": true
+            },
+            {
+              "text": "Surname",
+              "correct": false
+            },
+            {
+              "text": "DateOfBirth",
+              "correct": false
+            },
+            {
+              "text": "HomeDepot",
+              "correct": false
+            }
+          ],
+          "explain": "Only LicenceNumber is different for every driver. Two drivers can share a surname or a date of birth, and many drivers work from one depot.",
+          "verify": {
+            "kind": "choice",
+            "truth": "LicenceNumber"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-depot-key",
+          "prompt": "Staff often look drivers up by HomeDepot, which many drivers share. What kind of key is HomeDepot?",
+          "hint": "Does a key used for searching have to be unique?",
+          "options": [
+            {
+              "text": "a secondary key",
+              "correct": true
+            },
+            {
+              "text": "a primary key, because staff search by it",
+              "correct": false
+            },
+            {
+              "text": "a composite key",
+              "correct": false
+            }
+          ],
+          "explain": "A field used for searching is a secondary key, and its values may repeat. A primary key must be unique, however often staff search by it, and a composite key has two or more fields.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a secondary key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "foreign-keys",
+      "heading": "Foreign keys and relationships",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A loan joins a member to a tool. Instead of typing the member's name onto every loan, the library stores the member's ID and looks up the rest."
+        },
+        {
+          "type": "definition",
+          "term": "foreign key",
+          "statement": "A field in one table whose values match the primary key of another table, so that each record can be linked to one record in that other table.",
+          "plain": "A field that points to a row in another table."
+        },
+        {
+          "type": "text",
+          "text": "Here is the LOAN table."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{ToolID} & \\text{LoanDate} & \\text{MemberID} & \\text{Returned} \\\\ \\hline \\text{T01} & \\text{2026-03-02} & \\text{M2} & \\text{Yes} \\\\ \\text{T03} & \\text{2026-03-02} & \\text{M1} & \\text{Yes} \\\\ \\text{T01} & \\text{2026-03-09} & \\text{M1} & \\text{No} \\\\ \\text{T04} & \\text{2026-03-09} & \\text{M3} & \\text{No} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "MemberID in LOAN is a [[foreign-key|foreign key]]: each value matches a MemberID in MEMBER, where it is the primary key. To find who borrowed T03, the database takes M1 from that loan and finds M1 in MEMBER: Priya Shah. ToolID in LOAN is a foreign key into TOOL."
+        },
+        {
+          "type": "definition",
+          "term": "relationship",
+          "statement": "A link between two tables, made by a foreign key in one table whose values match the primary key of the other.",
+          "plain": "How two tables are joined."
+        },
+        {
+          "type": "text",
+          "text": "A [[relationship|relationship]] has one of three kinds."
+        },
+        {
+          "type": "text",
+          "text": "One-to-one. Each record matches at most one record in the other table, such as a member and their locker."
+        },
+        {
+          "type": "text",
+          "text": "One-to-many. One member has many loans, but each loan belongs to one member. The foreign key goes in the table on the many side."
+        },
+        {
+          "type": "text",
+          "text": "Many-to-many. A member borrows many tools, and a tool is borrowed by many members. This is stored as two one-to-many relationships through a linking table, here LOAN. You draw these in {{lesson:3.3}}."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-tool-library",
+          "alt": "Three tables joined by arrows. Top left, a box headed MEMBER lists the fields MemberID (PK), FirstName, Surname and JoinYear. Top right, a box headed TOOL lists ToolID (PK), ToolName and Category. At the bottom centre, a box headed LOAN lists ToolID (PK, FK), LoanDate (PK), MemberID (FK) and Returned. An arrow labelled MemberID leaves the left side of LOAN, runs left and then up, and points into the bottom of MEMBER; it is marked M at the LOAN end and 1 at the MEMBER end. An arrow labelled ToolID leaves the right side of LOAN, runs right and then up, and points into the bottom of TOOL; it is marked M at the LOAN end and 1 at the TOOL end.",
+          "caption": "The tool library's three tables. Each arrow runs from a foreign key to the primary key it matches. M means many."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-fk",
+          "question": "Explain how the MemberID field links the LOAN table to the MEMBER table. [3]",
+          "steps": [
+            "Start with MemberID's role in MEMBER.",
+            "Then its role in LOAN, and how the database uses the match."
+          ],
+          "answer": "MemberID is the primary key of MEMBER, so each value identifies exactly one member. MemberID is also stored in LOAN as a foreign key. The database matches a loan's MemberID with the same value in MEMBER, so it can find the member who made each loan.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "primary key in MEMBER; foreign key in LOAN; values matched to find the member",
+            "requires": [
+              [
+                "primary key of MEMBER",
+                "primary key in MEMBER"
+              ],
+              [
+                "foreign key"
+              ],
+              [
+                "matches",
+                "match"
+              ]
+            ],
+            "forbids": [
+              "foreign key in MEMBER",
+              "primary key of LOAN"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-music-fk",
+          "prompt": "A music school has two tables: TEACHER(TeacherID, Name, Instrument) and LESSON(LessonID, LessonDay, Room, TeacherID). Which field is a foreign key?",
+          "hint": "Look for a field in one table that is the primary key of the other.",
+          "options": [
+            {
+              "text": "TeacherID in LESSON",
+              "correct": true
+            },
+            {
+              "text": "TeacherID in TEACHER",
+              "correct": false
+            },
+            {
+              "text": "LessonID in LESSON",
+              "correct": false
+            },
+            {
+              "text": "Room in LESSON",
+              "correct": false
+            }
+          ],
+          "explain": "TeacherID in LESSON matches TEACHER's primary key. In TEACHER it is the primary key itself, LessonID is LESSON's primary key, and Room links nowhere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "TeacherID in LESSON"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-music-relationship",
+          "prompt": "In the music school, each lesson is taught by one teacher, and one teacher can teach many lessons. What kind of relationship links TEACHER and LESSON?",
+          "hint": "Count from each side: how many teachers per lesson, and how many lessons per teacher?",
+          "options": [
+            {
+              "text": "one-to-many",
+              "correct": true
+            },
+            {
+              "text": "one-to-one",
+              "correct": false
+            },
+            {
+              "text": "many-to-many",
+              "correct": false
+            }
+          ],
+          "explain": "One teacher, many lessons, one teacher per lesson: one-to-many. One-to-one allows one lesson per teacher; many-to-many lets a lesson have several teachers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one-to-many"
+          }
+        }
+      ]
+    },
+    {
+      "id": "composite-keys",
+      "heading": "Composite keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In LOAN, T01 appears twice and two loans share the date 2026-03-02. No single field is different in every record."
+        },
+        {
+          "type": "definition",
+          "term": "composite key",
+          "statement": "A primary key made of two or more fields whose values, taken together, uniquely identify each record, used when no single field does.",
+          "plain": "Two or more fields that together make a unique ID."
+        },
+        {
+          "type": "text",
+          "text": "The library lends each tool at most once a day, so the pair ToolID and LoanDate never repeats. The pair is LOAN's [[composite-key|composite key]]: LOAN($\\underline{\\text{ToolID}}$, $\\underline{\\text{LoanDate}}$, MemberID, Returned)."
+        },
+        {
+          "type": "text",
+          "text": "So ToolID in LOAN is both part of the key and a foreign key."
+        },
+        {
+          "type": "text",
+          "text": "A composite key is only as good as the rule behind it."
+        },
+        {
+          "type": "text",
+          "text": "Why not always add an ID? A composite key uses fields the table needs anyway, so it stores no extra data and stops the same pair being entered twice."
+        },
+        {
+          "type": "example",
+          "id": "ex-swim-composite",
+          "question": "A swimming club stores race results in RESULT(SwimmerID, EventCode, Time). A swimmer can enter many events and each event has many swimmers, but a swimmer swims each event only once. Explain why RESULT needs a composite primary key, and state the key. [3]",
+          "steps": [
+            "Test each ID on its own: can its value repeat?",
+            "Then use the stated rule to show which pair can't repeat."
+          ],
+          "answer": "SwimmerID alone is not unique, because one swimmer has a result in many events. EventCode alone is not unique either, because each event has results for many swimmers. A swimmer swims each event only once, so the pair SwimmerID and EventCode is unique and forms the composite key.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "neither ID alone is unique; each swimmer swims an event once, so (SwimmerID, EventCode) is the composite key",
+            "requires": [
+              [
+                "SwimmerID alone"
+              ],
+              [
+                "EventCode alone"
+              ],
+              [
+                "only once"
+              ],
+              [
+                "SwimmerID and EventCode"
+              ],
+              [
+                "composite key"
+              ]
+            ],
+            "forbids": [
+              "Time is part of the key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-exam-entry-key",
+          "prompt": "A school's ENTRY table has the fields StudentID, PaperCode, Room and Seat. A student sits many papers, each paper has many students, and a student sits each paper once. Which is the best primary key?",
+          "hint": "Which combination can never appear twice?",
+          "options": [
+            {
+              "text": "StudentID and PaperCode together",
+              "correct": true
+            },
+            {
+              "text": "StudentID alone",
+              "correct": false
+            },
+            {
+              "text": "PaperCode alone",
+              "correct": false
+            },
+            {
+              "text": "Room and Seat together",
+              "correct": false
+            }
+          ],
+          "explain": "A student sits each paper once, so the pair is unique. Each ID alone repeats, and a room and seat are reused for other papers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "StudentID and PaperCode together"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-rule-breaks",
+          "prompt": "The library starts lending a tool twice on the same day. What happens to the composite key of ToolID and LoanDate?",
+          "hint": "Could two records now hold the same pair?",
+          "options": [
+            {
+              "text": "it may repeat, so it no longer identifies each record",
+              "correct": true
+            },
+            {
+              "text": "nothing, because a composite key is always unique",
+              "correct": false
+            },
+            {
+              "text": "ToolID must be removed from the key",
+              "correct": false
+            },
+            {
+              "text": "LoanDate becomes a foreign key",
+              "correct": false
+            }
+          ],
+          "explain": "The key relied on one loan per tool per day, so it must gain a field, such as the loan time, or be replaced by a LoanID. Removing ToolID makes it less unique, and LoanDate points to no other table.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it may repeat, so it no longer identifies each record"
+          }
+        }
+      ]
+    },
+    {
+      "id": "benefits",
+      "heading": "Benefits of relational databases",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A club types each member's details on every row of one big spreadsheet. Change a surname and you must find every row; miss one, and the data contradicts itself."
+        },
+        {
+          "type": "text",
+          "text": "A [[relational-database|relational database]] avoids this."
+        },
+        {
+          "type": "text",
+          "text": "Reduced data duplication. Each fact is stored once: a member's name sits only in MEMBER, and other tables use MemberID."
+        },
+        {
+          "type": "text",
+          "text": "Reduced redundancy. Copies that aren't needed are not stored, which cuts [[data-redundancy|data redundancy]] and saves storage."
+        },
+        {
+          "type": "text",
+          "text": "Data consistency. An update is made in one place, so no out-of-date copy contradicts it and every user sees the same value."
+        },
+        {
+          "type": "text",
+          "text": "Data integrity. The database enforces rules that keep data accurate and valid: a primary key can't repeat or be empty, and a foreign key must match an existing record ({{lesson:3.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Data retrieval. A query language, [[sql|SQL]], finds and combines data from several tables in one request, searching on any field ({{lesson:3.8}})."
+        },
+        {
+          "type": "text",
+          "text": "Concurrency control. Many users work at the same time. A record being updated is locked, so a second user's change can't overwrite the first."
+        },
+        {
+          "type": "text",
+          "text": "Reliable transaction processing. Changes that belong together, such as taking money from one account and paying it into another, all happen or none do, even if the power fails halfway."
+        },
+        {
+          "type": "text",
+          "text": "[[scalability|Scalability]]. It copes as data and users grow: it can be given more storage, memory and processing power, and indexes keep searches fast."
+        },
+        {
+          "type": "text",
+          "text": "Security features. Users log in, and each can be allowed to read or change only certain tables or fields. Many systems also encrypt data and log changes."
+        },
+        {
+          "type": "text",
+          "text": "Community support. Relational databases and SQL have been used for decades, so documentation, tools, trained developers and online help are plentiful."
+        },
+        {
+          "type": "example",
+          "id": "ex-repair-benefits",
+          "question": "A chain of three bike-repair shops keeps customer and repair details in a separate spreadsheet at each shop. It plans to move to one shared relational database. Outline two benefits of this for the shops. [4]",
+          "steps": [
+            "Pick two benefits that matter here: three shops, shared customers.",
+            "For each, name the benefit, then say what it does for the shops (two marks each)."
+          ],
+          "answer": "Concurrency control lets staff at all three shops use the database at the same time. A record being updated is locked, so two shops can't overwrite each other's changes. Each customer's details are stored only once, which reduces data duplication. So a new phone number is changed in one place, and every shop sees the same, consistent data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "concurrency control: shops work at once, locks stop overwrites; reduced duplication: one copy, so data stays consistent",
+            "requires": [
+              [
+                "concurrency"
+              ],
+              [
+                "same time"
+              ],
+              [
+                "locked",
+                "lock"
+              ],
+              [
+                "only once",
+                "stored once"
+              ],
+              [
+                "consistent",
+                "consistency"
+              ]
+            ],
+            "forbids": [
+              "spreadsheets cannot be shared"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hotel-benefit",
+          "prompt": "Two receptionists at a hotel try to book the last free room at the same moment. One booking succeeds, and the room is not booked twice. Which benefit of a relational database made sure of this?",
+          "hint": "What happens when two users change the same data at once?",
+          "options": [
+            {
+              "text": "concurrency control",
+              "correct": true
+            },
+            {
+              "text": "community support",
+              "correct": false
+            },
+            {
+              "text": "reduced redundancy",
+              "correct": false
+            },
+            {
+              "text": "scalability",
+              "correct": false
+            }
+          ],
+          "explain": "Concurrency control locks the room's record during the first booking, so the second can't overwrite it. The others don't stop clashing updates.",
+          "verify": {
+            "kind": "choice",
+            "truth": "concurrency control"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-orphan-loan",
+          "prompt": "A clerk enters a loan with MemberID M9, but MEMBER has no member M9. The database refuses the entry. Which benefit does this show?",
+          "hint": "Is the problem about speed, sharing or correctness?",
+          "options": [
+            {
+              "text": "data integrity",
+              "correct": true
+            },
+            {
+              "text": "data retrieval",
+              "correct": false
+            },
+            {
+              "text": "concurrency control",
+              "correct": false
+            },
+            {
+              "text": "community support",
+              "correct": false
+            }
+          ],
+          "explain": "A foreign key must match an existing primary key, so the invalid loan is rejected. The others are about searching, sharing and help.",
+          "verify": {
+            "kind": "choice",
+            "truth": "data integrity"
+          }
+        },
+        {
+          "type": "hlNote",
+          "lesson": "3.13",
+          "text": "At HL you study transactions in detail: the four ACID properties that make them reliable, and how locks keep transactions that run at the same time apart."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "heading": "Limitations of relational databases",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tables suit neat, regular data, like a class register. Huge, shapeless or tree-shaped data strains them."
+        },
+        {
+          "type": "text",
+          "text": "Rigid schema. The tables' structure, the schema, is fixed before data goes in, and every record has the same fields. Changing the structure of a large, busy table is slow and risky."
+        },
+        {
+          "type": "text",
+          "text": "Design complexity. Good tables, keys and relationships take skill and time to design. A large system may need dozens of tables, and queries that combine many are harder to write and slower."
+        },
+        {
+          "type": "text",
+          "text": "Big data scalability issues. A relational database usually grows by moving to a more powerful server, and one server has limits. Spreading linked tables over many servers is hard, because the servers must coordinate to keep data consistent."
+        },
+        {
+          "type": "text",
+          "text": "Hierarchical data handling. Tree-shaped data, such as folders inside folders, doesn't fit flat tables. Each record stores its parent's key, so reading a whole tree needs a lookup for each level, or a complex query."
+        },
+        {
+          "type": "text",
+          "text": "Unstructured data handling. Photos, videos and free text have no fixed fields. They can be stored as one large value, but are hard to query by what they contain."
+        },
+        {
+          "type": "text",
+          "text": "Object-relational impedance mismatch. Programs hold data as [[object|objects]], which can contain lists and other objects, but tables hold flat rows. Code must translate between them on every save and load, which adds work and errors."
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-scalability",
+          "question": "Identify two scalability issues in a relational database. [2]",
+          "steps": [
+            "Identify asks for one short point per mark, with no explanation.",
+            "Points that earn marks: data volume growth slows queries; more users at once cause concurrency problems; complex queries use more resources; a single server becomes overloaded; spreading the load across several servers is hard; poor indexing slows searches."
+          ],
+          "answer": "As the volume of data grows, queries become slower. As more users work at the same time, concurrency problems increase, such as users waiting for locked records.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "data volume growth slows queries; more users at once cause concurrency problems",
+            "requires": [
+              [
+                "volume of data",
+                "data volume"
+              ],
+              [
+                "slower",
+                "slows"
+              ],
+              [
+                "concurrency"
+              ]
+            ],
+            "forbids": [
+              "rigid schema"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-video-limits",
+          "question": "A video-sharing app stores each upload's video file, a free-text description, and a thread of replies in which replies can have their own replies. Explain two limitations of a relational database for this data. [4]",
+          "steps": [
+            "Find the data in the scenario that has no fixed fields.",
+            "Find the data that is shaped like a tree, and say what that costs."
+          ],
+          "answer": "The video files and free-text descriptions are unstructured data with no fixed fields. They can only be stored as large single values, so the database can't easily search them by their content. The reply threads are hierarchical, with replies nested inside replies. Each reply must store its parent's key, so loading a whole thread needs a separate lookup for every level, which is slow and complex.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "videos and text are unstructured, so content can't be searched; nested replies are hierarchical, so one lookup per level",
+            "requires": [
+              [
+                "unstructured"
+              ],
+              [
+                "no fixed fields"
+              ],
+              [
+                "hierarchical"
+              ],
+              [
+                "parent"
+              ],
+              [
+                "every level",
+                "each level"
+              ]
+            ],
+            "forbids": [
+              "videos are structured data"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-cycle-event",
+          "question": "A charity cycling event takes entries online. Each entry has the rider's details, a chosen route and a payment. Most riders enter in the first hour after entries open. Evaluate the use of a relational database to store the entries. [6]",
+          "steps": [
+            "Benefits for this scenario: what is the data like, and what must never go wrong?",
+            "Limitations for this scenario: what happens in the first hour, and what if the form changes?",
+            "End with a judgement and the reason that decides it."
+          ],
+          "answer": "The entry data is structured, because every entry has the same fields, so it fits fixed tables well. Each rider's details can be stored once and linked to their entry by a foreign key, which keeps the data consistent. Taking the payment and recording the entry must both happen or neither, and reliable transaction processing makes sure no rider pays without a place. However, very many riders entering in the first hour means many users at once, and a single server may slow down under that load. The schema is also rigid, so if the organisers later collect extra details, the tables must be changed. Overall, a relational database suits the event, because the data is regular and accurate payments matter most, and the busy first hour can be met with a more powerful server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "structured data fits; keys keep it consistent; transactions protect payments; but first-hour load on one server and rigid schema; overall suitable",
+            "requires": [
+              [
+                "structured"
+              ],
+              [
+                "foreign key"
+              ],
+              [
+                "consistent"
+              ],
+              [
+                "transaction"
+              ],
+              [
+                "single server",
+                "one server"
+              ],
+              [
+                "rigid"
+              ],
+              [
+                "overall"
+              ]
+            ],
+            "forbids": [
+              "cannot handle payments"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-object-mismatch",
+          "prompt": "A program stores each customer as one object holding a list of addresses. Saving a customer means splitting it into rows of a CUSTOMER table and an ADDRESS table, and loading means joining them back. Which limitation is this?",
+          "hint": "The problem is translating between two ways of holding the same data.",
+          "options": [
+            {
+              "text": "object-relational impedance mismatch",
+              "correct": true
+            },
+            {
+              "text": "rigid schema",
+              "correct": false
+            },
+            {
+              "text": "unstructured data handling",
+              "correct": false
+            },
+            {
+              "text": "big data scalability issues",
+              "correct": false
+            }
+          ],
+          "explain": "Objects with nested lists don't map onto flat rows, so code must translate. Schema, shape and size are not the problem.",
+          "verify": {
+            "kind": "choice",
+            "truth": "object-relational impedance mismatch"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-staff-tree",
+          "prompt": "A company's STAFF table stores, for each person, the StaffID of their manager. Listing everyone below the chief executive, at every level, is slow. Why?",
+          "hint": "How many lookups does each level of the chart need?",
+          "options": [
+            {
+              "text": "the data is hierarchical, so the lookup repeats once for each level",
+              "correct": true
+            },
+            {
+              "text": "StaffID is not unique",
+              "correct": false
+            },
+            {
+              "text": "staff records are unstructured data",
+              "correct": false
+            },
+            {
+              "text": "the table has no primary key",
+              "correct": false
+            }
+          ],
+          "explain": "A management chart is a tree, and flat tables reach each level with a new lookup. StaffID is the unique primary key, and staff records have fixed fields.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the data is hierarchical, so the lookup repeats once for each level"
+          }
+        },
+        {
+          "type": "hlNote",
+          "lesson": "3.14",
+          "text": "At HL you meet other database models, such as NoSQL databases, that are built for some of these cases."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Primary key: a field, or fields, whose value uniquely identifies each record in a table; never null and never repeated. Foreign key: a field whose values match the primary key of another table, creating a relationship."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Composite key: a primary key of two or more fields that are unique only in combination; it works only while the rule that makes the combination unique still holds."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Record: one row, all the data about one item. Field: one column, one attribute of every record. Secondary key: a non-primary field used to search or sort; it may repeat."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "One-to-many: the foreign key goes in the table on the many side. Many-to-many: split into two one-to-many relationships through a linking table."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Benefits of relational databases: reduced duplication and redundancy, data consistency, data integrity, data retrieval by query, concurrency control, reliable all-or-nothing transactions, scalability, security features, community support."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limitations of relational databases: rigid schema, design complexity, big data scalability issues (one server's limits), hierarchical data, unstructured data, object-relational impedance mismatch."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that a primary key is \"a unique field\" and stopping. Say it uniquely identifies each record and can't be empty or repeated.",
+    "Choosing a name or a date of birth as a primary key: people share them.",
+    "Giving a composite key without saying why it is unique. State the rule, such as \"a swimmer swims each event once\".",
+    "Putting a one-to-many foreign key on the one side. It goes in the table on the many side."
+  ],
+  "examTips": [
+    "\"Outline one benefit\" (Paper 1, section A): the specimen mark scheme gives a mark for naming the benefit and a mark for expanding it.",
+    "\"Suggest\" a primary key: name the field and justify it by uniqueness.",
+    "\"Evaluate\" a database for a scenario, as section B's case study may ask: weigh benefits against limitations for that scenario, then end with a justified judgement."
+  ],
+  "readingMinutes": 32
+}

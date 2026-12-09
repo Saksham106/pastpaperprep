@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "5.2",
+  "slug": "flowcharts",
+  "title": "Flowcharts",
+  "level": "SL",
+  "topic": 5,
+  "summary": "A [[flowchart|flowchart]] shows an [[algorithm|algorithm]] as a diagram: each step sits in a standard symbol, and arrows show the order. Paper 2 asks you to trace one in a [[trace-table|trace table]], track every variable and state the output. This lesson teaches the six symbols and a reliable way to trace decisions and loops.",
+  "goals": [
+    {
+      "text": "Name the six standard flowchart symbols and what each one shows.",
+      "bullets": [
+        "B1.1.4"
+      ]
+    },
+    {
+      "text": "Follow the flow of control through a flowchart's decisions and loops.",
+      "bullets": [
+        "B1.1.4"
+      ]
+    },
+    {
+      "text": "Trace a flowchart in a trace table to track each variable and find the output.",
+      "bullets": [
+        "B1.1.4"
+      ]
+    },
+    {
+      "text": "Turn a flowchart into Python or Java, and use a trace to find and fix a logic error.",
+      "bullets": [
+        "B1.1.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "flowchart symbols",
+    "how to trace a flowchart",
+    "flowchart trace table",
+    "flowchart decision symbol",
+    "flowchart to python",
+    "flowchart to java"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-algorithm",
+      "prompt": "Which of these is an algorithm?",
+      "hint": "An algorithm is a set of steps, followed in order, that solves a problem.",
+      "options": [
+        {
+          "text": "step-by-step instructions for making a sandwich",
+          "correct": true
+        },
+        {
+          "text": "a list of sandwich fillings",
+          "correct": false
+        },
+        {
+          "text": "a photo of a finished sandwich",
+          "correct": false
+        }
+      ],
+      "explain": "Only the instructions are a sequence of steps that solve a problem. A list of fillings is data, and a photo shows a result, not how to reach it. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "step-by-step instructions for making a sandwich"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-inputs",
+      "prompt": "A program converts a number of minutes into hours and minutes. Which is its input?",
+      "hint": "An input is what the program is given; an output is what it produces.",
+      "options": [
+        {
+          "text": "the number of minutes",
+          "correct": true
+        },
+        {
+          "text": "the hours and minutes",
+          "correct": false
+        },
+        {
+          "text": "the division by sixty",
+          "correct": false
+        }
+      ],
+      "explain": "The program is given the minutes and produces the hours and minutes. The division is processing, not an input. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number of minutes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "symbols",
+      "heading": "The six flowchart symbols",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car park charges a flat fee for a short stay and an hourly rate after that. Before anyone writes the code, a diagram can show every step and every branch at a glance."
+        },
+        {
+          "type": "definition",
+          "term": "flowchart",
+          "statement": "A diagram of an algorithm in which each step is drawn as a standard symbol (start/end, input/output, process, decision or connector) and flowlines with arrows show the order in which the steps are carried out.",
+          "plain": "A picture of an algorithm: boxes for steps, arrows for the order."
+        },
+        {
+          "type": "text",
+          "text": "Each shape has one job, so anyone can read a [[flowchart|flowchart]] without knowing a programming language. These are the six standard symbols."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Symbol} & \\text{Shape} & \\text{What it shows} \\\\ \\hline \\text{Start/End} & \\text{rounded box} & \\text{where the algorithm begins or stops} \\\\ \\text{Input/Output} & \\text{parallelogram} & \\text{a value read in or shown} \\\\ \\text{Process/Operation} & \\text{rectangle} & \\text{an assignment or a calculation} \\\\ \\text{Decision} & \\text{diamond} & \\text{one question, two labelled exits} \\\\ \\text{Flowline} & \\text{arrow} & \\text{which step comes next} \\\\ \\text{Connector} & \\text{small circle} & \\text{a flowline that continues elsewhere} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A decision holds a single question whose answer is yes or no. Its two exits are labelled Yes and No (or true and false). Start, process and input/output boxes each have exactly one exit; End has none."
+        },
+        {
+          "type": "text",
+          "text": "A connector is a small circle holding a letter or number. A flowline that runs into connector A carries on from the other connector A. It lets a long chart continue in another column or on another page without crossing lines."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-parking-fee",
+          "alt": "Flowchart of the car-park fee algorithm. A rounded Start box leads down to a parallelogram, Input hours, then to a diamond decision, hours <= 1? The Yes exit goes right to a rectangle, fee = 2. The No exit goes down to a rectangle, fee = hours * 3, which leads down to a parallelogram, Output fee. A flowline from fee = 2 runs down and then left into the right side of Output fee. Output fee leads down to a rounded End box.",
+          "caption": "The car-park fee: stays of up to 1 hour cost 2 dollars, longer stays cost 3 dollars an hour."
+        },
+        {
+          "type": "text",
+          "text": "Inside the boxes, `fee = 2` is an assignment: it stores 2 in `fee`, as in Python and Java. The decision `hours <= 1?` compares; it changes nothing."
+        },
+        {
+          "type": "text",
+          "text": "To trace it with an input of 4, follow the arrows and record each value in a [[trace-table|trace table]] (the next section explains its rules). `hours` is 4, so `hours <= 1?` is false and the No exit leads to `fee = hours * 3`. `fee` becomes 12, and the Output box shows 12."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{hours} & \\text{hours <= 1?} & \\text{fee} & \\text{Output} \\\\ \\hline 4 &  &  &  \\\\  & \\text{FALSE} &  &  \\\\  &  & 12 &  \\\\  &  &  & 12 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The flowchart becomes code line by line: the decision is an `if`, its two exits are the `if` and `else` branches, and the Output box is a `print`."
+        },
+        {
+          "type": "code",
+          "id": "code-parking-fee",
+          "python": "def parking_fee(hours):\n    if hours <= 1:\n        fee = 2\n    else:\n        fee = hours * 3\n    print(fee)",
+          "java": "public static void parkingFee(int hours) {\n    int fee;\n    if (hours <= 1) {\n        fee = 2;\n    } else {\n        fee = hours * 3;\n    }\n    System.out.println(fee);\n}",
+          "caption": "The car-park flowchart as code. The input box becomes the parameter `hours`."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-flowchart",
+          "question": "Outline two reasons why an [[algorithm|algorithm]] might be shown as a flowchart rather than as code. [2]",
+          "steps": [
+            "\"Outline\" asks for a brief account, so give one reason per sentence.",
+            "Think about who reads it: a diagram can be followed by eye, branch by branch.",
+            "Think about what it needs: no programming language or syntax."
+          ],
+          "answer": "A flowchart is a diagram, so the order of the steps and each branch can be followed by eye. It doesn't depend on any programming language, so someone who doesn't know Python or Java syntax can still read it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "visual diagram that shows order and branches; independent of language and syntax",
+            "requires": [
+              [
+                "diagram",
+                "visual"
+              ],
+              [
+                "language",
+                "syntax"
+              ]
+            ],
+            "forbids": [
+              "runs faster"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-parking-one-hour",
+          "question": "Trace the car-park flowchart with an input of 1 and state its output. [2]",
+          "steps": [
+            "`hours` is 1. The decision asks whether `hours <= 1`.",
+            "1 is equal to 1, so the answer is yes: `<=` includes the boundary value.",
+            "Follow the Yes exit: `fee` becomes 2.",
+            "The flowline from `fee = 2` joins the Output box, which shows `fee`.",
+            "$\\begin{array}{c|c|c|c} \\text{hours} & \\text{hours <= 1?} & \\text{fee} & \\text{Output} \\\\ \\hline 1 &  &  &  \\\\  & \\text{TRUE} &  &  \\\\  &  & 2 &  \\\\  &  &  & 2 \\end{array}$"
+          ],
+          "answer": "It outputs 2.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-parking-fee",
+            "python": "parking_fee(1)",
+            "java": "parkingFee(1);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parking-two",
+          "prompt": "What does the car-park flowchart output for an input of 2?",
+          "hint": "Is 2 less than or equal to 1? Then follow that exit.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "2 is not less than or equal to 1, so the No exit sets `fee` to 2 × 3 = 6. Taking the Yes exit would wrongly give the flat fee of 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-parking-fee",
+            "python": "parking_fee(2)",
+            "java": "parkingFee(2);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrong-symbol",
+          "prompt": "A student draws `total = total + price` inside a parallelogram. What should it be?",
+          "hint": "Is the step reading a value in, showing one, or working one out?",
+          "options": [
+            {
+              "text": "a rectangle, because it is a process",
+              "correct": true
+            },
+            {
+              "text": "a diamond, because it compares values",
+              "correct": false
+            },
+            {
+              "text": "nothing, a parallelogram suits any calculation",
+              "correct": false
+            },
+            {
+              "text": "a rounded box, because it ends the step",
+              "correct": false
+            }
+          ],
+          "explain": "The step calculates and assigns, so it is a process: a rectangle. A diamond is only for a yes/no question, a parallelogram only for input or output, and a rounded box only for Start or End.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rectangle, because it is a process"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tracing",
+      "heading": "Tracing loops with a trace table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A training app builds a push-up plan: 4 push-ups in the first set, 2 more in each set after that, until a daily target is reached. The plan's flowchart repeats some boxes, so you need a careful record of every value."
+        },
+        {
+          "type": "text",
+          "text": "Steps in a straight line run in sequence. A decision whose exits rejoin further down is [[selection|selection]]: one branch or the other runs. A flowline that leads back up to an earlier step is [[iteration|iteration]]: the boxes in between repeat."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-push-up-sets",
+          "alt": "Flowchart of the push-up plan algorithm. A rounded Start box leads down to a parallelogram, Input target, then to a rectangle that sets sets = 0, reps = 4 and total = 0. Next comes a diamond decision, total < target? The Yes exit goes down through three rectangles in turn: total = total + reps, then sets = sets + 1, then reps = reps + 2. From the last rectangle a flowline runs out to the left, up, and back into the left side of the decision, forming the loop. The No exit goes right from the decision to a parallelogram, Output sets, which leads down to a rounded End box.",
+          "caption": "The push-up plan. The flowline from `reps = reps + 2` back to the decision makes the loop."
+        },
+        {
+          "type": "definition",
+          "term": "trace table",
+          "statement": "A table used to follow an algorithm by hand, with a column for each variable (and often for each condition and the output) and its rows filled in the order the values change (a new row for each pass of a loop), so that you can track every value and find the output.",
+          "plain": "A record of every value, step by step, as you work through an algorithm."
+        },
+        {
+          "type": "text",
+          "text": "1. Give each [[variable|variable]] a column, then add a column for the decision and an Output column. Put them in the order the boxes change them."
+        },
+        {
+          "type": "text",
+          "text": "2. Follow the arrows. Write a value only when a box changes it, and leave other cells blank."
+        },
+        {
+          "type": "text",
+          "text": "3. Each time you reach the decision, write TRUE or FALSE. The last check, the one that ends the loop, gets a row too."
+        },
+        {
+          "type": "text",
+          "text": "Here is the [[trace-table|trace table]] for a target of 20. The loop runs four times; on the fifth check `28 < 20` is false, so the No exit outputs `sets`."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|c} \\text{target} & \\text{total < target?} & \\text{total} & \\text{sets} & \\text{reps} & \\text{Output} \\\\ \\hline 20 &  & 0 & 0 & 4 &  \\\\  & \\text{TRUE} & 4 & 1 & 6 &  \\\\  & \\text{TRUE} & 10 & 2 & 8 &  \\\\  & \\text{TRUE} & 18 & 3 & 10 &  \\\\  & \\text{TRUE} & 28 & 4 & 12 &  \\\\  & \\text{FALSE} &  &  &  & 4 \\end{array}$"
+        },
+        {
+          "type": "mistake",
+          "text": "Updating `reps` before `total` in a pass. The boxes run in arrow order, so `total = total + reps` uses the old `reps`; only then does `reps` grow by 2."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-target-forty",
+          "question": "Trace the push-up flowchart in a trace table with a target of 40, and state its output. [4]",
+          "steps": [
+            "The first four passes are the same as for a target of 20, because `total` stays below 40 until then. After them `total` is 28, `sets` is 4 and `reps` is 12.",
+            "Check: `28 < 40` is true, so the loop runs again. `total` becomes 28 + 12 = 40, `sets` becomes 5 and `reps` becomes 14.",
+            "Check: `40 < 40` is false, because 40 is not less than itself. The No exit outputs `sets`.",
+            "$\\begin{array}{c|c|c|c|c|c} \\text{target} & \\text{total < target?} & \\text{total} & \\text{sets} & \\text{reps} & \\text{Output} \\\\ \\hline 40 &  & 0 & 0 & 4 &  \\\\  & \\text{TRUE} & 4 & 1 & 6 &  \\\\  & \\text{TRUE} & 10 & 2 & 8 &  \\\\  & \\text{TRUE} & 18 & 3 & 10 &  \\\\  & \\text{TRUE} & 28 & 4 & 12 &  \\\\  & \\text{TRUE} & 40 & 5 & 14 &  \\\\  & \\text{FALSE} &  &  &  & 5 \\end{array}$"
+          ],
+          "answer": "It outputs 5.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-sets",
+            "python": "count_sets(40)",
+            "java": "countSets(40);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-count-sets",
+          "question": "Construct a method `count_sets(target)` (Java: `countSets`) that carries out the push-up flowchart and prints the number of sets. `target` is a whole number. [4]",
+          "steps": [
+            "The three boxes before the decision run once, so they become three assignments at the start. (1 mark: initialisation)",
+            "The decision's Yes exit leads into boxes whose flowline returns to it, so it becomes a `while` loop with the condition `total < target`. (1 mark: the loop)",
+            "Inside the loop, keep the boxes' order: `total`, then `sets`, then `reps`. (1 mark: the loop body)",
+            "The No exit leads to the Output box, so the `print` goes after the loop. (1 mark: output after the loop)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `sets` to 0, `reps` to 4 and `total` to 0. It loops while `total < target`. Each pass adds `reps` to `total`, adds 1 to `sets`, then adds 2 to `reps`. After the loop it prints `sets`. It earns all 4 marks: initialisation, the loop condition, the loop body in order and the output after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise sets, reps and total; while total < target; body in flowchart order; print after the loop; 4 marks",
+            "requires": [
+              [
+                "loops while",
+                "loop while"
+              ],
+              [
+                "adds `reps` to `total`"
+              ],
+              "after the loop",
+              "4 marks"
+            ],
+            "forbids": [
+              "inside the loop it prints"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-count-sets",
+          "python": "def count_sets(target):\n    sets = 0\n    reps = 4\n    total = 0\n    while total < target:\n        total = total + reps\n        sets = sets + 1\n        reps = reps + 2\n    print(sets)",
+          "java": "public static void countSets(int target) {\n    int sets = 0;\n    int reps = 4;\n    int total = 0;\n    while (total < target) {\n        total = total + reps;\n        sets = sets + 1;\n        reps = reps + 2;\n    }\n    System.out.println(sets);\n}",
+          "caption": "Answer to the example above: the push-up flowchart as a method."
+        },
+        {
+          "type": "check",
+          "id": "check-sets-target-ten",
+          "prompt": "What does `count_sets(10)` print?",
+          "hint": "Write a row for every check of `total < target`, and remember that `10 < 10` is false.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "After two passes `total` is 4 + 6 = 10. The check `10 < 10` is false, so it prints 2. Running a third pass would wrongly treat `<` as `<=`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-sets",
+            "python": "count_sets(10)",
+            "java": "countSets(10);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-decision-count",
+          "prompt": "With a target of 12, how many times is the decision `total < target?` checked?",
+          "hint": "Count the TRUE checks, then add the check that ends the loop.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "`total` goes 0, 4, 10, 18. The checks `0 < 12`, `4 < 12` and `10 < 12` are true and `18 < 12` is false: 3 + 1 = 4. Forgetting the final false check gives 3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-less-or-equal",
+          "prompt": "The decision is changed to `total <= target?`. What happens with a target of 40?",
+          "hint": "Look at the check that used to end the loop, when `total` reached 40.",
+          "options": [
+            {
+              "text": "one more pass runs, so it outputs 6",
+              "correct": true
+            },
+            {
+              "text": "nothing changes, so it still outputs 5",
+              "correct": false
+            },
+            {
+              "text": "one fewer pass runs, so it outputs 4",
+              "correct": false
+            }
+          ],
+          "explain": "`40 <= 40` is true, so a sixth pass makes `total` 54 and `sets` 6. Then `54 <= 40` is false and 6 is output. The boundary value is exactly where `<` and `<=` differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one more pass runs, so it outputs 6"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A loop can sit inside another loop. The inner loop runs all its passes for every pass of the outer loop, so its counter is reset inside the outer loop, just before the inner decision. A times-table app uses this to add up the products in a triangle of its grid."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-times-triangle",
+          "alt": "Flowchart of the times-table triangle algorithm. A rounded Start box leads down to a parallelogram, Input n, then to a rectangle that sets row = 1 and total = 0. Next comes a diamond decision, row <= n? Its Yes exit goes down to a rectangle, col = 1, then to a second diamond, col <= row? Its Yes exit goes down through two rectangles in turn: total = total + row * col, then col = col + 1. From col = col + 1 a flowline runs out to the right, up, and back into the right side of the decision col <= row?, forming the inner loop. The No exit of col <= row? goes left to a rectangle, row = row + 1, and a flowline from that rectangle runs up and then right into the left side of the decision row <= n?, forming the outer loop. The No exit of row <= n? goes right to a parallelogram, Output total, which leads down to a rounded End box.",
+          "caption": "A nested loop. `col = 1` sits inside the outer loop, so each row starts its inner loop from 1."
+        },
+        {
+          "type": "check",
+          "id": "check-nested-output",
+          "prompt": "Trace the times-table flowchart with n = 3. What does it output?",
+          "hint": "`col` goes back to 1 at the start of every outer pass, and each inner loop ends with its own FALSE check.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0
+          },
+          "explain": "Row 1 adds 1 × 1 = 1. Row 2 adds 2 + 4, making 7. Row 3 adds 3 + 6 + 9, making 25. Then `4 <= 3` is false and 25 is output. Skipping the reset leaves `col` at 2 and then 3, so only 1 + 4 + 9 = 14 is added.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1*1 + 2*1 + 2*2 + 3*1 + 3*2 + 3*3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "heading": "Using a trace to find a logic error",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lab freezer logs n temperatures, all in whole degrees Celsius, and should report the highest. The flowchart below runs without crashing, but a trace shows it can give a wrong answer."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-highest-faulty",
+          "alt": "Flowchart of the faulty highest-temperature algorithm. A rounded Start box leads down to a parallelogram, Input n, then to a rectangle that sets highest = 0 and i = 0. Next comes a diamond decision, i < n? The Yes exit goes down to a parallelogram, Input t, then to a second diamond, t > highest? Its Yes exit goes right to a rectangle, highest = t, and a flowline from that rectangle runs down and then left into the right side of the rectangle i = i + 1. Its No exit goes straight down to the same rectangle, i = i + 1. From i = i + 1 a flowline runs out to the left, up, and back into the left side of the decision i < n?, forming the loop. The No exit of i < n? goes right to a parallelogram, Output highest, which leads down to a rounded End box.",
+          "caption": "Meant to output the highest of n readings. It contains a logic error."
+        },
+        {
+          "type": "text",
+          "text": "A logic error gives a wrong result without stopping the program. A [[trace-table|trace table]] with well-chosen inputs is how you find one: try a case at the edge, such as all values negative."
+        },
+        {
+          "type": "code",
+          "id": "code-highest-faulty",
+          "python": "def highest_reading(readings, n):\n    highest = 0\n    i = 0\n    while i < n:\n        t = readings[i]\n        if t > highest:\n            highest = t\n        i = i + 1\n    print(highest)",
+          "java": "public static void highestReading(int[] readings, int n) {\n    int highest = 0;\n    int i = 0;\n    while (i < n) {\n        int t = readings[i];\n        if (t > highest) {\n            highest = t;\n        }\n        i = i + 1;\n    }\n    System.out.println(highest);\n}",
+          "caption": "The faulty flowchart as code, error included. Each `Input t` box reads the next item of `readings`."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-freezer",
+          "question": "Trace the freezer flowchart with n = 3 and the readings −4, −9 and −2, and state its output. [4]",
+          "steps": [
+            "`highest` and `i` start at 0. Each pass reads one reading into `t`.",
+            "Every reading is below 0, so `t > highest?` is false each time and `highest` never changes.",
+            "After three passes `i` is 3, so `i < n?` is false and the No exit outputs `highest`.",
+            "$\\begin{array}{c|c|c|c|c|c|c} \\text{n} & \\text{i < n?} & \\text{t} & \\text{t > highest?} & \\text{highest} & \\text{i} & \\text{Output} \\\\ \\hline 3 &  &  &  & 0 & 0 &  \\\\  & \\text{TRUE} & -4 & \\text{FALSE} &  & 1 &  \\\\  & \\text{TRUE} & -9 & \\text{FALSE} &  & 2 &  \\\\  & \\text{TRUE} & -2 & \\text{FALSE} &  & 3 &  \\\\  & \\text{FALSE} &  &  &  &  & 0 \\end{array}$",
+            "The true highest reading is −2, so the output is wrong."
+          ],
+          "answer": "It outputs 0.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-highest-faulty",
+            "python": "highest_reading([-4, -9, -2], 3)",
+            "java": "highestReading(new int[]{-4, -9, -2}, 3);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-fix-freezer",
+          "question": "Identify the logic error in the freezer flowchart. Then describe, without code, the steps of a corrected algorithm. Assume n is at least 1. [5]",
+          "steps": [
+            "The trace above shows the fault: `highest` starts at 0, a value that may be higher than every reading.",
+            "Fix it by starting `highest` at the first reading, which is a real value.",
+            "The first reading is used up, so the counter starts at 1, not 0.",
+            "A \"describe the steps\" answer must include the loop and when it stops. Test the condition before each pass, so that with n = 1 no extra reading is input.",
+            "Marks: the error (1), starting from the first reading (1), the loop and its stopping condition (1), the compare-and-replace (1), the output after the loop (1)."
+          ],
+          "answer": "The error is that `highest` starts at 0, so if every reading is below 0, no reading replaces it and 0 is output. 1. Input n, then input the first reading and set `highest` to it. 2. Set the counter `i` to 1. 3. Repeat steps 4 and 5 while `i` is less than n. 4. Input the next reading `t`; if `t` is greater than `highest`, set `highest` to `t`. 5. Add 1 to `i`. 6. When the loop stops, output `highest`.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "highest starts at 0 so all-negative readings give 0; set highest to the first reading; repeat while i < n; compare and replace; output when the loop stops",
+            "requires": [
+              [
+                "starts at 0"
+              ],
+              [
+                "first reading"
+              ],
+              [
+                "repeat steps"
+              ],
+              [
+                "less than n"
+              ],
+              [
+                "greater than `highest`"
+              ],
+              [
+                "when the loop stops",
+                "after the loop"
+              ]
+            ],
+            "forbids": [
+              "always outputs 0"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-freezer-mixed",
+          "prompt": "What does the faulty `highest_reading([3, -1, 7, 5], 4)` print?",
+          "hint": "Write down `highest` after each pass; it changes only when a reading beats it.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "3 beats 0, so `highest` becomes 3; −1 doesn't beat it; 7 does; 5 doesn't. It prints 7, which is right here because at least one reading is above 0.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-highest-faulty",
+            "python": "highest_reading([3, -1, 7, 5], 4)",
+            "java": "highestReading(new int[]{3, -1, 7, 5}, 4);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-freezer-when-right",
+          "prompt": "For which readings does the faulty freezer flowchart still output the correct highest value?",
+          "hint": "When does at least one reading replace the starting value of 0?",
+          "options": [
+            {
+              "text": "any readings where at least one is 0 or above",
+              "correct": true
+            },
+            {
+              "text": "only readings that are all below 0",
+              "correct": false
+            },
+            {
+              "text": "only readings in increasing order",
+              "correct": false
+            },
+            {
+              "text": "never, whatever the readings",
+              "correct": false
+            }
+          ],
+          "explain": "If some reading is 0 or above, the highest reading is at least 0: it replaces the starting 0, or equals it. If all are below 0, the wrong 0 is output, so it is neither always wrong nor right only for all-negative readings. The order of the readings doesn't matter.",
+          "verify": {
+            "kind": "choice",
+            "truth": "any readings where at least one is 0 or above"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Flowchart symbols: Start/End is a rounded box; Input/Output a parallelogram; Process (assignment or calculation) a rectangle; Decision a diamond holding one yes/no question, with two labelled exits; Flowline an arrow showing the next step; Connector a small labelled circle where a flowline continues elsewhere."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Trace table: one column per variable, plus an Output column (and often one per decision). Follow the arrows, write a value only when it changes (a new row for each pass of a loop), and record the final FALSE check that ends a loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a flowchart, a flowline back up to an earlier step makes a loop (a `while` loop in code); a decision whose two exits rejoin further down is selection (`if`/`else`)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A running highest that starts at 0 outputs a wrong 0 when every value is negative. Start it at the first value instead."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the check that ends a loop. When the decision gives FALSE, write a row for it: it shows why the loop stops and where the output comes from.",
+    "Using a value before its box changes it, or after. Follow the boxes in arrow order within each pass, so each box uses the values the earlier boxes left.",
+    "Treating `<` as `<=` at a decision. Test the boundary value: `40 < 40` is false, but `40 <= 40` is true.",
+    "Drawing a calculation in a parallelogram, or a question in a rectangle. Parallelograms are only for input and output, and only a diamond asks a question.",
+    "Starting a running highest at 0. If every value can be negative, start it at the first value instead."
+  ],
+  "examTips": [
+    "In a Paper 2 question that asks you to complete a trace table, keep the given columns in order, write TRUE or FALSE each time a decision is checked, and fill the Output column only when an output box runs.",
+    "To construct code from a flowchart, turn a decision whose flowline returns upwards into a `while` loop and a decision whose exits rejoin into `if`/`else`. Keep the boxes' order inside the loop.",
+    "If you are asked to state an algorithm's purpose, trace it with a small input first. Then name what it produces (\"outputs the highest reading\"), not how it works."
+  ],
+  "readingMinutes": 25
+}

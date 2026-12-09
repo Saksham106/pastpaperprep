@@ -215,27 +215,31 @@
         },
         {
           "type": "check",
-          "id": "check-month-32-days",
-          "prompt": "A month of the year is picked at random. What is the probability that it has $32$ days?",
-          "hint": "How many months have $32$ days?",
+          "id": "check-month-impossible",
+          "prompt": "A month of the year is picked at random. Which of these events is impossible?",
+          "hint": "An event is impossible when no outcome fits it. Think about the shortest and the longest months.",
           "options": [
             {
-              "text": "$\\frac{1}{12}$",
+              "text": "It has 28 days",
               "correct": false
             },
             {
-              "text": "$0$",
+              "text": "It has fewer than 28 days",
               "correct": true
             },
             {
-              "text": "$1$",
+              "text": "It has at least 28 days",
+              "correct": false
+            },
+            {
+              "text": "It has 30 days",
               "correct": false
             }
           ],
-          "explain": "No month has $32$ days, so this is impossible. Its probability is $0$.",
+          "explain": "Every month has from $28$ to $31$ days, so no month has fewer than $28$: probability $0$. \"At least $28$ days\" is true of every month, so it is certain, probability $1$. February has $28$ days in most years, so \"$28$ days\" is unlikely but possible.",
           "verify": {
-            "kind": "exact",
-            "truth": "Rational(0, 12)"
+            "kind": "choice",
+            "truth": "It has fewer than 28 days"
           }
         }
       ]
@@ -768,5 +772,5 @@
     "\"Draw an arrow\" on the scale: work out the value first. $\\frac{1}{4}$ is a quarter of the way from $0$ to $1$.",
     "Paper 1 and Paper 2 have no calculator: a fraction is usually the easiest form to give. Write it in its simplest form, unless the question asks for a decimal or a percentage."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

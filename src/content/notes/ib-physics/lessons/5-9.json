@@ -448,17 +448,11 @@
           "question": "A nucleus has nucleon number 120 and a binding energy per nucleon of 8.5 MeV. Determine its mass defect in $\\text{MeV}\\,c^{-2}$, in u and in kg.",
           "steps": [
             "Total [[binding-energy|binding energy]]: $E_\\text{B} = 120 \\times 8.5 = \\pu{1020 MeV}$, so $\\Delta m = 1020\\ \\text{MeV}\\,c^{-2}$.",
-            "In u: $\\Delta m = \\frac{1020}{931.5} = \\pu{1.095 u}$.",
+            "In u: $\\Delta m = \\frac{1020}{931.5} = \\pu{1.095 u}$, which is $\\pu{1.1 u}$ to 2 significant figures.",
             "In kg: $\\Delta m = 1.095 \\times 1.661 \\times 10^{-27} = \\pu{1.82e-27 kg}$. Give 2 significant figures, to match 8.5 MeV."
           ],
-          "answer": "$\\Delta m \\approx 1.8 \\times 10^{-27}\\ \\text{kg}$",
-          "video": null,
-          "verify": {
-            "kind": "standard-form",
-            "truth": "120*8.5/u_MeV*u_kg",
-            "sf": 2,
-            "unit": "kg"
-          }
+          "answer": "$\\Delta m = 1020\\ \\text{MeV}\\,c^{-2} \\approx 1.1\\ \\text{u} \\approx 1.8 \\times 10^{-27}\\ \\text{kg}$",
+          "video": null
         },
         {
           "type": "example",
@@ -750,6 +744,10 @@
           }
         },
         {
+          "type": "text",
+          "text": "If you are given atomic masses instead, the electrons are already counted. For beta-minus, the daughter atom has one more electron than the parent atom, so don't subtract $m_\\text{e}$: $\\Delta m = M_\\text{parent atom} - M_\\text{daughter atom}$. For beta-plus, the daughter atom has one fewer electron, so subtract $2m_\\text{e}$."
+        },
+        {
           "type": "example",
           "id": "ex-explain-third-particle",
           "question": "A student measures the kinetic energies of the beta-minus particles from a sample of one nuclide. Describe what she finds, and explain how it shows that a third particle is emitted.",
@@ -889,5 +887,5 @@
     "'Deduce' a decay mode: compare N with the stable isotopes, then name the decay that moves the nuclide towards the band.",
     "'Determine' a gamma photon's frequency: subtract the alpha energies, convert MeV to J, then use $E = hf$."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

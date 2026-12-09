@@ -534,6 +534,22 @@
         },
         {
           "type": "check",
+          "id": "check-chi-squared-meadow",
+          "prompt": "In 50 random quadrats in a meadow, the presence of ribwort plantain and white clover was recorded. $\\begin{array}{l|cc} & \\text{clover present} & \\text{clover absent} \\\\ \\hline \\text{plantain present} & 6 & 19 \\\\ \\text{plantain absent} & 15 & 10 \\end{array}$ Calculate $\\chi^2$, to 3 significant figures.",
+          "hint": "Find the expected count for each of the four cells from the row and column totals, then add $(O - E)^2/E$ for all four.",
+          "answer": {
+            "value": 6.65,
+            "tolerance": 0
+          },
+          "explain": "Totals: plantain 25 and 25, clover 21 and 29, grand total 50. Expected: $\\frac{25 \\times 21}{50} = 10.5$ for both and for clover only, and 14.5 for plantain only and for neither. $\\chi^2 = 2 \\times \\frac{4.5^2}{10.5} + 2 \\times \\frac{4.5^2}{14.5} = 6.65$. That exceeds 3.84, so the association is significant at $p = 0.05$; it is negative (6 quadrats with both, 10.5 expected), which may indicate competition.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "chi2indep([[6, 19], [15, 10]])",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
           "id": "check-chi-conclusion",
           "prompt": "A chi-squared test on the presence of two moss species gives $\\chi^2 = 2.1$. The critical value at $p = 0.05$ is 3.84. What should you conclude?",
           "hint": "Compare $\\chi^2$ with the critical value.",

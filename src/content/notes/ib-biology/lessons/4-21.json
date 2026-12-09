@@ -562,8 +562,8 @@
         {
           "type": "check",
           "id": "check-kidney-change",
-          "prompt": "Using the table, calculate the percentage change in blood flow to the kidneys from wakeful rest to vigorous exercise.",
-          "hint": "Percentage change = (new − original) ÷ original × 100. A fall gives a negative answer.",
+          "prompt": "Using the table, calculate the percentage change in blood flow to the kidneys from wakeful rest to vigorous exercise. Give a decrease as a negative value.",
+          "hint": "Percentage change = (new − original) ÷ original × 100.",
           "answer": {
             "value": -50,
             "tolerance": 0
@@ -572,7 +572,8 @@
           "verify": {
             "kind": "numeric",
             "truth": "(550-1100)/1100*100",
-            "dp": 0
+            "dp": 0,
+            "signed": true
           }
         },
         {

@@ -216,6 +216,22 @@
               "vaccin"
             ]
           }
+        },
+        {
+          "type": "check",
+          "id": "check-ward-mortality",
+          "prompt": "Before hand washing began on a maternity ward, 459 mothers died in 4250 births. After it began, 96 died in 4010 births. Calculate the percentage decrease in the death rate, to 3 significant figures.",
+          "hint": "The numbers of births differ, so find the percentage of mothers who died each time before comparing.",
+          "answer": {
+            "value": 77.8,
+            "tolerance": 0
+          },
+          "explain": "Before: $\\frac{459}{4250} \\times 100 = 10.8\\%$. After: $\\frac{96}{4010} \\times 100 = 2.394\\%$. Decrease $= \\frac{10.8 - 2.394}{10.8} \\times 100 = 77.8\\%$ (rounding 2.394 to 2.39 too early gives 77.9). Comparing the death counts directly ignores the different numbers of births.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((459/4250)-(96/4010))/(459/4250)*100",
+            "sf": 3
+          }
         }
       ]
     },
@@ -545,11 +561,11 @@
               "correct": true
             },
             {
-              "text": "it swims through the tissue using a flagellum",
+              "text": "it is carried through the capillary wall by the blood plasma",
               "correct": false
             },
             {
-              "text": "it is taken out of the blood by endocytosis into skin cells",
+              "text": "it reaches the tissue only where the capillary wall is torn",
               "correct": false
             },
             {
@@ -557,7 +573,7 @@
               "correct": false
             }
           ],
-          "explain": "Phagocytes change shape and squeeze between the cells of capillary walls, then crawl to the infection. They have no flagellum, and they go to the pathogens rather than waiting for them.",
+          "explain": "Phagocytes change shape and squeeze between the cells of capillary walls, then crawl to the infection. Plasma does leak into the tissue, but a phagocyte moves itself; it doesn't need a torn vessel, and it goes to the pathogens rather than waiting for them.",
           "verify": {
             "kind": "choice",
             "truth": "it squeezes through the capillary wall by amoeboid movement"
@@ -622,5 +638,5 @@
     "\"Explain\" how a cut is sealed: give the steps in order (platelets, clotting factors, thrombin, fibrinogen to fibrin, trapped erythrocytes), then link the clot to keeping pathogens out.",
     "In Paper 1A, check which system an immune cell belongs to: phagocytes are innate, lymphocytes are adaptive."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

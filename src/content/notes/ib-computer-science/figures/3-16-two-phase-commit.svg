@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" role="img" aria-labelledby="t" font-family="inherit" font-size="15">
+  <title id="t">Flowchart of two-phase commit. Start leads down to a process box, Coordinator sends PREPARE to every site. This leads down to Each site writes its changes to its log and votes Yes or No. This leads down to a decision, Every site voted Yes in time? Yes goes down to Coordinator sends COMMIT and every site makes its changes permanent, which leads down to End. No goes right to Coordinator sends ROLLBACK and every site undoes its changes, and a line from that box runs down and enters End from the right.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 z" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+  <path d="M210.0 61.0 L210.0 105.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M210.0 159.0 L210.0 197.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M210.0 251.0 L210.0 280.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M210.0 352.0 L210.0 381.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="218.0" y="368.0" text-anchor="start" fill="currentColor" font-size="13" font-weight="600">Yes</text>
+  <path d="M306.1 316.0 L386.4 316.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="314.1" y="309.0" text-anchor="start" fill="currentColor" font-size="13" font-weight="600">No</text>
+  <path d="M210.0 435.0 L210.0 479.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M510.0 343.0 L510.0 500.0 L265.0 500.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="155.0" y="19.0" width="110.0" height="42.0" rx="21.0" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="210.0" y="45.2">Start</tspan></text>
+  <rect x="115.9" y="105.0" width="188.2" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="210.0" y="127.8">Coordinator sends</tspan><tspan x="210.0" y="146.8">PREPARE to every site</tspan></text>
+  <rect x="88.2" y="197.0" width="243.6" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="210.0" y="219.8">Each site writes its changes</tspan><tspan x="210.0" y="238.8">to its log and votes Yes or No</tspan></text>
+  <path d="M210.0 280.0 L306.1 316.0 L210.0 352.0 L113.9 316.0 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="210.0" y="311.8">Every site voted</tspan><tspan x="210.0" y="330.8">Yes in time?</tspan></text>
+  <rect x="59.6" y="381.0" width="300.9" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="210.0" y="403.8">Coordinator sends COMMIT;</tspan><tspan x="210.0" y="422.8">every site makes changes permanent</tspan></text>
+  <rect x="386.4" y="289.0" width="247.3" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="510.0" y="311.8">Coordinator sends ROLLBACK;</tspan><tspan x="510.0" y="330.8">every site undoes its changes</tspan></text>
+  <rect x="155.0" y="479.0" width="110.0" height="42.0" rx="21.0" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="210.0" y="505.2">End</tspan></text>
+</svg>

@@ -237,17 +237,19 @@
         {
           "type": "check",
           "id": "check-initial-rate",
-          "prompt": "Use tangent 1 in the figure to determine the initial rate, in $\\pu{mol dm-3 s-1}$. Give 2 significant figures.",
-          "hint": "Tangent 1 runs from $\\pu{0.80 mol dm-3}$ at $\\pu{0 s}$ down to zero at $\\pu{50 s}$.",
+          "prompt": "Read tangent 1 from the figure and use it to estimate the initial rate, in $\\pu{mol dm-3 s-1}$. Give 2 significant figures.",
+          "hint": "Read where tangent 1 meets each axis. The rate is the size of its gradient.",
           "answer": {
             "value": 0.016,
-            "tolerance": 0
+            "tolerance": 0.001
           },
-          "explain": "Gradient $= \\frac{0 - 0.80}{50} = -0.016$, so the initial rate is $\\pu{0.016 mol dm-3 s-1}$.",
+          "explain": "Tangent 1 runs from $\\pu{0.80 mol dm-3}$ at $\\pu{0 s}$ down to zero at about $\\pu{50 s}$. Gradient $= \\frac{0 - 0.80}{50} = -0.016$, so the initial rate is $\\pu{0.016 mol dm-3 s-1}$. Any answer from $0.015$ to $0.017$ is accepted.",
           "verify": {
             "kind": "numeric",
             "truth": "0.80/50",
-            "sf": 2
+            "sf": 2,
+            "reading": true,
+            "maxTolerance": 0.001
           }
         },
         {
@@ -397,31 +399,31 @@
         },
         {
           "type": "check",
-          "id": "check-which-collision",
-          "prompt": "Which collision between reactant particles can lead to reaction?",
-          "hint": "Both conditions must hold.",
+          "id": "check-ten-kelvin-rise",
+          "prompt": "Warming a reaction mixture from $\\pu{298 K}$ to $\\pu{308 K}$ roughly doubles the rate, yet the average kinetic energy of the particles rises by only about 3%. Which statement best explains this?",
+          "hint": "Think about which collisions can lead to reaction, and how warming changes their share.",
           "options": [
             {
-              "text": "energy at least equal to the activation energy, with the proper orientation",
+              "text": "A greater proportion of collisions have energy at least equal to the activation energy.",
               "correct": true
             },
             {
-              "text": "energy at least equal to the activation energy, with any orientation",
+              "text": "The particles collide twice as often at the higher temperature.",
               "correct": false
             },
             {
-              "text": "energy below the activation energy, with the proper orientation",
+              "text": "The activation energy of the reaction is lower at the higher temperature.",
               "correct": false
             },
             {
-              "text": "any collision between reactant particles",
+              "text": "More of the collisions happen with the proper orientation.",
               "correct": false
             }
           ],
-          "explain": "A successful collision needs enough energy and the proper orientation. Missing either, the particles bounce apart.",
+          "explain": "Only collisions with energy $\\geq E_\\text{a}$ can react, and they are a small share of all collisions ({{lesson:5.4}} shows why). A small rise in average energy makes that small proportion much larger, so the rate doubles. Collision frequency rises only a few per cent, not twice. The activation energy and the orientation needed do not change with temperature.",
           "verify": {
             "kind": "choice",
-            "truth": "energy at least equal to the activation energy, with the proper orientation"
+            "truth": "A greater proportion of collisions have energy at least equal to the activation energy."
           }
         }
       ]
@@ -693,5 +695,5 @@
     "In Paper 1A pressure options, check whether any reactant is a gas before choosing pressure as a factor.",
     "In Paper 1B data questions, say which variables were controlled and why, and name the method of measuring the rate."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

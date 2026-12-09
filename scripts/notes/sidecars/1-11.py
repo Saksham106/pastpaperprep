@@ -102,18 +102,20 @@ CHECKS = {
     "before-identity": identity_constants,
     "check-which-fraction": qualifies,
     "ex-split-roots": lambda tex: split(tex, 4 * x + 10, x - 5, x + 1),
-    "check-split-x": lambda tex: split(tex, 8, x, x - 4),
+    # A over x in 8 / (x(x - 4)), from the coefficient equations of the identity
+    "check-split-x": lambda v, tolerance: check_numeric(v, constants(8, x, x - 4)[0], sf=3, tolerance=tolerance),
     "ex-split-nonmonic": lambda tex: split(tex, 5 * x + 8, 2 * x - 1, x + 3),
     "check-split-half": a_value,
     "ex-coeff-compare": lambda tex: split(tex, 18 - x, x - 2, x + 6),
     "ex-given-form": lambda tex: split(tex, 3 * x + 1, 2 - x, x + 5, fixed_form=True),
     # 3x^2 - 12 = 3(x - 2)(x + 2): the 3 goes with the numerator, so the fraction is 2 / ((x - 2)(x + 2)).
     "check-common-factor": lambda tex: split(tex, Rational(6, 3), x - 2, x + 2),
-    "check-given-form": lambda tex: split(tex, 5 * x, x + 1, 4 - x, fixed_form=True),
+    # B over 4 - x (the form the question fixes) in 5x / ((x + 1)(4 - x))
+    "check-given-form": lambda v, tolerance: check_numeric(v, constants(5 * x, x + 1, 4 - x)[1], sf=3, tolerance=tolerance),
 }
 
-# check-split-half is an exact integer; 3 s.f. holds its tolerance (0) to at most half a unit.
-NUMERIC = {"check-split-half": {"sf": 3}}
+# The numeric checks are exact integers; 3 s.f. holds their tolerance (0) to at most half a unit.
+NUMERIC = {"check-split-half": {"sf": 3}, "check-split-x": {"sf": 3}, "check-given-form": {"sf": 3}}
 
 
 def verify(id, value, tolerance=None):

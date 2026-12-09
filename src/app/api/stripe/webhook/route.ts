@@ -14,7 +14,7 @@ import { captureConversionOutcome } from "@/lib/server-conversion-analytics";
 import { lifetimeCheckoutMetadataIsValid, LIFETIME_OFFER } from "@/lib/lifetime-offer";
 import { finishLifetimeConversion } from "@/lib/lifetime-conversion-fulfillment";
 import { fulfillHelperPack, revokeHelperPackPayment } from "@/lib/helper/pack-fulfillment";
-import { fulfillExamPass, revokeExamPassPayment } from "@/lib/exam-pass-fulfillment";
+import { fulfillExamPass, fulfillExamPassUpgrade, revokeExamPassPayment } from "@/lib/exam-pass-fulfillment";
 import { adoptRenewalPaymentMethod } from "@/lib/renewal-card-adoption";
 
 export const runtime = "nodejs";
@@ -75,6 +75,10 @@ async function handlePOST(request: Request) {
     }
     if (session.metadata?.purchase_type === "exam_pass") {
       const result = await fulfillExamPass(stripe, admin, session, event.created);
+      return NextResponse.json(result.body, { status: result.status });
+    }
+    if (session.metadata?.purchase_type === "exam_pass_upgrade") {
+      const result = await fulfillExamPassUpgrade(stripe, admin, session, event.created);
       return NextResponse.json(result.body, { status: result.status });
     }
     if (session.metadata?.purchase_type !== "lifetime") return NextResponse.json({ received: true });

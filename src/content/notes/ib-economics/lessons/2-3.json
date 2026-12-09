@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.3",
+  "slug": "market-equilibrium-and-the-price-mechanism",
+  "title": "Market equilibrium and the price mechanism",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A market settles where quantity demanded equals quantity supplied. When [[demand|demand]] or [[supply|supply]] shifts, a shortage or surplus opens at the old price, and the price moves until the market clears again. Those price changes signal, reward and ration: that is how a free market allocates scarce [[resources|resources]].",
+  "goals": [
+    {
+      "text": "Find the [[market-equilibrium|market equilibrium]] on a diagram or in a table, and explain why the price moves towards it.",
+      "bullets": [
+        "2.3.1",
+        "2.3.D1"
+      ]
+    },
+    {
+      "text": "Use [[excess-demand|excess demand]] and [[excess-supply|excess supply]] to explain how a shift of demand or supply leads to a new equilibrium.",
+      "bullets": [
+        "2.3.2"
+      ]
+    },
+    {
+      "text": "Draw and fully label diagrams of a change in equilibrium.",
+      "bullets": [
+        "2.3.2",
+        "2.3.D1"
+      ]
+    },
+    {
+      "text": "Explain the signalling, incentive and rationing functions of the [[price-mechanism|price mechanism]], and how they allocate resources.",
+      "bullets": [
+        "2.3.3",
+        "2.3.D1"
+      ]
+    },
+    {
+      "text": "Evaluate how well the price mechanism allocates resources, using real-world examples.",
+      "bullets": [
+        "2.3.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "equilibrium price",
+    "shortage and surplus",
+    "demand and supply diagram",
+    "change in equilibrium",
+    "functions of the price mechanism",
+    "signalling incentive rationing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-own-price",
+      "prompt": "The price of tea rises. What happens in the market for tea?",
+      "hint": "Is a good's own price a non-price determinant?",
+      "options": [
+        {
+          "text": "quantity demanded falls, along the demand curve",
+          "correct": true
+        },
+        {
+          "text": "demand falls: the demand curve shifts left",
+          "correct": false
+        },
+        {
+          "text": "demand rises: the demand curve shifts right",
+          "correct": false
+        }
+      ],
+      "explain": "Only non-price determinants shift demand. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "quantity demanded falls, along the demand curve"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cost-shift",
+      "prompt": "Bakery workers' wages rise. What happens to the supply of bread?",
+      "hint": "Wages are a cost, not the price of bread.",
+      "options": [
+        {
+          "text": "supply shifts left",
+          "correct": true
+        },
+        {
+          "text": "supply shifts right",
+          "correct": false
+        },
+        {
+          "text": "a movement down along the supply curve",
+          "correct": false
+        }
+      ],
+      "explain": "Higher costs mean less is supplied at every price. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "supply shifts left"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "equilibrium",
+      "heading": "Market equilibrium",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A stall prices its strawberries too high and boxes are left at closing. Too low, and they sell out by 9 a.m."
+        },
+        {
+          "type": "text",
+          "text": "Put the [[demand|demand]] and [[supply|supply]] curves on one diagram. Where they cross, buyers' and sellers' plans match."
+        },
+        {
+          "type": "definition",
+          "term": "market equilibrium",
+          "statement": "The price and quantity at which the quantity demanded of a good equals the quantity supplied, so the market clears and, ceteris paribus, the price has no tendency to change.",
+          "plain": "Everything offered is bought, and no one willing and able to pay that price goes without."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-equilibrium",
+          "alt": "Market equilibrium diagram. Price on the vertical axis, quantity on the horizontal axis. Demand D slopes down and supply S slopes up. They cross at point e, the market equilibrium, with dotted lines to price Pe and quantity Qe. At P2, a price above Pe, a dashed horizontal line runs from D on the left to S on the right: quantity supplied is greater than quantity demanded, labelled excess supply, and a downward arrow shows the price being pushed down towards Pe. At P3, a price below Pe, a dashed horizontal line runs from S on the left to D on the right: quantity demanded is greater than quantity supplied, labelled excess demand, and an upward arrow shows the price being pushed up towards Pe.",
+          "caption": "At Pe the market clears. Above it there is excess supply; below it, excess demand."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Price and Quantity. Draw and label D and S."
+        },
+        {
+          "type": "text",
+          "text": "2. Where they cross, draw dotted lines to both axes: Pe and Qe."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the gaps between the curves: excess supply above Pe, excess demand below it."
+        },
+        {
+          "type": "definition",
+          "term": "excess supply",
+          "statement": "A surplus: at a price above the equilibrium price, the quantity supplied of a good is greater than the quantity demanded.",
+          "plain": "Goods are left unsold at that price."
+        },
+        {
+          "type": "definition",
+          "term": "excess demand",
+          "statement": "A shortage: at a price below the equilibrium price, the quantity demanded of a good is greater than the quantity supplied.",
+          "plain": "Buyers want more than is on offer at that price."
+        },
+        {
+          "type": "text",
+          "text": "At P₃ there is excess demand: goods sell out, so sellers raise prices, and both quantities move along the curves until they meet at Pe. Above Pe the reverse happens (the example below). The equilibrium itself moves only when a curve shifts."
+        },
+        {
+          "type": "text",
+          "text": "Velmora's weekly strawberry market (dollars per kg; thousand kg per week):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Price (dollars per kg)} & \\text{Quantity demanded} & \\text{Quantity supplied} \\\\ \\hline 2 & 900 & 200 \\\\ 3 & 750 & 400 \\\\ 4 & 600 & 600 \\\\ 5 & 450 & 800 \\\\ 6 & 300 & 1000 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-surplus",
+          "question": "Explain why the price of a good tends to fall if it is above the equilibrium price. [4]",
+          "steps": [
+            "The gap, what sellers do, then the movements along both curves: one marking point per sentence."
+          ],
+          "answer": "Above the equilibrium price, quantity supplied is greater than quantity demanded, so there is excess supply. Firms are left with unsold stock, so they cut their prices. As the price falls, quantity demanded rises along the demand curve and quantity supplied falls along the supply curve. The price falls until the two are equal at the equilibrium price.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "above equilibrium Qs > Qd, excess supply; unsold stock so firms cut prices; Qd rises and Qs falls along the curves until equal at the equilibrium price",
+            "requires": [
+              [
+                "quantity supplied is greater",
+                "quantity supplied exceeds"
+              ],
+              [
+                "excess supply",
+                "surplus"
+              ],
+              "unsold",
+              "cut their prices",
+              "quantity demanded rises",
+              "quantity supplied falls",
+              "equilibrium price"
+            ],
+            "forbids": [
+              "demand rises",
+              "demand increases",
+              "supply falls",
+              "supply decreases",
+              "curve shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-table-shortage",
+          "prompt": "Using the strawberry table, calculate the excess demand at 3 dollars per kg, in thousand kg per week.",
+          "hint": "At a price below equilibrium, subtract quantity supplied from quantity demanded.",
+          "answer": {
+            "value": 350,
+            "tolerance": 0
+          },
+          "explain": "At 3 dollars, below the 4-dollar equilibrium, $750 - 400 = 350$ thousand kg.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "750 - 400",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-below",
+          "prompt": "In the equilibrium figure, the price is P₃. Which statement is correct?",
+          "hint": "Read across at P₃: which curve is further right?",
+          "options": [
+            {
+              "text": "there is excess demand, so the price is pushed up",
+              "correct": true
+            },
+            {
+              "text": "there is excess supply, so the price is pushed down",
+              "correct": false
+            },
+            {
+              "text": "demand shifts left until the market clears",
+              "correct": false
+            },
+            {
+              "text": "the market is in equilibrium, because some goods are sold",
+              "correct": false
+            }
+          ],
+          "explain": "At P₃, D lies right of S. The price rises and both quantities move along their curves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "there is excess demand, so the price is pushed up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shifts",
+      "heading": "Shifts of demand and supply: a new equilibrium",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a heatwave, ice-cream shops sell out by lunch at the usual price. Soon some raise it."
+        },
+        {
+          "type": "text",
+          "text": "A change in a [[non-price-determinants-of-demand|non-price determinant of demand]] is a [[shift-of-the-demand-curve|shift of the demand curve]]; a change in a [[non-price-determinants-of-supply|non-price determinant of supply]] is a [[shift-of-the-supply-curve|shift of the supply curve]]. Either way, the old price is no longer an equilibrium."
+        },
+        {
+          "type": "text",
+          "text": "The method: shift one curve, find the gap at the old price, then let the price move the market along both curves to the new equilibrium."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-demand-increase",
+          "alt": "Increase in demand. Price on the vertical axis, quantity on the horizontal axis. Supply S slopes up. Demand D1 slopes down and meets S at the first equilibrium, price P1 and quantity Q1. An arrow shows demand shifting right from D1 to D2. At the old price P1, a dashed horizontal line runs from Q1 on S to Q3 on D2: quantity demanded Q3 is greater than quantity supplied Q1, labelled excess demand. D2 meets S at the new equilibrium, price P2 above P1 and quantity Q2, between Q1 and Q3.",
+          "caption": "More demand: excess demand at P₁ pushes the price up to P₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes, D₁ and S; mark $P_1$ and $Q_1$."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw D₂ to the right, with an arrow."
+        },
+        {
+          "type": "text",
+          "text": "3. At $P_1$, draw across from S to D₂ and mark $Q_3$: $Q_1$ to $Q_3$ is excess demand."
+        },
+        {
+          "type": "text",
+          "text": "4. Where D₂ meets S, mark $P_2$ and $Q_2$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "Incomes rise, so demand for a [[normal-good|normal good]] shifts right. At $P_1$, buyers want $Q_3$ but firms supply $Q_1$, so the price rises. Quantity supplied rises along S and quantity demanded falls along D₂ until they meet at $P_2$, $Q_2$."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-supply-increase",
+          "alt": "Increase in supply. Price on the vertical axis, quantity on the horizontal axis. Demand D slopes down. Supply S1 slopes up and meets D at the first equilibrium, price P1 and quantity Q1. An arrow shows supply shifting right from S1 to S2, parallel to S1. At the old price P1, a dashed horizontal line runs from Q1 on D to Q3 on S2: quantity supplied Q3 is greater than quantity demanded Q1, labelled excess supply. S2 meets D at the new equilibrium, price P2 below P1 and quantity Q2, between Q1 and Q3.",
+          "caption": "More supply: excess supply at P₁ pushes the price down to P₂."
+        },
+        {
+          "type": "text",
+          "text": "For more supply, shift S₁ right to S₂. At $P_1$, $Q_1$ to $Q_3$ is excess supply. The price falls, so quantity demanded rises along D and quantity supplied falls along S₂, to $P_2$, $Q_2$."
+        },
+        {
+          "type": "text",
+          "text": "The four cases, with one curve shifting:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Change} & \\text{At the old price} & \\text{Price} & \\text{Quantity} \\\\ \\hline \\text{Demand increases} & \\text{excess demand} & \\text{rises} & \\text{rises} \\\\ \\text{Demand decreases} & \\text{excess supply} & \\text{falls} & \\text{falls} \\\\ \\text{Supply increases} & \\text{excess supply} & \\text{falls} & \\text{rises} \\\\ \\text{Supply decreases} & \\text{excess demand} & \\text{rises} & \\text{falls} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "If both curves shift by unknown amounts, only one result is certain: if both increase, quantity rises, but the price depends on which shift is larger."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-demand-rise",
+          "question": "Using a diagram, explain how a rise in household incomes might affect the equilibrium price and quantity of restaurant meals, a normal good. [4]",
+          "steps": [
+            "Diagram: axes, S, D₁ and D₂ with an arrow, $P_1$, $Q_1$, $P_2$, $Q_2$, and the excess demand at $P_1$.",
+            "Then the chain: a diagram or an explanation alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "Restaurant meals are a normal good, so higher incomes shift the demand curve right from D₁ to D₂. At the old price $P_1$, quantity demanded now exceeds quantity supplied: excess demand. Tables are fully booked, so the price rises. Quantity supplied rises along S and quantity demanded falls along D₂. The new equilibrium has a higher price $P_2$ and a larger quantity $Q_2$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "normal good: higher income shifts D right; excess demand at P1; price rises; Qs rises along S, Qd falls along D2; higher price P2, larger quantity Q2",
+            "requires": [
+              "normal good",
+              [
+                "shift the demand curve right",
+                "shifts right"
+              ],
+              [
+                "excess demand",
+                "shortage"
+              ],
+              "price rises",
+              "quantity supplied rises",
+              "higher price",
+              "larger quantity"
+            ],
+            "forbids": [
+              "supply increases",
+              "supply shifts"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-3-shift-vs-movement",
+          "alt": "Two demand and supply diagrams side by side for bicycle helmets, each with price on the vertical axis and quantity on the horizontal axis. Left diagram (i), more demand: supply S slopes up; demand D1 slopes down and meets S at price P1 and quantity Q1; an arrow shows demand shifting right from D1 to D2, which meets S at a higher price P2 and a larger quantity Q2; both equilibria have dotted lines to both axes. Right diagram (ii), less supply: demand D slopes down and does not move; supply S1 slopes up and meets D at price P1 and quantity Q1; an arrow shows supply shifting left from S1 to S2, which meets D at a higher price P2 and a smaller quantity Q2; both equilibria have dotted lines down to the quantity axis and dashed lines across to the price axis. A short arrow beside D, labelled along D, points up the demand curve from the first equilibrium towards the second: quantity demanded falls from Q1 to Q2.",
+          "caption": "(i) A shift of demand raises the price. (ii) A price rise from less supply moves buyers along D."
+        },
+        {
+          "type": "example",
+          "id": "ex-p1a-shift-vs-movement",
+          "question": "Explain why higher demand for bicycle helmets would usually raise their price, while a higher price of helmets would usually reduce the quantity bought. [10]",
+          "steps": [
+            "Plan. Two aspects, two diagrams side by side. Define demand. (i) New cycle lanes, a non-price determinant, shift D right: excess demand at P₁, so the price rises to P₂. (ii) Dearer plastic shifts S left, raising the price (paragraph below). (Top band: demands addressed, diagrams included and fully explained.)",
+            "The cap. Mark schemes have capped answers covering only one aspect at 6 of the 10 marks. The usual slip is in aspect 2: a higher price is a [[movement-along-the-demand-curve|movement along the demand curve]], not a shift of D."
+          ],
+          "answer": "Aspect 2 paragraph: Helmet prices can rise because supply falls, for example when plastic costs more. Supply shifts left from S₁ to S₂, so at the old price P₁ there is excess demand and the price rises to P₂. The demand curve stays where it is. The higher price causes a movement up along D: quantity demanded falls from Q₁ to Q₂, as some buyers are no longer willing and able to pay. (Top band: theory and diagram fully explained, terms used appropriately.)\n\nConclusion: in aspect 1 a shift of demand causes the price rise; in aspect 2 the price rise causes a movement along demand. (Top band: both demands addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price rise from a supply shift: S shifts left, excess demand at P1, price rises; D does not shift; movement up along D, quantity demanded falls Q1 to Q2; conclusion contrasts shift of D (aspect 1) with movement along D (aspect 2)",
+            "requires": [
+              "supply shifts left",
+              [
+                "excess demand",
+                "shortage"
+              ],
+              "price rises",
+              "stays where it is",
+              "movement up along",
+              "quantity demanded falls",
+              "willing and able",
+              "shift of demand"
+            ],
+            "forbids": [
+              "demand shifts left",
+              "demand falls",
+              "demand decreases",
+              "demand curve shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-gap",
+          "prompt": "In the more-demand figure, how large is the excess demand just after demand shifts?",
+          "hint": "Stay at the old price.",
+          "options": [
+            {
+              "text": "Q₁ to Q₃",
+              "correct": true
+            },
+            {
+              "text": "Q₁ to Q₂",
+              "correct": false
+            },
+            {
+              "text": "Q₂ to Q₃",
+              "correct": false
+            },
+            {
+              "text": "P₁ to P₂",
+              "correct": false
+            }
+          ],
+          "explain": "At P₁, buyers want Q₃ and firms supply Q₁. Q₂ is where the market ends up; P₁ to P₂ is a price change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q₁ to Q₃"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-table-new-equilibrium",
+          "prompt": "A health campaign raises quantity demanded in the strawberry table by 350 thousand kg at every price; supply is unchanged. Find the new equilibrium quantity, in thousand kg per week.",
+          "hint": "Add 350 to each quantity demanded and find where the columns match.",
+          "answer": {
+            "value": 800,
+            "tolerance": 0
+          },
+          "explain": "At 5 dollars, $450 + 350 = 800$ equals quantity supplied: price and quantity both rose.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "450 + 350",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-new-firms",
+          "prompt": "New bakeries open in a town. Using the more-supply figure, what happens in the bread market?",
+          "hint": "The number of firms is a non-price determinant. Then read across at P₁.",
+          "options": [
+            {
+              "text": "supply shifts right; excess supply at P₁, so the price falls",
+              "correct": true
+            },
+            {
+              "text": "demand shifts right, as more bread is on sale",
+              "correct": false
+            },
+            {
+              "text": "supply shifts right; excess demand at P₁, so the price rises",
+              "correct": false
+            }
+          ],
+          "explain": "More firms shift S right. Unsold bread at P₁ pushes the price down, and quantity demanded rises along D.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supply shifts right; excess supply at P₁, so the price falls"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shift-or-movement",
+          "prompt": "A festival raises demand for hotel rooms, and room prices rise. What happens to supply?",
+          "hint": "Is a good's own price a non-price determinant of supply?",
+          "options": [
+            {
+              "text": "supply does not shift; quantity supplied rises along S",
+              "correct": true
+            },
+            {
+              "text": "supply shifts right, because prices are higher",
+              "correct": false
+            },
+            {
+              "text": "supply shifts left, because rooms are scarcer",
+              "correct": false
+            }
+          ],
+          "explain": "Demand shifted. The higher price is a [[movement-along-the-supply-curve|movement along the supply curve]]: the mirror of the helmet question.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supply does not shift; quantity supplied rises along S"
+          }
+        }
+      ]
+    },
+    {
+      "id": "price-mechanism",
+      "heading": "The price mechanism: signalling, incentive and rationing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nobody orders farmers to plant avocados, yet when they become popular, more trees get planted."
+        },
+        {
+          "type": "text",
+          "text": "Because of [[scarcity|scarcity]], every economy answers the [[basic-economic-questions|basic economic questions]]: what, how and for whom to produce. In a [[free-market-economy|free market economy]], prices answer them, with no planner."
+        },
+        {
+          "type": "definition",
+          "term": "price mechanism",
+          "statement": "The way the interaction of demand and supply sets prices, and changes in those prices allocate scarce resources by signalling information, giving buyers and sellers incentives, and rationing goods to those willing and able to pay.",
+          "plain": "Prices show what is scarce, reward a response, and decide who gets the goods."
+        },
+        {
+          "type": "text",
+          "text": "1. Signalling. A rising price tells everyone that buyers want more or the good is scarcer; a falling price signals a surplus."
+        },
+        {
+          "type": "text",
+          "text": "2. Incentive. A higher price makes supplying more profitable, so firms raise output and move [[resources|resources]] into that market; a lower price pushes resources out. Buyers respond too, buying less or switching to substitutes."
+        },
+        {
+          "type": "text",
+          "text": "3. Rationing. When a good is scarce, a higher price limits it to buyers willing and able to pay. The shortage ends because some buyers drop out, not because anyone hands out quotas."
+        },
+        {
+          "type": "text",
+          "text": "Together these allocate resources: when tastes change, prices move, and land, labour and capital follow into making what consumers now want."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-price-mechanism",
+          "alt": "The price mechanism after a fall in supply. Price on the vertical axis, quantity on the horizontal axis. Demand D slopes down. Supply S1 slopes up and meets D at the first equilibrium, price P1 and quantity Q1. An arrow shows supply shifting left from S1 to S2. At the old price P1, a dashed horizontal line runs from Q3 on S2 to Q1 on D: quantity demanded Q1 is greater than quantity supplied Q3, labelled excess demand. The price rises to P2, where S2 meets D at quantity Q2, between Q3 and Q1. An arrow along D, labelled rationing, points up from the old equilibrium to the new one: quantity demanded falls from Q1 to Q2. An arrow along S2, labelled incentive, points up from Q3 to the new equilibrium: quantity supplied rises from Q3 to Q2.",
+          "caption": "Less supply: the higher price rations the good and gives firms an incentive to supply more."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw D and S₁ with $P_1$, $Q_1$. Shift supply left to S₂ (a poor harvest), with an arrow."
+        },
+        {
+          "type": "text",
+          "text": "2. At $P_1$, mark $Q_3$ on S₂: $Q_3$ to $Q_1$ is excess demand."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark $P_2$, $Q_2$ where S₂ meets D. Add arrows labelled rationing (along D) and incentive (along S₂)."
+        },
+        {
+          "type": "text",
+          "text": "The chain: supply falls, so excess demand opens at $P_1$. The price rises: that is the signal. It rations the good, so quantity demanded falls from $Q_1$ to $Q_2$. It gives firms an incentive, so quantity supplied rises from $Q_3$ to $Q_2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-pm-reallocation",
+          "question": "Explain how the price mechanism reallocates resources when consumers switch from petrol cars to electric cars. [10]",
+          "steps": [
+            "Plan: define the price mechanism. Two diagrams. Electric cars: D shifts right, excess demand at $P_1$, price and quantity rise. Petrol cars: D shifts left, excess supply, price and quantity fall. Explain both. (Top band: relevant terms, diagrams included.)",
+            "Write the petrol-car paragraph the same way, then conclude."
+          ],
+          "answer": "Electric-car paragraph: As tastes move towards electric cars, their demand curve shifts right. At the old price there is excess demand, so the price rises from $P_1$ to $P_2$. This is a signal to producers that consumers want more. It is also an incentive: electric cars are more profitable, so firms raise quantity supplied along S and switch factories and workers from petrol models. The higher price rations the cars to buyers willing and able to pay. (Top band: theory and diagram fully explained, terms used appropriately throughout.)\n\nConclusion: falling petrol-car prices and rising electric-car prices move resources to what consumers want, with no planner. (Top band: the question's demands addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "D for electric cars shifts right; excess demand; price rises = signal; more profitable = incentive, resources switch from petrol models; higher price rations",
+            "requires": [
+              "shifts right",
+              [
+                "excess demand",
+                "shortage"
+              ],
+              "signal",
+              "incentive",
+              "more profitable",
+              "rations",
+              "resources"
+            ],
+            "forbids": [
+              "supply shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-rationing",
+          "prompt": "In the price mechanism figure, which change shows the rationing function?",
+          "hint": "Rationing concerns buyers.",
+          "options": [
+            {
+              "text": "quantity demanded falling from Q₁ to Q₂",
+              "correct": true
+            },
+            {
+              "text": "quantity supplied rising from Q₃ to Q₂",
+              "correct": false
+            },
+            {
+              "text": "supply shifting from S₁ to S₂",
+              "correct": false
+            },
+            {
+              "text": "the gap from Q₃ to Q₁ at P₁",
+              "correct": false
+            }
+          ],
+          "explain": "Buyers unwilling or unable to pay P₂ drop out. The supply rise is the incentive; the shift is the cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "quantity demanded falling from Q₁ to Q₂"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cocoa-incentive",
+          "prompt": "The world cocoa price doubles, and many of Lomaria's coffee farmers switch to growing cocoa. Which function does their switch show most directly?",
+          "hint": "Ask what made the farmers act.",
+          "options": [
+            {
+              "text": "incentive",
+              "correct": true
+            },
+            {
+              "text": "rationing",
+              "correct": false
+            },
+            {
+              "text": "a fall in the demand for coffee",
+              "correct": false
+            }
+          ],
+          "explain": "The price rise is the signal; moving land and labour to cocoa for higher expected profit is the incentive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "incentive"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broken-chain",
+          "prompt": "Which chain about a sudden fall in the supply of flour is complete and correct?",
+          "hint": "Check each link.",
+          "options": [
+            {
+              "text": "supply shifts left, so excess demand, so the price rises, so quantity demanded falls and quantity supplied rises",
+              "correct": true
+            },
+            {
+              "text": "supply shifts left, so the price rises, so demand shifts left",
+              "correct": false
+            },
+            {
+              "text": "supply shifts left, so excess supply, so the price falls",
+              "correct": false
+            },
+            {
+              "text": "supply shifts left, so excess demand, so the price rises, so quantity supplied falls",
+              "correct": false
+            }
+          ],
+          "explain": "The second shifts demand, the third reverses the gap, and the fourth gets quantity supplied wrong.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supply shifts left, so excess demand, so the price rises, so quantity demanded falls and quantity supplied rises"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply: how well does the price mechanism work?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) can ask how well prices allocate resources. How it is marked: {{lesson:5.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. Prices react fast to information no planner has. With no market failure, the competitive equilibrium is [[allocative-efficiency|allocatively efficient]] ({{lesson:2.4}})."
+        },
+        {
+          "type": "text",
+          "text": "1. Equity. Price rations to those able to pay, so low-income households can be priced out of essentials. Whether that is fair is a value judgement about [[equity|equity]]."
+        },
+        {
+          "type": "text",
+          "text": "2. Time lags. New apartments, mines or cocoa trees take years, so prices can stay high in the short run ({{lesson:2.8}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Market failure. Prices leave out costs to third parties, such as pollution ({{lesson:2.12}})."
+        },
+        {
+          "type": "text",
+          "text": "4. Intervention has costs. A maximum price below equilibrium stops price rationing and signalling, so the shortage lasts ({{lesson:2.10}})."
+        },
+        {
+          "type": "text",
+          "text": "Europe's gas, 2022. Russia cut pipeline gas to the EU and prices soared. EU gas use from August 2022 to March 2023 was 17.7% below its 2017–2022 average for those months (Eurostat), and imports of liquefied natural gas hit a record. Agreed voluntary cuts helped too. On equity grounds, the UK capped household energy unit prices from October 2022."
+        },
+        {
+          "type": "text",
+          "text": "Used cars, USA, 2021. A chip shortage cut new-car output, and the US used-car price index rose a record 45.2% in the year to June 2021 (Bureau of Labor Statistics). Price rationed the existing cars; output could not respond quickly."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-essentials",
+          "question": "Using real-world examples, discuss whether governments should leave the price mechanism to allocate essential goods such as energy. [15]",
+          "steps": [
+            "Plan: define price mechanism; draw the price-mechanism figure and explain it.",
+            "For: signal and incentive bring new supply; rationing cuts use; a cap leaves a shortage. Against: equity; time lags. Examples: Europe's gas, the UK cap."
+          ],
+          "answer": "Evaluation paragraph: In 2022 high gas prices helped ration energy, alongside agreed voluntary cuts: EU gas use from August 2022 to March 2023 was 17.7% below its average. They also drew in record imports of liquefied natural gas. But price rationing hits low-income households hardest, as heating is a larger share of their income, so the UK capped household unit prices. A cap protects equity in the short run but weakens the price signal to save energy. (Top band: real-world examples developed to support balanced evaluation.)\n\nJudgement: on balance, prices should allocate energy, because the signal and incentive cut use and find new supply fastest. Help is better aimed at low-income households, such as cash support, than a cap on every unit. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "high prices rationed gas (17.7% fall) and drew in LNG; equity problem; UK cap protects equity short run but weakens the signal; judgement: keep prices, target help",
+            "requires": [
+              "17.7%",
+              "liquefied natural gas",
+              "low-income households",
+              "equity",
+              "short run",
+              "price signal",
+              "on balance"
+            ],
+            "forbids": [
+              "the price mechanism always"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-time-lag",
+          "prompt": "Demand rises suddenly in three markets. Where is the price likely to stay high longest? $\\begin{array}{l|c} \\text{Market} & \\text{Time to raise output} \\\\ \\hline \\text{Bottled water} & \\text{days} \\\\ \\text{T-shirts} & \\text{weeks} \\\\ \\text{New apartments} & \\text{about 3 years} \\end{array}$",
+          "hint": "The price stays high while quantity supplied cannot catch up.",
+          "options": [
+            {
+              "text": "new apartments",
+              "correct": true
+            },
+            {
+              "text": "bottled water",
+              "correct": false
+            },
+            {
+              "text": "T-shirts",
+              "correct": false
+            }
+          ],
+          "explain": "For years, a higher price must ration the existing apartments: a time lag.",
+          "verify": {
+            "kind": "choice",
+            "truth": "new apartments"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-stakeholder",
+          "prompt": "A poor harvest raises the price of a staple food in a low-income country. Who loses most from rationing by price?",
+          "hint": "Compare spending on food as a share of income.",
+          "options": [
+            {
+              "text": "low-income households",
+              "correct": true
+            },
+            {
+              "text": "high-income households",
+              "correct": false
+            },
+            {
+              "text": "farmers whose crops survived",
+              "correct": false
+            },
+            {
+              "text": "food importers",
+              "correct": false
+            }
+          ],
+          "explain": "They spend the largest share of income on food. Farmers and importers with food to sell can gain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "low-income households"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: change in equilibrium. Axes Price and Quantity; one curve shifted with an arrow (D₁ → D₂ or S₁ → S₂); the excess demand or supply at $P_1$; new equilibrium $P_2$, $Q_2$ with dotted lines."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Price mechanism: signalling (price changes carry information), incentive (they change what is profitable, so resources move) and rationing (a higher price limits a scarce good to those willing and able to pay)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With D sloping down and S sloping up: below the equilibrium price, excess demand pushes the price up; above it, excess supply pushes it down."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "One curve shifting: more demand raises price and quantity; more supply lowers price and raises quantity (reverse both for a fall). If both shift by unknown amounts, only one of price and quantity is certain."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"demand rises\" after a price fall. A change in the good's own price changes quantity demanded, along the curve.",
+    "Reversing the gaps. Below equilibrium there is a shortage (excess demand); above it, a surplus (excess supply).",
+    "Skipping the gap at the old price. Name the excess demand or supply at $P_1$: it is why the price moves.",
+    "Saying price rations with queues. Price rations to those willing and able to pay; queues appear when the price cannot rise."
+  ],
+  "examTips": [
+    "Paper 1 (a), \"Explain\" (10 marks): define terms, explain every part of each diagram, and answer every part, as in the helmet plan.",
+    "\"Using a diagram, explain\" (4 marks): label axes, both curves, a shift arrow, $P_1$, $Q_1$, $P_2$, $Q_2$, then write the chain. Either alone earns at most 2.",
+    "Paper 1 (b) (15 marks): real-world examples (country, market, year) and a justified judgement; equity and time lags give balance."
+  ],
+  "readingMinutes": 25
+}

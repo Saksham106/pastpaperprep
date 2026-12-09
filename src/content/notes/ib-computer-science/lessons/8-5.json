@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "8.5",
+  "slug": "sets",
+  "title": "Sets",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "A [[set|set]] holds each value at most once, in no particular order. You can test whether a value is in it, add and remove values, combine two sets by union, intersection and difference, and check whether one set is a subset of another.",
+  "goals": [
+    {
+      "text": "Describe the two characteristics of a set: its elements are unique and unordered.",
+      "bullets": [
+        "B4.1.5"
+      ]
+    },
+    {
+      "text": "Test membership, add and remove elements with Python's `set` and Java's `HashSet`, and in a set ADT you build on a list.",
+      "bullets": [
+        "B4.1.5"
+      ]
+    },
+    {
+      "text": "Find the union, intersection and difference of two sets, by hand and in code, with and without built-in operations.",
+      "bullets": [
+        "B4.1.5"
+      ]
+    },
+    {
+      "text": "Check whether one set is a subset or a superset of another, in code and as steps without code.",
+      "bullets": [
+        "B4.1.5"
+      ]
+    },
+    {
+      "text": "Apply sets to a scenario: removing repeats, finding what two groups share, or finding what is missing.",
+      "bullets": [
+        "B4.1.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.2",
+    "6.14",
+    "7.3",
+    "8.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "set ADT",
+    "union intersection difference",
+    "Java HashSet",
+    "Python set operations",
+    "subset and superset",
+    "remove duplicates with a set"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-adt",
+      "prompt": "An [[abstract-data-type|abstract data type (ADT)]] is described by…",
+      "hint": "Think about what a programmer using it needs to know.",
+      "options": [
+        {
+          "text": "the operations it offers, not how its data is stored",
+          "correct": true
+        },
+        {
+          "text": "the array or list that stores its data",
+          "correct": false
+        },
+        {
+          "text": "the programming language it is written in",
+          "correct": false
+        }
+      ],
+      "explain": "An ADT is its operations; the storage is hidden and can change. Revise it in {{lesson:8.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the operations it offers, not how its data is stored"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-linear",
+      "prompt": "What is the worst-case time complexity of a linear search of n unsorted items?",
+      "hint": "In the worst case, how many items does it look at?",
+      "options": [
+        {
+          "text": "linear, O(n)",
+          "correct": true
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        },
+        {
+          "text": "constant, O(1)",
+          "correct": false
+        }
+      ],
+      "explain": "The target may be last or missing, so all n items are compared. Revise it in {{lesson:6.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "linear, O(n)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-equals",
+      "prompt": "In Java, how should you test whether two `String` variables hold the same text?",
+      "hint": "One way compares the text; another compares where the objects are stored.",
+      "options": [
+        {
+          "text": "with the equals method",
+          "correct": true
+        },
+        {
+          "text": "with the == operator",
+          "correct": false
+        },
+        {
+          "text": "with the = operator",
+          "correct": false
+        }
+      ],
+      "explain": "`==` compares references, so two equal strings stored separately can give false; `=` assigns. Revise it in {{lesson:6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "with the equals method"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-set",
+      "heading": "What a set is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A birdwatching app logs every sighting, so \"wren\" may appear twenty times. The list of species seen should hold each name once, and its order doesn't matter."
+        },
+        {
+          "type": "definition",
+          "term": "set",
+          "statement": "An abstract data type that holds a collection of unique elements in no particular order. A value is either in the set or not; adding a value that is already there leaves the set unchanged.",
+          "plain": "A bag of different things, with no first and no last."
+        },
+        {
+          "type": "text",
+          "text": "Unique. A [[set|set]] never holds a value twice, so its size is the number of different values in it."
+        },
+        {
+          "type": "text",
+          "text": "Unordered. Elements have no position and no index, so `species[0]` is an error. Two sets with the same elements are equal, whatever order they were written in."
+        },
+        {
+          "type": "text",
+          "text": "As an [[abstract-data-type|abstract data type (ADT)]], a set is defined by its operations (membership, add, remove, union, intersection, difference, subset, superset), not by how it stores its elements. Python's `set` and Java's `HashSet` use a [[hash-table|hash table]] ({{lesson:8.6}})."
+        },
+        {
+          "type": "code",
+          "id": "bird-sets",
+          "python": "week1 = {\"wren\", \"robin\", \"heron\"}\nweek2 = {\"heron\", \"wren\", \"robin\", \"wren\"}    # the repeated wren is stored once\nprint(len(week2))\nif week1 == week2:                            # same elements, any order\n    print(\"same set\")\nweek1.add(\"robin\")                            # already there: no change\nprint(len(week1))\n",
+          "java": "HashSet<String> week1 = new HashSet<>(Arrays.asList(\"wren\", \"robin\", \"heron\"));\nHashSet<String> week2 = new HashSet<>(Arrays.asList(\"heron\", \"wren\", \"robin\", \"wren\"));\nSystem.out.println(week2.size());\nif (week1.equals(week2)) {                    // same elements, any order\n    System.out.println(\"same set\");\n}\nweek1.add(\"robin\");                           // already there: no change\nSystem.out.println(week1.size());\n",
+          "caption": "Two sets of species. In Java, `Arrays.asList` lets a `HashSet` start with given values."
+        },
+        {
+          "type": "text",
+          "text": "In Python, `{}` makes an empty [[dictionary|dictionary]], not a set; write `set()` for an empty set."
+        },
+        {
+          "type": "example",
+          "id": "ex-set-vs-list",
+          "question": "Distinguish between a list and a set as ways of storing a collection of values. [4]",
+          "steps": [
+            "Name both structures in every point, joined by \"whereas\".",
+            "Cover repeats, then order."
+          ],
+          "answer": "A list can hold the same value more than once, whereas a set holds each value only once. Adding a value that is already present gives a list a second copy, whereas it leaves a set unchanged. A list keeps its items in order, each at an index, whereas a set's elements have no order and no index. So a list can return the item at a position, whereas a set can only be asked whether a value is in it or looped over.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "list allows repeats, set unique; set unchanged by a repeat add; list ordered with indexes, set unordered with no index",
+            "requires": [
+              [
+                "more than once",
+                "repeats"
+              ],
+              [
+                "only once",
+                "unique"
+              ],
+              [
+                "unchanged",
+                "changes nothing"
+              ],
+              "index",
+              [
+                "no order",
+                "unordered"
+              ]
+            ],
+            "forbids": [
+              "a set keeps its items in order",
+              "set can hold the same value more than once"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-birds",
+          "prompt": "What does the bird program above print, in order?",
+          "hint": "Count each species once, and remember that order doesn't make two sets different.",
+          "options": [
+            {
+              "text": "3 same set 3",
+              "correct": true
+            },
+            {
+              "text": "4 same set 3",
+              "correct": false
+            },
+            {
+              "text": "3 3",
+              "correct": false
+            },
+            {
+              "text": "3 same set 4",
+              "correct": false
+            }
+          ],
+          "explain": "`week2` stores wren once (size 3); both sets hold the same species, so they are equal; adding robin again changes nothing. The others count a repeat or treat order as part of a set.",
+          "verify": {
+            "kind": "output",
+            "truth": "bird-sets"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-remove-repeats",
+          "question": "A charity collects volunteers' email addresses on two sign-up lists, one online and one on paper. Some people signed both. Outline how a set can be used so that each volunteer is emailed only once. [2]",
+          "steps": [
+            "Say what goes into the set, then which property of a set removes the repeats."
+          ],
+          "answer": "Put every address from both sign-up lists into one set, for example `contacts = set(online + paper)` (Java: a `HashSet` built from `online`, then `contacts.addAll(paper)`). A set stores each value only once, so an address on both lists is kept once and that volunteer is emailed once.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "add the addresses from both lists to one set; a set stores each value once, so repeats are dropped",
+            "requires": [
+              [
+                "into one set",
+                "to one set"
+              ],
+              [
+                "only once",
+                "stored once"
+              ],
+              [
+                "kept once",
+                "dropped"
+              ]
+            ],
+            "forbids": [
+              "keeps both copies",
+              "a set keeps them in order"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "membership",
+      "heading": "Membership, add and remove",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A theatre's stage door lets in only the people on tonight's crew. The door app answers one question many times a night: is this name in the set?"
+        },
+        {
+          "type": "text",
+          "text": "Membership is `name in crew` in Python and `crew.contains(name)` in Java. Both languages use `crew.add(name)` and `crew.remove(name)`; adding a name that is already there changes nothing."
+        },
+        {
+          "type": "text",
+          "text": "A missing name. Python's `remove` raises a `KeyError` (`discard` doesn't), while Java's `remove` just returns `false`. Java's `add` also returns `false` for a repeat."
+        },
+        {
+          "type": "code",
+          "id": "crew-ops",
+          "python": "crew = {\"Ola\", \"Pim\", \"Rue\"}\ncrew.add(\"Sol\")\ncrew.add(\"Pim\")            # already there: nothing changes\ncrew.remove(\"Rue\")         # would raise a KeyError if Rue were missing\ncrew.discard(\"Max\")        # Max is missing: discard does nothing\nif \"Sol\" in crew:\n    print(\"Sol is in\")\nprint(len(crew))\n",
+          "java": "HashSet<String> crew = new HashSet<>(Arrays.asList(\"Ola\", \"Pim\", \"Rue\"));\ncrew.add(\"Sol\");\ncrew.add(\"Pim\");           // already there: returns false, nothing changes\ncrew.remove(\"Rue\");        // returns false, with no error, if Rue is missing\ncrew.remove(\"Max\");        // Max is missing: nothing changes\nif (crew.contains(\"Sol\")) {\n    System.out.println(\"Sol is in\");\n}\nSystem.out.println(crew.size());\n",
+          "caption": "Built-in membership, add and remove on tonight's crew."
+        },
+        {
+          "type": "check",
+          "id": "check-crew",
+          "prompt": "What does the crew program above print?",
+          "hint": "Follow the set after each line: which names are in it at the end?",
+          "options": [
+            {
+              "text": "Sol is in 3",
+              "correct": true
+            },
+            {
+              "text": "Sol is in 4",
+              "correct": false
+            },
+            {
+              "text": "Sol is in 5",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            }
+          ],
+          "explain": "Sol joins, the second Pim is ignored, Rue leaves and Max was never there: Ola, Pim and Sol. 4 forgets that Rue left, 5 also stores Pim twice, and a bare 3 misses the first line.",
+          "verify": {
+            "kind": "output",
+            "truth": "crew-ops"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Building your own. An exam may forbid built-in set methods or ask for a set class. Store the elements in a hidden list: `private` in Java; in Python the underscore in `_items` marks it private by convention only."
+        },
+        {
+          "type": "text",
+          "text": "`contains` is a [[linear-search|linear search]] of that list. `add` calls `contains` first and appends only when the item is missing: this one test is what keeps every element unique. `remove` finds the item and deletes it."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-add",
+          "question": "A class `NameSet` stores its elements in a list, `_items` (Java: `private ArrayList<String> items`). Its method `contains(item)` returns whether `item` is in the set. Construct the method `add(item)`, which stores `item` only if it is not already in the set. [3]",
+          "steps": [
+            "Test membership with `contains`, which the question gives you.",
+            "Append only when that test is false. The answer is in the code block below, inside the full class."
+          ],
+          "answer": "The method calls contains on the item. It appends the item to the list only when contains returns false, so a value already in the set is not added again. Marks go to the method header, the membership test, and the append inside that test.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header; calls contains; appends only when contains is false, so no repeat is stored",
+            "requires": [
+              "calls contains",
+              "only when contains returns false",
+              "not added again",
+              "header"
+            ],
+            "forbids": [
+              "appends every item"
+            ]
+          },
+          "check": {
+            "type": "check",
+            "id": "check-nameset-size",
+            "prompt": "A new, empty `NameSet` called `guests` runs these calls in order: add Ola, add Pim, add Ola, add Rue, remove Pim, remove Zed, add Pim. What does `guests.size()` return?",
+            "hint": "Track the list after each call. Removing a missing name changes nothing.",
+            "answer": {
+              "value": 3,
+              "tolerance": 0
+            },
+            "explain": "Ola, Pim, (Ola ignored), Rue gives three names; Pim leaves; Zed was never there; Pim comes back. Ola, Rue and Pim: 3.",
+            "verify": {
+              "kind": "output",
+              "truth": "name-set",
+              "python": "guests = NameSet()\nguests.add(\"Ola\")\nguests.add(\"Pim\")\nguests.add(\"Ola\")\nguests.add(\"Rue\")\nguests.remove(\"Pim\")\nguests.remove(\"Zed\")\nguests.add(\"Pim\")\nprint(guests.size())",
+              "java": "NameSet guests = new NameSet();\nguests.add(\"Ola\");\nguests.add(\"Pim\");\nguests.add(\"Ola\");\nguests.add(\"Rue\");\nguests.remove(\"Pim\");\nguests.remove(\"Zed\");\nguests.add(\"Pim\");\nSystem.out.println(guests.size());"
+            }
+          }
+        },
+        {
+          "type": "code",
+          "id": "name-set",
+          "python": "class NameSet:\n    def __init__(self):\n        self._items = []                 # hidden storage: a list\n\n    def contains(self, item):\n        for value in self._items:        # linear search\n            if value == item:\n                return True\n        return False\n\n    def add(self, item):\n        if not self.contains(item):      # only a new item is stored\n            self._items.append(item)\n\n    def remove(self, item):\n        for i in range(len(self._items)):\n            if self._items[i] == item:\n                del self._items[i]\n                return\n\n    def size(self):\n        return len(self._items)\n",
+          "java": "class NameSet {\n    private ArrayList<String> items = new ArrayList<>();   // hidden storage\n\n    boolean contains(String item) {\n        for (String value : items) {           // linear search\n            if (value.equals(item)) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    void add(String item) {\n        if (!contains(item)) {                 // only a new item is stored\n            items.add(item);\n        }\n    }\n\n    void remove(String item) {\n        for (int i = 0; i < items.size(); i++) {\n            if (items.get(i).equals(item)) {\n                items.remove(i);\n                return;\n            }\n        }\n    }\n\n    int size() {\n        return items.size();\n    }\n}\n",
+          "caption": "Answer to the example above: `add`, inside the full `NameSet` class. Java compares strings with `.equals()`."
+        },
+        {
+          "type": "text",
+          "text": "Trace: an empty `NameSet` runs five calls. $\\begin{array}{l|c|l} \\text{call} & \\text{found?} & \\text{items afterwards} \\\\ \\hline \\text{add(\"Kai\")} & \\text{false} & [\\text{\"Kai\"}] \\\\ \\text{add(\"Lia\")} & \\text{false} & [\\text{\"Kai\"}, \\text{\"Lia\"}] \\\\ \\text{add(\"Kai\")} & \\text{true} & \\\\ \\text{remove(\"Lia\")} & \\text{true} & [\\text{\"Kai\"}] \\\\ \\text{remove(\"Max\")} & \\text{false} & \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Big O. `contains` may compare the item with all n elements, so `contains`, `add` and `remove` are O(n) on this list. A hash table does each in O(1) on average ({{lesson:8.6}}), which is why the built-in sets use one."
+        },
+        {
+          "type": "example",
+          "id": "ex-add-bigo",
+          "question": "Explain why adding an element to `NameSet` has a time complexity of O(n). [2]",
+          "steps": [
+            "Say what `add` must do first, then what that costs."
+          ],
+          "answer": "Before storing the element, add must check that it is not already in the set. contains does this with a linear search, which may compare it with all n elements, so add is O(n) in the worst case.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "add must check for the element first; the check is a linear search over up to n elements; O(n) worst case",
+            "requires": [
+              [
+                "not already in the set",
+                "already there"
+              ],
+              "linear search",
+              [
+                "all n",
+                "every element"
+              ],
+              "O(n)"
+            ],
+            "forbids": [
+              "O(1)"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-java-equals",
+          "prompt": "A student's Java `contains` uses `if (value == item)` instead of `value.equals(item)`. What can go wrong?",
+          "hint": "What does `==` compare when both sides are objects?",
+          "options": [
+            {
+              "text": "it compares references, so an equal name stored separately may not be found",
+              "correct": true
+            },
+            {
+              "text": "it does not compile, because == cannot compare objects",
+              "correct": false
+            },
+            {
+              "text": "nothing, because == compares the characters of two strings",
+              "correct": false
+            },
+            {
+              "text": "it assigns item to value instead of comparing them",
+              "correct": false
+            }
+          ],
+          "explain": "`==` on objects compiles but tests for the same object. A typed-in name is a different object, so it can be missed and added twice.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it compares references, so an equal name stored separately may not be found"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "heading": "Union, intersection and difference",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school emails everyone in its chess or robotics club. It also wants who is in both, as the clubs clash, and who plays chess only."
+        },
+        {
+          "type": "definition",
+          "term": "set operations (union, intersection, difference)",
+          "statement": "Operations that build a new set from two sets A and B. The union holds every element that is in A or B or both; the intersection holds only the elements in both A and B; the difference A − B holds the elements of A that are not in B.",
+          "plain": "In either, in both, or in this one but not that one."
+        },
+        {
+          "type": "text",
+          "text": "In maths the three [[set-operations-union-intersection-difference|set operations]] are written $A \\cup B$, $A \\cap B$ and $A - B$ (also $A \\setminus B$). The result is a set, so an element in both A and B appears once in the union."
+        },
+        {
+          "type": "figure",
+          "id": "8-5-clubs",
+          "alt": "Two overlapping dashed frames, a Venn diagram drawn with rectangles. The left frame is labelled chess and the right frame is labelled robotics; they overlap in the middle. The part inside the chess frame only holds Ana, Ben and Dan. The overlap, inside both frames, holds Cleo and Eva, drawn in a second colour. The part inside the robotics frame only holds Finn and Gus. There are no arrows.",
+          "caption": "Figure 1: the chess and robotics clubs. The overlap is the intersection."
+        },
+        {
+          "type": "text",
+          "text": "From Figure 1: the union is Ana, Ben, Cleo, Dan, Eva, Finn and Gus; the intersection is Cleo and Eva; chess − robotics is Ana, Ben and Dan; robotics − chess is Finn and Gus. So the order of a difference matters."
+        },
+        {
+          "type": "text",
+          "text": "Built in. Python's `a | b`, `a & b` and `a - b` (or `a.union(b)`, `a.intersection(b)`, `a.difference(b)`) each return a new set. Java's `a.addAll(b)`, `a.retainAll(b)` and `a.removeAll(b)` change `a` itself, so copy it first."
+        },
+        {
+          "type": "code",
+          "id": "club-ops",
+          "python": "chess = {\"Ana\", \"Ben\", \"Cleo\", \"Dan\", \"Eva\"}\nrobotics = {\"Cleo\", \"Eva\", \"Finn\", \"Gus\"}\neither = chess | robotics           # union, or chess.union(robotics)\nboth = chess & robotics             # intersection, or chess.intersection(robotics)\nchess_only = chess - robotics       # difference, or chess.difference(robotics)\n",
+          "java": "HashSet<String> chess = new HashSet<>(Arrays.asList(\"Ana\", \"Ben\", \"Cleo\", \"Dan\", \"Eva\"));\nHashSet<String> robotics = new HashSet<>(Arrays.asList(\"Cleo\", \"Eva\", \"Finn\", \"Gus\"));\nHashSet<String> either = new HashSet<>(chess);      // copy, so chess is unchanged\neither.addAll(robotics);                            // union\nHashSet<String> both = new HashSet<>(chess);\nboth.retainAll(robotics);                           // intersection\nHashSet<String> chessOnly = new HashSet<>(chess);\nchessOnly.removeAll(robotics);                      // difference\n",
+          "caption": "Built-in set operations on the two clubs. Afterwards `either` holds 7 names, `both` 2 and `chess_only` (Java: `chessOnly`) 3."
+        },
+        {
+          "type": "check",
+          "id": "check-only-one-club",
+          "prompt": "Using the sets from the club code, how many names are in `either - both`, the students in exactly one club?",
+          "hint": "Start from the union, then take away the overlap.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "The union has 7 names and the intersection 2, so 7 − 2 = 5: Ana, Ben, Dan, Finn and Gus.",
+          "verify": {
+            "kind": "output",
+            "truth": "club-ops",
+            "python": "print(len(either - both))",
+            "java": "HashSet<String> oneClub = new HashSet<>(either);\noneClub.removeAll(both);\nSystem.out.println(oneClub.size());"
+          }
+        },
+        {
+          "type": "text",
+          "text": "By hand. When built-ins are forbidden, loop over one list and test each value against the other. These functions take lists that hold no repeats, as sets don't, and return a new list."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-intersection",
+          "question": "Lists `a` and `b` each hold names with no repeats. A function `is_in(items, target)` (Java: `isIn`) returns whether `target` is in `items`. Construct a function `intersection(a, b)` that returns a new list of the names in both `a` and `b`, without built-in set operations. In Java, `a` and `b` are `String` arrays and the result is an `ArrayList<String>`. [4]",
+          "steps": [
+            "Start with an empty result list.",
+            "Loop over `a`. For each name, append it to the result when `is_in(b, name)` is true.",
+            "Return the result after the loop. The answer is in the code block below."
+          ],
+          "answer": "The function creates an empty result list and loops over every name in a. It appends a name to the result only when is_in finds it in b. After the loop it returns the result. Marks go to the empty result, the loop over a, the membership test against b with the append, and the return.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty result; loop over a; append when is_in(b, name); return after the loop",
+            "requires": [
+              "empty result",
+              "loops over every name in a",
+              "only when is_in finds it in b",
+              "returns the result"
+            ],
+            "forbids": [
+              "loops over b only"
+            ]
+          },
+          "check": {
+            "type": "check",
+            "id": "check-difference-order",
+            "prompt": "With `chess` and `robotics` as lists in the order the club code gives them, what does printing each name of `difference(robotics, chess)` in turn give?",
+            "hint": "Which list does the loop run over, and which is it tested against?",
+            "options": [
+              {
+                "text": "Finn Gus",
+                "correct": true
+              },
+              {
+                "text": "Ana Ben Dan",
+                "correct": false
+              },
+              {
+                "text": "Cleo Eva",
+                "correct": false
+              },
+              {
+                "text": "Ana Ben Dan Finn Gus",
+                "correct": false
+              }
+            ],
+            "explain": "The loop runs over robotics and keeps names not in chess: Finn and Gus. Ana Ben Dan is chess − robotics, Cleo Eva the intersection, and all five the names in exactly one club.",
+            "verify": {
+              "kind": "output",
+              "truth": "by-hand-ops",
+              "python": "chess = [\"Ana\", \"Ben\", \"Cleo\", \"Dan\", \"Eva\"]\nrobotics = [\"Cleo\", \"Eva\", \"Finn\", \"Gus\"]\nfor name in difference(robotics, chess):\n    print(name, end=\" \")\nprint()",
+              "java": "String[] chess = {\"Ana\", \"Ben\", \"Cleo\", \"Dan\", \"Eva\"};\nString[] robotics = {\"Cleo\", \"Eva\", \"Finn\", \"Gus\"};\nfor (String name : difference(robotics, chess)) {\n    System.out.print(name + \" \");\n}\nSystem.out.println();"
+            }
+          }
+        },
+        {
+          "type": "code",
+          "id": "by-hand-ops",
+          "python": "def is_in(items, target):\n    for value in items:\n        if value == target:\n            return True\n    return False\n\n\ndef intersection(a, b):\n    result = []\n    for value in a:\n        if is_in(b, value):         # keep values that are also in b\n            result.append(value)\n    return result\n\n\ndef union(a, b):\n    result = []\n    for value in a:                 # everything in a ...\n        result.append(value)\n    for value in b:                 # ... then what b adds\n        if not is_in(a, value):\n            result.append(value)\n    return result\n\n\ndef difference(a, b):\n    result = []\n    for value in a:\n        if not is_in(b, value):     # keep values that are not in b\n            result.append(value)\n    return result\n",
+          "java": "static boolean isIn(String[] items, String target) {\n    for (String value : items) {\n        if (value.equals(target)) {\n            return true;\n        }\n    }\n    return false;\n}\n\nstatic ArrayList<String> intersection(String[] a, String[] b) {\n    ArrayList<String> result = new ArrayList<>();\n    for (String value : a) {\n        if (isIn(b, value)) {           // keep values that are also in b\n            result.add(value);\n        }\n    }\n    return result;\n}\n\nstatic ArrayList<String> union(String[] a, String[] b) {\n    ArrayList<String> result = new ArrayList<>();\n    for (String value : a) {            // everything in a ...\n        result.add(value);\n    }\n    for (String value : b) {            // ... then what b adds\n        if (!isIn(a, value)) {\n            result.add(value);\n        }\n    }\n    return result;\n}\n\nstatic ArrayList<String> difference(String[] a, String[] b) {\n    ArrayList<String> result = new ArrayList<>();\n    for (String value : a) {\n        if (!isIn(b, value)) {          // keep values that are not in b\n            result.add(value);\n        }\n    }\n    return result;\n}\n",
+          "caption": "Answer to the example above: `intersection`, with `is_in`, and `union` and `difference` built the same way."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `intersection(chess, robotics)` with the lists in the order the club code gives them: $\\begin{array}{l|c|l} \\text{value} & \\text{is\\_in(b, value)} & \\text{result} \\\\ \\hline \\text{\"Ana\"} & \\text{false} & \\\\ \\text{\"Ben\"} & \\text{false} & \\\\ \\text{\"Cleo\"} & \\text{true} & [\\text{\"Cleo\"}] \\\\ \\text{\"Dan\"} & \\text{false} & \\\\ \\text{\"Eva\"} & \\text{true} & [\\text{\"Cleo\"}, \\text{\"Eva\"}] \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Each `is_in` call may scan a whole list, so on lists of sizes n and m these functions are O(n × m). Hash sets avoid the scan."
+        },
+        {
+          "type": "example",
+          "id": "ex-union-output",
+          "question": "Using the code above, `p = [\"Ivy\", \"Jon\", \"Kim\"]` and `q = [\"Kim\", \"Lou\", \"Ivy\", \"Max\"]` (Java: `String` arrays). State the output when each name of `union(p, q)` is printed in turn on one line. [2]",
+          "steps": [
+            "`union` first copies all of p: Ivy, Jon, Kim.",
+            "It then loops over q and appends each name not in p: Kim and Ivy are skipped, Lou and Max are appended."
+          ],
+          "answer": "It prints Ivy Jon Kim Lou Max.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "by-hand-ops",
+            "python": "p = [\"Ivy\", \"Jon\", \"Kim\"]\nq = [\"Kim\", \"Lou\", \"Ivy\", \"Max\"]\nfor name in union(p, q):\n    print(name, end=\" \")\nprint()",
+            "java": "String[] p = {\"Ivy\", \"Jon\", \"Kim\"};\nString[] q = {\"Kim\", \"Lou\", \"Ivy\", \"Max\"};\nfor (String name : union(p, q)) {\n    System.out.print(name + \" \");\n}\nSystem.out.println();"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-retainall",
+          "prompt": "In Java, `chess.retainAll(robotics);` runs on the two `HashSet`s from the club code, and then `chess.size()` is printed. What is printed, and why?",
+          "hint": "Does `retainAll` return a new set or change the one it is called on?",
+          "options": [
+            {
+              "text": "2, because retainAll changed chess itself",
+              "correct": true
+            },
+            {
+              "text": "5, because retainAll leaves chess unchanged",
+              "correct": false
+            },
+            {
+              "text": "7, because retainAll forms the union",
+              "correct": false
+            },
+            {
+              "text": "4, because chess now holds the robotics names",
+              "correct": false
+            }
+          ],
+          "explain": "`retainAll` leaves only Cleo and Eva in chess itself. 5 assumes a new set, 7 is the union, 4 is the size of robotics.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2, because retainAll changed chess itself"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subset",
+      "heading": "Subset and superset",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A college lets a student graduate once they have passed every required module. The question is whether the required set sits wholly inside the passed set."
+        },
+        {
+          "type": "text",
+          "text": "A is a subset of B, written $A \\subseteq B$, when every element of A is also in B. B is then a superset of A, $B \\supseteq A$."
+        },
+        {
+          "type": "text",
+          "text": "A subset need not be smaller. Every set is a subset of itself, so two equal sets are subsets of each other, and the empty set is a subset of every set."
+        },
+        {
+          "type": "figure",
+          "id": "8-5-modules",
+          "alt": "Two dashed frames, one inside the other. The outer frame is labelled passed and the inner frame is labelled required. Inside the required frame is a box holding logic, data and code, drawn in a second colour. Inside the passed frame but outside the required frame is a box holding art. There are no arrows.",
+          "caption": "Figure 2: required is a subset of passed, and passed is a superset of required."
+        },
+        {
+          "type": "text",
+          "text": "Built in. Python: `required <= passed` or `required.issubset(passed)`, and `passed >= required` or `passed.issuperset(required)`. Java: `passed.containsAll(required)` is true when required is a subset of passed; Java has no separately named subset method."
+        },
+        {
+          "type": "text",
+          "text": "By hand, look for one element of A that is missing from B. One missing element is enough to answer false, so the loop stops there. If the loop ends without finding one, A is a subset. A superset check is the same test with the two sets swapped."
+        },
+        {
+          "type": "example",
+          "id": "ex-subset-steps",
+          "question": "Without writing code, describe the steps to decide whether a set A is a subset of a set B. [4]",
+          "steps": [
+            "Give the loop over A, the test against B, when to stop early, and the result when the loop ends."
+          ],
+          "answer": "Take the first element of A. Check whether it is in B by comparing it with each element of B in turn. If it is not in B, stop: A is not a subset of B. If it is in B, move to the next element of A and repeat from the second step until every element of A has been checked. If every element of A was found in B, A is a subset of B.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "loop over A; test each element against B; stop with not a subset when one is missing; repeat until all checked; then subset",
+            "requires": [
+              "first element of A",
+              "each element of B",
+              "stop",
+              "not a subset",
+              "repeat",
+              "until every element of A has been checked",
+              "A is a subset of B"
+            ],
+            "forbids": [
+              "every element of B was found in A"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "subset-check",
+          "python": "def is_subset(a, b):\n    for value in a:\n        if not is_in(b, value):\n            return False            # one missing element is enough\n    return True                     # every element of a was found in b\n\n\ndef is_superset(a, b):\n    return is_subset(b, a)          # a contains b when b is inside a\n",
+          "java": "static boolean isSubset(String[] a, String[] b) {\n    for (String value : a) {\n        if (!isIn(b, value)) {\n            return false;           // one missing element is enough\n        }\n    }\n    return true;                    // every element of a was found in b\n}\n\nstatic boolean isSuperset(String[] a, String[] b) {\n    return isSubset(b, a);          // a contains b when b is inside a\n}\n",
+          "caption": "`is_subset` and `is_superset`, using `is_in` from the previous section's code."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `is_subset(required, tom)` with `required = [\"logic\", \"data\", \"code\"]` and `tom = [\"logic\", \"code\", \"art\"]`: $\\begin{array}{l|c|c} \\text{value} & \\text{is\\_in(b, value)} & \\text{returns} \\\\ \\hline \\text{\"logic\"} & \\text{true} & \\\\ \\text{\"data\"} & \\text{false} & \\text{False} \\end{array}$ The loop stops at data, the first missing module, and never checks code."
+        },
+        {
+          "type": "example",
+          "id": "ex-apply-modules",
+          "question": "A college stores the modules each student has passed and the modules needed to graduate. Explain how sets and set operations could decide whether a student can graduate and list any modules the student still needs. [4]",
+          "steps": [
+            "Say what goes in each set, which test decides, and which operation lists what is missing."
+          ],
+          "answer": "Store the required modules in one set and the student's passed modules in another, so each module appears once. The student can graduate when the required set is a subset of the passed set, as in `required <= passed` (Java: `passed.containsAll(required)`). If not, the difference required − passed holds exactly the modules still missing. Extra modules the student passed don't stop a subset test, because it only checks the elements of the required set.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "two sets; required subset of passed decides; difference required minus passed lists the missing modules",
+            "requires": [
+              "one set",
+              "subset of the passed set",
+              "difference",
+              "still missing"
+            ],
+            "forbids": [
+              "passed set is a subset of the required set"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-graduates",
+          "prompt": "Using `is_subset` from the code above, `required = [\"logic\", \"data\", \"code\"]`. Rina passed code, art, logic and data; Tom passed logic, code and art; Uma passed data, code and logic. How many of the three can graduate?",
+          "hint": "For each student, is every required module in their list? Order doesn't matter.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Rina and Uma have all three required modules; Rina's extra art doesn't matter. Tom lacks data.",
+          "verify": {
+            "kind": "output",
+            "truth": "subset-check",
+            "python": "required = [\"logic\", \"data\", \"code\"]\nstudents = [[\"code\", \"art\", \"logic\", \"data\"], [\"logic\", \"code\", \"art\"], [\"data\", \"code\", \"logic\"]]\nready = 0\nfor passed in students:\n    if is_subset(required, passed):\n        ready = ready + 1\nprint(ready)",
+            "java": "String[] required = {\"logic\", \"data\", \"code\"};\nString[][] students = {{\"code\", \"art\", \"logic\", \"data\"}, {\"logic\", \"code\", \"art\"}, {\"data\", \"code\", \"logic\"}};\nint ready = 0;\nfor (String[] passed : students) {\n    if (isSubset(required, passed)) {\n        ready = ready + 1;\n    }\n}\nSystem.out.println(ready);",
+            "uses": [
+              "by-hand-ops"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-early-return",
+          "prompt": "A buggy `is_subset` puts `return True` in an else branch, straight after the `is_in` test inside the loop. What goes wrong?",
+          "hint": "When does the loop stop now?",
+          "options": [
+            {
+              "text": "it returns after checking only the first element of a",
+              "correct": true
+            },
+            {
+              "text": "it can never return false",
+              "correct": false
+            },
+            {
+              "text": "it loops forever on a missing element",
+              "correct": false
+            },
+            {
+              "text": "it tests b against a instead of a against b",
+              "correct": false
+            }
+          ],
+          "explain": "Both branches return on the first pass, so only the first element is checked. False is still possible and the direction is unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it returns after checking only the first element of a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A set is an ADT holding unique elements in no particular order: adding an element that is already in it changes nothing, and its elements have no index."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For sets A and B: the union holds elements in A or B or both; the intersection, elements in both; the difference A − B, elements of A that are not in B. A − B and B − A are usually different sets."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A is a subset of B when every element of A is also in B; B is then a superset of A. Equal sets are subsets of each other, and the empty set is a subset of every set."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python set: `x in s`, `s.add(x)`, `s.remove(x)` (KeyError if x is missing; `discard` doesn't raise), `a | b`, `a & b`, `a - b`, `a <= b` for subset. `set()` is an empty set; `{}` is an empty dictionary."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Java HashSet: `contains`, `add` and `remove` (each returns a boolean); `a.addAll(b)`, `a.retainAll(b)` and `a.removeAll(b)` give union, intersection and difference by changing a itself; `b.containsAll(a)` is true when a is a subset of b."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A set built on a list: contains is a linear search, O(n), and add must call contains before appending to keep elements unique. Hash-table sets (Python set, Java HashSet) do these in O(1) on average."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing `{}` for an empty set in Python. That makes an empty dictionary; use `set()`.",
+    "Reading `s[0]` or expecting a set to keep the order values were added. A set has no index; test membership or loop over it.",
+    "Getting a difference the wrong way round. A − B keeps the elements of A that are not in B; B − A is usually a different set.",
+    "Using a Java set after `retainAll`, `addAll` or `removeAll` as if it were unchanged. These change the set they are called on, so copy it first.",
+    "Thinking a subset must be smaller. Every set is a subset of itself, so equal sets are subsets of each other."
+  ],
+  "examTips": [
+    "\"Outline how a set can be used\" (Paper 2): say what goes into the set and which property does the work (\"each value is stored once, so repeats are dropped\").",
+    "\"Construct\" a set operation with built-ins forbidden (Paper 2): credit goes to an empty result, a loop over one collection, a membership test against the other, the append, and the return. If the question gives no membership function, write the membership test as its own loop.",
+    "\"State the output\" for set code (Paper 2): count each element once, and in Java remember that `retainAll`, `addAll` and `removeAll` have already changed the set before it is printed."
+  ],
+  "readingMinutes": 32
+}

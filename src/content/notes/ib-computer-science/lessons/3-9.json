@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.9",
+  "slug": "sql-queries-across-two-tables",
+  "title": "SQL: queries across two tables",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[join|join]] pairs each row of one table with the matching rows of another, usually by a [[foreign-key|foreign key]] equal to a [[primary-key|primary key]], so one [[query|query]] can use both tables. You then filter the joined rows with WHERE, sort them with ORDER BY, and collect them into groups with [[group-by|GROUP BY]], keeping or dropping whole groups with a [[having-clause|HAVING clause]].",
+  "goals": [
+    {
+      "text": "Construct a query that joins two tables on a foreign key and the primary key it references, with INNER JOIN … ON or a WHERE condition.",
+      "bullets": [
+        "A3.3.2b"
+      ]
+    },
+    {
+      "text": "Filter joined rows with relational operators, BETWEEN, LIKE with %, AND, OR and NOT, and sort them with ORDER BY, ASC and DESC.",
+      "bullets": [
+        "A3.3.2b"
+      ]
+    },
+    {
+      "text": "Group joined rows with GROUP BY, filter the groups with HAVING, and distinguish HAVING from WHERE.",
+      "bullets": [
+        "A3.3.2b"
+      ]
+    },
+    {
+      "text": "State the output of a query across two tables, row by row, in the order its ORDER BY sets.",
+      "bullets": [
+        "A3.3.2b"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.8"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "SQL inner join",
+    "join two tables SQL",
+    "GROUP BY HAVING",
+    "WHERE vs HAVING",
+    "SQL ORDER BY DESC join",
+    "SQL query two tables"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-foreign-key",
+      "prompt": "In a table PERFORMANCE(PerfID, ArtistID, Stage), ArtistID holds the primary key value of a row in an ARTIST table. What is ArtistID in PERFORMANCE?",
+      "hint": "It refers to a key in another table.",
+      "options": [
+        {
+          "text": "a foreign key",
+          "correct": true
+        },
+        {
+          "text": "the primary key of PERFORMANCE",
+          "correct": false
+        },
+        {
+          "text": "a composite key",
+          "correct": false
+        },
+        {
+          "text": "a duplicate field that should be removed",
+          "correct": false
+        }
+      ],
+      "explain": "A field that holds the primary key of another table is a foreign key; it links the two tables. PerfID is PERFORMANCE's own primary key. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a foreign key"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-like",
+      "prompt": "Which condition matches every surname that starts with Mc, such as McLeod and McKay?",
+      "hint": "Where does the wildcard go, and what does it stand for?",
+      "options": [
+        {
+          "text": "Surname LIKE 'Mc%'",
+          "correct": true
+        },
+        {
+          "text": "Surname LIKE '%Mc'",
+          "correct": false
+        },
+        {
+          "text": "Surname = 'Mc%'",
+          "correct": false
+        },
+        {
+          "text": "Surname LIKE 'Mc'",
+          "correct": false
+        }
+      ],
+      "explain": "% stands for any run of characters, so 'Mc%' is Mc followed by anything. '%Mc' ends with Mc, = compares exactly with no wildcards, and 'Mc' with no % matches only the text Mc. Revise it in {{lesson:3.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Surname LIKE 'Mc%'"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "joins",
+      "heading": "Joining two tables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A festival app keeps its artists in one table and their performances in another. To print a running order with names in it, the app must look up each performance's artist. That look-up is a [[join|join]]."
+        },
+        {
+          "type": "definition",
+          "term": "join",
+          "statement": "An operation in a query that combines rows from two tables into one result. Each row of one table is paired with the rows of the other table whose values match in the join condition, usually a foreign key equal to the primary key it references.",
+          "plain": "Lining up two tables by a value they share."
+        },
+        {
+          "type": "text",
+          "text": "Here are the festival's two tables. Each artist is stored once in ARTIST, whose [[primary-key|primary key]] is ArtistID (underlined). In PERFORMANCE, ArtistID (starred) is a [[foreign-key|foreign key]]: it holds the ArtistID of the artist who plays."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\underline{\\text{ArtistID}} & \\text{ArtistName} & \\text{Country} \\\\ \\hline 1 & \\text{Lumen Tide} & \\text{UK} \\\\ 2 & \\text{Kofi Ansah} & \\text{Ghana} \\\\ 3 & \\text{Paper Comets} & \\text{UK} \\\\ 4 & \\text{Marisol Vega} & \\text{Spain} \\\\ 5 & \\text{Quiet Fjords} & \\text{Norway} \\\\ 6 & \\text{Bea Okafor} & \\text{Ghana} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l|l} \\underline{\\text{PerfID}} & \\text{ArtistID*} & \\text{Stage} & \\text{PerfDay} & \\text{StartTime} & \\text{Minutes} \\\\ \\hline 101 & 2 & \\text{Main} & \\text{Fri} & \\text{20:30} & 60 \\\\ 102 & 1 & \\text{Tent} & \\text{Fri} & \\text{18:00} & 45 \\\\ 103 & 4 & \\text{Main} & \\text{Sat} & \\text{21:15} & 75 \\\\ 104 & 2 & \\text{Tent} & \\text{Sat} & \\text{16:45} & 45 \\\\ 105 & 3 & \\text{Main} & \\text{Sat} & \\text{19:00} & 60 \\\\ 106 & 1 & \\text{Main} & \\text{Sun} & \\text{17:30} & 90 \\\\ 107 & 6 & \\text{Tent} & \\text{Sun} & \\text{19:45} & 50 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A join builds new, wider rows. For each performance it finds the artist with the same ArtistID and puts the two rows side by side."
+        },
+        {
+          "type": "figure",
+          "id": "3-9-join-matching",
+          "alt": "How an inner join pairs rows, using four rows of the PERFORMANCE table and three rows of the ARTIST table. On the left, a frame labelled PERFORMANCE holds four boxes, top to bottom: 102, ArtistID 1, Tent; 106, ArtistID 1, Main; 101, ArtistID 2, Main; 104, ArtistID 2, Tent. On the right, a frame labelled ARTIST holds three boxes, top to bottom: 1, Lumen Tide; 2, Kofi Ansah; 5, Quiet Fjords. Arrows labelled match point from performances 102 and 106 to Lumen Tide, and from performances 101 and 104 to Kofi Ansah. No arrow reaches the Quiet Fjords box, which is labelled no match, left out.",
+          "caption": "Two performances match artist 1 and two match artist 2. Artist 5 has no performance, so an inner join leaves it out."
+        },
+        {
+          "type": "text",
+          "text": "In [[sql|SQL]], name one table after FROM, the other after INNER JOIN, and the matching rule after ON:"
+        },
+        {
+          "type": "code",
+          "id": "code-join-basic",
+          "sql": "SELECT ARTIST.ArtistName, PERFORMANCE.PerfDay, PERFORMANCE.Stage\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nORDER BY PERFORMANCE.PerfID;",
+          "caption": "One result row per performance, with the artist's name added."
+        },
+        {
+          "type": "text",
+          "text": "The result has seven rows, one per performance. Kofi Ansah appears twice because he plays twice. Quiet Fjords doesn't appear, because no performance has ArtistID 5."
+        },
+        {
+          "type": "text",
+          "text": "Table names. ArtistID is a column of both tables, so write `ARTIST.ArtistID` or `PERFORMANCE.ArtistID`. A bare ArtistID is ambiguous and the query fails. Putting the table name before every column is the safe habit."
+        },
+        {
+          "type": "text",
+          "text": "Inner join. `JOIN` on its own means `INNER JOIN`: only rows with a match are kept. Other joins, called outer joins, also keep unmatched rows, such as Quiet Fjords. Exam questions on this topic expect an inner join that matches a foreign key to the primary key it references."
+        },
+        {
+          "type": "text",
+          "text": "The comma form. You can also list both tables after FROM and put the matching rule in the [[where-clause|WHERE clause]]. The construct example later in this section answers in both forms."
+        },
+        {
+          "type": "code",
+          "id": "code-ghana",
+          "sql": "SELECT PERFORMANCE.PerfDay, PERFORMANCE.Stage\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nWHERE ARTIST.Country = 'Ghana'\nORDER BY PERFORMANCE.PerfID;"
+        },
+        {
+          "type": "example",
+          "id": "ex-ghana-output",
+          "question": "Using the ARTIST and PERFORMANCE tables above, state the output of the query in this block. [2]",
+          "steps": [
+            "Find the artists from Ghana in ARTIST: Kofi Ansah (ArtistID 2) and Bea Okafor (ArtistID 6).",
+            "Find the performances whose ArtistID is 2 or 6: 101 and 104 for Kofi Ansah, and 107 for Bea Okafor.",
+            "Sort by PerfID and keep only PerfDay and Stage: $\\begin{array}{l|l|l} \\text{PerfID} & \\text{PerfDay} & \\text{Stage} \\\\ \\hline 101 & \\text{Fri} & \\text{Main} \\\\ 104 & \\text{Sat} & \\text{Tent} \\\\ 107 & \\text{Sun} & \\text{Tent} \\end{array}$",
+            "PerfID decides the order but isn't selected, so it isn't printed."
+          ],
+          "answer": "It prints Fri Main, Sat Tent, Sun Tent.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-ghana",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-on-condition",
+          "prompt": "A student wants each performance listed with its artist's country. Which ON condition joins the two tables correctly?",
+          "hint": "Which column of PERFORMANCE refers to a row of ARTIST?",
+          "options": [
+            {
+              "text": "ARTIST.ArtistID = PERFORMANCE.ArtistID",
+              "correct": true
+            },
+            {
+              "text": "ARTIST.ArtistID = PERFORMANCE.PerfID",
+              "correct": false
+            },
+            {
+              "text": "ARTIST.Country = PERFORMANCE.Stage",
+              "correct": false
+            },
+            {
+              "text": "PERFORMANCE.PerfID = PERFORMANCE.ArtistID",
+              "correct": false
+            }
+          ],
+          "explain": "The foreign key PERFORMANCE.ArtistID must equal the primary key it references, ARTIST.ArtistID. PerfID numbers performances, not artists, so matching it to ArtistID pairs unrelated rows. Country and Stage hold different kinds of value and never match. The last option compares two columns of one table, so it never links to ARTIST.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ARTIST.ArtistID = PERFORMANCE.ArtistID"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-tent-sunday",
+          "question": "Using the ARTIST and PERFORMANCE tables above, construct a query to list the names of the artists who play on the Tent stage on Sunday (PerfDay is 'Sun'). [4]",
+          "steps": [
+            "Select what is asked for: ArtistName, from ARTIST.",
+            "The stage and the day are in PERFORMANCE, so the query needs both tables, joined.",
+            "Join on the foreign key and the primary key it references: `ARTIST.ArtistID = PERFORMANCE.ArtistID`.",
+            "Filter on both conditions, joined with AND, with text values in quotes. The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 4 marks: 1 for selecting ArtistName; 1 for using both tables, ARTIST and PERFORMANCE, in a join; 1 for the join condition ARTIST.ArtistID = PERFORMANCE.ArtistID; 1 for the filter Stage = 'Tent' AND PerfDay = 'Sun'.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "select ArtistName; both tables joined; ArtistID = ArtistID; Stage Tent AND PerfDay Sun",
+            "requires": [
+              "ArtistName",
+              "both tables",
+              "ARTIST.ArtistID = PERFORMANCE.ArtistID",
+              "Stage = 'Tent' AND PerfDay = 'Sun'"
+            ],
+            "forbids": [
+              "ArtistID = PerfID"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-tent-sunday",
+          "sql": "SELECT ARTIST.ArtistName\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nWHERE PERFORMANCE.Stage = 'Tent' AND PERFORMANCE.PerfDay = 'Sun';",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "code",
+          "id": "code-tent-sunday-comma",
+          "sql": "SELECT ARTIST.ArtistName\nFROM ARTIST, PERFORMANCE\nWHERE ARTIST.ArtistID = PERFORMANCE.ArtistID\n    AND PERFORMANCE.Stage = 'Tent' AND PERFORMANCE.PerfDay = 'Sun';",
+          "caption": "The same answer in the comma form. It earns the same marks."
+        },
+        {
+          "type": "check",
+          "id": "check-tent-sunday-output",
+          "prompt": "What does the answer query print?",
+          "hint": "Find the Sunday performances first, then keep the ones on the Tent stage.",
+          "options": [
+            {
+              "text": "Bea Okafor",
+              "correct": true
+            },
+            {
+              "text": "Lumen Tide",
+              "correct": false
+            },
+            {
+              "text": "Lumen Tide Bea Okafor",
+              "correct": false
+            },
+            {
+              "text": "Kofi Ansah Bea Okafor",
+              "correct": false
+            }
+          ],
+          "explain": "Sunday has performances 106 (Main) and 107 (Tent). Only 107 is on the Tent stage, and its ArtistID, 6, is Bea Okafor. Lumen Tide plays on Sunday but on the Main stage; Kofi Ansah plays the Tent stage, but on Saturday.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-tent-sunday",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-condition",
+          "prompt": "A student writes `SELECT ARTIST.ArtistName, PERFORMANCE.Stage FROM ARTIST, PERFORMANCE;` with no matching rule. ARTIST has 6 rows and PERFORMANCE has 7. How many rows does the result have?",
+          "hint": "With no rule, which artists can each performance be paired with?",
+          "answer": {
+            "value": 42,
+            "tolerance": 0
+          },
+          "explain": "Without a matching rule, every artist row is paired with every performance row: 6 × 7 = 42 rows, most of them meaningless. Adding `WHERE ARTIST.ArtistID = PERFORMANCE.ArtistID` keeps only the 7 real pairs.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6*7",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "filter-order",
+      "heading": "Filtering and ordering joined data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A festival-goer asks for weekend sets on one stage, latest first. Each wish becomes a condition or a sort, written exactly as on one table ({{lesson:3.8}})."
+        },
+        {
+          "type": "text",
+          "text": "The WHERE clause compares values with relational operators:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Operator} & \\text{Meaning} & \\text{Example} \\\\ \\hline = & \\text{equal to} & \\text{Stage = 'Main'} \\\\ <> & \\text{not equal to} & \\text{Country <> 'UK'} \\\\ < \\;\\; > & \\text{less than, greater than} & \\text{Minutes > 60} \\\\ <= \\;\\; >= & \\text{at most, at least} & \\text{StartTime >= '19:00'} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Text values go in single quotes; numbers don't. Many systems also accept `!=` for not equal. StartTime is stored as 24-hour text such as '09:30', always five characters, so comparing and sorting it as text gives time order."
+        },
+        {
+          "type": "text",
+          "text": "Combine conditions with AND (both must hold), OR (at least one holds) and NOT (reverses a condition: `NOT ARTIST.Country = 'UK'` keeps every artist outside the UK). SQL applies AND before OR, like multiplication before addition. So put brackets round OR conditions that sit beside an AND."
+        },
+        {
+          "type": "text",
+          "text": "Two more filters. `BETWEEN 45 AND 60` includes both ends, so 45 and 60 pass. `LIKE` matches a pattern in which % stands for any run of characters, including none: 'K%' starts with K, '%s' ends with s, and '%an%' contains 'an'."
+        },
+        {
+          "type": "text",
+          "text": "`ORDER BY` sorts the result, ascending (ASC) unless you write DESC. A second sort column breaks ties in the first. A condition or a sort may use a column from either table, even one that isn't selected."
+        },
+        {
+          "type": "code",
+          "id": "code-between",
+          "sql": "SELECT ARTIST.ArtistName, PERFORMANCE.Minutes\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nWHERE PERFORMANCE.Minutes BETWEEN 45 AND 60\nORDER BY PERFORMANCE.Minutes DESC, ARTIST.ArtistName ASC;"
+        },
+        {
+          "type": "example",
+          "id": "ex-between-output",
+          "question": "Using the tables at the top of this lesson, state the output of the query in this block. [3]",
+          "steps": [
+            "Join and filter. BETWEEN includes both ends, so performances of 45, 50 and 60 minutes pass; 75 and 90 don't.",
+            "The joined rows that pass: $\\begin{array}{l|l|l} \\text{PerfID} & \\text{ArtistName} & \\text{Minutes} \\\\ \\hline 101 & \\text{Kofi Ansah} & 60 \\\\ 102 & \\text{Lumen Tide} & 45 \\\\ 104 & \\text{Kofi Ansah} & 45 \\\\ 105 & \\text{Paper Comets} & 60 \\\\ 107 & \\text{Bea Okafor} & 50 \\end{array}$",
+            "Sort by Minutes, largest first: the two 60s, then 50, then the two 45s.",
+            "Break each tie by name, A to Z: Kofi Ansah before Paper Comets, and Kofi Ansah before Lumen Tide."
+          ],
+          "answer": "It prints Kofi Ansah 60, Paper Comets 60, Bea Okafor 50, Kofi Ansah 45, Lumen Tide 45.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-between",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-like",
+          "sql": "SELECT ARTIST.ArtistName\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nWHERE ARTIST.ArtistName LIKE '%a%' AND PERFORMANCE.Stage = 'Main'\nORDER BY ARTIST.ArtistName;"
+        },
+        {
+          "type": "check",
+          "id": "check-like-output",
+          "prompt": "What does the query in this block print?",
+          "hint": "List the artists who play on the Main stage first. Then test each name for an a anywhere in it.",
+          "options": [
+            {
+              "text": "Kofi Ansah Marisol Vega Paper Comets",
+              "correct": true
+            },
+            {
+              "text": "Marisol Vega",
+              "correct": false
+            },
+            {
+              "text": "Bea Okafor Kofi Ansah Marisol Vega Paper Comets",
+              "correct": false
+            },
+            {
+              "text": "Kofi Ansah Lumen Tide Marisol Vega Paper Comets",
+              "correct": false
+            }
+          ],
+          "explain": "The Main-stage artists are Kofi Ansah, Marisol Vega, Paper Comets and Lumen Tide. '%a%' means an a anywhere, so it isn't only names ending in a (Marisol Vega alone). Lumen Tide has no a. Bea Okafor has one, but plays only on the Tent stage.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-like",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-weekend",
+          "question": "Using the tables at the top of this lesson, construct a query to list the artist name, stage and start time of every Saturday or Sunday performance (PerfDay 'Sat' or 'Sun') by an artist whose country is not the UK, with the latest start time first. [5]",
+          "steps": [
+            "Select the three columns asked for: ArtistName, Stage and StartTime.",
+            "Join the tables on ArtistID.",
+            "Write the day test with OR, inside brackets, because it sits beside an AND.",
+            "Write the country test with `<>` (or NOT).",
+            "Latest first means descending: `ORDER BY PERFORMANCE.StartTime DESC`. The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 5 marks: 1 for selecting ArtistName, Stage and StartTime; 1 for joining ARTIST and PERFORMANCE on ArtistID; 1 for the bracketed day condition with OR; 1 for Country <> 'UK'; 1 for ORDER BY StartTime DESC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three columns; join on ArtistID; bracketed OR on day; Country not UK; order by StartTime DESC",
+            "requires": [
+              [
+                "ArtistName, Stage and StartTime"
+              ],
+              "on ArtistID",
+              [
+                "bracketed day condition",
+                "brackets"
+              ],
+              [
+                "Country <> 'UK'",
+                "NOT Country = 'UK'"
+              ],
+              "StartTime DESC"
+            ],
+            "forbids": [
+              "StartTime ASC"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-weekend",
+          "sql": "SELECT ARTIST.ArtistName, PERFORMANCE.Stage, PERFORMANCE.StartTime\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nWHERE (PERFORMANCE.PerfDay = 'Sat' OR PERFORMANCE.PerfDay = 'Sun')\n    AND ARTIST.Country <> 'UK'\nORDER BY PERFORMANCE.StartTime DESC;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "text",
+          "text": "A student leaves the brackets out:"
+        },
+        {
+          "type": "code",
+          "id": "code-weekend-no-brackets",
+          "sql": "SELECT ARTIST.ArtistName, PERFORMANCE.Stage, PERFORMANCE.StartTime\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nWHERE PERFORMANCE.PerfDay = 'Sat' OR PERFORMANCE.PerfDay = 'Sun'\n    AND ARTIST.Country <> 'UK'\nORDER BY PERFORMANCE.StartTime DESC;"
+        },
+        {
+          "type": "check",
+          "id": "check-no-brackets-output",
+          "prompt": "What does the query without brackets print?",
+          "hint": "AND is applied first, so the condition reads: Saturday, OR (Sunday AND not the UK).",
+          "options": [
+            {
+              "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Paper Comets Main 19:00 Kofi Ansah Tent 16:45",
+              "correct": true
+            },
+            {
+              "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Kofi Ansah Tent 16:45",
+              "correct": false
+            },
+            {
+              "text": "Marisol Vega Main 21:15 Paper Comets Main 19:00 Kofi Ansah Tent 16:45",
+              "correct": false
+            },
+            {
+              "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Paper Comets Main 19:00 Lumen Tide Main 17:30 Kofi Ansah Tent 16:45",
+              "correct": false
+            }
+          ],
+          "explain": "AND binds first, so every Saturday set passes, even Paper Comets from the UK, and Sunday sets pass only for artists outside the UK, so Bea Okafor stays and Lumen Tide goes. The second option is the bracketed answer; the third drops Sunday altogether; the last ignores the country test.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-weekend-no-brackets",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "group-having",
+      "heading": "GROUP BY and HAVING",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A festival poster lists each act once, however many times it plays. Grouping the joined rows does this."
+        },
+        {
+          "type": "definition",
+          "term": "GROUP BY",
+          "statement": "A clause that collects the rows of a query that have the same value in the listed column, or the same combination of values in several listed columns, into one group. The result has one row per group.",
+          "plain": "Put equal rows in one pile and report each pile once."
+        },
+        {
+          "type": "code",
+          "id": "code-group-names",
+          "sql": "SELECT ARTIST.ArtistName\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nGROUP BY ARTIST.ArtistName\nORDER BY ARTIST.ArtistName;"
+        },
+        {
+          "type": "text",
+          "text": "The join gives seven rows, one per performance. [[group-by|GROUP BY]] puts Kofi Ansah's two rows into one group, and Lumen Tide's two into another, so each name is reported once. Here `SELECT DISTINCT ARTIST.ArtistName` gives the same result."
+        },
+        {
+          "type": "check",
+          "id": "check-group-names-output",
+          "prompt": "What does the query in this block print?",
+          "hint": "Which artists have at least one performance? Each of them forms one group.",
+          "options": [
+            {
+              "text": "Bea Okafor Kofi Ansah Lumen Tide Marisol Vega Paper Comets",
+              "correct": true
+            },
+            {
+              "text": "Bea Okafor Kofi Ansah Lumen Tide Marisol Vega Paper Comets Quiet Fjords",
+              "correct": false
+            },
+            {
+              "text": "Bea Okafor Kofi Ansah Kofi Ansah Lumen Tide Lumen Tide Marisol Vega Paper Comets",
+              "correct": false
+            },
+            {
+              "text": "Paper Comets Marisol Vega Lumen Tide Kofi Ansah Bea Okafor",
+              "correct": false
+            }
+          ],
+          "explain": "Each artist with a performance forms one group, so no name repeats. Quiet Fjords has no performance, so the inner join drops it before grouping. ORDER BY with no DESC sorts A to Z.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-group-names",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "With two columns after GROUP BY, each different combination of values is one group. Keep every column in SELECT in the GROUP BY list too, unless it is inside an aggregate function, an HL topic. A column outside the list could hold several values in one group, so the DBMS can't pick one."
+        },
+        {
+          "type": "code",
+          "id": "code-group-country-stage",
+          "sql": "SELECT ARTIST.Country, PERFORMANCE.Stage\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nGROUP BY ARTIST.Country, PERFORMANCE.Stage\nORDER BY ARTIST.Country, PERFORMANCE.Stage;"
+        },
+        {
+          "type": "example",
+          "id": "ex-group-country-stage",
+          "question": "Using the tables at the top of this lesson, state the output of the query in this block, which shows which countries' artists play on which stage. [2]",
+          "steps": [
+            "Join, then write each performance as a (Country, Stage) pair: 101 (Ghana, Main), 102 (UK, Tent), 103 (Spain, Main), 104 (Ghana, Tent), 105 (UK, Main), 106 (UK, Main), 107 (Ghana, Tent).",
+            "Group equal pairs: (UK, Main) holds 105 and 106, and (Ghana, Tent) holds 104 and 107. That leaves five groups.",
+            "Norway's only artist, Quiet Fjords, has no performance, so Norway forms no group.",
+            "Sort by Country, A to Z, then by Stage."
+          ],
+          "answer": "It prints Ghana Main, Ghana Tent, Spain Main, UK Main, UK Tent.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-group-country-stage",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-bad-group",
+          "sql": "SELECT ARTIST.Country, ARTIST.ArtistName\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nGROUP BY ARTIST.Country;",
+          "caption": "A query with an error."
+        },
+        {
+          "type": "check",
+          "id": "check-bad-group",
+          "prompt": "Standard SQL rejects the query in this block. What is wrong with it?",
+          "hint": "How many artist names are in the UK group?",
+          "options": [
+            {
+              "text": "ArtistName is selected but is not in the GROUP BY list",
+              "correct": true
+            },
+            {
+              "text": "the join condition should use Country",
+              "correct": false
+            },
+            {
+              "text": "GROUP BY must come before the JOIN",
+              "correct": false
+            },
+            {
+              "text": "Country must be filtered in a HAVING clause",
+              "correct": false
+            }
+          ],
+          "explain": "The UK group holds Lumen Tide and Paper Comets, so one name can't stand for it: group by ArtistName too, or leave it out of SELECT. The join is correct, GROUP BY rightly comes after it, and HAVING is optional. SQLite runs such a query anyway and shows one name per group, which looks right but isn't.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ArtistName is selected but is not in the GROUP BY list"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "HAVING clause",
+          "statement": "A clause written after GROUP BY that keeps only the groups that meet its condition. A WHERE clause filters individual rows before they are grouped; HAVING filters whole groups after grouping.",
+          "plain": "A filter for groups, not rows."
+        },
+        {
+          "type": "text",
+          "text": "A [[having-clause|HAVING clause]] comes after GROUP BY in the fixed written order: SELECT, FROM, JOIN … ON, WHERE, GROUP BY, HAVING, ORDER BY. The clauses take effect in a different order, shown below. The DBMS may take shortcuts, but the result is always as if it followed these steps."
+        },
+        {
+          "type": "figure",
+          "id": "3-9-clause-order",
+          "alt": "The order in which a query's clauses take effect, as six boxes joined by downward arrows, top to bottom. FROM and JOIN ON: build the joined rows. WHERE: keep only the rows that meet the condition. GROUP BY: collect rows with equal values into groups. HAVING: keep only the groups that meet the condition. SELECT: keep the listed columns. ORDER BY: sort the result.",
+          "caption": "WHERE works on rows, before grouping. HAVING works on groups, after it."
+        },
+        {
+          "type": "code",
+          "id": "code-having",
+          "sql": "SELECT ARTIST.Country, PERFORMANCE.PerfDay\nFROM ARTIST\nINNER JOIN PERFORMANCE ON ARTIST.ArtistID = PERFORMANCE.ArtistID\nGROUP BY ARTIST.Country, PERFORMANCE.PerfDay\nHAVING ARTIST.Country <> 'UK'\nORDER BY ARTIST.Country, PERFORMANCE.PerfDay;"
+        },
+        {
+          "type": "check",
+          "id": "check-having-output",
+          "prompt": "What does the query in this block print? PerfDay sorts as text, so Fri, Sat, Sun is A to Z order.",
+          "hint": "Form the (Country, PerfDay) groups first, then drop the UK groups.",
+          "options": [
+            {
+              "text": "Ghana Fri Ghana Sat Ghana Sun Spain Sat",
+              "correct": true
+            },
+            {
+              "text": "Ghana Fri Ghana Sat Ghana Sun Spain Sat UK Fri UK Sat UK Sun",
+              "correct": false
+            },
+            {
+              "text": "Ghana Fri Ghana Sat Ghana Sun Norway Sat Spain Sat",
+              "correct": false
+            },
+            {
+              "text": "Ghana Fri Ghana Sat Ghana Sun Spain Sat UK Sat",
+              "correct": false
+            }
+          ],
+          "explain": "There are seven groups: Ghana on all three days, Spain on Saturday and the UK on all three days. HAVING removes the three UK groups. Norway has no performance, so it never forms a group.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-having",
+            "setup": "CREATE TABLE ARTIST (ArtistID INTEGER PRIMARY KEY, ArtistName VARCHAR(40), Country VARCHAR(30));\nCREATE TABLE PERFORMANCE (PerfID INTEGER PRIMARY KEY, ArtistID INTEGER, Stage VARCHAR(10), PerfDay VARCHAR(3), StartTime VARCHAR(5), Minutes INTEGER, FOREIGN KEY (ArtistID) REFERENCES ARTIST (ArtistID));\nINSERT INTO ARTIST VALUES (1, 'Lumen Tide', 'UK'), (2, 'Kofi Ansah', 'Ghana'), (3, 'Paper Comets', 'UK'), (4, 'Marisol Vega', 'Spain'), (5, 'Quiet Fjords', 'Norway'), (6, 'Bea Okafor', 'Ghana');\nINSERT INTO PERFORMANCE VALUES (101, 2, 'Main', 'Fri', '20:30', 60), (102, 1, 'Tent', 'Fri', '18:00', 45), (103, 4, 'Main', 'Sat', '21:15', 75), (104, 2, 'Tent', 'Sat', '16:45', 45), (105, 3, 'Main', 'Sat', '19:00', 60), (106, 1, 'Main', 'Sun', '17:30', 90), (107, 6, 'Tent', 'Sun', '19:45', 50);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Here HAVING tests a grouped column, so `WHERE ARTIST.Country <> 'UK'` before GROUP BY gives the same rows. WHERE is the better choice then, because it removes rows before the work of grouping. HAVING is needed when the condition is about a group as a whole, such as how many rows it holds."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, GROUP BY is paired with aggregate functions such as COUNT and SUM, which work out one value per group. HAVING can then keep, for example, only the artists with two or more performances.",
+          "lesson": "3.11"
+        },
+        {
+          "type": "example",
+          "id": "ex-where-vs-having",
+          "question": "Distinguish between the WHERE clause and the HAVING clause in an SQL query. [2]",
+          "steps": [
+            "Point 1: what each one filters, rows or groups.",
+            "Point 2: when each one acts, compared with GROUP BY, and where it is written."
+          ],
+          "answer": "A WHERE clause filters individual rows, whereas a HAVING clause filters whole groups. WHERE acts before the rows are grouped, whereas HAVING acts after GROUP BY has formed the groups and is written after it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "WHERE filters rows before grouping; HAVING filters groups after GROUP BY",
+            "requires": [
+              "filters individual rows",
+              [
+                "filters whole groups",
+                "groups"
+              ],
+              "before",
+              "after GROUP BY",
+              "whereas"
+            ],
+            "forbids": [
+              "HAVING filters rows before",
+              "WHERE filters groups"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ghana-names-once",
+          "prompt": "A query joins ARTIST and PERFORMANCE, selects `ARTIST.ArtistName` and keeps `WHERE ARTIST.Country = 'Ghana'`. It prints Kofi Ansah twice. What should be added so that each name appears only once?",
+          "hint": "Kofi Ansah's two rows come from his two performances. Sorting and filtering keep every row that matches.",
+          "options": [
+            {
+              "text": "DISTINCT after SELECT, or GROUP BY the artist name",
+              "correct": true
+            },
+            {
+              "text": "ORDER BY the artist name",
+              "correct": false
+            },
+            {
+              "text": "a HAVING clause that repeats the country test",
+              "correct": false
+            },
+            {
+              "text": "the comma form in place of INNER JOIN",
+              "correct": false
+            }
+          ],
+          "explain": "SELECT DISTINCT drops repeated result rows, and grouping by the name makes one group per artist, so both print Bea Okafor and Kofi Ansah once. ORDER BY only sorts: Kofi Ansah's two rows end up next to each other but both print. HAVING only filters; it never merges two rows into one. The comma form matches the same pairs of rows as INNER JOIN, so the repeat stays.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DISTINCT after SELECT, or GROUP BY the artist name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Join two tables with `FROM A INNER JOIN B ON A.key = B.key`, matching a foreign key to the primary key it references. An inner join keeps only rows that have a match; with no matching rule, every row of one table is paired with every row of the other."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Clauses are written in the order SELECT, FROM, JOIN … ON, WHERE, GROUP BY, HAVING, ORDER BY. WHERE filters rows before grouping; HAVING filters groups after GROUP BY."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A column name found in both joined tables needs its table name in front, such as `ARTIST.ArtistID`; on its own it is ambiguous and the query fails."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a WHERE clause, AND is applied before OR, so bracket OR conditions that sit beside an AND. BETWEEN includes both end values. In LIKE, % stands for any run of characters, including none."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "GROUP BY gives one result row per different value, or combination of values, in its columns. Keep every column in SELECT in the GROUP BY list too, unless it is inside an aggregate function (HL)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ORDER BY sorts ascending (ASC) unless DESC is written; a second sort column breaks ties in the first."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the matching rule. `FROM ARTIST, PERFORMANCE` with no ON or WHERE condition pairs every row with every row; always add the condition that matches the foreign key to its primary key.",
+    "Writing a column name that both tables have, such as ArtistID, without its table name. The DBMS can't tell which one you mean; write `ARTIST.ArtistID`.",
+    "Mixing AND and OR without brackets. AND is applied first, so `Day = 'Sat' OR Day = 'Sun' AND Country <> 'UK'` lets every Saturday row through; bracket the OR pair.",
+    "Using HAVING to filter rows, or WHERE to filter groups. WHERE tests each row before GROUP BY; HAVING tests each group after it, and is written after GROUP BY.",
+    "Selecting a column that isn't in the GROUP BY list or inside an aggregate function (HL). One group can hold several values of it; group by it as well or leave it out of SELECT."
+  ],
+  "examTips": [
+    "\"Construct a query\" on two tables (Paper 1, section A): past mark schemes give separate marks for the selected columns, for using both tables, for the join condition (foreign key = primary key) and for each filter condition. Write every part, with table names on the columns, even if one part is uncertain.",
+    "Past mark schemes have accepted either join form, `INNER JOIN … ON` or both tables after FROM with the matching rule in WHERE, and have accepted clear steps in words. Writing the SQL is still the surest way to show every marking point.",
+    "\"State the output\": give only the values the query selects, row by row, in the order its ORDER BY sets. Columns used only in WHERE or ORDER BY are not printed."
+  ],
+  "readingMinutes": 29
+}

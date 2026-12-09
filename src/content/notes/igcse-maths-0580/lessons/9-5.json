@@ -273,23 +273,30 @@
           "video": null
         },
         {
-          "type": "text",
-          "text": "If the pattern is hard to see, compare the mean $y$-value of the left half of the points with the right half. Clearly higher on the right suggests positive, clearly lower suggests negative, and about the same suggests zero. It is only a rough check: look at the crosses too."
-        },
-        {
           "type": "example",
-          "id": "ex-span-halves",
-          "question": "Eight people's hand spans (cm) and memory-game scores are $(19.5, 22)$, $(17.5, 23)$, $(21.5, 26)$, $(16.5, 17)$, $(20.5, 18)$, $(19, 25)$, $(22.5, 18)$ and $(18.5, 19)$. Find the mean score of the four smallest spans and of the four largest. Describe the correlation.",
+          "id": "ex-describe-strength",
+          "question": "Two scatter diagrams are described. Diagram A shows the hours $10$ students spent revising and their test marks: the crosses lie close to a straight line rising from bottom left to top right. Diagram B shows the midday temperature and the number of hot drinks a café sold on $12$ days: the crosses are widely spread but drift down from top left to bottom right. For each diagram, describe the correlation and say what it means in context.",
           "steps": [
-            "In order of span, the scores are $17, 23, 19, 25$, then $22, 18, 26, 18$.",
-            "Four smallest spans: mean score $= (17 + 23 + 19 + 25) \\div 4 = 84 \\div 4 = 21$.",
-            "Four largest spans: mean score $= (22 + 18 + 26 + 18) \\div 4 = 84 \\div 4 = 21$.",
-            "The means are equal, and the scores zigzag with no pattern: zero correlation."
+            "Diagram A: the crosses rise, so the correlation is positive. They lie close to a line, so it is strong.",
+            "In context: students who revised for longer tended to get higher marks.",
+            "Diagram B: the crosses drift down, so the correlation is negative. They are widely spread, so it is weak.",
+            "In context: on warmer days the café tended to sell fewer hot drinks, but the link is loose.",
+            "Write \"tended to\". A correlation describes the overall pattern, not every student or every day."
           ],
-          "answer": "$21, 21$",
+          "answer": "A: strong positive correlation, so students who revised for longer tended to get higher marks. B: weak negative correlation, so on warmer days the café tended to sell fewer hot drinks.",
           "verify": {
-            "kind": "list",
-            "truth": "[(17 + 23 + 19 + 25)/4, (22 + 18 + 26 + 18)/4]"
+            "kind": "explanation",
+            "truth": "A strong positive, longer revision tends to give higher marks; B weak negative, warmer days tend to mean fewer hot drinks",
+            "requires": [
+              "strong positive",
+              "weak negative",
+              "higher marks",
+              "fewer hot drinks"
+            ],
+            "forbids": [
+              "weak positive",
+              "strong negative"
+            ]
           },
           "video": null
         },
@@ -534,5 +541,5 @@
     "\"Draw a line of best fit\": one ruled straight line across all the crosses, balanced on each side. A curve or dot-to-dot line earns nothing.",
     "Estimating from your line: draw the up-and-across lines on the diagram. A correct reading from your own sensible line earns the mark."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

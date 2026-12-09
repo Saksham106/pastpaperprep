@@ -43,6 +43,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import verify_kinds  # noqa: E402
+import cs_run  # noqa: E402
 REPO = HERE.parents[1]
 DEFAULT_COURSE = "ib-math-aa"
 LESSONS = SIDECARS = None
@@ -130,12 +131,32 @@ def sidecar_checks(namespace):
     return checks if isinstance(checks, dict) else {}
 
 
-def checker_for(entry, namespace, chemistry=False, physics=False):
-    """(verify function, source) for one example/check: its sidecar entry if there is one, else its verify block."""
+_OUTPUTS = {}
+
+
+def program_output(lesson, spec):
+    """What the code block named by an `output` verify prints (cached per lesson, block and extra lines)."""
+    key = (lesson.get("item"), json.dumps(spec, sort_keys=True))
+    if key not in _OUTPUTS:
+        try:
+            _OUTPUTS[key] = cs_run.output(lesson, spec)
+        except ValueError as error:
+            _OUTPUTS[key] = error
+    if isinstance(_OUTPUTS[key], ValueError):
+        raise _OUTPUTS[key]
+    return _OUTPUTS[key]
+
+
+def checker_for(entry, namespace, chemistry=False, physics=False, lesson=None):
+    """(verify function, source) for one example/check: its sidecar entry if there is one, else its verify block.
+    An `output` verify runs the lesson's code block first (cs_run.py) and checks against what it prints."""
     if namespace is not None and entry["id"] in sidecar_checks(namespace):
         return namespace["verify"], "sidecar"
     if entry.get("verify"):
         spec = entry["verify"]
+        if spec.get("kind") == "output":
+            mode = entry.get("kind", "example")
+            return (lambda _id, value, tolerance=None: verify_kinds.check(spec, value, tolerance, outputs=program_output(lesson or {}, spec), mode=mode)), "verify"
         return (lambda _id, value, tolerance=None: verify_kinds.check(spec, value, tolerance, chemistry=chemistry, physics=physics)), "verify"
     return None, None
 
@@ -175,12 +196,16 @@ def required_half_unit(value, precision):
 
 
 def main():
+    if sys.argv[1:2] in (["--help"], ["-h"]):
+        print("usage: check-math.py [--course <slug>] [<item> ...]\n"
+              "       check-math.py [--course <slug>] --verify <item> <id> '<answer>'")
+        return 0
     slug, argv = take_course(sys.argv[1:])
     use_course(slug)
     if argv[:1] == ["--verify"] and len(argv) == 4:
         lesson, namespace, _ = load(argv[1])
         entry = next((e for e in published_items(lesson) if e["id"] == argv[2]), {"id": argv[2]})
-        verify, source = checker_for(entry, namespace, is_chemistry(lesson), is_physics(lesson))
+        verify, source = checker_for(entry, namespace, is_chemistry(lesson), is_physics(lesson), lesson)
         if verify is None:
             print(f"FAIL {argv[2]} (no assertion for {argv[2]}: no sidecar entry and no verify block)")
             return 1
@@ -206,16 +231,27 @@ def main():
 
     items = published_items(lesson)
     numeric_spec = namespace.get("NUMERIC", {}) if namespace is not None else {}
+    java_skipped = []
     for entry in items:
-        verify, source = checker_for(entry, namespace, is_chemistry(lesson), is_physics(lesson))
+        verify, source = checker_for(entry, namespace, is_chemistry(lesson), is_physics(lesson), lesson)
         if verify is None:
             report(False, f"{entry['id']} (no assertion for {entry['id']}: add a verify block, or a sidecar entry in {sidecar.name})")
             continue
         ok, detail = run_one(verify, entry["id"], entry["value"], entry.get("tolerance"))
         report(ok, f"{entry['id']}{detail}")
+        if source == "verify" and entry["verify"].get("kind") == "output":
+            try:
+                if program_output(lesson, entry["verify"]).get("java", "") is None:
+                    java_skipped.append(entry["id"])
+            except ValueError:
+                pass
         for k, text in enumerate(entry.get("distractors", [])):
             ok, detail = reject_one(verify, entry["id"], text)
             report(ok, f"{entry['id']} distractor {k + 1} rejected{detail}")
+        if entry["kind"] == "numeric" and source == "verify" and entry["verify"].get("kind") == "output" and "dp" not in entry["verify"]:
+            ok = float(entry["tolerance"]) == 0
+            report(ok, f"{entry['id']} tolerance {entry['tolerance']}{'' if ok else ' must be 0: the code prints an exact value (give dp for a rounded one)'}")
+            continue
         if entry["kind"] == "numeric":
             if source == "verify":
                 precision = {key: entry["verify"][key] for key in ("sf", "dp") if key in entry["verify"]}
@@ -233,6 +269,8 @@ def main():
             place = f"{precision['dp']} d.p." if "dp" in precision else f"{precision['sf']} s.f."
             ok = Decimal(repr(float(entry["tolerance"]))) <= limit
             report(ok, f"{entry['id']} tolerance {entry['tolerance']}{'' if ok else f' is looser than half a unit at {place} ({limit})'}")
+    if java_skipped:
+        print(f"WARN {cs_run.JAVA_MISSING}; Java versions unchecked for {', '.join(java_skipped)}")
     checks = namespace.get("CHECKS", namespace.get("_CHECKS")) if namespace is not None else {}
     if not isinstance(checks, dict):
         report(False, f"{sidecar.name}: define CHECKS = {{id: assertion}} so stale ids can be found")

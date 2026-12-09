@@ -560,6 +560,35 @@
         },
         {
           "type": "check",
+          "id": "check-k-two-temperatures-so3",
+          "prompt": "For $\\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$, $K = 2.8 \\times 10^{2}$ at $\\pu{1000 K}$ and $K = 1.0 \\times 10^{-1}$ at $\\pu{1500 K}$. What can be deduced?",
+          "hint": "Only temperature changed $K$. Did heating favour the products or the reactants?",
+          "options": [
+            {
+              "text": "The forward reaction is exothermic.",
+              "correct": true
+            },
+            {
+              "text": "The forward reaction is endothermic.",
+              "correct": false
+            },
+            {
+              "text": "The forward reaction is slower at 1500 K than at 1000 K.",
+              "correct": false
+            },
+            {
+              "text": "The pressure was lower in the mixture at 1500 K.",
+              "correct": false
+            }
+          ],
+          "explain": "$K$ fell as the temperature rose, so heating favours the reactants. That is the opposite of the worked example, so the forward reaction is exothermic. $K$ shows extent, not speed: both reactions are faster at $\\pu{1500 K}$. Pressure does not change $K$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The forward reaction is exothermic."
+          }
+        },
+        {
+          "type": "check",
           "id": "check-what-changes-k",
           "prompt": "A reaction is at equilibrium in a sealed container. Which change alters the value of $K$?",
           "hint": "Only one condition changes $K$ itself; the others only move the mixture.",
@@ -645,5 +674,5 @@
     "\"State the effect on K\": only a temperature change has one. For a catalyst, pressure or concentration change, write that $K$ stays the same.",
     "Paper 1A often tests $K$ for a reversed equation. Turn the expression upside down and take the reciprocal; don't change the sign."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

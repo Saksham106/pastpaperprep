@@ -623,6 +623,26 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-pc-curve",
+          "question": "A $\\pu{0.30 kg}$ sample of a solid is heated by a $\\pu{120 W}$ heater, and all the energy goes into the sample. On its temperature–time graph the temperature rises steadily, stays constant at the melting point from $t = \\pu{4.0 min}$ to $t = \\pu{11.5 min}$, then rises again. Determine $L_\\text{f}$ for this substance.",
+          "steps": [
+            "The power is constant, so the energy supplied in any time interval is $Q = Pt$.",
+            "The flat part is the melting. Its length is a difference: $t = 11.5 - 4.0 = \\pu{7.5 min} = \\pu{450 s}$.",
+            "Energy to melt the sample: $Q = 120 \\times 450 = \\pu{5.4e4 J}$.",
+            "$L_\\text{f} = \\dfrac{Q}{m} = \\dfrac{5.4 \\times 10^{4}}{0.30} = \\pu{1.8e5 J kg-1}$.",
+            "The sloping parts work the same way. On each, $Pt = mc\\Delta T$, so $c = \\dfrac{P}{m\\,(\\Delta T / \\Delta t)}$: the shallower the slope, the larger the specific heat capacity."
+          ],
+          "answer": "$L_\\text{f} \\approx 1.8 \\times 10^{5}\\ \\text{J kg}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "120*(11.5 - 4.0)*60/0.30",
+            "sf": 2,
+            "unit": "J kg-1"
+          }
+        },
+        {
           "type": "check",
           "id": "check-pc-condense",
           "prompt": "Steam at $100\\,^{\\circ}\\text{C}$ condenses to water at $100\\,^{\\circ}\\text{C}$. What happens to the intermolecular potential energy and the average random kinetic energy of the molecules?",
@@ -664,6 +684,22 @@
           "verify": {
             "kind": "numeric",
             "truth": "0.18*2.26*10**6/(2.2*10**3)/60",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pc-slopes",
+          "prompt": "A substance is heated at a constant rate with no energy losses. As a solid, its temperature rises by $\\pu{15 K}$ in $\\pu{2.0 min}$. After it has melted, the liquid's temperature rises by $\\pu{15 K}$ in $\\pu{5.0 min}$. Calculate $\\dfrac{c_\\text{liquid}}{c_\\text{solid}}$, to 2 significant figures.",
+          "hint": "Write $Pt = mc\\Delta T$ for each part. Which quantities are the same for both?",
+          "answer": {
+            "value": 2.5,
+            "tolerance": 0.05
+          },
+          "explain": "From $Pt = mc\\Delta T$, $c = \\dfrac{Pt}{m\\Delta T}$. $P$, $m$ and $\\Delta T$ are the same for both parts, so $c \\propto t$ and $\\dfrac{c_\\text{liquid}}{c_\\text{solid}} = \\dfrac{5.0}{2.0} = 2.5$. The liquid warms more slowly, so it has the larger $c$; $0.40$ turns the ratio upside down.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(P*5.0/(m*15))/(P*2.0/(m*15))",
             "sf": 2
           }
         }
@@ -734,5 +770,5 @@
     "Multi-stage \"calculate\" or \"show that\": one $Q$ line per stage with its substitution, then add. In a \"show that\", give one more significant figure than stated.",
     "Paper 1A: with the same energy and mass, $c \\propto \\frac{1}{\\Delta T}$."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 28
 }

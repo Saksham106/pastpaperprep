@@ -426,26 +426,30 @@
         {
           "type": "check",
           "id": "check-region-complement",
-          "prompt": "On a Venn diagram of sets $A$ and $B$, which region is $A'$?",
-          "hint": "$A'$ is everything in $\\mathscr{E}$ that is not in $A$.",
+          "prompt": "A Venn diagram shows sets $A$ and $B$ inside $\\mathscr{E}$. Its four regions are $A$ only, the overlap, $B$ only and outside both circles. Which regions make up $B'$?",
+          "hint": "Go through the four regions one at a time. Is each one inside circle $B$?",
           "options": [
             {
-              "text": "Only the overlap of the two circles",
+              "text": "Outside both circles only",
               "correct": false
             },
             {
-              "text": "Everything outside circle A, including the part of B outside A",
+              "text": "A only and outside both circles",
               "correct": true
             },
             {
-              "text": "Only the region outside both circles",
+              "text": "A only and the overlap",
+              "correct": false
+            },
+            {
+              "text": "A only, the overlap and outside both circles",
               "correct": false
             }
           ],
-          "explain": "The part of $B$ outside $A$ is not in $A$, so it is in $A'$ as well.",
+          "explain": "$B'$ is every region not inside circle $B$: $A$ only and outside both circles. Outside both circles alone is $(A \\cup B)'$, which misses the part of $A$ outside $B$. $A$ only and the overlap is circle $A$. Adding the overlap is wrong, because the overlap is inside circle $B$.",
           "verify": {
             "kind": "choice",
-            "truth": "Everything outside circle A, including the part of B outside A"
+            "truth": "A only and outside both circles"
           }
         },
         {

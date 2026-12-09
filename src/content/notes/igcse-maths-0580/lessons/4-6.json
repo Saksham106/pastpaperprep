@@ -558,6 +558,39 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-hexagon-diagonal",
+          "question": "$ABCDEF$ is a regular hexagon. Find angle $ACD$. Give a reason for each step.",
+          "steps": [
+            "Each exterior angle is $360^{\\circ} \\div 6 = 60^{\\circ}$, so each interior angle is $180^{\\circ} - 60^{\\circ} = 120^{\\circ}$.",
+            "The sides of a regular hexagon are equal, so $BA = BC$ and triangle $ABC$ is isosceles.",
+            "Its base angles are equal and share what is left of $180^{\\circ}$: angle $BCA = (180^{\\circ} - 120^{\\circ}) \\div 2 = 30^{\\circ}$.",
+            "The line $CA$ splits the interior angle $BCD$, so angle $ACD = 120^{\\circ} - 30^{\\circ} = 90^{\\circ}$."
+          ],
+          "answer": "$\\angle ACD = 90^{\\circ}$",
+          "verify": {
+            "kind": "angle",
+            "truth": "(180 - 360/6) - (180 - (180 - 360/6))/2"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-pentagon-square",
+          "prompt": "A regular pentagon and a square share the side $PQ$ and lie on opposite sides of it. $R$ is the next vertex of the pentagon after $Q$, and $S$ is the next vertex of the square after $Q$. Calculate angle $RQS$, the angle at $Q$ outside both shapes, in degrees.",
+          "hint": "Find the pentagon's interior angle first. Then use the angles round the point $Q$.",
+          "answer": {
+            "value": 162,
+            "tolerance": 0
+          },
+          "explain": "The pentagon's exterior angle is $360 \\div 5 = 72^{\\circ}$, so its interior angle is $108^{\\circ}$. Angles at a point: $360 - 108 - 90 = 162^{\\circ}$. Using the exterior angle $72^{\\circ}$ in place of the interior angle gives $198^{\\circ}$. That is the angle inside the two shapes together ($108 + 90$), not the gap outside them.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "360 - (180 - 360/5) - 90",
+            "dp": 0
+          }
+        },
+        {
           "type": "mistake",
           "text": "Dividing $360$ by the interior angle. Only the exterior angles add up to $360^{\\circ}$, so find the exterior angle first."
         }
@@ -717,5 +750,5 @@
     "Diagrams marked NOT TO SCALE must not be measured. Work out every angle from a named fact.",
     "Write each angle on the diagram as you find it, and name it with three letters in your working, such as angle $PQR$."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 27
 }

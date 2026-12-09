@@ -136,6 +136,10 @@
           "text": "Powers of $\\mathrm{i}$ repeat every four: $\\mathrm{i}^{1} = \\mathrm{i}$, $\\mathrm{i}^{2} = -1$, $\\mathrm{i}^{3} = -\\mathrm{i}$, $\\mathrm{i}^{4} = 1$. For a higher power, divide by $4$ and use the remainder."
         },
         {
+          "type": "text",
+          "text": "To add or multiply complex numbers, treat $\\mathrm{i}$ like a letter. Then replace $\\mathrm{i}^{2}$ with $-1$ and collect the real and imaginary parts: $(2 + 3\\mathrm{i})(4 - \\mathrm{i}) = 8 - 2\\mathrm{i} + 12\\mathrm{i} - 3\\mathrm{i}^{2} = 11 + 10\\mathrm{i}$. {{lesson:1.13}} practises sums, products and quotients."
+        },
+        {
           "type": "example",
           "id": "ex-root-negative",
           "question": "Write $3 - \\sqrt{-20}$ in the form $a + b\\mathrm{i}$.",
@@ -150,6 +154,10 @@
         {
           "type": "mistake",
           "text": "Writing $\\sqrt{-16} = -4$. No real number squares to $-16$, so the answer must contain $\\mathrm{i}$: $\\sqrt{-16} = 4\\mathrm{i}$."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $\\sqrt{-4} \\times \\sqrt{-9} = \\sqrt{36} = 6$. The rule $\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$ needs $a, b \\ge 0$. Write each root with $\\mathrm{i}$ first: $2\\mathrm{i} \\times 3\\mathrm{i} = 6\\mathrm{i}^{2} = -6$."
         },
         {
           "type": "text",
@@ -297,27 +305,27 @@
         {
           "type": "check",
           "id": "check-im-conjugate",
-          "prompt": "Let $z = 6 - 5\\mathrm{i}$. Write down $\\mathrm{Im}(z^{*})$.",
-          "hint": "Write $z^{*}$ first.",
+          "prompt": "Let $z = 4 - 3\\mathrm{i}$ and $w = -1 + 2\\mathrm{i}$. Find $\\mathrm{Im}(z^{*} + 2w)$.",
+          "hint": "Write $z^{*}$ and $2w$ in the form $a + b\\mathrm{i}$, then add the parts.",
           "options": [
             {
-              "text": "$-5$",
+              "text": "$1$",
               "correct": false
             },
             {
-              "text": "$5$",
+              "text": "$7\\mathrm{i}$",
+              "correct": false
+            },
+            {
+              "text": "$7$",
               "correct": true
             },
             {
-              "text": "$5\\mathrm{i}$",
-              "correct": false
-            },
-            {
-              "text": "$6$",
+              "text": "$2$",
               "correct": false
             }
           ],
-          "explain": "$z^{*} = 6 + 5\\mathrm{i}$. Its imaginary part is the real number $5$, not $5\\mathrm{i}$."
+          "explain": "$z^{*} = 4 + 3\\mathrm{i}$ and $2w = -2 + 4\\mathrm{i}$, so $z^{*} + 2w = 2 + 7\\mathrm{i}$. Its imaginary part is the real number $7$. Using $z$ instead of $z^{*}$ gives $1$."
         },
         {
           "type": "check",
@@ -431,24 +439,14 @@
         },
         {
           "type": "check",
-          "id": "check-point-to-number",
-          "prompt": "A point on an Argand diagram is at $(0, -7)$. Which complex number does it represent?",
-          "hint": "The first coordinate is the real part. The second is the imaginary part.",
-          "options": [
-            {
-              "text": "$-7$",
-              "correct": false
-            },
-            {
-              "text": "$7\\mathrm{i}$",
-              "correct": false
-            },
-            {
-              "text": "$-7\\mathrm{i}$",
-              "correct": true
-            }
-          ],
-          "explain": "Real part $0$, imaginary part $-7$: the number is $0 - 7\\mathrm{i} = -7\\mathrm{i}$."
+          "id": "check-triangle-area",
+          "prompt": "Let $z = 2 + 3\\mathrm{i}$. The points $A$, $B$ and $C$ on an Argand diagram represent $z$, $z^{*}$ and $-z$. Find the area of triangle $ABC$.",
+          "hint": "Write each number, plot its point, and look for sides that are horizontal or vertical.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "$A(2, 3)$, $B(2, -3)$ and $C(-2, -3)$. $AB$ is vertical with length $6$ and $BC$ is horizontal with length $4$, so the right angle is at $B$. The area is $\\frac{1}{2} \\times 6 \\times 4 = 12$."
         }
       ]
     },

@@ -287,26 +287,30 @@
         {
           "type": "check",
           "id": "check-closest-species",
-          "prompt": "The number of amino acid differences in one 110-amino-acid protein, compared with the same protein in a rhesus monkey, is: species W 2, species X 13, species Y 27. Which species is most closely related to the rhesus monkey?",
-          "hint": "Differences build up with time since the common ancestor.",
+          "prompt": "The table gives the number of amino acid differences in one protein between four primate species: the rhesus monkey (R) and species W, X and Y. $\\begin{array}{c|ccc} & \\text{W} & \\text{X} & \\text{Y} \\\\ \\hline \\text{R} & 7 & 12 & 11 \\\\ \\text{W} & & 10 & 9 \\\\ \\text{X} & & & 4 \\end{array}$ Which two species share the most recent common ancestor?",
+          "hint": "Which pair has had the least time to build up differences? Look at every pair, not one row.",
           "options": [
             {
-              "text": "species W",
+              "text": "species X and species Y",
               "correct": true
             },
             {
-              "text": "species X",
+              "text": "the rhesus monkey and species W",
               "correct": false
             },
             {
-              "text": "species Y",
+              "text": "the rhesus monkey and species X",
+              "correct": false
+            },
+            {
+              "text": "species W and species Y",
               "correct": false
             }
           ],
-          "explain": "W has the fewest differences, so it shares the most recent common ancestor with the rhesus monkey.",
+          "explain": "X and Y differ at only 4 positions, the fewest of any pair, so they diverged most recently. The rhesus monkey and W (7) are the closest pair in R's row, but not the closest pair overall. Picking the pair with the most differences gets the rule backwards.",
           "verify": {
             "kind": "choice",
-            "truth": "species W"
+            "truth": "species X and species Y"
           }
         }
       ]
@@ -507,7 +511,7 @@
           "type": "check",
           "id": "check-penguin-lizard",
           "prompt": "A penguin's flipper and a lizard's front leg both contain a humerus, radius, ulna and digit bones. How are these structures described?",
-          "hint": "Same bone plan, different job.",
+          "hint": "What would explain the same set of bones in limbs that do different jobs?",
           "options": [
             {
               "text": "homologous structures",
@@ -526,7 +530,7 @@
               "correct": false
             }
           ],
-          "explain": "The shared bone plan was inherited from a common ancestor, although the functions differ.",
+          "explain": "The shared bone plan was inherited from a common ancestor, although the functions differ. Analogous structures, from convergent evolution, do the same job but have different origins and plans, so they don't fit here.",
           "verify": {
             "kind": "choice",
             "truth": "homologous structures"
@@ -536,7 +540,7 @@
           "type": "check",
           "id": "check-cactus-euphorbia",
           "prompt": "American cacti and some African euphorbias are only distantly related, but both have thick, spiny stems that store water in deserts. What explains this similarity?",
-          "hint": "Distantly related groups, similar environments.",
+          "hint": "Would a recent shared ancestor explain these stems? If not, what else can make structures alike?",
           "options": [
             {
               "text": "convergent evolution, so these desert features are analogous",
@@ -612,5 +616,5 @@
     "For homologous structures, name the pentadactyl limb and say \"same basic structure, can have different functions\"; for analogous, say \"same function, different evolutionary origins\".",
     "Paper 1B sequence data: count differences carefully, then link fewer differences to a more recent common ancestor."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

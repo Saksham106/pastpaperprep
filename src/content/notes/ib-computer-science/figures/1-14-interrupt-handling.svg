@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 641 504" role="img" aria-labelledby="t" font-family="inherit" font-size="15">
+  <title id="t">Flowchart of how the CPU handles an interrupt. A process box: fetch, decode and execute one instruction. An arrow leads down to a decision diamond: interrupt waiting? The No exit runs out to the left and back up into the first box, so the CPU carries on with the next instruction. The Yes exit points right to a process box: save the PC and registers on a stack. An arrow leads down to a process box: load the handler&#x27;s address into the PC. An arrow leads down to a subroutine box: run the interrupt handler. An arrow leads down to a process box: restore the registers and the PC. From there an arrow runs out to the right, up past the other boxes and left into the right side of the first box, so the interrupted program carries on.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 z" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+  <path d="M170.5 67.0 L170.5 108.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M64.1 136.0 L31.6 136.0 L31.6 40.0 L59.6 40.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="56.1" y="129.0" text-anchor="end" fill="currentColor" font-size="13" font-weight="600">No</text>
+  <path d="M276.9 136.0 L380.6 136.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="284.9" y="129.0" text-anchor="start" fill="currentColor" font-size="13" font-weight="600">Yes</text>
+  <path d="M470.5 163.0 L470.5 205.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M470.5 259.0 L470.5 307.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M470.5 349.0 L470.5 397.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M566.6 424.0 L607.4 424.0 L607.4 40.0 L281.4 40.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="59.6" y="13.0" width="221.8" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="170.5" y="35.8">Fetch, decode and execute</tspan><tspan x="170.5" y="54.8">one instruction</tspan></text>
+  <path d="M170.5 108.0 L276.9 136.0 L170.5 164.0 L64.1 136.0 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="170.5" y="141.2">Interrupt waiting?</tspan></text>
+  <rect x="380.6" y="109.0" width="179.8" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="470.5" y="131.8">Save the PC and</tspan><tspan x="470.5" y="150.8">registers on a stack</tspan></text>
+  <rect x="384.8" y="205.0" width="171.4" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="470.5" y="227.8">Load the handler&#x27;s</tspan><tspan x="470.5" y="246.8">address into the PC</tspan></text>
+  <rect x="361.6" y="307.0" width="217.8" height="42.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M369.6 307.0 L369.6 349.0" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M571.4 307.0 L571.4 349.0" stroke="currentColor" stroke-width="1.4"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="470.5" y="333.2">Run the interrupt handler</tspan></text>
+  <rect x="374.4" y="397.0" width="192.3" height="54.0" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="470.5" y="419.8">Restore the registers</tspan><tspan x="470.5" y="438.8">and the PC</tspan></text>
+</svg>

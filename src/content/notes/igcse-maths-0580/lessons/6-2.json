@@ -682,27 +682,33 @@
         },
         {
           "type": "check",
-          "id": "check-shortest-direction",
-          "prompt": "A swimmer wants the shortest route to a straight shoreline. Which way should she swim?",
-          "hint": "Which path is never a hypotenuse?",
+          "id": "check-shortest-swim",
+          "prompt": "A swimmer S is in the sea off a straight shore. From point A on the shore, the line AS makes $28^{\\circ}$ with the shore. F is the point on the shore closest to S, and $AF = 50$ m. Work out the shortest distance S must swim to reach the shore.",
+          "hint": "Mark the right angle in triangle AFS. Then decide which side you know and which side you want, from the $28^{\\circ}$ angle.",
           "options": [
             {
-              "text": "At right angles to the shore",
+              "text": "$d \\approx 23.5\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$d \\approx 26.6\\text{ m}$",
               "correct": true
             },
             {
-              "text": "At 45 degrees to the shore",
+              "text": "$d \\approx 56.6\\text{ m}$",
               "correct": false
             },
             {
-              "text": "Towards the nearest building",
+              "text": "$d \\approx 94.0\\text{ m}$",
               "correct": false
             }
           ],
-          "explain": "Any slanting path is a hypotenuse, so it is longer than the perpendicular one.",
+          "explain": "The shortest swim is SF, at right angles to the shore. SF is opposite $28^{\\circ}$ and $AF$ is adjacent, so $SF = 50\\tan 28^{\\circ} = 26.58\\ldots \\approx 26.6$ m. $56.6$ m is the slanting swim SA, a hypotenuse. $23.5$ m uses $\\sin$, as if $AF$ were the hypotenuse, and $94.0$ m turns the ratio upside down.",
           "verify": {
-            "kind": "choice",
-            "truth": "At right angles to the shore"
+            "kind": "rounded",
+            "truth": "50*tan(28*pi/180)",
+            "sf": 3,
+            "unit": "m"
           }
         }
       ]
@@ -760,5 +766,5 @@
     "On a non-calculator paper, \"write down $\\cos x$\" wants a fraction from the sides. Use Pythagoras first if a side is missing.",
     "\"Show that\" an angle is $33.7^{\\circ}$: write $33.748\\ldots$ first."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

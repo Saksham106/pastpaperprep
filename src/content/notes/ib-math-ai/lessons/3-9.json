@@ -239,26 +239,30 @@
         {
           "type": "check",
           "id": "check-undo-transformation",
-          "prompt": "The matrix $\\begin{pmatrix}2 & 1\\\\1 & 1\\end{pmatrix}$ maps a point $P$ to $(7, 4)$. Find $P$.",
-          "hint": "Undo the matrix with its [[inverse-matrix|inverse]]: $P = A^{-1}\\begin{pmatrix}7\\\\4\\end{pmatrix}$.",
+          "prompt": "A drawing app uses $\\boldsymbol{x}' = A\\boldsymbol{x} + \\boldsymbol{b}$, with $A = \\begin{pmatrix}2 & 1\\\\1 & 1\\end{pmatrix}$ and $\\boldsymbol{b} = \\begin{pmatrix}3\\\\-2\\end{pmatrix}$. The image of a point $P$ is $(9, 3)$. Find $P$.",
+          "hint": "Undo the steps in reverse order: take away the translation, then use the [[inverse-matrix|inverse]] of $A$.",
           "options": [
             {
-              "text": "$(3, 1)$",
+              "text": "$(1, 4)$",
               "correct": true
             },
             {
-              "text": "$(18, 11)$",
+              "text": "$(3, -1)$",
               "correct": false
             },
             {
-              "text": "$(11, 15)$",
+              "text": "$(11, -10)$",
+              "correct": false
+            },
+            {
+              "text": "$(6, -3)$",
               "correct": false
             }
           ],
-          "explain": "$\\det A = 2 - 1 = 1$, so $A^{-1} = \\begin{pmatrix}1 & -1\\\\-1 & 2\\end{pmatrix}$ and $A^{-1}\\begin{pmatrix}7\\\\4\\end{pmatrix} = \\begin{pmatrix}3\\\\1\\end{pmatrix}$. $(18, 11)$ applies $A$ again instead of undoing it.",
+          "explain": "$\\boldsymbol{x}' - \\boldsymbol{b} = \\begin{pmatrix}6\\\\5\\end{pmatrix}$. $\\det A = 2 - 1 = 1$, so $A^{-1} = \\begin{pmatrix}1 & -1\\\\-1 & 2\\end{pmatrix}$ and $P = A^{-1}\\begin{pmatrix}6\\\\5\\end{pmatrix} = \\begin{pmatrix}1\\\\4\\end{pmatrix}$. Check: $A\\begin{pmatrix}1\\\\4\\end{pmatrix} + \\boldsymbol{b} = \\begin{pmatrix}9\\\\3\\end{pmatrix}$. $(3, -1)$ is $A^{-1}\\boldsymbol{x}' - \\boldsymbol{b}$: the steps undone in the wrong order.",
           "verify": {
             "kind": "point",
-            "truth": "Matrix([[2, 1], [1, 1]]).inv() * Matrix([7, 4])"
+            "truth": "Matrix([[2, 1], [1, 1]]).inv() * (Matrix([9, 3]) - Matrix([3, -2]))"
           }
         }
       ]
@@ -427,25 +431,44 @@
           "video": null
         },
         {
+          "type": "example",
+          "id": "ex-sprite-combined",
+          "question": "A game moves a sprite by $\\boldsymbol{x}' = A\\boldsymbol{x} + \\boldsymbol{a}$, with $A = \\begin{pmatrix}3 & 0\\\\0 & 1\\end{pmatrix}$ and $\\boldsymbol{a} = \\begin{pmatrix}2\\\\-1\\end{pmatrix}$. It then applies $\\boldsymbol{x}'' = B\\boldsymbol{x}' + \\boldsymbol{b}$, with $B = \\begin{pmatrix}0 & -1\\\\1 & 0\\end{pmatrix}$ and $\\boldsymbol{b} = \\begin{pmatrix}4\\\\0\\end{pmatrix}$. Write the combined transformation as $\\boldsymbol{x}'' = C\\boldsymbol{x} + \\boldsymbol{c}$, and check it on the point $(1, 2)$.",
+          "steps": [
+            "Substitute the first rule into the second: $\\boldsymbol{x}'' = B(A\\boldsymbol{x} + \\boldsymbol{a}) + \\boldsymbol{b} = BA\\boldsymbol{x} + B\\boldsymbol{a} + \\boldsymbol{b}$.",
+            "$C = BA = \\begin{pmatrix}0 & -1\\\\1 & 0\\end{pmatrix}\\begin{pmatrix}3 & 0\\\\0 & 1\\end{pmatrix} = \\begin{pmatrix}0 & -1\\\\3 & 0\\end{pmatrix}$.",
+            "$B\\boldsymbol{a} = \\begin{pmatrix}0 & -1\\\\1 & 0\\end{pmatrix}\\begin{pmatrix}2\\\\-1\\end{pmatrix} = \\begin{pmatrix}1\\\\2\\end{pmatrix}$, so $\\boldsymbol{c} = \\begin{pmatrix}1\\\\2\\end{pmatrix} + \\begin{pmatrix}4\\\\0\\end{pmatrix} = \\begin{pmatrix}5\\\\2\\end{pmatrix}$.",
+            "$B$ turns the first translation too, so $\\boldsymbol{a} + \\boldsymbol{b} = \\begin{pmatrix}6\\\\-1\\end{pmatrix}$ would be wrong.",
+            "Check, step by step: $A\\begin{pmatrix}1\\\\2\\end{pmatrix} + \\boldsymbol{a} = \\begin{pmatrix}5\\\\1\\end{pmatrix}$, then $B\\begin{pmatrix}5\\\\1\\end{pmatrix} + \\boldsymbol{b} = \\begin{pmatrix}3\\\\5\\end{pmatrix}$.",
+            "In one go: $C\\begin{pmatrix}1\\\\2\\end{pmatrix} + \\boldsymbol{c} = \\begin{pmatrix}-2\\\\3\\end{pmatrix} + \\begin{pmatrix}5\\\\2\\end{pmatrix} = \\begin{pmatrix}3\\\\5\\end{pmatrix}$. They agree."
+          ],
+          "answer": "$C = \\begin{pmatrix}0 & -1\\\\3 & 0\\end{pmatrix}$, $\\boldsymbol{c} = \\begin{pmatrix}5\\\\2\\end{pmatrix}$",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-product-order",
-          "prompt": "A shape is reflected using matrix $Y$, then stretched using matrix $S$. Which single matrix gives the combined transformation?",
+          "prompt": "A shape is reflected using matrix $Y$, then stretched using matrix $S$, then rotated using matrix $R$. Which single matrix gives the combined transformation?",
           "hint": "The transformation applied first sits next to $\\boldsymbol{x}$.",
           "options": [
             {
-              "text": "$SY$",
+              "text": "$RSY$",
               "correct": true
             },
             {
-              "text": "$YS$",
+              "text": "$YSR$",
               "correct": false
             },
             {
-              "text": "$S + Y$",
+              "text": "$SYR$",
+              "correct": false
+            },
+            {
+              "text": "$RYS$",
               "correct": false
             }
           ],
-          "explain": "$S(Y\\boldsymbol{x}) = (SY)\\boldsymbol{x}$: reflect first, so $Y$ is on the right. Adding matrices doesn't combine transformations."
+          "explain": "$R(S(Y\\boldsymbol{x})) = (RSY)\\boldsymbol{x}$: $Y$ acts first, so it sits next to $\\boldsymbol{x}$, and $R$ acts last, on the far left. $YSR$ lists them in the order they happen, which is the reverse."
         },
         {
           "type": "text",
@@ -729,5 +752,5 @@
     "\"Write down\" a matrix: substitute into the booklet form, with the angle and direction the question gives.",
     "\"Find\" with the GDC: write down the product or power you entered, such as $C^{8}\\boldsymbol{x}_{0}$, then the answer to 3 s.f. A bare GDC answer can lose the method marks."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 27
 }

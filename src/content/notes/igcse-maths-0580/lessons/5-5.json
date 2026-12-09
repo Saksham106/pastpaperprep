@@ -192,9 +192,15 @@
         },
         {
           "type": "calculator",
-          "snippet": "pi",
-          "values": {
-            "radius": 6
+          "steps": {
+            "casio-classwiz": [
+              "Press [SHIFT] [×10ˣ] (π) wherever π appears",
+              "Semicircle of radius 6: [SHIFT] [×10ˣ] (π) [×] 6 [x²] [÷] 2 [=], then [S⇔D] for the decimal"
+            ],
+            "ti-30xs": [
+              "Press [π] wherever π appears",
+              "Semicircle of radius 6: [π] [×] 6 [x²] [÷] 2 [enter], then [◄►] for the decimal"
+            ]
           }
         },
         {
@@ -475,6 +481,22 @@
             "truth": "Rational(1, 2)*pi*5**2*12",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-half-cylinder-surface",
+          "prompt": "A solid wooden block is the same shape as the bread tin: half a cylinder, radius $5$ cm and length $12$ cm. Work out its total surface area, correct to $3$ significant figures, in $\\text{cm}^{2}$.",
+          "hint": "List every face of the block, curved and flat, before you add.",
+          "answer": {
+            "value": 387,
+            "tolerance": 0.5
+          },
+          "explain": "Half the curved surface: $\\frac{1}{2} \\times 2\\pi \\times 5 \\times 12 = 60\\pi$. Two semicircle ends: $2 \\times \\frac{1}{2}\\pi \\times 5^{2} = 25\\pi$. Cutting the cylinder made a new flat rectangle, $10 \\times 12 = 120$. Total $85\\pi + 120 = 387.0\\ldots \\approx 387\\text{ cm}^{2}$. Leaving out the flat face gives $85\\pi \\approx 267$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2)*2*pi*5*12 + 2*Rational(1, 2)*pi*5**2 + 2*5*12",
+            "sf": 3
+          }
         }
       ]
     },
@@ -554,18 +576,38 @@
           "text": "Using $\\pi rl$ once with the difference of the slant heights. Find each cone's curved area, then subtract."
         },
         {
+          "type": "example",
+          "id": "ex-frustum-from-radii",
+          "question": "A frustum of a cone has base radius $8$ cm, top radius $2$ cm and height $9$ cm. Work out its volume. Give your answer correct to $3$ significant figures.",
+          "steps": [
+            "Complete the cone. Let the small cone cut off the top have height $x$ cm, so the large cone's height is $x + 9$.",
+            "The two cones are similar ({{lesson:4.4}}), so height $\\div$ radius is the same: $\\frac{x}{2} = \\frac{x + 9}{8}$.",
+            "Cross-multiply: $8x = 2x + 18$, so $6x = 18$ and $x = 3$. The large cone is $12$ cm tall.",
+            "Large cone: $\\frac{1}{3} \\times \\pi \\times 8^{2} \\times 12 = 256\\pi$. Small cone: $\\frac{1}{3} \\times \\pi \\times 2^{2} \\times 3 = 4\\pi$.",
+            "Frustum: $256\\pi - 4\\pi = 252\\pi = 791.68\\ldots\\text{ cm}^{3}$."
+          ],
+          "answer": "$V \\approx 792\\text{ cm}^{3}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "Rational(1, 3)*pi*8**2*(9*2/(8 - 2) + 9) - Rational(1, 3)*pi*2**2*(9*2/(8 - 2))",
+            "sf": 3,
+            "unit": "cm^3"
+          }
+        },
+        {
           "type": "check",
           "id": "check-frustum-volume",
-          "prompt": "A cone of radius $6$ cm and height $10$ cm has a cone of radius $3$ cm and height $5$ cm cut off the top. Work out the frustum's volume, correct to $3$ significant figures, in $\\text{cm}^{3}$.",
-          "hint": "Find both cone volumes, then subtract.",
+          "prompt": "A frustum of a cone has base radius $6$ cm, top radius $2$ cm and height $8$ cm. Work out its volume, correct to $3$ significant figures, in $\\text{cm}^{3}$.",
+          "hint": "Complete the cone, then use similar triangles to find the height of the part cut off.",
           "answer": {
-            "value": 330,
+            "value": 436,
             "tolerance": 0.5
           },
-          "explain": "$\\frac{1}{3}\\pi \\times 6^{2} \\times 10 - \\frac{1}{3}\\pi \\times 3^{2} \\times 5 = 120\\pi - 15\\pi = 105\\pi = 329.8\\ldots \\approx 330\\text{ cm}^{3}$.",
+          "explain": "Let the small cone's height be $x$: $\\frac{x}{2} = \\frac{x + 8}{6}$, so $6x = 2x + 16$ and $x = 4$. The full cone is $12$ cm tall. $\\frac{1}{3}\\pi \\times 6^{2} \\times 12 - \\frac{1}{3}\\pi \\times 2^{2} \\times 4 = 144\\pi - \\frac{16}{3}\\pi = \\frac{416}{3}\\pi = 435.6\\ldots \\approx 436\\text{ cm}^{3}$. Using $8$ cm as both cones' height gives $\\frac{256}{3}\\pi \\approx 268$.",
           "verify": {
             "kind": "numeric",
-            "truth": "Rational(1, 3)*pi*6**2*10 - Rational(1, 3)*pi*3**2*5",
+            "truth": "Rational(1, 3)*pi*6**2*(8*2/(6 - 2) + 8) - Rational(1, 3)*pi*2**2*(8*2/(6 - 2))",
             "sf": 3
           }
         },
@@ -653,5 +695,5 @@
     "\"Work out the perimeter\": write each edge's length on the diagram before adding. Correct arcs and edges can earn method marks.",
     "On Papers 3 and 4, keep full values and round only the final answer to $3$ significant figures."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 21
 }

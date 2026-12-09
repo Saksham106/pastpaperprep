@@ -158,7 +158,7 @@
           "hint": "The evidence is now $F'$. Find $\\mathrm{P}(F' \\mid S)$ and $\\mathrm{P}(F' \\mid S')$ first.",
           "answer": {
             "value": 0.0129,
-            "tolerance": 0.00005
+            "tolerance": 5e-05
           },
           "explain": "$\\mathrm{P}(S \\mid F') = \\frac{0.2 \\times 0.05}{0.2 \\times 0.05 + 0.8 \\times 0.96} = \\frac{0.01}{0.778} = 0.012853\\ldots \\approx 0.0129$."
         },
@@ -339,6 +339,17 @@
             "tolerance": 0.0005
           },
           "explain": "$\\mathrm{P}(\\text{not faulty}) = 0.25 \\times 0.98 + 0.35 \\times 0.96 + 0.4 \\times 0.99 = 0.977$. So the answer is $\\frac{0.396}{0.977} = 0.405322\\ldots \\approx 0.405$."
+        },
+        {
+          "type": "check",
+          "id": "check-rods-normal",
+          "prompt": "Machine $A$ makes $60\\%$ of a factory's rods and machine $B$ makes the rest. The lengths, in cm, of rods from $A$ are modelled by $\\mathrm{N}(50, 0.4^{2})$, and from $B$ by $\\mathrm{N}(50.3, 0.5^{2})$. A rod chosen at random is longer than $50.5$ cm. Find the probability that it was made by machine $A$. Give your answer to 3 s.f.",
+          "hint": "Find the chance of a rod longer than $50.5$ cm for each machine with normal cdf. These are the second-stage branches of the tree.",
+          "answer": {
+            "value": 0.315,
+            "tolerance": 0.0005
+          },
+          "explain": "$\\mathrm{P}(L > 50.5 \\mid A) = 0.105649\\ldots$ and $\\mathrm{P}(L > 50.5 \\mid B) = 0.344578\\ldots$ So $\\mathrm{P}(A \\mid L > 50.5) = \\frac{0.6 \\times 0.105649\\ldots}{0.6 \\times 0.105649\\ldots + 0.4 \\times 0.344578\\ldots} = \\frac{0.0633898\\ldots}{0.201221\\ldots} = 0.315025\\ldots \\approx 0.315$. Leaving out the $0.6$ and $0.4$ gives $0.235$."
         }
       ]
     },
@@ -446,11 +457,11 @@
               "correct": false
             },
             {
-              "text": "Yes, because $\\mathrm{P}(A \\mid B) + \\mathrm{P}(A \\mid B') < 1$",
+              "text": "No, because $\\mathrm{P}(B \\mid A) = 0.2$, which is not $\\mathrm{P}(B)$",
               "correct": false
             }
           ],
-          "explain": "$\\mathrm{P}(B \\mid A) = \\frac{0.5 \\times 0.2}{0.5 \\times 0.2 + 0.5 \\times 0.6} = \\frac{0.1}{0.4} = 0.25 \\ne 0.5$, so they are not independent. The $0.1$ is only the top."
+          "explain": "$\\mathrm{P}(B \\mid A) = \\frac{0.5 \\times 0.2}{0.5 \\times 0.2 + 0.5 \\times 0.6} = \\frac{0.1}{0.4} = 0.25 \\ne 0.5$, so they are not independent. The $0.1$ is only the top. The $0.2$ comes from using $1 - 0.2 = 0.8$ for $\\mathrm{P}(A \\mid B')$, which is given as $0.6$."
         }
       ]
     },

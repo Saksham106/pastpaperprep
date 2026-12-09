@@ -24,6 +24,7 @@ async function setup() {
     grant usage on schema public to anon, authenticated, service_role;
   `);
   await db.exec(await readFile(new URL('../migrations/20261206000000_parent_pay_links_and_updates.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../migrations/20261207000000_parent_pay_exam_pass.sql', import.meta.url), 'utf8'));
   return db;
 }
 
@@ -212,5 +213,63 @@ test('new consent tables and functions are server-only', async () => {
       has_table_privilege('service_role', 'public.parent_update_optouts', 'delete') as optout_delete,
       has_table_privilege('service_role', 'public.parent_update_unsubscribe_tokens', 'select') as token_select`)).rows[0];
     assert.deepEqual(privileges, { optout_delete: false, token_select: false });
+  } finally { await db.close(); }
+});
+
+test('an exam pass link stores its session, and its 3-day pass opens the same banks', async () => {
+  const db = await setup();
+  try {
+    await as(db, 'service_role');
+    const banks = (await db.query(
+      "select * from public.create_parent_pay_link($1, $2, 'exam_pass_banks', 'one_time', '{ib-hl,ib-physics-hl}', 'Alex', null, 40, 'may-jun-2027')",
+      [student, hash(1)],
+    )).rows[0];
+    assert.ok(banks.pass_expires_at, 'the first link still starts a pass');
+    const link = (await db.query('select product_id, billing_interval, pass_session, selected_bank_ids from public.parent_pay_links where id = $1', [banks.link_id])).rows[0];
+    assert.deepEqual(link, { product_id: 'exam_pass_banks', billing_interval: 'one_time', pass_session: 'may-jun-2027', selected_bank_ids: ['ib-hl', 'ib-physics-hl'] });
+    const pass = (await db.query('select product_id, selected_bank_ids from public.parent_access_passes where user_id = $1', [student])).rows[0];
+    assert.deepEqual(pass, { product_id: 'bundle_custom', selected_bank_ids: ['ib-hl', 'ib-physics-hl'] });
+
+    await db.query("select * from public.create_parent_pay_link($1, $2, 'exam_pass_all', 'one_time', '{}', null, null, 40, 'oct-nov-2027')", [other, hash(2)]);
+    assert.equal((await db.query('select product_id from public.parent_access_passes where user_id = $1', [other])).rows[0].product_id, 'bundle_all');
+
+    // Subscription links still work without a session.
+    const subscription = await createLink(db, student, 3);
+    assert.ok(subscription.link_id);
+  } finally { await db.close(); }
+});
+
+test('pass links must be whole: product, one_time and a session together', async () => {
+  const db = await setup();
+  try {
+    await as(db, 'service_role');
+    const bad = [
+      ["exam_pass_all", "one_time", "{}", null],
+      ["exam_pass_all", "monthly", "{}", "may-jun-2027"],
+      ["bundle_all", "one_time", "{}", "may-jun-2027"],
+      ["bundle_all", "monthly", "{}", "may-jun-2027"],
+      ["exam_pass_banks", "one_time", "{}", "may-jun-2027"],
+      ["exam_pass_all", "one_time", "{ib-hl}", "may-jun-2027"],
+      ["exam_pass_all", "one_time", "{}", "june-2027"],
+    ];
+    let n = 10;
+    for (const [product, interval, bankIds, session] of bad) {
+      await assert.rejects(
+        db.query('select * from public.create_parent_pay_link($1, $2, $3, $4, $5, null, null, 40, $6)', [student, hash(n++), product, interval, bankIds, session]),
+        /check constraint/, `${product} ${interval} ${bankIds} ${session}`,
+      );
+    }
+  } finally { await db.close(); }
+});
+
+test('the new link function is server-only', async () => {
+  const db = await setup();
+  try {
+    const rows = (await db.query(`select
+      has_function_privilege('anon', 'public.create_parent_pay_link(uuid, text, text, text, text[], text, text, integer, text)', 'execute') as anon,
+      has_function_privilege('authenticated', 'public.create_parent_pay_link(uuid, text, text, text, text[], text, text, integer, text)', 'execute') as authed,
+      has_function_privilege('service_role', 'public.create_parent_pay_link(uuid, text, text, text, text[], text, text, integer, text)', 'execute') as service,
+      (select count(*)::int from pg_proc where proname = 'create_parent_pay_link') as versions`)).rows[0];
+    assert.deepEqual(rows, { anon: false, authed: false, service: true, versions: 1 });
   } finally { await db.close(); }
 });

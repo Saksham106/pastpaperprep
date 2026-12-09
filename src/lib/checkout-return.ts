@@ -9,6 +9,7 @@ import {
 } from "@/lib/checkout-pending";
 import { validateCustomBankIds } from "@/lib/custom-bundles";
 import { examPassFromMetadata } from "@/lib/exam-pass";
+import { examPassUpgradeFromMetadata } from "@/lib/exam-pass-upgrade";
 import { LIFETIME_OFFER } from "@/lib/lifetime-offer";
 import { createStripeClient } from "@/lib/stripe";
 import { getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
@@ -27,6 +28,10 @@ export function expectedPurchaseFromSession(session: ReturnedSession, userId: st
   const metadata = session.metadata ?? {};
   if (session.status !== "complete" || session.client_reference_id !== userId || metadata.user_id !== userId) return null;
   if (session.mode === "payment") {
+    if (metadata.purchase_type === "exam_pass_upgrade") {
+      const upgrade = session.created ? examPassUpgradeFromMetadata(metadata, userId, new Date(session.created * 1000)) : null;
+      return upgrade ? { productId: upgrade.to.productId, ...(upgrade.to.tier === "banks" ? { bankIds: upgrade.to.bankIds } : {}) } : null;
+    }
     if (metadata.purchase_type === "exam_pass") {
       const pass = session.created ? examPassFromMetadata(metadata, userId, new Date(session.created * 1000)) : null;
       return pass ? { productId: pass.productId, ...(pass.tier === "banks" ? { bankIds: pass.bankIds } : {}) } : null;

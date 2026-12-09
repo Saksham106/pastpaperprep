@@ -180,26 +180,30 @@
         {
           "type": "check",
           "id": "check-discrete-sport",
-          "prompt": "Which of these is discrete data?",
-          "hint": "Is each one counted or measured?",
+          "prompt": "A shoe shop records four things about each customer. Which of them is discrete data?",
+          "hint": "For each one, ask: is it counted or taken from a fixed list of values, or is it measured?",
           "options": [
             {
-              "text": "The number of goals scored in a hockey match",
+              "text": "Shoe size, such as 6, 6½ or 7",
               "correct": true
             },
             {
-              "text": "The distance a javelin is thrown",
+              "text": "Foot length, recorded to the nearest millimetre",
               "correct": false
             },
             {
-              "text": "The time taken to run 400 metres",
+              "text": "Time spent in the shop, recorded in whole minutes",
+              "correct": false
+            },
+            {
+              "text": "Height, recorded to the nearest centimetre",
               "correct": false
             }
           ],
-          "explain": "Goals are counted, so they are discrete. Distance and time are measured, so they are continuous.",
+          "explain": "Shoe size jumps between set values: there is no size $6.3$. Foot length, time and height are measured, so they are continuous. Recording them to the nearest millimetre, minute or centimetre rounds a continuous value; it doesn't make it discrete.",
           "verify": {
             "kind": "choice",
-            "truth": "The number of goals scored in a hockey match"
+            "truth": "Shoe size, such as 6, 6½ or 7"
           }
         },
         {
@@ -282,7 +286,7 @@
         {
           "type": "check",
           "id": "check-brand-source",
-          "prompt": "An energy drink brand's website says its drink improves exam results, citing a study of $200$ students. It doesn't say how they were chosen. Why should you doubt this source?",
+          "prompt": "An energy drink brand's website says its drink improves exam results, citing a study of $200$ students. It doesn't say how they were chosen. Which is the best reason to doubt this source?",
           "hint": "Who ran the study, and what can't you check?",
           "options": [
             {
@@ -294,11 +298,15 @@
               "correct": false
             },
             {
-              "text": "Exam results are discrete, so they can't be analysed",
+              "text": "The students were chosen by convenience sampling, so the result is biased",
+              "correct": false
+            },
+            {
+              "text": "A larger study run by the brand in the same way would settle the question",
               "correct": false
             }
           ],
-          "explain": "The brand profits from a good result, and without the sampling method you can't tell whether the sample is biased.",
+          "explain": "The brand profits from a good result, and without the sampling method you can't tell whether the sample is biased. You can't say it was convenience sampling: the method isn't given, and that is the problem. A bigger sample chosen the same way would be just as biased, and $200$ is not too few on its own.",
           "verify": {
             "kind": "choice",
             "truth": "The brand gains from a good result, and you can't check how the students were chosen"
@@ -620,6 +628,22 @@
         },
         {
           "type": "check",
+          "id": "check-gym-systematic",
+          "prompt": "A gym lists its $1270$ members in order. A systematic sample of $50$ members is taken, with $k$ rounded down to a whole number. How many members on the list can never be chosen?",
+          "hint": "Find $k$ first. Then work out the latest possible start and where the $50$th pick lands from it.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "$k = \\frac{1270}{50} = 25.4$, rounded down to $25$. The latest start is member $25$, and the $50$th pick is then $25 + 49 \\times 25 = 1250$. So members $1251$ to $1270$, $20$ in all, are never chosen. Rounding $k$ up to $26$ instead would run past the end of the list before $50$ members are picked.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1270 - (floor(Rational(1270, 50)) + 49*floor(Rational(1270, 50)))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
           "id": "check-town-under-18",
           "prompt": "A town has $6400$ residents, of whom $1760$ are under $18$. A stratified sample of $200$ is chosen by age group. How many under-$18$s are in the sample?",
           "hint": "Take the under-$18$s' fraction of the town, then that fraction of $200$.",
@@ -730,5 +754,5 @@
     "Verify that a value is an outlier: write the fence with numbers in, then compare using $<$ or $>$.",
     "Comment on an outlier: say whether it is possible in context, then whether to keep it."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

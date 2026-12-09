@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "8.3",
+  "slug": "linked-lists-in-code",
+  "title": "Linked lists in code",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "This lesson turns [[linked-list|linked lists]] into working Python and Java. Every operation walks from the head with a temporary [[reference|reference]], and inserting or deleting a [[node|node]] means changing one or two references, in the right order.",
+  "goals": [
+    {
+      "text": "Write node and list classes in Python and Java, and traverse a list to print its data.",
+      "bullets": [
+        "B4.1.3"
+      ]
+    },
+    {
+      "text": "Search a [[singly-linked-list|singly linked list]], trace the search and give its Big O.",
+      "bullets": [
+        "B4.1.3"
+      ]
+    },
+    {
+      "text": "Insert a node at the front, at the end or in order, changing references in the right order.",
+      "bullets": [
+        "B4.1.3"
+      ]
+    },
+    {
+      "text": "Delete the first node, the last node or the node holding a value, including the empty-list and head cases.",
+      "bullets": [
+        "B4.1.3"
+      ]
+    },
+    {
+      "text": "Build doubly and [[circular-linked-list|circular linked lists]] in code: insert, delete and traverse them, and say when a loop must stop.",
+      "bullets": [
+        "B4.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.14",
+    "7.3",
+    "8.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "linked list python code",
+    "linked list java code",
+    "insert node linked list",
+    "delete node linked list",
+    "doubly linked list code",
+    "circular linked list traversal"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-end-of-list",
+      "prompt": "In a singly linked list, how can you tell that a node is the last one?",
+      "hint": "What does the last node have nothing to refer to?",
+      "options": [
+        {
+          "text": "its next reference is null",
+          "correct": true
+        },
+        {
+          "text": "its index equals the length",
+          "correct": false
+        },
+        {
+          "text": "its data field is empty",
+          "correct": false
+        }
+      ],
+      "explain": "Its next reference is null (None in Python); nodes have no index. Revise it in {{lesson:8.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its next reference is null"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-copy-reference",
+      "prompt": "`a` refers to an object. After `b = a`, what does `b` refer to?",
+      "hint": "Does an assignment call a constructor?",
+      "options": [
+        {
+          "text": "the same object as a",
+          "correct": true
+        },
+        {
+          "text": "a new copy of the object",
+          "correct": false
+        },
+        {
+          "text": "nothing until a constructor runs",
+          "correct": false
+        }
+      ],
+      "explain": "Assignment copies the reference, so both names lead to one object. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same object as a"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-linear-worst",
+      "prompt": "What is the worst-case time complexity of a linear search of n items?",
+      "hint": "In the worst case, how many items are checked?",
+      "options": [
+        {
+          "text": "linear, O(n)",
+          "correct": true
+        },
+        {
+          "text": "logarithmic, O(log n)",
+          "correct": false
+        },
+        {
+          "text": "constant, O(1)",
+          "correct": false
+        }
+      ],
+      "explain": "If the target is last or missing, all n items are checked: O(n). Revise it in {{lesson:6.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "linear, O(n)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "build",
+      "heading": "Nodes, the head and traversal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather station logs a temperature every hour, and nobody knows how many readings a day will bring. A [[linked-list|linked list]] grows one node at a time."
+        },
+        {
+          "type": "text",
+          "text": "In code, each [[node|node]] is an object with a data field and `next`, a [[reference|reference]] to the next node. A second class holds only `head`, the reference to the first node. An empty list has `head` set to `None` (Python) or `null` (Java)."
+        },
+        {
+          "type": "code",
+          "id": "sll-classes",
+          "python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None    # None marks the end of the list\n\n\nclass SinglyList:\n    def __init__(self):\n        self.head = None    # an empty list has no first node\n",
+          "java": "class Node {\n    int data;\n    Node next;    // null marks the end of the list\n\n    Node(int data) {\n        this.data = data;\n        this.next = null;\n    }\n}\n\nclass SinglyList {\n    Node head = null;    // an empty list has no first node\n}\n",
+          "caption": "The node class and the list class. Every singly linked list in this lesson uses them."
+        },
+        {
+          "type": "text",
+          "text": "Here each operation is a function that takes the list. In an exam it is usually a method of the list class: write `self.head` (Python) or `head` (Java) for `lst.head` or `list.head`."
+        },
+        {
+          "type": "code",
+          "id": "sll-basics",
+          "python": "def add_first(lst, value):\n    node = Node(value)\n    node.next = lst.head               # 1. link to the old first node\n    lst.head = node                    # 2. the head moves to the new node\n\n\ndef display(lst):\n    current = lst.head                 # temporary reference\n    while current is not None:\n        print(current.data, end=\" \")\n        current = current.next         # follow the link\n    print()\n",
+          "java": "static void addFirst(SinglyList list, int value) {\n    Node node = new Node(value);\n    node.next = list.head;             // 1. link to the old first node\n    list.head = node;                  // 2. the head moves to the new node\n}\n\nstatic void display(SinglyList list) {\n    Node current = list.head;          // temporary reference\n    while (current != null) {\n        System.out.print(current.data + \" \");\n        current = current.next;        // follow the link\n    }\n    System.out.println();\n}\n",
+          "caption": "Adding at the front, and a traversal that prints every value on one line."
+        },
+        {
+          "type": "text",
+          "text": "Adding at the front takes two steps, in this order: link the new node to the old first node, then move `head`. Moving `head` first would leave nothing referring to the old list, so it would be lost."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-readings-list",
+          "alt": "A singly linked list of four temperature readings, drawn left to right. A box labelled head has an arrow to the first node, 14. An arrow labelled next goes from 14 to 9, then arrows go from 9 to 17 and from 17 to 12. An arrow goes from 12 to a rounded box labelled None or null, which marks the end of the list. Every arrow points to the right.",
+          "caption": "Figure 1: the readings list after `add_first` runs with 12, then 17, then 9, then 14."
+        },
+        {
+          "type": "text",
+          "text": "`display` is a traversal ({{lesson:8.2}}): each pass prints the data of the node `current` refers to and moves `current` one link on, until it is `None` (`null`)."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `display(temps)` on Figure 1. $\\begin{array}{c|c} \\text{current} & \\text{Output} \\\\ \\hline 14 & 14 \\\\ 9 & 9 \\\\ 17 & 17 \\\\ 12 & 12 \\\\ \\text{None} & \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-add-first-output",
+          "question": "An empty `SinglyList` called `rain` is created. `add_first` (Java `addFirst`) is called on it with 6, then 11, then 3. State what `display(rain)` prints. [2]",
+          "steps": [
+            "Each value becomes the new head, so the last value added is first.",
+            "After 6 the list is 6; after 11 it is 11, 6; after 3 it is 3, 11, 6.",
+            "The traversal prints from the head to the end."
+          ],
+          "answer": "It prints 3 11 6.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "sll-basics",
+            "python": "rain = SinglyList()\nfor value in [6, 11, 3]:\n    add_first(rain, value)\ndisplay(rain)",
+            "java": "SinglyList rain = new SinglyList();\nint[] values = {6, 11, 3};\nfor (int value : values) {\n    addFirst(rain, value);\n}\ndisplay(rain);",
+            "uses": [
+              "sll-classes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loop-condition",
+          "prompt": "A student writes the loop in `display` as `while current.next is not None:` (Java `while (current.next != null)`). What happens when it runs on the list in Figure 1?",
+          "hint": "When `current` reaches 12, what is `current.next`?",
+          "options": [
+            {
+              "text": "it prints every value except the last",
+              "correct": true
+            },
+            {
+              "text": "it prints every value except the first",
+              "correct": false
+            },
+            {
+              "text": "it prints every value, then crashes",
+              "correct": false
+            },
+            {
+              "text": "it never stops",
+              "correct": false
+            }
+          ],
+          "explain": "The loop stops while `current` is on the last node, before printing it, so 12 is missed; 14 is printed as usual. Nothing crashes and the loop ends.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it prints every value except the last"
+          }
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "heading": "Searching a linked list",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The station asks: did any reading hit 17 degrees, and which reading was it?"
+        },
+        {
+          "type": "text",
+          "text": "A search is a linear search ({{lesson:6.14}}) that follows links from the head, stopping when it finds the target or reaches the end."
+        },
+        {
+          "type": "code",
+          "id": "sll-find",
+          "python": "def find(lst, target):\n    current = lst.head\n    position = 0                       # the head is position 0\n    while current is not None:\n        if current.data == target:\n            return position\n        current = current.next\n        position = position + 1\n    return -1                          # not in the list\n",
+          "java": "static int find(SinglyList list, int target) {\n    Node current = list.head;\n    int position = 0;                  // the head is position 0\n    while (current != null) {\n        if (current.data == target) {\n            return position;\n        }\n        current = current.next;\n        position = position + 1;\n    }\n    return -1;                         // not in the list\n}\n",
+          "caption": "Search: the position of the first node holding the target, counting the head as position 0, or -1 if it isn't there."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `find(temps, 17)` on Figure 1. $\\begin{array}{c|c|c|c} \\text{current} & \\text{position} & \\text{data = 17?} & \\text{returns} \\\\ \\hline 14 & 0 & \\text{no} & \\\\ 9 & 1 & \\text{no} & \\\\ 17 & 2 & \\text{yes} & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Big O. In the worst case, when the target is last or missing, all n nodes are checked: O(n). Reaching the node at a given position is also O(n)."
+        },
+        {
+          "type": "example",
+          "id": "ex-search-steps",
+          "question": "Without writing code, describe the steps to find whether a given value is held in a singly linked list. [5]",
+          "steps": [
+            "Give the start, the comparison, the move along, and both ways the loop stops."
+          ],
+          "answer": "Set a temporary reference, current, to the head of the list. If current is null, the end of the list has been reached, so stop: the value is not in the list. Otherwise compare the data in the current node with the value; if they are equal, stop: the value is found. If not, set current to the next node by following its next reference. Repeat from the second step until the value is found or current is null.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temporary reference from the head; stop at null (not found); compare data; follow next; repeat until found or null",
+            "requires": [
+              "temporary reference",
+              "head",
+              "null",
+              "compare",
+              "next reference",
+              [
+                "repeat",
+                "loop"
+              ],
+              "found"
+            ],
+            "forbids": [
+              "middle node",
+              "index"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-find-output",
+          "prompt": "Using `find` on the list in Figure 1, what does `print(find(temps, 12), find(temps, 15))` show? (Java prints the two results with a space between.)",
+          "hint": "Count positions from 0 at the head. What does the function return when it reaches the end?",
+          "options": [
+            {
+              "text": "3 -1",
+              "correct": true
+            },
+            {
+              "text": "4 -1",
+              "correct": false
+            },
+            {
+              "text": "3 0",
+              "correct": false
+            },
+            {
+              "text": "4 0",
+              "correct": false
+            }
+          ],
+          "explain": "12 is in the fourth node, which is position 3 because the head is position 0; 4 counts from 1. 15 is not in the list, so the loop reaches the end and returns -1, not 0.",
+          "verify": {
+            "kind": "output",
+            "truth": "sll-find",
+            "python": "temps = SinglyList()\nfor value in [12, 17, 9, 14]:\n    add_first(temps, value)\nprint(find(temps, 12), find(temps, 15))",
+            "java": "SinglyList temps = new SinglyList();\nint[] values = {12, 17, 9, 14};\nfor (int value : values) {\n    addFirst(temps, value);\n}\nSystem.out.println(find(temps, 12) + \" \" + find(temps, 15));",
+            "uses": [
+              "sll-classes",
+              "sll-basics"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-search-bigo",
+          "prompt": "A singly linked list holds n names in alphabetical order. What is the worst-case time complexity of searching it for one name?",
+          "hint": "Can the search jump to the middle node?",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            }
+          ],
+          "explain": "Sorted order doesn't help: with no direct access to the middle node, binary search gains nothing, and all n nodes may be checked. O(1) is only the best case, a target in the head.",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "insert",
+      "heading": "Inserting at the end and in order",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A running club keeps each runner's lap times in increasing order, in seconds. A new time of 58 seconds has to go between 53 and 61."
+        },
+        {
+          "type": "text",
+          "text": "A node can go in three places. At the front, `add_first` does it in O(1). At the end, walk to the node whose `next` is null and link it to the new node. In order, stop at the node before the gap, `previous`, then change two references."
+        },
+        {
+          "type": "code",
+          "id": "sll-insert-order",
+          "python": "def insert_in_order(lst, value):\n    node = Node(value)\n    if lst.head is None or value < lst.head.data:\n        node.next = lst.head           # new first node\n        lst.head = node\n        return\n    previous = lst.head\n    while previous.next is not None and previous.next.data < value:\n        previous = previous.next       # stop at the node before the gap\n    node.next = previous.next          # 1. link to the rest of the list\n    previous.next = node               # 2. then link previous to it\n",
+          "java": "static void insertInOrder(SinglyList list, int value) {\n    Node node = new Node(value);\n    if (list.head == null || value < list.head.data) {\n        node.next = list.head;         // new first node\n        list.head = node;\n        return;\n    }\n    Node previous = list.head;\n    while (previous.next != null && previous.next.data < value) {\n        previous = previous.next;      // stop at the node before the gap\n    }\n    node.next = previous.next;         // 1. link to the rest of the list\n    previous.next = node;              // 2. then link previous to it\n}\n",
+          "caption": "Inserting into a list kept in increasing order. The first `if` handles an empty list and a new smallest value."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-insert-58",
+          "alt": "Inserting 58 into the lap-time list 48, 53, 61, 70. The four nodes sit in a row, with 53 labelled previous: head has an arrow to 48, 48 has an arrow to 53, 61 has an arrow to 70, and 70 has an arrow to a rounded box labelled None or null. The old arrow from 53 to 61 is dashed and labelled old link. The new node 58, labelled node, sits below, between 53 and 61. An arrow labelled 1 goes from 58 up to 61, and an arrow labelled 2 goes from 53 down to 58. Following the arrows from head now gives 48, 53, 58, 61, 70.",
+          "caption": "Figure 2: inserting 58. Link 1 is made first, then link 2 replaces the old link."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `insert_in_order(laps, 58)` on the list 48, 53, 61, 70. $\\begin{array}{c|c|c} \\text{previous} & \\text{previous.next} & \\text{its data < 58?} \\\\ \\hline 48 & 53 & \\text{yes} \\\\ 53 & 61 & \\text{no} \\end{array}$ The loop stops with `previous` on 53. The new node then refers to 61, and 53 refers to the new node."
+        },
+        {
+          "type": "text",
+          "text": "Link 1 must come first: if `previous.next = node` ran first, nothing would refer to 61, so 61 and 70 would be lost. In the `while` condition, `and` (Java `&&`) skips the second test once `previous.next` is null, so it never reads data from a missing node."
+        },
+        {
+          "type": "example",
+          "id": "ex-insert-steps",
+          "question": "Without writing code, describe the steps to insert a value into a singly linked list kept in increasing order, as in Figure 2. [5]",
+          "steps": [
+            "Deal with a new first node, then walk a temporary reference along until the insertion point.",
+            "Give the two link changes in order, and what happens when the value goes at the end."
+          ],
+          "answer": "Create a new node holding the value. If the list is empty or the value is smaller than the head's data, the insertion is at the beginning: set the new node's next reference to the head, then make the head refer to the new node, and stop. Otherwise set a temporary reference, previous, to the head. Compare the value with the data in the node after previous; if that data is smaller, move previous on to that node. Repeat the comparison until the insertion point is found: the node after previous holds data that is not smaller than the value, or previous's next reference is null. Copy previous's next reference into the new node's next reference, so the new node links to the rest of the list. Then set previous's next reference to the new node. If the insertion is at the end, previous is the last node, so the new node's next reference is null and previous now links to it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "new node; beginning case: new.next = head, head = new; previous from the head; compare with previous.next's data; repeat until insertion point (data not smaller or next is null); new.next = previous.next; previous.next = new; end case links previous to the new node",
+            "requires": [
+              "temporary reference",
+              "previous",
+              "head",
+              "compare",
+              [
+                "repeat",
+                "until"
+              ],
+              "insertion point",
+              "beginning",
+              "at the end",
+              "next reference",
+              "new node"
+            ],
+            "forbids": [
+              "index",
+              "shift",
+              "sort"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-append",
+          "question": "A singly linked list uses the `Node` and `SinglyList` classes above. Construct a function `append(lst, value)` (Java: `static void append(SinglyList list, int value)`) that adds a new node holding `value` at the end of the list. The list may be empty. [5]",
+          "steps": [
+            "Cover the empty list first: the new node becomes the head.",
+            "Otherwise walk with a temporary reference until its `next` is null: that is the last node.",
+            "Link the last node to the new node. The full answer is in the code block below."
+          ],
+          "answer": "The code below earns all the marks: one for creating a new node holding the value; one for testing for an empty list and making the new node the head; one for a temporary reference that starts at the head; one for a loop that stops at the last node, whose next is null; one for setting the last node's next to the new node.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "new node; empty list gives the head; temporary reference from head; loop stops at last node; last node's next is the new node",
+            "requires": [
+              "new node",
+              "empty list",
+              "temporary reference",
+              "last node",
+              [
+                "next to the new node",
+                "next is the new node"
+              ]
+            ],
+            "forbids": [
+              "shift"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "append-answer",
+          "python": "def append(lst, value):\n    node = Node(value)\n    if lst.head is None:               # empty list\n        lst.head = node\n    else:\n        current = lst.head\n        while current.next is not None:    # stop AT the last node\n            current = current.next\n        current.next = node\n",
+          "java": "static void append(SinglyList list, int value) {\n    Node node = new Node(value);\n    if (list.head == null) {           // empty list\n        list.head = node;\n    } else {\n        Node current = list.head;\n        while (current.next != null) { // stop AT the last node\n            current = current.next;\n        }\n        current.next = node;\n    }\n}\n",
+          "caption": "Answer to the example above. It walks the whole list, so it is O(n); a tail reference, used below, makes it O(1)."
+        },
+        {
+          "type": "check",
+          "id": "check-append-output",
+          "prompt": "Starting from an empty list: `append` with 4, then `add_first` with 9, then `append` with 6. What does `display` print?",
+          "hint": "`append` adds at the end and `add_first` at the front.",
+          "options": [
+            {
+              "text": "9 4 6",
+              "correct": true
+            },
+            {
+              "text": "4 9 6",
+              "correct": false
+            },
+            {
+              "text": "6 4 9",
+              "correct": false
+            },
+            {
+              "text": "4 6 9",
+              "correct": false
+            }
+          ],
+          "explain": "After `append(4)` the list is 4. `add_first(9)` puts 9 in front: 9 4. `append(6)` adds 6 at the end: 9 4 6.",
+          "verify": {
+            "kind": "output",
+            "truth": "append-answer",
+            "python": "runs = SinglyList()\nappend(runs, 4)\nadd_first(runs, 9)\nappend(runs, 6)\ndisplay(runs)",
+            "java": "SinglyList runs = new SinglyList();\nappend(runs, 4);\naddFirst(runs, 9);\nappend(runs, 6);\ndisplay(runs);",
+            "uses": [
+              "sll-classes",
+              "sll-basics"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insert-bug",
+          "prompt": "A student's `insert_in_order` uses only `previous.next.data < value` as the `while` condition, leaving out the test for the end of the list. On a non-empty list, which insertion crashes?",
+          "hint": "Which insertion makes `previous` reach the last node?",
+          "options": [
+            {
+              "text": "a value larger than every value in the list",
+              "correct": true
+            },
+            {
+              "text": "a value smaller than the head's value",
+              "correct": false
+            },
+            {
+              "text": "a value between two existing values",
+              "correct": false
+            }
+          ],
+          "explain": "A new largest value walks `previous` to the last node, where `previous.next` is null, so reading its data crashes. A smaller value is handled by the first `if`; a value between two others stops the loop earlier.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a value larger than every value in the list"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "heading": "Deleting a node",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 17-degree reading came from a faulty sensor and must be removed from the list."
+        },
+        {
+          "type": "text",
+          "text": "To delete a node, make the node before it skip over it: `previous.next = current.next`. Once nothing refers to the deleted node, the garbage collector in Python and Java reclaims its memory. Two cases come first: an empty list, and a target in the head, where `head` moves to the second node."
+        },
+        {
+          "type": "code",
+          "id": "sll-remove",
+          "python": "def remove(lst, target):\n    if lst.head is None:\n        return False                   # empty list\n    if lst.head.data == target:\n        lst.head = lst.head.next       # target in the head\n        return True\n    previous = lst.head\n    current = lst.head.next\n    while current is not None:\n        if current.data == target:\n            previous.next = current.next   # skip over current\n            return True\n        previous = current\n        current = current.next\n    return False                       # not in the list\n",
+          "java": "static boolean remove(SinglyList list, int target) {\n    if (list.head == null) {\n        return false;                  // empty list\n    }\n    if (list.head.data == target) {\n        list.head = list.head.next;    // target in the head\n        return true;\n    }\n    Node previous = list.head;\n    Node current = list.head.next;\n    while (current != null) {\n        if (current.data == target) {\n            previous.next = current.next;  // skip over current\n            return true;\n        }\n        previous = current;\n        current = current.next;\n    }\n    return false;                      // not in the list\n}\n",
+          "caption": "Deleting the first node that holds the target. It returns whether a node was removed."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-remove-17",
+          "alt": "Deleting 17 from the list 14, 9, 17, 12. Head has an arrow to 14 and 14 has an arrow to 9, which is labelled previous. The node 17, labelled current, sits lower down. A dashed arrow goes from 9 down to 17 and a dashed arrow goes from 17 up to 12: these are the old links. A solid arrow labelled previous.next = current.next goes straight from 9 to 12, skipping 17. 12 has an arrow to None or null.",
+          "caption": "Figure 3: deleting 17. One new link from 9 to 12 replaces the two dashed ones."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `remove(temps, 17)` on Figure 1. The head holds 14, not 17, so the loop starts. $\\begin{array}{c|c|c} \\text{previous} & \\text{current} & \\text{data = 17?} \\\\ \\hline 14 & 9 & \\text{no} \\\\ 9 & 17 & \\text{yes} \\end{array}$ Then 9's next is set to 12, and the list reads 14 9 12."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-remove-last",
+          "question": "Construct a function `remove_last(lst)` (Java: `static int removeLast(SinglyList list)`) that removes the last node of a singly linked list of whole numbers and returns its data. If the list is empty, it returns -1. [5]",
+          "steps": [
+            "Handle the empty list, then a list of one node, where the head becomes null.",
+            "Otherwise stop at the second-to-last node: the one whose `next.next` is null.",
+            "Keep the last node's data, unlink it, return the data. The full answer is in the code block below."
+          ],
+          "answer": "The code below earns all the marks: one for returning -1 when the list is empty; one for the one-node case, where the head becomes null; one for a loop that stops at the second-to-last node; one for saving the last node's data before unlinking it; one for setting the second-to-last node's next to null and returning the saved data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "empty list returns -1; one node sets head null; loop to second-to-last; save data; set next to null and return",
+            "requires": [
+              "empty",
+              [
+                "one-node case",
+                "one node"
+              ],
+              "second-to-last",
+              [
+                "saving the last node's data",
+                "save"
+              ],
+              "null",
+              [
+                "returning",
+                "return"
+              ]
+            ],
+            "forbids": [
+              "shift"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "remove-last-answer",
+          "python": "def remove_last(lst):\n    if lst.head is None:               # empty list\n        return -1\n    if lst.head.next is None:          # one node\n        value = lst.head.data\n        lst.head = None\n        return value\n    current = lst.head\n    while current.next.next is not None:   # stop at the second-to-last node\n        current = current.next\n    value = current.next.data\n    current.next = None\n    return value\n",
+          "java": "static int removeLast(SinglyList list) {\n    if (list.head == null) {           // empty list\n        return -1;\n    }\n    if (list.head.next == null) {      // one node\n        int value = list.head.data;\n        list.head = null;\n        return value;\n    }\n    Node current = list.head;\n    while (current.next.next != null) {    // stop at the second-to-last node\n        current = current.next;\n    }\n    int value = current.next.data;\n    current.next = null;\n    return value;\n}\n",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-remove-last-output",
+          "prompt": "`add_first` is called on an empty list with 8, then 3, then 6. Then `print(remove_last(lst), remove_last(lst), remove_last(lst), remove_last(lst))` runs (Java joins the four results with spaces). What is printed?",
+          "hint": "Write the list out first. Which end does each call take from?",
+          "options": [
+            {
+              "text": "8 3 6 -1",
+              "correct": true
+            },
+            {
+              "text": "6 3 8 -1",
+              "correct": false
+            },
+            {
+              "text": "8 3 6 6",
+              "correct": false
+            }
+          ],
+          "explain": "The list is 6 3 8. Removing from the end gives 8, then 3, then 6; the fourth call finds an empty list and returns -1. 6 3 8 -1 removes from the front; 8 3 6 6 forgets that the one-node case empties the list.",
+          "verify": {
+            "kind": "output",
+            "truth": "remove-last-answer",
+            "python": "lst = SinglyList()\nfor value in [8, 3, 6]:\n    add_first(lst, value)\nprint(remove_last(lst), remove_last(lst), remove_last(lst), remove_last(lst))",
+            "java": "SinglyList lst = new SinglyList();\nint[] values = {8, 3, 6};\nfor (int value : values) {\n    addFirst(lst, value);\n}\nSystem.out.println(removeLast(lst) + \" \" + removeLast(lst) + \" \" + removeLast(lst) + \" \" + removeLast(lst));",
+            "uses": [
+              "sll-classes",
+              "sll-basics"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-remove-bug",
+          "prompt": "A student leaves out the block `if lst.head.data == target:` from `remove`. Which call now goes wrong?",
+          "hint": "Where do `previous` and `current` start?",
+          "options": [
+            {
+              "text": "removing the value held in the first node",
+              "correct": true
+            },
+            {
+              "text": "removing the value held in the last node",
+              "correct": false
+            },
+            {
+              "text": "removing a value that is not in the list",
+              "correct": false
+            },
+            {
+              "text": "removing from an empty list",
+              "correct": false
+            }
+          ],
+          "explain": "The loop starts with `current` on the second node, so the head's data is never compared and the node stays. The other cases are still handled by the loop or the first `if`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "removing the value held in the first node"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doubly",
+      "heading": "Doubly linked lists in code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A photo app has Next and Back buttons. Going back in a singly linked list means starting again from the head, so here each node also refers to the one before it."
+        },
+        {
+          "type": "text",
+          "text": "In a [[doubly-linked-list|doubly linked list]] each node has `prev` and `next` references, and the list keeps `head` and `tail`, so it can be traversed either way."
+        },
+        {
+          "type": "code",
+          "id": "dll-classes",
+          "python": "class DNode:\n    def __init__(self, data):\n        self.data = data\n        self.prev = None\n        self.next = None\n\n\nclass DoublyList:\n    def __init__(self):\n        self.head = None\n        self.tail = None\n",
+          "java": "class DNode {\n    String data;\n    DNode prev;\n    DNode next;\n\n    DNode(String data) {\n        this.data = data;\n        this.prev = null;\n        this.next = null;\n    }\n}\n\nclass DoublyList {\n    DNode head = null;\n    DNode tail = null;\n}\n",
+          "caption": "The node and list classes for a doubly linked list of photo names."
+        },
+        {
+          "type": "code",
+          "id": "dll-ops",
+          "python": "def add_to_end(dl, value):\n    node = DNode(value)\n    if dl.tail is None:                # empty list\n        dl.head = node\n        dl.tail = node\n    else:\n        node.prev = dl.tail            # 1. link back to the old last node\n        dl.tail.next = node            # 2. link it forward to the new node\n        dl.tail = node                 # 3. move the tail\n\n\ndef print_backwards(dl):\n    current = dl.tail\n    while current is not None:\n        print(current.data, end=\" \")\n        current = current.prev         # follow links backwards\n    print()\n\n\ndef delete_value(dl, target):\n    current = dl.head\n    while current is not None and current.data != target:\n        current = current.next\n    if current is None:\n        return                         # not found\n    if current.prev is None:\n        dl.head = current.next         # it was the first node\n    else:\n        current.prev.next = current.next\n    if current.next is None:\n        dl.tail = current.prev         # it was the last node\n    else:\n        current.next.prev = current.prev\n",
+          "java": "static void addToEnd(DoublyList list, String value) {\n    DNode node = new DNode(value);\n    if (list.tail == null) {           // empty list\n        list.head = node;\n        list.tail = node;\n    } else {\n        node.prev = list.tail;         // 1. link back to the old last node\n        list.tail.next = node;         // 2. link it forward to the new node\n        list.tail = node;              // 3. move the tail\n    }\n}\n\nstatic void printBackwards(DoublyList list) {\n    DNode current = list.tail;\n    while (current != null) {\n        System.out.print(current.data + \" \");\n        current = current.prev;        // follow links backwards\n    }\n    System.out.println();\n}\n\nstatic void deleteValue(DoublyList list, String target) {\n    DNode current = list.head;\n    while (current != null && !current.data.equals(target)) {\n        current = current.next;\n    }\n    if (current == null) {\n        return;                        // not found\n    }\n    if (current.prev == null) {\n        list.head = current.next;      // it was the first node\n    } else {\n        current.prev.next = current.next;\n    }\n    if (current.next == null) {\n        list.tail = current.prev;      // it was the last node\n    } else {\n        current.next.prev = current.prev;\n    }\n}\n",
+          "caption": "Adding at the end, traversing backwards from the tail, and deleting the node that holds a name."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-doubly",
+          "alt": "A doubly linked list of three photos, drawn left to right: beach, cliff and harbour. A box labelled head above beach has an arrow down to beach, and a box labelled tail above harbour has an arrow down to harbour. Beach and cliff are joined by a two-headed arrow labelled next / prev, and so are cliff and harbour: each node refers forward to the next node and back to the previous one. An arrow labelled prev goes left from beach to a rounded box labelled null, and an arrow labelled next goes right from harbour to another rounded box labelled null.",
+          "caption": "Figure 4: the gallery after `add_to_end` with beach, cliff and harbour."
+        },
+        {
+          "type": "text",
+          "text": "Adding at the end is O(1) because `tail` gives the last node at once. Deleting finds the node, then fixes the neighbour on each side. At an end there is no neighbour, so `head` or `tail` moves instead."
+        },
+        {
+          "type": "text",
+          "text": "Deleting cliff from Figure 4: beach's next becomes harbour, and harbour's prev becomes beach. Java compares the names with `.equals`, because `!=` on `String` objects compares references."
+        },
+        {
+          "type": "example",
+          "id": "ex-dll-output",
+          "question": "Starting from an empty `DoublyList`, `add_to_end` is called with beach, cliff, harbour and dunes. Then `delete_value` removes beach and then dunes. State what `print_backwards` prints. [2]",
+          "steps": [
+            "Deleting beach: it has no prev, so `head` moves to cliff and cliff's prev becomes null.",
+            "Deleting dunes: it has no next, so `tail` moves to harbour and harbour's next becomes null.",
+            "Print from the tail, following prev references."
+          ],
+          "answer": "It prints harbour cliff.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "dll-ops",
+            "python": "gallery = DoublyList()\nfor name in [\"beach\", \"cliff\", \"harbour\", \"dunes\"]:\n    add_to_end(gallery, name)\ndelete_value(gallery, \"beach\")\ndelete_value(gallery, \"dunes\")\nprint_backwards(gallery)",
+            "java": "DoublyList gallery = new DoublyList();\nString[] names = {\"beach\", \"cliff\", \"harbour\", \"dunes\"};\nfor (String name : names) {\n    addToEnd(gallery, name);\n}\ndeleteValue(gallery, \"beach\");\ndeleteValue(gallery, \"dunes\");\nprintBackwards(gallery);",
+            "uses": [
+              "dll-classes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dll-output",
+          "prompt": "Starting from an empty `DoublyList`: `add_to_end` with oak, elm and fir, then `delete_value` with elm, then `add_to_end` with ash. What does `print_backwards` print?",
+          "hint": "Write the list forwards first, then read it from the tail.",
+          "options": [
+            {
+              "text": "ash fir oak",
+              "correct": true
+            },
+            {
+              "text": "oak fir ash",
+              "correct": false
+            },
+            {
+              "text": "ash fir elm oak",
+              "correct": false
+            },
+            {
+              "text": "fir oak ash",
+              "correct": false
+            }
+          ],
+          "explain": "Forwards the list is oak, fir, ash once elm is deleted; backwards it is ash fir oak.",
+          "verify": {
+            "kind": "output",
+            "truth": "dll-ops",
+            "python": "trees = DoublyList()\nfor name in [\"oak\", \"elm\", \"fir\"]:\n    add_to_end(trees, name)\ndelete_value(trees, \"elm\")\nadd_to_end(trees, \"ash\")\nprint_backwards(trees)",
+            "java": "DoublyList trees = new DoublyList();\nString[] names = {\"oak\", \"elm\", \"fir\"};\nfor (String name : names) {\n    addToEnd(trees, name);\n}\ndeleteValue(trees, \"elm\");\naddToEnd(trees, \"ash\");\nprintBackwards(trees);",
+            "uses": [
+              "dll-classes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "circular",
+      "heading": "Circular linked lists in code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A board game app gives four players their turns in a cycle, forever. After the last player, play returns to the first."
+        },
+        {
+          "type": "text",
+          "text": "In a [[circular-linked-list|circular linked list]] the last node's `next` refers back to the first node, so no reference is ever null. The class below reuses `Node` and keeps `head` and `tail`, with `tail.next` always the head."
+        },
+        {
+          "type": "code",
+          "id": "cll-classes",
+          "python": "class CircularList:\n    def __init__(self):\n        self.head = None\n        self.tail = None    # tail.next is always the head\n",
+          "java": "class CircularList {\n    Node head = null;\n    Node tail = null;    // tail.next is always the head\n}\n",
+          "caption": "The circular list class. Its nodes are the `Node` objects from the first section."
+        },
+        {
+          "type": "code",
+          "id": "cll-ops",
+          "python": "def add_to_circle(cl, value):\n    node = Node(value)\n    if cl.head is None:                # the node refers to itself\n        cl.head = node\n        node.next = node\n    else:\n        cl.tail.next = node\n        node.next = cl.head            # close the loop\n    cl.tail = node\n\n\ndef show_circle(cl):\n    if cl.head is None:\n        print()\n        return\n    current = cl.head\n    while True:\n        print(current.data, end=\" \")\n        current = current.next\n        if current is cl.head:         # back at the start\n            break\n    print()\n\n\ndef remove_head(cl):\n    if cl.head is None:\n        return\n    if cl.head is cl.tail:             # one node\n        cl.head = None\n        cl.tail = None\n    else:\n        cl.head = cl.head.next\n        cl.tail.next = cl.head         # keep the loop closed\n",
+          "java": "static void addToCircle(CircularList list, int value) {\n    Node node = new Node(value);\n    if (list.head == null) {           // the node refers to itself\n        list.head = node;\n        node.next = node;\n    } else {\n        list.tail.next = node;\n        node.next = list.head;         // close the loop\n    }\n    list.tail = node;\n}\n\nstatic void showCircle(CircularList list) {\n    if (list.head == null) {\n        System.out.println();\n        return;\n    }\n    Node current = list.head;\n    do {\n        System.out.print(current.data + \" \");\n        current = current.next;\n    } while (current != list.head);    // back at the start\n    System.out.println();\n}\n\nstatic void removeHead(CircularList list) {\n    if (list.head == null) {\n        return;\n    }\n    if (list.head == list.tail) {      // one node\n        list.head = null;\n        list.tail = null;\n    } else {\n        list.head = list.head.next;\n        list.tail.next = list.head;    // keep the loop closed\n    }\n}\n",
+          "caption": "Adding at the end, a traversal that goes round once, and deleting the head."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-circular",
+          "alt": "A circular linked list of four player numbers arranged in a square. 4 is top left, 7 top right, 2 bottom right and 9 bottom left. Arrows go from 4 to 7, from 7 down to 2, from 2 to 9, and from 9 up to 4, so the links form a loop with no end. A box labelled head on the left has an arrow to 4, and a box labelled tail on the left has an arrow to 9. The arrow from 9 to 4 is labelled tail.next is the head.",
+          "caption": "Figure 5: the turns list after `add_to_circle` with 4, 7, 2 and 9."
+        },
+        {
+          "type": "text",
+          "text": "Python has no do-while loop, so it uses `while True` with `break`; Java uses `do … while`. Both compare references: `is` in Python, `!=` on two `Node` objects in Java."
+        },
+        {
+          "type": "text",
+          "text": "A search compares each node's data and stops when the target is found or `current` is back at the head. Deleting the head moves `head` on one node and sets `tail.next` to the new head."
+        },
+        {
+          "type": "example",
+          "id": "ex-cll-output",
+          "question": "Starting from an empty `CircularList`, `add_to_circle` is called with 4, 7, 2 and 9. Then `remove_head` runs, and `add_to_circle` is called with 5. State what `show_circle` prints. [2]",
+          "steps": [
+            "`remove_head` makes 7 the head, and 9's next now refers to 7.",
+            "5 goes after the tail, 9, and refers back to the head, 7.",
+            "The traversal starts at 7 and stops when it is back at 7."
+          ],
+          "answer": "It prints 7 2 9 5.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "cll-ops",
+            "python": "turns = CircularList()\nfor value in [4, 7, 2, 9]:\n    add_to_circle(turns, value)\nremove_head(turns)\nadd_to_circle(turns, 5)\nshow_circle(turns)",
+            "java": "CircularList turns = new CircularList();\nint[] values = {4, 7, 2, 9};\nfor (int value : values) {\n    addToCircle(turns, value);\n}\nremoveHead(turns);\naddToCircle(turns, 5);\nshowCircle(turns);",
+            "uses": [
+              "sll-classes",
+              "cll-classes"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-cll-stop",
+          "question": "Explain how a loop that visits every node of a circular linked list knows when to stop. [3]",
+          "steps": [
+            "Say why the usual null test fails, then what replaces it."
+          ],
+          "answer": "The last node's next reference refers back to the first node, so no reference in the list is ever null. A loop that waits for null would never stop. So the loop starts at the head and stops when the temporary reference reaches the head again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "last node refers back to the first, so no null; a null test never stops; stop when back at the head",
+            "requires": [
+              "refers back to the first node",
+              "ever null",
+              [
+                "never stop",
+                "forever"
+              ],
+              "reaches the head again"
+            ],
+            "forbids": [
+              "stops at null"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cll-turns",
+          "prompt": "On the list in Figure 5, `current` starts at the head and moves along 6 links (`current = current.next`, 6 times). Which value is in the node `current` then refers to?",
+          "hint": "After 4 moves, where is `current`?",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Four moves go once round, back to 4; two more reach 7, then 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "cll-ops",
+            "python": "turns = CircularList()\nfor value in [4, 7, 2, 9]:\n    add_to_circle(turns, value)\ncurrent = turns.head\nfor i in range(6):\n    current = current.next\nprint(current.data)",
+            "java": "CircularList turns = new CircularList();\nint[] values = {4, 7, 2, 9};\nfor (int value : values) {\n    addToCircle(turns, value);\n}\nNode current = turns.head;\nfor (int i = 0; i < 6; i++) {\n    current = current.next;\n}\nSystem.out.println(current.data);",
+            "uses": [
+              "sll-classes",
+              "cll-classes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Traversing a singly or doubly linked list: start a temporary reference at the head and loop while it is not null (`None` in Python). A loop on `current.next` stops at the last node without visiting it. A circular list has no null: stop when the reference is back at the head."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Deleting a node `current` from a singly linked list: test for an empty list, then for the target in the head (`head = head.next`); otherwise stop with `previous` on the node before `current` and set `previous.next = current.next`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Singly and doubly linked list Big O: inserting or deleting at the head is O(1); searching, reaching the k-th node and appending without a tail reference are O(n) in the worst case."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Deleting a middle node of a doubly linked list changes two references: the node before gets next = the node after, and the node after gets prev = the node before. At an end, move head or tail instead."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a `while` condition that reads `previous.next.data`, test `previous.next is not None` first (Java: `previous.next != null &&`): `and` and `&&` skip the second test once the first is false, so no data is read from a missing node."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Changing `previous.next` before the new node's `next` when inserting. Nothing then refers to the rest of the list; link the new node to the rest first.",
+    "Testing `current.next` when every node must be visited. It stops one node early; test `current` itself.",
+    "Looping until null in a circular list. No reference is null, so the loop never ends; stop when you are back at the head.",
+    "Updating only `next` in a doubly linked list. Each forward link change needs its matching `prev` change, or backward traversal breaks."
+  ],
+  "examTips": [
+    "\"Construct\" a linked-list method (Paper 2): marks go to the temporary reference from the head, the loop and its stopping condition, the comparison, each reference change and the empty-list case.",
+    "\"Describe\" the steps without code (Paper 2): name the temporary reference, give the loop and when it stops, and list each reference change in order, one per sentence.",
+    "When a question says \"using object references\", change the `next` (and `prev`) references yourself. Calling a library list's methods doesn't show the links being changed."
+  ],
+  "readingMinutes": 34
+}

@@ -146,13 +146,17 @@
             {
               "text": "$2$",
               "correct": false
+            },
+            {
+              "text": "The limit does not exist, because $f(2) \\neq 4$",
+              "correct": false
             }
           ],
-          "explain": "Both parts of the line head for height 4. The dot shows $f(2) = 1$, which is a different thing. And 2 is where $x$ is heading, not $f(x)$."
+          "explain": "Both parts of the line head for height 4, so the limit is 4. The dot shows $f(2) = 1$, which is a different thing: a limit ignores the value at $x = 2$ itself. That is also why the limit still exists. And 2 is where $x$ is heading, not $f(x)$."
         },
         {
           "type": "text",
-          "text": "On this course you estimate limits from a table or a graph, not by algebra. Check that the values from both sides of $a$ settle on the same number."
+          "text": "On this course you estimate limits from a table or a graph, not by algebra. Check that the values from both sides of $a$ settle on the same number. If the two sides head for different numbers, there is no limit."
         },
         {
           "type": "example",
@@ -213,6 +217,31 @@
             "tolerance": 0.0005
           },
           "explain": "From the left the values fall to $0.25002$. From the right they rise to $0.24998$. Both head for $0.250$."
+        },
+        {
+          "type": "check",
+          "id": "check-limit-jump",
+          "prompt": "The table shows values of a function $p(x)$ near $x = 1$. $\\begin{array}{c|cccccc} x & 0.9 & 0.99 & 0.999 & 1.001 & 1.01 & 1.1 \\\\ \\hline p(x) & 2.8 & 2.98 & 2.998 & 5.002001 & 5.0201 & 5.21 \\end{array}$ What can you say about $\\displaystyle\\lim_{x \\to 1} p(x)$?",
+          "hint": "Read each side of the table separately. What is each side heading for?",
+          "options": [
+            {
+              "text": "$\\lim_{x \\to 1} p(x) = 3$",
+              "correct": false
+            },
+            {
+              "text": "$\\lim_{x \\to 1} p(x) = 4$",
+              "correct": false
+            },
+            {
+              "text": "$\\lim_{x \\to 1} p(x) = 5$",
+              "correct": false
+            },
+            {
+              "text": "The limit does not exist",
+              "correct": true
+            }
+          ],
+          "explain": "From the left the values rise towards 3. From the right they fall towards 5. The two sides don't agree, so there is no limit. Averaging them to get 4 is a common slip: no values near $x = 1$ are close to 4."
         },
         {
           "type": "hlNote",

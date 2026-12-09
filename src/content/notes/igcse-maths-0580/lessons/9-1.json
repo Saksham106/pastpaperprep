@@ -229,7 +229,11 @@
         },
         {
           "type": "text",
-          "text": "Measurements such as height or time can take any value, so classes are often written as inequalities. $60 < h \\le 80$ means $h$ is more than $60$ and at most $80$. So $80$ is in this class, but $60$ is not."
+          "text": "Data you count, such as people or goals, is discrete: it takes separate values. Data you measure, such as height or time, is continuous: it can take any value in a range."
+        },
+        {
+          "type": "text",
+          "text": "Continuous data can take any value, so classes are often written as inequalities. $60 < h \\le 80$ means $h$ is more than $60$ and at most $80$. So $80$ is in this class, but $60$ is not."
         },
         {
           "type": "example",
@@ -294,6 +298,35 @@
             "kind": "numeric",
             "truth": "[33//25, 48//25, 61//25, 25//25, 76//25, 44//25, 58//25, 24//25, 36//25, 50//25, 83//25, 47//25, 69//25, 13//25].count(1)",
             "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discrete-continuous",
+          "prompt": "A sports club records four facts about each member. Which of them is continuous data?",
+          "hint": "Ask of each one: is it counted or measured?",
+          "options": [
+            {
+              "text": "The time taken to swim 50 metres",
+              "correct": true
+            },
+            {
+              "text": "The number of races entered this year",
+              "correct": false
+            },
+            {
+              "text": "Shoe size",
+              "correct": false
+            },
+            {
+              "text": "The number of medals won",
+              "correct": false
+            }
+          ],
+          "explain": "A swimming time is measured and can take any value, such as 41.37 seconds, so it is continuous. Races and medals are counted. Shoe size only takes set values, such as 6, 6.5 and 7, so it is discrete, even though it can be a half.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The time taken to swim 50 metres"
           }
         }
       ]
@@ -449,5 +482,5 @@
     "\"Complete the frequency table\": the marks are for the numbers in the frequency column. The tally column is optional working.",
     "In a two-way table, fill the cell in a row or column with only one gap first, then work outwards."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

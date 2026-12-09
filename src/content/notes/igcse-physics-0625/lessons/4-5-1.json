@@ -91,7 +91,7 @@
       "type": "check",
       "id": "before-alternating-current",
       "prompt": "Which statement describes an [[alternating-current|alternating current]]?",
-      "hint": "Think of the mains supply.",
+      "hint": "What does the word \"alternating\" say is changing?",
       "options": [
         {
           "text": "a current that keeps reversing its direction",
@@ -102,11 +102,15 @@
           "correct": false
         },
         {
-          "text": "a current that keeps getting bigger",
+          "text": "a current that flows one way but keeps rising and falling in size",
+          "correct": false
+        },
+        {
+          "text": "a current that flows round a complete circuit and back to the supply",
           "correct": false
         }
       ],
-      "explain": "An alternating current (a.c.) keeps changing direction; a direct current (d.c.) flows one way only. Revise it in {{lesson:4.2.2}}.",
+      "explain": "An alternating current (a.c.) keeps changing direction. A current that flows one way only is direct current (d.c.), even if its size rises and falls. Every current flows round a complete circuit, so that does not tell a.c. from d.c. Revise it in {{lesson:4.2.2}}.",
       "verify": {
         "kind": "choice",
         "truth": "a current that keeps reversing its direction"
@@ -386,6 +390,35 @@
             "kind": "choice",
             "truth": "pushing the S pole in instead of the N pole, at the same speed"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-falling-magnet",
+          "prompt": "A bar magnet is dropped, N pole first, through a long vertical coil joined to a sensitive centre-zero meter. As the magnet falls into the top of the coil, the needle swings to the left. What does the needle do as the magnet falls out of the bottom of the coil?",
+          "hint": "Compare leaving the coil with entering it: is the change in the field the same way or reversed? Then think about how fast the magnet is moving by then.",
+          "options": [
+            {
+              "text": "it swings to the right, further than before",
+              "correct": true
+            },
+            {
+              "text": "it swings to the left, further than before",
+              "correct": false
+            },
+            {
+              "text": "it swings to the right, by the same amount as before",
+              "correct": false
+            },
+            {
+              "text": "it stays at zero, because the magnet is moving away",
+              "correct": false
+            }
+          ],
+          "explain": "Leaving the coil reverses the change in the field, just as pulling a magnet out does, so the needle swings the other way, to the right. The magnet speeds up as it falls, so it leaves faster than it entered. It cuts the field lines faster, so the e.m.f. is bigger and the swing is larger (and shorter). \"To the left\" forgets that leaving reverses the e.m.f.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it swings to the right, further than before"
+          }
         }
       ]
     },
@@ -663,5 +696,5 @@
     "\"Describe\" the induction experiment in three parts: the apparatus (magnet, coil, sensitive meter in a complete circuit), what you do (move the magnet in and out), and what you see (a reading only while it moves, opposite ways for in and out).",
     "\"Explain\" why a lamp or meter responds: link relative movement or a changing field, to an induced e.m.f., to a current in a complete circuit."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 26
 }

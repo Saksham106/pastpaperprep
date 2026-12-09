@@ -359,31 +359,18 @@
         },
         {
           "type": "check",
-          "id": "check-model-vertices",
-          "prompt": "A rail map shows $6$ stations and the direct lines between them. You model it as a graph. What are the vertices?",
-          "hint": "Vertices are the places; edges are the links between them.",
-          "options": [
-            {
-              "text": "The stations",
-              "correct": true
-            },
-            {
-              "text": "The lines between stations",
-              "correct": false
-            },
-            {
-              "text": "The points where lines cross on the map",
-              "correct": false
-            },
-            {
-              "text": "The train timetables",
-              "correct": false
-            }
-          ],
-          "explain": "The stations are the vertices and each direct line is an edge. A crossing on the map is not a vertex.",
+          "id": "check-model-station-degree",
+          "prompt": "A rail network has stations P, Q, R and S. Direct lines run P–Q, P–R and Q–S, and two separate tracks run between R and S. A sightseeing line leaves S and returns to S without stopping anywhere else. On the map, the P–R line crosses the Q–S line at a bridge with no station. Model the network as a graph with stations as vertices. Find $\\deg(\\mathrm{S})$.",
+          "hint": "List the edge ends at S. How does a loop count, and is the crossing a vertex?",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "At S: one end of Q–S, one end of each of the two R–S tracks, and the sightseeing loop, which adds $2$. So $\\deg(\\mathrm{S}) = 1 + 2 + 2 = 5$. The bridge is not a station, so it is not a vertex. Counting the loop once gives $4$.",
           "verify": {
-            "kind": "choice",
-            "truth": "The stations"
+            "kind": "numeric",
+            "truth": "1 + 2*1 + 2",
+            "dp": 0
           }
         }
       ]
@@ -885,5 +872,5 @@
     "“Explain why” a graph is connected but not complete: give both halves. Show a route that reaches every vertex, then name one pair of vertices that are not adjacent.",
     "“Draw” a graph: one labelled vertex per place, one edge per direct link, weights on the edges if they are given, and arrows only for one-way links."
   ],
-  "readingMinutes": 32
+  "readingMinutes": 33
 }

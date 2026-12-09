@@ -1,0 +1,871 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.13",
+  "slug": "network-vulnerabilities",
+  "title": "Network vulnerabilities",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "A network vulnerability is a weakness an attacker can use to get in, steal or change data, or knock a service offline. Attacks overload servers, plant harmful software, trick people, read data on the way, or use old software, weak passwords and unknown flaws. Paper 1 asks you to describe them and spot them in a scenario.",
+  "goals": [
+    {
+      "text": "Describe how a [[ddos-attack|DDoS attack]] uses a botnet to stop legitimate users being served.",
+      "bullets": [
+        "A2.4.2"
+      ]
+    },
+    {
+      "text": "Distinguish the main types of [[malware|malware]], and describe how [[phishing|phishing]] tricks users.",
+      "bullets": [
+        "A2.4.2"
+      ]
+    },
+    {
+      "text": "Explain how insecure protocols and [[man-in-the-middle-attack|man-in-the-middle attacks]] expose data in transit.",
+      "bullets": [
+        "A2.4.2"
+      ]
+    },
+    {
+      "text": "Explain how [[sql-injection|SQL injection]] and [[cross-site-scripting|cross-site scripting (XSS)]] turn a user's input into code.",
+      "bullets": [
+        "A2.4.2"
+      ]
+    },
+    {
+      "text": "Describe unpatched software, weak authentication and [[zero-day-exploit|zero-day exploits]], and distinguish unpatched software from a zero-day.",
+      "bullets": [
+        "A2.4.2"
+      ]
+    },
+    {
+      "text": "Identify and describe the vulnerabilities in an unfamiliar scenario.",
+      "bullets": [
+        "A2.4.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.3",
+    "2.12"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "types of cyber attack",
+    "DDoS botnet",
+    "virus vs worm vs trojan",
+    "SQL injection explained",
+    "cross site scripting XSS",
+    "zero day vs unpatched"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-firewall-decides",
+      "prompt": "A [[firewall|firewall]] receives a packet. What does it use to decide whether to let the packet through?",
+      "hint": "A firewall compares each packet with a list.",
+      "options": [
+        {
+          "text": "its rules about addresses, ports and protocols",
+          "correct": true
+        },
+        {
+          "text": "the strength of the user's password",
+          "correct": false
+        },
+        {
+          "text": "the speed of the network link",
+          "correct": false
+        }
+      ],
+      "explain": "A firewall checks each packet against rules on IP addresses, ports and protocols. Revise it in {{lesson:2.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its rules about addresses, ports and protocols"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-https-adds",
+      "prompt": "What does [[https|HTTPS]] add to [[hypertext-transfer-protocol|HTTP]]?",
+      "hint": "Think about who can read the data while it travels.",
+      "options": [
+        {
+          "text": "encryption of the data between browser and server",
+          "correct": true
+        },
+        {
+          "text": "faster loading of web pages",
+          "correct": false
+        },
+        {
+          "text": "a virus scan of every page",
+          "correct": false
+        }
+      ],
+      "explain": "HTTPS encrypts data in transit. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "encryption of the data between browser and server"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ddos",
+      "heading": "DDoS attacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café with ten tables runs smoothly. Send in 500 people who order nothing and won't leave, and real customers can't get in. A [[ddos-attack|DDoS attack]] does this to a server."
+        },
+        {
+          "type": "definition",
+          "term": "distributed denial of service (DDoS) attack",
+          "statement": "An attack in which many compromised devices, controlled by an attacker, send a flood of requests or traffic to a server or network at the same time, so that it runs out of capacity and legitimate users cannot be served.",
+          "plain": "Jam a service with fake visitors so real ones can't get in."
+        },
+        {
+          "type": "text",
+          "text": "The compromised devices form a botnet: computers, phones and smart devices infected with [[malware|malware]] that obey the attacker."
+        },
+        {
+          "type": "figure",
+          "id": "2-13-ddos-botnet",
+          "alt": "Diagram of a DDoS attack, drawn as boxes joined by arrows. On the left, a box labelled attacker has arrows pointing right, the top one labelled commands, to three boxes stacked in a dashed frame labelled botnet: infected laptop, infected camera and infected phone. An arrow points from each of the three infected devices to a box labelled web server on the right, the top one labelled flood of requests. Below the web server, a box labelled genuine customer has a dashed arrow pointing up to the web server, labelled request times out."
+        },
+        {
+          "type": "text",
+          "text": "A server has limited bandwidth, processing power, memory and room for open connections. The flood uses one up, so genuine requests are dropped or time out."
+        },
+        {
+          "type": "text",
+          "text": "A plain denial of service (DoS) attack comes from one device, so a [[firewall|firewall]] can block its IP address. A DDoS attack comes from thousands of addresses that look like ordinary visitors, so blocking them one at a time fails. It rarely steals data; it attacks availability."
+        },
+        {
+          "type": "example",
+          "id": "ex-ddos-tickets",
+          "question": "A ticket website stops responding on the morning a popular festival goes on sale. Explain how a DDoS attack could cause this. [3]",
+          "steps": [
+            "Where the traffic comes from, what it does to the server, then the effect on buyers."
+          ],
+          "answer": "An attacker commands a botnet of many compromised devices to send requests to the website at the same time. The flood uses up the server's bandwidth, processing power or connections. The server can't respond to genuine buyers, so their requests time out.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "botnet floods the server; resources used up; genuine users not served",
+            "requires": [
+              [
+                "botnet",
+                "compromised devices"
+              ],
+              [
+                "bandwidth",
+                "processing power",
+                "connections"
+              ],
+              [
+                "genuine",
+                "legitimate"
+              ]
+            ],
+            "forbids": [
+              "steals the tickets",
+              "from one computer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ddos-one-address",
+          "prompt": "A web server is flooded with traffic. The administrator blocks the single IP address sending all of it, and the flood stops at once. What does this tell you?",
+          "hint": "How many sources would need blocking to stop a DDoS attack?",
+          "options": [
+            {
+              "text": "it was a DoS attack from a single source",
+              "correct": true
+            },
+            {
+              "text": "it was a DDoS attack from a botnet",
+              "correct": false
+            },
+            {
+              "text": "it was a man-in-the-middle attack",
+              "correct": false
+            }
+          ],
+          "explain": "One block stopping it means one source: a DoS attack. A botnet's thousands of addresses wouldn't stop for one block, and a man-in-the-middle attack intercepts rather than floods.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it was a DoS attack from a single source"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malware",
+      "heading": "Malware",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A burglar who gets you to carry a box inside doesn't need to pick the lock. [[malware|Malware]] often gets in that way: inside a file or attachment someone opens."
+        },
+        {
+          "type": "definition",
+          "term": "malware",
+          "statement": "Malicious software: any program written to damage or disrupt a computer system, or to gain unauthorised access to the system or its data, without the owner's consent.",
+          "plain": "Software made to cause harm."
+        },
+        {
+          "type": "text",
+          "text": "Virus. Attaches itself to a host file and runs when that file is opened. It spreads only when a person runs or shares the file."
+        },
+        {
+          "type": "text",
+          "text": "Worm. A standalone program that copies itself across a network by itself, through a weakness in each computer. No user action is needed."
+        },
+        {
+          "type": "text",
+          "text": "Trojan. Poses as useful software, such as a free game, so the user installs it. It doesn't copy itself; it usually opens a backdoor for the attacker."
+        },
+        {
+          "type": "text",
+          "text": "Ransomware. Encrypts the victim's files and demands payment for the key. Spyware. Secretly records what the user does and sends it to the attacker; a keylogger records every key pressed."
+        },
+        {
+          "type": "text",
+          "text": "Other types that earn marks: a rootkit hides malware from the operating system and antivirus; adware shows unwanted adverts. Backdoors and bots count too."
+        },
+        {
+          "type": "example",
+          "id": "ex-virus-worm",
+          "question": "Distinguish between a virus and a worm. [2]",
+          "steps": [
+            "First difference: the host file. Second: how each spreads. Name both in each sentence."
+          ],
+          "answer": "A virus attaches itself to a host file, whereas a worm is a standalone program that needs no host file. A virus spreads only when a person runs or shares the infected file, whereas a worm copies itself across a network on its own.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "virus needs a host file and user action; worm is standalone and self-spreading across a network",
+            "requires": [
+              "host file",
+              "whereas",
+              "standalone",
+              [
+                "a person runs",
+                "user action"
+              ],
+              [
+                "across a network",
+                "over a network"
+              ]
+            ],
+            "forbids": [
+              "a worm attaches",
+              "a worm needs a host"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-malware-type",
+          "prompt": "Overnight, a program spreads to 60 computers in an office. Nobody opened a file or clicked a link: it got into each one through a flaw in its file-sharing service. Which type of malware is it?",
+          "hint": "Which type spreads with no help from any user?",
+          "options": [
+            {
+              "text": "a worm",
+              "correct": true
+            },
+            {
+              "text": "a virus",
+              "correct": false
+            },
+            {
+              "text": "a trojan",
+              "correct": false
+            },
+            {
+              "text": "ransomware",
+              "correct": false
+            }
+          ],
+          "explain": "Spreading across a network by itself is what a worm does. A virus needs someone to run an infected file, a trojan needs the user to install it, and ransomware is named for what it does, not how it spreads.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a worm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phishing",
+      "heading": "Phishing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A letter that looks as if it's from your bank asks you to \"confirm\" your PIN. It's fake, and the attacker only had to fool you. [[phishing|Phishing]] attacks people rather than computers."
+        },
+        {
+          "type": "definition",
+          "term": "phishing",
+          "statement": "An attack in which a fraudulent message, pretending to come from a trusted person or organisation, tricks the receiver into revealing sensitive data such as passwords, or into opening a link or attachment that installs malware.",
+          "plain": "A fake message that tricks you into handing over secrets."
+        },
+        {
+          "type": "text",
+          "text": "Most phishing comes by email or text. Its link usually opens a fake login page, and whatever you type goes to the attacker."
+        },
+        {
+          "type": "text",
+          "text": "Spear phishing uses personal details, such as a name or a manager, to fool one chosen person."
+        },
+        {
+          "type": "text",
+          "text": "Warning signs: urgency, a sender address that doesn't match, and a link whose [[uniform-resource-locator|URL]] has a different domain from the real site."
+        },
+        {
+          "type": "example",
+          "id": "ex-phishing-school",
+          "question": "Staff at a school receive an email that appears to come from the IT department, asking them to log in through a link to keep their accounts open. Outline how this phishing attack could let an attacker into the school's network. [3]",
+          "steps": [
+            "Say where the link goes, what staff hand over, and what the attacker does next."
+          ],
+          "answer": "The link leads to a fake login page made to look like the school's real one. Staff who enter their username and password there send them to the attacker. The attacker then logs in to the real network as that member of staff, with all of their access.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "link to fake login page; credentials captured; attacker logs in as staff",
+            "requires": [
+              [
+                "fake login page",
+                "fake page"
+              ],
+              [
+                "username and password",
+                "credentials"
+              ],
+              [
+                "logs in",
+                "log in"
+              ]
+            ],
+            "forbids": [
+              "the email itself logs in"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phishing-link",
+          "prompt": "An email claims to be from Harbour Bank, whose real website is harbourbank.com. Which link really leads to the bank's own website?",
+          "hint": "Find the domain: the part just before the first single slash, read from its right-hand end.",
+          "options": [
+            {
+              "text": "https://harbourbank.com/account",
+              "correct": true
+            },
+            {
+              "text": "https://harbourbank.com.account-check.net/login",
+              "correct": false
+            },
+            {
+              "text": "https://harb0urbank.com/login",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first is on harbourbank.com. The second's domain is account-check.net; the third swaps an o for a zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "https://harbourbank.com/account"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interception",
+      "heading": "Insecure protocols and man-in-the-middle attacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anyone who handles a postcard can read it. Data sent with an insecure protocol travels like a postcard."
+        },
+        {
+          "type": "definition",
+          "term": "insecure network protocol",
+          "statement": "A protocol that sends data, including passwords, as plaintext, or that uses weak or outdated encryption or authentication, so that anyone who intercepts the traffic can read or change it.",
+          "plain": "A way of sending data that leaves it readable on the way."
+        },
+        {
+          "type": "text",
+          "text": "HTTP, FTP and Telnet send plaintext. They are application-layer protocols in the [[tcp-ip-model|TCP/IP model]], and their secure replacements, HTTPS, SFTP and SSH, encrypt the data. Old Wi-Fi security (WEP) is insecure too: its encryption can be broken."
+        },
+        {
+          "type": "text",
+          "text": "On a shared network such as café Wi-Fi, other users can capture [[packet|packets]] with free software. With a plaintext protocol, a captured login shows the password as typed."
+        },
+        {
+          "type": "definition",
+          "term": "man-in-the-middle (MitM) attack",
+          "statement": "An attack in which the attacker secretly places themselves between two communicating parties and relays the messages between them, so that they can read and alter the data while each party believes it is talking directly to the other.",
+          "plain": "A secret go-between who reads and edits your messages."
+        },
+        {
+          "type": "figure",
+          "id": "2-13-mitm",
+          "alt": "Diagram of a man-in-the-middle attack, drawn as three boxes. A box labelled user's laptop is on the left and a box labelled bank's web server is on the right. A dashed two-headed arrow along the top joins them directly, labelled the connection the user thinks they have. Below, between them, a box labelled attacker's fake Wi-Fi hotspot, reads and changes data. A two-headed arrow labelled all traffic joins the laptop to the attacker, and a two-headed arrow labelled relayed traffic joins the attacker to the web server, so every message really passes through the attacker."
+        },
+        {
+          "type": "text",
+          "text": "Common ways in are a fake Wi-Fi hotspot with a trusted name, or tricking devices on a LAN into sending traffic through the attacker. The attacker can then read passwords and change data, such as the account number in a payment."
+        },
+        {
+          "type": "text",
+          "text": "Encryption with a checked certificate defeats a [[man-in-the-middle-attack|man-in-the-middle attack]]: the attacker still receives the packets but can't read them, and changes are detected. Countermeasures are in {{lesson:2.14}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-cafe-http",
+          "question": "A student logs in to a revision website over a café's free Wi-Fi. The website uses HTTP, not HTTPS. Explain why the student's password is at risk. [3]",
+          "steps": [
+            "Say how HTTP sends data, who can capture it, and what they can then do."
+          ],
+          "answer": "HTTP sends the login data as plaintext, with no encryption. Anyone on the same Wi-Fi network can capture the packets, for example by running a fake hotspot as a man in the middle. The attacker can then read the password from the captured data and log in as the student.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "HTTP is plaintext; packets captured on shared Wi-Fi; password read and reused",
+            "requires": [
+              "plaintext",
+              [
+                "capture",
+                "intercept"
+              ],
+              [
+                "read the password"
+              ]
+            ],
+            "forbids": [
+              "HTTP encrypts",
+              "HTTP is encrypted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mitm-encrypted",
+          "prompt": "An attacker runs a man-in-the-middle attack on a connection protected by HTTPS with a valid certificate. What can the attacker still do?",
+          "hint": "Encryption doesn't stop data passing through the attacker. What does it stop?",
+          "options": [
+            {
+              "text": "capture the encrypted packets, but not read them",
+              "correct": true
+            },
+            {
+              "text": "read the data, because it passes through their device",
+              "correct": false
+            },
+            {
+              "text": "change the data without either side noticing",
+              "correct": false
+            }
+          ],
+          "explain": "Encryption stops reading, not interception: the data stays unreadable, and changes are detected.",
+          "verify": {
+            "kind": "choice",
+            "truth": "capture the encrypted packets, but not read them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "injection",
+      "heading": "SQL injection and cross-site scripting (XSS)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A form asks for your name, and someone types an instruction instead. If the website treats that input as code, the visitor is giving orders. [[sql-injection|SQL injection]] and [[cross-site-scripting|XSS]] both work this way."
+        },
+        {
+          "type": "definition",
+          "term": "SQL injection",
+          "statement": "An attack in which the attacker types SQL code into an input field, such as a login or search box, so that a website which builds its database queries from that input runs the attacker's commands, letting them read, change or delete data they should not reach.",
+          "plain": "Typing database commands into a form so the database runs them."
+        },
+        {
+          "type": "text",
+          "text": "The weakness is building a query by joining strings. This function puts whatever the user types straight into an [[sql|SQL]] statement. With `S0417` typed in, the query returns one student's grade."
+        },
+        {
+          "type": "code",
+          "id": "code-build-query",
+          "python": "def build_query(student_id):\n    return \"SELECT name, grade FROM results WHERE student_id = '\" + student_id + \"';\"",
+          "java": "public static String buildQuery(String studentId) {\n    return \"SELECT name, grade FROM results WHERE student_id = '\" + studentId + \"';\";\n}",
+          "caption": "Unsafe: the input becomes part of the SQL itself."
+        },
+        {
+          "type": "check",
+          "id": "check-injected-query",
+          "prompt": "An attacker types `X' OR 'a'='a` into the student ID box. What does `print(build_query(\"X' OR 'a'='a\"))` output?",
+          "hint": "The function adds a quote before the input and a quote and semicolon after it.",
+          "options": [
+            {
+              "text": "SELECT name, grade FROM results WHERE student_id = 'X' OR 'a'='a';",
+              "correct": true
+            },
+            {
+              "text": "SELECT name, grade FROM results WHERE student_id = 'X';",
+              "correct": false
+            },
+            {
+              "text": "SELECT name, grade FROM results WHERE student_id = 'student_id';",
+              "correct": false
+            }
+          ],
+          "explain": "The input is pasted in unchanged, so nothing after X is dropped. The function joins the variable's value, not its name.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-build-query",
+            "python": "print(build_query(\"X' OR 'a'='a\"))",
+            "java": "System.out.println(buildQuery(\"X' OR 'a'='a\"));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "In that query, the attacker's first quote closed the string early and the rest became SQL. As `'a'='a'` is true, the WHERE condition holds for every row, so every student's grade is returned. Defences, such as parameterised queries and [[input-validation|input validation]], are in {{lesson:2.14}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-sqli-loans",
+          "question": "A library website shows members their loans by running an SQL query that contains the member number they type, joined in as typed. Explain how SQL injection could let an attacker see every member's loans. [3]",
+          "steps": [
+            "Say what the attacker types, why the database runs it, and what the changed query returns."
+          ],
+          "answer": "The attacker types SQL code into the member-number box, such as a closing quote followed by OR and a condition that is always true. Because the input is joined straight into the query, the database runs it as part of the SQL statement. The WHERE condition is now true for every row, so the query returns every member's loans.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SQL typed into input; input joined into query and run; always-true condition returns all rows",
+            "requires": [
+              [
+                "SQL code"
+              ],
+              "always true",
+              [
+                "joined",
+                "concatenated"
+              ],
+              [
+                "every row",
+                "all rows"
+              ]
+            ],
+            "forbids": [
+              "the input is checked"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "cross-site scripting (XSS)",
+          "statement": "An attack in which the attacker gets a website to include their malicious script, usually JavaScript, in a page it sends to other users, so that the script runs in those users' browsers as if it came from the trusted site.",
+          "plain": "Planting code that runs in other visitors' browsers."
+        },
+        {
+          "type": "text",
+          "text": "It happens when a site shows user input, such as a comment or search term, without encoding it as plain text. A comment holding `<script>` tags then reaches browsers as code."
+        },
+        {
+          "type": "text",
+          "text": "Stored XSS is saved on the server, say in a review, and runs for every visitor. Reflected XSS hides in a link; the site copies it into its reply, so it runs for whoever clicks."
+        },
+        {
+          "type": "text",
+          "text": "The script can steal the session cookie that keeps a user logged in, or change the page. SQL injection attacks the server's database, whereas XSS attacks other users' browsers."
+        },
+        {
+          "type": "check",
+          "id": "check-xss-forum",
+          "prompt": "After opening one forum thread, several visitors find their accounts have posted spam. A reply in the thread contains hidden script code. Which vulnerability was exploited?",
+          "hint": "Where was the code saved, and where did it run?",
+          "options": [
+            {
+              "text": "stored cross-site scripting",
+              "correct": true
+            },
+            {
+              "text": "SQL injection",
+              "correct": false
+            },
+            {
+              "text": "reflected cross-site scripting",
+              "correct": false
+            }
+          ],
+          "explain": "The script was saved in the thread and ran in visitors' browsers: stored XSS. SQL injection runs commands on the database, and reflected XSS comes from a crafted link, not a saved post.",
+          "verify": {
+            "kind": "choice",
+            "truth": "stored cross-site scripting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weak-spots",
+      "heading": "Unpatched software, weak authentication and zero-day exploits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A faulty lock whose replacement sits unopened in its box is unpatched software. A lock with a flaw nobody has found yet is a [[zero-day-exploit|zero-day]]."
+        },
+        {
+          "type": "definition",
+          "term": "unpatched software",
+          "statement": "Software running without the patches its developer has released to fix known security flaws, so attackers can use flaws that are already public.",
+          "plain": "Known holes whose fixes were never installed."
+        },
+        {
+          "type": "text",
+          "text": "A published patch also tells attackers about the flaw, and automated tools scan the internet for systems still on the old version. Software past its end of support gets no patches at all."
+        },
+        {
+          "type": "definition",
+          "term": "weak authentication",
+          "statement": "A login process that is easy to get past: passwords that are short, common, default or reused, a password as the only factor, or no limit on failed attempts.",
+          "plain": "An easy-to-pick lock on an account."
+        },
+        {
+          "type": "text",
+          "text": "Brute force tries every combination. A dictionary attack tries common passwords. Credential stuffing tries logins leaked from another site, which works whenever people reuse a password."
+        },
+        {
+          "type": "text",
+          "text": "A password alone is one factor: if it is stolen, guessed or shared, nothing else stops the attacker. [[multi-factor-authentication|Multi-factor authentication]] is in {{lesson:2.14}}."
+        },
+        {
+          "type": "definition",
+          "term": "zero-day exploit",
+          "statement": "An attack that uses a software vulnerability before the developer knows about it or has released a fix, so no patch exists: the developer has had zero days to respond.",
+          "plain": "An attack through a hole that has no fix yet."
+        },
+        {
+          "type": "text",
+          "text": "Unpatched software has a fix that hasn't been installed, whereas a zero-day has no fix yet, and antivirus that matches known signatures may miss it."
+        },
+        {
+          "type": "example",
+          "id": "ex-password-only",
+          "question": "A small accounting firm's staff log in remotely with only a username and password. Explain two ways an attacker could get into an employee's account. [4]",
+          "steps": [
+            "Way 1: how the password can be stolen, then why one factor makes that serious.",
+            "Way 2: how it can be guessed, then how the attacker does it."
+          ],
+          "answer": "First, a password can be stolen, for example by a phishing email or a keylogger. With only one factor, an attacker who has it can log in as the employee with nothing else to stop them. Second, employees often choose short or common passwords, or reuse them on other sites. These can be guessed by a brute-force or dictionary attack, or tried from another site's leaked list.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "password can be stolen and is the only factor; weak or reused passwords can be guessed",
+            "requires": [
+              [
+                "phishing",
+                "keylogger"
+              ],
+              [
+                "only one factor",
+                "one factor"
+              ],
+              [
+                "short",
+                "common",
+                "reuse"
+              ],
+              [
+                "brute-force",
+                "dictionary"
+              ]
+            ],
+            "forbids": [
+              "passwords cannot be guessed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pin-brute-force",
+          "prompt": "An app's login uses a 4-digit PIN with no limit on failed attempts. An attacker's script tries 50 PINs per second. What is the longest time, in seconds, it needs to try every possible PIN?",
+          "hint": "How many 4-digit PINs are there, from 0000 to 9999?",
+          "answer": {
+            "value": 200,
+            "tolerance": 0
+          },
+          "explain": "There are $10^4 = 10\\,000$ PINs, and $10\\,000 \\div 50 = 200$ seconds. A lockout after a few wrong attempts would stop this.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10**4/50",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-unpatched-or-zero-day",
+          "prompt": "A company is attacked through a flaw in its email server. The developer published a fix five months earlier, but the company never installed it. Which vulnerability is this?",
+          "hint": "Did a fix exist at the time of the attack?",
+          "options": [
+            {
+              "text": "unpatched software",
+              "correct": true
+            },
+            {
+              "text": "a zero-day exploit",
+              "correct": false
+            },
+            {
+              "text": "weak authentication",
+              "correct": false
+            }
+          ],
+          "explain": "A fix existed but wasn't installed: unpatched software. A zero-day has no fix yet, and nothing about passwords is described.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unpatched software"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "heading": "Spotting vulnerabilities in a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 often asks for an organisation's weak points. Typical clues:"
+        },
+        {
+          "type": "text",
+          "text": "Short passwords: weak authentication. Old software: unpatched. Form or comment box: SQL injection or XSS. Public Wi-Fi or HTTP: insecure protocols, MitM. Staff email: phishing, malware. Online orders: DDoS."
+        },
+        {
+          "type": "example",
+          "id": "ex-stables-scenario",
+          "question": "Brackenford Riding Stables takes bookings through a website hosted on a server in its office. Customers create accounts with passwords of at least four characters. Comments typed into the booking form are shown to staff on an admin page. The web server's software hasn't been updated for two years. Describe three vulnerabilities of the stables' system. [6]",
+          "steps": [
+            "Find three clues: the password rule, the comment box and the old software. (SQL injection through the form is also valid.)",
+            "For each: name the vulnerability tied to the clue, then how it is exploited and what the attacker gains."
+          ],
+          "answer": "Customer passwords can be as short as four characters, which is weak authentication. Short passwords can be guessed quickly by a brute-force attack, giving the attacker access to customers' accounts. The web server's software hasn't been updated for two years, so it is unpatched software. Attackers can use flaws that are already public to break into the server. The comments box shows customer input on the admin page, which allows cross-site scripting (XSS). A script typed into a comment could run in a staff member's browser and steal their admin session.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "weak authentication (short passwords guessed); unpatched server (public flaws used); XSS via comments (script runs in staff browser)",
+            "requires": [
+              "weak authentication",
+              [
+                "brute-force",
+                "dictionary",
+                "guessed"
+              ],
+              "unpatched",
+              [
+                "already public",
+                "known flaws"
+              ],
+              [
+                "cross-site scripting",
+                "XSS"
+              ],
+              [
+                "staff member's browser",
+                "admin session"
+              ]
+            ],
+            "forbids": [
+              "zero-day"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scenario-invoice",
+          "prompt": "A dental practice's receptionist gets an email from an unknown supplier with an attached \"overdue invoice\" demanding payment today. Which vulnerability does this most directly exploit?",
+          "hint": "Who is the attacker trying to fool, and into doing what?",
+          "options": [
+            {
+              "text": "phishing, which may install malware through the attachment",
+              "correct": true
+            },
+            {
+              "text": "a DDoS attack on the practice's email server",
+              "correct": false
+            },
+            {
+              "text": "SQL injection into the practice's database",
+              "correct": false
+            }
+          ],
+          "explain": "Urgency and a fake invoice push a person to open an attachment: phishing, possibly carrying malware. One email doesn't flood a server, and no SQL reaches a database.",
+          "verify": {
+            "kind": "choice",
+            "truth": "phishing, which may install malware through the attachment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Malware: a virus attaches to a host file and spreads when a person runs it; a worm is standalone and spreads across a network by itself; a trojan poses as useful software; ransomware encrypts files for a ransom; spyware secretly collects data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unpatched software: a fix for a known flaw has been released but not installed. Zero-day exploit: uses a flaw the developer doesn't know about or hasn't fixed, so no patch exists yet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DDoS attack: many compromised devices (a botnet) flood a server at once, using up its bandwidth, processing or connections, so legitimate users can't be served. Blocking one IP address can stop a single-source DoS attack, not a DDoS attack."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SQL injection: SQL typed into an input runs as part of a query built from that input, so the attacker can read, change or delete database data. XSS: an attacker's script that a site copies into its pages runs in other users' browsers."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Insecure protocols (HTTP, FTP, Telnet) send data, passwords included, as plaintext. A man-in-the-middle attacker relays traffic between two parties, reading and changing it; encryption with a checked certificate stops the reading, not the interception."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Phishing: a fake message posing as a trusted sender tricks the user into revealing passwords or opening a link or attachment that installs malware. Weak authentication: short, common or reused passwords, one factor only, or unlimited attempts."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Describing a DDoS attack as stealing data. It overloads a server so legitimate users can't be served.",
+    "Mixing up viruses and worms. A virus needs a host file and a person to run it; a worm spreads across a network by itself.",
+    "Calling any new attack, or an attack on old software, a zero-day. A zero-day uses a flaw with no patch yet; if a patch exists but wasn't installed, the software is unpatched.",
+    "Saying encryption stops a man-in-the-middle intercepting data. The attacker still captures the packets; encryption with a checked certificate stops them being read."
+  ],
+  "examTips": [
+    "\"Describe\" a vulnerability (Paper 1, section A): name it, say how the attacker exploits it, then give the effect. A bare list of names earns only the naming marks.",
+    "\"List\" or \"identify\" threats: give distinct named vulnerabilities, such as malware, phishing, SQL injection, DDoS and man-in-the-middle attacks. \"Viruses\" and \"malware\" are the same point, so they count once.",
+    "Case-study questions (Paper 1, section B): tie each vulnerability to a detail of the scenario: which data, users or system. Past mark schemes hold back full marks from answers that ignore the scenario."
+  ],
+  "readingMinutes": 31
+}

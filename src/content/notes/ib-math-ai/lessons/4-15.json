@@ -208,6 +208,27 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-comb-honey-jars",
+          "question": "A large jar of honey has mass $L$ grams, where $L \\sim \\mathrm{N}(510, 12^{2})$. A small jar has mass $S$ grams, where $S \\sim \\mathrm{N}(240, 8^{2})$. Jars are independent. (a) Find the probability that a large jar weighs more than twice a small jar. (b) Find the variance of the total mass of two small jars, and explain why it differs from $\\mathrm{Var}(2S)$. Give your answer to (a) to 3 s.f.",
+          "steps": [
+            "(a) \"$L$ is more than twice $S$\" means $L > 2S$, that is $D = L - 2S > 0$.",
+            "Mean: $\\mathrm{E}(D) = 510 - 2 \\times 240 = 30$.",
+            "Variance: the coefficient $2$ is squared, so $\\mathrm{Var}(D) = 12^{2} + 2^{2} \\times 8^{2} = 144 + 256 = 400$.",
+            "$L$ and $S$ are normal and independent, so $D \\sim \\mathrm{N}(30, 400)$. GDC: normal cdf with lower $0$, upper $10^{99}$, $\\mu = 30$, $\\sigma = \\sqrt{400} = 20$ gives $\\mathrm{P}(D > 0) = 0.93319\\ldots \\approx 0.933$.",
+            "(b) Two different small jars: $S_{1} + S_{2}$ has variance $8^{2} + 8^{2} = 128$.",
+            "$2S$ doubles the mass of one jar, so its error doubles too: $\\mathrm{Var}(2S) = 2^{2} \\times 8^{2} = 256$. Two separate jars partly cancel each other's errors, so their total varies less.",
+            "Using $128$ in part (a) would give $\\mathrm{P}(D > 0) \\approx 0.966$, which is wrong: the question compares $L$ with twice one jar."
+          ],
+          "answer": "$\\mathrm{P}(L > 2S) \\approx 0.933, \\; \\mathrm{Var}(S_{1} + S_{2}) = 128$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[normcdf(0, oo, 510 - 2*240, sqrt(12**2 + 2**2*8**2)), 8**2 + 8**2]",
+            "sf": 3
+          }
+        },
+        {
           "type": "mistake",
           "text": "Entering the variance as $\\sigma$ in the GDC. For $D \\sim \\mathrm{N}(-0.8, 1.85)$, enter $\\sigma = \\sqrt{1.85}$, not $1.85$."
         },
@@ -247,7 +268,7 @@
           "hint": "Eight different people: the total has variance $8 \\times 12^{2}$, not $8^{2} \\times 12^{2}$.",
           "answer": {
             "value": 0.0495,
-            "tolerance": 5e-05
+            "tolerance": 0.00005
           },
           "explain": "The total $T \\sim \\mathrm{N}(8 \\times 78, 8 \\times 12^{2}) = \\mathrm{N}(624, 1152)$. Then $\\mathrm{P}(T > 680) = 0.04948\\ldots \\approx 0.0495$: about $1$ random group of eight adults in $20$ is over the limit.",
           "verify": {
@@ -456,7 +477,7 @@
         },
         {
           "type": "text",
-          "text": "The theorem is about $\\bar{X}$, not about single values. A large sample does not make the population normal: one value keeps the population's shape."
+          "text": "The theorem is about $\\bar{X}$, not about single values. A large sample does not make the population normal: one value keeps the population's shape. For large $n$, the total $X_{1} + X_{2} + \\dots + X_{n} = n\\bar{X}$ is then approximately $\\mathrm{N}(n\\mu, n\\sigma^{2})$ too."
         },
         {
           "type": "example",
@@ -602,5 +623,5 @@
     "State an assumption in context. For a total or a sample mean the key one is independence, such as one customer's spend not affecting another's, not just \"the data are independent\".",
     "Interpret a probability about a mean in the question's words: a small value means a sample mean like that would be unusual if the model is right."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 25
 }

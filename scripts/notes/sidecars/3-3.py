@@ -161,6 +161,17 @@ def tower_car(tex):
     check_rounded(tex, 60 / tan(deg(4)), sf=3, unit="m")
 
 
+def two_elevations():
+    """Walk 60 m towards a lighthouse: elevation 18 degrees, then 31 degrees. Coordinates, not the sine rule: the
+    foot is at the origin, B is x from it and A is x + 60. tan 31 = h / x and tan 18 = h / (x + 60) fix x and h."""
+    # The same two equations as a linear system in (x, h), solved numerically (a symbolic solve took ~20 s):
+    # tan31 x - h = 0 and tan18 x - h = -60 tan18.
+    t31, t18 = N(tan(deg(31)), 30), N(tan(deg(18)), 30)
+    xx, hh = Matrix([[t31, -1], [t18, -1]]).LUsolve(Matrix([0, -60 * t18]))
+    assert xx > 0 and hh > 0
+    return hh
+
+
 # ---------------------------------------------------------------------------------------------------------- bearings
 
 def ship_bearing(tex):
@@ -216,6 +227,7 @@ CHECKS = {
     "check-drone-angle": drone_angle,
     "ex-elevation-buildings": buildings_height,
     "check-tower-car": tower_car,
+    "check-two-elevations": lambda v, tolerance: check_numeric(v, two_elevations(), sf=3, tolerance=tolerance),
     "ex-bearing-right-angle": ship_bearing,
     "check-back-bearing": back_bearing,
     "ex-bearing-cosine": yacht_bearing,
@@ -227,6 +239,7 @@ NUMERIC = {
     "before-sine-rule": {"sf": 3},
     "check-bearing-angle": {"sf": 3},
     "check-ladder": {"sf": 3},
+    "check-two-elevations": {"sf": 3},
 }
 
 

@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Describe the fetch–decode–execute cycle' or 'how one instruction is fetched' (Paper 1, section A) → one step per sentence, in order, naming the register or bus each time: the PC's address is copied into the MAR and sent along the address bus while the CU sends a read signal on the control bus; the instruction comes back along the data bus into the MDR and is copied into the IR; the PC is incremented; the CU decodes the instruction into opcode and operand; the CU signals the ALU, registers or memory to execute it; the cycle repeats. 'Identify the bus' that carries the PC's contents to the MAR → the address bus, because an address moves. 'Outline the function of' a register → what it holds, then where it goes to or comes from (MDR: the data or instruction just read or about to be written, carried on the data bus; AC: the data and ALU results being worked on). 'Explain the role of buses' → each bus, what it carries and its direction: address one-way from the CPU to memory, data and control both ways ({{lesson:1.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the role of a GPU' or 'Outline why a GPU is used' in a scenario → it is a co-processor with many simple cores that the CPU hands parallel work to; name the calculation in the scenario that repeats over many independent items (every pixel of a frame, every grid square of a simulation, the multiplications in training a model), then say the cores carry it out on many items at the same time, so the job finishes much sooner and the CPU is free for other tasks. 'Explain why more cores or a GPU would not speed up' a task → its steps each need the previous step's result (a running total, a month-by-month balance), so it is one sequence of instructions, which runs on one core; only work split into parts that don't need each other's results gains ({{lesson:1.2}}, {{lesson:1.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain differences between a CPU and a GPU' → each point a pair joined by 'whereas', plus why it matters: a few powerful cores, each with its own complex control and large caches, for low latency on any program, whereas hundreds or thousands of simple cores in groups, each group running the same instruction on different data, for high throughput on parallel work; a GPU does more work per unit of energy only on parallel tasks, and a busy GPU draws more power in total. 'Describe how a CPU and a GPU divide and coordinate' a job → the CPU runs the program and hands the GPU the step that repeats over many items; for a separate GPU it copies the data into graphics memory, then queues the commands; the GPU's cores run them in parallel while the CPU carries on; the CPU waits for the finished signal and copies the results back. The copying takes time, so only large parallel jobs are worth sending ({{lesson:1.2}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the process of pipelining' → name the four stages in order (fetch, decode, execute, write-back); while one instruction is executed, the next is decoded and the one after that is fetched, so each stage works on a different instruction in the same clock cycle; once the pipeline is full, ideally one instruction finishes every cycle, so throughput rises although each instruction still passes through every stage. 'Calculate the clock cycles' for $n$ instructions on a $k$-stage pipeline, one cycle per stage and no stalls → $k + n - 1$, against $n \\times k$ without pipelining. 'Explain why it is not $k$ times as fast' → the pipeline must fill first, a jump discards the instructions fetched after it, and an instruction that needs an earlier result waits (a stall). 'Distinguish pipelining and multi-core processing' → stages of one thread's instructions overlap inside one core, whereas separate cores run separate threads at the same time; a pipeline speeds up a single-threaded program, whereas extra cores don't ({{lesson:1.4}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain the use of cache memory' → it is small, fast, volatile memory between the registers and RAM; it holds copies of the data and instructions used most often or most recently; the CPU reads them from the cache instead of RAM (a cache hit), so it waits less and programs run faster; on a miss the item comes from a slower cache level or RAM and a copy is usually placed in the cache. 'Calculate the total access time' → hits × hit time + misses × miss time, with misses = total reads − hits, when the miss time given already includes checking the cache. 'Discuss more RAM or a larger cache' → a larger cache raises the hit rate; more RAM helps when RAM is full and the OS is moving data to secondary storage as virtual memory, which a cache can't fix ({{lesson:1.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish between two types of primary memory' → choose RAM and ROM (one past mark scheme gave no marks for cache), one 'whereas' per point: RAM is volatile, whereas ROM is non-volatile; RAM is read and written, whereas ROM is only read in normal use; RAM holds the programs and data in use, whereas ROM holds the firmware and boot program. 'Distinguish primary and secondary storage' → volatility, direct CPU access (programs are copied from storage into RAM first), capacity, speed and cost per gigabyte. 'Suggest a storage device' for a scenario → name one device, then one reason per sentence tied to the scenario: no moving parts, so it survives knocks (SSD, flash drive, memory card); low power for a battery device; removable, to carry data away; cheapest per gigabyte for bulk (HDD); shared over the local network by a team (NAS, which is not cloud storage) ({{lesson:1.3}}, {{lesson:1.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish lossless and lossy compression' → name both in each point, joined by 'whereas': lossless removes only redundancy, so the original is rebuilt exactly, whereas lossy also permanently removes detail people are unlikely to notice, so only an approximation is rebuilt; lossy usually makes files much smaller. 'Evaluate lossy compression' for the files in a scenario → take each file in turn: smaller files transfer faster and need less storage, against detail lost for good; acceptable for photos, music and video when a close copy will do, never for text, program files or records, where one changed bit changes a value; end with a judgement for each file. 'Encode with RLE and calculate the size' → write each run of identical consecutive values as a count and a value (WWWWBBB → 4W 3B); size = number of runs × (size of a count + size of a value); RLE grows data whose values change every time. 'Explain transform coding' → transform blocks into frequency values (no loss), quantise them to coarser steps so many become 0 (the lossy step), then pack them with lossless coding ({{lesson:1.6}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline what is meant by' or 'Distinguish' SaaS, PaaS and IaaS → say what the provider supplies and who manages what: IaaS rents virtual hardware (virtual machines, storage, networks) and the customer installs and manages the operating system and everything above it; PaaS supplies the operating system, runtime, tools and databases, and developers build and manage their own application and data; SaaS runs a finished application reached over the internet, usually in a browser on a subscription, and the customer manages only its data, users and settings. To tell IaaS from PaaS, ask who installs and updates the operating system. 'Outline why PaaS suits building applications' → built-in tools for developing, testing and deploying, and no servers or operating system to maintain. 'Evaluate' a model for a scenario → weigh control and flexibility against the management work and the skills available, add dependence on the internet and the provider and data held on a third party's servers, then give a judgement ({{lesson:1.7}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Calculate' a conversion between decimal and binary or hexadecimal → to decimal: multiply each digit by its place value (binary 1, 2, 4, 8, …; hexadecimal 1, 16, 256, …, with A = 10 to F = 15) and add; from decimal: divide by the base repeatedly until the quotient is 0 and read the remainders from the last to the first, or subtract the largest place values that fit. Show the place-value table or the divisions: past mark schemes gave a mark for the working. 'State the binary equivalent' of hexadecimal → write each hex digit as exactly four bits ($AC_{16}$ → 1010 1100); binary to hexadecimal → group the bits in fours from the right, pad the leftmost group with zeros, one hex digit per group. Where a width is given, such as 8-bit, write the leading zeros. Check by converting back ({{lesson:1.8}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State how many values' $n$ bits can represent → $2^n$: an unsigned $n$-bit integer holds 0 to $2^n - 1$, a colour depth of $d$ bits gives $2^d$ colours, a bit depth of $b$ bits gives $2^b$ levels. 'Calculate the uncompressed size' → write the formula in bits: image = width × height (pixels) × colour depth; audio = sample rate (Hz) × bit depth × channels × seconds; video frames = one frame's bits × frame rate (fps) × seconds; divide by 8 for bytes, then by the prefix the question gives (1 MB = $10^6$ bytes, 1 MiB = $2^{20}$ bytes), showing each step. 'How many files fit' → capacity ÷ one file's size in the same units, rounded down. 'Describe the effect' of a higher resolution, colour depth, sample rate or bit depth → closer to the original, bigger file. 'Explain why Unicode, not ASCII' → ASCII has 7 bits and 128 codes, enough for English only; Unicode gives a code point to the characters of almost every writing system, at a cost of up to 4 bytes per character in UTF-8 ({{lesson:1.9}}, {{lesson:1.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a logic diagram' for an expression → one gate per operator, built in the order brackets, NOT, AND, OR (so in A OR B AND C the OR gate gives the output), inputs labelled on the left and the output on the right; use the standard symbols, with the bubble on NAND, NOR and XNOR and the extra curve on XOR; each NOT gate takes exactly one input, so NOT A AND NOT B needs two. From a description in words → write the Boolean expression first, such as X = (V AND NOT R) OR K, then draw it. Past mark schemes gave a mark for each correctly placed gate with the right inputs. 'Define' a Boolean operator → its output for every input combination (NOR: 1 only when every input is 0), or its truth table ({{lesson:1.10}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a truth table' for an expression, circuit or description → list all $2^n$ input rows for $n$ inputs, counting up in binary (000 to 111 for three inputs); add a working column for each gate or sub-expression, innermost first, evaluating NOT, then AND, then OR where there are no brackets; fill the output column from the working columns. For a circuit, label each gate's output and work from the inputs to the output; for a description, decide each row's output from the stated condition (such as at least two of three inputs being 1). Check every row: marks go for correct rows or a correct output column ({{lesson:1.11}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Simplify' with Boolean algebra → write it in symbols ($\\overline{A}$ NOT, $\\cdot$ AND, $+$ OR), one step per line naming the law used: De Morgan ($\\overline{A \\cdot B} = \\overline{A} + \\overline{B}$, $\\overline{A + B} = \\overline{A} \\cdot \\overline{B}$), $A + \\overline{A} = 1$, $A \\cdot \\overline{A} = 0$, $A + A \\cdot B = A$, $A + \\overline{A} \\cdot B = A + B$; then check the answer's truth table against the original. 'Use a Karnaugh map' → one cell per truth-table row, rows and columns in Gray code order (00, 01, 11, 10); circle only 1s, in rectangles of 1, 2, 4 or 8 cells, as large and as few as possible (overlapping and wrapping round the edges allowed); each group gives an AND term of the variables that don't change within it; join the terms with OR. An expression straight from a truth table → one AND term per row with output 1 (NOT on each input that is 0), joined by OR ({{lesson:1.11}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline two functions of an operating system' → name each function, then one sentence on what it does and why, tied to the scenario: memory management (gives each process its own RAM, frees it, and protects it so programs can't overwrite each other), device management (a driver turns general requests into one device model's commands), security (user accounts, passwords and access rights on each file; a backup is not a security measure), accounting (records each user's processor time, memory and storage, for charging or auditing), scheduling, the file system. 'Explain virtual memory' → cause: RAM is full; mechanism: pages not in use are moved to secondary storage and back into RAM when needed; effect: more programs can run, but more slowly, because storage is much slower than RAM ({{lesson:1.12}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Calculate the average waiting time' under a scheduling approach → write each process's start and finish times in a table or timeline: FCFS runs processes to the end in arrival order; round robin gives each ready process at most one time slice in turn and sends an unfinished one to the back of the queue; priority scheduling runs the highest-priority ready process (check which number is highest, and whether a new arrival preempts). Waiting time = finish time − arrival time − burst time, for a process that does no input or output (under FCFS, start time − arrival time); average = total ÷ number of processes; ignore context-switch time unless it is given. 'Outline the function of queues in multilevel queue scheduling' → processes are split into separate queues by type (system, interactive, batch), plus one purpose: important processes are served first, or no process takes over the CPU ({{lesson:1.13}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Compare and contrast' two scheduling approaches → a similarity first (FCFS and round robin both take the next process from the front of one ready queue, and neither starves a process), then differences naming both with 'whereas': when a process gives up the CPU (FCFS when it finishes or waits for input or output, round robin also when its time slice ends), overhead (round robin's context switches), response for short and interactive processes. 'Evaluate' an approach for a scenario → link each advantage and limitation to that system's users (quick responses for interactive users, starvation of low-priority work, which ageing prevents), then end with a judgement and the condition it depends on ({{lesson:1.13}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how the CPU handles an interrupt' → one step per sentence, in order: the device's signal reaches the CPU on the control bus; the CPU finishes the current instruction; it saves the PC and other registers on a stack; it loads the handler's address into the PC and runs the handler; it restores the registers and PC, so the program resumes where it stopped. 'Describe how polling could be used' → the CPU checks each device's status in turn, at intervals and in an order the program sets, and services one that needs attention, tied to the scenario. 'Evaluate polling or interrupts' for a scenario → read its clues and weigh both: rare, unpredictable events, battery power (the processor sleeps until woken) and a fast response usually favour interrupts; very frequent or regular events, mains power and response times that must be known in advance usually favour polling; end with a justified judgement ({{lesson:1.14}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how the OS manages multitasking' on a single core → one link per sentence: each process gets a short time slice; a timer interrupt returns control to the OS; the OS saves the running process's state (registers, PC) and loads the next one's; this happens many times a second, so the processes take turns but appear to run at once. 'Outline two resource management techniques' → start each with its name (scheduling, virtual memory, paging, time slicing, interrupts, polling), then what it does. 'Explain how deadlock could occur' → name the scenario's resources: one process holds X and waits for Y, the other holds Y and waits for X, and neither releases until it finishes, so both wait forever. 'Prevent' it → remove one of mutual exclusion, hold and wait, no preemption or circular wait, such as every process locking resources in the same fixed order so a circular wait can't form; or detect the loop and end a process or take back its resources. Deadlock is a closed loop in which none can continue, whereas starvation is one process passed over while others run ({{lesson:1.15}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain how' a control system works or 'Describe the steps of its control algorithm' → follow the chain, one point per sentence: a named sensor measures a named quantity; an ADC converts the analogue reading to digital; the controller compares it with the stored target or limits; it signals a named actuator to act (through a DAC if the actuator needs an analogue signal); the steps repeat in a loop while the system runs. A sensor only measures: the controller decides. 'Describe the role of feedback' → the measured output returns to the controller, is compared with the target, and the difference changes the next action; open-loop control has no feedback, such as a timer, so it can't correct an error. 'Compare and contrast' open- and closed-loop control → a shared part (controller, actuator) first, then 'whereas' points. 'Evaluate' a system → benefits against costs, faults and safety, then a judgement ({{lesson:1.16}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Distinguish between a compiler and an interpreter' → one criterion per point, both named, joined by 'whereas': a compiler translates the whole source code before it runs, whereas a simple interpreter translates and runs one statement at a time; a compiler lists the syntax errors it finds anywhere, whereas an interpreter stops at the first error it reaches; a compiled executable runs without the compiler but only on its platform, whereas interpreted code needs the interpreter every run but runs on any platform that has one. 'Explain why compiled code executes faster' → one reason per mark: no translation at run time, whereas an interpreter re-translates a statement every time it runs, including each pass of a loop; the compiler sees the whole program, so it optimises for the target processor. Choosing for a scenario → rapid development and testing, an interpreter; performance-critical, compile ahead of time to machine code; cross-platform, bytecode on a virtual machine, with JIT compilation of the most-used parts during the run for close to compiled speed after a warm-up ({{lesson:1.17}})",
+      "tag": "learn",
+      "level": "AHL"
+    }
+  ]
+}

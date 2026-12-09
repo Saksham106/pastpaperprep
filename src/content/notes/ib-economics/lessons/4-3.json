@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.3",
+  "slug": "tariffs",
+  "title": "Tariffs",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A [[tariff|tariff]] is a tax on imports. It raises the domestic price, so domestic firms produce more, consumers buy less and imports fall. Domestic producers and the government gain, consumers and foreign producers lose, and the country suffers a [[welfare-loss|welfare loss]]: two triangles on the diagram.",
+  "goals": [
+    {
+      "text": "Explain what a tariff is and why a government uses one as [[trade-protection|trade protection]].",
+      "bullets": [
+        "4.2.1"
+      ]
+    },
+    {
+      "text": "Draw the tariff diagram and explain the changes in price, production, consumption and imports.",
+      "bullets": [
+        "4.2.D1"
+      ]
+    },
+    {
+      "text": "Explain how a tariff affects each [[stakeholder|stakeholder]]'s spending, revenue and welfare.",
+      "bullets": [
+        "4.2.1",
+        "4.2.D1"
+      ]
+    },
+    {
+      "text": "Evaluate a tariff using stakeholders, elasticities, time and real-world examples.",
+      "bullets": [
+        "4.2.1"
+      ]
+    },
+    {
+      "text": "Calculate from a tariff diagram the effects on stakeholders: spending, revenues, surpluses and welfare loss.",
+      "bullets": [
+        "4.2.C1"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "2.4",
+    "2.6",
+    "2.9",
+    "2.10",
+    "2.11",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "tariff diagram",
+    "import duty",
+    "effects of a tariff on stakeholders",
+    "tariff welfare loss",
+    "tariff revenue calculation",
+    "protectionism tariff"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-free-trade-imports",
+      "prompt": "Under [[free-trade|free trade]], the [[world-price|world price]] of a pen is \\$6. At that price, domestic firms supply 20 thousand pens a week and domestic consumers buy 70 thousand. How many thousand pens a week are imported?",
+      "hint": "Imports fill the gap between what consumers buy and what domestic firms supply.",
+      "answer": {
+        "value": 50,
+        "tolerance": 0
+      },
+      "explain": "Imports = quantity demanded − domestic quantity supplied = $70 - 20 = 50$ thousand. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "70 - 20",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-tax-shift",
+      "prompt": "A [[specific-tax|specific tax]] of 3 dollars per unit is placed on the producers of a good. How does the supply curve move?",
+      "hint": "The tax is a fixed amount added to the cost of every unit.",
+      "options": [
+        {
+          "text": "vertically up by 3 dollars at every quantity",
+          "correct": true
+        },
+        {
+          "text": "to the right by 3 units",
+          "correct": false
+        },
+        {
+          "text": "it stays put; only demand moves",
+          "correct": false
+        },
+        {
+          "text": "it becomes vertical",
+          "correct": false
+        }
+      ],
+      "explain": "Each unit costs 3 dollars more to supply, so the curve moves up by the tax, parallel to the original. Revise it in {{lesson:2.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "vertically up by 3 dollars at every quantity"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-consumer-surplus",
+      "prompt": "On a demand and supply diagram, where is [[consumer-surplus|consumer surplus]]?",
+      "hint": "It is the gap between what consumers would pay and what they do pay.",
+      "options": [
+        {
+          "text": "below the demand curve and above the price",
+          "correct": true
+        },
+        {
+          "text": "above the supply curve and below the price",
+          "correct": false
+        },
+        {
+          "text": "below the supply curve",
+          "correct": false
+        },
+        {
+          "text": "to the right of the equilibrium quantity",
+          "correct": false
+        }
+      ],
+      "explain": "Consumers would pay up to the demand curve but pay only the price. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "below the demand curve and above the price"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-tariff",
+      "heading": "What a tariff is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Imported trainers in Ostravia sell for \\$40 a pair. Then the government charges \\$10 on every pair that crosses the border, and local shoe makers find it easier to compete. That charge is a tariff, one form of [[trade-protection|trade protection]]."
+        },
+        {
+          "type": "definition",
+          "term": "trade protection",
+          "statement": "Government measures, such as tariffs, quotas, production subsidies and administrative barriers, that limit imports or give domestic producers an advantage over foreign competitors.",
+          "plain": "Rules that make it harder for foreign goods to compete with home-produced ones."
+        },
+        {
+          "type": "definition",
+          "term": "tariff",
+          "statement": "A tax (duty) on imported goods, collected by the government of the importing country.",
+          "plain": "A tax paid on goods as they come into the country."
+        },
+        {
+          "type": "text",
+          "text": "A tariff may be a fixed amount per unit or a percentage of the import's value. The diagram treats it as a fixed amount per unit, like a [[specific-tax|specific tax]] ({{lesson:2.11}})."
+        },
+        {
+          "type": "text",
+          "text": "Governments use tariffs to protect domestic firms and jobs, to raise revenue and to cut spending on imports. You weigh these arguments in {{lesson:4.5}}."
+        },
+        {
+          "type": "text",
+          "text": "Start from [[free-trade|free trade]] ({{lesson:4.1}}). A small country can buy as much as it wants at the [[world-price|world price]] (Pw) without changing it, so world supply is a horizontal line at Pw, called Sworld. At Pw, domestic firms supply less than consumers buy, and imports fill the gap."
+        },
+        {
+          "type": "check",
+          "id": "check-which-is-tariff",
+          "prompt": "Which of these policies is a tariff?",
+          "hint": "Name each policy: a quota, a subsidy, a standard or a tax?",
+          "options": [
+            {
+              "text": "a 15% charge on imported cars as they enter the country",
+              "correct": true
+            },
+            {
+              "text": "a limit of 40,000 imported cars a year",
+              "correct": false
+            },
+            {
+              "text": "a payment to domestic car makers for each car they build",
+              "correct": false
+            },
+            {
+              "text": "a rule that every imported car must pass a local safety test",
+              "correct": false
+            }
+          ],
+          "explain": "A tariff is a tax on imports. The others are a quota, a production subsidy and an administrative barrier ({{lesson:4.4}}).",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 15% charge on imported cars as they enter the country"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tariff-diagram",
+      "heading": "The tariff diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With a tariff of t per unit, imports cost Pw + t in the domestic market. Foreign firms still receive Pw and the government collects t. So world supply rises vertically by the tariff, to Sworld + tariff. Domestic demand and supply do not move."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-tariff-diagram",
+          "alt": "Tariff diagram for a small importing country. Price on the vertical axis, quantity on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. Two horizontal lines lie below their crossing point: Sworld at the world price Pw, and Sworld + tariff higher up at Pw + t, where t is the tariff per unit. At Pw, domestic firms produce Q1 and consumers buy Q4, so imports are Q1 to Q4. At Pw + t, domestic firms produce Q2 and consumers buy Q3, so imports shrink to Q2 to Q3. Four shaded areas lie between the two price lines. Area a is the trapezium from the price axis to the supply curve. Area b is the triangle between Q1 and Q2, above Pw and below the supply curve. Area c is the rectangle from Q2 to Q3. Area d is the triangle between Q3 and Q4, above Pw and below the demand curve.",
+          "caption": "The tariff raises the price from Pw to Pw + t, and imports shrink from Q₁–Q₄ to Q₂–Q₃."
+        },
+        {
+          "type": "text",
+          "text": "Draw it in this order:"
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: \"Price\" up the side and \"Quantity\" along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. Domestic demand (Ddomestic) sloping down and domestic supply (Sdomestic) sloping up."
+        },
+        {
+          "type": "text",
+          "text": "3. A horizontal line Sworld at Pw, below where the two curves cross. Mark Q₁ where it meets Sdomestic and Q₄ where it meets Ddomestic, with dotted lines down."
+        },
+        {
+          "type": "text",
+          "text": "4. A second horizontal line, Sworld + tariff, at Pw + t, the tariff per unit above Sworld."
+        },
+        {
+          "type": "text",
+          "text": "5. Mark Q₂ where Sworld + tariff meets Sdomestic and Q₃ where it meets Ddomestic."
+        },
+        {
+          "type": "text",
+          "text": "6. Letter the four areas between the two price lines a, b, c and d, for the welfare analysis."
+        },
+        {
+          "type": "text",
+          "text": "The chain: the tariff raises the price from Pw to Pw + t. So domestic firms increase quantity supplied, from Q₁ to Q₂. So consumers cut quantity demanded, from Q₄ to Q₃. So imports fall from Q₄ − Q₁ to Q₃ − Q₂, squeezed from both ends."
+        },
+        {
+          "type": "example",
+          "id": "ex-tariff-imports",
+          "question": "Ostravia places a tariff on imported tyres. Using a tariff diagram, explain how the tariff affects the quantity of tyres imported. [4]",
+          "steps": [
+            "Draw the diagram: Ddomestic, Sdomestic, Sworld at Pw and Sworld + tariff at Pw + t, with Q₁ to Q₄ marked.",
+            "Before: production, consumption and imports at Pw.",
+            "After: the price, then quantity supplied, quantity demanded and imports."
+          ],
+          "answer": "Before the tariff, tyres sell at the world price Pw. Domestic firms supply Q₁ and consumers buy Q₄, so imports are Q₄ − Q₁. The tariff shifts Sworld up by the tariff to Sworld + tariff, so the domestic price rises to Pw + t. The higher price causes an increase in quantity supplied by domestic firms, from Q₁ to Q₂, a movement along Sdomestic. It also causes a fall in quantity demanded, from Q₄ to Q₃, a movement along Ddomestic. So imports fall from Q₄ − Q₁ to Q₃ − Q₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price rises from Pw to Pw + t; quantity supplied domestically rises Q1 to Q2; quantity demanded falls Q4 to Q3; imports fall from Q4 − Q1 to Q3 − Q2",
+            "requires": [
+              "Pw + t",
+              "increase in quantity supplied",
+              "fall in quantity demanded",
+              "movement along",
+              "imports fall"
+            ],
+            "forbids": [
+              "demand falls",
+              "demand shifts",
+              "domestic supply shifts",
+              "supply shifts left"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tariff-domestic-producers",
+          "question": "Using a tariff diagram, explain how a tariff on imported tyres affects Ostravia's domestic tyre producers. [4]",
+          "steps": [
+            "Use the same diagram.",
+            "Price, then output: Pw + t instead of Pw, and a move up Sdomestic from Q₁ to Q₂.",
+            "Revenue and jobs."
+          ],
+          "answer": "The tariff raises the domestic price from Pw to Pw + t, so domestic producers receive a higher price for every tyre. They respond with an increase in quantity supplied from Q₁ to Q₂, a movement along Sdomestic. Their revenue rises from Pw × Q₁ to (Pw + t) × Q₂, because both price and quantity sold are higher. With more output, they may also employ more workers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "higher price Pw + t; quantity supplied rises Q1 to Q2; revenue rises; employment may rise",
+            "requires": [
+              "Pw + t",
+              "increase in quantity supplied",
+              "revenue rises",
+              "workers"
+            ],
+            "forbids": [
+              "supply shifts",
+              "demand rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-imports-after",
+          "prompt": "Use the tariff diagram. Which distance shows the quantity imported after the tariff?",
+          "hint": "Imports are the gap between what consumers buy and what domestic firms supply, at the price that applies.",
+          "options": [
+            {
+              "text": "from Q₂ to Q₃",
+              "correct": true
+            },
+            {
+              "text": "from Q₁ to Q₄",
+              "correct": false
+            },
+            {
+              "text": "from 0 to Q₂",
+              "correct": false
+            },
+            {
+              "text": "from Q₃ to Q₄",
+              "correct": false
+            }
+          ],
+          "explain": "At Pw + t, domestic firms supply Q₂ and consumers buy Q₃. Q₁ to Q₄ is imports before the tariff, 0 to Q₂ domestic production, and Q₃ to Q₄ consumption given up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from Q₂ to Q₃"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stakeholders",
+      "heading": "Effects on stakeholders: spending, revenues and welfare",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tariff creates winners and losers. Take each [[stakeholder|stakeholder]] in turn, using the diagram."
+        },
+        {
+          "type": "text",
+          "text": "Consumers pay Pw + t instead of Pw and buy less (Q₃ instead of Q₄). Their [[consumer-surplus|consumer surplus]] falls by a + b + c + d, the whole strip between the price lines up to the demand curve."
+        },
+        {
+          "type": "text",
+          "text": "Domestic producers sell more (Q₂ instead of Q₁) at a higher price. Their revenue rises from Pw × Q₁ to (Pw + t) × Q₂. Their [[producer-surplus|producer surplus]] rises by area a."
+        },
+        {
+          "type": "text",
+          "text": "Workers in the protected industry may gain jobs, as higher output usually needs more labour. The government collects t on every unit imported after the tariff: t × (Q₃ − Q₂), area c."
+        },
+        {
+          "type": "text",
+          "text": "Foreign producers still receive Pw, but sell fewer units, so their revenue falls from Pw × (Q₄ − Q₁) to Pw × (Q₃ − Q₂). Firms that use the good as an input pay more: a steel tariff raises car makers' costs."
+        },
+        {
+          "type": "text",
+          "text": "Consumers' total spending changes from Pw × Q₄ to (Pw + t) × Q₃. The price is higher but the quantity lower, so the result depends on [[price-elasticity-of-demand|price elasticity of demand (PED)]]: spending rises if demand is price inelastic and falls if it is price elastic."
+        },
+        {
+          "type": "text",
+          "text": "Now welfare. Of the consumers' loss, area a goes to domestic producers and area c to the government: transfers inside the country. Areas b and d go to nobody. They are the welfare loss: b from inefficient domestic production, d from consumption given up."
+        },
+        {
+          "type": "example",
+          "id": "ex-tariff-welfare",
+          "question": "Using a tariff diagram, explain why a tariff on imported tyres leads to a welfare loss in Ostravia. [4]",
+          "steps": [
+            "Draw the tariff diagram with areas a, b, c and d between Pw and Pw + t.",
+            "Consumers' loss: areas a + b + c + d.",
+            "Transfers: a to domestic producers, c to the government.",
+            "What is left: b (inefficient production) and d (lost consumption)."
+          ],
+          "answer": "The tariff raises the price from Pw to Pw + t, so consumer surplus falls by areas a + b + c + d. Area a is transferred to domestic producers as extra producer surplus, and area c to the government as tariff revenue. Areas b and d are gained by no one, so they are the welfare loss. Area b arises because domestic firms produce Q₁ to Q₂ at a cost above the world price, an inefficient use of resources. Area d arises because consumers who valued tyres between Pw and Pw + t no longer buy them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CS falls a+b+c+d; a to producers, c to government; b and d are the welfare loss: b inefficient domestic production above world price, d lost consumption",
+            "requires": [
+              "consumer surplus falls by areas a + b + c + d",
+              "area a",
+              "area c",
+              "welfare loss",
+              [
+                "inefficient",
+                "cost above the world price"
+              ],
+              [
+                "no longer buy",
+                "stop buying"
+              ]
+            ],
+            "forbids": [
+              "areas a and c are the welfare loss",
+              "demand falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-who-gains-a",
+          "prompt": "Use the tariff diagram. Which stakeholder gains area a?",
+          "hint": "Area a lies to the left of the supply curve, between the two prices.",
+          "options": [
+            {
+              "text": "domestic producers",
+              "correct": true
+            },
+            {
+              "text": "the government",
+              "correct": false
+            },
+            {
+              "text": "foreign producers",
+              "correct": false
+            },
+            {
+              "text": "domestic consumers",
+              "correct": false
+            }
+          ],
+          "explain": "Area a is domestic firms' extra producer surplus. The government gains c and consumers lose a + b + c + d.",
+          "verify": {
+            "kind": "choice",
+            "truth": "domestic producers"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-revenue-area",
+          "prompt": "Use the tariff diagram. Which area is the government's tariff revenue?",
+          "hint": "Revenue = tariff per unit × the units that pay it. Which units pay it?",
+          "options": [
+            {
+              "text": "area c",
+              "correct": true
+            },
+            {
+              "text": "areas c and d",
+              "correct": false
+            },
+            {
+              "text": "areas b, c and d",
+              "correct": false
+            },
+            {
+              "text": "area a",
+              "correct": false
+            }
+          ],
+          "explain": "The tariff t is paid on imports after the tariff, Q₂ to Q₃: a rectangle t high, area c. Areas b and d are welfare loss.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area c"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spending-inelastic",
+          "prompt": "Bremia puts a tariff on imported cooking oil, for which demand is price inelastic. What happens to consumers' total spending on cooking oil?",
+          "hint": "Compare the percentage change in price with the percentage change in quantity demanded.",
+          "options": [
+            {
+              "text": "it rises",
+              "correct": true
+            },
+            {
+              "text": "it falls",
+              "correct": false
+            },
+            {
+              "text": "it stays the same",
+              "correct": false
+            },
+            {
+              "text": "it falls to zero",
+              "correct": false
+            }
+          ],
+          "explain": "With inelastic demand, quantity demanded falls by a smaller percentage than the price rises, so price × quantity rises.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broken-chain",
+          "prompt": "A student writes: \"The tariff raises the price of imported cheese, so demand for cheese falls, so imports fall.\" Which link is wrong?",
+          "hint": "Does a change in the good's own price move the demand curve?",
+          "options": [
+            {
+              "text": "\"demand falls\": it should be a fall in quantity demanded",
+              "correct": true
+            },
+            {
+              "text": "\"raises the price\": foreign firms pay the whole tariff",
+              "correct": false
+            },
+            {
+              "text": "\"imports fall\": imports rise as domestic firms cut output",
+              "correct": false
+            },
+            {
+              "text": "none: every link is correct",
+              "correct": false
+            }
+          ],
+          "explain": "An own-price change moves consumers along Ddomestic; \"demand falls\" means the curve shifts left, which needs a non-price cause. The other links are right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "\"demand falls\": it should be a fall in quantity demanded"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-calculate",
+      "heading": "Calculating the effects from a diagram",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you calculate stakeholders' gains and losses from a tariff diagram with numbers. Every area is a rectangle, a triangle (½ × base × height) or a trapezium (½ × sum of the parallel sides × height)."
+        },
+        {
+          "type": "text",
+          "text": "The figure shows the bicycle market in Corvania, an invented small country. The world price is \\$120 and the tariff is \\$30 per bicycle. Quantities are in thousands of bicycles a year."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-tariff-data",
+          "alt": "Tariff diagram with numbers for the bicycle market in Corvania. Price in dollars per bicycle on the vertical axis, quantity in thousands of bicycles per year on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. Sworld is horizontal at the world price of 120 dollars, and Sworld + tariff is horizontal at 150 dollars. At 120 dollars, domestic firms produce 40 thousand and consumers buy 90 thousand. At 150 dollars, domestic firms produce 55 thousand and consumers buy 75 thousand. Shaded areas between the two price lines: a, the trapezium from the price axis to the supply curve, which it meets at 40 thousand at 120 dollars and at 55 thousand at 150 dollars; b, the triangle from 40 to 55 thousand under the supply curve; c, the rectangle from 55 to 75 thousand; d, the triangle from 75 to 90 thousand under the demand curve.",
+          "caption": "Corvania's bicycle market: Pw = \\$120, Pw + t = \\$150."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-revenues",
+          "question": "Use the figure. Calculate the change in foreign producers' revenue from selling bicycles in Corvania after the tariff.",
+          "steps": [
+            "Read the quantities. Before: domestic production 40 thousand, consumption 90 thousand, so imports are $90 - 40 = 50$ thousand. After: 55 and 75 thousand, so imports are $75 - 55 = 20$ thousand.",
+            "Foreign producers receive the world price, \\$120, before and after. The \\$30 tariff goes to the government.",
+            "Before: $120 \\times 50{,}000 = \\$6{,}000{,}000$. After: $120 \\times 20{,}000 = \\$2{,}400{,}000$.",
+            "Change: $2{,}400{,}000 - 6{,}000{,}000 = -3{,}600{,}000$.",
+            "Check: consumers now spend $150 \\times 75{,}000 = \\$11{,}250{,}000$, split as \\$8,250,000 to domestic producers ($150 \\times 55{,}000$), \\$2,400,000 to foreign producers and \\$600,000 tariff revenue ($30 \\times 20{,}000$, area c)."
+          ],
+          "answer": "$\\text{Change in foreign producers' revenue} = -\\$3{,}600{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(120*(75 - 55) - 120*(90 - 40))*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-welfare",
+          "question": "Use the figure. Calculate the welfare loss caused by the tariff, and show that it equals the fall in consumer surplus minus the gains to domestic producers and the government.",
+          "steps": [
+            "Consumer surplus falls by the strip a + b + c + d between \\$120 and \\$150, out to the demand curve. It is a trapezium: $\\tfrac{1}{2} \\times (90{,}000 + 75{,}000) \\times 30 = \\$2{,}475{,}000$.",
+            "Producer surplus rises by area a, a trapezium out to the supply curve: $\\tfrac{1}{2} \\times (40{,}000 + 55{,}000) \\times 30 = \\$1{,}425{,}000$.",
+            "Tariff revenue is area c: $30 \\times 20{,}000 = \\$600{,}000$.",
+            "Welfare loss is triangles b and d: $\\tfrac{1}{2} \\times 30 \\times 15{,}000 + \\tfrac{1}{2} \\times 30 \\times 15{,}000 = \\$450{,}000$.",
+            "Check: consumers' loss minus the two transfers, $2{,}475{,}000 - 1{,}425{,}000 - 600{,}000 = 450{,}000$."
+          ],
+          "answer": "$\\text{Welfare loss} = \\$450{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(Rational(1, 2)*(150 - 120)*(55 - 40) + Rational(1, 2)*(150 - 120)*(90 - 75))*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-cs-fall",
+          "prompt": "Use the Corvania figure. By how much does consumer surplus fall, in thousand dollars? Give a whole number.",
+          "hint": "The loss is the whole strip between the two prices, out to the demand curve: a trapezium with parallel sides equal to the quantities bought before and after.",
+          "answer": {
+            "value": 2475,
+            "tolerance": 0
+          },
+          "explain": "$\\tfrac{1}{2} \\times (90 + 75) \\times 30 = 2475$ thousand dollars, that is \\$2,475,000: areas a + b + c + d.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2)*(90 + 75)*(150 - 120)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "A Paper 2 or Paper 3 question may give the data in a table instead. Lumeria, an invented country, imports olive oil at a world price of €8 a litre and adds a tariff of €2 a litre:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lcc} & \\text{Free trade (8 euros)} & \\text{With tariff (10 euros)} \\\\ \\hline \\text{Domestic production (thousand litres)} & 30 & 38 \\\\ \\text{Domestic consumption (thousand litres)} & 100 & 88 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-table-revenue",
+          "prompt": "Use the Lumeria table. Calculate the government's tariff revenue, in thousand euros.",
+          "hint": "Work out the imports after the tariff first.",
+          "answer": {
+            "value": 100,
+            "tolerance": 0
+          },
+          "explain": "Imports after the tariff are $88 - 38 = 50$ thousand litres. Revenue = $2 \\times 50 = 100$ thousand euros.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*(88 - 38)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-table-welfare",
+          "prompt": "Use the Lumeria table, and assume the demand and supply curves are straight lines. What is the welfare loss from the tariff, in thousand euros?",
+          "hint": "There are two triangles, each €2 high. One sits under the supply curve, one under the demand curve.",
+          "options": [
+            {
+              "text": "$20$",
+              "correct": true
+            },
+            {
+              "text": "$8$",
+              "correct": false
+            },
+            {
+              "text": "$12$",
+              "correct": false
+            },
+            {
+              "text": "$40$",
+              "correct": false
+            }
+          ],
+          "explain": "Production triangle: $\\tfrac{1}{2} \\times 2 \\times (38 - 30) = 8$. Consumption triangle: $\\tfrac{1}{2} \\times 2 \\times (100 - 88) = 12$. Welfare loss $= 8 + 12 = 20$ thousand euros. 8 or 12 alone misses a triangle; 40 forgets the ½.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(1, 2)*2*(38 - 30) + Rational(1, 2)*2*(100 - 88)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate-apply",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What to weigh when you evaluate a tariff. Essay technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.3}} (Paper 2)."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholders. Domestic producers, their workers and the government gain; consumers, foreign producers and firms using the import as an input lose. A tariff on a necessity hits low-income households hardest, as it takes a bigger share of their income."
+        },
+        {
+          "type": "text",
+          "text": "Size of the effect. The welfare-loss triangles are bigger when domestic supply and demand are more price elastic. If domestic demand and supply are both very inelastic, imports fall little: the tariff gives little protection but raises more revenue."
+        },
+        {
+          "type": "text",
+          "text": "Short run versus long run. In the short run, jobs in the protected industry are saved. In the long run, sheltered firms have less incentive to become efficient. A temporary tariff on a new industry may pay off (the infant-industry argument, {{lesson:4.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Retaliation and alternatives. Other countries may answer with tariffs on this country's exports, so jobs are lost elsewhere. A production subsidy ({{lesson:4.4}}) also protects producers without raising consumer prices, but it costs the government money."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, washing machines in the United States. In early 2018 the US put \"safeguard\" tariffs on imported washing machines. A study in the American Economic Review (2020) estimated that washer prices rose by about 12%, and untaxed dryers, bought with them, by a similar amount."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, steel and retaliation. In 2018 the US put tariffs of 25% on imported steel and 10% on aluminium. On 22 June 2018 the European Union answered with tariffs on about €2.8 billion of US goods, including bourbon whiskey and motorcycles, so US exporters lost."
+        },
+        {
+          "type": "example",
+          "id": "ex-tariff-evaluate-15",
+          "question": "Using real-world examples, evaluate the effects of a tariff on the different stakeholders in the country that imposes it. [15]",
+          "steps": [
+            "Plan. Define tariff and stakeholder. Tariff diagram with areas a to d: consumers lose a + b + c + d, producers gain a, the government gains c, welfare loss b + d.",
+            "Plan, evaluation: the 2018 US washing-machine tariff; elasticities, short run versus long run, retaliation. Top band (13–15): real-world examples developed, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: the gains to producers can be small next to the losses of consumers. After the 2018 US tariffs on imported washing machines, prices rose by about 12%. A 2020 study estimated about 1,800 jobs created, but at roughly 815,000 dollars a year each to consumers: about 1.5 billion dollars a year in all, against tariff revenue of about 82 million dollars. Workers in the protected industry gained in the short run, but in the long run sheltered firms have less incentive to cut costs, and trading partners may retaliate, as the EU did after the 2018 US steel tariffs. (Top band: a real-world example developed to support balanced evaluation.)\n\nJudgement: on balance, a tariff helps a narrow group of producers and workers at the larger expense of consumers, input users and exporters, and leaves a welfare loss. It is most defensible as a temporary measure for an infant industry. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "producer gains small vs consumer losses; washing machine example with jobs and cost per job; short run vs long run; retaliation; judgement: welfare loss usually outweighs gains, defensible only as temporary",
+            "requires": [
+              "washing machines",
+              "consumers",
+              "short run",
+              "long run",
+              "retaliate",
+              "on balance",
+              "welfare loss"
+            ],
+            "forbids": [
+              "demand falls",
+              "everyone gains"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A Paper 2 (g) answer must quote the text and use it as evidence. An invented extract:"
+        },
+        {
+          "type": "text",
+          "text": "Text C (invented). In 2025 Dravonia put a 30% tariff on imported solar panels, which had supplied four-fifths of its market. A year later, the country's two panel makers had hired 900 more workers. But the average price of a home solar system had risen by 14%, and new household installations had fallen by a fifth. Kelmar, the main buyer of Dravonia's fruit exports, says it is considering a tariff of its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-tariff-p2g-solar",
+          "question": "Using information from Text C and your knowledge of economics, evaluate Dravonia's tariff on imported solar panels. [15]",
+          "steps": [
+            "Plan. Define tariff. Diagram: the tariff diagram, tied to the text: price up to Pw + t (14%), domestic output up (900 jobs), consumption down (a fifth), imports squeezed.",
+            "Plan, evaluation: stakeholders (panel makers and their workers, households, the government, fruit exporters), PED, retaliation, sustainability. Top band (13–15): the text used as evidence for a reasoned argument, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: Text C shows the tariff protecting domestic producers: the two panel makers hired 900 more workers as the higher price caused an increase in quantity supplied. Households lost: systems cost 14% more and installations fell by a fifth. If nothing else changed, this fall in quantity demanded is larger in percentage terms than the price rise, so demand looks price elastic, household spending on systems fell and the consumption triangle (area d) is large. Fewer home systems also slow the switch to renewable energy, a cost to sustainability. And Kelmar's threatened tariff could cost jobs among Dravonia's fruit exporters. (Top band: the text used as evidence for balanced evaluation across stakeholders.)\n\nJudgement: the tariff saves a few hundred jobs, but the losses to households, clean energy and, if Kelmar retaliates, fruit exporters look larger. Unless the panel makers are an infant industry that will soon compete at the world price, a production subsidy would protect them without raising household prices, though it costs the government money. (Top band: a judgement supported by the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "text: 900 jobs = increase in quantity supplied; price +14%, installations down a fifth = fall in quantity demanded, demand price elastic, spending falls, large area d; sustainability cost; Kelmar retaliation threatens fruit exporters; judgement: losses outweigh gains, production subsidy better unless infant industry",
+            "requires": [
+              "Text C",
+              "900",
+              "14%",
+              "a fifth",
+              "fall in quantity demanded",
+              "price elastic",
+              "sustainability",
+              "Kelmar",
+              "Judgement",
+              "production subsidy",
+              "Top band"
+            ],
+            "forbids": [
+              "demand falls",
+              "demand is price inelastic",
+              "supply shifts left",
+              "everyone gains",
+              "foreign producers receive the higher price"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-best-point",
+          "prompt": "A student argues that a tariff on imported steel will protect jobs. Which point evaluates this argument best?",
+          "hint": "Evaluation weighs the claim against a cost or condition it ignores.",
+          "options": [
+            {
+              "text": "Trading partners may retaliate, costing jobs in export industries.",
+              "correct": true
+            },
+            {
+              "text": "The tariff raises the price of steel to Pw + t.",
+              "correct": false
+            },
+            {
+              "text": "Domestic steel output rises from Q₁ to Q₂.",
+              "correct": false
+            },
+            {
+              "text": "The government collects tariff revenue on steel.",
+              "correct": false
+            }
+          ],
+          "explain": "The other three only restate the analysis. Retaliation questions whether jobs are saved overall, which is evaluation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Trading partners may retaliate, costing jobs in export industries."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: tariff (small importing country). Axes Price and Quantity; Ddomestic, Sdomestic, Sworld at Pw and Sworld + tariff at Pw + t. The price rises to Pw + t, domestic output rises (Q₁ to Q₂), consumption falls (Q₄ to Q₃) and imports shrink."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A tariff in a small importing country: consumers pay more and buy less, domestic producers sell more at a higher price, the government gains revenue, foreign producers still get Pw but sell less, and welfare falls."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Tariff revenue = tariff per unit × imports after the tariff. In a small importing country with straight-line curves, welfare loss = ½ × tariff × rise in domestic output + ½ × tariff × fall in consumption."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Shifting domestic supply or demand when you draw a tariff, or writing \"demand falls\". Only Sworld moves, up to Sworld + tariff; the higher price causes movements along Sdomestic and Ddomestic (a fall in quantity demanded).",
+    "Saying foreign producers receive the higher price. In a small country they still receive Pw and the tariff goes to the government; they lose by selling fewer units.",
+    "Counting only one welfare-loss triangle. The welfare loss is area b (inefficient domestic production) plus area d (consumption given up).",
+    "HL: Working out tariff revenue on the imports before the tariff, or on all consumption. Revenue = tariff per unit × imports after the tariff."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using a tariff diagram, explain\" [4]: the top band needs an accurate diagram and a written explanation that refers to it. A diagram or an explanation alone stays in the 1–2 band.",
+    "Paper 1 (b) and Paper 2 (g) [15]: \"evaluate\" a tariff stakeholder by stakeholder, weigh short-run gains against long-run costs, and end with a judgement. Paper 1 (b) needs a real-world example developed in context; Paper 2 (g) needs the text's figures quoted as evidence.",
+    "HL: in \"calculate\" questions on a tariff diagram, write which area you are working out and its formula before the answer, and give units."
+  ],
+  "readingMinutes": 31
+}

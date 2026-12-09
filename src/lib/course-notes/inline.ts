@@ -3,7 +3,8 @@ export type InlineNode =
   | { kind: "text"; value: string }
   | { kind: "math"; tex: string }
   | { kind: "term"; id: string; label: string }
-  | { kind: "lesson"; item: string };
+  | { kind: "lesson"; item: string }
+  | { kind: "code"; value: string };
 
 const TERM = /^\[\[([a-z0-9-]+)\|([^\]|]+)\]\]/;
 const LESSON = /^\{\{lesson:(\d+(?:\.\d+)+)\}\}/;
@@ -20,6 +21,14 @@ export function parseInline(text: string): InlineNode[] {
     if (rest.startsWith("\\$")) {
       buffer += "$";
       i += 2;
+    } else if (rest[0] === "`") {
+      const end = text.indexOf("`", i + 1);
+      if (end < 0) throw new Error(`Unclosed \` at ${i}`);
+      const value = text.slice(i + 1, end);
+      if (!value.trim()) throw new Error(`Empty code at ${i}`);
+      flush();
+      nodes.push({ kind: "code", value });
+      i = end + 1;
     } else if (rest[0] === "$") {
       let end = i + 1;
       while (end < text.length && text[end] !== "$") end += text[end] === "\\" ? 2 : 1;

@@ -1,0 +1,964 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.1",
+  "slug": "types-of-machine-learning",
+  "title": "Types of machine learning",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[machine-learning|Machine learning]] lets a computer learn patterns from data instead of following rules a programmer wrote. The approaches differ in what they learn from: labelled examples (supervised), unlabelled data (unsupervised), rewards for actions (reinforcement), raw data through many layers (deep), or a [[model|model]] already trained on another task (transfer).",
+  "goals": [
+    {
+      "text": "Explain how machine learning differs from hand-written rules, and what [[training-data|training data]] and a model are.",
+      "bullets": [
+        "A4.1.1"
+      ]
+    },
+    {
+      "text": "Distinguish [[supervised-learning|supervised]] and [[unsupervised-learning|unsupervised learning]], and describe the steps to build a supervised model.",
+      "bullets": [
+        "A4.1.1"
+      ]
+    },
+    {
+      "text": "Describe [[reinforcement-learning|reinforcement learning]] and justify when it beats supervised learning.",
+      "bullets": [
+        "A4.1.1"
+      ]
+    },
+    {
+      "text": "Describe [[deep-learning|deep learning]] and [[transfer-learning|transfer learning]], with their strengths and limits.",
+      "bullets": [
+        "A4.1.1"
+      ]
+    },
+    {
+      "text": "Match applications, such as market basket analysis, medical imaging and robot navigation, to the approach that suits them.",
+      "bullets": [
+        "A4.1.1"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "supervised vs unsupervised learning",
+    "reinforcement learning examples",
+    "what is transfer learning",
+    "deep learning explained",
+    "types of machine learning IB",
+    "AI vs machine learning"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-hard-to-write-rules",
+      "prompt": "Which task is easy for people but very hard to write exact rules for?",
+      "hint": "Could you list every rule you use to do it?",
+      "options": [
+        {
+          "text": "recognising a friend's face in a photo",
+          "correct": true
+        },
+        {
+          "text": "adding up a column of prices",
+          "correct": false
+        },
+        {
+          "text": "sorting names into alphabetical order",
+          "correct": false
+        },
+        {
+          "text": "converting miles to kilometres",
+          "correct": false
+        }
+      ],
+      "explain": "The others follow exact rules. Faces vary with angle, light and expression.",
+      "verify": {
+        "kind": "choice",
+        "truth": "recognising a friend's face in a photo"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-weather-forecast",
+      "prompt": "A weather app says there is an 80% chance of rain tomorrow. What is that figure?",
+      "hint": "Can anyone know tomorrow's weather for certain?",
+      "options": [
+        {
+          "text": "a prediction from today's conditions and past weather data",
+          "correct": true
+        },
+        {
+          "text": "a measurement of tomorrow's rain",
+          "correct": false
+        },
+        {
+          "text": "a fixed rule the app always follows",
+          "correct": false
+        }
+      ],
+      "explain": "Tomorrow can't be measured yet. It is predicted from today's conditions and past data.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a prediction from today's conditions and past weather data"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "basics",
+      "heading": "AI, machine learning and models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Try writing rules that tell a cat photo from a dog photo. Pointy ears? Some dogs have them. [[machine-learning|Machine learning]] skips the rules and learns from labelled photos."
+        },
+        {
+          "type": "definition",
+          "term": "artificial intelligence (AI)",
+          "statement": "The field of computer science that builds systems able to do tasks that normally need human intelligence, such as recognising images or speech, understanding language and making decisions.",
+          "plain": "Computers doing things that seem to need a thinking person."
+        },
+        {
+          "type": "definition",
+          "term": "machine learning",
+          "statement": "The part of AI in which algorithms learn patterns from data, so that a model can make predictions or decisions about new inputs without being explicitly programmed with a rule for each case.",
+          "plain": "The computer works out the rules from examples."
+        },
+        {
+          "type": "text",
+          "text": "Not all [[artificial-intelligence|AI]] learns. A chess program that only follows rules written by its programmers is AI, but not machine learning. Deep learning, later in this lesson, is one part of machine learning."
+        },
+        {
+          "type": "definition",
+          "term": "training data",
+          "statement": "The set of examples a learning algorithm uses to build a model. How accurate and fair the model is depends on how complete, correct and representative this data is.",
+          "plain": "The examples the computer learns from."
+        },
+        {
+          "type": "definition",
+          "term": "model",
+          "statement": "The result of training a machine learning algorithm on data: the learned patterns that take a new input and produce a prediction or decision.",
+          "plain": "What the computer has learned, ready to use."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-train-then-use",
+          "alt": "Flow diagram with five boxes. In the top row, a box labelled training data (many examples) has an arrow pointing right to a box labelled learning algorithm. An arrow labelled produces points down from the learning algorithm to a box labelled model. In the bottom row, a box labelled new input (never seen before) has an arrow pointing right to the model, and an arrow points right from the model to a box labelled prediction or decision.",
+          "caption": "Top row: training. Bottom row: using the trained model on new inputs."
+        },
+        {
+          "type": "text",
+          "text": "A [[model|model]] only knows what its [[training-data|training data]] showed it. A face-recognition model trained mostly on one age group errs more on others ({{lesson:4.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-ml-handwriting",
+          "question": "A postal service wants software that reads handwritten postcodes. Explain why machine learning is more suitable than writing the recognition rules by hand. [3]",
+          "steps": [
+            "Say why hand-written rules fail: what varies too much?",
+            "Say what machine learning uses instead, and why that copes with new handwriting."
+          ],
+          "answer": "Handwriting varies so much between people that a programmer could not write explicit rules covering every way each character can be written. Machine learning instead trains a model on many example images, each labelled with the correct characters. The model learns the patterns itself, so it can read handwriting it has never seen and can be retrained with more examples to improve.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "too much variation for hand-written rules; trains on labelled example images; learns patterns so it generalises to unseen handwriting",
+            "requires": [
+              [
+                "explicit rules",
+                "rules by hand"
+              ],
+              [
+                "example images",
+                "examples"
+              ],
+              [
+                "learns the patterns",
+                "learns patterns"
+              ],
+              [
+                "never seen",
+                "new handwriting"
+              ]
+            ],
+            "forbids": [
+              "programmer writes the rules for the model"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-is-model",
+          "prompt": "A music app's algorithm is trained on millions of past listening histories, then suggests songs from yours. Which part is the model?",
+          "hint": "Which part did training produce?",
+          "options": [
+            {
+              "text": "the trained program that turns a listening history into suggestions",
+              "correct": true
+            },
+            {
+              "text": "the millions of past listening histories",
+              "correct": false
+            },
+            {
+              "text": "the songs suggested to you",
+              "correct": false
+            },
+            {
+              "text": "your own listening history",
+              "correct": false
+            }
+          ],
+          "explain": "The past histories are training data, yours is the new input and the songs are the output. The model is what training produced.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the trained program that turns a listening history into suggestions"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ai-not-ml",
+          "prompt": "A sat-nav finds the fastest route with a search algorithm written entirely by its programmers. Its choices never change with experience. How should it be described?",
+          "hint": "Does it learn anything from data?",
+          "options": [
+            {
+              "text": "AI, but not machine learning",
+              "correct": true
+            },
+            {
+              "text": "machine learning, because it makes decisions",
+              "correct": false
+            },
+            {
+              "text": "deep learning, because its search is complex",
+              "correct": false
+            },
+            {
+              "text": "reinforcement learning, because it chooses actions",
+              "correct": false
+            }
+          ],
+          "explain": "Route-finding needs intelligence, so it is AI. It learns nothing from data, so it isn't machine learning of any kind.",
+          "verify": {
+            "kind": "choice",
+            "truth": "AI, but not machine learning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supervised",
+      "heading": "Supervised learning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A child learns fruit names from flashcards with the answer on the back. Soon they can name fruit they have never seen."
+        },
+        {
+          "type": "definition",
+          "term": "supervised learning",
+          "statement": "Machine learning in which the model is trained on labelled data, where each input comes with its correct output, so that it learns to predict the output for new inputs.",
+          "plain": "Learning from examples that come with the answers."
+        },
+        {
+          "type": "text",
+          "text": "The correct output is the label. A [[supervised-learning|supervised]] model predicts a category (spam or not) or a number (a flat's rent). To build one:"
+        },
+        {
+          "type": "text",
+          "text": "1. Collect many examples and label each with its correct output."
+        },
+        {
+          "type": "text",
+          "text": "2. Split the labelled data into a training set and a test set. The model never sees the test set during training."
+        },
+        {
+          "type": "text",
+          "text": "3. Train the model on the training set."
+        },
+        {
+          "type": "text",
+          "text": "4. Run it on the test set and compare its predictions with the true labels to measure its accuracy."
+        },
+        {
+          "type": "text",
+          "text": "5. If it is not accurate enough, add data or change settings and repeat from step 3. Then use it on new, unlabelled inputs."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Labelling takes people's time and often expert knowledge, so it is slow and costly. Wrong or biased labels are learned too."
+        },
+        {
+          "type": "example",
+          "id": "ex-steps-supervised",
+          "question": "A recycling plant wants a camera system that sorts items on a conveyor belt into plastic, glass, metal or paper. Describe the steps to create a supervised learning model for this task. [5]",
+          "steps": [
+            "Start with the data: where do the labels come from?",
+            "Then split, train and test, one step per sentence.",
+            "Finish with the loop (improve and retrain) and using the model on new items."
+          ],
+          "answer": "Photos of many items on the belt are collected, and a person labels each photo with its correct material. The labelled photos are split into a training set and a test set that the model does not see during training. The model is trained on the training set, learning which patterns in a photo go with each label. It is then run on the test set, and its predictions are compared with the true labels to measure its accuracy. If the accuracy is too low, more labelled photos are added or the settings are changed and the model is retrained, and once it is accurate enough it sorts new items on the belt.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "collect and label photos; split into training and test sets; train; test against true labels for accuracy; improve and retrain, then use on new items",
+            "requires": [
+              [
+                "labels each",
+                "labelled"
+              ],
+              "training set",
+              "test set",
+              "trained on",
+              "accuracy",
+              [
+                "retrained",
+                "repeat"
+              ],
+              [
+                "new items",
+                "new photos"
+              ]
+            ],
+            "forbids": [
+              "unlabelled photos are used for training",
+              "tested on the training set"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loan-type",
+          "prompt": "A bank has records of 50,000 past loans, each marked repaid or not repaid. It wants to predict whether a new applicant will repay. Which approach fits best?",
+          "hint": "Does the data already hold the answer you want to predict?",
+          "options": [
+            {
+              "text": "supervised learning",
+              "correct": true
+            },
+            {
+              "text": "unsupervised learning, because it finds groups",
+              "correct": false
+            },
+            {
+              "text": "reinforcement learning, because it learns from rewards",
+              "correct": false
+            },
+            {
+              "text": "transfer learning, because loans are a related task",
+              "correct": false
+            }
+          ],
+          "explain": "Each loan is labelled, so the bank trains on input–output pairs. Groups don't predict repayment, nothing acts for a reward, and no related trained model is mentioned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supervised learning"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-test-set",
+          "prompt": "A student tests a model on the photos it was trained on and gets 99% accuracy. Why is this figure not trustworthy?",
+          "hint": "What should a test tell you about new photos?",
+          "options": [
+            {
+              "text": "the model may have memorised those photos, so it says little about new ones",
+              "correct": true
+            },
+            {
+              "text": "accuracy can only be measured on unlabelled photos",
+              "correct": false
+            },
+            {
+              "text": "testing a model changes its labels",
+              "correct": false
+            }
+          ],
+          "explain": "It must be tested on labelled photos it didn't train on. Accuracy needs labels, and testing changes nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the model may have memorised those photos, so it says little about new ones"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you build supervised models that classify: K-nearest neighbours and decision trees.",
+          "lesson": "4.6"
+        }
+      ]
+    },
+    {
+      "id": "unsupervised",
+      "heading": "Unsupervised learning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tip a jar of mixed buttons onto a table and sort them into piles. Nobody named the piles; you grouped them by size and colour yourself."
+        },
+        {
+          "type": "definition",
+          "term": "unsupervised learning",
+          "statement": "Machine learning in which the model is trained on unlabelled data and finds patterns or structure in it by itself, such as groups of similar items or items that often occur together.",
+          "plain": "Learning from data that comes with no answers."
+        },
+        {
+          "type": "text",
+          "text": "[[unsupervised-learning|Unsupervised learning]] still has data and still trains; only the labels are missing. Three common jobs:"
+        },
+        {
+          "type": "text",
+          "text": "Grouping (clustering). Put similar items together, such as customers with similar buying habits."
+        },
+        {
+          "type": "text",
+          "text": "Finding links (association). Find items that often occur together, such as products bought in the same shop visit."
+        },
+        {
+          "type": "text",
+          "text": "Spotting the unusual. Learn what normal data looks like, then flag what doesn't fit, such as an odd card payment."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. No labelling, so huge data sets are cheap to use, and it finds patterns nobody looked for. Limits. With no correct answers, accuracy is hard to measure, and people must interpret each group."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-sup-unsup",
+          "question": "Distinguish between supervised learning and unsupervised learning. [4]",
+          "steps": [
+            "Make each point about both types, joined by \"whereas\".",
+            "Cover the data, what each produces and how results are checked; end with an example of each."
+          ],
+          "answer": "Supervised learning trains on labelled data, where each input has a known correct output, whereas unsupervised learning trains on unlabelled data with no outputs given. Supervised learning learns to predict the label of a new input, whereas unsupervised learning finds its own structure, such as groups of similar items. A supervised model's accuracy can be measured against known labels, whereas an unsupervised model has no correct answers to check its results against. For example, supervised learning suits spotting disease on scans that doctors have labelled, whereas unsupervised learning suits finding groups of similar shoppers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "labelled versus unlabelled data; predicts labels versus finds its own structure; accuracy measurable versus no correct answers; an example of each",
+            "requires": [
+              "labelled data",
+              "unlabelled data",
+              "whereas",
+              "predict",
+              [
+                "groups",
+                "structure"
+              ],
+              [
+                "correct answers",
+                "known labels"
+              ],
+              "for example"
+            ],
+            "forbids": [
+              "unsupervised learning uses no data",
+              "unsupervised learning needs no training"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cluster-output",
+          "prompt": "A streaming service runs unsupervised learning on its viewers' habits, with no groups named in advance. What does the model produce?",
+          "hint": "Where would the group names come from?",
+          "options": [
+            {
+              "text": "groups of viewers with similar habits, which people then interpret",
+              "correct": true
+            },
+            {
+              "text": "a label for each viewer, chosen from a list it was given",
+              "correct": false
+            },
+            {
+              "text": "a reward score for each viewer",
+              "correct": false
+            }
+          ],
+          "explain": "With no labels it can only group similar viewers. A given list of labels means supervised learning; rewards mean reinforcement learning.",
+          "verify": {
+            "kind": "choice",
+            "truth": "groups of viewers with similar habits, which people then interpret"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fraud-type",
+          "prompt": "A card company wants to flag unusual payments. It has millions of past payments, but almost none are marked as fraud. Which approach fits?",
+          "hint": "What can a model learn when almost nothing is labelled?",
+          "options": [
+            {
+              "text": "unsupervised learning, flagging payments unlike the usual pattern",
+              "correct": true
+            },
+            {
+              "text": "supervised learning, because it needs no labels",
+              "correct": false
+            },
+            {
+              "text": "reinforcement learning, because each payment earns a reward",
+              "correct": false
+            }
+          ],
+          "explain": "It learns what normal payments look like and flags the rest. Supervised learning needs labels, which hardly exist here; payments aren't actions taken for a reward.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unsupervised learning, flagging payments unlike the usual pattern"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you see how clustering forms groups and how to read association rules.",
+          "lesson": "4.8"
+        }
+      ]
+    },
+    {
+      "id": "reinforcement",
+      "heading": "Reinforcement learning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dog sits and gets a treat; it jumps on the sofa and hears \"no\". Nobody gave it a list of right answers, yet it learns which actions pay off."
+        },
+        {
+          "type": "definition",
+          "term": "reinforcement learning",
+          "statement": "Machine learning in which an agent learns by trial and error: it takes actions in an environment, receives rewards for good outcomes and penalties for bad ones, and learns the actions that earn the most reward over time.",
+          "plain": "Learning by doing, from rewards and penalties."
+        },
+        {
+          "type": "text",
+          "text": "The agent is the learner that makes decisions, such as a robot. The environment is everything it acts on: a room, a road, a game board."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-rl-loop",
+          "alt": "Cycle diagram of reinforcement learning with four boxes joined by arrows in a loop. Box 1, the agent observes the current state of the environment. An arrow points right to box 2, the agent chooses and takes an action. An arrow points down to box 3, the environment changes to a new state. An arrow points left to box 4, the agent receives a reward or a penalty and updates its choices. An arrow labelled repeat points up from box 4 back to box 1."
+        },
+        {
+          "type": "text",
+          "text": "Unlike supervised learning, there is no labelled data set: the agent makes its own experience. The feedback is a score, never the correct action. The reward may come long after the actions that earned it."
+        },
+        {
+          "type": "text",
+          "text": "Limits. [[reinforcement-learning|Reinforcement learning]] needs a huge number of tries, so agents often train in simulation first. Mistakes while learning can be costly or unsafe. A badly chosen reward teaches the wrong behaviour."
+        },
+        {
+          "type": "example",
+          "id": "ex-justify-rl-robot",
+          "question": "A delivery robot carries parcels across a university campus, where paths are blocked by events and crowds that change every day. Justify the use of reinforcement learning rather than supervised learning to teach the robot its routes. [4]",
+          "steps": [
+            "What data would supervised learning need here?",
+            "Describe the reward and penalty, then link them to the changing campus."
+          ],
+          "answer": "The campus changes every day, so no fixed labelled data set could show the correct route for every situation the robot will meet. With reinforcement learning, the robot tries routes and receives a reward when a parcel arrives quickly and a penalty when it is blocked or late. It keeps updating its choices from this feedback while it works, so it adapts to new obstacles without people retraining it. Supervised learning would need a person to label the right move for each possible layout, which is impractical.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no fixed labelled data set covers a changing campus; robot tries routes, gets rewards and penalties; keeps updating so it adapts; labelling every layout is impractical",
+            "requires": [
+              [
+                "labelled data set",
+                "labelled data"
+              ],
+              "reward",
+              "penalty",
+              [
+                "keeps updating",
+                "adapts"
+              ],
+              "impractical"
+            ],
+            "forbids": [
+              "the robot is given the correct route"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delayed-reward",
+          "prompt": "A program learns a board game by reinforcement learning. Its only feedback is a reward when it wins, about 60 moves in. What makes this hard?",
+          "hint": "Which of its moves earned the win?",
+          "options": [
+            {
+              "text": "the reward comes long after the moves that earned it",
+              "correct": true
+            },
+            {
+              "text": "it has no labelled data set, so it cannot learn",
+              "correct": false
+            },
+            {
+              "text": "it is told the best move after every turn",
+              "correct": false
+            }
+          ],
+          "explain": "One reward is shared among 60 moves, so it needs many games to see which moves helped. It never needs labels, and nobody tells it the best move.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reward comes long after the moves that earned it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-robot-arm-type",
+          "prompt": "Engineers want a robot arm to learn to grip objects of new shapes. Nobody can list the correct grip for every shape, but a sensor reports whether each grip held. Which approach fits?",
+          "hint": "Is the feedback a correct answer, or a score for what the arm just did?",
+          "options": [
+            {
+              "text": "reinforcement learning",
+              "correct": true
+            },
+            {
+              "text": "supervised learning",
+              "correct": false
+            },
+            {
+              "text": "unsupervised learning",
+              "correct": false
+            }
+          ],
+          "explain": "The arm acts and gets a score, so it learns by trial and error. Supervised learning would need the correct grip for every shape.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reinforcement learning"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you add states, policy, cumulative reward, and exploration versus exploitation.",
+          "lesson": "4.9"
+        }
+      ]
+    },
+    {
+      "id": "deep-transfer",
+      "heading": "Deep learning and transfer learning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You recognise a friend across a street without listing features: edges, then shapes, then a face. Deep learning builds up understanding in layers the same way."
+        },
+        {
+          "type": "definition",
+          "term": "deep learning",
+          "statement": "Machine learning that uses artificial neural networks with many layers between the input and the output. Each layer learns features from the output of the layer before, so the model can learn complex patterns directly from raw data such as images, sound or text.",
+          "plain": "Learning in many layers, from simple features up to complex ones."
+        },
+        {
+          "type": "text",
+          "text": "A neural network is layers of simple connected units, loosely inspired by the brain. In an image model, early layers find edges, later layers shapes and then whole objects. Nobody tells it which features to use."
+        },
+        {
+          "type": "text",
+          "text": "[[deep-learning|Deep learning]] describes the model's structure, not its feedback. A deep model can be trained in a supervised, unsupervised or reinforcement way."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Trained from scratch, it needs very large data sets and a lot of computing power, usually GPUs ({{lesson:4.2}}). It is hard to explain why it gave an output: it works like a black box."
+        },
+        {
+          "type": "example",
+          "id": "ex-deep-loans",
+          "question": "A bank is considering deep learning to decide which loan applications to accept. Outline two limitations of deep learning for this purpose. [4]",
+          "steps": [
+            "Limitation 1: can the bank explain a decision, and why does that matter?",
+            "Limitation 2: what does training need, and what does it cost?"
+          ],
+          "answer": "A deep learning model is hard to interpret, so the bank may not be able to explain why it refused a particular applicant. Applicants and regulators expect a reason for a refusal, so an unexplained decision may be seen as unfair or be unacceptable. Deep learning also needs a very large set of past loan records to learn from. Training on that much data needs a lot of computing power, which raises the bank's costs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hard to interpret so refusals can't be explained, which matters for fairness; needs very large data and much computing power, raising costs",
+            "requires": [
+              [
+                "hard to interpret",
+                "black box"
+              ],
+              [
+                "explain why",
+                "reason"
+              ],
+              [
+                "very large",
+                "large set"
+              ],
+              "computing power",
+              "costs"
+            ],
+            "forbids": [
+              "deep learning needs no data"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deep-and-supervised",
+          "prompt": "A company trains a 12-layer neural network to predict house prices from past sales, each with its selling price. Which description fits?",
+          "hint": "One word describes the structure; another the data it learns from.",
+          "options": [
+            {
+              "text": "deep learning trained by supervised learning",
+              "correct": true
+            },
+            {
+              "text": "deep learning only, because deep learning is a separate type",
+              "correct": false
+            },
+            {
+              "text": "unsupervised learning, because the network has many layers",
+              "correct": false
+            }
+          ],
+          "explain": "Many layers make it deep; the selling prices are labels, so training is supervised. Layer count says nothing about labels.",
+          "verify": {
+            "kind": "choice",
+            "truth": "deep learning trained by supervised learning"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Training a big image model from scratch can take millions of labelled photos. A small clinic has a few hundred."
+        },
+        {
+          "type": "definition",
+          "term": "transfer learning",
+          "statement": "Reusing a model already trained on one task, usually with a large data set, as the starting point for a related task, then fine-tuning it with a smaller data set for the new task.",
+          "plain": "Start from a model that already knows something similar."
+        },
+        {
+          "type": "text",
+          "text": "[[transfer-learning|Transfer learning]] works because a trained model's early layers have learned general features, such as edges in images or word meanings in text. Usually only the last layers are retrained on the new data."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. Far less labelled data, training time and computing power. Limits. The tasks must be related, and any bias in the original training data carries over."
+        },
+        {
+          "type": "example",
+          "id": "ex-transfer-vet",
+          "question": "A small vet clinic has 800 X-ray images of dogs' legs, each labelled by a vet as fractured or not fractured. Explain how transfer learning could help the clinic build an accurate model. [4]",
+          "steps": [
+            "Why can't the clinic train a deep model from scratch?",
+            "What does it start from, which part is retrained, and what does it save?"
+          ],
+          "answer": "800 labelled images are too few to train a deep learning model from scratch to a high accuracy. With transfer learning, the clinic starts from a model already trained on millions of general images, whose early layers already detect edges, textures and shapes. Only the final layers are then fine-tuned on the 800 labelled X-rays, so that the model learns to recognise fractures. This needs far less data, training time and computing power than starting from nothing, so a small clinic can afford it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "too few images to train from scratch; start from a pre-trained model whose early layers detect general features; fine-tune final layers on the X-rays; saves data, time and computing power",
+            "requires": [
+              [
+                "too few",
+                "not enough"
+              ],
+              [
+                "already trained",
+                "pre-trained"
+              ],
+              [
+                "fine-tuned",
+                "retrained"
+              ],
+              "less data",
+              [
+                "training time",
+                "computing power"
+              ]
+            ],
+            "forbids": [
+              "copies the data",
+              "no labelled images are needed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-transfer-advantage",
+          "prompt": "A small firm fine-tunes a language model, already trained on vast amounts of web text, to sort its emails into urgent and not urgent, using 2,000 labelled emails. What is the main advantage?",
+          "hint": "Compare it with training from nothing.",
+          "options": [
+            {
+              "text": "it needs far fewer labelled emails than training from scratch",
+              "correct": true
+            },
+            {
+              "text": "it needs no labelled emails at all",
+              "correct": false
+            },
+            {
+              "text": "it copies the web text into the firm's data",
+              "correct": false
+            },
+            {
+              "text": "no bias can carry over from the original model",
+              "correct": false
+            }
+          ],
+          "explain": "The model already understands language, so a few thousand labels are enough. Some labels are still needed, no data is copied, and bias can carry over.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it needs far fewer labelled emails than training from scratch"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you look inside neural networks: perceptrons and their input, hidden and output layers.",
+          "lesson": "4.11"
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "heading": "Matching applications to approaches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Approach} & \\text{Learns from} & \\text{Feedback} & \\text{Typical application} \\\\ \\hline \\text{Supervised} & \\text{labelled data} & \\text{correct answers} & \\text{medical imaging} \\\\ \\text{Unsupervised} & \\text{unlabelled data} & \\text{none} & \\text{market basket analysis} \\\\ \\text{Reinforcement} & \\text{its own actions} & \\text{rewards and penalties} & \\text{robot navigation} \\\\ \\text{Deep} & \\text{raw data through many layers} & \\text{any of the three} & \\text{object detection} \\\\ \\text{Transfer} & \\text{a pre-trained model plus a small data set} & \\text{usually labels} & \\text{sentiment analysis} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Market basket analysis. Finds products often bought together, to plan shelves or offers. Unsupervised."
+        },
+        {
+          "type": "text",
+          "text": "Medical imaging diagnostics. Spots signs of disease on scans. Supervised deep learning, often by transfer learning, as labelled scans are scarce."
+        },
+        {
+          "type": "text",
+          "text": "Natural language processing (NLP). Computers understanding and producing human language, as in translation and chatbots. Deep learning, often fine-tuned from a pre-trained language model."
+        },
+        {
+          "type": "text",
+          "text": "Object detection and classification. Finds and names objects in an image, such as pedestrians for a self-driving car. Supervised deep learning."
+        },
+        {
+          "type": "text",
+          "text": "Robotics navigation. Moves a robot to a goal around obstacles. Reinforcement learning, often trained in a simulation first."
+        },
+        {
+          "type": "text",
+          "text": "Sentiment analysis. Decides whether text, such as a review, is positive, negative or neutral. Supervised learning on labelled text, often by transfer learning."
+        },
+        {
+          "type": "example",
+          "id": "ex-wildlife-photos",
+          "question": "A wildlife charity has 50,000 photos from motion-triggered cameras in a forest. Volunteers have labelled 1,500 of them with the species shown. The charity wants software to label the rest. Discuss the use of supervised deep learning with transfer learning for this task. [6]",
+          "steps": [
+            "Say why each part fits: supervised (labels), deep (photos), transfer (how many labels).",
+            "Give a benefit, turn with \"However\" to two risks, then judge with a condition."
+          ],
+          "answer": "Supervised learning fits because the 1,500 volunteer labels give examples with a known correct species. Photos are complex raw data, so a deep learning model is needed to learn features such as body shape and fur pattern by itself. 1,500 photos are too few to train a deep model from scratch, so transfer learning lets the charity start from a model pre-trained on general images and fine-tune it. This cuts the data, time and computing power needed, which suits a charity's small budget. However, rare species may have only a few labelled photos, so the model may often mislabel them, and any mistakes in the volunteers' labels are learned too. Overall the approach is suitable, provided people check a sample of the model's labels, especially for rare species.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "labels make it supervised; photos need deep learning; few labels make transfer learning useful; cheaper for a charity; however rare species and label errors; suitable if people check a sample",
+            "requires": [
+              [
+                "known correct",
+                "labels"
+              ],
+              "deep learning",
+              [
+                "pre-trained",
+                "already trained"
+              ],
+              "fine-tune",
+              "budget",
+              "however",
+              "rare species",
+              [
+                "overall",
+                "suitable"
+              ]
+            ],
+            "forbids": [
+              "no labels are needed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reviews-type",
+          "prompt": "A games studio wants each of its 30,000 player reviews marked positive or negative. Staff have marked 3,000 by hand. Which approach fits best?",
+          "hint": "The categories are fixed, and some examples have the answer.",
+          "options": [
+            {
+              "text": "supervised learning trained on the 3,000 marked reviews",
+              "correct": true
+            },
+            {
+              "text": "unsupervised learning, because most reviews are unmarked",
+              "correct": false
+            },
+            {
+              "text": "reinforcement learning, rewarding positive reviews",
+              "correct": false
+            },
+            {
+              "text": "market basket analysis of the review words",
+              "correct": false
+            }
+          ],
+          "explain": "This is sentiment analysis with labelled examples, so it is supervised. Unsupervised learning finds unnamed groups, nothing acts for a reward, and market basket analysis finds items bought together.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supervised learning trained on the 3,000 marked reviews"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Supervised learning: trained on labelled data (inputs with their correct outputs) to predict outputs for new inputs. Unsupervised learning: trained on unlabelled data; finds its own structure, such as groups of similar customers."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reinforcement learning: an agent acts in an environment and learns by trial and error from rewards and penalties, aiming for the most reward over time; no labelled data set, e.g. robot navigation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Deep learning: many-layered neural networks that learn features from raw data; from scratch it needs large data sets and much computing power; hard to explain. It can be trained in a supervised, unsupervised or reinforcement way."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transfer learning: reuse a model trained on one task as the start for a related task, fine-tuned on a smaller data set. Saves data, time and computing power; the tasks must be related, and the original model's biases carry over."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Machine learning is the part of AI where a model learns patterns from training data instead of following hand-written rules; its quality depends on that data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that unsupervised learning uses no data or no training. It trains on data; only the labels are missing.",
+    "Listing deep learning as a rival to supervised learning. It describes the model (many layers), which can be trained in any of the three ways.",
+    "Saying a reinforcement learning agent is told the correct action. It only gets a reward or penalty after acting.",
+    "Describing transfer learning as sharing data. It reuses a trained model, fine-tuned on the new task's own data."
+  ],
+  "examTips": [
+    "\"Distinguish\" supervised and unsupervised learning (Paper 1, section A): name both in every point with \"whereas\", use the words labelled and unlabelled, and give an application of each.",
+    "\"Describe the steps\" to create a supervised model: one step per sentence, in order: collect and label, split, train, test for accuracy, improve and retrain until accurate enough, then use on new data.",
+    "\"Justify\" reinforcement learning for a scenario: say what in the scenario rules out labelled data, how rewards and penalties let the agent learn, and why supervised learning would struggle. In section B, weigh a benefit against a limit before judging."
+  ],
+  "readingMinutes": 32
+}

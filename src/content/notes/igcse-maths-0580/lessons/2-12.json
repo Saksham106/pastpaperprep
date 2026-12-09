@@ -408,6 +408,24 @@
           "text": "You can also work backwards: if you know the gradient, set $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to it and solve for $x$."
         },
         {
+          "type": "example",
+          "id": "ex-given-gradient-cubic",
+          "question": "Find the coordinates of the points on $y = x^3 - 6x^2 + 4$ where the gradient is $15$.",
+          "steps": [
+            "Differentiate: $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 12x$.",
+            "Set it equal to $15$: $3x^2 - 12x = 15$.",
+            "Rearrange and divide by $3$: $x^2 - 4x - 5 = 0$, so $(x - 5)(x + 1) = 0$.",
+            "So $x = 5$ or $x = -1$: there are two points.",
+            "Find each $y$ from the curve: $y = 125 - 150 + 4 = -21$ and $y = -1 - 6 + 4 = -3$."
+          ],
+          "answer": "$(5, -21) \\text{ and } (-1, -3)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(diff(x**3 - 6*x**2 + 4, x), 15), Eq(y, x**3 - 6*x**2 + 4)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
           "type": "definition",
           "term": "stationary point",
           "statement": "A [[stationary-point|stationary point]] is a point on a curve where the gradient is $0$, so $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$. The tangent there is horizontal.",
@@ -725,5 +743,5 @@
     "Paper 2 has no calculator, so solve $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ by factorising. Take out common factors, as in $6x^2 - 18x = 6x(x - 3)$. Never divide by $x$, or you lose the solution $x = 0$.",
     "For **draw a tangent** and **estimate** the gradient, use a ruler and show the two points you read and your division. Any value in a sensible range around the true gradient is accepted."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

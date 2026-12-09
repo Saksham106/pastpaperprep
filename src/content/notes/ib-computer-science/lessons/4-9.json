@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.9",
+  "slug": "reinforcement-learning",
+  "title": "Reinforcement learning",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "In [[reinforcement-learning|reinforcement learning]], an [[agent|agent]] learns by doing. It observes the state of its environment, takes an action and receives a [[reward|reward]], and over many tries it learns a policy that earns the most reward in total. To find that policy it must balance trying new actions against using the best one it knows.",
+  "goals": [
+    {
+      "text": "Identify the agent, environment, states, actions, rewards and policy in a given system.",
+      "bullets": [
+        "A4.3.6"
+      ]
+    },
+    {
+      "text": "Describe the loop by which an agent learns to make decisions from its interaction with the environment.",
+      "bullets": [
+        "A4.3.6"
+      ]
+    },
+    {
+      "text": "Explain the principle of cumulative reward, and calculate the total reward of an episode.",
+      "bullets": [
+        "A4.3.6"
+      ]
+    },
+    {
+      "text": "Explain the [[exploration-versus-exploitation|exploration versus exploitation]] trade-off and how an agent balances it.",
+      "bullets": [
+        "A4.3.6"
+      ]
+    },
+    {
+      "text": "Discuss a reinforcement learning system in a scenario, weighing its benefits against its limits.",
+      "bullets": [
+        "A4.3.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.7"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "reinforcement learning agent",
+    "agent environment state action reward",
+    "what is a policy in reinforcement learning",
+    "cumulative reward",
+    "exploration vs exploitation",
+    "epsilon greedy"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-rl",
+      "prompt": "Which task suits reinforcement learning best?",
+      "hint": "Which learner has no correct answers to copy, only feedback after it acts?",
+      "options": [
+        {
+          "text": "a robot arm learning to grip objects by trial and error",
+          "correct": true
+        },
+        {
+          "text": "predicting exam grades from past students' marks and grades",
+          "correct": false
+        },
+        {
+          "text": "sorting shoppers into groups when no labels are given",
+          "correct": false
+        }
+      ],
+      "explain": "The robot arm learns from feedback on its own actions. Past marks with known grades are labelled data (supervised learning), and grouping without labels is unsupervised learning. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a robot arm learning to grip objects by trial and error"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hyperparameter",
+      "prompt": "Which of these is a [[hyperparameter|hyperparameter]]?",
+      "hint": "Is it chosen by a person before training, or learned during it?",
+      "options": [
+        {
+          "text": "the number of neighbours K, chosen before training starts",
+          "correct": true
+        },
+        {
+          "text": "a weight the model learns from the training data",
+          "correct": false
+        },
+        {
+          "text": "the label the model predicts for a new input",
+          "correct": false
+        }
+      ],
+      "explain": "A hyperparameter is set before training. Weights are learned during training, and a predicted label is an output. Revise it in {{lesson:4.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number of neighbours K, chosen before training starts"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "loop",
+      "heading": "Agent, environment and the learning loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A puppy learning to sit gets a treat when it sits and nothing when it jumps up. Nobody explains the rule. It works out which actions earn treats by trying them."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:4.1}} you met [[reinforcement-learning|reinforcement learning]]. Here you see how the learning works, and the words exam questions use for each part."
+        },
+        {
+          "type": "definition",
+          "term": "agent",
+          "statement": "In reinforcement learning, the learner and decision maker: it observes the state of its environment, chooses actions using its policy, and improves that policy from the rewards it receives.",
+          "plain": "The program that does the learning and makes the choices."
+        },
+        {
+          "type": "text",
+          "text": "Environment. Everything outside the [[agent|agent]] that it interacts with, such as a game world, a building or a road network. It responds to each action by changing and by sending back feedback."
+        },
+        {
+          "type": "text",
+          "text": "State. A description of the current situation that the agent observes, such as a robot's position and the obstacles near it."
+        },
+        {
+          "type": "text",
+          "text": "Action. One of the choices the agent can make in a state, such as move forward, turn left or wait."
+        },
+        {
+          "type": "definition",
+          "term": "reward",
+          "statement": "A number the environment gives the agent after an action, positive for a good outcome and negative (a penalty) for a bad one, which tells the agent how well that action worked.",
+          "plain": "The score the agent gets for what it just did."
+        },
+        {
+          "type": "definition",
+          "term": "policy",
+          "statement": "The agent's strategy: the rule it uses to choose an action in each state. Learning means improving the policy so that it earns more reward over time.",
+          "plain": "What the agent does in each situation."
+        },
+        {
+          "type": "figure",
+          "id": "4-9-agent-loop",
+          "alt": "Diagram of the reinforcement learning loop. On the left is a box labelled Agent, with the note: its policy picks an action. On the right is a box labelled Environment. A rounded box labelled action sits at the top centre: an arrow runs up from the Agent and across into it, and a second arrow runs across from it and down into the Environment. A rounded box labelled new state and reward sits at the bottom centre: an arrow runs down from the Environment and across into it, and a second arrow runs across from it and up into the Agent. The four arrows form a clockwise loop that repeats.",
+          "caption": "The agent acts; the environment answers with a new state and a reward."
+        },
+        {
+          "type": "text",
+          "text": "1. The agent observes the current state of the environment."
+        },
+        {
+          "type": "text",
+          "text": "2. Its policy chooses an action for that state, and the agent carries it out."
+        },
+        {
+          "type": "text",
+          "text": "3. The environment changes to a new state and gives the agent a [[reward|reward]] for the action."
+        },
+        {
+          "type": "text",
+          "text": "4. The agent uses the reward to update its policy. Then the loop repeats from step 1, starting in the new state."
+        },
+        {
+          "type": "text",
+          "text": "How the update works. Many agents keep an estimate of how much reward each action leads to in each state. A result better than the estimate raises it, and a worse one lowers it. The policy favours actions with high estimates, so over many loops good actions become more likely."
+        },
+        {
+          "type": "text",
+          "text": "One run from a starting state to an end, such as reaching a goal or losing a game, is an episode. An agent may need thousands of episodes, so many are trained in a simulation before they act in the real world."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-loop",
+          "question": "Describe how a reinforcement learning agent improves its decisions through trial and error in its environment. [4]",
+          "steps": [
+            "Give one marking point per stage of the loop: state, action, reward, update.",
+            "End with why the decisions improve: the update favours what earned reward, and the loop repeats."
+          ],
+          "answer": "The agent observes the current state of its environment. Its policy chooses an action for that state, and the agent carries it out. The environment moves to a new state and gives the agent a reward, or a penalty, for the action. The agent updates its policy from the reward, so actions that lead to more cumulative reward become more likely, and the loop repeats.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "observe state; policy chooses action; environment returns new state and reward; agent updates policy and repeats",
+            "requires": [
+              [
+                "observes the current state",
+                "observes the state"
+              ],
+              [
+                "policy chooses an action",
+                "chooses an action"
+              ],
+              "new state",
+              "reward",
+              [
+                "updates its policy",
+                "updates the policy"
+              ],
+              [
+                "repeats",
+                "repeated"
+              ]
+            ],
+            "forbids": [
+              "told the correct action",
+              "labelled data"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-heating",
+          "question": "A home heating controller uses reinforcement learning to decide when to switch the heating on and off. It is rewarded when the rooms are at a comfortable temperature while people are home, and penalised for the energy it uses. Identify the agent, the environment, one state, one action and the reward in this system. [5]",
+          "steps": [
+            "Agent: whatever makes the decisions. Environment: everything it acts on and observes.",
+            "State: what the agent can measure right now. Action: one choice it can make. Reward: the score the question describes."
+          ],
+          "answer": "The agent is the controller's software, which makes the heating decisions. The environment is the house, with its rooms, the weather outside and the people living there. One state is the current room temperature, the time of day and whether anyone is home. One action is switching the heating on. The reward is a positive score for comfortable rooms while people are home, minus a penalty for the energy used.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "agent = controller software; environment = house, weather, occupants; state = temperature, time, occupancy; action = switch heating on; reward = comfort score minus energy penalty",
+            "requires": [
+              "agent is the controller",
+              "environment is the house",
+              [
+                "room temperature",
+                "temperature"
+              ],
+              "switching the heating on",
+              [
+                "penalty for the energy",
+                "minus a penalty"
+              ]
+            ],
+            "forbids": [
+              "agent is the house",
+              "environment is the controller"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-justify-rl",
+          "question": "A warehouse robot collects items from shelves for online orders. Shelves are often moved, new stock arrives every day, and workers and other robots cross its path. Justify why the robot uses reinforcement learning instead of [[supervised-learning|supervised learning]]. [3]",
+          "steps": [
+            "First point: what in this warehouse keeps changing.",
+            "Second point: how reinforcement learning copes, through rewards and penalties for the robot's own actions and an updated policy.",
+            "Third point: why supervised learning fits badly: the labelled data it needs, and what happens when the warehouse changes after training."
+          ],
+          "answer": "The warehouse keeps changing, because shelves are moved, stock arrives and people and robots cross the robot's path. With reinforcement learning, the robot learns from the rewards and penalties for its own actions, such as a reward for a quick pick and a penalty for a near-collision, and keeps updating its policy as conditions change. Supervised learning would need a labelled dataset giving the right move for every layout and situation, which is impractical to collect, and the trained model could not adapt to a new layout without being retrained.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "environment changes; agent learns from rewards and penalties on its own actions and updates its policy; supervised learning needs a labelled dataset for every situation, impractical, and cannot adapt without retraining",
+            "requires": [
+              [
+                "keeps changing",
+                "changes"
+              ],
+              [
+                "rewards and penalties",
+                "reward"
+              ],
+              [
+                "updating its policy",
+                "updates its policy"
+              ],
+              "labelled dataset",
+              [
+                "every layout and situation",
+                "every situation"
+              ],
+              "impractical",
+              [
+                "retrained",
+                "retraining"
+              ]
+            ],
+            "forbids": [
+              "told the correct action",
+              "supervised learning adapts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drone-action",
+          "prompt": "A drone uses reinforcement learning to hover steadily in gusty wind. Which of these is an action?",
+          "hint": "An action is something the agent does, not something it observes or receives.",
+          "options": [
+            {
+              "text": "increasing the speed of one rotor",
+              "correct": true
+            },
+            {
+              "text": "the drone's current height and tilt",
+              "correct": false
+            },
+            {
+              "text": "a score for each second it stays level",
+              "correct": false
+            },
+            {
+              "text": "the air and wind around the drone",
+              "correct": false
+            }
+          ],
+          "explain": "Changing a rotor's speed is a choice the drone makes. Height and tilt describe its state, the score is the reward, and the air and wind are part of the environment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "increasing the speed of one rotor"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parking-policy",
+          "prompt": "A car-parking robot has learned: \"when the ground floor is full, drive up the ramp.\" Which part of reinforcement learning is this rule?",
+          "hint": "Is it a situation, a score, or a way of choosing what to do?",
+          "options": [
+            {
+              "text": "part of its policy",
+              "correct": true
+            },
+            {
+              "text": "a reward",
+              "correct": false
+            },
+            {
+              "text": "a state",
+              "correct": false
+            },
+            {
+              "text": "the environment",
+              "correct": false
+            }
+          ],
+          "explain": "A rule that maps a state (ground floor full) to an action (drive up) is part of the policy. \"Ground floor full\" alone would be a state; a reward is a number fed back after acting; the car park is the environment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "part of its policy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cumulative",
+      "heading": "Cumulative reward",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Skipping revision tonight gives you a free evening, but a worse exam result later. Whether it was a good choice depends on the whole term, not on tonight."
+        },
+        {
+          "type": "definition",
+          "term": "cumulative reward",
+          "statement": "The total of the rewards an agent receives over an episode or over time. A reinforcement learning agent learns to maximise this total, rather than the reward for any single action.",
+          "plain": "The agent's final score, not the score for one move."
+        },
+        {
+          "type": "text",
+          "text": "Rewards are often delayed. The move that sets up a big reward later may earn nothing, or even a penalty, now. So the [[agent|agent]] judges an action by the total reward it leads to, not by the reward that comes straight after it."
+        },
+        {
+          "type": "figure",
+          "id": "4-9-two-routes",
+          "alt": "Map of rooms in a game, read from left to right. On the left is the Start room. Two routes lead from Start to the Exit on the right. The upper route: an arrow from Start to room P, labelled plus 4; an arrow from P to room Q, labelled minus 9; an arrow from Q to the Exit, labelled plus 10. The lower route: an arrow from Start to room R, labelled minus 1; an arrow from R to room T, labelled minus 1; an arrow from T to the Exit, labelled plus 10.",
+          "caption": "Each arrow shows the reward the agent receives for that move."
+        },
+        {
+          "type": "text",
+          "text": "A short-sighted agent, one that always takes the biggest next reward, goes to room P first, because $+4$ beats $-1$. That ignores the trap in room Q that comes after it."
+        },
+        {
+          "type": "example",
+          "id": "ex-route-total",
+          "question": "Use the figure above. An agent receives the reward on each arrow it follows and must get from Start to the Exit. Calculate the cumulative reward of each route, and state the cumulative reward of the route a fully trained agent takes. [3]",
+          "steps": [
+            "Upper route, through P and Q: $4 + (-9) + 10 = 5$.",
+            "Lower route, through R and T: $(-1) + (-1) + 10 = 8$.",
+            "The trained agent maximises cumulative reward, so it takes the lower route, even though its first move is a penalty. A short-sighted agent would finish with only 5."
+          ],
+          "answer": "Lower route: $\\text{cumulative reward} = 8$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Max(4 - 9 + 10, -1 - 1 + 10)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The designer chooses the rewards, and the agent maximises whatever total they produce. A small penalty for every move makes shorter routes score more, so the agent learns to be quick. A badly designed reward is still maximised, so the agent can learn behaviour nobody wanted."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-negative",
+          "question": "Explain why a reinforcement learning agent may choose an action whose immediate reward is negative. [3]",
+          "steps": [
+            "Start from what the agent is trying to maximise.",
+            "Link the penalty now to the rewards that can follow, then conclude."
+          ],
+          "answer": "The agent aims to maximise its cumulative reward, the total over the whole episode, not the reward for one action. An action with a penalty now can lead to states from which much larger rewards follow. If the total along that path is higher than along any other, the policy prefers it, as the lower route in the figure shows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "maximises cumulative (total) reward; a penalty now can lead to larger later rewards; higher total wins",
+            "requires": [
+              "cumulative reward",
+              [
+                "total over the whole episode",
+                "the total"
+              ],
+              [
+                "larger rewards",
+                "bigger rewards"
+              ],
+              [
+                "total along that path is higher",
+                "higher total"
+              ]
+            ],
+            "forbids": [
+              "maximise the immediate reward",
+              "maximises each reward"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-episode-total",
+          "prompt": "In one episode of a platform game, an agent receives these rewards in order: $+3$ for a coin, $-1$ for each of three steps, $-5$ for touching a spike, then $+12$ for finishing the level. What is its cumulative reward?",
+          "hint": "Add every reward, keeping the signs.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "$3 - 1 - 1 - 1 - 5 + 12 = 7$. The three steps cost $-3$ in total, not $-1$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 - 1 - 1 - 1 - 5 + 12",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reward-design",
+          "prompt": "A robot should learn to reach its charging point by the shortest path. Which reward design does that best?",
+          "hint": "For each design, does a longer path give a bigger or a smaller total?",
+          "options": [
+            {
+              "text": "a small penalty for every move and a large reward at the charger",
+              "correct": true
+            },
+            {
+              "text": "a small reward for every move and a large reward at the charger",
+              "correct": false
+            },
+            {
+              "text": "a large reward at the charger and nothing for moves",
+              "correct": false
+            },
+            {
+              "text": "a large penalty for reaching the charger",
+              "correct": false
+            }
+          ],
+          "explain": "With a penalty per move, every extra move lowers the total, so the shortest path scores most. A reward per move makes long, wandering paths score more. With nothing for moves, every route that reaches the charger totals the same, so nothing favours the short one. A penalty at the charger teaches the robot to avoid it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a small penalty for every move and a large reward at the charger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "heading": "Exploration versus exploitation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a new town, you find a decent café on your first day. Do you go back every day, or try the others, one of which might be better?"
+        },
+        {
+          "type": "definition",
+          "term": "exploration versus exploitation",
+          "statement": "The trade-off a reinforcement learning agent faces between exploration, trying actions whose results are uncertain in order to learn more about them, and exploitation, choosing the action it currently estimates will earn the most reward.",
+          "plain": "Try something new, or stick with the best you know?"
+        },
+        {
+          "type": "text",
+          "text": "Only exploiting. In the [[exploration-versus-exploitation|exploration versus exploitation]] trade-off, this extreme means the agent keeps repeating the action that looks best so far. Its estimates may come from very few tries, so a better action it has rarely or never tried is never found."
+        },
+        {
+          "type": "text",
+          "text": "Only exploring. The agent keeps trying actions to learn about them but never uses what it has learned, so its cumulative reward stays low."
+        },
+        {
+          "type": "text",
+          "text": "A game agent can fish at three spots. Each estimate below is the average reward from the tries so far, and every new catch updates it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Spot} & \\text{Times tried} & \\text{Average reward} \\\\ \\hline \\text{A} & 6 & 3.0 \\\\ \\text{B} & 1 & 2.0 \\\\ \\text{C} & 0 & \\text{unknown} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Exploiting means fishing at A, the best estimate. But B's average comes from one try, and C has never been tried, so either might really be better than A. Exploring means trying B or C to find out."
+        },
+        {
+          "type": "text",
+          "text": "One common way to balance the two is called epsilon-greedy. Before each decision, the agent picks a random action with a small probability $\\varepsilon$ (epsilon), such as 0.1, and otherwise picks the action with the highest estimate. $\\varepsilon$ is a [[hyperparameter|hyperparameter]], set before training ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Many agents start with a high $\\varepsilon$ and lower it as they learn. They explore a lot while their estimates are unreliable, and exploit more once the estimates are good. In an environment that keeps changing, a little exploration never stops, so the agent notices when a better action appears."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-balance",
+          "question": "Explain why a reinforcement learning agent must balance exploration and exploitation. [4]",
+          "steps": [
+            "Say what goes wrong if the agent only exploits, and why.",
+            "Say what goes wrong if it only explores, then how a balance fixes both."
+          ],
+          "answer": "An agent that only exploits always repeats the action with the highest estimate so far. Its estimates come from few tries, so a better action it has rarely or never tried may never be found. An agent that only explores keeps trying actions to learn about them, so it rarely uses what it has learned and its cumulative reward stays low. Balancing the two, for example exploring a lot at first and less as the estimates improve, lets it find the best actions and then earn high reward from them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only exploiting may never find a better action; only exploring earns little reward; balance: explore early, exploit more later",
+            "requires": [
+              "only exploits",
+              [
+                "never be found",
+                "never found",
+                "never discovers"
+              ],
+              "only explores",
+              [
+                "cumulative reward stays low",
+                "reward stays low"
+              ],
+              [
+                "exploring a lot at first",
+                "explores more at first"
+              ]
+            ],
+            "forbids": [
+              "exploration is wasted",
+              "always exploit"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-traffic",
+          "question": "A city trials a reinforcement learning agent that sets the green-light times at a busy road junction. It receives a penalty for every second that vehicles wait. After training in a simulation, it now controls the real junction. Discuss whether the agent should continue to explore new light timings. [6]",
+          "steps": [
+            "Arguments for exploring: what can change at the junction, and why old estimates may be wrong.",
+            "Arguments against: who pays for a poor timing, and what the reward does not measure.",
+            "End with a judgement for this junction, with a reason."
+          ],
+          "answer": "Traffic at the junction changes over time, for example when a new housing estate opens or roadworks close a nearby street. Continued exploration lets the agent discover timings that suit the new pattern, instead of exploiting a policy learned for old traffic. Its estimates for rarely tried timings may also be wrong, because the simulation was not a perfect copy of the real junction. However, every exploratory timing is tried on real drivers, so a poor one causes longer queues and wasted fuel. Very short green phases could also encourage risky driving, which a penalty for waiting time does not measure. On balance, the agent should keep a small amount of exploration within safe limits, such as small changes to its best timing at quiet times, because the traffic keeps changing but the cost of a bad timing falls on real people.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: traffic changes, simulation estimates may be wrong; against: real drivers bear poor timings, safety not in reward; judgement: small, limited exploration",
+            "requires": [
+              [
+                "changes over time",
+                "keeps changing"
+              ],
+              [
+                "exploiting a policy",
+                "exploiting"
+              ],
+              "simulation",
+              "real drivers",
+              [
+                "queues",
+                "delays"
+              ],
+              "On balance",
+              [
+                "small amount of exploration",
+                "limited exploration"
+              ]
+            ],
+            "forbids": [
+              "should never explore",
+              "no disadvantages"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-exploits",
+          "prompt": "A game agent can open one of three doors. So far, door X has averaged 2.5 over 10 tries, door Y has averaged 4.0 over 3 tries, and door Z has never been opened. Which choice is exploitation?",
+          "hint": "Exploitation uses the current estimates; it doesn't ask how many tries they came from.",
+          "options": [
+            {
+              "text": "opening door Y, the highest average so far",
+              "correct": true
+            },
+            {
+              "text": "opening door X, the most tried",
+              "correct": false
+            },
+            {
+              "text": "opening door Z, never tried",
+              "correct": false
+            },
+            {
+              "text": "opening a door chosen at random",
+              "correct": false
+            }
+          ],
+          "explain": "Exploiting picks the best estimate, door Y. Door X is tried most but has a lower average. Trying door Z, or a random door, gathers information, which is exploration.",
+          "verify": {
+            "kind": "choice",
+            "truth": "opening door Y, the highest average so far"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-update-average",
+          "prompt": "Door Y's average reward is 4.0 from 3 tries. The agent opens it once more and receives a reward of 8. What is door Y's new average reward?",
+          "hint": "Find the total of all the rewards first, then share it over the new number of tries.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "The 3 tries totalled $4 \\times 3 = 12$. Adding 8 gives 20 over 4 tries, so the average is $20 \\div 4 = 5$. Averaging 4 and 8 to get 6 would wrongly count the new try as much as the 3 old ones together.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(4*3 + 8)/4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-epsilon-count",
+          "prompt": "An agent uses epsilon-greedy with $\\varepsilon = 0.2$. Over 150 decisions, about how many are random choices?",
+          "hint": "$\\varepsilon$ is the probability that one decision is random.",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explain": "$0.2 \\times 150 = 30$ random choices on average. The other 120 or so pick the best estimate (exploitation).",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.2*150",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reinforcement learning loop: the agent observes the state, its policy chooses an action, the environment returns a new state and a reward, and the agent updates its policy; this repeats over many episodes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The agent maximises cumulative reward, the total over an episode or over time, not the reward for one action; so it may accept a penalty now for a larger total later."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Agent: the learner and decision maker. Environment: everything it interacts with. State: the situation it observes. Action: a choice it can make. Reward: the number fed back after an action (negative for a penalty). Policy: its rule for choosing an action in each state."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Exploration: trying actions whose results are uncertain, to learn more. Exploitation: choosing the action with the highest estimated reward. Only exploiting can miss a better action; only exploring never uses what it has learned, so it earns less reward than it could."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Epsilon-greedy balances them: with probability $\\varepsilon$ choose a random action, otherwise the best-estimated one; $\\varepsilon$ is often lowered as the estimates improve."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the agent goes for the biggest reward from each action. It maximises cumulative reward, the total over time, so it may accept a penalty now for a larger total later.",
+    "Saying the agent is told the correct action or trained on labelled data. It only receives a reward after it acts, and must find good actions by trial and error.",
+    "Mixing up state and action. The state is the situation the agent observes; the action is what it does in that state.",
+    "Calling the policy the reward or the goal. The policy is the agent's rule for choosing an action in each state; rewards are the feedback that shapes it.",
+    "Describing exploration as wasted moves. It may lower the reward now, but without it the agent can stay stuck with an action that only looked best after a few tries."
+  ],
+  "examTips": [
+    "\"Describe how an agent learns\" (Paper 1, section A): give the loop in order, one sentence per stage: observes the state, the policy chooses an action, the environment returns a new state and a reward, the agent updates its policy, and the loop repeats.",
+    "In a scenario question, including the case study in Paper 1 section B, name each part from the scenario: the agent, a state it observes, an action it takes and what earns a reward. A definition with no link to the scenario earns less.",
+    "\"Discuss\" or \"evaluate\" reinforcement learning in a scenario: weigh a benefit (it adapts to change and needs no labelled data) against a limit (exploring costs something during real use, and a badly designed reward is still maximised), then end with a judgement for that scenario."
+  ],
+  "readingMinutes": 29
+}

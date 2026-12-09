@@ -125,16 +125,44 @@ def single_k(value, tolerance):
     check_numeric(value, sol[0][k], sf=3, tolerance=tolerance)
 
 
-def collinear_words(tex):
-    """Word answer: compute AB x AC; zero means collinear. An option claiming the other case is wrong."""
-    A, B, Cpt = vec(2, 0, -1), vec(3, 2, 1), vec(5, 6, 5)
-    collinear = all(x == 0 for x in (B - A).cross(Cpt - A))
-    lowered = tex.lower()
-    if "collinear" not in lowered:
-        raise ValueError(f"cannot read {tex!r}")
-    claims_collinear = " not " not in f" {lowered} "
-    if claims_collinear != collinear:
-        raise AssertionError(f"{tex!r} is wrong: collinear is {collinear}")
+def collinear_unknowns(tex):
+    """A, B and C(5, p, q) are collinear: solve AB x AC = 0 for p and q."""
+    A, B, Cpt = vec(2, 0, -1), vec(3, 2, 1), vec(5, p, q)
+    sol = solve(list((B - A).cross(Cpt - A)), [p, q], dict=True)
+    assert len(sol) == 1, sol
+    check_assignments(tex, sol[0])
+
+
+BASE = {"i": vec(1, 0, 0), "j": vec(0, 1, 0), "k": vec(0, 0, 1)}
+
+
+def base_vector_answer(tex, truth):
+    """`-6\\boldsymbol{k}`, `\\boldsymbol{i}` or `\\boldsymbol{0}`: a multiple of one base vector, or the zero vector.
+    A bare number is a scalar, not a vector, so it is wrong (AssertionError), not unreadable."""
+    body = tex.strip().strip("$").replace(" ", "")
+    if body == "\\boldsymbol{0}":
+        published = vec(0, 0, 0)
+    else:
+        match = re.fullmatch(r"([-+]?\d*)\\boldsymbol\{([ijk])\}", body)
+        if match is None:
+            if re.fullmatch(r"[-+]?\d+", body):
+                raise AssertionError(f"{tex!r} is a scalar; a vector product is a vector")
+            raise ValueError(f"cannot read {tex!r}")
+        coefficient = match.group(1)
+        number = {"": 1, "+": 1, "-": -1}.get(coefficient)
+        number = int(coefficient) if number is None else number
+        published = number * BASE[match.group(2)]
+    if any(simplify(x) != 0 for x in published - truth):
+        raise AssertionError(f"published {list(published)} is not {list(truth)}")
+
+
+def cross_from_dot():
+    """|a| = 3, |b| = 4, a.b = 6. Build explicit vectors with those data and take the length of their product."""
+    c = Rational(6, 3 * 4)
+    av = vec(3, 0, 0)
+    bv = 4 * vec(c, sqrt(1 - c**2), 0)
+    assert simplify(mag(bv) - 4) == 0 and simplify(dot(av, bv) - 6) == 0
+    return mag(av.cross(bv))
 
 
 def area_unknown(tex):
@@ -155,17 +183,19 @@ CHECKS = {
     "before-perpendicular": lambda tex: perpendicular_to(tex, vec(1, 2, -2)),
     "ex-cross-components": lambda tex: same_vector(tex, vec(2, -1, 3).cross(vec(1, 4, -2))),
     "check-cross-ijk": lambda tex: same_vector(tex, vec(1, 3, -2).cross(vec(4, 0, 1))),
+    "check-cross-direction": lambda tex: base_vector_answer(tex, (2 * BASE["j"]).cross(3 * BASE["i"])),
     "ex-unit-normal": lambda tex: unit_normal(tex, vec(3, 0, -1), vec(0, 2, -1)),
     # |a x b| = |a||b| sin(theta) is the definition's length; theta = 150 degrees = 5 pi / 6.
     "check-cross-magnitude": lambda v, tolerance: check_numeric(
         v, mag(vec(5, 0, 0).cross(4 * vec(-sqrt(3) / 2, Rational(1, 2), 0))), sf=3, tolerance=tolerance),
+    "check-cross-from-dot": lambda tex: same(tex, cross_from_dot()),
     "ex-expand-cross": lambda tex: multiple_of_axb(tex, (GA + 2 * GB).cross(GA - GB)),
     "check-expand-cross": lambda tex: multiple_of_axb(tex, (2 * GA + GB).cross(GA - 3 * GB)),
     "ex-given-cross": lambda tex: same_vector(tex, given_cross_truth()),
     "ex-parallel-test": lambda tex: same_vector(tex, vec(5, -1, 3).cross(vec(-10, 2, -6))),
     "ex-parallel-unknowns": parallel_unknowns,
     "check-parallel-k": single_k,
-    "check-collinear": collinear_words,
+    "check-collinear-unknowns": collinear_unknowns,
     "ex-area-parallelogram": lambda tex: same(tex, mag(vec(2, 1, -1).cross(vec(1, -1, 3)))),
     "ex-area-triangle-p2": lambda tex: check_rounded(tex, mag((Q_ - P_).cross(R_ - P_)) / 2, sf=3),
     "check-triangle-area": lambda v, tolerance: check_numeric(

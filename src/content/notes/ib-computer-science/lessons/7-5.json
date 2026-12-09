@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.5",
+  "slug": "encapsulation-and-information-hiding",
+  "title": "Encapsulation and information hiding",
+  "level": "SL",
+  "topic": 7,
+  "summary": "[[encapsulation|Encapsulation]] keeps an object's data and the [[method|methods]] that use it together in one class. [[information-hiding|Information hiding]] makes that data private, so other code can only go through the object's public methods. You'll use private and public in Java and Python, write [[getter-accessor-method|getters]] and [[setter-mutator-method|setters]], and explain how limiting access keeps an object's state valid.",
+  "goals": [
+    {
+      "text": "Explain the principles of encapsulation and information hiding, and how they split a class into a public interface and private details.",
+      "bullets": [
+        "B3.1.5"
+      ]
+    },
+    {
+      "text": "Apply the [[access-modifier|access modifiers]] private and public in Java, and the underscore convention in Python, and say which code may use each member.",
+      "bullets": [
+        "B3.1.5"
+      ]
+    },
+    {
+      "text": "Construct [[getter-accessor-method|getters]] and [[setter-mutator-method|setters]], including a setter that checks a new value before storing it.",
+      "bullets": [
+        "B3.1.5"
+      ]
+    },
+    {
+      "text": "Trace code that reaches an object only through its methods, and spot a statement that breaks the access rules.",
+      "bullets": [
+        "B3.1.5"
+      ]
+    },
+    {
+      "text": "Explain how limiting access keeps an object's state valid and secure, and outline the consequences of declaring an attribute private.",
+      "bullets": [
+        "B3.1.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.3",
+    "7.4"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "getters and setters",
+    "private vs public",
+    "accessor and mutator methods",
+    "data hiding",
+    "benefits of encapsulation",
+    "Python underscore private"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-instance-variable",
+      "prompt": "In a `Bus` class, every bus object stores its own number of passengers, so two buses can hold different numbers. What kind of variable is the number of passengers?",
+      "hint": "Does each object have its own copy, or do all objects share one?",
+      "options": [
+        {
+          "text": "an instance variable",
+          "correct": true
+        },
+        {
+          "text": "a static variable",
+          "correct": false
+        },
+        {
+          "text": "a local variable",
+          "correct": false
+        },
+        {
+          "text": "a global variable",
+          "correct": false
+        }
+      ],
+      "explain": "Each bus object has its own copy, so it is an [[instance-variable|instance variable]]. A static variable would be one value shared by every bus. Revise it in {{lesson:7.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an instance variable"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-self-this",
+      "prompt": "Inside a method of a `Kettle` class, what does `self._water` (Java: `this.water`) refer to?",
+      "hint": "Which object was the method called on?",
+      "options": [
+        {
+          "text": "the water value of the object the method was called on",
+          "correct": true
+        },
+        {
+          "text": "the water value shared by every Kettle object",
+          "correct": false
+        },
+        {
+          "text": "a local variable that disappears when the method ends",
+          "correct": false
+        },
+        {
+          "text": "the water parameter passed to the method",
+          "correct": false
+        }
+      ],
+      "explain": "`self` (or `this`) is the object the method was called on, so `self._water` is that object's own attribute. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the water value of the object the method was called on"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "encapsulation-and-hiding",
+      "heading": "Encapsulation and information hiding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You drive a car with a wheel and pedals, never touching the engine. A garage could fit a new engine, and you would drive the same way."
+        },
+        {
+          "type": "text",
+          "text": "[[encapsulation|Encapsulation]] is bundling an object's attributes and the methods that act on them into one class, and restricting direct access to those attributes. You met it in {{lesson:7.1}}. Its second half has a name of its own."
+        },
+        {
+          "type": "definition",
+          "term": "information hiding",
+          "statement": "Keeping a class's internal details, its attributes and any helper methods, private, so that code in other classes can use an object only through its public methods and cannot read or change those details directly.",
+          "plain": "Other code sees what an object does, never how it does it."
+        },
+        {
+          "type": "text",
+          "text": "So a class has two parts. Its public methods are the interface: what other code may ask it to do. Its private attributes and helpers are the implementation: how it does it."
+        },
+        {
+          "type": "text",
+          "text": "Encapsulation puts the data and methods in one place. [[information-hiding|Information hiding]] locks the data inside. Mark schemes accept both ideas in a definition of encapsulation, so give both."
+        },
+        {
+          "type": "figure",
+          "id": "7-5-access",
+          "alt": "How information hiding controls access to an object. On the left is a box labelled Code in other classes. On the right is a dashed frame labelled Inside the class, holding two boxes: at the top, Public methods, the interface, with the examples getHealth, heal and takeHit; at the bottom, Private members, hidden, with the examples health, name and the helper method limit. A solid arrow labelled calls runs from Code in other classes to Public methods. A solid arrow labelled read and change runs down from Public methods to Private members. A dashed arrow labelled direct access blocked runs from Code in other classes to Private members.",
+          "caption": "Other classes reach the private members only through public methods. Java names are shown; Python writes `get_health` and `take_hit`."
+        },
+        {
+          "type": "text",
+          "text": "Why it matters. 1. Protection: every change goes through a method that can check it, so other code can't store an invalid value. 2. Maintenance: a class can change how it stores its data without changing other classes, while its public method headers stay the same. 3. Testing: a class can be tested on its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-clock-maintenance",
+          "question": "A `Clock` class stores the time in two private attributes, hours and minutes. Other classes read the time only through the public methods `get_hours()` and `get_minutes()` (Java: `getHours()` and `getMinutes()`). The team decides to store the time instead as one attribute, the minutes since midnight. Explain how information hiding makes this change easier. [3]",
+          "steps": [
+            "Say what other classes depend on: the public methods, not the attributes.",
+            "Say what has to change: only the code inside Clock, including the getters, which now work out the hours and minutes.",
+            "Say the effect: the headers stay the same, so no other class changes."
+          ],
+          "answer": "Other classes use only the public methods `get_hours()` and `get_minutes()`, so they do not depend on how Clock stores the time. Only the code inside the Clock class is rewritten, so each getter now works out its value from the minutes since midnight. Because the method headers stay the same, no other class needs to change, so the change is quicker and is less likely to add errors elsewhere.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "others depend only on public methods; only Clock's code changes; headers unchanged so no other class changes",
+            "requires": [
+              [
+                "only the public methods",
+                "use only the public methods"
+              ],
+              [
+                "only the code inside",
+                "inside the clock class"
+              ],
+              [
+                "headers stay the same",
+                "method headers stay the same"
+              ],
+              [
+                "no other class",
+                "other classes do not"
+              ]
+            ],
+            "forbids": [
+              "every class that uses clock must be rewritten"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-interface",
+          "prompt": "A `Lamp` class has these members: private attribute `brightness`, public method `get_brightness()`, public method `dim(step)`, and private method `_clamp(value)`. (Java: `getBrightness()` and `clamp(value)`.) Which members can code in another class use directly?",
+          "hint": "Access is set member by member, for methods as well as attributes.",
+          "options": [
+            {
+              "text": "the two public methods only",
+              "correct": true
+            },
+            {
+              "text": "all four members",
+              "correct": false
+            },
+            {
+              "text": "the attribute and its getter only",
+              "correct": false
+            },
+            {
+              "text": "every method, but not the attribute",
+              "correct": false
+            }
+          ],
+          "explain": "Only the public members, `get_brightness` and `dim`, are open to other classes. The helper `_clamp` (Java `clamp`) is private like the attribute: private applies to methods too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the two public methods only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "private-and-public",
+      "heading": "Private and public access",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop has a shop floor that every customer can walk around, and a stockroom marked \"Staff only\". Classes label their members the same way."
+        },
+        {
+          "type": "definition",
+          "term": "access modifier",
+          "statement": "A keyword written before an attribute, method or class that sets which code may use it. In Java, public means code in any class may use the member, and private means only code written inside the same class may use it.",
+          "plain": "A label saying who is allowed in."
+        },
+        {
+          "type": "text",
+          "text": "The usual pattern. Every attribute private. Public only the methods other classes need. Helper methods, called only by the class itself, private too."
+        },
+        {
+          "type": "text",
+          "text": "Here is a class for a player in a game. Health must always stay from 0 to 100."
+        },
+        {
+          "type": "code",
+          "id": "player-class",
+          "python": "class Player:\n    def __init__(self, name):\n        self._name = name\n        self._health = 100\n\n    def get_name(self):\n        return self._name\n\n    def get_health(self):\n        return self._health\n\n    def take_hit(self, damage):\n        self._health = self._limit(self._health - damage)\n\n    def heal(self, amount):\n        self._health = self._limit(self._health + amount)\n\n    def _limit(self, value):\n        if value < 0:\n            return 0\n        if value > 100:\n            return 100\n        return value",
+          "java": "public class Player {\n    private String name;\n    private int health;\n\n    public Player(String name) {\n        this.name = name;\n        this.health = 100;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public int getHealth() {\n        return health;\n    }\n\n    public void takeHit(int damage) {\n        health = limit(health - damage);\n    }\n\n    public void heal(int amount) {\n        health = limit(health + amount);\n    }\n\n    private int limit(int value) {\n        if (value < 0) {\n            return 0;\n        }\n        if (value > 100) {\n            return 100;\n        }\n        return value;\n    }\n}",
+          "caption": "The Player class: private attributes, a private helper, public methods."
+        },
+        {
+          "type": "text",
+          "text": "Java. `private int health;` means only Player's own code can use health. In another class, `hero.health = 500;` does not compile: the compiler reports that health has private access in Player."
+        },
+        {
+          "type": "text",
+          "text": "Python. Python has no [[access-modifier|access modifiers]]. A leading underscore, as in `self._health`, marks a member as private by convention only: Python still runs `hero._health = 500`. The IB specimen papers usually mark private attributes this way."
+        },
+        {
+          "type": "text",
+          "text": "Two underscores, as in `self.__health`, make Python rename the attribute, so reading `hero.__health` outside the class fails. The renamed attribute is still reachable, so Python has no true private."
+        },
+        {
+          "type": "text",
+          "text": "In a UML class diagram, a minus sign marks a private member and a plus sign a public one ({{lesson:7.2}})."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, two more Java access levels, protected and default, decide what a child class can use.",
+          "lesson": "7.6"
+        },
+        {
+          "type": "code",
+          "id": "player-driver",
+          "python": "hero = Player(\"Rin\")\nhero.take_hit(35)\nhero.heal(60)\nprint(hero.get_health())\nhero.take_hit(120)\nprint(hero.get_health())",
+          "java": "Player hero = new Player(\"Rin\");\nhero.takeHit(35);\nhero.heal(60);\nSystem.out.println(hero.getHealth());\nhero.takeHit(120);\nSystem.out.println(hero.getHealth());",
+          "caption": "Driver code in another class: it uses only Player's public methods."
+        },
+        {
+          "type": "text",
+          "text": "Trace of the driver code. The value column is what `limit` receives; health is what `limit` returns. A blank cell means no change:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|l} \\text{Line} & \\text{value} & \\text{health} & \\text{Output} \\\\ \\hline 1 & & 100 & \\\\ 2 & 65 & 65 & \\\\ 3 & 125 & 100 & \\\\ 4 & & & 100 \\\\ 5 & -20 & 0 & \\\\ 6 & & & 0 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-player-output",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "Health starts at 100. A hit of 35 leaves 65.",
+            "Healing 60 gives 125, but `limit` caps it, so health is 100 and line 4 prints it.",
+            "A hit of 120 gives −20, which `limit` raises to 0, so line 6 prints that.",
+            "The driver never touches health directly, yet health stayed in range: the methods enforce the rule."
+          ],
+          "answer": "It prints two lines: 100 0.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "player-class",
+            "python": "hero = Player(\"Rin\")\nhero.take_hit(35)\nhero.heal(60)\nprint(hero.get_health())\nhero.take_hit(120)\nprint(hero.get_health())",
+            "java": "Player hero = new Player(\"Rin\");\nhero.takeHit(35);\nhero.heal(60);\nSystem.out.println(hero.getHealth());\nhero.takeHit(120);\nSystem.out.println(hero.getHealth());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-direct-access",
+          "question": "A student adds the line `hero.health = 500;` (Python: `hero._health = 500`) to the end of the driver code. Explain what happens in your language's version. [3]",
+          "steps": [
+            "Find how health is declared in Player.",
+            "Java: does the compiler let another class use it? Python: does anything stop the line?"
+          ],
+          "answer": "Java: health is declared private in Player, so code in another class cannot use it directly, and the compiler rejects the line with a private access error, so the program does not run. Python: the underscore is only a convention, so Python runs the line and health becomes 500, which breaks the rule that health stays from 0 to 100. In both languages the driver should change health only through public methods such as heal, which keep it in range.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Java: private, compiler rejects it; Python: convention only, it runs and breaks the rule; use public methods",
+            "requires": [
+              "private",
+              [
+                "compiler rejects",
+                "does not compile"
+              ],
+              "convention",
+              [
+                "through public methods",
+                "public methods"
+              ]
+            ],
+            "forbids": [
+              "python stops the line",
+              "java runs the line"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-player-health",
+          "prompt": "New driver code: a Player is created, then `take_hit(70)`, `take_hit(45)` and `heal(20)` are called on it (Java: `takeHit`). What does `get_health()` (Java: `getHealth()`) then return?",
+          "hint": "Apply `limit` after every call, not just at the end.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Health goes 100, then 30, then −15, which `limit` raises to 0, then 20. Capping only at the end would give 100 − 70 − 45 + 20 = 5, a wrong answer.",
+          "verify": {
+            "kind": "output",
+            "truth": "player-class",
+            "python": "p = Player(\"Ash\")\np.take_hit(70)\np.take_hit(45)\np.heal(20)\nprint(p.get_health())",
+            "java": "Player p = new Player(\"Ash\");\np.takeHit(70);\np.takeHit(45);\np.heal(20);\nSystem.out.println(p.getHealth());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-private-call",
+          "prompt": "Driver code in another class runs `p = Player(\"Ivo\")`, `p.take_hit(10)`, `x = p._limit(150)` and `print(p.get_health())` (Java: the same with `new`, `takeHit`, `limit`, `getHealth`). Which statement uses a member other classes must not use?",
+          "hint": "Check the access of each method called, not just the attributes.",
+          "options": [
+            {
+              "text": "the call to limit",
+              "correct": true
+            },
+            {
+              "text": "the call to the constructor",
+              "correct": false
+            },
+            {
+              "text": "the call to take hit",
+              "correct": false
+            },
+            {
+              "text": "the call to get health",
+              "correct": false
+            }
+          ],
+          "explain": "`limit` is a private helper: in Java the line does not compile, and in Python it breaks the underscore convention. The other three are public.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the call to limit"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking a Python underscore stops other code reaching an attribute. It is only a convention: Python runs `obj._x = 5`. Java's `private` is checked by the compiler."
+        }
+      ]
+    },
+    {
+      "id": "getters-and-setters",
+      "heading": "Getters and setters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a library you don't walk into the archive. You ask at the desk, and the librarian fetches the book or checks your form before filing it. Getters and setters are that desk."
+        },
+        {
+          "type": "definition",
+          "term": "getter (accessor method)",
+          "statement": "A public method that returns the value of a private attribute, so other classes can read the value without reaching the attribute directly.",
+          "plain": "A method that hands out the value of one private attribute."
+        },
+        {
+          "type": "definition",
+          "term": "setter (mutator method)",
+          "statement": "A public method that takes a new value for a private attribute as a parameter and changes the attribute to it, usually only after checking the value is valid, so other classes can change the attribute only in ways the class allows.",
+          "plain": "A method that checks a new value before storing it."
+        },
+        {
+          "type": "text",
+          "text": "Names. A [[getter-accessor-method|getter]] is `get_target()` (Java `getTarget()`): no parameters, and in Java it returns the attribute's type. A [[setter-mutator-method|setter]] is `set_target(degrees)` (Java `setTarget(int degrees)`), usually `void` in Java."
+        },
+        {
+          "type": "text",
+          "text": "Validation is the point. A setter that stores any value it is given protects nothing; its check keeps the attribute valid."
+        },
+        {
+          "type": "text",
+          "text": "Read-only. Give an attribute a getter but no setter or other public method that changes it, and other classes can read it but never change it after the constructor sets it."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-setter",
+          "question": "A class Thermostat has a private integer attribute target. Construct the setter `set_target` (Java: `setTarget`), with the parameter degrees, which changes target only when the new value is from 10 to 30 inclusive. Any other value leaves target unchanged. [3]",
+          "steps": [
+            "Header: public, one parameter for the new value. In Java, return type `void` and the parameter typed `int`.",
+            "Condition: both limits included, so `>=` and `<=`, joined with and.",
+            "Body of the if: assign the parameter to the attribute (Python needs `self.`). The full answer is in the code block below, with a constructor and getters so you can test it."
+          ],
+          "answer": "The setter in the code block below earns all 3 marks: 1 for the header with the new value as a parameter (Java `public void setTarget(int degrees)`, Python `def set_target(self, degrees):`); 1 for a condition that accepts 10 and 30 and rejects values outside them, with both tests joined by and; 1 for assigning the parameter to the attribute inside the if (Java `target = degrees;` or `this.target = degrees;`, Python `self._target = degrees`).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header with parameter; inclusive range check joined by and; assignment to the attribute inside the if",
+            "requires": [
+              "public void setTarget(int degrees)",
+              "def set_target(self, degrees)",
+              [
+                "joined by and",
+                "joined with and"
+              ],
+              [
+                "self._target = degrees"
+              ],
+              [
+                "target = degrees;"
+              ]
+            ],
+            "forbids": [
+              "joined by or"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "thermostat-class",
+          "python": "class Thermostat:\n    def __init__(self, room):\n        self._room = room\n        self._target = 18\n\n    def get_room(self):\n        return self._room\n\n    def get_target(self):\n        return self._target\n\n    def set_target(self, degrees):\n        if degrees >= 10 and degrees <= 30:\n            self._target = degrees",
+          "java": "public class Thermostat {\n    private String room;\n    private int target;\n\n    public Thermostat(String room) {\n        this.room = room;\n        this.target = 18;\n    }\n\n    public String getRoom() {\n        return room;\n    }\n\n    public int getTarget() {\n        return target;\n    }\n\n    public void setTarget(int degrees) {\n        if (degrees >= 10 && degrees <= 30) {\n            target = degrees;\n        }\n    }\n}",
+          "caption": "Answer to the example above. The room has a getter but no setter, so it is read-only to other classes."
+        },
+        {
+          "type": "text",
+          "text": "Trace of `t = Thermostat(\"Lab\")` (Java: `Thermostat t = new Thermostat(\"Lab\");`), then `set_target(24)`, `set_target(31)`, `set_target(10)` and printing `get_target()`. Line 4 is accepted because `>=` lets 10 itself in:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|l} \\text{Line} & \\text{degrees} & \\text{valid?} & \\text{target} & \\text{Output} \\\\ \\hline 1 & & & 18 & \\\\ 2 & 24 & \\text{yes} & 24 & \\\\ 3 & 31 & \\text{no} & & \\\\ 4 & 10 & \\text{yes} & 10 & \\\\ 5 & & & & 10 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-thermostat-target",
+          "prompt": "A new Thermostat is created, then `set_target(29)`, `set_target(8)` and `set_target(30)` are called on it (Java: `setTarget`). What does `get_target()` (Java: `getTarget()`) then return?",
+          "hint": "Test each value against both limits. Are the limits included?",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explain": "29 is accepted. 8 is below 10, so target stays 29. 30 meets `degrees <= 30`, so target becomes 30.",
+          "verify": {
+            "kind": "output",
+            "truth": "thermostat-class",
+            "python": "h = Thermostat(\"Hall\")\nh.set_target(29)\nh.set_target(8)\nh.set_target(30)\nprint(h.get_target())",
+            "java": "Thermostat h = new Thermostat(\"Hall\");\nh.setTarget(29);\nh.setTarget(8);\nh.setTarget(30);\nSystem.out.println(h.getTarget());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-or-bug",
+          "prompt": "A student writes the setter's condition as `degrees >= 10 or degrees <= 30` (Java: `degrees >= 10 || degrees <= 30`). What goes wrong?",
+          "hint": "Try a very large value, then a very small one. Is either half of the condition true?",
+          "options": [
+            {
+              "text": "every value is accepted",
+              "correct": true
+            },
+            {
+              "text": "no value is accepted",
+              "correct": false
+            },
+            {
+              "text": "only the values 10 and 30 are accepted",
+              "correct": false
+            },
+            {
+              "text": "nothing, it works the same as with and",
+              "correct": false
+            }
+          ],
+          "explain": "Every number is at least 10 or at most 30, so the condition is always true and the setter stores anything, even 500. A range check joins its two tests with and (Java `&&`).",
+          "verify": {
+            "kind": "choice",
+            "truth": "every value is accepted"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pin-steps",
+          "question": "A `DoorLock` class has a private attribute pin, stored as a string. Describe, without writing code, the steps its setter carries out to accept a new PIN only if it is exactly 4 characters long and every character is a digit. [4]",
+          "steps": [
+            "Check the length first: a wrong length can be rejected at once.",
+            "Then a loop: check one character at a time and stop at the first one that is not a digit.",
+            "Store the new PIN only after every character has passed."
+          ],
+          "answer": "1. If the new value's length is not 4, reject it, leave the stored PIN unchanged and stop. 2. Start at the first character. 3. If the character is not a digit, reject the new value, leave the stored PIN unchanged and stop. 4. Move to the next character and repeat from step 3 until every character has been checked. 5. If every character is a digit, assign the new value to the private pin attribute.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "length check; loop over characters testing each is a digit, stopping at a non-digit; repeat until all checked; then assign",
+            "requires": [
+              [
+                "length is not 4",
+                "length is 4"
+              ],
+              "digit",
+              [
+                "repeat from step",
+                "repeat"
+              ],
+              [
+                "until every character",
+                "until all"
+              ],
+              [
+                "assign the new value",
+                "store the new value"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing a setter that stores whatever it is given. It then protects nothing: check the new value first, and assign it only inside the if."
+        }
+      ]
+    },
+    {
+      "id": "protecting-state",
+      "heading": "Why limiting access protects an object's state",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can't type a new number into your bank balance. Money moves only through deposits and withdrawals, and the bank checks each one."
+        },
+        {
+          "type": "text",
+          "text": "An object's state is the current values of its attributes, its [[instance-variable|instance variables]]. Limiting access protects two things."
+        },
+        {
+          "type": "text",
+          "text": "Integrity. The state always obeys the class's rules, such as \"the balance is never below 0\". If every change goes through methods that check it, no other class can break a rule, by mistake or on purpose."
+        },
+        {
+          "type": "text",
+          "text": "Security. A private attribute with no [[getter-accessor-method|getter]] can't be read by other classes at all (in Python, only by convention). A PIN can stay private, with a public method that only answers whether a guess matches it."
+        },
+        {
+          "type": "code",
+          "id": "card-class",
+          "python": "class TravelCard:\n    def __init__(self, owner):\n        self._owner = owner\n        self._balance = 0\n\n    def get_balance(self):\n        return self._balance\n\n    def top_up(self, amount):\n        if amount > 0:\n            self._balance = self._balance + amount\n\n    def pay(self, fare):\n        if fare > 0 and fare <= self._balance:\n            self._balance = self._balance - fare",
+          "java": "public class TravelCard {\n    private String owner;\n    private int balance;\n\n    public TravelCard(String owner) {\n        this.owner = owner;\n        this.balance = 0;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public void topUp(int amount) {\n        if (amount > 0) {\n            balance = balance + amount;\n        }\n    }\n\n    public void pay(int fare) {\n        if (fare > 0 && fare <= balance) {\n            balance = balance - fare;\n        }\n    }\n}",
+          "caption": "A TravelCard: the balance changes only through top_up and pay (Java topUp and pay). Amounts are in credits."
+        },
+        {
+          "type": "text",
+          "text": "Every change to balance goes through `top_up` or `pay`, and both check first, so the balance never goes below 0. If balance were public, one line such as `card.balance = -40` in any class would break the rule."
+        },
+        {
+          "type": "example",
+          "id": "ex-advantage-encapsulation",
+          "question": "A `FishTank` class keeps the water temperature in a private attribute. Other classes change it only through `set_temperature` (Java: `setTemperature`), which stores a new value only if it is from 22 to 28. Outline one advantage of encapsulation in this class. [2]",
+          "steps": [
+            "Pick one advantage and state it for this class: protection of the temperature.",
+            "Expand that same advantage: say why it holds, naming the private attribute and the checking setter.",
+            "Stop there. Adding a second advantage, such as easier maintenance, earns nothing: mark schemes take both points from one advantage."
+          ],
+          "answer": "Other classes cannot give the temperature an invalid value, such as 40. This is because the attribute is private, so every change has to go through `set_temperature`, which checks that the new value is from 22 to 28 before storing it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "invalid values prevented; because private, every change goes through the setter that checks it",
+            "requires": [
+              [
+                "cannot give the temperature an invalid value",
+                "invalid value"
+              ],
+              "private",
+              [
+                "every change has to go through",
+                "goes through"
+              ],
+              [
+                "checks",
+                "validates"
+              ]
+            ],
+            "forbids": [
+              "easier to maintain",
+              "maintenance",
+              "faster"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking a private attribute can't change, as if it were a constant. It changes whenever the class's own methods change it; private only stops other classes changing it directly."
+        },
+        {
+          "type": "example",
+          "id": "ex-private-consequences",
+          "question": "Outline two consequences of declaring balance as private in the TravelCard class. [2]",
+          "steps": [
+            "One consequence: who can and can't reach balance now.",
+            "A second: what that prevents. Name the class's own methods."
+          ],
+          "answer": "Code in other classes cannot read or change balance directly, so it must use the public methods `get_balance`, `top_up` and `pay`. This stops other classes changing the balance by accident or to an invalid value, such as a negative one, because every change is checked by those methods.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no direct access from other classes, only through public methods; prevents accidental or invalid changes",
+            "requires": [
+              [
+                "cannot read or change balance directly",
+                "no direct access"
+              ],
+              [
+                "public methods",
+                "getter"
+              ],
+              [
+                "by accident",
+                "accidental"
+              ],
+              [
+                "invalid",
+                "negative"
+              ]
+            ],
+            "forbids": [
+              "cannot be changed",
+              "is a constant"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-card-balance",
+          "prompt": "Using the TravelCard class: a card for \"Ada\" is created, then `top_up(20)`, `pay(7)`, `pay(15)` and `top_up(-5)` are called on it (Java: `topUp`). What does `get_balance()` (Java: `getBalance()`) then return?",
+          "hint": "Each method can refuse a value. Check its condition before changing the balance.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0
+          },
+          "explain": "The balance goes 0, 20, then 13. The fare of 15 is more than 13, so `pay` refuses it. A top-up of −5 fails `amount > 0`, so it is refused too.",
+          "verify": {
+            "kind": "output",
+            "truth": "card-class",
+            "python": "card = TravelCard(\"Ada\")\ncard.top_up(20)\ncard.pay(7)\ncard.pay(15)\ncard.top_up(-5)\nprint(card.get_balance())",
+            "java": "TravelCard card = new TravelCard(\"Ada\");\ncard.topUp(20);\ncard.pay(7);\ncard.pay(15);\ncard.topUp(-5);\nSystem.out.println(card.getBalance());"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A trap with lists. A getter that returns a private list (Java: an `ArrayList`) returns a reference to it, not a copy. As in {{lesson:7.3}}, two names then refer to one list, so outside code can change it without passing any check."
+        },
+        {
+          "type": "code",
+          "id": "playlist-class",
+          "python": "class Playlist:\n    def __init__(self, limit):\n        self._limit = limit\n        self._songs = []\n\n    def add(self, title):\n        if len(self._songs) < self._limit:\n            self._songs.append(title)\n\n    def get_songs(self):\n        return self._songs\n\n    def count(self):\n        return len(self._songs)",
+          "java": "public class Playlist {\n    private int limit;\n    private ArrayList<String> songs;\n\n    public Playlist(int limit) {\n        this.limit = limit;\n        this.songs = new ArrayList<>();\n    }\n\n    public void add(String title) {\n        if (songs.size() < limit) {\n            songs.add(title);\n        }\n    }\n\n    public ArrayList<String> getSongs() {\n        return songs;\n    }\n\n    public int count() {\n        return songs.size();\n    }\n}",
+          "caption": "A Playlist that should never hold more songs than its limit."
+        },
+        {
+          "type": "code",
+          "id": "playlist-driver",
+          "python": "mix = Playlist(2)\nmix.add(\"Halo\")\nmix.add(\"Drift\")\nmix.add(\"Ember\")\nsongs = mix.get_songs()\nsongs.append(\"Ember\")\nprint(mix.count())",
+          "java": "Playlist mix = new Playlist(2);\nmix.add(\"Halo\");\nmix.add(\"Drift\");\nmix.add(\"Ember\");\nArrayList<String> songs = mix.getSongs();\nsongs.add(\"Ember\");\nSystem.out.println(mix.count());",
+          "caption": "Driver code in another class."
+        },
+        {
+          "type": "example",
+          "id": "ex-playlist-leak",
+          "question": "State the output of the driver code.",
+          "steps": [
+            "The limit is 2. `add` stores Halo and Drift, then refuses Ember.",
+            "`get_songs` returns a reference, so `songs` is the playlist's own list.",
+            "Appending through `songs` skips the check in `add`, so the playlist goes over its limit."
+          ],
+          "answer": "It prints 3.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "playlist-class",
+            "python": "mix = Playlist(2)\nmix.add(\"Halo\")\nmix.add(\"Drift\")\nmix.add(\"Ember\")\nsongs = mix.get_songs()\nsongs.append(\"Ember\")\nprint(mix.count())",
+            "java": "Playlist mix = new Playlist(2);\nmix.add(\"Halo\");\nmix.add(\"Drift\");\nmix.add(\"Ember\");\nArrayList<String> songs = mix.getSongs();\nsongs.add(\"Ember\");\nSystem.out.println(mix.count());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leak-fix",
+          "prompt": "Which change to `get_songs` (Java: `getSongs`) stops outside code breaking the playlist's limit, while still letting other classes see the song titles?",
+          "hint": "Outside code must end up with a list that is not the playlist's own list.",
+          "options": [
+            {
+              "text": "return a copy of the list",
+              "correct": true
+            },
+            {
+              "text": "check the limit inside the getter",
+              "correct": false
+            },
+            {
+              "text": "make the songs list public",
+              "correct": false
+            },
+            {
+              "text": "make the limit attribute public",
+              "correct": false
+            }
+          ],
+          "explain": "A copy (`return list(self._songs)`, Java `return new ArrayList<>(songs);`) is a separate list, so appending to it leaves the private list alone and the driver prints 2. A check in the getter runs only when it is called, not when the list is changed later. Making songs or limit public opens them to every class.",
+          "verify": {
+            "kind": "choice",
+            "truth": "return a copy of the list"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Encapsulation bundles a class's attributes and the methods that act on them, and restricts direct access to the attributes. Information hiding keeps those attributes and any helper methods private, so other classes use the object only through its public methods."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Java: `private` members can be used only by code inside the same class, `public` members by code in any class, and the compiler enforces it. Python has no access modifiers: a leading underscore marks a member as private by convention only."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A getter returns a private attribute's value. A setter takes a new value as a parameter, checks it, and assigns it only if it is valid. A getter with no setter, and no other public method that changes the attribute, makes it read-only to other classes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Private attributes protect an object's state: integrity, because every change goes through methods that enforce the class's rules; security, because private data with no getter can't be read by other classes (in Python, only by convention)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hiding details eases maintenance: a class can change how it stores its data without changing any other class, as long as its public method headers stay the same."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A getter that returns a private list or ArrayList returns a reference, so outside code can change the list directly; return a copy instead."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering \"one advantage of encapsulation\" with \"it is easier\" or \"faster\" and nothing more. Say why: private attributes change only through methods that check them.",
+    "Calling a private attribute a constant. It still changes, through the class's own methods.",
+    "Joining a setter's range check with or, so every value passes. Use and (Java `&&`).",
+    "Giving a getter a parameter, or a Java getter the return type `void`.",
+    "Returning a private list from a getter: the caller gets a reference to the same list. Return a copy."
+  ],
+  "examTips": [
+    "Paper 2, \"Outline one advantage of encapsulation\": state one advantage, then expand that same one. Mark schemes don't let you mix points from two advantages.",
+    "\"Outline two consequences of declaring an attribute private\": one point each, such as no direct access from other classes, access only through public getters and setters, and accidental or invalid changes prevented.",
+    "\"Describe how encapsulation is used in this code\": point at the code. Name the private attributes, the getter and the setter.",
+    "\"Construct the setter\": marks go for the header with a parameter, the condition with the right limits, and the assignment with `self.` or `this.`."
+  ],
+  "readingMinutes": 32
+}

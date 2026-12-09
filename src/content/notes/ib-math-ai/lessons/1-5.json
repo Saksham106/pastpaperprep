@@ -625,6 +625,22 @@
             "truth": "25*log(Rational(20000, 12000))",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-visitors-base-ten",
+          "prompt": "A website's daily visitors, $t$ months after launch, are modelled by $V = 40 \\times 10^{0.25t}$. Find when the model predicts $15\\,000$ daily visitors. Give your answer to 3 s.f.",
+          "hint": "Get the power of $10$ on its own first. Then use the definition of $\\log_{10}$ to bring the exponent down.",
+          "answer": {
+            "value": 10.3,
+            "tolerance": 0.05
+          },
+          "explain": "$10^{0.25t} = \\frac{15\\,000}{40} = 375$, so $0.25t = \\log_{10} 375$ and $t = 4\\log_{10} 375 = 10.296\\ldots \\approx 10.3$ months. Using LN instead of LOG gives $23.7$: the base of the log must match the base of the power.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "log(Rational(15000, 40), 10)/Rational(1, 4)",
+            "sf": 3
+          }
         }
       ]
     },
@@ -684,5 +700,5 @@
     "When a question asks for an answer in the form $a \\times 10^{k}$ with $1 \\le a < 10$, give exactly that form. The right value in another form, or as 2.6E8, loses a mark.",
     "\"Interpret\" or \"comment\" on a log model: say what the value means using the question's units and context. If the model gives an impossible value, such as a negative number of people, say so and explain why."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

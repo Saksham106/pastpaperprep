@@ -17,6 +17,7 @@ const UNAVAILABLE_COPY = {
   busy: "A checkout is already in progress. Try again in a minute.",
   billing: "This link can't be paid right now. Ask for a new one.",
   no_student: "This link is no longer valid.",
+  pass_closed: "Exam passes for this session are no longer on sale. Ask for a new link.",
 } as const;
 
 /** The parent's button on /pay/<token>. No sign-in: the token is the key; everything else is ours. */

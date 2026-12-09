@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.4",
+  "slug": "pipelining-and-multi-core-processors",
+  "title": "Pipelining and multi-core processors",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "[[pipelining|Pipelining]] lets one core work on several instructions at once, each at a different stage: fetch, decode, execute or write-back. A [[multi-core-processor|multi-core processor]] goes further: each core has its own pipeline and runs its own [[thread|thread]], so several streams of instructions run in parallel.",
+  "goals": [
+    {
+      "text": "Describe the fetch, decode, execute and write-back stages, and what happens in each.",
+      "bullets": [
+        "A1.1.6"
+      ]
+    },
+    {
+      "text": "Describe how pipelining overlaps the stages of consecutive instructions, using a pipeline chart.",
+      "bullets": [
+        "A1.1.6"
+      ]
+    },
+    {
+      "text": "Calculate the clock cycles a pipeline needs, and explain why the real gain is smaller than the ideal.",
+      "bullets": [
+        "A1.1.6"
+      ]
+    },
+    {
+      "text": "Describe how the cores of a multi-core processor work independently and in parallel, each running its own thread.",
+      "bullets": [
+        "A1.1.6"
+      ]
+    },
+    {
+      "text": "Explain how pipelining and multiple cores together improve a system's performance, and what limits the gain.",
+      "bullets": [
+        "A1.1.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "pipelining",
+    "instruction pipeline",
+    "write-back stage",
+    "how multi-core processors work",
+    "threads and cores",
+    "pipelining in multi-core architectures"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pc-holds",
+      "prompt": "At the start of a fetch, what does the [[program-counter|program counter (PC)]] hold?",
+      "hint": "Does the PC hold an instruction, or point at one?",
+      "options": [
+        {
+          "text": "the address of the next instruction",
+          "correct": true
+        },
+        {
+          "text": "the next instruction itself",
+          "correct": false
+        },
+        {
+          "text": "the result of the last calculation",
+          "correct": false
+        },
+        {
+          "text": "the number of instructions run so far",
+          "correct": false
+        }
+      ],
+      "explain": "The PC holds an address; the instruction itself is copied into the MDR and then the IR. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the address of the next instruction"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-parallel-parts",
+      "prompt": "Splitting a task into parts that run at the same time on different cores only speeds it up when the parts are…",
+      "hint": "Could two parts run together if one needs the other's answer first?",
+      "options": [
+        {
+          "text": "independent of each other",
+          "correct": true
+        },
+        {
+          "text": "all the same length",
+          "correct": false
+        },
+        {
+          "text": "stored in the same file",
+          "correct": false
+        },
+        {
+          "text": "written in the same language",
+          "correct": false
+        }
+      ],
+      "explain": "A part that needs another part's result must wait for it, so it can't run alongside it. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "independent of each other"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cache-miss",
+      "prompt": "The CPU looks for an instruction in the cache, and it is not there. What happens next?",
+      "hint": "Where else could the instruction be, and is that faster or slower?",
+      "options": [
+        {
+          "text": "it is fetched from slower main memory, so the CPU waits longer",
+          "correct": true
+        },
+        {
+          "text": "the instruction is skipped",
+          "correct": false
+        },
+        {
+          "text": "the CPU fetches it from the hard disk every time",
+          "correct": false
+        },
+        {
+          "text": "the CPU stops the program with an error",
+          "correct": false
+        }
+      ],
+      "explain": "That is a [[cache-miss|cache miss]]: the instruction comes from main memory, which takes longer. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is fetched from slower main memory, so the CPU waits longer"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stages",
+      "heading": "Four stages: fetch, decode, execute and write-back",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car wash has separate bays for soaping, rinsing, drying and polishing. Every car visits each bay in order, and each bay does one job."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:1.1}}, the [[central-processing-unit|CPU]] ran the [[fetch-decode-execute-cycle|fetch–decode–execute cycle]] for one instruction, then started the next. Here the same work is split into four stages, each done by its own part of the core."
+        },
+        {
+          "type": "definition",
+          "term": "write-back",
+          "statement": "The last stage of an instruction, in which the result produced in the execute stage is written to its destination, usually a [[register|register]], so that later instructions can use it.",
+          "plain": "Putting the answer away where the next instructions can find it."
+        },
+        {
+          "type": "text",
+          "text": "Fetch. The address in the [[program-counter|program counter (PC)]] is copied to the MAR, and the instruction at that address is copied from memory, through the MDR, into the [[instruction-register|instruction register (IR)]]. The PC is incremented."
+        },
+        {
+          "type": "text",
+          "text": "Decode. The [[control-unit|control unit (CU)]] works out the opcode and operand, and which control signals to send."
+        },
+        {
+          "type": "text",
+          "text": "Execute. The operation is carried out, for example by the [[arithmetic-logic-unit|arithmetic logic unit (ALU)]] adding two values or comparing them."
+        },
+        {
+          "type": "text",
+          "text": "Write-back. The result is written to a register, such as the [[accumulator|accumulator (AC)]]. An instruction that stores a value writes it to memory instead."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:1.1}}, storing the result was part of execute. As its own stage, write-back frees the ALU sooner for the next instruction."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-write-back",
+          "question": "Outline the write-back stage of an instruction. [2]",
+          "steps": [
+            "Say what is written, and where it came from.",
+            "Say where it goes, and why it matters for later instructions."
+          ],
+          "answer": "In the write-back stage, the result produced in the execute stage is written to its destination. This is usually a register, so that later instructions can use the result.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "result of execute written to its destination, usually a register, for later instructions",
+            "requires": [
+              "result",
+              "execute stage",
+              "register",
+              [
+                "later instructions",
+                "next instruction",
+                "following instructions"
+              ]
+            ],
+            "forbids": [
+              "hard disk",
+              "secondary storage"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stage-sum",
+          "prompt": "An instruction adds two numbers and puts the sum in the accumulator. In which stage does the sum go into the accumulator?",
+          "hint": "Working out the sum and storing it are different jobs.",
+          "options": [
+            {
+              "text": "write-back",
+              "correct": true
+            },
+            {
+              "text": "execute",
+              "correct": false
+            },
+            {
+              "text": "decode",
+              "correct": false
+            },
+            {
+              "text": "fetch",
+              "correct": false
+            }
+          ],
+          "explain": "The ALU calculates the sum in execute; write-back stores it in the accumulator. Decode only works out what to do, and fetch only brings the instruction in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "write-back"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stage-decode",
+          "prompt": "The control unit has just found that an instruction's opcode means SUBTRACT. Which stage has just finished?",
+          "hint": "Finding the opcode is working out what the instruction means.",
+          "options": [
+            {
+              "text": "decode",
+              "correct": true
+            },
+            {
+              "text": "fetch",
+              "correct": false
+            },
+            {
+              "text": "execute",
+              "correct": false
+            },
+            {
+              "text": "write-back",
+              "correct": false
+            }
+          ],
+          "explain": "Working out the opcode is decoding. Fetch only copies the instruction into the IR, and the subtraction itself happens later, in execute.",
+          "verify": {
+            "kind": "choice",
+            "truth": "decode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipelining",
+      "heading": "Pipelining: overlapping the stages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If the car wash takes one car at a time, the soap bay stands idle while that car is rinsed, dried and polished. Let the next car in as soon as the soap bay is free, and all four bays stay busy."
+        },
+        {
+          "type": "definition",
+          "term": "pipelining",
+          "statement": "A technique in which a processor core overlaps the fetch, decode, execute and write-back stages of consecutive instructions, so that, once the pipeline is full, every stage works on a different instruction in each clock cycle.",
+          "plain": "An assembly line for instructions."
+        },
+        {
+          "type": "text",
+          "text": "Without [[pipelining|pipelining]], a core finishes one instruction before it fetches the next. Each stage's hardware is then busy for only one cycle in every four."
+        },
+        {
+          "type": "text",
+          "text": "With pipelining, the core fetches instruction 2 while it decodes instruction 1. A cycle later, it fetches instruction 3, decodes 2 and executes 1. From the fourth cycle on, all four stages are busy."
+        },
+        {
+          "type": "text",
+          "text": "The chart shows four instructions in a four-stage pipeline. F, D, E and W stand for fetch, decode, execute and write-back, and each stage takes one clock cycle."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|c|c|c} \\text{Clock cycle} & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\ \\hline \\text{Instruction 1} & \\text{F} & \\text{D} & \\text{E} & \\text{W} & & & \\\\ \\text{Instruction 2} & & \\text{F} & \\text{D} & \\text{E} & \\text{W} & & \\\\ \\text{Instruction 3} & & & \\text{F} & \\text{D} & \\text{E} & \\text{W} & \\\\ \\text{Instruction 4} & & & & \\text{F} & \\text{D} & \\text{E} & \\text{W} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Each instruction still takes 4 cycles from fetch to write-back. But once the pipeline is full, one instruction finishes every cycle. Pipelining raises throughput, the number of instructions finished per second. It doesn't make any single instruction faster."
+        },
+        {
+          "type": "text",
+          "text": "Counting cycles. Take a pipeline with $k$ stages of one cycle each, running $n$ instructions with no hold-ups. Without pipelining, they take $n \\times k$ cycles. With pipelining, the first instruction takes $k$ cycles, and each of the other $n - 1$ finishes one cycle after the one before: $k + n - 1$ cycles in all."
+        },
+        {
+          "type": "example",
+          "id": "ex-cycles-ten",
+          "question": "A core has a four-stage pipeline: fetch, decode, execute and write-back, each taking one clock cycle. Calculate how many clock cycles it needs to complete 10 instructions with pipelining, if nothing holds it up. [2]",
+          "steps": [
+            "For comparison, without pipelining each instruction uses all four stages before the next starts: $10 \\times 4 = 40$ cycles.",
+            "With pipelining, the first instruction finishes after 4 cycles.",
+            "Each of the other 9 instructions finishes one cycle after the one before: $4 + 9 = 13$ cycles.",
+            "Check with the rule: $k + n - 1 = 4 + 10 - 1 = 13$. That is about three times fewer than 40."
+          ],
+          "answer": "$\\text{clock cycles} = 13$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4 + 10 - 1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cycles-saved",
+          "prompt": "The same four-stage pipeline runs 25 instructions with no hold-ups. How many fewer clock cycles does it need than the same core without pipelining?",
+          "hint": "Work out both totals, then subtract.",
+          "answer": {
+            "value": 72,
+            "tolerance": 0
+          },
+          "explain": "Without pipelining: 25 × 4 = 100 cycles. With pipelining: 4 + 25 − 1 = 28 cycles. So it needs 100 − 28 = 72 fewer.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*25 - (4 + 25 - 1)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sixth-instruction",
+          "prompt": "Two more instructions follow the four in the chart. Which stage is instruction 6 in during clock cycle 8?",
+          "hint": "Each instruction is fetched one cycle after the one before it.",
+          "options": [
+            {
+              "text": "execute",
+              "correct": true
+            },
+            {
+              "text": "decode",
+              "correct": false
+            },
+            {
+              "text": "write-back",
+              "correct": false
+            },
+            {
+              "text": "fetch",
+              "correct": false
+            }
+          ],
+          "explain": "Instruction 6 is fetched in cycle 6, decoded in cycle 7 and executed in cycle 8. Decode is where it was a cycle earlier. Write-back in cycle 8 belongs to instruction 5, and fetch belongs to instruction 8.",
+          "verify": {
+            "kind": "choice",
+            "truth": "execute"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-pipelining",
+          "question": "Describe how pipelining improves the performance of a processor core. [4]",
+          "steps": [
+            "Say how the stages are handled, then what happens to several instructions in the same cycle.",
+            "Finish with the effect: how often an instruction finishes, and what that does to throughput."
+          ],
+          "answer": "The fetch, decode, execute and write-back stages are each handled by a separate part of the core. While one instruction is being executed, the next is being decoded and the one after that is being fetched. So several instructions are in progress at once, each in a different stage. Once the pipeline is full, one instruction finishes every clock cycle, which raises throughput even though each instruction still passes through every stage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "separate hardware per stage; consecutive instructions overlap in different stages; once full, one finishes per cycle so throughput rises",
+            "requires": [
+              [
+                "separate part",
+                "separate hardware"
+              ],
+              "being decoded",
+              [
+                "several instructions",
+                "more than one instruction"
+              ],
+              [
+                "every clock cycle",
+                "each clock cycle"
+              ],
+              "throughput"
+            ],
+            "forbids": [
+              "each instruction is faster",
+              "each instruction runs faster"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why the real gain is smaller. One instruction per cycle needs a steady flow, and three things break it."
+        },
+        {
+          "type": "text",
+          "text": "A jump. The program goes to a new address, so the instructions already fetched after the jump are the wrong ones. They are discarded, and the pipeline refills."
+        },
+        {
+          "type": "text",
+          "text": "A dependency. An instruction that needs the result of the one before must wait until that result is ready. The instructions behind it wait too: the pipeline stalls."
+        },
+        {
+          "type": "text",
+          "text": "A [[cache-miss|cache miss]]. If the instruction to fetch is not in the [[cache-memory|cache]], the core waits for main memory, and the pipeline stalls again."
+        },
+        {
+          "type": "example",
+          "id": "ex-not-four-times",
+          "question": "Explain why a four-stage pipeline does not make a program run four times as fast. [3]",
+          "steps": [
+            "Start with the first few cycles: is every stage busy yet?",
+            "Then give two events that stop instructions flowing in, and what happens to the pipeline."
+          ],
+          "answer": "The pipeline has to fill first, because the first instruction takes four cycles before any instruction finishes. When the program jumps to a new address, the instructions already fetched after the jump are discarded, so the pipeline has to refill. When an instruction needs the result of the one before it, it must wait until that result is ready, so the pipeline stalls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pipeline must fill; a jump discards fetched instructions and the pipeline refills; a dependency makes an instruction wait so the pipeline stalls",
+            "requires": [
+              "fill",
+              [
+                "jump",
+                "branch"
+              ],
+              "discarded",
+              [
+                "needs the result",
+                "result of the one before"
+              ],
+              [
+                "stall",
+                "stalls"
+              ]
+            ],
+            "forbids": [
+              "each instruction is faster"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-core",
+      "heading": "How the cores of a multi-core processor work",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A food court has four stalls, each with its own cook and its own queue of orders. They all cook at the same time, but they share one storeroom."
+        },
+        {
+          "type": "text",
+          "text": "A [[multi-core-processor|multi-core processor]] has several cores on one chip. Each core is a complete processing unit, with its own CU, ALU and registers, including its own PC. So each core runs its own fetch–decode–execute cycle, through its own pipeline."
+        },
+        {
+          "type": "definition",
+          "term": "thread",
+          "statement": "The smallest sequence of instructions that the operating system can schedule to run on a core. One [[process|process]] can have several threads, which share its memory.",
+          "plain": "One stream of instructions; a program can have several."
+        },
+        {
+          "type": "text",
+          "text": "Independently. Each core fetches instructions from the address in its own PC and works on its own [[thread|thread]]. If one core stalls, say on a cache miss, the other cores carry on."
+        },
+        {
+          "type": "text",
+          "text": "In parallel. At the same moment, different cores are executing different threads. The operating system decides which thread runs on which core, and when."
+        },
+        {
+          "type": "text",
+          "text": "Shared parts. Each core usually has its own small L1 cache, and often its own L2 cache. The cores share the larger L3 cache, main memory and the connection to it."
+        },
+        {
+          "type": "figure",
+          "id": "1-4-dual-core-pipelines",
+          "alt": "Block diagram of a dual-core processor chip connected to main memory. A dashed frame labelled Processor chip holds two dashed frames, one above the other: Core 1, running thread A, and Core 2, running thread B. Each core frame holds a row of four boxes joined by arrows pointing right: Fetch, Decode, Execute and Write-back. At the right end of each row, separate from the arrows, is a box labelled L1 cache. A two-headed arrow joins each core's L1 cache to one box at the right of the chip labelled Shared L3 cache. Outside the chip, a two-headed arrow joins the shared L3 cache to a box labelled Main memory (RAM).",
+          "caption": "Each core has its own pipeline and its own L1 cache; the cores share the L3 cache and main memory. Real chips vary in their caches."
+        },
+        {
+          "type": "text",
+          "text": "Coordinating. Threads that use the same data must coordinate. One thread may have to wait for another's result, and the copies of shared data in each core's cache must be kept consistent. The cores also compete for the connection to main memory."
+        },
+        {
+          "type": "text",
+          "text": "So extra cores help only through [[parallel-processing|parallel processing]]: work split into independent threads ({{lesson:1.2}}). A part of a job that must run in order runs on one core, however many cores there are."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-cores",
+          "question": "Describe how the cores of a multi-core processor work independently and in parallel. [4]",
+          "steps": [
+            "Independently: what does each core have of its own, and what does that let it do?",
+            "In parallel: what runs at the same time, and who decides where? End with what the cores share."
+          ],
+          "answer": "Each core has its own control unit, ALU and registers, including its own program counter. So each core fetches, decodes and executes its own thread without waiting for the other cores. The operating system assigns different threads to different cores, so several threads are executed at the same time. The cores usually share the L3 cache and main memory, so threads that use the same data must coordinate their access to it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "own CU, ALU, registers and PC; runs its own thread without waiting; OS puts threads on different cores so they run at the same time; shared cache and memory need coordination",
+            "requires": [
+              "own control unit",
+              [
+                "own program counter",
+                "own PC"
+              ],
+              "own thread",
+              [
+                "at the same time",
+                "simultaneously"
+              ],
+              [
+                "share",
+                "shared"
+              ],
+              "coordinate"
+            ],
+            "forbids": [
+              "share one control unit",
+              "one program counter"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-other-core",
+          "prompt": "On a dual-core processor, core 2 has a cache miss and waits for main memory. What does core 1 do meanwhile?",
+          "hint": "Does core 1 need anything from core 2 to run its own instructions?",
+          "options": [
+            {
+              "text": "carries on running its own thread",
+              "correct": true
+            },
+            {
+              "text": "stops until the data for core 2 arrives",
+              "correct": false
+            },
+            {
+              "text": "takes over the thread that core 2 was running",
+              "correct": false
+            },
+            {
+              "text": "discards the instructions in its own pipeline",
+              "correct": false
+            }
+          ],
+          "explain": "Cores work independently, so core 1 keeps going. It doesn't wait for core 2, doesn't take its thread, and has no reason to discard its own instructions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carries on running its own thread"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-split-time",
+          "prompt": "A photo-export job takes 80 seconds on one core. 20 seconds of it must run in order. The other 60 seconds split into independent threads that share the work evenly. Ignoring coordination, how many seconds does the job take on a four-core processor whose cores are as fast as the original one?",
+          "hint": "Only one part of the job can be shared out.",
+          "answer": {
+            "value": 35,
+            "tolerance": 0
+          },
+          "explain": "The 20 seconds in order run on one core. The 60 seconds split four ways: 60 ÷ 4 = 15. Total: 20 + 15 = 35 seconds, not 80 ÷ 4 = 20.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20 + 60/4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-core-pipelines",
+      "heading": "Pipelining in a multi-core processor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A supermarket opens four tills. At each till, one assistant scans the next shopper's items while another packs the previous shopper's bags. Both kinds of overlap shorten the queue."
+        },
+        {
+          "type": "text",
+          "text": "A multi-core processor uses both kinds of parallel work at once. Inside each core, pipelining overlaps the stages of consecutive instructions from one thread. Across the cores, separate threads run at the same time."
+        },
+        {
+          "type": "text",
+          "text": "So a chip with $c$ cores, each with a $k$-stage pipeline, can have up to $c \\times k$ instructions in progress at once. With full pipelines and no stalls, about $c$ instructions finish every clock cycle, one per core."
+        },
+        {
+          "type": "text",
+          "text": "Both gains have limits. Each pipeline stalls on jumps, dependencies and cache misses. Extra cores don't help a part of a job that must run in order, and the cores wait for each other at shared memory. Real chips get less than these ideal figures."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish",
+          "question": "Distinguish between pipelining and multi-core processing. [2]",
+          "steps": [
+            "Each point names both sides, joined by \"whereas\".",
+            "First, what runs at the same time, and where. Then, what each does for a program that runs as a single thread."
+          ],
+          "answer": "Pipelining overlaps the stages of consecutive instructions from one thread inside one core, whereas multiple cores run separate threads at the same time. A pipeline speeds up even a single-threaded program, whereas extra cores do not, because one thread runs on one core.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pipelining overlaps stages of consecutive instructions of one thread in one core, whereas cores run separate threads at the same time; a pipeline speeds up a single-threaded program, whereas extra cores do not",
+            "requires": [
+              "consecutive instructions",
+              "one core",
+              [
+                "separate threads",
+                "different threads"
+              ],
+              [
+                "at the same time",
+                "simultaneously"
+              ],
+              "single-threaded",
+              "whereas"
+            ],
+            "forbids": [
+              "each instruction runs faster",
+              "each instruction is faster",
+              "extra cores speed up a single-threaded"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-flood-model",
+          "question": "A town's flood-warning service runs a tide model every hour on a server with a 16-core processor. Each core has a four-stage pipeline. The model splits the coastline into sections, and a separate thread handles each section. At the end of each time step, neighbouring sections swap their edge values. Describe how pipelining and the multiple cores together improve the model's performance, and explain one reason why it will not run 16 times as fast as on a single core. [6]",
+          "steps": [
+            "Pipelining first: what overlaps inside one core, and how often an instruction finishes.",
+            "Then the cores: which threads run where, and what that does for the model.",
+            "Then a limit taken from the scenario, with its effect on the speed-up."
+          ],
+          "answer": "Within each core, the fetch, decode, execute and write-back stages work on different instructions of a section's thread at the same time. Once a core's pipeline is full, it finishes about one instruction every clock cycle instead of one every four cycles. The operating system runs different sections' threads on different cores, so up to 16 sections are worked on in parallel. Together, each run of the model takes much less time, so the warning can be updated sooner. However, at the end of each time step a thread must wait for its neighbours' edge values, so some cores sit idle until they arrive. The cores also share main memory, so they sometimes wait for each other's memory accesses, and the speed-up is less than 16 times.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stages overlap within each core so about one instruction per cycle; threads for sections on different cores in parallel; less time per run; waiting for neighbours' edge values and shared memory limit the speed-up",
+            "requires": [
+              "write-back",
+              "every clock cycle",
+              "different cores",
+              [
+                "in parallel",
+                "at the same time"
+              ],
+              [
+                "wait for its neighbours",
+                "must wait"
+              ],
+              [
+                "share main memory",
+                "shared memory"
+              ]
+            ],
+            "forbids": [
+              "each instruction is faster",
+              "16 times as fast"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-in-progress",
+          "prompt": "An 8-core processor has a four-stage pipeline in every core. What is the greatest number of instructions that can be in progress at the same moment?",
+          "hint": "How many instructions can one core's pipeline hold at once?",
+          "answer": {
+            "value": 32,
+            "tolerance": 0
+          },
+          "explain": "Each pipeline holds up to 4 instructions, one per stage, and there are 8 cores: 8 × 4 = 32.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8*4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-single-thread",
+          "prompt": "A program runs as a single thread. It moves from a single-core processor to an 8-core processor whose cores are identical to the old core. What happens to its speed?",
+          "hint": "How many cores can one thread use at a time?",
+          "options": [
+            {
+              "text": "about the same, because one thread runs on one core",
+              "correct": true
+            },
+            {
+              "text": "about 8 times as fast, one instruction per core",
+              "correct": false
+            },
+            {
+              "text": "faster, because its instructions are shared among the 8 pipelines",
+              "correct": false
+            },
+            {
+              "text": "much slower, because the 8 cores must coordinate",
+              "correct": false
+            }
+          ],
+          "explain": "One thread is one stream of instructions, so it runs on one core's pipeline. The other cores can't share it, and a single thread has nothing to coordinate with, so it isn't much slower either.",
+          "verify": {
+            "kind": "choice",
+            "truth": "about the same, because one thread runs on one core"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pipelining: a core overlaps the fetch, decode, execute and write-back stages of consecutive instructions. Once the pipeline is full, every stage works on a different instruction in each clock cycle, and ideally one instruction finishes every cycle. It raises throughput; each instruction still passes through all four stages."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A multi-core processor's cores work independently: each has its own CU, ALU, registers (including its own PC) and pipeline, and runs its own thread. Different threads run in parallel on different cores; the cores typically share the L3 cache and main memory, so threads using the same data must coordinate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cycle count for $n$ instructions on a $k$-stage pipeline, one cycle per stage and no stalls: $n \\times k$ cycles without pipelining, $k + n - 1$ with it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Write-back: the result of the execute stage is written to its destination, usually a register (memory for a store), so later instructions can use it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ideal speed-ups are upper limits. A pipeline stalls when a jump discards fetched instructions, an instruction waits for an earlier result, or a fetch misses the cache. Extra cores speed up only the parts of a job split into independent threads."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that pipelining makes each instruction faster. Each instruction still passes through every stage; what rises is the number of instructions finished per second.",
+    "Counting $n$ cycles for $n$ instructions in a pipeline. The first instruction needs all $k$ stages before any finishes, so with no stalls the total is $k + n - 1$.",
+    "Describing write-back as saving to the hard disk. It writes the result to a register, or to memory for a store.",
+    "Saying the cores of a multi-core processor share one control unit or one program counter. Each core has its own CU, ALU, registers and pipeline.",
+    "Claiming that 4 cores make any program 4 times as fast. A single thread runs on one core, and parts of a job that must run in order gain nothing."
+  ],
+  "examTips": [
+    "\"Describe the process of pipelining\" (Paper 1, section A): name the four stages in order, say that each stage works on a different instruction in the same clock cycle, then give the effect: once full, one instruction finishes each cycle. A labelled pipeline chart supports the description.",
+    "\"Explain\" a performance gain: give the cause (overlapping stages, or threads on separate cores), how it works, and the effect on throughput. If the question asks how far it helps, add a limit such as a stall or a part that must run in order.",
+    "In a scenario question, tie every point to the scenario: say which parts of the task can run as separate threads, and which must wait for others."
+  ],
+  "readingMinutes": 28
+}

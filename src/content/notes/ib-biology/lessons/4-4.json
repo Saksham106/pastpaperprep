@@ -225,27 +225,31 @@
         },
         {
           "type": "check",
-          "id": "check-rna-growth",
-          "prompt": "During transcription, where are new nucleotides added to the growing RNA strand?",
-          "hint": "RNA is made in the 5′ to 3′ direction.",
+          "id": "check-mrna-from-template",
+          "prompt": "A section of the template strand of a gene, written from its 5′ end, reads 5′-GCTTAGCA-3′. Which mRNA is transcribed from it?",
+          "hint": "Pair each base, then check which end of the template RNA polymerase reads first and which end of the RNA it makes first.",
           "options": [
             {
-              "text": "at its 3′ end",
+              "text": "5′-UGCUAAGC-3′",
               "correct": true
             },
             {
-              "text": "at its 5′ end",
+              "text": "5′-CGAAUCGU-3′",
               "correct": false
             },
             {
-              "text": "at either end",
+              "text": "5′-GCUUAGCA-3′",
+              "correct": false
+            },
+            {
+              "text": "5′-ACGAUUCG-3′",
               "correct": false
             }
           ],
-          "explain": "Each new nucleotide is linked to the 3′ carbon of the last one, so the strand grows at its 3′ end.",
+          "explain": "RNA polymerase reads the template from its 3′ end, so the first RNA nucleotide pairs with the template's 3′ A: the mRNA begins 5′-U and reads 5′-UGCUAAGC-3′. 5′-CGAAUCGU-3′ has the right pairs but the ends the wrong way round: the strands are antiparallel. GCUUAGCA copies the template instead of pairing with it.",
           "verify": {
             "kind": "choice",
-            "truth": "at its 3′ end"
+            "truth": "5′-UGCUAAGC-3′"
           }
         },
         {
@@ -512,23 +516,31 @@
         },
         {
           "type": "check",
-          "id": "check-scan-direction",
-          "prompt": "After it attaches to the mRNA, which way does the small subunit move to find the start codon?",
-          "hint": "Translation is 5′ to 3′.",
+          "id": "check-a-site-codon",
+          "prompt": "A ribosome is translating the mRNA 5′-AUG GCA UUC GGA CUU-3′. The tRNA holding the growing polypeptide is in the P site, paired with the codon UUC. Which codon is in the A site?",
+          "hint": "Which way does the ribosome move along the mRNA, and in what order do the three sites sit along it?",
           "options": [
             {
-              "text": "from the 5′ end towards the 3′ end",
+              "text": "GGA",
               "correct": true
             },
             {
-              "text": "from the 3′ end towards the 5′ end",
+              "text": "GCA",
+              "correct": false
+            },
+            {
+              "text": "CUU",
+              "correct": false
+            },
+            {
+              "text": "UUC",
               "correct": false
             }
           ],
-          "explain": "It attaches at the 5′ end and moves towards the 3′ end until it reaches AUG; then the large subunit attaches.",
+          "explain": "The ribosome moves towards the 3′ end, and from the 5′ side its sites are E, P, A. So the A site holds the codon just after UUC, on its 3′ side: GGA. GCA is on the 5′ side of UUC, at the E site, where its empty tRNA leaves.",
           "verify": {
             "kind": "choice",
-            "truth": "from the 5′ end towards the 3′ end"
+            "truth": "GGA"
           }
         }
       ]
@@ -617,27 +629,31 @@
         },
         {
           "type": "check",
-          "id": "check-insulin-order",
-          "prompt": "Which shows the modification of insulin in the right order?",
-          "hint": "Each stage removes a piece, so the name gets shorter.",
+          "id": "check-insulin-cuts",
+          "prompt": "Which describes where the two pieces are removed as pre-proinsulin becomes insulin?",
+          "hint": "Think about what the signal sequence does, and so where the chain is when it is no longer needed.",
           "options": [
             {
-              "text": "pre-proinsulin, then proinsulin, then insulin",
+              "text": "signal sequence in the rER, then C-peptide in the Golgi apparatus",
               "correct": true
             },
             {
-              "text": "proinsulin, then pre-proinsulin, then insulin",
+              "text": "C-peptide in the rER, then signal sequence in the Golgi apparatus",
               "correct": false
             },
             {
-              "text": "insulin, then proinsulin, then pre-proinsulin",
+              "text": "signal sequence in the Golgi apparatus, then C-peptide in the rER",
+              "correct": false
+            },
+            {
+              "text": "signal sequence and C-peptide both in the rER",
               "correct": false
             }
           ],
-          "explain": "Removing the signal sequence turns pre-proinsulin into proinsulin; removing the C-peptide turns proinsulin into insulin.",
+          "explain": "The signal sequence directs the new chain into the rER, so it is cut off there, leaving proinsulin. Proinsulin still has its C-peptide while it folds in the rER; enzymes cut the C-peptide out later, in the Golgi apparatus and its vesicles.",
           "verify": {
             "kind": "choice",
-            "truth": "pre-proinsulin, then proinsulin, then insulin"
+            "truth": "signal sequence in the rER, then C-peptide in the Golgi apparatus"
           }
         },
         {
@@ -723,5 +739,5 @@
     "\"Describe\" initiation of translation in order: small subunit at the 5′ end, movement to the start codon, initiator tRNA, large subunit. A step given in the question earns nothing, so start after it.",
     "On a ribosome diagram (Paper 1A), find the mRNA's 5′ and 3′ ends first: the sites run E, P, A from the 5′ side."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

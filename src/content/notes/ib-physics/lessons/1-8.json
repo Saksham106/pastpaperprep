@@ -430,7 +430,7 @@
         },
         {
           "type": "text",
-          "text": "The centripetal force is perpendicular to the velocity, so it cannot change the speed. It only changes the direction, and does no [[work|work]]."
+          "text": "The centripetal force is perpendicular to the velocity, so it cannot change the speed. It only changes the direction. [[work|Work]] is force × distance moved in the direction of the force ({{lesson:1.9}}), so a force at right angles to the motion does no work."
         },
         {
           "type": "text",
@@ -456,6 +456,31 @@
             "kind": "rounded",
             "truth": "(1350*15**2/48)/(1350*g)",
             "sf": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sometimes only a component of a force points towards the centre. A mass on a string swinging round in a horizontal circle, with the string at an angle to the vertical, is a conical pendulum: the string's tension has a vertical part and a horizontal part."
+        },
+        {
+          "type": "example",
+          "id": "ex-conical-pendulum",
+          "question": "A $\\pu{0.30 kg}$ ball hangs from a string $\\pu{0.80 m}$ long. It moves at constant speed in a horizontal circle, with the string at $25^{\\circ}$ to the vertical. Calculate the speed of the ball.",
+          "steps": [
+            "The forces on the ball are its weight $mg$, down, and the tension $F_\\text{T}$, along the string. The centre of the circle is level with the ball, directly below the point of suspension.",
+            "Radius: $r = 0.80\\sin 25^{\\circ} = \\pu{0.3381 m}$.",
+            "Vertically there is no acceleration: $F_\\text{T}\\cos 25^{\\circ} = mg$, so $F_\\text{T} = \\frac{0.30 \\times 9.8}{\\cos 25^{\\circ}} = \\pu{3.244 N}$.",
+            "Horizontally, towards the centre: $F_\\text{T}\\sin 25^{\\circ} = \\frac{mv^{2}}{r}$.",
+            "Divide the two equations: $\\tan 25^{\\circ} = \\frac{v^{2}}{gr}$, so $v = \\sqrt{9.8 \\times 0.3381 \\times \\tan 25^{\\circ}} = \\pu{1.243 m s-1}$.",
+            "The mass cancels. Round to 2 significant figures, like the data."
+          ],
+          "answer": "$v \\approx \\pu{1.2 m s-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sqrt(g*0.80*sind(25)*tand(25))",
+            "sf": 2,
+            "unit": "m s-1"
           }
         },
         {
@@ -723,5 +748,5 @@
     "In Paper 1A ratio questions, use $a = \\frac{v^{2}}{r}$: double $v$ at the same radius and $a$ and $F$ quadruple.",
     "\"Determine\" a minimum speed or friction coefficient: state the limiting condition first (tension zero, or $F_\\text{f} = \\mu_\\text{s}F_\\text{N}$)."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 27
 }

@@ -556,7 +556,7 @@
         },
         {
           "type": "text",
-          "text": "Look for two clues. Two unaffected parents with an affected child means the allele is recessive. For an X-linked recessive allele, an affected daughter must have an affected father, and every son of an affected mother is affected."
+          "text": "Look for these clues. Two unaffected parents with an affected child means the allele is recessive. Two affected parents with an unaffected child means it is dominant. For an X-linked recessive allele, an affected daughter must have an affected father, and every son of an affected mother is affected. For an X-linked dominant allele, every daughter of an affected father is affected."
         },
         {
           "type": "example",
@@ -692,6 +692,35 @@
             "kind": "choice",
             "truth": "all of the sons and none of the daughters"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-dominant-pedigree",
+          "prompt": "In a family, an affected man and an affected woman have three children: an affected son, an affected daughter and an unaffected daughter. Deduce how the condition is most likely inherited.",
+          "hint": "First decide dominant or recessive from the parents and the unaffected child. Then ask what the father must pass to every daughter if the allele is on his X chromosome.",
+          "options": [
+            {
+              "text": "autosomal dominant",
+              "correct": true
+            },
+            {
+              "text": "autosomal recessive",
+              "correct": false
+            },
+            {
+              "text": "X-linked dominant",
+              "correct": false
+            },
+            {
+              "text": "X-linked recessive",
+              "correct": false
+            }
+          ],
+          "explain": "Two affected parents have an unaffected child, so each parent carries a hidden normal allele: the condition is dominant. A father passes his X to every daughter, so an X-linked dominant allele would make every daughter affected; the unaffected daughter rules that out. So it is autosomal dominant. Two parents with a recessive condition could only have affected children.",
+          "verify": {
+            "kind": "choice",
+            "truth": "autosomal dominant"
+          }
         }
       ]
     },
@@ -733,7 +762,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Pedigrees: unaffected parents with an affected child means recessive; an affected daughter with an unaffected father rules out X-linked recessive."
+          "text": "Pedigrees: unaffected parents with an affected child means recessive; affected parents with an unaffected child means dominant. An affected daughter with an unaffected father rules out X-linked recessive; an unaffected daughter of an affected father rules out X-linked dominant."
         }
       ]
     }
@@ -749,5 +778,5 @@
     "To \"deduce\" a pattern of inheritance from a pedigree, quote individuals by number as evidence for each step: dominant or recessive, then autosomal or sex-linked.",
     "To \"describe\" the ABO blood groups, give each group's antigens on the red blood cells and its possible genotypes."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

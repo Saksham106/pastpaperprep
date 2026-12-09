@@ -492,6 +492,22 @@
         },
         {
           "type": "check",
+          "id": "check-loan-months",
+          "prompt": "Priya borrows $6800$ dollars at a nominal $7.8\\%$ a year, compounded monthly. She repays $185$ dollars at the end of every month until the loan is cleared. How many monthly payments will she make?",
+          "hint": "Solve for $N$ with the loan's signs, then ask: is the loan cleared after the whole number of payments just below $N$?",
+          "answer": {
+            "value": 43,
+            "tolerance": 0
+          },
+          "explain": "$I\\% = 7.8$, $PV = 6800$, $PMT = -185$, $FV = 0$, $P/Y = C/Y = 12$ gives $N = 42.14\\ldots$ After $42$ payments she still owes about $25.57$ dollars, so a smaller $43$rd payment clears it: $43$ payments. Rounding down to $42$, as for annuity withdrawals, leaves part of the loan unpaid.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(tvm_n(Rational(78, 10), 6800, -185, 0, 12, 12))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
           "id": "check-interest-share",
           "prompt": "A loan is repaid by equal monthly payments, with the rate fixed for the whole term. Which payment contains the most interest?",
           "hint": "Interest each month is a percentage of the amount still owed. When is that largest?",
@@ -547,7 +563,7 @@
         },
         {
           "type": "fact",
-          "text": "The number of full withdrawals an annuity can make is the solver's $N$ rounded down.",
+          "text": "The number of full withdrawals an annuity can make is the solver's $N$ rounded down. The number of payments needed to clear a loan is $N$ rounded up: the last payment is smaller.",
           "tag": "learn",
           "cheatSheet": true
         },

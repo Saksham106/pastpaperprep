@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from sympy import (
-    I, Mul, Poly, Pow, expand, factor, im, nroots, prod, re, real_roots, rem, roots, simplify, solve, symbols,
+    I, Mul, Poly, Pow, div, expand, factor, im, nroots, prod, re, real_roots, rem, roots, simplify, solve, symbols,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -125,6 +125,19 @@ def fully_factorised(tex, polynomial):
             raise AssertionError(f"factor {piece} is not linear: the answer is not fully factorised")
 
 
+def long_division(tex):
+    """ex-long-division: quotient and remainder of x^3 - 4x^2 + 2x + 5 divided by (x - 3), from SymPy's div."""
+    quotient, remainder = div(Poly(x**3 - 4 * x**2 + 2 * x + 5, x), Poly(x - 3, x))
+    pieces = [piece.strip() for piece in tex.strip().strip("$").split(r", \;")]
+    if len(pieces) != 2:
+        raise ValueError(f"cannot read a quotient and a remainder in {tex!r}")
+    q_text, r_text = pieces
+    if not q_text.startswith("q(x)") or not r_text.startswith("R"):
+        raise ValueError(f"{tex!r} must give q(x) = ... then R = ...")
+    same(f"${q_text}$", quotient.as_expr())
+    same(f"${r_text}$", remainder.as_expr())
+
+
 # ---------------------------------------------------------------------------------------------------- equations
 
 def real_root_count():
@@ -197,6 +210,7 @@ CHECKS = {
     "check-find-scale": lambda v, tolerance: check_numeric(v, scale_through_point(), sf=3, tolerance=tolerance),
     "check-remainder-linear": lambda tex: same(tex, rem(2 * x**3 + 3 * x**2 - 5 * x + 4, 2 * x + 1, x)),
     "ex-factorise-cubic": lambda tex: fully_factorised(tex, 2 * x**3 + x**2 - 13 * x + 6),
+    "ex-long-division": long_division,
     "ex-two-unknowns": lambda tex: check_assignments(tex, {"a": two_unknowns()[a], "b": two_unknowns()[b]}),
     "check-double-factor": lambda tex: check_assignments(tex, {"p": double_factor()[p], "q": double_factor()[q]}),
     "ex-solve-complex": lambda tex: same_roots(tex, z**3 - z**2 + 3 * z + 5, var=z),

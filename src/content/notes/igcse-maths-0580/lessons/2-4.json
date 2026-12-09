@@ -319,6 +319,24 @@
           "level": "Extended"
         },
         {
+          "type": "example",
+          "id": "ex-bracket-fraction",
+          "question": "Simplify $\\left(\\frac{3m^{2}}{4}\\right)^{3}$.",
+          "steps": [
+            "Cube the number on top: $3^{3} = 27$.",
+            "Power of a power on top: $(m^{2})^{3} = m^{6}$.",
+            "Cube the number underneath too: $4^{3} = 64$."
+          ],
+          "answer": "$\\left(\\frac{3m^{2}}{4}\\right)^{3} = \\frac{27m^{6}}{64}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "(3*m**2/4)**3",
+            "form": "simplified"
+          },
+          "video": null,
+          "level": "Extended"
+        },
+        {
           "type": "check",
           "id": "check-bracket-fraction",
           "prompt": "Simplify $\\left(\\frac{x^{4}}{2}\\right)^{3}$.",
@@ -830,5 +848,5 @@
     "\"Find the value of\" an unknown index: write both sides as powers of the same base, such as $3^{x} = 3^{4}$, then give the value.",
     "Papers 1 and 2 have no calculator, so learn small powers of $2$, $3$ and $5$. Spotting $64 = 2^{6}$ or $125 = 5^{3}$ is often the key step."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 25
 }

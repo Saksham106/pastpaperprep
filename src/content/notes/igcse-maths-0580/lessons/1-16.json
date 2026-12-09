@@ -377,9 +377,13 @@
             {
               "text": "$\\$400$",
               "correct": false
+            },
+            {
+              "text": "$\\$0.03$",
+              "correct": false
             }
           ],
-          "explain": "$740 \\div 18.50 = 40$, so \\$40. Each dollar is worth many pesos, so the number of dollars is much smaller. \\$13,690 multiplies instead of dividing.",
+          "explain": "$740 \\div 18.50 = 40$, so \\$40. Each dollar is worth many pesos, so the number of dollars is much smaller. \\$13,690 multiplies instead of dividing, \\$400 divides by $1.85$, a decimal point slip, and \\$0.03 divides the wrong way round: $18.50 \\div 740 = 0.025$.",
           "verify": {
             "kind": "money",
             "truth": "740/Rational(1850, 100)",
@@ -419,18 +423,40 @@
         {
           "type": "example",
           "id": "ex-compare-trainers",
-          "question": "Trainers cost $64$ pounds in London and \\$83.50 in New York. The exchange rate is $1$ pound $=$ \\$1.27. The trainers are cheaper in London. Work out how much cheaper, in dollars.",
+          "question": "Trainers cost $64$ pounds in London and \\$83.50 in New York. The exchange rate is $1$ pound $=$ \\$1.27. In which city are the trainers cheaper? Work out the difference in dollars.",
           "steps": [
             "Change the London price into dollars. Pounds are the side with the $1$, so multiply: $64 \\times 1.27 = 81.28$.",
             "Both prices are now in dollars: \\$81.28 in London and \\$83.50 in New York.",
+            "\\$81.28 is less, so they are cheaper in London.",
             "Difference: $83.50 - 81.28 = 2.22$."
           ],
-          "answer": "$\\$2.22$",
-          "verify": {
-            "kind": "money",
-            "truth": "Rational(8350, 100) - 64*Rational(127, 100)"
-          },
+          "answer": "$\\text{London, by } \\$2.22$",
           "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-compare-phone",
+          "prompt": "A phone costs $420$ euros in Paris and \\$445 in Chicago. The exchange rate is \\$1 $=$ $0.92$ euros. In which city is the phone cheaper, and by how much in dollars?",
+          "hint": "Put both prices in dollars before you compare them.",
+          "options": [
+            {
+              "text": "$\\text{Paris, by } \\$25.00$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{Chicago, by } \\$11.52$",
+              "correct": true
+            },
+            {
+              "text": "$\\text{Paris, by } \\$58.60$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{Chicago, by } \\$10.60$",
+              "correct": false
+            }
+          ],
+          "explain": "Into dollars, so divide: $420 \\div 0.92 = 456.52\\ldots$, so \\$456.52 in Paris. Chicago is cheaper by $456.52 - 445 = 11.52$ dollars. Multiplying, $420 \\times 0.92 = 386.40$, makes Paris look cheaper. \\$10.60 is the difference in euros, not dollars."
         },
         {
           "type": "text",
@@ -528,5 +554,5 @@
     "When you convert, write the calculation, such as $115 \\div 0.92$, before the answer. Then check the answer is the right size.",
     "\"Complete the statement\" with a number of items and money left: give a whole number of items, and the money left to the cent."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.16",
+  "slug": "fiscal-policy",
+  "title": "Fiscal policy",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[fiscal-policy|Fiscal policy]] is the government changing its spending and taxes to steer aggregate demand: spend more or tax less and AD shifts right; spend less or tax more and it shifts left. You'll draw both, for both schools of thought, and judge when it works.",
+  "goals": [
+    {
+      "text": "Name the sources of government revenue and the types of [[government-spending|government spending]], and explain the goals of fiscal policy.",
+      "bullets": [
+        "3.6.1"
+      ]
+    },
+    {
+      "text": "Use AD/AS diagrams to explain how [[expansionary-fiscal-policy|expansionary]] and [[contractionary-fiscal-policy|contractionary fiscal policy]] move real GDP towards potential, for both schools of thought.",
+      "bullets": [
+        "3.6.2",
+        "3.6.D1"
+      ]
+    },
+    {
+      "text": "Evaluate fiscal policy's limits and strengths for growth, jobs and stable prices.",
+      "bullets": [
+        "3.6.3"
+      ]
+    },
+    {
+      "text": "Explain and draw [[crowding-out|crowding out]].",
+      "bullets": [
+        "3.6.4",
+        "3.6.D2"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Explain how [[progressive-tax|progressive taxes]] and unemployment benefits act as [[automatic-stabilizers|automatic stabilizers]].",
+      "bullets": [
+        "3.6.5"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "1.4",
+    "2.2",
+    "2.16",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.7",
+    "3.8",
+    "3.13",
+    "3.14"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "fiscal policy diagram",
+    "expansionary vs contractionary fiscal policy",
+    "government spending and taxation",
+    "budget deficit",
+    "crowding out",
+    "automatic stabilisers"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-g-in-ad",
+      "prompt": "Which change, on its own, shifts the AD curve to the right?",
+      "hint": "AD = C + I + G + (X − M). Which option raises one of these at every price level?",
+      "options": [
+        {
+          "text": "the government spends more on building schools",
+          "correct": true
+        },
+        {
+          "text": "the average price level falls",
+          "correct": false
+        },
+        {
+          "text": "firms' wage costs fall",
+          "correct": false
+        },
+        {
+          "text": "the central bank raises interest rates",
+          "correct": false
+        }
+      ],
+      "explain": "G is part of AD. A price-level fall is a movement along AD, lower wages shift SRAS, and higher interest rates shift AD left. Revise: {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the government spends more on building schools"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-deflationary-gap",
+      "prompt": "Real GDP is below potential output and unemployment is above its natural rate. What is this called?",
+      "hint": "Compare actual real GDP with potential output.",
+      "options": [
+        {
+          "text": "a deflationary gap",
+          "correct": true
+        },
+        {
+          "text": "an inflationary gap",
+          "correct": false
+        },
+        {
+          "text": "long-run equilibrium",
+          "correct": false
+        },
+        {
+          "text": "stagflation",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP below potential is a deflationary (recessionary) gap; above it, an [[inflationary-gap|inflationary gap]]. Revise: {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a deflationary gap"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "framework",
+      "heading": "Fiscal policy: revenue, spending and goals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each year a finance minister announces how much the government will tax, and spend on schools, roads and pensions. That is fiscal policy."
+        },
+        {
+          "type": "definition",
+          "term": "fiscal policy",
+          "statement": "The use of government spending and taxation by the government to influence aggregate demand and so achieve macroeconomic objectives, such as low unemployment, low and stable [[inflation|inflation]] and economic growth.",
+          "plain": "Steering the economy with taxes and spending."
+        },
+        {
+          "type": "text",
+          "text": "The government sets fiscal policy; the central bank sets monetary policy ({{lesson:3.14}}). Both are [[demand-side-policies|demand-side policies]]."
+        },
+        {
+          "type": "text",
+          "text": "Revenue comes from [[direct-tax|direct taxes]] (income, profits, wealth), [[indirect-tax|indirect taxes]] (VAT, excise duties), sales by a [[state-owned-enterprise|state-owned enterprise]] (rail fares, electricity bills) and sales of government assets. An asset can be sold only once."
+        },
+        {
+          "type": "definition",
+          "term": "state-owned enterprise",
+          "statement": "A firm owned and controlled by the government that sells goods or services, such as a national railway or electricity company.",
+          "plain": "A business the government owns."
+        },
+        {
+          "type": "definition",
+          "term": "current expenditure",
+          "statement": "Government spending on goods and services used up within the year to run the public sector, such as the wages of teachers and police, and medicines.",
+          "plain": "The government's day-to-day running costs."
+        },
+        {
+          "type": "definition",
+          "term": "capital expenditure",
+          "statement": "Government spending on long-lasting assets, such as roads, schools and hospitals, that add to the economy's physical capital and productive capacity.",
+          "plain": "Spending on things that last for years."
+        },
+        {
+          "type": "text",
+          "text": "[[transfer-payment|Transfer payments]] (pensions, unemployment benefits) move income from taxpayers to receivers. They are not part of G in AD, but raise disposable income and so [[consumption|consumption]]."
+        },
+        {
+          "type": "definition",
+          "term": "budget deficit",
+          "statement": "The amount by which government spending is greater than government revenue in a given year; when revenue is greater than spending, there is a budget surplus.",
+          "plain": "The government spends more than it collects this year."
+        },
+        {
+          "type": "definition",
+          "term": "government debt",
+          "statement": "The total amount the government owes, built up from past borrowing to finance budget deficits minus repayments; it is usually measured as a percentage of GDP.",
+          "plain": "All past borrowing not yet repaid."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Budget balance} = \\text{government revenue} - \\text{government spending} \\quad \\text{(negative: deficit; positive: surplus)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Goals: low and stable inflation; low unemployment; stable long-term growth; smaller swings in the [[business-cycle|business cycle]]; a fairer income distribution; and external balance."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Corvia's budget, one year} & \\text{billions of crowns} \\\\ \\hline \\text{Personal income tax} & 42 \\\\ \\text{Corporate income tax} & 17 \\\\ \\text{Sales tax (VAT)} & 28 \\\\ \\text{Sales by the state rail company} & 6 \\\\ \\text{Sale of a government-owned airport} & 4 \\\\ \\hline \\text{Wages of teachers, nurses and police} & 48 \\\\ \\text{Building new hospitals and roads} & 23 \\\\ \\text{Pensions and unemployment benefits} & 33 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-classify-budget",
+          "question": "Using the table of Corvia's budget, explain the difference between current and capital expenditure, with one example of each from the table. [4]",
+          "steps": [
+            "Define each type, then match a row to it."
+          ],
+          "answer": "Current expenditure is spending used up within the year to run the public sector, such as the 48 billion crowns of wages for teachers, nurses and police, paid again every year. Capital expenditure is spending on long-lasting assets that add to productive capacity, such as the 23 billion crowns on new hospitals and roads, used for many years.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current: used up within the year, e.g. wages 48; capital: long-lasting assets adding to productive capacity, e.g. hospitals and roads 23",
+            "requires": [
+              "used up within the year",
+              "wages",
+              [
+                "long-lasting",
+                "many years"
+              ],
+              "productive capacity",
+              "hospitals"
+            ],
+            "forbids": [
+              "pensions are capital expenditure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-budget-balance",
+          "prompt": "Using the table, calculate Corvia's budget balance in billions of crowns. Use a minus sign for a deficit.",
+          "hint": "Add the revenue rows, add the spending rows, then subtract.",
+          "answer": {
+            "value": -7,
+            "tolerance": 0
+          },
+          "explain": "Revenue $= 97$, spending $= 104$, so the balance is $97 - 104 = -7$: a deficit of 7 billion crowns.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(42 + 17 + 28 + 6 + 4) - (48 + 23 + 33)",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "demand-management",
+      "heading": "Expansionary and contractionary fiscal policy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[recession|recession]] a government cuts income tax and builds railways. Three years later the economy is overheating, so it raises taxes. Each move aims at aggregate demand."
+        },
+        {
+          "type": "definition",
+          "term": "expansionary fiscal policy",
+          "statement": "An increase in government spending and/or a cut in taxes, which raises aggregate demand, to increase real GDP and employment and close a [[deflationary-gap|deflationary gap]].",
+          "plain": "Spend more or tax less to boost the economy."
+        },
+        {
+          "type": "definition",
+          "term": "contractionary fiscal policy",
+          "statement": "A cut in government spending and/or a rise in taxes, which lowers aggregate demand, to reduce inflationary pressure and close an inflationary gap.",
+          "plain": "Spend less or tax more to cool the economy."
+        },
+        {
+          "type": "text",
+          "text": "Chains for [[expansionary-fiscal-policy|expansionary fiscal policy]]: G rises, and G is part of AD, so AD shifts right. Or income tax falls, so disposable income and [[consumption|consumption]] rise, so AD shifts right. [[contractionary-fiscal-policy|Contractionary fiscal policy]] runs them the other way. The two schools of thought disagree on what the shift does ({{lesson:3.5}})."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-nc-expansionary",
+          "alt": "Expansionary fiscal policy closing a deflationary gap in the monetarist/new classical model. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes upward. AD1 meets SRAS to the left of LRAS, at price level P1 and real GDP Y1, below Yp; the two-way arrow from Y1 to Yp, just above the real GDP axis, is labelled deflationary gap. An arrow labelled G↑ or tax↓ (government spending up or taxes down) shows AD shifting right from AD1 to AD2. AD2 meets SRAS where SRAS crosses LRAS, at real GDP Yp and the higher price level P2. Dotted lines run from both equilibria to the axes.",
+          "caption": "Expansionary fiscal policy (monetarist/new classical model)."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: label both axes; LRAS vertical at Yp; SRAS; AD₁ meeting SRAS at $P_1$, $Y_1$, left of Yp. Shift AD right to AD₂ through LRAS, with the cause on the arrow, and mark $P_2$."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-nc-contractionary",
+          "alt": "Contractionary fiscal policy closing an inflationary gap in the monetarist/new classical model. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes upward. AD1 meets SRAS to the right of LRAS, at price level P1 and real GDP Y1, above Yp; the two-way arrow from Yp to Y1, just above the real GDP axis, is labelled inflationary gap. An arrow labelled G↓ or tax↑ (government spending down or taxes up) shows AD shifting left from AD1 to AD2. AD2 meets SRAS where SRAS crosses LRAS, at real GDP Yp and the lower price level P2. Dotted lines run from both equilibria to the axes.",
+          "caption": "Contractionary fiscal policy closing an [[inflationary-gap|inflationary gap]]."
+        },
+        {
+          "type": "text",
+          "text": "For contractionary policy, AD₁ meets SRAS right of LRAS, and AD shifts left to AD₂ through the point on LRAS."
+        },
+        {
+          "type": "text",
+          "text": "[[monetarist-new-classical-economics|Monetarist/new classical]] view: any gap closes on its own in the long run through [[automatic-adjustment|automatic adjustment]]. So expansionary policy is not needed; in the long run it only raises the price level and adds to debt."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-keynesian-expansionary",
+          "alt": "Expansionary fiscal policy with a Keynesian AS curve. Vertical axis: average price level. Horizontal axis: real GDP. The Keynesian AS curve is horizontal at price level P1 for low real GDP, then slopes upward ever more steeply, and becomes vertical at full-employment output Yfe. AD1 meets AS on its horizontal section at real GDP Y1, far below Yfe; the two-way arrow from Y1 to Yfe, just above the real GDP axis, is labelled deflationary gap. An arrow labelled G↑ or tax↓ (government spending up or taxes down) shows AD shifting right from AD1 to AD2. AD2 meets AS on its upward-sloping section at the much higher real GDP Y2, still below Yfe, and the higher price level P2. Dotted lines run from both equilibria to the axes.",
+          "caption": "Keynesian AS with spare capacity: real GDP rises a lot, the price level a little."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: the [[keynesian-as-curve|Keynesian AS]] flat, then curving up, then vertical at Yfe; AD₁ on the flat section with the deflationary gap to Yfe; AD shifting right to AD₂; mark $Y_2$ and $P_2$."
+        },
+        {
+          "type": "text",
+          "text": "[[keynesian-economics|Keynesian]] view: wages and prices are sticky downwards, so a gap can last for years unless the government raises AD."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-keynesian-contractionary",
+          "alt": "Contractionary fiscal policy with a Keynesian AS curve. Vertical axis: average price level. Horizontal axis: real GDP. The Keynesian AS curve is horizontal for low real GDP, then slopes upward ever more steeply, and becomes vertical at full-employment output Yfe. AD1 meets AS on its vertical section, at real GDP Yfe and the high price level P1. An arrow shows AD shifting left from AD1 to AD2. AD2 meets AS on the steep part of its upward-sloping section, at the much lower price level P2 and real GDP Y2, only a little below Yfe. Dotted lines run from both equilibria to the axes.",
+          "caption": "Keynesian AS at full capacity: a fall in AD cuts the price level a lot and real GDP a little."
+        },
+        {
+          "type": "text",
+          "text": "Near Yfe the Keynesian AS is steep, so contractionary policy mostly cuts inflation; on the flat section it would cut output and jobs."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you calculate how far real GDP rises: output rises by a multiple of the extra spending.",
+          "lesson": "3.17"
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-expansionary",
+          "question": "Using an AD/AS diagram, explain how expansionary fiscal policy could close a deflationary gap. [4]",
+          "steps": [
+            "Draw the first figure with all labels, then write the chain."
+          ],
+          "answer": "Real GDP $Y_1$ is below potential output Yp, with [[cyclical-unemployment|cyclical unemployment]]. The government raises spending on infrastructure, a component of AD, or cuts income tax, raising disposable income and consumption. AD shifts right from AD₁ to AD₂. Real GDP rises to Yp and the price level rises from $P_1$ to $P_2$. Firms hire, so unemployment falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Y1 below Yp; G up or tax cut raises AD; AD shifts right; real GDP rises to Yp, price level rises; unemployment falls",
+            "requires": [
+              [
+                "below potential",
+                "below Yp"
+              ],
+              [
+                "component of AD",
+                "part of AD"
+              ],
+              "disposable income",
+              [
+                "AD shifts right",
+                "shifts right"
+              ],
+              [
+                "real GDP rises"
+              ],
+              [
+                "price level rises"
+              ],
+              [
+                "unemployment falls"
+              ]
+            ],
+            "forbids": [
+              "SRAS shifts",
+              "LRAS shifts",
+              "central bank"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-keynesian",
+          "question": "Using a diagram, explain the Keynesian view of how higher government spending affects an economy with a large deflationary gap. [4]",
+          "steps": [
+            "Draw the Keynesian figure, then write the chain: both are needed for 3–4 marks."
+          ],
+          "answer": "AD₁ meets the Keynesian AS on its flat section at $Y_1$, far below Yfe: spare capacity. G is part of AD, so higher government spending shifts AD right from AD₁ to AD₂. With idle workers and machines, firms raise output without higher costs. So real GDP rises a lot, from $Y_1$ to $Y_2$, and the average price level only a little, from $P_1$ to $P_2$. Unemployment falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "AD1 on flat section with spare capacity; G up shifts AD right; firms raise output without higher costs; real GDP rises a lot Y1 to Y2, price level a little P1 to P2",
+            "requires": [
+              [
+                "flat section",
+                "horizontal section"
+              ],
+              [
+                "spare capacity",
+                "idle"
+              ],
+              [
+                "part of AD",
+                "component of AD"
+              ],
+              [
+                "shifts AD right",
+                "AD shifts right"
+              ],
+              [
+                "without higher costs",
+                "no higher costs"
+              ],
+              [
+                "real GDP rises a lot"
+              ],
+              [
+                "only a little"
+              ]
+            ],
+            "forbids": [
+              "SRAS shifts",
+              "LRAS shifts",
+              "central bank",
+              "price level rises a lot",
+              "rises to Yfe"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-keynesian-contractionary",
+          "prompt": "In the Keynesian figure at full capacity, AD falls from AD₁ to AD₂. Which is correct?",
+          "hint": "Which section of AS is each equilibrium on?",
+          "options": [
+            {
+              "text": "the price level falls a lot and real GDP falls only a little",
+              "correct": true
+            },
+            {
+              "text": "real GDP falls a lot and the price level does not change",
+              "correct": false
+            },
+            {
+              "text": "real GDP and the price level fall by the same percentage",
+              "correct": false
+            },
+            {
+              "text": "the price level falls and real GDP stays at Yfe",
+              "correct": false
+            }
+          ],
+          "explain": "AD₁ is on the vertical section and AD₂ on the steep part, so prices fall far more than output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the price level falls a lot and real GDP falls only a little"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Pelora, latest year} & \\\\ \\hline \\text{Real GDP growth} & 5.9\\% \\\\ \\text{Inflation rate} & 7.4\\% \\\\ \\text{Unemployment rate} & 2.8\\% \\\\ \\text{Output gap} & +3.1\\% \\text{ of potential GDP} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-pelora-policy",
+          "prompt": "Using the table, which fiscal policy fits Pelora's situation?",
+          "hint": "A positive [[output-gap|output gap]] means real GDP is above potential. Which way should AD move?",
+          "options": [
+            {
+              "text": "raise income tax rates and delay new spending projects",
+              "correct": true
+            },
+            {
+              "text": "cut income tax",
+              "correct": false
+            },
+            {
+              "text": "raise interest rates",
+              "correct": false
+            },
+            {
+              "text": "increase unemployment benefits",
+              "correct": false
+            }
+          ],
+          "explain": "Pelora has an inflationary gap, so AD should shift left. A tax cut or more benefits raise AD; interest rates are monetary policy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "raise income tax rates and delay new spending projects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "effectiveness",
+      "heading": "How effective is fiscal policy?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government approves a rail programme in a recession. By the time workers are hired, the economy has recovered."
+        },
+        {
+          "type": "text",
+          "text": "1. Political pressure. Tax rises and spending cuts are unpopular, so governments avoid them, especially before elections, even with high inflation."
+        },
+        {
+          "type": "text",
+          "text": "2. Time lags. Spotting the recession, passing the budget and starting projects take months or years, so the boost may arrive after recovery and add to inflation."
+        },
+        {
+          "type": "text",
+          "text": "3. Sustainable debt. If debt grows faster than GDP, interest payments take more revenue, so future taxes rise or spending falls."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you study how debt is measured, debt servicing and credit ratings.",
+          "lesson": "3.10"
+        },
+        {
+          "type": "text",
+          "text": "4. Strength: targeting. The government chooses who gets the money, such as housing where construction workers lost jobs. Interest-rate cuts can't be aimed."
+        },
+        {
+          "type": "text",
+          "text": "5. Strength: deep recessions. With rates near zero and firms unwilling to borrow, monetary policy is weak; government spending raises AD directly."
+        },
+        {
+          "type": "text",
+          "text": "Against the goals: it cuts [[cyclical-unemployment|cyclical unemployment]], not structural unemployment ({{lesson:3.7}}). It raises short-run growth, and capital expenditure can raise potential output ({{lesson:3.18}}). It can cut [[demand-pull-inflation|demand-pull inflation]], but cost-push inflation only by cutting output further ({{lesson:3.8}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-constraints",
+          "question": "Explain two constraints on using expansionary fiscal policy to reduce unemployment. [4]",
+          "steps": [
+            "Name each constraint, then the link that blocks the policy."
+          ],
+          "answer": "First, time lags: recognising the recession, passing the budget and starting projects take time, so AD may rise only after the economy has recovered, adding to inflation instead. Second, sustainable debt: higher spending widens the budget deficit, which the government must borrow. If debt grows faster than GDP, interest payments take more revenue, so later governments must raise taxes or cut spending.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "time lags delay the AD boost until after recovery; sustainable debt: deficit, borrowing, interest payments, future tax rises or cuts",
+            "requires": [
+              "time lags",
+              [
+                "recognising",
+                "recognizing"
+              ],
+              "after the economy has recovered",
+              "budget deficit",
+              "borrow",
+              "interest payments",
+              "raise taxes or cut spending"
+            ],
+            "forbids": [
+              "central bank"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Date} & \\text{Event in Arvane} \\\\ \\hline \\text{March 2031} & \\text{real GDP starts to fall} \\\\ \\text{October 2031} & \\text{data confirm a recession} \\\\ \\text{June 2032} & \\text{parliament approves road building} \\\\ \\text{May 2033} & \\text{building starts; real GDP has been rising for a year} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-arvane-constraint",
+          "prompt": "Using the table, which constraint on fiscal policy does Arvane show most clearly?",
+          "hint": "Count the months from the first fall in real GDP to the first spending.",
+          "options": [
+            {
+              "text": "time lags",
+              "correct": true
+            },
+            {
+              "text": "political pressure",
+              "correct": false
+            },
+            {
+              "text": "sustainable debt",
+              "correct": false
+            },
+            {
+              "text": "targeting of specific sectors",
+              "correct": false
+            }
+          ],
+          "explain": "Over two years passed, and real GDP was already rising when building started. Nothing in the table concerns voters or debt.",
+          "verify": {
+            "kind": "choice",
+            "truth": "time lags"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-crowding-stabilizers",
+      "heading": "Crowding out and automatic stabilizers (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government borrows heavily to build a railway. A firm that wanted a loan for a factory now faces a higher interest rate."
+        },
+        {
+          "type": "definition",
+          "term": "crowding out",
+          "statement": "The fall in private investment and interest-sensitive consumption when government borrowing to finance a budget deficit raises interest rates, so that expansionary fiscal policy raises aggregate demand by less than the rise in government spending.",
+          "plain": "Government borrowing pushes up interest rates and squeezes out private spending."
+        },
+        {
+          "type": "text",
+          "text": "Chain: the deficit grows, so the government borrows more, so demand for loanable funds rises, so the interest rate rises, so private investment falls."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-crowding-out",
+          "alt": "Crowding out in the market for loanable funds. Vertical axis: interest rate. Horizontal axis: quantity of loanable funds. The supply of loanable funds S, from saving, slopes upward. D1, the private sector's demand for loanable funds, slopes downward and meets S at interest rate r1 and quantity Q1. Government borrowing to finance a budget deficit adds to demand: an arrow shows demand shifting right from D1 to D2. D2 meets S at the higher interest rate r2 and the larger quantity Q2. At r2, the private sector borrows only Qp, read from D1, which is less than Q1. The two-way arrow from Qp to Q1, just above the horizontal axis, is labelled crowded out: private borrowing lost to the higher interest rate. Dotted lines run from both equilibria to the axes and from the point on D1 at r2 down to Qp.",
+          "caption": "Private borrowing falls from Q₁ to Qp as the interest rate rises from r₁ to r₂."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: S and D₁ meet at $r_1$, $Q_1$; government borrowing shifts D to D₂ and the rate to $r_2$; read Qp on D₁ at $r_2$. Qp to $Q_1$ is [[crowding-out|crowded out]]."
+        },
+        {
+          "type": "figure",
+          "id": "3-16-crowding-out-ad",
+          "alt": "Crowding out on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. SRAS slopes upward. AD1 meets SRAS at price level P1 and real GDP Y1. A rise in government spending would shift AD right from AD1 to the dashed AD2, which meets SRAS at real GDP Y2. Crowding out cuts private investment and consumption, so AD shifts back left from AD2 to AD3, which meets SRAS at real GDP Y3 and price level P3, between Y1 and Y2. Arrows show both shifts. Dotted lines run from the AD1 and AD3 equilibria to both axes, and from the AD2 equilibrium down to Y2.",
+          "caption": "Higher G alone gives AD₂; lower private investment pulls AD back to AD₃."
+        },
+        {
+          "type": "text",
+          "text": "On AD/AS: G alone would shift AD to AD₂, but lower investment pulls it back to AD₃, so real GDP rises only to $Y_3$."
+        },
+        {
+          "type": "text",
+          "text": "Monetarist/new classical economists expect strong crowding out, above all near full employment. Keynesians expect little in a deep recession, with idle savings and low rates."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-crowding-out",
+          "question": "Using a diagram, explain how crowding out may reduce the effect of expansionary fiscal policy on real GDP. [4]",
+          "steps": [
+            "Draw the loanable funds figure with all labels, then write the chain."
+          ],
+          "answer": "Higher government spending widens the budget deficit, so the government borrows more. Demand for loanable funds rises from D₁ to D₂, so the interest rate rises from $r_1$ to $r_2$. Firms borrow less for investment, and households for big purchases: private borrowing falls from $Q_1$ to Qp. This offsets part of the rise in G, so AD rises by less and real GDP rises by less.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "deficit financed by borrowing; demand for loanable funds rises; interest rate rises; private investment falls; AD rises by less",
+            "requires": [
+              "deficit",
+              "borrow",
+              "demand for loanable funds",
+              "interest rate rises",
+              "investment",
+              "rises by less"
+            ],
+            "forbids": [
+              "money supply rises",
+              "taxes rise"
+            ]
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-crowded-distance",
+          "prompt": "In the loanable funds figure, which distance shows the private borrowing crowded out?",
+          "hint": "Private borrowers are on D₁. What do they borrow at each interest rate?",
+          "options": [
+            {
+              "text": "from Qp to Q₁",
+              "correct": true
+            },
+            {
+              "text": "from Q₁ to Q₂",
+              "correct": false
+            },
+            {
+              "text": "from Qp to Q₂",
+              "correct": false
+            },
+            {
+              "text": "from r₁ to r₂",
+              "correct": false
+            }
+          ],
+          "explain": "On D₁, private borrowing is $Q_1$ at $r_1$ and Qp at $r_2$. Qp to $Q_2$ is the government's borrowing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from Qp to Q₁"
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "definition",
+          "term": "automatic stabilizers",
+          "statement": "Features of the tax and benefit system, such as progressive income taxes and unemployment benefits, that reduce fluctuations in aggregate demand over the business cycle by changing tax revenue and transfer payments automatically, without any new government decision.",
+          "plain": "Taxes and benefits that cushion the cycle on their own."
+        },
+        {
+          "type": "text",
+          "text": "Recession: incomes fall, so tax revenue falls faster than income under a [[progressive-tax|progressive tax]], and more people claim benefits. So disposable income, consumption and AD fall by less. In a boom, AD rises by less."
+        },
+        {
+          "type": "text",
+          "text": "With no decision lag, the budget moves towards deficit in a recession and surplus in a boom. Stabilizers soften the cycle but can't close a large gap alone."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-stabilizers",
+          "question": "Explain how progressive income taxes and unemployment benefits act as automatic stabilizers in a recession. [4]",
+          "steps": [
+            "Link: income, tax and benefits, disposable income, AD. Say why it is automatic."
+          ],
+          "answer": "In a recession incomes fall. Under a progressive tax, lower incomes face a lower average rate, so tax revenue falls by a larger percentage than income. More people claim unemployment benefits. Both cushion disposable income, so consumption and AD fall by less, and so does real GDP. It needs no new decision, so there is no decision lag.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "incomes fall; lower average tax rate; benefits rise; disposable income cushioned; AD falls by less; no new decision",
+            "requires": [
+              "lower average rate",
+              "unemployment benefits",
+              "disposable income",
+              "fall by less",
+              "no new decision"
+            ],
+            "forbids": [
+              "new law",
+              "central bank"
+            ]
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Tavros, billions of marks} & \\text{Last year} & \\text{Recession year} \\\\ \\hline \\text{Income tax revenue} & 188 & 171 \\\\ \\text{Unemployment benefits} & 14 & 26 \\\\ \\text{Other government spending} & 181 & 181 \\end{array}$",
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-balance-change",
+          "prompt": "Tavros changed no tax or benefit rules. Using the table, calculate the change in its budget balance, in billions of marks. Use a minus sign if it worsens.",
+          "hint": "Find revenue minus spending for each year, then subtract.",
+          "answer": {
+            "value": -29,
+            "tolerance": 0
+          },
+          "explain": "Last year $188 - 195 = -7$; recession year $171 - 207 = -36$. Change $= -29$ billion marks: the stabilizers at work.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(171 - (26 + 181)) - (188 - (14 + 181))",
+            "dp": 0,
+            "signed": true
+          },
+          "level": "AHL"
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Essay technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.3}} (Paper 2)."
+        },
+        {
+          "type": "text",
+          "text": "1. Spare capacity and school of thought. Keynesians expect a big rise in output with little inflation in a deep recession; monetarist/new classical economists expect self-correction, so mainly debt and inflation."
+        },
+        {
+          "type": "text",
+          "text": "2. Time lags, politics and debt can blunt or mistime it."
+        },
+        {
+          "type": "text",
+          "text": "3. Alternatives. Monetary policy has shorter lags but is weak near zero rates ({{lesson:3.14}}); supply-side policies tackle structural unemployment and cost-push inflation ({{lesson:3.18}})."
+        },
+        {
+          "type": "text",
+          "text": "Example 1, United Kingdom, 2008–09. The standard VAT rate was cut from 17.5% to 15% from 1 December 2008 to 31 December 2009, a week after it was announced: a short lag. But even if passed on in full, prices of standard-rated goods could fall by only about 2% (117.5 to 115)."
+        },
+        {
+          "type": "text",
+          "text": "Example 2, Germany, 2009. A bonus of 2,500 euros was paid for scrapping a car at least nine years old and buying a new one. New car registrations rose about 23% in 2009, then fell about 23% in 2010: targeted, but much demand was only brought forward."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Economy} & \\text{Output gap (\\% of potential)} & \\text{Interest rate} & \\text{Debt (\\% of GDP)} \\\\ \\hline \\text{Dorvia} & -6 & 0.25\\% & 48 \\\\ \\text{Kelsa} & -1 & 5.5\\% & 131 \\\\ \\text{Matrin} & +2 & 3.5\\% & 57 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-where-fiscal",
+          "prompt": "Using the table, where is extra government spending most likely to raise real GDP and jobs at low cost?",
+          "hint": "Look for a large deflationary gap, a weak alternative and room to borrow.",
+          "options": [
+            {
+              "text": "Dorvia",
+              "correct": true
+            },
+            {
+              "text": "Kelsa",
+              "correct": false
+            },
+            {
+              "text": "Matrin",
+              "correct": false
+            }
+          ],
+          "explain": "Dorvia: a large gap, rates near zero, moderate debt. Kelsa's gap is small and its debt high; Matrin is above potential.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Dorvia"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-fiscal-unemployment",
+          "question": "Using real-world examples, discuss the extent to which expansionary fiscal policy is the best way to reduce cyclical unemployment. [15]",
+          "steps": [
+            "Plan. Define the terms; AD/AS for both schools; weigh spare capacity, lags, debt, targeting and alternatives; examples UK 2008–09 and Germany 2009. (Top band: terms defined, theory with diagrams.)",
+            "Write one evaluation paragraph, then the judgement (below)."
+          ],
+          "answer": "Evaluation paragraph: success depends on design and timing. Germany's 2009 scrappage bonus targeted car makers, but registrations fell in 2010 by as much as they rose in 2009: demand was only brought forward. The UK's VAT cut started a week after it was announced, avoiding long time lags, but could cut standard-rated prices by only about 2%. Monetary policy may act faster when rates are well above zero. (Top band: examples developed in a balanced evaluation, with alternatives.)\n\nJudgement: it is likely the best tool in a deep recession with rates near zero and affordable debt, if spending is targeted and quick to start. Otherwise monetary policy is usually faster. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Germany scrappage targeted but brought forward; UK VAT fast but small; alternatives monetary and supply-side; judgement: best in deep recession near zero rates if targeted",
+            "requires": [
+              "Germany",
+              [
+                "brought forward",
+                "pulled forward"
+              ],
+              "VAT",
+              "time lags",
+              "monetary policy",
+              "Judgement",
+              "deep recession"
+            ],
+            "forbids": [
+              "always the best",
+              "central bank sets fiscal policy"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Extract (invented). Velmora's real GDP fell 2.6% last year and unemployment rose from 5.2% to 8.9%, mostly in construction. Inflation is 0.8% and the central bank's rate is 0.1%. Debt is 54% of GDP. The government plans extra borrowed spending of 3% of GDP on housing and rail."
+        },
+        {
+          "type": "example",
+          "id": "ex-extract-velmora",
+          "question": "Using information from the extract and your knowledge of economics, evaluate the government's plan to reduce unemployment in Velmora. [15]",
+          "steps": [
+            "Plan. Use the data; Keynesian AS diagram with AD shifting right on the flat section; weigh the gap, targeting, lags and debt. (Top band: theory and data used.)",
+            "Write one evaluation paragraph, then the judgement (below)."
+          ],
+          "answer": "Evaluation paragraph: falling real GDP (−2.6%) and inflation of only 0.8% suggest a deflationary gap with spare capacity, so extra spending should raise output and jobs with little inflation. With the rate at 0.1%, monetary policy has little room. Housing and rail target the construction workers who lost jobs. But big projects face time lags, and borrowing 3% of GDP adds to debt of 54%. (Top band: balanced evaluation using the data.)\n\nJudgement: the plan is likely to cut cyclical unemployment if projects start quickly, and the rail line is capital expenditure that can also raise potential output. (Top band: a judgement supported by the data.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "deflationary gap, inflation 0.8%; rate 0.1% limits monetary policy; targeted at construction; time lags; debt 54%; judgement likely effective, capital expenditure",
+            "requires": [
+              "deflationary gap",
+              "0.8%",
+              "0.1%",
+              "target",
+              "time lags",
+              "54%",
+              "Judgement",
+              "capital expenditure"
+            ],
+            "forbids": [
+              "always causes inflation"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Budget balance} = \\text{government revenue} - \\text{government spending} \\quad \\text{(negative: budget deficit; positive: budget surplus)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: expansionary fiscal policy (G↑ or taxes↓). Axes Average price level and Real GDP; LRAS vertical at Yp, SRAS, AD₁ shifting right to AD₂: real GDP and the price level rise. Contractionary policy shifts AD left."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "On a Keynesian AS, a rise in AD raises real GDP with little inflation on the flat section (spare capacity) but mostly raises the price level near full-employment output Yfe."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fiscal policy is limited by time lags, political pressure and the need to keep debt sustainable. Its strengths: it can target sectors, and it raises AD directly when interest rates are near zero."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Crowding out: government borrowing to finance a deficit raises the interest rate, so private investment falls and AD rises by less than G. It is usually largest near full employment."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Automatic stabilizers (progressive income taxes, unemployment benefits) push the budget towards deficit in a recession and surplus in a boom with no new decision, reducing swings in AD."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the central bank runs fiscal policy. The government sets taxes and spending; the central bank, interest rates.",
+    "Shifting SRAS or LRAS for the demand effect of a tax cut or a rise in G. That shifts AD; only supply-side effects, such as new roads, shift LRAS.",
+    "Calling a budget deficit the debt. A deficit is one year's gap; debt is the total still owed.",
+    "Claiming expansionary fiscal policy never causes inflation. That holds only on the Keynesian AS's flat section.",
+    "HL: Calling a new tax cut an automatic stabilizer. Stabilizers work through existing rules, with no new decision."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" (4 marks): label the axes, every curve, the shift arrow and both equilibria, then write the chain. Either alone earns at most 2.",
+    "\"Define\" fiscal policy (2 marks): name both tools, government spending and taxation, and the aim, influencing AD.",
+    "Paper 1 (b) (15 marks): use a real-world example with country and year, both schools of thought, and other policies. Mark schemes have capped \"most effective\" answers at 12 without an alternative.",
+    "HL: when you \"Explain\" crowding out, give every link: deficit, borrowing, interest rate, private investment, AD."
+  ],
+  "readingMinutes": 30
+}

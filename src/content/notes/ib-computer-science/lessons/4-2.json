@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "4.2",
+  "slug": "hardware-for-machine-learning",
+  "title": "Hardware for machine learning",
+  "level": "SL",
+  "topic": 4,
+  "summary": "The right hardware for [[machine-learning|machine learning]] depends on the job. A laptop will do for small models. GPUs, TPUs, cloud platforms and HPC centres train big ones. ASICs, FPGAs and edge devices run trained models fast, on little power, close to the data.",
+  "goals": [
+    {
+      "text": "Describe the processing, memory, storage and scalability a machine learning task needs, and how training differs from inference.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    },
+    {
+      "text": "Explain what a standard laptop and a GPU can and can't do for machine learning.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    },
+    {
+      "text": "Distinguish ASICs, TPUs and FPGAs by flexibility, efficiency and cost.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    },
+    {
+      "text": "Explain why edge devices run trained models, and what limits them.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    },
+    {
+      "text": "Compare and contrast cloud-based platforms and HPC centres for large training jobs.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    },
+    {
+      "text": "Choose and justify hardware for a given machine learning scenario.",
+      "bullets": [
+        "A4.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.5",
+    "1.7",
+    "2.1",
+    "4.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "machine learning hardware",
+    "TPU vs GPU",
+    "what is an FPGA",
+    "ASIC vs FPGA",
+    "edge AI devices",
+    "HPC for machine learning"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gpu-parallel",
+      "prompt": "Why can a GPU train a machine learning model much faster than a CPU?",
+      "hint": "How many calculations can each chip do at once?",
+      "options": [
+        {
+          "text": "its many cores do independent calculations at the same time",
+          "correct": true
+        },
+        {
+          "text": "it always has a higher clock speed",
+          "correct": false
+        },
+        {
+          "text": "it has a larger cache than any CPU",
+          "correct": false
+        },
+        {
+          "text": "it decodes each instruction faster",
+          "correct": false
+        }
+      ],
+      "explain": "Training repeats one kind of calculation on huge amounts of data, and a GPU's many cores do thousands at once. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its many cores do independent calculations at the same time"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-edge",
+      "prompt": "A doorbell camera checks each video frame on the doorbell itself and sends only alerts. What is this?",
+      "hint": "Where is the data processed?",
+      "options": [
+        {
+          "text": "edge computing",
+          "correct": true
+        },
+        {
+          "text": "cloud computing",
+          "correct": false
+        },
+        {
+          "text": "a distributed database",
+          "correct": false
+        },
+        {
+          "text": "a virtual private network",
+          "correct": false
+        }
+      ],
+      "explain": "Processing data on or near the device that collects it is [[edge-computing|edge computing]]. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "edge computing"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "requirements",
+      "heading": "What machine learning needs from hardware",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A home kitchen is fine for learning a recipe, but a chain serving 10 000 meals a day needs industrial ovens. Machine learning hardware also depends on the size of the job."
+        },
+        {
+          "type": "text",
+          "text": "[[machine-learning|Machine learning]] has two stages with very different needs."
+        },
+        {
+          "type": "definition",
+          "term": "training (a model)",
+          "statement": "The stage in which a learning algorithm processes training data, many times over, and adjusts the model's internal values until its outputs are accurate.",
+          "plain": "Teaching the model, once, with lots of examples."
+        },
+        {
+          "type": "definition",
+          "term": "inference",
+          "statement": "The stage in which a trained model is given new data and produces an output, such as a prediction, a classification or a decision.",
+          "plain": "Using the model, again and again."
+        },
+        {
+          "type": "text",
+          "text": "Training repeats billions of calculations over the [[training-data|training data]]. Inference must often answer fast, for many users or on a small battery."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Training} & \\text{Inference} \\\\ \\hline \\text{What happens} & \\text{the model learns from data} & \\text{the model makes a prediction} \\\\ \\text{Processing} & \\text{huge, for hours to weeks} & \\text{small for each prediction} \\\\ \\text{Main need} & \\text{throughput, memory, storage} & \\text{low latency, low power} \\\\ \\text{Runs on} & \\text{GPUs, TPUs, cloud, HPC} & \\text{anything from a phone to a server} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Processing. Most of the maths is multiplying large tables of numbers (matrices). Many of these calculations are independent, so many cores working in parallel beat a [[central-processing-unit|CPU]]'s few cores."
+        },
+        {
+          "type": "text",
+          "text": "Memory. During training, the model's values and the current batch of data must fit in fast memory: [[random-access-memory|RAM]], or the [[graphics-processing-unit|GPU]]'s own memory."
+        },
+        {
+          "type": "text",
+          "text": "Storage. Data sets can reach petabytes. They need large, fast storage such as [[solid-state-drive|SSDs]], so the processors aren't kept waiting."
+        },
+        {
+          "type": "text",
+          "text": "Scalability. Data, models and users grow. Hardware with good [[scalability|scalability]] lets you add processors, storage or servers without a redesign."
+        },
+        {
+          "type": "text",
+          "text": "Also weigh [[latency|latency]] (how fast one answer must come back), power and heat, cost, and whether the data may leave the site."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-hospital",
+          "question": "A hospital plans to train a model to spot signs of disease in 2 million high-resolution scans. Describe the hardware requirements for training this model. [4]",
+          "steps": [
+            "Cover the four factors in turn: processing, memory, storage, scalability.",
+            "Tie each one to the scans, and name hardware that meets it."
+          ],
+          "answer": "Training repeats huge numbers of matrix calculations over 2 million scans, so it needs many processors working in parallel, such as GPUs. Each batch of large scans and the model's values must fit in fast memory, so the GPUs need plenty of their own memory. The scans fill many terabytes, so it needs large, fast storage such as SSDs to keep the GPUs fed. New scans will arrive and the model will be retrained, so the hardware must be scalable, such as by adding GPUs or renting more in the cloud.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "parallel processors such as GPUs; large fast memory; large fast storage; scalable to add GPUs or rent more",
+            "requires": [
+              [
+                "in parallel",
+                "parallel"
+              ],
+              "GPUs",
+              "memory",
+              [
+                "storage",
+                "SSDs"
+              ],
+              [
+                "scalable",
+                "scale"
+              ]
+            ],
+            "forbids": [
+              "laptop is enough"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-music-app",
+          "prompt": "A music app picks the next song each time a listener skips one. Which stage is this, and what matters most?",
+          "hint": "Is the model learning here, or being used?",
+          "options": [
+            {
+              "text": "inference, where a fast answer matters most",
+              "correct": true
+            },
+            {
+              "text": "training, needing many GPUs for each skip",
+              "correct": false
+            },
+            {
+              "text": "inference, needing petabytes of storage",
+              "correct": false
+            },
+            {
+              "text": "training, needing low latency",
+              "correct": false
+            }
+          ],
+          "explain": "Using a trained model is inference, and a listener notices any delay. Training happens beforehand, and one prediction needs no petabytes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "inference, where a fast answer matters most"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-idle-gpus",
+          "prompt": "A team's GPUs sit idle half the time, waiting for training images to load from a hard disk drive. Which upgrade helps most?",
+          "hint": "Find the part everything else is waiting for.",
+          "options": [
+            {
+              "text": "faster storage, such as SSDs",
+              "correct": true
+            },
+            {
+              "text": "more GPUs of the same kind",
+              "correct": false
+            },
+            {
+              "text": "a CPU with a higher clock speed",
+              "correct": false
+            },
+            {
+              "text": "more cache in the CPU",
+              "correct": false
+            }
+          ],
+          "explain": "The disk is the bottleneck, so faster storage keeps the GPUs busy. Extra GPUs would wait too, and a faster CPU or more CPU cache doesn't speed up the disk.",
+          "verify": {
+            "kind": "choice",
+            "truth": "faster storage, such as SSDs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laptop-to-gpu",
+      "heading": "From a standard laptop to GPU servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A student sorting 1 200 photos into cats and dogs doesn't need a data centre. Their laptop will do."
+        },
+        {
+          "type": "text",
+          "text": "Standard laptop. A [[multi-core-processor|multi-core processor]], limited RAM, an SSD and often a modest built-in GPU. Enough to learn machine learning, clean data, try ideas on a sample, train small models and run trained ones."
+        },
+        {
+          "type": "text",
+          "text": "Its limits. A handful of cores, little memory, and battery and heat that stop long runs. A large model would take weeks or not fit at all, and you can't add processors."
+        },
+        {
+          "type": "text",
+          "text": "GPU. A [[graphics-processing-unit|GPU]]'s thousands of simple cores do the same operation on many numbers at once ({{lesson:1.2}}), which is mostly what training does, so it trains a large model many times faster than the CPU."
+        },
+        {
+          "type": "text",
+          "text": "GPU memory. Its size often limits what the GPU can train. A server can hold several GPUs sharing the work: [[parallel-processing|parallel processing]] across chips."
+        },
+        {
+          "type": "text",
+          "text": "Drawbacks. Powerful GPUs are expensive, power-hungry and need cooling, and on one fixed task they use more energy than a chip built only for it."
+        },
+        {
+          "type": "example",
+          "id": "ex-laptop-speech",
+          "question": "A start-up wants to train a speech-recognition model on 40 000 hours of recorded speech. Explain two reasons why a standard laptop is not suitable for this training. [4]",
+          "steps": [
+            "Reason 1: processing. How many cores, and how much calculation?",
+            "Reason 2: memory and storage. Will it all fit?"
+          ],
+          "answer": "Training repeats billions of calculations over 40 000 hours of audio, many times. The laptop's CPU has only a few cores to share them, so training would take far too long, possibly months. The recordings fill terabytes, more than the laptop's SSD can hold. A large speech model may not even fit in its limited RAM, so training could not run at all.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "few cores so far too long; data too big for the SSD; model and batches too big for RAM",
+            "requires": [
+              "few cores",
+              [
+                "far too long",
+                "months"
+              ],
+              [
+                "SSD",
+                "storage"
+              ],
+              [
+                "RAM",
+                "memory"
+              ]
+            ],
+            "forbids": [
+              "laptop is enough"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-laptop-task",
+          "prompt": "Which task suits a standard laptop?",
+          "hint": "Which task has a small data set and a simple model?",
+          "options": [
+            {
+              "text": "training a simple grade predictor on 500 students' records",
+              "correct": true
+            },
+            {
+              "text": "training a language model on billions of web pages",
+              "correct": false
+            },
+            {
+              "text": "analysing live video from 3 000 city cameras",
+              "correct": false
+            },
+            {
+              "text": "training a weather model on decades of satellite images",
+              "correct": false
+            }
+          ],
+          "explain": "A few hundred records and a simple model fit easily in a laptop's memory. The others need far more processing, memory and storage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "training a simple grade predictor on 500 students' records"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gpu-memory",
+          "prompt": "A GPU server is fast enough, but training stops with an out-of-memory error as the model loads. Which change lets it train?",
+          "hint": "Which memory must the model fit into?",
+          "options": [
+            {
+              "text": "a GPU with more memory, or splitting the model across GPUs",
+              "correct": true
+            },
+            {
+              "text": "a CPU with a higher clock speed",
+              "correct": false
+            },
+            {
+              "text": "a larger SSD",
+              "correct": false
+            },
+            {
+              "text": "a faster internet connection",
+              "correct": false
+            }
+          ],
+          "explain": "The model must fit in the GPU's own memory. A faster CPU, a bigger SSD or a faster connection gives the GPU no more memory.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a GPU with more memory, or splitting the model across GPUs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special-chips",
+      "heading": "Chips built for machine learning: ASICs, TPUs and FPGAs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Swiss Army knife does many jobs; a bread knife does one very well. These chips are bread knives: they trade a GPU's flexibility for speed and energy efficiency."
+        },
+        {
+          "type": "definition",
+          "term": "application-specific integrated circuit (ASIC)",
+          "statement": "A chip designed and manufactured to carry out one specific task, such as one kind of machine learning calculation. Its circuit is fixed when it is made, so it does that task faster and with less energy than a general-purpose processor, but it cannot be rewired for another task.",
+          "plain": "A chip made for one job only."
+        },
+        {
+          "type": "text",
+          "text": "Designing an [[application-specific-integrated-circuit|ASIC]] is slow and very costly, and a design mistake means a new chip. Once designed, each chip is cheap to make in large numbers."
+        },
+        {
+          "type": "text",
+          "text": "So ASICs suit fixed tasks needed in very many devices, such as a smart speaker's chip that listens only for its wake word."
+        },
+        {
+          "type": "definition",
+          "term": "tensor processing unit (TPU)",
+          "statement": "An ASIC designed to speed up the large matrix calculations of neural networks, for both training and inference.",
+          "plain": "A chip built for neural network maths."
+        },
+        {
+          "type": "text",
+          "text": "A [[tensor-processing-unit|TPU]] is a kind of ASIC. Its core is a large grid of multiply-and-add units passing results to their neighbours, so a whole block of a matrix calculation happens at once. It leaves out the extra hardware that CPUs and GPUs need to run many kinds of program."
+        },
+        {
+          "type": "text",
+          "text": "Google developed TPUs for its own data centres and rents them out through its cloud platform."
+        },
+        {
+          "type": "definition",
+          "term": "field-programmable gate array (FPGA)",
+          "statement": "A chip made of programmable logic blocks and connections that can be configured, and later reconfigured, after manufacture to form a custom circuit for a task.",
+          "plain": "A chip you can rewire after it is made."
+        },
+        {
+          "type": "text",
+          "text": "An [[field-programmable-gate-array|FPGA]] is set up by loading a configuration file, built from a circuit design written in a hardware description language. Loading a different file rewires it, even after the device is in use."
+        },
+        {
+          "type": "text",
+          "text": "For one fixed job, an FPGA usually uses less energy than a GPU and gives very low, predictable latency, but it is harder to program than a GPU and less efficient than an ASIC made for that job."
+        },
+        {
+          "type": "text",
+          "text": "FPGAs suit methods that may still change, testing a chip design before making an ASIC, and inference within microseconds, such as checking network traffic."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} & \\text{Flexibility} & \\text{Energy efficiency at one ML task} & \\text{Cost to start} \\\\ \\hline \\text{CPU} & \\text{runs any program} & \\text{low} & \\text{low} \\\\ \\text{GPU} & \\text{any parallel program} & \\text{high} & \\text{medium} \\\\ \\text{FPGA} & \\text{rewired for each task} & \\text{higher} & \\text{medium} \\\\ \\text{ASIC (a TPU is one)} & \\text{one fixed task} & \\text{highest} & \\text{very high design cost} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-doorbell-fpga-asic",
+          "question": "A company makes smart doorbells that recognise visitors' faces. Distinguish between using an FPGA and using an ASIC to run the face-recognition model in the doorbell. [4]",
+          "steps": [
+            "Give four differences, and name both chips in each sentence.",
+            "Think: changing it later, speed and power, cost to start, cost per chip."
+          ],
+          "answer": "An FPGA can be reconfigured after manufacture to load a new recognition method, whereas an ASIC's circuit is fixed when it is made, so a method needing a different circuit means a new chip. An ASIC runs its one task faster and with less power, whereas an FPGA's programmable connections cost it some speed and energy. An ASIC is very expensive to design before the first chip exists, whereas an FPGA is bought ready-made and only needs programming. Once designed, an ASIC is cheap per chip in large numbers, whereas each FPGA costs more, so an ASIC suits millions of doorbells and an FPGA a small batch.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "FPGA reconfigurable vs ASIC fixed; ASIC faster and lower power; ASIC high design cost vs FPGA ready-made; ASIC cheap per chip in volume",
+            "requires": [
+              "reconfigured",
+              "fixed when it is made",
+              "less power",
+              "whereas",
+              [
+                "expensive to design",
+                "costly to design"
+              ],
+              [
+                "cheap per chip",
+                "large numbers"
+              ]
+            ],
+            "forbids": [
+              "an FPGA is fixed",
+              "an ASIC can be reconfigured"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tpu-lab",
+          "question": "A research lab trains very large neural networks every week. Explain why the lab might use TPUs rather than general-purpose CPUs for this training. [3]",
+          "steps": [
+            "What kind of calculation fills neural network training?",
+            "What is a TPU built for, and how does that make it faster?"
+          ],
+          "answer": "Training a neural network is mostly multiplying large matrices of numbers, over and over. A TPU is an ASIC whose circuits are built for exactly these matrix calculations, with a grid of multiply-and-add units working in parallel. So the TPU finishes each training run much faster and uses less energy per calculation than CPUs, which have only a few general-purpose cores.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "training is matrix multiplication; TPU is built for it with parallel multiply-add units; so faster and less energy than CPUs",
+            "requires": [
+              "matrices",
+              [
+                "built for",
+                "designed for"
+              ],
+              [
+                "in parallel",
+                "at the same time"
+              ],
+              "faster",
+              [
+                "less energy",
+                "energy"
+              ]
+            ],
+            "forbids": [
+              "TPU is general-purpose"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-asic-product",
+          "prompt": "Which product is most likely to justify designing its own ASIC?",
+          "hint": "The design cost is paid once. When does it pay off?",
+          "options": [
+            {
+              "text": "a smart speaker sold in millions, detecting one wake word",
+              "correct": true
+            },
+            {
+              "text": "a research robot whose vision method changes monthly",
+              "correct": false
+            },
+            {
+              "text": "a prototype sensor made in a batch of 20",
+              "correct": false
+            },
+            {
+              "text": "a university server running many kinds of program",
+              "correct": false
+            }
+          ],
+          "explain": "Millions of devices spread the design cost thinly. A changing method suits an FPGA or GPU, 20 chips can't repay the design, and a server needs flexibility.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a smart speaker sold in millions, detecting one wake word"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-satellite-chip",
+          "prompt": "A satellite sorts its images on board, on little power. Engineers want to rewire its processing circuit from the ground later. Which chip fits?",
+          "hint": "Which chip can be changed after launch?",
+          "options": [
+            {
+              "text": "an FPGA",
+              "correct": true
+            },
+            {
+              "text": "an ASIC",
+              "correct": false
+            },
+            {
+              "text": "a GPU in a ground station",
+              "correct": false
+            },
+            {
+              "text": "a standard laptop CPU",
+              "correct": false
+            }
+          ],
+          "explain": "An FPGA is energy-efficient and can be reconfigured remotely. An ASIC's circuit is fixed, a ground station can't sort images before they are sent, and a laptop CPU uses more power.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an FPGA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edge-devices",
+      "heading": "Edge devices: running models where the data is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your phone unlocks when it sees your face, even in flight mode: the model runs on the phone."
+        },
+        {
+          "type": "definition",
+          "term": "edge device",
+          "statement": "A device at the edge of a network, close to where data is collected, such as a phone, smart camera, wearable, vehicle or factory sensor, that processes its data itself; in machine learning, it runs a trained model rather than sending data to a data centre.",
+          "plain": "A gadget that does its own machine learning."
+        },
+        {
+          "type": "text",
+          "text": "This is [[edge-computing|edge computing]] ({{lesson:2.1}}) for machine learning. The hardware: a low-power processor, often with a small AI accelerator (usually an ASIC), little memory and often a battery."
+        },
+        {
+          "type": "text",
+          "text": "So edge devices usually do inference only. The model is trained on powerful hardware, then made smaller, for example by storing its numbers with fewer bits, so it fits the device."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-train-then-deploy",
+          "alt": "Diagram of where a machine learning model is trained and where it is used. A dashed frame at the top, labelled Cloud or HPC centre: training, holds three boxes in a row: a cylinder labelled training data, a box labelled train the model on GPUs or TPUs, and a box labelled make the model smaller. Arrows point right from the training data to the training box, and from the training box to the make the model smaller box. A dashed frame at the bottom, labelled Edge device: inference, holds three boxes in a row: camera or sensor, run the model, and decision, such as unlock the phone. An arrow labelled new data points right from the camera or sensor to run the model, and an arrow labelled prediction points right from run the model to the decision. An arrow labelled copy the model points down and left from the make the model smaller box to the run the model box.",
+          "caption": "Train where the power is; run where the data is."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. Low latency, with no round trip to a server. It works offline. Raw data, such as a face or a voice, stays on the device, which protects privacy. Less data crosses the network."
+        },
+        {
+          "type": "text",
+          "text": "Limits. A smaller model may be less accurate. Memory, battery and heat cap what it can run. Updating millions of devices takes planning, and each must be kept secure."
+        },
+        {
+          "type": "example",
+          "id": "ex-weed-drone",
+          "question": "A crop-spraying drone flies over fields, recognises weeds in its camera images and sprays only the weeds. Explain why the drone runs the recognition model on board, as an edge device, rather than sending images to a cloud data centre. [4]",
+          "steps": [
+            "The drone is moving: how soon must it decide?",
+            "Think about the connection in a field, and the amount of video."
+          ],
+          "answer": "The drone is moving, so it must decide within a fraction of a second, and running the model on board avoids the delay of a round trip to a server. Fields often have weak or no mobile signal, so a drone that relied on the cloud would stop working there. Its camera produces a continuous stream of high-resolution images, needing far more bandwidth than the link can carry. Deciding on board means only a short summary, such as the area sprayed, is sent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "must decide in a fraction of a second, no round-trip delay; weak or no signal in fields; video stream needs too much bandwidth; only summaries sent",
+            "requires": [
+              [
+                "delay",
+                "latency"
+              ],
+              [
+                "no mobile signal",
+                "weak or no",
+                "no internet"
+              ],
+              "bandwidth",
+              [
+                "summary",
+                "only"
+              ]
+            ],
+            "forbids": [
+              "trains the model on board"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-edge-limit",
+          "prompt": "A battery-powered wildlife camera in a remote forest keeps only photos that show animals. What limits the model it can run?",
+          "hint": "What does the camera have very little of?",
+          "options": [
+            {
+              "text": "its small memory and power budget force a small model",
+              "correct": true
+            },
+            {
+              "text": "it has no processor, so it can't run a model",
+              "correct": false
+            },
+            {
+              "text": "it can only run a model it trained itself",
+              "correct": false
+            },
+            {
+              "text": "it needs an internet link for each prediction",
+              "correct": false
+            }
+          ],
+          "explain": "The model must fit a little memory and a small battery. Edge devices do have processors, run models trained elsewhere, and predict offline.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its small memory and power budget force a small model"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud-hpc",
+      "heading": "Cloud platforms and HPC centres",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Renting a van for one weekend's move is cheaper than buying a lorry. Cloud platforms rent out machine learning hardware the same way."
+        },
+        {
+          "type": "text",
+          "text": "Cloud-based platform. Through [[cloud-computing|cloud computing]] ({{lesson:1.7}}), a provider rents out GPUs, TPUs, storage and ready-made machine learning tools by the hour."
+        },
+        {
+          "type": "text",
+          "text": "Benefits. No upfront cost. You scale up to hundreds of processors for a big training run, then back down, paying only for what you use. You also reach hardware you couldn't buy, such as TPUs."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Costs keep running, so heavy use all year can cost more than owning hardware. Uploading huge data sets takes time. The data leaves the organisation, raising privacy and legal questions. It all depends on the internet, and cloud inference adds latency."
+        },
+        {
+          "type": "definition",
+          "term": "high-performance computing (HPC)",
+          "statement": "Using a large cluster of powerful computers, called nodes, each with many CPU cores and often GPUs, joined by very fast network links so that they work in parallel on parts of one very large problem.",
+          "plain": "Thousands of computers working together as one supercomputer."
+        },
+        {
+          "type": "text",
+          "text": "An [[high-performance-computing|HPC]] centre houses these clusters. It is usually run by a university, a government or a large company, and users share it by submitting jobs to a queue."
+        },
+        {
+          "type": "text",
+          "text": "What sets HPC apart. Its links are far faster than an ordinary network, so thousands of GPUs can swap results many times a second while training one model. The centre needs huge amounts of power and cooling."
+        },
+        {
+          "type": "text",
+          "text": "Uses. Training the very largest models, and scientific work such as climate modelling. Cloud providers now rent HPC-style clusters too, so compare ownership, access, payment and job size."
+        },
+        {
+          "type": "example",
+          "id": "ex-startup-cloud",
+          "question": "A small start-up trains a new version of its model about once a month. Explain two advantages for the start-up of training on a cloud-based platform rather than buying its own GPU servers. [4]",
+          "steps": [
+            "Advantage 1: cost. What happens to owned servers between monthly runs?",
+            "Advantage 2: scalability. What can the start-up do for one big run?"
+          ],
+          "answer": "The start-up pays only for the hours of GPU time it uses. So it avoids the large upfront cost of buying servers that would sit idle between its monthly training runs. The platform can scale up to many GPUs or TPUs for a big training run, then scale back down. So the start-up gets each new model sooner, without owning or maintaining that hardware.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pays only for hours used, so no upfront cost for idle servers; scales up for a run and back down, so faster without owning hardware",
+            "requires": [
+              [
+                "pays only",
+                "pay only"
+              ],
+              "upfront",
+              "scale up",
+              [
+                "scale back down",
+                "back down"
+              ]
+            ],
+            "forbids": [
+              "cloud is always cheaper"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-cloud-hpc",
+          "question": "A university research team needs to train a large language model. Compare and contrast a cloud-based platform and an HPC centre for this training. [4]",
+          "steps": [
+            "Start with what the two share.",
+            "Then give three differences, naming both in each one and joining them with \"whereas\": payment and access, scaling, where the data goes."
+          ],
+          "answer": "Both provide many GPUs working in parallel, so both can train a model far too large for one server. A cloud-based platform is rented by the hour, whereas an HPC centre is owned by a university, government or company and shared by submitting jobs to a queue. A cloud-based platform scales up or down on demand, whereas an HPC centre is a fixed cluster whose very fast links between nodes let thousands of GPUs swap results quickly. On a cloud-based platform the training data leaves the organisation, whereas the university's own HPC centre keeps it within the institution.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both give many parallel GPUs; cloud rented by the hour vs HPC owned and shared through a job queue; cloud scales on demand vs HPC fixed cluster with very fast links; cloud data leaves the organisation vs stays within the institution",
+            "requires": [
+              "Both",
+              "whereas",
+              "by the hour",
+              "queue",
+              "on demand",
+              [
+                "fixed cluster",
+                "fast links"
+              ],
+              [
+                "leaves the organisation",
+                "leaves the university"
+              ],
+              [
+                "within the institution",
+                "stays"
+              ]
+            ],
+            "forbids": [
+              "cloud is always cheaper",
+              "HPC centre scales on demand"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hpc-climate",
+          "prompt": "A weather service trains a climate model on decades of global data, on thousands of GPUs that swap results constantly. Which hardware fits best?",
+          "hint": "What must link the GPUs together?",
+          "options": [
+            {
+              "text": "an HPC centre with very fast links between nodes",
+              "correct": true
+            },
+            {
+              "text": "one GPU server rented in the cloud",
+              "correct": false
+            },
+            {
+              "text": "FPGAs in the weather stations",
+              "correct": false
+            },
+            {
+              "text": "standard laptops joined over the internet",
+              "correct": false
+            }
+          ],
+          "explain": "Only very fast links let thousands of GPUs swap results quickly. One server is too small, station FPGAs do inference, and the internet is far too slow.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an HPC centre with very fast links between nodes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clinic-cloud",
+          "prompt": "A clinic is thinking of training a model on its patients' X-rays on a cloud platform. What is the strongest reason it might not?",
+          "hint": "Whose data is it, and where would it go?",
+          "options": [
+            {
+              "text": "patient data would leave the clinic, raising privacy and legal issues",
+              "correct": true
+            },
+            {
+              "text": "cloud platforms cannot use GPUs",
+              "correct": false
+            },
+            {
+              "text": "cloud platforms cannot store images",
+              "correct": false
+            },
+            {
+              "text": "cloud hardware cannot be scaled up",
+              "correct": false
+            }
+          ],
+          "explain": "Sending sensitive medical records to a provider raises privacy and legal questions. Cloud platforms do offer GPUs, store images and scale.",
+          "verify": {
+            "kind": "choice",
+            "truth": "patient data would leave the clinic, raising privacy and legal issues"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matching",
+      "heading": "Matching hardware to a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "As with the kitchen at the start, it depends on the job. Ask four questions."
+        },
+        {
+          "type": "text",
+          "text": "1. Training or inference? 2. How large are the data and the model? 3. How fast must answers come, and is there a reliable connection? 4. How much power and money is there, how many devices, and will the method change?"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Scenario} & \\text{Hardware that fits} \\\\ \\hline \\text{learning ML, small data set} & \\text{standard laptop} \\\\ \\text{medium model, small team, no servers} & \\text{GPUs rented on a cloud platform} \\\\ \\text{largest models, national science} & \\text{HPC centre, or a large cloud cluster} \\\\ \\text{fast answer, no reliable connection} & \\text{edge device} \\\\ \\text{one fixed task, millions of devices} & \\text{ASIC} \\\\ \\text{task may change, very low latency} & \\text{FPGA} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Real systems often mix them: train in the cloud or an HPC centre, then run the model on edge devices."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-supermarket",
+          "question": "A chain of 200 supermarkets plans self-checkout tills whose cameras recognise loose fruit and vegetables. The model will be retrained each month as new products arrive. Evaluate running the recognition model on an edge device in each till, rather than on a cloud-based platform. [6]",
+          "steps": [
+            "Benefits for this chain: waiting customers, a failed connection, the network.",
+            "Limitations: cost across every till, monthly updates, model size.",
+            "End with a judgement and its reason."
+          ],
+          "answer": "Running the model in the till gives low latency, because no image travels to a server and back, so customers aren't kept waiting. If a store's internet connection fails, the tills keep recognising products and sales continue. Images stay in the store, which saves bandwidth and keeps pictures of customers private. However, every till in 200 stores needs its own AI hardware, which costs far more at the start than a shared cloud service. The monthly retraining means updates must reach thousands of tills and be checked on each. A model small enough for a till may also be less accurate than a large one in the cloud. On balance, the edge device is the better choice, because fast, reliable checkouts matter most to the chain, and the monthly retraining can still be done in the cloud.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "edge: low latency, works when the internet fails, saves bandwidth and privacy; but hardware cost per till, monthly updates to thousands of devices, smaller model less accurate; judgement: edge for inference, train in the cloud",
+            "requires": [
+              [
+                "latency",
+                "delay"
+              ],
+              [
+                "internet connection fails",
+                "connection fails"
+              ],
+              "bandwidth",
+              [
+                "costs",
+                "cost"
+              ],
+              [
+                "updates",
+                "update"
+              ],
+              [
+                "less accurate"
+              ],
+              [
+                "on balance",
+                "overall"
+              ]
+            ],
+            "forbids": [
+              "train the model in the till"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fraud-checks",
+          "prompt": "A bank must check each card payment for fraud within milliseconds, thousands a second, and changes its checks every few weeks. Which hardware fits best?",
+          "hint": "The answer must be very fast, and the method keeps changing.",
+          "options": [
+            {
+              "text": "FPGAs in the bank's own data centre",
+              "correct": true
+            },
+            {
+              "text": "one ASIC designed for this year's checks",
+              "correct": false
+            },
+            {
+              "text": "a standard laptop",
+              "correct": false
+            },
+            {
+              "text": "edge devices in customers' phones",
+              "correct": false
+            }
+          ],
+          "explain": "FPGAs give very low latency and can be rewired as the checks change. An ASIC's circuit can't follow the changes, a laptop can't keep up, and the bank can't rely on customers' phones.",
+          "verify": {
+            "kind": "choice",
+            "truth": "FPGAs in the bank's own data centre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Training a model needs the most processing, memory and storage (GPUs, TPUs, cloud platforms, HPC centres). Inference needs far less calculation per prediction, but often low latency and low power (edge devices, ASICs, FPGAs)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ASIC: circuit fixed when made, for one task; fastest and most energy-efficient at it and cheap per chip in large numbers, but very costly to design and can't be rewired. FPGA: reconfigurable after manufacture, with very low latency, but less efficient than an ASIC made for the same task."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "TPU: an ASIC built for the matrix calculations of neural networks, in training and inference; fast and energy-efficient at that, unsuited to other work."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Edge device: runs a trained, often shrunk, model where the data is collected; low latency, works offline, keeps raw data private, saves bandwidth; limited by memory and power."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud platform: rent GPUs, TPUs and storage on demand, pay per use, scale up and down; but costs keep running, data leaves the site and it needs the internet. HPC centre: a cluster of nodes with very fast links, for the largest training jobs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Standard laptop: fine for learning, small data sets and small models; too few cores and too little memory to train large ones."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a GPU is best for every machine learning task. It suits parallel training; a battery device running one model is better served by a low-power chip such as an ASIC or FPGA.",
+    "Treating an FPGA and an ASIC as the same. An FPGA can be rewired after manufacture; an ASIC's circuit is fixed when it is made.",
+    "Putting training on an edge device. Edge devices usually run a model trained elsewhere; training a large model needs GPUs, TPUs, the cloud or HPC.",
+    "Writing \"the cloud is cheaper\" with no condition. It avoids upfront cost, but heavy use all year can cost more than owning hardware.",
+    "Naming hardware without a reason from the scenario, such as data size, latency, power or budget."
+  ],
+  "examTips": [
+    "\"Describe the hardware requirements\" (Paper 1, section A): cover processing, memory, storage and scalability, each tied to the scenario's data, model or users.",
+    "\"Distinguish between\" two kinds of hardware: name both in every point, joined by \"whereas\".",
+    "\"Evaluate\" or \"discuss\" a hardware choice (Paper 1, including the case study in section B): give benefits and limitations for that scenario, then a reasoned judgement."
+  ],
+  "readingMinutes": 34
+}

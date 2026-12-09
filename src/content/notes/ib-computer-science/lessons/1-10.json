@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.10",
+  "slug": "logic-gates-and-logic-diagrams",
+  "title": "Logic gates and logic diagrams",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A [[logic-gate|logic gate]] is a tiny circuit that turns input [[bit|bits]] into one output bit by a rule such as AND, OR or NOT. Gates build every processor. Learn the seven gates and their symbols, draw [[logic-diagram|logic diagrams]], and follow inputs through them.",
+  "goals": [
+    {
+      "text": "Describe what logic gates do in [[binary|binary]] computing, and where computers use them.",
+      "bullets": [
+        "A1.2.3"
+      ]
+    },
+    {
+      "text": "Give the output rule and truth table of each of the seven [[boolean-operator|Boolean operators]].",
+      "bullets": [
+        "A1.2.3"
+      ]
+    },
+    {
+      "text": "Construct a logic diagram with standard gate symbols, from an expression or from words.",
+      "bullets": [
+        "A1.2.5"
+      ]
+    },
+    {
+      "text": "Process given inputs through a logic diagram to find the output.",
+      "bullets": [
+        "A1.2.5"
+      ]
+    },
+    {
+      "text": "Combine gates for more complex operations, including gates built from NAND alone.",
+      "bullets": [
+        "A1.2.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.5",
+    "1.8"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "logic gates",
+    "logic gate symbols",
+    "draw a logic diagram",
+    "logic circuit",
+    "nand gate",
+    "xor gate"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-alu-job",
+      "prompt": "What does the [[arithmetic-logic-unit|arithmetic logic unit (ALU)]] do?",
+      "hint": "Its name says what kind of work it does.",
+      "options": [
+        {
+          "text": "does arithmetic and logic, such as adding and comparing",
+          "correct": true
+        },
+        {
+          "text": "holds the next instruction's address",
+          "correct": false
+        },
+        {
+          "text": "decodes instructions",
+          "correct": false
+        },
+        {
+          "text": "stores running programs",
+          "correct": false
+        }
+      ],
+      "explain": "The ALU does calculations and comparisons. The next address is in the program counter, decoding is the control unit's job, and RAM stores programs and data. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "does arithmetic and logic, such as adding and comparing"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-binary-thirteen",
+      "prompt": "What is $1101_2$ in denary?",
+      "hint": "The place values of four bits are 8, 4, 2 and 1.",
+      "options": [
+        {
+          "text": "13",
+          "correct": true
+        },
+        {
+          "text": "11",
+          "correct": false
+        },
+        {
+          "text": "14",
+          "correct": false
+        },
+        {
+          "text": "7",
+          "correct": false
+        }
+      ],
+      "explain": "$1101_2 = 8 + 4 + 1 = 13$. Reading the bits backwards gives 11; 14 is $1110_2$ and 7 is $0111_2$. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "8 + 4 + 1",
+        "base": 10
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-gates-do",
+      "heading": "What logic gates do",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Press Shift and a letter, and your laptop must decide: is the key down AND is Shift held? Inside the processor, each yes-or-no decision like this is made by a tiny circuit called a [[logic-gate|logic gate]]."
+        },
+        {
+          "type": "definition",
+          "term": "logic gate",
+          "statement": "An electronic component that applies one Boolean operation to one or more binary inputs and produces a single binary output. Each input and output is a bit: 1 (true) or 0 (false).",
+          "plain": "A tiny circuit that turns input bits into one output bit."
+        },
+        {
+          "type": "text",
+          "text": "Gates in [[binary|binary]] computing. Each [[bit|bit]] is a voltage on a wire: high for 1, low for 0. Gates are made of transistors acting as switches and only tell high from low, so they are fast and reliable."
+        },
+        {
+          "type": "text",
+          "text": "Purpose and uses. Gates are the building blocks of digital hardware. Adders in the [[arithmetic-logic-unit|arithmetic logic unit (ALU)]] add binary numbers. Two gates wired in a loop (a latch) hold one bit, and [[register|registers]] are rows of them. Gates in the [[control-unit|control unit (CU)]] decode instructions, and control systems use them too: a lift runs only when its doors are closed AND a floor is chosen."
+        },
+        {
+          "type": "text",
+          "text": "The half adder. Adding two bits gives a sum bit, made by an [[xor-gate|XOR gate]], and a carry bit, made by an [[and-gate|AND gate]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-gates-binary",
+          "question": "Outline how logic gates allow a computer to process binary data. [3]",
+          "steps": [
+            "Start from how a bit is held in the hardware, then say what one gate does.",
+            "Finish with how gates are combined into the parts of the computer."
+          ],
+          "answer": "Inside a circuit, each bit is held as a voltage on a wire, a high voltage for 1 and a low voltage for 0. A logic gate, built from transistors acting as switches, takes one or more of these bits as inputs and produces one output bit by a fixed Boolean rule. Gates are combined into larger circuits, such as the adders in the ALU and the latches in registers, so every calculation and every stored bit depends on gates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bits held as high/low voltages; a gate (transistors) turns input bits into one output bit by a Boolean rule; gates combine into adders, registers and so on",
+            "requires": [
+              "voltage",
+              "transistors",
+              [
+                "inputs",
+                "input"
+              ],
+              [
+                "one output",
+                "output bit"
+              ],
+              [
+                "combined",
+                "combine"
+              ],
+              [
+                "adders",
+                "ALU"
+              ]
+            ],
+            "forbids": [
+              "gates store programs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-half-adder-ones",
+          "prompt": "A half adder's two inputs are both 1. What does it output?",
+          "hint": "The sum is the XOR of the inputs; the carry is their AND.",
+          "options": [
+            {
+              "text": "sum 0 and carry 1",
+              "correct": true
+            },
+            {
+              "text": "sum 1 and carry 1",
+              "correct": false
+            },
+            {
+              "text": "sum 1 and carry 0",
+              "correct": false
+            },
+            {
+              "text": "sum 0 and carry 0",
+              "correct": false
+            }
+          ],
+          "explain": "$1 \\text{ XOR } 1 = 0$ and $1 \\text{ AND } 1 = 1$, so $1 + 1 = 10_2$. Sum 1, carry 1 treats XOR as OR; sum 1, carry 0 swaps the outputs; sum 0, carry 0 drops the carry.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sum 0 and carry 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boolean-operators",
+      "heading": "The seven Boolean operators and their symbols",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A games console should start only if the power is on AND the disc tray is shut. [[boolean-operator|Boolean operators]] such as AND, OR and NOT state rules on true and false, and each becomes a gate."
+        },
+        {
+          "type": "definition",
+          "term": "Boolean operator",
+          "statement": "An operator that combines or inverts true/false (1/0) values by a fixed rule to give one true/false result. The course uses seven: AND, OR, NOT, their inverses NAND and NOR, XOR and XNOR.",
+          "plain": "A rule such as AND or OR for combining yes/no values."
+        },
+        {
+          "type": "text",
+          "text": "A [[truth-table|truth table]] lists a gate's output for every input; {{lesson:1.11}} builds them for whole circuits."
+        },
+        {
+          "type": "definition",
+          "term": "AND gate",
+          "statement": "A gate whose output is 1 only when all of its inputs are 1. If any input is 0, the output is 0.",
+          "plain": "Everything must be on."
+        },
+        {
+          "type": "definition",
+          "term": "OR gate",
+          "statement": "A gate whose output is 1 when at least one of its inputs is 1. The output is 0 only when every input is 0.",
+          "plain": "Anything on is enough."
+        },
+        {
+          "type": "definition",
+          "term": "NOT gate",
+          "statement": "A gate with exactly one input, whose output is the opposite value: 0 gives 1 and 1 gives 0.",
+          "plain": "Flips the bit."
+        },
+        {
+          "type": "text",
+          "text": "Symbols. [[and-gate|AND]] has a flat back and a round front, like a letter D. [[or-gate|OR]] has a curved back and a pointed front. [[not-gate|NOT]] is a triangle with a small circle, called a bubble, at its tip."
+        },
+        {
+          "type": "figure",
+          "id": "1-10-and-or-not",
+          "alt": "Logic circuit with inputs A, B and C on the left and output X on the right. A and B feed an AND gate, drawn with a flat back and a round front. C feeds a NOT gate, drawn as a triangle with a small circle at its tip. The outputs of the AND gate and the NOT gate feed an OR gate, drawn with a curved back and a pointed front, whose output is X.",
+          "caption": "AND, OR and NOT in one circuit. The bubble on the NOT gate is what inverts."
+        },
+        {
+          "type": "definition",
+          "term": "NAND gate",
+          "statement": "NOT AND: a gate whose output is 0 only when all of its inputs are 1, and 1 for every other input.",
+          "plain": "The opposite of AND."
+        },
+        {
+          "type": "definition",
+          "term": "NOR gate",
+          "statement": "NOT OR: a gate whose output is 1 only when all of its inputs are 0, and 0 for every other input.",
+          "plain": "The opposite of OR."
+        },
+        {
+          "type": "definition",
+          "term": "XOR gate",
+          "statement": "Exclusive OR: a two-input gate whose output is 1 when its inputs differ (exactly one is 1), and 0 when they are the same.",
+          "plain": "One or the other, but not both."
+        },
+        {
+          "type": "definition",
+          "term": "XNOR gate",
+          "statement": "A two-input gate whose output is 1 when its inputs are the same (both 0 or both 1), and 0 when they differ.",
+          "plain": "Outputs 1 when the inputs match."
+        },
+        {
+          "type": "text",
+          "text": "A bubble on an output means NOT: [[nand-gate|NAND]] is AND with a bubble, [[nor-gate|NOR]] is OR with a bubble. [[xor-gate|XOR]] is the OR shape with a second curved line behind it; [[xnor-gate|XNOR]] adds a bubble."
+        },
+        {
+          "type": "figure",
+          "id": "1-10-four-gates",
+          "alt": "Logic circuit with inputs A, B, C, D and E on the left and output X on the right. A and B feed a NAND gate: the AND shape with a small circle on its output. C and D feed a NOR gate: the OR shape with a small circle on its output. The outputs of the NAND gate and the NOR gate feed an XOR gate: the OR shape with an extra curved line behind its back. The XOR gate's output and input E feed an XNOR gate: the XOR shape with a small circle on its output, whose output is X.",
+          "caption": "NAND, NOR, XOR and XNOR. Look for the bubbles and the extra curved line."
+        },
+        {
+          "type": "text",
+          "text": "Truth tables for the two-input gates, rows counting up in binary: $\\begin{array}{cc|cccccc} A & B & \\text{AND} & \\text{OR} & \\text{NAND} & \\text{NOR} & \\text{XOR} & \\text{XNOR} \\\\ \\hline 0 & 0 & 0 & 0 & 1 & 1 & 0 & 1 \\\\ 0 & 1 & 0 & 1 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 \\\\ 1 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The NOT gate has one input: $\\begin{array}{c|c} A & \\text{NOT } A \\\\ \\hline 0 & 1 \\\\ 1 & 0 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Exam questions write operators as words. Some books write NOT A as $\\overline{A}$, A AND B as $A \\cdot B$ and A OR B as $A + B$, where $+$ means OR, not addition."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-xnor",
+          "question": "Define the XNOR Boolean operator. [1]",
+          "steps": [
+            "Give the output rule for every input, not only \"the opposite of XOR\".",
+            "A truth table with 1 for inputs 00 and 11 and 0 for 01 and 10 is an alternative answer."
+          ],
+          "answer": "XNOR outputs 1 when its two inputs have the same value, both 0 or both 1, and outputs 0 when the inputs differ.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1 when the inputs are the same, 0 when they differ",
+            "requires": [
+              "same",
+              [
+                "differ",
+                "different"
+              ]
+            ],
+            "forbids": [
+              "inputs differ the output is 1",
+              "1 when the inputs differ"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-nand",
+          "question": "A two-input gate gives output X = 1 for inputs AB = 00, 01 and 10, and X = 0 for AB = 11. Identify the gate, and write X as an expression in A and B. [2]",
+          "steps": [
+            "Find the odd row out: X is 0 only when A and B are both 1.",
+            "AND is the exact opposite (1 only in that row), so the gate is NAND.",
+            "Check row 01: $\\text{NOT } (0 \\text{ AND } 1) = 1$, as the question says."
+          ],
+          "answer": "It is a NAND gate: X = A NAND B",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND NOT B) OR (NOT A AND B) OR (A AND NOT B)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-staircase-gate",
+          "prompt": "A staircase lamp has a switch at the top (A) and one at the bottom (B). The lamp is on (X = 1) when exactly one switch is up (1). Which gate gives X?",
+          "hint": "Write X for each of the four switch positions, then match the pattern.",
+          "options": [
+            {
+              "text": "XOR gate",
+              "correct": true
+            },
+            {
+              "text": "OR gate",
+              "correct": false
+            },
+            {
+              "text": "AND gate",
+              "correct": false
+            },
+            {
+              "text": "XNOR gate",
+              "correct": false
+            }
+          ],
+          "explain": "Only 01 and 10 light it: XOR. OR also lights for 11, AND only for 11, and XNOR when the switches match.",
+          "verify": {
+            "kind": "choice",
+            "truth": "XOR gate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-freezer-gate",
+          "prompt": "A freezer alarm stays silent (X = 0) only when the door is shut (D = 1) and the temperature is safe (T = 1). In every other case it sounds (X = 1). Which gate gives X?",
+          "hint": "Which gate has a single 0, in the row where X is 0?",
+          "options": [
+            {
+              "text": "NAND gate",
+              "correct": true
+            },
+            {
+              "text": "NOR gate",
+              "correct": false
+            },
+            {
+              "text": "AND gate",
+              "correct": false
+            },
+            {
+              "text": "XNOR gate",
+              "correct": false
+            }
+          ],
+          "explain": "Only row 11 gives 0: NAND. NOR gives 1 only in row 00, and AND and XNOR stay silent in the wrong rows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "NAND gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "logic-diagrams",
+      "heading": "Constructing logic diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Designers draw a [[logic-diagram|logic diagram]] before building a circuit. Exam questions ask for one from an expression or from words."
+        },
+        {
+          "type": "definition",
+          "term": "logic diagram",
+          "statement": "A diagram that shows how logic gates are connected in a circuit, with each gate drawn as its standard symbol and lines carrying the signals from the inputs, through the gates, to the output.",
+          "plain": "A wiring map of gates, from inputs to output."
+        },
+        {
+          "type": "text",
+          "text": "Rules. One gate per operator. A NOT gate has one input; the others here have two. A line may branch to feed several gates (a dot marks the split), but lines join only at a gate input."
+        },
+        {
+          "type": "text",
+          "text": "Method. 1. Add brackets by the order of operations: brackets, NOT, AND, then OR. 2. Write the inputs down the left. 3. Draw the innermost operation first; the last one done is the output gate. 4. Test one set of inputs."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-not-bracket",
+          "question": "Construct a logic diagram for X = A AND NOT (B OR C). [3]",
+          "steps": [
+            "The bracket comes first: an OR gate fed by B and C.",
+            "NOT applies to the whole bracket, so the OR gate's output goes into a NOT gate.",
+            "AND is done last, on A and the NOT gate's output. Its output is X.",
+            "Test $A = 1$, $B = 0$, $C = 0$: OR gives 0, NOT gives 1, AND gives 1, matching $1 \\text{ AND NOT } 0 = 1$.",
+            "A NOR gate fed by B and C could replace the OR and NOT pair."
+          ],
+          "answer": "An OR gate takes inputs B and C. Its output feeds a NOT gate. An AND gate takes input A and the NOT gate's output, and gives X.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "OR(B, C) into NOT; AND of A and the NOT output gives X",
+            "requires": [
+              "OR gate takes inputs B and C",
+              "feeds a NOT gate",
+              [
+                "AND gate takes input A",
+                "AND gate takes A"
+              ],
+              "gives X"
+            ],
+            "forbids": [
+              "NOT gate takes inputs B and C"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-10-and-not-or",
+          "alt": "Logic circuit with inputs A, B and C on the left and output X on the right. B and C feed an OR gate. The OR gate's output feeds a NOT gate. Input A and the NOT gate's output feed an AND gate, whose output is X.",
+          "caption": "Answer to the example above: OR, then NOT, then AND."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-bike-dock",
+          "question": "A bike-share dock unlocks a bike (X = 1) when the rider's card is valid (V = 1) and the bike is not reserved (R = 0), or when a staff member turns an override key (K = 1). Construct a logic diagram for X. [3]",
+          "steps": [
+            "Read the words as logic: \"valid and not reserved\" is V AND NOT R, and \"or the key\" adds OR K. So X = (V AND NOT R) OR K.",
+            "Draw a NOT gate on R. An AND gate takes V and the NOT gate's output. An OR gate takes the AND gate's output and K, and gives X.",
+            "Test a valid card on a free bike, no key ($V = 1$, $R = 0$, $K = 0$): NOT, AND and OR each give 1, so the bike unlocks."
+          ],
+          "answer": "Three gates, as in the figure below: X = (V AND NOT R) OR K",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(V AND NOT R) OR K"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-10-bike-dock",
+          "alt": "Logic circuit with inputs V, R and K on the left and output X on the right. R feeds a NOT gate. V and the NOT gate's output feed an AND gate. The AND gate's output and input K feed an OR gate, whose output is X.",
+          "caption": "Answer to the example above: the bike-dock circuit."
+        },
+        {
+          "type": "check",
+          "id": "check-read-diagram",
+          "prompt": "In a logic diagram, inputs A and B feed an OR gate. The OR gate's output and input C feed a NAND gate, whose output is X. Which expression gives X?",
+          "hint": "The NAND gate's bubble inverts its whole output, not one of its inputs.",
+          "options": [
+            {
+              "text": "X = NOT ((A OR B) AND C)",
+              "correct": true
+            },
+            {
+              "text": "X = (A OR B) AND NOT C",
+              "correct": false
+            },
+            {
+              "text": "X = NOT (A OR B) AND C",
+              "correct": false
+            },
+            {
+              "text": "X = A OR (B NAND C)",
+              "correct": false
+            }
+          ],
+          "explain": "NAND ANDs (A OR B) with C, then inverts the result. The other options move the NOT or rewire B.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR B) NAND C"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-two-nots",
+          "question": "Construct a logic diagram for X = NOT D OR E AND NOT F. [4]",
+          "steps": [
+            "No brackets are given, so add them by the order of operations (NOT, then AND, then OR): X = (NOT D) OR (E AND NOT F). OR is done last, so it is the output gate.",
+            "Draw a NOT gate on D and another on F. An AND gate takes E and NOT F. An OR gate takes NOT D and the AND gate's output, and gives X.",
+            "Test $D = 0$, $E = 0$, $F = 1$: X = 1. Wiring left to right, (NOT D OR E) AND NOT F, gives 0 here."
+          ],
+          "answer": "Four gates, one per operator, as in the figure below: X = (NOT D) OR (E AND NOT F)",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT D OR (E AND NOT F)"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-10-two-not-gates",
+          "alt": "Logic circuit with inputs D, E and F on the left and output X on the right. D feeds a NOT gate. F feeds a second NOT gate. E and the second NOT gate's output feed an AND gate. The first NOT gate's output and the AND gate's output feed an OR gate, whose output is X.",
+          "caption": "Answer to the example above: NOT gates, then AND, then OR."
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Processing inputs to outputs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A technician tests a circuit by setting its switches and watching the output lamp. On paper, write a value on every wire."
+        },
+        {
+          "type": "text",
+          "text": "Method. Write each input's value on its line, name each gate's output (P, Q, R, …), and work out each gate once its inputs are known."
+        },
+        {
+          "type": "example",
+          "id": "ex-process-four-gates",
+          "question": "Use the five-input NAND, NOR, XOR and XNOR circuit from the section on the seven operators, with inputs A = 1, B = 1, C = 0, D = 1 and E = 0. Find the output X. [2]",
+          "steps": [
+            "Name the outputs: P (NAND), Q (NOR) and R (XOR). X comes from the XNOR gate.",
+            "$P = 1 \\text{ NAND } 1 = 0$, because NAND gives 0 only when both inputs are 1.",
+            "$Q = 0 \\text{ NOR } 1 = 0$, because one input is 1.",
+            "$R = P \\text{ XOR } Q = 0 \\text{ XOR } 0 = 0$, because the inputs are the same.",
+            "$X = R \\text{ XNOR } E = 0 \\text{ XNOR } 0 = 1$, because the inputs are the same."
+          ],
+          "answer": "X = 1",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "((1 NAND 1) XOR (0 NOR 1)) XNOR 0"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-process-bike-dock",
+          "question": "Use the bike-dock diagram from the previous section. A rider with a valid card tries to take a reserved bike, and no one turns the key. Find X, and state what the dock does. [2]",
+          "steps": [
+            "Inputs: valid card $V = 1$, reserved $R = 1$, no key $K = 0$.",
+            "The NOT gate gives $\\text{NOT } 1 = 0$, so the AND gate gives $1 \\text{ AND } 0 = 0$.",
+            "The OR gate gives $0 \\text{ OR } 0 = 0$, so the bike stays locked."
+          ],
+          "answer": "The bike stays locked: X = 0",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(1 AND NOT 1) OR 0"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-process-four-gates",
+          "prompt": "Use the same five-input circuit with inputs A = 0, B = 1, C = 0, D = 0 and E = 1. What is X?",
+          "hint": "Work out P (NAND), then Q (NOR), then R (XOR), then X (XNOR).",
+          "answer": {
+            "value": 0,
+            "tolerance": 0
+          },
+          "explain": "$P = 0 \\text{ NAND } 1 = 1$ and $Q = 0 \\text{ NOR } 0 = 1$. Then $R = 1 \\text{ XOR } 1 = 0$, and $X = 0 \\text{ XNOR } 1 = 0$, because its inputs differ.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 - Abs(Abs((1 - 0*1) - (1 - Max(0, 0))) - 1)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-process-or-nand",
+          "prompt": "A circuit computes X = (A OR B) NAND (NOT C). What is X when A = 0, B = 0 and C = 0?",
+          "hint": "Find each bracket's value first, then apply NAND to the two results.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "A OR B is 0 and NOT C is 1, so $X = 0 \\text{ NAND } 1 = 1$. Forgetting the NOT in NAND gives 0.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 - Max(0, 0)*(1 - 0)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "combining-gates",
+      "heading": "Combining gates for more complex operations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chip is cheaper to make from millions of copies of one simple gate, because simple gates wired together can do any gate's job."
+        },
+        {
+          "type": "text",
+          "text": "Combining gates. Every Boolean operation can be built from AND, OR and NOT alone, and combined gates do jobs no single gate can, such as adding or comparing numbers."
+        },
+        {
+          "type": "figure",
+          "id": "1-10-xor-from-basic",
+          "alt": "Logic circuit with inputs A and B on the left and output X on the right. A and B both branch to two gates: an OR gate and an AND gate. The AND gate's output feeds a NOT gate. The outputs of the OR gate and the NOT gate feed a second AND gate, whose output is X.",
+          "caption": "An XOR built only from AND, OR and NOT gates."
+        },
+        {
+          "type": "example",
+          "id": "ex-xor-from-basic",
+          "question": "The circuit in the figure uses only AND, OR and NOT gates. Construct its output column for AB = 00, 01, 10 and 11, and identify the single gate it copies. [3]",
+          "steps": [
+            "Name the wires: P = A OR B, Q = A AND B, R = NOT Q, and X = P AND R.",
+            "Work out every wire for each row: $\\begin{array}{cc|c|c|c|c} A & B & P & Q & R & X \\\\ \\hline 0 & 0 & 0 & 0 & 1 & 0 \\\\ 0 & 1 & 1 & 0 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 1 & 0 & 0 \\end{array}$",
+            "X is 1 when at least one input is 1 (P) but not both (R): the XOR gate."
+          ],
+          "answer": "It copies an XOR gate. Output column X, rows 00 to 11: $0\\ 1\\ 1\\ 0$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR B) AND NOT (A AND B)",
+            "column": true,
+            "vars": "A B"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Universal gates. [[nand-gate|NAND]] and [[nor-gate|NOR]] are called universal: either one alone can build every other gate. A NAND gate with both inputs joined is a NOT gate: $0 \\text{ NAND } 0 = 1$ and $1 \\text{ NAND } 1 = 0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-and-from-nand",
+          "question": "Construct a logic diagram that gives A AND B using only NAND gates. [2]",
+          "steps": [
+            "A NAND B is the opposite of A AND B, so invert it with a NAND gate whose inputs are joined.",
+            "Feed the first gate's output into both inputs of a second NAND gate.",
+            "Check row 11: the first gate gives 0, the second $0 \\text{ NAND } 0 = 1$. Row 01: the first gives 1, the second $1 \\text{ NAND } 1 = 0$. Both match AND."
+          ],
+          "answer": "Two NAND gates, as in the figure below: X = (A NAND B) NAND (A NAND B)",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "A AND B"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-10-nand-and",
+          "alt": "Logic circuit with inputs A and B on the left and output X on the right. A and B feed a NAND gate. The first NAND gate's output branches to both inputs of a second NAND gate, whose output is X.",
+          "caption": "Answer to the example above: AND from two NAND gates."
+        },
+        {
+          "type": "text",
+          "text": "A large combined circuit often has a smaller one with the same outputs. {{lesson:1.11}} finds it with Boolean algebra and Karnaugh maps."
+        },
+        {
+          "type": "check",
+          "id": "check-nor-then-not",
+          "prompt": "The output of a NOR gate is fed into a NOT gate. Which single gate does the pair act as?",
+          "hint": "NOR is OR followed by NOT. What do two NOTs in a row do?",
+          "options": [
+            {
+              "text": "OR gate",
+              "correct": true
+            },
+            {
+              "text": "NOR gate",
+              "correct": false
+            },
+            {
+              "text": "AND gate",
+              "correct": false
+            },
+            {
+              "text": "NAND gate",
+              "correct": false
+            }
+          ],
+          "explain": "Two inversions cancel, so the pair gives A OR B. NOR ignores the second NOT; AND gives 0 for 01, and NAND gives 1 for 00.",
+          "verify": {
+            "kind": "choice",
+            "truth": "OR gate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nand-or-count",
+          "prompt": "An OR gate can be built from NAND gates alone as X = (NOT A) NAND (NOT B). How many NAND gates does it need?",
+          "hint": "Each NOT can be one NAND gate with its inputs joined.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "One NAND makes NOT A, one makes NOT B, and a third combines them: 3 gates. Check row 00: $1 \\text{ NAND } 1 = 0$, as OR gives.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 + 1 + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two-input outputs for AB = 00, 01, 10, 11: AND $0\\ 0\\ 0\\ 1$, OR $0\\ 1\\ 1\\ 1$, NAND $1\\ 1\\ 1\\ 0$, NOR $1\\ 0\\ 0\\ 0$, XOR $0\\ 1\\ 1\\ 0$, XNOR $1\\ 0\\ 0\\ 1$. NOT has one input and flips it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Constructing a logic diagram: one gate per operator, in the order brackets, NOT, AND, OR, from inputs on the left to the output on the right. A NOT gate takes exactly one input."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Symbols: AND is a D shape; OR has a curved back and pointed front; NOT is a triangle with a bubble. A bubble on an output means NOT (NAND, NOR, XNOR); XOR adds a curved line behind the OR shape."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Logic gate: a transistor circuit that applies one Boolean operation to binary inputs (high voltage 1, low voltage 0) and gives one output bit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NAND alone, or NOR alone, can build every other gate. A NAND or NOR gate with both inputs joined is a NOT gate."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining NOR as \"the reverse of OR\". State the rule: NOR outputs 1 only when every input is 0.",
+    "Treating XOR as OR. With two inputs, XOR gives 0 when both inputs are 1, while OR gives 1.",
+    "Giving a NOT gate two inputs, or using one NOT gate for two variables. NOT A AND NOT B needs two NOT gates, one on each input.",
+    "Drawing gates in the order the words are written. AND comes before OR, so in A OR B AND C the OR gate gives the output.",
+    "Leaving the bubble off a NAND, NOR or XNOR symbol: without it, NAND reads as AND."
+  ],
+  "examTips": [
+    "\"Construct a logic diagram\" (Paper 1, section A): past mark schemes gave a mark for each correctly placed gate with the right inputs and output. Use standard symbols and label the inputs and output.",
+    "\"Define\" a Boolean operator: state the output for every input, or give its truth table; past mark schemes accepted either.",
+    "For a description in words, write the expression first, then draw it."
+  ],
+  "readingMinutes": 30
+}

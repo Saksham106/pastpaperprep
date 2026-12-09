@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.16",
+  "slug": "control-systems",
+  "title": "Control systems",
+  "level": "AHL",
+  "topic": 1,
+  "summary": "A [[control-system|control system]] runs a physical process by itself: [[sensor|sensors]] measure, a [[controller|controller]] decides using its control algorithm, and [[actuator|actuators]] act. A [[closed-loop-system|closed-loop system]] measures its own result and corrects itself through [[feedback|feedback]]; an [[open-loop-system|open-loop system]] never checks. Thermostats, lifts, traffic signals and self-driving cars all work this way.",
+  "goals": [
+    {
+      "text": "Describe the input, process and output of a control system: sensors, controller, actuators and transducers.",
+      "bullets": [
+        "A1.3.6"
+      ]
+    },
+    {
+      "text": "Explain feedback, and distinguish open-loop from closed-loop control.",
+      "bullets": [
+        "A1.3.6"
+      ]
+    },
+    {
+      "text": "Describe the steps of a control algorithm, including the loop and when it repeats.",
+      "bullets": [
+        "A1.3.6"
+      ]
+    },
+    {
+      "text": "Explain how thermostats, washing machines, lifts, automatic doors and irrigation systems are controlled.",
+      "bullets": [
+        "A1.3.7"
+      ]
+    },
+    {
+      "text": "Explain and evaluate control in traffic signals, home security and autonomous vehicles.",
+      "bullets": [
+        "A1.3.7"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "open loop vs closed loop",
+    "sensors and actuators",
+    "feedback in a control system",
+    "what is a transducer",
+    "control system examples",
+    "how does a thermostat work"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-input-device",
+      "prompt": "Which of these is an input device?",
+      "hint": "An input device brings information into the computer.",
+      "options": [
+        {
+          "text": "a microphone",
+          "correct": true
+        },
+        {
+          "text": "a loudspeaker",
+          "correct": false
+        },
+        {
+          "text": "a printer",
+          "correct": false
+        },
+        {
+          "text": "an electric motor",
+          "correct": false
+        }
+      ],
+      "explain": "A microphone sends sound into the computer. The other three receive signals and act on them: they are output devices.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a microphone"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-analogue",
+      "prompt": "A glass thermometer's liquid rises smoothly and can stop at any height. What kind of signal is this?",
+      "hint": "Can the value change smoothly, or only in fixed steps?",
+      "options": [
+        {
+          "text": "an analogue signal",
+          "correct": true
+        },
+        {
+          "text": "a digital signal",
+          "correct": false
+        },
+        {
+          "text": "a binary signal",
+          "correct": false
+        },
+        {
+          "text": "a signal made of characters",
+          "correct": false
+        }
+      ],
+      "explain": "An analogue signal varies smoothly. A digital signal has a fixed set of values, such as binary 0s and 1s.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an analogue signal"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "components",
+      "heading": "The parts of a control system",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bathroom fan that starts by itself when a shower steams up the room is a [[control-system|control system]]. Something measures the air, something decides, and something acts."
+        },
+        {
+          "type": "definition",
+          "term": "control system",
+          "statement": "A system in which a controller follows a control algorithm to drive actuators, so that a physical process reaches or stays at a target; a closed-loop system also uses sensor readings of the result to adjust what it does.",
+          "plain": "A system that runs a physical process by itself, without a person switching things on and off."
+        },
+        {
+          "type": "text",
+          "text": "Every control system follows the same chain: input, process, output. The input usually comes from [[sensor|sensors]], the processing happens in the [[controller|controller]], and the output is carried out by [[actuator|actuators]]."
+        },
+        {
+          "type": "definition",
+          "term": "sensor",
+          "statement": "An input device that measures a physical quantity, such as temperature, light, pressure, moisture or movement, and sends the measurement to the controller as an electrical signal.",
+          "plain": "The part that measures."
+        },
+        {
+          "type": "definition",
+          "term": "controller",
+          "statement": "The processing part of a control system, usually a microprocessor: it runs the control algorithm on its inputs, such as sensor readings compared with a stored target, and decides which signals to send to the actuators.",
+          "plain": "The part that decides."
+        },
+        {
+          "type": "definition",
+          "term": "actuator",
+          "statement": "An output device that turns a signal from the controller into a physical action, such as movement from a motor, a valve opening or closing, or heat from a heater.",
+          "plain": "The part that acts."
+        },
+        {
+          "type": "text",
+          "text": "In the fish tank below, a temperature probe is the sensor (input), a small processor is the controller (process) and the heater is the actuator (output). The controller stores the target."
+        },
+        {
+          "type": "figure",
+          "id": "1-16-closed-loop",
+          "alt": "Block diagram of a closed-loop fish-tank heater. A top box, Target band 24 to 26 degrees C, has an arrow down into the middle box, Controller (process), runs the control algorithm. On the left, Sensor (input), temperature probe, has an arrow labelled reading pointing right into the controller. The controller has an arrow labelled on/off signal pointing right into Actuator (output), heater. An arrow labelled heats runs from the actuator down and left into a rounded box below the controller, Water in the tank. An arrow labelled feedback runs from the water left and up into the sensor, closing the loop.",
+          "caption": "Input, process, output. The arrow from the water back to the sensor is feedback, the next section's idea."
+        },
+        {
+          "type": "text",
+          "text": "Most sensors give an analogue signal: a voltage that varies smoothly with what they measure. An analogue-to-digital converter (ADC) turns it into a digital value that the processor can compare. Some actuators need the reverse, a digital-to-analogue converter (DAC)."
+        },
+        {
+          "type": "definition",
+          "term": "transducer",
+          "statement": "A device that converts energy or a signal from one form into another: a physical quantity into an electrical signal (an input transducer), or an electrical signal into movement, heat, light or sound (an output transducer).",
+          "plain": "A converter between the physical world and electrical signals."
+        },
+        {
+          "type": "text",
+          "text": "So a sensor is an input transducer and an actuator an output transducer; questions may say \"output transducer\" for an actuator."
+        },
+        {
+          "type": "text",
+          "text": "The controller usually reads its sensors at fixed intervals ([[polling|polling]]); an urgent input, such as an emergency stop, can raise an [[interrupt|interrupt]] instead ({{lesson:1.14}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-sensor-actuator",
+          "question": "Distinguish between a sensor and an actuator in a control system. [2]",
+          "steps": [
+            "Say what each one is and what it does, using \"whereas\".",
+            "Then contrast the direction of conversion: physical to electrical, or electrical to physical."
+          ],
+          "answer": "A sensor is an input device that measures a physical quantity, such as temperature, and sends the reading to the controller, whereas an actuator is an output device that acts on a signal from the controller. A sensor converts a physical quantity into an electrical signal, whereas an actuator converts an electrical signal into a physical action, such as movement or heat.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sensor: input, measures a physical quantity; actuator: output, turns the controller's signal into physical action",
+            "requires": [
+              [
+                "input device"
+              ],
+              [
+                "measures"
+              ],
+              "whereas",
+              [
+                "output device"
+              ],
+              [
+                "physical action"
+              ]
+            ],
+            "forbids": [
+              "actuator measures",
+              "sensor switches"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-adc",
+          "prompt": "A soil probe gives a voltage that varies smoothly with how wet the soil is. What must happen to this signal before the controller's processor can compare it with the target?",
+          "hint": "Is a smoothly varying voltage analogue or digital? Which form does a processor work with?",
+          "options": [
+            {
+              "text": "it is converted from analogue to digital",
+              "correct": true
+            },
+            {
+              "text": "it is converted from digital to analogue",
+              "correct": false
+            },
+            {
+              "text": "it is sent straight to the actuator",
+              "correct": false
+            },
+            {
+              "text": "it is saved to secondary storage first",
+              "correct": false
+            }
+          ],
+          "explain": "The processor works with digital values, so an ADC converts the analogue voltage. A DAC does the opposite.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is converted from analogue to digital"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-output-transducer",
+          "prompt": "A greenhouse controller sends a signal to a motor that opens a roof vent. In this system, the motor is…",
+          "hint": "Which way does the motor convert: physical to electrical, or electrical to physical?",
+          "options": [
+            {
+              "text": "an output transducer",
+              "correct": true
+            },
+            {
+              "text": "an input transducer",
+              "correct": false
+            },
+            {
+              "text": "the controller",
+              "correct": false
+            },
+            {
+              "text": "the control algorithm",
+              "correct": false
+            }
+          ],
+          "explain": "The motor turns an electrical signal into movement, so it is an output transducer (an actuator). A sensor is an input transducer, and the controller and its algorithm decide; neither is the motor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an output transducer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "heading": "Feedback: open-loop and closed-loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A toaster on a timer browns frozen and fresh bread for the same time: it never checks the toast. A kettle that switches off when the water boils does check its result."
+        },
+        {
+          "type": "definition",
+          "term": "feedback",
+          "statement": "Information about a system's output, measured by a sensor and returned to the controller, which compares it with the target and uses the difference to adjust its next action.",
+          "plain": "Measuring the result and using it to correct the next step."
+        },
+        {
+          "type": "definition",
+          "term": "open-loop system",
+          "statement": "A control system with no feedback: the controller acts only on its settings and inputs, such as a timer, and never measures the result, so it cannot correct an error.",
+          "plain": "Acts without checking what happened."
+        },
+        {
+          "type": "definition",
+          "term": "closed-loop system",
+          "statement": "A control system with feedback: sensors measure the output, and the controller compares each reading with the target and adjusts the actuators to reduce the difference, over and over.",
+          "plain": "Keeps checking the result and correcting itself."
+        },
+        {
+          "type": "text",
+          "text": "In the fish tank figure, the probe measures the water and returns the reading to the controller: that is the [[feedback|feedback]] loop. The controller compares it with the target, switches the heater, then measures again."
+        },
+        {
+          "type": "text",
+          "text": "If a timer ran the heater instead, it would be an [[open-loop-system|open-loop system]]: on a cold night the water would end up too cool. Open-loop control is simpler and cheaper and suits predictable tasks. A [[closed-loop-system|closed-loop system]] needs sensors, but corrects itself when conditions change."
+        },
+        {
+          "type": "example",
+          "id": "ex-oven-feedback",
+          "question": "A bakery oven must stay at 200 °C while trays go in and out. Explain how feedback keeps it at this temperature. [4]",
+          "steps": [
+            "Start with what is measured, and where the reading goes.",
+            "Then the comparison, the action for each case, and the repeat."
+          ],
+          "answer": "A temperature sensor inside the oven measures its actual temperature, and this reading is fed back to the controller. The controller compares the reading with the 200 °C target to find the difference. If the oven is too cool, it switches the heating element on, and if it is too hot, it switches the element off. This measure, compare and adjust cycle repeats continuously, so the oven recovers when a door is opened and heat escapes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sensor measures oven temperature, reading fed back; controller compares with 200; element on if cool, off if hot; repeats",
+            "requires": [
+              [
+                "sensor inside the oven measures",
+                "sensor measures"
+              ],
+              [
+                "fed back"
+              ],
+              [
+                "compares"
+              ],
+              [
+                "switches the heating element on"
+              ],
+              [
+                "repeats"
+              ]
+            ],
+            "forbids": [
+              "sensor switches",
+              "sensor decides"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-wipers-compare",
+          "question": "A car's windscreen wipers can run at a speed the driver picks, or at a speed set by a rain sensor. Compare and contrast open-loop and closed-loop control of the wipers. [4]",
+          "steps": [
+            "\"Compare and contrast\" wants likenesses and differences, naming both kinds in each point.",
+            "Differences: what each one measures, and what happens when the rain changes. Likeness: the parts they share."
+          ],
+          "answer": "Both systems use a controller and the same actuator, the wiper motor. In open-loop control the wipers run at the speed the driver picked, whereas in closed-loop control a rain sensor measures how much water is on the windscreen. The open-loop wipers never check the result, so they keep the same speed when the rain gets heavier or stops, whereas the closed-loop controller compares each reading with its target and changes the speed. Open-loop control is simpler and cheaper, whereas closed-loop control needs a sensor but adjusts itself without the driver.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both: controller and wiper motor; open-loop: driver's speed, no checking; closed-loop: rain sensor, compares and adjusts",
+            "requires": [
+              [
+                "Both"
+              ],
+              "whereas",
+              [
+                "rain sensor"
+              ],
+              [
+                "never check"
+              ],
+              [
+                "compares"
+              ],
+              [
+                "simpler",
+                "cheaper"
+              ]
+            ],
+            "forbids": [
+              "open-loop control uses feedback"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-open-loop",
+          "prompt": "Which of these is an open-loop system?",
+          "hint": "Which one never measures the thing it is changing?",
+          "options": [
+            {
+              "text": "a microwave that heats food for the time typed in",
+              "correct": true
+            },
+            {
+              "text": "a fridge that starts its cooling when its sensor reads above 5 °C",
+              "correct": false
+            },
+            {
+              "text": "a lift that stops when its shaft sensor detects the chosen floor",
+              "correct": false
+            },
+            {
+              "text": "an incubator that keeps eggs at 37.5 °C",
+              "correct": false
+            }
+          ],
+          "explain": "The microwave never measures the food. The fridge, lift and incubator each measure what they control, so they use feedback.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a microwave that heats food for the time typed in"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-make-closed",
+          "prompt": "A pump fills a water tank by running for 6 minutes, whatever the level. When the tank is not empty at the start, it overflows. Which change makes the system closed-loop?",
+          "hint": "The system needs to find out how full the tank is.",
+          "options": [
+            {
+              "text": "add a level sensor whose readings the controller uses to stop the pump",
+              "correct": true
+            },
+            {
+              "text": "fit a more powerful pump",
+              "correct": false
+            },
+            {
+              "text": "shorten the timer to 4 minutes",
+              "correct": false
+            },
+            {
+              "text": "add a light that shows when the pump is running",
+              "correct": false
+            }
+          ],
+          "explain": "Feedback means measuring the output (the water level) and using it to stop the pump. The other changes never measure the level.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add a level sensor whose readings the controller uses to stop the pump"
+          }
+        }
+      ]
+    },
+    {
+      "id": "algorithm",
+      "heading": "The control algorithm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fridge doesn't run its cooling all the time. It follows rules: cool when too warm, stop when cold enough, check again soon."
+        },
+        {
+          "type": "definition",
+          "term": "control algorithm",
+          "statement": "The set of rules the controller follows to decide each output from its sensor inputs and the target, carried out over and over in a loop.",
+          "plain": "The controller's program."
+        },
+        {
+          "type": "text",
+          "text": "Many simple controllers switch at the edges of a band, not at one exact value. If the fish-tank heater switched at exactly 25 °C, tiny ripples in the reading would flick it on and off, wearing it out. Inside the band it is left as it is."
+        },
+        {
+          "type": "figure",
+          "id": "1-16-tank-flowchart",
+          "alt": "Flowchart of the fish-tank control algorithm. Start leads down to an input box, Read temperature t from the sensor, then to a decision, t < 24? Yes goes right to Switch heater on. No goes down to a second decision, t > 26? Yes goes right to Switch heater off. No goes straight down to Wait 10 seconds, leaving the heater as it is. Lines from both switch boxes run down and join, entering Wait 10 seconds from the right. From Wait 10 seconds, an arrow runs out to the left and back up into Read temperature t, so the steps repeat while the system runs.",
+          "caption": "The fish-tank control algorithm. The arrow back to \"Read temperature\" is the loop that makes it repeat."
+        },
+        {
+          "type": "text",
+          "text": "1. Read the temperature from the sensor."
+        },
+        {
+          "type": "text",
+          "text": "2. If it is below 24 °C, switch the heater on."
+        },
+        {
+          "type": "text",
+          "text": "3. Otherwise, if it is above 26 °C, switch the heater off."
+        },
+        {
+          "type": "text",
+          "text": "4. Wait 10 seconds, then repeat from step 1 for as long as the system is running."
+        },
+        {
+          "type": "text",
+          "text": "Control algorithms often use timers too: an automatic door stays open a few seconds after its sensor last detects someone."
+        },
+        {
+          "type": "example",
+          "id": "ex-vaccine-fridge",
+          "question": "A vaccine fridge has a temperature sensor and a cooling unit. Its controller switches the cooling on when the air is above 7 °C and off when it is below 3 °C. Describe the steps of its control algorithm. [5]",
+          "steps": [
+            "Give the steps in order: what is stored, read, compare, act.",
+            "End with the loop and when it stops: mark schemes give a mark for the repeat."
+          ],
+          "answer": "The limits of 3 °C and 7 °C are stored in the controller. The temperature sensor measures the air inside the fridge and sends the reading to the controller, through an ADC. The controller compares the reading with the stored limits. If the reading is above 7 °C, it sends a signal to switch the cooling unit on, and if it is below 3 °C, it sends a signal to switch it off. Otherwise the cooling unit is left as it is, and after a short wait the steps repeat from the reading, for as long as the fridge is running.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "limits stored; sensor reading sent to controller; compares; above 7 on, below 3 off; else unchanged; wait and repeat",
+            "requires": [
+              [
+                "stored"
+              ],
+              [
+                "sends the reading"
+              ],
+              [
+                "compares"
+              ],
+              [
+                "switch the cooling unit on"
+              ],
+              [
+                "repeat"
+              ]
+            ],
+            "forbids": [
+              "sensor switches"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-band-trace",
+          "prompt": "The fish-tank heater above starts off. The sensor then reads 25.0 °C, 23.8 °C, 24.6 °C and 25.9 °C. What is the heater doing after the reading 25.9 °C?",
+          "hint": "Follow the flowchart once per reading. Which readings make it switch, and which leave it alone?",
+          "options": [
+            {
+              "text": "heater on, because nothing has switched it off since 23.8 °C",
+              "correct": true
+            },
+            {
+              "text": "heater off, because 25.9 °C is inside the band",
+              "correct": false
+            },
+            {
+              "text": "heater off, because 25.9 °C is above the middle value of 25 °C",
+              "correct": false
+            },
+            {
+              "text": "heater off, because it is never switched on",
+              "correct": false
+            }
+          ],
+          "explain": "23.8 °C is below 24 °C, so the heater switches on. 24.6 °C and 25.9 °C are inside the band, so it is left on; only a reading above 26 °C switches it off. There is no rule at 25 °C.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heater on, because nothing has switched it off since 23.8 °C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-band",
+          "prompt": "Why does the fish-tank controller use a band from 24 °C to 26 °C, instead of switching at exactly 25 °C?",
+          "hint": "Picture the heater when the reading wobbles between 24.9 °C and 25.1 °C.",
+          "options": [
+            {
+              "text": "to stop the heater switching on and off many times a minute",
+              "correct": true
+            },
+            {
+              "text": "so the sensor needs to take fewer readings",
+              "correct": false
+            },
+            {
+              "text": "so the system no longer needs feedback",
+              "correct": false
+            },
+            {
+              "text": "because a band makes the water reach 25 °C faster",
+              "correct": false
+            }
+          ],
+          "explain": "Near a single switching value, small ripples in the reading would flick the heater on and off. The sensor still reads every 10 seconds and the readings are still feedback; a band doesn't heat the water any faster.",
+          "verify": {
+            "kind": "choice",
+            "truth": "to stop the heater switching on and off many times a minute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "home-uses",
+      "heading": "Control systems at home and in buildings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For each real system, know its sensors, what its controller decides and its actuators."
+        },
+        {
+          "type": "text",
+          "text": "Home thermostat. A temperature sensor measures the room. The controller compares it with the temperature the user set and switches the boiler or heat pump on or off. It is closed-loop: the temperature it changes is the one it measures."
+        },
+        {
+          "type": "text",
+          "text": "Washing machine. A pressure sensor measures the water level and a temperature sensor the water. The controller runs the chosen program: it opens the water valve until the level is reached, heats to the set temperature, then drives the drum motor and drain pump. Filling and heating are closed-loop; a fixed-time stage is open-loop."
+        },
+        {
+          "type": "text",
+          "text": "Lift. Call buttons are inputs. Position sensors in the shaft report where the car is, a light curtain detects anyone in the doorway, and a load sensor detects overloading. The controller decides which floor to serve next and drives the hoist motor and door motor."
+        },
+        {
+          "type": "text",
+          "text": "Automatic door. A motion sensor, often infrared or microwave, detects a person approaching, and the controller signals the door motor to open. It keeps the door open while a sensor detects someone in the doorway, then closes it after a short delay."
+        },
+        {
+          "type": "text",
+          "text": "Irrigation. Soil-moisture sensors measure how wet the soil is. The controller opens valves or starts a pump when the soil is too dry, and closes them once it is wet enough. A system run only by a timer is open-loop: it waters even after a storm."
+        },
+        {
+          "type": "example",
+          "id": "ex-lift",
+          "question": "A five-floor library has a lift run by a control system. A reader in the car on floor 1 presses the button for floor 4. Explain how the controller uses sensors and actuators to take the reader to floor 4. [6]",
+          "steps": [
+            "Follow the journey in order: request, doors, moving, stopping, doors again.",
+            "Name a sensor or actuator in each sentence, and say what the controller does with it."
+          ],
+          "answer": "The button press is an input that the controller stores as a request for floor 4. A light curtain sensor confirms the doorway is clear, so the controller signals the door motor to close the doors. A door sensor confirms the doors are closed before the controller signals the hoist motor to move the car up. Position sensors in the shaft report each floor the car passes, and the controller compares this position with the target floor. As the car reaches floor 4, the controller slows and stops the hoist motor, using the position readings as feedback so the car stops level with the floor. It then signals the door motor to open the doors.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "button stored as request; light curtain clear, door motor closes; door sensor before hoist motor; position sensors compared with target; feedback to stop level; doors open",
+            "requires": [
+              [
+                "request"
+              ],
+              [
+                "door motor"
+              ],
+              [
+                "doors are closed"
+              ],
+              [
+                "position sensors"
+              ],
+              [
+                "compares"
+              ],
+              [
+                "feedback"
+              ]
+            ],
+            "forbids": [
+              "sensor moves",
+              "sensors move"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-washing-feedback",
+          "prompt": "A washing machine lets water in until a pressure sensor shows the right level. In this filling stage, what is the feedback?",
+          "hint": "Feedback is about the result, travelling back to the controller.",
+          "options": [
+            {
+              "text": "the water-level reading sent back to the controller",
+              "correct": true
+            },
+            {
+              "text": "the signal that opens the water valve",
+              "correct": false
+            },
+            {
+              "text": "the wash program the user picks",
+              "correct": false
+            },
+            {
+              "text": "the drum turning to mix the water",
+              "correct": false
+            }
+          ],
+          "explain": "The level is the result of filling, measured and returned to the controller. The valve signal is the controller's output, the program sets the target, and the drum turning is a different action.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the water-level reading sent back to the controller"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-door-input",
+          "prompt": "An automatic shop door must not close while someone is standing in the doorway. Which input stops it closing?",
+          "hint": "Which input tells the controller that the doorway is not clear?",
+          "options": [
+            {
+              "text": "a presence sensor across the doorway, such as an infrared beam",
+              "correct": true
+            },
+            {
+              "text": "the position sensor that detects the door is fully open",
+              "correct": false
+            },
+            {
+              "text": "a timer that closes the door after a few seconds",
+              "correct": false
+            },
+            {
+              "text": "the motor that drives the door",
+              "correct": false
+            }
+          ],
+          "explain": "Only a sensor watching the doorway detects the person. The position sensor reports the door, the timer ignores people, and the motor is an actuator.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a presence sensor across the doorway, such as an infrared beam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "critical-uses",
+      "heading": "Traffic signals, home security and autonomous vehicles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In these systems people's safety depends on the controller, so a fault costs far more than a cold fish tank."
+        },
+        {
+          "type": "text",
+          "text": "Traffic signals. Fixed-time signals change on a timer, so they are open-loop. Vehicle-actuated signals use sensors, such as inductive loops in the road or cameras, to detect waiting vehicles. The controller lengthens the green for a busy road or skips an empty one, but keeps minimum green and clearance times."
+        },
+        {
+          "type": "text",
+          "text": "Home security. Magnetic contact sensors on doors and windows detect opening, and passive infrared (PIR) sensors detect a warm body moving. When the system is armed, the controller checks each input and drives actuators such as a siren, lights and door locks, and can alert the owner's phone."
+        },
+        {
+          "type": "text",
+          "text": "Autonomous vehicles. Cameras read lane markings, signs and lights; radar and lidar measure the distance and speed of objects; GPS and wheel-speed sensors give position and speed. The controller combines these readings many times a second and drives actuators for steering, throttle and brakes. Feedback runs through all of it: after each steering change, the cameras measure the car's new position in the lane."
+        },
+        {
+          "type": "example",
+          "id": "ex-traffic-evaluate",
+          "question": "A town replaces the fixed-time traffic signals at a junction with signals controlled by vehicle sensors in the road. Evaluate this change. [6]",
+          "steps": [
+            "\"Evaluate\" wants advantages and limitations, then a judgement.",
+            "Use the open-loop and closed-loop ideas, then end with \"Overall\" and a reason."
+          ],
+          "answer": "The old fixed-time signals are open-loop, so each road gets its green for a set time even when no vehicle is waiting. With sensors detecting the queues, the controller can lengthen the green for a busy road and skip an empty one, so it uses feedback about the traffic. This cuts waiting and idling time, which saves drivers time and reduces fuel use and emissions. However, the sensors cost more to install and maintain, and a failed sensor could leave one road waiting, so the controller needs a fixed-time fallback. The controller must still keep minimum green and clearance times so pedestrians and vehicles cross safely. Overall the change is worthwhile at a junction with uneven traffic, as long as a sensor fault makes it fall back to fixed timing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fixed time is open-loop; sensors give feedback on queues; less waiting and emissions; but cost and sensor failure need a fallback; safety times kept; overall worthwhile with a fallback",
+            "requires": [
+              [
+                "open-loop"
+              ],
+              [
+                "feedback"
+              ],
+              [
+                "waiting"
+              ],
+              [
+                "However"
+              ],
+              [
+                "cost"
+              ],
+              [
+                "failed",
+                "fault"
+              ],
+              [
+                "Overall"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-security-sensor",
+          "prompt": "A home security system must detect a window being opened while the owners are away. Which sensor suits this best?",
+          "hint": "Which sensor responds to the window itself moving?",
+          "options": [
+            {
+              "text": "a magnetic contact sensor on the window frame",
+              "correct": true
+            },
+            {
+              "text": "a temperature sensor in the room",
+              "correct": false
+            },
+            {
+              "text": "a light sensor that measures daylight",
+              "correct": false
+            },
+            {
+              "text": "a smoke detector in the hall",
+              "correct": false
+            }
+          ],
+          "explain": "A magnetic contact sensor detects the window leaving its frame. The others measure heat, daylight or smoke, not entry.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a magnetic contact sensor on the window frame"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-av-distance",
+          "prompt": "A self-driving car must measure how far away the cars around it are, even at night. Which sensors does it use for this?",
+          "hint": "Which sensors send out their own signal and time its echo?",
+          "options": [
+            {
+              "text": "radar and lidar",
+              "correct": true
+            },
+            {
+              "text": "a GPS receiver",
+              "correct": false
+            },
+            {
+              "text": "a light sensor",
+              "correct": false
+            },
+            {
+              "text": "wheel-speed sensors",
+              "correct": false
+            }
+          ],
+          "explain": "Radar and lidar send out their own radio waves or laser pulses and measure the reflections, so they work in the dark. GPS and wheel-speed sensors measure the car itself, and a light sensor only brightness.",
+          "verify": {
+            "kind": "choice",
+            "truth": "radar and lidar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Closed-loop: sensors measure the output, and the controller compares each reading with the target and adjusts the actuators, repeating continuously. Open-loop: no feedback; the controller acts on its settings and inputs, such as a timer, never measures the result, and cannot correct an error."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The chain: a sensor (input) measures a physical quantity; an ADC converts an analogue reading to digital; the controller (process) runs the control algorithm and compares with the stored target; an actuator (output) carries out the physical action."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transducers convert one form of energy or signal into another: a sensor is an input transducer, and an actuator is an output transducer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A control algorithm reads, compares, acts, waits and repeats while the system runs. On/off control with a band (on below the lower limit, off above the upper limit, unchanged in between) stops the actuator switching rapidly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Applications: name each sensor and what it measures, each actuator and what it does, and what is fed back. A thermostat: temperature sensor, boiler switched. A lift: position, door and load sensors; hoist and door motors."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"a sensor detects the change\" without naming it. Name the sensor type and what it measures: \"a soil-moisture sensor measures how wet the soil is\".",
+    "Saying the sensor switches the heater on. A sensor only measures; the controller decides, and the actuator acts.",
+    "Calling the controller's signal to the actuator \"feedback\". That signal is the output; feedback is the measurement of the result, returned to the controller.",
+    "Leaving out the repeat. A control algorithm runs in a loop for as long as the system is on, and the steps should say so."
+  ],
+  "examTips": [
+    "\"Explain how\" a control system works (Paper 1, section A): follow the chain in order, one point per sentence: named sensor, what it measures, the comparison with a stored target, the signal to a named actuator, and the repeat.",
+    "Mention the converters in \"explain how\" or \"outline the steps\" answers: mark schemes credit saying that an ADC converts the sensor's analogue reading to digital before the processor compares it, and, where an actuator needs an analogue signal, that a DAC converts the output.",
+    "\"Describe the role of feedback\": say which output is measured, that the reading returns to the controller, that it is compared with the target, and how the difference changes the next action.",
+    "Case-study scenarios (Paper 1, section B): apply the parts to the system in the case study, naming its real sensors and actuators. To \"evaluate\" or \"discuss\", weigh benefits against costs, faults and safety, then end with a justified judgement."
+  ],
+  "readingMinutes": 31
+}

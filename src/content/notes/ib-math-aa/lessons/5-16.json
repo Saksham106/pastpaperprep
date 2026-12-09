@@ -212,7 +212,7 @@
           "type": "check",
           "id": "check-sub-flip-limits",
           "prompt": "Use the substitution $u = 4 - x$ to find the exact value of $\\int_{0}^{3} \\frac{x}{\\sqrt{4 - x}}\\,\\mathrm{d}x$.",
-          "hint": "$\\mathrm{d}x = -\\mathrm{d}u$ and $x = 4 - u$. The new limits are $u = 4$ (bottom) and $u = 1$ (top). Use the minus sign to swap them.",
+          "hint": "Write $\\mathrm{d}x$ and the leftover $x$ in terms of $u$, and change both limits to $u$-values. The minus sign from $\\mathrm{d}x$ lets you swap the limits.",
           "options": [
             {
               "text": "$-\\frac{10}{3}$",
@@ -223,11 +223,58 @@
               "correct": true
             },
             {
+              "text": "$\\frac{14}{3}$",
+              "correct": false
+            },
+            {
               "text": "$6\\sqrt{3}$",
               "correct": false
             }
           ],
-          "explain": "$\\int_{4}^{1} \\frac{4 - u}{\\sqrt{u}}\\,(-\\mathrm{d}u) = \\int_{1}^{4} \\left(4u^{-\\frac{1}{2}} - u^{\\frac{1}{2}}\\right)\\mathrm{d}u = \\left[8u^{\\frac{1}{2}} - \\frac{2}{3}u^{\\frac{3}{2}}\\right]_{1}^{4} = \\frac{32}{3} - \\frac{22}{3} = \\frac{10}{3}$."
+          "explain": "$\\int_{4}^{1} \\frac{4 - u}{\\sqrt{u}}\\,(-\\mathrm{d}u) = \\int_{1}^{4} \\left(4u^{-\\frac{1}{2}} - u^{\\frac{1}{2}}\\right)\\mathrm{d}u = \\left[8u^{\\frac{1}{2}} - \\frac{2}{3}u^{\\frac{3}{2}}\\right]_{1}^{4} = \\frac{32}{3} - \\frac{22}{3} = \\frac{10}{3}$. Dropping the minus sign from $\\mathrm{d}x = -\\mathrm{d}u$ gives $-\\frac{10}{3}$. Writing the leftover $x$ as $u$ instead of $4 - u$ gives $\\frac{14}{3}$. Keeping the old limits $0$ and $3$ gives $6\\sqrt{3}$."
+        },
+        {
+          "type": "text",
+          "text": "A given substitution can also be a trig function, such as $x = 3\\sin\\theta$ or $x = \\tan\\theta$. Replace $\\mathrm{d}x$ as before, simplify with an identity such as $1 - \\sin^{2}\\theta = \\cos^{2}\\theta$, and change the limits to angles."
+        },
+        {
+          "type": "example",
+          "id": "ex-sub-trig-sine",
+          "question": "Use the substitution $x = 3\\sin\\theta$ to find the exact value of $\\int_{0}^{\\frac{3}{2}} \\frac{1}{\\left(9 - x^{2}\\right)^{\\frac{3}{2}}}\\,\\mathrm{d}x$.",
+          "steps": [
+            "Differentiate: $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta} = 3\\cos\\theta$, so $\\mathrm{d}x = 3\\cos\\theta\\,\\mathrm{d}\\theta$.",
+            "Change the limits: $x = 0$ gives $\\sin\\theta = 0$, so $\\theta = 0$. $x = \\frac{3}{2}$ gives $\\sin\\theta = \\frac{1}{2}$, so $\\theta = \\frac{\\pi}{6}$.",
+            "Simplify the bracket: $9 - 9\\sin^{2}\\theta = 9\\cos^{2}\\theta$. Since $\\cos\\theta > 0$ for $0 \\le \\theta \\le \\frac{\\pi}{6}$, $\\left(9\\cos^{2}\\theta\\right)^{\\frac{3}{2}} = 27\\cos^{3}\\theta$.",
+            "The integral becomes $\\int_{0}^{\\frac{\\pi}{6}} \\frac{3\\cos\\theta}{27\\cos^{3}\\theta}\\,\\mathrm{d}\\theta = \\frac{1}{9}\\int_{0}^{\\frac{\\pi}{6}} \\sec^{2}\\theta\\,\\mathrm{d}\\theta$.",
+            "Integrate: $\\frac{1}{9}\\big[\\tan\\theta\\big]_{0}^{\\frac{\\pi}{6}} = \\frac{1}{9}\\left(\\frac{1}{\\sqrt{3}} - 0\\right) = \\frac{1}{9\\sqrt{3}} = \\frac{\\sqrt{3}}{27}$."
+          ],
+          "answer": "$\\int_{0}^{\\frac{3}{2}} \\frac{1}{\\left(9 - x^{2}\\right)^{\\frac{3}{2}}}\\,\\mathrm{d}x = \\frac{\\sqrt{3}}{27}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-sub-trig-tan",
+          "prompt": "Use the substitution $x = \\tan\\theta$ to find the exact value of $\\int_{0}^{1} \\frac{1}{\\left(1 + x^{2}\\right)^{\\frac{3}{2}}}\\,\\mathrm{d}x$.",
+          "hint": "Replace $\\mathrm{d}x$ using $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta}$, simplify $1 + \\tan^{2}\\theta$ with an identity, and turn both limits into angles.",
+          "options": [
+            {
+              "text": "$\\sin 1$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\pi}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\sqrt{2}}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{5\\sqrt{2}}{12}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathrm{d}x = \\sec^{2}\\theta\\,\\mathrm{d}\\theta$ and $\\left(1 + \\tan^{2}\\theta\\right)^{\\frac{3}{2}} = \\sec^{3}\\theta$, so the integral is $\\int_{0}^{\\frac{\\pi}{4}} \\cos\\theta\\,\\mathrm{d}\\theta = \\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$. Keeping the limits $0$ and $1$ gives $\\sin 1$. Treating $\\left(\\sec^{2}\\theta\\right)^{\\frac{3}{2}}$ as $\\sec^{2}\\theta$ gives $\\frac{\\pi}{4}$, and leaving out the $\\sec^{2}\\theta$ from $\\mathrm{d}x$ gives $\\frac{5\\sqrt{2}}{12}$."
         }
       ]
     },

@@ -387,17 +387,32 @@
         {
           "type": "check",
           "id": "check-force-sf",
-          "prompt": "A trolley of mass $\\pu{0.250 kg}$ accelerates at $\\pu{3.6 m s-2}$. Use $F = ma$ to find the resultant force, in N, to an appropriate number of significant figures.",
-          "hint": "A multiplication: count the significant figures in each value.",
-          "answer": {
-            "value": 0.9,
-            "tolerance": 0.005
-          },
-          "explain": "$F = 0.250 \\times 3.6 = \\pu{0.90 N}$: two significant figures, like $3.6$, so keep the final zero.",
+          "prompt": "A trolley of mass $\\pu{0.250 kg}$ accelerates at $\\pu{3.6 m s-2}$. A student uses $F = ma$ to find the resultant force. Which answer is given to an appropriate number of significant figures?",
+          "hint": "A multiplication: count the significant figures in each value, and keep the fewest.",
+          "options": [
+            {
+              "text": "$F \\approx \\pu{0.90 N}$",
+              "correct": true
+            },
+            {
+              "text": "$F \\approx \\pu{0.9 N}$",
+              "correct": false
+            },
+            {
+              "text": "$F \\approx \\pu{0.900 N}$",
+              "correct": false
+            },
+            {
+              "text": "$F \\approx \\pu{1 N}$",
+              "correct": false
+            }
+          ],
+          "explain": "$0.250 \\times 3.6 = 0.9$ exactly, but $3.6$ has only two significant figures, so the answer needs two: $\\pu{0.90 N}$. Writing $\\pu{0.9 N}$ drops the final zero and claims only one significant figure; $\\pu{0.900 N}$ follows the mass and claims too much precision.",
           "verify": {
-            "kind": "numeric",
+            "kind": "rounded",
             "truth": "0.250*3.6",
-            "sf": 2
+            "sf": 2,
+            "unit": "N"
           }
         }
       ]

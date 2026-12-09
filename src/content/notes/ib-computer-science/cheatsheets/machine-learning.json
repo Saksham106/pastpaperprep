@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Distinguish between supervised and unsupervised learning' → one sentence per difference, naming both and joined by 'whereas': supervised learning trains on labelled data (each input with its correct output), whereas unsupervised learning trains on unlabelled data; supervised predicts the label of a new input, whereas unsupervised finds its own structure, such as groups of similar records; a supervised model's accuracy can be measured against the known labels, whereas unsupervised results have no correct answers to check; end with an application of each ({{lesson:4.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the steps to create a supervised learning model' → one step per sentence, in order: collect examples and label each with its correct output (say who labels them); split the labelled data into a training set and a test set the model never sees in training; train on the training set; run the model on the test set and compare its predictions with the true labels to measure accuracy; if it is not accurate enough, add data or change settings and retrain; once accurate enough, use it on new, unlabelled inputs ({{lesson:4.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Justify the use of reinforcement learning instead of supervised learning' (for example a robot in a changing building) → (1) say what in the scenario keeps changing, so no fixed labelled data set could give the right action for every situation; (2) the agent acts in its environment, gets a reward or a penalty after each action and keeps updating its choices, so it adapts while it works; (3) supervised learning is trained beforehand on labelled data, which is impractical to collect here and would need retraining after each change. Name the scenario's own agent, actions and rewards ({{lesson:4.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Describe the hardware requirements for training' a model, or 'Outline why a GPU is recommended' → tie each point to the scenario's data and model: processing (training repeats huge numbers of matrix calculations that don't depend on each other, so many cores working in parallel, such as a GPU's thousands of simple cores, finish far sooner than a CPU's few); memory (each batch of data and the model's values must fit in RAM or the GPU's own memory); storage (large, fast storage such as SSDs, so the processors aren't kept waiting); scalability (add GPUs or rent more in the cloud as the data grows). Factors that raise the processing power needed: a larger data set, a larger or more complex model, and answers needed fast ({{lesson:4.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Evaluate' or 'Distinguish between' hardware choices for machine learning → first ask: training or inference; how large the data and model are; how fast answers must come and whether there is a reliable connection; and the power, budget, number of devices and whether the method will change. Then match: laptop for learning and small data; rented cloud GPUs for no upfront cost and quick scaling (but running costs, data leaving the site, needs the internet); HPC centre for the largest training jobs; edge device for low latency, offline use and private raw data (usually inference only, smaller model); ASIC for one fixed task in very many devices; FPGA for a task that may change with very low latency. Give benefits and limits for the scenario, then a judgement ({{lesson:4.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain' an ethical concern about a machine learning system, then 'Outline one strategy' → one link per sentence: name the issue, how it arises in this scenario and its effect on a named group. Bias: the cause is usually in the training data (a group under-represented, labels that record unfair past decisions, or a proxy feature such as a postcode standing in for a removed characteristic). Transparency: a black-box model can't show why it decided, so a wrong decision can't be spotted or challenged. Accountability: a model can't be held responsible, so say who answers and how harm is put right. Privacy and consent: data used beyond the purpose people agreed to, or facts inferred that they never shared. For the strategy, name one action and say how it reduces the harm: representative training data, errors measured for each group separately, an independent audit, human review of high-stakes decisions with a right to appeal, telling people about the model and its limits with informed consent, or an oversight committee ({{lesson:4.13}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Discuss', 'Evaluate' or 'To what extent' on an ethical issue (Paper 1, section A or the case study in section B) → name the stakeholders (users, people affected who aren't users, the organisation, society); give benefits and harms, each tied to a stakeholder in this scenario, through society, individual rights, privacy and equity (and bias, transparency and accountability when a model decides); suggest a safeguard for the main harm; end with a conclusion that answers the question, says which points weigh most and states any condition. In the specimen's levelled mark scheme, a general list with no link to the scenario stays in the lowest band ({{lesson:4.14}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Identify one reason for data cleaning' → one specific problem and its effect on the model is enough, such as duplicates being over-weighted. 'Describe the significance of data cleaning' → several points, each as problem, fix and effect: duplicates over-weight records and can leak into the test set (delete exact copies, consolidate near duplicates); wrong values teach false patterns (validate, then correct or remove); an outlier pulls the model (correct or remove an error, keep or cap a genuine value); gaps stop training (delete, or impute the mean, the median if there are outliers, or the mode for categories); mixed formats and units (transform to one); features on different scales (rescale, as the last step). Normalize with $x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$ and standardize with $z = \\frac{x - \\mu}{\\sigma}$, taking the minimum, maximum, mean $\\mu$ and standard deviation $\\sigma$ from the training data ({{lesson:4.3}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Distinguish between filter and wrapper methods' or 'Describe forward selection' → filter: give each feature a statistical score, such as the size of its correlation with the label (ignoring the sign), train nothing and keep the best scores (fast, works with any model, but judges each feature alone); wrapper: train the model on subsets of features and compare their validation scores (slow, suits that one model, finds features useful only together). Forward selection: start with no features, try adding each unused feature, add the one with the best validation score, and repeat until no addition improves the score or every feature is in. 'Explain why accuracy falls' after many features are added for the same records: the data becomes sparse, irrelevant features add noise to every distance, and the model overfits (the curse of dimensionality) ({{lesson:4.4}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain how linear regression could be used' to predict a continuous number → labelled past data recording the predictor (the known input) and the response (the output to predict); fit $\\hat{y} = mx + c$ by choosing the slope $m$ and intercept $c$ that minimise the sum of squared residuals (residual = actual − predicted); check the fit with $r^2$ on test data not used for fitting; substitute a new predictor value to predict, keeping the slope's sign. Interpret $m$ as the change in the prediction for each extra unit of the predictor, with units, and $c$ as the prediction at $x = 0$, sensible only if 0 lies near the training data's range; $r^2$ is the proportion of the variation explained, not the share of predictions that are right ({{lesson:4.5}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Classify a new point using K-NN with K = …' → find its Euclidean distance to every labelled point, $d = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$ for two features $x$ and $y$, with one more squared difference for each extra feature; list the distances, take the K smallest and give the class most common among those K neighbours. In a written description, normalize the features first so one with a larger range doesn't swamp the distance. For a K-NN recommendation, measure distances over the items both users rated, and predict an unrated item's rating as the mean of the K nearest users' ratings ({{lesson:4.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how a decision tree could be trained and used', or 'Explain which test the root node should use' → start from labelled past records and chosen features; at each node choose the test that splits the records into the purest groups (each mostly one class), so a test that leaves every group half and half is useless; repeat on each group until it is pure, too small or at the maximum depth, and label each leaf with its group's most common class; classify a new case by following its test results from the root to a leaf. Limiting the depth reduces overfitting ({{lesson:4.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Compare and contrast classification and cluster analysis' → one likeness (both find patterns in data that can guide decisions), then 'whereas' sentences naming both: classification is supervised and trained on labelled data, whereas clustering is unsupervised and works on unlabelled data; classification puts a new record into one of a fixed set of known classes, whereas clustering discovers groups nobody defined in advance, which a person then interprets. ({{lesson:4.6}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how the model could be evaluated using an F1 score', or 'Calculate' its metrics → run the model on labelled test data it never saw and count a confusion matrix, with the class being detected as positive (TP, FP, FN, TN); precision = TP ÷ (TP + FP); recall = TP ÷ (TP + FN); $F_1$ = 2 × precision × recall ÷ (precision + recall), rounding only at the end; if $F_1$ is low, adjust the model or rebalance the data and test again. To say which metric matters, name the false positive and the false negative in the scenario: if a miss costs more, recall; if a false alarm costs more, precision. Accuracy, (TP + TN) ÷ all predictions, can mislead when one class is rare ({{lesson:4.7}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain what has happened' from training and test scores, or 'Explain the role of hyperparameter tuning' → very high on training data but much lower on validation or test data is overfitting (model too complex, such as a very deep tree or K = 1; fix by limiting the depth, raising K, more data or fewer features); low on both is underfitting (too simple; fix with a more complex model or better features). Tuning: a hyperparameter such as K or a tree's maximum depth is set before training; train with each value, score each on the validation set, keep the value with the best validation score, then measure that model once on the separate test set ({{lesson:4.7}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how k-means forms k groups' or 'Calculate the new centroid' → choose k; place k starting centroids (for example at k random records); assign every record to its nearest centroid by distance; move each centroid to the mean of each feature over its records; repeat the assign and move steps until no record changes cluster. Normalize the features first, and a person names each cluster. For an association rule A ⇒ B: support = transactions with A and B ÷ all transactions; confidence = transactions with A and B ÷ transactions with A, so B ⇒ A has the same support but its own confidence; interpret both in the scenario's words and say the rule shows co-occurrence, not cause ({{lesson:4.8}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how a reinforcement learning agent learns', or 'Identify the agent, environment, state, action and reward' → name each from the scenario, then the loop, one sentence per stage: the agent observes the state; its policy chooses an action; the environment returns a new state and a reward or penalty; the agent updates its policy so actions leading to more cumulative reward become likelier; this repeats over many episodes. Cumulative reward: add the rewards along each route; a trained agent takes the highest total even when its first step is a penalty. Exploration versus exploitation: only exploiting can miss a better, rarely tried action, and only exploring never uses what was learned, so balance them, such as epsilon-greedy with $\\varepsilon$ lowered as the estimates improve ({{lesson:4.9}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe the steps of a genetic algorithm' → say what one chromosome holds and what the fitness function scores in the scenario, then one step per sentence, each with what it does: create an initial, often random, population; score every candidate with the fitness function; if the termination condition is met (such as a maximum number of generations, a target fitness or no improvement), stop and output the fittest; otherwise select parents, fitter ones more likely; crossover combines pairs into offspring; mutation makes small random changes at a low rate; the offspring form the next generation, and the loop repeats from the scoring. Single-point crossover: child 1 takes parent 1's genes up to the point and parent 2's after it, child 2 the opposite; for routes, where each stop appears exactly once, use order crossover and swap mutation instead ({{lesson:4.10}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Calculate a perceptron's output', 'Sketch' a network or 'Describe how it is trained' → output: multiply each input by its weight, add the products and the bias to get $z$, then apply the activation function the question gives (step: 1 if $z \\ge 0$, otherwise 0); in a multi-layer network, work out each hidden node first and feed its outputs to the next layer. Sketch a perceptron with inputs, a weight on each arrow, the bias, the activation function and the output, all labelled; a multi-layer perceptron with labelled input (one node per feature), hidden and output layers, each node joined to every node in the next layer and every arrow pointing forwards. Training: labelled examples, a forward pass, the error against the label, backpropagation adjusting the weights and biases, repeated over many passes until the validation error stops falling ({{lesson:4.11}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "CNN questions → 'State one layer': name it exactly (convolution, pooling, fully connected, or an activation layer such as ReLU). A feature map value: place the kernel over the patch, multiply each covered value by the weight over it and add (plus any bias). Feature map width with no padding $= \\frac{n - k}{s} + 1$, rounded down, for input width $n$, kernel width $k$ and stride $s$, one map per kernel. 2 by 2 max pooling with stride 2: keep the largest value of each non-overlapping 2 by 2 region. 'Explain the effect' of a design change: a larger stride gives smaller maps and faster processing but can miss small features; a larger kernel covers a wider area with more weights and calculations; more layers find more complex features but need more data and computing and risk overfitting ({{lesson:4.12}})",
+      "tag": "learn",
+      "level": "AHL"
+    }
+  ]
+}

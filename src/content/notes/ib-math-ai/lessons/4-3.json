@@ -646,16 +646,16 @@
         {
           "type": "check",
           "id": "check-variance-from-sd",
-          "prompt": "A data set has standard deviation $1.75$. Find its variance, to 3 s.f.",
-          "hint": "Square the standard deviation.",
+          "prompt": "A swimmer's times for five lengths are $62.4$, $65.1$, $61.8$, $66.0$ and $63.7$ seconds. Find the variance of the times, to 3 s.f.",
+          "hint": "The GDC gives two standard deviations, not the variance. Which one matches this lesson's definition of variance, and how are variance and standard deviation linked?",
           "answer": {
-            "value": 3.06,
+            "value": 2.5,
             "tolerance": 0.005
           },
-          "explain": "$1.75^{2} = 3.0625 \\approx 3.06$.",
+          "explain": "$\\sigma_{x} = 1.581\\ldots$ s, so the variance is $\\sigma_{x}^{2} = 2.50$ s². Squaring $s_{x} = 1.767\\ldots$ instead gives $3.13$, which divides by $n - 1$.",
           "verify": {
             "kind": "numeric",
-            "truth": "Rational(175, 100)**2",
+            "truth": "sdpop([Rational(624, 10), Rational(651, 10), Rational(618, 10), 66, Rational(637, 10)])**2",
             "sf": 3
           }
         },
@@ -754,18 +754,18 @@
         },
         {
           "type": "check",
-          "id": "check-double-sd",
-          "prompt": "A data set has standard deviation $3.5$. Every value is doubled. Find the new standard deviation.",
-          "hint": "Doubling every value doubles every distance from the mean.",
+          "id": "check-fahrenheit-variance",
+          "prompt": "A city's daily maximum temperatures in June have mean $18$ °C and standard deviation $4.5$ °C. Each value is converted to °F with $F = 1.8C + 32$. Find the variance of the temperatures in °F.",
+          "hint": "Write the change as $ax + b$. Which of $a$ and $b$ affects the spread, and how does the variance change when the standard deviation is multiplied by $a$?",
           "answer": {
-            "value": 7,
-            "tolerance": 0
+            "value": 65.61,
+            "tolerance": 0.005
           },
-          "explain": "$2 \\times 3.5 = 7$: the standard deviation doubles too.",
+          "explain": "The new standard deviation is $1.8 \\times 4.5 = 8.1$ °F; the $+32$ has no effect on spread. So the variance is $8.1^{2} = 65.61$. Using $1.8 \\times 4.5^{2} = 36.45$ forgets to square the $1.8$. (The new mean is $1.8 \\times 18 + 32 = 64.4$ °F.)",
           "verify": {
             "kind": "numeric",
-            "truth": "2*Rational(35, 10)",
-            "dp": 0
+            "truth": "(Rational(18, 10)*Rational(45, 10))**2",
+            "dp": 2
           }
         },
         {
@@ -889,5 +889,5 @@
     "Interpret a standard deviation by comparing spread in context, such as less variation in waiting times. Comparing averages alone earns no mark.",
     "Explain why a grouped mean is an estimate: the actual values in each class are unknown, so mid-interval values stand in for them."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

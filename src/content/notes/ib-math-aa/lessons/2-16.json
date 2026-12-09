@@ -588,6 +588,24 @@
         },
         {
           "type": "text",
+          "text": "An inequality such as $\\lvert f(x)\\rvert < g(x)$ splits the same way. Write each case with its condition on $x$, keep only the part of each answer that meets its condition, then combine the cases."
+        },
+        {
+          "type": "example",
+          "id": "ex-modulus-cases-inequality",
+          "question": "Solve $\\lvert 2x - 3\\rvert < x + 3$ without a calculator.",
+          "steps": [
+            "The modulus changes form where $2x - 3 = 0$, at $x = \\frac{3}{2}$. Solve each case on its own interval.",
+            "Case 1, $x \\ge \\frac{3}{2}$: here $\\lvert 2x - 3\\rvert = 2x - 3$. So $2x - 3 < x + 3$, which gives $x < 6$. With the condition: $\\frac{3}{2} \\le x < 6$.",
+            "Case 2, $x < \\frac{3}{2}$: here $\\lvert 2x - 3\\rvert = 3 - 2x$. So $3 - 2x < x + 3$, which gives $3x > 0$ and $x > 0$. With the condition: $0 < x < \\frac{3}{2}$.",
+            "Combine the cases. They meet at $x = \\frac{3}{2}$, so together they give one interval from $0$ to $6$.",
+            "Check $x = 1$: $\\lvert -1\\rvert = 1 < 4$. Check $x = 7$, just outside: $\\lvert 11\\rvert = 11$, which is not less than $7 + 3 = 10$."
+          ],
+          "answer": "$0 < x < 6$",
+          "video": null
+        },
+        {
+          "type": "text",
           "text": "When both sides are moduli, square both sides. Both sides are never negative, so squaring keeps an equation true and keeps an inequality the same way round."
         },
         {
@@ -619,6 +637,31 @@
           ],
           "answer": "$-4 < x < \\tfrac{2}{3}$",
           "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-modulus-both-sides",
+          "prompt": "Solve $\\lvert x + 3\\rvert = \\lvert 3x - 1\\rvert$.",
+          "hint": "Both sides are never negative. Square both sides, then solve the quadratic.",
+          "options": [
+            {
+              "text": "$x = -\\tfrac{1}{2} \\text{ or } x = 2$",
+              "correct": true
+            },
+            {
+              "text": "$x = 2$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\tfrac{1}{2} \\text{ or } x = 2$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2 \\text{ or } x = \\tfrac{1}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$(x + 3)^{2} = (3x - 1)^{2}$ gives $8x^{2} - 12x - 8 = 0$, so $2x^{2} - 3x - 2 = (2x + 1)(x - 2) = 0$. Both work: $\\lvert 5\\rvert = \\lvert 5\\rvert$ and $\\lvert 2.5\\rvert = \\lvert -2.5\\rvert$. Solving only $x + 3 = 3x - 1$ misses $x = -\\frac{1}{2}$."
         },
         {
           "type": "check",
@@ -775,5 +818,5 @@
     "“Hence” after a sketch means read the answer from that sketch: count where a horizontal line meets the graph, or read where one graph is above the other.",
     "On Paper 2, write down the functions you graph and the unrounded intersections. Give the end points to 3 s.f. only at the end."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 29
 }

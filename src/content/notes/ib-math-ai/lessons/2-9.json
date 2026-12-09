@@ -191,16 +191,16 @@
         {
           "type": "example",
           "id": "ex-tracer-half-life",
-          "question": "A hospital receives $40$ mg of a radioactive tracer. After $9$ hours, $31.5$ mg is left. The mass, $m$ mg, after $t$ hours is modelled by $m(t) = 40\\mathrm{e}^{-kt}$. (a) Use your GDC to find $k$. (b) Find the half-life, to 3 s.f. (c) Find how long it takes until $5$ mg is left.",
+          "question": "A hospital receives $40$ mg of a radioactive tracer. After $9$ hours, $31.5$ mg is left. The mass, $m$ mg, after $t$ hours is modelled by $m(t) = 40\\mathrm{e}^{-kt}$. (a) Use your GDC to find $k$. (b) Find the half-life, $T$ hours. (c) Find the time, $t$ hours, until $5$ mg is left. Give each answer to 3 s.f.",
           "steps": [
             "(a) Write down the equation: $40\\mathrm{e}^{-9k} = 31.5$. The solver gives $k = 0.026543\\ldots$ Store the full value.",
-            "(b) Solve $40\\mathrm{e}^{-kt} = 20$: $t = \\frac{\\ln 2}{k} = 26.113\\ldots$, so about $26.1$ hours.",
-            "(c) $5$ mg is $\\tfrac{1}{8}$ of $40$ mg: three halvings. $3 \\times 26.113\\ldots = 78.34\\ldots$, so about $78.3$ hours."
+            "(b) Solve $40\\mathrm{e}^{-kT} = 20$: $T = \\frac{\\ln 2}{k} = 26.113\\ldots$, so about $26.1$ hours.",
+            "(c) $5$ mg is $\\tfrac{1}{8}$ of $40$ mg: three halvings. $3 \\times 26.113\\ldots = 78.34\\ldots$, so $t \\approx 78.3$ hours."
           ],
-          "answer": "$t \\approx 26.1\\text{ hours}$",
+          "answer": "$k \\approx 0.0265, \\; T \\approx 26.1, \\; t \\approx 78.3$",
           "verify": {
-            "kind": "rounded",
-            "truth": "log(2)/(log(40/31.5)/9)",
+            "kind": "solutions",
+            "truth": "[{\"k\": log(40/31.5)/9, \"T\": log(2)/(log(40/31.5)/9), \"t\": log(8)/(log(40/31.5)/9)}]",
             "sf": 3
           },
           "video": null
@@ -259,6 +259,22 @@
           "verify": {
             "kind": "choice",
             "truth": "5 days, the same as the larger sample"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-half-life-base-form",
+          "prompt": "The mass of a drug in a patient's blood, $m$ mg, $t$ hours after an injection is modelled by $m = 120(0.92)^{t}$. Find the half-life of the drug, in hours, to 3 s.f.",
+          "hint": "Set $m$ equal to half the starting mass and solve for $t$, with logs or your GDC.",
+          "answer": {
+            "value": 8.31,
+            "tolerance": 0.005
+          },
+          "explain": "$120(0.92)^{t} = 60$ gives $0.92^{t} = 0.5$, so $t = \\frac{\\ln 0.5}{\\ln 0.92} = 8.312\\ldots \\approx 8.31$ hours. The shortcut $\\frac{\\ln 2}{k}$ needs the form $N_{0}\\mathrm{e}^{-kt}$: here $k = -\\ln 0.92 = 0.0833\\ldots$, not $0.92$ or $0.08$ (those give $0.753$ and $8.66$).",
+          "verify": {
+            "kind": "numeric",
+            "truth": "log(Rational(1, 2))/log(Rational(92, 100))",
+            "sf": 3
           }
         }
       ]
@@ -402,10 +418,10 @@
             "(c) The wave crosses $T = 22$ going up at $t = 10$. The maximum is a quarter period later: $t = 10 + 6 = 16$, at $22 + 8 = 30\\,^{\\circ}\\mathrm{C}$.",
             "So it is warmest at 4 p.m. Check: $\\sin\\left(\\frac{\\pi}{12} \\times 6\\right) = \\sin\\frac{\\pi}{2} = 1$."
           ],
-          "answer": "$t = 16$",
+          "answer": "$t = 16, \\; T = 30$",
           "verify": {
-            "kind": "exact",
-            "truth": "10 + (2*pi/(pi/12))/4"
+            "kind": "solutions",
+            "truth": "[{\"t\": 10 + (2*pi/(pi/12))/4, \"T\": 22 + 8}]"
           },
           "video": null
         },
@@ -580,31 +596,18 @@
         },
         {
           "type": "check",
-          "id": "check-fish-capacity",
-          "prompt": "The number of fish in a lake $t$ years after it is stocked is modelled by $P(t) = \\frac{5400}{1 + 8\\mathrm{e}^{-0.3t}}$. Write down the carrying capacity.",
-          "hint": "What does $8\\mathrm{e}^{-0.3t}$ get close to as $t$ grows?",
-          "options": [
-            {
-              "text": "$5400$",
-              "correct": true
-            },
-            {
-              "text": "$600$",
-              "correct": false
-            },
-            {
-              "text": "$43200$",
-              "correct": false
-            },
-            {
-              "text": "$675$",
-              "correct": false
-            }
-          ],
-          "explain": "$8\\mathrm{e}^{-0.3t}$ tends to $0$, so $P$ tends to $5400$ fish. $600 = P(0)$ is the number stocked.",
+          "id": "check-fish-stocking",
+          "prompt": "The number of fish in a lake $t$ years after it is stocked is modelled by $P(t) = \\frac{L}{1 + C\\mathrm{e}^{-0.3t}}$. The lake was stocked with $600$ fish, and in the long term it can support $5400$ fish. Find $C$.",
+          "hint": "Decide which letter is the long-term limit. Then use the value of $P$ at $t = 0$.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "The carrying capacity is $L = 5400$. At $t = 0$, $P(0) = \\frac{5400}{1 + C} = 600$, so $1 + C = 9$ and $C = 8$. $C = 9$ forgets the $1$ in the denominator.",
           "verify": {
-            "kind": "exact",
-            "truth": "limit(5400/(1 + 8*exp(-Rational(3, 10)*t)), t, oo)"
+            "kind": "numeric",
+            "truth": "Rational(5400, 600) - 1",
+            "dp": 0
           }
         },
         {
@@ -909,5 +912,5 @@
     "\"Interpret\": say what a value means in the situation, with units, such as \"the long-term limit of the population\".",
     "\"Comment\" on a model: test it against the context, such as a negative yield for small inputs or growth that never stops."
   ],
-  "readingMinutes": 33
+  "readingMinutes": 34
 }

@@ -5,10 +5,11 @@ import { parseInline } from "@/lib/course-notes/inline";
 import type { GlossaryTerm as Term } from "@/lib/course-notes/types";
 import { GlossaryTerm } from "./GlossaryTerm";
 import { MathHtml } from "./MathHtml";
+import styles from "./course-notes.module.css";
 
 export type LessonHref = (item: string) => string;
 
-/** Server component: inline text with `$tex$`, `[[term|label]]` and `{{lesson:x}}` as a React tree. */
+/** Server component: inline text with `$tex$`, `[[term|label]]`, `{{lesson:x}}` and `` `code` `` as a React tree. */
 export function Inline({ text, glossary, lessonHref }: { text: string; glossary: Term[]; lessonHref: LessonHref }) {
   const nodes = parseInline(text);
   return (
@@ -19,6 +20,8 @@ export function Inline({ text, glossary, lessonHref }: { text: string; glossary:
             return node.value;
           case "math":
             return <MathHtml key={i} tex={node.tex} />;
+          case "code":
+            return <code key={i} className={styles.inlineCode}>{node.value}</code>;
           case "lesson":
             return (
               <Link key={i} href={lessonHref(node.item)}>

@@ -226,6 +226,17 @@ def check_tan_3x():
     return solutions(tan(3 * x) - 1, [(tan, 3 * x, u - 1)], 0, pi)
 
 
+def check_sin_scaled_shifted():
+    """2 sin(2x - pi/3) = 1, 0 <= x <= pi."""
+    inner = 2 * x - pi / 3
+    return solutions(2 * sin(inner) - 1, [(sin, inner, 2 * u - 1)], 0, pi)
+
+
+def check_sin_squared_roots():
+    """4 sin^2 x = 3, 0 <= x <= 2pi: both signs of sin x."""
+    return solutions(4 * sin(x) ** 2 - 3, [(sin, x, 4 * u**2 - 3)], 0, 2 * pi)
+
+
 def check_ferris():
     """h(t) = 14 - 11 cos(pi t / 12) = 20, 0 <= t <= 24: the first time. (x plays the role of t.)"""
     inner = pi * x / 12
@@ -306,8 +317,10 @@ CHECKS = {
     "ex-sin-2x": lambda tex: same_list(tex, ex_sin_2x()),
     "ex-cos-shift-degrees": lambda tex: same_list(tex, ex_cos_shift_degrees(), degrees=True),
     "check-tan-3x": lambda tex: same_list(tex, check_tan_3x()),
+    "check-sin-scaled-shifted": lambda tex: same_list(tex, check_sin_scaled_shifted()),
     "check-ferris": lambda v, tolerance: check_numeric(v, check_ferris(), sf=3, tolerance=tolerance),
     "ex-quad-cos": lambda tex: same_list(tex, ex_quad_cos()),
+    "check-sin-squared-roots": lambda tex: same_list(tex, check_sin_squared_roots()),
     "ex-quad-pythag": lambda tex: same_list(tex, ex_quad_pythag()),
     "ex-double-angle": lambda tex: check_rounded_list(tex, ex_double_angle(), sf=3),
     "check-cos2x-cos": lambda tex: same_list(tex, check_cos2x_cos()),

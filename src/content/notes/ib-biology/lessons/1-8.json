@@ -177,7 +177,7 @@
           "type": "check",
           "id": "check-morphology-problem",
           "prompt": "In some deep-sea anglerfish, the male is tiny and lives fused to the much larger female. Why does this cause trouble for Linnaeus' way of defining species?",
-          "hint": "Linnaeus grouped organisms by how they look.",
+          "hint": "What did Linnaeus use to sort organisms into species?",
           "options": [
             {
               "text": "males and females of one species look so different they could be named as two species",
@@ -188,15 +188,15 @@
               "correct": false
             },
             {
-              "text": "the fish show no variation at all",
+              "text": "the male and female really belong to different genera",
               "correct": false
             },
             {
-              "text": "fish cannot be given scientific names",
+              "text": "Linnaeus grouped by breeding, which fused fish make impossible to test",
               "correct": false
             }
           ],
-          "explain": "Grouping by appearance would put the tiny males and the large females in different species, although they breed together. The fish do breed, they do vary, and every species can be named.",
+          "explain": "Linnaeus grouped by appearance, which would put the tiny males and the large females in different species, although they breed together. They are one species, so not different genera, and testing breeding belongs to the later biological species concept, not to Linnaeus.",
           "verify": {
             "kind": "choice",
             "truth": "males and females of one species look so different they could be named as two species"
@@ -259,31 +259,31 @@
         },
         {
           "type": "check",
-          "id": "check-genus-shark",
-          "prompt": "The tiger shark's scientific name is Galeocerdo cuvier. Which part names its genus?",
-          "hint": "The genus comes first and has the capital letter.",
+          "id": "check-closest-cats",
+          "prompt": "Four wild cats are the lion, Panthera leo; the leopard, Panthera pardus; the ocelot, Leopardus pardalis; and the puma, Puma concolor. Using only their scientific names, which two are most closely related?",
+          "hint": "Which part of a binomial shows a group shared by several species?",
           "options": [
             {
-              "text": "Galeocerdo",
+              "text": "the lion and the leopard",
               "correct": true
             },
             {
-              "text": "cuvier",
+              "text": "the leopard and the ocelot",
               "correct": false
             },
             {
-              "text": "shark",
+              "text": "the ocelot and the puma",
               "correct": false
             },
             {
-              "text": "tiger",
+              "text": "the lion and the puma",
               "correct": false
             }
           ],
-          "explain": "The first word, with its capital letter, is the genus: Galeocerdo. The second word, cuvier, is the species name. \"Tiger\" and \"shark\" are only parts of the common name.",
+          "explain": "The lion and the leopard share the genus Panthera, so they are the closest relatives here. The ocelot's names look like \"leopard\", but its genus is Leopardus, and similar-sounding names say nothing about relationship.",
           "verify": {
             "kind": "choice",
-            "truth": "Galeocerdo"
+            "truth": "the lion and the leopard"
           }
         },
         {
@@ -459,11 +459,11 @@
               "correct": false
             },
             {
-              "text": "a population growing larger",
+              "text": "two populations that look different but still interbreed",
               "correct": false
             }
           ],
-          "explain": "Speciation means one species becomes two or more. Gradual change within one species still leaves one species, producing sterile hybrids doesn't split a species, and growth changes only a population's size.",
+          "explain": "Speciation means one species becomes two or more. Gradual change within one species still leaves one species, and sterile hybrids come from species that are already separate. Populations that look different but still produce fertile offspring are still one species.",
           "verify": {
             "kind": "choice",
             "truth": "one species splitting into two species"
@@ -496,26 +496,26 @@
           "type": "check",
           "id": "check-bacteria-hgt",
           "prompt": "Why is the biological species concept hard to apply to bacteria?",
-          "hint": "Think about how bacteria reproduce and how genes move between them.",
+          "hint": "Which two assumptions does the biological species concept make?",
           "options": [
             {
               "text": "they reproduce asexually and pass genes between species",
               "correct": true
             },
             {
-              "text": "they have no DNA",
+              "text": "they reproduce asexually, but genes never pass between species",
               "correct": false
             },
             {
-              "text": "they are too small to give scientific names",
+              "text": "conjugation is sexual reproduction, so all bacteria interbreed",
               "correct": false
             },
             {
-              "text": "they only reproduce sexually",
+              "text": "they have too few visible features to compare",
               "correct": false
             }
           ],
-          "explain": "Bacteria divide asexually, so the interbreeding test can't be used, and horizontal gene transfer moves genes across species. Bacteria do have DNA, and they are named with binomials like any species (Escherichia coli).",
+          "explain": "Bacteria divide asexually, so the interbreeding test can't be used, and horizontal gene transfer moves genes across species, so there is no sealed gene pool. Conjugation transfers genes but is not sexual reproduction. Few visible features is a problem for grouping by appearance, not for the biological species concept.",
           "verify": {
             "kind": "choice",
             "truth": "they reproduce asexually and pass genes between species"
@@ -654,5 +654,5 @@
     "\"Explain\" why two populations are hard to classify: link gradual divergence to there being no single point where one species becomes two.",
     "HL: \"Construct\" a dichotomous key: number each step, give two opposite statements, and end every branch with one name."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

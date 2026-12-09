@@ -24,7 +24,7 @@ export default async function PricingPreviewPage({ searchParams }: { searchParam
   const availableBanks = getBillingBanks();
   const ownedBankIds: BankSlug[] = selected.id === "all" ? availableBanks.map((bank) => bank.slug) : [...selected.banks];
   return <>
-    <PricingContent authenticated hasPaidAccess={selected.products.length > 0} previewOnly complimentaryAccess={selected.complimentary} previewStacked={selected.stacked} initialPassSelected={selected.id === "pass"} examPassUntil={selected.id === "pass" ? "2027-06-30T23:59:59.000Z" : null} currentPlanNames={[selected.name]} currentPlanProductIds={[...selected.products] as ProductId[]} ownedBankIds={ownedBankIds} availableBanks={availableBanks} />
+    <PricingContent authenticated hasPaidAccess={selected.products.length > 0} previewOnly complimentaryAccess={selected.complimentary} previewStacked={selected.stacked} initialPassSelected={selected.id === "pass"} examPassUntil={selected.id === "pass" ? "2027-06-30T23:59:59.000Z" : null} examPassBankIds={selected.id === "pass" ? ownedBankIds : undefined} currentPlanNames={[selected.name]} currentPlanProductIds={[...selected.products] as ProductId[]} ownedBankIds={ownedBankIds} availableBanks={availableBanks} />
     <nav className="pricing-preview-nav" aria-label="Subscriber views">
       {VIEWS.map((entry) => <Link key={entry.id} href={`/pricing/preview?view=${entry.id}`} aria-current={entry.id === selected.id ? "page" : undefined}>{entry.label}</Link>)}
     </nav>

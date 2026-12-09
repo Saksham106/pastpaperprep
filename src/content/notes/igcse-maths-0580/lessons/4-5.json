@@ -97,17 +97,17 @@
     },
     {
       "type": "check",
-      "id": "before-enlarge-side",
-      "prompt": "Shape $B$ is an enlargement of shape $A$ with scale factor $3$. A side of $A$ is $4\\text{ cm}$. How long, in cm, is the matching side of $B$?",
-      "hint": "Multiply by the scale factor.",
+      "id": "before-clock-turn",
+      "prompt": "The minute hand of a clock turns from $12$ to $2$. Through how many degrees does it turn?",
+      "hint": "The $12$ numbers split a full turn of $360^{\\circ}$ into equal parts.",
       "answer": {
-        "value": 12,
+        "value": 60,
         "tolerance": 0
       },
-      "explain": "$3 \\times 4 = 12\\text{ cm}$. Revise it in {{lesson:4.4}}.",
+      "explain": "Each number is $360 \\div 12 = 30^{\\circ}$ on from the last, so $2 \\times 30 = 60^{\\circ}$. Revise it in {{lesson:4.1}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "3*4",
+        "truth": "360*2/12",
         "dp": 0
       }
     }
@@ -180,7 +180,7 @@
         },
         {
           "type": "text",
-          "text": "To complete a shape for a given line, reflect each part straight across it, the same distance away. Points on the line stay put."
+          "text": "To complete a shape for a given line, reflect each part straight across it, the same distance away. Points on the line stay put. For a diagonal line, move at right angles to the line, so diagonally across the grid, not along a row or a column."
         },
         {
           "type": "example",
@@ -227,6 +227,35 @@
           "verify": {
             "kind": "choice",
             "truth": "Square A"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-grid-diagonal",
+          "prompt": "A $5$ by $5$ grid of squares has a mirror line along its diagonal, from the top-left corner to the bottom-right corner. Name each square (row, column), with row 1 at the top and column 1 on the left. Squares (1, 1), (1, 4), (4, 1) and (2, 3) are shaded. Shade one more square so that the diagonal is a line of symmetry. Which square?",
+          "hint": "Find the shaded square with no partner. Then reflect it across the diagonal, at right angles to the line.",
+          "options": [
+            {
+              "text": "Row 3, column 2",
+              "correct": true
+            },
+            {
+              "text": "Row 4, column 3",
+              "correct": false
+            },
+            {
+              "text": "Row 2, column 1",
+              "correct": false
+            },
+            {
+              "text": "Row 3, column 4",
+              "correct": false
+            }
+          ],
+          "explain": "(1, 1) is on the line, and (1, 4) pairs with (4, 1). (2, 3) is one step above the line, so its partner is one step below it, diagonally across: row 3, column 2. Row 4, column 3 comes from moving straight down a column, and row 2, column 1 from moving along a row. Row 3, column 4 is the reflection in the other diagonal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Row 3, column 2"
           }
         },
         {
@@ -577,5 +606,5 @@
     "Shading for order 2: pair each shaded square with its half-turn partner, then check with tracing paper.",
     "\"Write down the mathematical name\": rhombus, not diamond."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

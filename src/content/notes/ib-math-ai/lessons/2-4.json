@@ -349,6 +349,39 @@
             "kind": "equation",
             "truth": "Eq(x, (4 + 18)/2)"
           }
+        },
+        {
+          "type": "text",
+          "text": "Other graphs can have a vertical axis of symmetry too. If a graph is symmetric about $x = a$, points the same distance either side of $a$ are at the same height."
+        },
+        {
+          "type": "check",
+          "id": "check-wheel-symmetry",
+          "prompt": "A GDC graph of the height, $h$ m, of a seat on a Ferris wheel $t$ minutes after the ride starts has a maximum point at $(6, 40)$. The graph is symmetric about the vertical line through this maximum. The seat is $30$ m high at $t = 4.5$. Find the next time it is $30$ m high.",
+          "hint": "Equal heights sit at equal distances either side of the axis of symmetry. Where is that axis?",
+          "options": [
+            {
+              "text": "$t = 7.5$",
+              "correct": true
+            },
+            {
+              "text": "$t = 1.5$",
+              "correct": false
+            },
+            {
+              "text": "$t = 10.5$",
+              "correct": false
+            },
+            {
+              "text": "$t = 9$",
+              "correct": false
+            }
+          ],
+          "explain": "$t = 4.5$ is $1.5$ minutes before the maximum at $t = 6$, so the matching point is $1.5$ minutes after it: $t = 7.5$. $1.5$ is the distance from the axis, not a time, and $10.5$ adds $4.5$ to the peak time instead of $1.5$.",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(t, 2*6 - 4.5)"
+          }
         }
       ]
     },
@@ -641,5 +674,5 @@
     "\"Write down\" a feature needs no working, but the form matters: coordinates for a point, an equation for a line.",
     "\"Interpret\" means saying what the feature is in context, with units: \"the tank is empty after 40 minutes\", not \"$t = 40$\"."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

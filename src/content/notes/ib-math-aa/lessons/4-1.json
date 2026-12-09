@@ -171,23 +171,27 @@
         {
           "type": "check",
           "id": "check-population",
-          "prompt": "A council wants to know what the $18\\,000$ adults in a town think of a new bus route. It asks $400$ of them. What is the population?",
-          "hint": "The population is the whole group the question is about, not just the people asked.",
+          "prompt": "A council wants to know what the $18\\,000$ adults in a town think of a new bus route. It phones $400$ adults chosen at random from the town's phone book. What is the population?",
+          "hint": "Ask whose views the council wants to know.",
           "options": [
+            {
+              "text": "The $400$ adults who were phoned",
+              "correct": false
+            },
             {
               "text": "All $18\\,000$ adults in the town",
               "correct": true
             },
             {
-              "text": "The $400$ adults who were asked",
+              "text": "The adults listed in the town's phone book",
               "correct": false
             },
             {
-              "text": "The people who use the new bus route",
+              "text": "The adults who use the new bus route",
               "correct": false
             }
           ],
-          "explain": "The council wants to know about every adult in the town, so the population is all $18\\,000$. The $400$ asked are the sample."
+          "explain": "The council wants every adult's view, so the population is all $18\\,000$. The $400$ phoned are the sample. The phone book is only the list they were picked from: adults not in it can never be chosen, which is a source of bias (next section)."
         }
       ]
     },
@@ -470,7 +474,7 @@
         {
           "type": "definition",
           "term": "Systematic sampling",
-          "statement": "In [[systematic-sampling|systematic sampling]], you list the population in order and choose every $k$th member, where $k = \\frac{N}{n}$ for a population of size $N$ and a sample of size $n$. The first member is chosen at random from the first $k$.",
+          "statement": "In [[systematic-sampling|systematic sampling]], you list the population in order and choose every $k$th member, where $k = \\frac{N}{n}$ for a population of size $N$ and a sample of size $n$. If $\\frac{N}{n}$ is not a whole number, round it down. The first member is chosen at random from the first $k$.",
           "plain": "Pick a random start, then take every $k$th one after it."
         },
         {
@@ -551,6 +555,17 @@
           ],
           "answer": "$k = 30, \\; t = 1337$",
           "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-systematic-not-whole",
+          "prompt": "A library has $520$ books, numbered $1$ to $520$. A systematic sample of $30$ books is chosen, and the random start is book $9$. Find the number of the last book chosen.",
+          "hint": "Find $k$ first. You can only step a whole number of books at a time.",
+          "answer": {
+            "value": 502,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{520}{30} = 17.3\\ldots$, so round down: $k = 17$. The $30$th book is $29$ steps after book $9$: $9 + 29 \\times 17 = 502$. Rounding up to $18$ runs past book $520$. With $k = 17$, books $511$ to $520$ can never be chosen."
         },
         {
           "type": "check",

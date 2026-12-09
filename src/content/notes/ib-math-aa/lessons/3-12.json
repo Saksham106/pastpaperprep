@@ -662,6 +662,10 @@
           "text": "This is the midpoint formula from {{lesson:3.1}}, written with vectors."
         },
         {
+          "type": "text",
+          "text": "The same route finds any point that divides [AB] in a given ratio. If P is on [AB] with AP : PB $= m : n$, then P is $\\frac{m}{m + n}$ of the way from A to B, so $\\boldsymbol{p} = \\boldsymbol{a} + \\frac{m}{m + n}(\\boldsymbol{b} - \\boldsymbol{a})$."
+        },
+        {
           "type": "figure",
           "id": "3-12-midpoints",
           "alt": "Triangle O A B with arrow a from O to A and arrow b from O to B. M is the midpoint of O A and N is the midpoint of O B. A dashed arrow joins M to N, parallel to A B."
@@ -712,6 +716,31 @@
             }
           ],
           "explain": "$\\overrightarrow{OM} = \\frac{1}{2}(\\boldsymbol{a} + \\boldsymbol{b})$, so $\\overrightarrow{OG} = \\frac{2}{3} \\times \\frac{1}{2}(\\boldsymbol{a} + \\boldsymbol{b}) = \\frac{1}{3}(\\boldsymbol{a} + \\boldsymbol{b})$."
+        },
+        {
+          "type": "check",
+          "id": "check-ratio-point",
+          "prompt": "$\\overrightarrow{OA} = \\boldsymbol{a}$ and $\\overrightarrow{OB} = \\boldsymbol{b}$. The point P lies on [AB] with AP : PB $= 2 : 1$. Find $\\overrightarrow{OP}$ in terms of $\\boldsymbol{a}$ and $\\boldsymbol{b}$.",
+          "hint": "What fraction of the way from A to B is P? Go from O to A, then that fraction of $\\overrightarrow{AB}$.",
+          "options": [
+            {
+              "text": "$\\frac{2}{3}\\boldsymbol{a} + \\frac{1}{3}\\boldsymbol{b}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{3}\\boldsymbol{a} + \\frac{2}{3}\\boldsymbol{b}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{2}{3}\\boldsymbol{b} - \\frac{2}{3}\\boldsymbol{a}$",
+              "correct": false
+            },
+            {
+              "text": "$2\\boldsymbol{b} - \\boldsymbol{a}$",
+              "correct": false
+            }
+          ],
+          "explain": "P is $\\frac{2}{2 + 1} = \\frac{2}{3}$ of the way from A to B, so $\\overrightarrow{OP} = \\boldsymbol{a} + \\frac{2}{3}(\\boldsymbol{b} - \\boldsymbol{a}) = \\frac{1}{3}\\boldsymbol{a} + \\frac{2}{3}\\boldsymbol{b}$. P is nearer B, so $\\boldsymbol{b}$ has the bigger share. $\\frac{2}{3}\\boldsymbol{b} - \\frac{2}{3}\\boldsymbol{a}$ is $\\overrightarrow{AP}$, without the step from O to A."
         },
         {
           "type": "check",

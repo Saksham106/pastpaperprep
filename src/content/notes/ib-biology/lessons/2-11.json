@@ -386,7 +386,7 @@
         {
           "type": "check",
           "id": "check-reduce-transpiration",
-          "prompt": "A potted plant with open stomata is moved from one room to another. Which change in conditions would reduce its rate of transpiration?",
+          "prompt": "A potted plant is moved from one room to another. Which change in conditions would reduce its rate of transpiration?",
           "hint": "Which factor makes the water vapour gradient out of the leaf smaller?",
           "options": [
             {
@@ -406,7 +406,7 @@
               "correct": false
             }
           ],
-          "explain": "More water vapour in the air makes the concentration gradient smaller. The other three changes all speed transpiration up.",
+          "explain": "More water vapour in the air makes the concentration gradient out of the leaf smaller. Higher temperature and faster air movement both speed transpiration up, and brighter light opens the stomata wider.",
           "verify": {
             "kind": "choice",
             "truth": "higher humidity"
@@ -547,15 +547,19 @@
               "correct": true
             },
             {
-              "text": "repeating counts removes all error, so the mean is exact",
+              "text": "repeats cancel out an error in the measured field diameter",
               "correct": false
             },
             {
-              "text": "each field of view shows the same stomata, so repeats check the counting",
+              "text": "stomata open and close while the cast is being counted",
+              "correct": false
+            },
+            {
+              "text": "a mean of many counts proves the density is the same across the leaf",
               "correct": false
             }
           ],
-          "explain": "Biological material varies, so a mean of many counts is more reliable. Repeats reduce the effect of an untypical field; they don't remove all error.",
+          "explain": "Biological material varies, so the mean of many fields is more representative than one count. A wrong field diameter is a systematic error: it shifts every count the same way, so repeats don't remove it. A cast is a fixed copy of the surface, so its stomata can't move. Repeats show variation; they don't prove anything is uniform.",
           "verify": {
             "kind": "choice",
             "truth": "counts vary across the leaf, so a mean of many is more representative"

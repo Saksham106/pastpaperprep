@@ -555,6 +555,36 @@
         },
         {
           "type": "check",
+          "id": "check-gradient-graph",
+          "prompt": "For $0 \\le x \\le 9$, the graph of $y = f'(x)$ has a local maximum at $x = 2$ and a local minimum at $x = 6$, and no other turning points. It crosses the $x$-axis at $x = 4.5$ and $x = 8$. For which values of $x$ is the graph of $f$ concave-down?",
+          "hint": "Concave-down means the gradient $f'(x)$ is decreasing. Where is the graph of $f'$ going down?",
+          "options": [
+            {
+              "text": "$2 < x < 6$",
+              "correct": true
+            },
+            {
+              "text": "$4.5 < x < 8$",
+              "correct": false
+            },
+            {
+              "text": "$0 \\le x < 2 \\text{ or } 6 < x \\le 9$",
+              "correct": false
+            },
+            {
+              "text": "$0 \\le x < 4.5 \\text{ or } 8 < x \\le 9$",
+              "correct": false
+            }
+          ],
+          "explain": "Between its maximum at $x = 2$ and its minimum at $x = 6$, the graph of $f'$ goes down, so $f'' < 0$ and $f$ is concave-down there. Its turning points, $x = 2$ and $x = 6$, are the points of inflexion of $f$. Where $f'$ is negative, $4.5 < x < 8$, $f$ is decreasing, which is a different question.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((x - 2)*(x - 6) < 0, x, Interval(0, 9))",
+            "var": "x"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-flat-quartic",
           "prompt": "Let $q(x) = (x - 2)^{4} + 3x$, so $q''(2) = 0$. A student says the graph of $q$ has a point of inflexion at $x = 2$. Is the student right?",
           "hint": "Find $q''(x)$ and test its sign just left and just right of $2$.",

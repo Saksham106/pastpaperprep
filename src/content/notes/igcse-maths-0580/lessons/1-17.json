@@ -426,7 +426,7 @@
         },
         {
           "type": "text",
-          "text": "If $b > 1$ it is growth, and if $0 < b < 1$ it is decay. To find $b$, you often need a root: $\\sqrt[5]{c} = c^{\\frac{1}{5}}$, as in {{lesson:1.7}}."
+          "text": "If $b > 1$ it is growth, and if $0 < b < 1$ it is decay. The percentage change each step is $(b - 1) \\times 100$ for growth and $(1 - b) \\times 100$ for decay: $b = 0.93$ is a $7\\%$ fall, not $93\\%$. To find $b$, you often need a root: $\\sqrt[5]{c} = c^{\\frac{1}{5}}$, as in {{lesson:1.7}}."
         },
         {
           "type": "calculator",
@@ -462,16 +462,16 @@
         {
           "type": "check",
           "id": "check-van-b",
-          "prompt": "The value of a van, $V$ dollars, $t$ years after it was bought, is $V = 3000 \\times b^{t}$. After $6$ years it is worth $\\$1900$. Find $b$, to $3$ significant figures.",
-          "hint": "Solve $3000 \\times b^{6} = 1900$: divide by $3000$, then take the sixth root.",
+          "prompt": "The value of a van, $V$ dollars, $t$ years after it was bought, is $V = 3000 \\times b^{t}$. After $6$ years it is worth \\$1900. Find the percentage by which its value falls each year. Give your answer to $3$ significant figures.",
+          "hint": "Find $b$ first, without rounding. Then compare it with $1$.",
           "answer": {
-            "value": 0.927,
-            "tolerance": 0.0005
+            "value": 7.33,
+            "tolerance": 0.005
           },
-          "explain": "$b^{6} = \\frac{1900}{3000} = 0.6333\\ldots$, so $b = 0.6333\\ldots^{\\frac{1}{6}} = 0.92669\\ldots \\approx 0.927$.",
+          "explain": "$b^{6} = \\frac{1900}{3000} = 0.6333\\ldots$, so $b = 0.6333\\ldots^{\\frac{1}{6}} = 0.92669\\ldots$. The van keeps $92.669\\ldots\\%$ of its value each year, so it falls by $(1 - 0.92669\\ldots) \\times 100 \\approx 7.33\\%$. $92.7\\%$ is the part it keeps, and $36.7\\%$ is the fall over all $6$ years.",
           "verify": {
             "kind": "numeric",
-            "truth": "Rational(1900, 3000)**Rational(1, 6)",
+            "truth": "(1 - Rational(1900, 3000)**Rational(1, 6))*100",
             "sf": 3
           }
         }

@@ -265,7 +265,7 @@
         },
         {
           "type": "text",
-          "text": "Some numbers must be left out of a domain. You can't divide by zero, so $\\mathrm{f}(x) = \\frac{6}{x - 5}$ needs $x \\ne 5$, often written beside the rule. You also can't take the square root of a negative number."
+          "text": "Some numbers must be left out of a domain. You can't divide by zero, so $\\mathrm{f}(x) = \\frac{6}{x - 5}$ needs $x \\ne 5$, often written beside the rule. You also can't take the square root of a negative number. If a question gives no domain, take it to be all real numbers, apart from any values like these."
         },
         {
           "type": "example",
@@ -592,6 +592,25 @@
           "explain": "$\\mathrm{fg}(x) = \\mathrm{f}(x + 2) = 5(x + 2) = 5x + 10$. The answer $5x + 2$ is $\\mathrm{gf}(x)$."
         },
         {
+          "type": "example",
+          "id": "ex-composite-self",
+          "question": "Given $\\mathrm{f}(x) = 2x - 3$, find $\\mathrm{ff}(x)$ in its simplest form.",
+          "steps": [
+            "$\\mathrm{ff}(x) = \\mathrm{f}(\\mathrm{f}(x)) = \\mathrm{f}(2x - 3)$: apply $\\mathrm{f}$, then apply $\\mathrm{f}$ again.",
+            "Replace the $x$ in $\\mathrm{f}$ with $(2x - 3)$: $\\mathrm{ff}(x) = 2(2x - 3) - 3$.",
+            "Expand and simplify: $4x - 6 - 3 = 4x - 9$.",
+            "Check with $x = 4$: $\\mathrm{f}(4) = 5$ and $\\mathrm{f}(5) = 7$, and $4(4) - 9 = 7$.",
+            "$\\mathrm{ff}(x)$ is not $(2x - 3)^2$: that squares the output instead of putting it back into $\\mathrm{f}$."
+          ],
+          "answer": "$\\mathrm{ff}(x) = 4x - 9$",
+          "verify": {
+            "kind": "expression",
+            "truth": "2*(2*x - 3) - 3",
+            "form": "expanded"
+          },
+          "video": null
+        },
+        {
           "type": "text",
           "text": "If $\\mathrm{f}$ has an inverse, the two cancel out: $\\mathrm{f}^{-1}\\mathrm{f}(x) = x$ and $\\mathrm{ff}^{-1}(x) = x$, for any $x$ in the domain of the function applied first."
         },
@@ -610,6 +629,22 @@
             "dp": 0
           },
           "explain": "$\\mathrm{fg}(x) = 2(x - 6) + 1 = 2x - 11$. Then $2x - 11 = 15$, so $2x = 26$ and $x = 13$."
+        },
+        {
+          "type": "check",
+          "id": "check-exponential-composite",
+          "prompt": "Given $\\mathrm{f}(x) = 3^{x}$ and $\\mathrm{g}(x) = x + 4$, solve $\\mathrm{fg}(x) = \\frac{1}{9}$.",
+          "hint": "Write $\\mathrm{fg}(x)$ as one power of $3$. Then write $\\frac{1}{9}$ as a power of $3$ too.",
+          "answer": {
+            "value": -6,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(3**(x + 4), Rational(1, 9)), x)[0]",
+            "dp": 0
+          },
+          "explain": "$\\mathrm{fg}(x) = \\mathrm{f}(x + 4) = 3^{x + 4}$, and $\\frac{1}{9} = 3^{-2}$. So $x + 4 = -2$ and $x = -6$. Writing $\\frac{1}{9}$ as $3^{2}$ gives $x = -2$. Leaving out $\\mathrm{g}$ and solving $3^{x} = \\frac{1}{9}$ also gives $-2$."
         }
       ]
     },
@@ -660,5 +695,5 @@
     "Paper 2 has no calculator, so write each stage of a composite: $\\mathrm{g}(-3) = 6$, then $\\mathrm{f}(6) = -2$. The first stage can earn a mark on its own.",
     "**Give your answer in its simplest form** means collect like terms and cancel any common factor. In a fraction, factorise first so the common factor shows, as in $\\frac{6}{4x(x + 1)} = \\frac{3}{2x(x + 1)}$."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 20
 }

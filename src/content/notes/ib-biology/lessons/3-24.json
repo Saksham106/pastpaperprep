@@ -287,6 +287,35 @@
             "truth": "270/3150*100",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-draw-pyramid",
+          "prompt": "A student draws an energy pyramid from these data, in kJ m⁻² yr⁻¹: producers 30 000, primary consumers 2 700, secondary consumers 260, tertiary consumers 21. The producer bar is 10 cm wide. Which is the correct way to draw the other bars?",
+          "hint": "Work out how wide the top two bars would be at the same scale. Could you draw them?",
+          "options": [
+            {
+              "text": "keep the bars in order, label their values and mark it not to scale",
+              "correct": true
+            },
+            {
+              "text": "narrow each bar by the same amount, so the steps up the pyramid are even",
+              "correct": false
+            },
+            {
+              "text": "leave out the top two levels, because their bars are too thin to draw",
+              "correct": false
+            },
+            {
+              "text": "draw the tertiary consumer bar widest, because those animals are the largest",
+              "correct": false
+            }
+          ],
+          "explain": "At 1 cm per 3 000 kJ m⁻² yr⁻¹, the bars would be 10, 0.9, 0.087 and 0.007 cm: the top two can't be drawn to scale. So keep the order, label the values and units, and write \"not to scale\". Even steps misrepresent the data, every level must appear, and an energy pyramid always narrows upwards.",
+          "verify": {
+            "kind": "choice",
+            "truth": "keep the bars in order, label their values and mark it not to scale"
+          }
         }
       ]
     },
@@ -656,5 +685,5 @@
     "\"Construct\" an energy pyramid: stacked horizontal bars, producers at the bottom, every bar labelled with its level, value and units, and \"not to scale\" if it isn't.",
     "In Paper 1A, in an ecosystem fed by its own producers, the main reason secondary production is lower than primary production is respiration in heterotrophs, which turns carbon compounds into carbon dioxide and water."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

@@ -584,31 +584,31 @@
         },
         {
           "type": "check",
-          "id": "check-table-heading",
-          "prompt": "Which is the best column heading for current readings in a results table?",
-          "hint": "Quantity, then a slash, then its unit.",
+          "id": "check-length-column",
+          "prompt": "A student measures the length of a spring with a metre rule marked in mm. She records four readings in a column: $\\begin{array}{c} l\\ /\\ \\text{cm} \\\\ \\hline 14.2 \\\\ 15 \\\\ 16.7 \\\\ 18.0 \\end{array}$ Which change makes the column correct?",
+          "hint": "Work out the smallest step the metre rule can read, in cm.",
           "options": [
             {
-              "text": "current / A",
+              "text": "write 15 as 15.0, because the rule reads to the nearest 0.1 cm",
               "correct": true
             },
             {
-              "text": "current / V",
+              "text": "write 18.0 as 18, because a final zero adds nothing",
               "correct": false
             },
             {
-              "text": "current",
+              "text": "give every length to two decimal places, such as 14.20",
               "correct": false
             },
             {
-              "text": "A / current",
+              "text": "write the unit cm after every length in the column",
               "correct": false
             }
           ],
-          "explain": "The quantity comes first, then its unit: the ampere, A. The volt is the unit of p.d.",
+          "explain": "A rule marked in mm reads to $0.1\\ \\text{cm}$, so every length needs 1 decimal place, and 15 must be written 15.0. 18.0 is already right: its final zero shows the precision. Two decimal places claim a precision the rule doesn't have, and the unit belongs in the heading only.",
           "verify": {
             "kind": "choice",
-            "truth": "current / A"
+            "truth": "write 15 as 15.0, because the rule reads to the nearest 0.1 cm"
           }
         }
       ]

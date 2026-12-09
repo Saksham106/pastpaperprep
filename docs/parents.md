@@ -11,7 +11,8 @@ Both features are **off** until the owner switches them on. Nothing goes to real
 - The session expires with the link (Stripe's 30 min–24 h window). Cancelling or replacing a link expires its open session. Every session is stored on its link (even one created while the link was being cancelled), and `sweepParentSessions` retries closed links until Stripe confirms the session expired or completed (`checkout_closed_at`). Cancel reports success only after that confirmation; otherwise the sheet says to try again, and status reads and new links retry too.
 - A link is **paid** only when Stripe's `payment_status` is `paid` and the student's access has arrived. Until then it is "settling": the parent sees "Finishing up", the student "Confirming payment". A cancelled link the parent had already paid still ends up paid.
 - Parent sessions never show up as the student's own abandoned checkout (`findResumableCheckout` skips `parent_link_id`).
-- Plans: one bank, Build your plan (2–5), All Access, monthly or annual. Lifetime and grandfathered pairs are refused. The exam pass gets added once the exam-pass work merges: call its `checkExamPassEligibility` + `buildExamPassSessionParams` under the same reservation.
+- Plans: one bank, Build your plan (2–5), All Access, monthly or annual. Lifetime and grandfathered pairs are refused.
+- Exam passes too (each pass card on /pricing has the link). The link stores the tier (`exam_pass_banks` / `exam_pass_all`), `billing_interval = 'one_time'` and `pass_session`; the price is worked out again on the pay page and at checkout (`resolveExamPass`, months left today), so it can only stay the same or drop. Checkout reuses `buildExamPassSessionParams` plus `parent_link_id`, so the webhook grants it as any pass. A session that has gone off sale gives "no longer on sale, ask for a new link". A returning parent's open pass session is resumed only while it still charges today's price; otherwise it is expired (confirmed by Stripe) and replaced. Before reading billing, every checkout expires the customer's open sessions, as the student's own pass checkout does, so a payment that lands mid-check is never left beside a second payable session. The 3-day pass of a pass link opens the same banks (`bundle_all` / `bundle_custom`).
 - First purchases only. Students who already pay are sent to /account.
 
 ### 3-day practice pass
@@ -33,6 +34,8 @@ Both features are **off** until the owner switches them on. Nothing goes to real
 - Tokens in `/pay/…` and `/parent-updates/{confirm,stop}/…` are scrubbed from PostHog paths and URLs.
 
 ## Launch steps (owner approval for each)
+
+Exam pass links (PR after #631): apply `supabase/migrations/20261207000000_parent_pay_exam_pass.sql` to production **before** that code deploys — the link reads select `pass_session`, so without it every parent link breaks. Read back: one `create_parent_pay_link` in `pg_proc`, executable by `service_role` only.
 
 1. Apply `supabase/migrations/20261206000000_parent_pay_links_and_updates.sql` to production. Then read back the ACLs (`has_table_privilege`, function grants).
 2. Test mode first: set `PARENT_PAY_LINK_ENABLED=true` on a preview with Stripe test keys. Pay with `4242…`, then check the entitlement, the link's `paid` status and the pass. Also check what the parent sees on Checkout (the student's email; no saved card), and that cancelling a link while Checkout is open makes that session unpayable.

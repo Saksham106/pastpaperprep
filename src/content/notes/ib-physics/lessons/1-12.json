@@ -217,27 +217,31 @@
         },
         {
           "type": "check",
-          "id": "check-torque-zero",
-          "prompt": "A force acts on a door that turns about its hinges. In which case is the torque about the hinges zero?",
-          "hint": "Zero torque means zero perpendicular distance from the axis.",
+          "id": "check-door-largest-torque",
+          "prompt": "Four forces act, one at a time, on a door that turns about its hinges. Each angle is measured between the force and the door. Which force has the largest torque about the hinges?",
+          "hint": "Work out $Fr\\sin\\theta$ for each one, with $r$ measured from the hinges.",
           "options": [
             {
-              "text": "the line of action passes through the hinges",
+              "text": "50 N, 0.40 m from the hinges, at 60°",
               "correct": true
             },
             {
-              "text": "the force acts at the handle, at right angles to the door",
+              "text": "20 N, 0.80 m from the hinges, at 90°",
               "correct": false
             },
             {
-              "text": "the force acts at the handle, at 45° to the door",
+              "text": "30 N, 0.80 m from the hinges, at 30°",
+              "correct": false
+            },
+            {
+              "text": "80 N, 0.80 m from the hinges, at 0°",
               "correct": false
             }
           ],
-          "explain": "If the line of action passes through the axis, $\\theta = 0^{\\circ}$ or $180^{\\circ}$ and the perpendicular distance is zero, so $\\tau = 0$. A force at right angles to the door gives the largest torque.",
+          "explain": "The torques are $50 \\times 0.40 \\times \\sin 60^{\\circ} = \\pu{17 N m}$, $20 \\times 0.80 = \\pu{16 N m}$, $30 \\times 0.80 \\times \\sin 30^{\\circ} = \\pu{12 N m}$ and $0$. The $\\pu{80 N}$ force acts along the door, through the hinges, so it has no torque; using $\\cos\\theta$ instead of $\\sin\\theta$ wrongly makes it look largest ($\\pu{64 N m}$).",
           "verify": {
             "kind": "choice",
-            "truth": "the line of action passes through the hinges"
+            "truth": "50 N, 0.40 m from the hinges, at 60°"
           }
         },
         {
@@ -343,6 +347,31 @@
           "text": "Leaving out the beam's own weight. Unless it is described as light, add its weight, acting at its centre of mass."
         },
         {
+          "type": "text",
+          "text": "If a force is not at right angles to the beam, use $Fr\\sin\\theta$ for its torque, or its perpendicular distance from the axis. A beam hinged to a wall and held by a sloping cable is the classic case."
+        },
+        {
+          "type": "example",
+          "id": "ex-sign-cable",
+          "question": "A uniform rod of mass $\\pu{2.0 kg}$ and length $\\pu{1.2 m}$ sticks out horizontally from a wall, hinged at the wall. A sign of mass $\\pu{6.0 kg}$ hangs from the rod $\\pu{0.90 m}$ from the hinge. A cable joins the far end of the rod to the wall above, at $40^{\\circ}$ to the rod. Determine the tension in the cable.",
+          "steps": [
+            "Take torques about the hinge. The hinge force acts through it, so it drops out.",
+            "The rod's weight, $2.0g$, acts at its midpoint, $\\pu{0.60 m}$ from the hinge. The sign's weight, $6.0g$, acts $\\pu{0.90 m}$ away. Both are at right angles to the rod.",
+            "The tension acts at $\\pu{1.2 m}$, at $40^{\\circ}$ to the rod, so its torque is $T \\times 1.2 \\sin 40^{\\circ}$.",
+            "The weights turn the rod clockwise and the tension anticlockwise: $T \\times 1.2\\sin 40^{\\circ} = 2.0g \\times 0.60 + 6.0g \\times 0.90$.",
+            "$T = \\frac{11.76 + 52.92}{0.7713} = \\pu{83.9 N}$.",
+            "The data have 2 significant figures, so give 2."
+          ],
+          "answer": "$T \\approx \\pu{84 N}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(2.0*g*0.60 + 6.0*g*0.90)/(1.2*sind(40))",
+            "sf": 2,
+            "unit": "N"
+          }
+        },
+        {
           "type": "check",
           "id": "check-metre-rule",
           "prompt": "A uniform metre rule of mass $\\pu{0.12 kg}$ balances on a pivot at its 40.0 cm mark, with a small mass hung at the 10.0 cm mark. Calculate the hung mass, in grams. Give 2 significant figures.",
@@ -360,9 +389,25 @@
         },
         {
           "type": "check",
+          "id": "check-boom-cable",
+          "prompt": "A uniform boom of mass $\\pu{15 kg}$ and length $\\pu{3.0 m}$ is hinged to a wall and held horizontal by a cable from its far end, at $50^{\\circ}$ to the boom. A $\\pu{10 kg}$ load hangs from the far end. What is the tension in the cable, in N? Give 2 significant figures.",
+          "hint": "Take torques about the hinge. The cable's torque needs its angle to the boom.",
+          "answer": {
+            "value": 220,
+            "tolerance": 5
+          },
+          "explain": "About the hinge: $T \\times 3.0\\sin 50^{\\circ} = 15g \\times 1.5 + 10g \\times 3.0 = \\pu{514.5 N m}$, so $T = \\frac{514.5}{2.298} = 224 \\approx \\pu{220 N}$. Using $\\cos 50^{\\circ}$ gives $\\pu{270 N}$, and putting the boom's weight at its far end gives $\\pu{320 N}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(15*g*1.5 + 10*g*3.0)/(3.0*sind(50))",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
           "id": "check-ladder-equilibrium",
           "prompt": "A ladder leans at rest against a wall. Which statement must be true?",
-          "hint": "Staying at rest means no acceleration of any kind.",
+          "hint": "What would a resultant force do? What would a resultant torque do?",
           "options": [
             {
               "text": "The resultant force and the resultant torque on it are both zero.",
@@ -375,9 +420,13 @@
             {
               "text": "The resultant torque on it is zero, but the resultant force need not be.",
               "correct": false
+            },
+            {
+              "text": "The resultant torque is zero about the foot of the ladder, but not about other points.",
+              "correct": false
             }
           ],
-          "explain": "A resultant force would make it accelerate along a line, and a resultant torque would make it start to rotate. A body at rest needs both to be zero.",
+          "explain": "A resultant force would make it accelerate along a line, and a resultant torque would make it start to rotate. A body at rest needs both to be zero. Then the torques balance about every point, not just the foot, which is why you may choose any point to take torques about.",
           "verify": {
             "kind": "choice",
             "truth": "The resultant force and the resultant torque on it are both zero."
@@ -577,5 +626,5 @@
     "Give torques in N m with their sense. Show $\\tau = Fr\\sin\\theta$ and the angle you used.",
     "In Paper 1A, check the angle first: the torque is largest when the force is at $90^{\\circ}$ to the line from the axis, and zero when its line of action passes through the axis."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 25
 }

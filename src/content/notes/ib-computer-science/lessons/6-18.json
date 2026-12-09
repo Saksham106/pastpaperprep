@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.18",
+  "slug": "file-processing",
+  "title": "File processing",
+  "level": "SL",
+  "topic": 6,
+  "summary": "Variables vanish when a program ends; a text file keeps data for next time. You'll open files to read, write or append, read them line by line to the end of the file, write lines back, and close every file you open, in Python or Java.",
+  "goals": [
+    {
+      "text": "Open a text file in read, write or append mode, and state what each mode does to a file that already exists.",
+      "bullets": [
+        "B2.5.1"
+      ]
+    },
+    {
+      "text": "Read a file line by line until the end of the file, with `readline()`, `BufferedReader` or `Scanner`, and read a whole file with `read()`.",
+      "bullets": [
+        "B2.5.1"
+      ]
+    },
+    {
+      "text": "Write and append lines, adding each newline yourself, and close every file once you have finished with it.",
+      "bullets": [
+        "B2.5.1"
+      ]
+    },
+    {
+      "text": "Construct and trace programs that read one file and write another, and describe their steps without code.",
+      "bullets": [
+        "B2.5.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.12",
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.11",
+    "6.12"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "file handling python",
+    "read a file line by line",
+    "append to a file",
+    "FileWriter java",
+    "BufferedReader readLine",
+    "Scanner read file java",
+    "open read write close"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-concat",
+      "prompt": "In Python `code = \"7\" + \"5\"`, and in Java `String code = \"7\" + \"5\";`. What does `code` hold?",
+      "hint": "Both values are in quotes.",
+      "options": [
+        {
+          "text": "the string \"75\"",
+          "correct": true
+        },
+        {
+          "text": "the number 12",
+          "correct": false
+        },
+        {
+          "text": "the string \"7 5\"",
+          "correct": false
+        }
+      ],
+      "explain": "Joining two [[string|strings]] puts them side by side with nothing between, so `code` is the string \"75\". Adding happens only to numbers. Revise it in {{lesson:6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the string \"75\""
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-convert",
+      "prompt": "A program holds the text `\"42\"` and needs the number one bigger. What must it do first?",
+      "hint": "What type is `\"42\"`?",
+      "options": [
+        {
+          "text": "convert the string to an integer",
+          "correct": true
+        },
+        {
+          "text": "add 1 to the string",
+          "correct": false
+        },
+        {
+          "text": "print the string first",
+          "correct": false
+        }
+      ],
+      "explain": "`\"42\"` is a string, and adding 1 to it fails in Python and joins \"421\" in Java. Convert it with `int(\"42\")` (Java: `Integer.parseInt(\"42\")`) first. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "convert the string to an integer"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-while",
+      "prompt": "`n` starts at 0. A loop runs while `n < 3`, and its body adds 1 to `n`. How many times does the body run?",
+      "hint": "Write down `n` before each test of the condition.",
+      "answer": {
+        "value": 3,
+        "tolerance": 0
+      },
+      "explain": "The body runs with `n` = 0, 1 and 2. When `n` becomes 3, the condition is false and the loop stops. Revise it in {{lesson:6.11}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3 - 0",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "opening",
+      "heading": "Text files, modes and closing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A quiz app's high scores vanish when it closes, because variables live in RAM. A file keeps them for next time."
+        },
+        {
+          "type": "definition",
+          "term": "text file",
+          "statement": "A file that stores data as characters, arranged in lines separated by newline characters. It is kept in secondary storage, so its data remains after the program that wrote it has ended.",
+          "plain": "Lines of characters saved on disk, which outlive the program."
+        },
+        {
+          "type": "text",
+          "text": "A text file sits in [[secondary-storage|secondary storage]], and the operating system's [[file-system|file system]] finds it by name. A name with no folder, such as `scores.txt`, means the program's working folder, usually the one it was started from."
+        },
+        {
+          "type": "text",
+          "text": "These files are sequential: read or written in order, first line to last. To reach line 10, a program reads lines 1 to 9 first."
+        },
+        {
+          "type": "text",
+          "text": "Every file task has three stages: open the file (linking it to a variable and setting its mode), read or write through that variable, then close it."
+        },
+        {
+          "type": "definition",
+          "term": "access mode",
+          "statement": "The choice made when a file is opened that fixes what the program can do with it: read its contents (the file must exist), write it (an existing file is emptied first), or append to it (new data goes after the existing contents).",
+          "plain": "Read, write or append, chosen when the file is opened."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Mode} & \\text{Python} & \\text{Java} & \\text{An existing file is} \\\\ \\hline \\text{read} & \\text{open(name, \"r\")} & \\text{new Scanner(new File(name))} & \\text{read from its first line} \\\\ \\text{write} & \\text{open(name, \"w\")} & \\text{new FileWriter(name)} & \\text{emptied first} \\\\ \\text{append} & \\text{open(name, \"a\")} & \\text{new FileWriter(name, true)} & \\text{kept; new lines go at the end} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Python's `open(name)` with no mode reads. Java can also read with `new BufferedReader(new FileReader(name))`."
+        },
+        {
+          "type": "figure",
+          "id": "6-18-file-modes",
+          "alt": "Three rows of cells, each cell one line of the file scores.txt. The first row, labelled before, holds two lines: 18 and 21. The second row, labelled after write of 30, holds one line, 30, which is highlighted: write mode emptied the file before writing. The third row, labelled after append of 30, holds three lines, 18, 21 and 30, with 30 highlighted at the end: append mode kept the old lines.",
+          "caption": "Writing 30 to a file that holds 18 and 21. Write mode replaces the contents; append mode adds to them."
+        },
+        {
+          "type": "text",
+          "text": "Only reading needs the file to exist. If it is missing, Python raises `FileNotFoundError` and Java throws `FileNotFoundException` ({{lesson:6.3}} shows how to handle them). Write and append modes create a missing file."
+        },
+        {
+          "type": "text",
+          "text": "In Java, file operations can throw an `IOException` (`FileNotFoundException` is one kind). A method doing file work must catch it or declare it, or it won't compile: `public static void showLines(String fileName) throws IOException`. The file classes need `import java.io.*;`, and Scanner needs `import java.util.Scanner;`."
+        },
+        {
+          "type": "text",
+          "text": "Closing. `close()` ends the program's use of the file. It sends any writes still waiting in a memory buffer to the file, and releases the file for other programs."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-close",
+          "question": "A program writes a day's orders to `orders.txt` and ends without calling `close()`. Explain why it should close the file once writing is finished. [2]",
+          "steps": [
+            "Give one reason per mark, each as cause and effect.",
+            "Think about where written data waits, and what else may need the file."
+          ],
+          "answer": "Written data is held in a buffer in memory first, and closing the file writes whatever is still in the buffer to the file, so without it the last orders may never be saved. Closing also releases the file, so other programs, or a later part of this one, can open it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "close writes the buffered data so nothing is lost; close releases the file for other programs",
+            "requires": [
+              [
+                "buffer"
+              ],
+              [
+                "never be saved",
+                "may be lost",
+                "not be saved"
+              ],
+              [
+                "releases",
+                "frees"
+              ]
+            ],
+            "forbids": [
+              "deletes the file",
+              "close() saves a copy"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Python's `with open(name) as data:` and Java's try-with-resources close files for you, which helps in your IA. In an exam, write `close()`: mark schemes give a mark for closing."
+        },
+        {
+          "type": "check",
+          "id": "check-mode-steps",
+          "prompt": "A fitness app adds each day's step count to `steps.txt`, keeping every earlier day. Which mode should it open the file in?",
+          "hint": "What must happen to the lines already in the file?",
+          "options": [
+            {
+              "text": "append mode, because it keeps the old lines and adds at the end",
+              "correct": true
+            },
+            {
+              "text": "write mode, because the program is writing to the file",
+              "correct": false
+            },
+            {
+              "text": "read mode, because the earlier days must not change",
+              "correct": false
+            }
+          ],
+          "explain": "Write mode empties the file first, so only the newest day would be left. Read mode can't write anything. Append mode keeps the earlier days and adds the new count after them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "append mode, because it keeps the old lines and adds at the end"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-file",
+          "prompt": "No file called `notes.txt` exists yet. Which of these makes the program stop with an error?",
+          "hint": "Which modes create a file that is missing?",
+          "options": [
+            {
+              "text": "opening it for reading",
+              "correct": true
+            },
+            {
+              "text": "opening it for writing",
+              "correct": false
+            },
+            {
+              "text": "opening it for appending",
+              "correct": false
+            }
+          ],
+          "explain": "Write and append modes both create a missing file. Reading needs something to read, so Python raises `FileNotFoundError` and Java throws `FileNotFoundException`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "opening it for reading"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "heading": "Reading a file line by line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather logger saves one temperature per line. To use them, a program reads the file back one line at a time, from the top."
+        },
+        {
+          "type": "definition",
+          "term": "end of file (EOF)",
+          "statement": "The position after the last character of a file, where nothing is left to read. The read methods signal it: Python's `readline()` returns an empty string, and Java's `readLine()` returns `null`.",
+          "plain": "The point where nothing is left to read."
+        },
+        {
+          "type": "text",
+          "text": "Each read continues where the last one stopped, so a loop that reads one line per pass works through the file and stops at the end of the file."
+        },
+        {
+          "type": "code",
+          "id": "code-show-lines",
+          "python": "def show_lines(file_name):\n    data = open(file_name, \"r\")\n    number = 1\n    line = data.readline()\n    while line != \"\":\n        print(number, line.rstrip(\"\\n\"))\n        number = number + 1\n        line = data.readline()\n    data.close()",
+          "java": "public static void showLines(String fileName) throws IOException {\n    BufferedReader data = new BufferedReader(new FileReader(fileName));\n    int number = 1;\n    String line = data.readLine();\n    while (line != null) {\n        System.out.println(number + \" \" + line);\n        number = number + 1;\n        line = data.readLine();\n    }\n    data.close();\n}",
+          "caption": "Prints each line of a file with its line number."
+        },
+        {
+          "type": "text",
+          "text": "The first line is read before the loop, so `line` has a value to test; the body's last statement reads the next one."
+        },
+        {
+          "type": "text",
+          "text": "Python's `readline()` keeps the newline at the end of each line, so `rstrip(\"\\n\")` removes it before printing (`strip()` would also remove spaces at the ends). Java's `readLine()` leaves it out. A blank line is not the end of the file: Python reads it as `\"\\n\"`, and Java as `\"\"`."
+        },
+        {
+          "type": "text",
+          "text": "Trace `show_lines(\"temps.txt\")` (Java: `showLines`) when `temps.txt` holds four lines: 18, 21, 17 and 24. Each row is one pass of the loop; the line column leaves out the newline."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{number} & \\text{line} & \\text{Output} \\\\ \\hline 1 & \\text{\"18\"} & \\text{1 18} \\\\ 2 & \\text{\"21\"} & \\text{2 21} \\\\ 3 & \\text{\"17\"} & \\text{3 17} \\\\ 4 & \\text{\"24\"} & \\text{4 24} \\\\ 5 & \\text{end of file} & \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The fifth read finds the end of the file, so the loop stops. The three ways to read a line report the end differently:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{read one line} & \\text{at the end of the file} \\\\ \\hline \\text{Python} & \\text{readline()} & \\text{returns \"\" (empty string)} \\\\ \\text{Java BufferedReader} & \\text{readLine()} & \\text{returns null} \\\\ \\text{Java Scanner} & \\text{nextLine()} & \\text{hasNextLine() is false} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Python can also loop `for line in data:`. A Java Scanner loop is in the last section."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-blank-line",
+          "question": "`stops.txt` holds three lines: `Mill Road`, a blank line, and `Park Gate`. Trace `show_lines(\"stops.txt\")` (Java: `showLines`) in a [[trace-table|trace table]], then state what it outputs. [3]",
+          "steps": [
+            "Read one line per pass, and check for the end of the file before each pass.",
+            "The blank line is read as `\"\\n\"` in Python and `\"\"` in Java. Neither is the end-of-file signal, so the loop keeps going.",
+            "$\\begin{array}{c|c|c} \\text{number} & \\text{line} & \\text{Output} \\\\ \\hline 1 & \\text{\"Mill Road\"} & \\text{1 Mill Road} \\\\ 2 & \\text{\"\"} & \\text{2} \\\\ 3 & \\text{\"Park Gate\"} & \\text{3 Park Gate} \\\\ 4 & \\text{end of file} & \\end{array}$",
+            "Pass 2 prints the number with nothing after it."
+          ],
+          "answer": "It prints `1 Mill Road`, `2`, `3 Park Gate`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-show-lines",
+            "python": "setup = open(\"stops.txt\", \"w\")\nsetup.write(\"Mill Road\\n\\nPark Gate\\n\")\nsetup.close()\nshow_lines(\"stops.txt\")",
+            "java": "FileWriter setup = new FileWriter(\"stops.txt\");\nsetup.write(\"Mill Road\\n\\nPark Gate\\n\");\nsetup.close();\nshowLines(\"stops.txt\");"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving out the read at the end of the loop body. `line` then never changes, so the loop prints the first line for ever."
+        },
+        {
+          "type": "text",
+          "text": "Python's `read()` returns the whole file as one string, newlines included; the method below counts the newlines in it. Java's `BufferedReader.read()` returns one character at a time, as a number, and -1 at the end of the file."
+        },
+        {
+          "type": "code",
+          "id": "code-count-lines",
+          "python": "def count_lines(file_name):\n    data = open(file_name, \"r\")\n    text = data.read()\n    data.close()\n    count = 0\n    for ch in text:\n        if ch == \"\\n\":\n            count = count + 1\n    return count",
+          "java": "public static int countLines(String fileName) throws IOException {\n    BufferedReader data = new BufferedReader(new FileReader(fileName));\n    int count = 0;\n    int ch = data.read();\n    while (ch != -1) {\n        if (ch == '\\n') {\n            count = count + 1;\n        }\n        ch = data.read();\n    }\n    data.close();\n    return count;\n}",
+          "caption": "Counts the newline characters in a file."
+        },
+        {
+          "type": "example",
+          "id": "ex-count-no-final-newline",
+          "question": "A program saved `menu.txt` with `out.write(\"Soup\\nRice\\nTea\")`. State what `print(count_lines(\"menu.txt\"))` outputs (Java: `System.out.println(countLines(\"menu.txt\"));`). [1]",
+          "steps": [
+            "The write call puts a newline after `Soup` and after `Rice`, but none after `Tea`.",
+            "`count_lines` counts newline characters, not lines, so the last line is not counted.",
+            "This is why each line you write should end with a newline: see the next section."
+          ],
+          "answer": "It prints `2`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-lines",
+            "python": "setup = open(\"menu.txt\", \"w\")\nsetup.write(\"Soup\\nRice\\nTea\")\nsetup.close()\nprint(count_lines(\"menu.txt\"))",
+            "java": "FileWriter setup = new FileWriter(\"menu.txt\");\nsetup.write(\"Soup\\nRice\\nTea\");\nsetup.close();\nSystem.out.println(countLines(\"menu.txt\"));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-blank",
+          "prompt": "A program saved `trees.txt` with `out.write(\"Oak\\n\\nElm\\n\")`. What does `print(count_lines(\"trees.txt\"))` (Java: `System.out.println(countLines(\"trees.txt\"));`) print?",
+          "hint": "Count every newline character in the string, including the ones next to each other.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "There are three newlines: after `Oak`, the blank line's own newline, and after `Elm`. A blank line is still a line.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-count-lines",
+            "python": "setup = open(\"trees.txt\", \"w\")\nsetup.write(\"Oak\\n\\nElm\\n\")\nsetup.close()\nprint(count_lines(\"trees.txt\"))",
+            "java": "FileWriter setup = new FileWriter(\"trees.txt\");\nsetup.write(\"Oak\\n\\nElm\\n\");\nsetup.close();\nSystem.out.println(countLines(\"trees.txt\"));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-java-null",
+          "prompt": "In Java, a student changes the loop in `showLines` to `while (!line.equals(\"\"))`. What happens after the last line of a file has been printed?",
+          "hint": "What does `readLine()` return at the end of the file, and can you call a method on it?",
+          "options": [
+            {
+              "text": "a NullPointerException stops the program",
+              "correct": true
+            },
+            {
+              "text": "the loop ends normally after the last line",
+              "correct": false
+            },
+            {
+              "text": "the loop prints blank lines for ever",
+              "correct": false
+            }
+          ],
+          "explain": "At the end of the file `readLine()` returns `null`, not `\"\"`, and calling `.equals()` on `null` throws a NullPointerException. Testing for an empty string is the Python habit; it would also stop the Java loop early at a blank line.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a NullPointerException stops the program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "heading": "Writing and appending lines",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fitness tracker saves a week of readings, then adds each new reading at the end without losing the week before."
+        },
+        {
+          "type": "definition",
+          "term": "append",
+          "statement": "To add data to the end of an existing file, leaving its current contents unchanged. If the file does not exist, it is created.",
+          "plain": "Add to the end; keep what is there."
+        },
+        {
+          "type": "text",
+          "text": "`write()` puts exactly the [[string|string]] it is given into the file. It adds no newline, so end each line with `\"\\n\"`. Give it a string: Python's `write()` accepts nothing else, so use `str(r)` for a number; in Java, `r + \"\\n\"` is already a string."
+        },
+        {
+          "type": "code",
+          "id": "code-save-readings",
+          "python": "def save_readings(file_name, readings):\n    out = open(file_name, \"w\")\n    for r in readings:\n        out.write(str(r) + \"\\n\")\n    out.close()",
+          "java": "public static void saveReadings(String fileName, int[] readings) throws IOException {\n    FileWriter out = new FileWriter(fileName);\n    for (int r : readings) {\n        out.write(r + \"\\n\");\n    }\n    out.close();\n}",
+          "caption": "Write mode: replaces the file with one reading per line."
+        },
+        {
+          "type": "code",
+          "id": "code-add-reading",
+          "python": "def add_reading(file_name, reading):\n    out = open(file_name, \"a\")\n    out.write(str(reading) + \"\\n\")\n    out.close()",
+          "java": "public static void addReading(String fileName, int reading) throws IOException {\n    FileWriter out = new FileWriter(fileName, true);\n    out.write(reading + \"\\n\");\n    out.close();\n}",
+          "caption": "Append mode: adds one reading at the end of the file."
+        },
+        {
+          "type": "text",
+          "text": "The two methods differ only in the mode: `\"a\"` instead of `\"w\"` in Python, and `true` as the second argument of `FileWriter` in Java."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-save-add",
+          "question": "Using the methods above, a program runs `save_readings(\"week.txt\", [12, 15])`, then `add_reading(\"week.txt\", 9)`, then `show_lines(\"week.txt\")`. (Java: `saveReadings(\"week.txt\", new int[]{12, 15});`, `addReading(\"week.txt\", 9);`, `showLines(\"week.txt\");`.) State what it outputs. [2]",
+          "steps": [
+            "`save_readings` opens `week.txt` in write mode, so the file holds only 12 and 15, one per line.",
+            "`add_reading` opens it in append mode, so 9 goes on a third line after them.",
+            "`show_lines` prints each line with its number."
+          ],
+          "answer": "It prints `1 12`, `2 15`, `3 9`.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-add-reading",
+            "uses": [
+              "code-show-lines",
+              "code-save-readings"
+            ],
+            "python": "save_readings(\"week.txt\", [12, 15])\nadd_reading(\"week.txt\", 9)\nshow_lines(\"week.txt\")",
+            "java": "saveReadings(\"week.txt\", new int[]{12, 15});\naddReading(\"week.txt\", 9);\nshowLines(\"week.txt\");"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-modes",
+          "question": "A game saves the player's score with `open(\"scores.txt\", \"w\")` (Java: `new FileWriter(\"scores.txt\")`) every time a game ends. After three games, the file holds only the last score. Explain why, and state the change that fixes it. [3]",
+          "steps": [
+            "Say what write mode does to an existing file.",
+            "Link it to what the player sees.",
+            "Name the fix in your exam's language."
+          ],
+          "answer": "Opening a file in write mode empties it before anything is written. So each time a game ends, the previous scores are erased and only the newest one is saved. Opening the file in append mode instead, with `open(\"scores.txt\", \"a\")` or `new FileWriter(\"scores.txt\", true)`, keeps the old scores and adds each new one at the end.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "write mode empties the file; earlier scores erased each game; append mode keeps them and adds at the end",
+            "requires": [
+              [
+                "empties",
+                "erases",
+                "overwrites"
+              ],
+              [
+                "previous scores",
+                "earlier scores",
+                "old scores"
+              ],
+              "append mode"
+            ],
+            "forbids": [
+              "read mode",
+              "close the file less"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "In Java, writing a number on its own, as in `out.write(12)`. `FileWriter`'s `write(int)` writes the single character with that code, not the digits. Write a string: `out.write(12 + \"\\n\")`."
+        },
+        {
+          "type": "text",
+          "text": "The method below forgets the newlines."
+        },
+        {
+          "type": "code",
+          "id": "code-no-newline",
+          "python": "def save_tags(file_name):\n    out = open(file_name, \"w\")\n    out.write(\"K4\")\n    out.write(\"M9\")\n    out.close()",
+          "java": "public static void saveTags(String fileName) throws IOException {\n    FileWriter out = new FileWriter(fileName);\n    out.write(\"K4\");\n    out.write(\"M9\");\n    out.close();\n}",
+          "caption": "Writes two tags with no newline after either."
+        },
+        {
+          "type": "check",
+          "id": "check-no-newline",
+          "prompt": "What does `show_lines` print for the file that `save_tags(\"tags.txt\")` (Java: `saveTags`) creates?",
+          "hint": "What separates `K4` from `M9` in the file?",
+          "options": [
+            {
+              "text": "1 K4M9",
+              "correct": true
+            },
+            {
+              "text": "1 K4, 2 M9",
+              "correct": false
+            },
+            {
+              "text": "1 K4",
+              "correct": false
+            }
+          ],
+          "explain": "Nothing separates the two writes, so the file holds one line, `K4M9`. Two lines need `\"K4\\n\"` and `\"M9\\n\"`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-no-newline",
+            "uses": [
+              "code-show-lines"
+            ],
+            "python": "save_tags(\"tags.txt\")\nshow_lines(\"tags.txt\")",
+            "java": "saveTags(\"tags.txt\");\nshowLines(\"tags.txt\");"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wipe-order",
+          "prompt": "A program runs `add_reading(\"log.txt\", 7)`, then `save_readings(\"log.txt\", [3, 5])`, then `add_reading(\"log.txt\", 8)`, then `show_lines(\"log.txt\")` (Java: the same calls as `addReading`, `saveReadings` and `showLines`). No file called `log.txt` existed before. What does it print?",
+          "hint": "Work out what the file holds after each call. Which call empties it?",
+          "options": [
+            {
+              "text": "1 3, 2 5, 3 8",
+              "correct": true
+            },
+            {
+              "text": "1 7, 2 3, 3 5, 4 8",
+              "correct": false
+            },
+            {
+              "text": "1 8",
+              "correct": false
+            },
+            {
+              "text": "1 3, 2 5",
+              "correct": false
+            }
+          ],
+          "explain": "Appending 7 creates the file. Write mode then empties it and writes 3 and 5, so the 7 is lost. Appending 8 adds a third line. Keeping 7 forgets that write mode empties the file; only 8 assumes append empties it too; stopping at 5 forgets the last append.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-add-reading",
+            "uses": [
+              "code-show-lines",
+              "code-save-readings"
+            ],
+            "python": "add_reading(\"log.txt\", 7)\nsave_readings(\"log.txt\", [3, 5])\nadd_reading(\"log.txt\", 8)\nshow_lines(\"log.txt\")",
+            "java": "addReading(\"log.txt\", 7);\nsaveReadings(\"log.txt\", new int[]{3, 5});\naddReading(\"log.txt\", 8);\nshowLines(\"log.txt\");"
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Programs that read one file and write another",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher's quiz app keeps every score in one file. To list only the passing scores, a program reads that file and writes the passes to a second file."
+        },
+        {
+          "type": "text",
+          "text": "Most file-processing programs follow one pattern: open the source in read mode and the target in write or append mode, loop to the end of the source deciding what to do with each line, then close both files."
+        },
+        {
+          "type": "text",
+          "text": "Every line read is a string, so convert it with `int(line)` (Java: `Integer.parseInt(line)`) before comparing it with a number. Python's `int()` ignores the trailing newline; Java's `nextLine()` and `readLine()` don't include one."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-copy-passes",
+          "question": "A file holds one whole-number score per line. Construct a method `copy_passes(source, target, pass_mark)` (Java: `copyPasses`) that writes every score of at least `pass_mark` from the file `source` to the file `target`, one per line, replacing anything already in `target`. It closes both files and returns how many scores it copied. [6]",
+          "steps": [
+            "Open `source` to read and `target` to write, since `target` is replaced. (1 mark each)",
+            "Set a counter to 0 and loop to the end of `source`, one line per pass. (1 mark)",
+            "Convert each line and compare with `>=`: \"at least\" includes the pass mark. (1 mark)",
+            "If it passes, write it with a newline and add 1 to the counter. (1 mark)",
+            "After the loop, close both files and return the counter. (1 mark)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method opens `source` for reading and `target` for writing, then loops until the end of `source`, reading one line per pass. It converts each line to an integer, and if it is at least `pass_mark`, it writes the line to `target` with a newline and adds 1 to the counter. After the loop it closes both files and returns the counter. It earns all 6 marks: the two opens, the loop to the end of the file, the comparison, the write with the count, and closing both files.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "open source to read and target to write; loop to end of source; convert and compare with >=; write passing lines and count; close both files and return the count; 6 marks",
+            "requires": [
+              [
+                "opens `source` for reading",
+                "source for reading"
+              ],
+              [
+                "`target` for writing",
+                "target for writing"
+              ],
+              [
+                "until the end",
+                "end of `source`"
+              ],
+              [
+                "converts",
+                "integer"
+              ],
+              [
+                "writes the line",
+                "writes it"
+              ],
+              [
+                "closes both files",
+                "close both"
+              ],
+              "6 marks"
+            ],
+            "forbids": [
+              "append mode",
+              "binary search"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-copy-passes",
+          "python": "def copy_passes(source, target, pass_mark):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if int(line) >= pass_mark:\n            writer.write(line.rstrip(\"\\n\") + \"\\n\")\n            count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()\n    return count",
+          "java": "public static int copyPasses(String source, String target, int passMark) throws IOException {\n    Scanner reader = new Scanner(new File(source));\n    FileWriter writer = new FileWriter(target);\n    int count = 0;\n    while (reader.hasNextLine()) {\n        String line = reader.nextLine();\n        if (Integer.parseInt(line) >= passMark) {\n            writer.write(line + \"\\n\");\n            count = count + 1;\n        }\n    }\n    reader.close();\n    writer.close();\n    return count;\n}",
+          "caption": "Answer to the example above: copies every passing score to a new file."
+        },
+        {
+          "type": "check",
+          "id": "check-copy-output",
+          "prompt": "`quiz.txt` holds five lines: 64, 38, 50, 81 and 47. What does `print(copy_passes(\"quiz.txt\", \"passed.txt\", 50))` (Java: `System.out.println(copyPasses(\"quiz.txt\", \"passed.txt\", 50));`) print?",
+          "hint": "Check the comparison: does a score equal to the pass mark count?",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "64, 50 and 81 are at least 50, so three lines are written to `passed.txt`. Using `>` instead of `>=` would leave out 50 and give 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-copy-passes",
+            "python": "setup = open(\"quiz.txt\", \"w\")\nsetup.write(\"64\\n38\\n50\\n81\\n47\\n\")\nsetup.close()\nprint(copy_passes(\"quiz.txt\", \"passed.txt\", 50))",
+            "java": "FileWriter setup = new FileWriter(\"quiz.txt\");\nsetup.write(\"64\\n38\\n50\\n81\\n47\\n\");\nsetup.close();\nSystem.out.println(copyPasses(\"quiz.txt\", \"passed.txt\", 50));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some files store each record over several lines. A race file might hold a runner's name, club and time on three lines, then the next runner's three lines. To copy one field from every record, count the lines read, starting from 0: `count % 3`, the remainder after dividing by 3, is 0 on every name, 1 on every club and 2 on every time."
+        },
+        {
+          "type": "code",
+          "id": "code-copy-field",
+          "python": "def copy_field(source, target, field):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if count % 3 == field:\n            writer.write(line.rstrip(\"\\n\") + \"\\n\")\n        count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()",
+          "java": "public static void copyField(String source, String target, int field) throws IOException {\n    Scanner reader = new Scanner(new File(source));\n    FileWriter writer = new FileWriter(target);\n    int count = 0;\n    while (reader.hasNextLine()) {\n        String line = reader.nextLine();\n        if (count % 3 == field) {\n            writer.write(line + \"\\n\");\n        }\n        count = count + 1;\n    }\n    reader.close();\n    writer.close();\n}",
+          "caption": "Copies one field of every three-line record to a new file."
+        },
+        {
+          "type": "check",
+          "id": "check-copy-field",
+          "prompt": "`race.txt` holds nine lines: Ana, Hawks, 41, Ben, Owls, 39, Cleo, Hawks, 44. A program runs `copy_field(\"race.txt\", \"times.txt\", 2)`, then `show_lines(\"times.txt\")` (Java: `copyField` and `showLines`). What does it print?",
+          "hint": "Number the lines from 0. Which line numbers leave a remainder of 2 when divided by 3?",
+          "options": [
+            {
+              "text": "1 41, 2 39, 3 44",
+              "correct": true
+            },
+            {
+              "text": "1 Hawks, 2 Owls, 3 Hawks",
+              "correct": false
+            },
+            {
+              "text": "1 41",
+              "correct": false
+            }
+          ],
+          "explain": "Lines 2, 5 and 8 (counting from 0) leave a remainder of 2, and they hold the three times. Numbering the lines from 1 picks the clubs instead; stopping after 41 forgets that the test is made on every pass of the loop.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-copy-field",
+            "uses": [
+              "code-show-lines"
+            ],
+            "python": "setup = open(\"race.txt\", \"w\")\nsetup.write(\"Ana\\nHawks\\n41\\nBen\\nOwls\\n39\\nCleo\\nHawks\\n44\\n\")\nsetup.close()\ncopy_field(\"race.txt\", \"times.txt\", 2)\nshow_lines(\"times.txt\")",
+            "java": "FileWriter setup = new FileWriter(\"race.txt\");\nsetup.write(\"Ana\\nHawks\\n41\\nBen\\nOwls\\n39\\nCleo\\nHawks\\n44\\n\");\nsetup.close();\ncopyField(\"race.txt\", \"times.txt\", 2);\nshowLines(\"times.txt\");"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-alerts",
+          "question": "A river sensor saves one water level per line in `levels.txt`. The file `alerts.txt` already holds earlier alerts. Without writing code, describe the steps of an algorithm that adds every level above 300 in `levels.txt` to the end of `alerts.txt`, then outputs how many levels it added. [6]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question asks for steps like these in words. Number them, and give each mark its own sentence.",
+            "Name each file's mode. `alerts.txt` must keep its earlier alerts, so it is opened for appending.",
+            "Include the loop and when it stops."
+          ],
+          "answer": "1. Open `levels.txt` for reading. 2. Open `alerts.txt` in append mode, so the earlier alerts are kept. 3. Set a counter to 0. 4. If the end of `levels.txt` has been reached, go to step 7. 5. Otherwise read the next line and convert it to a number. 6. If the level is above 300, write it on a new line at the end of `alerts.txt` and add 1 to the counter. Either way, repeat from step 4. 7. Close both files and output the counter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "open levels for reading; open alerts for appending; counter; loop until end of levels reading each line; compare above 300, write and count; close both files and output",
+            "requires": [
+              [
+                "for reading"
+              ],
+              [
+                "append mode",
+                "appending"
+              ],
+              [
+                "end of `levels.txt`",
+                "end of the file"
+              ],
+              [
+                "above 300"
+              ],
+              [
+                "repeat from step"
+              ],
+              [
+                "close both files"
+              ]
+            ],
+            "forbids": [
+              "write mode",
+              "for writing"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "6-18-alert-flowchart",
+          "alt": "Flowchart of the river-level alert algorithm. Start leads down to Open levels.txt for reading, then Open alerts.txt for appending, then Set count to 0, then a decision, End of levels.txt? Yes goes right to Close both files, then down to an output box, Output count, then down to Stop. No goes down to an input box, Read next level, then to a second decision, level > 300? Yes goes down to Write level to alerts.txt and add 1 to count. No runs out to the left and back up into the left side of End of levels.txt?, and an arrow from the write box also runs out to the left and back up into the same decision, so the loop repeats.",
+          "caption": "The same steps as a flowchart. Both paths through the loop return to the end-of-file test."
+        },
+        {
+          "type": "check",
+          "id": "check-missing-mark",
+          "prompt": "A student's answer to the example above opens both files with the right modes, loops until the end of `levels.txt`, writes each level above 300 to `alerts.txt` and counts it, then outputs the counter. Which marking point does it miss?",
+          "hint": "Go through the worked answer's steps one at a time.",
+          "options": [
+            {
+              "text": "closing both files",
+              "correct": true
+            },
+            {
+              "text": "the loop's stopping condition",
+              "correct": false
+            },
+            {
+              "text": "the access mode of each file",
+              "correct": false
+            },
+            {
+              "text": "the comparison with 300",
+              "correct": false
+            }
+          ],
+          "explain": "The answer names both modes, the loop to the end of the file and the comparison, but never closes the files. Mark schemes give a separate mark for closing them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "closing both files"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 2 \"describe the steps\" or \"construct\" question on files, marks go to opening each file with its mode, looping until the end of the file, the processing inside the loop, writing, and closing every file. Write each one, even if the rest is shaky."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Modes: read (the file must exist; starts at the first line), write (creates the file, or empties an existing one), append (creates it, or keeps it and adds at the end). Python `\"r\"`, `\"w\"`, `\"a\"`; Java `Scanner` or `BufferedReader`, `new FileWriter(name)`, `new FileWriter(name, true)`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "End of file: Python's `readline()` returns `\"\"` (a blank line is `\"\\n\"`); Java's `readLine()` returns `null`; Scanner's `hasNextLine()` is false. With `readline()` or `readLine()`, read the first line before the loop and the next at the end of the body."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`write()` adds no newline: end each line with `\"\\n\"`, and pass it a string, converting numbers (`str(n)` in Python; `n + \"\\n\"` in Java)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Close every file you open: `close()` writes any buffered data to the file and releases it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lines read from a file are strings: convert with `int(line)` or `Integer.parseInt(line)` before comparing with a number."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Opening a file in write mode to add to it. Write mode empties the file first; use append mode to keep what is there.",
+    "Forgetting `\"\\n\"` after each write. `write()` adds no newline, so the values run together on one line.",
+    "Not closing a file. Data still in the buffer may never reach the file, and other programs may be unable to use it.",
+    "Comparing a line read from a file with a number without converting it. A line is a string, so convert it with `int()` or `Integer.parseInt()` first.",
+    "Testing Java's `readLine()` result against `\"\"` to find the end of the file. It returns `null` there, and a blank line in the middle also gives `\"\"`."
+  ],
+  "examTips": [
+    "When you \"describe the steps\" of a file algorithm in Paper 2, name the mode of every file you open, say when the loop stops (\"until the end of the file\"), and finish by closing the files.",
+    "In a \"construct\" answer, open, loop, process, write and close in that order. Mark schemes give separate marks for each, so a small slip in one doesn't cost the others.",
+    "When you trace a file loop, give one row per line read and a final row for the end of the file. Remember that every line read is a string."
+  ],
+  "readingMinutes": 31
+}

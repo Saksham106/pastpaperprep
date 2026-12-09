@@ -383,7 +383,7 @@
         },
         {
           "type": "text",
-          "text": "The [[standard-deviation|standard deviation]] (SD) measures how spread out the values are around the mean; your calculator gives it. The [[standard-error|standard error]] (SE) measures how precisely the sample mean estimates the true mean."
+          "text": "The [[standard-deviation|standard deviation]] (SD) measures how spread out the values are around the mean; your calculator gives it. Use the sample SD ($s_x$ or $\\sigma_{n-1}$), not $\\sigma_x$: your data are a sample of a larger population, so it divides by $n - 1$. The [[standard-error|standard error]] (SE) measures how precisely the sample mean estimates the true mean."
         },
         {
           "type": "formula",
@@ -605,15 +605,15 @@
         {
           "type": "check",
           "id": "check-which-test",
-          "prompt": "A student wants to know whether the mean mass of garden snails differs between two gardens. Which should she use?",
-          "hint": "She is comparing two means.",
+          "prompt": "A student collects garden snails from two gardens and records the shell colour, brown or yellow, of each snail. She wants to know whether shell colour depends on the garden. Which should she use?",
+          "hint": "Are the data measurements on a scale, or counts in categories?",
           "options": [
             {
-              "text": "a t-test",
+              "text": "a chi-squared test",
               "correct": true
             },
             {
-              "text": "a chi-squared test",
+              "text": "a t-test",
               "correct": false
             },
             {
@@ -625,10 +625,10 @@
               "correct": false
             }
           ],
-          "explain": "A t-test compares two means. Chi-squared compares counts with expected counts, the Simpson index measures diversity, and the Lincoln index estimates population size.",
+          "explain": "Each snail falls into a category (colour and garden), so the data are counts in a 2 × 2 table. A chi-squared test compares them with the counts expected if colour did not depend on garden, with $(2 - 1) \\times (2 - 1) = 1$ degree of freedom. A t-test needs a continuous measurement, such as shell mass, in each garden. The Simpson index measures species diversity, and the Lincoln index estimates population size.",
           "verify": {
             "kind": "choice",
-            "truth": "a t-test"
+            "truth": "a chi-squared test"
           }
         }
       ]
@@ -695,5 +695,5 @@
     "\"Deduce\" from a test result: compare the statistic with the critical value, say whether you reject the null hypothesis, then say what that means for the biology.",
     "\"Identify\" a relationship: name it briefly (positive or negative correlation, or direct or inverse proportion). \"Describe\" needs more: the trend in the variables' own words."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Outline one benefit of using a relational database' [2] or 'identify two scalability issues' → for a benefit, name it for the first mark (data integrity, data consistency, concurrency, reduced redundancy, complex querying) and expand it for the second, such as 'primary and foreign keys enforce the relationships, so no orphan records are stored'; for scalability, one short point each: more data slows queries, more users at once means more waiting on locked records, one server's hardware becomes the limit ({{lesson:3.1}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Distinguish between' or 'describe the difference between' two schemas → one point per schema, naming both in each sentence with 'whereas': the conceptual schema shows the entities, their relationships and often the main attributes, with no tables, keys or data types; the logical schema, developed from it, names the tables, fields and primary and foreign keys, whichever DBMS is used; the physical schema gives one DBMS's data types, sizes, indexes and storage, so a move to a new DBMS or new hardware that keeps the same tables and keys rewrites only the physical schema ({{lesson:3.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State' or 'outline an appropriate data type', or 'explain the effects of the wrong data type' → 'state' wants the type alone; 'outline' names a real type and justifies it from how the value is used: whole numbers you count or calculate with (INTEGER), money (DECIMAL), a label that must keep a leading 0 or a + and is never calculated with (VARCHAR), a date (DATE), exactly two values (BOOLEAN). For the wrong type, chain cause to effect for the question's own field: a number stored as text is compared character by character, so it sorts wrongly (100 before 9) and can't be calculated with directly ({{lesson:3.2}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct an ERD' from a scenario → draw and name a box for every entity; for each pair the scenario links, ask 'how many?' from both sides (cardinality) and, if modality is asked for, 'must there be at least one?' (0 = optional, 1 = mandatory); replace each many-to-many relationship with a linking entity, so both many ends touch it; label both ends of every line in one notation (1 and M, minimum..maximum such as 0..M, or crow's feet), where the label next to an entity says how many of it link to one of the other ({{lesson:3.3}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct the tables', showing primary and foreign keys, or 'suggest a primary key' → one table per entity, written NAME(fields) with the primary key underlined, justified by a scenario rule that makes it unique for every record; for each one-to-many relationship, copy the primary key of the one side into the many side as a foreign key (starred); for each many-to-many, add a linking table holding both primary keys as foreign keys, keyed by the pair only if each pair can occur once, otherwise by a new ID or by the pair plus a field, such as a date, that makes each row unique ({{lesson:3.4}}, {{lesson:3.6}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain how referential integrity' stops a bad link, or why a DBMS enforcing it rejects a DELETE → the foreign key refers to the primary key of another table, so the DBMS checks each new or changed foreign key value against that table and rejects it if no record matches (null is allowed only where the link is optional); it also refuses to delete a record whose primary key a foreign key still refers to, unless the foreign key is set to cascade the delete or to set itself to null; either way no orphan record is left ({{lesson:3.4}}, {{lesson:3.10}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why a table is not in 1NF, 2NF or 3NF' → test the forms in order and name a field for each failure: 1NF fails on a list in one field, a repeating group, or no field or fields that uniquely identify each record; 2NF fails when a non-key field depends on only part of a composite primary key, so a 1NF table whose key is one field is already in 2NF; 3NF fails when a non-key field depends on another non-key field; a table that fails one form also fails every later one ({{lesson:3.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline a problem caused by redundant data', or 'outline two problems this design causes' → name each anomaly, then give its consequence with the scenario's own data: update (a fact stored in many rows is changed in only some of them, so the table holds two values for it), insertion (a new item can't be stored until an unrelated fact exists, for example because part of the primary key would be empty), deletion (removing the last row about one thing also loses a fact about another) ({{lesson:3.5}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct the database in 3NF' from a data extract, or 'describe the steps' to get there → split repeating groups into one row per value and choose a unique primary key (1NF); list what each ID determines, from the scenario's rules; move fields that depend on part of a composite key to a table keyed by that part (2NF), then fields that depend on a non-key field to a table keyed by that field, which stays behind as a foreign key (3NF); leave out derived values such as totals, and check that every determinant keys its own table. For 'describe the steps', write these stages in order, one per sentence ({{lesson:3.6}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Explain why denormalizing improves performance', or 'evaluate denormalizing' a design → write the gain as a chain, one link per point: data copied into the table that is read, so fewer joins, so less work per query, so faster reads; then the costs: more storage, slower updates because every copy must change, and inconsistent data if a copy is missed; judge by how often the data is read against how often it changes, keeping data that changes often or must always be exact (balances, stock, bookings) normalized ({{lesson:3.7}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct an SQL query' on one or two tables → SELECT only the fields asked for (with DISTINCT, or GROUP BY the selected fields, if each should appear only once) FROM the table; for a second table, `INNER JOIN` it `ON` the foreign key = the primary key it references, with the table name in front of any column both tables share; then WHERE, each condition a full comparison, text in single quotes, ORs bracketed when beside an AND, `BETWEEN low AND high` for an inclusive range, `LIKE '%word%'` for 'contains'; ORDER BY last, with DESC for largest or latest first. Write every clause, since each part earns its own mark ({{lesson:3.8}}, {{lesson:3.9}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'State the output' of a query → join the tables first if there are two; keep only the rows that pass WHERE; for DISTINCT, drop a row only if all its selected values match an earlier row; for GROUP BY, write one row per group and drop the groups that fail HAVING; then sort by ORDER BY (ascending unless DESC). Write only the SELECT columns, in SELECT's order; with no ORDER BY, list the rows in table order, as the database usually returns them ({{lesson:3.8}}, {{lesson:3.9}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct an SQL statement' to add, change or remove records → add: `INSERT INTO Table (Field1, Field2) VALUES (value1, value2);`, values in the order of the listed fields (every field, in the table's order, if none are listed), text and dates in single quotes; change: `UPDATE Table SET Field = value WHERE condition;`; remove: `DELETE FROM Table WHERE condition;`. For one record, test its primary key in WHERE, because a name may match several records and with no WHERE every record is changed or deleted ({{lesson:3.10}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Outline an advantage and a disadvantage of an index', or 'discuss keeping an index' on a field → advantage: searches and sorts on that field find the matching records without reading the whole table; disadvantage: every INSERT and DELETE, and every UPDATE that changes that field, must also update the index, so those changes are slower, and the index takes extra storage. To discuss, weigh how often the field is searched against how often it changes, say that large batches of changes fragment the index (reorganise or rebuild it), then judge for the scenario ({{lesson:3.4}}, {{lesson:3.10}})",
+      "tag": "learn",
+      "level": "SL"
+    },
+    {
+      "text": "'Construct a query' or 'state the output' with counts, totals or averages → turn the words into clauses: 'how many' = `COUNT(*)`, 'total' = SUM, 'average' = AVG, 'largest' or 'smallest' = MAX or MIN; 'for each' or 'per' = GROUP BY that column, which is also selected; a condition on a group's total = HAVING with the aggregate, a condition on single rows = WHERE, before GROUP BY. For the output: filter with WHERE, work out each group's aggregates (skipping NULLs in all but `COUNT(*)`, which counts every row), drop the groups that fail HAVING, then sort ({{lesson:3.11}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Distinguish between a virtual and a materialized view', 'construct a view' or 'explain why a view is used' → a virtual view stores only its query, so its rows are built from the base tables each time it is used and are always current, whereas a materialized view stores its rows, so reads are fast but only as current as its last refresh. To construct, write `CREATE VIEW Name AS` followed by the SELECT, then query the view like a table. For 'why', name a benefit (security, when users get the view but not the base tables; hiding joins; data independence) and tie it to the scenario's users and columns ({{lesson:3.12}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain how atomicity, consistency, isolation or durability keeps data integrity', or 'describe how a transaction is processed' → define the property, then apply it to the scenario's own data: atomicity, which tables would disagree after a failure part-way, so all the changes are made or none; consistency, which rule (a key or foreign key) the change would break, so it is rolled back; isolation, by locking the record from the first transaction's read until it commits, so the second must wait and no update is lost; durability, the committed changes are in the log on non-volatile storage and are redone after a crash. For processing: BEGIN TRANSACTION, the changes, then COMMIT if every step succeeds or ROLLBACK if any step fails ({{lesson:3.13}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Suggest a database model' for each of a scenario's needs and justify it → name the model and tie its feature to the scenario's data: records whose fields vary = NoSQL document; data that is mostly links between items = graph; lookups by one key, such as sessions = key-value; locations as points, lines or polygons with 'nearest' or 'inside' queries = spatial, with a spatial index; very fast reads and writes = in-memory, with a log, snapshots or a replica because RAM is volatile; no servers or IT staff of its own, or demand that rises and falls = managed cloud; payments needing strict ACID transactions often stay relational ({{lesson:3.14}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Explain how OLAP' operations or a data mining technique help, 'compare and contrast' two techniques, or find support and confidence → name the operation and what it shows in the scenario: drill-down = more detail (quarter to months), roll-up = higher-level totals, slice = one dimension fixed at one value, dice = several values on two or more dimensions; compare and contrast = a similarity, then differences with 'whereas' (classification uses predefined classes and labelled data, whereas clustering finds new groups in unlabelled data); for the rule A ⇒ B, support = transactions with both A and B ÷ all transactions, confidence = transactions with both ÷ transactions with A ({{lesson:3.15}})",
+      "tag": "learn",
+      "level": "AHL"
+    },
+    {
+      "text": "'Describe how atomicity manages transactions across multiple nodes', or how a DDBMS processes a global query → atomicity: the transaction is all or nothing on every node it touches; a failure on any node rolls it back on all of them; the coordinator commits only after every node votes that it is ready (two-phase commit), and the changes then become permanent on every node. Global query: find the sites that hold the data, split the query into sub-queries, run each at its site, send back the partial results and combine them, so the user never names a site (location transparency) ({{lesson:3.16}})",
+      "tag": "learn",
+      "level": "AHL"
+    }
+  ]
+}

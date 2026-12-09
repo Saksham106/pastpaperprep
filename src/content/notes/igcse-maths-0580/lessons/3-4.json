@@ -266,6 +266,22 @@
             "sf": 3
           },
           "explain": "The differences are $6.7$ and $-4.3$. $\\sqrt{6.7^2 + (-4.3)^2} = \\sqrt{44.89 + 18.49} = \\sqrt{63.38} = 7.961\\ldots$, which is $7.96$ to $3$ significant figures."
+        },
+        {
+          "type": "check",
+          "id": "check-length-missing-coordinate",
+          "prompt": "The points $A(-3, k)$ and $B(9, 4)$ are $13$ units apart, and $k > 4$. Find the value of $k$.",
+          "hint": "Write the length formula with $k$ in it and set it equal to $13$. Square both sides, then solve.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 + sqrt(13**2 - (9 - (-3))**2)",
+            "dp": 0
+          },
+          "explain": "Across: $9 - (-3) = 12$. So $12^2 + (k - 4)^2 = 13^2$, and $(k - 4)^2 = 169 - 144 = 25$. So $k - 4 = 5$ or $k - 4 = -5$, giving $k = 9$ or $k = -1$. Only $k = 9$ is greater than $4$. Subtracting the lengths, $13 - 12 = 1$, gives $k = 5$: Pythagoras works with the squares, not the lengths."
         }
       ]
     },
@@ -477,5 +493,5 @@
     "On Paper 4, **give your answer correct to 3 significant figures**: write down the full display, such as $9.440338\\ldots$, then round.",
     "Sketch the two points roughly first. It shows whether each difference should be positive or negative, and whether your midpoint sits between the ends."
   ],
-  "readingMinutes": 14
+  "readingMinutes": 15
 }

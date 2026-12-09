@@ -354,6 +354,19 @@
           "text": "Comparing two experiments in which two concentrations change at once. Pick a pair where only one changes, or first allow for the effect of the other."
         },
         {
+          "type": "example",
+          "id": "ex-deduce-no-hydrogen",
+          "question": "Nitrogen monoxide reacts with hydrogen: $\\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}$. Initial rates at constant temperature, with $[\\ce{NO}]$ and $[\\ce{H2}]$ in $\\pu{mol dm-3}$ and rate in $\\pu{mol dm-3 s-1}$: experiment 1: $0.00500$, $0.00200$, rate $3.00 \\times 10^{-5}$. Experiment 2: $0.0100$, $0.00200$, rate $1.20 \\times 10^{-4}$. Experiment 3: $0.0150$, $0.00400$, rate $5.40 \\times 10^{-4}$. Deduce the rate equation.",
+          "steps": [
+            "Experiments 1 and 2: only $[\\ce{NO}]$ changes, by $\\times 2$. The rate goes up $\\times 4$, and $4 = 2^{2}$. Second order in $\\ce{NO}$.",
+            "No pair changes only $[\\ce{H2}]$. Use experiments 2 and 3: $[\\ce{NO}] \\times 1.5$ and $[\\ce{H2}] \\times 2$, while the rate goes up $\\frac{5.40 \\times 10^{-4}}{1.20 \\times 10^{-4}} = 4.5$ times.",
+            "Take out the effect of $\\ce{NO}$ first. Second order, so $\\times 1.5$ alone gives $1.5^{2} = 2.25$.",
+            "What is left is due to $\\ce{H2}$: $\\frac{4.5}{2.25} = 2$. Doubling $[\\ce{H2}]$ doubles the rate, so it is first order in $\\ce{H2}$."
+          ],
+          "answer": "$\\text{rate} = k[\\ce{NO}]^{2}[\\ce{H2}]$",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-deduce-chlorine-dioxide",
           "prompt": "Chlorine dioxide reacts with hydroxide ions: $\\ce{2ClO2(aq) + 2OH-(aq) -> ClO3-(aq) + ClO2-(aq) + H2O(l)}$. Experiment 1: $[\\ce{ClO2}] = \\pu{0.0120 mol dm-3}$, $[\\ce{OH-}] = \\pu{0.0280 mol dm-3}$, rate $= \\pu{1.30e-3 mol dm-3 s-1}$. Experiment 2: $\\pu{0.0360}$, $\\pu{0.0280}$, $\\pu{1.17e-2}$. Experiment 3: $\\pu{0.0120}$, $\\pu{0.0560}$, $\\pu{2.60e-3}$. Which is the rate equation?",
@@ -736,5 +749,5 @@
     "\"Calculate\" $k$: write the rearranged rate equation, substitute one experiment's values, then give the answer with its units.",
     "\"Sketch\" a rate–concentration or concentration–time graph: label both axes, and make the shape clear (straight or curved, through the origin or not)."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

@@ -511,6 +511,22 @@
         },
         {
           "type": "check",
+          "id": "check-pv-curve-point",
+          "prompt": "A sealed syringe of air is kept at a steady temperature. A student plots $p$ against $V$ and gets a smooth curve through the point $V = 30\\ \\text{cm}^3$, $p = 160\\ \\text{kPa}$. What pressure, in kPa, does the curve show at $V = 80\\ \\text{cm}^3$?",
+          "hint": "Every point on this curve has the same value of one quantity. Work it out from the point you are given.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0.5
+          },
+          "explain": "On a Boyle's law curve $pV$ is the same at every point: $160 \\times 30 = 4800$. So at $80\\ \\text{cm}^3$, $p = \\frac{4800}{80} = 60\\ \\text{kPa}$. Working out $\\frac{160 \\times 80}{30} \\approx 427\\ \\text{kPa}$ makes the pressure rise as the volume rises, which the falling curve rules out.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "160*30/80",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
           "id": "check-compressed-gas-volume",
           "prompt": "A sealed sample of gas occupies $600\\ \\text{cm}^3$ at $90\\ \\text{kPa}$. It is compressed at constant temperature until its pressure is $150\\ \\text{kPa}$. What is its new volume, in cm³?",
           "hint": "Use $p_1 V_1 = p_2 V_2$. The pressure rises, so the volume falls.",
@@ -573,5 +589,5 @@
     "\"Explain\" a pressure change \"in terms of particles\" in linked steps: the particles' average speed, how often they hit the walls, the force on the walls, then the pressure. Say what stays constant.",
     "\"Convert\" a temperature: write $T = \\theta + 273$, substitute, and give the unit K (never °K)."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

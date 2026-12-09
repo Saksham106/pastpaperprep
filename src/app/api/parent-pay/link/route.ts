@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { ExamPassInputError } from "@/lib/exam-pass";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import {
   buildParentPayEmail, cleanDisplayName, cleanParentEmail, describeParentPlan, hashParentToken, maskParentEmail, newParentToken,
-  PARENT_PASS_DAILY_CAP, parentPayLinkEnabled, parentPlanBankSlugs, resolveParentPlan, sameAddress,
+  isPassSnapshot, PARENT_PASS_DAILY_CAP, parentPayLinkEnabled, parentPlanBankSlugs, resolveParentPlan, sameAddress,
 } from "@/lib/parent-pay";
 import { snapshotOf } from "@/lib/parent-pay-checkout";
 import { hasPaidAccess, LINK_COLUMNS, settleLinkFromStripe, sweepParentSessions, type ParentLinkView, type SettledStatus } from "@/lib/parent-pay-server";
@@ -83,8 +84,9 @@ async function handlePOST(request: Request) {
   const config = getStripeConfig();
   let snapshot;
   try {
-    snapshot = resolveParentPlan(input.productId, input.interval, input.selectedBankIds, config);
+    snapshot = resolveParentPlan(input.productId, input.interval, input.selectedBankIds, config, process.env, input.passSession);
   } catch (error) {
+    if (error instanceof ExamPassInputError) return json({ error: error.message }, 400);
     if (error instanceof Error && PLAN_ERRORS.has(error.message)) return json({ error: error.message }, 400);
     throw error;
   }
@@ -108,6 +110,8 @@ async function handlePOST(request: Request) {
     p_display_name: displayName,
     p_parent_email_masked: parentEmail ? maskParentEmail(parentEmail) : null,
     p_daily_pass_cap: PARENT_PASS_DAILY_CAP,
+    // Only pass links send a session, so subscription links never depend on the newer function signature.
+    ...(isPassSnapshot(snapshot) ? { p_pass_session: snapshot.passSession } : {}),
   });
   if (error) throw error;
   const row = Array.isArray(data) ? data[0] as { link_id: string; link_expires_at: string; pass_expires_at: string | null; replaced_session_id: string | null } | undefined : undefined;

@@ -552,6 +552,35 @@
           }
         },
         {
+          "type": "check",
+          "id": "check-boat-turn-angle",
+          "prompt": "A boat sails from P on a bearing of $065^{\\circ}$ to Q, then on a bearing of $160^{\\circ}$ to R. Find $\\text{P}\\hat{\\text{Q}}\\text{R}$.",
+          "hint": "Draw a north line at Q. Both directions you compare must be bearings measured from Q.",
+          "options": [
+            {
+              "text": "$85^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$95^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$275^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$65^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "The bearing of P from Q is the back bearing $065^{\\circ} + 180^{\\circ} = 245^{\\circ}$, and R is on $160^{\\circ}$ from Q. So $\\text{P}\\hat{\\text{Q}}\\text{R} = 245^{\\circ} - 160^{\\circ} = 85^{\\circ}$. $95^{\\circ}$ is $160^{\\circ} - 65^{\\circ}$, the angle the boat turns through, not the angle inside the triangle.",
+          "verify": {
+            "kind": "angle",
+            "truth": "(65 + 180) - 160"
+          }
+        },
+        {
           "type": "mistake",
           "text": "Measuring a bearing anticlockwise, or from the north line at the wrong point. A bearing is clockwise from north at the point you start from."
         }

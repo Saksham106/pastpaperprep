@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.14",
+  "slug": "other-database-models",
+  "title": "Other database models",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "Relational tables are not the only way to organise a [[database|database]]. [[nosql-database|NoSQL databases]] use keys, documents or graphs and spread across many [[server|servers]]. Cloud databases run on a provider's servers as a managed service, [[spatial-database|spatial databases]] store and search locations, and [[in-memory-database|in-memory databases]] keep data in RAM for speed. In the exam you pick the model that fits the scenario and say why.",
+  "goals": [
+    {
+      "text": "Outline what a NoSQL database is, and distinguish the key-value, document and graph models.",
+      "bullets": [
+        "A3.4.1"
+      ]
+    },
+    {
+      "text": "Outline what a cloud database is, what a managed service does for its owner, and its trade-offs.",
+      "bullets": [
+        "A3.4.1"
+      ]
+    },
+    {
+      "text": "Outline how a spatial database stores and queries locations, and how a GIS uses it.",
+      "bullets": [
+        "A3.4.1"
+      ]
+    },
+    {
+      "text": "Explain why an in-memory database is fast, and how it avoids losing data when the power fails.",
+      "bullets": [
+        "A3.4.1"
+      ]
+    },
+    {
+      "text": "Suggest and justify a database model for a scenario: an online shop, a social network, a SaaS app or a live dashboard.",
+      "bullets": [
+        "A3.4.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.7",
+    "3.1",
+    "3.13"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "NoSQL vs SQL",
+    "key-value document graph database",
+    "what is a spatial database",
+    "in-memory database",
+    "cloud database managed service",
+    "GIS database"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ram-volatile",
+      "prompt": "A laptop's battery dies while a document is open with unsaved changes. What happens to the changes held only in RAM?",
+      "hint": "Does RAM need power to keep its contents?",
+      "options": [
+        {
+          "text": "they are lost, because RAM is volatile",
+          "correct": true
+        },
+        {
+          "text": "they are kept, because RAM holds data without power",
+          "correct": false
+        },
+        {
+          "text": "they are copied into ROM automatically",
+          "correct": false
+        },
+        {
+          "text": "they are kept until the battery is charged again",
+          "correct": false
+        }
+      ],
+      "explain": "RAM is volatile: it loses its contents when the power goes. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they are lost, because RAM is volatile"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-relational-link",
+      "prompt": "In a database of linked tables, how is a record in one table linked to a record in another?",
+      "hint": "One kind of key points at another kind of key.",
+      "options": [
+        {
+          "text": "a foreign key in one table matches the primary key of the other",
+          "correct": true
+        },
+        {
+          "text": "both tables are saved in the same file",
+          "correct": false
+        },
+        {
+          "text": "every field is copied into both tables",
+          "correct": false
+        },
+        {
+          "text": "both tables are sorted into the same order",
+          "correct": false
+        }
+      ],
+      "explain": "A foreign key holds a value of the other table's primary key. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a foreign key in one table matches the primary key of the other"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "nosql",
+      "heading": "NoSQL databases: key-value, document and graph",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A video app stores clips, live streams and photo series, and each user follows hundreds of others. Fixed tables, where every row has the same columns, fit this data badly."
+        },
+        {
+          "type": "definition",
+          "term": "NoSQL database",
+          "statement": "A database that does not use the relational model: it stores data as key-value pairs, documents, graphs or wide columns instead of fixed tables. It has a flexible schema and can scale out across many servers; many NoSQL databases relax some ACID guarantees to do so.",
+          "plain": "A database that drops fixed tables so it can stay flexible and grow across many machines."
+        },
+        {
+          "type": "text",
+          "text": "The name is usually read as \"not only SQL\". The data still has a structure, just not the rows and columns of a [[relational-database|relational database]]."
+        },
+        {
+          "type": "text",
+          "text": "Flexible schema. A schema says which fields each record has. In a [[nosql-database|NoSQL database]], records in the same collection can have different fields, and new fields need no redesign."
+        },
+        {
+          "type": "text",
+          "text": "Horizontal scaling. As data grows, a NoSQL database spreads it across more [[server|servers]] (scaling out) instead of one bigger server (scaling up). This [[scalability|scalability]] suits sites with millions of users."
+        },
+        {
+          "type": "text",
+          "text": "The trade-off. To stay fast across many servers, many NoSQL databases relax [[acid|ACID]]. An update may reach some copies before others, so two users can briefly see different values: eventual consistency."
+        },
+        {
+          "type": "text",
+          "text": "Key-value. Each item is a unique key with a value attached, found by its key very fast. The database usually doesn't look inside the value. Uses: shopping baskets and logged-in sessions, looked up by session ID."
+        },
+        {
+          "type": "text",
+          "text": "Document. Each record is a self-contained document of named fields, often JSON-like, and a field can hold a list or another document. Uses: e-commerce product catalogues, where a kettle and a T-shirt need different details, and user profiles."
+        },
+        {
+          "type": "text",
+          "text": "Graph. Data is stored as nodes (people, places, things) and edges (the relationships between them). Following a relationship means stepping along a stored edge, with no join. Uses: social media friend networks, recommendations, fraud rings."
+        },
+        {
+          "type": "figure",
+          "id": "3-14-nosql-models",
+          "alt": "Three dashed frames side by side, headed Key-value, Document and Graph. Key-value: a box labelled key: basket 5521 has an arrow pointing down to a box labelled value: 2 notebooks, 1 pen. Document: two boxes, one above the other. The top box is headed product 81 and lists name: kettle, price: 30, litres: 1.7. The bottom box is headed product 82 and lists name: T-shirt, price: 12, sizes: S, M, L. Graph: three rounded nodes, Ana and Ben at the top and Chess club below them. An arrow labelled follows points right from Ana to Ben. An arrow labelled member points down from Ana to Chess club, and another arrow labelled member points down from Ben to Chess club.",
+          "caption": "The two documents have different fields, which a fixed table could not hold without empty columns."
+        },
+        {
+          "type": "example",
+          "id": "ex-nosql-video-posts",
+          "question": "A video-sharing platform has 30 million users. Its posts may be short clips, live streams with chat, or photo series. Outline two reasons why the platform might store its posts in a NoSQL database rather than a relational database. [4]",
+          "steps": [
+            "Reason 1: the posts vary. Name the feature, then link it to the posts.",
+            "Reason 2: the platform is huge. Name the feature, then say what happens as it grows."
+          ],
+          "answer": "A NoSQL document database has a flexible schema, so each post can hold different fields. Clips, live streams and photo series can be stored side by side without redesigning tables or leaving fields empty. A NoSQL database scales horizontally by spreading its data across many servers. As the number of users grows, the platform adds more servers instead of replacing one server with a bigger one.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flexible schema so posts hold different fields; scales horizontally across many servers as users grow",
+            "requires": [
+              "flexible schema",
+              "different fields",
+              [
+                "scales horizontally",
+                "horizontal scaling"
+              ],
+              [
+                "many servers",
+                "more servers"
+              ]
+            ],
+            "forbids": [
+              "has no structure",
+              "cannot store"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-graph-suggest-contacts",
+          "question": "A study-group app suggests new contacts to each student: people followed by the people the student follows. Explain why a graph database suits this feature. [3]",
+          "steps": [
+            "Say what the nodes and the edges are here.",
+            "Describe the search as a walk along edges.",
+            "Contrast it with what a relational database would have to do."
+          ],
+          "answer": "A graph database stores each student as a node and each follow as an edge between two nodes. Finding suggestions means stepping along two edges from the student's node, so the database just follows stored links. A relational database would have to join the follows table to itself for each step, which becomes slow when the table is very large.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "students are nodes and follows are edges; suggestions are a two-edge walk; relational needs self-joins per step, slow on large tables",
+            "requires": [
+              "node",
+              "edge",
+              [
+                "two edges",
+                "follows stored links"
+              ],
+              "join"
+            ],
+            "forbids": [
+              "graph database stores tables"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-basket-model",
+          "prompt": "A website keeps each visitor's basket and only ever looks it up by the visitor's session ID. Which NoSQL model fits best?",
+          "hint": "How many ways does the site need to find a basket?",
+          "options": [
+            {
+              "text": "key-value, with the session ID as the key",
+              "correct": true
+            },
+            {
+              "text": "graph, because baskets link to products",
+              "correct": false
+            },
+            {
+              "text": "a spatial database, because shoppers are in different places",
+              "correct": false
+            },
+            {
+              "text": "wide-column, because baskets have many columns",
+              "correct": false
+            }
+          ],
+          "explain": "One lookup by one key is what key-value does fastest. No links or locations are ever searched here.",
+          "verify": {
+            "kind": "choice",
+            "truth": "key-value, with the session ID as the key"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-payments-relational",
+          "prompt": "A bank moves money between two accounts, and both balances must change together or not at all. Why might it keep this data in a relational database rather than a NoSQL one?",
+          "hint": "What do many NoSQL databases give up so they can scale out?",
+          "options": [
+            {
+              "text": "many NoSQL databases relax ACID guarantees to scale out",
+              "correct": true
+            },
+            {
+              "text": "NoSQL databases cannot store numbers",
+              "correct": false
+            },
+            {
+              "text": "relational databases are always faster",
+              "correct": false
+            },
+            {
+              "text": "NoSQL databases cannot run on more than one server",
+              "correct": false
+            }
+          ],
+          "explain": "A transfer needs atomicity and consistency, which relational databases enforce. NoSQL stores numbers and runs on many servers; relational isn't always faster.",
+          "verify": {
+            "kind": "choice",
+            "truth": "many NoSQL databases relax ACID guarantees to scale out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "heading": "Cloud databases and managed services",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A two-person start-up launches an app. It has no server room, and nobody to replace a failed disk or install security updates at 3 a.m."
+        },
+        {
+          "type": "definition",
+          "term": "cloud database",
+          "statement": "A database that runs on a cloud provider's servers and is reached over the internet. It is usually offered as a managed service, where the provider looks after the hardware, updates, backups and scaling.",
+          "plain": "A database you rent from a provider instead of running on your own server."
+        },
+        {
+          "type": "text",
+          "text": "\"Cloud\" says where the database runs and who looks after it, not how the data is organised. A cloud database can be relational or NoSQL. It is one use of [[cloud-computing|cloud computing]]."
+        },
+        {
+          "type": "text",
+          "text": "Managed service. The provider repairs the hardware, patches the database software, makes backups and can keep copies in more than one data centre. The owner still designs the tables, writes the queries and decides who may see which data."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. There is no hardware to buy, and the owner pays for the capacity it uses. Capacity can grow for a busy period, such as an online shop's sale, then shrink. Staff can reach the data from anywhere online."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Every user needs a reliable internet connection. A third party holds the data, so the owner must trust its security, and some laws limit which countries personal data may be stored in. Fees keep running, and changing provider can be hard."
+        },
+        {
+          "type": "text",
+          "text": "Where it's used. Software-as-a-service ([[software-as-a-service-saas|SaaS]]) apps, such as an online homework planner, keep every customer's data in cloud databases. So do online shops and start-ups with no servers of their own."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-cloud-bakery",
+          "question": "A bakery chain with five shops keeps its stock and orders database on a server in its head office. It has no IT staff. It plans to move the database to a managed cloud database. Evaluate this plan. [5]",
+          "steps": [
+            "Two advantages: the server it no longer needs, and the IT staff it doesn't have.",
+            "Two limitations: what each shop now depends on, and who holds the data.",
+            "End with a judgement and its condition."
+          ],
+          "answer": "The bakery no longer has to buy or maintain a server, so it pays only a regular fee for the capacity it uses. The provider makes the backups and applies security updates, so the data is looked after even though the bakery has no IT staff. However, every shop needs a reliable internet connection, because staff cannot record orders when the connection fails. The customer and supplier data is also held by a third party, so the bakery must trust the provider's security and check where the data is stored. Overall, the move is sensible, because a small chain gains more from expert management than it loses, provided each shop has a backup connection such as mobile data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pros: no server to buy, pays for use; provider does backups and updates (no IT staff). cons: needs internet; third party holds data. judgement with condition",
+            "requires": [
+              [
+                "maintain a server",
+                "regular fee"
+              ],
+              "backups",
+              "internet connection",
+              "third party",
+              "Overall",
+              "provided"
+            ],
+            "forbids": [
+              "cannot be hacked",
+              "never loses data"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-still-relational",
+          "prompt": "A school copies its relational database, unchanged, onto a cloud provider's managed service. Which statement is now true?",
+          "hint": "Did moving it change how the data is organised?",
+          "options": [
+            {
+              "text": "it is still a relational database, now run by the provider",
+              "correct": true
+            },
+            {
+              "text": "it has become a NoSQL database",
+              "correct": false
+            },
+            {
+              "text": "its tables no longer need primary keys",
+              "correct": false
+            },
+            {
+              "text": "staff can now use it without an internet connection",
+              "correct": false
+            }
+          ],
+          "explain": "Cloud is about where the database runs, not its model, so the tables and keys stay. It needs the internet more, not less.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is still a relational database, now run by the provider"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-managed-owner-job",
+          "prompt": "The school uses a managed cloud database. Which job still belongs to the school, not the provider?",
+          "hint": "The provider runs the system; who decides what the data means and who sees it?",
+          "options": [
+            {
+              "text": "deciding which staff may view pupils' medical notes",
+              "correct": true
+            },
+            {
+              "text": "installing security patches for the database software",
+              "correct": false
+            },
+            {
+              "text": "replacing a failed disk in the data centre",
+              "correct": false
+            },
+            {
+              "text": "keeping a copy of the data in a second data centre",
+              "correct": false
+            }
+          ],
+          "explain": "Access rights follow the school's own rules. Patches, hardware and copies in other data centres are what the managed service takes over.",
+          "verify": {
+            "kind": "choice",
+            "truth": "deciding which staff may view pupils' medical notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spatial",
+      "heading": "Spatial databases and GIS",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike-share app must answer \"which docks within 500 m of me have a free bike?\" thousands of times a minute. Sorting rows by a number can't answer \"what is near this point?\""
+        },
+        {
+          "type": "definition",
+          "term": "spatial database",
+          "statement": "A database designed to store and query data about locations and shapes, such as points, lines and polygons given by coordinates. It uses spatial indexes and spatial queries for distance, containment and intersection.",
+          "plain": "A database that understands where things are and how big they are."
+        },
+        {
+          "type": "text",
+          "text": "Shapes are stored as geometry, built from coordinates such as latitude and longitude. A point is one location: a bike dock, a bus stop. A line is a path through several points: a cycle lane, a river. A polygon is a closed area: a park, a flood-risk zone."
+        },
+        {
+          "type": "text",
+          "text": "Spatial queries ask about position and shape directly. Distance: which docks are within 500 m? Containment: which houses lie inside the flood zone? Intersection: which roads cross the river? Nearest: which hospital is closest? Clusters: where do reported road accidents bunch together?"
+        },
+        {
+          "type": "text",
+          "text": "A spatial index makes these fast. It groups nearby shapes into boxes, so a query checks only the boxes near the target instead of every row. An ordinary index sorts one value, which can't capture closeness in two directions at once."
+        },
+        {
+          "type": "text",
+          "text": "A geographic information system (GIS) is software that captures, analyses and displays geographic data as map layers, usually stored in a [[spatial-database|spatial database]]. Seeing query results on a map shows patterns, such as hotspots, that a list of rows hides. Councils, delivery firms, emergency services and environmental agencies all use one."
+        },
+        {
+          "type": "example",
+          "id": "ex-spatial-national-park",
+          "question": "A national park service records its hiking trails, its campsites, the areas closed to protect nesting birds, and where rangers sight those birds. Outline why a spatial database suits this data. [4]",
+          "steps": [
+            "Match each kind of feature to a geometry type.",
+            "Give one location query the service needs.",
+            "Say what makes that query fast.",
+            "Say how a GIS shows patterns in the data."
+          ],
+          "answer": "A spatial database stores each campsite and bird sighting as a point, each trail as a line and each closed area as a polygon, all as coordinates. It can answer location queries directly, such as which trails pass through a closed area. Its spatial index finds the features near a hiker's position without checking every record, so a map app can show nearby campsites quickly. A GIS can show the sightings and closed areas as map layers, so rangers can spot clusters of sightings outside the closed areas.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "points, lines, polygons as coordinates; location queries such as trails passing through closed areas; spatial index finds nearby features fast; GIS map layers show clusters of sightings",
+            "requires": [
+              "point",
+              "line",
+              "polygon",
+              "coordinates",
+              [
+                "pass through",
+                "intersect"
+              ],
+              "spatial index",
+              [
+                "map layers",
+                "map layer"
+              ],
+              [
+                "cluster",
+                "clusters"
+              ]
+            ],
+            "forbids": [
+              "stores pictures of maps"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-geometry-bus-route",
+          "prompt": "A city's spatial database stores bus routes so it can find every route that crosses a closed road. Which geometry type should each route be?",
+          "hint": "A route runs from place to place through several stops.",
+          "options": [
+            {
+              "text": "a line through the route's points",
+              "correct": true
+            },
+            {
+              "text": "a single point at the first stop",
+              "correct": false
+            },
+            {
+              "text": "a polygon, because the route covers an area",
+              "correct": false
+            },
+            {
+              "text": "a text field with the route's name",
+              "correct": false
+            }
+          ],
+          "explain": "A route is a path, so it is a line, which can be tested for crossing a road. One point loses the path, and a route encloses no area.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a line through the route's points"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-latitude-index",
+          "prompt": "A bike-share database has an ordinary index on latitude only. Why does it still struggle to find docks within 500 m of a rider?",
+          "hint": "Latitude measures north–south position. What about east–west?",
+          "options": [
+            {
+              "text": "docks with almost the same latitude can be far apart east to west",
+              "correct": true
+            },
+            {
+              "text": "latitude cannot be stored as a number",
+              "correct": false
+            },
+            {
+              "text": "an index makes every query slower",
+              "correct": false
+            },
+            {
+              "text": "indexes only work on text fields",
+              "correct": false
+            }
+          ],
+          "explain": "Sorting by latitude puts docks on one east–west band together, even kilometres apart. A spatial index groups by both directions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "docks with almost the same latitude can be far apart east to west"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in-memory",
+      "heading": "In-memory databases",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A live quiz show's app updates its leaderboard for 50,000 players after every answer. Waiting for a disk on each update would make the board lag behind the game."
+        },
+        {
+          "type": "definition",
+          "term": "in-memory database",
+          "statement": "A database that keeps its data in main memory (RAM) rather than on disk, so reads and writes are very fast. Because RAM is volatile, it relies on logs, snapshots or replicas to avoid losing data.",
+          "plain": "A database that lives in RAM for speed, with a safety copy elsewhere."
+        },
+        {
+          "type": "text",
+          "text": "Why it's fast. [[random-access-memory|RAM]] is reached many times faster than a disk, so no read or write waits for storage."
+        },
+        {
+          "type": "text",
+          "text": "The problem. RAM is [[volatile-memory|volatile]]: a power cut or crash wipes it. On its own, an [[in-memory-database|in-memory database]] would break [[durability|durability]], the promise that a committed change survives a failure."
+        },
+        {
+          "type": "text",
+          "text": "Change log. Each change is written to a log on disk before it is confirmed. After a restart, the database replays the log to rebuild its data."
+        },
+        {
+          "type": "text",
+          "text": "Snapshot. The whole database is saved to disk every few minutes. It is quick to reload, but on its own it loses every change made since the last snapshot."
+        },
+        {
+          "type": "text",
+          "text": "Replica. A second server keeps a copy in its own memory ([[replication|replication]]). If the first server fails, the replica takes over within moments."
+        },
+        {
+          "type": "figure",
+          "id": "3-14-in-memory-durability",
+          "alt": "Block diagram. On the left, a box labelled booking app is joined by a two-headed arrow labelled reads and writes to a central box labelled in-memory database (RAM). Three arrows point right from the in-memory database to three boxes on the right: an arrow labelled every change points up and right to a cylinder labelled change log (disk); an arrow labelled every few minutes points straight right to a cylinder labelled snapshot (disk); an arrow labelled copy of each change points down and right to a box labelled replica server (RAM).",
+          "caption": "Real systems often combine all three: the snapshot gives a fast reload and the log replays what came after it."
+        },
+        {
+          "type": "text",
+          "text": "Limits. RAM costs much more per gigabyte than disk, so very large datasets are expensive to hold, and reloading after a restart takes time."
+        },
+        {
+          "type": "text",
+          "text": "Where it's used. Real-time analytics, such as live sales dashboards and checking each card payment for fraud as it happens. Also game leaderboards, sessions, and caches of the most-read data in front of a disk-based database."
+        },
+        {
+          "type": "example",
+          "id": "ex-in-memory-concert-seats",
+          "question": "A concert-ticket website holds seat reservations in an in-memory database. Explain how it can avoid losing reservations if its server loses power. [4]",
+          "steps": [
+            "Why is there a risk at all?",
+            "What is written where, and when?",
+            "How does the data come back, and how do sales carry on?"
+          ],
+          "answer": "RAM is volatile, so reservations held only in memory would be lost when the power fails. The database writes each change to a log on disk before confirming the booking to the customer. After a restart, it reloads the latest snapshot and replays the log, so every confirmed reservation comes back. A replica server holding a copy in its own memory can take over at once, so sales carry on during the outage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "RAM volatile; log each change to disk before confirming; reload snapshot and replay log; replica takes over",
+            "requires": [
+              "volatile",
+              "log on disk",
+              "before confirming",
+              "replays",
+              "snapshot",
+              "replica"
+            ],
+            "forbids": [
+              "RAM keeps its data without power",
+              "nothing is lost because it is in RAM"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-snapshot-loss",
+          "prompt": "An in-memory database saves a snapshot every 10 minutes and keeps no change log. The power fails 4 minutes after a snapshot. What is lost?",
+          "hint": "What does the last snapshot already hold?",
+          "options": [
+            {
+              "text": "the changes made in the last 4 minutes",
+              "correct": true
+            },
+            {
+              "text": "the changes made in the last 10 minutes",
+              "correct": false
+            },
+            {
+              "text": "the whole database",
+              "correct": false
+            },
+            {
+              "text": "nothing, because the snapshot is on disk",
+              "correct": false
+            }
+          ],
+          "explain": "The snapshot holds everything up to 4 minutes ago, so only later changes are lost. With no log, nothing brings them back.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the changes made in the last 4 minutes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-in-memory-fit",
+          "prompt": "Which task gains most from an in-memory database?",
+          "hint": "Where does a delay of even a fraction of a second matter?",
+          "options": [
+            {
+              "text": "flagging a suspicious card payment before it is approved",
+              "correct": true
+            },
+            {
+              "text": "archiving ten years of tax records that are rarely read",
+              "correct": false
+            },
+            {
+              "text": "storing the boundaries of a city's parks for a map",
+              "correct": false
+            },
+            {
+              "text": "keeping a film studio's archive of raw video",
+              "correct": false
+            }
+          ],
+          "explain": "The fraud check must finish while the customer waits, so RAM speed matters. Archives and video would waste costly RAM; park boundaries need a spatial database.",
+          "verify": {
+            "kind": "choice",
+            "truth": "flagging a suspicious card payment before it is approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing a model for a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Large apps rarely use one database. A food-delivery app might use one model for menus, another for riders' positions and a third for live order counts."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Model} & \\text{Strength} & \\text{Typical use} \\\\ \\hline \\text{relational} & \\text{fixed tables, joins, ACID} & \\text{bank accounts, school records} \\\\ \\text{NoSQL} & \\text{flexible records, scales out} & \\text{social media, product catalogues} \\\\ \\text{cloud} & \\text{managed, scales on demand} & \\text{SaaS apps, online shops} \\\\ \\text{spatial} & \\text{points, lines, polygons} & \\text{GIS, deliveries, maps} \\\\ \\text{in-memory} & \\text{RAM speed} & \\text{real-time analytics, leaderboards} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The models overlap. A cloud database can be relational or NoSQL. Many relational systems add spatial types through an extension. An in-memory store often sits in front of a disk-based database as a cache."
+        },
+        {
+          "type": "text",
+          "text": "To answer a scenario question, name the model, link one of its features to the scenario's data, then say what that gives the users."
+        },
+        {
+          "type": "example",
+          "id": "ex-food-delivery-models",
+          "question": "QuickPlate is a food-delivery app. It must find the riders nearest to a restaurant, store menus whose dishes have very different options, and cope with a surge of orders every evening without owning servers. Suggest a database model for each need and justify each choice. [6]",
+          "steps": [
+            "Riders: what kind of data is a position, and which query is needed?",
+            "Menus: which model lets each dish have its own fields?",
+            "The surge, with no servers: which model is about hosting and scaling?",
+            "Two sentences per need: the model, then why it fits QuickPlate."
+          ],
+          "answer": "Riders' positions suit a spatial database, because each rider is a point with coordinates. A nearest-neighbour query can then find the closest riders to a restaurant quickly. Menus suit a NoSQL document database, because each dish can be a document with its own fields. A pizza with sizes and toppings and a drink with only a size can be stored side by side without empty columns. The system should run on a managed cloud database, because the provider can add capacity for the evening surge. QuickPlate then pays for extra servers only while they are needed, and owns no hardware.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "spatial for rider points and nearest query; document NoSQL for menus with own fields; managed cloud for the evening surge with no hardware",
+            "requires": [
+              "spatial",
+              "nearest",
+              "document",
+              "own fields",
+              "cloud",
+              "surge"
+            ],
+            "forbids": [
+              "graph database for the menus"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-saas-provider",
+          "prompt": "A company sells online accounting software to 4000 small firms. It wants every firm's data stored safely but does not want to employ database administrators. Which choice fits best?",
+          "hint": "Who would make the backups and install the updates?",
+          "options": [
+            {
+              "text": "a managed cloud database",
+              "correct": true
+            },
+            {
+              "text": "a relational database on a server in its own office",
+              "correct": false
+            },
+            {
+              "text": "a spatial database, because the firms are in different towns",
+              "correct": false
+            },
+            {
+              "text": "an in-memory database with no log or snapshots",
+              "correct": false
+            }
+          ],
+          "explain": "A managed service hands backups, updates and scaling to the provider. An office server needs administrators, location is irrelevant, and RAM alone loses data in a crash.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a managed cloud database"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stadium-live-counts",
+          "prompt": "A stadium's screens show how many fans have passed each entry gate, updated every second. Which model suits the live counts?",
+          "hint": "The data changes constantly and must be read at once.",
+          "options": [
+            {
+              "text": "an in-memory database",
+              "correct": true
+            },
+            {
+              "text": "a spatial database, because each gate has a location",
+              "correct": false
+            },
+            {
+              "text": "a graph database, because fans are linked to gates",
+              "correct": false
+            },
+            {
+              "text": "a data warehouse, because it holds large amounts of data",
+              "correct": false
+            }
+          ],
+          "explain": "Counts updated and read every second need RAM speed: real-time analytics. Gate positions never change, no links are searched, and a data warehouse holds history for later analysis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an in-memory database"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NoSQL database: stores key-value pairs, documents or graphs instead of fixed tables; flexible schema, scales out across many servers. Many relax ACID (eventual consistency), so strict transactions such as payments often stay relational."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In-memory database: data kept in RAM, so reads and writes are very fast (real-time analytics, leaderboards). RAM is volatile, so it needs a change log, snapshots or a replica to survive a power cut."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Spatial database: stores points, lines and polygons as coordinates, with a spatial index for distance, containment, intersection and nearest queries. Used by GIS, delivery and mapping apps."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud database: runs on a provider's servers over the internet, usually as a managed service (hardware, updates, backups, scaling). It can be relational or NoSQL. Trade-offs: needs internet, data held by a third party, running costs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Key-value for lookups by one key (baskets, sessions); document for records with varying fields (catalogues, profiles); graph for data that is mostly relationships (social networks)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that NoSQL means \"no structure\". The data is structured as keys, documents or graphs, just not as fixed rows and columns.",
+    "Treating \"cloud\" as a data model. A cloud database is about where it runs and who manages it; it can be relational or NoSQL.",
+    "Claiming an in-memory database must lose everything in a power cut. With a change log, snapshots or a replica, only changes that none of them has saved yet are lost.",
+    "Saying a spatial database \"stores maps\". Say what it stores (coordinates of points, lines and polygons) and what it can do (distance, nearest, area and cluster queries); a GIS then draws the results as a map."
+  ],
+  "examTips": [
+    "\"Outline\" a database type (Paper 1, section A): one sentence on how it stores data, then one on why that suits the scenario. \"It is faster\" alone earns little; say why: RAM, a spatial index, or spreading across servers.",
+    "\"Suggest\" or \"justify\" a model: tie a feature to the scenario's own data, such as \"each rider is a point, so a nearest query finds the closest\". Naming the model alone is not enough.",
+    "\"Evaluate\" a cloud database, for example on the case study in Paper 1 section B: give advantages and limitations for that organisation, then a judgement with the condition it depends on."
+  ],
+  "readingMinutes": 31
+}

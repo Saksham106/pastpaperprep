@@ -5,7 +5,10 @@ import { useRef, useState } from "react";
 import styles from "@/components/parents/parents.module.css";
 import { trackProductEvent } from "@/lib/product-analytics";
 
-type Selection = { productId: string; interval: "monthly" | "annual"; selectedBankIds?: readonly string[] } | null;
+type Selection =
+  | { productId: string; interval: "monthly" | "annual"; selectedBankIds?: readonly string[] }
+  | { productId: "exam_pass_banks" | "exam_pass_all"; interval: "one_time"; passSession: string; selectedBankIds: readonly string[] }
+  | null;
 type Plan = { title: string; priceLabel: string };
 type Existing = { link: { status: "open" | "paid" | "settling"; plan: Plan | null; parentEmail: string | null; expiresAt: string } | null; pass: { expiresAt: string } | null };
 type Created = { url: string; plan: Plan; pass: { expiresAt: string } | null; emailed: "sent" | "limit" | "failed" | null; parentEmail: string | null };

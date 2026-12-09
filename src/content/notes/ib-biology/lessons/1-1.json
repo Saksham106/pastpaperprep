@@ -59,27 +59,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-water-formula",
-      "prompt": "What does the formula $\\ce{H2O}$ tell you about a water molecule?",
-      "hint": "The small 2 belongs to the symbol just before it.",
+      "id": "before-oh-bond",
+      "prompt": "An oxygen atom and a hydrogen atom are joined by a covalent bond. Which statement about the shared pair of electrons is correct?",
+      "hint": "Compare how strongly each atom's nucleus pulls on the shared pair.",
       "options": [
         {
-          "text": "it has two hydrogen atoms and one oxygen atom",
+          "text": "it is pulled closer to the oxygen atom",
           "correct": true
         },
         {
-          "text": "it has one hydrogen atom and two oxygen atoms",
+          "text": "it is pulled closer to the hydrogen atom",
           "correct": false
         },
         {
-          "text": "it is a hydrogen molecule mixed with an oxygen atom",
+          "text": "it is shared equally, as in every covalent bond",
+          "correct": false
+        },
+        {
+          "text": "it is passed fully to the oxygen atom, forming ions",
           "correct": false
         }
       ],
-      "explain": "The 2 after H means two hydrogen atoms, and O alone means one oxygen atom, all bonded into one molecule.",
+      "explain": "Oxygen attracts the shared electrons more strongly than hydrogen, so the pair sits closer to it. Equal sharing happens between identical atoms, as in $\\ce{H2}$, and passing electrons over completely would make an ionic bond, not a covalent one.",
       "verify": {
         "kind": "choice",
-        "truth": "it has two hydrogen atoms and one oxygen atom"
+        "truth": "it is pulled closer to the oxygen atom"
       }
     },
     {

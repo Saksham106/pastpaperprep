@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.14",
+  "slug": "common-pool-resources-and-sustainability",
+  "title": "Common pool resources and sustainability",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A [[common-pool-resource|common pool resource]], such as an ocean fish stock or groundwater, is rivalrous but non-excludable: anyone can use it, and each use leaves less for others. So users take too much, the stock runs down, and the overuse imposes external costs on others. Many such [[resources|resources]] cross borders, so protecting them needs countries to cooperate, which is hard to agree, monitor and enforce.",
+  "goals": [
+    {
+      "text": "Classify a resource by [[rivalry|rivalry]] and [[excludability|excludability]], and define a common pool resource.",
+      "bullets": [
+        "2.8.4"
+      ]
+    },
+    {
+      "text": "Explain the [[tragedy-of-the-commons|tragedy of the commons]] as a chain from open access to depletion.",
+      "bullets": [
+        "2.8.4"
+      ]
+    },
+    {
+      "text": "Use an [[externality|externality]] diagram to explain how overuse and unsustainable production cause [[market-failure|market failure]].",
+      "bullets": [
+        "2.8.4"
+      ]
+    },
+    {
+      "text": "Explain why [[sustainability|sustainability]] problems are global, and why cooperation, monitoring and enforcement are hard between countries.",
+      "bullets": [
+        "2.8.5"
+      ]
+    },
+    {
+      "text": "Evaluate how far international cooperation can protect common pool resources, using real-world examples.",
+      "bullets": [
+        "2.8.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.4",
+    "2.9",
+    "2.12"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "common access resources",
+    "tragedy of the commons",
+    "rivalrous but non-excludable",
+    "overfishing diagram",
+    "international cooperation sustainability",
+    "unsustainable production"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-msc-mpc",
+      "prompt": "A paper mill's waste harms farms downstream. On an externality diagram for paper, where is marginal social cost (MSC)?",
+      "hint": "MSC counts every cost of one more unit, including costs the mill doesn't pay.",
+      "options": [
+        {
+          "text": "above MPC, by the external cost per unit",
+          "correct": true
+        },
+        {
+          "text": "below MPC, because society shares the cost",
+          "correct": false
+        },
+        {
+          "text": "on MPC, because the farms are outside the market",
+          "correct": false
+        }
+      ],
+      "explain": "MSC = MPC + external cost, so MSC lies above S = MPC. The farms are third parties, which is why their loss is external. Revise it in {{lesson:2.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "above MPC, by the external cost per unit"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sustainability",
+      "prompt": "Which use of a forest is sustainable?",
+      "hint": "Think about what the forest can still provide in fifty years.",
+      "options": [
+        {
+          "text": "felling trees no faster than new ones grow",
+          "correct": true
+        },
+        {
+          "text": "felling as many trees as buyers demand this year",
+          "correct": false
+        },
+        {
+          "text": "felling until the profit on one more tree is zero",
+          "correct": false
+        }
+      ],
+      "explain": "Sustainable use meets today's needs without cutting what future generations can use, so harvest can't run ahead of regrowth. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "felling trees no faster than new ones grow"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cpr",
+      "heading": "Common pool resources and the tragedy of the commons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anyone with a boat can fish the high seas. Nobody charges an entry fee, yet every tuna one crew catches is one no other crew can."
+        },
+        {
+          "type": "definition",
+          "term": "rivalry",
+          "statement": "A good or resource is rivalrous when one person's use of a unit reduces the amount left for others to use.",
+          "plain": "If I use it, there is less for you."
+        },
+        {
+          "type": "definition",
+          "term": "excludability",
+          "statement": "A good is excludable when its owner or provider can stop people who do not pay from using it; it is non-excludable when people cannot be kept from using it, or only at a very high cost.",
+          "plain": "Can you be kept out if you don't pay?"
+        },
+        {
+          "type": "definition",
+          "term": "common pool resource",
+          "statement": "A resource that is rivalrous, because each unit used leaves less for others, and non-excludable, because no one can easily be stopped from using it, such as fish in the open sea, groundwater or an unfenced forest.",
+          "plain": "Free for anyone to take, but it can run out."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|l} \\text{Type} & \\text{Rivalrous?} & \\text{Excludable?} & \\text{Example} \\\\ \\hline \\text{Private good} & \\text{yes} & \\text{yes} & \\text{a sandwich} \\\\ \\text{Common pool resource} & \\text{yes} & \\text{no} & \\text{fish in the open sea} \\\\ \\text{Public good} & \\text{no} & \\text{no} & \\text{a lighthouse's light} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A [[public-good|public good]] is non-excludable too, but one ship seeing the light leaves as much for the next: it is non-rivalrous ({{lesson:2.16}})."
+        },
+        {
+          "type": "text",
+          "text": "No one owns it or can fence it, so nobody charges for it: users pay only their own costs, such as boats and fuel."
+        },
+        {
+          "type": "text",
+          "text": "It is not a [[free-good|free good]]: it is scarce, because each tonne taken is lost to others. Open grazing [[land|land]], coral reefs and the atmosphere's capacity to absorb pollution are other examples."
+        },
+        {
+          "type": "text",
+          "text": "Now picture fifty families fishing a lake that nobody owns. What happens to the fish?"
+        },
+        {
+          "type": "definition",
+          "term": "tragedy of the commons",
+          "statement": "The tendency for users of an open-access common pool resource, each acting in their own self-interest, to overuse it, because each keeps the whole gain from extra use while the cost of a smaller stock is shared by all, so that unless use is limited the resource is depleted and every user ends up worse off.",
+          "plain": "When everyone can take, everyone takes too much."
+        },
+        {
+          "type": "figure",
+          "id": "2-14-tragedy-cycle",
+          "alt": "Tragedy of the commons flow diagram with six boxes joined by arrows, each pointing from cause to effect. Free access, with no owner and no price for the fish, leads to: each boat catches more, because it keeps the whole gain. That leads to: total catch grows faster than the fish can breed. That leads to: the stock shrinks, leaving less for every boat. The shrinking stock leads to two boxes. One is a race to fish, because fish one boat leaves are caught by another, which leads back to each boat catching more, closing a loop. The other is collapse of the stock, with lost incomes and jobs.",
+          "caption": "The tragedy of the commons: each arrow runs from cause to effect."
+        },
+        {
+          "type": "text",
+          "text": "1. With free access there is no price, so nothing limits how much each family takes."
+        },
+        {
+          "type": "text",
+          "text": "2. Each family weighs its own extra catch against its own costs. Its catch also shrinks the stock for everyone, but that cost is spread over fifty families, so each ignores it."
+        },
+        {
+          "type": "text",
+          "text": "3. Every family reasons the same way, so the total catch runs ahead of breeding and the stock shrinks."
+        },
+        {
+          "type": "text",
+          "text": "4. Holding back doesn't help: others catch the fish you leave. Those who conserve pay the cost while the rest take the gain, a [[free-rider-problem|free rider problem]]. So the race to fish speeds up until the stock collapses."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-cpr",
+          "question": "Define the term common pool resource. [2]",
+          "steps": [
+            "Give both features: one earns the first mark, both earn the second."
+          ],
+          "answer": "A common pool resource is rivalrous: when one user takes a unit, less is left for others. It is also non-excludable: no one can easily be stopped from using it, as with fish on the high seas.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rivalrous (use leaves less for others) and non-excludable (users cannot be stopped)",
+            "requires": [
+              "rivalrous",
+              "non-excludable",
+              "less is left for others",
+              "stopped from using"
+            ],
+            "forbids": [
+              "non-rivalrous",
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cpr-table",
+          "prompt": "Using the table, which resource is a free market most likely to overuse?\n\n$\\begin{array}{l|c|c} \\text{Resource} & \\text{Can non-payers be kept out?} & \\text{Does use leave less for others?} \\\\ \\hline \\text{Coral reef fishery} & \\text{no} & \\text{yes} \\\\ \\text{Storm-warning siren} & \\text{no} & \\text{no} \\\\ \\text{Pay-at-the-gate car park} & \\text{yes} & \\text{yes} \\end{array}$",
+          "hint": "Overuse needs a resource that can run out and a price of zero.",
+          "options": [
+            {
+              "text": "the coral reef fishery",
+              "correct": true
+            },
+            {
+              "text": "the storm-warning siren",
+              "correct": false
+            },
+            {
+              "text": "the pay-at-the-gate car park",
+              "correct": false
+            }
+          ],
+          "explain": "The reef fishery is rivalrous and non-excludable, so it has no price and is overused. Nobody can use up the siren (a public good), and the car park's price rations its spaces.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the coral reef fishery"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tragedy-chain",
+          "prompt": "Which chain of reasoning explains the tragedy of the commons correctly?",
+          "hint": "Check each link: price, who gains, who pays, the stock.",
+          "options": [
+            {
+              "text": "no one can be charged, so each user keeps the whole gain but shares the cost of a smaller stock, so use exceeds regrowth",
+              "correct": true
+            },
+            {
+              "text": "no one can be charged, so the resource is non-rivalrous, so use harms no one",
+              "correct": false
+            },
+            {
+              "text": "each user takes more, so demand shifts right, so the price rises and use falls back",
+              "correct": false
+            }
+          ],
+          "explain": "The first has every link. The second confuses non-excludable with non-rivalrous. The third assumes a price that open access doesn't have.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no one can be charged, so each user keeps the whole gain but shares the cost of a smaller stock, so use exceeds regrowth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsustainable",
+      "heading": "Unsustainable production and negative externalities",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rancher clears rainforest for pasture. The forest that stored carbon and held rainwater for farms downstream is gone, and the rancher pays nothing for that loss."
+        },
+        {
+          "type": "text",
+          "text": "Production is unsustainable when it uses a resource faster than it can renew, which breaks [[sustainability|sustainability]]. Overuse harms other users, people far away and future generations: external costs, so it is a [[negative-externality-of-production|negative externality of production]]."
+        },
+        {
+          "type": "text",
+          "text": "Overfishing shrinks the stock for other fleets and future catches. Deforestation releases carbon and destroys habitats. Burning fossil fuels uses up the atmosphere's capacity to absorb carbon dioxide, warming the planet. Over-pumping groundwater dries neighbours' wells."
+        },
+        {
+          "type": "text",
+          "text": "The producer's own cost, marginal private cost (MPC), leaves out the external cost. Marginal social cost (MSC) is MPC plus the external cost, so MSC lies above MPC."
+        },
+        {
+          "type": "figure",
+          "id": "2-14-overfishing-externality",
+          "alt": "Negative production externality diagram for an open-access fishery. Vertical axis: price, costs and benefits. Horizontal axis: quantity of fish caught, in tonnes per year. The demand curve D = MPB = MSB slopes down. The supply curve S = MPC slopes up. MSC starts just above MPC and rises more steeply, so the vertical gap between them, the external cost of each extra tonne, widens as the catch grows. The free market settles where S = MPC meets D, at price Pm and quantity Qm. The social optimum is where MSC meets MSB, at the higher price P* and the smaller quantity Q*. Shaded triangle a has corners at the social optimum (Q*, P*), at the point on MSC above Qm and at the market equilibrium (Qm, Pm): it lies between Q* and Qm, below MSC and above MSB, points left to the social optimum, and is the welfare loss from overfishing.",
+          "caption": "Open-access fishing: the market catches Qm, more than the social optimum Q*."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Price, costs, benefits\" and \"Quantity of fish caught\"."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw D = MPB = MSB and S = MPC. Mark Pm and Qm with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw MSC above S = MPC; the gap is the external cost per tonne. Here it widens as the catch grows; parallel, as in {{lesson:2.12}}, is also correct."
+        },
+        {
+          "type": "text",
+          "text": "4. Where MSC meets MSB, mark P* and Q*, left of Qm. Shade the welfare-loss triangle between Q* and Qm, below MSC and above MSB, pointing to the social optimum."
+        },
+        {
+          "type": "text",
+          "text": "Fishers pay only private costs, so they catch Qm, where MPB = MPC. Between Q* and Qm each tonne costs society more than it is worth (MSC above MSB). So too much is caught, triangle a is the [[welfare-loss|welfare loss]], and there is [[market-failure|market failure]]."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also calculate the welfare-loss triangle from a diagram with numbers.",
+          "lesson": "2.12"
+        },
+        {
+          "type": "figure",
+          "id": "2-14-aquifer-crop-market",
+          "alt": "Negative production externality diagram for the cotton market, where cotton growers pump water from a shared aquifer. Vertical axis: price, costs and benefits. Horizontal axis: quantity of cotton, in tonnes per year; the axis measures the crop, not the water. The demand curve D = MPB = MSB slopes down. The supply curve S = MPC slopes up. MSC runs parallel to and above S = MPC; the vertical gap between them is the external cost of the water each tonne of cotton uses up. The free market settles where S = MPC meets D, at price Pm and quantity Qm. The social optimum is where MSC meets MSB, at the higher price P* and the smaller quantity Q*. Shaded triangle a has corners at the social optimum (Q*, P*), at the point on MSC above Qm and at the market equilibrium (Qm, Pm): it lies between Q* and Qm, below MSC and above MSB, points left to the social optimum, and is the welfare loss from overproducing cotton.",
+          "caption": "Water overused to grow cotton: draw the cotton market, where growers produce Qm, more than Q*."
+        },
+        {
+          "type": "example",
+          "id": "ex-aquifer-crop",
+          "question": "Cotton growers in Tarvala pump water freely from a shared aquifer, and the water table is falling. Using an externalities diagram, explain how this can cause market failure in Tarvala's cotton market. [4]",
+          "steps": [
+            "Draw the market the question names: \"Quantity of cotton\" on the x-axis, not water. Water is an input; its overuse is an external cost of growing cotton.",
+            "Draw the figure: MSC above S = MPC, Pm, Qm, P*, Q* and triangle a. Then write the chain. A correct diagram or an accurate explanation alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "The aquifer is a common pool resource: growers pay nothing for the water, and each litre pumped leaves less for others. Pumping lowers the water table, so neighbours' wells run dry and future growers pay more to pump: an external cost of producing cotton. So MSC lies above S = MPC in the cotton market. Growers ignore this cost and produce Qm, where MPB = MPC, more than the social optimum Q*, where MSB = MSC. Too much cotton is grown and too much water pumped: between Q* and Qm each tonne costs society more than its benefit, a welfare loss (triangle a), so the market fails.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "aquifer is a common pool resource; pumping imposes external costs on other well users and the future; diagram is the cotton market with MSC above S = MPC; Qm of cotton exceeds Q* where MSB = MSC; welfare loss",
+            "requires": [
+              "common pool resource",
+              "external cost",
+              "cotton market",
+              "MSC lies above",
+              "MPC",
+              "Qm",
+              "Q*",
+              "MSB = MSC",
+              "welfare loss"
+            ],
+            "forbids": [
+              "quantity of water",
+              "MSB lies above",
+              "positive externality",
+              "demand shifts"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-forest-10",
+          "question": "Explain how open access to a tropical forest can lead to unsustainable production and market failure. [10]",
+          "steps": [
+            "Plan, terms: common pool resource (rivalrous, non-excludable), sustainability, negative externality of production, market failure.",
+            "Plan, diagram: logging with MSC above S = MPC, Qm greater than Q*, welfare-loss triangle shaded.",
+            "Top band (9–10): theory fully explained, terms used appropriately throughout, and the diagram included and fully explained."
+          ],
+          "answer": "Analysis paragraph: An open forest is non-excludable, so loggers pay nothing for the trees, and rivalrous, because each tree felled leaves fewer for others. Each logger fells until the private benefit of one more tree equals its private cost. But felling releases stored carbon, destroys habitats and raises flood risk downstream: external costs on third parties and future generations. So MSC lies above MPC, and the market fells Qm, more than Q* where MSB = MSC. Every logger reasons the same way, so felling runs ahead of regrowth: unsustainable production, the tragedy of the commons. (Top band: theory and diagram fully explained.)\n\nConclusion: open access removes the price that would ration the forest, so it is overused and the welfare-loss triangle between Q* and Qm shows the market failure. (Top band: the question's demands addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-excludable, rivalrous; loggers fell where private benefit = private cost; external costs so MSC above MPC; Qm > Q*; felling exceeds regrowth, unsustainable; welfare loss, market failure",
+            "requires": [
+              "non-excludable",
+              "rivalrous",
+              "external costs",
+              "MSC lies above MPC",
+              "Q*",
+              "Qm",
+              "unsustainable",
+              "tragedy of the commons",
+              "Conclusion"
+            ],
+            "forbids": [
+              "MSB lies above",
+              "public good",
+              "demand shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-optimum-table",
+          "prompt": "Boats from several ports fish a sea freely. Catch is in thousands of tonnes per year; the rest in dollars per kg. By how many thousand tonnes does the free-market catch exceed the socially optimal catch?\n\n$\\begin{array}{c|c|c|c} \\text{Catch} & \\text{MPB = MSB} & \\text{MPC} & \\text{MSC} \\\\ \\hline 20 & 9 & 3 & 4 \\\\ 30 & 8 & 4 & 5.5 \\\\ 40 & 7 & 5 & 7 \\\\ 50 & 6 & 6 & 8.5 \\\\ 60 & 5 & 7 & 10 \\end{array}$",
+          "hint": "Find where fishers stop, and where society would stop.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "The market catches 50, where MPB = MPC = 6. The optimum is 40, where MSB = MSC = 7. Overfishing is $50 - 40 = 10$ thousand tonnes a year.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "50 - 40",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gap-reading",
+          "prompt": "In the overfishing figure, what does the vertical gap between MSC and S = MPC at Qm measure?",
+          "hint": "MSC and MPC differ by one thing only.",
+          "options": [
+            {
+              "text": "the external cost of the last tonne caught",
+              "correct": true
+            },
+            {
+              "text": "the welfare loss from overfishing",
+              "correct": false
+            },
+            {
+              "text": "the profit on the last tonne caught",
+              "correct": false
+            }
+          ],
+          "explain": "MSC = MPC + external cost, so the gap at any quantity is that tonne's external cost. The welfare loss is the whole triangle a.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the external cost of the last tonne caught"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cooperation",
+      "heading": "Why sustainability needs international cooperation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bluefin tuna swim through many countries' waters. Fish one country saves may be caught by another country's boats."
+        },
+        {
+          "type": "text",
+          "text": "Many sustainability problems are global. The atmosphere, oceans, migrating fish and cross-border rivers are shared by many countries, and so are their external costs: carbon dioxide from anywhere warms the whole planet."
+        },
+        {
+          "type": "text",
+          "text": "A government's laws stop at its border, so only countries acting together can limit total use. That is why international cooperation is essential, and why it is hard:"
+        },
+        {
+          "type": "text",
+          "text": "1. Free riding. A country that cuts its emissions or catch bears the whole cost, but the benefits are shared, so each is tempted to let others cut."
+        },
+        {
+          "type": "text",
+          "text": "2. Different priorities. Low-income countries put growth first and argue that rich countries, which caused most past emissions, should cut more: a value judgement about [[equity|equity]]."
+        },
+        {
+          "type": "text",
+          "text": "3. Unequal costs and benefits. A coal or oil exporter loses more from cutting emissions; a low-lying island gains more."
+        },
+        {
+          "type": "text",
+          "text": "4. Short run against long run. Costs come now; benefits come decades later."
+        },
+        {
+          "type": "text",
+          "text": "5. Sovereignty. Governments resist outside control of their resources, so agreements need consensus and often have weak targets."
+        },
+        {
+          "type": "text",
+          "text": "A signed agreement needs monitoring: checking that each country keeps its promise. Catches at sea and emissions are costly to measure, and countries may under-report."
+        },
+        {
+          "type": "text",
+          "text": "It also needs enforcement: penalising a country that breaks the rules. There is no world government, so penalties are whatever members agree, such as trade restrictions, and a country can simply leave. Agreements as a policy are compared with others in {{lesson:2.15}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-coop-hard",
+          "question": "Explain two reasons why countries find it hard to cooperate to protect a fish stock that migrates through their waters. [4]",
+          "steps": [
+            "Give each reason as a chain: the cause, then why it blocks cooperation."
+          ],
+          "answer": "First, the stock is non-excludable across borders, so a country that cuts its catch bears the cost in lost income, while other countries' boats can catch the fish it saves. Each country is tempted to free ride, so none cuts enough. Second, monitoring is hard because catches are landed at many ports and are difficult to check at sea, and with no world government there may be no penalty for exceeding a share. So no country can trust that others will keep the agreement.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1: non-excludable, the cutting country bears the cost, so free riding; 2: monitoring at sea is hard and no world government enforces, so trust is low",
+            "requires": [
+              "non-excludable",
+              "bears the cost",
+              "free ride",
+              "monitoring",
+              "penalty",
+              "no world government"
+            ],
+            "forbids": [
+              "public good",
+              "non-rivalrous"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-free-ride-table",
+          "prompt": "Five countries share a fishery. Cutting its catch costs a country 8 million euros a year, and each country's cut gives every country 3 million euros a year. Using the table for country A, which choice gives A the highest net gain?\n\n$\\begin{array}{l|c|c} \\text{Situation (millions of euros)} & \\text{A's cost} & \\text{A's benefit} \\\\ \\hline \\text{only A cuts} & 8 & 3 \\\\ \\text{all five cut} & 8 & 15 \\\\ \\text{the other four cut, not A} & 0 & 12 \\\\ \\text{no one cuts} & 0 & 0 \\end{array}$",
+          "hint": "Net gain is benefit minus cost, row by row.",
+          "options": [
+            {
+              "text": "not cutting while the other four cut",
+              "correct": true
+            },
+            {
+              "text": "all five cutting",
+              "correct": false
+            },
+            {
+              "text": "cutting alone",
+              "correct": false
+            },
+            {
+              "text": "no one cutting",
+              "correct": false
+            }
+          ],
+          "explain": "Net gains: $3 - 8 = -5$, $15 - 8 = 7$, $12 - 0 = 12$ and $0$. A does best by free riding. But if every country reasons this way, no one cuts and each gets 0, not 7.",
+          "verify": {
+            "kind": "choice",
+            "truth": "not cutting while the other four cut"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-global-problem",
+          "prompt": "Which problem most needs international cooperation rather than one government's policy?",
+          "hint": "Does the resource, or the harm, cross a border?",
+          "options": [
+            {
+              "text": "a fish stock that migrates through several countries' waters",
+              "correct": true
+            },
+            {
+              "text": "litter in a city's parks",
+              "correct": false
+            },
+            {
+              "text": "noise from a city's airport",
+              "correct": false
+            }
+          ],
+          "explain": "The migrating stock is shared by several countries, so no one government can limit the total catch. The others lie within one country's laws.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a fish stock that migrates through several countries' waters"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-monitoring",
+          "prompt": "Two countries cap their combined catch from a shared lake. Each country's fishers report their own catch, and there is no penalty for exceeding the cap. What is most likely?",
+          "hint": "What happens when cheating is hard to detect and costs nothing?",
+          "options": [
+            {
+              "text": "fishers under-report and the stock keeps falling",
+              "correct": true
+            },
+            {
+              "text": "the stock recovers fast, because a cap was agreed",
+              "correct": false
+            },
+            {
+              "text": "the lake becomes non-rivalrous, because use is capped",
+              "correct": false
+            }
+          ],
+          "explain": "Without independent monitoring and penalties, each side gains by taking more than its share and reporting less, so the agreement changes little.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fishers under-report and the stock keeps falling"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask how far cooperation protects common pool resources. How those answers are marked: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Stakeholders and time. Limits cost fishing towns jobs now; future users gain from a recovered stock."
+        },
+        {
+          "type": "text",
+          "text": "2. Global or local? A resource inside one country can be managed by national rules or [[collective-self-governance|collective self-governance]] ({{lesson:2.15}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Monitoring and enforcement: who checks, and what happens to a rule-breaker? Who should cut first is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "Northern cod, Canada. Years of heavy fishing off Newfoundland, latterly under quotas set by Canada's government, shrank the stock to a tiny fraction of its peak. Canada closed the fishery on 2 July 1992; about 30,000 people in Newfoundland and Labrador lost their jobs, and a commercial cod fishery reopened only in 2024."
+        },
+        {
+          "type": "text",
+          "text": "The Montreal Protocol (1987). Countries agreed to phase out the chemicals that thin the ozone layer. In 2009 it became the first UN treaty ratified by every country. A fund helped developing countries pay the extra costs of switching, and trade in the chemicals with non-members was banned. In 2023 the UN's scientific assessment found the ozone layer on track to recover."
+        },
+        {
+          "type": "text",
+          "text": "The Paris Agreement (2015). Each country sets and reports its own emissions target, with no penalty for missing it. The United States left in 2020, rejoined in 2021 and left again in January 2026."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-p1b",
+          "question": "To what extent is international cooperation essential to prevent the overuse of common pool resources? Use real-world examples. [15]",
+          "steps": [
+            "Plan: define common pool resource and sustainability; draw the overuse diagram (MSC above MPC, Qm greater than Q*). For: global resources, free riding, the Montreal Protocol. Against: resources inside one country; cooperation without enforcement; northern cod, the Paris Agreement.",
+            "Top band (13–15): terms and diagram explained; the paragraph below develops the examples, not just names them; the judgement follows from stated conditions."
+          ],
+          "answer": "Evaluation paragraph: Cooperation is essential when a resource crosses borders, but not enough on its own. The Montreal Protocol worked because a fund helped poorer countries pay the costs of switching and trade with non-members was banned, so free riding was costly. The Paris Agreement has no penalty for missing a target, and the United States has left it twice. However, cooperation is not always the missing piece: the northern cod collapsed in 1992 under quotas set by Canada's own government, so national management can fail too. (Top band: balanced evaluation, examples fully developed.)\n\nJudgement: cooperation is essential for global resources such as the atmosphere and migrating fish, and works only with monitoring, enforcement and help for poorer countries; for resources inside one country, national rules or collective self-governance matter more. (Top band: a supported judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "essential for cross-border resources but not sufficient: Montreal (fund, trade ban) worked, Paris (no penalty, US left) weaker; cod shows national failure; judgement conditional",
+            "requires": [
+              "Montreal Protocol",
+              "free riding",
+              "Paris Agreement",
+              "no penalty",
+              "northern cod",
+              "However",
+              "Judgement",
+              "enforcement"
+            ],
+            "forbids": [
+              "cooperation is always enough",
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-p2g",
+          "question": "\"Lake Varen lies on the border of Ostria and Delmar, and boats from both fish it without licences. Perch catches have fallen 40% in ten years. In 2025 the two governments agreed a joint yearly catch limit, but Delmar has only two patrol boats. Ostrian fishers say the limit will cost jobs; scientists say the stock could recover within five years if the limit holds.\" Drawing on the extract and your knowledge of economics, evaluate whether the joint catch limit will make fishing in Lake Varen sustainable. [15]",
+          "steps": [
+            "Plan: define common pool resource and sustainability; the tragedy of the commons and the overuse diagram; evidence: the 40% fall, two patrol boats, jobs, five-year recovery; evaluation: enforcement, free riding, short against long run.",
+            "Top band (13–15): the extract is used as evidence at each step; the judgement weighs both sides and states what it depends on."
+          ],
+          "answer": "Evaluation paragraph: The 40% fall in catches suggests open access has run the stock down, so a limit that moves the catch towards Q* could make fishing sustainable. However, with only two patrol boats Delmar can't enforce it, so its fishers may free ride and the stock keeps falling. In the short run the limit costs Ostrian jobs, but a recovery within five years would give both countries larger catches in the long run. (Top band: the extract used as evidence.)\n\nJudgement: the limit can make fishing sustainable only if both countries fund enough patrols, penalise boats that break it and set it from scientific estimates of the stock; otherwise it stays an agreement on paper. (Top band: a reasoned judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "40% fall shows depletion; limit moves catch towards Q*; two patrol boats so weak enforcement and free riding; short-run job losses vs long-run recovery; judgement conditional on patrols, penalties, scientific limit",
+            "requires": [
+              "40%",
+              "Q*",
+              "two patrol boats",
+              "enforce",
+              "free ride",
+              "In the short run",
+              "in the long run",
+              "Judgement"
+            ],
+            "forbids": [
+              "the limit will definitely work",
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-agreement-table",
+          "prompt": "Using the table of three invented agreements, which is most likely to cut overuse?\n\n$\\begin{array}{l|c|c|c} \\text{Agreement} & \\text{Cheap substitute?} & \\text{Fund for poorer members?} & \\text{Penalty?} \\\\ \\hline \\text{North Sea Pact} & \\text{no} & \\text{no} & \\text{no} \\\\ \\text{Coolant Accord} & \\text{yes} & \\text{yes} & \\text{trade ban} \\\\ \\text{River Charter} & \\text{no} & \\text{yes} & \\text{no} \\end{array}$",
+          "hint": "Where is keeping the rules cheapest, and breaking them costliest?",
+          "options": [
+            {
+              "text": "the Coolant Accord",
+              "correct": true
+            },
+            {
+              "text": "the North Sea Pact",
+              "correct": false
+            },
+            {
+              "text": "the River Charter",
+              "correct": false
+            }
+          ],
+          "explain": "A cheap substitute and a fund keep compliance cheap, and a trade ban makes free riding costly, as in the Montreal Protocol. The River Charter can't penalise a rule-breaker.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Coolant Accord"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-point",
+          "prompt": "An essay argues: \"The fishery collapsed, so ban all fishing for ever.\" Which reply evaluates this best?",
+          "hint": "Weigh the stakeholders, not just the goal.",
+          "options": [
+            {
+              "text": "a ban costs fishing towns their jobs; a limit the stock can replace may be sustainable at lower cost",
+              "correct": true
+            },
+            {
+              "text": "a ban will fail because fish are a public good",
+              "correct": false
+            },
+            {
+              "text": "a ban is unnecessary because stocks always recover by themselves",
+              "correct": false
+            }
+          ],
+          "explain": "Sustainable use means not using faster than the stock renews, not zero use. Fish are rivalrous, so not a public good, and the northern cod shows collapsed stocks can take decades to recover.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a ban costs fishing towns their jobs; a limit the stock can replace may be sustainable at lower cost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Common pool resource: rivalrous (one user's use leaves less for others) and non-excludable (users can't easily be kept out), so with open access it has no price and is overused, e.g. high-seas fish or groundwater."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: overuse of a common pool resource. Axes Price, costs, benefits and Quantity of the good produced (the fish, or the crop that uses the water); D = MPB = MSB, S = MPC, and MSC above MPC by the external cost. The market produces Qm, more than Q* where MSB = MSC; the welfare-loss triangle lies between Q* and Qm."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tragedy of the commons: under open access each user keeps the whole gain from extra use but shares the cost of a smaller stock, so unless use is limited, the resource is depleted and every user loses."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "International cooperation is needed when a resource or its external costs cross borders. It is hard because countries can free ride, priorities differ, and no world government monitors or enforces agreements."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a common pool resource as just \"overused\" or \"non-excludable\". The 2-mark definition needs both: rivalrous and non-excludable.",
+    "Calling it a public good. A fish caught leaves less for others, so it is rivalrous; public goods are non-rivalrous.",
+    "Calling it a free good because users pay nothing. It is scarce: each unit taken is lost to other users.",
+    "Drawing overuse as a positive externality. It is a negative production externality: MSC above MPC, Qm greater than Q*.",
+    "Labelling the x-axis \"water\" when the question asks about the crop market. Draw the crop market, with the water's overuse as the external cost in MSC.",
+    "Treating a signed agreement as the solution. Without monitoring and enforcement, countries under-report and free ride."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" (4 marks): draw the market the question names, with MSC above S = MPC, Pm, Qm, P*, Q* and the welfare-loss triangle, then write the chain. A diagram or an explanation alone earns at most 2 marks.",
+    "Paper 1 (a) on common pool resources (10 marks): explain both features, the tragedy of the commons and the threat to sustainability, with a negative production externality diagram.",
+    "Paper 1 (b) (15 marks) on cooperation: name real agreements with their years, judge them on monitoring and enforcement, and end with a conditional judgement."
+  ],
+  "readingMinutes": 30
+}

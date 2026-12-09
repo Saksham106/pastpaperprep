@@ -320,23 +320,27 @@
         {
           "type": "check",
           "id": "check-modal-class",
-          "prompt": "What is the modal class of these seedling heights, $h$ cm? $\\begin{array}{c|c} h & f \\\\ \\hline 10 \\le h < 20 & 7 \\\\ 20 \\le h < 30 & 12 \\\\ 30 \\le h < 40 & 15 \\\\ 40 \\le h < 50 & 6 \\end{array}$",
-          "hint": "The answer is a class, not a single number.",
+          "prompt": "The heights, $h$ cm, of $48$ seedlings are shown. $\\begin{array}{c|c} h & f \\\\ \\hline 10 \\le h < 20 & 8 \\\\ 20 \\le h < 30 & 13 \\\\ 30 \\le h < 40 & 11 \\\\ 40 \\le h < 50 & 16 \\end{array}$ Write down the modal class.",
+          "hint": "Check the class widths first. Then compare the frequencies.",
           "options": [
             {
-              "text": "$15$",
+              "text": "$10 \\le h < 20$",
               "correct": false
             },
             {
-              "text": "$35$",
+              "text": "$20 \\le h < 30$",
               "correct": false
             },
             {
               "text": "$30 \\le h < 40$",
+              "correct": false
+            },
+            {
+              "text": "$40 \\le h < 50$",
               "correct": true
             }
           ],
-          "explain": "The highest frequency, $15$, is in $30 \\le h < 40$. Give the class, not its frequency or its mid-interval value."
+          "explain": "The widths are all $10$, so the modal class has the highest frequency, $16$: that is $40 \\le h < 50$. The class $30 \\le h < 40$ holds the median (the $24$th and $25$th heights), not the most heights."
         }
       ]
     },

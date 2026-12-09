@@ -304,6 +304,35 @@
         },
         {
           "type": "check",
+          "id": "check-tree-complete-beads",
+          "prompt": "A bag holds $4$ yellow beads and $7$ white beads. Noor takes one bead without looking, writes down the colour and returns the bead to the bag. Then she takes a second bead. She draws a tree diagram. After a white first bead, which probabilities go on the second branches, $y$ for yellow and $w$ for white?",
+          "hint": "Read whether the first bead goes back. Then count what is in the bag for the second pick.",
+          "options": [
+            {
+              "text": "$y = \\frac{4}{10}, \\; w = \\frac{6}{10}$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\frac{4}{11}, \\; w = \\frac{7}{11}$",
+              "correct": true
+            },
+            {
+              "text": "$y = \\frac{28}{121}, \\; w = \\frac{49}{121}$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\frac{7}{11}, \\; w = \\frac{4}{11}$",
+              "correct": false
+            }
+          ],
+          "explain": "The bead is put back, so the bag again holds $4$ yellow and $7$ white: the second branches are $\\frac{4}{11}$ and $\\frac{7}{11}$, the same as the first. $\\frac{4}{10}$ and $\\frac{6}{10}$ would only be right if the white bead were kept out. $\\frac{28}{121}$ and $\\frac{49}{121}$ are path results: they go at the end of the paths, not on the branches.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{\"y\": Rational(4, 4 + 7), \"w\": Rational(7, 4 + 7)}"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-train-late",
           "prompt": "The probability that Mia's train is late on any day is $0.2$, whatever happened the day before. Find the probability that it is late on exactly one of two days.",
           "hint": "Not late is $1 - 0.2$. Late-then-on-time and on-time-then-late are two paths.",
@@ -420,6 +449,54 @@
           "verify": {
             "kind": "fraction",
             "truth": "Rational(11 + 6 + 15, 11 + 6 + 15 + 8)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-venn-not-t-and-s",
+          "level": "Extended",
+          "question": "For the same club, find $\\mathrm{P}(T' \\cap S)$.",
+          "steps": [
+            "$T'$ means not tennis: everything outside circle $T$.",
+            "$\\cap S$ means they must swim as well: inside circle $S$.",
+            "Outside $T$ but inside $S$ is the swim only region: $15$ members.",
+            "So the probability is $\\frac{15}{40}$. Divide top and bottom by $5$."
+          ],
+          "answer": "$\\mathrm{P}(T' \\cap S) = \\frac{3}{8}$",
+          "verify": {
+            "kind": "fraction",
+            "truth": "Rational(15, 11 + 6 + 15 + 8)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-venn-t-or-not-s",
+          "level": "Extended",
+          "prompt": "For the same club, find $\\mathrm{P}(T \\cup S')$.",
+          "hint": "Find the regions in $S'$ first, then add any part of circle $T$ not yet included. Count each region once.",
+          "options": [
+            {
+              "text": "$\\frac{9}{10}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{11}{40}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5}{8}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{19}{40}$",
+              "correct": false
+            }
+          ],
+          "explain": "$S'$ is tennis only ($11$) and outside both circles ($8$). Circle $T$ adds the overlap ($6$). So $11 + 6 + 8 = 25$, and $\\frac{25}{40} = \\frac{5}{8}$. $\\frac{9}{10}$ adds the totals $17 + 19 = 36$ and counts the $11$ tennis-only members twice. $\\frac{11}{40}$ is $\\mathrm{P}(T \\cap S')$, and $\\frac{19}{40}$ is $\\mathrm{P}(S')$ alone.",
+          "verify": {
+            "kind": "fraction",
+            "truth": "Rational(11 + 6 + 8, 11 + 6 + 15 + 8)"
           }
         }
       ]
@@ -583,5 +660,5 @@
     "\"Work out the probability\": write the multiplication, such as $\\frac{5}{8} \\times \\frac{5}{8}$, before the answer. It can earn a method mark.",
     "Give a probability as a fraction, decimal or percentage, never as a ratio such as $3 : 8$."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 21
 }

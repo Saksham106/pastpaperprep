@@ -13,6 +13,8 @@ export type PricingAccount = {
   manualAccess: boolean;
   /** End of the current exam pass (ISO), or null. */
   examPassUntil: string | null;
+  /** The banks in a current bank-by-bank exam pass (absent for All Access or no pass): what "Add to your pass" adds to. */
+  examPassBankIds?: BankSlug[];
   /** "Ask a parent to pay" is switched on (PARENT_PAY_LINK_ENABLED); display only. */
   parentPay?: boolean;
 };
@@ -40,6 +42,7 @@ export function resolvePricingAccount(entitlements: readonly PricingEntitlementR
     .filter((row) => (row.productId === "exam_pass_banks" || row.productId === "exam_pass_all") && row.expiresAt)
     .map((row) => row.expiresAt as string)
     .sort();
+  const passBanks = currentEntitlements.filter((row) => row.productId === "exam_pass_banks" && row.selectedBankIds?.length);
   return {
     authenticated: true,
     hasPaidAccess,
@@ -49,6 +52,7 @@ export function resolvePricingAccount(entitlements: readonly PricingEntitlementR
     complimentaryAccess,
     manualAccess: !activeStripeAccess && manualAccess,
     examPassUntil: passEnds.at(-1) ?? null,
+    ...(passBanks.length === 1 ? { examPassBankIds: [...passBanks[0].selectedBankIds!].sort() as BankSlug[] } : {}),
   };
 }
 
@@ -79,6 +83,8 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
   const examPassUntil = body.examPassUntil === undefined || body.examPassUntil === null ? null
     : typeof body.examPassUntil === "string" && Number.isFinite(Date.parse(body.examPassUntil)) ? body.examPassUntil : undefined;
   if (examPassUntil === undefined) return null;
+  const examPassBankIds = body.examPassBankIds === undefined ? undefined : strings(body.examPassBankIds, BANK_ID);
+  if (examPassBankIds === null) return null;
   if (!ownedBankIds || !currentPlanNames || !currentPlanProductIds || flags.some((flag) => typeof flag !== "boolean")) return null;
   return {
     authenticated: body.authenticated as boolean,
@@ -89,6 +95,7 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
     complimentaryAccess: body.complimentaryAccess as boolean,
     manualAccess: body.manualAccess as boolean,
     examPassUntil,
+    ...(examPassBankIds?.length ? { examPassBankIds: examPassBankIds as BankSlug[] } : {}),
     ...(body.parentPay === true ? { parentPay: true } : {}),
   };
 }

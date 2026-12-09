@@ -678,24 +678,28 @@
         },
         {
           "type": "check",
-          "id": "check-ambiguous-count",
-          "prompt": "How many different triangles have $\\hat{A} = 40^{\\circ}$, $a = 7$ and $b = 9$?",
-          "hint": "Find $\\sin B$, then test both $B$ and $180^{\\circ} - B$ against the angle sum.",
+          "id": "check-ambiguous-one-triangle",
+          "prompt": "In triangle ABC, $\\hat{A} = 50^{\\circ}$, $\\text{BC} = 9$ cm and $\\text{AC} = 7$ cm. Find all possible values of $\\hat{B}$, to 3 s.f.",
+          "hint": "Find $\\sin B$ with the sine rule. Then test each candidate for $\\hat{B}$ against the angle sum with $\\hat{A}$.",
           "options": [
             {
-              "text": "$2$",
+              "text": "$\\hat{B} \\approx 36.6^{\\circ} \\text{ or } \\hat{B} \\approx 143^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\hat{B} \\approx 36.6^{\\circ}$",
               "correct": true
             },
             {
-              "text": "$1$",
+              "text": "$\\hat{B} \\approx 80.0^{\\circ} \\text{ or } \\hat{B} \\approx 100^{\\circ}$",
               "correct": false
             },
             {
-              "text": "$0$",
+              "text": "$\\hat{B} \\approx 53.4^{\\circ}$",
               "correct": false
             }
           ],
-          "explain": "$\\sin B = \\frac{9\\sin 40^{\\circ}}{7} = 0.826\\ldots$, so $B = 55.7\\ldots^{\\circ}$ or $124.2\\ldots^{\\circ}$. Since $40^{\\circ} + 124.2\\ldots^{\\circ} < 180^{\\circ}$, both work: two triangles."
+          "explain": "BC faces $\\hat{A}$ and AC faces $\\hat{B}$, so $\\sin B = \\frac{7\\sin 50^{\\circ}}{9} = 0.595\\ldots$. The candidates are $36.57\\ldots^{\\circ}$ and $143.43\\ldots^{\\circ}$, but $50^{\\circ} + 143.43\\ldots^{\\circ} > 180^{\\circ}$, so only one triangle exists. Giving both angles loses the final mark; $80.0^{\\circ}$ or $100^{\\circ}$ comes from pairing the sides with the wrong angles."
         },
         {
           "type": "check",

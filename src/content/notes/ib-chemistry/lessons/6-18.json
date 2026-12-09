@@ -292,7 +292,7 @@
         },
         {
           "type": "text",
-          "text": "The carbocation is trigonal planar, so the nucleophile can attack either face. SN1 is not stereospecific: a reactant that is chiral at the reacting carbon gives both enantiomers."
+          "text": "The carbocation is trigonal planar, so the nucleophile attacks either face with equal probability. SN1 is not stereospecific: a single enantiomer, chiral at the reacting carbon, gives a racemic mixture ({{lesson:3.8}}), equal amounts of both enantiomers. A racemic mixture is optically inactive: the two rotations cancel."
         },
         {
           "type": "example",
@@ -368,6 +368,35 @@
           "verify": {
             "kind": "choice",
             "truth": "The C–X bond breaks to give a carbocation"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sn1-racemic",
+          "prompt": "A single enantiomer of 3-chloro-3-methylhexane is hydrolysed by aqueous hydroxide ions. Which describes the product?",
+          "hint": "Classify the halogenoalkane first. Then ask what shape the intermediate has, if there is one.",
+          "options": [
+            {
+              "text": "A racemic mixture, which does not rotate plane-polarized light",
+              "correct": true
+            },
+            {
+              "text": "A single enantiomer with inverted configuration, which is optically active",
+              "correct": false
+            },
+            {
+              "text": "Equal amounts of both enantiomers, which rotate plane-polarized light",
+              "correct": false
+            },
+            {
+              "text": "A single enantiomer with the same configuration, which is optically active",
+              "correct": false
+            }
+          ],
+          "explain": "The reacting carbon is tertiary, so the mechanism is SN1. The planar carbocation is attacked equally from both faces, giving equal amounts of both enantiomers; their rotations cancel. A single inverted enantiomer is the SN2 result, for a primary or secondary carbon.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A racemic mixture, which does not rotate plane-polarized light"
           }
         }
       ]
@@ -592,18 +621,31 @@
         },
         {
           "type": "check",
-          "id": "check-br-i-gap",
-          "prompt": "Using section 12, by how many $\\pu{kJ mol-1}$ is C–Br stronger than C–I?",
-          "hint": "Look up both and subtract.",
-          "answer": {
-            "value": 57,
-            "tolerance": 0
-          },
-          "explain": "$285 - 228 = 57$. So bromoalkanes react more slowly than iodoalkanes.",
+          "id": "check-precipitate-order",
+          "prompt": "1-Chlorobutane, 1-bromobutane and 1-iodobutane are warmed in separate tubes with aqueous silver nitrate in ethanol. Water hydrolyses each one, and the halide ion released forms a silver halide precipitate. In which order do the precipitates appear, first to last, and why?",
+          "hint": "The precipitate appears as fast as the C–X bond breaks. Which property of the bond controls that?",
+          "options": [
+            {
+              "text": "Iodo, bromo, chloro: the C–I bond is the weakest",
+              "correct": true
+            },
+            {
+              "text": "Chloro, bromo, iodo: the C–Cl bond is the most polar",
+              "correct": false
+            },
+            {
+              "text": "Iodo, bromo, chloro: the C–I bond is the most polar",
+              "correct": false
+            },
+            {
+              "text": "All at once: all three are primary and react by SN2",
+              "correct": false
+            }
+          ],
+          "explain": "The C–X bond breaks in the rate-determining step, and C–I is the weakest ($\\pu{228 kJ mol-1}$ against $\\pu{285}$ for C–Br and $\\pu{324}$ for C–Cl), so iodide forms first. C–Cl is the most polar, but polarity does not set the order. Same mechanism does not mean the same rate.",
           "verify": {
-            "kind": "numeric",
-            "truth": "BE('C-Br') - BE('C-I')",
-            "dp": 0
+            "kind": "choice",
+            "truth": "Iodo, bromo, chloro: the C–I bond is the weakest"
           }
         }
       ]
@@ -620,7 +662,7 @@
         },
         {
           "type": "fact",
-          "text": "SN1 (tertiary): slow C–X heterolysis to a planar carbocation, then fast attack.",
+          "text": "SN1 (tertiary): slow C–X heterolysis to a planar carbocation, then fast attack from either face, so a chiral reactant gives a racemic mixture.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -650,5 +692,5 @@
     "\"Deduce\" from rate data: give each order, the rate equation, then SN1 or SN2.",
     "\"Predict and explain\" rates: give RI > RBr > RCl, quote section 12 bond enthalpies and link them to activation energy."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

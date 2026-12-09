@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.15",
+  "slug": "encryption-and-digital-certificates",
+  "title": "Encryption and digital certificates",
+  "level": "SL",
+  "topic": 2,
+  "summary": "[[encryption|Encryption]] turns readable data into ciphertext that only someone with the right key can read. [[symmetric-encryption|Symmetric encryption]] uses one shared key; [[asymmetric-encryption|asymmetric encryption]] uses a [[public-key|public key]] and a [[private-key|private key]]. A [[digital-certificate|digital certificate]] proves whose public key is whose, and good key management keeps the whole system secure.",
+  "goals": [
+    {
+      "text": "Describe how encryption turns plaintext into ciphertext with an algorithm and a key, and what it does and doesn't protect against.",
+      "bullets": [
+        "A2.4.4"
+      ]
+    },
+    {
+      "text": "Distinguish symmetric and asymmetric encryption by their keys, how keys are shared, and speed.",
+      "bullets": [
+        "A2.4.4"
+      ]
+    },
+    {
+      "text": "Explain which key encrypts and which decrypts in asymmetric encryption, for a secret message and for a digital signature.",
+      "bullets": [
+        "A2.4.4"
+      ]
+    },
+    {
+      "text": "Describe how a [[digital-certificate|digital certificate]] and a [[certificate-authority|certificate authority]] help set up a secure network connection.",
+      "bullets": [
+        "A2.4.4"
+      ]
+    },
+    {
+      "text": "Explain why key management matters: generating, sharing, storing, changing and revoking keys.",
+      "bullets": [
+        "A2.4.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "symmetric vs asymmetric encryption",
+    "public key and private key",
+    "what is a digital certificate",
+    "certificate authority",
+    "encryption key management",
+    "how does HTTPS encryption work"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-https-adds",
+      "prompt": "A website moves from HTTP to [[https|HTTPS]]. What does HTTPS add?",
+      "hint": "Think about the padlock in the address bar.",
+      "options": [
+        {
+          "text": "encryption of the data and a check of the server's identity",
+          "correct": true
+        },
+        {
+          "text": "faster loading of each page",
+          "correct": false
+        },
+        {
+          "text": "a fixed IP address for the website",
+          "correct": false
+        },
+        {
+          "text": "compression of every image",
+          "correct": false
+        }
+      ],
+      "explain": "HTTPS is HTTP over TLS, which encrypts the data and lets the browser check the server's certificate. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "encryption of the data and a check of the server's identity"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-vpn-data",
+      "prompt": "A worker on hotel Wi-Fi connects to her office network through a [[virtual-private-network|VPN]]. What happens to her data as it crosses the internet?",
+      "hint": "What makes a VPN safer than plain hotel Wi-Fi?",
+      "options": [
+        {
+          "text": "it is encrypted between her laptop and the VPN server",
+          "correct": true
+        },
+        {
+          "text": "it can no longer be captured by anyone",
+          "correct": false
+        },
+        {
+          "text": "it travels faster than without the VPN",
+          "correct": false
+        },
+        {
+          "text": "it is deleted once the office has read it",
+          "correct": false
+        }
+      ],
+      "explain": "A VPN encrypts the traffic in a tunnel to the VPN server; packets can still be captured but not read. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is encrypted between her laptop and the VPN server"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "encryption",
+      "heading": "Encryption: plaintext, ciphertext and keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every sorter who handles a postcard can read it. Data crossing a network is the same: anyone on a shared link, such as café Wi-Fi, can copy it."
+        },
+        {
+          "type": "definition",
+          "term": "encryption",
+          "statement": "The process of converting plaintext (readable data) into ciphertext (scrambled, unreadable data) using an encryption algorithm and a key, so that only someone with the correct key can decrypt it back into the original data.",
+          "plain": "Locking data so that only the holder of the right key can read it."
+        },
+        {
+          "type": "text",
+          "text": "The algorithm is the method, and it is usually public. The key is a secret value that controls how the algorithm scrambles this message. With a long key, knowing the algorithm doesn't help an attacker."
+        },
+        {
+          "type": "text",
+          "text": "Decryption reverses the process. The ciphertext and the correct key go into the decryption algorithm, and the original plaintext comes out."
+        },
+        {
+          "type": "text",
+          "text": "A toy example. The shift cipher's algorithm is \"move each letter forward through the alphabet\", and the key is how many places. With key 3, A becomes D, so PLAN becomes SODQ. To decrypt, move each letter back 3 places."
+        },
+        {
+          "type": "text",
+          "text": "Real algorithms, such as AES, use keys of 128 bits or more, but the roles are the same. This protects data inside a [[virtual-private-network|VPN]] ({{lesson:2.1}}) and on [[https|HTTPS]] pages ({{lesson:2.3}})."
+        },
+        {
+          "type": "text",
+          "text": "[[encryption|Encryption]] protects confidentiality. It doesn't stop interception: an attacker can still capture the packets, but sees only ciphertext."
+        },
+        {
+          "type": "text",
+          "text": "Key length. An attacker without the key can try every possible key, a brute-force attack. A key of $n$ bits has $2^{n}$ possible values, so each extra bit doubles the work. A 128-bit key has $2^{128}$ values, far too many to try."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-encryption-wifi",
+          "question": "A fitness app sends each user's heart-rate readings from their phone to the company's server. Many users connect through public Wi-Fi. Describe how encryption is used to protect the readings during transmission. [3]",
+          "steps": [
+            "Start at the phone: what goes into the encryption algorithm, and what comes out?",
+            "Say what someone who intercepts the packets on public Wi-Fi gets, and why it is no use to them.",
+            "Finish at the server: how does it get the readings back?"
+          ],
+          "answer": "On the phone, the readings (plaintext) and a key go into an encryption algorithm, which turns them into ciphertext before they are sent. If the packets are intercepted on the public Wi-Fi, the attacker gets only ciphertext, which cannot be understood without the key. When the server receives the ciphertext, it decrypts it with the correct key back into the original readings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plaintext and key go into an algorithm to give ciphertext; intercepted ciphertext can't be understood without the key; the server decrypts it with the correct key",
+            "requires": [
+              "plaintext",
+              "key",
+              "algorithm",
+              "ciphertext",
+              "intercepted",
+              [
+                "cannot be understood",
+                "can't be understood",
+                "cannot read",
+                "can't read"
+              ],
+              "decrypts"
+            ],
+            "forbids": [
+              "prevents interception",
+              "stops the packets being captured",
+              "cannot be intercepted",
+              "decrypts it with the public key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shift-decrypt",
+          "prompt": "The shift cipher above, used with key 4, produced the ciphertext GEX. What was the plaintext?",
+          "hint": "Decrypting undoes the encryption, using the same number of places.",
+          "options": [
+            {
+              "text": "CAT",
+              "correct": true
+            },
+            {
+              "text": "KIB",
+              "correct": false
+            },
+            {
+              "text": "DBU",
+              "correct": false
+            }
+          ],
+          "explain": "Move each letter back 4: G to C, E to A, X to T. KIB moves forward, encrypting again. DBU uses key 3.",
+          "verify": {
+            "kind": "choice",
+            "truth": "CAT"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-space",
+          "prompt": "A cheap smart lock uses a 12-bit key. An attacker tries every possible key. At most, how many keys must they try?",
+          "hint": "How many different values can a pattern of $n$ bits hold?",
+          "answer": {
+            "value": 4096,
+            "tolerance": 0
+          },
+          "explain": "12 bits give $2^{12} = 4096$ different keys, and in the worst case the right one is the last tried. That is why real keys are 128 bits or more.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**12",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "symmetric-asymmetric",
+      "heading": "Symmetric and asymmetric encryption",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A house key locks and unlocks the front door, so everyone who needs to get in must be given a copy. A post box is different: anyone can drop a letter in, but only the owner's key opens it."
+        },
+        {
+          "type": "definition",
+          "term": "symmetric encryption",
+          "statement": "Encryption in which the same secret key is used both to encrypt and to decrypt the data, so the sender and the receiver must each hold a copy of that key.",
+          "plain": "One shared key locks and unlocks."
+        },
+        {
+          "type": "text",
+          "text": "[[symmetric-encryption|Symmetric encryption]] is fast, so it suits large amounts of data: files, video and whole network sessions. The shift cipher is symmetric, and so is AES."
+        },
+        {
+          "type": "text",
+          "text": "The problem is sharing the key. It must reach the receiver without anyone else seeing it. If it is sent across the network unprotected, an attacker can capture it and decrypt everything it protects."
+        },
+        {
+          "type": "definition",
+          "term": "asymmetric encryption",
+          "statement": "Encryption that uses a pair of mathematically linked keys, a public key and a private key: data encrypted with one key of the pair can be decrypted only with the other.",
+          "plain": "Two different keys: one locks, the other unlocks."
+        },
+        {
+          "type": "definition",
+          "term": "public key",
+          "statement": "The key of an asymmetric key pair that its owner shares openly; anyone can use it to encrypt data for the owner, or to check the owner's digital signature.",
+          "plain": "The open slot of the post box."
+        },
+        {
+          "type": "definition",
+          "term": "private key",
+          "statement": "The key of an asymmetric key pair that its owner keeps secret and never shares; the owner uses it to decrypt data encrypted with their public key, and to create digital signatures.",
+          "plain": "The only key that opens the post box."
+        },
+        {
+          "type": "text",
+          "text": "Working out a private key from its public key is practically impossible, so the public key can be published anywhere. RSA is a well-known asymmetric algorithm."
+        },
+        {
+          "type": "text",
+          "text": "Sending a secret message with [[asymmetric-encryption|asymmetric encryption]]:"
+        },
+        {
+          "type": "text",
+          "text": "1. Ben generates a key pair, keeps the [[private-key|private key]] and publishes the [[public-key|public key]]."
+        },
+        {
+          "type": "text",
+          "text": "2. Ana encrypts her message with Ben's public key and sends the ciphertext."
+        },
+        {
+          "type": "text",
+          "text": "3. Ben decrypts it with his private key, which never leaves him."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-two-kinds",
+          "alt": "Two rows of boxes, each showing data being encrypted and then decrypted. Top row, in a dashed frame labelled Symmetric encryption: Plaintext, an arrow right to Encrypt, an arrow right to Ciphertext, an arrow right to Decrypt, and an arrow right to Plaintext. Above Encrypt, a box labelled Shared secret key has an arrow down into it. Above Decrypt, a box labelled Copy of the same key has an arrow down into it. Bottom row, in a dashed frame labelled Asymmetric encryption: the same chain of boxes and arrows, with a box labelled Receiver's public key above Encrypt and a box labelled Receiver's private key above Decrypt, each with an arrow down into it.",
+          "caption": "Symmetric: one key, shared. Asymmetric: the receiver's public key locks, and only the receiver's private key unlocks."
+        },
+        {
+          "type": "text",
+          "text": "Asymmetric encryption solves the key-sharing problem, because nothing secret is ever sent. But its algorithms are much slower than symmetric ones, so it isn't used to encrypt large amounts of data."
+        },
+        {
+          "type": "text",
+          "text": "Using both. Real systems use asymmetric cryptography only to share a short, newly made symmetric key, called a session key, safely. In one simple method, used by older versions of TLS, the browser encrypts the session key with the server's public key. Then the fast symmetric session key encrypts everything else."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-sym-asym",
+          "question": "Distinguish between symmetric and asymmetric encryption. [3]",
+          "steps": [
+            "Make each difference one sentence, naming both kinds with \"whereas\".",
+            "Cover the keys, how the key is shared, and speed."
+          ],
+          "answer": "Symmetric encryption uses the same key to encrypt and to decrypt, whereas asymmetric encryption uses a public key to encrypt and a different, private key to decrypt. In symmetric encryption the secret key must be sent to the receiver securely, whereas in asymmetric encryption only the public key is shared, so no secret key travels across the network. Symmetric encryption is fast, so it suits large amounts of data, whereas asymmetric encryption is much slower.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same key vs public/private pair; secret key must be shared vs only the public key shared; symmetric fast, asymmetric slow",
+            "requires": [
+              "whereas",
+              "same key",
+              "public key",
+              "private key",
+              "securely",
+              [
+                "slower",
+                "much slower"
+              ]
+            ],
+            "forbids": [
+              "private key is shared",
+              "symmetric encryption is slower",
+              "asymmetric encryption is faster"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-asym-file",
+          "question": "Priya wants to send a confidential file to Tom using asymmetric encryption. Describe how the file is encrypted and decrypted. [3]",
+          "steps": [
+            "Whose key pair is used? The file is for Tom.",
+            "Say which of his keys encrypts, and which decrypts."
+          ],
+          "answer": "Priya obtains Tom's public key, which Tom has shared openly. She encrypts the file with Tom's public key and sends the ciphertext to him. Tom decrypts it with his private key, which only he holds, so no one else can read the file.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Priya uses Tom's public key to encrypt; Tom decrypts with his own private key, which only he has",
+            "requires": [
+              "Tom's public key",
+              "encrypts",
+              "his private key",
+              [
+                "only he holds",
+                "only he has"
+              ]
+            ],
+            "forbids": [
+              "Priya's private key",
+              "decrypts it with Tom's public key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-attacker-public-key",
+          "prompt": "Omar publishes his public key. An attacker captures a message that Zara encrypted with that key, and the attacker also has a copy of Omar's public key. Can the attacker read the message?",
+          "hint": "In asymmetric encryption, which key undoes what the public key did?",
+          "options": [
+            {
+              "text": "no, only Omar's private key can decrypt it",
+              "correct": true
+            },
+            {
+              "text": "yes, the key that encrypted it can also decrypt it",
+              "correct": false
+            },
+            {
+              "text": "yes, because the public key is not secret",
+              "correct": false
+            },
+            {
+              "text": "no, because encrypted messages cannot be captured",
+              "correct": false
+            }
+          ],
+          "explain": "Only Omar's private key decrypts it. One key doing both jobs is symmetric encryption, knowing the public key doesn't help, and the message was captured.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no, only Omar's private key can decrypt it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-video-encryption",
+          "prompt": "A video service encrypts each film as it streams it to a viewer. Which choice suits encrypting the film itself?",
+          "hint": "Which kind handles lots of data quickly?",
+          "options": [
+            {
+              "text": "symmetric encryption with a session key",
+              "correct": true
+            },
+            {
+              "text": "asymmetric encryption with the viewer's public key",
+              "correct": false
+            },
+            {
+              "text": "asymmetric encryption with the viewer's private key",
+              "correct": false
+            },
+            {
+              "text": "no encryption, because a film is not personal data",
+              "correct": false
+            }
+          ],
+          "explain": "Symmetric encryption is fast enough for bulk data, so the film is encrypted with a session key. Asymmetric encryption is too slow for this, and the service never has the viewer's private key. Paid content still needs protecting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "symmetric encryption with a session key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "certificates",
+      "heading": "Digital certificates and secure connections",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anyone can hand you a public key and say it is your bank's. If it is really an attacker's, you would encrypt your data so that only the attacker could read it."
+        },
+        {
+          "type": "text",
+          "text": "Signing. The key pair also works the other way round. The owner uses their private key to make a digital signature from a document. Anyone can check the signature with the matching public key. If the document was changed, or signed with a different private key, the check fails."
+        },
+        {
+          "type": "definition",
+          "term": "digital certificate",
+          "statement": "An electronic document, issued and digitally signed by a certificate authority, that binds a public key to the identity of its owner, such as a website's domain name, for a stated period of time.",
+          "plain": "An ID card for a public key."
+        },
+        {
+          "type": "definition",
+          "term": "certificate authority (CA)",
+          "statement": "A trusted organisation that checks the identity of an applicant, then issues and digitally signs certificates, and revokes them if they can no longer be trusted.",
+          "plain": "The passport office for public keys."
+        },
+        {
+          "type": "text",
+          "text": "A website's certificate holds its domain name, its public key, the name of the [[certificate-authority|certificate authority]] that issued it, the dates it is valid between, and the CA's digital signature. Browsers and operating systems come with a built-in list of trusted CAs and their public keys."
+        },
+        {
+          "type": "text",
+          "text": "How a secure connection starts:"
+        },
+        {
+          "type": "text",
+          "text": "1. The browser asks the server for a secure connection, and the server sends its [[digital-certificate|digital certificate]]."
+        },
+        {
+          "type": "text",
+          "text": "2. The browser checks the CA's signature using that CA's public key from its list. It also checks that the domain name matches the address and that the certificate is in date and not revoked."
+        },
+        {
+          "type": "text",
+          "text": "3. If any check fails, the browser warns the user. If all pass, it trusts that the public key really belongs to the server."
+        },
+        {
+          "type": "text",
+          "text": "4. The server proves it holds the matching private key, and the two sides use asymmetric cryptography to set up a symmetric session key. Everything after that is encrypted with the session key. TLS is the [[protocol|protocol]] that runs these steps for HTTPS."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-certificate-check",
+          "alt": "Flowchart. Start box: Browser asks for a secure connection. An arrow points down to an input/output box: Server sends its digital certificate. An arrow points down to a decision: Signed by a trusted CA, right domain, in date, not revoked? The No exit points right to an end box: Warn the user, not secure. The Yes exit points down to a process box: Set up a symmetric session key. An arrow points down to a process box: Encrypt all data with the session key. An arrow points down to an end box: Secure session."
+        },
+        {
+          "type": "example",
+          "id": "ex-certificate-role",
+          "question": "A student logs in to a school's online library over HTTPS. Describe the role of the library server's digital certificate in setting up the secure connection. [4]",
+          "steps": [
+            "Start with what the server sends, and when.",
+            "Say what the browser checks, and with which key.",
+            "Say what a successful check proves, and what happens next."
+          ],
+          "answer": "At the start of the connection, the server sends its digital certificate to the student's browser. The browser checks the certificate authority's signature using the CA's public key, and checks that the certificate matches the library's domain and is in date. If the checks pass, the browser trusts that the public key in the certificate really belongs to the library server. That key is then used to set up a symmetric session key, which encrypts the rest of the session.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "server sends certificate; browser verifies CA signature with CA's public key, domain and dates; proves the public key belongs to the server; used to set up a session key that encrypts the session",
+            "requires": [
+              [
+                "sends its digital certificate",
+                "sends the certificate"
+              ],
+              "CA's public key",
+              "domain",
+              "really belongs",
+              "session key"
+            ],
+            "forbids": [
+              "CA's private key to check",
+              "certificate encrypts the data"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-ca",
+          "question": "Explain why a browser should not simply trust a public key that a website sends on its own, without a certificate. [3]",
+          "steps": [
+            "What could an attacker send instead?",
+            "What would happen to data the browser encrypts with that key?",
+            "How does a certificate fix this?"
+          ],
+          "answer": "Anyone can make a key pair and claim that its public key belongs to a well-known website. If an attacker sends their own public key, the browser would encrypt data that the attacker can decrypt with their private key. A certificate signed by a trusted certificate authority shows that the public key really belongs to that website.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "anyone can make a key pair and claim it; data encrypted for the attacker's key can be read by them; a CA-signed certificate binds the key to the site",
+            "requires": [
+              "anyone can make a key pair",
+              [
+                "attacker can decrypt",
+                "the attacker can decrypt"
+              ],
+              [
+                "certificate authority",
+                "CA"
+              ],
+              "belongs to"
+            ],
+            "forbids": [
+              "public key can decrypt"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-verify-signature-key",
+          "prompt": "A software company signs each update it releases. Which key does a laptop use to check an update's signature?",
+          "hint": "Who made the signature, and which of their keys can anyone have?",
+          "options": [
+            {
+              "text": "the software company's public key",
+              "correct": true
+            },
+            {
+              "text": "the software company's private key",
+              "correct": false
+            },
+            {
+              "text": "the laptop's own private key",
+              "correct": false
+            },
+            {
+              "text": "a symmetric session key",
+              "correct": false
+            }
+          ],
+          "explain": "The company signs with its private key, which never leaves it, so anyone checks with its public key. The laptop's keys made no signature, and a session key is a shared secret.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the software company's public key"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-padlock-proves",
+          "prompt": "A browser shows that a shop's website has a valid certificate. What does this prove?",
+          "hint": "What does a certificate bind together?",
+          "options": [
+            {
+              "text": "the public key belongs to the owner of that domain name",
+              "correct": true
+            },
+            {
+              "text": "the shop is honest and safe to buy from",
+              "correct": false
+            },
+            {
+              "text": "the website contains no malware",
+              "correct": false
+            },
+            {
+              "text": "nobody can capture the packets sent to the shop",
+              "correct": false
+            }
+          ],
+          "explain": "A certificate binds a public key to a domain. It says nothing about honesty or malware, and packets can still be captured, though not read.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the public key belongs to the owner of that domain name"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also meet countermeasures built on these ideas, such as SSL/TLS certificates, and the attacks they stop, such as man-in-the-middle.",
+          "lesson": "2.14"
+        }
+      ]
+    },
+    {
+      "id": "key-management",
+      "heading": "Key management",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A strong lock is useless if the key is left under the doormat. Encryption is only as secure as the way its keys are handled."
+        },
+        {
+          "type": "text",
+          "text": "Key management means creating, sharing, storing, changing and destroying keys securely through their whole life."
+        },
+        {
+          "type": "text",
+          "text": "Generating. Keys must be long and random, so they can't be guessed or found by brute force."
+        },
+        {
+          "type": "text",
+          "text": "Sharing. Secret and private keys are never sent in plaintext. Symmetric keys are shared using asymmetric cryptography, and public keys are shared in certificates."
+        },
+        {
+          "type": "text",
+          "text": "Storing. Keys are kept encrypted or in secure hardware, apart from the data they protect, and only the people and programs that need them can reach them."
+        },
+        {
+          "type": "text",
+          "text": "Changing. Keys are replaced regularly, and each session gets a new session key. Then one stolen key exposes only a limited amount of data."
+        },
+        {
+          "type": "text",
+          "text": "Revoking and destroying. A leaked key is revoked at once; for a website, the CA revokes the certificate. Old keys are destroyed only once no stored data needs them: a lost key with no backup copy means that data can never be decrypted."
+        },
+        {
+          "type": "text",
+          "text": "Symmetric keys are also hard to manage in large groups. Every pair of people needs its own shared key, so $n$ people need $\\frac{n(n-1)}{2}$ keys. With asymmetric encryption, each person needs just one key pair."
+        },
+        {
+          "type": "example",
+          "id": "ex-key-management-why",
+          "question": "A clinic encrypts its patient records. Explain the significance of encryption key management for the clinic. [3]",
+          "steps": [
+            "What can someone do if they obtain the key?",
+            "How should the key be stored and changed?",
+            "What happens if the key is lost?"
+          ],
+          "answer": "The encryption is only as secure as the key, because anyone who obtains the key can decrypt every patient record. So the key must be stored securely, apart from the records, and changed regularly so that a leaked key exposes less data. The key must also be backed up securely, because if it is lost, the clinic can never decrypt its own records again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "anyone with the key reads every record; store securely apart from data and change regularly; a lost key means the records can't be decrypted",
+            "requires": [
+              "anyone who obtains the key",
+              "stored securely",
+              "changed regularly",
+              "lost"
+            ],
+            "forbids": [
+              "the algorithm must be kept secret"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-laptop-key",
+          "question": "A school encrypts the drive of each of its 150 staff laptops. To keep things simple, the technician plans to use one symmetric key for every laptop and to keep it in a spreadsheet on the shared staff drive. Evaluate this plan. [6]",
+          "steps": [
+            "Give the plan's strengths first: why is one key attractive?",
+            "Then its weaknesses: what happens if the key leaks, and how likely is a leak?",
+            "End with a judgement and a better plan that keeps the strength."
+          ],
+          "answer": "Using one symmetric key is simple, and the technician can quickly unlock any laptop whose owner is locked out. Symmetric encryption is also fast, so the laptops stay responsive. However, if that one key leaks, the data on every laptop can be decrypted, not just one. Keeping the key in a spreadsheet on the shared drive makes a leak likely, because every member of staff who can open the drive can read it. When a teacher leaves, the key would have to be changed on all 150 laptops. On balance, the plan is not acceptable: each laptop should have its own key, kept in a secure, access-controlled key store, which keeps quick recovery but limits the damage of a leak.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strengths: simple, quick recovery, fast; weaknesses: one leak exposes every laptop, spreadsheet readable by all staff, changing it means every laptop; judgement: per-laptop keys in a secure store",
+            "requires": [
+              "simple",
+              "fast",
+              "every laptop",
+              "spreadsheet",
+              [
+                "teacher leaves",
+                "leaves"
+              ],
+              "on balance",
+              "its own key"
+            ],
+            "forbids": [
+              "asymmetric encryption is faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pairwise-keys",
+          "prompt": "Nine researchers each want a private channel with every other researcher, using symmetric encryption. Each pair shares its own key. How many different keys are needed?",
+          "hint": "Count the pairs. The pair Ana–Ben and the pair Ben–Ana share one key.",
+          "answer": {
+            "value": 36,
+            "tolerance": 0
+          },
+          "explain": "Each of the 9 people pairs with 8 others, giving $9 \\times 8 = 72$, but that counts every pair twice: $\\frac{72}{2} = 36$ keys.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9*8/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stolen-private-key",
+          "prompt": "A web server's private key has been stolen. What should the website's owner do first?",
+          "hint": "Which key is now useless, and who must stop trusting it?",
+          "options": [
+            {
+              "text": "have the CA revoke the certificate and generate a new key pair",
+              "correct": true
+            },
+            {
+              "text": "keep using the certificate until it expires, because it is still in date",
+              "correct": false
+            },
+            {
+              "text": "replace only the public key and keep the old private key",
+              "correct": false
+            },
+            {
+              "text": "email every user the new private key",
+              "correct": false
+            }
+          ],
+          "explain": "The attacker can now pose as the server, so the old certificate must be revoked and a new pair made. The dates don't matter, the keys are a matched pair, and a private key is never sent.",
+          "verify": {
+            "kind": "choice",
+            "truth": "have the CA revoke the certificate and generate a new key pair"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Symmetric encryption: one shared secret key encrypts and decrypts; fast, so used for bulk data, but the key must reach the receiver securely. Asymmetric encryption: a public and private key pair; much slower, but no secret key is sent."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To send someone a confidential message, encrypt it with the receiver's public key; only the receiver's private key decrypts it. A digital signature is made with the signer's private key and checked with their public key."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Encryption turns plaintext into ciphertext using an algorithm and a key; only someone with the correct key can decrypt it. It doesn't stop data being intercepted, only being read."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Digital certificate: signed by a certificate authority (CA); binds a public key to its owner (for a website, its domain) until an expiry date. The browser checks the CA's signature with the CA's public key. It proves who owns the key, not that the owner is honest."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Secure connection (HTTPS with TLS): the server's certificate is checked, asymmetric cryptography sets up a symmetric session key, and the session key encrypts the data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Key management: generate long random keys, share them securely, store them protected and apart from the data, change them regularly, revoke leaked keys at once. A stolen key exposes the data; a lost key with no backup copy means it can never be decrypted."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying encryption stops data being intercepted. The data can still be captured; encryption makes it unreadable without the correct key.",
+    "Describing encryption as just \"scrambling\". Name the plaintext, algorithm, key, ciphertext and decryption with the correct key.",
+    "Encrypting a secret message with the sender's own private key. Encrypt with the receiver's public key, so only the receiver's private key can decrypt it.",
+    "Writing that HTTPS encrypts all its data asymmetrically. That is too slow; asymmetric cryptography only sets up the symmetric session key that encrypts the data.",
+    "Thinking a valid certificate means a website is trustworthy. It proves only who owns the public key; a scam site can have one too."
+  ],
+  "examTips": [
+    "\"Describe how encryption protects data in transmission\" (Paper 1, section A): plaintext and a key go into an algorithm, intercepted ciphertext can't be understood, and the receiver decrypts it with the key. \"Explain the need\" versions start with the risk of interception.",
+    "\"Distinguish between\" symmetric and asymmetric encryption: name both in every point with \"whereas\": how many keys, how the key is shared, and speed.",
+    "\"Explain the role of a digital certificate\": say who signs it (a CA), what it binds (a public key to a domain), what the browser checks, and what follows (a session key encrypts the data).",
+    "Case-study and \"evaluate\" questions about keys (Paper 1, section B): weigh convenience against what a stolen or lost key would cost, then give a justified judgement."
+  ],
+  "readingMinutes": 30
+}

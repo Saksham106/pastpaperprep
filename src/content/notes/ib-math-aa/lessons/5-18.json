@@ -407,6 +407,24 @@
           "video": null
         },
         {
+          "type": "text",
+          "text": "Exams often ask when the growth is fastest. The rate $kn(a - n)$ is a quadratic in $n$ that opens downwards (for $k > 0$), with roots $0$ and $a$. So it is greatest halfway between them, at $n = \\frac{a}{2}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-logistic-fastest",
+          "question": "For the rumour model, $\\frac{\\mathrm{d}N}{\\mathrm{d}t} = 0.002N(500 - N)$ and $N = \\frac{500}{1 + 9\\mathrm{e}^{-t}}$. Find the exact time when the rumour is spreading fastest.",
+          "steps": [
+            "The rate is $R = 0.002N(500 - N) = 0.002\\left(500N - N^{2}\\right)$, a function of $N$.",
+            "Differentiate with respect to $N$: $\\frac{\\mathrm{d}R}{\\mathrm{d}N} = 0.002(500 - 2N)$. This is $0$ when $N = 250$.",
+            "$\\frac{\\mathrm{d}^{2}R}{\\mathrm{d}N^{2}} = -0.004 < 0$, so $N = 250$ gives the greatest rate.",
+            "Solve $\\frac{500}{1 + 9\\mathrm{e}^{-t}} = 250$: $1 + 9\\mathrm{e}^{-t} = 2$, so $\\mathrm{e}^{-t} = \\frac{1}{9}$ and $\\mathrm{e}^{t} = 9$.",
+            "Take natural logs: $t = \\ln 9$. That is about $2.20$ days, when half the school has heard."
+          ],
+          "answer": "$t = \\ln 9$",
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-logistic-value",
           "prompt": "The equation $\\frac{\\mathrm{d}n}{\\mathrm{d}t} = 0.1n(10 - n)$, with $n = 2$ when $t = 0$, has a solution of the form $n = \\frac{10}{1 + B\\mathrm{e}^{-t}}$. Find $n$ when $t = 1$. Give your answer to 3 s.f.",
@@ -416,6 +434,17 @@
             "tolerance": 0.005
           },
           "explain": "$2 = \\frac{10}{1 + B}$ gives $B = 4$. Then $n = \\frac{10}{1 + 4\\mathrm{e}^{-1}} \\approx 4.05$."
+        },
+        {
+          "type": "check",
+          "id": "check-logistic-fastest",
+          "prompt": "A population $P$ satisfies $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 0.0004P(2000 - P)$, with $P = 200$ when $t = 0$. Its solution has the form $P = \\frac{2000}{1 + B\\mathrm{e}^{-0.8t}}$. Find the time when the population is growing fastest. Give your answer to 3 s.f.",
+          "hint": "Treat the rate as a function of $P$ and find the $P$ that makes it greatest. Then find $B$ and solve for $t$.",
+          "answer": {
+            "value": 2.75,
+            "tolerance": 0.005
+          },
+          "explain": "$0.0004P(2000 - P)$ is a downward quadratic in $P$, greatest at $P = 1000$. From $200 = \\frac{2000}{1 + B}$, $B = 9$. Then $1 + 9\\mathrm{e}^{-0.8t} = 2$ gives $t = \\frac{\\ln 9}{0.8} \\approx 2.75$. Setting $\\frac{\\mathrm{d}P}{\\mathrm{d}t} = 0$ instead finds $P = 2000$, the limit, which the population never reaches."
         }
       ]
     },
@@ -638,6 +667,49 @@
             "tolerance": 0.005
           },
           "explain": "$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{x}y\\right) = 1$, so $\\mathrm{e}^{x}y = x + C$, and $C = 2$. Then $y = (x + 2)\\mathrm{e}^{-x}$, and $y = 3\\mathrm{e}^{-1} \\approx 1.10$ at $x = 1$."
+        },
+        {
+          "type": "text",
+          "text": "When $P(x) = \\frac{k}{x}$, the factor simplifies with log laws: $\\mathrm{e}^{\\int \\frac{k}{x}\\,\\mathrm{d}x} = \\mathrm{e}^{k\\ln\\lvert x\\rvert} = \\lvert x\\rvert^{k}$. If the question says $x > 0$, this is just $x^{k}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-if-power-x",
+          "question": "Solve $x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 2y = x^{3}$ for $x > 0$, given that $y = 1$ when $x = 1$.",
+          "steps": [
+            "Divide by $x$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + \\frac{2}{x}y = x^{2}$, so $P(x) = \\frac{2}{x}$.",
+            "The integrating factor is $\\mathrm{e}^{\\int \\frac{2}{x}\\,\\mathrm{d}x} = \\mathrm{e}^{2\\ln x} = \\mathrm{e}^{\\ln\\left(x^{2}\\right)} = x^{2}$. No modulus is needed, since $x > 0$.",
+            "Multiply through: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^{2}y\\right) = x^{4}$. Check: $x^{2}\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 2xy$ is $x$ times the original left side.",
+            "Integrate: $x^{2}y = \\frac{x^{5}}{5} + C$.",
+            "At $x = 1$: $1 = \\frac{1}{5} + C$, so $C = \\frac{4}{5}$. Divide by $x^{2}$, including the constant."
+          ],
+          "answer": "$y = \\frac{x^{3}}{5} + \\frac{4}{5x^{2}}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-if-reciprocal",
+          "prompt": "Find the integrating factor for $x\\frac{\\mathrm{d}y}{\\mathrm{d}x} - y = x^{2}$, where $x > 0$.",
+          "hint": "Get $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ on its own first. Then integrate $P(x)$ and simplify with a log law.",
+          "options": [
+            {
+              "text": "$x$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{e}^{-x}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{x}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\ln x$",
+              "correct": false
+            }
+          ],
+          "explain": "Dividing by $x$ gives $\\frac{\\mathrm{d}y}{\\mathrm{d}x} - \\frac{1}{x}y = x$, so $P(x) = -\\frac{1}{x}$ and $I(x) = \\mathrm{e}^{-\\ln x} = \\frac{1}{x}$. Skipping the division gives $P = -1$ and $\\mathrm{e}^{-x}$. Losing the minus sign gives $x$, and $-\\ln x$ is only the exponent."
         }
       ]
     },

@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.3",
+  "slug": "entity-relationship-diagrams",
+  "title": "Entity relationship diagrams",
+  "level": "SL",
+  "topic": 3,
+  "summary": "An [[entity-relationship-diagram|entity relationship diagram (ERD)]] is the plan for a database: a box for each [[entity|entity]] and a line for each [[relationship|relationship]]. The labels at the ends of each line show [[cardinality|cardinality]] (one or many) and [[modality|modality]] (optional or mandatory). You build one from a scenario's rules, and replace each [[many-to-many-relationship|many-to-many relationship]] with a linking entity before the tables are made.",
+  "goals": [
+    {
+      "text": "Explain why a designer draws an ERD before building a database's tables.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    },
+    {
+      "text": "Identify the entities in a scenario and the relationships between them.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    },
+    {
+      "text": "Work out the cardinality of a relationship by asking \"how many?\" from each side.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    },
+    {
+      "text": "Describe the modality at each end of a relationship: optional or mandatory.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    },
+    {
+      "text": "Resolve a many-to-many relationship with a linking entity.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    },
+    {
+      "text": "Construct an ERD for a scenario, showing cardinality and modality.",
+      "bullets": [
+        "A3.2.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "ER diagram",
+    "how to draw an ERD",
+    "cardinality and modality",
+    "crow's foot notation",
+    "one-to-many relationship",
+    "many-to-many linking table"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-fk-side",
+      "prompt": "A company stores BRANCH(BranchID, Town) and EMPLOYEE(EmployeeID, Name). One branch has many employees, and each employee works at one branch. Where should the foreign key go?",
+      "hint": "Which record has only one partner to point to: an employee's, or a branch's?",
+      "options": [
+        {
+          "text": "BranchID in EMPLOYEE",
+          "correct": true
+        },
+        {
+          "text": "EmployeeID in BRANCH",
+          "correct": false
+        },
+        {
+          "text": "both IDs in both tables",
+          "correct": false
+        },
+        {
+          "text": "Town in EMPLOYEE",
+          "correct": false
+        }
+      ],
+      "explain": "Each employee has one branch, so a BranchID field in EMPLOYEE records it: the foreign key goes on the many side. EmployeeID in BRANCH would allow one employee per branch, and Town is not a key. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "BranchID in EMPLOYEE"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-conceptual",
+      "prompt": "A designer's first sketch shows only the things a system stores and how they link, with no data types and no particular database software in mind. Which schema is this?",
+      "hint": "Which level is furthest from how the data is actually stored?",
+      "options": [
+        {
+          "text": "the conceptual schema",
+          "correct": true
+        },
+        {
+          "text": "the logical schema",
+          "correct": false
+        },
+        {
+          "text": "the physical schema",
+          "correct": false
+        }
+      ],
+      "explain": "A [[conceptual-schema|conceptual schema]] shows only entities and how they relate. The logical schema adds tables, fields and keys; the physical schema adds how one database system stores them. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the conceptual schema"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-an-erd-shows",
+      "heading": "What an ERD shows and why it matters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike repair shop wants a database for its customers, their bikes and the repair jobs. Before anyone builds a table, the designer sketches what the shop must track and how those things connect."
+        },
+        {
+          "type": "definition",
+          "term": "entity relationship diagram (ERD)",
+          "statement": "A diagram of a database design that shows its entities, the relationships between them, and the cardinality and modality of each relationship.",
+          "plain": "A map of the things a system stores and how they are linked."
+        },
+        {
+          "type": "text",
+          "text": "In an [[entity-relationship-diagram|ERD]], each [[entity|entity]] is a box with its name in capitals, such as CUSTOMER. Each [[relationship|relationship]] is a line between two boxes, usually labelled with a verb such as \"owns\"."
+        },
+        {
+          "type": "text",
+          "text": "The marks at each end of a line say how many can be linked: 1 means one and M means many. The next two sections explain them."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-bike-shop",
+          "alt": "An entity relationship diagram with three boxes in a row, left to right: CUSTOMER, BIKE and REPAIR JOB. A line labelled owns joins CUSTOMER to BIKE; it is marked 1 at the CUSTOMER end and M at the BIKE end. A line labelled needs joins BIKE to REPAIR JOB; it is marked 1 at the BIKE end and M at the REPAIR JOB end.",
+          "caption": "The bike shop's ERD. One customer owns many bikes, and one bike can need many repair jobs."
+        },
+        {
+          "type": "text",
+          "text": "An ERD drawn early usually leaves out [[attribute|attributes]], or shows only the key ones, so the structure stands out. Drawn this way, it pictures the [[conceptual-schema|conceptual schema]] from {{lesson:3.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Designers draw the ERD before the tables, for four reasons."
+        },
+        {
+          "type": "text",
+          "text": "Organised. Each entity becomes a table and each relationship is stored through a foreign key, so the ERD is the plan for the tables."
+        },
+        {
+          "type": "text",
+          "text": "Efficient. A good ERD gives each fact one home, in its entity's table. No fact is stored twice, so no space is wasted and no copies disagree."
+        },
+        {
+          "type": "text",
+          "text": "Tailored. The lines record this business's own rules, such as whether a bike can need many repair jobs. Different rules give a different ERD from the same entities."
+        },
+        {
+          "type": "text",
+          "text": "Shared. A client can check a simple picture and spot a wrong rule before any table exists, while it is cheap to change."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-erd",
+          "question": "Explain two reasons why a designer draws an ERD before building the tables of a database. [4]",
+          "steps": [
+            "Each reason needs a point and its effect, one sentence each: 2 marks per reason.",
+            "Reason one: checking with the client, so mistakes are found early. Reason two: the ERD maps onto the tables, so the design is organised."
+          ],
+          "answer": "An ERD shows every entity and how they relate, so the designer can check the design with the client. A wrong or missing rule is then found before any tables exist, when it is cheap to fix. An ERD also maps straight onto the database, because each entity becomes a table and each relationship is stored through a foreign key. So the tables are built in an organised way, with each fact stored once rather than repeated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "check with client; errors found before tables exist, cheaply; entity -> table and relationship -> foreign key; organised, each fact stored once",
+            "requires": [
+              [
+                "check the design with the client"
+              ],
+              [
+                "before any tables exist"
+              ],
+              [
+                "cheap"
+              ],
+              [
+                "each entity becomes a table"
+              ],
+              [
+                "foreign key"
+              ],
+              [
+                "stored once",
+                "not repeated"
+              ]
+            ],
+            "forbids": [
+              "the ERD stores the data"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-festival-attribute",
+          "prompt": "A music festival's app stores each band's name and genre, each stage's name and capacity, and every performance: which band plays on which stage, and at what start time. Which of these is an attribute, not an entity?",
+          "hint": "Which one is a single fact about something else, rather than a thing with facts of its own?",
+          "options": [
+            {
+              "text": "the start time of a performance",
+              "correct": true
+            },
+            {
+              "text": "the band",
+              "correct": false
+            },
+            {
+              "text": "the stage",
+              "correct": false
+            },
+            {
+              "text": "the performance",
+              "correct": false
+            }
+          ],
+          "explain": "The start time describes one performance, so it is an attribute: a field of PERFORMANCE. A band, a stage and a performance each have several facts of their own, so each gets a box.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the start time of a performance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cardinality",
+      "heading": "Cardinality: one or many",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a school, each student uses one locker, each tutor group holds many students, and a student can join many clubs. How many can link to how many is part of the design."
+        },
+        {
+          "type": "definition",
+          "term": "cardinality",
+          "statement": "The maximum number of instances of one entity that can be linked to one instance of another entity, read in each direction. It makes a relationship one-to-one (1:1), one-to-many (1:M) or many-to-many (M:N).",
+          "plain": "The answer to \"at most how many?\" from each side of a link."
+        },
+        {
+          "type": "text",
+          "text": "Find the [[cardinality|cardinality]] with two questions, one from each side. For one student, how many lockers? One. For one locker, how many students? One. So STUDENT to LOCKER is one-to-one."
+        },
+        {
+          "type": "text",
+          "text": "Write each answer next to the entity it counts, at the far end of the line. For one tutor group, how many students? Many, so M goes next to STUDENT. For one student, how many tutor groups? One, so 1 goes next to TUTOR GROUP."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-school-cardinality",
+          "alt": "Three separate pairs of boxes, one pair per row, each joined by a line. Top row: STUDENT on the left and LOCKER on the right, joined by a line labelled uses, marked 1 at the STUDENT end and 1 at the LOCKER end. Middle row: TUTOR GROUP on the left and STUDENT on the right, joined by a line labelled contains, marked 1 at the TUTOR GROUP end and M at the STUDENT end. Bottom row: STUDENT on the left and CLUB on the right, joined by a line labelled joins, marked M at the STUDENT end and N at the CLUB end.",
+          "caption": "Three school relationships. Each mark counts the entity it sits next to. M and N both mean many."
+        },
+        {
+          "type": "text",
+          "text": "Never decide from one sentence. \"A student joins many clubs\" sounds one-to-many. The other question, how many students per club, also gives many, so STUDENT to CLUB is many-to-many."
+        },
+        {
+          "type": "text",
+          "text": "When the tables are built, a one-to-many line puts a [[foreign-key|foreign key]] in the table on the many side ({{lesson:3.1}}). A one-to-one line can put it on either side. A many-to-many line needs an extra step, shown below."
+        },
+        {
+          "type": "example",
+          "id": "ex-cinema-cardinality",
+          "question": "A cinema company owns several cinemas. Each cinema has several screens, and each screen is inside exactly one cinema. State the cardinality of the relationship between CINEMA and SCREEN, and justify it. [2]",
+          "steps": [
+            "For one cinema, how many screens? Many. For one screen, how many cinemas? Exactly one.",
+            "Many one way and one the other: one-to-many. The justification names both directions."
+          ],
+          "answer": "The relationship is one-to-many. One cinema has many screens, whereas each screen belongs to exactly one cinema.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one-to-many; one cinema many screens; each screen one cinema",
+            "requires": [
+              "one-to-many",
+              [
+                "many screens"
+              ],
+              [
+                "each screen belongs to exactly one cinema"
+              ]
+            ],
+            "forbids": [
+              "many-to-many",
+              "one-to-one"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ferry-erd",
+          "question": "A ferry company records CAPTAIN, SHIP and SAILING. Each ship makes many sailings, and each sailing uses one ship. Each ship has one permanent captain, and each captain commands only that ship. Construct an ERD for CAPTAIN, SHIP and SAILING that shows cardinality. [3]",
+          "steps": [
+            "CAPTAIN and SHIP. One ship per captain, and one captain per ship: one-to-one, with 1 at each end.",
+            "SHIP and SAILING. One ship has many sailings, so M goes next to SAILING. One sailing has one ship, so 1 goes next to SHIP.",
+            "The scenario links CAPTAIN to SAILING only through SHIP, so draw no line between them.",
+            "Marks: one for the three named entities, and one for each correct relationship."
+          ],
+          "answer": "The ERD has three boxes: CAPTAIN, SHIP and SAILING. CAPTAIN to SHIP is one-to-one, with 1 at each end. SHIP to SAILING is one-to-many, with 1 at the SHIP end and M at the SAILING end.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three entities; CAPTAIN-SHIP 1:1; SHIP-SAILING 1:M with M at SAILING",
+            "requires": [
+              [
+                "CAPTAIN, SHIP and SAILING"
+              ],
+              [
+                "CAPTAIN to SHIP is one-to-one"
+              ],
+              [
+                "SHIP to SAILING is one-to-many"
+              ],
+              [
+                "M at the SAILING end"
+              ]
+            ],
+            "forbids": [
+              "M at the SHIP end",
+              "CAPTAIN to SAILING"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-m-end",
+          "prompt": "A publisher's ERD links AUTHOR and NOVEL. Under its rules, each novel has exactly one author, and an author can write many novels. Where is the M written?",
+          "hint": "The M counts something. For one author, how many of what?",
+          "options": [
+            {
+              "text": "at the NOVEL end of the line",
+              "correct": true
+            },
+            {
+              "text": "at the AUTHOR end of the line",
+              "correct": false
+            },
+            {
+              "text": "at both ends of the line",
+              "correct": false
+            },
+            {
+              "text": "in the middle, beside the verb",
+              "correct": false
+            }
+          ],
+          "explain": "One author has many novels, so M sits next to NOVEL, the entity it counts. M next to AUTHOR would give a novel many authors, and M at both ends would be many-to-many. The middle holds the verb.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at the NOVEL end of the line"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-profiles",
+          "prompt": "A streaming service lets each subscriber create up to five viewing profiles. Each profile belongs to one subscriber. What is the cardinality of the SUBSCRIBER to PROFILE relationship?",
+          "hint": "Cardinality only records one or many. Which is \"up to five\"?",
+          "options": [
+            {
+              "text": "one-to-many",
+              "correct": true
+            },
+            {
+              "text": "one-to-one",
+              "correct": false
+            },
+            {
+              "text": "many-to-many",
+              "correct": false
+            },
+            {
+              "text": "none, because a limit of five can't be shown",
+              "correct": false
+            }
+          ],
+          "explain": "Any maximum above one counts as many, so one subscriber has many profiles, and each profile has one subscriber: one-to-many. One-to-one ignores the extra profiles, and many-to-many needs a shared profile. The limit of five is a separate rule the database checks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one-to-many"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modality",
+      "heading": "Modality: must or may",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new student may not have a locker yet, but every student must be in a tutor group. Both lines say one, so cardinality alone can't show the difference."
+        },
+        {
+          "type": "definition",
+          "term": "modality",
+          "statement": "Whether an instance of an entity must be linked to at least one instance of the other entity in a relationship (mandatory, a minimum of one) or need not be (optional, a minimum of zero).",
+          "plain": "The answer to \"can it be none?\" from each side of a link."
+        },
+        {
+          "type": "text",
+          "text": "So each end of a line carries two facts. [[modality|Modality]] is the minimum, 0 or 1. Cardinality is the maximum, 1 or many."
+        },
+        {
+          "type": "text",
+          "text": "These notes write both as minimum..maximum, next to the entity being counted. So 0..M reads \"zero or more\", and 1..1 reads \"exactly one\"."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Label} & \\text{Meaning} & \\text{Crow's foot symbols} \\\\ \\hline \\text{0..1} & \\text{zero or one} & \\text{ring and bar} \\\\ \\text{1..1} & \\text{exactly one} & \\text{two bars} \\\\ \\text{0..M} & \\text{zero or more} & \\text{ring and crow's foot} \\\\ \\text{1..M} & \\text{one or more} & \\text{bar and crow's foot} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Many textbooks and mark schemes use crow's foot notation instead. A crow's foot (a three-pronged fork) means many, a bar across the line means one, and a ring means zero. The symbol touching the box is the maximum; the one farther along the line is the minimum."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-school-modality",
+          "alt": "An entity relationship diagram with three boxes in a row, left to right: LOCKER, STUDENT and TUTOR GROUP. A line labelled uses joins STUDENT to LOCKER; it is marked 0..1 at the STUDENT end and 0..1 at the LOCKER end. A line labelled is in joins STUDENT to TUTOR GROUP; it is marked 1..M at the STUDENT end and 1..1 at the TUTOR GROUP end.",
+          "caption": "The school with modality added. Each label is minimum..maximum for the entity it sits next to."
+        },
+        {
+          "type": "text",
+          "text": "Read one end at a time. 0..1 next to LOCKER: a student has zero or one locker, so having one is optional. 0..1 next to STUDENT on that line: a locker may stand empty."
+        },
+        {
+          "type": "text",
+          "text": "1..M next to STUDENT on the other line: a group has one or more students. 1..1 next to TUTOR GROUP: every student is in exactly one group, which is mandatory."
+        },
+        {
+          "type": "example",
+          "id": "ex-car-hire-modality",
+          "question": "A car-hire firm stores CUSTOMER and RENTAL. A customer can register before hiring any car, and may make many rentals over time. Every rental is made by exactly one registered customer. Describe the cardinality and modality of the relationship between CUSTOMER and RENTAL. [4]",
+          "steps": [
+            "Cardinality. One customer, many rentals; one rental, one customer. So one-to-many.",
+            "Next to RENTAL: can a customer have no rentals? Yes, they can register first. Minimum 0, so 0..M.",
+            "Next to CUSTOMER: can a rental have no customer? No. Minimum 1, so 1..1.",
+            "Write four points, one per sentence, each tied to a rule in the scenario."
+          ],
+          "answer": "The relationship is one-to-many. One customer can make many rentals, but each rental is made by only one customer. A customer may have no rentals yet, so the link is optional for a customer: 0..M next to RENTAL. Every rental must have exactly one customer, so the link is mandatory for a rental: 1..1 next to CUSTOMER.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1:M; one customer many rentals, each rental one customer; optional 0..M next to RENTAL; mandatory 1..1 next to CUSTOMER",
+            "requires": [
+              "one-to-many",
+              [
+                "each rental is made by only one customer"
+              ],
+              [
+                "optional"
+              ],
+              [
+                "0..M next to RENTAL"
+              ],
+              [
+                "mandatory"
+              ],
+              [
+                "1..1 next to CUSTOMER"
+              ]
+            ],
+            "forbids": [
+              "1..M next to RENTAL",
+              "many-to-many"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-journalist-label",
+          "prompt": "A newspaper stores JOURNALIST and ARTICLE. A newly hired journalist may not have published any articles yet; others have published many. Every article is written by exactly one journalist. Which label goes next to ARTICLE?",
+          "hint": "This label counts articles for one journalist. What is the fewest, and what is the most?",
+          "options": [
+            {
+              "text": "zero or more, 0..M",
+              "correct": true
+            },
+            {
+              "text": "one or more, 1..M",
+              "correct": false
+            },
+            {
+              "text": "exactly one, 1..1",
+              "correct": false
+            },
+            {
+              "text": "zero or one, 0..1",
+              "correct": false
+            }
+          ],
+          "explain": "For one journalist, the fewest articles is zero (a new hire) and the most is many: 0..M. 1..M forgets the new hire, 1..1 is the label next to JOURNALIST, and 0..1 caps a journalist at one article.",
+          "verify": {
+            "kind": "choice",
+            "truth": "zero or more, 0..M"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-change-label",
+          "prompt": "In a shop's ERD, the label next to ORDER on the CUSTOMER to ORDER line changes from 0..M to 1..M. What has changed?",
+          "hint": "Compare the two labels part by part: which number moved?",
+          "options": [
+            {
+              "text": "the modality: every customer must now have at least one order",
+              "correct": true
+            },
+            {
+              "text": "the cardinality: a customer can now have many orders",
+              "correct": false
+            },
+            {
+              "text": "both the cardinality and the modality",
+              "correct": false
+            },
+            {
+              "text": "nothing, because both labels mean many",
+              "correct": false
+            }
+          ],
+          "explain": "Only the minimum changed, from 0 to 1, and the minimum is the modality: an order is now mandatory for every customer. The maximum is M in both, so the cardinality is unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the modality: every customer must now have at least one order"
+          }
+        }
+      ]
+    },
+    {
+      "id": "many-to-many",
+      "heading": "Resolving many-to-many relationships",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The school wants to record which students are in which clubs. A foreign key field holds one value in each record, so where can the link go?"
+        },
+        {
+          "type": "definition",
+          "term": "many-to-many relationship",
+          "statement": "A relationship in which one instance of each entity can be linked to many instances of the other entity.",
+          "plain": "Many on both sides, like students and clubs."
+        },
+        {
+          "type": "text",
+          "text": "Put ClubID in STUDENT, and each student can join only one club. Put StudentID in CLUB, and each club has one member. Adding fields Club1, Club2 and Club3 caps the number of clubs and makes searching hard."
+        },
+        {
+          "type": "text",
+          "text": "The fix is a linking entity between the two, here MEMBERSHIP. Each membership record pairs one student with one club. The [[many-to-many-relationship|many-to-many relationship]] becomes two one-to-many relationships, and both M ends sit next to the linking entity."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-club-link",
+          "alt": "Two versions of the same design, one above the other. Top, in a frame labelled Many-to-many: a STUDENT box on the left and a CLUB box on the right, joined by one line labelled joins, marked M at the STUDENT end and N at the CLUB end. Bottom, in a frame labelled Resolved with a linking entity: STUDENT on the left, MEMBERSHIP in the centre and CLUB on the right. The MEMBERSHIP box lists StudentID (PK, FK), ClubID (PK, FK) and DateJoined. A line labelled has joins STUDENT to MEMBERSHIP, marked 1 at the STUDENT end and M at the MEMBERSHIP end. A line labelled has joins CLUB to MEMBERSHIP, marked 1 at the CLUB end and M at the MEMBERSHIP end.",
+          "caption": "Top: the many-to-many relationship as first drawn. Bottom: the same design resolved, ready to become three tables."
+        },
+        {
+          "type": "text",
+          "text": "The linking table holds both foreign keys. Together they usually form its [[composite-key|composite key]], because a student joins each club only once. It can also hold facts about the pairing itself, such as the date that student joined that club."
+        },
+        {
+          "type": "example",
+          "id": "ex-recipe-link",
+          "question": "A recipe website stores RECIPE and INGREDIENT. A recipe uses many ingredients, and one ingredient appears in many recipes. Explain how a designer should resolve this relationship before building the tables, and where the amount of each ingredient in a recipe is stored. [4]",
+          "steps": [
+            "Both \"how many?\" questions give many, so it is many-to-many, which a single foreign key can't store.",
+            "The fix is a linking entity, giving two one-to-many relationships.",
+            "The amount depends on both the recipe and the ingredient, so it belongs to the pairing."
+          ],
+          "answer": "The relationship is many-to-many, and a foreign key field holds only one value, so neither table can store the link. The designer adds a linking entity, RECIPE ITEM, with one record for each ingredient used in each recipe. This gives two one-to-many relationships, from RECIPE and from INGREDIENT, with both many ends at RECIPE ITEM. The amount depends on both the recipe and the ingredient, so it is stored in RECIPE ITEM.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "M:N; a foreign key holds one value; linking entity gives two 1:M with many ends at it; amount stored in the linking entity",
+            "requires": [
+              "many-to-many",
+              [
+                "holds only one value"
+              ],
+              [
+                "linking entity"
+              ],
+              [
+                "two one-to-many relationships"
+              ],
+              [
+                "both many ends at RECIPE ITEM"
+              ],
+              [
+                "stored in RECIPE ITEM"
+              ]
+            ],
+            "forbids": [
+              "stored in INGREDIENT"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some questions give the tables instead of a scenario. Then read each relationship from the [[foreign-key|foreign keys]]. A table that holds another table's primary key is normally on the many side, because many of its records can store the same value."
+        },
+        {
+          "type": "example",
+          "id": "ex-gym-tables",
+          "question": "A gym's database has three tables: TRAINER(TrainerID, Name), SESSION(SessionID, TrainerID, MemberID, Date) and MEMBER(MemberID, Name). The first field of each table is its primary key. Describe the relationships between the three tables. [3]",
+          "steps": [
+            "Find the keys that appear in a second table. TrainerID and MemberID are both foreign keys in SESSION.",
+            "Each session record stores one TrainerID, but the same TrainerID can appear in many session records. So SESSION is on the many side; the same goes for MemberID.",
+            "Two one-to-many lines meet at SESSION, so it is a linking entity: TRAINER and MEMBER are many-to-many through it.",
+            "Marks: one for each one-to-many relationship, one for the many-to-many link."
+          ],
+          "answer": "TRAINER to SESSION is one-to-many, because each session stores one TrainerID, but one trainer can run many sessions. MEMBER to SESSION is one-to-many, because each session stores one MemberID, but one member can book many sessions. So TRAINER and MEMBER are many-to-many, linked through SESSION.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "TRAINER-SESSION 1:M; MEMBER-SESSION 1:M; TRAINER and MEMBER M:N through SESSION",
+            "requires": [
+              [
+                "TRAINER to SESSION is one-to-many"
+              ],
+              [
+                "MEMBER to SESSION is one-to-many"
+              ],
+              [
+                "TRAINER and MEMBER are many-to-many"
+              ],
+              [
+                "through SESSION"
+              ]
+            ],
+            "forbids": [
+              "TRAINER to MEMBER is one-to-many",
+              "SESSION to TRAINER is one-to-many"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-casting",
+          "prompt": "A film database links ACTOR and FILM through a linking entity, CASTING. Each actor plays one character in each film they appear in, and an actor can play different characters in different films. Where should the character's name be stored?",
+          "hint": "Does the character depend on the actor alone, the film alone, or the pair?",
+          "options": [
+            {
+              "text": "in CASTING",
+              "correct": true
+            },
+            {
+              "text": "in ACTOR",
+              "correct": false
+            },
+            {
+              "text": "in FILM",
+              "correct": false
+            },
+            {
+              "text": "in both ACTOR and FILM",
+              "correct": false
+            }
+          ],
+          "explain": "The character depends on both the actor and the film, so it belongs to their pairing, CASTING. In ACTOR it allows one character per actor for every film; in FILM, one character per film. Storing it in both repeats data and still doesn't link each character to its actor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in CASTING"
+          }
+        }
+      ]
+    },
+    {
+      "id": "constructing",
+      "heading": "Constructing an ERD from a scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions describe a business in a few sentences and ask you to construct its ERD. A fixed routine stops you missing a line."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the entities: the things the scenario keeps several facts about. Draw a box for each and name it."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a line only between pairs the scenario links, and label it with a verb. Add no links it doesn't state."
+        },
+        {
+          "type": "text",
+          "text": "3. For each line, ask \"how many?\" from both sides. Write 1 or M next to the entity each answer counts."
+        },
+        {
+          "type": "text",
+          "text": "4. If modality is asked for, ask \"can it be none?\" at each end, and put 0 or 1 in front: 0..M, 1..1."
+        },
+        {
+          "type": "text",
+          "text": "5. Replace each many-to-many line with a linking entity and two one-to-many lines, with both M ends next to the linking entity."
+        },
+        {
+          "type": "text",
+          "text": "6. Check that every box has a name and every line has a label at both ends."
+        },
+        {
+          "type": "example",
+          "id": "ex-climbing-erd",
+          "question": "A climbing centre runs courses. Each course is led by one instructor. An instructor can lead several courses, but a newly hired instructor may not lead any yet. A course is advertised before anyone enrols, and can take many climbers. A person is added as a climber when they enrol on their first course, and can then enrol on many more. Construct an ERD for INSTRUCTOR, COURSE and CLIMBER that shows cardinality and modality, resolving any many-to-many relationship. [4]",
+          "steps": [
+            "Climbers and courses are many-to-many, so add a linking entity, ENROLMENT, between them.",
+            "INSTRUCTOR to COURSE. A new instructor may lead none, others many: 0..M next to COURSE. A course has exactly one instructor: 1..1 next to INSTRUCTOR.",
+            "COURSE to ENROLMENT. An advertised course may have no enrolments yet: 0..M next to ENROLMENT. An enrolment is for one course: 1..1 next to COURSE.",
+            "CLIMBER to ENROLMENT. Every climber has at least one enrolment: 1..M next to ENROLMENT. An enrolment is made by one climber: 1..1 next to CLIMBER.",
+            "Marks: one for the four entities, including the linking one, and one for each correct relationship."
+          ],
+          "answer": "The ERD has four entities: INSTRUCTOR, COURSE, ENROLMENT and CLIMBER. INSTRUCTOR to COURSE is one-to-many, with 1..1 next to INSTRUCTOR and 0..M next to COURSE. COURSE to ENROLMENT is one-to-many, with 1..1 next to COURSE and 0..M next to ENROLMENT. CLIMBER to ENROLMENT is one-to-many, with 1..1 next to CLIMBER and 1..M next to ENROLMENT.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "four entities incl. ENROLMENT; INSTRUCTOR 1..1 - 0..M COURSE; COURSE 1..1 - 0..M ENROLMENT; CLIMBER 1..1 - 1..M ENROLMENT",
+            "requires": [
+              [
+                "INSTRUCTOR, COURSE, ENROLMENT and CLIMBER"
+              ],
+              [
+                "1..1 next to INSTRUCTOR and 0..M next to COURSE"
+              ],
+              [
+                "1..1 next to COURSE and 0..M next to ENROLMENT"
+              ],
+              [
+                "1..1 next to CLIMBER and 1..M next to ENROLMENT"
+              ]
+            ],
+            "forbids": [
+              "CLIMBER to COURSE",
+              "1..M next to COURSE"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-3-climbing-centre",
+          "alt": "An entity relationship diagram with four boxes in a row, left to right: INSTRUCTOR, COURSE, ENROLMENT and CLIMBER. A line labelled leads joins INSTRUCTOR to COURSE; it is marked 1..1 at the INSTRUCTOR end and 0..M at the COURSE end. A line labelled has joins COURSE to ENROLMENT; it is marked 1..1 at the COURSE end and 0..M at the ENROLMENT end. A line labelled makes joins CLIMBER to ENROLMENT; it is marked 1..1 at the CLIMBER end and 1..M at the ENROLMENT end.",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-games",
+          "prompt": "A board-game café owns several copies of some games. Each copy is of exactly one game, and the café lists a game only once it owns at least one copy. Which labels go on the line between GAME and COPY?",
+          "hint": "Count copies for one game (fewest and most), then games for one copy.",
+          "options": [
+            {
+              "text": "1..1 next to GAME, 1..M next to COPY",
+              "correct": true
+            },
+            {
+              "text": "1..1 next to GAME, 0..M next to COPY",
+              "correct": false
+            },
+            {
+              "text": "1..M next to GAME, 1..1 next to COPY",
+              "correct": false
+            },
+            {
+              "text": "0..1 next to GAME, 1..M next to COPY",
+              "correct": false
+            }
+          ],
+          "explain": "A listed game has at least one copy and may have many: 1..M next to COPY. Each copy is of exactly one game: 1..1 next to GAME. 0..M ignores the at-least-one rule, the swap puts each count at the wrong end, and 0..1 allows a copy of no game.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1..1 next to GAME, 1..M next to COPY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ERD labels: on a line between A and B, the label next to B says how many B can link to one A. Cardinality is the maximum (1 or M); modality is the minimum (0 = optional, 1 = mandatory), written minimum..maximum, such as 0..M."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cardinality: ask \"how many?\" from both sides of a relationship. One both ways is one-to-one; many one way and one the other is one-to-many; many both ways is many-to-many."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Many-to-many: resolve it with a linking entity, giving two one-to-many relationships with both M ends next to the linking entity. Its primary key is usually the two foreign keys together, when each pair can occur only once."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Crow's foot notation: a crow's foot means many, a bar means one, a ring means zero. The symbol touching the box is the maximum, the one farther along the line the minimum."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a label at the wrong end. A label counts the entity it sits next to: one team has many players, so M goes next to PLAYER.",
+    "Deciding cardinality from one sentence. \"A student joins many clubs\" is many-to-many, because a club also has many students. Ask \"how many?\" from both sides.",
+    "Mixing up cardinality and modality. Cardinality is the most (1 or M); modality is the least (0 or 1). So 0..M and 1..M differ only in modality.",
+    "Leaving a many-to-many line in a design that must become tables. Add a linking entity, and put both M ends next to it.",
+    "Adding lines the scenario never states. Draw only the stated links, and label both ends of each one."
+  ],
+  "examTips": [
+    "\"Construct an ERD\" (Paper 1, section A): past mark schemes give a mark per correct relationship and accept other notations, such as 1 and M. Name every entity, label both ends of every line, and keep to one notation.",
+    "For a many-to-many link, mark schemes have accepted a linking entity with two one-to-many relationships. A question that leads on to tables or keys needs it.",
+    "\"Describe\" the cardinality and modality of a relationship: give both facts for each end, and tie each one to a rule in the scenario, such as \"0..M, because a customer may register before renting\"."
+  ],
+  "readingMinutes": 32
+}

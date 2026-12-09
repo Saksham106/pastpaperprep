@@ -246,31 +246,31 @@
         },
         {
           "type": "check",
-          "id": "check-electrolytic-anode",
-          "prompt": "Which describes the anode of an electrolytic cell?",
-          "hint": "Which terminal of the power supply pulls electrons away?",
+          "id": "check-nicd-charging",
+          "prompt": "A nickel–cadmium battery is being charged. At one electrode, $\\ce{Cd(OH)2 + 2e- -> Cd + 2OH^-}$. Which describes this electrode?",
+          "hint": "Name it from the half-equation. A battery being charged uses electricity: which type of cell is it now?",
           "options": [
             {
-              "text": "Positive, where oxidation happens",
+              "text": "Cathode, negative",
               "correct": true
             },
             {
-              "text": "Negative, where oxidation happens",
+              "text": "Cathode, positive",
               "correct": false
             },
             {
-              "text": "Positive, where reduction happens",
+              "text": "Anode, negative",
               "correct": false
             },
             {
-              "text": "Negative, where reduction happens",
+              "text": "Anode, positive",
               "correct": false
             }
           ],
-          "explain": "Oxidation always happens at the anode. In an electrolytic cell it is joined to the positive terminal, so it is positive.",
+          "explain": "Electrons are gained, so this is reduction: the cathode. While charging, the battery is an electrolytic cell, and its cathode is joined to the negative terminal. \"Cathode, positive\" uses the voltaic-cell signs, which apply only while the battery discharges.",
           "verify": {
             "kind": "choice",
-            "truth": "Positive, where oxidation happens"
+            "truth": "Cathode, negative"
           }
         }
       ]

@@ -454,6 +454,25 @@
         },
         {
           "type": "text",
+          "text": "Sums and differences work term by term: add or subtract the matching powers. A log law can turn a quotient into a difference first. The new series is valid only where both old ones are."
+        },
+        {
+          "type": "example",
+          "id": "ex-ln-quotient",
+          "question": "Find the series for $\\ln\\left(\\dfrac{1+x}{1-x}\\right)$ up to the term in $x^{5}$, and state the values of $x$ for which it is valid. Hence, by choosing a suitable value of $x$, estimate $\\ln 2$ as a fraction.",
+          "steps": [
+            "Use a log law: $\\ln\\left(\\dfrac{1+x}{1-x}\\right) = \\ln(1+x) - \\ln(1-x)$.",
+            "Replace $x$ by $-x$ in the series for $\\ln(1+x)$: $\\ln(1-x) = -x - \\tfrac{1}{2}x^{2} - \\tfrac{1}{3}x^{3} - \\tfrac{1}{4}x^{4} - \\tfrac{1}{5}x^{5} - \\ldots$",
+            "Subtract. The even powers cancel and the odd powers double: $\\ln\\left(\\dfrac{1+x}{1-x}\\right) = 2x + \\tfrac{2}{3}x^{3} + \\tfrac{2}{5}x^{5} + \\ldots$",
+            "Validity: $\\ln(1+x)$ needs $-1 < x \\le 1$, and $\\ln(1-x)$ needs $-1 < -x \\le 1$, so $-1 \\le x < 1$. Both hold when $-1 < x < 1$.",
+            "Choose $x$ so that $\\dfrac{1+x}{1-x} = 2$: $1 + x = 2 - 2x$, so $x = \\tfrac{1}{3}$. This is inside the range.",
+            "Substitute: $2\\left(\\tfrac{1}{3}\\right) + \\tfrac{2}{3}\\left(\\tfrac{1}{27}\\right) + \\tfrac{2}{5}\\left(\\tfrac{1}{243}\\right) = \\tfrac{810 + 30 + 2}{1215} = \\tfrac{842}{1215} = 0.69300\\ldots$. A calculator gives $\\ln 2 = 0.69314\\ldots$"
+          ],
+          "answer": "$\\ln\\left(\\dfrac{1+x}{1-x}\\right) \\approx 2x + \\tfrac{2}{3}x^{3} + \\tfrac{2}{5}x^{5}$, valid for $-1 < x < 1$. $\\ln 2 \\approx \\tfrac{2}{3} + \\tfrac{2}{81} + \\tfrac{2}{1215} = \\tfrac{842}{1215}$",
+          "video": null
+        },
+        {
+          "type": "text",
           "text": "You can even substitute a whole series. Put $u = \\sin x = x - \\ldots$ into $\\mathrm{e}^{u} = 1 + u + \\tfrac{1}{2}u^{2} + \\ldots$. Up to $x^{2}$ this gives $\\mathrm{e}^{\\sin x} = 1 + x + \\tfrac{1}{2}x^{2} + \\ldots$, the same as the first section."
         },
         {
@@ -525,6 +544,7 @@
           "steps": [
             "From {{lesson:5.15}}, $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\arcsin x = \\dfrac{1}{\\sqrt{1-x^{2}}} = \\left(1 - x^{2}\\right)^{-\\frac{1}{2}}$.",
             "Use the binomial series with $p = -\\tfrac{1}{2}$ and $x$ replaced by $-x^{2}$: $1 + \\left(-\\tfrac{1}{2}\\right)\\left(-x^{2}\\right) + \\dfrac{\\left(-\\frac{1}{2}\\right)\\left(-\\frac{3}{2}\\right)}{2!}\\left(-x^{2}\\right)^{2} + \\ldots = 1 + \\tfrac{1}{2}x^{2} + \\tfrac{3}{8}x^{4} + \\ldots$",
+            "Validity: the binomial series needs $-1 < -x^{2} < 1$, which holds for $-1 < x < 1$. So the series for $\\arcsin x$ below is valid there too.",
             "Integrate term by term: $\\arcsin x = C + x + \\tfrac{1}{6}x^{3} + \\tfrac{3}{40}x^{5} + \\ldots$",
             "Find $C$: at $x = 0$, $\\arcsin 0 = 0$, so $C = 0$."
           ],

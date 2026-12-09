@@ -298,7 +298,7 @@
           "prompt": "A school has $1180$ students. $437$ of them walk to school. Use your calculator to work out the percentage who walk. Give your answer to 3 [[significant-figure|significant figures]].",
           "hint": "Work out $\\frac{437}{1180} \\times 100$, then round.",
           "answer": {
-            "value": 37.0,
+            "value": 37,
             "tolerance": 0.05
           },
           "explain": "$\\frac{437}{1180} \\times 100 = 37.033\\ldots$, which is $37.0\\%$ to 3 s.f. Keep the $0$.",
@@ -652,6 +652,26 @@
           "text": "Compound interest is a repeated percentage change. Anything that changes by the same percentage each year works the same way. A value falling each year, such as a car's, is called [[depreciation|depreciation]]."
         },
         {
+          "type": "example",
+          "id": "ex-repeated-boat",
+          "level": "Extended",
+          "question": "A boat is worth \\$40\\,000. Its value falls by $15\\%$ in the first year and by $8\\%$ in each of the next two years. Work out the overall percentage decrease in its value over the $3$ years.",
+          "steps": [
+            "The multipliers are $0.85$ for the first year and $0.92$ for each of the next two.",
+            "Overall multiplier: $0.85 \\times 0.92^{2} = 0.85 \\times 0.8464 = 0.71944$.",
+            "Check with the value: $40\\,000 \\times 0.71944 = 28\\,777.60$, so the boat keeps $71.944\\%$ of its value.",
+            "Decrease: $100 - 71.944 = 28.056$, so about $28.1\\%$ to 3 s.f.",
+            "Adding the percentages, $15 + 8 + 8 = 31\\%$, is wrong: each fall is a percentage of a smaller value."
+          ],
+          "answer": "$\\text{overall decrease} \\approx 28.1\\%$",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1 - (1 - Rational(15, 100))*(1 - Rational(8, 100))**2)*100",
+            "sf": 3
+          },
+          "video": null
+        },
+        {
           "type": "check",
           "id": "check-repeated-car",
           "level": "Extended",
@@ -854,5 +874,5 @@
     "Write money to the cent, such as \\$4.50 not \\$4.5. Round only your final answer.",
     "Read whether the interest is simple or compound, and whether you need the interest or the total value."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 27
 }

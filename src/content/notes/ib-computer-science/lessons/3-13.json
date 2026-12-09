@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "3.13",
+  "slug": "transactions-and-acid",
+  "title": "Transactions and ACID",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "A [[transaction|transaction]] groups database changes that belong together, so that they all succeed or all fail. The four [[acid|ACID]] properties make transactions reliable, and the [[sql|SQL]] commands BEGIN TRANSACTION, COMMIT and ROLLBACK start and end them.",
+  "goals": [
+    {
+      "text": "Explain what a transaction is, and why grouping related changes into one keeps [[data-integrity|data integrity]].",
+      "bullets": [
+        "A3.3.6"
+      ]
+    },
+    {
+      "text": "Describe what each of the four ACID properties does to keep transaction processing reliable.",
+      "bullets": [
+        "A3.3.6"
+      ]
+    },
+    {
+      "text": "Explain how [[isolation|isolation]] and locking stop a lost update when two transactions run at the same time.",
+      "bullets": [
+        "A3.3.6"
+      ]
+    },
+    {
+      "text": "Use BEGIN TRANSACTION, COMMIT and ROLLBACK, and state what a transaction leaves in a table.",
+      "bullets": [
+        "A3.3.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.4",
+    "3.8"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "ACID properties",
+    "atomicity consistency isolation durability",
+    "BEGIN TRANSACTION COMMIT ROLLBACK",
+    "transaction control language TCL",
+    "lost update and locking",
+    "what is a database transaction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-update-dml",
+      "prompt": "Which kind of SQL command is UPDATE?",
+      "hint": "Does it change the tables' structure, or the data stored in them?",
+      "options": [
+        {
+          "text": "data manipulation language (DML)",
+          "correct": true
+        },
+        {
+          "text": "data definition language (DDL)",
+          "correct": false
+        },
+        {
+          "text": "a command that only reads data",
+          "correct": false
+        },
+        {
+          "text": "a command that creates a new table",
+          "correct": false
+        }
+      ],
+      "explain": "UPDATE changes the data in existing records, so it belongs to the DML. DDL commands such as CREATE TABLE change a database's structure. Revise it in {{lesson:3.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "data manipulation language (DML)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-integrity",
+      "prompt": "One table says a laptop is lent to a student, while another table says the same laptop is in the cupboard. Which quality has the data lost?",
+      "hint": "Is the problem who can see the data, or whether the data can be trusted?",
+      "options": [
+        {
+          "text": "integrity, because the data is no longer accurate and consistent",
+          "correct": true
+        },
+        {
+          "text": "security, because someone could read the data",
+          "correct": false
+        },
+        {
+          "text": "normalization, because the tables are too large",
+          "correct": false
+        },
+        {
+          "text": "redundancy, because the laptop has no primary key",
+          "correct": false
+        }
+      ],
+      "explain": "Data that contradicts itself has lost its integrity. Security is about stopping unauthorised access, which is a different problem. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "integrity, because the data is no longer accurate and consistent"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "transactions",
+      "heading": "What a transaction is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You buy a lantern in an online game for 300 coins. Two things must change: your coins go down, and the lantern appears in your inventory. If the server crashes between the two, you lose the coins and get nothing."
+        },
+        {
+          "type": "definition",
+          "term": "transaction",
+          "statement": "A sequence of one or more database operations that the database management system (DBMS) processes as one logical unit of work, so that either all of its changes are made or none of them are.",
+          "plain": "A bundle of changes that succeed or fail together."
+        },
+        {
+          "type": "text",
+          "text": "Many jobs need several changes like these. If only some were saved, the tables would disagree, and the database would lose its [[data-integrity|data integrity]]."
+        },
+        {
+          "type": "text",
+          "text": "A [[transaction|transaction]] prevents this. It ends in one of two ways: it is committed, keeping every change, or rolled back, undoing every change."
+        },
+        {
+          "type": "text",
+          "text": "To make undoing possible, the DBMS keeps a transaction log. Before changing any data, it records the old and new values there."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-one-transaction",
+          "question": "A library's system lends a book in two steps: it adds a record to the Loan table, then sets the book's Status in the Book table to 'On loan'. Explain why the two steps should be processed as one transaction. [3]",
+          "steps": [
+            "Imagine a failure between the two steps, and say what the tables would show.",
+            "Say what treating the steps as one transaction guarantees.",
+            "Link that back to the data: both tables agree."
+          ],
+          "answer": "If the system failed after adding the Loan record but before changing the Status, the book would be on loan in one table and on the shelf in the other. As one transaction, either both changes are made or neither is. So the Loan and Book tables always agree, which keeps the data's integrity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a failure between the steps leaves the tables contradicting each other; one transaction means both changes or neither; so the tables agree and integrity is kept",
+            "requires": [
+              [
+                "failed",
+                "failure",
+                "crash"
+              ],
+              [
+                "both changes",
+                "both steps"
+              ],
+              [
+                "neither",
+                "none"
+              ],
+              "integrity"
+            ],
+            "forbids": [
+              "only the first change",
+              "security"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-needs-transaction",
+          "prompt": "Which job needs several changes to be grouped into one transaction?",
+          "hint": "Look for a job where two separate changes must both happen.",
+          "options": [
+            {
+              "text": "a ticket sale that adds a Booking record and lowers SeatsLeft",
+              "correct": true
+            },
+            {
+              "text": "printing a list of every member's name",
+              "correct": false
+            },
+            {
+              "text": "changing one member's email address",
+              "correct": false
+            },
+            {
+              "text": "sorting a query's results by surname",
+              "correct": false
+            }
+          ],
+          "explain": "The ticket sale makes two changes that must happen together. Printing and sorting only read data, and one email change is a single change on its own.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a ticket sale that adds a Booking record and lowers SeatsLeft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acid",
+      "heading": "ACID: what makes a transaction reliable",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bank's database must never lose a payment, save half of one, or let two cash machines spend the same money twice. Four properties stop this."
+        },
+        {
+          "type": "text",
+          "text": "Each letter of [[acid|ACID]] names one: [[atomicity|atomicity]], consistency, [[isolation|isolation]] and [[durability|durability]]."
+        },
+        {
+          "type": "definition",
+          "term": "ACID",
+          "statement": "The four properties a DBMS guarantees for every transaction so that transactions are processed reliably and data integrity is kept: atomicity, consistency, isolation and durability.",
+          "plain": "The four promises a database makes about every transaction."
+        },
+        {
+          "type": "definition",
+          "term": "atomicity",
+          "statement": "The property that a transaction is indivisible: either all of its operations take effect, or, if any part fails, none of them do and the database is returned to the state it was in before the transaction began.",
+          "plain": "All or nothing."
+        },
+        {
+          "type": "text",
+          "text": "How. If a step fails, or the system crashes part-way, the DBMS uses the transaction log to undo every change the transaction had made."
+        },
+        {
+          "type": "definition",
+          "term": "consistency",
+          "statement": "The property that a transaction takes the database from one valid state to another: every rule set for the data, such as primary keys, foreign keys, data types and other constraints, still holds when the transaction ends, or the transaction is rolled back.",
+          "plain": "No transaction can break the database's rules."
+        },
+        {
+          "type": "text",
+          "text": "How. The DBMS checks each rule when the data changes. If a field has the rule `CHECK (Coins >= 0)` and a purchase would take a player below 0 coins, the change is rejected and the transaction rolled back."
+        },
+        {
+          "type": "text",
+          "text": "The DBMS checks only the rules it has been given. Keeping the total of coins the same in a transfer is the program's job."
+        },
+        {
+          "type": "example",
+          "id": "ex-consistency-orphan",
+          "question": "In a game's database, PlayerID in the Inventory table is a foreign key that references the Player table. A transaction tries to delete a Player record whose PlayerID is still used in Inventory. Explain how consistency keeps data integrity. [2]",
+          "steps": [
+            "Say which rule the DBMS checks, and when.",
+            "Say what happens to the delete, and what that prevents."
+          ],
+          "answer": "Before the transaction commits, the DBMS enforces the foreign-key rule and finds Inventory records that still refer to this PlayerID. The change is rejected and the transaction rolled back, so no orphan records are left: Inventory rows for a player who no longer exists.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the foreign-key rule is enforced before commit; the delete is rejected and rolled back, so no orphan Inventory records are left",
+            "requires": [
+              "foreign-key",
+              [
+                "before the transaction commits",
+                "before commit"
+              ],
+              "rejected",
+              "rolled back",
+              "orphan"
+            ],
+            "forbids": [
+              "the player is deleted",
+              "Inventory rows are deleted"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "isolation",
+          "statement": "The property that concurrent transactions, ones running at the same time, do not interfere with each other: each one's changes are hidden from the others until it commits, and the result is the same as if the transactions had run one after another.",
+          "plain": "Each transaction acts as if it were alone."
+        },
+        {
+          "type": "text",
+          "text": "Why it matters. A bakery's online shop has a Stock field for sourdough loaves, set to 12. Order A for 2 loaves and order B for 5 loaves arrive at the same moment. With no isolation, this can happen:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l|c} \\text{Time} & \\text{Order A (2 loaves)} & \\text{Order B (5 loaves)} & \\text{Stock stored} \\\\ \\hline \\text{start} & & & \\text{12} \\\\ \\text{1} & \\text{reads Stock: 12} & & \\\\ \\text{2} & & \\text{reads Stock: 12} & \\\\ \\text{3} & \\text{writes } 12 - 2 = 10 & & \\text{10} \\\\ \\text{4} & & \\text{writes } 12 - 5 = 7 & \\text{7} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Order B read the stock before order A wrote its new value, so B's write wiped out A's. This is a lost update: the database says 7 loaves are left, although 7 were sold from 12, so 5 should be left."
+        },
+        {
+          "type": "text",
+          "text": "How. The DBMS locks each record a transaction reads in order to change, and keeps the lock until the transaction commits. Order A locks the sourdough record when it reads the stock, so order B must wait. B reads the stock only after A has committed and released the lock."
+        },
+        {
+          "type": "text",
+          "text": "Isolation also stops a dirty read: using a value another transaction has changed but not committed, which might still be rolled back."
+        },
+        {
+          "type": "example",
+          "id": "ex-isolation-bakery",
+          "question": "Use the bakery table above. Explain how isolation stops order A's update being lost. [3]",
+          "steps": [
+            "Say what the DBMS does when order A reads the record it will change.",
+            "Say what order B must do while A holds the lock.",
+            "Finish with what B reads and writes, and why nothing is lost."
+          ],
+          "answer": "Isolation makes the DBMS lock the sourdough record as soon as order A reads the stock, and keep it locked until A commits. Order B must wait until order A has committed and released the lock before it can read the stock. Order B then reads the new value, 10, not 12, and writes 5, so neither order's update is lost.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lock the record for A; B waits until A commits and releases the lock; B reads the updated stock so no update is lost",
+            "requires": [
+              [
+                "lock",
+                "locks"
+              ],
+              "wait",
+              "committed",
+              [
+                "reads the new value",
+                "reads 10"
+              ],
+              [
+                "not lost",
+                "is lost"
+              ]
+            ],
+            "forbids": [
+              "both read 12",
+              "only one user can use the database"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lost-update-value",
+          "prompt": "A shop's Stock field holds 20. Order C for 6 items and order D for 9 items both read 20 before either writes, because there is no locking. C writes its new value first, then D writes its own. What value is stored in Stock at the end?",
+          "hint": "Each order subtracts from the value it read, not from the value now stored.",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "D read 20, so it writes 20 - 9 = 11 over C's 14. C's update is lost: with locking, D would have read 14 and the stock would end at 5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20 - 9",
+            "dp": 0
+          }
+        },
+        {
+          "type": "definition",
+          "term": "durability",
+          "statement": "The property that once a transaction has been committed, its changes are permanent: they survive a later crash or power failure.",
+          "plain": "Once saved, it stays saved."
+        },
+        {
+          "type": "text",
+          "text": "How. Before the DBMS reports that a COMMIT has succeeded, it writes the changes to its log on non-volatile storage, such as a disk. After a crash, it redoes committed transactions from the log and undoes unfinished ones."
+        },
+        {
+          "type": "example",
+          "id": "ex-durability-ferry",
+          "question": "A ferry company's app shows \"Booking confirmed\" as soon as a booking transaction commits. Two seconds later, the database server loses power. Explain how durability makes sure the booking is not lost. [3]",
+          "steps": [
+            "Say what durability promises about a committed transaction.",
+            "Say what the DBMS did before it confirmed the commit.",
+            "Say what happens when the server restarts."
+          ],
+          "answer": "Durability means the changes of a committed transaction are permanent. Before the DBMS confirmed the commit, it wrote the booking's changes to its log on non-volatile storage. When the server restarts, the DBMS uses the log to redo any committed changes that had not yet reached the tables, so the booking is still there.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "committed changes are permanent; written to the log on non-volatile storage before the commit is confirmed; replayed from the log after restart",
+            "requires": [
+              "committed",
+              [
+                "permanent",
+                "permanently"
+              ],
+              "non-volatile",
+              "log",
+              [
+                "restarts",
+                "restart"
+              ]
+            ],
+            "forbids": [
+              "held in RAM",
+              "lost when the power"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-atomicity-two-servers",
+          "question": "A game stores its players' coin balances on one server and their inventories on a second server. Each purchase changes data on both servers. Describe how atomicity applies to a purchase. [3]",
+          "steps": [
+            "Start with what atomicity says about the purchase as a whole.",
+            "Say what happens on both servers if either one fails.",
+            "Say when the purchase is finally committed."
+          ],
+          "answer": "Atomicity treats the purchase as one indivisible unit, even though it changes data on two servers. If the change fails on either server, the transaction is rolled back on both, so no player loses coins without getting the item. The purchase is committed only once both servers have made their changes, and then it is kept on both.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one indivisible unit across both servers; failure on either rolls back both; committed on both only when both succeed",
+            "requires": [
+              [
+                "indivisible",
+                "all or nothing",
+                "all-or-nothing"
+              ],
+              [
+                "rolled back on both",
+                "undone on both"
+              ],
+              [
+                "committed only once both",
+                "only when both"
+              ]
+            ],
+            "forbids": [
+              "rolled back on one server only",
+              "only the failed server"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-property-power-cut",
+          "prompt": "After a power cut, a payment that the app had already confirmed as committed is missing from the database. Which ACID property has failed?",
+          "hint": "The payment had finished. What should have happened to it after that?",
+          "options": [
+            {
+              "text": "durability",
+              "correct": true
+            },
+            {
+              "text": "atomicity",
+              "correct": false
+            },
+            {
+              "text": "isolation",
+              "correct": false
+            },
+            {
+              "text": "consistency",
+              "correct": false
+            }
+          ],
+          "explain": "A committed change must survive a crash, which is durability. Atomicity is about a transaction left half-done, isolation about transactions running at the same time, and consistency about breaking the data's rules.",
+          "verify": {
+            "kind": "choice",
+            "truth": "durability"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-property-rule",
+          "prompt": "A transaction would give a new member a MemberID that another record already uses as its primary key. The DBMS rejects it and rolls the whole transaction back. Which ACID property is being protected?",
+          "hint": "Which property is about the rules set for the data?",
+          "options": [
+            {
+              "text": "consistency",
+              "correct": true
+            },
+            {
+              "text": "isolation",
+              "correct": false
+            },
+            {
+              "text": "durability",
+              "correct": false
+            },
+            {
+              "text": "security",
+              "correct": false
+            }
+          ],
+          "explain": "A primary key must be unique, and consistency means every rule still holds after a transaction. Isolation is about transactions at the same time, durability about surviving a crash, and security is not an ACID property: it is about stopping unauthorised access.",
+          "verify": {
+            "kind": "choice",
+            "truth": "consistency"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcl",
+      "heading": "BEGIN TRANSACTION, COMMIT and ROLLBACK",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Inside a transaction, changes are written in pencil. At the end you either go over them all in pen, or rub them all out."
+        },
+        {
+          "type": "text",
+          "text": "SQL's transaction control language (TCL) is the set of commands that start and end transactions. You need three of them."
+        },
+        {
+          "type": "definition",
+          "term": "BEGIN TRANSACTION",
+          "statement": "The SQL command that starts a transaction, so that every change after it belongs to that transaction until a COMMIT or ROLLBACK ends it.",
+          "plain": "The start of the bundle."
+        },
+        {
+          "type": "definition",
+          "term": "COMMIT",
+          "statement": "The SQL command that ends a transaction successfully: every change made since BEGIN TRANSACTION becomes permanent and visible to other users, and the transaction's locks are released.",
+          "plain": "Keep everything."
+        },
+        {
+          "type": "definition",
+          "term": "ROLLBACK",
+          "statement": "The SQL command that ends a transaction by undoing every change made since BEGIN TRANSACTION, returning the data to the state it was in before the transaction began.",
+          "plain": "Undo everything."
+        },
+        {
+          "type": "text",
+          "text": "A committed change can't be rolled back later. To reverse it, you would need a new transaction that changes the data back."
+        },
+        {
+          "type": "text",
+          "text": "Without BEGIN TRANSACTION, many DBMSs commit each statement as soon as it runs. Some write START TRANSACTION instead; it means the same."
+        },
+        {
+          "type": "figure",
+          "id": "3-13-transaction-flow",
+          "alt": "Flowchart of a transaction. A Start terminal leads down to a process box, BEGIN TRANSACTION, then down to a process box, Carry out the next step, then down to a decision, Did the step fail? Its Yes exit goes right to a process box, ROLLBACK: undo every change, which leads down to an End terminal. Its No exit goes down to a second decision, Any steps left? The Yes exit of Any steps left? runs out to the left and back up into the left side of Carry out the next step, so the loop repeats. Its No exit goes down to a process box, COMMIT: save every change, which leads right to the same End terminal.",
+          "caption": "The DBMS also rolls a transaction back by itself if the system crashes before COMMIT."
+        },
+        {
+          "type": "text",
+          "text": "The game's database has two tables. Player holds each player's coins, and Inventory holds the items each player owns. Changing data uses UPDATE and INSERT from {{lesson:3.10}}."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c} \\text{PlayerID} & \\text{Username} & \\text{Coins} \\\\ \\hline \\text{1} & \\text{nova} & \\text{450} \\\\ \\text{2} & \\text{pixel} & \\text{120} \\\\ \\text{3} & \\text{zed} & \\text{800} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l} \\text{PlayerID} & \\text{Item} \\\\ \\hline \\text{2} & \\text{Compass} \\\\ \\text{3} & \\text{Rope} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "This [[sql|SQL]] makes nova's lantern purchase one [[transaction|transaction]], ended by COMMIT."
+        },
+        {
+          "type": "code",
+          "id": "buy-lantern",
+          "sql": "BEGIN TRANSACTION;\nUPDATE Player SET Coins = Coins - 300 WHERE PlayerID = 1;\nINSERT INTO Inventory (PlayerID, Item) VALUES (1, 'Lantern');\nCOMMIT;\n\nSELECT Item FROM Inventory WHERE PlayerID = 1;",
+          "caption": "A purchase as one transaction, with a SELECT to see the result."
+        },
+        {
+          "type": "check",
+          "id": "check-buy-lantern-output",
+          "prompt": "The code block above runs on the two tables as shown. What does its SELECT print?",
+          "hint": "Which items did PlayerID 1 own before the purchase?",
+          "options": [
+            {
+              "text": "Lantern",
+              "correct": true
+            },
+            {
+              "text": "Compass Lantern",
+              "correct": false
+            },
+            {
+              "text": "Rope",
+              "correct": false
+            }
+          ],
+          "explain": "Before the purchase, nova owned nothing; the transaction committed, so the Lantern row is kept. Compass belongs to pixel and Rope to zed, so neither is in nova's list.",
+          "verify": {
+            "kind": "output",
+            "truth": "buy-lantern",
+            "setup": "CREATE TABLE Player (PlayerID INTEGER PRIMARY KEY, Username VARCHAR(20) NOT NULL, Coins INTEGER NOT NULL);\nCREATE TABLE Inventory (PlayerID INTEGER NOT NULL REFERENCES Player(PlayerID), Item VARCHAR(30) NOT NULL);\nINSERT INTO Player VALUES (1, 'nova', 450), (2, 'pixel', 120), (3, 'zed', 800);\nINSERT INTO Inventory VALUES (2, 'Compass'), (3, 'Rope');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "gift-rolled-back",
+          "sql": "BEGIN TRANSACTION;\nUPDATE Player SET Coins = Coins - 200 WHERE PlayerID = 3;\nUPDATE Player SET Coins = Coins + 200 WHERE PlayerID = 2;\nROLLBACK;\n\nSELECT Username, Coins FROM Player WHERE PlayerID <> 1 ORDER BY PlayerID;"
+        },
+        {
+          "type": "example",
+          "id": "ex-rollback-output",
+          "question": "zed starts a gift of 200 coins to pixel, then the game finds that pixel's account is suspended, so it runs the code block above on the Player table as shown. State the output. [2]",
+          "steps": [
+            "Both UPDATEs run inside the transaction: zed would drop to 600 and pixel rise to 320.",
+            "ROLLBACK then undoes every change since BEGIN TRANSACTION, not just the last one.",
+            "The SELECT runs after the rollback, so it sees the original values. `<>` means \"not equal to\", so nova (PlayerID 1) is left out."
+          ],
+          "answer": "It prints pixel 120, zed 800.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "gift-rolled-back",
+            "setup": "CREATE TABLE Player (PlayerID INTEGER PRIMARY KEY, Username VARCHAR(20) NOT NULL, Coins INTEGER NOT NULL);\nCREATE TABLE Inventory (PlayerID INTEGER NOT NULL REFERENCES Player(PlayerID), Item VARCHAR(30) NOT NULL);\nINSERT INTO Player VALUES (1, 'nova', 450), (2, 'pixel', 120), (3, 'zed', 800);\nINSERT INTO Inventory VALUES (2, 'Compass'), (3, 'Rope');"
+          }
+        },
+        {
+          "type": "code",
+          "id": "commit-then-rollback",
+          "sql": "BEGIN TRANSACTION;\nUPDATE Player SET Coins = Coins - 200 WHERE PlayerID = 3;\nCOMMIT;\n\nBEGIN TRANSACTION;\nUPDATE Player SET Coins = Coins + 50 WHERE PlayerID = 1;\nROLLBACK;\n\nSELECT Username, Coins FROM Player ORDER BY PlayerID;"
+        },
+        {
+          "type": "check",
+          "id": "check-commit-then-rollback",
+          "prompt": "The code block above runs two transactions, one after the other, on the Player table as shown. What does the SELECT print?",
+          "hint": "Which transaction ended with COMMIT, and which with ROLLBACK? Does a ROLLBACK reach back past a COMMIT?",
+          "options": [
+            {
+              "text": "nova 450 pixel 120 zed 600",
+              "correct": true
+            },
+            {
+              "text": "nova 450 pixel 120 zed 800",
+              "correct": false
+            },
+            {
+              "text": "nova 500 pixel 120 zed 600",
+              "correct": false
+            },
+            {
+              "text": "nova 500 pixel 120 zed 800",
+              "correct": false
+            }
+          ],
+          "explain": "The first transaction committed, so zed keeps the drop to 600. The ROLLBACK undoes only nova's +50 from its own transaction. zed 800 wrongly lets ROLLBACK undo a committed change, and nova 500 ignores the ROLLBACK.",
+          "verify": {
+            "kind": "output",
+            "truth": "commit-then-rollback",
+            "setup": "CREATE TABLE Player (PlayerID INTEGER PRIMARY KEY, Username VARCHAR(20) NOT NULL, Coins INTEGER NOT NULL);\nCREATE TABLE Inventory (PlayerID INTEGER NOT NULL REFERENCES Player(PlayerID), Item VARCHAR(30) NOT NULL);\nINSERT INTO Player VALUES (1, 'nova', 450), (2, 'pixel', 120), (3, 'zed', 800);\nINSERT INTO Inventory VALUES (2, 'Compass'), (3, 'Rope');"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-gift",
+          "question": "Construct an SQL transaction that moves 150 coins from nova (PlayerID 1) to pixel (PlayerID 2) in the Player table, so that both changes are made permanent together. [4]",
+          "steps": [
+            "Start the transaction, so the two changes are grouped.",
+            "Take 150 from PlayerID 1 and add 150 to PlayerID 2: two UPDATEs, each with a WHERE on the primary key.",
+            "End with COMMIT, so both changes become permanent at once."
+          ],
+          "answer": "The answer starts with BEGIN TRANSACTION, takes the coins from nova with one UPDATE, adds them to pixel with a second UPDATE, and ends with COMMIT. It earns a mark for BEGIN TRANSACTION, a mark for each UPDATE with its correct WHERE clause, and a mark for COMMIT at the end.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "BEGIN TRANSACTION; UPDATE subtract from PlayerID 1; UPDATE add to PlayerID 2; COMMIT",
+            "requires": [
+              "BEGIN TRANSACTION",
+              [
+                "two UPDATE",
+                "second UPDATE"
+              ],
+              "WHERE",
+              "COMMIT"
+            ],
+            "forbids": [
+              "ROLLBACK at the end"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "gift-answer",
+          "sql": "BEGIN TRANSACTION;\nUPDATE Player SET Coins = Coins - 150 WHERE PlayerID = 1;\nUPDATE Player SET Coins = Coins + 150 WHERE PlayerID = 2;\nCOMMIT;\n\nSELECT Username, Coins FROM Player WHERE PlayerID <= 2 ORDER BY PlayerID;",
+          "caption": "Answer to the example above, with a SELECT to check the result."
+        },
+        {
+          "type": "check",
+          "id": "check-gift-output",
+          "prompt": "The answer's code block runs on the Player table as shown. What does its SELECT print?",
+          "hint": "Work out each player's new balance from the table, then list them in PlayerID order.",
+          "options": [
+            {
+              "text": "nova 300 pixel 270",
+              "correct": true
+            },
+            {
+              "text": "nova 300 pixel 120",
+              "correct": false
+            },
+            {
+              "text": "nova 450 pixel 120",
+              "correct": false
+            },
+            {
+              "text": "pixel 270 nova 300",
+              "correct": false
+            }
+          ],
+          "explain": "nova goes from 450 to 300 and pixel from 120 to 270, and COMMIT keeps both. nova 300 with pixel 120 forgets the second UPDATE, nova 450 with pixel 120 acts as if the transaction were rolled back, and pixel first ignores ORDER BY PlayerID.",
+          "verify": {
+            "kind": "output",
+            "truth": "gift-answer",
+            "setup": "CREATE TABLE Player (PlayerID INTEGER PRIMARY KEY, Username VARCHAR(20) NOT NULL, Coins INTEGER NOT NULL);\nCREATE TABLE Inventory (PlayerID INTEGER NOT NULL REFERENCES Player(PlayerID), Item VARCHAR(30) NOT NULL);\nINSERT INTO Player VALUES (1, 'nova', 450), (2, 'pixel', 120), (3, 'zed', 800);\nINSERT INTO Inventory VALUES (2, 'Compass'), (3, 'Rope');"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crash-before-commit",
+          "prompt": "A transaction has run BEGIN TRANSACTION and both of its UPDATEs when the server loses power, before COMMIT is reached. What does the database hold after the server restarts?",
+          "hint": "Had the transaction committed? What does atomicity promise about a half-finished transaction?",
+          "options": [
+            {
+              "text": "the values from before the transaction, because it never committed",
+              "correct": true
+            },
+            {
+              "text": "the values after both UPDATEs, because they had already run",
+              "correct": false
+            },
+            {
+              "text": "the first UPDATE's change only",
+              "correct": false
+            },
+            {
+              "text": "no data at all, because the table is emptied",
+              "correct": false
+            }
+          ],
+          "explain": "With no COMMIT, the DBMS uses its log to undo the transaction on restart, so atomicity holds. Durability protects only committed changes, so the UPDATEs are not kept, and nothing else in the table is lost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the values from before the transaction, because it never committed"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-bike-hire",
+          "question": "A bike-hire app hires out a bike in two steps: it charges the rider's account and sets the bike's Status to 'On hire'. Describe how the DBMS uses a transaction to process a hire, including what happens if a step fails. [4]",
+          "steps": [
+            "Say how the transaction starts.",
+            "Describe the two changes, and how isolation protects the bike's record while they are made.",
+            "Give both endings: what happens when every step succeeds, and what happens when one fails."
+          ],
+          "answer": "The app starts the hire with BEGIN TRANSACTION. Inside it, the rider's account is charged and the bike's Status is set to On hire, with the bike's record locked so no other rider can hire it at the same moment. If both changes succeed, the app ends with COMMIT, so the changes are saved permanently and every user sees the bike as hired. If any step fails, for example because the rider has too little credit, the app runs ROLLBACK, so the charge is undone and the bike stays available.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "BEGIN TRANSACTION; charge and status change with the record locked; COMMIT if both succeed; ROLLBACK undoes everything if a step fails",
+            "requires": [
+              "BEGIN TRANSACTION",
+              [
+                "locked",
+                "lock"
+              ],
+              "COMMIT",
+              "ROLLBACK",
+              [
+                "undone",
+                "undo"
+              ]
+            ],
+            "forbids": [
+              "rollback undoes only the failed step"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A transaction is a group of database operations processed as one unit: it either commits, keeping every change, or rolls back, undoing every change. So a failure part-way through can't leave the data half-changed, which keeps data integrity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ACID: atomicity (all of a transaction's changes or none), consistency (every rule set for the data, such as keys and constraints, holds after the transaction, or it is rolled back), isolation (transactions running at the same time don't interfere, as if run one after another), durability (once committed, changes survive a crash or power cut)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "TCL: BEGIN TRANSACTION starts a transaction; COMMIT ends it and makes every change since BEGIN TRANSACTION permanent and visible to other users; ROLLBACK ends it and undoes every change since BEGIN TRANSACTION. A committed change can't be rolled back."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lost update: two transactions read the same value before either writes, so the second write overwrites the first. Isolation prevents it by locking the record from the first transaction's read until it commits, so the second must wait."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recovery after a crash: the DBMS uses its transaction log on non-volatile storage to redo the changes of committed transactions (durability) and undo those of transactions that never committed (atomicity)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying ROLLBACK undoes only the step that failed. It undoes every change made since BEGIN TRANSACTION, so the data returns to how it was before the transaction began.",
+    "Thinking ROLLBACK can undo a transaction that has already committed. Once COMMIT runs, the changes are permanent; reversing them takes a new transaction.",
+    "Describing durability as \"the data is backed up\". Durability means a committed transaction survives a crash, because its changes are written to the log on non-volatile storage before the commit is confirmed.",
+    "Saying isolation means only one user can use the database at a time. Many transactions run at once; isolation stops them interfering, by locking only the records in use.",
+    "Writing about security in an answer on transactions. ACID protects integrity (accurate, consistent data), not who is allowed to see or change it."
+  ],
+  "examTips": [
+    "\"Describe how\" or \"Explain how\" a property keeps data integrity (Paper 1, section A): define the property, then apply it to the scenario's own data, such as which tables would disagree. Mark schemes give a mark for each linked point.",
+    "When two users change the same record at the same moment, the answer is isolation: name locking, say the second transaction waits until the first commits, and say what would be lost without it.",
+    "\"Describe how a transaction is processed\": give BEGIN TRANSACTION, the steps, and both endings, COMMIT when every step succeeds and ROLLBACK when one fails. Mark schemes credit each ending separately."
+  ],
+  "readingMinutes": 31
+}

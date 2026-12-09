@@ -80,7 +80,7 @@
       "prompt": "A cyclist rides $\\pu{450 m}$ in $\\pu{90 s}$ at a constant [[speed|speed]]. What is the speed, in $\\text{m s}^{-1}$?",
       "hint": "Speed is distance divided by time.",
       "answer": {
-        "value": 5.0,
+        "value": 5,
         "tolerance": 0.05
       },
       "explain": "$v = \\frac{450}{90} = \\pu{5.0 m s-1}$. Revise it in {{lesson:1.1}}.",
@@ -267,26 +267,30 @@
         {
           "type": "check",
           "id": "check-what-transfers",
-          "prompt": "A loudspeaker plays a note and you hear it across the room. What has travelled from the loudspeaker to your ear?",
-          "hint": "Think about what each air molecule does as the wave passes.",
+          "prompt": "A sound wave of frequency $\\pu{500 Hz}$ travels through still air past one air molecule. Ignoring the molecule's random motion, which describes its motion over the next $\\pu{0.010 s}$?",
+          "hint": "Work out the period first. Then ask which way air molecules oscillate in a sound wave, and whether they travel with it.",
           "options": [
             {
-              "text": "energy, but not the air near the loudspeaker",
+              "text": "5 oscillations along the direction of travel, ending where it started",
               "correct": true
             },
             {
-              "text": "air molecules from near the loudspeaker",
+              "text": "5 oscillations at right angles to the direction of travel, ending where it started",
               "correct": false
             },
             {
-              "text": "both energy and air molecules from near the loudspeaker",
+              "text": "5 oscillations along the direction of travel, ending 5 wavelengths further on",
+              "correct": false
+            },
+            {
+              "text": "no oscillation: it moves forwards with its compression, at the speed of sound",
               "correct": false
             }
           ],
-          "explain": "Each molecule only oscillates about its rest position. Energy crosses the room; the air does not.",
+          "explain": "$T = \\frac{1}{500} = \\pu{0.0020 s}$, so $\\pu{0.010 s}$ is 5 periods. Sound is longitudinal, so the molecule oscillates along the direction of travel about its rest position, and after whole cycles it is back where it started. The wave moves on 5 wavelengths in that time; the molecule does not, as there is no net transfer of matter.",
           "verify": {
             "kind": "choice",
-            "truth": "energy, but not the air near the loudspeaker"
+            "truth": "5 oscillations along the direction of travel, ending where it started"
           }
         }
       ]
@@ -851,5 +855,5 @@
     "\"Outline\" a difference between sound and electromagnetic waves: give one property for both, such as \"sound needs a medium, but electromagnetic waves can travel through a vacuum\".",
     "\"Determine\" a wave speed: write $v = f\\lambda$ or $v = \\frac{\\lambda}{T}$, substitute in SI units, then give the answer with its unit."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

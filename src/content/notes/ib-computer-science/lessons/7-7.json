@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "7.7",
+  "slug": "polymorphism",
+  "title": "Polymorphism",
+  "level": "AHL",
+  "topic": 7,
+  "summary": "[[polymorphism|Polymorphism]] lets one method call do the right thing for each kind of object. You'll override inherited methods, so each [[child-class|child class]] runs its own version (dynamic polymorphism, chosen while the program runs), and overload methods, so one name accepts different arguments (static polymorphism, chosen when the code is compiled).",
+  "goals": [
+    {
+      "text": "Explain the principle of polymorphism and how it makes code flexible and reusable.",
+      "bullets": [
+        "B3.2.2"
+      ]
+    },
+    {
+      "text": "Construct a child class that overrides an inherited method, using `super` to reuse the parent's version.",
+      "bullets": [
+        "B3.2.2"
+      ]
+    },
+    {
+      "text": "Work out which overriding version runs from the object's class, and state what the code prints.",
+      "bullets": [
+        "B3.2.2"
+      ]
+    },
+    {
+      "text": "Construct and call overloaded methods in Java, and get the same calls in Python with default parameter values.",
+      "bullets": [
+        "B3.2.2"
+      ]
+    },
+    {
+      "text": "Distinguish [[method-overriding|method overriding]] (dynamic) from [[method-overloading|method overloading]] (static).",
+      "bullets": [
+        "B3.2.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.12",
+    "7.1",
+    "7.6"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "method overriding vs overloading",
+    "dynamic vs static polymorphism",
+    "compile time vs run time polymorphism",
+    "@Override Java",
+    "super method call",
+    "overloading in Python"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-signature",
+      "prompt": "Which of these is part of a Java method's [[method-signature|method signature]]?",
+      "hint": "The signature is what tells two methods with the same name apart.",
+      "options": [
+        {
+          "text": "the number, types and order of its parameters",
+          "correct": true
+        },
+        {
+          "text": "its return type",
+          "correct": false
+        },
+        {
+          "text": "the names of its local variables",
+          "correct": false
+        },
+        {
+          "text": "its access modifier, such as public",
+          "correct": false
+        }
+      ],
+      "explain": "A method signature is the method's name plus the number, types and order of its parameters. The return type, the access modifier and local variables are not part of it. Revise it in {{lesson:6.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number, types and order of its parameters"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-inherit",
+      "prompt": "Class `Robin` inherits from `Bird` (Python `class Robin(Bird):`, Java `class Robin extends Bird`). Bird has a method `sing()`; Robin defines none. What happens when `sing()` is called on a Robin object?",
+      "hint": "What does a child class get from its parent without writing anything?",
+      "options": [
+        {
+          "text": "Bird's sing runs, because Robin inherits it",
+          "correct": true
+        },
+        {
+          "text": "an error, because Robin has no sing method",
+          "correct": false
+        },
+        {
+          "text": "nothing, because Robin's sing is empty",
+          "correct": false
+        },
+        {
+          "text": "a new Bird object is made to run it",
+          "correct": false
+        }
+      ],
+      "explain": "A child class inherits its parent's public methods, so the call runs Bird's `sing` on the Robin object. Revise it in {{lesson:7.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Bird's sing runs, because Robin inherits it"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "overriding",
+      "heading": "Method overriding: dynamic polymorphism",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fitness app logs walks, runs and swims. Every workout reports the calories it burns, but a run burns them faster than a walk. Each kind needs its own calculation behind the same method name."
+        },
+        {
+          "type": "definition",
+          "term": "method overriding",
+          "statement": "Redefining, in a child class, a method that it inherits from its [[parent-class|parent class]], with the same name and the same parameter list. When the method is called on an object of the child class, the child's version runs instead of the parent's. The version is chosen while the program runs, from the object's class, so overriding gives dynamic polymorphism.",
+          "plain": "A child class swaps in its own version of a method it inherited."
+        },
+        {
+          "type": "text",
+          "text": "The parent class holds the default version. A [[child-class|child class]] that needs different behaviour overrides it; one that doesn't inherits the default. Revise inheritance in {{lesson:7.6}}."
+        },
+        {
+          "type": "figure",
+          "id": "7-7-workout-hierarchy",
+          "alt": "UML class diagram of the workout classes. At the top is the Workout class, with a private attribute minutes of type int and four public methods: the constructor Workout, taking minutes as an int; getMinutes, returning int; calories, returning int; and summary, returning String. Below it are two classes side by side, Run on the left and Swim on the right. Each has an empty attribute compartment, then lists its constructor, taking minutes as an int, and one public method, calories, returning int, which overrides the calories method in Workout. An arrow with a hollow triangle head runs from Run up to Workout and another from Swim up to Workout, meaning each one inherits from Workout.",
+          "caption": "Run and Swim each override `calories`; both inherit `getMinutes` and `summary`."
+        },
+        {
+          "type": "text",
+          "text": "Here are the classes. Workout's `calories` gives 5 kcal per minute. Run overrides it with 10 kcal per minute. Swim overrides it too, but reuses the parent's answer and adds 30."
+        },
+        {
+          "type": "code",
+          "id": "workout-classes",
+          "python": "class Workout:\n    def __init__(self, minutes):\n        self._minutes = minutes\n\n    def get_minutes(self):\n        return self._minutes\n\n    def calories(self):\n        return 5 * self._minutes\n\n    def summary(self):\n        return str(self._minutes) + \" min, \" + str(self.calories()) + \" kcal\"\n\n\nclass Run(Workout):\n    def calories(self):\n        return 10 * self.get_minutes()\n\n\nclass Swim(Workout):\n    def calories(self):\n        return super().calories() + 30",
+          "java": "public class Workout {\n    private int minutes;\n\n    public Workout(int minutes) {\n        this.minutes = minutes;\n    }\n\n    public int getMinutes() {\n        return minutes;\n    }\n\n    public int calories() {\n        return 5 * minutes;\n    }\n\n    public String summary() {\n        return minutes + \" min, \" + calories() + \" kcal\";\n    }\n}\n\npublic class Run extends Workout {\n    public Run(int minutes) {\n        super(minutes);\n    }\n\n    @Override\n    public int calories() {\n        return 10 * getMinutes();\n    }\n}\n\npublic class Swim extends Workout {\n    public Swim(int minutes) {\n        super(minutes);\n    }\n\n    @Override\n    public int calories() {\n        return super.calories() + 30;\n    }\n}",
+          "caption": "Workout and two child classes that override calories."
+        },
+        {
+          "type": "text",
+          "text": "Same header. An overriding method copies the parent's header: same name, same parameter list, matching return type. Here every version is `calories()`, returning an int."
+        },
+        {
+          "type": "text",
+          "text": "Reusing the parent. Inside Swim, `super().calories()` (Java `super.calories()`) runs Workout's version, so Swim adds 30 to it instead of repeating the formula. Run doesn't call `super`: it replaces the calculation completely."
+        },
+        {
+          "type": "text",
+          "text": "@Override in Java. This optional line makes the compiler check that the method really matches one in the parent class, so a misspelt name or wrong parameter list is a compile error, not a silent new method. Python has no such check."
+        },
+        {
+          "type": "text",
+          "text": "Constructors. Java constructors are not inherited, so Run and Swim each pass the minutes up with `super(minutes)`. A Python child class inherits `__init__`."
+        },
+        {
+          "type": "text",
+          "text": "A parent method can call an overridden one. `summary` is written in Workout, yet its call `self.calories()` (Java `calories()`) runs the version of the object's own class. For a Run object, `summary` reports Run's calories."
+        },
+        {
+          "type": "example",
+          "id": "ex-run-output",
+          "question": "Using the classes above, state the output of this code. Python: `r = Run(15)`, then `print(r.calories())`, then `print(r.summary())`. Java: `Run r = new Run(15);`, then the same two calls inside `System.out.println`.",
+          "steps": [
+            "r refers to a Run object, so `calories()` runs Run's version: 10 × 15 = 150.",
+            "`summary` is inherited from Workout, but its call to `calories` still runs Run's version, because the object is a Run. It joins the minutes, \"min,\", the calories and \"kcal\"."
+          ],
+          "answer": "It prints two lines: 150, 15 min, 150 kcal.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "workout-classes",
+            "python": "r = Run(15)\nprint(r.calories())\nprint(r.summary())",
+            "java": "Run r = new Run(15);\nSystem.out.println(r.calories());\nSystem.out.println(r.summary());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swim-summary",
+          "prompt": "Using the same classes, what does printing `Swim(12).summary()` show? (Java: `new Swim(12).summary()`.)",
+          "hint": "For a Swim object, whose `calories` does `summary` end up calling? Does that version use `super`?",
+          "options": [
+            {
+              "text": "12 min, 90 kcal",
+              "correct": true
+            },
+            {
+              "text": "12 min, 60 kcal",
+              "correct": false
+            },
+            {
+              "text": "12 min, 120 kcal",
+              "correct": false
+            },
+            {
+              "text": "12 min, 30 kcal",
+              "correct": false
+            }
+          ],
+          "explain": "Swim's version runs: Workout's formula through `super` gives 5 × 12 = 60, plus 30 makes 90. 60 is Workout's version alone (but the object is a Swim), 120 is Run's version, and 30 drops the value that the `super` call returned.",
+          "verify": {
+            "kind": "output",
+            "truth": "workout-classes",
+            "python": "print(Swim(12).summary())",
+            "java": "System.out.println(new Swim(12).summary());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-hiit",
+          "question": "The app needs a child class of Workout called Hiit (high-intensity training). Its `calories` method must return twice the calories that Workout's version gives for the same number of minutes. Construct the Hiit class. [4]",
+          "steps": [
+            "Header: name Workout as the parent class.",
+            "Copy the parent's header for `calories` exactly, so the method overrides it rather than adding a new one.",
+            "Reuse the parent's formula with `super`, then double it. Java also needs a constructor that passes the minutes to `super(minutes)`, or the class won't compile; Python inherits `__init__`. The full answer is in the code block below."
+          ],
+          "answer": "The code block below earns all 4 marks: 1 for the class header naming Workout as the parent (Python `class Hiit(Workout):`, Java `public class Hiit extends Workout`); 1 for an overriding header identical to the parent's (`def calories(self):`, Java `public int calories()`); 1 for calling the parent's version with `super().calories()` (Java `super.calories()`); 1 for returning twice that value.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Hiit extends Workout and overrides calories, returning 2 times the super call",
+            "requires": [
+              [
+                "class Hiit(Workout)",
+                "Hiit extends Workout"
+              ],
+              [
+                "def calories(self)",
+                "public int calories()"
+              ],
+              [
+                "super().calories()",
+                "super.calories()"
+              ],
+              "twice"
+            ],
+            "forbids": [
+              "public int calories(int"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "hiit-class",
+          "python": "class Hiit(Workout):\n    def calories(self):\n        return 2 * super().calories()",
+          "java": "public class Hiit extends Workout {\n    public Hiit(int minutes) {\n        super(minutes);\n    }\n\n    @Override\n    public int calories() {\n        return 2 * super.calories();\n    }\n}",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-hiit-summary",
+          "prompt": "With the Hiit class added, what does printing `Hiit(18).summary()` show? (Java: `new Hiit(18).summary()`.)",
+          "hint": "Work out Workout's value for 18 minutes first, then apply Hiit's change.",
+          "options": [
+            {
+              "text": "18 min, 180 kcal",
+              "correct": true
+            },
+            {
+              "text": "18 min, 90 kcal",
+              "correct": false
+            },
+            {
+              "text": "18 min, 360 kcal",
+              "correct": false
+            },
+            {
+              "text": "18 min, 240 kcal",
+              "correct": false
+            }
+          ],
+          "explain": "Workout's version gives 5 × 18 = 90, and Hiit doubles it to 180. 90 is Workout's value without the override, 360 doubles Run's value instead, and 240 doubles Swim's.",
+          "verify": {
+            "kind": "output",
+            "truth": "hiit-class",
+            "uses": [
+              "workout-classes"
+            ],
+            "python": "print(Hiit(18).summary())",
+            "java": "System.out.println(new Hiit(18).summary());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-typo-override",
+          "prompt": "A student adds a child class Walk to Workout, meaning to override `calories` with 3 kcal per minute. They type the header as `def calorie(self):` (Java `public int calorie()`, with no `@Override`). What does `calories()` return for a Walk object of 10 minutes?",
+          "hint": "Does Walk now have a method whose name matches the call exactly?",
+          "options": [
+            {
+              "text": "50, from Workout's version",
+              "correct": true
+            },
+            {
+              "text": "30, from Walk's version",
+              "correct": false
+            },
+            {
+              "text": "an error, because Walk has no calories method",
+              "correct": false
+            },
+            {
+              "text": "zero, because the override is ignored",
+              "correct": false
+            }
+          ],
+          "explain": "`calorie` is a new method, so nothing is overridden and Walk inherits Workout's `calories`: 5 × 10 = 50. 30 needs the name spelt right, and there's no error because the inherited method exists. In Java, `@Override` would have made the typo a compile error.",
+          "verify": {
+            "kind": "choice",
+            "truth": "50, from Workout's version"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parent-type",
+      "heading": "One piece of code for every child class",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lifeguard calls \"everyone out\" once, and swimmers, divers and children each leave in their own way."
+        },
+        {
+          "type": "text",
+          "text": "That is [[polymorphism|polymorphism]] ({{lesson:7.1}}): one call, a different behaviour for each class. With [[method-overriding|method overriding]] in place, code written once for the parent class works for every child class."
+        },
+        {
+          "type": "text",
+          "text": "This driver code uses the Workout classes above to total a week of mixed workouts."
+        },
+        {
+          "type": "code",
+          "id": "week-loop",
+          "python": "week = [Workout(30), Run(20), Swim(40)]\ntotal = 0\nfor session in week:\n    total = total + session.calories()\n    print(session.calories())\nprint(total)",
+          "java": "Workout[] week = {new Workout(30), new Run(20), new Swim(40)};\nint total = 0;\nfor (Workout session : week) {\n    total = total + session.calories();\n    System.out.println(session.calories());\n}\nSystem.out.println(total);",
+          "caption": "One loop for every kind of workout."
+        },
+        {
+          "type": "text",
+          "text": "The Java array has type `Workout[]`, yet holds a Run and a Swim: each of them is a Workout."
+        },
+        {
+          "type": "text",
+          "text": "A trace, one row per pass, showing whose version of `calories` runs:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|c|l} \\text{Pass} & \\text{session} & \\text{calories()} & \\text{total} & \\text{Output} \\\\ \\hline 1 & \\text{Workout(30)} & 5 \\times 30 = 150 & 150 & 150 \\\\ 2 & \\text{Run(20)} & 10 \\times 20 = 200 & 350 & 200 \\\\ 3 & \\text{Swim(40)} & 5 \\times 40 + 30 = 230 & 580 & 230 \\\\ \\text{after} & & & & 580 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Two types matter. In Java, the variable's declared type (here Workout) decides which methods may be called: only those Workout has. The object's class decides which version runs. That choice is made while the program runs, once per call, which is why overriding is dynamic polymorphism."
+        },
+        {
+          "type": "check",
+          "id": "check-run-variable",
+          "prompt": "Java: `Workout w = new Run(8);` then `System.out.println(w.calories());`. Python: `w = Run(8)` then `print(w.calories())`. What is printed?",
+          "hint": "Which decides the version: the variable's type or the object's class?",
+          "answer": {
+            "value": 80,
+            "tolerance": 0
+          },
+          "explain": "The object is a Run, so Run's `calories` runs: 10 × 8 = 80. Answering 40 means Workout's version was chosen from the variable's type, which only limits which methods may be called.",
+          "verify": {
+            "kind": "output",
+            "truth": "workout-classes",
+            "python": "w = Run(8)\nprint(w.calories())",
+            "java": "Workout w = new Run(8);\nSystem.out.println(w.calories());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-week",
+          "prompt": "The list in the driver code is changed to `[Run(5), Swim(10), Workout(10), Swim(0)]` (Java: the same four objects made with `new`). What is the last number the loop code prints?",
+          "hint": "Work out each object's calories with its own class's version, then add them.",
+          "answer": {
+            "value": 210,
+            "tolerance": 0
+          },
+          "explain": "Run(5) gives 50, Swim(10) gives 50 + 30 = 80, Workout(10) gives 50, and Swim(0) gives 0 + 30 = 30. The total is 210. Forgetting Swim's extra 30 gives 150.",
+          "verify": {
+            "kind": "output",
+            "truth": "workout-classes",
+            "python": "week = [Run(5), Swim(10), Workout(10), Swim(0)]\ntotal = 0\nfor session in week:\n    total = total + session.calories()\nprint(total)",
+            "java": "Workout[] week = {new Run(5), new Swim(10), new Workout(10), new Swim(0)};\nint total = 0;\nfor (Workout session : week) {\n    total = total + session.calories();\n}\nSystem.out.println(total);"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-flexible-reusable",
+          "question": "Explain how polymorphism makes the fitness app's code flexible and reusable. [4]",
+          "steps": [
+            "Reusability: what is written once and then used for every kind of workout?",
+            "Flexibility: what happens when a new kind of workout is added?",
+            "Tie each point to this app's classes, not to programs in general."
+          ],
+          "answer": "The loop that totals calories is written once, for the Workout type, so the same code is reused for runs, swims and plain workouts. Each child class supplies its own calories method, so the loop needs no if statements testing which kind of workout each object is. A new child class, such as Row with its own calories, can be added and the loop works with it unchanged. A change to how one kind is calculated is made in that one class only, so the loop and the other classes are not affected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "loop written once for Workout reused for all; no type checks; new child class works unchanged; changes stay in one class",
+            "requires": [
+              [
+                "written once",
+                "reused"
+              ],
+              [
+                "no if statements",
+                "without testing"
+              ],
+              [
+                "unchanged",
+                "without changing"
+              ],
+              [
+                "that one class",
+                "one class only"
+              ]
+            ],
+            "forbids": [
+              "saves time"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-dispatch-steps",
+          "question": "Without writing code, describe the steps the program follows to decide which version of `calories` runs for the call `session.calories()`. [3]",
+          "steps": [
+            "Start from the object, not from the variable.",
+            "Look for the method in that object's class, then further up.",
+            "Say when the search stops."
+          ],
+          "answer": "1. Find the class of the object that session refers to at that moment. 2. If that class defines calories, run that version and stop. 3. Otherwise, move up to that class's parent class and repeat from step 2 until a class that defines calories is found.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "object's class; run its version if defined; else move to the parent and repeat until found",
+            "requires": [
+              "class of the object",
+              "defines calories",
+              "parent class",
+              "repeat",
+              "until"
+            ],
+            "forbids": [
+              "declared type decides which version"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-add-row",
+          "prompt": "A Row class is added as a child class of Workout, with its own `calories`. What else must change so the loop above totals rowing sessions correctly?",
+          "hint": "Which version of `calories` will the loop call for a Row object?",
+          "options": [
+            {
+              "text": "nothing in the loop: just put Row objects in the list",
+              "correct": true
+            },
+            {
+              "text": "an if statement in the loop that tests for Row",
+              "correct": false
+            },
+            {
+              "text": "Workout's calories method, to handle rowing",
+              "correct": false
+            },
+            {
+              "text": "the list's type, which must become Row",
+              "correct": false
+            }
+          ],
+          "explain": "The loop calls `calories` on each object, and a Row object runs Row's own version. An if statement testing the type is exactly what polymorphism removes, Workout's method stays the default, and a `Workout[]` array can already hold a Row because a Row is a Workout.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nothing in the loop: just put Row objects in the list"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Giving a bare advantage such as \"saves time\" or \"easier\". Name the advantage, then expand it in the scenario: which code is reused, or which class can be added without changing what."
+        }
+      ]
+    },
+    {
+      "id": "overloading",
+      "heading": "Method overloading: static polymorphism",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Java's `System.out.println` prints an int, a String or a boolean. It isn't one method checking its argument: there is a separate println for each type, all sharing one name."
+        },
+        {
+          "type": "definition",
+          "term": "method overloading",
+          "statement": "Giving several methods of one class the same name but different parameter lists: a different number, type or order of parameters, so each has a different method signature. The compiler picks which one runs by matching the arguments of each call, before the program runs, so overloading gives static (compile-time) polymorphism. Methods that differ only in their return type are not overloads.",
+          "plain": "One name, several versions, told apart by what you pass in."
+        },
+        {
+          "type": "text",
+          "text": "A training diary counts sessions and minutes. Sometimes you log one session; sometimes several of the same length. The Java design gives both jobs one name, add:"
+        },
+        {
+          "type": "figure",
+          "id": "7-7-diary-uml",
+          "alt": "UML class diagram of the Diary class: one box with three compartments. The top compartment holds the class name, Diary. The middle compartment lists two private attributes, each marked with a minus sign: sessions of type int and minutes of type int. The bottom compartment lists four public methods, each marked with a plus sign: the constructor Diary, with no parameters; add, taking minutes as an int and returning void; a second add, taking minutes as an int and sessions as an int and returning void; and report, returning String.",
+          "caption": "The Java design of Diary: two methods called add."
+        },
+        {
+          "type": "code",
+          "id": "diary-class",
+          "python": "class Diary:\n    def __init__(self):\n        self._sessions = 0\n        self._minutes = 0\n\n    def add(self, minutes, sessions=1):\n        self._sessions = self._sessions + sessions\n        self._minutes = self._minutes + minutes * sessions\n\n    def report(self):\n        return str(self._sessions) + \" sessions, \" + str(self._minutes) + \" min\"",
+          "java": "public class Diary {\n    private int sessions;\n    private int minutes;\n\n    public Diary() {\n        sessions = 0;\n        minutes = 0;\n    }\n\n    public void add(int minutes) {\n        add(minutes, 1);\n    }\n\n    public void add(int minutes, int sessions) {\n        this.sessions = this.sessions + sessions;\n        this.minutes = this.minutes + minutes * sessions;\n    }\n\n    public String report() {\n        return sessions + \" sessions, \" + minutes + \" min\";\n    }\n}",
+          "caption": "Java: two overloaded add methods. Python: one add with a default value."
+        },
+        {
+          "type": "text",
+          "text": "Java. `add(int minutes)` and `add(int minutes, int sessions)` differ in their number of parameters, so their [[method-signature|method signatures]] differ. For `d.add(30)` the compiler picks the first; for `d.add(20, 3)`, the second. The first simply calls the second with 1 session, so the update code is written once."
+        },
+        {
+          "type": "text",
+          "text": "Python has no [[method-overloading|method overloading]]. A second `def add` in the same class replaces the first, whatever its parameters. Python gets the same two calls from one method: `sessions=1` is a default value, used when a call leaves that argument out."
+        },
+        {
+          "type": "text",
+          "text": "Code efficiency. One name covers a family of related jobs, so callers needn't learn addOne and addMany. Shared work sits in one version that the others call, so it is written and fixed once. The compiler fixes each call's version, so nothing is tested while the program runs."
+        },
+        {
+          "type": "text",
+          "text": "Java constructors are overloaded the same way, such as `Workout()` beside `Workout(int minutes)`. A Python class has one `__init__`, with default values for optional parameters. Revise constructors in {{lesson:7.3}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-diary-output",
+          "question": "State the output of this code. Python: `d = Diary()`, `d.add(30)`, `d.add(20, 3)`, `print(d.report())`. Java: `Diary d = new Diary();`, `d.add(30);`, `d.add(20, 3);`, `System.out.println(d.report());`.",
+          "steps": [
+            "`d.add(30)` passes one argument: one session of 30 minutes. Java runs the one-parameter add; Python uses the default `sessions=1`.",
+            "`d.add(20, 3)` passes two: 3 sessions of 20 minutes, so 3 more sessions and 60 more minutes.",
+            "Totals: 1 + 3 sessions and 30 + 60 minutes."
+          ],
+          "answer": "It prints 4 sessions, 90 min.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "diary-class",
+            "python": "d = Diary()\nd.add(30)\nd.add(20, 3)\nprint(d.report())",
+            "java": "Diary d = new Diary();\nd.add(30);\nd.add(20, 3);\nSystem.out.println(d.report());"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diary-report",
+          "prompt": "A new diary runs `add(15)`, then `add(15)`, then `add(10, 4)`. What does printing `report()` show?",
+          "hint": "Count sessions, not calls, and multiply the minutes by the sessions.",
+          "options": [
+            {
+              "text": "6 sessions, 70 min",
+              "correct": true
+            },
+            {
+              "text": "3 sessions, 70 min",
+              "correct": false
+            },
+            {
+              "text": "6 sessions, 40 min",
+              "correct": false
+            },
+            {
+              "text": "3 sessions, 40 min",
+              "correct": false
+            }
+          ],
+          "explain": "The two one-argument calls add 1 session of 15 minutes each; `add(10, 4)` adds 4 sessions of 10 minutes. That is 6 sessions and 15 + 15 + 40 = 70 minutes. 3 counts calls instead of sessions, and 40 adds 10 minutes once instead of 4 times.",
+          "verify": {
+            "kind": "output",
+            "truth": "diary-class",
+            "python": "d = Diary()\nd.add(15)\nd.add(15)\nd.add(10, 4)\nprint(d.report())",
+            "java": "Diary d = new Diary();\nd.add(15);\nd.add(15);\nd.add(10, 4);\nSystem.out.println(d.report());"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-overload-choice",
+          "question": "In the Java version, the Diary class has two methods named add. Explain how the program decides which add runs for the call `d.add(20, 3)`. [3]",
+          "steps": [
+            "What is different about the two methods' headers?",
+            "What does the compiler compare them with?",
+            "When is the choice made?"
+          ],
+          "answer": "The two add methods have different parameter lists, so they have different method signatures. The compiler matches the call's arguments, by their number, type and order, against each parameter list. `d.add(20, 3)` passes two int arguments, so it matches add(int minutes, int sessions), and this choice is fixed at compile time, before the program runs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "different parameter lists/signatures; compiler matches arguments by number, type and order; two ints pick the two-parameter add at compile time",
+            "requires": [
+              [
+                "different parameter lists",
+                "different method signatures"
+              ],
+              [
+                "number, type and order",
+                "number of arguments"
+              ],
+              "two int arguments",
+              "compile time"
+            ],
+            "forbids": [
+              "at run time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-valid-overload",
+          "prompt": "A Java class has the method `public int total(int a, int b)`. Which other method can NOT be added to the same class?",
+          "hint": "The compiler must be able to tell the methods apart from a call alone.",
+          "options": [
+            {
+              "text": "one with the same two int parameters but a double return type",
+              "correct": true
+            },
+            {
+              "text": "one with a single int parameter",
+              "correct": false
+            },
+            {
+              "text": "one with a double parameter, then an int",
+              "correct": false
+            },
+            {
+              "text": "one with three int parameters",
+              "correct": false
+            }
+          ],
+          "explain": "A call such as `total(2, 5)` shows the arguments but not the return type, so a method that differs only in return type clashes and won't compile. A different number of parameters (one or three) or different types (double, then int) gives a different signature: a valid overload.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one with the same two int parameters but a double return type"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-python-two-adds",
+          "prompt": "In Python, a class defines `def add(self, minutes):` and then, below it, `def add(self, minutes, sessions):`. What happens when `d.add(30)` runs?",
+          "hint": "How many methods called add does the class hold once both definitions have run?",
+          "options": [
+            {
+              "text": "an error: the second add replaced the first, so sessions is missing",
+              "correct": true
+            },
+            {
+              "text": "the first add runs, because it takes one argument",
+              "correct": false
+            },
+            {
+              "text": "the second add runs, with sessions set to zero",
+              "correct": false
+            },
+            {
+              "text": "Python asks which add to use",
+              "correct": false
+            }
+          ],
+          "explain": "Python keeps one method per name, so the second `def` replaces the first. The call then lacks the sessions argument and raises a TypeError. Python never picks between versions by argument count; use a default value, `sessions=1`, instead.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an error: the second add replaced the first, so sessions is missing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Overriding versus overloading",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[method-overriding|Method overriding]] and [[method-overloading|method overloading]] both reuse one name, so answers often swap them. Ask: where are the methods, and are their parameter lists the same?"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Overriding} & \\text{Overloading} \\\\ \\hline \\text{Where} & \\text{a child class redefines an inherited method} & \\text{several methods of one class share a name} \\\\ \\text{Parameter lists} & \\text{the same} & \\text{different (number, type or order)} \\\\ \\text{Version chosen by} & \\text{the object's class} & \\text{the arguments in the call} \\\\ \\text{Chosen when} & \\text{run time (dynamic)} & \\text{compile time (static)} \\\\ \\text{In Python} & \\text{yes, the same way} & \\text{no: use default values} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish",
+          "question": "Distinguish between method overriding and method overloading. [4]",
+          "steps": [
+            "Name both in every point, joined with \"whereas\".",
+            "Cover where the methods are, their parameter lists, and when the version is chosen.",
+            "An example from the fitness app makes the answer concrete."
+          ],
+          "answer": "Method overriding happens when a child class redefines a method it inherits, whereas method overloading happens when one class has several methods with the same name. An overriding method has the same parameter list as the parent's method, whereas overloaded methods have different parameter lists. With overriding, the version is chosen at run time from the object's class, whereas with overloading the compiler chooses it at compile time from the call's arguments. For example, Swim overrides calories from Workout, whereas Diary overloads add with one and two parameters.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "child class redefines vs one class with several; same vs different parameter lists; run time from object vs compile time from arguments",
+            "requires": [
+              "child class",
+              "same parameter list",
+              "different parameter lists",
+              "run time",
+              "compile time",
+              "whereas"
+            ],
+            "forbids": [
+              "overloading happens at run time",
+              "overriding happens at compile time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-extra-param",
+          "prompt": "In Java, Swim keeps its `calories()` and gains a second method, `public int calories(int laps)`. What is the new method?",
+          "hint": "Compare its parameter list with the `calories` Swim already has.",
+          "options": [
+            {
+              "text": "an overload: same name, different parameter list",
+              "correct": true
+            },
+            {
+              "text": "an override of Workout's calories",
+              "correct": false
+            },
+            {
+              "text": "an override of Swim's own calories",
+              "correct": false
+            },
+            {
+              "text": "a compile error: two methods can't share a name",
+              "correct": false
+            }
+          ],
+          "explain": "Its parameter list differs, so it is a new overload beside `calories()`, not an override of either version. Java allows it. In Python, a second `def calories` would replace the first instead, so calls of `calories()` with no argument would fail.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an overload: same name, different parameter list"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Changing the parameter list when you mean to override. In Java the new method is an overload, so the old call still runs the parent's version; in Python it replaces the inherited method, so old calls fail. Copy the parent's header exactly, and in Java add `@Override`."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Method overriding: a child class redefines an inherited method with the same name and parameter list. The object's class decides which version runs, at run time (dynamic polymorphism); `super().method()` (Java `super.method()`) runs the parent's version inside it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Method overloading (Java): several methods of one class share a name but differ in the number, type or order of their parameters. The compiler picks one from each call's arguments, at compile time (static polymorphism). A different return type alone is not an overload."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Python has no method overloading: a later `def` with the same name replaces the earlier one. Default parameter values, such as `sessions=1`, let one method take different numbers of arguments."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Polymorphism's benefits: code written once for the parent class works on every child class with no type checks, and a new child class with its own version of the method can be added without changing that code."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Java: the declared type of a variable decides which methods may be called; the class of the object it refers to decides which overriding version runs. `@Override` makes the compiler check that a method really overrides one in the parent class."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Swapping the two terms. Overriding: a child class, the same parameter list, chosen at run time. Overloading: one class, different parameter lists, chosen at compile time.",
+    "Thinking the variable's declared type picks the overriding version. The class of the object decides; the declared type only limits which methods may be called.",
+    "Writing two Java methods that differ only in return type, or only in parameter names. The compiler can't tell them apart from a call, so they don't compile.",
+    "Writing two `def` lines with one name in a Python class and expecting overloading. The second replaces the first; use default parameter values instead."
+  ],
+  "examTips": [
+    "\"Define polymorphism\" (Paper 2): describe one form fully. Overloading: methods share a name but have different parameter lists, and the arguments decide which one runs. Overriding: a child class redefines an inherited method, keeping its name and parameter list, and the child's version runs in place of the parent's.",
+    "\"Explain how the program decides which method runs\" for overloaded methods (Paper 2): say the methods have different parameter lists (signatures), that the arguments are matched by number, type and order, and that the choice is made at compile time.",
+    "Using polymorphism in a given scenario (Paper 2, \"explain\"): name the parent class that holds the default method, the child classes that override it with their own behaviour, and the call that then works on every object.",
+    "\"Construct\" an overriding method (Paper 2): copy the parent's header exactly (name, parameters, return type), and use `super` when the new version builds on the parent's result."
+  ],
+  "readingMinutes": 31
+}

@@ -415,6 +415,31 @@
           "explain": "$\\mathrm{P}(F > 35) = 0.105649\\ldots \\approx 0.106$. It is a right tail, so it must be less than $0.5$."
         },
         {
+          "type": "example",
+          "id": "ex-normal-then-binomial",
+          "question": "The masses $M$ grams of eggs from a farm are modelled by $M \\sim \\mathrm{N}(62, 5^{2})$. An egg is large if it weighs more than $70$ g. Ten eggs are chosen at random. Use your calculator to find the probability that at least two of them are large. Give your answer to 3 s.f.",
+          "steps": [
+            "Start with one egg. Write down $\\mathrm{P}(M > 70)$ with $\\mu = 62$, $\\sigma = 5$. Normal cdf with lower bound $70$ and upper bound $1\\text{E}99$ gives $p = 0.0547992\\ldots$ Store it unrounded.",
+            "Each egg is large independently, with the same chance $p$. So the number of large eggs is $X \\sim \\mathrm{B}(10, p)$, as in {{lesson:4.8}}.",
+            "At least two means $X \\ge 2$. Use the complement: $\\mathrm{P}(X \\ge 2) = 1 - \\mathrm{P}(X \\le 1)$.",
+            "Binomial cdf with $n = 10$, the stored $p$ and upper value $1$ gives $\\mathrm{P}(X \\le 1) = 0.899150\\ldots$",
+            "So $\\mathrm{P}(X \\ge 2) = 1 - 0.899150\\ldots = 0.100849\\ldots$"
+          ],
+          "answer": "$\\mathrm{P}(X \\ge 2) \\approx 0.101$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-fish-expected",
+          "prompt": "Use the fish model from the last check, $F \\sim \\mathrm{N}(31.5, 2.8^{2})$. A random sample of $200$ fish is caught. Find the expected number of fish in the sample that are longer than $35$ cm. Give your answer to 3 s.f.",
+          "hint": "Find the probability for one fish and keep it unrounded. Then use $n \\times p$.",
+          "answer": {
+            "value": 21.1,
+            "tolerance": 0.05
+          },
+          "explain": "$200 \\times \\mathrm{P}(F > 35) = 200 \\times 0.105649\\ldots = 21.1299\\ldots \\approx 21.1$. An expected number need not be whole. Multiplying the rounded $0.106$ gives $21.2$, which is not accurate to 3 s.f."
+        },
+        {
           "type": "text",
           "text": "For a given-that question, use $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$ from {{lesson:4.6}}. Here $A \\cap B$ is where the two intervals overlap: sketch them."
         },

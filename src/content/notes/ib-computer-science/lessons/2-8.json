@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "2.8",
+  "slug": "ip-addresses-and-nat",
+  "title": "IP addresses and NAT",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Every device on a network needs an [[ip-address|IP address]] so packets can find it. [[ipv4|IPv4]] addresses are 32 [[bit|bits]] and have run short, so [[ipv6|IPv6]] uses 128 bits. Addresses are public or private, and static or dynamic. [[network-address-translation|Network address translation (NAT)]] lets a whole private network share one public address.",
+  "goals": [
+    {
+      "text": "Distinguish an IP address from a [[mac-address|MAC address]].",
+      "bullets": [
+        "A2.3.1"
+      ]
+    },
+    {
+      "text": "Distinguish IPv4 from IPv6 addressing: length, notation and how many addresses each gives.",
+      "bullets": [
+        "A2.3.1"
+      ]
+    },
+    {
+      "text": "Distinguish public from [[private-ip-address|private IP addresses]], and static from dynamic ones, and say which suits a device.",
+      "bullets": [
+        "A2.3.1"
+      ]
+    },
+    {
+      "text": "Explain how NAT lets many devices share one public address, and evaluate its benefits and limitations.",
+      "bullets": [
+        "A2.3.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.8",
+    "2.1",
+    "2.2",
+    "2.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "IPv4 vs IPv6",
+    "public vs private IP address",
+    "static vs dynamic IP",
+    "what is NAT",
+    "network address translation",
+    "IP address vs MAC address"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-hex-digit-bits",
+      "prompt": "How many bits does one [[hexadecimal|hexadecimal]] digit stand for?",
+      "hint": "Hexadecimal has 16 digits, 0 to F. How many bits make 16 patterns?",
+      "options": [
+        {
+          "text": "four bits",
+          "correct": true
+        },
+        {
+          "text": "eight bits",
+          "correct": false
+        },
+        {
+          "text": "two bits",
+          "correct": false
+        },
+        {
+          "text": "sixteen bits",
+          "correct": false
+        }
+      ],
+      "explain": "Four bits give $2^4 = 16$ patterns, one for each hexadecimal digit. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "four bits"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-router-role",
+      "prompt": "A packet leaves a home network for a server in another country. Which device decides where to send it next?",
+      "hint": "Which device joins one network to another?",
+      "options": [
+        {
+          "text": "a router",
+          "correct": true
+        },
+        {
+          "text": "a switch",
+          "correct": false
+        },
+        {
+          "text": "a network interface card",
+          "correct": false
+        },
+        {
+          "text": "a modem",
+          "correct": false
+        }
+      ],
+      "explain": "A [[router|router]] forwards packets between networks by their destination IP address. A switch works only inside one LAN, a NIC connects one device, and a modem converts signals. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a router"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ip-and-mac",
+      "heading": "IP addresses and MAC addresses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your passport number stays with you for life, but your home address changes when you move. A networked device has one address of each kind."
+        },
+        {
+          "type": "definition",
+          "term": "IP address",
+          "statement": "A logical address assigned to a device's connection to a network, which routers use to deliver packets to that device.",
+          "plain": "The address packets are sent to. It depends on which network you are on."
+        },
+        {
+          "type": "definition",
+          "term": "MAC address",
+          "statement": "A 48-bit physical address set in a network interface card by its manufacturer, which identifies that card and is used to deliver data within a local network.",
+          "plain": "The card's own serial-style address, built in at the factory."
+        },
+        {
+          "type": "text",
+          "text": "An [[ip-address|IP address]] is logical: the network gives it to the device. It works at the [[internet-layer|internet layer]], where each [[router|router]] reads a packet's destination IP address to choose the next network."
+        },
+        {
+          "type": "text",
+          "text": "A [[mac-address|MAC address]] is physical: it is fixed in the [[network-interface-card|network interface card (NIC)]] when the card is made, and written in [[hexadecimal|hexadecimal]] pairs, such as 3C-52-A1-07-9E-D4. Switches use it to pass data to the right device inside one local network."
+        },
+        {
+          "type": "text",
+          "text": "Take a laptop from home to school. It gets a new IP address, because it has joined a different network, but its built-in MAC address stays the same. (Some phones show each Wi-Fi network a made-up MAC address for privacy; the built-in one still never changes.)"
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-ip-mac",
+          "question": "Distinguish between an IP address and a MAC address. [4]",
+          "steps": [
+            "Four marks, so make four differences. Name both addresses in every sentence, joined by \"whereas\".",
+            "Cover who sets each address, whether it changes, and where it is used."
+          ],
+          "answer": "An IP address is a logical address given to the device by the network, whereas a MAC address is a physical address set in the network interface card by its manufacturer. An IP address changes when the device joins a different network, whereas the built-in MAC address stays the same. Routers use IP addresses to send packets between networks, whereas switches use MAC addresses to deliver data within one local network. An IPv4 address is 32 bits long, whereas a MAC address is 48 bits long.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IP logical, given by the network, changes, used between networks; MAC physical, set by the manufacturer, fixed, used within a LAN",
+            "requires": [
+              "logical",
+              "physical",
+              "whereas",
+              [
+                "manufacturer"
+              ],
+              [
+                "changes",
+                "can change"
+              ],
+              [
+                "between networks"
+              ],
+              [
+                "within one local network",
+                "within a local network"
+              ]
+            ],
+            "forbids": [
+              "MAC address changes",
+              "IP address is physical",
+              "MAC address is logical"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-laptop-moves",
+          "prompt": "Lena takes her tablet from her home Wi-Fi to a library's Wi-Fi. What happens to its addresses?",
+          "hint": "Which address belongs to the network, and which to the hardware?",
+          "options": [
+            {
+              "text": "its IP address changes, but its built-in MAC address stays the same",
+              "correct": true
+            },
+            {
+              "text": "its MAC address changes, but its IP address stays the same",
+              "correct": false
+            },
+            {
+              "text": "both addresses stay the same, because both belong to the tablet",
+              "correct": false
+            },
+            {
+              "text": "both addresses change, because both come from the network",
+              "correct": false
+            }
+          ],
+          "explain": "The library's network gives a new IP address; the MAC address is built into the card. The other options mix up which address is logical and which is physical.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its IP address changes, but its built-in MAC address stays the same"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mac-hex-digits",
+          "prompt": "A MAC address is 48 bits long. How many hexadecimal digits are needed to write it?",
+          "hint": "How many bits does each hexadecimal digit stand for?",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "Each hexadecimal digit stands for 4 bits, so 48 bits need $48 \\div 4 = 12$ digits, usually written as six pairs.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "48/4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipv4-ipv6",
+      "heading": "IPv4 and IPv6",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a city runs out of phone numbers, it adds a digit to every number. The [[internet|internet]] ran short of addresses in the same way, so a longer address format was brought in."
+        },
+        {
+          "type": "definition",
+          "term": "IPv4",
+          "statement": "Internet Protocol version 4, which uses 32-bit IP addresses written as four decimal numbers from 0 to 255 separated by dots, giving $2^{32}$, about 4.3 billion, addresses.",
+          "plain": "The original, shorter address format, such as 172.16.9.200."
+        },
+        {
+          "type": "definition",
+          "term": "IPv6",
+          "statement": "Internet Protocol version 6, which uses 128-bit IP addresses written as eight groups of four hexadecimal digits separated by colons, giving $2^{128}$, about $3.4 \\times 10^{38}$, addresses.",
+          "plain": "The newer, much longer address format, made because IPv4 ran out."
+        },
+        {
+          "type": "text",
+          "text": "In [[ipv4|IPv4]], each of the four numbers is one [[byte|byte]] of 8 bits, so it runs from 0 to 255. Four bytes make the 32 bits."
+        },
+        {
+          "type": "text",
+          "text": "About 4.3 billion addresses seemed plenty when the internet was young. Phones, laptops and sensors now far outnumber them, and the central stocks of unused IPv4 addresses have run out."
+        },
+        {
+          "type": "text",
+          "text": "In [[ipv6|IPv6]], each group of four [[hexadecimal|hexadecimal]] digits is 16 bits, and eight groups make the 128 bits: enough for every device to have its own public address."
+        },
+        {
+          "type": "figure",
+          "id": "2-8-address-formats",
+          "alt": "Two rows of boxes comparing address formats. The top row, labelled IPv4: 4 numbers × 8 bits, holds four boxes: 172, 16, 9 and 200. The bottom row, labelled IPv6: 8 groups × 16 bits, holds eight boxes of four hexadecimal digits each: 2001, 0db8, 0000, 0000, 04a1, 0000, 0000 and 00c3. The IPv6 row is twice as long as the IPv4 row.",
+          "caption": "The same idea at two sizes: 4 bytes for IPv4, 16 bytes for IPv6."
+        },
+        {
+          "type": "text",
+          "text": "IPv6 addresses are often shortened: leading zeros in a group are dropped, and one run of all-zero groups becomes ::. The address in the figure becomes 2001:db8::4a1:0:0:c3. Expand it before you count digits."
+        },
+        {
+          "type": "text",
+          "text": "IPv4 and IPv6 can't talk to each other directly, so many networks run both during the long changeover. While IPv4 is still common, sharing its addresses with [[network-address-translation|NAT]] (below) still matters."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-ipv4-ipv6",
+          "question": "Distinguish between IPv4 and IPv6 addressing. [4]",
+          "steps": [
+            "Name both versions in every point and use \"whereas\".",
+            "Give the length, the way it is written, how many addresses it gives, and the result for sharing addresses."
+          ],
+          "answer": "An IPv4 address is 32 bits long, whereas an IPv6 address is 128 bits long. IPv4 is written as four decimal numbers from 0 to 255 separated by dots, whereas IPv6 is written as eight groups of four hexadecimal digits separated by colons. IPv4 gives about 4.3 billion addresses, too few for every device online, whereas IPv6 gives enough for every device to have its own. So IPv4 networks often share one public address using NAT, whereas IPv6 does not need NAT to save addresses.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IPv4 32 bits, dotted decimal, about 4.3 billion; IPv6 128 bits, hexadecimal with colons, enough for every device",
+            "requires": [
+              "32 bits",
+              "128 bits",
+              "whereas",
+              [
+                "dots",
+                "dotted"
+              ],
+              [
+                "hexadecimal"
+              ],
+              [
+                "colons"
+              ],
+              [
+                "4.3 billion",
+                "too few",
+                "not enough"
+              ]
+            ],
+            "forbids": [
+              "IPv6 is 64 bits",
+              "IPv4 is 64 bits",
+              "IPv6 is written in decimal"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-octet-to-binary",
+          "question": "A school laptop has the IPv4 address 10.37.200.14. Write its third number, 200, as one 8-bit byte. [1]",
+          "steps": [
+            "Write the place values of one byte: 128, 64, 32, 16, 8, 4, 2, 1.",
+            "200 is at least 128, so put 1 under 128; 72 is left.",
+            "72 is at least 64, so put 1 under 64; 8 is left.",
+            "32 and 16 are too big, so 0 under each. Put 1 under 8; 0 is left, so 0 under 4, 2 and 1.",
+            "Check: $128 + 64 + 8 = 200$."
+          ],
+          "answer": "$200_{10} = 1100\\,1000_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "base": 2,
+            "bits": 8,
+            "truth": "Integer(200)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-valid-ipv4",
+          "prompt": "Which of these is a valid IPv4 address?",
+          "hint": "Count the numbers, check each is one byte, and check the separators.",
+          "options": [
+            {
+              "text": "the address 172.16.254.1",
+              "correct": true
+            },
+            {
+              "text": "the address 192.168.256.10",
+              "correct": false
+            },
+            {
+              "text": "the address 10.4.18",
+              "correct": false
+            },
+            {
+              "text": "the address 2001:db8::7",
+              "correct": false
+            }
+          ],
+          "explain": "172.16.254.1 has four numbers from 0 to 255. 256 doesn't fit in a byte, 10.4.18 has three numbers, and 2001:db8::7 is IPv6.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the address 172.16.254.1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ipv6-zero-groups",
+          "prompt": "The IPv6 address fe80::1c:9 has been shortened. How many all-zero groups does the :: stand for?",
+          "hint": "A full IPv6 address has eight groups. How many can you still see?",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "Three groups are left (fe80, 1c and 9), so :: stands for $8 - 3 = 5$ groups of 0000. In full: fe80:0000:0000:0000:0000:0000:001c:0009.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8-3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-private-static-dynamic",
+      "heading": "Public and private, static and dynamic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An office block has one street address that the post office uses. Inside, the rooms are numbered 1, 2, 3, and every other block reuses those room numbers. Public and private IP addresses work the same way."
+        },
+        {
+          "type": "definition",
+          "term": "public IP address",
+          "statement": "An IP address that is unique across the whole internet, so routers on the internet can deliver packets to it. It is usually given out by an internet service provider (ISP).",
+          "plain": "The address the rest of the internet sees."
+        },
+        {
+          "type": "definition",
+          "term": "private IP address",
+          "statement": "An IP address from a range kept for local networks. It is unique only within its own network, other networks reuse it, and routers on the internet do not forward packets to it.",
+          "plain": "An inside-only address, like a room number."
+        },
+        {
+          "type": "text",
+          "text": "Three ranges are kept for private use: 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255, and 192.168.0.0 to 192.168.255.255. Millions of home networks reuse them with no clash, because private addresses never travel across the internet."
+        },
+        {
+          "type": "text",
+          "text": "So a device with only a [[private-ip-address|private address]] needs it swapped for a [[public-ip-address|public]] one on the way out: that is [[network-address-translation|NAT]], in the next section."
+        },
+        {
+          "type": "definition",
+          "term": "static IP address",
+          "statement": "An IP address that is set by hand, or reserved for one device, and does not change, so other devices can always find that device at the same address.",
+          "plain": "A fixed address, like a shop that never moves."
+        },
+        {
+          "type": "definition",
+          "term": "dynamic IP address",
+          "statement": "An IP address that is lent to a device for a set time, usually by DHCP from a pool of free addresses, and may be different the next time the device connects.",
+          "plain": "A borrowed address that can change."
+        },
+        {
+          "type": "text",
+          "text": "Dynamic addresses come from the [[dynamic-host-configuration-protocol|Dynamic Host Configuration Protocol (DHCP)]]. It leases each joining device a free address from a pool; when the lease ends, the address goes back for another device."
+        },
+        {
+          "type": "text",
+          "text": "A [[static-ip-address|static address]] suits a device others must find, such as a web server whose [[domain-name|domain name]] points at one address. A [[dynamic-ip-address|dynamic address]] suits devices that come and go, and nobody types addresses in."
+        },
+        {
+          "type": "text",
+          "text": "The two distinctions are separate. Every address is public or private, and also static or dynamic:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{static} & \\text{dynamic} \\\\ \\hline \\text{public} & \\text{a company's web server} & \\text{a home router's outside address} \\\\ \\text{private} & \\text{an office printer} & \\text{a phone on home Wi-Fi} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-public-private",
+          "question": "Distinguish between a public IP address and a private IP address. [2]",
+          "steps": [
+            "Two marks: two differences, each naming both addresses.",
+            "Say where each is unique, then whether the internet routes it."
+          ],
+          "answer": "A public IP address is unique across the whole internet, whereas a private IP address is unique only within its own local network and is reused by other networks. Routers on the internet forward packets to a public IP address, whereas they do not forward packets to a private IP address.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "public unique on the internet and routed; private unique only in its LAN, reused, not routed",
+            "requires": [
+              "whereas",
+              [
+                "unique across the whole internet",
+                "unique on the internet"
+              ],
+              [
+                "only within",
+                "reused"
+              ],
+              [
+                "do not forward",
+                "not routed",
+                "not forwarded"
+              ]
+            ],
+            "forbids": [
+              "private IP address is encrypted",
+              "private IP address is secret"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-static-dynamic-school",
+          "question": "A school's booking website runs on its own server, which has a static IP address. Students' laptops get dynamic IP addresses when they join the school Wi-Fi. Explain why each type of address suits its device. [4]",
+          "steps": [
+            "Two marks for the server: why it needs an address that never changes.",
+            "Two marks for the laptops: how DHCP gives addresses, and what the school gains."
+          ],
+          "answer": "The booking site's domain name points to one IP address, so the server's address must not change. A static address means visitors always reach the server at the same address. The laptops come and go, so DHCP leases each one a free address from a pool only while it is connected. Addresses are reused as laptops leave, and no one has to set each laptop's address by hand.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "server: domain name points to a fixed address so visitors always reach it; laptops: DHCP leases from a pool, addresses reused, no manual setting",
+            "requires": [
+              [
+                "must not change",
+                "never changes",
+                "does not change"
+              ],
+              "domain name",
+              "DHCP",
+              [
+                "pool"
+              ],
+              [
+                "reused"
+              ],
+              [
+                "by hand",
+                "manually"
+              ]
+            ],
+            "forbids": [
+              "static addresses are faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-private-address",
+          "prompt": "Which of these could be a private IP address?",
+          "hint": "Compare each one with the three private ranges. Look closely at the second number.",
+          "options": [
+            {
+              "text": "the address 172.20.5.9",
+              "correct": true
+            },
+            {
+              "text": "the address 172.32.5.9",
+              "correct": false
+            },
+            {
+              "text": "the address 192.169.5.9",
+              "correct": false
+            },
+            {
+              "text": "the address 11.5.5.9",
+              "correct": false
+            }
+          ],
+          "explain": "172.20 lies between 172.16 and 172.31. 172.32 is just past that range, 192.169 is not 192.168, and the private range is 10.x.x.x, not 11.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the address 172.20.5.9"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-printer-address",
+          "prompt": "Staff in an office print to a shared printer by its IP address. After every holiday the printer has a different address, and nobody can print. What is the best fix?",
+          "hint": "Which kind of address stays the same?",
+          "options": [
+            {
+              "text": "give the printer a static IP address",
+              "correct": true
+            },
+            {
+              "text": "give the printer a public IP address",
+              "correct": false
+            },
+            {
+              "text": "give the printer a new MAC address",
+              "correct": false
+            },
+            {
+              "text": "switch the office to IPv6",
+              "correct": false
+            }
+          ],
+          "explain": "Its dynamic address changes when the lease ends; a static address stops that. A public address would expose the printer and could still change, staff don't print to its MAC address, and IPv6 addresses can be dynamic too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "give the printer a static IP address"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nat",
+      "heading": "Network address translation (NAT)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hotel has one phone number. When a guest rings out, the switchboard notes the room, so the reply can be put through to that room. NAT does the same for a home network and its one public address."
+        },
+        {
+          "type": "definition",
+          "term": "network address translation (NAT)",
+          "statement": "A method in which a router replaces the private source address of each outgoing packet with its own public IP address (usually changing the port number too), records the change in a table, and reverses it for the replies. Many devices then share one public address, and their private addresses stay hidden.",
+          "plain": "The router speaks to the internet on behalf of every device inside."
+        },
+        {
+          "type": "text",
+          "text": "The [[router|router]] has a [[private-ip-address|private address]] facing the LAN and a [[public-ip-address|public IP address]] facing the internet. It also uses port numbers, labels for which conversation a packet belongs to, to tell the inside devices apart. This many-to-one form, also called port address translation (PAT), is what home and school routers use."
+        },
+        {
+          "type": "figure",
+          "id": "2-8-nat-home",
+          "alt": "Diagram of network address translation on a home network. On the left, a dashed frame labelled Home LAN: private addresses holds two boxes: Laptop 192.168.4.23 at the top and Phone 192.168.4.31 below it. A two-headed arrow joins each of them to a box outside the frame labelled Router with NAT, which shows two addresses: inside 192.168.4.1 and outside 203.0.113.58. A two-headed arrow labelled public address joins the router to a cloud labelled Internet. A two-headed arrow joins the Internet cloud to a box on the far right labelled Web server 198.51.100.12.",
+          "caption": "Inside the LAN, devices use private addresses. Outside, the internet sees only the router's public address."
+        },
+        {
+          "type": "text",
+          "text": "Follow one request from the laptop in the figure:"
+        },
+        {
+          "type": "text",
+          "text": "1. The laptop, 192.168.4.23, sends a request to the web server from its port 51000."
+        },
+        {
+          "type": "text",
+          "text": "2. The router swaps that source for its own public address and a free port: 203.0.113.58, port 40001. It records the pair in its NAT table."
+        },
+        {
+          "type": "text",
+          "text": "3. The web server sees only 203.0.113.58, so it replies to 203.0.113.58, port 40001."
+        },
+        {
+          "type": "text",
+          "text": "4. The router looks up port 40001 in its table, swaps the destination back to 192.168.4.23, port 51000, and forwards the reply to the laptop."
+        },
+        {
+          "type": "text",
+          "text": "The phone also used port 51000, but the router gave it public port 40002, so the two replies never get mixed up. The table now holds:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Inside: private address and port} & \\text{Outside: public address and port} \\\\ \\hline \\text{192.168.4.23 : 51000} & \\text{203.0.113.58 : 40001} \\\\ \\text{192.168.4.31 : 51000} & \\text{203.0.113.58 : 40002} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Saving addresses. A whole network shares one public IPv4 address, so far fewer are needed. This is NAT's main purpose."
+        },
+        {
+          "type": "text",
+          "text": "Hiding the inside. The internet sees only the router's public address, so an attacker can't address an inside device directly."
+        },
+        {
+          "type": "text",
+          "text": "Dropping the unrequested. A packet from outside that matches no row in the table has nowhere to go, so the router drops it."
+        },
+        {
+          "type": "text",
+          "text": "Incoming connections. That same rule is NAT's main limitation: outside devices can't start a connection to an inside one. Hosting a server needs port forwarding, a fixed rule sending one public port to one private address, which exposes that device to anyone who finds the port."
+        },
+        {
+          "type": "text",
+          "text": "Extra work. The router rewrites every packet and keeps the table, and apps that connect devices directly, such as some games and video calls, need workarounds. NAT is not a [[firewall|firewall]]: it doesn't inspect what packets contain."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-nat",
+          "question": "Explain how network address translation (NAT) allows the devices on a home network to share one public IP address. [4]",
+          "steps": [
+            "Four marks: four links in the chain, from the outgoing packet to the reply arriving.",
+            "Name the private address, the public IP address and the table."
+          ],
+          "answer": "A device sends a packet with its private IP address and a port number as the source. The router replaces that source with its own public IP address and a new port number, and records the pair in its NAT table. The server on the internet sends its reply to the router's public IP address and that port. The router looks up the port in its table, swaps in the device's private address and forwards the reply to that device.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "router replaces private source with its public address and a port, records it in a table, translates replies back",
+            "requires": [
+              "private",
+              "public IP address",
+              [
+                "replaces",
+                "swaps"
+              ],
+              [
+                "table"
+              ],
+              [
+                "looks up",
+                "look up"
+              ],
+              [
+                "forwards"
+              ]
+            ],
+            "forbids": [
+              "NAT encrypts",
+              "each device gets its own public"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-nat-security",
+          "question": "A small clinic's router uses NAT. Explain one function of NAT in protecting the clinic's network from attack. [4]",
+          "steps": [
+            "Four marks for one function, so follow it through four links, one per sentence.",
+            "Translation, what outsiders see, what an attacker can't do, and the effect on security.",
+            "Tie each link to the clinic."
+          ],
+          "answer": "NAT translates the private IP addresses of the clinic's computers into the router's one public IP address on every outgoing packet. Devices on the internet see only that public IP address, never the computers' private addresses. So an attacker can't send packets directly to a computer that holds patient records, because it has no address the internet can reach. Hiding the inside of the network in this way makes the clinic's network more secure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "translates private addresses to one public address; outsiders see only the public address; attackers can't reach inside devices directly; so security improves",
+            "requires": [
+              [
+                "translates",
+                "replaces",
+                "swaps"
+              ],
+              "private",
+              "public IP address",
+              [
+                "see only",
+                "sees only",
+                "only see"
+              ],
+              [
+                "can't send packets directly",
+                "cannot reach",
+                "can't reach",
+                "directly"
+              ],
+              [
+                "more secure",
+                "security"
+              ]
+            ],
+            "forbids": [
+              "NAT encrypts",
+              "NAT inspects",
+              "each device gets its own public"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-nat-studio",
+          "question": "A small design studio has 25 laptops and one file server on its LAN, and one public IPv4 address from its ISP. Staff need to open the file server from home. Evaluate the use of NAT on the studio's router. [6]",
+          "steps": [
+            "Two benefits for this studio, each with its reason.",
+            "Two limitations for this studio, starting with the home workers.",
+            "End with a judgement that answers the scenario."
+          ],
+          "answer": "NAT lets all 25 laptops and the file server share the studio's single public IPv4 address, so it needs no more addresses from its ISP. The devices' private addresses are hidden from the internet, so an attacker sees only the router's public address. Packets that no inside device asked for match no row in the NAT table, so the router drops them. However, staff at home start their connections from outside, so NAT blocks them from reaching the file server. Port forwarding would let them in, but it also opens the server to anyone who finds that port. On balance NAT suits the studio, provided the server has a static private address and staff reach it through a [[virtual-private-network|VPN]] rather than an open port forward.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits: shares one public address, hides private addresses, drops unrequested packets; limitation: blocks incoming connections to the server, port forwarding exposes it; judgement: use NAT with a VPN",
+            "requires": [
+              "share",
+              "hidden",
+              [
+                "drops",
+                "dropped"
+              ],
+              [
+                "blocks",
+                "cannot reach"
+              ],
+              "port forwarding",
+              [
+                "On balance",
+                "Overall"
+              ],
+              "VPN"
+            ],
+            "forbids": [
+              "NAT encrypts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-source-seen",
+          "prompt": "A tablet with private address 10.8.0.14 sends a request from port 52300. Its school router's public address is 198.51.100.77, and NAT picks public port 41500. What source address and port does the web server see?",
+          "hint": "Which side of the router does the web server sit on?",
+          "options": [
+            {
+              "text": "address 198.51.100.77, port 41500",
+              "correct": true
+            },
+            {
+              "text": "address 10.8.0.14, port 52300",
+              "correct": false
+            },
+            {
+              "text": "address 10.8.0.14, port 41500",
+              "correct": false
+            },
+            {
+              "text": "address 198.51.100.77, port 52300",
+              "correct": false
+            }
+          ],
+          "explain": "NAT swaps both the address and the port. Options with 10.8.0.14 forget the address swap; port 52300 forgets the port swap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "address 198.51.100.77, port 41500"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-unrequested-packet",
+          "prompt": "A packet arrives from the internet at a home router's public address, on a port that has no row in the NAT table and no port-forwarding rule. What does the router do?",
+          "hint": "Which inside device asked for it?",
+          "options": [
+            {
+              "text": "it drops the packet, because no inside device is linked to that port",
+              "correct": true
+            },
+            {
+              "text": "it sends the packet to every device on the LAN",
+              "correct": false
+            },
+            {
+              "text": "it sends the packet to the device with the lowest private address",
+              "correct": false
+            },
+            {
+              "text": "it asks the sender for the device's MAC address",
+              "correct": false
+            }
+          ],
+          "explain": "With no row and no rule, the router can't tell which device it is for, so it drops it. It doesn't flood or guess, and outside senders never see inside MAC addresses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it drops the packet, because no inside device is linked to that port"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IPv4: 32-bit addresses, four decimal numbers from 0 to 255 separated by dots, about 4.3 billion in all, now too few. IPv6: 128-bit addresses, eight groups of four hexadecimal digits separated by colons, about $3.4 \\times 10^{38}$ in all."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NAT: the router swaps each outgoing packet's private source address and port for its public IP address and a new port, records the pair in a table, and translates replies back. Many devices share one public IPv4 address; a packet from outside with no matching row or port-forwarding rule is dropped."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Public IP address: unique on the whole internet and routed across it. Private IP address: unique only within its LAN, reused elsewhere, not routed on the internet (10.x.x.x, 172.16.x.x to 172.31.x.x, 192.168.x.x)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Static IP address: set by hand or reserved, does not change; for servers and printers others must find. Dynamic IP address: leased, usually by DHCP, from a pool for a set time; may change."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IP address: logical, given by the network, used by routers between networks, changes when the device moves network. MAC address: 48-bit physical address built into the NIC, used within a LAN."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying IPv6 has \"more numbers\". Give the facts that earn marks: 128 bits against 32, and hexadecimal with colons against decimal with dots.",
+    "Writing 256 in an IPv4 address. Each number is one byte, so it runs from 0 to 255.",
+    "Calling a private IP address secret or encrypted. It is an inside-only address that other networks reuse and the internet doesn't route.",
+    "Calling a dynamic IP address random. DHCP leases it from a pool, and it may change when the lease ends.",
+    "Claiming NAT secures a network on its own. It hides inside addresses and drops unrequested packets, but it doesn't inspect content; a firewall does."
+  ],
+  "examTips": [
+    "\"Distinguish between IPv4 and IPv6\" (Paper 1, section A): name both in each point with \"whereas\". Bit length, notation and number of addresses are the safest points.",
+    "\"Explain how NAT works\": one link per sentence: private source swapped for the public address and a port, the pair recorded in a table, the reply translated back. Then say why: it saves IPv4 addresses.",
+    "Case-study scenarios (Paper 1, section B) with many devices and one internet connection invite NAT, private addresses and DHCP. Weigh address saving against blocked incoming connections, then judge for that scenario."
+  ],
+  "readingMinutes": 31
+}

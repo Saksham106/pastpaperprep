@@ -399,26 +399,30 @@
         {
           "type": "check",
           "id": "check-over-under",
-          "prompt": "A curve lies above the $x$-axis and bends downwards across the whole interval $0 \\le x \\le 5$. How does the trapezoidal estimate of the area under it compare with the true area?",
-          "hint": "Sketch one strip. Is the straight top above or below the curve?",
+          "prompt": "Water drains from a tank at a rate of $r(t) = 40\\mathrm{e}^{-0.3t}$ litres per minute, $t$ minutes after a valve opens. The trapezoidal rule with $3$ intervals is used to estimate $\\int_{0}^{6} r(t)\\,\\mathrm{d}t$, the water drained in the first $6$ minutes. How does the estimate compare with the true amount?",
+          "hint": "Sketch $r(t)$ for $0 \\le t \\le 6$. Which way does it bend, and where does a straight top sit compared with the curve?",
           "options": [
             {
-              "text": "less than the true area",
+              "text": "It is greater, because the curve bends upwards on the whole interval",
               "correct": true
             },
             {
-              "text": "greater than the true area",
+              "text": "It is less, because the curve is decreasing on the whole interval",
               "correct": false
             },
             {
-              "text": "equal to the true area",
+              "text": "It is less, because the curve bends downwards on the whole interval",
+              "correct": false
+            },
+            {
+              "text": "It is equal, because the rule uses the exact values of the rate",
               "correct": false
             }
           ],
-          "explain": "When the curve bends downwards, each straight top lies below the curve, so every trapezoid misses a little area. The estimate is an underestimate.",
+          "explain": "$r(t) = 40\\mathrm{e}^{-0.3t}$ falls ever more slowly, so its graph bends upwards (is concave up) across the whole interval. Each straight top lies above the curve, so the estimate is too big: $114.6$ litres against the true $111.3$ litres. Falling or rising does not decide it; only the way the curve bends does.",
           "verify": {
             "kind": "choice",
-            "truth": "less than the true area"
+            "truth": "It is greater, because the curve bends upwards on the whole interval"
           }
         },
         {
@@ -582,5 +586,5 @@
     "\"Write down the integral\" for the exact area: the limits, the function and $\\mathrm{d}x$. Then evaluate it on your GDC and give the answer to 3 s.f.",
     "Give units: m² for an area, and the rate's units times the $x$-units for a total, such as kW × hours = kWh."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

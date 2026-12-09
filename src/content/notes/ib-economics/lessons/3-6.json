@@ -1,0 +1,881 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.6",
+  "slug": "economic-growth",
+  "title": "Economic growth",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[economic-growth|Economic growth]] is a rise in [[real-gdp|real GDP]] over time. Higher aggregate demand raises output in the short term while there is spare capacity; lasting growth needs LRAS to shift right. You'll calculate growth rates, draw the three growth diagrams and weigh growth's effects on living standards, the environment and income distribution.",
+  "goals": [
+    {
+      "text": "Define [[economic-growth|economic growth]] and calculate its rate from real or [[nominal-gdp|nominal GDP]] data.",
+      "bullets": [
+        "3.3.1",
+        "3.3.C1"
+      ]
+    },
+    {
+      "text": "Show [[actual-growth|actual growth]] and [[growth-in-production-possibilities|growth in production possibilities]] on a PPC.",
+      "bullets": [
+        "3.3.1",
+        "3.3.D1"
+      ]
+    },
+    {
+      "text": "Use AD/AS diagrams to explain short-term growth from higher AD and long-term growth from higher LRAS.",
+      "bullets": [
+        "3.3.1",
+        "3.3.D1"
+      ]
+    },
+    {
+      "text": "Explain the consequences of growth for living standards, the environment and income distribution.",
+      "bullets": [
+        "3.3.2"
+      ]
+    },
+    {
+      "text": "Evaluate whether growth improves well-being, using real-world examples and data.",
+      "bullets": [
+        "3.3.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "economic growth rate calculation",
+    "actual growth vs potential growth",
+    "short-term vs long-term growth",
+    "AD and LRAS growth diagrams",
+    "consequences of economic growth",
+    "growth and the environment"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-real-output",
+      "prompt": "A country's nominal GDP rises by 5% in a year and its average price level by 7%. Roughly what happened to its real output?",
+      "hint": "Real GDP takes out the part of the change that is just higher prices.",
+      "options": [
+        {
+          "text": "it fell by about 2%",
+          "correct": true
+        },
+        {
+          "text": "it rose by about 5%",
+          "correct": false
+        },
+        {
+          "text": "it rose by about 12%",
+          "correct": false
+        },
+        {
+          "text": "it rose by about 2%",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP is adjusted for inflation: about 5% − 7% = −2%. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it fell by about 2%"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ppc-inside",
+      "prompt": "On a PPC diagram, what does a point inside the curve show?",
+      "hint": "Could the economy make more of both goods from there?",
+      "options": [
+        {
+          "text": "some resources are unemployed or used inefficiently",
+          "correct": true
+        },
+        {
+          "text": "a combination the economy cannot produce with its resources",
+          "correct": false
+        },
+        {
+          "text": "the economy is producing the most it can",
+          "correct": false
+        },
+        {
+          "text": "the economy makes more capital goods than consumer goods",
+          "correct": false
+        }
+      ],
+      "explain": "From inside the curve the economy could make more of both goods by using idle or wasted resources. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "some resources are unemployed or used inefficiently"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lras-shift",
+      "prompt": "Which change shifts the LRAS curve to the right?",
+      "hint": "LRAS depends on what the economy is able to produce, not on spending or prices.",
+      "options": [
+        {
+          "text": "an improvement in technology",
+          "correct": true
+        },
+        {
+          "text": "a fall in the average price level",
+          "correct": false
+        },
+        {
+          "text": "a rise in consumer confidence",
+          "correct": false
+        },
+        {
+          "text": "a rise in world oil prices",
+          "correct": false
+        }
+      ],
+      "explain": "Better technology raises productive capacity. The others are a movement, an AD shift and an SRAS shift. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an improvement in technology"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "Measuring economic growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A news report says the economy grew 2.1% last year. What grew, and how is that worked out?"
+        },
+        {
+          "type": "definition",
+          "term": "economic growth",
+          "statement": "An increase in real GDP (real output) over time, usually measured as the percentage change in real GDP from one year, or quarter, to the next.",
+          "plain": "The economy produces more goods and services than before."
+        },
+        {
+          "type": "text",
+          "text": "Use [[real-gdp|real GDP]], which is adjusted for inflation. [[nominal-gdp|Nominal GDP]] can rise just because prices rise."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Rate of economic growth} = \\frac{\\text{real GDP}_{\\text{this year}} - \\text{real GDP}_{\\text{last year}}}{\\text{real GDP}_{\\text{last year}}} \\times 100\\%",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Divide by the earlier year: growth is measured from where the economy started. A negative answer means real GDP fell."
+        },
+        {
+          "type": "text",
+          "text": "Given nominal GDP and a [[gdp-deflator|GDP deflator]] (100 in the base year), find real GDP first: nominal GDP × 100 ÷ deflator ({{lesson:3.1}})."
+        },
+        {
+          "type": "text",
+          "text": "A falling but positive growth rate is not falling output: slowing from 4% to 1% still raises real GDP. Real GDP per capita grows by roughly real GDP growth minus population growth."
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-rate",
+          "question": "The table shows Varenland's real GDP, in billions of dollars at constant 2020 prices. Calculate Varenland's rate of economic growth in 2023, to 1 decimal place. [2]\n\n$\\begin{array}{l|c|c|c} \\text{Year} & 2022 & 2023 & 2024 \\\\ \\hline \\text{Real GDP (billion dollars)} & 812 & 836 & 829 \\end{array}$",
+          "steps": [
+            "The data are already real GDP. Change: $836 - 812 = 24$ billion dollars.",
+            "Divide by the earlier year: $\\frac{24}{812} \\times 100 = 2.955\\ldots$",
+            "Round to 1 decimal place and write the % sign."
+          ],
+          "answer": "$\\text{Rate of economic growth} \\approx 3.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(836 - 812)/812*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-2024",
+          "prompt": "Using the Varenland table, calculate the rate of economic growth in 2024, as a %, to 1 decimal place. Use a minus sign for a fall.",
+          "hint": "This time the earlier year is 2023.",
+          "answer": {
+            "value": -0.8,
+            "tolerance": 0.05
+          },
+          "explain": "$\\frac{829 - 836}{836} \\times 100 = -0.837\\ldots \\approx -0.8\\%$: real GDP fell.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(829 - 836)/836*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-nominal",
+          "question": "Delmora's nominal GDP was 950 billion dollars in year 1, the base year. In year 2 it was 1,040 billion dollars, with a GDP deflator of 106. Calculate Delmora's rate of economic growth in year 2, to 1 decimal place. [3]",
+          "steps": [
+            "Year 1 is the base year, so its real GDP is 950 billion dollars.",
+            "Year 2 real GDP: $1040 \\times \\frac{100}{106} = 981.13\\ldots$ billion dollars.",
+            "Growth: $\\frac{981.13 - 950}{950} \\times 100 = 3.277\\ldots$ Nominal GDP grew about 9.5%, but most of that was higher prices."
+          ],
+          "answer": "$\\text{Rate of economic growth} \\approx 3.3\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1040*100/106 - 950)/950*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-table",
+          "prompt": "The table shows Brennia's annual rate of economic growth. In which year was Brennia's real GDP highest?\n\n$\\begin{array}{l|c|c|c|c} \\text{Year} & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Growth rate (\\%)} & 4.1 & 2.3 & 0.6 & -1.2 \\end{array}$",
+          "hint": "Real GDP rises in every year the growth rate is positive, however small.",
+          "options": [
+            {
+              "text": "year 3",
+              "correct": true
+            },
+            {
+              "text": "year 1",
+              "correct": false
+            },
+            {
+              "text": "year 2",
+              "correct": false
+            },
+            {
+              "text": "year 4",
+              "correct": false
+            }
+          ],
+          "explain": "Real GDP rose in years 1 to 3, more slowly each time, and fell only in year 4. Year 1 had the fastest growth, not the most output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "year 3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-per-capita",
+          "prompt": "Sarnia's real GDP grows by 2.4% in a year and its population by 3.1%. What happens to its real GDP per capita?",
+          "hint": "Is output growing faster than the number of people sharing it?",
+          "options": [
+            {
+              "text": "it falls by about 0.7%",
+              "correct": true
+            },
+            {
+              "text": "it rises by about 2.4%, because real GDP rose",
+              "correct": false
+            },
+            {
+              "text": "it rises by about 5.5%",
+              "correct": false
+            },
+            {
+              "text": "it rises by about 0.7%",
+              "correct": false
+            }
+          ],
+          "explain": "Roughly 2.4% − 3.1% = −0.7%: output grew more slowly than the population.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it falls by about 0.7%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ppc",
+      "heading": "Growth on the PPC: actual and potential",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A half-empty factory reopens a closed production line when orders return. Output rises with no new machines at all."
+        },
+        {
+          "type": "text",
+          "text": "The [[production-possibilities-curve|production possibilities curve (PPC)]] separates two kinds of growth ({{lesson:1.2}}). [[actual-growth|Actual growth]] is a rise in the output the economy produces: from inside the PPC, a move towards the curve as unemployed resources go back to work. It is short-term growth."
+        },
+        {
+          "type": "text",
+          "text": "[[growth-in-production-possibilities|Growth in production possibilities]] is a rise in the most the economy could produce: the PPC shifts outwards, from more or better factors of production or better technology. It is long-term growth."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-ppc-growth",
+          "alt": "PPC diagram of the two kinds of economic growth. Capital goods on the vertical axis, consumer goods on the horizontal axis. PPC₁ is concave to the origin. Point A lies inside PPC₁, where some resources are unemployed. An arrow from A up and to the right to point B on PPC₁ is labelled actual growth: more of both goods from resources that were idle. PPC₂ lies outside PPC₁ along its whole length. The label growth in production possibilities marks the outward shift from PPC₁ to PPC₂. An arrow from B to point C on PPC₂ shows output rising further once capacity has grown.",
+          "caption": "A → B: actual growth. PPC₁ → PPC₂: growth in production possibilities; B → C uses the new capacity."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes with two goods, such as [[capital|Capital]] goods and Consumer goods. Draw PPC₁ concave to the origin."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark A inside PPC₁ and draw an arrow to B on PPC₁: actual growth."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw PPC₂ outside PPC₁ along its whole length and label the shift growth in production possibilities. Mark C on PPC₂."
+        },
+        {
+          "type": "text",
+          "text": "Unemployment falls, so the economy moves from A to B. Investment in capital goods shifts the PPC out later, at the opportunity cost of fewer consumer goods now."
+        },
+        {
+          "type": "example",
+          "id": "ex-ppc-diagram",
+          "question": "Using a PPC diagram, explain the difference between actual growth and growth in production possibilities. [4]",
+          "steps": [
+            "Draw the PPC figure above, labelling both kinds of growth. A diagram or an explanation alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "Actual growth is an increase in the real output the economy produces. On the diagram it is the move from A, inside PPC₁, to B on PPC₁, as unemployed resources are put to work. Growth in production possibilities is an increase in the maximum the economy can produce. It is shown by the outward shift from PPC₁ to PPC₂, caused by more or better factors of production or better technology. Once the economy is on its PPC, output can keep rising only if the PPC shifts out.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "actual growth: A inside to B on PPC1 using unemployed resources; growth in production possibilities: outward shift PPC1 to PPC2 from more/better factors or technology; lasting growth needs the shift",
+            "requires": [
+              "inside",
+              "unemployed resources",
+              "outward shift",
+              [
+                "factors of production",
+                "technology"
+              ],
+              "PPC₂",
+              "shifts out"
+            ],
+            "forbids": [
+              "actual growth shifts the PPC",
+              "actual growth is an outward shift"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ppc-figure",
+          "prompt": "In the PPC figure the economy is at A. Its central bank cuts interest rates and spending rises, but the quantity and quality of resources do not change. Which change is most likely?",
+          "hint": "Has anything changed what the economy is able to produce?",
+          "options": [
+            {
+              "text": "a move from A towards B",
+              "correct": true
+            },
+            {
+              "text": "a shift from PPC₁ to PPC₂",
+              "correct": false
+            },
+            {
+              "text": "a move from B to C",
+              "correct": false
+            },
+            {
+              "text": "a move from A straight to C",
+              "correct": false
+            }
+          ],
+          "explain": "More spending puts idle resources to work: actual growth. With no new or better resources the PPC does not shift, so C stays out of reach.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a move from A towards B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ppc-event",
+          "prompt": "Which event causes growth in production possibilities, not only actual growth?",
+          "hint": "Does the event change the most the economy could produce, or only how much of it is used?",
+          "options": [
+            {
+              "text": "a new seed variety lets each farm grow more crops from the same land",
+              "correct": true
+            },
+            {
+              "text": "unemployed builders find work as house sales recover",
+              "correct": false
+            },
+            {
+              "text": "households spend more as their confidence rises",
+              "correct": false
+            },
+            {
+              "text": "idle factories reopen as export orders rise",
+              "correct": false
+            }
+          ],
+          "explain": "Better technology raises the maximum the economy can produce. The other three put idle resources back to work.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a new seed variety lets each farm grow more crops from the same land"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ad-as",
+      "heading": "Growth in the AD/AS model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Confident shoppers spend more, so factories add shifts and output rises within a year. Can it keep rising like that?"
+        },
+        {
+          "type": "text",
+          "text": "Role of AD. Higher consumption, investment, government spending or net exports shift [[aggregate-demand|aggregate demand (AD)]] right ({{lesson:3.3}}). Below [[potential-output|potential output]], firms can use idle workers and machines, so real GDP rises: short-term growth."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-ad-growth",
+          "alt": "An increase in aggregate demand raising real output. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes upward. AD₁ meets SRAS at price level P₁ and real GDP Y₁, well below Yp. An arrow shows AD shifting right to AD₂, which meets SRAS at the higher price level P₂ and the higher real GDP Y₂, still below Yp. Real GDP rises from Y₁ to Y₂: short-term growth that uses spare capacity.",
+          "caption": "Short-term growth: AD₁ → AD₂ raises real GDP from Y₁ to Y₂, still below Yp."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Average price level and Real GDP. Draw LRAS vertical at Yp, SRAS sloping up, and AD₁ meeting SRAS left of Yp; mark P₁ and Y₁ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw AD₂ to the right with an arrow, and mark P₂ and Y₂."
+        },
+        {
+          "type": "text",
+          "text": "Confidence rises, so consumption and AD rise. Firms hire idle workers and use spare machines, so real GDP rises from Y₁ to Y₂ and the price level from P₁ to P₂."
+        },
+        {
+          "type": "text",
+          "text": "This growth can't last beyond capacity. In the Keynesian model, more AD on the vertical section of AS raises only prices ({{lesson:3.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Role of LRAS. [[long-run-aggregate-supply|LRAS]] shifts right when the quantity or quality of factors of production rises, technology improves, or [[efficiency|efficiency]] and institutions improve. Potential output rises from Yp₁ to Yp₂: long-term growth."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-lras-growth",
+          "alt": "An increase in long-run aggregate supply raising full employment output. Vertical axis: average price level. Horizontal axis: real GDP. LRAS₁ is vertical at potential output Yp₁. An arrow shows LRAS shifting right to LRAS₂, vertical at the higher potential output Yp₂. AD₁ meets LRAS₁ at price level P₁. AD₂, to the right of AD₁, meets LRAS₂ at the same price level P₁. A dotted line at P₁ runs from the price axis through both meeting points. If AD rises in step with LRAS, real GDP grows from Yp₁ to Yp₂ with no rise in the average price level.",
+          "caption": "Long-term growth: LRAS₁ → LRAS₂ raises full employment output from Yp₁ to Yp₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Same axes. Draw LRAS₁ vertical at Yp₁ and AD₁ crossing it; mark P₁."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw LRAS₂ vertical at Yp₂ with an arrow. AD₂ crossing it at P₁ is optional: if AD grows in step, the price level need not rise."
+        },
+        {
+          "type": "text",
+          "text": "Training raises skills, so the quality of labour and [[productivity|productivity]] rise, so LRAS shifts right. Real GDP can then grow without the inflation AD growth near capacity brings. A Keynesian AS shifts the same way, to a higher Yfe."
+        },
+        {
+          "type": "example",
+          "id": "ex-ad-diagram",
+          "question": "Using an AD/AS diagram, explain how a cut in income tax could lead to short-term economic growth in an economy with high unemployment. [4]",
+          "steps": [
+            "Draw the AD-increase diagram above. Then the chain: tax, disposable income, consumption, AD, output. Both diagram and explanation are needed for 3–4 marks."
+          ],
+          "answer": "A cut in income tax raises households' disposable income, so consumption rises. Consumption is a component of AD, so AD shifts right from AD₁ to AD₂. With high unemployment, real GDP is below potential output, so firms can use idle workers and capital to meet the extra demand. Real GDP rises from Y₁ to Y₂, which is short-term economic growth, while the average price level rises from P₁ to P₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tax cut raises disposable income, so consumption and AD rise (AD1 to AD2); spare capacity below potential output lets real GDP rise Y1 to Y2 with a rise in the price level P1 to P2",
+            "requires": [
+              "disposable income",
+              "consumption",
+              "AD₁ to AD₂",
+              [
+                "below potential output",
+                "spare capacity"
+              ],
+              "Y₁ to Y₂",
+              "average price level"
+            ],
+            "forbids": [
+              "LRAS shifts",
+              "aggregate supply increases"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-lras-diagram",
+          "question": "Using an AD/AS diagram, explain how investment in vocational training could lead to long-term economic growth. [4]",
+          "steps": [
+            "Draw the LRAS-increase diagram above. Then the chain: skills, productivity, capacity, LRAS, potential output."
+          ],
+          "answer": "Vocational training improves workers' skills, so the quality of labour, a factor of production, rises. Each worker can produce more, so productivity rises. This increases the economy's productive capacity, so LRAS shifts right from LRAS₁ to LRAS₂. Potential (full employment) output rises from Yp₁ to Yp₂, so real GDP can keep growing in the long term. The effect takes years, because workers must first complete the training.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "training raises quality of labour and productivity, so capacity rises and LRAS shifts right (LRAS1 to LRAS2); potential output rises Yp1 to Yp2; takes years",
+            "requires": [
+              [
+                "quality of labour",
+                "skills"
+              ],
+              "productivity",
+              "LRAS₁ to LRAS₂",
+              "Yp₁ to Yp₂",
+              "long term"
+            ],
+            "forbids": [
+              "SRAS shifts",
+              "LRAS shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ad-figure",
+          "prompt": "In the AD figure, suppose AD keeps rising past AD₂ until it meets SRAS to the right of LRAS. In the monetarist/new classical view, what happens in the long run?",
+          "hint": "In this view, what does the vertical LRAS curve stand for?",
+          "options": [
+            {
+              "text": "real GDP returns to Yp at a higher price level",
+              "correct": true
+            },
+            {
+              "text": "real GDP stays above Yp, because AD is higher",
+              "correct": false
+            },
+            {
+              "text": "real GDP falls back to Y₁",
+              "correct": false
+            },
+            {
+              "text": "LRAS shifts right to meet the new AD",
+              "correct": false
+            }
+          ],
+          "explain": "Above Yp, wages and other costs rise, so SRAS shifts left until real GDP is back at Yp. AD alone can't raise potential output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP returns to Yp at a higher price level"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-type",
+          "prompt": "Which change in the table is most likely to raise Meridia's potential output, other things equal?\n\n$\\begin{array}{c|l} \\text{Change} & \\text{What happens} \\\\ \\hline \\text{A} & \\text{The central bank cuts interest rates} \\\\ \\text{B} & \\text{A trading partner's recession ends} \\\\ \\text{C} & \\text{More adults complete secondary school} \\\\ \\text{D} & \\text{Consumer confidence hits a 10-year high} \\end{array}$",
+          "hint": "Three of these change spending. Which one changes what the economy is able to produce?",
+          "options": [
+            {
+              "text": "change C",
+              "correct": true
+            },
+            {
+              "text": "change A",
+              "correct": false
+            },
+            {
+              "text": "change B",
+              "correct": false
+            },
+            {
+              "text": "change D",
+              "correct": false
+            }
+          ],
+          "explain": "More education raises the quality of labour, so LRAS shifts right. A, B and D shift AD, which can't raise real GDP beyond capacity for long.",
+          "verify": {
+            "kind": "choice",
+            "truth": "change C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "heading": "Consequences of economic growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Real GDP doubles in 20 years: better homes, dirtier rivers, and the richest tenth gained most. Is the country better off?"
+        },
+        {
+          "type": "text",
+          "text": "1. Living standards. More real output means more goods and services per person, if output grows faster than the population. Tax revenue can pay for schools and health care. But an average can rise while some people are no better off ({{lesson:3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "2. The environment. More production usually means more energy use, pollution and greenhouse gas emissions: [[negative-externality-of-production|negative externalities of production]] that market prices leave out ({{lesson:2.12}}). It can use up non-renewable resources and overuse forests and fish stocks, which fails the test of [[sustainability|sustainability]]."
+        },
+        {
+          "type": "text",
+          "text": "The damage is not certain: richer economies can afford cleaner technology and stricter regulation."
+        },
+        {
+          "type": "text",
+          "text": "3. Income distribution. Growth can cut [[absolute-poverty|absolute poverty]] by creating jobs and raising wages, and its tax revenue can fund transfers to low-income households. But growth led by high-skill industries, cities or owners of capital raises some incomes far more than others, so inequality can rise even as poverty falls ({{lesson:3.11}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-living-standards",
+          "question": "Explain two reasons why economic growth may not raise the living standards of all households in a country. [4]",
+          "steps": [
+            "Give each reason its chain: what growth does, who it affects, and why their living standards may not rise."
+          ],
+          "answer": "First, the gains may be unevenly distributed. If growth comes mainly from high-skill industries or profits for owners of capital, low-skilled workers' incomes may barely rise, so inequality widens. Second, growth may damage the environment. Extra production can raise air and water pollution, a negative externality, which harms the health of people living nearby, often low-income households who cannot afford to move.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1: uneven gains (high-skill industries, owners of capital) so low-skilled incomes barely rise and inequality widens; 2: pollution, a negative externality, harms the health of nearby, often low-income, households",
+            "requires": [
+              [
+                "unevenly",
+                "unequal"
+              ],
+              [
+                "high-skill",
+                "owners of capital"
+              ],
+              "inequality",
+              "pollution",
+              "negative externality",
+              "health"
+            ],
+            "forbids": [
+              "growth always",
+              "nominal GDP"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-data-consequences",
+          "prompt": "The table shows data for Lunaria ten years apart. Which conclusion do the data support?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 11} \\\\ \\hline \\text{Real GDP per capita (dollars)} & 3400 & 5100 \\\\ \\text{People in absolute poverty (\\%)} & 31 & 18 \\\\ \\text{Gini coefficient} & 0.36 & 0.44 \\\\ \\text{CO}_2 \\text{ emissions per person (tonnes)} & 1.9 & 3.2 \\end{array}$",
+          "hint": "Read each row on its own. A higher Gini coefficient means less equal income.",
+          "options": [
+            {
+              "text": "poverty fell, but income became less equal and emissions rose",
+              "correct": true
+            },
+            {
+              "text": "growth made the distribution of income more equal",
+              "correct": false
+            },
+            {
+              "text": "growth reduced both poverty and emissions per person",
+              "correct": false
+            },
+            {
+              "text": "real GDP per capita rose, so every household is better off",
+              "correct": false
+            }
+          ],
+          "explain": "Poverty fell, but the Gini coefficient rose from 0.36 to 0.44 and emissions from 1.9 to 3.2 tonnes per person. A rising average doesn't show every household gained.",
+          "verify": {
+            "kind": "choice",
+            "truth": "poverty fell, but income became less equal and emissions rose"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stakeholder",
+          "prompt": "Tarsia's rapid growth comes mainly from new foreign-owned mines that use imported machinery and employ few local workers. Which group is likely to gain least?",
+          "hint": "Follow the income: who is paid by the mines, and who is not?",
+          "options": [
+            {
+              "text": "low-skilled workers in regions far from the mines",
+              "correct": true
+            },
+            {
+              "text": "the owners of the foreign mining firms",
+              "correct": false
+            },
+            {
+              "text": "skilled engineers hired by the mines",
+              "correct": false
+            },
+            {
+              "text": "the government, through tax revenue from the mines",
+              "correct": false
+            }
+          ],
+          "explain": "The income goes to owners, a few skilled staff and the government. Workers elsewhere gain only if the government spends the revenue on them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "low-skilled workers in regions far from the mines"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "How Paper 1 (b) and Paper 2 (g) evaluations are marked: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Short run versus long run. Growth from AD comes fast but is limited by capacity and can bring inflation; growth from LRAS is slower to arrive but lasts."
+        },
+        {
+          "type": "text",
+          "text": "2. Priorities. Which consequence matters most is a value judgement: a low-income country may put cutting poverty first, a high-income one the environment and equity."
+        },
+        {
+          "type": "text",
+          "text": "3. The kind of growth. The same rate can come from clean services or polluting industry, with broad or narrow gains; policy shapes which."
+        },
+        {
+          "type": "text",
+          "text": "China. A 2022 World Bank report found close to 800 million fewer people below the international poverty line over 40 years. But inequality and air pollution rose with that growth. The model answer below gives the figures."
+        },
+        {
+          "type": "example",
+          "id": "ex-eval-p1b",
+          "question": "Using real-world examples, discuss whether the benefits of rapid economic growth outweigh its costs. [15]",
+          "steps": [
+            "Plan. Define economic growth. Diagram: LRAS shifting right. Analysis: benefits for living standards and poverty; costs for the environment and equity. Example: China. Evaluation: short versus long run, who gains, priorities, sustainability.",
+            "Top band (13–15): theory explained with a diagram, real-world examples developed, balanced evaluation, a judgement with its conditions."
+          ],
+          "answer": "Evaluation paragraph: Rapid growth brings large benefits where many people are poor. China's growth helped cut the number of people in extreme poverty by close to 800 million over 40 years, according to the World Bank. However, the gains were unevenly shared: the official Gini coefficient peaked at 0.491 in 2008. Pollution became so severe that Premier Li Keqiang declared a war on pollution in 2014. These costs fall on third parties and future generations, and real GDP does not subtract them. (Top band: balanced evaluation with real-world examples.)\n\nJudgement: for a low-income country, the benefits of rapid growth probably outweigh its costs, because cutting absolute poverty raises living standards so much. For a high-income country, extra growth adds less to well-being, so its environmental and distributional costs weigh more. On balance, growth is worth pursuing when policies spread its gains and limit pollution. (Top band: a justified judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paragraph: China cut extreme poverty by close to 800 million (World Bank) but Gini peaked at 0.491 in 2008 and pollution led to the 2014 war on pollution; costs on third parties not subtracted from GDP; judgement: benefits outweigh costs for low-income countries, less so for high-income; growth with policies to spread gains and limit pollution",
+            "requires": [
+              "Evaluation paragraph",
+              "800 million",
+              "0.491",
+              "war on pollution",
+              "third parties",
+              "Judgement",
+              "low-income",
+              "high-income",
+              "Top band"
+            ],
+            "forbids": [
+              "growth always",
+              "benefits always outweigh"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) practice. Extract: \"Since 2015 Teruvia's real GDP has grown by about 6% a year, led by palm-oil exports and new garment factories near the capital. Absolute poverty fell from 34% to 21% of the population. Incomes in villages away from the plantations have barely changed, and the Gini coefficient rose from 0.37 to 0.43. Forest cover fell from 58% to 47% as plantations spread.\""
+        },
+        {
+          "type": "check",
+          "id": "check-eval-evidence",
+          "prompt": "Which sentence uses the Teruvia extract best to evaluate the consequences of its growth?",
+          "hint": "Good evaluation quotes the extract on both sides, then weighs it.",
+          "options": [
+            {
+              "text": "Poverty fell to 21%, but the Gini rose to 0.43 and forest cover fell to 47%, so the gains are real but narrow and may not last.",
+              "correct": true
+            },
+            {
+              "text": "Real GDP grew by about 6% a year, so living standards rose by 6% a year.",
+              "correct": false
+            },
+            {
+              "text": "Growth always harms the environment, so Teruvia should stop growing.",
+              "correct": false
+            },
+            {
+              "text": "Teruvia's growth was led by palm-oil exports and garment factories.",
+              "correct": false
+            }
+          ],
+          "explain": "The others treat GDP growth as well-being, ignore the extract, or only repeat it. Model (g) answer. Plan: poverty as the benefit; Gini and forests as costs; judgement. Paragraph. Growth has cut poverty: absolute poverty fell from 34% to 21% of the population. But the gains are narrow: the Gini coefficient rose from 0.37 to 0.43, and village incomes away from the plantations barely changed. Nor may it last: forest cover fell from 58% to 47%, a cost to third parties and to future output that real GDP does not subtract. (Top band: text/data used to build a reasoned, balanced evaluation.) Judgement. Teruvia's growth has raised living standards for many, but it stays narrow and unsustainable unless its gains are spread and its forests protected. (Top band: a judgement supported by the evaluation.)",
+          "verify": {
+            "kind": "choice",
+            "truth": "Poverty fell to 21%, but the Gini rose to 0.43 and forest cover fell to 47%, so the gains are real but narrow and may not last."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-judgement",
+          "prompt": "Using the table, which judgement is best supported?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Real GDP growth (\\% a year)} & \\text{Population growth (\\% a year)} & \\text{Change in Gini} \\\\ \\hline \\text{Alvia} & 5.0 & 3.5 & +0.06 \\\\ \\text{Bernia} & 2.5 & 0.5 & -0.02 \\end{array}$",
+          "hint": "Work out each country's real GDP per capita growth first.",
+          "options": [
+            {
+              "text": "Bernia's average living standards probably rose faster, and its gains were more evenly shared",
+              "correct": true
+            },
+            {
+              "text": "Alvia's living standards rose faster, because its real GDP grew twice as fast",
+              "correct": false
+            },
+            {
+              "text": "both improved equally, because both had positive growth",
+              "correct": false
+            },
+            {
+              "text": "Alvia's gains were more evenly shared, because its growth was higher",
+              "correct": false
+            }
+          ],
+          "explain": "Real GDP per capita grew about 1.5% a year in Alvia and 2.0% in Bernia, and only Bernia's Gini fell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Bernia's average living standards probably rose faster, and its gains were more evenly shared"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Rate of economic growth} = \\frac{\\text{real GDP}_{\\text{this year}} - \\text{real GDP}_{\\text{last year}}}{\\text{real GDP}_{\\text{last year}}} \\times 100\\%\\quad \\text{(real GDP, adjusted for inflation; divide by the earlier year)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A falling but positive growth rate means real GDP is still rising, more slowly; real GDP falls only when the rate is negative. Real GDP per capita rises only if real GDP grows faster than the population."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: short-term growth. Axes Average price level and Real GDP; LRAS at Yp, SRAS, and AD₁ shifting right to AD₂. With spare capacity (below Yp), real GDP rises from Y₁ to Y₂. On a PPC: a move from inside the curve towards it (actual growth)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: long-term growth. Axes Average price level and Real GDP; LRAS₁ shifting right to LRAS₂, raising potential (full employment) output from Yp₁ to Yp₂. On a PPC: an outward shift (growth in production possibilities)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Measuring growth with nominal GDP. Growth is the change in real GDP, so deflate nominal GDP first.",
+    "Dividing the change by the later year's GDP. The growth rate divides the change by the earlier year's real GDP.",
+    "Reading a falling growth rate as falling output. Real GDP falls only when the growth rate is negative; a fall from 4% to 1% is slower growth.",
+    "Showing long-term growth with an AD shift. Higher AD can't keep real GDP above capacity; lasting growth needs LRAS, or the PPC, to shift right.",
+    "Saying growth always raises living standards. Average living standards rise only if real GDP grows faster than the population, and gains and costs can be unevenly shared."
+  ],
+  "examTips": [
+    "Paper 2 (b), \"Calculate\" a growth rate: write the formula with the numbers and give the answer as a %. If an earlier part was wrong, mark schemes apply the own-figure rule (OFR), so use your own figure.",
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" (4 marks): short-term growth is AD₁ → AD₂ with Y₁ → Y₂ below Yp; long-term growth is LRAS₁ → LRAS₂ with Yp₁ and Yp₂. A diagram or an explanation alone earns at most 2 marks.",
+    "Paper 1 (a) (10 marks): when a question names two effects, such as living standards and the environment, explain both. Mark schemes have capped answers that cover only one at 6 marks.",
+    "Paper 1 (b) (15 marks): give a real-world example with its country and year, weigh who gains and loses, and end with a justified judgement."
+  ],
+  "readingMinutes": 31
+}

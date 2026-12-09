@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "6.6",
+  "slug": "1d-arrays-and-lists",
+  "title": "1D arrays and lists",
+  "level": "SL",
+  "topic": 6,
+  "summary": "An [[array|array]] and a [[list|list]] hold many values under one name, each at a numbered position, its index, counting from 0. A Java array's size is fixed when it is made, whereas a Python list and a Java ArrayList grow and shrink. You need to read, traverse, add and remove elements in Python or Java, and trace what the code does.",
+  "goals": [
+    {
+      "text": "Make a 1D array, ArrayList or Python list, and read or change an element by its index.",
+      "bullets": [
+        "B2.2.2a"
+      ]
+    },
+    {
+      "text": "Traverse an array or list with a loop to total, count or find the largest element, and trace it.",
+      "bullets": [
+        "B2.2.2a"
+      ]
+    },
+    {
+      "text": "Add elements to a list or ArrayList, and insert into a partly filled array by shifting.",
+      "bullets": [
+        "B2.2.2a"
+      ]
+    },
+    {
+      "text": "Remove elements by index or value, including during a [[traversal|traversal]], without skipping any.",
+      "bullets": [
+        "B2.2.2a"
+      ]
+    },
+    {
+      "text": "Explain why an array suits a set of values better than separate variables.",
+      "bullets": [
+        "B2.2.2a"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1",
+    "6.5"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "python list append",
+    "java arraylist",
+    "array vs arraylist",
+    "remove from list while looping",
+    "traverse an array",
+    "array index out of bounds"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-int-type",
+      "prompt": "A program stores the number of millimetres of rain on one day, such as 12. Which data type suits it if readings are always whole numbers?",
+      "hint": "The value is a whole number that you may want to add up.",
+      "options": [
+        {
+          "text": "integer",
+          "correct": true
+        },
+        {
+          "text": "string",
+          "correct": false
+        },
+        {
+          "text": "Boolean",
+          "correct": false
+        }
+      ],
+      "explain": "A whole-number count is an [[integer|integer]]; a string can't be added up as a number. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "integer"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-assign-trace",
+      "prompt": "A program runs `n = 6`, then `n = n + 4`, then `print(n * 2)`. What does it print?",
+      "hint": "Work out the new value of `n` before the print.",
+      "answer": {
+        "value": 20,
+        "tolerance": 0
+      },
+      "explain": "`n` becomes 6 + 4 = 10, and 10 × 2 = 20. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(6 + 4)*2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-grow",
+      "prompt": "A program must store sign-ups, but nobody knows how many will arrive. Which kind of structure can grow as they arrive?",
+      "hint": "Which kind has its memory allocated while the program runs?",
+      "options": [
+        {
+          "text": "a dynamic data structure",
+          "correct": true
+        },
+        {
+          "text": "a static data structure",
+          "correct": false
+        },
+        {
+          "text": "a constant",
+          "correct": false
+        }
+      ],
+      "explain": "A dynamic structure takes more memory as items are added; a static one has its size fixed when it is made. Revise it in {{lesson:6.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a dynamic data structure"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "indexing",
+      "heading": "Arrays, lists and indexes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather station records the rainfall each day for a week. Seven separate variables, `mon` to `sun`, would each need their own line of code to total or print."
+        },
+        {
+          "type": "definition",
+          "term": "array",
+          "statement": "A [[data-structure|data structure]] that holds a fixed number of elements of the same data type under one name, in order. Each element is reached directly by its index.",
+          "plain": "A row of numbered boxes of one type, fixed in length."
+        },
+        {
+          "type": "definition",
+          "term": "list",
+          "statement": "An ordered collection of elements under one name, each reached by its index, that can grow and shrink while the program runs. A Python list and a Java ArrayList are lists.",
+          "plain": "An array that can gain and lose boxes."
+        },
+        {
+          "type": "definition",
+          "term": "index (array)",
+          "statement": "The whole number that gives an element's position in an array or list. The first element has index 0, so the last of n elements has index n − 1.",
+          "plain": "The box number, counting from 0."
+        },
+        {
+          "type": "text",
+          "text": "An [[array|array]] is a [[static-data-structure|static data structure]] and a [[list|list]] a [[dynamic-data-structure|dynamic data structure]], as {{lesson:6.5}} explains. Here you use them in code."
+        },
+        {
+          "type": "code",
+          "id": "code-rain",
+          "python": "rain = [4, 0, 12, 7, 3, 0, 8]\ntotals = [0] * 7\nvisits = []",
+          "java": "int[] rain = {4, 0, 12, 7, 3, 0, 8};\nint[] totals = new int[7];\nArrayList<Integer> visits = new ArrayList<>();",
+          "caption": "An array of seven readings, an array of seven zeros, and an empty list that will grow."
+        },
+        {
+          "type": "text",
+          "text": "In Java, `new int[7]` makes seven slots, each 0, and every element must be an `int`. Python has no built-in fixed-size array, so `[0] * 7` makes a list to use like one."
+        },
+        {
+          "type": "text",
+          "text": "A Java ArrayList needs `import java.util.ArrayList;`. It holds objects, so it is written `ArrayList<Integer>`, not `ArrayList<int>`; Java converts between `int` and `Integer` for you."
+        },
+        {
+          "type": "figure",
+          "id": "6-6-rain-cells",
+          "alt": "One row of 7 cells labelled rain, holding 4, 0, 12, 7, 3, 0 and 8 from left to right. The indexes 0 to 6 are written above the cells. An arrow labelled rain[0] points up at the first cell, index 0, value 4. An arrow labelled rain[6] points up at the last cell, index 6, value 8.",
+          "caption": "Seven elements have indexes 0 to 6. The last index is one less than the length."
+        },
+        {
+          "type": "text",
+          "text": "`rain[2]` is the element at [[index-array|index]] 2, the third one, which holds 12. `rain[2] = 15` replaces it. Reading or changing an element by its index takes the same time wherever it is: O(1) in [[big-o-notation|Big O notation]]."
+        },
+        {
+          "type": "text",
+          "text": "The same tasks in each structure, where `a` is the structure, `i` an index and `x` a value:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Task} & \\text{Python list} & \\text{Java array} & \\text{Java ArrayList} \\\\ \\hline \\text{read item i} & \\texttt{a[i]} & \\texttt{a[i]} & \\texttt{a.get(i)} \\\\ \\text{change item i} & \\texttt{a[i] = x} & \\texttt{a[i] = x} & \\texttt{a.set(i, x)} \\\\ \\text{number of items} & \\texttt{len(a)} & \\texttt{a.length} & \\texttt{a.size()} \\\\ \\text{add x at the end} & \\texttt{a.append(x)} & \\text{can't grow} & \\texttt{a.add(x)} \\\\ \\text{insert x at index i} & \\texttt{a.insert(i, x)} & \\text{shift by hand} & \\texttt{a.add(i, x)} \\\\ \\text{remove item i} & \\texttt{a.pop(i)} & \\text{shift by hand} & \\texttt{a.remove(i)} \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-rain-ops",
+          "python": "rain = [4, 0, 12, 7, 3, 0, 8]\nrain[3] = rain[3] + rain[0]\nlast = len(rain) - 1\nprint(rain[last])\nprint(rain[3])",
+          "java": "int[] rain = {4, 0, 12, 7, 3, 0, 8};\nrain[3] = rain[3] + rain[0];\nint last = rain.length - 1;\nSystem.out.println(rain[last]);\nSystem.out.println(rain[3]);",
+          "caption": "Reading, changing and finding the last element."
+        },
+        {
+          "type": "check",
+          "id": "check-rain-ops",
+          "prompt": "`rain` starts as `[4, 0, 12, 7, 3, 0, 8]`. What does the code above print, one value per line?",
+          "hint": "Line 2 changes `rain[3]` before anything is printed. What is the last index of 7 elements?",
+          "options": [
+            {
+              "text": "8, 11",
+              "correct": true
+            },
+            {
+              "text": "8, 7",
+              "correct": false
+            },
+            {
+              "text": "0, 11",
+              "correct": false
+            },
+            {
+              "text": "6, 11",
+              "correct": false
+            }
+          ],
+          "explain": "`rain[3]` becomes 7 + 4 = 11, and `last` is 6, which holds 8. \"8, 7\" misses the update; \"0, 11\" counts the indexes from 1; \"6, 11\" prints the index, not the element.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-rain-ops"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-array",
+          "question": "A gym records how many people use it each hour, for the 16 hours it is open. Explain why the program stores these counts in one array rather than in 16 separate variables. [3]",
+          "steps": [
+            "\"Explain\" wants one reason per mark, each tied to how an array works: one name, indexes, loops."
+          ],
+          "answer": "All 16 counts are stored under one name, so the program handles a single structure instead of 16 separate ones. Each count is reached by its index, so a loop can process every hour with the same few lines of code. If the opening hours change, only the array's size changes, not the code that processes it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one name for all the counts; index lets a loop process every element; size change needs no new code",
+            "requires": [
+              [
+                "one name",
+                "single structure"
+              ],
+              [
+                "index",
+                "indexes"
+              ],
+              [
+                "loop"
+              ],
+              [
+                "size changes",
+                "only the array's size"
+              ]
+            ],
+            "forbids": [
+              "different data types",
+              "faster to type"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-index-past-end",
+          "prompt": "`rain` holds 7 elements. What happens when a program runs `print(rain[7])` (Java: `System.out.println(rain[7]);`)?",
+          "hint": "Which index does the seventh element have?",
+          "options": [
+            {
+              "text": "the program stops with an index error",
+              "correct": true
+            },
+            {
+              "text": "it prints the last element, 8",
+              "correct": false
+            },
+            {
+              "text": "it prints 0, the default value",
+              "correct": false
+            },
+            {
+              "text": "it prints the first element, 4",
+              "correct": false
+            }
+          ],
+          "explain": "Index 7 doesn't exist: the last is 6. Python raises an `IndexError` and Java an `ArrayIndexOutOfBoundsException`. Nothing wraps round, and no default is read.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the program stops with an index error"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-index-from-end",
+          "prompt": "Using `rain` from the first code block, what does `print(rain[len(rain) - 3])` print (Java: `System.out.println(rain[rain.length - 3]);`)?",
+          "hint": "Work out the index first. The length is 7.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "7 − 3 = 4, and index 4 holds 3. Reading index 4 as the fourth element, counting from 1, gives 7.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-rain",
+            "python": "print(rain[len(rain) - 3])",
+            "java": "System.out.println(rain[rain.length - 3]);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traversing",
+      "heading": "Traversing an array or list",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the end of the week, the station wants the total rainfall and the number of dry days. Both need every reading, one after another."
+        },
+        {
+          "type": "definition",
+          "term": "traversal",
+          "statement": "Visiting every element of a data structure once, in order, to process it: for example to total, count, search or print the elements. An array or list can be traversed with a loop over its indexes, from 0 to the last index.",
+          "plain": "Go through the items one by one, from first to last."
+        },
+        {
+          "type": "text",
+          "text": "In a [[traversal|traversal]] by index, `i` takes each index in turn. Python's `range(len(rain))` gives 0 up to `len(rain) - 1`; Java's `i < rain.length` stops before the length. Loops are in {{lesson:6.11}}."
+        },
+        {
+          "type": "code",
+          "id": "code-rain-summary",
+          "python": "def rain_summary(rain):\n    total = 0\n    dry = 0\n    for i in range(len(rain)):\n        total = total + rain[i]\n        if rain[i] == 0:\n            dry = dry + 1\n    print(total)\n    print(dry)",
+          "java": "public static void rainSummary(int[] rain) {\n    int total = 0;\n    int dry = 0;\n    for (int i = 0; i < rain.length; i++) {\n        total = total + rain[i];\n        if (rain[i] == 0) {\n            dry = dry + 1;\n        }\n    }\n    System.out.println(total);\n    System.out.println(dry);\n}",
+          "caption": "A traversal that totals the readings and counts the zeros."
+        },
+        {
+          "type": "text",
+          "text": "Trace `rain_summary([5, 0, 2, 0])`. Indexes start at 0, so `i` runs from 0 to 3. Blank cells mean the value didn't change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} i & \\text{rain[i]} & \\text{total} & \\text{dry} & \\text{Output} \\\\ \\hline & & 0 & 0 & \\\\ 0 & 5 & 5 & & \\\\ 1 & 0 & & 1 & \\\\ 2 & 2 & 7 & & \\\\ 3 & 0 & & 2 & \\\\ & & & & 7 \\\\ & & & & 2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "`total` grows by each reading in turn. `dry` grows only when the reading is 0. Both prints happen after the loop, so the method prints 7, then 2."
+        },
+        {
+          "type": "text",
+          "text": "Exams may forbid built-ins such as `sum()` and `max()`, so learn the loops; they are fine in your IA."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-summary",
+          "question": "Trace `rain_summary([0, 6, 0, 0, 9])` (Java: `rainSummary(new int[] {0, 6, 0, 0, 9})`) in a [[trace-table|trace table]], then state its output. [4]",
+          "steps": [
+            "Start with `total` = 0 and `dry` = 0. There are five readings, so `i` runs from 0 to 4.",
+            "$\\begin{array}{c|c|c|c|c} i & \\text{rain[i]} & \\text{total} & \\text{dry} & \\text{Output} \\\\ \\hline & & 0 & 0 & \\\\ 0 & 0 & & 1 & \\\\ 1 & 6 & 6 & & \\\\ 2 & 0 & & 2 & \\\\ 3 & 0 & & 3 & \\\\ 4 & 9 & 15 & & \\\\ & & & & 15 \\\\ & & & & 3 \\end{array}$",
+            "Index 0 adds 0 to `total`, so only `dry` changes. Indexes 2 and 3 do the same.",
+            "After the loop, it prints `total`, then `dry`."
+          ],
+          "answer": "It prints two lines: 15, 3",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-rain-summary",
+            "python": "rain_summary([0, 6, 0, 0, 9])",
+            "java": "rainSummary(new int[] {0, 6, 0, 0, 9});"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Python's `for r in rain:` and Java's `for (int r : rain)` are for-each loops: they give each element in turn, with no index."
+        },
+        {
+          "type": "code",
+          "id": "code-foreach",
+          "python": "prices = [20, 35, 50]\nfor p in prices:\n    p = p * 2\nprint(prices[0])",
+          "java": "int[] prices = {20, 35, 50};\nfor (int p : prices) {\n    p = p * 2;\n}\nSystem.out.println(prices[0]);",
+          "caption": "A for-each loop that tries to double every price."
+        },
+        {
+          "type": "check",
+          "id": "check-foreach",
+          "prompt": "What does the code above print?",
+          "hint": "Is `p` the element in the array, or a copy of its value?",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "`p` holds a copy of each value, so doubling it never changes `prices`. 40 assumes the array changed; to change it, write `prices[i] = prices[i] * 2` in an index loop.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-foreach"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Assigning to a for-each loop's variable to change the array. It changes only the loop variable, not the array; assign to `a[i]` in an index loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-wettest",
+          "question": "`rain` is an array of at least one whole number of millimetres, one per day. Construct a method `wettest_day(rain)` (Java: `wettestDay`) that returns the index of the day with the most rain. If several days tie, it returns the first of them. Don't use `max()`. [5]",
+          "steps": [
+            "Keep the index of the wettest day so far, `best`. Start it at 0, the first day. (1 mark: initialisation)",
+            "Loop over the other indexes, 1 to the last. (1 mark: the loop with correct bounds)",
+            "Compare `rain[i]` with `rain[best]`. (1 mark: the comparison)",
+            "If `rain[i]` is bigger, set `best` to `i`. Using `>`, not `>=`, keeps the first day of a tie. (1 mark: the update)",
+            "Return `best` after the loop ends. (1 mark: return after the loop)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `best` to 0, then loops over the indexes from 1 to the last. Each pass compares `rain[i]` with `rain[best]` and sets `best` to `i` when `rain[i]` is bigger. After the loop it returns `best`. It earns all 5 marks: initialisation, the loop, the comparison, the update and the return after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "best starts at 0; loop over remaining indexes; compare rain[i] with rain[best]; update best to i; return after the loop; 5 marks",
+            "requires": [
+              [
+                "`best` to 0",
+                "best to 0"
+              ],
+              [
+                "loops over",
+                "loop over"
+              ],
+              [
+                "compares",
+                "compare"
+              ],
+              [
+                "sets `best` to `i`",
+                "best to i"
+              ],
+              "after the loop",
+              "5 marks"
+            ],
+            "forbids": [
+              "max(",
+              "sort"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-wettest",
+          "python": "def wettest_day(rain):\n    best = 0\n    for i in range(1, len(rain)):\n        if rain[i] > rain[best]:\n            best = i\n    return best",
+          "java": "public static int wettestDay(int[] rain) {\n    int best = 0;\n    for (int i = 1; i < rain.length; i++) {\n        if (rain[i] > rain[best]) {\n            best = i;\n        }\n    }\n    return best;\n}",
+          "caption": "Answer to the example above: the index of the largest value, found with a loop."
+        },
+        {
+          "type": "check",
+          "id": "check-wettest-tie",
+          "prompt": "`week = [6, 14, 3, 14, 9]`. What does `print(wettest_day(week))` print (Java: `System.out.println(wettestDay(week));`)?",
+          "hint": "There are two 14s. Does `>` change `best` when the values are equal?",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "`best` becomes 1 at the first 14. At index 3, 14 > 14 is false, so `best` stays 1. 3 assumes `>=`; 14 is the value, not the index.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-wettest",
+            "python": "week = [6, 14, 3, 14, 9]\nprint(wettest_day(week))",
+            "java": "int[] week = {6, 14, 3, 14, 9};\nSystem.out.println(wettestDay(week));"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loop-bound",
+          "prompt": "A loop over `marks` is written `for (int i = 0; i <= marks.length; i++)` in Java, or `for i in range(len(marks) + 1):` in Python. What happens when it runs?",
+          "hint": "What is the last value of `i`, and is that a real index?",
+          "options": [
+            {
+              "text": "it stops with an index error on the last pass",
+              "correct": true
+            },
+            {
+              "text": "it skips the last element",
+              "correct": false
+            },
+            {
+              "text": "it counts the first element twice",
+              "correct": false
+            }
+          ],
+          "explain": "On the last pass `i` equals the length, one past the last index, so it crashes before anything is skipped or repeated. Use `i < marks.length`, or `range(len(marks))`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stops with an index error on the last pass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adding",
+      "heading": "Adding elements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A party guest list starts empty. People sign up all week, and a late VIP is squeezed in near the top."
+        },
+        {
+          "type": "text",
+          "text": "A Python [[list|list]] grows with `append(x)`, which adds `x` after the last element, and `insert(i, x)`, which puts `x` at index `i`. A Java ArrayList uses `add(x)` and `add(i, x)`."
+        },
+        {
+          "type": "text",
+          "text": "Inserting at index `i` moves the element at `i` and every one after it one place right, so each of their indexes goes up by 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-guests-output",
+          "question": "State the output of the code below. [2]",
+          "steps": [
+            "After the three appends the list is Ana, Bo, Cy, at indexes 0 to 2.",
+            "Inserting Dee at index 1 moves Bo to index 2 and Cy to index 3.",
+            "Eli is appended after Cy, at index 4. The loop then prints each name on its own line."
+          ],
+          "answer": "It prints five lines: Ana, Dee, Bo, Cy, Eli",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-guests"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-guests",
+          "python": "guests = []\nguests.append(\"Ana\")\nguests.append(\"Bo\")\nguests.append(\"Cy\")\nguests.insert(1, \"Dee\")\nguests.append(\"Eli\")\nfor name in guests:\n    print(name)",
+          "java": "ArrayList<String> guests = new ArrayList<>();\nguests.add(\"Ana\");\nguests.add(\"Bo\");\nguests.add(\"Cy\");\nguests.add(1, \"Dee\");\nguests.add(\"Eli\");\nfor (String name : guests) {\n    System.out.println(name);\n}",
+          "caption": "Code for the example above: adding at the end and at an index."
+        },
+        {
+          "type": "text",
+          "text": "A Java array can't grow. As in {{lesson:6.5}}, a program uses an array bigger than it needs and keeps a `count` of the used slots, indexes 0 to `count - 1`."
+        },
+        {
+          "type": "text",
+          "text": "To insert at `pos`, make a gap: move each element from the last used slot down to `pos` one place right, starting at the end. Then store the value at `pos` and add 1 to `count`."
+        },
+        {
+          "type": "code",
+          "id": "code-insert-at",
+          "python": "def insert_at(items, count, pos, value):\n    if count == len(items):\n        return count\n    i = count\n    while i > pos:\n        items[i] = items[i - 1]\n        i = i - 1\n    items[pos] = value\n    return count + 1",
+          "java": "public static int insertAt(int[] items, int count, int pos, int value) {\n    if (count == items.length) {\n        return count;\n    }\n    int i = count;\n    while (i > pos) {\n        items[i] = items[i - 1];\n        i = i - 1;\n    }\n    items[pos] = value;\n    return count + 1;\n}",
+          "caption": "Inserting into a partly filled array by shifting. It returns the new count; if the array is full, it changes nothing."
+        },
+        {
+          "type": "figure",
+          "id": "6-6-insert-shift",
+          "alt": "Two rows of 6 cells, each with indexes 0 to 5 written above. The top row, labelled before, holds 12, 25, 40 and 57 in indexes 0 to 3; cells 4 and 5 are empty and greyed out, and an arrow labelled count = 4 points up at index 4. The bottom row, labelled after, holds 12, 25, 33, 40 and 57 in indexes 0 to 4: 40 and 57 have each moved one place right, and the new value 33 in index 2 is highlighted. Cell 5 is empty and greyed out, and an arrow labelled count = 5 points up at index 5.",
+          "caption": "`insert_at(marks, 4, 2, 33)`: 57 moves first, then 40, and 33 goes into the gap at index 2."
+        },
+        {
+          "type": "mistake",
+          "text": "Shifting from the front. Copying `items[2]` into `items[3]` first overwrites 57 before it has moved. Start at the last used slot and work towards `pos`."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-insert",
+          "question": "`codes = [7, 15, 22, 0, 0]` (Java: `int[] codes = {7, 15, 22, 0, 0};`) has 3 used slots. Trace `count = insert_at(codes, 3, 0, 4)` (Java: `insertAt`), then state what `print(count)` and `print(codes[1])` output. [4]",
+          "steps": [
+            "`count` (3) is less than the length (5), so there is room. `i` starts at 3.",
+            "$\\begin{array}{c|c|c|c|c|c} \\text{codes[0]} & \\text{codes[1]} & \\text{codes[2]} & \\text{codes[3]} & i & \\text{Output} \\\\ \\hline 7 & 15 & 22 & 0 & 3 & \\\\ & & & 22 & 2 & \\\\ & & 15 & & 1 & \\\\ & 7 & & & 0 & \\\\ 4 & & & & & \\\\ & & & & & 4 \\\\ & & & & & 7 \\end{array}$",
+            "Each pass copies the element to the left of `i` into index `i`, then takes 1 from `i`. The loop stops when `i` is 0, which is no longer greater than `pos`.",
+            "`codes[0]` becomes 4, and the method returns 3 + 1 = 4. 7 has moved from index 0 to index 1."
+          ],
+          "answer": "It prints two lines: 4, 7",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-insert-at",
+            "python": "codes = [7, 15, 22, 0, 0]\ncount = insert_at(codes, 3, 0, 4)\nprint(count)\nprint(codes[1])",
+            "java": "int[] codes = {7, 15, 22, 0, 0};\nint count = insertAt(codes, 3, 0, 4);\nSystem.out.println(count);\nSystem.out.println(codes[1]);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insert-output",
+          "prompt": "`nums = [5, 8, 11, 0, 0]` has 3 used slots. After `c = insert_at(nums, 3, 1, 2)` (Java: `insertAt`), what does `print(nums[3])` print?",
+          "hint": "Draw the array after the insert. Which elements moved right?",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "8 and 11 move one place right and 2 goes into index 1: `[5, 2, 8, 11, 0]`. Answering 0 forgets the shift.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-insert-at",
+            "python": "nums = [5, 8, 11, 0, 0]\nc = insert_at(nums, 3, 1, 2)\nprint(nums[3])",
+            "java": "int[] nums = {5, 8, 11, 0, 0};\nint c = insertAt(nums, 3, 1, 2);\nSystem.out.println(nums[3]);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insert-big-o",
+          "prompt": "A list holds n elements. Which describes the time complexity of inserting a new element at index 0?",
+          "hint": "How many elements must move to make the gap?",
+          "options": [
+            {
+              "text": "linear, O(n)",
+              "correct": true
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": false
+            },
+            {
+              "text": "quadratic, O(n²)",
+              "correct": false
+            }
+          ],
+          "explain": "All n elements move one place right, so the work grows with n. O(1) is adding at the end with spare room. Nothing is halved (not O(log n)), and each element moves once, not n times (not O(n²)).",
+          "verify": {
+            "kind": "choice",
+            "truth": "linear, O(n)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "removing",
+      "heading": "Removing elements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A guest cancels, so their name leaves the list and everyone below moves up a place."
+        },
+        {
+          "type": "text",
+          "text": "Removing from a partly filled array is inserting in reverse: close the gap by moving later elements one place left, then take 1 from `count`."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-remove",
+          "question": "An array `slots` holds `count` values in indexes 0 to `count - 1`. Without writing code, describe the steps to remove the value at index `p` so that no gap is left. [4]",
+          "steps": [
+            "Paper 2's algorithmic-thinking question wants numbered steps in words, one per mark.",
+            "Include the loop and the point where it stops: mark schemes give a mark for each."
+          ],
+          "answer": "1. Set a position i to p, the index of the value to remove. 2. If i is less than count − 1, the last used index, go to step 3; otherwise go to step 4. 3. Copy the value at index i + 1 into index i, add 1 to i, and repeat from step 2. 4. Clear the slot at count − 1 and subtract 1 from count, because one fewer slot is used.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "start at p; stop once i reaches the last used index; copy the next value left, move on and repeat; clear the last slot and reduce count",
+            "requires": [
+              [
+                "i to p",
+                "start at p"
+              ],
+              [
+                "i + 1",
+                "next index"
+              ],
+              [
+                "repeat from step 2"
+              ],
+              [
+                "less than count − 1",
+                "last used index"
+              ],
+              [
+                "subtract 1 from count",
+                "reduce count"
+              ]
+            ],
+            "forbids": [
+              "from the end",
+              "add 1 to count"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-remove-at",
+          "python": "def remove_at(items, count, pos):\n    for i in range(pos, count - 1):\n        items[i] = items[i + 1]\n    items[count - 1] = 0\n    return count - 1",
+          "java": "public static int removeAt(int[] items, int count, int pos) {\n    for (int i = pos; i < count - 1; i++) {\n        items[i] = items[i + 1];\n    }\n    items[count - 1] = 0;\n    return count - 1;\n}",
+          "caption": "The steps above in code: shift left, clear the last used slot, return the new count."
+        },
+        {
+          "type": "check",
+          "id": "check-remove-at",
+          "prompt": "`vals = [6, 13, 21, 8, 0]` has 4 used slots. After `c = remove_at(vals, 4, 1)` (Java: `removeAt`), what does `print(vals[2])` print?",
+          "hint": "13 is removed. Where do the later elements end up?",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "21 moves to index 1 and 8 to index 2, then index 3 is cleared: `[6, 21, 8, 0, 0]`. Answering 21 forgets the shift.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-remove-at",
+            "python": "vals = [6, 13, 21, 8, 0]\nc = remove_at(vals, 4, 1)\nprint(vals[2])",
+            "java": "int[] vals = {6, 13, 21, 8, 0};\nint c = removeAt(vals, 4, 1);\nSystem.out.println(vals[2]);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A list does the shifting for you. Python's `pop(i)` removes and returns the element at index `i` (`pop()` removes the last), and `remove(x)` removes the first element equal to `x`."
+        },
+        {
+          "type": "text",
+          "text": "A Java ArrayList has `remove(i)` for an index and `remove(x)` with an object for the first match. The later elements move left and the size drops by 1."
+        },
+        {
+          "type": "check",
+          "id": "check-java-remove",
+          "prompt": "A Java `ArrayList<Integer>` called `ids` holds 30, 2 and 17, in that order. What does `ids.remove(2);` remove?",
+          "hint": "Is 2 here an `int` or an `Integer` object?",
+          "options": [
+            {
+              "text": "the element at index 2, which is 17",
+              "correct": true
+            },
+            {
+              "text": "the element whose value is 2",
+              "correct": false
+            },
+            {
+              "text": "the first two elements, 30 and 2",
+              "correct": false
+            },
+            {
+              "text": "the element at index 1, the second one",
+              "correct": false
+            }
+          ],
+          "explain": "An `int` argument is an index, so one element, 17, at index 2, goes; index 2 is the third element. To remove the value 2, write `ids.remove(Integer.valueOf(2));`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the element at index 2, which is 17"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Removing during a traversal needs care: the next element slides into the index just checked."
+        },
+        {
+          "type": "code",
+          "id": "code-remove-skip",
+          "python": "temps = [5, -2, -4, 7, -1]\ni = 0\nwhile i < len(temps):\n    if temps[i] < 0:\n        temps.pop(i)\n    i = i + 1\nfor t in temps:\n    print(t)",
+          "java": "ArrayList<Integer> temps = new ArrayList<>(Arrays.asList(5, -2, -4, 7, -1));\nint i = 0;\nwhile (i < temps.size()) {\n    if (temps.get(i) < 0) {\n        temps.remove(i);\n    }\n    i = i + 1;\n}\nfor (int t : temps) {\n    System.out.println(t);\n}",
+          "caption": "An attempt to remove every negative reading, going forwards."
+        },
+        {
+          "type": "check",
+          "id": "check-skip-output",
+          "prompt": "What does the code above print, one value per line?",
+          "hint": "Redraw the list after each removal. Which element is at index `i` on the next pass?",
+          "options": [
+            {
+              "text": "5, -4, 7",
+              "correct": true
+            },
+            {
+              "text": "5, 7",
+              "correct": false
+            },
+            {
+              "text": "5, -2, 7",
+              "correct": false
+            },
+            {
+              "text": "5, -4, 7, -1",
+              "correct": false
+            }
+          ],
+          "explain": "Removing −2 at index 1 slides −4 into index 1, but `i` moves on to 2, so −4 is never checked. −1 is checked at index 3 and removed. \"5, -2, 7\" removes the wrong element; \"5, 7\" is what the code was meant to print.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-remove-skip"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The fix: loop from the last index down to 0. A removal then moves only elements already checked. Building a new list of the elements to keep also works; see `keep_at_least` below."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-remove-below",
+          "question": "`scores` is a Python list (Java: an `ArrayList<Integer>`) of whole numbers. Construct a method `remove_below(scores, limit)` (Java: `removeBelow`) that removes every score less than `limit` from `scores` and returns how many it removed. [5]",
+          "steps": [
+            "Set a counter `removed` to 0. (1 mark: initialisation)",
+            "Loop from the last index down to 0, so no element is skipped. (1 mark: the loop, backwards, with correct bounds)",
+            "Compare the score at index `i` with `limit`. (1 mark: the comparison)",
+            "If it is smaller, remove the element at index `i` and add 1 to `removed`. (1 mark: removing and counting)",
+            "Return `removed` after the loop. (1 mark: return after the loop)",
+            "The full method, in both languages, is in the code block below."
+          ],
+          "answer": "The method sets `removed` to 0, then loops from the last index down to 0. Each pass compares the score at index `i` with `limit`. If it is smaller, it removes that element and adds 1 to `removed`. After the loop it returns `removed`. It earns all 5 marks: initialisation, the backward loop, the comparison, the removal with its count, and the return after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "counter at 0; loop from last index down to 0; compare with limit; remove at i and count; return after the loop; 5 marks",
+            "requires": [
+              [
+                "`removed` to 0",
+                "removed to 0"
+              ],
+              [
+                "last index down to 0",
+                "backward"
+              ],
+              [
+                "compares",
+                "compare"
+              ],
+              "removes",
+              "after the loop",
+              "5 marks"
+            ],
+            "forbids": [
+              "from index 0 up",
+              "first index up"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-remove-below",
+          "python": "def remove_below(scores, limit):\n    removed = 0\n    i = len(scores) - 1\n    while i >= 0:\n        if scores[i] < limit:\n            scores.pop(i)\n            removed = removed + 1\n        i = i - 1\n    return removed",
+          "java": "public static int removeBelow(ArrayList<Integer> scores, int limit) {\n    int removed = 0;\n    int i = scores.size() - 1;\n    while (i >= 0) {\n        if (scores.get(i) < limit) {\n            scores.remove(i);\n            removed = removed + 1;\n        }\n        i = i - 1;\n    }\n    return removed;\n}",
+          "caption": "Answer to the example above: a backward traversal that removes and counts."
+        },
+        {
+          "type": "check",
+          "id": "check-remove-below",
+          "prompt": "`marks = [40, 12, 9, 55, 30]`. After `n = remove_below(marks, 20)` (Java: `removeBelow`), what does `print(marks[1])` print (Java: `marks.get(1)`)?",
+          "hint": "Remove the scores below 20 first, then count the indexes again from 0.",
+          "answer": {
+            "value": 55,
+            "tolerance": 0
+          },
+          "explain": "12 and 9 go, leaving `[40, 55, 30]`, so index 1 holds 55. 12 is the old index 1.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-remove-below",
+            "python": "marks = [40, 12, 9, 55, 30]\nn = remove_below(marks, 20)\nprint(marks[1])",
+            "java": "ArrayList<Integer> marks = new ArrayList<>(Arrays.asList(40, 12, 9, 55, 30));\nint n = removeBelow(marks, 20);\nSystem.out.println(marks.get(1));"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Without `pop()` or `remove()`, a forward loop is safe if it copies each score to keep into a new list. Nothing is removed from `scores`, so nothing slides and nothing is skipped."
+        },
+        {
+          "type": "code",
+          "id": "code-keep-at-least",
+          "python": "def keep_at_least(scores, limit):\n    kept = []\n    for i in range(len(scores)):\n        if scores[i] >= limit:\n            kept.append(scores[i])\n    return kept",
+          "java": "public static ArrayList<Integer> keepAtLeast(ArrayList<Integer> scores, int limit) {\n    ArrayList<Integer> kept = new ArrayList<>();\n    for (int i = 0; i < scores.size(); i++) {\n        if (scores.get(i) >= limit) {\n            kept.add(scores.get(i));\n        }\n    }\n    return kept;\n}",
+          "caption": "Building a new list of the scores to keep. It uses no `pop()` or `remove()`, and returns the new list."
+        },
+        {
+          "type": "check",
+          "id": "check-keep-at-least",
+          "prompt": "`temps = [5, -2, -4, 7, -1]`. After `kept = keep_at_least(temps, 0)` (Java: `keepAtLeast`), what does `print(kept[1])` print (Java: `kept.get(1)`)?",
+          "hint": "Which readings are at least 0? Count the indexes of `kept` from 0.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "Only 5 and 7 are at least 0, so `kept` is `[5, 7]` and index 1 holds 7. −4 is what the forward `pop()` loop left at index 1; copying never skips.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-keep-at-least",
+            "python": "temps = [5, -2, -4, 7, -1]\nkept = keep_at_least(temps, 0)\nprint(kept[1])",
+            "java": "ArrayList<Integer> temps = new ArrayList<>(Arrays.asList(5, -2, -4, 7, -1));\nArrayList<Integer> kept = keepAtLeast(temps, 0);\nSystem.out.println(kept.get(1));"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "When a Paper 2 question forbids `pop()` or `remove()`, remove by shifting with a loop, as `remove_at` does, or build a new list of the elements to keep, as `keep_at_least` does."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Indexes start at 0 in Python and Java, so n elements have indexes 0 to n − 1. Using index n stops the program with an index error."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Java array: size fixed when made, `a.length`, `a[i]`. Java ArrayList: grows and shrinks, `a.size()`, `a.get(i)`, `a.add(x)`, `a.remove(i)`. Python list: grows and shrinks, `len(a)`, `a[i]`, `a.append(x)`, `a.pop(i)`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In an array or list, reading or changing the element at index i is O(1). Inserting or removing at index i moves every element after that point one place, so it is O(n) in the worst case (at index 0)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To remove elements during an index traversal, loop from the last index down to 0. A forward loop that moves on after every pass skips the element after each one removed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a Java `ArrayList<Integer>`, `remove(2)` removes the element at index 2. To remove the value 2, write `remove(Integer.valueOf(2))`."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Looping to `i <= len(a)` or `i <= a.length`. The last pass uses an index one past the end and crashes; stop at `i < a.length`.",
+    "Traversing the whole length of a partly filled array. The unused slots hold placeholder values, such as 0 (or null for objects), so loop only to `count - 1`, or check for null before using an element.",
+    "Removing elements in a forward index loop that moves on after every pass. The next element slides into the index just checked and is skipped; loop from the last index down to 0.",
+    "Using ArrayList syntax on an array, or the reverse, such as `.size()` on an array or `a[i]` on an ArrayList. The Java won't compile."
+  ],
+  "examTips": [
+    "In a Paper 2 \"construct\" question, check whether you are given an array or an ArrayList and use its syntax. Mark schemes have refused an ArrayList where the question asked for an array.",
+    "For \"state the output\" after an insert or a removal, redraw the list with its new indexes after each change: every later element's index moves.",
+    "To \"explain\" why an array suits some data, give a reason per mark tied to how an array works: one name for all the values, access by index, and one loop that processes every element."
+  ],
+  "readingMinutes": 32
+}

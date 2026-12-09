@@ -149,13 +149,8 @@
             "Substitute: $v = \\frac{527}{85} = 6.2$.",
             "Velocity needs a direction: the same as the momentum, north."
           ],
-          "answer": "$v = 6.2\\ \\text{m/s}$",
-          "video": null,
-          "verify": {
-            "kind": "exact",
-            "truth": "527/85",
-            "unit": "m/s"
-          }
+          "answer": "$v = 6.2\\ \\text{m/s}$ due north",
+          "video": null
         },
         {
           "type": "mistake",
@@ -445,7 +440,7 @@
         },
         {
           "type": "text",
-          "text": "3. Write the total momentum after. If the objects stick together, they move as one object with the two masses added."
+          "text": "3. Write the total momentum after. If the objects stick together, they move as one object with the two masses added. If they move apart, write one $mv$ term for each object."
         },
         {
           "type": "text",
@@ -510,6 +505,20 @@
           "text": "Using one object's mass after they stick together. The joined objects have both masses added."
         },
         {
+          "type": "example",
+          "id": "ex-trolley-bounces-back",
+          "question": "A trolley of mass $0.50\\ \\text{kg}$ moves at $4.0\\ \\text{m/s}$ towards a stationary trolley of mass $1.5\\ \\text{kg}$. After the collision the $1.5\\ \\text{kg}$ trolley moves forwards at $2.0\\ \\text{m/s}$. Calculate the velocity of the $0.50\\ \\text{kg}$ trolley after the collision.",
+          "steps": [
+            "Take the first trolley's direction as positive.",
+            "Total momentum before: $0.50 \\times 4.0 + 1.5 \\times 0 = 2.0\\ \\text{kg m/s}$.",
+            "The trolleys don't stick, so the momentum after has one term for each: $0.50v + 1.5 \\times 2.0 = 0.50v + 3.0$.",
+            "Momentum is conserved: $0.50v + 3.0 = 2.0$, so $0.50v = -1.0$ and $v = -2.0$, in m/s.",
+            "$v$ is negative, so the $0.50\\ \\text{kg}$ trolley moves backwards, opposite to its first direction."
+          ],
+          "answer": "$v = -2.0\\ \\text{m/s}$: the lighter trolley bounces back at $2.0\\ \\text{m/s}$.",
+          "video": null
+        },
+        {
           "type": "text",
           "text": "When two objects start at rest and push apart in an explosion, the total momentum before is zero, so after it is still zero (as long as no outside resultant force acts). The two pieces have momenta of equal size in opposite directions, and the lighter one moves faster."
         },
@@ -556,6 +565,37 @@
           "verify": {
             "kind": "exact",
             "truth": "(1.5*2.0 + 1.0*(-1.5))/(1.5 + 1.0)",
+            "unit": "m/s",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-balls-move-apart",
+          "prompt": "Take right as positive. A $3.0\\ \\text{kg}$ ball moving right at $2.0\\ \\text{m/s}$ hits a $2.0\\ \\text{kg}$ ball moving left at $1.0\\ \\text{m/s}$. They don't stick. Afterwards the $3.0\\ \\text{kg}$ ball moves right at $0.40\\ \\text{m/s}$. What is the velocity of the $2.0\\ \\text{kg}$ ball afterwards?",
+          "hint": "Write the total momentum before and after, with one term for each ball and a sign for each direction.",
+          "options": [
+            {
+              "text": "$+1.4\\ \\text{m/s}$",
+              "correct": true
+            },
+            {
+              "text": "$+3.4\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$+2.0\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$+0.80\\ \\text{m/s}$",
+              "correct": false
+            }
+          ],
+          "explain": "Before: $3.0 \\times 2.0 + 2.0 \\times (-1.0) = 4.0\\ \\text{kg m/s}$. After: $3.0 \\times 0.40 + 2.0v = 1.2 + 2.0v$. So $2.0v = 2.8$ and $v = +1.4\\ \\text{m/s}$, to the right. $3.4$ comes from giving the leftward ball a positive momentum, $2.0$ from leaving out the $3.0\\ \\text{kg}$ ball's momentum after, and $0.80$ from treating the balls as stuck together.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(3.0*2.0 + 2.0*(-1.0) - 3.0*0.40)/2.0",
             "unit": "m/s",
             "signed": true
           }
@@ -653,5 +693,5 @@
     "In a conservation question, state your positive direction and write \"momentum before = momentum after\" before you substitute.",
     "\"Explain\" why a longer impact time helps: the same change in momentum, over a longer time, so a smaller force."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 24
 }

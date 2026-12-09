@@ -163,19 +163,20 @@
         },
         {
           "type": "example",
-          "id": "ex-ripple-speed",
-          "question": "In a ripple tank, a vibrating bar makes straight waves at $\\pu{14 Hz}$. A student measures $\\pu{7.5 cm}$ across six neighbouring wavefronts, from the first to the sixth. Calculate the speed of the waves.",
+          "id": "ex-circular-spacing",
+          "question": "A dipper touching the water in a ripple tank is switched on at $t = 0$ and vibrates at $\\pu{8.0 Hz}$, sending out circular wavefronts. At $t = \\pu{1.5 s}$ the outermost wavefront has a radius of $\\pu{0.30 m}$. Determine the distance between neighbouring wavefronts.",
           "steps": [
-            "Six wavefronts have $6 - 1 = 5$ gaps between them, and each gap is one wavelength.",
-            "$\\lambda = \\frac{7.5}{5} = \\pu{1.5 cm} = \\pu{0.015 m}$.",
-            "$v = f\\lambda = 14 \\times 0.015$."
+            "The outermost wavefront left the dipper at $t = 0$ and has spread out at the wave speed ever since, so its radius is the distance travelled.",
+            "$v = \\frac{r}{t} = \\frac{0.30}{1.5} = \\pu{0.20 m s-1}$.",
+            "Neighbouring wavefronts are one wavelength apart: $\\lambda = \\frac{v}{f} = \\frac{0.20}{8.0} = \\pu{0.025 m}$.",
+            "Sense check: in $\\pu{1.5 s}$ the dipper makes $8.0 \\times 1.5 = 12$ waves, and $12 \\times \\pu{2.5 cm} = \\pu{30 cm}$, the radius."
           ],
-          "answer": "$v = \\pu{0.21 m s-1}$",
+          "answer": "$\\lambda = 2.5\\text{ cm}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "14*(7.5/5)/100",
-            "unit": "m s-1"
+            "truth": "(0.30/1.5)/8.0*100",
+            "unit": "cm"
           }
         },
         {
@@ -213,26 +214,30 @@
         {
           "type": "check",
           "id": "check-ray-direction",
-          "prompt": "How is a ray drawn compared with the wavefronts it crosses?",
-          "hint": "A ray shows the direction the wavefronts move.",
+          "prompt": "A pebble dropped at point S on a still pond makes circular wavefronts. Point P is on the surface $\\pu{0.40 m}$ due east of S. In which direction is the ray through P?",
+          "hint": "Sketch the wavefront through P. A ray shows which way that wavefront is moving.",
           "options": [
             {
-              "text": "at right angles to the wavefronts",
+              "text": "due east, directly away from S",
               "correct": true
             },
             {
-              "text": "parallel to the wavefronts",
+              "text": "due west, back towards S",
               "correct": false
             },
             {
-              "text": "at 45 degrees to the wavefronts",
+              "text": "north–south, along the wavefront through P",
+              "correct": false
+            },
+            {
+              "text": "every direction at once, as the wave spreads out",
               "correct": false
             }
           ],
-          "explain": "Wavefronts move forwards, perpendicular to themselves, so the ray is at $90^{\\circ}$ to every wavefront.",
+          "explain": "The wavefront through P is a circle centred on S, moving outwards. The ray is perpendicular to it, along the radius SP, in the direction of travel: due east. North–south runs along the wavefront itself. The wave spreads in all directions overall, but at any one point the ray has one direction.",
           "verify": {
             "kind": "choice",
-            "truth": "at right angles to the wavefronts"
+            "truth": "due east, directly away from S"
           }
         },
         {
@@ -385,7 +390,7 @@
               "correct": false
             }
           ],
-          "explain": "The angle of incidence is $90^{\\circ} - 25^{\\circ} = 65^{\\circ}$ from the normal, so the angle of reflection is $65^{\\circ}$. $25^{\\circ}$ is measured from the surface.",
+          "explain": "The angle of incidence is $90^{\\circ} - 25^{\\circ} = 65^{\\circ}$ from the normal, so the angle of reflection is $65^{\\circ}$. $25^{\\circ}$ is measured from the surface, $130^{\\circ}$ is the angle between the incident and reflected rays, and $50^{\\circ}$ is how far the ray turns.",
           "verify": {
             "kind": "angle",
             "truth": "90 - 25"
@@ -892,5 +897,5 @@
     "\"Sketch\" wavefronts: perpendicular to the rays, closer together in the slower medium, equally spaced after a gap.",
     "In Paper 1A, check the direction: into a larger $n$ the angle gets smaller; into a smaller $n$ it gets larger."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

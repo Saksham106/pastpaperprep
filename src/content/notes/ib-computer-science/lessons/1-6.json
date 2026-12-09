@@ -1,0 +1,762 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-computer-science-2027",
+  "item": "1.6",
+  "slug": "compression",
+  "title": "Compression",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[compression|Compression]] stores data in fewer [[bit|bits]], so files take less storage and transfer faster. [[lossless-compression|Lossless compression]] lets you rebuild the original exactly; [[lossy-compression|lossy compression]] throws away detail you are unlikely to notice, for much smaller files. [[run-length-encoding|Run-length encoding (RLE)]] is a simple lossless method, and [[transform-coding|transform coding]] is the lossy method behind JPEG and MP3.",
+  "goals": [
+    {
+      "text": "Describe what compression is, why it is used and what it costs.",
+      "bullets": [
+        "A1.1.8"
+      ]
+    },
+    {
+      "text": "Distinguish lossless and lossy compression, and choose the right one for a given file.",
+      "bullets": [
+        "A1.1.8"
+      ]
+    },
+    {
+      "text": "Encode and decode data with run-length encoding, and work out when it saves space.",
+      "bullets": [
+        "A1.1.8"
+      ]
+    },
+    {
+      "text": "Describe the steps of transform coding and say which step loses data.",
+      "bullets": [
+        "A1.1.8"
+      ]
+    },
+    {
+      "text": "Evaluate lossy and lossless compression for the files in a scenario.",
+      "bullets": [
+        "A1.1.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.5"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "lossy vs lossless",
+    "run length encoding",
+    "RLE example",
+    "transform coding JPEG",
+    "file compression",
+    "why compress files"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bits-in-bytes",
+      "prompt": "A file is 6 [[byte|bytes]] long. How many bits does it hold?",
+      "hint": "How many bits make one byte?",
+      "answer": {
+        "value": 48,
+        "tolerance": 0
+      },
+      "explain": "One byte is 8 bits, so 6 bytes hold $6 \\times 8 = 48$ bits. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "6*8",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-secondary-storage",
+      "prompt": "Where does a phone keep your saved photos when it is switched off?",
+      "hint": "Which kind of storage keeps data without power?",
+      "options": [
+        {
+          "text": "in secondary storage, such as flash memory",
+          "correct": true
+        },
+        {
+          "text": "in RAM",
+          "correct": false
+        },
+        {
+          "text": "in the CPU's registers",
+          "correct": false
+        },
+        {
+          "text": "in the cache",
+          "correct": false
+        }
+      ],
+      "explain": "RAM, registers and cache are volatile: they lose their contents without power. [[secondary-storage|Secondary storage]] keeps files. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "in secondary storage, such as flash memory"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "concept",
+      "heading": "What compression is, and why it is used",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A packing list that says \"20 identical blue T-shirts\" is far shorter than one that writes \"blue T-shirt\" 20 times. [[compression|Compression]] makes the same kind of saving in a file."
+        },
+        {
+          "type": "definition",
+          "term": "compression",
+          "statement": "Encoding data so that it is represented using fewer bits than the original, which reduces the file size.",
+          "plain": "Making a file smaller so it takes less space and moves faster."
+        },
+        {
+          "type": "text",
+          "text": "A smaller file needs less [[secondary-storage|secondary storage]], and fewer bits to send across a network, so it uploads, downloads and streams faster. Before use, it is decompressed: software that knows the same method rebuilds the data."
+        },
+        {
+          "type": "definition",
+          "term": "data redundancy",
+          "statement": "Data that repeats, or can be worked out from other data, so it adds no new information.",
+          "plain": "Saying the same thing more than once."
+        },
+        {
+          "type": "text",
+          "text": "Compression works because most files hold [[data-redundancy|data redundancy]]. A scanned page is mostly identical white pixels, and a long report repeats the same words. A compression method stores this redundancy more briefly."
+        },
+        {
+          "type": "text",
+          "text": "Compression has costs. Compressing and decompressing take processor time and power, and both ends need compatible software. Data with little redundancy, such as random numbers or an already compressed file, hardly shrinks."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-compression",
+          "question": "Describe the concept of compression. [3]",
+          "steps": [
+            "Say what compression does to the number of bits.",
+            "Say how: what it removes from the data.",
+            "Give the benefit, then say how the data is used again."
+          ],
+          "answer": "Compression encodes data using fewer bits than the original, so the file size is reduced. It does this by removing data redundancy, such as repeated patterns, and sometimes detail that people are unlikely to notice. The smaller file needs less storage space and takes less time to transfer over a network. Before the data is used, it is decompressed to rebuild it, either exactly or approximately.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fewer bits so smaller file; removes redundancy (and maybe unnoticed detail); less storage and faster transfer; decompressed before use",
+            "requires": [
+              "fewer bits",
+              [
+                "redundancy",
+                "repeated patterns"
+              ],
+              [
+                "less storage",
+                "storage space"
+              ],
+              [
+                "transfer",
+                "download"
+              ],
+              "decompressed"
+            ],
+            "forbids": [
+              "no data is ever lost",
+              "always lossless"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-outline-limitations",
+          "question": "Outline two limitations of using compression. [4]",
+          "steps": [
+            "State one limitation in a sentence [1], then expand it: say what it causes [1].",
+            "Do the same for a second, different limitation [1] + [1]."
+          ],
+          "answer": "Compressing and decompressing files takes processor time. This slows access to a file that is needed quickly, or a job that compresses many files at once. A person who receives a compressed file needs compatible software to decompress it. Without that software, they can't open the file at all.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "limitation 1: processor time to compress/decompress; expansion: slows access when a file is needed quickly. limitation 2: recipient needs compatible software; expansion: otherwise can't open the file",
+            "requires": [
+              "processor time",
+              [
+                "needed quickly",
+                "slows access"
+              ],
+              "compatible software",
+              [
+                "can't open",
+                "cannot open"
+              ]
+            ],
+            "forbids": [
+              "lossless compression loses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-download-saving",
+          "prompt": "A recorded lecture is 240 MB. Compressed, it is 60 MB. Over a connection that downloads 2 MB each second, how many seconds does compression save on the download?",
+          "hint": "Work out both download times, or the size saved first.",
+          "answer": {
+            "value": 90,
+            "tolerance": 0
+          },
+          "explain": "The compressed file is 180 MB smaller, and 180 MB at 2 MB each second takes 90 s. Check: 120 s minus 30 s is also 90 s.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(240 - 60)/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-most-redundancy",
+          "prompt": "Which of these files will a lossless method compress the most?",
+          "hint": "Look for the file whose data repeats the most.",
+          "options": [
+            {
+              "text": "a scan of a page that is almost all white",
+              "correct": true
+            },
+            {
+              "text": "a file of random numbers",
+              "correct": false
+            },
+            {
+              "text": "a ZIP file that is already compressed",
+              "correct": false
+            },
+            {
+              "text": "a short message with no repeated words",
+              "correct": false
+            }
+          ],
+          "explain": "The white page has long runs of identical pixels. Random numbers have no pattern, a ZIP file's redundancy is already gone, and a short message has little to shorten.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a scan of a page that is almost all white"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lossless-lossy",
+      "heading": "Lossless and lossy compression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If you summarise a story to a friend, they get the plot but not the exact words. If you photocopy it, they get every word. Compression comes in the same two kinds."
+        },
+        {
+          "type": "definition",
+          "term": "lossless compression",
+          "statement": "Compression after which the original data can be rebuilt exactly, bit for bit, because only redundancy is removed.",
+          "plain": "Smaller, and nothing is lost."
+        },
+        {
+          "type": "definition",
+          "term": "lossy compression",
+          "statement": "Compression that permanently removes some of the data, usually detail people are unlikely to notice, so only an approximation of the original can be rebuilt.",
+          "plain": "Much smaller, and a little is lost for good."
+        },
+        {
+          "type": "figure",
+          "id": "1-6-round-trip",
+          "alt": "Two rows of three boxes, each read left to right. The top row is in a dashed frame labelled Lossless: a box labelled original file has an arrow labelled compress pointing right to a box labelled lossless compressed file, smaller, which has an arrow labelled decompress pointing right to a box labelled exact copy of the original. The bottom row is in a dashed frame labelled Lossy: a box labelled original file has an arrow labelled compress pointing right to a box labelled lossy compressed file, much smaller, which has an arrow labelled decompress pointing right to a box labelled close copy, some detail lost for good.",
+          "caption": "Lossless gives back the exact original; lossy gives a close copy."
+        },
+        {
+          "type": "text",
+          "text": "[[lossless-compression|Lossless compression]] stores repeated data more briefly: a run of repeats once with a count, as in [[run-length-encoding|run-length encoding (RLE)]], or common patterns replaced by short codes (tokens) that the decompressor looks up in a dictionary. PNG images, ZIP files and FLAC audio are lossless."
+        },
+        {
+          "type": "text",
+          "text": "[[lossy-compression|Lossy compression]] also discards detail, such as fine texture in a photo or sounds most people can't hear. Files become much smaller, but the lost data can't be recovered. JPEG images, MP3 audio and streamed video are lossy."
+        },
+        {
+          "type": "text",
+          "text": "Choose by asking: does every bit matter? Text, program files, records and medical scans need lossless compression, because one changed bit can change a number, a word or a diagnosis. Photos, music and video can usually take lossy compression."
+        },
+        {
+          "type": "text",
+          "text": "Lossy compression has a setting: more compression means a smaller file but more lost detail. Pushed too far, a photo turns blocky and music sounds muffled."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-lossy-lossless",
+          "question": "Distinguish between lossless compression and lossy compression. [4]",
+          "steps": [
+            "Each point names both kinds, joined by \"whereas\".",
+            "Cover: what can be rebuilt, what is removed, how small the file gets, and typical uses."
+          ],
+          "answer": "Lossless compression lets the original data be rebuilt exactly, whereas lossy compression permanently removes some data, so only an approximation can be rebuilt. Lossless compression removes only redundancy, such as repeated patterns, whereas lossy compression also discards detail people are unlikely to notice. Lossy compression usually makes a file much smaller than lossless compression can. Lossless compression suits text, program files and records, whereas lossy compression suits images, audio and video.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lossless rebuilt exactly vs lossy permanently removes data; redundancy only vs also unnoticed detail; lossy much smaller; uses",
+            "requires": [
+              "rebuilt exactly",
+              "permanently removes",
+              "whereas",
+              [
+                "redundancy",
+                "repeated patterns"
+              ],
+              "much smaller",
+              [
+                "program files",
+                "text"
+              ]
+            ],
+            "forbids": [
+              "lossless compression loses",
+              "lossy compression can be reversed"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-wildlife-app",
+          "question": "A wildlife charity's app uploads photos from motion-triggered cameras in a forest, where the mobile signal is weak. Volunteers study the photos to identify each animal. The app also uploads a file of sighting records: dates, GPS coordinates and animal counts. Evaluate using lossy compression for the photos and for the sighting records. [6]",
+          "steps": [
+            "Take each file in turn: one advantage, one limitation, tied to the scenario.",
+            "For the photos, weigh the weak signal against the detail volunteers need.",
+            "For the records, ask what a single changed digit would do.",
+            "End with a judgement for each file."
+          ],
+          "answer": "Lossy compression would make the photos much smaller, so they upload faster over the weak signal and take less storage on the charity's server. However, lossy compression permanently removes detail, and volunteers need fine features, such as markings, to identify each animal. At a moderate setting, the lost detail is mostly fine texture that the eye barely notices, so the photos stay usable. For the sighting records, lossy compression is not appropriate, because every digit of a date, count or coordinate matters. A changed digit could move a sighting to the wrong place, and the error could not be undone. The records are small text data that lossless compression already shrinks well. So the app should use lossy compression at a moderate setting for the photos, and lossless compression for the sighting records.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "photos: smaller so faster upload on weak signal vs permanent loss of detail needed to identify; moderate setting acceptable. Records: every digit matters, so lossless. Judgement for each.",
+            "requires": [
+              "much smaller",
+              [
+                "upload faster",
+                "faster"
+              ],
+              "permanently removes",
+              "identify",
+              "every digit",
+              "lossless compression",
+              "should"
+            ],
+            "forbids": [
+              "lossy compression for the sighting records is appropriate",
+              "lossless compression loses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scan-choice",
+          "prompt": "A hospital stores X-ray scans that doctors use to diagnose patients. Which compression should it use?",
+          "hint": "What would a doctor lose if fine detail were removed?",
+          "options": [
+            {
+              "text": "lossless, because every detail of the scan may matter",
+              "correct": true
+            },
+            {
+              "text": "lossy, because the files become much smaller",
+              "correct": false
+            },
+            {
+              "text": "lossy, because doctors cannot see the removed detail",
+              "correct": false
+            },
+            {
+              "text": "lossless, because it makes the files smaller than lossy does",
+              "correct": false
+            }
+          ],
+          "explain": "A diagnosis can depend on fine detail, so nothing may be lost; smaller files don't outweigh that. Lossless files are larger than lossy ones, not smaller.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lossless, because every detail of the scan may matter"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-recompress-jpeg",
+          "prompt": "A student zips a folder of JPEG photos with a lossless method. The ZIP file is barely smaller than the folder. Why?",
+          "hint": "What has already happened to the data inside a JPEG?",
+          "options": [
+            {
+              "text": "the JPEGs are already compressed, so little redundancy is left",
+              "correct": true
+            },
+            {
+              "text": "lossless methods cannot compress images",
+              "correct": false
+            },
+            {
+              "text": "zipping makes files bigger before it makes them smaller",
+              "correct": false
+            },
+            {
+              "text": "the photos lost detail, so there is nothing to compress",
+              "correct": false
+            }
+          ],
+          "explain": "JPEG compression already removed the patterns a lossless method looks for. Lossless methods do compress images (PNG is one), and zipping doesn't enlarge files first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the JPEGs are already compressed, so little redundancy is left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rle",
+      "heading": "Run-length encoding (RLE)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A knitting pattern says \"knit 12, purl 3\" instead of writing \"knit\" twelve times. Run-length encoding does the same with repeated data."
+        },
+        {
+          "type": "definition",
+          "term": "run-length encoding (RLE)",
+          "statement": "A lossless compression method that replaces each run of identical, consecutive values with one pair: the number of values in the run, and the value.",
+          "plain": "Write how many, then what."
+        },
+        {
+          "type": "text",
+          "text": "A run is a group of identical values next to each other. In the row of 12 pixels below, W is white and B is black. There are three runs: five W, four B and three W, so RLE stores the pairs 5W, 4B and 3W."
+        },
+        {
+          "type": "figure",
+          "id": "1-6-rle-row",
+          "alt": "Two rows of cells. The top row, labelled pixels, holds 12 cells, one per pixel of an image row: five W cells, then four B cells, which are highlighted, then three W cells. The bottom row, labelled RLE pairs, holds 6 cells: 5, W, 4, B, 3, W. The cells 4 and B are highlighted, matching the run of four B pixels above.",
+          "caption": "Twelve pixel values become six items: three count–value pairs."
+        },
+        {
+          "type": "text",
+          "text": "To encode, work through the data from the start. 1. Take the next value and set the count to 1. 2. While the following value is the same, add 1 to the count. 3. When the value changes or the data ends, write the count and the value."
+        },
+        {
+          "type": "text",
+          "text": "4. Repeat from step 1 with the new value, until the end of the data is reached. To decode, read each pair and write the value out count times."
+        },
+        {
+          "type": "text",
+          "text": "RLE is lossless: decoding gives back exactly the original values. It suits data with long runs, such as icons, cartoons and scanned documents. In a photo, neighbouring pixels are rarely exactly equal, so most runs have length 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-rle-encode",
+          "question": "One row of a 20-pixel icon is WWWWWWWWRRRRWWWWWWWW, where W is white and R is red. Each pixel value takes 1 byte, and each count takes 1 byte. Encode the row with RLE and calculate the size of the encoded row in bytes. [3]",
+          "steps": [
+            "Find the runs from the left and write one pair per run: 8W 4R 8W.",
+            "Each pair is a count and a value, so 2 bytes.",
+            "There are 3 pairs, so the encoded row is $3 \\times 2 = 6$ bytes, against 20 bytes for the original."
+          ],
+          "answer": "$\\text{encoded size} = 6\\text{ bytes}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3*2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-rle-larger",
+          "question": "Explain why run-length encoding can make some data larger rather than smaller. [3]",
+          "steps": [
+            "Say what RLE stores for every run.",
+            "Ask what happens when no two neighbours are equal.",
+            "Give a short example."
+          ],
+          "answer": "RLE stores every run as a pair: a count and a value. When no two neighbouring values are the same, every run has length 1. Each single value is then stored as two items instead of one, so the encoded data is larger than the original: twice its size if a count takes as much space as a value. For example, WRWR becomes 1W 1R 1W 1R, which is eight items instead of four.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "each run stored as count + value; runs of length 1 when neighbours differ; each value becomes two items, up to twice the size",
+            "requires": [
+              [
+                "count and a value",
+                "count and the value"
+              ],
+              [
+                "length 1",
+                "run of one"
+              ],
+              [
+                "two items",
+                "twice"
+              ]
+            ],
+            "forbids": [
+              "RLE is lossy",
+              "always smaller"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rle-decode",
+          "prompt": "A row of pixels is stored with RLE as 12G 1Y 9G. How many pixels long is the decoded row?",
+          "hint": "Each pair stands for count copies of its value.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "Decoding writes 12 G, 1 Y and 9 G: 22 pixels in all. The 3 pairs are not the length of the row.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12 + 1 + 9",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rle-saving",
+          "prompt": "A row of 18 pixels is RRRRRRGGBBBBBBBBBB. Each count and each pixel value takes 1 byte. How many bytes does RLE save on this row?",
+          "hint": "Find the runs, then compare the encoded size with 18 bytes.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "The runs are 6R, 2G and 10B: 3 pairs, so 6 bytes. The saving is 18 − 6 = 12 bytes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18 - 3*2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rle-best",
+          "prompt": "Which data is RLE most likely to make smaller?",
+          "hint": "Look for long runs of the same value next to each other.",
+          "options": [
+            {
+              "text": "a cartoon with large areas of flat colour",
+              "correct": true
+            },
+            {
+              "text": "a close-up photo of grass",
+              "correct": false
+            },
+            {
+              "text": "a recording of static noise",
+              "correct": false
+            },
+            {
+              "text": "a file of random numbers",
+              "correct": false
+            }
+          ],
+          "explain": "Flat colour gives long runs. Grass, noise and random numbers change from value to value, so RLE could even make them larger.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a cartoon with large areas of flat colour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transform-coding",
+      "heading": "Transform coding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather forecast says \"mild, with light rain later\", not the temperature every minute. It keeps the overall pattern and drops tiny ups and downs. Transform coding does this to images and sound."
+        },
+        {
+          "type": "definition",
+          "term": "transform coding",
+          "statement": "A lossy compression method that converts data, such as a block of pixel values, into another form, usually frequency values, then stores the values people notice least less precisely, or drops them.",
+          "plain": "Reshape the data so the unimportant parts are easy to drop."
+        },
+        {
+          "type": "text",
+          "text": "In [[transform-coding|transform coding]] of an image, a low frequency is a slow change, such as a sky fading from light to dark blue. A high frequency is fine detail, such as the texture of hair. The eye notices tiny high-frequency changes far less."
+        },
+        {
+          "type": "figure",
+          "id": "1-6-transform-steps",
+          "alt": "Four boxes in a row, joined by arrows pointing right. Box 1: block of pixel values or sound samples. Box 2: transform into frequency values, no data lost. Box 3, highlighted: quantise, round to coarser steps, many small values become 0, data lost here. Box 4: lossless coding packs the result into the compressed file.",
+          "caption": "Only the quantise step loses data."
+        },
+        {
+          "type": "text",
+          "text": "Transform. The data is converted into frequency values. This loses nothing: the inverse transform gives back the original exactly. In a typical photo block, a few low-frequency values are large and most others are small."
+        },
+        {
+          "type": "text",
+          "text": "Quantise. Each frequency value is rounded to a coarser step, with the coarsest steps for the detail people notice least. Many small values become 0. This rounding is where data is lost, and it can't be undone."
+        },
+        {
+          "type": "text",
+          "text": "Code. The rounded values, with their long runs of zeros, are packed by lossless coding, such as RLE. To decompress, the steps run backwards and give a close copy of the original."
+        },
+        {
+          "type": "text",
+          "text": "JPEG works like this on blocks of 8 by 8 pixels; its quality setting chooses how coarse the rounding is. MP3 transforms short slices of sound and drops sounds people won't notice, such as quiet sounds next to louder ones of similar pitch."
+        },
+        {
+          "type": "text",
+          "text": "Here is a simplified transform to show the idea; real formats use more complex maths. Store each pair of neighbouring brightness values $a$ and $b$ as their average $m = \\frac{a+b}{2}$ and their half-difference $d = \\frac{a-b}{2}$. It loses nothing, because $a = m + d$ and $b = m - d$."
+        },
+        {
+          "type": "example",
+          "id": "ex-pair-transform",
+          "question": "Four neighbouring pixels have brightness values 118, 122, 64 and 64. They are stored with the pair transform above as $m_1$, $d_1$, $m_2$ and $d_2$. Then every half-difference from −2 to 2 is rounded to 0. Calculate the brightness of the first pixel after decompression. [3]",
+          "steps": [
+            "Transform the first pair: $m_1 = \\frac{118+122}{2} = 120$ and $d_1 = \\frac{118-122}{2} = -2$.",
+            "Transform the second pair: $m_2 = 64$ and $d_2 = 0$.",
+            "Quantise: $d_1 = -2$ is in the range −2 to 2, so it becomes 0. The stored values are 120, 0, 64, 0: two of the four are now 0.",
+            "Decompress: $a = m_1 + d_1 = 120 + 0 = 120$. The pixel was 118, so it is out by 2 brightness levels, too little to see, but the 118 can't be recovered."
+          ],
+          "answer": "$\\text{first pixel} = 120$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(118 + 122)/2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-transform",
+          "question": "Explain how transform coding reduces the size of an image file. [4]",
+          "steps": [
+            "Start with the transform and what it produces.",
+            "Link the frequencies to what the eye notices.",
+            "Say which step loses data, and how the file gets smaller.",
+            "End with what decompression gives back."
+          ],
+          "answer": "Transform coding converts blocks of pixel values into frequency values, which separate smooth changes from fine detail. The eye is less sensitive to fine, high-frequency detail, so those values matter least. The frequency values are quantised: they are rounded to coarser steps, and many small values become 0. The rounded values, with their long runs of zeros, are then stored by lossless coding in far fewer bits. The rounding cannot be undone, so the decompressed image is close to the original but not identical.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transform to frequencies; eye less sensitive to high-frequency detail; quantise, many become 0; lossless coding packs it; rounding can't be undone",
+            "requires": [
+              "frequency values",
+              "less sensitive",
+              [
+                "quantised",
+                "rounded"
+              ],
+              [
+                "become 0",
+                "zeros"
+              ],
+              [
+                "fewer bits",
+                "smaller"
+              ],
+              "cannot be undone"
+            ],
+            "forbids": [
+              "transform coding is lossless",
+              "identical to the original image"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pair-decode",
+          "prompt": "After quantising, one pair of pixels is stored with the pair transform as $m = 75$ and $d = 3$. What brightness does the second pixel of the pair have after decompression?",
+          "hint": "Undo the transform: which formula gives $b$?",
+          "answer": {
+            "value": 72,
+            "tolerance": 0
+          },
+          "explain": "The second pixel is $b = m - d = 75 - 3 = 72$. Adding instead gives the first pixel, 78.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "75 - 3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-step-loses",
+          "prompt": "In transform coding, which step permanently loses data?",
+          "hint": "Which step could you not run backwards to get the exact values?",
+          "options": [
+            {
+              "text": "quantising the frequency values",
+              "correct": true
+            },
+            {
+              "text": "transforming the pixels into frequency values",
+              "correct": false
+            },
+            {
+              "text": "packing the values with lossless coding",
+              "correct": false
+            },
+            {
+              "text": "running the inverse transform when decompressing",
+              "correct": false
+            }
+          ],
+          "explain": "Rounding throws away precision for good. The transform and the lossless coding can both be reversed exactly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "quantising the frequency values"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lossless compression removes only redundancy, so decompression rebuilds the original exactly (PNG, ZIP, FLAC). Lossy compression also permanently removes detail people are unlikely to notice, so only a close copy can be rebuilt, but files are usually much smaller (JPEG, MP3, streamed video)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Use lossless compression when every bit matters: text, program files, records and medical scans. Use lossy compression when a close copy is acceptable and size matters: photos, music and video."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Run-length encoding (RLE) is lossless: it stores each run of identical consecutive values as a count and a value (WWWWBBB becomes 4W 3B). It shrinks data with long runs, but makes data larger when values change every time, because each lone value becomes a count and a value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transform coding is lossy: transform the data into frequency values (no loss), quantise them by rounding to coarser steps (data lost here, many values become 0), then pack them with lossless coding. JPEG and MP3 use it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Compression gives less storage and faster transfer, but costs processor time, needs compatible software at both ends, and hardly shrinks random or already compressed data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing only that lossy compression \"reduces quality\". Say why: data is permanently removed, so the original can't be rebuilt.",
+    "Saying lossless compression loses a little quality. It loses nothing: decompression rebuilds every bit of the original.",
+    "Assuming RLE always shrinks data. When values change every time, each becomes a count and a value, so the data grows.",
+    "Choosing lossy compression for text, program files or records. One changed bit can change a number or stop a program running.",
+    "Calling the transform step lossy. The transform can be reversed exactly; the quantising (rounding) is what loses data."
+  ],
+  "examTips": [
+    "\"Distinguish\" lossy and lossless compression (Paper 1, section A): name both in every point, joined by \"whereas\", and cover what can be rebuilt as well as file size.",
+    "\"Explain why lossy compression is used\" for streaming or phones: link smaller file → faster transfer or less storage, then say why the lost quality doesn't matter for that use.",
+    "\"Evaluate\" compression for a scenario (Paper 1, section B or a long section A question): take each file in turn, give an advantage and a limitation tied to the scenario, then end with a judgement for each file."
+  ],
+  "readingMinutes": 29
+}

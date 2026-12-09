@@ -206,31 +206,31 @@
         },
         {
           "type": "check",
-          "id": "check-guitar-dependent",
-          "prompt": "A student changes the length of a vibrating guitar string and measures the frequency of the note. Which is the dependent variable?",
-          "hint": "It is the quantity she measures.",
+          "id": "check-wire-temperature-dependent",
+          "prompt": "A student investigates how the temperature of a coil of wire affects its resistance. At each temperature she reads an ammeter and a voltmeter. Which is the dependent variable?",
+          "hint": "Read the aim: which quantity is expected to change because of the one she changes?",
           "options": [
             {
-              "text": "the frequency of the note",
+              "text": "the resistance of the wire",
               "correct": true
             },
             {
-              "text": "the length of the string",
+              "text": "the current in the wire",
               "correct": false
             },
             {
-              "text": "the tension in the string",
+              "text": "the p.d. across the wire",
               "correct": false
             },
             {
-              "text": "the thickness of the string",
+              "text": "the temperature of the wire",
               "correct": false
             }
           ],
-          "explain": "She measures the frequency, so it is the dependent variable. The length is the independent variable. Tension and thickness are control variables.",
+          "explain": "The aim is to see how the resistance changes when the temperature changes, so resistance is the dependent variable and temperature the independent one. She measures the resistance by taking both meter readings and calculating $R = \\frac{V}{I}$: the current and p.d. are readings used to find it, not the variable under test.",
           "verify": {
             "kind": "choice",
-            "truth": "the frequency of the note"
+            "truth": "the resistance of the wire"
           }
         },
         {
@@ -569,11 +569,11 @@
           "steps": [
             "State the direction of the change, then the physics behind it."
           ],
-          "answer": "The fall time will increase as the area increases. A larger parachute has more air resistance at the same speed, so it falls more slowly and takes longer to reach the ground. (Extended: air resistance balances the weight at a lower speed, so its terminal velocity is lower.)",
+          "answer": "The fall time will increase as the area increases. A larger parachute has more air resistance at the same speed, so it falls more slowly and takes longer to reach the ground.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "fall time increases; more air resistance at the same speed, so it falls more slowly; Extended: it balances the weight at a lower speed",
+            "truth": "fall time increases; more air resistance at the same speed, so it falls more slowly",
             "requires": [
               [
                 "fall time will increase"
@@ -582,11 +582,7 @@
                 "more air resistance"
               ],
               [
-                "weight"
-              ],
-              [
-                "more slowly",
-                "lower speed"
+                "more slowly"
               ]
             ],
             "forbids": [
@@ -594,6 +590,11 @@
               "falls faster"
             ]
           }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "The physics behind it: the larger air resistance balances the weight at a lower speed, so the larger parachute has a lower [[terminal-velocity|terminal velocity]] ({{lesson:1.2}})."
         },
         {
           "type": "text",

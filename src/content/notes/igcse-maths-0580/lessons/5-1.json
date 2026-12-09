@@ -131,30 +131,31 @@
         {
           "type": "check",
           "id": "check-sensible-unit",
-          "prompt": "Which unit is most sensible for the capacity of a teaspoon?",
-          "hint": "Capacity is how much liquid it holds. A teaspoon holds very little.",
+          "prompt": "Which is the best estimate of the capacity of a teaspoon?",
+          "hint": "Compare it with a container whose capacity you know.",
           "options": [
             {
-              "text": "millilitres",
+              "text": "$5\\text{ ml}$",
               "correct": true
             },
             {
-              "text": "litres",
+              "text": "$50\\text{ ml}$",
               "correct": false
             },
             {
-              "text": "kilograms",
+              "text": "$0.5\\text{ litres}$",
               "correct": false
             },
             {
-              "text": "centimetres",
+              "text": "$5\\text{ litres}$",
               "correct": false
             }
           ],
-          "explain": "A teaspoon holds about $5$ ml. Litres are for bottles and buckets. Kilograms measure mass and centimetres measure length.",
+          "explain": "A teaspoon holds about $5$ ml, so a $330$ ml can of drink fills about $330 \\div 5 = 66$ teaspoons. $50$ ml is about ten teaspoons, $0.5$ litres fills a water bottle and $5$ litres fills a bucket.",
           "verify": {
-            "kind": "choice",
-            "truth": "millilitres"
+            "kind": "exact",
+            "truth": "Rational(330, 66)",
+            "unit": "ml"
           }
         },
         {

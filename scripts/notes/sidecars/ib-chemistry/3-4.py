@@ -137,8 +137,14 @@ CONFIGS = {
 SPECIES = {
     "check-same-as-mn2": (25, 2),
 }
+#: ids whose correct option is an ion with no partly filled 3d sublevel (3d0 or 3d10), so its compounds are colourless
+COLOURLESS = {"check-colourless-ion"}
 
-CHECKS = {**{key: "configuration" for key in CONFIGS}, **{key: "species" for key in SPECIES}}
+CHECKS = {
+    **{key: "configuration" for key in CONFIGS},
+    **{key: "species" for key in SPECIES},
+    **{key: "colourless" for key in COLOURLESS},
+}
 
 
 def verify(id_, value, tolerance=None):
@@ -152,6 +158,12 @@ def verify(id_, value, tolerance=None):
         if got != want:
             raise AssertionError(f"{value!r} has configuration {got}, not {want}")
         return None
+    if id_ in COLOURLESS:
+        z, charge = _species(value)
+        d = ground_state(z, charge).get("3d", 0)
+        if 0 < d < 10:
+            raise AssertionError(f"{value!r} is 3d{d}: a partly filled 3d sublevel gives coloured compounds")
+        return None
     raise KeyError(f"no assertion for {id_}")
 
 
@@ -164,4 +176,12 @@ if __name__ == "__main__":
     check_configuration(r"$\mathrm{[Ar]\,3d^{2}}$", 23, 3)
     check_configuration(r"$\mathrm{[Ar]\,3d^{10}}$", 29, 1)
     assert ground_state(26, 3) == ground_state(25, 2)
+    verify("check-colourless-ion", r"$\ce{Ti^4+}$")
+    for wrong in (r"$\ce{Ti^3+}$", r"$\ce{Fe^3+}$", r"$\ce{Cu^2+}$"):
+        try:
+            verify("check-colourless-ion", wrong)
+        except AssertionError:
+            pass
+        else:
+            raise SystemExit(f"{wrong} accepted as colourless")
     print("ok")

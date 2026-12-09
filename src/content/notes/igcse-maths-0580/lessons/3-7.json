@@ -362,6 +362,35 @@
           "explain": "$4 = \\frac{2}{3} \\times (-3) + c = -2 + c$, so $c = 6$. $y = -\\frac{3}{2}x - \\frac{1}{2}$ keeps $L$'s gradient, $y = -\\frac{2}{3}x + 2$ forgets to change the sign, and $y = \\frac{2}{3}x + 2$ slips a sign when finding $c$: $c = 4 + 2 = 6$, not $4 - 2$."
         },
         {
+          "type": "check",
+          "id": "check-perp-line-general-form",
+          "prompt": "Find the equation of the line through $(10, 1)$ that is perpendicular to $2x - 5y = 10$. Give your answer in the form $y = mx + c$.",
+          "hint": "Make $y$ the subject of the given equation to read its gradient. Then use the four steps.",
+          "options": [
+            {
+              "text": "$y = \\frac{5}{2}x - 24$",
+              "correct": false
+            },
+            {
+              "text": "$y = -\\frac{1}{2}x + 6$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\frac{2}{5}x - 3$",
+              "correct": false
+            },
+            {
+              "text": "$y = -\\frac{5}{2}x + 26$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, (-1/solve(Eq(2*x - 5*y, 10), y)[0].coeff(x))*x + solve(Eq(1, (-1/solve(Eq(2*x - 5*y, 10), y)[0].coeff(x))*10 + c), c)[0])"
+          },
+          "explain": "$-5y = -2x + 10$, so $y = \\frac{2}{5}x - 2$ and the gradient is $\\frac{2}{5}$. The perpendicular gradient is $-\\frac{5}{2}$. Then $1 = -\\frac{5}{2} \\times 10 + c = -25 + c$, so $c = 26$. $y = -\\frac{1}{2}x + 6$ reads the gradient as $2$ without making $y$ the subject, $y = \\frac{5}{2}x - 24$ loses a minus sign, and $y = \\frac{2}{5}x - 3$ is parallel to the given line."
+        },
+        {
           "type": "text",
           "text": "Horizontal and vertical lines are the special case. The line $y = k$ is horizontal. A line perpendicular to it is vertical, so its equation is $x = a$, where $a$ is the $x$-coordinate of the point it passes through."
         },
@@ -551,5 +580,5 @@
     "Before you move on, multiply the two gradients. If you don't get $-1$, look for a missed sign or flip. Then substitute your point back into your equation.",
     "**Write down** the perpendicular gradient: no working is needed, but rearrange to $y = mx + c$ in your head first if the line is not in that form."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 18
 }

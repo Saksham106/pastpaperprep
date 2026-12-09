@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.12",
+  "slug": "negative-externalities-and-demerit-goods",
+  "title": "Negative externalities and demerit goods",
+  "level": "SL",
+  "topic": 2,
+  "summary": "An [[externality|externality]] is a cost or benefit that falls on people outside a market. When making or using a good harms third parties, the free market ignores the cost and overshoots the social optimum, where MSB = MSC. You'll draw both diagrams, show the [[welfare-loss|welfare loss]] and see why [[demerit-good|demerit goods]] are overconsumed.",
+  "goals": [
+    {
+      "text": "Explain why society is best off at the output where MSB = MSC, and show it on a diagram.",
+      "bullets": [
+        "2.8.1",
+        "2.8.D1"
+      ]
+    },
+    {
+      "text": "Draw and explain a [[negative-externality-of-production|negative externality of production]] diagram, with the welfare loss.",
+      "bullets": [
+        "2.8.2",
+        "2.8.D1"
+      ]
+    },
+    {
+      "text": "Draw and explain a [[negative-externality-of-consumption|negative externality of consumption]] diagram, and explain why demerit goods are overconsumed.",
+      "bullets": [
+        "2.8.2",
+        "2.8.D1"
+      ]
+    },
+    {
+      "text": "Evaluate how serious the [[market-failure|market failure]] from a negative externality is, using real-world examples.",
+      "bullets": [
+        "2.8.2"
+      ]
+    },
+    {
+      "text": "Calculate the welfare loss from an externalities diagram or data.",
+      "bullets": [
+        "2.8.C1"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6",
+    "2.9",
+    "2.10"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "negative externality diagram",
+    "MSC MPC diagram",
+    "externality welfare loss",
+    "demerit goods",
+    "social optimum MSB = MSC",
+    "overproduction pollution diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mb-mc",
+      "prompt": "At a market's current output, the next unit is worth 14 dollars to its buyer and costs 9 dollars to make. No one else is affected. What should happen to output for [[allocative-efficiency|allocative efficiency]]?",
+      "hint": "Compare the extra benefit with the extra cost of that one unit.",
+      "options": [
+        {
+          "text": "it should rise, because marginal benefit is greater than marginal cost",
+          "correct": true
+        },
+        {
+          "text": "it should fall, because the extra unit has a cost",
+          "correct": false
+        },
+        {
+          "text": "it should stay the same, because the buyer values the unit",
+          "correct": false
+        }
+      ],
+      "explain": "The unit adds 5 dollars to social surplus, so output should rise until MB = MC. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it should rise, because marginal benefit is greater than marginal cost"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-market-failure",
+      "prompt": "Which situation is a market failure?",
+      "hint": "Market failure means the market's quantity is not the one best for society.",
+      "options": [
+        {
+          "text": "a chemical plant's smoke damages crops on nearby farms, and the plant pays nothing",
+          "correct": true
+        },
+        {
+          "text": "the price of coffee rises after a poor harvest",
+          "correct": false
+        },
+        {
+          "text": "a firm earns large profits from a popular new phone",
+          "correct": false
+        }
+      ],
+      "explain": "The farms bear a cost the plant ignores. The other two are the [[price-mechanism|price mechanism]] working. Revise it in {{lesson:2.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a chemical plant's smoke damages crops on nearby farms, and the plant pays nothing"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "social-optimum",
+      "heading": "The social optimum: MSB = MSC",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tannery's owner counts the cost of hides, workers and power. The fish its waste kills downstream are a cost too, but no one bills the tannery."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:2.4}} a market was allocatively efficient where MB = MC. That needs buyers and sellers to bear every cost and benefit."
+        },
+        {
+          "type": "definition",
+          "term": "externality",
+          "statement": "A cost or benefit from producing or consuming a good that falls on third parties, people outside the transaction, and is not reflected in the market price.",
+          "plain": "Someone who didn't buy or sell is affected, and the price ignores it."
+        },
+        {
+          "type": "text",
+          "text": "So split each cost and benefit in two. [[marginal-private-cost|Marginal private cost (MPC)]] is the producer's extra cost of one more unit: the supply curve. [[marginal-private-benefit|Marginal private benefit (MPB)]] is the consumer's extra benefit: the demand curve."
+        },
+        {
+          "type": "definition",
+          "term": "marginal social cost (MSC)",
+          "statement": "The extra cost to society of producing one more unit of a good: marginal private cost plus any external cost of production (or minus any external benefit).",
+          "plain": "The next unit's true cost, counting everyone."
+        },
+        {
+          "type": "definition",
+          "term": "marginal social benefit (MSB)",
+          "statement": "The extra benefit to society of consuming one more unit of a good: marginal private benefit plus any external benefit of consumption (or minus any external cost).",
+          "plain": "The next unit's true benefit, counting everyone."
+        },
+        {
+          "type": "text",
+          "text": "Output is socially optimal where MSB = MSC. Below that output, the next unit is worth more to society than it costs, so making it raises welfare. Above it, the next unit costs society more than it is worth."
+        },
+        {
+          "type": "text",
+          "text": "So [[social-community-surplus|social/community surplus]] is maximized at the social optimum: allocative efficiency with third parties counted. With no externalities (MPC = MSC and MPB = MSB) and no other market failure, a competitive market gets there alone."
+        },
+        {
+          "type": "figure",
+          "id": "2-12-social-optimum",
+          "alt": "Social optimum diagram. Vertical axis: costs and benefits. Horizontal axis: quantity. Marginal social benefit MSB slopes down and marginal social cost MSC slopes up. They meet at P* and the socially optimum quantity Q*, marked with dotted lines to both axes, where MSB = MSC. Area a is the triangle between MSB above and MSC below, from the vertical axis out to Q*: the social surplus, which is as large as it can be at Q*. At the larger quantity Q2, marked with a dotted line, MSC lies above MSB. Area b is the triangle between Q* and Q2, with MSC above and MSB below, its point at the social optimum: the social surplus lost if Q2 is produced.",
+          "caption": "Social surplus a is largest at Q*; producing Q₂ loses b."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Costs, benefits and Quantity. Draw MSB sloping down and MSC sloping up; mark P* and Q* where they cross, with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "2. Shade social surplus a between the curves out to Q*. At a larger Q₂, letter triangle b between Q* and Q₂, MSC above MSB: the surplus lost."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-social-optimum",
+          "question": "Using a diagram, explain why society is best off when a good is produced where MSB = MSC. [4]",
+          "steps": [
+            "Draw MSB and MSC, mark Q*, shade social surplus and show a larger quantity.",
+            "Explain each side of Q*. Diagram and explanation together earn 3–4 marks; either alone at most 2."
+          ],
+          "answer": "MSB and MSC are the benefit and cost to society of one more unit, counting third parties. Below Q*, MSB is greater than MSC, so each extra unit adds to social surplus. Above Q*, MSC is greater than MSB, so each extra unit reduces it, as triangle b shows. So social surplus is maximized at Q*, where MSB = MSC: this output is allocatively efficient.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "MSB and MSC include third parties; below Q* MSB > MSC adds surplus; above Q* MSC > MSB subtracts; social surplus maximized at MSB = MSC: allocative efficiency",
+            "requires": [
+              "third parties",
+              [
+                "MSB is greater than MSC",
+                "MSB > MSC"
+              ],
+              [
+                "MSC is greater than MSB",
+                "MSC > MSB"
+              ],
+              [
+                "social surplus is maximized",
+                "maximizes social surplus"
+              ],
+              "allocatively efficient"
+            ],
+            "forbids": [
+              "profit is maximized",
+              "where MPB = MPC"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-optimum-table",
+          "prompt": "A council can run extra late-night buses each week. The table shows each extra journey's MSB and MSC, in euros. How many journeys a week are socially optimal?\n\n$\\begin{array}{c|c|c} \\text{Journey} & \\text{MSB} & \\text{MSC} \\\\ \\hline 1\\text{st} & 260 & 120 \\\\ 2\\text{nd} & 210 & 130 \\\\ 3\\text{rd} & 170 & 150 \\\\ 4\\text{th} & 140 & 170 \\\\ 5\\text{th} & 110 & 190 \\end{array}$",
+          "hint": "Add a journey only while it is worth at least as much to society as it costs society.",
+          "options": [
+            {
+              "text": "3 journeys a week",
+              "correct": true
+            },
+            {
+              "text": "4 journeys a week",
+              "correct": false
+            },
+            {
+              "text": "5 journeys a week",
+              "correct": false
+            },
+            {
+              "text": "1 journey a week",
+              "correct": false
+            }
+          ],
+          "explain": "Journeys 1 to 3 have MSB above MSC. The 4th costs 170 euros but is worth only 140.",
+          "verify": {
+            "kind": "choice",
+            "truth": "3 journeys a week"
+          }
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "heading": "Negative externalities of production",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cement works fills a town's air with dust. Nearby families pay in coughs and doctors' visits; the firm and its buyers pay nothing."
+        },
+        {
+          "type": "definition",
+          "term": "negative externality of production",
+          "statement": "An external cost created when a good is produced: third parties bear a cost the producer does not pay, so marginal social cost is greater than marginal private cost (MSC > MPC).",
+          "plain": "Making the good harms people outside the market."
+        },
+        {
+          "type": "text",
+          "text": "The firm supplies where the price covers its own cost, MPC. Each unit's cost to society, MSC, is MPC plus the external cost, so MSC lies above S = MPC. The buyers' side is unaffected: D = MPB = MSB."
+        },
+        {
+          "type": "figure",
+          "id": "2-12-production",
+          "alt": "Negative production externality diagram. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Demand, labelled D = MPB = MSB, slopes down. Supply, labelled S = MPC, slopes up. MSC lies parallel above S = MPC; the vertical gap between them is the external cost per unit, marked with an upward arrow. The free market settles where S = MPC meets D, at price Pm and quantity Qm. The social optimum is where MSC meets MSB, at the higher price P* and the smaller quantity Q*. Shaded triangle a lies between Q* and Qm, with MSC above and MSB below, its point at the social optimum: the welfare loss from overproduction.",
+          "caption": "Negative production externality: the market makes Qm, more than the social optimum Q*."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Price, costs, benefits and Quantity. Draw D = MPB = MSB sloping down and S = MPC sloping up."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw MSC above S = MPC; the gap is the external cost per unit. Mark Pm and Qm where S = MPC meets D, and P* and Q* where MSC meets MSB, with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "3. Shade the welfare loss: the triangle between Q* and Qm, MSC above MSB, pointing left to the social optimum."
+        },
+        {
+          "type": "text",
+          "text": "The chain: the firm ignores the external cost, so it supplies along MPC, not MSC. So Pm is too low and Qm too high. Each unit from Q* to Qm costs society more than it is worth: triangle a is a [[welfare-loss|welfare loss]], a market failure."
+        },
+        {
+          "type": "mistake",
+          "text": "Shifting supply left to show pollution. The market still supplies on MPC at Qm; MSC is an extra curve above it."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-production",
+          "question": "Using an externalities diagram, explain why smoke from a steelworks leads to market failure. [4]",
+          "steps": [
+            "Diagram: D = MPB = MSB, S = MPC and MSC above it, with Pm, Qm, P*, Q* and the welfare loss.",
+            "Explanation: the chain below."
+          ],
+          "answer": "The smoke harms the health of nearby residents, who are third parties, so making steel has an external cost. So MSC is greater than MPC, the supply curve. The steelworks ignores this cost, so the market produces Qm, where MPB = MPC. The social optimum is Q*, where MSB = MSC, so steel is overproduced and its price is too low. Each unit between Q* and Qm costs society more than it is worth: a welfare loss, so the market fails.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "smoke harms third parties: external cost; MSC > MPC; market makes Qm where MPB = MPC; optimum Q* where MSB = MSC; overproduction; welfare loss",
+            "requires": [
+              "third parties",
+              "external cost",
+              [
+                "MSC is greater than MPC",
+                "MSC > MPC"
+              ],
+              "Qm",
+              "Q*",
+              "overproduced",
+              "welfare loss"
+            ],
+            "forbids": [
+              "demand falls",
+              "supply shifts left",
+              "underproduced"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-12-production-areas",
+          "alt": "Negative production externality diagram with three lettered areas. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Demand, labelled D = MPB = MSB, slopes down. Supply, labelled S = MPC, slopes up. MSC lies parallel above S = MPC. The free market settles where S = MPC meets D, at price Pm and quantity Qm. The social optimum is where MSC meets MSB, at the higher price P* and the smaller quantity Q*. Area a is the triangle between Q* and Qm, with MSC above and MSB below, its point at the social optimum (Q*, P*) and its other corners at the market equilibrium (Qm, Pm) and on MSC above Qm. Area b is a triangle beyond Qm, between S = MPC above and D below, its point at the market equilibrium (Qm, Pm) and its right side at a quantity larger than Qm. Area c lies under D = MPB = MSB from Q* to Qm, down to the quantity axis: its corners are (Q*, P*), (Qm, Pm), Qm on the quantity axis and Q* on the quantity axis.",
+          "caption": "Which lettered area is the welfare loss?"
+        },
+        {
+          "type": "check",
+          "id": "check-welfare-loss-area",
+          "prompt": "Use the lettered-areas figure for a steelworks whose smoke harms residents. Which area is the welfare loss?",
+          "hint": "Which units does the market make that society would not want?",
+          "options": [
+            {
+              "text": "area a",
+              "correct": true
+            },
+            {
+              "text": "area b",
+              "correct": false
+            },
+            {
+              "text": "area c",
+              "correct": false
+            },
+            {
+              "text": "areas a and c",
+              "correct": false
+            }
+          ],
+          "explain": "Area a: units from Q* to Qm cost society (MSC) more than they are worth (MSB). Area b lies beyond Qm, where nothing is made. Area c is those units' benefit; their cost is c plus a, so only a is lost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area a"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-greater-externality",
+          "prompt": "Use the negative production externality figure. A mine's waste starts to poison a river a fishing town relies on, so the external cost of each tonne of ore rises. What happens?",
+          "hint": "The mine still pays only its private costs. Which curve moves?",
+          "options": [
+            {
+              "text": "MSC moves further above MPC, Qm stays the same and the welfare loss grows",
+              "correct": true
+            },
+            {
+              "text": "supply shifts left, so Qm falls to the new social optimum",
+              "correct": false
+            },
+            {
+              "text": "MSC moves further above MPC, so the social optimum Q* rises",
+              "correct": false
+            },
+            {
+              "text": "MSB falls further below MPB, so the welfare loss grows",
+              "correct": false
+            }
+          ],
+          "explain": "Only MSC moves: Qm stays the same, Q* falls, so the triangle grows. The fourth option draws a consumption externality.",
+          "verify": {
+            "kind": "choice",
+            "truth": "MSC moves further above MPC, Qm stays the same and the welfare loss grows"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-production",
+          "prompt": "Which situation do you draw with MSC above MPC, as a negative externality of production?",
+          "hint": "Ask whether the harm comes from making the good or from using it.",
+          "options": [
+            {
+              "text": "a paper mill pours chemicals into a lake that fishers use",
+              "correct": true
+            },
+            {
+              "text": "drivers' exhaust fumes harm people walking along busy streets",
+              "correct": false
+            },
+            {
+              "text": "smokers damage their own lungs",
+              "correct": false
+            },
+            {
+              "text": "a beekeeper's bees pollinate a neighbour's orchard",
+              "correct": false
+            }
+          ],
+          "explain": "Making paper harms fishers. Fumes come from using petrol, smokers harm themselves (a demerit good), and bees give an external benefit ({{lesson:2.13}}).",
+          "verify": {
+            "kind": "choice",
+            "truth": "a paper mill pours chemicals into a lake that fishers use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consumption",
+      "heading": "Negative externalities of consumption and demerit goods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your neighbour plays loud music until 3 a.m. They enjoy it; you lose a night's sleep. The cost comes from using a good, not making it."
+        },
+        {
+          "type": "definition",
+          "term": "negative externality of consumption",
+          "statement": "An external cost created when a good is consumed: third parties bear a cost the consumer does not pay, so marginal social benefit is less than marginal private benefit (MSB < MPB).",
+          "plain": "Using the good harms people around the user."
+        },
+        {
+          "type": "text",
+          "text": "Consumers buy until their own benefit, MPB, equals the price. Society's benefit, MSB, is MPB minus the external cost, so MSB lies below D = MPB. Making the good harms no one here: S = MPC = MSC."
+        },
+        {
+          "type": "figure",
+          "id": "2-12-consumption",
+          "alt": "Negative consumption externality diagram. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Supply, labelled S = MPC = MSC, slopes up. Demand, labelled D = MPB, slopes down. MSB lies parallel below D = MPB; the vertical gap between them is the external cost per unit, marked with a downward arrow. The free market settles where D = MPB meets S, at price Pm and quantity Qm. The social optimum is where MSB meets MSC, at the lower price P* and the smaller quantity Q*. Shaded triangle a lies between Q* and Qm, with MSC above and MSB below, its point at the social optimum: the welfare loss from overconsumption.",
+          "caption": "Negative consumption externality: the market consumes Qm, more than the social optimum Q*."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes. Draw S = MPC = MSC, D = MPB, and MSB below D; the gap is the external cost per unit."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark Pm and Qm where D = MPB meets S, and P* and Q* where MSB meets MSC. Shade the welfare loss between Q* and Qm, MSC above MSB, pointing left to the optimum."
+        },
+        {
+          "type": "text",
+          "text": "The chain: consumers ignore the harm to others, so they demand along MPB, not MSB. So the market consumes Qm, more than Q*, and triangle a is the welfare loss from overconsumption."
+        },
+        {
+          "type": "definition",
+          "term": "demerit good",
+          "statement": "A good considered harmful to the people who consume it, and often to others, that is overconsumed in a free market, for example because consumers underestimate its harm.",
+          "plain": "Bad for you, and people use more of it than is good for them."
+        },
+        {
+          "type": "text",
+          "text": "Cigarettes, alcohol and gambling are usual examples. Consumers may underestimate the harm, especially of addictive goods. Many also harm others: a negative consumption externality."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-consumption",
+          "question": "Using an externalities diagram, explain why a free market leads to overconsumption of alcohol. [4]",
+          "steps": [
+            "Diagram: S = MPC = MSC, D = MPB and MSB below it, with Pm, Qm, P*, Q* and the welfare loss.",
+            "Explanation: the chain."
+          ],
+          "answer": "Drinking can impose costs on third parties, such as road accidents and violence, so alcohol has a negative externality of consumption. So MSB is less than MPB, the demand curve. Drinkers ignore these costs, so the market consumes Qm, where MPB = MPC. The social optimum is Q*, where MSB = MSC, so alcohol is overconsumed. Each unit between Q* and Qm costs society more than it is worth: a welfare loss.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "third-party costs: negative consumption externality; MSB < MPB; market Qm where MPB = MPC; optimum Q* where MSB = MSC; overconsumed; welfare loss",
+            "requires": [
+              "third parties",
+              "negative externality of consumption",
+              [
+                "MSB is less than MPB",
+                "MSB < MPB"
+              ],
+              "Qm",
+              "Q*",
+              "overconsumed",
+              "welfare loss"
+            ],
+            "forbids": [
+              "MSC is greater than MPC",
+              "underconsumed",
+              "demand falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-consumption-price",
+          "prompt": "Use the negative consumption externality figure. Compared with the social optimum, what does the free market give?",
+          "hint": "Read Pm against P* and Qm against Q* on this figure.",
+          "options": [
+            {
+              "text": "a higher price and a larger quantity",
+              "correct": true
+            },
+            {
+              "text": "a lower price and a larger quantity",
+              "correct": false
+            },
+            {
+              "text": "a higher price and a smaller quantity",
+              "correct": false
+            }
+          ],
+          "explain": "MSB is below D, so the optimum lies lower down S: a lower P* and a smaller Q*. The second option is the production case.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a higher price and a larger quantity"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-demerit-reason",
+          "prompt": "A demerit good harms only the people who consume it. Why might the free market still overconsume it?",
+          "hint": "No third party is involved, so look at the consumer's own choice.",
+          "options": [
+            {
+              "text": "consumers underestimate the harm, so they buy more than they would with full information",
+              "correct": true
+            },
+            {
+              "text": "firms ignore the pollution they cause while making it",
+              "correct": false
+            },
+            {
+              "text": "no one can be stopped from using it, so people free ride",
+              "correct": false
+            }
+          ],
+          "explain": "With no third party, the failure lies in the consumer's information or self-control. The others describe a production externality and a public good.",
+          "verify": {
+            "kind": "choice",
+            "truth": "consumers underestimate the harm, so they buy more than they would with full information"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-welfare-loss",
+      "heading": "Calculating the welfare loss (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you calculate the welfare loss from a diagram or a table. With straight-line curves it is a triangle: half the base times the height."
+        },
+        {
+          "type": "text",
+          "text": "Key: Qm is the market's quantity and Q* the social optimum's. The height is the vertical gap between MSC and MSB at Qm, where the triangle is tallest."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Welfare loss} = \\tfrac{1}{2} \\times (\\text{MSC} - \\text{MSB at } Q_m) \\times (Q_m - Q^{*}) \\quad \\text{(negative externality, straight-line curves)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "At Qm the market clears, so MPB = MPC there. So MSC − MSB at Qm is the external cost per unit at Qm, for either kind of negative externality."
+        },
+        {
+          "type": "figure",
+          "id": "2-12-welfare-data",
+          "alt": "Data diagram of the cement market in Ostravia. Price, costs and benefits in dollars per tonne on the vertical axis, marked at 50, 70 and 80. Quantity in thousands of tonnes per month on the horizontal axis, marked at 60 and 80. Demand, labelled D = MPB = MSB, falls from 130 dollars at zero quantity. Supply, labelled S = MPC, rises from 10 dollars at zero quantity. MSC lies parallel above S = MPC, 30 dollars higher at every quantity. D meets S = MPC at Pm, 50 dollars, and Qm, 80 thousand tonnes. D meets MSC at P*, 70 dollars, and Q*, 60 thousand tonnes. A dotted line runs from MSC at Qm across to 80 dollars on the price axis. Shaded triangle a has its corners at the social optimum (60 thousand tonnes, 70 dollars), at the market equilibrium (80 thousand tonnes, 50 dollars) and on MSC above it (80 thousand tonnes, 80 dollars): the welfare loss.",
+          "caption": "Ostravia's cement market: dust from the cement works is an external cost.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-welfare-loss",
+          "question": "The figure shows Ostravia's cement market. Dust from the cement works harms nearby residents, and all curves are straight lines. Calculate the welfare loss per month. [2]",
+          "steps": [
+            "Base: Qm = 80 and Q* = 60 thousand tonnes, so $80 - 60 = 20$ thousand tonnes.",
+            "Height at Qm: MSC is 80 dollars and MSB (= D) is 50 dollars, so $80 - 50 = 30$ dollars per tonne.",
+            "Welfare loss $= \\tfrac{1}{2} \\times 30 \\times 20\\,000$. Quantity is in thousands, so multiply by 1,000, and give the currency and the period."
+          ],
+          "answer": "$\\text{Welfare loss} = \\$300{,}000 \\text{ per month}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(1, 2) * (80 - 50) * (80 - 60) * 1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-external-cost",
+          "prompt": "Using the figure, calculate the external cost of each tonne of cement, in dollars.",
+          "hint": "It is the vertical gap between MSC and S = MPC, for example at Qm.",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explain": "At Qm, MSC is 80 dollars and MPC is 50 dollars, so 30 dollars a tonne. MSC is parallel to MPC, so the gap is the same everywhere.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "80 - 50",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-consumption-data",
+          "prompt": "Energy drinks in Brindor have an external cost of consumption. Making them harms no one, and all curves are straight lines. Calculate the welfare loss per week, in dollars.\n\n$\\begin{array}{l|c} \\text{Market quantity, } Q_m & 500\\,000 \\text{ cans per week} \\\\ \\text{Socially optimum quantity, } Q^{*} & 420\\,000 \\text{ cans per week} \\\\ \\text{MPB} = \\text{MPC} = \\text{MSC at } Q_m & 2.40 \\text{ dollars} \\\\ \\text{MSB at } Q_m & 1.80 \\text{ dollars} \\end{array}$",
+          "hint": "Height: MSC − MSB at Qm. Base: Qm − Q*.",
+          "answer": {
+            "value": 24000,
+            "tolerance": 0
+          },
+          "explain": "$\\tfrac{1}{2} \\times (2.40 - 1.80) \\times (500\\,000 - 420\\,000) = \\tfrac{1}{2} \\times 0.60 \\times 80\\,000 = 24\\,000$ dollars a week.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2) * (Rational(240, 100) - Rational(180, 100)) * (500000 - 420000)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Essay technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.3}} (Paper 2). Policies that correct the failure: {{lesson:2.15}}."
+        },
+        {
+          "type": "text",
+          "text": "Measurement. Ill health or lost sleep has no market price, so no one knows exactly where MSC or MSB lies, or how big the welfare loss is."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholders and freedom. Buyers and sellers gain; neighbours and future generations bear the cost. A demerit good may be an informed adult's free choice, or a result of addiction. Weighing these is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "Time. Harms such as lung disease build up slowly, so long-run costs can far exceed short-run ones."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, crop burning in northern India. After the October–November rice harvest, many farmers in Punjab and Haryana burn leftover straw, the cheapest way to clear fields for wheat. NASA satellite images show the smoke drifting towards Delhi, adding to its winter air pollution; farmers don't pay for the harm to health."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, England's smoke-free law. From 1 July 2007, the Health Act 2006 made almost all enclosed public places and workplaces smoke-free. It targets second-hand smoke, an external cost to bar staff and other non-smokers."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, discuss whether a free market should be left to decide how much of a demerit good is consumed. [15]",
+          "steps": [
+            "Plan. Define demerit good and negative externality of consumption. Diagram: S = MPC = MSC, D = MPB, MSB below it, Qm, Q* and the welfare loss.",
+            "Analysis: underestimated harm and external costs make Qm larger than Q*. Evaluation: freedom, who bears the cost, measurement; England's smoke-free law. Paragraph and judgement below."
+          ],
+          "answer": "Evaluation paragraph: leaving the choice to the market respects freedom when informed adults harm only themselves. The case is weaker when third parties bear the cost. Before England's 2007 smoke-free law, bar staff breathed second-hand smoke at work: an external cost, so MSB was below MPB. Addiction also weakens smokers' own choices. However, the external cost is hard to measure, so a government may intervene too much. (Top band: balanced evaluation with a real-world example.)\n\nJudgement: the market should not decide alone where a demerit good harms third parties or buyers are poorly informed, as with tobacco; targeted rules like England's are justified. Where adults harm only themselves, giving them better information is enough. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paragraph: freedom when harm is to the informed self; England 2007 smoke-free law: external cost to bar staff, MSB below MPB; addiction; hard to measure; judgement: intervene where third parties or poor information, information otherwise",
+            "requires": [
+              "Evaluation paragraph",
+              "third parties",
+              "smoke-free law",
+              "2007",
+              "MSB was below MPB",
+              "Addiction",
+              "hard to measure",
+              "Judgement",
+              "Top band"
+            ],
+            "forbids": [
+              "demand falls",
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A Paper 2 (g) answer must use the text. An invented extract:"
+        },
+        {
+          "type": "text",
+          "text": "Text B. Farmers in Velmora now spray a cheap pesticide on most rice fields. Rice output rose 12% in two years and rice prices fell. Fishing villages downstream report catches down by a third, and a hospital survey links the chemical to skin illness. Farm groups warn a ban would raise rice prices for low-income families."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Using information from Text B and your knowledge of economics, evaluate the view that pesticide use in Velmora should be left to the free market. [15]",
+          "steps": [
+            "Plan. Define negative externality of production. Diagram: D = MPB = MSB, S = MPC, MSC above it, Qm, Q* and the welfare loss.",
+            "Evidence: output up 12%, cheaper rice, catches down by a third, illness, the farm groups' warning. Paragraph and judgement below."
+          ],
+          "answer": "Evaluation paragraph: the pesticide cuts farmers' costs, so rice output rose 12% and prices fell, which helps low-income families. But catches fell by a third and residents fall ill, costs the farmers do not pay. So MSC is above MPC, and pesticide-grown rice is overproduced: a welfare loss. Yet a ban would raise rice prices, and the external cost is hard to measure. (Top band: evaluation using the text's evidence.)\n\nJudgement: pesticide use should not be left to the free market, because large costs fall on people with no say. Making farmers pay for the damage, say with a tax on the pesticide, beats a ban, with help for low-income families if rice prices rise. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paragraph: lower costs, output +12%, cheaper rice helps low-income families; catches down a third and illness are external costs, MSC above MPC, overproduction, welfare loss; ban raises prices, cost hard to measure; judgement: not the free market, tax beats a ban, help low-income families",
+            "requires": [
+              "Evaluation paragraph",
+              "12%",
+              "by a third",
+              "MSC is above MPC",
+              "welfare loss",
+              "low-income families",
+              "Judgement",
+              "Top band"
+            ],
+            "forbids": [
+              "demand falls",
+              "MSB is below MPB",
+              "positive externality"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-size",
+          "prompt": "Three markets have the same straight-line demand and supply curves. Only the external cost of production per unit differs. Where is the free-market outcome furthest from the social optimum?\n\n$\\begin{array}{l|c} \\text{Market} & \\text{External cost per unit (dollars)} \\\\ \\hline \\text{Bricks} & 1.50 \\\\ \\text{Fertiliser} & 4.00 \\\\ \\text{Paint} & 0.50 \\end{array}$",
+          "hint": "A bigger external cost lifts MSC further above S = MPC. Where does it then meet MSB?",
+          "options": [
+            {
+              "text": "fertiliser",
+              "correct": true
+            },
+            {
+              "text": "bricks",
+              "correct": false
+            },
+            {
+              "text": "paint",
+              "correct": false
+            },
+            {
+              "text": "all three equally, as the curves are the same",
+              "correct": false
+            }
+          ],
+          "explain": "Qm is the same in all three, but fertiliser's MSC sits highest, so its Q* is smallest: the biggest gap and welfare loss.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fertiliser"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "tex": "\\text{Welfare loss} = \\tfrac{1}{2} \\times (\\text{MSC} - \\text{MSB at } Q_m) \\times (Q_m - Q^{*}) \\quad \\text{(negative externality; } Q_m \\text{ market, } Q^{*} \\text{ optimum; straight-line curves)}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Social optimum: the output where MSB = MSC, so social/community surplus is maximized. A competitive market reaches it on its own only when there are no externalities (MPB = MSB and MPC = MSC) and no other market failure."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: negative production externality. Axes Price, costs, benefits and Quantity; D = MPB = MSB, S = MPC, MSC above S. Market Qm is more than Q* (MSB = MSC); welfare loss between Q* and Qm, MSC above MSB."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: negative consumption externality. Same axes; S = MPC = MSC, D = MPB, MSB below D. Market Qm is more than Q* (MSB = MSC); welfare loss between Q* and Qm, MSC above MSB."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Demerit good: harmful to its consumers and often to others, so overconsumed in a free market (consumers underestimate the harm; often a negative consumption externality too). The label is a value judgement."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing the wrong externality. Harm from making the good puts MSC above MPC; harm from using it puts MSB below MPB.",
+    "Labelling the point where MPB = MPC as the social optimum. That is the market outcome (Qm); the social optimum Q* is where MSB = MSC.",
+    "Shading the welfare loss beyond Qm or down to the quantity axis. It is only the triangle between Q* and Qm, MSC above MSB.",
+    "HL: Reading the triangle's height at Q*, where it is zero. Use MSC − MSB at Qm, then multiply by Qm − Q* and halve."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an externalities diagram, explain\" (4 marks): label the axes, every curve (the extra MSC or MSB shows the externality), Pm, Qm, P*, Q* and the welfare loss, then write the chain. A diagram or an explanation alone earns at most 2 marks.",
+    "\"Define\" externality (2 marks): an effect on third parties outside the transaction, plus that it is not reflected in the market price.",
+    "Paper 1 (b) (15 marks) needs real-world examples: name the country, the good and who bears the external cost, then end with a justified judgement."
+  ],
+  "readingMinutes": 28
+}

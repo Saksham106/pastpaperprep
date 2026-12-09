@@ -498,6 +498,35 @@
             "kind": "choice",
             "truth": "type 2 diabetes"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-glucose-tolerance",
+          "prompt": "Two adults, X and Y, each drank a glucose solution after fasting. The table shows their blood glucose, in mmol dm⁻³, and insulin, in arbitrary units, over two hours. $\\begin{array}{c|cc|cc} \\text{time / min} & \\text{glucose X} & \\text{glucose Y} & \\text{insulin X} & \\text{insulin Y} \\\\ \\hline 0 & 4.8 & 7.9 & 6 & 9 \\\\ 30 & 8.3 & 12.7 & 42 & 47 \\\\ 60 & 6.2 & 13.5 & 31 & 52 \\\\ 120 & 5.1 & 10.6 & 12 & 38 \\end{array}$ What do the data suggest about Y?",
+          "hint": "First compare the insulin columns: does Y's pancreas respond to the rise in glucose? Then ask why glucose stays high anyway.",
+          "options": [
+            {
+              "text": "type 2 diabetes: Y secretes insulin, but target cells respond less to it",
+              "correct": true
+            },
+            {
+              "text": "type 1 diabetes: Y's beta cells secrete too little insulin",
+              "correct": false
+            },
+            {
+              "text": "Y's alpha cells secrete too much glucagon after the drink",
+              "correct": false
+            },
+            {
+              "text": "Y has no diabetes, as glucose rose in both people after the drink",
+              "correct": false
+            }
+          ],
+          "explain": "Y's insulin rises at least as much as X's, so the beta cells work, yet Y's glucose is still well above X's after two hours. Target cells are not taking up glucose in response to insulin: type 2. In type 1, insulin would stay low. Glucose rises in everyone after the drink; the difference is how fast it falls back.",
+          "verify": {
+            "kind": "choice",
+            "truth": "type 2 diabetes: Y secretes insulin, but target cells respond less to it"
+          }
         }
       ]
     },
@@ -704,5 +733,5 @@
     "\"Distinguish\" type 1 and type 2 diabetes with paired points (cause, onset, risk factors, treatment), each covering both types.",
     "In Paper 1A, decide first whether the body is too hot or too cold, then rule out responses that go the wrong way."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }
