@@ -25,8 +25,8 @@ const UPDATES: Update[] = [
   { date: "2026-10-20", tag: "New bank", title: "Old bank", body: "Too old.", links: [{ label: "Biology", href: "/banks/igcse-biology-0610" }] },
   { date: "2026-12-01", tag: "New bank", title: "Future bank", body: "Not yet.", links: [{ label: "Biology", href: "/banks/igcse-biology-0610" }] },
 ];
-const candidates = (accessible: string[], allAccess = false, pepper = true) =>
-  announcementCandidates({ banks: BANKS, accessible: accessible as BankSlug[], allAccess, now: NOW, updates: UPDATES, pepper });
+const candidates = (accessible: string[], allAccess = false, pepper = true, studied?: string[]) =>
+  announcementCandidates({ banks: BANKS, accessible: accessible as BankSlug[], allAccess, now: NOW, updates: UPDATES, pepper, studied });
 const ids = (items: readonly Announcement[]) => items.map((item) => `${item.kind}:${item.title}`);
 
 describe("announcement candidates", () => {
@@ -86,6 +86,26 @@ describe("announcement candidates", () => {
     expect(candidates(["igcse"]).find((item) => item.title === "Ask Pepper")?.secondary).toBeUndefined();
     expect(candidates([], false, false).some((item) => item.title === "Ask Pepper")).toBe(false);
     expect(candidates([]).find((item) => item.title === "IB Chemistry course notes")).toMatchObject({ board: "ib", cta: { label: "Read the notes", href: "/revision-notes/ib-chemistry" } });
+  });
+
+  it("keeps All Access readers to the boards and banks they practise", () => {
+    // An IB student with every bank hears about IB launches and IB notes, not A Level papers.
+    const ib = ids(candidates([], true, true, ["ib-chemistry-hl"]));
+    expect(ib).toContain("bank_included:IB Business Management HL and SL");
+    expect(ib).toContain("feature:IB Chemistry course notes");
+    expect(ib).toContain("feature:Ask Pepper");
+    expect(ib.some((item) => item.startsWith("new_papers"))).toBe(false);
+    // An A Level student gets the papers for their bank, and no IB news.
+    const aLevel = ids(candidates([], true, true, ["a-level-computer-science-9618"]));
+    expect([...aLevel].sort()).toEqual(["feature:Ask Pepper", "new_papers:Computer Science 9618"]);
+    // Nothing practised yet: unfiltered here; the browser narrows it to the board they last picked.
+    expect(ids(candidates([], true))).toContain("new_papers:Computer Science 9618");
+  });
+
+  it("keeps free readers to the boards they practise once they have", () => {
+    const igcse = ids(candidates([], false, true, ["igcse"]));
+    expect(igcse.some((item) => item.includes("IB "))).toBe(false);
+    expect(ids(candidates([], false, true, ["ib-chemistry-sl"]))).toContain("bank_free:IB Business Management HL and SL");
   });
 
   it("finds IB Business Management in the real changelog for an IB subscriber", () => {

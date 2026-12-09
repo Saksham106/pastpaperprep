@@ -169,6 +169,23 @@ export async function bankProgress(bankSlug: string, practisedIds: readonly stri
   }
 }
 
+/**
+ * The main topic of the latest practised question the bank's public index still has (ids in latest-event order, as
+ * Continue reads them). Null if the bank or question can't be read.
+ */
+export async function practisedTopic(bankSlug: string, practisedIds: readonly string[]): Promise<string | null> {
+  const bank = getBank(bankSlug);
+  if (!bank) return null;
+  try {
+    const questions = await loadIndexQuestions(bank.slug);
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const lastId = practisedIds.findLast((id) => byId.has(id));
+    return mainTopicOf(lastId ? byId.get(lastId) : undefined, progressTopics(questions));
+  } catch {
+    return null;
+  }
+}
+
 export type PracticeSnapshot = { summary: PracticeSummary; preferences: PracticePreferences; rows: PracticeRow[]; timeZone: string };
 
 export async function loadPracticeSnapshot(supabase: unknown, userId: string): Promise<PracticeSnapshot | null> {
