@@ -2189,6 +2189,13 @@ function listInWords(items: readonly string[]): string {
 }
 
 /** Resolves once every image is decoded (failures included), or after `timeoutMs`. */
+/** Median rendered mark-scheme crop shape (46,561 crops, 2026-12-09): the answer's loading box. */
+const TYPICAL_MARK_SCHEME_BOX: [number, number] = [900, 400];
+/** One-mark answers (every multiple-choice letter, and short mark-scheme lines): a short box. */
+const ONE_MARK_ANSWER_BOX: [number, number] = [900, 110];
+/** A short explanation's height at panel width: its loading box. */
+const TYPICAL_EXPLANATION_BOX: [number, number] = [900, 260];
+
 function decodeImages(urls: readonly string[], timeoutMs = 1500): Promise<void> {
   if (!urls.length || typeof window === "undefined") return Promise.resolve();
   const decoded = Promise.all(urls.map((url) => {
@@ -2275,6 +2282,9 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
       explanationRequestRef.current = true;
       setExplanationLoading(true);
       setExplanationError("");
+      // Open now, inside the tap's layout-shift grace window, with a loading block; opening after
+      // the fetch moved every card below as an unprompted shift (most of the bank page's poor CLS).
+      setExplanationOpen(true);
       try {
         const loaded = await fetchExplanation(question.bankSlug, question.id, { free: freeAnswer, isCurrent: scopeIsCurrent });
         if (!scopeIsCurrent()) return;
@@ -2284,6 +2294,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         // Only surface this known public error, not arbitrary storage/API details.
         setExplanationError(error instanceof Error && error.message === "Daily explanation limit reached. Try again tomorrow."
           ? error.message : "The explanation could not load. Try again.");
+        setExplanationOpen(false);
         return;
       } finally {
         explanationRequestRef.current = false;
@@ -2357,16 +2368,21 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
     if (question.markschemeImageCount > 0 && !hasFreshAnswerAsset()) {
       setAnswerLoading(true);
       setAnswerError("");
+      // Open now, inside the tap's layout-shift grace window, with mark-scheme-shaped loading boxes;
+      // opening after the fetch moved every card below as an unprompted shift (most bank-page CLS).
+      setAnswerOpen(true);
       try {
         const asset = await loadAnswer();
         if (!scopeIsCurrent()) return;
-        // Answer images render at their natural size, so open the panel once they are decoded.
-        await decodeImages(asset.urls);
+        // Sized images reserve their box, so they show at once; unsized ones keep the loading
+        // boxes until decoded, so the panel grows once instead of image by image.
+        if (!asset.urls.every((_, index) => asset.sizesPx?.[index])) await decodeImages(asset.urls);
         if (!scopeIsCurrent()) return;
       } catch (error) {
         if (!scopeIsCurrent()) return;
         setAnswerError(assetFailureMessage(error, "The answer could not load. Try again."));
         setAnswerLoading(false);
+        setAnswerOpen(false);
         return;
       }
       setAnswerLoading(false);
@@ -2394,7 +2410,9 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && <span className="muted" role="alert">{answerError}</span>}{explanationError && <span className="muted" role="alert">{explanationError}</span>}</div>
         <div className="source-links"><ResultBadge result={result} attempted={attempted} />{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
       </div>
-      {answerOpen && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
+      {answerOpen && answerLoading && <div className="answer-panel answer-panel-loading"><p className="answer-panel-label">Mark scheme</p>{Array.from({ length: Math.min(3, Math.max(1, question.markschemeImageCount)) }, (_, index) => <AssetPlaceholder key={index} size={question.marks === 1 ? ONE_MARK_ANSWER_BOX : TYPICAL_MARK_SCHEME_BOX} label={index === 0 ? "Loading answer" : undefined} />)}</div>}
+      {answerOpen && !answerLoading && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
+      {explanationOpen && !explanation && explanationLoading && <div className="answer-panel explanation-panel answer-panel-loading"><p className="answer-panel-label">Explanation</p><AssetPlaceholder size={TYPICAL_EXPLANATION_BOX} label="Loading explanation" /></div>}
       {explanationOpen && explanation && <div className="answer-panel explanation-panel"><p className="answer-panel-label">Explanation</p><ExplanationPanel explanation={explanation} revise={notesLink} />{onGrade && !answerOpen && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
       {/* Stays open while a failed or expired link is signed again: blank pages, then the new images at the same zoom. */}
       {zoom ? <QuestionImageZoom bankSlug={question.bankSlug} questionId={question.id} label={`Question ${question.number}, enlarged`} pageWidth={zoom.pageWidth} startPage={zoom.startPage} onClose={() => setZoom(null)}
