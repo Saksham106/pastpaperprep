@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "11.4",
+  "slug": "alkanes",
+  "title": "Alkanes",
+  "level": "Core",
+  "topic": 11,
+  "summary": "[[alkane|Alkanes]], such as methane and propane, are [[saturated|saturated]] [[hydrocarbon|hydrocarbons]]: their molecules hold only carbon and hydrogen, joined by single covalent bonds. They are generally unreactive, but they burn in oxygen and react with chlorine. Extended adds how the chlorine reaction works in ultraviolet light, and how to draw its products.",
+  "goals": [
+    {
+      "text": "Explain why alkanes are saturated hydrocarbons, from the atoms and bonds in their molecules.",
+      "bullets": [
+        "11.4-1"
+      ]
+    },
+    {
+      "text": "Describe alkanes as generally unreactive, apart from burning and reacting with chlorine, and balance equations for their complete combustion.",
+      "bullets": [
+        "11.4-2"
+      ]
+    },
+    {
+      "text": "Say what happens to the atoms in a substitution, using alkanes and chlorine as the example.",
+      "bullets": [
+        "11.4-3"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain the part ultraviolet light plays when an alkane reacts with chlorine, and draw the products in which one hydrogen atom is replaced.",
+      "bullets": [
+        "11.4-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "10.3",
+    "11.1",
+    "11.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "are alkanes saturated",
+    "reactions of alkanes",
+    "combustion of alkanes equation",
+    "alkane and chlorine",
+    "photochemical reaction",
+    "substitution reaction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-alkane-hydrogens",
+      "prompt": "An alkane has 11 carbon atoms in each molecule. How many hydrogen atoms does each molecule have?",
+      "hint": "Use the general formula of the alkanes.",
+      "options": [
+        {
+          "text": "$24$",
+          "correct": true
+        },
+        {
+          "text": "$22$",
+          "correct": false
+        },
+        {
+          "text": "$13$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\ce{C_{n}H_{2n+2}}$ with $n = 11$ gives $2 \\times 11 + 2 = 24$. 22 uses the alkene formula, $\\ce{C_{n}H_{2n}}$; 13 adds 2 to $n$ without doubling it. Revise it in {{lesson:11.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2*11+2"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-too-little-oxygen",
+      "prompt": "A carbon-containing fuel burns in too little oxygen. Which toxic gas can form that does not form when there is plenty of oxygen?",
+      "hint": "Compare what the carbon in the fuel turns into with plenty of oxygen and with too little.",
+      "options": [
+        {
+          "text": "carbon monoxide",
+          "correct": true
+        },
+        {
+          "text": "carbon dioxide",
+          "correct": false
+        },
+        {
+          "text": "sulfur dioxide",
+          "correct": false
+        }
+      ],
+      "explain": "With too little oxygen, some carbon forms carbon monoxide (and soot) instead of carbon dioxide. Carbon dioxide forms either way, and sulfur dioxide comes from sulfur in a fuel, not from a shortage of oxygen. Revise it in {{lesson:10.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "carbon monoxide"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "saturated",
+      "heading": "Alkanes are saturated hydrocarbons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[alkane|Alkanes]] are a [[homologous-series|homologous series]] of [[hydrocarbon|hydrocarbons]]: compounds that contain hydrogen and carbon only. Methane, ethane, propane and butane are the first four members."
+        },
+        {
+          "type": "text",
+          "text": "Each carbon atom makes four [[covalent-bond|covalent bonds]] and each hydrogen atom makes one. In an alkane, every one of these bonds is a single covalent bond, $\\ce{C-C}$ or $\\ce{C-H}$. In a [[displayed-formula|displayed formula]] of an alkane, every line is a single line."
+        },
+        {
+          "type": "text",
+          "text": "Because every carbon–carbon bond is single, alkanes are [[saturated|saturated]]. Their general formula is $\\ce{C_{n}H_{2n+2}}$, where $n$ is the number of carbon atoms ({{lesson:11.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-heptane-saturated",
+          "question": "Heptane, $\\ce{C7H16}$, is one of the alkanes in petrol. Explain why heptane is described as a saturated hydrocarbon.",
+          "steps": [
+            "Hydrocarbon: look at which elements the formula contains.",
+            "Saturated: look at the bonds. $\\ce{C7H16}$ fits $\\ce{C_{n}H_{2n+2}}$ with $n = 7$ ($2 \\times 7 + 2 = 16$), so heptane is an alkane and has only single bonds."
+          ],
+          "answer": "Heptane contains carbon and hydrogen only, so it is a hydrocarbon. All the bonds in its molecules are single covalent bonds. So every carbon–carbon bond is a single bond, which makes heptane saturated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "carbon and hydrogen only (hydrocarbon); only single covalent bonds, every C-C bond single (saturated)",
+            "requires": [
+              [
+                "carbon and hydrogen only",
+                "hydrogen and carbon only"
+              ],
+              "single covalent bonds",
+              "every carbon–carbon bond is a single bond"
+            ],
+            "forbids": [
+              "ionic",
+              "unsaturated"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying an alkane is saturated because it contains only carbon and hydrogen. That makes it a hydrocarbon. Saturated is about the bonds: every carbon–carbon bond is single."
+        },
+        {
+          "type": "check",
+          "id": "check-saturated-hydrocarbon",
+          "prompt": "Which of these compounds is a saturated hydrocarbon?",
+          "hint": "Ask two questions of each formula: which elements does it contain, and which general formula does it fit?",
+          "options": [
+            {
+              "text": "$\\ce{C8H18}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C8H16}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C3H7OH}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CH3Cl}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{C8H18}$ has only C and H and fits $\\ce{C_{n}H_{2n+2}}$ ($2 \\times 8 + 2 = 18$), so its bonds are all single. $\\ce{C8H16}$ fits $\\ce{C_{n}H_{2n}}$, so it has a $\\ce{C=C}$ bond. $\\ce{C3H7OH}$ and $\\ce{CH3Cl}$ have only single bonds, but they contain oxygen or chlorine, so they are not hydrocarbons.",
+          "verify": {
+            "kind": "formula",
+            "truth": "formula(\"C8H18\")",
+            "given": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "reactions",
+      "heading": "Unreactive, except for burning and chlorine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Alkanes are generally unreactive. Shake one with a dilute acid, an alkali or aqueous bromine, and there is no reaction: the bromine stays orange."
+        },
+        {
+          "type": "text",
+          "text": "Their molecules have only single $\\ce{C-C}$ and $\\ce{C-H}$ bonds, with no $\\ce{C=C}$, $\\ce{-OH}$ or $\\ce{-COOH}$ group, so most reagents have nothing to attack. (Alkanes can also be cracked into smaller molecules at high temperature: see {{lesson:11.5}}.)"
+        },
+        {
+          "type": "examTip",
+          "text": "\"Describe\" what you see when an alkane is shaken with aqueous bromine: \"stays orange\" or \"no colour change\". The colour change to colourless belongs to alkenes."
+        },
+        {
+          "type": "check",
+          "id": "check-decane-tubes",
+          "prompt": "In a lab, liquid decane is shaken in turn with dilute hydrochloric acid, dilute sodium hydroxide solution and aqueous bromine. What does a student see?",
+          "hint": "Decide which homologous series decane belongs to, then think about how reactive that series is.",
+          "options": [
+            {
+              "text": "no reaction in any of the three tubes",
+              "correct": true
+            },
+            {
+              "text": "no change with the acid or alkali, but the bromine turns colourless",
+              "correct": false
+            },
+            {
+              "text": "bubbles of gas in the hydrochloric acid",
+              "correct": false
+            }
+          ],
+          "explain": "Decane, $\\ce{C10H22}$, is an alkane. It has only single $\\ce{C-C}$ and $\\ce{C-H}$ bonds, with no $\\ce{C=C}$ bond, so it reacts with none of them: it just forms a separate layer, and the bromine stays orange. Decolourising bromine is the test for the $\\ce{C=C}$ bond in alkenes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no reaction in any of the three tubes"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Alkanes do have two important reactions. The first is [[combustion|combustion]]: they burn in oxygen and give out a lot of thermal energy, so they make good fuels. Alkanes come from [[petroleum|petroleum]] and natural gas, which are [[fossil-fuel|fossil fuels]]."
+        },
+        {
+          "type": "text",
+          "text": "In plenty of oxygen, [[complete-combustion|complete combustion]] turns all the carbon into carbon dioxide and all the hydrogen into water. In too little oxygen, [[incomplete-combustion|incomplete combustion]] also gives carbon monoxide and soot ({{lesson:10.3}})."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{alkane} + \\text{oxygen} \\ce{->} \\text{carbon dioxide} + \\text{water} \\quad \\text{(plenty of oxygen)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "To balance a combustion equation, balance carbon first with $\\ce{CO2}$, then hydrogen with $\\ce{H2O}$. Count the oxygen atoms on the right last, and balance them with $\\ce{O2}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-propane-burns",
+          "question": "Propane, $\\ce{C3H8}$, burns completely in plenty of oxygen. Write the balanced symbol equation.",
+          "steps": [
+            "Carbon: 3 C atoms, so $\\ce{3CO2}$.",
+            "Hydrogen: 8 H atoms make $\\ce{4H2O}$, because each water molecule has 2.",
+            "Oxygen on the right: $3 \\times 2 + 4 \\times 1 = 10$ atoms. That is $\\ce{5O2}$.",
+            "Check: 3 C, 8 H and 10 O on each side."
+          ],
+          "answer": "$\\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C3H8 + O2 -> CO2 + H2O"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-butane-burns",
+          "question": "Butane, $\\ce{C4H10}$, burns completely in plenty of oxygen. Write the balanced symbol equation, using whole numbers.",
+          "steps": [
+            "Carbon: $\\ce{4CO2}$. Hydrogen: 10 H atoms make $\\ce{5H2O}$.",
+            "Oxygen on the right: $4 \\times 2 + 5 \\times 1 = 13$ atoms. That needs $6\\tfrac{1}{2}$ molecules of $\\ce{O2}$.",
+            "Half a molecule isn't a whole number, so double everything: $\\ce{2C4H10}$, $\\ce{13O2}$, $\\ce{8CO2}$ and $\\ce{10H2O}$.",
+            "Check: 8 C, 20 H and 26 O on each side."
+          ],
+          "answer": "$\\ce{2C4H10 + 13O2 -> 8CO2 + 10H2O}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C4H10 + O2 -> CO2 + H2O"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Forgetting the oxygen in the water when you count oxygen atoms. Add the oxygen in $\\ce{CO2}$ and in $\\ce{H2O}$; for an alkane, which has no oxygen of its own, half that total is the number of $\\ce{O2}$ molecules."
+        },
+        {
+          "type": "check",
+          "id": "check-pentane-burns",
+          "prompt": "Pentane, $\\ce{C5H12}$, burns completely in plenty of oxygen. Which is the correct balanced equation?",
+          "hint": "Balance carbon first, then hydrogen, then oxygen.",
+          "options": [
+            {
+              "text": "$\\ce{C5H12 + 8O2 -> 5CO2 + 6H2O}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C5H12 + 5O2 -> 5CO2 + 6H2O}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C5H12 + 11O2 -> 5CO2 + 12H2O}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{2C5H12 + 11O2 -> 10CO + 12H2O}$",
+              "correct": false
+            }
+          ],
+          "explain": "5 C give $\\ce{5CO2}$ and 12 H give $\\ce{6H2O}$. Oxygen: $10 + 6 = 16$ atoms, so $\\ce{8O2}$. $\\ce{5O2}$ forgets the oxygen in the water, and $\\ce{12H2O}$ makes one water per H atom. The $\\ce{CO}$ equation balances, but carbon monoxide comes from incomplete combustion.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C5H12 + O2 -> CO2 + H2O"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-water-count",
+          "prompt": "One molecule of an alkane burns completely and forms 10 molecules of water. How many carbon atoms does each molecule of the alkane have?",
+          "hint": "Work out the number of hydrogen atoms first, then use the general formula.",
+          "options": [
+            {
+              "text": "$9$",
+              "correct": true
+            },
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$11$",
+              "correct": false
+            }
+          ],
+          "explain": "10 water molecules hold $10 \\times 2 = 20$ H atoms. $2n + 2 = 20$ gives $n = 9$, so the alkane is $\\ce{C9H20}$. 10 assumes one carbon per water; 4 forgets that each water has 2 H atoms ($2n + 2 = 10$); 11 adds the 2 instead of taking it away.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(10*2-2)/2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The second reaction is with chlorine. One H atom in the alkane is removed and a Cl atom bonds in its place, so this is called substitution. The H atom that leaves forms hydrogen chloride."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{methane} + \\text{chlorine} \\ce{->} \\text{chloromethane} + \\text{hydrogen chloride}",
+          "tag": "learn"
+        },
+        {
+          "type": "check",
+          "id": "check-liquid-y-chlorine",
+          "prompt": "A colourless liquid hydrocarbon, Y, is shaken with aqueous bromine, and the orange colour stays. Y is then mixed with chlorine and left in sunlight. Which describes what happens?",
+          "hint": "Use the bromine result to decide which homologous series Y is in, then think about how that series reacts with chlorine.",
+          "options": [
+            {
+              "text": "chlorine replaces one hydrogen atom in Y, and hydrogen chloride forms",
+              "correct": true
+            },
+            {
+              "text": "chlorine replaces one hydrogen atom in Y, and hydrogen gas forms",
+              "correct": false
+            },
+            {
+              "text": "both chlorine atoms add on to Y, and no other product forms",
+              "correct": false
+            },
+            {
+              "text": "no reaction happens, because alkanes are unreactive",
+              "correct": false
+            }
+          ],
+          "explain": "The bromine stays orange, so Y has no $\\ce{C=C}$ bond: it is an alkane. Alkanes are generally unreactive, but chlorine is one of their two reactions: substitution of one hydrogen atom. The hydrogen atom that leaves joins a chlorine atom as hydrogen chloride, not hydrogen gas. Both chlorine atoms adding on is addition, which needs a $\\ce{C=C}$ bond.",
+          "verify": {
+            "kind": "choice",
+            "truth": "chlorine replaces one hydrogen atom in Y, and hydrogen chloride forms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chlorine",
+      "heading": "Substitution by chlorine",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "substitution reaction",
+          "statement": "A [[substitution-reaction|substitution reaction]] swaps one atom or group of atoms in a molecule for a different atom or group of atoms.",
+          "plain": "Something in the molecule is taken out, and something new takes its place."
+        },
+        {
+          "type": "text",
+          "text": "When an alkane reacts with chlorine, a chlorine atom replaces one hydrogen atom. The hydrogen atom that leaves joins the other chlorine atom from $\\ce{Cl2}$ as hydrogen chloride, $\\ce{HCl}$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{CH4(g) + Cl2(g) ->[\\text{UV light}] CH3Cl(g) + HCl(g)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The reaction needs ultraviolet (UV) light, for example from sunlight. Kept in the dark at room temperature, an alkane and chlorine don't react."
+        },
+        {
+          "type": "definition",
+          "term": "photochemical reaction",
+          "statement": "A [[photochemical-reaction|photochemical reaction]] is one that needs light to happen. For an alkane and chlorine, ultraviolet light provides the [[activation-energy|activation energy]], $E_\\text{a}$, the energy needed to start the reaction.",
+          "plain": "The light is the push that gets the reaction going."
+        },
+        {
+          "type": "example",
+          "id": "ex-dark-sunlight",
+          "question": "Two sealed glass tubes hold the same mixture of methane and chlorine, with methane in excess. Tube P is kept in a dark cupboard and tube Q is put in sunlight. After an hour, the pale yellow-green colour of chlorine has gone from tube Q but not from tube P. Explain these observations.",
+          "steps": [
+            "Ask what sunlight gives tube Q that the dark cupboard doesn't give tube P.",
+            "Then say what type of reaction happens, and why the colour goes."
+          ],
+          "answer": "In tube Q, ultraviolet light in sunlight provides the activation energy, so methane reacts with chlorine. It is a photochemical substitution: a chlorine atom replaces a hydrogen atom, giving chloromethane and hydrogen chloride. These products are colourless, so the colour fades as the chlorine is used up. Tube P gets no ultraviolet light, so the activation energy is not provided and the chlorine does not react.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Q: UV provides activation energy, photochemical substitution, colourless products, chlorine used up; P: no UV, no reaction",
+            "requires": [
+              [
+                "ultraviolet light",
+                "UV light"
+              ],
+              "activation energy",
+              [
+                "substitution"
+              ],
+              "chlorine is used up",
+              [
+                "no ultraviolet light",
+                "no UV light"
+              ]
+            ],
+            "forbids": [
+              "catalyst",
+              "heat",
+              "gives out light"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling ultraviolet light a catalyst, or saying the reaction gives out light. The light is taken in: it supplies the activation energy."
+        },
+        {
+          "type": "text",
+          "text": "You only need monosubstitution: products in which just one hydrogen atom has been replaced. (With more chlorine, more hydrogen atoms can be replaced, one at a time.)"
+        },
+        {
+          "type": "text",
+          "text": "Methane and ethane each give one such product, because it makes no difference which of their hydrogen atoms is replaced. Propane gives two: the chlorine atom can be on an end carbon or on the middle carbon."
+        },
+        {
+          "type": "example",
+          "id": "ex-propane-products",
+          "question": "Propane, $\\ce{CH3CH2CH3}$, reacts with chlorine in UV light. Each organic product has one chlorine atom per molecule. Give the [[structural-formula|structural formulae]] of the two organic products, and name the other product.",
+          "steps": [
+            "Put the Cl atom on carbon 1, an end carbon: $\\ce{CH3CH2CH2Cl}$.",
+            "Put it on carbon 2, the middle carbon: $\\ce{CH3CHClCH3}$.",
+            "Carbon 3 is also an end carbon. Cl there gives $\\ce{ClCH2CH2CH3}$, which is the first product turned round, so there are only two.",
+            "The hydrogen atom that was replaced joins a chlorine atom as hydrogen chloride."
+          ],
+          "answer": "The organic products are $\\ce{CH3CH2CH2Cl}$ (1-chloropropane) and $\\ce{CH3CHClCH3}$ (2-chloropropane). The other product is hydrogen chloride, $\\ce{HCl}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CH3CH2CH2Cl and CH3CHClCH3; HCl",
+            "requires": [
+              [
+                "$\\ce{CH3CH2CH2Cl}$",
+                "CH3CH2CH2Cl"
+              ],
+              [
+                "$\\ce{CH3CHClCH3}$",
+                "CH3CHClCH3"
+              ],
+              "hydrogen chloride"
+            ],
+            "forbids": [
+              "hydrogen gas",
+              "C3H6Cl2"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "11-4-chloropropanes",
+          "alt": "Displayed formulae of the two products of propane and chlorine with one chlorine atom per molecule. Left, 1-chloropropane: three carbon atoms in a row joined by single bonds; the chlorine atom is bonded to the right-hand end carbon, which also has one hydrogen above and one below; the middle carbon has two hydrogens and the left-hand carbon has three. Right, 2-chloropropane: three carbon atoms in a row; the chlorine atom is bonded below the middle carbon, which also has one hydrogen above; each end carbon has three hydrogens.",
+          "caption": "The displayed formulae of the two products. Each carbon has four bonds; chlorine, like hydrogen, makes one."
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing a third product with the chlorine atom on the last carbon of propane. Turn the molecule round and it is the same as chlorine on the first carbon."
+        },
+        {
+          "type": "check",
+          "id": "check-hexane-count",
+          "prompt": "Hexane, $\\ce{CH3CH2CH2CH2CH2CH3}$, reacts with chlorine in UV light. How many different products with the formula $\\ce{C6H13Cl}$ can form?",
+          "hint": "Put the chlorine atom on each carbon in turn, then look for pairs that are the same molecule turned round.",
+          "options": [
+            {
+              "text": "$3$",
+              "correct": true
+            },
+            {
+              "text": "$6$",
+              "correct": false
+            },
+            {
+              "text": "$2$",
+              "correct": false
+            },
+            {
+              "text": "$14$",
+              "correct": false
+            }
+          ],
+          "explain": "Carbons 1 and 6 are both end carbons, 2 and 5 are both next to an end, and 3 and 4 are both in the middle. So there are 3 products. 6 gives one per carbon without spotting the repeats; 2 counts only end and middle positions; 14 counts one per hydrogen atom.",
+          "verify": {
+            "kind": "exact",
+            "truth": "6/2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heptane-equation",
+          "prompt": "Heptane, $\\ce{C7H16}$, is a liquid. It reacts with chlorine gas in UV light to form a liquid product with one chlorine atom per molecule. Which equation, with state symbols, is correct?",
+          "hint": "Work out which atom the chlorine replaces, and where that atom ends up.",
+          "options": [
+            {
+              "text": "$\\ce{C7H16(l) + Cl2(g) -> C7H15Cl(l) + HCl(g)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{2C7H16(l) + Cl2(g) -> 2C7H15Cl(l) + H2(g)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C7H16(l) + Cl2(g) -> C7H16Cl2(l)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C7H16(l) + Cl2(g) -> C7H15Cl(l) + HCl(aq)}$",
+              "correct": false
+            }
+          ],
+          "explain": "One H atom is replaced by Cl, and it leaves with the other Cl atom as hydrogen chloride gas. The $\\ce{H2}$ equation balances, but the replaced hydrogen joins chlorine, not hydrogen. Adding $\\ce{Cl2}$ to the whole molecule is addition, which needs a $\\ce{C=C}$ bond. No water is present, so $\\ce{HCl}$ is not (aq).",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C7H16(l) + Cl2(g) -> C7H15Cl(l) + HCl(g)",
+            "states": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Alkanes are saturated hydrocarbons: their molecules contain only carbon and hydrogen, and every bond is a single covalent bond.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Alkanes are generally unreactive: no reaction with dilute acids, alkalis or aqueous bromine (it stays orange). They do burn, and they react with chlorine by substitution.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Complete combustion of an alkane in plenty of oxygen gives carbon dioxide and water, e.g. $\\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}$. Balance C, then H, then O.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Substitution reaction: an atom or group of atoms in a molecule is swapped for a different atom or group of atoms.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Alkane + chlorine is a photochemical substitution: UV light provides the activation energy, $E_\\text{a}$. One H atom is replaced by Cl and $\\ce{HCl}$ forms: $\\ce{CH4(g) + Cl2(g) -> CH3Cl(g) + HCl(g)}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Monosubstitution of propane gives two products, $\\ce{CH3CH2CH2Cl}$ and $\\ce{CH3CHClCH3}$; Cl on either end carbon is the same molecule.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying alkanes decolourise aqueous bromine. They have no $\\ce{C=C}$ bond, so the bromine stays orange; unsaturated compounds such as alkenes decolourise it.",
+    "Describing the bonding in alkanes as ionic, or as \"carbon and hydrogen bonds\". Name the type: single covalent bonds, $\\ce{C-C}$ and $\\ce{C-H}$.",
+    "Giving carbon monoxide as a product of complete combustion. With plenty of oxygen, the carbon forms carbon dioxide.",
+    "Extended: giving hydrogen, $\\ce{H2}$, as the other product with chlorine. The replaced hydrogen atom joins a chlorine atom, so the product is $\\ce{HCl}$.",
+    "Extended: writing \"light\", \"heat\" or \"a catalyst\" as the condition for alkanes and chlorine. Write ultraviolet (UV) light, or sunlight."
+  ],
+  "examTips": [
+    "\"State\" the bonding in alkanes with both words: \"single covalent bonds\".",
+    "\"Explain\" why an alkane is saturated by naming the bonds: \"every carbon–carbon bond is single\". \"Only carbon and hydrogen\" explains hydrocarbon, not saturated.",
+    "Extended: \"Draw\" each product of monosubstitution once, with every atom and bond shown. The same molecule turned round is not a new product."
+  ],
+  "readingMinutes": 20
+}

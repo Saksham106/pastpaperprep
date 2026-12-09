@@ -13,7 +13,8 @@ import { topicLandingCopy } from "@/lib/search-landing-topic-content";
 import { Testimonial } from "@/components/Testimonial";
 import { topicTestimonial } from "@/lib/testimonials";
 import { BankWorkedExample } from "@/components/BankWorkedExample";
-import { notesSubjectForBank, getNoteTopic } from "@/lib/revision-notes";
+import { notesHrefForBank } from "@/lib/course-notes/visibility";
+import { topicNotesHrefForBank } from "@/lib/course-notes/group-lessons";
 import { getGradeThresholds } from "@/lib/grade-thresholds";
 import { subjectSlugForBank } from "@/lib/past-paper-catalog";
 import { qualificationInfo, qualifiedBankTitle } from "@/lib/qualifications";
@@ -76,7 +77,7 @@ function assessmentGroups(papers: AssessmentPaper[]) {
     }));
 }
 
-export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, mathsAiNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; mathsAiNotesHref?: string }) {
+export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, mathsAiNotesHref, igcseChemistryNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; igcseChemistryNotesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; mathsAiNotesHref?: string }) {
   const banks = getCatalogBanksForDisplay().filter((bank) => bank.qualification === qualification);
   const path = qualificationInfo(qualification).hubPath;
   const updated = lastUpdated(banks.flatMap((bank) => [`/banks/${bank.slug}`, `/past-papers/${subjectSlugForBank(bank.slug)}`]));
@@ -129,6 +130,7 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
           <div><Target aria-hidden="true" /><h2 id="igcse-resources-heading">Choose a free past-paper archive</h2></div>
           {notesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={notesHref}>Notes: IGCSE Maths 0580 course notes</Link> with worked examples and checks for every topic.</p> : null}
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IGCSE Physics 0625 course notes</Link> with worked examples and checks for every topic.</p> : null}
+          {igcseChemistryNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseChemistryNotesHref}>Notes: IGCSE Chemistry 0620 course notes</Link> with worked examples, equations and checks for every topic.</p> : null}
           <p>Need complete papers rather than a topic set? Compare the <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-free-igcse-past-paper-websites">best free IGCSE past-paper websites</Link> by exam board, subject and access.</p>
         </section>
       )}
@@ -160,7 +162,7 @@ function ArchiveStats({ bank, manifest }: { bank: CatalogBank; manifest: Landing
 }
 
 export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [], frequency }: { bank: CatalogBank; manifest: LandingManifest; fullPapersHref?: string; aaNotes?: { name: string; topic: string; href: string; label: string }[]; frequency?: SyllabusFrequency | null }) {
-  const notesSubject = notesSubjectForBank(bank.slug);
+  const notesHref = notesHrefForBank(bank.slug);
   const subjectSlug = subjectSlugForBank(bank.slug);
   const canonicalPath = `/syllabus/${bank.slug}`;
   const updated = bankLastUpdated(bank.slug); // machine-readable only (dateModified); no visible stamp
@@ -254,7 +256,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [], 
         </section>}
         <nav className="bank-seo-links" aria-label={`${bank.shortName} revision resources`}>
           {fullPapersHref ? <Link transitionTypes={PAGE_NAVIGATION} href={fullPapersHref}>Free full papers and mark schemes</Link> : null}
-          {notesSubject ? <Link transitionTypes={PAGE_NAVIGATION} href={`/revision-notes/${notesSubject.subjectSlug}`}>Revision notes</Link> : null}
+          {notesHref ? <Link transitionTypes={PAGE_NAVIGATION} href={notesHref}>Revision notes</Link> : null}
           {getGradeThresholds(subjectSlug) ? <Link transitionTypes={PAGE_NAVIGATION} href={`/grade-thresholds/${subjectSlug}`}>Grade thresholds</Link> : null}
           {bank.qualification === "IB Diploma"
             ? <Link transitionTypes={PAGE_NAVIGATION} href="/articles/revisiondojo-vs-save-my-exams">RevisionDojo vs Save My Exams</Link>
@@ -270,8 +272,7 @@ export function SyllabusLanding({ bank, manifest, fullPapersHref, aaNotes = [], 
 }
 
 export function SearchDetail({ bank, eyebrow, title, kind, label, canonicalPath, stats, related, frequency, children }: { bank: CatalogBank; eyebrow: string; title: string; kind: "topic" | "paper"; label: string; canonicalPath: string; stats: DetailStats; related: Array<{ label: string; href: string; count: number }>; frequency?: TopicPageFrequency | null; children: ReactNode }) {
-  const notes = kind === "topic" ? notesSubjectForBank(bank.slug) : undefined;
-  const noteHref = notes && getNoteTopic(notes.subjectSlug, slugifyLabel(label)) ? `/revision-notes/${notes.subjectSlug}/${slugifyLabel(label)}` : undefined;
+  const noteHref = kind === "topic" ? topicNotesHrefForBank(bank.slug, slugifyLabel(label)) : undefined;
   const tone = courseToneForBank(bank);
   const locked = stats.total - stats.free;
   const bankName = subjectSearchName(bank);

@@ -1,7 +1,6 @@
 // The notes home (/revision-notes): one row per course, HL and SL merged, marked ready or coming soon.
 import type { Bank } from "@/lib/banks";
 import { COURSES, isCourseVisible } from "@/lib/course-notes/course";
-import { NOTES_SUBJECTS } from "@/lib/revision-notes";
 
 export type NotesRow = { key: string; name: string; level?: string; notes?: { href: string; label: string } };
 
@@ -9,8 +8,6 @@ export type NotesRow = { key: string; name: string; level?: string; notes?: { hr
 function notesForBank(slug: string): NotesRow["notes"] {
   const course = COURSES.find((entry) => (Object.values(entry.banks) as string[]).includes(slug));
   if (course && isCourseVisible(course)) return { href: `/revision-notes/${course.slug}`, label: `${course.lessons.length} lesson${course.lessons.length === 1 ? "" : "s"}` };
-  const subject = NOTES_SUBJECTS.find((entry) => entry.bankSlug === slug);
-  if (subject) return { href: `/revision-notes/${subject.subjectSlug}`, label: `${subject.topics.length} topic summaries` };
   return undefined;
 }
 

@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, collectionJsonLd, faqJsonLd, formatDuration, paperCod
 import { PaperLibraryTools } from './PaperLibraryTools';
 import { RememberedBoardScope } from './RememberedBoardScope';
 import { getGradeThresholds } from '@/lib/grade-thresholds';
-import { getNotesSubject } from '@/lib/revision-notes';
+import { courseNotesVisible } from '@/lib/course-notes/visibility';
 import { aLevelSuccessors, takenAlongside } from '@/lib/next-step-banks';
 import { articlesForBank } from '@/lib/article-links';
 import { lastUpdated } from '@/lib/updates';
@@ -167,7 +167,7 @@ export function PastPaperListPage({ view }: { view: ListView }) {
     </div>
     {view.practice && <IntentPrefetchLink className={styles.practice} href={`/banks/${bank.slug}`}>Practise {name} questions by topic <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
     {getGradeThresholds(subject) && <Link className={styles.practice} href={`/grade-thresholds/${subject}`}>{name} grade thresholds <ArrowRight aria-hidden="true" weight="bold" /></Link>}
-    {getNotesSubject(subject) && <Link className={styles.practice} href={`/revision-notes/${subject}`}>{name} revision notes <ArrowRight aria-hidden="true" weight="bold" /></Link>}
+    {courseNotesVisible(subject) && <Link className={styles.practice} href={`/revision-notes/${subject}`}>{name} revision notes <ArrowRight aria-hidden="true" weight="bold" /></Link>}
     {view.kind === 'subject' && articlesForBank(bank.slug).map(guide => <Link key={guide.href} className={styles.practice} href={guide.href}>{guide.title} <ArrowRight aria-hidden="true" weight="bold" /></Link>)}
     {view.kind === 'subject' && aLevelSuccessors(bank.slug).map((next, _, all) => { const partner = takenAlongside(next.slug, all); return <Link key={next.slug} className={styles.practice} href={`/past-papers/${subjectSlugForBank(next.slug)}`}>{partner ? `Taken alongside ${subjectSearchName(partner)}: ` : 'Next step: '}{subjectSearchName(next)} past papers <ArrowRight aria-hidden="true" weight="bold" /></Link>; })}
     {faq.length > 0 && <section className={styles.faq} aria-labelledby="past-paper-faq">

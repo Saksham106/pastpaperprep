@@ -169,6 +169,13 @@ export function notesCardForBank(bankSlug: string): NotesCard | undefined {
   };
 }
 
+/** A bank topic page's "Revise first" link: the visible course topic page with the same slug, if it has lessons. */
+export function topicNotesHrefForBank(bankSlug: string, topicSlug: string): string | undefined {
+  const course = coursesForBank(bankSlug)[0];
+  const topic = course?.topics.find((entry) => entry.slug === topicSlug);
+  return course && topic && lessonsForTopic(course, topic.n).length ? `/revision-notes/${course.slug}/${topic.slug}` : undefined;
+}
+
 /** Parent topic name to its topic notes page, for paper reports (topics there are primary topics). */
 export function notesTopicLinksForBank(bankSlug: string): Record<string, LessonLink> | undefined {
   const course = coursesForBank(bankSlug)[0];

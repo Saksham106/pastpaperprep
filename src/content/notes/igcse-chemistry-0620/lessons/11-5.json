@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "11.5",
+  "slug": "alkenes",
+  "title": "Alkenes",
+  "level": "Core",
+  "topic": 11,
+  "summary": "[[alkene|Alkenes]] are [[hydrocarbon|hydrocarbons]] with a carbon–carbon [[double-bond|double bond]], so they are [[unsaturated|unsaturated]]. They are made by [[cracking|cracking]] large [[alkane|alkanes]], and aqueous bromine tells them apart from alkanes. Extended adds their [[addition-reaction|addition reactions]] with bromine, hydrogen and steam.",
+  "goals": [
+    {
+      "text": "Describe the bonding in alkenes and explain why they are unsaturated.",
+      "bullets": [
+        "11.5-1"
+      ]
+    },
+    {
+      "text": "Describe how cracking makes alkenes and hydrogen from large alkanes, using a high temperature and a [[catalyst|catalyst]], and write cracking equations.",
+      "bullets": [
+        "11.5-2"
+      ]
+    },
+    {
+      "text": "Explain why oil refineries crack long-chain alkanes.",
+      "bullets": [
+        "11.5-3"
+      ]
+    },
+    {
+      "text": "Use aqueous bromine to tell a [[saturated|saturated]] hydrocarbon from an unsaturated one.",
+      "bullets": [
+        "11.5-4"
+      ]
+    },
+    {
+      "text": "State what makes a reaction an addition reaction, and give the products and catalysts for alkenes with bromine, hydrogen and steam.",
+      "bullets": [
+        "11.5-5",
+        "11.5-6"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.5",
+    "3.1",
+    "6.2",
+    "11.1",
+    "11.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "bromine water test for alkenes",
+    "what is cracking",
+    "why is cracking needed",
+    "saturated and unsaturated hydrocarbons",
+    "addition reactions of alkenes",
+    "hydrogenation nickel catalyst"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-alkane-hydrogens",
+      "prompt": "An [[alkane|alkane]] molecule has 9 carbon atoms. How many hydrogen atoms does it have?",
+      "hint": "Use the formula that fits every alkane, with $n = 9$.",
+      "options": [
+        {
+          "text": "$20$",
+          "correct": true
+        },
+        {
+          "text": "$18$",
+          "correct": false
+        },
+        {
+          "text": "$19$",
+          "correct": false
+        }
+      ],
+      "explain": "With $n = 9$, $\\ce{C_{n}H_{2n+2}}$ gives $2 \\times 9 + 2 = 20$. 18 comes from the alkene formula, $\\ce{C_{n}H_{2n}}$. Revise it in {{lesson:11.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2*9+2"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-fraction-chain",
+      "prompt": "[[fraction|Fraction]] F is collected near the bottom of a fractionating column, and fraction G near the top. Which statement is correct?",
+      "hint": "Think about where the column is hottest, and what condenses there.",
+      "options": [
+        {
+          "text": "F has longer-chain molecules than G",
+          "correct": true
+        },
+        {
+          "text": "F has a lower boiling point than G",
+          "correct": false
+        },
+        {
+          "text": "F flows more easily than G",
+          "correct": false
+        }
+      ],
+      "explain": "The bottom of the column is hottest, so the fractions collected there have the longest chains, the highest boiling points and the thickest flow. Revise it in {{lesson:11.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "F has longer-chain molecules than G"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-catalyst-end",
+      "prompt": "Platinum gauze makes a reaction between two gases go much faster. What is true of the platinum when the reaction has finished?",
+      "hint": "Compare what happens to a reactant and to a catalyst during a reaction.",
+      "options": [
+        {
+          "text": "it is chemically unchanged",
+          "correct": true
+        },
+        {
+          "text": "it is used up",
+          "correct": false
+        },
+        {
+          "text": "it is turned into a product",
+          "correct": false
+        }
+      ],
+      "explain": "Platinum is acting as a [[catalyst|catalyst]]: it speeds up the reaction and is unchanged at the end. A reactant would be used up. Revise it in {{lesson:6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is chemically unchanged"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "double-bond",
+      "heading": "Alkenes and the double bond",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[alkene|Alkenes]] are [[hydrocarbon|hydrocarbons]], like alkanes. The difference is one bond: every alkene molecule has a carbon–carbon [[double-bond|double bond]], $\\ce{C=C}$."
+        },
+        {
+          "type": "text",
+          "text": "A double bond is two shared pairs of electrons between the same two atoms. In a [[displayed-formula|displayed formula]] you draw it as two lines. A single [[covalent-bond|covalent bond]] is one shared pair, drawn as one line."
+        },
+        {
+          "type": "figure",
+          "id": "11-5-ethane-ethene",
+          "alt": "Displayed formulae of ethane and ethene side by side. Ethane: two carbon atoms joined by a single bond, each carbon also bonded to three hydrogen atoms; it is saturated, with only single bonds. Ethene: two carbon atoms joined by a double bond, drawn as two lines and labelled as two shared pairs of electrons, each carbon also bonded to two hydrogen atoms; it is unsaturated. Every carbon atom has four bonds.",
+          "caption": "Ethane has only single bonds. Ethene has a $\\ce{C=C}$ double bond."
+        },
+        {
+          "type": "text",
+          "text": "Alkanes have only single bonds, so they are [[saturated|saturated]]. Alkenes have a $\\ce{C=C}$ bond, so they are [[unsaturated|unsaturated]]."
+        },
+        {
+          "type": "text",
+          "text": "Alkenes form a [[homologous-series|homologous series]]. Their [[functional-group|functional group]] is the $\\ce{C=C}$ bond, and their [[general-formula|general formula]] is $\\ce{C_{n}H_{2n}}$, where $n$ is the number of carbon atoms. Ethene, $\\ce{C2H4}$, is the smallest."
+        },
+        {
+          "type": "example",
+          "id": "ex-which-alkenes",
+          "question": "Three hydrocarbons have open-chain molecules: $\\ce{C5H10}$, $\\ce{C8H18}$ and $\\ce{C9H18}$. Which of them are alkenes? Explain why the alkenes are described as unsaturated.",
+          "steps": [
+            "Test each formula against $\\ce{C_{n}H_{2n}}$: is the number of hydrogen atoms twice the number of carbon atoms?",
+            "$\\ce{C5H10}$: $2 \\times 5 = 10$, yes. $\\ce{C9H18}$: $2 \\times 9 = 18$, yes. $\\ce{C8H18}$: $2 \\times 8 + 2 = 18$, so it fits the alkane formula.",
+            "Then link \"unsaturated\" to the bond that makes a compound an alkene."
+          ],
+          "answer": "$\\ce{C5H10}$ and $\\ce{C9H18}$ are alkenes, because they fit the general formula $\\ce{C_{n}H_{2n}}$. $\\ce{C8H18}$ fits $\\ce{C_{n}H_{2n+2}}$, so it is an alkane. Every alkene has a $\\ce{C=C}$ double bond between two of its carbon atoms. That is why the alkenes are unsaturated: not all of their carbon–carbon bonds are single bonds.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "C5H10 and C9H18 fit CnH2n; they contain C=C, so not all C-C bonds are single",
+            "requires": [
+              "$\\ce{C5H10}$ and $\\ce{C9H18}$ are alkenes",
+              "general formula",
+              "double bond",
+              "unsaturated",
+              "not all of their carbon–carbon bonds are single"
+            ],
+            "forbids": [
+              "$\\ce{C8H18}$ is an alkene",
+              "C8H18 and",
+              "alkenes are saturated"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-propene-pairs",
+          "prompt": "Propene is $\\ce{CH2=CHCH3}$. How many pairs of electrons are shared between carbon atoms in one propene molecule?",
+          "hint": "Count the shared pairs in each carbon–carbon bond, then add them.",
+          "options": [
+            {
+              "text": "$3$",
+              "correct": true
+            },
+            {
+              "text": "$2$",
+              "correct": false
+            },
+            {
+              "text": "$6$",
+              "correct": false
+            }
+          ],
+          "explain": "The double bond shares 2 pairs and the single bond shares 1 pair: $2 + 1 = 3$. Counting the double bond as one pair gives 2. 6 is the number of shared electrons, not pairs.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2+1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cracking",
+      "heading": "Cracking: making alkenes and hydrogen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Alkenes are rare in [[petroleum|petroleum]]. They are made by [[cracking|cracking]]: breaking large alkane molecules into smaller ones."
+        },
+        {
+          "type": "text",
+          "text": "Cracking needs two conditions: a high temperature and a [[catalyst|catalyst]]. The alkane is heated until it is a vapour, then passed over the hot catalyst."
+        },
+        {
+          "type": "text",
+          "text": "The products are smaller alkanes and alkenes, or alkenes and hydrogen. As a [[word-equation|word equation]], for example: decane → octane + ethene."
+        },
+        {
+          "type": "figure",
+          "id": "11-5-cracking-apparatus",
+          "alt": "A boiling tube lies on its side. At its closed left end is mineral wool soaked in liquid paraffin, a mixture of long-chain alkanes. In the middle of the tube are lumps of aluminium oxide, the catalyst, with a Bunsen burner flame heating the tube strongly underneath them. Paraffin vapour passes along the tube over the hot catalyst. The right end has a bung with a delivery tube. The delivery tube runs down into a trough of water and up into an upside-down test tube full of water, where the gaseous products of cracking collect at the top.",
+          "caption": "Cracking in the lab. Heat the catalyst strongly, and warm the paraffin now and then so its vapour passes over it."
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 5 or 6 question on this apparatus, lift the delivery tube out of the water before you stop heating. Otherwise cold water is sucked back into the hot tube and can crack it."
+        },
+        {
+          "type": "text",
+          "text": "Atoms are not made or destroyed, so a cracking equation balances. Count the carbon atoms and the hydrogen atoms on each side."
+        },
+        {
+          "type": "example",
+          "id": "ex-missing-product",
+          "question": "Undecane, $\\ce{C11H24}$, is cracked. One product is heptane, $\\ce{C7H16}$. The only other product is an alkene. Write the symbol equation.",
+          "steps": [
+            "Carbon atoms left for the alkene: $11 - 7 = 4$.",
+            "Hydrogen atoms left: $24 - 16 = 8$. So the alkene is $\\ce{C4H8}$.",
+            "Check it is an alkene: $2 \\times 4 = 8$, so it fits $\\ce{C_{n}H_{2n}}$."
+          ],
+          "answer": "$\\ce{C11H24 -> C7H16 + C4H8}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C11H24 -> C7H16 + C4H8"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ethene-coefficient",
+          "question": "Nonane, $\\ce{C9H20}$, is cracked to give propane, $\\ce{C3H8}$, and ethene, $\\ce{C2H4}$, only. Write the balanced symbol equation.",
+          "steps": [
+            "Propane takes 3 carbon atoms, so $9 - 3 = 6$ carbon atoms are left for ethene.",
+            "Each ethene molecule has 2 carbon atoms, so $6 \\div 2 = 3$ ethene molecules form.",
+            "Check the hydrogen: $8 + 3 \\times 4 = 20$, the same as in $\\ce{C9H20}$."
+          ],
+          "answer": "$\\ce{C9H20 -> C3H8 + 3C2H4}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C9H20 -> C3H8 + C2H4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-butane-hydrogen",
+          "prompt": "Butane, $\\ce{C4H10}$, is cracked to give ethene and hydrogen only. Which equation is correct?",
+          "hint": "Count the carbon atoms first, then use hydrogen molecules to balance the hydrogen atoms.",
+          "options": [
+            {
+              "text": "$\\ce{C4H10 -> 2C2H4 + H2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C4H10 -> C2H4 + H2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C4H10 -> 2C2H4 + 2H2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C4H10 -> C2H4 + C2H6}$",
+              "correct": false
+            }
+          ],
+          "explain": "Four carbon atoms make 2 ethene molecules, which hold 8 hydrogen atoms; the other 2 make one $\\ce{H2}$. Two $\\ce{H2}$ would need 12 hydrogen atoms. $\\ce{C2H6}$ balances but is ethane, not hydrogen.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C4H10 -> C2H4 + H2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why crack? [[fractional-distillation|Fractional distillation]] gives too much of the long-chain [[fraction|fractions]] and too little of the short-chain ones, such as gasoline (petrol). Cracking turns the surplus long chains into shorter, more useful ones."
+        },
+        {
+          "type": "text",
+          "text": "Cracking also makes alkenes, which are scarce in petroleum. They are a chemical [[feedstock|feedstock]]: for example, ethene is used to make the plastic poly(ethene) and to make ethanol. The hydrogen it makes is useful too, as a fuel and for making other chemicals."
+        },
+        {
+          "type": "example",
+          "id": "ex-supply-demand",
+          "question": "A refinery compares how much of two fractions it gets from fractional distillation (supply) with how much it can sell (demand). Gasoline: supply 18%, demand 30%. Fuel oil: supply 35%, demand 20%. Use the data to explain why the refinery cracks fuel oil.",
+          "steps": [
+            "Compare supply with demand for each fraction.",
+            "Say what cracking does to the long chains in fuel oil.",
+            "Add the second reason: cracking also makes alkenes."
+          ],
+          "answer": "The demand for gasoline is greater than its supply, because only 18% is produced but 30% is needed. The supply of fuel oil is greater than its demand: 35% is produced but only 20% is needed. Cracking breaks the long-chain alkanes in fuel oil into shorter-chain molecules, such as those in gasoline. So the surplus fuel oil is turned into gasoline, which is needed. Cracking also produces alkenes, which are used to make polymers and other chemicals.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gasoline demand > supply; fuel oil supply > demand; cracking turns long chains into shorter ones like gasoline; also makes alkenes for polymers",
+            "requires": [
+              "demand for gasoline is greater than its supply",
+              "supply of fuel oil is greater than its demand",
+              [
+                "long-chain",
+                "long chains"
+              ],
+              [
+                "shorter-chain",
+                "shorter chains",
+                "smaller molecules"
+              ],
+              "alkenes",
+              [
+                "polymers",
+                "plastics"
+              ]
+            ],
+            "forbids": [
+              "demand for fuel oil is greater",
+              "supply of gasoline is greater"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-refinery-diesel",
+          "prompt": "A refinery's fractional distillation gives more of the diesel oil fraction than it can sell, but too little gasoline. How does cracking help?",
+          "hint": "Think about what cracking does to the size of the molecules.",
+          "options": [
+            {
+              "text": "it breaks long-chain alkanes into shorter-chain molecules for gasoline",
+              "correct": true
+            },
+            {
+              "text": "it separates the diesel oil into fractions with different boiling points",
+              "correct": false
+            },
+            {
+              "text": "it joins short-chain molecules into the longer chains of gasoline",
+              "correct": false
+            }
+          ],
+          "explain": "Cracking breaks the surplus long chains into shorter ones, including those in gasoline. Separating by boiling point is fractional distillation, which made the surplus in the first place. Gasoline molecules are shorter than diesel molecules, not longer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it breaks long-chain alkanes into shorter-chain molecules for gasoline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bromine-test",
+      "heading": "Testing for unsaturation with aqueous bromine",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Aqueous bromine (bromine water) is orange. It tells a saturated hydrocarbon from an unsaturated one."
+        },
+        {
+          "type": "text",
+          "text": "1. Add a few drops of aqueous bromine to the hydrocarbon and shake. (For a gas, bubble it through the aqueous bromine.)"
+        },
+        {
+          "type": "text",
+          "text": "2. An unsaturated hydrocarbon, such as an alkene, turns the aqueous bromine from orange to colourless. The bromine reacts with the $\\ce{C=C}$ bond."
+        },
+        {
+          "type": "text",
+          "text": "3. A saturated hydrocarbon, such as an alkane, gives no change: the mixture stays orange."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that the bromine turns \"clear\". Clear means see-through, and an orange solution is clear too. The word is colourless."
+        },
+        {
+          "type": "example",
+          "id": "ex-paraffin-gas",
+          "question": "Liquid paraffin is a mixture of alkanes. The gas collected when it is cracked contains alkenes. Describe a test that shows the difference between the liquid paraffin and the gas, and give the result for each.",
+          "steps": [
+            "Name the reagent and how you mix it with each substance.",
+            "\"Describe\" a result: give the colour before and after, or say there is no change."
+          ],
+          "answer": "Add aqueous bromine to each and shake. With the liquid paraffin, the aqueous bromine stays orange, because the alkanes are saturated. With the gas, the aqueous bromine turns from orange to colourless, because the alkenes are unsaturated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "aqueous bromine; paraffin stays orange (saturated); gas orange to colourless (unsaturated)",
+            "requires": [
+              "aqueous bromine",
+              "shake",
+              "liquid paraffin, the aqueous bromine stays orange",
+              "gas, the aqueous bromine turns from orange to colourless",
+              "saturated",
+              "unsaturated"
+            ],
+            "forbids": [
+              "clear",
+              "colourless to orange",
+              "paraffin, the aqueous bromine turns"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-four-liquids",
+          "prompt": "A student shakes four colourless hydrocarbon liquids with aqueous bromine. Results: W stays orange; X turns colourless; Y stays orange; Z turns colourless. Which liquids are saturated?",
+          "hint": "Decide which result shows a $\\ce{C=C}$ bond, then pick the liquids without one.",
+          "options": [
+            {
+              "text": "W and Y",
+              "correct": true
+            },
+            {
+              "text": "X and Z",
+              "correct": false
+            },
+            {
+              "text": "W, X, Y and Z",
+              "correct": false
+            }
+          ],
+          "explain": "No change means no $\\ce{C=C}$ bond, so W and Y are saturated. X and Z decolourise the bromine, so they are unsaturated. Being colourless says nothing about saturation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "W and Y"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cracked-gas",
+          "prompt": "The gas from cracking an alkane turns aqueous bromine from orange to colourless. What can you conclude about the gas?",
+          "hint": "Remember every kind of product that cracking can give, and which of them react with bromine.",
+          "options": [
+            {
+              "text": "it contains an unsaturated compound",
+              "correct": true
+            },
+            {
+              "text": "every substance in it is an alkene",
+              "correct": false
+            },
+            {
+              "text": "it contains no alkanes",
+              "correct": false
+            },
+            {
+              "text": "it contains a saturated compound",
+              "correct": false
+            }
+          ],
+          "explain": "Only the alkenes decolourise the bromine, so the gas contains an unsaturated compound. Smaller alkanes and hydrogen may be in the gas too, but they give no change, so the result can't show whether they are there. Choosing \"a saturated compound\" swaps the meanings: a saturated compound leaves the bromine orange.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it contains an unsaturated compound"
+          }
+        }
+      ]
+    },
+    {
+      "id": "addition",
+      "heading": "Addition reactions of alkenes",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In an [[addition-reaction|addition reaction]], two molecules join to make only one product. The $\\ce{C=C}$ bond becomes a single bond, and a new atom or group adds to each of its two carbon atoms."
+        },
+        {
+          "type": "figure",
+          "id": "11-5-ethene-bromine",
+          "alt": "Displayed formulae for the addition of bromine to ethene. Ethene, with two carbon atoms joined by a double bond and two hydrogen atoms on each carbon, plus a bromine molecule, Br single-bonded to Br, gives 1,2-dibromoethane, the only product. In the product the two carbon atoms are joined by a single bond, and each carbon has two hydrogen atoms and one bromine atom. Every carbon has four bonds.",
+          "caption": "Bromine adds across the double bond. Nothing else is formed."
+        },
+        {
+          "type": "text",
+          "text": "Alkenes add three substances, shown here for ethene:"
+        },
+        {
+          "type": "text",
+          "text": "1. Bromine, or aqueous bromine, with no catalyst: $\\ce{C2H4(g) + Br2(l) -> C2H4Br2(l)}$. This is the reaction behind the bromine test."
+        },
+        {
+          "type": "text",
+          "text": "2. Hydrogen, with a nickel catalyst, gives an alkane: $\\ce{C2H4(g) + H2(g) -> C2H6(g)}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Steam, with an acid catalyst, gives an alcohol: $\\ce{C2H4(g) + H2O(g) <=> C2H5OH(g)}$. You meet its conditions in {{lesson:11.6}}, and why it is reversible in {{lesson:6.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Compare substitution in alkanes ({{lesson:11.4}}): methane and chlorine give two products, chloromethane and hydrogen chloride. Addition never makes a second product."
+        },
+        {
+          "type": "example",
+          "id": "ex-hexene-three",
+          "question": "Hex-3-ene is $\\ce{CH3CH2CH=CHCH2CH3}$. It reacts separately with (a) bromine, (b) hydrogen and (c) steam. For each, state the catalyst needed and give the [[structural-formula|structural formula]] of the product.",
+          "steps": [
+            "Find the $\\ce{C=C}$ bond: it joins carbon atoms 3 and 4.",
+            "Add one atom or group to each of those two carbons, and make the bond single. The rest of the chain is unchanged.",
+            "(a) Br and Br; (b) H and H; (c) H and OH."
+          ],
+          "answer": "(a) Bromine needs no catalyst. The product is $\\ce{CH3CH2CHBrCHBrCH2CH3}$. (b) Hydrogen needs a nickel catalyst. The product is hexane, $\\ce{CH3CH2CH2CH2CH2CH3}$. (c) Steam needs an acid catalyst. The product is the alcohol $\\ce{CH3CH2CH(OH)CH2CH2CH3}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) no catalyst, CH3CH2CHBrCHBrCH2CH3; (b) nickel, hexane; (c) acid catalyst, CH3CH2CH(OH)CH2CH2CH3",
+            "requires": [
+              "bromine needs no catalyst",
+              "$\\ce{CH3CH2CHBrCHBrCH2CH3}$",
+              "hydrogen needs a nickel catalyst",
+              "$\\ce{CH3CH2CH2CH2CH2CH3}$",
+              "steam needs an acid catalyst",
+              "$\\ce{CH3CH2CH(OH)CH2CH2CH3}$"
+            ],
+            "forbids": [
+              "hydrogen needs an acid catalyst",
+              "steam needs a nickel catalyst",
+              "bromine needs a nickel catalyst",
+              "HBr"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-propene-hydrogen",
+          "question": "Propene gas reacts with hydrogen gas over a nickel catalyst to form propane gas. Write the symbol equation, with state symbols.",
+          "steps": [
+            "Propene is $\\ce{C3H6}$ and propane is $\\ce{C3H8}$.",
+            "One $\\ce{H2}$ adds across the double bond, so propane is the only product.",
+            "All three substances are gases: (g)."
+          ],
+          "answer": "$\\ce{C3H6(g) + H2(g) -> C3H8(g)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C3H6(g) + H2(g) -> C3H8(g)",
+            "states": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-addition",
+          "prompt": "Four reactions: 1, ethene with steam; 2, methane with chlorine in ultraviolet light; 3, cracking octane; 4, propene with bromine. Which of them are addition reactions?",
+          "hint": "Count the products each reaction forms.",
+          "options": [
+            {
+              "text": "1 and 4 only",
+              "correct": true
+            },
+            {
+              "text": "4 only",
+              "correct": false
+            },
+            {
+              "text": "1, 3 and 4",
+              "correct": false
+            },
+            {
+              "text": "2 and 4 only",
+              "correct": false
+            }
+          ],
+          "explain": "1 and 4 each give a single product. Methane and chlorine also give hydrogen chloride, and cracking gives at least two products. Choosing 2 and 4 links addition to halogens, not to the number of products.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1 and 4 only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-alkene-bromine",
+          "prompt": "A hydrocarbon adds bromine to give $\\ce{CH2BrCHBrCH2CH3}$ and nothing else. Which hydrocarbon was it?",
+          "hint": "Find the two carbon atoms that gained a bromine atom: the double bond was between them.",
+          "options": [
+            {
+              "text": "but-1-ene",
+              "correct": true
+            },
+            {
+              "text": "but-2-ene",
+              "correct": false
+            },
+            {
+              "text": "butane",
+              "correct": false
+            }
+          ],
+          "explain": "The bromine atoms are on carbons 1 and 2, so the double bond was between them: but-1-ene, $\\ce{CH2=CHCH2CH3}$. But-2-ene, $\\ce{CH3CH=CHCH3}$, would give $\\ce{CH3CHBrCHBrCH3}$. Butane has no double bond, so it can't add bromine.",
+          "verify": {
+            "kind": "choice",
+            "truth": "but-1-ene"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-steam",
+          "level": "Extended",
+          "prompt": "But-2-ene, $\\ce{CH3CH=CHCH3}$, is turned into $\\ce{CH3CH(OH)CH2CH3}$ in one step, with no other product. Which reactant and condition are used?",
+          "hint": "Compare the product with the alkene to see which atoms were added, then recall what that addition needs.",
+          "options": [
+            {
+              "text": "steam, with an acid catalyst",
+              "correct": true
+            },
+            {
+              "text": "steam, with a nickel catalyst",
+              "correct": false
+            },
+            {
+              "text": "steam, with no catalyst",
+              "correct": false
+            },
+            {
+              "text": "hydrogen, with a nickel catalyst",
+              "correct": false
+            }
+          ],
+          "explain": "The product gained H on one carbon and OH on the other, so $\\ce{H2O}$ added: steam, with an acid catalyst. Nickel is the catalyst for hydrogen, which would give butane. Only bromine adds with no catalyst.",
+          "verify": {
+            "kind": "choice",
+            "truth": "steam, with an acid catalyst"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Alkenes are hydrocarbons with a carbon–carbon double bond, $\\ce{C=C}$ (two shared pairs of electrons), so they are unsaturated. Alkanes have only single bonds, so they are saturated.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cracking breaks large alkane molecules into smaller alkanes and alkenes, or alkenes and hydrogen, using a high temperature and a catalyst.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Reasons for cracking: fractional distillation gives more long-chain fractions than are needed and fewer short-chain ones, such as gasoline, than are needed; cracking also makes alkenes (for polymers and other chemicals) and hydrogen.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Test for unsaturation: shake with aqueous bromine. An unsaturated hydrocarbon (alkene) turns it from orange to colourless; a saturated one (alkane) leaves it orange.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An addition reaction gives a single product: nothing else forms.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Alkenes add bromine (no catalyst), hydrogen (nickel catalyst, giving an alkane) and steam (acid catalyst, giving an alcohol) across the $\\ce{C=C}$ bond, e.g. $\\ce{C2H4(g) + H2(g) -> C2H6(g)}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling alkenes saturated. Saturated means only single carbon–carbon bonds; the $\\ce{C=C}$ bond makes alkenes unsaturated.",
+    "Giving only \"high temperature\" as the condition for cracking. It needs a catalyst as well.",
+    "Thinking every product of cracking decolourises aqueous bromine. Only the alkenes do; smaller alkanes and hydrogen leave it orange.",
+    "Getting the colours the wrong way round. Aqueous bromine starts orange and an alkene makes it colourless, not the other way.",
+    "Extended: giving a second product, such as hydrogen bromide, for an alkene and bromine. That happens in substitution; addition gives one product only.",
+    "Extended: leaving the double bond in the product of an addition reaction. It becomes a single bond, with the new atoms on its two carbons."
+  ],
+  "examTips": [
+    "\"Describe\" the bromine test with the reagent, the colour before and the colour after: aqueous bromine, orange to colourless. For an alkane, write \"stays orange\" or \"no change\".",
+    "For \"Describe the reasons for cracking\", give two separate points: demand for short-chain fractions is greater than supply, and cracking makes alkenes (for polymers) or hydrogen.",
+    "Extended: when you draw the product of an addition reaction, check that every carbon has 4 bonds and the new atoms sit on the two carbons that had the double bond."
+  ],
+  "readingMinutes": 24
+}

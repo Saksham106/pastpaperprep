@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "3.3.1",
+  "slug": "moles-masses-and-gas-volumes",
+  "title": "Moles, masses and gas volumes",
+  "level": "Extended",
+  "topic": 3,
+  "summary": "A [[mole|mole]] is the chemist's counting unit: $6.02 \\times 10^{23}$ [[particle|particles]]. Moles link the mass you weigh, the number of particles and the volume of a [[gas|gas]]. With a [[balanced-equation|balanced equation]], they tell you how much [[product|product]] forms and which [[reactant|reactant]] runs out first.",
+  "goals": [
+    {
+      "text": "State what a mole is, and use the [[avogadro-constant|Avogadro constant]] to count atoms, ions or molecules.",
+      "bullets": [
+        "3.3.1-2",
+        "3.3.1-3"
+      ]
+    },
+    {
+      "text": "Use $n = \\frac{m}{M}$ to find an amount in moles, a mass, a [[molar-mass|molar mass]] or a relative mass.",
+      "bullets": [
+        "3.3.1-3"
+      ]
+    },
+    {
+      "text": "Change between moles and gas volumes, using $24\\ \\text{dm}^3$ per mole at r.t.p.",
+      "bullets": [
+        "3.3.1-4"
+      ]
+    },
+    {
+      "text": "Calculate reacting masses and gas volumes from a balanced equation.",
+      "bullets": [
+        "3.3.1-5"
+      ]
+    },
+    {
+      "text": "Find the [[limiting-reactant|limiting reactant]] and use it to work out the maximum amount of product.",
+      "bullets": [
+        "3.3.1-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1",
+    "3.1",
+    "3.2"
+  ],
+  "papers": [
+    "P2",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "mole calculations",
+    "Avogadro constant",
+    "n = m/M",
+    "molar gas volume 24 dm3",
+    "reacting masses",
+    "limiting reactant"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mr-aluminium-nitrate",
+      "prompt": "What is the [[relative-formula-mass|relative formula mass]] of aluminium nitrate, $\\ce{Al(NO3)3}$?",
+      "hint": "The 3 after the bracket multiplies everything inside it.",
+      "options": [
+        {
+          "text": "$213$",
+          "correct": true
+        },
+        {
+          "text": "$89$",
+          "correct": false
+        },
+        {
+          "text": "$185$",
+          "correct": false
+        },
+        {
+          "text": "$117$",
+          "correct": false
+        }
+      ],
+      "explain": "One Al, three N and nine O: $27 + 3 \\times 14 + 9 \\times 16 = 213$. $89$ ignores the bracket, $185$ triples only the oxygen and $117$ triples only the nitrogen. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "27 + 3*(14 + 3*16)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-copper-oxide-proportion",
+      "prompt": "$64\\ \\text{g}$ of copper reacts with oxygen to make $80\\ \\text{g}$ of copper(II) oxide. What mass of copper(II) oxide forms from $16\\ \\text{g}$ of copper?",
+      "hint": "What fraction of $64\\ \\text{g}$ is $16\\ \\text{g}$?",
+      "options": [
+        {
+          "text": "$20\\ \\text{g}$",
+          "correct": true
+        },
+        {
+          "text": "$12.8\\ \\text{g}$",
+          "correct": false
+        },
+        {
+          "text": "$32\\ \\text{g}$",
+          "correct": false
+        },
+        {
+          "text": "$1280\\ \\text{g}$",
+          "correct": false
+        }
+      ],
+      "explain": "$16\\ \\text{g}$ is a quarter of $64\\ \\text{g}$, so it makes a quarter of $80\\ \\text{g}$: $20\\ \\text{g}$. $12.8\\ \\text{g}$ turns the ratio upside down ($16 \\times \\frac{64}{80}$), $32\\ \\text{g}$ adds the $16\\ \\text{g}$ of oxygen from the first reaction, and $1280\\ \\text{g}$ multiplies $16$ by $80$. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "16*80/64",
+        "unit": "g"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ethanol-atoms",
+      "prompt": "How many atoms are there in one molecule of ethanol, $\\ce{C2H5OH}$?",
+      "hint": "Add up the carbon, hydrogen and oxygen atoms. Hydrogen appears in two places.",
+      "answer": {
+        "value": 9,
+        "tolerance": 0
+      },
+      "explain": "2 carbon, $5 + 1 = 6$ hydrogen and 1 oxygen: $2 + 6 + 1 = 9$ atoms. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2 + 5 + 1 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "mole",
+      "heading": "Counting particles: the mole",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[particle|Particles]] are far too small to count one by one. So chemists count them in bundles, the way eggs are sold by the dozen. The chemist's bundle is the [[mole|mole]]."
+        },
+        {
+          "type": "definition",
+          "term": "mole",
+          "statement": "Chemists measure [[amount-of-substance|amount of substance]] in moles (symbol mol). One mole of any substance contains $6.02 \\times 10^{23}$ particles.",
+          "plain": "A mole is a number of things, like a dozen, but a very much bigger number."
+        },
+        {
+          "type": "text",
+          "text": "The number $6.02 \\times 10^{23}$ is the [[avogadro-constant|Avogadro constant]]. Learn it: some questions give it, but not all."
+        },
+        {
+          "type": "text",
+          "text": "Say which particle you count. One mole of $\\ce{H2O}$ molecules holds 2 mol of hydrogen atoms and 1 mol of oxygen atoms."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{number of particles} = \\text{amount (mol)} \\times 6.02 \\times 10^{23}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "To go the other way, from particles to moles, divide by $6.02 \\times 10^{23}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-ammonia-molecules",
+          "question": "A flask contains $0.350$ mol of ammonia, $\\ce{NH3}$. Calculate the number of ammonia molecules in the flask.",
+          "steps": [
+            "The particles are $\\ce{NH3}$ molecules, so multiply the amount by the Avogadro constant.",
+            "$0.350 \\times 6.02 \\times 10^{23} = 2.107 \\times 10^{23}$",
+            "Round to 3 significant figures, the same as $0.350$."
+          ],
+          "answer": "$\\text{number of molecules} \\approx 2.11 \\times 10^{23}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "0.350*6.02*10**23",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-propane-atoms",
+          "question": "A small gas canister holds $0.0400$ mol of propane, $\\ce{C3H8}$. Calculate the total number of atoms in the propane.",
+          "steps": [
+            "Count the atoms in one molecule: 3 carbon and 8 hydrogen, so 11 atoms.",
+            "Amount of atoms: $11 \\times 0.0400 = 0.440$ mol.",
+            "Number of atoms: $0.440 \\times 6.02 \\times 10^{23} = 2.6488 \\times 10^{23}$, which is $2.65 \\times 10^{23}$ to 3 significant figures."
+          ],
+          "answer": "$\\text{number of atoms} \\approx 2.65 \\times 10^{23}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "11*0.0400*6.02*10**23",
+            "sf": 3
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Stopping at the number of molecules when the question asks for atoms. Multiply by the atoms in one molecule: there are 3 in each $\\ce{H2O}$."
+        },
+        {
+          "type": "check",
+          "id": "check-argon-moles",
+          "prompt": "A balloon holds $9.03 \\times 10^{22}$ atoms of argon. How many moles of argon is this? Give your answer to 3 significant figures.",
+          "hint": "Going from particles to moles, divide by the Avogadro constant.",
+          "answer": {
+            "value": 0.15,
+            "tolerance": 0.0005
+          },
+          "explain": "$\\frac{9.03 \\times 10^{22}}{6.02 \\times 10^{23}} = 0.150$ mol. Multiplying instead gives $5.44 \\times 10^{46}$, which is far too many moles.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9.03*10**22/(6.02*10**23)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-magnesium-chloride-ions",
+          "prompt": "How many ions are there in $0.200$ mol of magnesium chloride, $\\ce{MgCl2}$?",
+          "hint": "Count the ions in one formula unit first.",
+          "options": [
+            {
+              "text": "$\\approx 3.61 \\times 10^{23}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 1.20 \\times 10^{23}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 2.41 \\times 10^{23}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 9.03 \\times 10^{24}$",
+              "correct": false
+            }
+          ],
+          "explain": "One $\\ce{MgCl2}$ holds one $\\ce{Mg^2+}$ ion and two $\\ce{Cl-}$ ions, 3 ions in all. So there are $3 \\times 0.200 = 0.600$ mol of ions, and $0.600 \\times 6.02 \\times 10^{23} = 3.61 \\times 10^{23}$. $1.20 \\times 10^{23}$ counts formula units, not ions; $2.41 \\times 10^{23}$ counts only the chloride ions; $9.03 \\times 10^{24}$ divides by $0.200$ instead of multiplying.",
+          "verify": {
+            "kind": "standard-form",
+            "truth": "3*0.200*6.02*10**23",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "mass-and-moles",
+      "heading": "Moles from mass",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can't count particles, but you can weigh them. The [[molar-mass|molar mass]] links a mass to an amount in moles."
+        },
+        {
+          "type": "definition",
+          "term": "molar mass",
+          "statement": "The molar mass, $M$, of a substance is the mass of one mole of it, in g/mol. It has the same number as the substance's $A_\\text{r}$ (for atoms) or $M_\\text{r}$.",
+          "plain": "How many grams one mole of the substance weighs."
+        },
+        {
+          "type": "text",
+          "text": "Carbon has a [[relative-atomic-mass|relative atomic mass]] of 12, so its molar mass is $12\\ \\text{g/mol}$. Carbon dioxide, $\\ce{CO2}$, has $M_\\text{r} = 12 + 2 \\times 16 = 44$, so its molar mass is $44\\ \\text{g/mol}$."
+        },
+        {
+          "type": "formula",
+          "tex": "n = \\dfrac{m}{M}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $n$ is the [[amount-of-substance|amount of substance]] in mol, $m$ is the mass in g and $M$ is the molar mass in g/mol."
+        },
+        {
+          "type": "text",
+          "text": "Rearrange it to find the other two: $m = n \\times M$ and $M = \\dfrac{m}{n}$. A molar mass you calculate gives you the $A_\\text{r}$ or $M_\\text{r}$ too: same number, no unit."
+        },
+        {
+          "type": "example",
+          "id": "ex-aluminium-oxide-moles",
+          "question": "Calculate the amount, in mol, of aluminium oxide, $\\ce{Al2O3}$, in $5.10\\ \\text{g}$ of the powder.",
+          "steps": [
+            "Work out $M_\\text{r}$ from the Periodic Table: $2 \\times 27 + 3 \\times 16 = 102$, so $M = 102\\ \\text{g/mol}$.",
+            "Substitute into $n = \\frac{m}{M}$: $n = \\frac{5.10}{102} = 0.0500$.",
+            "Give the unit, mol."
+          ],
+          "answer": "$n = 0.0500\\ \\text{mol}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "5.10/(2*27 + 3*16)",
+            "unit": "mol"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-find-ar-metal",
+          "question": "A sample of a metal, X, has a mass of $2.34\\ \\text{g}$. It contains $0.0600$ mol of X atoms. Calculate the relative atomic mass of X.",
+          "steps": [
+            "Rearrange $n = \\frac{m}{M}$ to $M = \\frac{m}{n}$.",
+            "$M = \\frac{2.34}{0.0600} = 39.0\\ \\text{g/mol}$.",
+            "$A_\\text{r}$ is the same number as the molar mass, with no unit.",
+            "Sense check: the Periodic Table gives potassium an $A_\\text{r}$ of 39, so X could be potassium."
+          ],
+          "answer": "$A_\\text{r} = 39.0$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2.34/0.0600"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Giving $M_\\text{r}$ a unit, or leaving the unit off a molar mass. $M_\\text{r}(\\ce{CO2}) = 44$, but the molar mass of $\\ce{CO2}$ is $44\\ \\text{g/mol}$."
+        },
+        {
+          "type": "check",
+          "id": "check-copper-sulfate-mass",
+          "prompt": "What is the mass of $0.0250$ mol of copper(II) sulfate, $\\ce{CuSO4}$? Give your answer in g to 3 significant figures.",
+          "hint": "Rearrange $n = \\frac{m}{M}$ to make the mass the subject.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0.005
+          },
+          "explain": "$M_\\text{r} = 64 + 32 + 4 \\times 16 = 160$, so $m = 0.0250 \\times 160 = 4.00\\ \\text{g}$. Dividing instead, $\\frac{0.0250}{160}$, gives a tiny mass of $0.000156\\ \\text{g}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.0250*(64 + 32 + 4*16)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-dioxide-molecules",
+          "prompt": "How many molecules are there in $13.2\\ \\text{g}$ of carbon dioxide, $\\ce{CO2}$?",
+          "hint": "Go from mass to moles first, then from moles to molecules.",
+          "options": [
+            {
+              "text": "$\\approx 1.81 \\times 10^{23}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 2.84 \\times 10^{23}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 5.42 \\times 10^{23}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 7.95 \\times 10^{24}$",
+              "correct": false
+            }
+          ],
+          "explain": "$M_\\text{r} = 12 + 2 \\times 16 = 44$, so $n = \\frac{13.2}{44} = 0.300$ mol, and $0.300 \\times 6.02 \\times 10^{23} = 1.81 \\times 10^{23}$ molecules. $2.84 \\times 10^{23}$ uses $M_\\text{r} = 28$ (only one oxygen), $5.42 \\times 10^{23}$ counts atoms, not molecules, and $7.95 \\times 10^{24}$ skips the division by $M$.",
+          "verify": {
+            "kind": "standard-form",
+            "truth": "13.2/(12 + 2*16)*6.02*10**23",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "gas-volumes",
+      "heading": "Gas volumes and reacting masses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[gas|gas]] the particles are far apart, so at a given temperature and [[pressure|pressure]] its volume depends on how many particles there are, not their size."
+        },
+        {
+          "type": "definition",
+          "term": "molar gas volume",
+          "statement": "The space taken up by one mole of a gas. It is the same for every gas: $24\\ \\text{dm}^3$ ($24\\,000\\ \\text{cm}^3$) at [[room-temperature-and-pressure|room temperature and pressure]], r.t.p.",
+          "plain": "At room conditions, a mole of hydrogen and a mole of carbon dioxide fill the same space."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{volume of gas at r.t.p. (dm}^3\\text{)} = \\text{amount (mol)} \\times 24",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Every paper prints this value under the Periodic Table. Use it only for gases at r.t.p."
+        },
+        {
+          "type": "text",
+          "text": "For a volume in $\\text{cm}^3$, use $24\\,000$ in place of 24, because $1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3$."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-1-mole-map",
+          "alt": "A map with amount in moles in a box at the centre. To its left, a box for mass in grams: an arrow from mass to amount is labelled divide by molar mass, and an arrow back is labelled multiply by molar mass. To its right, a box for number of particles: an arrow from amount to particles is labelled multiply by 6.02 times 10 to the 23, and an arrow back is labelled divide by 6.02 times 10 to the 23. Below it, a box for volume of gas at r.t.p. in cubic decimetres: an arrow down from amount is labelled multiply by 24, and an arrow back up is labelled divide by 24.",
+          "caption": "Every route between mass, particles and gas volume goes through moles."
+        },
+        {
+          "type": "example",
+          "id": "ex-oxygen-gas-volume",
+          "question": "Calculate the volume, in $\\text{dm}^3$, of $4.00\\ \\text{g}$ of oxygen gas, $\\ce{O2}$, at r.t.p.",
+          "steps": [
+            "Oxygen gas is made of $\\ce{O2}$ molecules, so $M_\\text{r} = 2 \\times 16 = 32$.",
+            "Moles: $n = \\frac{4.00}{32} = 0.125$ mol.",
+            "Volume: $0.125 \\times 24 = 3.00\\ \\text{dm}^3$."
+          ],
+          "answer": "$\\text{volume of oxygen} = 3.00\\ \\text{dm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4.00/(2*16)*24",
+            "unit": "dm^3"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Using 16 as the $M_\\text{r}$ of oxygen gas. Oxygen, hydrogen, nitrogen and chlorine gases are made of two-atom molecules: $M_\\text{r}(\\ce{O2}) = 32$ and $M_\\text{r}(\\ce{Cl2}) = 71$."
+        },
+        {
+          "type": "check",
+          "id": "check-unknown-gas-mr",
+          "prompt": "$0.320\\ \\text{g}$ of an unknown gas fills $120\\ \\text{cm}^3$ at r.t.p. What is the $M_\\text{r}$ of the gas?",
+          "hint": "Find the moles from the volume first, then use $M = \\frac{m}{n}$.",
+          "options": [
+            {
+              "text": "$64$",
+              "correct": true
+            },
+            {
+              "text": "$0.064$",
+              "correct": false
+            },
+            {
+              "text": "$0.0156$",
+              "correct": false
+            },
+            {
+              "text": "$2.67$",
+              "correct": false
+            }
+          ],
+          "explain": "Moles $= \\frac{120}{24\\,000} = 0.00500$ mol, so $M = \\frac{0.320}{0.00500} = 64\\ \\text{g/mol}$ and $M_\\text{r} = 64$. That matches sulfur dioxide, $\\ce{SO2}$: $32 + 2 \\times 16 = 64$. Dividing $120$ by 24 instead of $24\\,000$ gives 5.00 mol and $M_\\text{r} = 0.064$, smaller than any gas. $0.0156$ turns $\\frac{m}{n}$ upside down, and $2.67$ divides the mass by the volume in $\\text{dm}^3$ without finding moles.",
+          "verify": {
+            "kind": "exact",
+            "truth": "0.320/(120/24000)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Every gas has the same molar volume, so gas volumes at r.t.p. react in the same ratio as the moles in the equation. In $\\ce{2H2(g) + O2(g) -> 2H2O(l)}$, $20\\ \\text{cm}^3$ of hydrogen reacts with $10\\ \\text{cm}^3$ of oxygen."
+        },
+        {
+          "type": "text",
+          "text": "1. To find a reacting mass or gas volume, first find the moles of the substance you know: mass ÷ molar mass, or, for a gas, volume ÷ 24."
+        },
+        {
+          "type": "text",
+          "text": "2. Use the [[balanced-equation|balanced equation]] to find the moles of the substance you want. The numbers in front of the formulae give the mole ratio."
+        },
+        {
+          "type": "text",
+          "text": "3. Turn those moles into what the question asks for: mass $= n \\times M$, or gas volume $= n \\times 24\\ \\text{dm}^3$."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-from-iron-oxide",
+          "question": "In a blast furnace, carbon monoxide reduces iron(III) oxide: $\\ce{Fe2O3(s) + 3CO(g) -> 2Fe(l) + 3CO2(g)}$. Calculate the mass of iron that forms from $40.0\\ \\text{g}$ of iron(III) oxide.",
+          "steps": [
+            "Moles of what you know: $M_\\text{r}(\\ce{Fe2O3}) = 2 \\times 56 + 3 \\times 16 = 160$, so $n = \\frac{40.0}{160} = 0.250$ mol.",
+            "Mole ratio: 1 mol of $\\ce{Fe2O3}$ gives 2 mol of $\\ce{Fe}$, so moles of iron $= 2 \\times 0.250 = 0.500$ mol.",
+            "Mass of iron $= 0.500 \\times 56 = 28.0\\ \\text{g}$.",
+            "Sense check: iron is $\\frac{112}{160}$, or 70%, of the mass of $\\ce{Fe2O3}$, and 70% of $40.0\\ \\text{g}$ is $28.0\\ \\text{g}$."
+          ],
+          "answer": "$\\text{mass of iron} = 28.0\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "40.0/(2*56 + 3*16)*2*56",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-oxygen-from-hydrogen-peroxide",
+          "question": "Hydrogen peroxide decomposes when a catalyst is added: $\\ce{2H2O2(aq) -> 2H2O(l) + O2(g)}$. A solution contains $6.80\\ \\text{g}$ of hydrogen peroxide. Calculate the volume of oxygen, in $\\text{cm}^3$ at r.t.p., that it gives.",
+          "steps": [
+            "Moles of what you know: $M_\\text{r}(\\ce{H2O2}) = 2 \\times 1 + 2 \\times 16 = 34$, so $n = \\frac{6.80}{34} = 0.200$ mol.",
+            "Mole ratio: 2 mol of $\\ce{H2O2}$ give 1 mol of $\\ce{O2}$, so moles of oxygen $= \\frac{0.200}{2} = 0.100$ mol.",
+            "The volume is wanted in $\\text{cm}^3$, so use $24\\,000$: $0.100 \\times 24\\,000 = 2400\\ \\text{cm}^3$ (or $2.40\\ \\text{dm}^3$)."
+          ],
+          "answer": "$\\text{volume of oxygen} = 2400\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "6.80/(2*1 + 2*16)/2*24000",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In practical papers the gas from a reaction is often collected in a gas syringe and read in $\\text{cm}^3$. To get the moles of a gas at r.t.p., divide its volume by $24\\,000$, not by 24."
+        },
+        {
+          "type": "check",
+          "id": "check-zinc-from-hydrogen",
+          "prompt": "Zinc reacts with excess dilute sulfuric acid: $\\ce{Zn(s) + H2SO4(aq) -> ZnSO4(aq) + H2(g)}$. A gas syringe collects $96.0\\ \\text{cm}^3$ of hydrogen at r.t.p. What mass of zinc reacted?",
+          "hint": "Find the moles of hydrogen first, then use the mole ratio.",
+          "options": [
+            {
+              "text": "$0.260\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$260\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$0.00800\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$0.00400\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "Moles of hydrogen $= \\frac{96.0}{24\\,000} = 0.00400$ mol. The ratio is 1 : 1, so 0.00400 mol of zinc reacted. Its molar mass is $65\\ \\text{g/mol}$, so the mass is $0.00400 \\times 65 = 0.260\\ \\text{g}$. Dividing by 24 instead of $24\\,000$ gives 4.00 mol and $260\\ \\text{g}$. $0.00800\\ \\text{g}$ is the mass of the hydrogen, and $0.00400$ is the moles, not a mass.",
+          "verify": {
+            "kind": "exact",
+            "truth": "96.0/24000*65",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aluminium-oxide-mass",
+          "prompt": "Aluminium burns in oxygen: $\\ce{4Al(s) + 3O2(g) -> 2Al2O3(s)}$. What mass of aluminium oxide forms when $5.40\\ \\text{g}$ of aluminium burns completely? Give your answer in g to 3 significant figures.",
+          "hint": "Use the mole ratio of aluminium to aluminium oxide from the equation.",
+          "answer": {
+            "value": 10.2,
+            "tolerance": 0.05
+          },
+          "explain": "Moles of aluminium $= \\frac{5.40}{27} = 0.200$ mol. 4 mol of Al give 2 mol of $\\ce{Al2O3}$, so $\\frac{0.200}{2} = 0.100$ mol forms. $M_\\text{r}(\\ce{Al2O3}) = 102$, so the mass is $0.100 \\times 102 = 10.2\\ \\text{g}$. Leaving out the ratio gives $20.4\\ \\text{g}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5.40/27*2/4*(2*27 + 3*16)",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "limiting",
+      "heading": "Limiting reactants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reactants are often not mixed in the exact ratio of the equation. Then one of them runs out first: it is the [[limiting-reactant|limiting reactant]]. The other reactant is in excess, so some of it is left over."
+        },
+        {
+          "type": "text",
+          "text": "Each sandwich needs 2 slices of bread and 1 slice of cheese. With 10 slices of bread and 8 of cheese, you make only 5 sandwiches: the bread limits you, and 3 slices of cheese are left."
+        },
+        {
+          "type": "result",
+          "statement": "The amount of [[product|product]] depends only on the limiting reactant.",
+          "why": "Once the limiting reactant is used up, the reaction stops, however much of the other reactant is left."
+        },
+        {
+          "type": "text",
+          "text": "1. Work out the moles of each [[reactant|reactant]]."
+        },
+        {
+          "type": "text",
+          "text": "2. Use the equation to find how much of one reactant is needed to react with all of the other. If there isn't that much, it is the limiting reactant."
+        },
+        {
+          "type": "text",
+          "text": "3. Use the moles of the limiting reactant, and the mole ratio, to calculate the product."
+        },
+        {
+          "type": "mistake",
+          "text": "Choosing the reactant with the smaller mass, or the smaller number of moles, as the limiting one. Compare the moles you have with the ratio in the equation."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-chlorine-limiting",
+          "question": "$5.60\\ \\text{g}$ of iron is heated with $7.10\\ \\text{g}$ of chlorine: $\\ce{2Fe(s) + 3Cl2(g) -> 2FeCl3(s)}$. Calculate the maximum mass of iron(III) chloride that can form.",
+          "steps": [
+            "Moles of each: iron, $\\frac{5.60}{56} = 0.100$ mol; chlorine, $M_\\text{r}(\\ce{Cl2}) = 71$, so $\\frac{7.10}{71} = 0.100$ mol.",
+            "2 mol of Fe react with 3 mol of $\\ce{Cl2}$, so 0.100 mol of iron needs $0.100 \\times \\frac{3}{2} = 0.150$ mol of chlorine. There is only 0.100 mol, so chlorine is the limiting reactant and iron is in excess.",
+            "Use the chlorine: 3 mol of $\\ce{Cl2}$ give 2 mol of $\\ce{FeCl3}$, so moles of $\\ce{FeCl3} = 0.100 \\times \\frac{2}{3} = 0.0667$ mol. Keep the unrounded value in your calculator.",
+            "$M_\\text{r}(\\ce{FeCl3}) = 56 + 3 \\times 35.5 = 162.5$, so the mass is $0.06667 \\times 162.5 = 10.83\\ \\text{g}$, or $10.8\\ \\text{g}$ to 3 significant figures."
+          ],
+          "answer": "$\\text{mass of iron(III) chloride} \\approx 10.8\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "Min(5.60/56/2, 7.10/(2*35.5)/3)*2*(56 + 3*35.5)",
+            "sf": 3,
+            "unit": "g"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-acid-hydrogen",
+          "question": "$2.80\\ \\text{g}$ of iron powder is added to dilute hydrochloric acid that contains $0.0700$ mol of $\\ce{HCl}$: $\\ce{Fe(s) + 2HCl(aq) -> FeCl2(aq) + H2(g)}$. Calculate the maximum volume of hydrogen, in $\\text{cm}^3$ at r.t.p.",
+          "steps": [
+            "Moles of each: iron, $\\frac{2.80}{56} = 0.0500$ mol; hydrochloric acid, 0.0700 mol (given).",
+            "0.0500 mol of iron needs $2 \\times 0.0500 = 0.100$ mol of $\\ce{HCl}$. There is only 0.0700 mol, so the acid is the limiting reactant.",
+            "2 mol of $\\ce{HCl}$ give 1 mol of $\\ce{H2}$, so moles of hydrogen $= \\frac{0.0700}{2} = 0.0350$ mol.",
+            "Volume $= 0.0350 \\times 24\\,000 = 840\\ \\text{cm}^3$."
+          ],
+          "answer": "$\\text{volume of hydrogen} = 840\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Min(2.80/56, 0.0700/2)*24000",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 2 multiple-choice question, one wrong option is often the answer you get from the reactant in excess. Find the limiting reactant before you calculate the product."
+        },
+        {
+          "type": "check",
+          "id": "check-water-from-hydrogen",
+          "prompt": "$4.00\\ \\text{g}$ of hydrogen, $\\ce{H2}$, is exploded with $16.0\\ \\text{g}$ of oxygen, $\\ce{O2}$: $\\ce{2H2(g) + O2(g) -> 2H2O(l)}$. What is the maximum mass of water that forms?",
+          "hint": "Work out the moles of each reactant first.",
+          "options": [
+            {
+              "text": "$18.0\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$36.0\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$20.0\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$9.00\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "Moles of hydrogen $= \\frac{4.00}{2} = 2.00$ mol and moles of oxygen $= \\frac{16.0}{32} = 0.500$ mol. 2.00 mol of hydrogen would need 1.00 mol of oxygen, so oxygen is limiting. It gives $2 \\times 0.500 = 1.00$ mol of water, which is $1.00 \\times 18 = 18.0\\ \\text{g}$. $36.0\\ \\text{g}$ comes from using the hydrogen (or $M_\\text{r} = 16$ for oxygen), $20.0\\ \\text{g}$ assumes all of both gases turns into water, and $9.00\\ \\text{g}$ misses the 1 : 2 ratio of oxygen to water.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Min(4.00/2/2, 16.0/32)*2*(2*1 + 16)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-methane-gas-left",
+          "prompt": "$50\\ \\text{cm}^3$ of methane is burned in $150\\ \\text{cm}^3$ of oxygen: $\\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}$. All volumes are measured at r.t.p. What is the total volume of gas at the end?",
+          "hint": "Gas volumes react in the same ratio as moles. Find which gas runs out first.",
+          "options": [
+            {
+              "text": "$100\\ \\text{cm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$50\\ \\text{cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$150\\ \\text{cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$200\\ \\text{cm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "$50\\ \\text{cm}^3$ of methane needs $2 \\times 50 = 100\\ \\text{cm}^3$ of oxygen, so methane is limiting and $50\\ \\text{cm}^3$ of oxygen is left over. The methane makes $50\\ \\text{cm}^3$ of carbon dioxide. Water is a liquid at r.t.p., so the gas at the end is $50 + 50 = 100\\ \\text{cm}^3$. $50\\ \\text{cm}^3$ forgets the left-over oxygen. $150\\ \\text{cm}^3$ reacts the gases 1 : 1, leaving $100\\ \\text{cm}^3$ of oxygen. $200\\ \\text{cm}^3$ counts the $100\\ \\text{cm}^3$ of water as a gas.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(150 - 2*50) + 50",
+            "unit": "cm^3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "One mole of any substance contains $6.02 \\times 10^{23}$ particles (atoms, ions or molecules: say which). This number is the Avogadro constant.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{number of particles} = \\text{amount (mol)} \\times 6.02 \\times 10^{23}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Amount (mol) $=$ mass (g) ÷ molar mass (g/mol), or $n = \\frac{m}{M}$. The molar mass has the same number as $A_\\text{r}$ or $M_\\text{r}$, which have no unit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "One mole of any gas occupies $24\\ \\text{dm}^3$ ($24\\,000\\ \\text{cm}^3$) at r.t.p. Use it only for gases at r.t.p.: volume ($\\text{dm}^3$) $=$ moles $\\times 24$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Reacting masses and gas volumes: moles of the substance you know, then the mole ratio from the balanced equation, then mass ($n \\times M$) or gas volume at r.t.p. ($n \\times 24\\ \\text{dm}^3$).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "When reactants are not in the equation's ratio, the limiting reactant runs out first and alone decides the amount of product. Find it by comparing moles with the mole ratio, not by comparing masses.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the mole ratio. In $\\ce{2H2O2(aq) -> 2H2O(l) + O2(g)}$, 2 mol of hydrogen peroxide give only 1 mol of oxygen, so halve the moles.",
+    "Using the reactant in excess to calculate the product. Find the limiting reactant first: only it decides how much product forms.",
+    "Dividing a gas volume in $\\text{cm}^3$ by 24. At r.t.p., divide by $24\\,000$, or change $\\text{cm}^3$ to $\\text{dm}^3$ first.",
+    "Using $24\\ \\text{dm}^3$ per mole for a solid or a liquid, such as water at r.t.p. The molar gas volume is for gases only."
+  ],
+  "examTips": [
+    "\"Calculate\" a reacting mass or volume: show the moles you start from, the mole ratio from the equation, then the answer with its unit. Each step can earn credit even if the final number slips.",
+    "Give answers to 3 significant figures (fewer if the data have fewer), with the unit: mol, g, $\\text{dm}^3$ or $\\text{cm}^3$. Keep unrounded values in your calculator until the last step.",
+    "\"State\" the Avogadro constant as $6.02 \\times 10^{23}$. The Periodic Table in the theory papers prints the $24\\ \\text{dm}^3$ molar gas volume at r.t.p., but the Avogadro constant is not always given."
+  ],
+  "readingMinutes": 26
+}

@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "5.1",
+  "slug": "exothermic-and-endothermic-reactions",
+  "title": "Exothermic and endothermic reactions",
+  "level": "Core",
+  "topic": 5,
+  "summary": "Reactions move [[thermal-energy|thermal energy]]. An [[exothermic-reaction|exothermic reaction]] gives it out, so its surroundings warm up; an [[endothermic-reaction|endothermic reaction]] takes it in, so its surroundings cool down. A [[reaction-pathway-diagram|reaction pathway diagram]] compares the energy of the [[reactant|reactants]] and [[product|products]] to show which. Extended adds the [[enthalpy-change|enthalpy change]] $\\Delta H$, [[activation-energy|activation energy]] and calculations with [[bond-energy|bond energies]].",
+  "goals": [
+    {
+      "text": "Say which way thermal energy moves in exothermic and endothermic reactions, and what happens to the temperature of the surroundings.",
+      "bullets": [
+        "5.1-1",
+        "5.1-2"
+      ]
+    },
+    {
+      "text": "Read a reaction pathway diagram to decide whether a reaction is exothermic or endothermic.",
+      "bullets": [
+        "5.1-3"
+      ]
+    },
+    {
+      "text": "Link the sign of $\\Delta H$ to exothermic and endothermic reactions.",
+      "bullets": [
+        "5.1-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Define $E_\\text{a}$, and draw fully labelled pathway diagrams that show $\\Delta H$ and $E_\\text{a}$.",
+      "bullets": [
+        "5.1-5",
+        "5.1-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain $\\Delta H$ in terms of breaking and making bonds, and calculate it from bond energies.",
+      "bullets": [
+        "5.1-7",
+        "5.1-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.5",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "exothermic and endothermic",
+    "energy level diagram",
+    "reaction profile",
+    "activation energy",
+    "bond energy calculation",
+    "enthalpy change delta H"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-zinc-products",
+      "prompt": "For the reaction zinc + hydrochloric acid → zinc chloride + hydrogen, which substances are the products?",
+      "hint": "Decide which side of the arrow the products are written on.",
+      "options": [
+        {
+          "text": "zinc chloride and hydrogen",
+          "correct": true
+        },
+        {
+          "text": "zinc and hydrochloric acid",
+          "correct": false
+        },
+        {
+          "text": "zinc and zinc chloride",
+          "correct": false
+        },
+        {
+          "text": "hydrochloric acid and hydrogen",
+          "correct": false
+        }
+      ],
+      "explain": "Products are the new substances, on the right of the arrow. Zinc and hydrochloric acid are the [[reactant|reactants]]. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "zinc chloride and hydrogen"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ammonia-bonds",
+      "prompt": "Each ammonia molecule, $\\ce{NH3}$, has a nitrogen atom joined to three hydrogen atoms. How many covalent bonds must break to split two molecules of ammonia into separate atoms?",
+      "hint": "Count the bonds in one molecule first, then think about how many molecules there are.",
+      "options": [
+        {
+          "text": "$6$",
+          "correct": true
+        },
+        {
+          "text": "$3$",
+          "correct": false
+        },
+        {
+          "text": "$8$",
+          "correct": false
+        },
+        {
+          "text": "$4$",
+          "correct": false
+        }
+      ],
+      "explain": "One molecule has 3 N–H bonds, so two molecules have $2 \\times 3 = 6$. Answering 3 forgets the second molecule; 4 counts the atoms in one molecule, not the bonds. Revise it in {{lesson:2.5}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2*3"
+      },
+      "level": "Extended"
+    }
+  ],
+  "sections": [
+    {
+      "id": "exo-endo",
+      "heading": "Giving out or taking in thermal energy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Light a gas burner and you feel heat. Mix some chemicals in a beaker and the beaker can turn icy cold. Reactions transfer thermal energy, either out to their surroundings or in from them."
+        },
+        {
+          "type": "text",
+          "text": "The surroundings are everything around the reacting chemicals: the water they are dissolved in, the container, the thermometer and the air."
+        },
+        {
+          "type": "definition",
+          "term": "exothermic reaction",
+          "statement": "A reaction that gives out thermal energy to its surroundings, so the temperature of the surroundings goes up.",
+          "plain": "It warms things up."
+        },
+        {
+          "type": "definition",
+          "term": "endothermic reaction",
+          "statement": "A reaction in which the chemicals take in thermal energy from their surroundings, so the temperature of the surroundings goes down.",
+          "plain": "It cools things down."
+        },
+        {
+          "type": "text",
+          "text": "Exothermic: burning fuels, neutralisation, and metals reacting with acids. Endothermic: thermal decomposition, such as heating calcium carbonate, and photosynthesis."
+        },
+        {
+          "type": "text",
+          "text": "Some physical changes do the same. Melting and boiling take in thermal energy. Dissolving ammonium nitrate in water takes it in too, so the water gets colder."
+        },
+        {
+          "type": "example",
+          "id": "ex-self-heating-can",
+          "question": "A self-heating can of soup has a sealed inner pot of calcium oxide. Pressing a button lets water reach it: $\\ce{CaO(s) + H2O(l) -> Ca(OH)2(s)}$. The soup gets hot. State whether this reaction is exothermic or endothermic, and explain your answer.",
+          "steps": [
+            "Decide which way the thermal energy moves: into the soup or out of it.",
+            "The soup is part of the surroundings, and it gets hotter."
+          ],
+          "answer": "The reaction is exothermic. Thermal energy is transferred from the reacting chemicals to the surroundings, which include the soup. So the temperature of the soup increases.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "exothermic; thermal energy goes to the surroundings (the soup), whose temperature increases",
+            "requires": [
+              "exothermic",
+              "thermal energy",
+              [
+                "to the surroundings",
+                "to the soup"
+              ],
+              [
+                "temperature of the soup increases",
+                "temperature of the surroundings increases"
+              ]
+            ],
+            "forbids": [
+              "endothermic",
+              "takes in thermal energy",
+              "temperature of the soup decreases"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "In the lab you measure the temperature of the reaction mixture. The water the chemicals are dissolved in is part of the surroundings, so it warms in an exothermic reaction and cools in an endothermic one. Use a polystyrene cup with a lid: it insulates the mixture, so less thermal energy passes to or from the room and the change you measure is more accurate."
+        },
+        {
+          "type": "example",
+          "id": "ex-freezing-beaker",
+          "question": "Solid barium hydroxide and solid ammonium chloride are stirred together in a beaker standing on a wet wooden board. The thermometer reads $20.5\\ °\\text{C}$ at the start and $-15.5\\ °\\text{C}$ at its lowest. The water on the board freezes. Calculate the fall in temperature.",
+          "steps": [
+            "Fall in temperature = starting temperature − lowest temperature.",
+            "The lowest reading is below zero, so subtract a negative number: $20.5 - (-15.5) = 20.5 + 15.5$.",
+            "The temperature fell, so this reaction is endothermic: it took in thermal energy from the beaker, the board and the water on it."
+          ],
+          "answer": "$\\text{fall in temperature} = 20.5 - (-15.5) = 36.0\\ °\\text{C}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "20.5-(-15.5)",
+            "unit": "°C"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Treating a reading below zero as positive. From $20.5\\ °\\text{C}$ to $-15.5\\ °\\text{C}$ is a fall of $36.0\\ °\\text{C}$, not $5.0\\ °\\text{C}$."
+        },
+        {
+          "type": "check",
+          "id": "check-four-mixtures",
+          "prompt": "A student mixes four pairs of solutions in polystyrene cups and records the temperatures in °C. A: 18.5 to 27.0. B: 20.0 to 20.0. C: 21.0 to 14.5. D: 19.5 to 17.0. Which mixture shows the endothermic reaction with the largest temperature change?",
+          "hint": "Find the direction of each change first, then compare the sizes.",
+          "options": [
+            {
+              "text": "mixture C",
+              "correct": true
+            },
+            {
+              "text": "mixture A",
+              "correct": false
+            },
+            {
+              "text": "mixture D",
+              "correct": false
+            }
+          ],
+          "explain": "C falls by $6.5\\ °\\text{C}$, the bigger of the two falls. A changes most ($8.5\\ °\\text{C}$), but it rises, so it is exothermic. D is endothermic but falls only $2.5\\ °\\text{C}$. B shows no temperature change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "mixture C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hand-feels",
+          "prompt": "A student holds a test tube while an endothermic reaction happens inside it. What does the student's hand feel, and why?",
+          "hint": "Decide which way thermal energy moves between the mixture and the hand.",
+          "options": [
+            {
+              "text": "cold, because thermal energy moves from the hand into the mixture",
+              "correct": true
+            },
+            {
+              "text": "cold, because the mixture gives out coldness to the hand",
+              "correct": false
+            },
+            {
+              "text": "warm, because thermal energy moves from the hand into the mixture",
+              "correct": false
+            },
+            {
+              "text": "cold, because thermal energy moves from the mixture into the hand",
+              "correct": false
+            }
+          ],
+          "explain": "The hand is part of the surroundings. The reaction takes in thermal energy from it, so the hand cools. Energy moving into the hand would warm it, and there is no such thing as giving out \"coldness\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "cold, because thermal energy moves from the hand into the mixture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pathway-diagrams",
+      "heading": "Reaction pathway diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[reaction-pathway-diagram|reaction pathway diagram]] plots the energy of the chemicals (vertical axis) against the progress of the reaction (horizontal axis). The [[reactant|reactants]] are on the left and the [[product|products]] on the right."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-pathway-core",
+          "alt": "Two reaction pathway diagrams, each with energy on the vertical axis and progress of reaction on the horizontal axis. In the exothermic one, the reactants line is high on the left, the curve rises to a hump and then falls to a products line lower than the reactants; a downward arrow between the two levels is labelled energy given out. In the endothermic one, the reactants line is low, the curve rises to a hump and falls to a products line higher than the reactants; an upward arrow between the levels is labelled energy taken in.",
+          "caption": "Compare where the products end up with where the reactants start."
+        },
+        {
+          "type": "text",
+          "text": "Products lower than reactants: the chemicals have lost energy to the surroundings. The reaction is exothermic, and the surroundings get warmer."
+        },
+        {
+          "type": "text",
+          "text": "Products higher than reactants: the chemicals have gained energy from the surroundings. The reaction is endothermic, and the surroundings get colder."
+        },
+        {
+          "type": "text",
+          "text": "The hump in the middle does not decide the type. Compare only the start and the end."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading a downward arrow on a pathway diagram as the temperature falling. It shows the energy of the chemicals falling: that energy goes to the surroundings, which get warmer."
+        },
+        {
+          "type": "example",
+          "id": "ex-nitrogen-monoxide",
+          "question": "In a car engine, nitrogen and oxygen react to form nitrogen monoxide. The reaction pathway diagram is shown below. (a) State whether the reaction is exothermic or endothermic. (b) State what happens to the temperature of the surroundings. Give a reason for each answer.",
+          "steps": [
+            "(a) Compare the levels: $\\ce{2NO}$ ends higher than $\\ce{N2 + O2}$ starts.",
+            "(b) Energy gained by the chemicals comes from the surroundings."
+          ],
+          "answer": "(a) The products are at a higher energy than the reactants, so energy is taken in during the reaction. The reaction is endothermic. (b) The chemicals gain thermal energy from the surroundings, so the temperature of the surroundings decreases.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) products higher than reactants, so endothermic; (b) thermal energy taken in, so the surroundings' temperature decreases",
+            "requires": [
+              "higher energy than the reactants",
+              "endothermic",
+              "gain thermal energy from the surroundings",
+              "temperature of the surroundings decreases"
+            ],
+            "forbids": [
+              "exothermic",
+              "lower energy than the reactants",
+              "temperature of the surroundings increases"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "5-1-nitrogen-monoxide",
+          "alt": "Reaction pathway diagram for nitrogen reacting with oxygen. The line for N2 plus O2 is low on the energy axis at the left. The curve rises to a hump, then falls to the line for 2NO on the right, which is higher than the starting line."
+        },
+        {
+          "type": "check",
+          "id": "check-cup-warms",
+          "prompt": "When magnesium powder is added to copper(II) sulfate solution in a polystyrene cup, the temperature rises. How would the reaction pathway diagram for this reaction look?",
+          "hint": "Decide which way thermal energy moved, then whether the chemicals end with more or less energy.",
+          "options": [
+            {
+              "text": "the products line is lower than the reactants line",
+              "correct": true
+            },
+            {
+              "text": "the products line is higher than the reactants line",
+              "correct": false
+            },
+            {
+              "text": "the products line is level with the reactants line",
+              "correct": false
+            },
+            {
+              "text": "the curve falls from the reactants with no hump",
+              "correct": false
+            }
+          ],
+          "explain": "The temperature rose, so thermal energy went out to the surroundings and the chemicals ended with less energy: products lower. Products higher would mean the mixture cooled. Pathway curves still have a hump, whatever the type.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the products line is lower than the reactants line"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hump-trap",
+          "prompt": "On a pathway diagram, the curve rises from the reactants to a high peak, then falls to a products line well below the reactants. A student says the reaction is endothermic because the curve goes up first. Which conclusion is correct?",
+          "hint": "Use only the two parts of the diagram that decide the type.",
+          "options": [
+            {
+              "text": "exothermic, because the products are below the reactants",
+              "correct": true
+            },
+            {
+              "text": "endothermic, because the curve rises before it falls",
+              "correct": false
+            },
+            {
+              "text": "endothermic, because the peak is above the products",
+              "correct": false
+            },
+            {
+              "text": "exothermic, because the peak is above the reactants",
+              "correct": false
+            }
+          ],
+          "explain": "Only the start and end levels matter. The products are lower, so energy was given out overall: exothermic. Every pathway curve rises to a peak first, so the rise and the peak tell you nothing about the type.",
+          "verify": {
+            "kind": "choice",
+            "truth": "exothermic, because the products are below the reactants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delta-h-ea",
+      "heading": "Enthalpy change and activation energy",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[enthalpy-change|enthalpy change]], $\\Delta H$ (say \"delta H\"), is the thermal energy transferred during a reaction, usually in kJ/mol."
+        },
+        {
+          "type": "text",
+          "text": "An exothermic reaction gives energy out, so the chemicals lose energy: $\\Delta H$ is negative. An endothermic reaction takes energy in: $\\Delta H$ is positive. Write the $+$ sign: $\\Delta H = +178\\ \\text{kJ/mol}$."
+        },
+        {
+          "type": "definition",
+          "term": "activation energy",
+          "statement": "The activation energy, $E_\\text{a}$, is the minimum energy needed by colliding particles for them to react.",
+          "plain": "Particles that collide with less energy than this just bounce apart."
+        },
+        {
+          "type": "text",
+          "text": "On a pathway diagram, $E_\\text{a}$ is the climb from the reactants up to the top of the hump. Every reaction has one, exothermic or endothermic."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-pathway-labelled",
+          "alt": "Labelled reaction pathway diagram for an exothermic reaction, energy against progress of reaction. An arrow labelled activation energy, Ea, points up from the reactants level to the top of the hump. A dashed line continues the reactants level to the right, and an arrow labelled delta H (negative) points down from it to the products line."
+        },
+        {
+          "type": "text",
+          "text": "To draw one from data: 1. Label the axes energy and progress of reaction. 2. Draw the reactants line, then the products line lower (negative $\\Delta H$) or higher (positive $\\Delta H$)."
+        },
+        {
+          "type": "text",
+          "text": "3. Join them with a curve that rises to a peak above both lines. 4. Draw $E_\\text{a}$ as an arrow from the reactants line up to the peak. Draw $\\Delta H$ as an arrow from the reactants level to the products line, pointing towards the products."
+        },
+        {
+          "type": "example",
+          "id": "ex-thermite",
+          "question": "Aluminium reduces iron(III) oxide: $\\ce{2Al(s) + Fe2O3(s) -> Al2O3(s) + 2Fe(s)}$, $\\Delta H = -852\\ \\text{kJ/mol}$. (a) State what the sign of $\\Delta H$ shows. (b) State whether the products have more or less energy than the reactants. (c) State what happens to the temperature of the surroundings.",
+          "steps": [
+            "(a) Negative $\\Delta H$ means energy leaves the chemicals.",
+            "(b) and (c) follow: the chemicals end with less energy, and that energy goes to the surroundings."
+          ],
+          "answer": "(a) $\\Delta H$ is negative, so the reaction is exothermic. (b) The products are at a lower energy than the reactants. (c) The chemicals give out thermal energy to the surroundings, so the temperature of the surroundings increases.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) negative, so exothermic; (b) products lower in energy; (c) surroundings get hotter",
+            "requires": [
+              "negative",
+              "exothermic",
+              "lower energy than the reactants",
+              "temperature of the surroundings increases"
+            ],
+            "forbids": [
+              "endothermic",
+              "higher energy than the reactants",
+              "temperature of the surroundings decreases"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-calcium-carbonate",
+          "question": "Calcium carbonate decomposes on heating: $\\ce{CaCO3(s) -> CaO(s) + CO2(g)}$. $\\Delta H = +178\\ \\text{kJ/mol}$ and $E_\\text{a} = +205\\ \\text{kJ/mol}$. Draw and label a reaction pathway diagram for this reaction, and describe how you drew it.",
+          "steps": [
+            "$\\Delta H$ is positive, so the products go higher than the reactants.",
+            "$E_\\text{a}$ is bigger than $\\Delta H$, so the peak sits just above the products line.",
+            "Both arrows start at the reactants level and point up."
+          ],
+          "answer": "Label the vertical axis energy and the horizontal axis progress of reaction. Draw the reactants line, $\\ce{CaCO3(s)}$, on the left. Draw the products line, $\\ce{CaO(s) + CO2(g)}$, on the right and higher than the reactants line, because $\\Delta H$ is positive. Join them with a curve that rises to a peak above the products line. Draw an arrow from the reactants line up to the peak, labelled $E_\\text{a} = +205\\ \\text{kJ/mol}$. Draw an arrow from the reactants level up to the products line, labelled $\\Delta H = +178\\ \\text{kJ/mol}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "axes labelled; products above reactants; curve peaks above products; Ea arrow reactants to peak; delta H arrow reactants to products, both upward",
+            "requires": [
+              "energy",
+              "progress of reaction",
+              "higher than the reactants line",
+              "peak above the products line",
+              "from the reactants line up to the peak",
+              "from the reactants level up to the products line"
+            ],
+            "forbids": [
+              "lower than the reactants line",
+              "from the products line up to the peak",
+              "from the peak down"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "5-1-calcium-carbonate",
+          "alt": "The finished diagram for calcium carbonate. CaCO3(s) is on the lower line at the left. The curve rises to a peak, then drops a little to the higher line for CaO(s) plus CO2(g). An upward arrow from the reactants line to the peak is labelled Ea = +205 kJ/mol. An upward arrow from the dashed reactants level to the products line is labelled delta H = +178 kJ/mol.",
+          "caption": "Both arrows start at the reactants level."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-energy-values",
+          "alt": "Reaction pathway diagram with energy in kJ/mol on the vertical axis, marked 0, 90, 250 and 370. The reactants line is at 250. The curve rises to a peak at 370, then falls to the products line at 90."
+        },
+        {
+          "type": "check",
+          "id": "check-read-ea",
+          "prompt": "The diagram shows the energy of the reactants, the top of the curve and the products for a reaction. What is the activation energy of this reaction?",
+          "hint": "Find the two levels that the activation energy arrow joins, then subtract.",
+          "options": [
+            {
+              "text": "$+120\\ \\text{kJ/mol}$",
+              "correct": true
+            },
+            {
+              "text": "$+370\\ \\text{kJ/mol}$",
+              "correct": false
+            },
+            {
+              "text": "$+280\\ \\text{kJ/mol}$",
+              "correct": false
+            },
+            {
+              "text": "$+160\\ \\text{kJ/mol}$",
+              "correct": false
+            }
+          ],
+          "explain": "$E_\\text{a}$ runs from the reactants up to the peak: $370 - 250 = 120\\ \\text{kJ/mol}$. $370$ is the peak's height from zero, $280$ is measured from the products ($370 - 90$), and $160$ is the size of $\\Delta H$ ($250 - 90$).",
+          "verify": {
+            "kind": "exact",
+            "truth": "370-250",
+            "unit": "kJ/mol",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fizz-cools",
+          "prompt": "Ethanoic acid is added to sodium hydrogencarbonate powder in a polystyrene cup. The mixture fizzes and the temperature falls from 22.0 °C to 17.5 °C. Which statement about the reaction is correct?",
+          "hint": "Work out which way thermal energy moved, then what that means for the chemicals.",
+          "options": [
+            {
+              "text": "ΔH is positive, and the products line is above the reactants line",
+              "correct": true
+            },
+            {
+              "text": "ΔH is negative, and the products line is below the reactants line",
+              "correct": false
+            },
+            {
+              "text": "ΔH is positive, and the products line is below the reactants line",
+              "correct": false
+            },
+            {
+              "text": "ΔH is negative, and the products line is above the reactants line",
+              "correct": false
+            }
+          ],
+          "explain": "The mixture cooled, so the chemicals took in thermal energy: endothermic, $\\Delta H$ positive, products higher. The commonest slip is to link the falling temperature with a negative $\\Delta H$, but the sign describes the chemicals, not the thermometer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ΔH is positive, and the products line is above the reactants line"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bond-energies",
+      "heading": "Bond breaking, bond making and bond energies",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a reaction, bonds in the reactants break and new bonds form in the products. Breaking a bond takes energy in, so it is endothermic. Making a bond gives energy out, so it is exothermic."
+        },
+        {
+          "type": "text",
+          "text": "A [[bond-energy|bond energy]] is the energy needed to break one mole of a particular bond, in kJ/mol. The same amount is given out when that bond forms."
+        },
+        {
+          "type": "formula",
+          "tex": "\\Delta H = (\\text{energy taken in breaking bonds in the reactants}) - (\\text{energy given out making bonds in the products})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If making the new bonds gives out more energy than breaking the old ones takes in, $\\Delta H$ is negative and the reaction is exothermic. If breaking takes in more, $\\Delta H$ is positive and it is endothermic."
+        },
+        {
+          "type": "text",
+          "text": "Method: 1. Draw or picture every molecule and list its bonds. 2. Multiply each bond energy by how many of that bond there are, including the numbers in front of formulae. 3. Total the bonds broken and the bonds made. 4. Subtract made from broken, and give the sign and unit."
+        },
+        {
+          "type": "example",
+          "id": "ex-hydrogen-burns",
+          "question": "Hydrogen burns: $\\ce{2H2(g) + O2(g) -> 2H2O(g)}$. Bond energies in kJ/mol: H–H $436$, O=O $498$, O–H $464$. Calculate the enthalpy change.",
+          "steps": [
+            "Bonds broken: two H–H and one O=O: $2 \\times 436 + 498 = 1370\\ \\text{kJ}$.",
+            "Bonds made: each $\\ce{H2O}$ has two O–H bonds, so $\\ce{2H2O}$ has four: $4 \\times 464 = 1856\\ \\text{kJ}$.",
+            "$\\Delta H = 1370 - 1856 = -486\\ \\text{kJ/mol}$. Negative, so exothermic."
+          ],
+          "answer": "$\\Delta H = -486\\ \\text{kJ/mol}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(2*436+498)-(4*464)",
+            "unit": "kJ/mol",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-hydrogen",
+          "question": "Using the bond energies in the previous example, explain, using the energy changes when bonds break and form, why burning hydrogen is exothermic.",
+          "steps": [
+            "Say what breaking bonds does, with its total.",
+            "Say what making bonds does, with its total, then compare the two."
+          ],
+          "answer": "Breaking the bonds in the reactants is endothermic: it takes in $1370\\ \\text{kJ}$. Making the bonds in the products is exothermic: it gives out $1856\\ \\text{kJ}$. More energy is given out making bonds than is taken in breaking bonds. So $\\Delta H$ is negative and the reaction is exothermic.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "breaking takes in 1370 kJ, making gives out 1856 kJ; more given out than taken in, so exothermic",
+            "requires": [
+              "breaking the bonds in the reactants is endothermic",
+              "making the bonds in the products is exothermic",
+              "more energy is given out making bonds than is taken in breaking bonds",
+              "exothermic"
+            ],
+            "forbids": [
+              "breaking the bonds in the reactants is exothermic",
+              "making the bonds in the products is endothermic",
+              "more energy is taken in breaking bonds"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ammonia-decomposes",
+          "question": "On a hot metal surface ammonia decomposes: $\\ce{2NH3(g) -> N2(g) + 3H2(g)}$. Bond energies in kJ/mol: N–H $391$, N≡N $945$, H–H $436$. Calculate the enthalpy change.",
+          "steps": [
+            "Bonds broken: each $\\ce{NH3}$ has three N–H bonds, so $\\ce{2NH3}$ has six: $6 \\times 391 = 2346\\ \\text{kJ}$.",
+            "Bonds made: one N≡N and three H–H: $945 + 3 \\times 436 = 2253\\ \\text{kJ}$.",
+            "$\\Delta H = 2346 - 2253 = +93\\ \\text{kJ/mol}$. Positive, so endothermic: breaking takes in more than making gives out."
+          ],
+          "answer": "$\\Delta H = +93\\ \\text{kJ/mol}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(6*391)-(945+3*436)",
+            "unit": "kJ/mol",
+            "signed": true
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Counting the bonds in one molecule only. $\\ce{3H2}$ means three H–H bonds, so multiply the bond energy by 3."
+        },
+        {
+          "type": "check",
+          "id": "check-ethene-chlorine",
+          "prompt": "Ethene reacts with chlorine: $\\ce{CH2=CH2(g) + Cl-Cl(g) -> CH2Cl-CH2Cl(g)}$. Bond energies in kJ/mol: C=C $612$, C–C $348$, C–H $412$, Cl–Cl $243$, C–Cl $340$. What is the enthalpy change?",
+          "hint": "List every bond broken and every bond made, then use breaking minus making.",
+          "options": [
+            {
+              "text": "$-173\\ \\text{kJ/mol}$",
+              "correct": true
+            },
+            {
+              "text": "$+173\\ \\text{kJ/mol}$",
+              "correct": false
+            },
+            {
+              "text": "$+175\\ \\text{kJ/mol}$",
+              "correct": false
+            },
+            {
+              "text": "$-416\\ \\text{kJ/mol}$",
+              "correct": false
+            }
+          ],
+          "explain": "Broken: $612 + 4 \\times 412 + 243 = 2503$. Made: $348 + 4 \\times 412 + 2 \\times 340 = 2676$. $\\Delta H = 2503 - 2676 = -173\\ \\text{kJ/mol}$. $+173$ is made minus broken; $+175$ forgets the new C–C bond; $-416$ forgets to break Cl–Cl.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(612+4*412+243)-(348+4*412+2*340)",
+            "unit": "kJ/mol",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-unknown-c-o-bond",
+          "prompt": "Carbon monoxide burns: $\\ce{2CO(g) + O2(g) -> 2CO2(g)}$, $\\Delta H = -566\\ \\text{kJ/mol}$. Bond energies in kJ/mol: C≡O $1076$, O=O $498$. What is the bond energy of the C=O bond in carbon dioxide?",
+          "hint": "Write breaking minus making with the C=O bond energy as the unknown, set it equal to $\\Delta H$, then solve.",
+          "options": [
+            {
+              "text": "$804\\ \\text{kJ/mol}$",
+              "correct": true
+            },
+            {
+              "text": "$1608\\ \\text{kJ/mol}$",
+              "correct": false
+            },
+            {
+              "text": "$521\\ \\text{kJ/mol}$",
+              "correct": false
+            },
+            {
+              "text": "$535\\ \\text{kJ/mol}$",
+              "correct": false
+            }
+          ],
+          "explain": "Broken: $2 \\times 1076 + 498 = 2650$. Made: $\\ce{2CO2}$ has four C=O bonds. $2650 - 4x = -566$, so $4x = 3216$ and $x = 804\\ \\text{kJ/mol}$. $1608$ counts only two C=O bonds; $521$ uses $+566$; $535$ breaks only one C≡O.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(2*1076+498-(-566))/4",
+            "unit": "kJ/mol"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hydrazine-bonds",
+          "prompt": "When hydrazine burns in oxygen, breaking the bonds in the reactants takes in 2220 kJ and making the bonds in the products gives out 2801 kJ. Which statement is correct?",
+          "hint": "Decide what each process does to energy, then compare the two totals.",
+          "options": [
+            {
+              "text": "exothermic, because making the new bonds gives out more energy than breaking the old bonds takes in",
+              "correct": true
+            },
+            {
+              "text": "endothermic, because making the new bonds gives out more energy than breaking the old bonds takes in",
+              "correct": false
+            },
+            {
+              "text": "exothermic, because breaking the old bonds gives out more energy than making the new bonds takes in",
+              "correct": false
+            },
+            {
+              "text": "endothermic, because breaking the old bonds takes in energy",
+              "correct": false
+            }
+          ],
+          "explain": "More energy comes out than goes in, so $\\Delta H = 2220 - 2801 = -581\\ \\text{kJ/mol}$: exothermic. Bond breaking always takes energy in, so it never gives energy out. Breaking takes in energy here too, but making gives out even more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "exothermic, because making the new bonds gives out more energy than breaking the old bonds takes in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Exothermic reaction: the chemicals give out thermal energy to their surroundings, so the temperature of the surroundings increases.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Endothermic reaction: the chemicals take in thermal energy from their surroundings, so the temperature of the surroundings decreases.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "On a reaction pathway diagram (energy against progress of reaction), products lower than the reactants means exothermic; products higher than the reactants means endothermic.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The enthalpy change, $\\Delta H$, is the thermal energy transferred during a reaction. $\\Delta H$ is negative for an exothermic reaction and positive for an endothermic reaction.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Activation energy, $E_\\text{a}$: the minimum energy needed by colliding particles for them to react. On a pathway diagram it is an arrow from the reactants line up to the peak.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "On a pathway diagram, $\\Delta H$ is an arrow from the reactants level to the products line: down for exothermic, up for endothermic.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Bond breaking is endothermic; bond making is exothermic. $\\Delta H$ (kJ/mol) $=$ energy taken in breaking the bonds in the reactants $-$ energy given out making the bonds in the products.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying an endothermic reaction \"gives out cold\". It takes in thermal energy from its surroundings, and that is why they cool.",
+    "Deciding the type from the hump on a pathway diagram. Only the level of the products compared with the reactants matters.",
+    "Extended: working out bonds made minus bonds broken, which flips the sign of $\\Delta H$. It is broken minus made.",
+    "Extended: drawing the $E_\\text{a}$ arrow from the products, or the $\\Delta H$ arrow from the top of the hump. Both arrows start at the reactants level."
+  ],
+  "examTips": [
+    "\"State whether exothermic or endothermic\" with a reason: quote the evidence, such as \"exothermic, because the temperature increased\" or \"because the products are lower than the reactants\".",
+    "In Paper 5 or 6, read the thermometer to the nearest half division and keep the decimal place, such as $23.5\\ °\\text{C}$.",
+    "Extended: \"Draw and label\" a pathway diagram needs four labels: reactants, products, $\\Delta H$ and $E_\\text{a}$, with arrows pointing the right way.",
+    "Extended: in a bond energy calculation, show the total for bonds broken and for bonds made, then give $\\Delta H$ with its sign and kJ/mol."
+  ],
+  "readingMinutes": 28
+}

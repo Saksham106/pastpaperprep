@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "13.3",
+  "slug": "observations-measurements-and-graphs",
+  "title": "Observations, measurements and graphs",
+  "level": "Core",
+  "topic": 13,
+  "summary": "Papers 5 and 6 give marks for reading instruments to the right [[precision|precision]], recording results in a table, processing them, and drawing and reading graphs. This lesson shows what each mark needs, up to the [[gradient|gradient]] of a [[best-fit-line|best-fit line]].",
+  "goals": [
+    {
+      "text": "Read an analogue scale to the nearest half division, and a digital display in full (stop-watch times to the nearest second), recording the precision the instrument gives.",
+      "bullets": [
+        "13.3-1"
+      ]
+    },
+    {
+      "text": "Take enough readings, repeat them where you can, and check that they agree with what you expect.",
+      "bullets": [
+        "13.3-2"
+      ]
+    },
+    {
+      "text": "Record what you see in a test as an observation, including \"no change\".",
+      "bullets": [
+        "13.3-3"
+      ]
+    },
+    {
+      "text": "Set out a results table with quantity / unit headings and the same number of decimal places down each column.",
+      "bullets": [
+        "13.3-4"
+      ]
+    },
+    {
+      "text": "Process results into differences, means and rates, with a calculator and the right number of significant figures.",
+      "bullets": [
+        "13.3-5"
+      ]
+    },
+    {
+      "text": "Plot a graph on a sensible scale, draw a best-fit line, and use [[interpolation|interpolation]] and [[extrapolation|extrapolation]] to read values, a gradient or an intercept.",
+      "bullets": [
+        "13.3-6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "12.1",
+    "12.5",
+    "13.1",
+    "13.2"
+  ],
+  "papers": [
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "reading a thermometer to half a division",
+    "results table headings and units",
+    "line of best fit chemistry",
+    "gradient from a graph",
+    "interpolation and extrapolation",
+    "significant figures in practical results"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-independent-mass",
+      "prompt": "A student dissolves different masses of ammonium chloride in $50\\ \\text{cm}^3$ of water and measures how far the temperature falls each time. Which is the [[independent-variable|independent variable]]?",
+      "hint": "Decide which quantity the student chooses and which one she measures.",
+      "options": [
+        {
+          "text": "the mass of ammonium chloride",
+          "correct": true
+        },
+        {
+          "text": "the fall in temperature",
+          "correct": false
+        },
+        {
+          "text": "the volume of water",
+          "correct": false
+        }
+      ],
+      "explain": "She chooses the mass, so it is the independent variable. She measures the temperature fall, and keeps the volume of water the same. Revise it in {{lesson:13.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the mass of ammonium chloride"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-green-precipitate",
+      "prompt": "Aqueous sodium hydroxide is added to a solution, a little at a time and then in excess. A green precipitate forms, and it does not dissolve in excess. Which ion does the solution contain?",
+      "hint": "Recall the precipitate colour each metal ion gives with aqueous sodium hydroxide, and what happens to it in excess.",
+      "options": [
+        {
+          "text": "iron(II)",
+          "correct": true
+        },
+        {
+          "text": "chromium(III)",
+          "correct": false
+        },
+        {
+          "text": "iron(III)",
+          "correct": false
+        },
+        {
+          "text": "copper(II)",
+          "correct": false
+        }
+      ],
+      "explain": "Iron(II) gives a green precipitate, insoluble in excess. Chromium(III) also gives a green precipitate, but it dissolves in excess; iron(III) gives a red-brown precipitate and copper(II) a light blue one. Revise it in {{lesson:12.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "iron(II)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "readings",
+      "heading": "Taking readings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every number in a practical comes from an instrument. Analogue instruments have a scale you read by eye; digital ones show a number."
+        },
+        {
+          "type": "text",
+          "text": "Analogue scale. First work out what one small division is worth, as in {{lesson:12.1}}. Then read to the nearest half division. A level on a line reads that line's value; a level between two lines reads halfway between them."
+        },
+        {
+          "type": "text",
+          "text": "The number of decimal places you write shows the reading's [[precision|precision]]: the smallest step the instrument can show. A thermometer with $1\\ °\\text{C}$ divisions is read to $0.5\\ °\\text{C}$, so you write $23.0$ or $23.5$, never $23$."
+        },
+        {
+          "type": "text",
+          "text": "Digital display. Write down every digit shown, including a final zero. A balance showing $8.30\\ \\text{g}$ is recorded as $8.30\\ \\text{g}$: the zero tells the reader it measures to $0.01\\ \\text{g}$. The exception is a stop-watch: record times to the nearest second, because your reaction time is much less precise than the display. Write $47\\ \\text{s}$, not $47.36\\ \\text{s}$."
+        },
+        {
+          "type": "text",
+          "text": "Precision is not [[accuracy|accuracy]]. A balance not set to zero first gives precise readings that are all out by the same amount."
+        },
+        {
+          "type": "figure",
+          "id": "13-3-four-readings",
+          "alt": "Four instruments. (a) Part of a thermometer marked every 1 degree Celsius and numbered at 30, 35 and 40; the liquid ends halfway between the 33 and 34 lines. (b) Part of a gas syringe scale numbered at 50, 60, 70 and 80 cubic centimetres, with 5 divisions between numbered lines; the inner end of the plunger is halfway between the 66 and 68 lines. (c) A digital balance whose display reads 8.30 g. (d) Part of a 10 cubic centimetre measuring cylinder numbered at 6, 7 and 8, with 5 divisions between numbered lines; the bottom of the meniscus is halfway between the 7.2 and 7.4 lines.",
+          "caption": "Read (a), (b) and (d) to the nearest half division; copy (c) exactly."
+        },
+        {
+          "type": "example",
+          "id": "ex-three-readings",
+          "question": "Record the readings on instruments (a), (b) and (c) in the figure, to the precision each one allows.",
+          "steps": [
+            "(a) The lines are $1\\ °\\text{C}$ apart. The liquid ends halfway between 33 and 34, so the reading is $33.5\\ °\\text{C}$.",
+            "(b) There are 5 divisions between 50 and 60, so each is worth $10 \\div 5 = 2\\ \\text{cm}^3$. The plunger is halfway between 66 and 68, so the reading is $67\\ \\text{cm}^3$.",
+            "(c) A digital balance display is copied in full, final zero included: $8.30\\ \\text{g}$."
+          ],
+          "answer": "(a) The thermometer reads $33.5\\ °\\text{C}$. (b) The gas syringe reads $67\\ \\text{cm}^3$. (c) The balance reads $8.30\\ \\text{g}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "33.5 °C; 67 cm3; 8.30 g",
+            "requires": [
+              "33.5",
+              "$67\\ \\text{cm}^3$",
+              "$8.30\\ \\text{g}$"
+            ],
+            "forbids": [
+              "8.3 g",
+              "33 °C",
+              "66 cm3"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-small-cylinder",
+          "prompt": "Read the volume in measuring cylinder (d) in the figure. Give your answer in cm³.",
+          "hint": "Work out what one small division is worth before you count up from the 7 line.",
+          "answer": {
+            "value": 7.3,
+            "tolerance": 0.05
+          },
+          "explain": "There are 5 divisions between 7 and 8, so each is worth $0.2\\ \\text{cm}^3$. The meniscus is halfway between 7.2 and 7.4: $7.3\\ \\text{cm}^3$. Taking each division as $0.1$ gives $7.15$, which is wrong.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7 + 1.5*0.2",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-apparatus",
+          "prompt": "A student records a volume of liquid as $36.45\\ \\text{cm}^3$. Which apparatus could have given this reading?",
+          "hint": "Work out the step each scale is read to: half its smallest division.",
+          "options": [
+            {
+              "text": "a burette with 0.1 cm³ divisions",
+              "correct": true
+            },
+            {
+              "text": "a measuring cylinder with 1 cm³ divisions",
+              "correct": false
+            },
+            {
+              "text": "a measuring cylinder with 0.5 cm³ divisions",
+              "correct": false
+            },
+            {
+              "text": "a gas syringe with 2 cm³ divisions",
+              "correct": false
+            }
+          ],
+          "explain": "A burette with 0.1 cm³ divisions is read to 0.05 cm³, so it can give 36.45. The cylinders give steps of 0.5 or 0.25 cm³ (36.50, 36.25), and the syringe whole numbers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a burette with 0.1 cm³ divisions"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Enough readings. Results must show a clear pattern that fits what you expect. For a graph, take at least five values of the [[independent-variable|independent variable]] across the range."
+        },
+        {
+          "type": "text",
+          "text": "Repeat measurements where you can, and check the repeats agree. Estimate what you expect first: if the rough titration was $24.6\\ \\text{cm}^3$, a titre of $14.65\\ \\text{cm}^3$ means a misread burette."
+        },
+        {
+          "type": "check",
+          "id": "check-times-disagree",
+          "prompt": "A student times how long a reaction takes to make $50\\ \\text{cm}^3$ of gas, three times under the same conditions: $41\\ \\text{s}$, $43\\ \\text{s}$ and $62\\ \\text{s}$. What should she do next?",
+          "hint": "Compare the three repeats with each other before you use any of them.",
+          "options": [
+            {
+              "text": "do it again, then use the times that agree",
+              "correct": true
+            },
+            {
+              "text": "use the mean of all three times, 49 s",
+              "correct": false
+            },
+            {
+              "text": "nothing, as three repeats are enough",
+              "correct": false
+            }
+          ],
+          "explain": "62 s does not agree with the other two, so she repeats the experiment and uses the times that agree. The mean of all three, about 49 s, is pulled up by the odd result.",
+          "verify": {
+            "kind": "choice",
+            "truth": "do it again, then use the times that agree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "heading": "Recording observations and results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A qualitative observation describes what you see, with no numbers: bubbles, a colour change, a precipitate. Record what you saw, not what it means."
+        },
+        {
+          "type": "text",
+          "text": "Write \"bubbles\" or \"fizzing\", not \"carbon dioxide is given off\". Write \"white precipitate\", not \"calcium ions are present\". The gas or ion is a conclusion, which comes after the observation."
+        },
+        {
+          "type": "text",
+          "text": "Give colours before and after: \"the solution turns from purple to colourless\". Use the words of the notes for [[qualitative-analysis|qualitative analysis]] printed with Papers 5 and 6, such as \"white ppt., soluble in excess\"."
+        },
+        {
+          "type": "text",
+          "text": "If nothing happens, record that too: \"no change\" or \"no precipitate\". A \"no change\" result is evidence, because it can rule an ion out."
+        },
+        {
+          "type": "example",
+          "id": "ex-rewrite-observations",
+          "question": "A student tests aqueous solution S and writes: Test 1, dilute nitric acid then aqueous barium nitrate: \"sulfate present\". Test 2, aqueous sodium hydroxide, a little then in excess: \"nothing\". Test 3, flame test: \"it is sodium\". Solution S is sodium sulfate. Rewrite each record as an observation.",
+          "steps": [
+            "Test 1: the student saw a white precipitate; \"sulfate present\" is the conclusion.",
+            "Test 2: \"nothing\" is vague. Say what did not appear.",
+            "Test 3: record the flame colour, not the metal."
+          ],
+          "answer": "Test 1: a white precipitate forms. Test 2: no precipitate forms, even in excess, so there is no change. Test 3: the flame is yellow.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "white precipitate; no precipitate / no change; yellow flame",
+            "requires": [
+              "white precipitate",
+              [
+                "no precipitate",
+                "no change"
+              ],
+              "yellow"
+            ],
+            "forbids": [
+              "sulfate present",
+              "it is sodium"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-observation-not-conclusion",
+          "prompt": "Dilute hydrochloric acid is added to a green powder. Which record is an observation, not a conclusion?",
+          "hint": "Ask whether you could see each one happen, or whether it is worked out from what you saw.",
+          "options": [
+            {
+              "text": "bubbles form and the powder disappears",
+              "correct": true
+            },
+            {
+              "text": "carbon dioxide is given off quickly",
+              "correct": false
+            },
+            {
+              "text": "the green powder is a carbonate",
+              "correct": false
+            },
+            {
+              "text": "a gas is made by the reaction",
+              "correct": false
+            }
+          ],
+          "explain": "Bubbles and a disappearing powder are what you see. \"A gas is made\" is worked out from the bubbles, naming carbon dioxide needs a limewater test, and \"a carbonate\" is a conclusion from that test.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bubbles form and the powder disappears"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Draw a results table before you start: the independent variable in the first column, then the [[dependent-variable|dependent variable]] you measure, then anything you calculate."
+        },
+        {
+          "type": "text",
+          "text": "Head each column with the quantity, a solidus and the unit: temperature / $°\\text{C}$, time / s, volume of gas / $\\text{cm}^3$. Units go in the heading only, never next to the numbers in the body."
+        },
+        {
+          "type": "text",
+          "text": "Every value in a column has the same number of decimal places, set by the instrument: $21.0$, $21.5$, $22.0$ for a thermometer with $1\\ °\\text{C}$ divisions."
+        },
+        {
+          "type": "check",
+          "id": "check-column-entries",
+          "prompt": "A column is headed temperature / $°\\text{C}$. The readings come from a thermometer with $1\\ °\\text{C}$ divisions. A student writes: 23.5, 24.0, 25, 26.5. What should she change?",
+          "hint": "Check each entry's decimal places against the step the thermometer is read to.",
+          "options": [
+            {
+              "text": "write 25 as 25.0",
+              "correct": true
+            },
+            {
+              "text": "write 24.0 as 24",
+              "correct": false
+            },
+            {
+              "text": "give every entry two decimal places",
+              "correct": false
+            },
+            {
+              "text": "write °C after each entry",
+              "correct": false
+            }
+          ],
+          "explain": "The thermometer is read to 0.5 °C, so every entry needs one decimal place: 25.0, like 24.0. Two decimal places claim more precision than it has, and the unit belongs only in the heading.",
+          "verify": {
+            "kind": "choice",
+            "truth": "write 25 as 25.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Processing results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Processing turns readings into the values you need: a difference, a mean, a rate or a value to plot. Keep every figure in the calculator and round only the final answer."
+        },
+        {
+          "type": "text",
+          "text": "Differences: subtract the right way round. Burette volume is the final minus the initial reading. A temperature rise is highest minus initial; a fall is initial minus lowest."
+        },
+        {
+          "type": "text",
+          "text": "Means: add the repeats that agree and divide by how many."
+        },
+        {
+          "type": "text",
+          "text": "Significant figures: give a calculated value to the same number of significant figures as the least precise raw data, and always with its unit."
+        },
+        {
+          "type": "example",
+          "id": "ex-mean-rate",
+          "question": "Manganese(IV) oxide is added to hydrogen peroxide solution. A student times how long it takes to collect $40\\ \\text{cm}^3$ of oxygen, three times. The times are $52\\ \\text{s}$, $49\\ \\text{s}$ and $51\\ \\text{s}$. Calculate the mean rate of collecting oxygen.",
+          "steps": [
+            "The three times agree closely, so use all three.",
+            "Mean time $= \\frac{52 + 49 + 51}{3} = 50.666\\ldots\\ \\text{s}$. Keep this value in the calculator.",
+            "Mean rate $= \\frac{40}{50.666\\ldots} = 0.7894\\ldots\\ \\text{cm}^3/\\text{s}$.",
+            "The raw data have 2 significant figures, so give 2. Rounding the mean to $51\\ \\text{s}$ first would give $0.78$, which is wrong."
+          ],
+          "answer": "$\\text{mean rate} \\approx 0.79\\ \\mathrm{cm^3/s}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "40/((52+49+51)/3)",
+            "sf": 2,
+            "unit": "cm^3/s"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-syringe-start",
+          "question": "Magnesium carbonate powder reacts with dilute nitric acid, and the carbon dioxide is collected in a gas syringe. Before the reaction starts, the syringe reads $4\\ \\text{cm}^3$. After $60\\ \\text{s}$ it reads $35\\ \\text{cm}^3$. Calculate (a) the volume of carbon dioxide made in the first $60\\ \\text{s}$, (b) the mean rate over that time.",
+          "steps": [
+            "(a) The syringe did not start at zero, so the volume made is a difference: $35 - 4 = 31\\ \\text{cm}^3$.",
+            "(b) Mean rate $= \\frac{31}{60} = 0.5166\\ldots$, given to 2 significant figures like the data."
+          ],
+          "answer": "(a) The volume of carbon dioxide made is $31\\ \\text{cm}^3$. (b) The mean rate is $0.52\\ \\mathrm{cm^3/s}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) 35 - 4 = 31 cm3; (b) 31/60 = 0.52 cm3/s",
+            "requires": [
+              "$31\\ \\text{cm}^3$",
+              "$0.52\\ \\mathrm{cm^3/s}$"
+            ],
+            "forbids": [
+              "0.58"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mean-cross-time",
+          "prompt": "A student times how long it takes for a cross under a flask to disappear, recording each time to the nearest second. Three repeats give $46\\ \\text{s}$, $49\\ \\text{s}$ and $47\\ \\text{s}$. What mean time should she record?",
+          "hint": "Find the mean, then match its significant figures to the raw data.",
+          "options": [
+            {
+              "text": "$\\approx 47\\ \\text{s}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 47.3\\ \\text{s}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 47.33\\ \\text{s}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 71\\ \\text{s}$",
+              "correct": false
+            }
+          ],
+          "explain": "The mean is $142 \\div 3 = 47.33\\ldots\\ \\text{s}$. The times have 2 significant figures, so record $47\\ \\text{s}$; $47.3$ and $47.33$ claim too much precision. Dividing by 2 instead of 3 gives $71\\ \\text{s}$.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(46+49+47)/3",
+            "sf": 2,
+            "unit": "s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fall-in-temperature",
+          "prompt": "Potassium chloride is stirred into water in a polystyrene cup. The thermometer reads $21.5\\ °\\text{C}$ at the start, then $17.0\\ °\\text{C}$ after $30\\ \\text{s}$, $16.5\\ °\\text{C}$ after $60\\ \\text{s}$ and $17.5\\ °\\text{C}$ after $90\\ \\text{s}$. What goes in the column headed fall in temperature / $°\\text{C}$?",
+          "hint": "Decide which two readings show the whole fall, then subtract.",
+          "options": [
+            {
+              "text": "$5.0$",
+              "correct": true
+            },
+            {
+              "text": "$4.0$",
+              "correct": false
+            },
+            {
+              "text": "$4.5$",
+              "correct": false
+            },
+            {
+              "text": "$-5.0$",
+              "correct": false
+            }
+          ],
+          "explain": "A fall is the starting minus the lowest temperature: $21.5 - 16.5 = 5.0$. Using the last reading gives $21.5 - 17.5 = 4.0$, but the mixture was already warming back up. $4.5$ stops at the first reading, and $-5.0$ subtracts the wrong way round.",
+          "verify": {
+            "kind": "exact",
+            "truth": "21.5-16.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "heading": "Drawing and reading graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Axes. Put the independent variable on the x-axis and the dependent variable on the y-axis. Label each axis like a table heading: quantity / unit."
+        },
+        {
+          "type": "text",
+          "text": "2. Scales. Make the points fill more than half the grid each way. Make each small square worth an easy amount: 0.1, 0.2, 0.5, 1, 2 or 5 units (or 10, 20, 50 …), never 0.3, 3 or 7, which make plotting slow and error-prone. An axis need not start at zero."
+        },
+        {
+          "type": "text",
+          "text": "3. Points. Plot each one as a small cross, to within half a small square."
+        },
+        {
+          "type": "text",
+          "text": "4. Line. Draw a [[best-fit-line|best-fit line]]: one thin straight line or smooth curve as close as possible to the points, with about as many on each side. Never join the points dot to dot. Two sets of points with different trends get a line each."
+        },
+        {
+          "type": "check",
+          "id": "check-choose-scale",
+          "prompt": "Temperatures from $17.0\\ °\\text{C}$ to $31.5\\ °\\text{C}$ are to be plotted on a y-axis 8 large squares tall, with 10 small squares in each large square. Which scale is best?",
+          "hint": "Check that every value fits, that over half the axis is used, and that the steps are easy to read.",
+          "options": [
+            {
+              "text": "2 °C per large square, starting at 16 °C",
+              "correct": true
+            },
+            {
+              "text": "3 °C per large square, starting at 15 °C",
+              "correct": false
+            },
+            {
+              "text": "5 °C per large square, starting at 0 °C",
+              "correct": false
+            },
+            {
+              "text": "1 °C per large square, starting at 17 °C",
+              "correct": false
+            }
+          ],
+          "explain": "16 to 32 °C fits every value and uses the whole axis, at 0.2 °C per small square. Steps of 3 °C give 0.3 per small square, which is hard to plot, starting at 0 °C squeezes the points into under half the axis, and 1 °C steps from 17 °C stop at 25 °C.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2 °C per large square, starting at 16 °C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-curve-or-lines",
+          "prompt": "A student plots volume of gas against time. Her points lie close to a smooth curve that levels off, with a little scatter. What line should she draw?",
+          "hint": "Think about what a best-fit line is meant to show.",
+          "options": [
+            {
+              "text": "one smooth curve, passing close to all the points",
+              "correct": true
+            },
+            {
+              "text": "straight lines joining each point to the next",
+              "correct": false
+            },
+            {
+              "text": "one straight line through as many points as possible",
+              "correct": false
+            },
+            {
+              "text": "a smooth curve bent to pass through every point",
+              "correct": false
+            }
+          ],
+          "explain": "A best-fit line shows the trend: one smooth curve with points on both sides. Dot-to-dot lines or a curve through every point follow the scatter, and a straight line can't level off.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one smooth curve, passing close to all the points"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[interpolation|Interpolation]] is reading a value from the line between your plotted points. [[extrapolation|Extrapolation]] is extending the line beyond your points, as a dashed line, and reading from the extension."
+        },
+        {
+          "type": "text",
+          "text": "To read a value, draw a construction line from one axis to the best-fit line, then across to the other axis. Leave the lines on the graph, and read from the line, not from a nearby point."
+        },
+        {
+          "type": "text",
+          "text": "An intercept is where a line crosses an axis, or where two lines cross. Extend a line that stops short before you read it."
+        },
+        {
+          "type": "figure",
+          "id": "13-3-neutralisation-graph",
+          "alt": "Graph of temperature, from 18 to 30 degrees Celsius, against volume of nitric acid added, from 0 to 36 cubic centimetres. Each small square is 1 cubic centimetre across and 0.5 degrees Celsius up. Nine plotted crosses: 19.0 at 0, 21.0 at 4, 23.0 at 8, 25.0 at 12, 27.0 at 16, 27.5 at 20, 26.5 at 24, 25.5 at 28 and 24.5 at 32. A straight best-fit line rises through the first five points, and a second straight best-fit line falls through the last four. Both lines are extended as dashed lines until they meet.",
+          "caption": "Dilute nitric acid added from a burette to $25.0\\ \\text{cm}^3$ of aqueous sodium hydroxide in a polystyrene cup."
+        },
+        {
+          "type": "example",
+          "id": "ex-extrapolate-peak",
+          "question": "Use the graph in the figure to determine the highest temperature reached in the reaction.",
+          "steps": [
+            "The highest plotted point, 27.5 °C, is not the answer: the true peak falls between two readings.",
+            "Extend both best-fit lines (the dashed parts) until they meet.",
+            "They meet at 18 cm³ of acid. Draw a construction line across from the meeting point to the temperature axis."
+          ],
+          "answer": "$\\text{highest temperature} = 28.0\\ °\\text{C}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "19.0 + 0.5*(27.5 + 0.25*20 - 19.0)/(0.5 + 0.25)",
+            "unit": "°C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-interpolate-30",
+          "prompt": "Read from the falling line in the figure the temperature when 30 cm³ of acid had been added. Give your answer in °C.",
+          "hint": "Draw a construction line up from the volume axis to the line, then across to the temperature axis.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0.25
+          },
+          "explain": "No point was plotted at $30\\ \\text{cm}^3$, so read it from the line (interpolation): $25.0\\ °\\text{C}$. Answers within half a small square, $0.25\\ °\\text{C}$, either way are fine.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "27.5 - 0.25*(30-20)",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.25
+          }
+        },
+        {
+          "type": "text",
+          "text": "The [[gradient|gradient]] of a straight line tells you how steep it is: the change in the y-axis quantity divided by the change in the x-axis quantity."
+        },
+        {
+          "type": "text",
+          "text": "To find it, draw a large triangle under the line, covering at least half its length, and mark it on the graph. Read both corners from the line. The unit is the y-unit per x-unit."
+        },
+        {
+          "type": "text",
+          "text": "To find the gradient of a curve at one point, draw a tangent to the curve there, then find the gradient of the tangent.",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-gradient-rising",
+          "question": "Calculate the gradient of the rising line in the figure, with its unit.",
+          "steps": [
+            "Use the ends of the solid line, which covers more than half its length: $(0,\\ 19.0)$ and $(16,\\ 27.0)$.",
+            "Change in temperature $= 27.0 - 19.0 = 8.0\\ °\\text{C}$. Change in volume $= 16 - 0 = 16\\ \\text{cm}^3$.",
+            "Gradient $= \\frac{8.0}{16} = 0.50$. So the temperature rose by $0.50\\ °\\text{C}$ for each $\\text{cm}^3$ of acid added."
+          ],
+          "answer": "$\\text{gradient} = 0.50\\ °\\text{C/cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(27.0-19.0)/(16-0)",
+            "unit": "°C/cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cathode-intercept",
+          "prompt": "Copper is deposited on a cathode during electrolysis. A graph of mass of cathode / g against time / min is a straight best-fit line through $24.36\\ \\text{g}$ at $10\\ \\text{min}$ and $24.84\\ \\text{g}$ at $30\\ \\text{min}$. Extending it back, what is the intercept at $0\\ \\text{min}$?",
+          "hint": "Find how much the mass changes per minute, then work back from the first point.",
+          "options": [
+            {
+              "text": "$24.12\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$24.36\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$24.60\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "The mass rises $0.48\\ \\text{g}$ in $20\\ \\text{min}$: $0.024\\ \\text{g}$ per minute. Going back $10\\ \\text{min}$: $24.36 - 0.24 = 24.12\\ \\text{g}$. Adding $0.24$ extends the line the wrong way.",
+          "verify": {
+            "kind": "exact",
+            "truth": "24.36 - 10*(24.84-24.36)/(30-10)",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Analogue scale: read to the nearest half of the smallest division. Digital display: record every digit shown, including a final zero (except a stop-watch: record times to the nearest second, because your reaction time is much less precise than the display)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A qualitative observation is what you see (bubbles, white precipitate, purple to colourless), not what it means. Record \"no change\" when nothing happens."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Results table: headings are quantity / unit (time / s); no units in the body; every value in a column has the same decimal places, set by the instrument."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A calculated value has the same number of significant figures as the least precise raw data used. Round only the final answer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Graph: independent variable on the x-axis; each small square worth 0.1, 0.2, 0.5, 1, 2 or 5 units (or 10, 20, 50 …), points filling over half the grid; one thin best-fit straight line or smooth curve, never dot to dot."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gradient of a straight line = change in y-axis quantity ÷ change in x-axis quantity, from a triangle covering at least half the line; unit: y-unit per x-unit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interpolation: reading from the line between plotted points. Extrapolation: extending the line beyond them, dashed, to read a value or an intercept."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a thermometer reading as $21$. A thermometer with $1\\ °\\text{C}$ divisions is read to $0.5\\ °\\text{C}$, so write $21.0$, and give every value in a column the same decimal places.",
+    "Choosing a scale where a small square is worth 3 or 7 units (or 0.3). Use 0.1, 0.2, 0.5, 1, 2 or 5 (or 10, 20, 50), and check the points fill more than half the grid.",
+    "Joining the points dot to dot, or drawing several lines through one set of points. Draw one thin best-fit straight line or smooth curve.",
+    "Reading a value without construction lines, or from a plotted point instead of the line. Draw the lines on the graph and read where they meet the best-fit line.",
+    "Writing a conclusion such as \"carbon dioxide is given off\" where an observation is asked for. Write what you saw: \"bubbles\"."
+  ],
+  "examTips": [
+    "\"Plot\" means marking each point to within half a small square. Use small, neat crosses, and check two or three points again before you draw the line.",
+    "\"Determine\" from a graph: leave your construction lines or gradient triangle on the graph and write down the values you read. They show the examiner your method."
+  ],
+  "readingMinutes": 27
+}
