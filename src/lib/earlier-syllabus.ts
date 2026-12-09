@@ -1,4 +1,5 @@
 import type { BankSlug } from "@/lib/catalog";
+import currentLabelTags from "@/data/current-syllabus-tags/bank-labels.json";
 
 /**
  * Where an earlier-syllabus subtopic went in the current syllabus:
@@ -187,16 +188,25 @@ export function earlierMappingFor(bank: string | undefined, label: string): Earl
 
 type YearLabels = { year: number; subtopics: readonly string[]; skills: readonly string[] };
 
+// Current-syllabus names a reviewed tag gave older papers (src/lib/current-syllabus-tags.mjs), per bank.
+const TAGGED_CURRENT_LABELS = new Map<string, Set<string>>();
+for (const row of currentLabelTags.rows as { bank: string; labels: string[] }[]) {
+  const labels = TAGGED_CURRENT_LABELS.get(row.bank) ?? new Set<string>();
+  for (const label of row.labels) labels.add(label);
+  TAGGED_CURRENT_LABELS.set(row.bank, labels);
+}
+
 /**
  * Labels (from `values`) that only appear on papers before the bank's current syllabus, for banks with a map.
- * A label also used on current-syllabus papers stays current.
+ * A label also used on current-syllabus papers stays current, and so does a current-syllabus name that a reviewed
+ * tag gave older papers (e.g. a current lesson whose only questions in this bank are older papers).
  */
 export function earlierOnlyLabels(bank: string | undefined, questions: readonly YearLabels[], values: readonly string[]): Set<string> {
   const config = earlierSyllabusFor(bank);
   if (!config || !values.length) return new Set();
   const wanted = new Set(values);
   const seen = new Set<string>();
-  const current = new Set<string>();
+  const current = new Set<string>(TAGGED_CURRENT_LABELS.get(bank ?? ""));
   for (const question of questions) {
     for (const label of new Set([...question.subtopics, ...question.skills])) {
       if (!wanted.has(label)) continue;

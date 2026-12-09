@@ -238,9 +238,10 @@ function currentAaRecord(bank, raw) {
       : null;
   return level ? aaRecords.get(`${level}:${raw.id}`) ?? (() => { throw new Error(`Missing official AA classification for ${raw.id}`); })() : null;
 }
-/** A row's secondary topics plus the bank topics of its reviewed current-syllabus labels (never its primary). */
+/** A tagged row's secondary topics plus the bank topics of its reviewed current-syllabus labels (never its primary); untagged rows unchanged, as in questions.ts. */
 function withCurrentTopics(secondaryTopics, tags, primaryTopic) {
-  return [...new Set([...secondaryTopics, ...(tags?.topics ?? [])])].filter((topic) => topic !== primaryTopic);
+  if (!tags) return secondaryTopics;
+  return [...new Set([...secondaryTopics, ...tags.topics])].filter((topic) => topic !== primaryTopic);
 }
 function currentBiologyRecord(bank, raw) {
   if (bank !== "ib-biology-hl" && bank !== "ib-biology-sl") return null;

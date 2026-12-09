@@ -5,6 +5,7 @@ import type { BankSlug } from "@/lib/banks";
 import { COURSES } from "@/lib/course-notes/course";
 import { itemPracticeLabels, subtopicPracticeFile } from "@/lib/course-notes/subtopic-practice";
 import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
+import { earlierOnlyLabels } from "@/lib/earlier-syllabus";
 import { loadBankQuestions } from "@/lib/question-loader";
 import { readCorpusJson } from "@/lib/corpus-json";
 import { join } from "node:path";
@@ -108,6 +109,13 @@ describe("IB Physics, Economics and Computer Science label tags", () => {
       for (const label of row.labels) expect(allowed.has(label), `${key} ${label}`).toBe(true);
       const parents = subtopicPracticeFile(course!).parents;
       expect(row.topics, key).toEqual([...new Set(row.labels.map((label) => parents[label]))]);
+    }
+  });
+
+  it("never shows an added label as an earlier-syllabus one", () => {
+    for (const row of labels.rows as { bank: string; id: string; labels: string[] }[]) {
+      const older = [{ year: 1900, subtopics: row.labels, skills: [] }];
+      expect([...earlierOnlyLabels(row.bank, older, row.labels)], `${row.bank}:${row.id}`).toEqual([]);
     }
   });
 
