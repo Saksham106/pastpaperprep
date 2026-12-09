@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const trackProductEvent = vi.hoisted(() => vi.fn());
@@ -17,7 +17,7 @@ const failures = () => trackProductEvent.mock.calls.filter(([name]) => name === 
 describe("QuestionExplorer image failure telemetry", () => {
   afterEach(() => { vi.unstubAllGlobals(); trackProductEvent.mockReset(); });
 
-  it("reports an expired link it re-signs, then a real failure, naming the store but not the URL", async () => {
+  it("re-signs an expired link, then a failed valid link once, then reports a real failure, naming the store but not the URL", async () => {
     let issued = 0;
     vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body));
@@ -33,13 +33,41 @@ describe("QuestionExplorer image failure telemetry", () => {
       fireEvent.error(first);
       await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain("-v2.webp"));
       fireEvent.error(screen.getByRole("img", { name: /original question/i }));
+      await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain("-v3.webp"));
+      expect(screen.queryByText("Some question images could not load.")).toBeNull();
+      fireEvent.error(screen.getByRole("img", { name: /original question/i }));
     } finally { now.mockRestore(); }
 
     expect(failures()).toEqual([
       { bank: "igcse", question_id: question.id, kind: "question", outcome: "expired_resign", host: "r2" },
+      { bank: "igcse", question_id: question.id, kind: "question", outcome: "error_resign", host: "r2" },
       { bank: "igcse", question_id: question.id, kind: "question", outcome: "failed", host: "r2" },
     ]);
+    expect(await screen.findByText("Some question images could not load.")).toBeTruthy();
     expect(JSON.stringify(trackProductEvent.mock.calls)).not.toMatch(/secret|abc123/);
+  });
+
+  it("re-signs an expired multi-page question once instead of failing it on the second page's error", async () => {
+    let issued = 0;
+    vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      issued += 1;
+      return new Response(JSON.stringify({ expiresIn: 600, assets: body.requests.map((request: { questionId: string; kind: string }) => ({ ...request, urls: [1, 2].map((page) => `https://abc123.r2.cloudflarestorage.com/${request.questionId}-p${page}-v${issued}.webp`) })) }), { status: 200 });
+    }));
+    const [question] = prepareQuestionsForDelivery(loadBankQuestions("igcse").slice(0, 1), [...entitlement]);
+    render(<QuestionExplorer questions={[question]} bankSlug="igcse" access={access} />);
+
+    const pages = await screen.findAllByRole("img", { name: /original question .* page/i });
+    expect(pages).toHaveLength(2);
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 11 * 60_000);
+    try {
+      // The browser delivers both pages' errors before React commits; act holds the commit the same way.
+      act(() => pages.forEach((page) => fireEvent.error(page)));
+      await waitFor(() => expect(screen.getAllByRole("img", { name: /original question .* page/i }).map((page) => page.getAttribute("src"))).toEqual([expect.stringContaining("-p1-v2.webp"), expect.stringContaining("-p2-v2.webp")]));
+    } finally { now.mockRestore(); }
+
+    expect(failures()).toEqual([{ bank: "igcse", question_id: question.id, kind: "question", outcome: "expired_resign", host: "r2" }]);
+    expect(screen.queryByText("Some question images could not load.")).toBeNull();
   });
 
   it("reports a mark-scheme image that fails to load", async () => {
