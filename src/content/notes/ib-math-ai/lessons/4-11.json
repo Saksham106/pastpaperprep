@@ -486,43 +486,47 @@
         },
         {
           "type": "check",
-          "id": "check-df-table",
-          "prompt": "A contingency table has $3$ rows and $4$ columns. Write down the degrees of freedom for a χ² test for independence.",
-          "hint": "Use $(r - 1)(c - 1)$.",
+          "id": "check-gym-chi2-p",
+          "prompt": "A gym asks $180$ members which class time they prefer. Under 25: morning $15$, lunchtime $22$, evening $43$. Aged 25 or over: morning $34$, lunchtime $28$, evening $38$. Use your GDC to find the p-value of a χ² test for independence between age group and preferred class time. Give your answer to 3 s.f.",
+          "hint": "Enter the counts as a matrix with one row per age group and one column per class time, then run the χ² 2-way test.",
           "answer": {
-            "value": 6,
-            "tolerance": 0
+            "value": 0.0439,
+            "tolerance": 5e-05
           },
-          "explain": "$(3 - 1)(4 - 1) = 2 \\times 3 = 6$.",
+          "explain": "The matrix is $2 \\times 3$, so $\\text{df} = (2 - 1)(3 - 1) = 2$. The GDC gives $\\chi^2_{\\text{calc}} = 6.250\\ldots$ and p-value $= 0.043916\\ldots \\approx 0.0439$. The smallest expected frequency is $21.8$, so all are greater than $5$. Entering the totals as an extra row or column changes the df and gives a wrong p-value.",
           "verify": {
             "kind": "numeric",
-            "truth": "(3 - 1)*(4 - 1)",
+            "truth": "chi2cdf(chi2indep([[15, 22, 43], [34, 28, 38]]), oo, chi2df([[15, 22, 43], [34, 28, 38]]))",
             "sf": 3
           }
         },
         {
           "type": "check",
           "id": "check-independence-conclusion",
-          "prompt": "A school tests at the $5\\%$ level whether lunch choice is independent of year group. $\\chi^2_{\\text{calc}} = 4.12$ and the critical value is $7.815$. Which conclusion is correct?",
-          "hint": "Is $\\chi^2_{\\text{calc}}$ bigger or smaller than the critical value?",
+          "prompt": "For the gym data, the p-value is $0.0439$. Which is the correct conclusion at the $5\\%$ significance level?",
+          "hint": "Compare the p-value with $0.05$, then state the conclusion in context. Can a test ever prove a hypothesis?",
           "options": [
             {
-              "text": "Reject H₀: lunch choice depends on year group",
-              "correct": false
-            },
-            {
-              "text": "Do not reject H₀: insufficient evidence of dependence",
+              "text": "Reject H₀: there is evidence at the 5% level that preferred class time depends on age group",
               "correct": true
             },
             {
-              "text": "H₀ is proved: the variables are independent",
+              "text": "Do not reject H₀: there is insufficient evidence at the 5% level that preferred class time depends on age group",
+              "correct": false
+            },
+            {
+              "text": "Reject H₀: this proves that preferred class time depends on age group",
+              "correct": false
+            },
+            {
+              "text": "Reject H₀: there is evidence at the 5% level that preferred class time is independent of age group",
               "correct": false
             }
           ],
-          "explain": "$4.12 < 7.815$, so do not reject $\\mathrm{H}_0$: insufficient evidence of dependence. This does not prove independence.",
+          "explain": "$0.0439 < 0.05$, so reject $\\mathrm{H}_0$, which says the variables are independent: there is evidence that preferred class time depends on age group. A test gives evidence, never proof. Rejecting $\\mathrm{H}_0$ is evidence against independence, not for it. At the $1\\%$ level, $0.0439 > 0.01$ and you would not reject.",
           "verify": {
             "kind": "choice",
-            "truth": "Do not reject H₀: insufficient evidence of dependence"
+            "truth": "Reject H₀: there is evidence at the 5% level that preferred class time depends on age group"
           }
         },
         {
@@ -607,43 +611,47 @@
         },
         {
           "type": "check",
-          "id": "check-gof-df",
-          "prompt": "A goodness of fit test checks whether a six-sided dice is fair. Write down the degrees of freedom.",
-          "hint": "There are $6$ categories, one for each face.",
+          "id": "check-bakery-gof-p",
+          "prompt": "A bakery claims its four bread types sell equally well. One day it sells $200$ loaves: white $39$, brown $62$, rye $40$ and seeded $59$. Use your GDC to find the p-value of a χ² goodness of fit test of the claim. Give your answer to 3 s.f.",
+          "hint": "Work out the expected counts under $\\mathrm{H}_0$ and enter both lists. The GDC asks for the degrees of freedom: count the categories, not the loaves.",
           "answer": {
-            "value": 5,
-            "tolerance": 0
+            "value": 0.0304,
+            "tolerance": 5e-05
           },
-          "explain": "$\\text{df} = 6 - 1 = 5$.",
+          "explain": "Expected: $200 \\times \\frac{1}{4} = 50$ each, all greater than $5$, and $\\text{df} = 4 - 1 = 3$. The GDC gives $\\chi^2_{\\text{calc}} = 8.92$ and p-value $= 0.030373\\ldots \\approx 0.0304$. Typing $\\text{df} = 4$ gives $0.0631$, which is wrong.",
           "verify": {
             "kind": "numeric",
-            "truth": "6 - 1",
+            "truth": "chi2cdf(chi2gof([39, 62, 40, 59], [50, 50, 50, 50]), oo, 4 - 1)",
             "sf": 3
           }
         },
         {
           "type": "check",
           "id": "check-gof-conclusion",
-          "prompt": "A bakery claims its four bread types sell equally well. A goodness of fit test at the $10\\%$ level gives a p-value of $0.0418$. Which conclusion is correct?",
-          "hint": "Compare the p-value with $0.10$.",
+          "prompt": "For the bakery, the p-value is $0.0304$. Which is the correct conclusion at the $5\\%$ significance level?",
+          "hint": "Compare the p-value with the level, then say what $\\mathrm{H}_0$ claimed.",
           "options": [
             {
-              "text": "Reject H₀: they do not sell equally well",
+              "text": "Reject H₀: there is evidence at the 5% level that the four bread types do not sell equally well",
               "correct": true
             },
             {
-              "text": "Do not reject H₀: they sell equally well",
+              "text": "Do not reject H₀: the four bread types sell equally well",
               "correct": false
             },
             {
-              "text": "Reject H₀: they sell equally well",
+              "text": "Reject H₀: there is evidence at the 5% level that brown bread sells best",
+              "correct": false
+            },
+            {
+              "text": "Do not reject H₀: the p-value is less than 0.05",
               "correct": false
             }
           ],
-          "explain": "$0.0418 < 0.10$, so reject $\\mathrm{H}_0$: there is evidence that the bread types do not sell equally well.",
+          "explain": "$0.0304 < 0.05$, so reject $\\mathrm{H}_0$: there is evidence that the types do not sell equally well. The test only says the counts don't fit equal sales; it doesn't pick out which type sells best. A p-value below the level means reject, not \"do not reject\".",
           "verify": {
             "kind": "choice",
-            "truth": "Reject H₀: they do not sell equally well"
+            "truth": "Reject H₀: there is evidence at the 5% level that the four bread types do not sell equally well"
           }
         },
         {
@@ -771,17 +779,17 @@
         },
         {
           "type": "check",
-          "id": "check-one-tail-half",
-          "prompt": "A two-tailed t-test gives a p-value of $0.074$. The sample means differ in the direction a one-tailed $\\mathrm{H}_1$ predicts. Find the one-tailed p-value for the same data.",
-          "hint": "The two-tailed p-value adds two equal tails. The one-tailed test uses one.",
+          "id": "check-powerbank-t-p",
+          "prompt": "A reviewer records the battery life, in hours, of power banks from two brands. Brand A: $12.4, 13.1, 11.8, 12.6, 13.0, 12.2$. Brand B: $11.9, 12.3, 12.4, 12.5, 11.4, 12.0, 11.8$. Assume normal distributions with equal variances. She tests whether brand A lasts longer on average. Use your GDC to find the p-value, to 3 s.f.",
+          "hint": "\"Longer\" gives $\\mathrm{H}_1$ a direction. Enter brand A in list 1, then choose the matching alternative and the Pooled setting.",
           "answer": {
-            "value": 0.037,
-            "tolerance": 0
+            "value": 0.0388,
+            "tolerance": 5e-05
           },
-          "explain": "$0.074 \\div 2 = 0.037$. At the $5\\%$ level the one-tailed test rejects $\\mathrm{H}_0$; the two-tailed test does not.",
+          "explain": "$\\mathrm{H}_0$: $\\mu_A = \\mu_B$; $\\mathrm{H}_1$: $\\mu_A > \\mu_B$. With $\\mu_1 > \\mu_2$ and Pooled: Yes, the GDC gives $t = 1.946\\ldots$, $\\text{df} = 11$ and p-value $= 0.038782\\ldots \\approx 0.0388$. At the $5\\%$ level, $0.0388 < 0.05$, so there is evidence that brand A lasts longer on average. The two-tailed test ($\\ne$) gives double, $0.0776$, and would not reject.",
           "verify": {
             "kind": "numeric",
-            "truth": "Rational(74, 1000)/2",
+            "truth": "tcdf(ttest2([12.4, 13.1, 11.8, 12.6, 13.0, 12.2], [11.9, 12.3, 12.4, 12.5, 11.4, 12.0, 11.8]), oo, ttest2df([12.4, 13.1, 11.8, 12.6, 13.0, 12.2], [11.9, 12.3, 12.4, 12.5, 11.4, 12.0, 11.8]))",
             "sf": 3
           }
         },
@@ -848,5 +856,5 @@
     "Write down the degrees of freedom: $(r - 1)(c - 1)$ for a contingency table, $n - 1$ for goodness of fit at SL.",
     "State the conclusion, justify it: comparison, decision, meaning in context. A decision with no reason scores nothing."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 33
 }

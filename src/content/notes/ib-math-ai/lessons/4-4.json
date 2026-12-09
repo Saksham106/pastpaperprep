@@ -334,31 +334,18 @@
         },
         {
           "type": "check",
-          "id": "check-r-meaning",
-          "prompt": "A data set has $r = -0.93$. Which statement is correct?",
-          "hint": "Sign for direction, size for strength.",
-          "options": [
-            {
-              "text": "Strong negative linear correlation",
-              "correct": true
-            },
-            {
-              "text": "Weak negative linear correlation",
-              "correct": false
-            },
-            {
-              "text": "Strong positive linear correlation",
-              "correct": false
-            },
-            {
-              "text": "The value of y falls by 0.93 for each increase of 1 in x",
-              "correct": false
-            }
-          ],
-          "explain": "$-0.93$ is close to $-1$: strong and negative. $r$ is not a gradient.",
+          "id": "check-sunshine-r",
+          "prompt": "A beach kiosk records the hours of sunshine $x$ and the ice creams sold $y$ on six days. $x$: $2, 4, 5, 7, 8, 10$. $y$: $34, 41, 55, 58, 74, 83$. Use your GDC to find Pearson's $r$, to 3 s.f.",
+          "hint": "Enter $x$ and $y$ as two lists and run linear regression; $r$ is shown with $a$ and $b$.",
+          "answer": {
+            "value": 0.976,
+            "tolerance": 0.0005
+          },
+          "explain": "$r = 0.9764\\ldots \\approx 0.976$: strong positive linear correlation, so sales rise steadily with sunshine. $r$ is not the gradient: sales rise by about $6.3$ per extra hour, not $0.976$.",
           "verify": {
-            "kind": "choice",
-            "truth": "Strong negative linear correlation"
+            "kind": "numeric",
+            "truth": "pearson([2, 4, 5, 7, 8, 10], [34, 41, 55, 58, 74, 83])",
+            "sf": 3
           }
         },
         {
@@ -427,7 +414,7 @@
           "id": "ex-speed-fuel",
           "question": "A car's fuel use $y$, in litres per $100$ km, is measured at speeds $x$ km/h. $x$: $40, 60, 80, 100, 120$. $y$: $8.2, 6.1, 5.4, 6.1, 8.2$. (a) Use your GDC to find $r$. (b) A student says speed and fuel use are not related. Comment.",
           "steps": [
-            "(a) Linear regression gives $r = 0$.",
+            "(a) Linear regression gives $r = 0$. (Your GDC may show a tiny number such as $1 \\times 10^{-13}$ instead: that is rounding error, and it means $0$.)",
             "(b) The points form a U-shape, lowest at $80$ km/h. Speed and fuel use are related, just not linearly, so the student is wrong."
           ],
           "answer": "$r = 0$",
@@ -758,6 +745,22 @@
             "kind": "choice",
             "truth": "The predicted time at 0 °C, outside the data, so it may be unreliable"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-sunshine-predict",
+          "prompt": "Use the kiosk data: hours of sunshine $x$: $2, 4, 5, 7, 8, 10$; ice creams sold $y$: $34, 41, 55, 58, 74, 83$. Use the regression line of $y$ on $x$ from your GDC to estimate the sales on a day with $6$ hours of sunshine. Give your answer to 3 s.f.",
+          "hint": "Run linear regression on the two lists, then substitute into $y = ax + b$ using the full values of $a$ and $b$.",
+          "answer": {
+            "value": 57.5,
+            "tolerance": 0.05
+          },
+          "explain": "$a = 6.3095\\ldots$ and $b = 19.642\\ldots$, so $y = 6.31x + 19.6$. At $x = 6$: $6.3095\\ldots \\times 6 + 19.642\\ldots = 57.5$ ice creams. $6$ hours is inside the data ($2$ to $10$) and $r$ is close to $1$, so the estimate is reliable.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "regslope([2, 4, 5, 7, 8, 10], [34, 41, 55, 58, 74, 83])*6 + regintercept([2, 4, 5, 7, 8, 10], [34, 41, 55, 58, 74, 83])",
+            "sf": 3
+          }
         }
       ]
     },
@@ -938,5 +941,5 @@
     "Estimate: write the substitution into the line before the answer. That earns the method mark.",
     "Explain why an estimate may be unreliable: extrapolation, weak correlation, or predicting $x$ from a $y$ on $x$ line, in context."
   ],
-  "readingMinutes": 32
+  "readingMinutes": 33
 }

@@ -817,6 +817,24 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-fusion-from-be-per-nucleon",
+          "question": "In one fusion reaction, two hydrogen-2 nuclei join: $^{2}_{1}\\text{H} + {}^{2}_{1}\\text{H} \\rightarrow {}^{3}_{2}\\text{He} + {}^{1}_{0}\\text{n}$. The binding energies per nucleon are hydrogen-2: 1.11 MeV, helium-3: 2.57 MeV. Determine the energy released.",
+          "steps": [
+            "Total binding energy before: each hydrogen-2 nucleus has $2 \\times 1.11 = 2.22\\ \\text{MeV}$, so two have $4.44\\ \\text{MeV}$.",
+            "Total binding energy after: $3 \\times 2.57 = 7.71\\ \\text{MeV}$. The free neutron adds nothing.",
+            "Energy released: $7.71 - 4.44 = 3.27\\ \\text{MeV}$.",
+            "Sense check: helium-3 is higher up the curve than hydrogen-2, so the answer must be positive."
+          ],
+          "answer": "$E = 3.27\\ \\text{MeV}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3*2.57 - 2*(2*1.11)",
+            "unit": "MeV"
+          }
+        },
+        {
           "type": "mistake",
           "text": "Judging stability by total binding energy. Uranium-238 has far more binding energy than iron-56 in total, but less per nucleon, so it is less tightly bound."
         },
@@ -927,5 +945,5 @@
     "In a \"show that\" energy calculation, show the substituted mass difference, then give one more significant figure than the stated value.",
     "\"Explain\" why fission or fusion releases energy: the products are nearer the peak, so they are more tightly bound."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 32
 }

@@ -430,30 +430,30 @@
         {
           "type": "check",
           "id": "check-all-or-nothing",
-          "prompt": "The summed inputs to a postsynaptic neuron just reach the threshold potential. What happens if one more excitatory synapse fires at the same moment?",
+          "prompt": "In neuron X the summed inputs just reach the threshold potential. In neuron Y they pass it by 10 mV. How do the action potentials in X and Y compare?",
           "hint": "Does the size of an action potential depend on how far past threshold the membrane goes?",
           "options": [
             {
-              "text": "A normal, full-sized action potential starts.",
+              "text": "They are the same size.",
               "correct": true
             },
             {
-              "text": "A larger action potential starts.",
+              "text": "Y's is larger, because its membrane was depolarized further.",
               "correct": false
             },
             {
-              "text": "Two action potentials start side by side.",
+              "text": "Y's starts, but X's does not, because X only just reaches threshold.",
               "correct": false
             },
             {
-              "text": "No action potential starts, because the neuron is overloaded.",
+              "text": "They are the same size, but Y's travels faster along the axon.",
               "correct": false
             }
           ],
-          "explain": "Once threshold is reached, the action potential is always the same size. Summation only decides whether it happens.",
+          "explain": "Reaching threshold is enough: the action potential then always has the same size and speed. Summation only decides whether one starts, not how big it is.",
           "verify": {
             "kind": "choice",
-            "truth": "A normal, full-sized action potential starts."
+            "truth": "They are the same size."
           }
         },
         {
@@ -653,5 +653,5 @@
     "\"Explain\" summation: say the membrane is hyperpolarized by inhibitory inputs and depolarized by excitatory ones, that the effects add, and link the net effect to the threshold and the all-or-nothing outcome.",
     "\"Outline\" pain perception step by step: free nerve endings, channels for positive ions open, ions diffuse in, threshold reached, impulses along sensory neurons, pain perceived in the brain. Name the stimulus the question gives."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

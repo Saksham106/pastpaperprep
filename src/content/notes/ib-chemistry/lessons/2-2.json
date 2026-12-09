@@ -471,12 +471,13 @@
           "prompt": "Which species contains a coordination bond?",
           "hint": "Look for an atom with one bond more than usual.",
           "options": [
-            { "text": "$\\ce{PH4^+}$", "correct": true },
-            { "text": "$\\ce{PH3}$", "correct": false },
-            { "text": "$\\ce{CH4}$", "correct": false }
+            { "text": "$\\ce{H3O^+}$", "correct": true },
+            { "text": "$\\ce{NH2^-}$", "correct": false },
+            { "text": "$\\ce{BF3}$", "correct": false },
+            { "text": "$\\ce{NH3}$", "correct": false }
           ],
-          "explain": "Phosphorus usually forms three bonds. In $\\ce{PH4^+}$ its lone pair has bonded to $\\ce{H^+}$.",
-          "verify": { "kind": "formula", "truth": "formula(\"PH4+\")", "given": true }
+          "explain": "Oxygen usually forms two bonds. In $\\ce{H3O^+}$ it forms three: one of its lone pairs has bonded to $\\ce{H^+}$. $\\ce{BF3}$ can accept a pair and $\\ce{NH3}$ can donate one, but neither contains a coordination bond on its own. $\\ce{NH2^-}$ is an ion, but its two N–H bonds are ordinary ones.",
+          "verify": { "kind": "formula", "truth": "formula(\"H3O+\")", "given": true }
         },
         {
           "type": "check",

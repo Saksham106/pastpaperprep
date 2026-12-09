@@ -402,7 +402,8 @@
           "steps": [
             "(a) Let $u = 25t^{2} - 36t + 40$, so $D = u^{\\frac{1}{2}}$. Then $\\frac{\\mathrm{d}D}{\\mathrm{d}u} = \\frac{1}{2}u^{-\\frac{1}{2}}$ and $\\frac{\\mathrm{d}u}{\\mathrm{d}t} = 50t - 36$.",
             "Chain rule: $D'(t) = \\frac{1}{2}(25t^{2} - 36t + 40)^{-\\frac{1}{2}} \\times (50t - 36) = \\frac{25t - 18}{\\sqrt{25t^{2} - 36t + 40}}$.",
-            "(b) The bottom is a square root of a positive number, so it is never zero. A fraction is zero only when its top is zero, so solve $25t - 18 = 0$: $t = 0.72$.",
+            "(b) The bottom is never zero: $25t^{2} - 36t + 40$ has discriminant $36^{2} - 4(25)(40) = -2704 < 0$ and a positive $t^{2}$ coefficient, so it is always positive.",
+            "A fraction is zero only when its top is zero, so solve $25t - 18 = 0$: $t = 0.72$.",
             "Check the type: $D'(0.5)$ has top $-5.5 < 0$ and $D'(1)$ has top $7 > 0$. The distance falls, then rises, so $t = 0.72$ gives a minimum.",
             "Find the distance: $D(0.72) = \\sqrt{12.96 - 25.92 + 40} = \\sqrt{27.04} = 5.2$. Compare the end points: $D(0) = \\sqrt{40} \\approx 6.32$ and $D(2) = \\sqrt{68} \\approx 8.25$ are both larger.",
             "Interpret: the ship is closest to the lighthouse, 5.2 km away, at about 12:43 (0.72 hours after noon)."
@@ -577,11 +578,11 @@
             "(c) Use the stored value: $y = 4\\mathrm{e}^{-0.3(0.710953\\ldots)}\\sin(1.42190\\ldots) = 3.19594\\ldots \\approx 3.20$ cm.",
             "Interpret: about 0.711 s after the flick, the ruler's end turns back, 3.20 cm from rest, at the far end of its first swing."
           ],
-          "answer": "$t \\approx 0.711\\text{ s}$",
+          "answer": "$\\text{(b) } t \\approx 0.711, \\; \\text{(c) } y \\approx 3.20$",
           "video": null,
           "verify": {
-            "kind": "rounded",
-            "truth": "nsolve(diff(4*exp(-0.3*t)*sin(2*t), t), t, 0.7)",
+            "kind": "list",
+            "truth": "[nsolve(diff(4*exp(-0.3*t)*sin(2*t), t), t, 0.7), (4*exp(-0.3*t)*sin(2*t)).subs(t, nsolve(diff(4*exp(-0.3*t)*sin(2*t), t), t, 0.7))]",
             "sf": 3
           }
         },
@@ -710,6 +711,27 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-rates-funnel",
+          "question": "A water tank is a cone with its vertex at the bottom. It is $2$ m deep and the radius of its top is $0.8$ m. Water flows in at $0.05\\text{ m}^{3}\\text{ min}^{-1}$. Find the rate at which the depth of water is rising when the tank holds $0.12\\text{ m}^{3}$ of water. Give your answer to 3 s.f.",
+          "steps": [
+            "Let the water be $h$ m deep, with surface radius $r$ m and volume $V\\text{ m}^{3}$. You know $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 0.05$ and want $\\frac{\\mathrm{d}h}{\\mathrm{d}t}$.",
+            "The water is a smaller cone of the same shape, so $\\frac{r}{h} = \\frac{0.8}{2} = 0.4$ and $r = 0.4h$ at every moment.",
+            "So $V = \\frac{1}{3}\\pi r^{2}h = \\frac{1}{3}\\pi(0.4h)^{2}h = \\frac{0.16\\pi}{3}h^{3}$, and $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = 0.16\\pi h^{2}$.",
+            "Chain rule: $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}h} \\times \\frac{\\mathrm{d}h}{\\mathrm{d}t}$, so $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{0.05}{0.16\\pi h^{2}}$. Here you divide by $\\frac{\\mathrm{d}V}{\\mathrm{d}h}$.",
+            "The instant is given by its volume, so find $h$ first: $\\frac{0.16\\pi}{3}h^{3} = 0.12$ gives $h^{3} = \\frac{0.36}{0.16\\pi}$, so $h = 0.89470\\ldots$ m.",
+            "Substitute: $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{0.05}{0.16\\pi(0.89470\\ldots)^{2}} = 0.124263\\ldots \\approx 0.124$.",
+            "Interpret: at that moment the water level rises about $0.124$ m, or $12.4$ cm, each minute. It slows as the tank fills, because the surface gets wider."
+          ],
+          "answer": "$\\frac{\\mathrm{d}h}{\\mathrm{d}t} \\approx 0.124\\text{ m min}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.05/diff(pi*(Rational(8, 10)/2*h)**2*h/3, h).subs(h, (3*0.12/(pi*(Rational(8, 10)/2)**2))**Rational(1, 3))",
+            "sf": 3
+          }
+        },
+        {
           "type": "text",
           "text": "Some problems link two lengths in a right-angled triangle. Make the length you want the subject with Pythagoras, then use the chain rule."
         },
@@ -818,5 +840,5 @@
     "Hence find the maximum: write down your derivative set equal to zero, then solve it by hand or on the GDC. A wrong derivative used correctly can still earn follow-through marks.",
     "Interpret a rate: say what changes, by about how much, per unit of what, at that moment. For a decreasing quantity the rate is negative, but how fast it falls is the size of the rate."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

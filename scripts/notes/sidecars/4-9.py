@@ -12,7 +12,7 @@ question's data (the rule is what those questions examine, not the exact normal 
 import sys
 from pathlib import Path
 
-from sympy import Rational, erf, erfinv, simplify, sqrt
+from sympy import Rational, binomial, erf, erfinv, simplify, sqrt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import check_numeric, check_rounded, check_rounded_list, parse_answer  # noqa: E402
@@ -92,6 +92,17 @@ def paint_conditional():
     return (1 - cdf(R(35, 10), mu, sigma)) / (1 - cdf(3, mu, sigma))
 
 
+def eggs_at_least_two():
+    """ex-normal-then-binomial: p = P(M > 70) for N(62, 5^2); X ~ B(10, p); P(X >= 2) = 1 - P(X = 0) - P(X = 1)."""
+    p = 1 - cdf(70, 62, 5)
+    return 1 - sum(binomial(10, r) * p**r * (1 - p)**(10 - r) for r in (0, 1))
+
+
+def fish_expected():
+    """check-fish-expected: n p with n = 200 and p = P(F > 35) for N(31.5, 2.8^2), p unrounded."""
+    return 200 * (1 - cdf(35, R(315, 10), R(28, 10)))
+
+
 def central_c():
     """check-inverse-central: P(12 - c < X < 12 + c) = 0.8, each tail 0.1, so 12 + c has area 0.9 to its left."""
     return inv(R(9, 10), 12, R(3, 2)) - 12
@@ -113,6 +124,8 @@ CHECKS = {
     "check-rule-tail": lambda tex: same(tex, rule_tail()),
     "ex-gdc-between": lambda tex: check_rounded(tex, cdf(55, 48, 7) - cdf(40, 48, 7), sf=3),
     "check-gdc-above": lambda v, tolerance: check_numeric(v, 1 - cdf(35, R(315, 10), R(28, 10)), sf=3, tolerance=tolerance),
+    "ex-normal-then-binomial": lambda tex: check_rounded(tex, eggs_at_least_two(), sf=3),
+    "check-fish-expected": lambda v, tolerance: check_numeric(v, fish_expected(), sf=3, tolerance=tolerance),
     "ex-gdc-conditional": lambda tex: check_rounded(tex, parcel_conditional(), sf=3),
     "check-gdc-conditional": lambda tex: check_rounded(tex, paint_conditional(), sf=3),
     "ex-inverse-left": lambda tex: check_rounded(tex, inv(R(15, 100), 58, 11), sf=3),
@@ -128,6 +141,7 @@ NUMERIC = {
     "check-tail-symmetry": {"sf": 3},
     "check-rule-sigma": {"sf": 3},
     "check-gdc-above": {"sf": 3},
+    "check-fish-expected": {"sf": 3},
     "check-inverse-central": {"sf": 3},
 }
 

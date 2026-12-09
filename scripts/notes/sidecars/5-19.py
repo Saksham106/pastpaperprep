@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from sympy import (
-    Rational, Symbol, asin, cos, diff, exp, factorial, integrate, limit, log, simplify, sin, sqrt, symbols,
+    Rational, Symbol, asin, cos, diff, exp, factorial, integrate, limit, log, simplify, sin, solve, sqrt, symbols,
 )
 from sympy import series as sympy_series
 
@@ -78,6 +78,16 @@ LN_ESTIMATE = truncated(log(1 + x), 3).subs(x, Rational(2, 5))  # first three te
 EXP_CUBE_ESTIMATE = integrate(truncated(exp(-x**3), 6), (x, 0, Rational(1, 2)))
 # first two non-zero terms of ln(1 + x^2) are x^2 and x^4: truncate at x^4, then integrate over [0, 0.4]
 LN_SQUARE_ESTIMATE = integrate(truncated(log(1 + x**2), 4), (x, 0, Rational(2, 5)))
+
+
+def ln2_estimate():
+    """ex-ln-quotient: the series for ln((1+x)/(1-x)) up to x^5, at the x that makes (1+x)/(1-x) = 2."""
+    (x0,) = solve((1 + x) / (1 - x) - 2, x)
+    assert -1 < x0 < 1
+    return truncated(log((1 + x) / (1 - x)), 5).subs(x, x0)
+
+
+LN2_ESTIMATE = ln2_estimate()
 DE_NONLINEAR = de_series(exp(x) + Y**2, 0, 3)
 
 
@@ -95,6 +105,7 @@ CHECKS = {
     "check-subst-exp": lambda tex: series_is(tex, exp(-3 * x), 3),
     "ex-product-ln": lambda tex: series_is(tex, log(1 + x) / (1 + x), 3),
     "check-product": lambda tex: series_is(tex, sqrt(1 + x) * cos(x), 2),
+    "ex-ln-quotient": lambda tex: after_last_equals(tex, LN2_ESTIMATE),
     "check-limit": lambda v, tolerance: check_numeric(v, limit((log(1 + 2 * x) - 2 * x) / x**2, x, 0), sf=3, tolerance=tolerance),
     "ex-diff-ln": lambda tex: series_is(tex, 1 / (1 + x), 3),
     "check-diff-geometric": lambda tex: series_is(tex, 1 / (1 - x) ** 2, 2),

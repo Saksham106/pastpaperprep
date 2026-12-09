@@ -640,26 +640,30 @@
         {
           "type": "check",
           "id": "check-iv-fluid",
-          "prompt": "A patient who has lost blood needs fluid through a drip into a vein. Which should be used?",
-          "hint": "The fluid mixes with plasma and reaches the red blood cells.",
+          "prompt": "Normal saline for a drip is 0.9% sodium chloride, isotonic with blood plasma. By mistake, a patient is given 0.3% sodium chloride through a drip. What is most likely to happen to red blood cells near the drip?",
+          "hint": "Compare the solute concentration of the fluid with that of the cells' cytoplasm. Then think about what, if anything, limits swelling in this kind of cell.",
           "options": [
             {
-              "text": "a solution isotonic with blood plasma",
+              "text": "they gain water by osmosis, swell and may burst",
               "correct": true
             },
             {
-              "text": "pure water, to replace the water lost",
+              "text": "they lose water by osmosis and shrink",
               "correct": false
             },
             {
-              "text": "a solution hypotonic to blood plasma, so cells gain water",
+              "text": "they swell, but their cell walls stop them bursting",
+              "correct": false
+            },
+            {
+              "text": "they stay the same size, as water enters and leaves equally",
               "correct": false
             }
           ],
-          "explain": "Pure water or a hypotonic solution would make red blood cells take in water, swell and possibly burst.",
+          "explain": "0.3% saline has a lower solute concentration than the cytoplasm, so it is hypotonic: there is a net movement of water into the cells by osmosis. Red blood cells have no wall, so they swell and may burst. They would shrink only in a hypertonic solution.",
           "verify": {
             "kind": "choice",
-            "truth": "a solution isotonic with blood plasma"
+            "truth": "they gain water by osmosis, swell and may burst"
           }
         }
       ]
@@ -725,5 +729,5 @@
     "To \"deduce\" the isotonic concentration, read where the line crosses 0% change, and give the unit (mol dm⁻³).",
     "In Paper 1A, read cell pictures: crenated red blood cells mean a hypertonic solution; a membrane pulled from the wall means plasmolysis."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

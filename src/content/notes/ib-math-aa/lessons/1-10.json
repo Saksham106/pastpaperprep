@@ -525,14 +525,14 @@
         },
         {
           "type": "check",
-          "id": "check-coefficient-x3",
-          "prompt": "Find the coefficient of $x^{3}$ in the expansion of $\\left(1 + \\frac{x}{2}\\right)^{-3}$. Give your answer as a decimal.",
-          "hint": "Use $\\frac{n(n-1)(n-2)}{3!}u^{3}$ with $n = -3$ and $u = \\frac{x}{2}$.",
+          "id": "check-coefficient-take-out",
+          "prompt": "Find the coefficient of $x^{2}$ in the expansion of $(2 + x)^{-3}$. Give your answer as a decimal.",
+          "hint": "Make the bracket start with $1$ before you expand. What happens to the $2$?",
           "answer": {
-            "value": -1.25,
+            "value": 0.1875,
             "tolerance": 0
           },
-          "explain": "$\\frac{(-3)(-4)(-5)}{3!} = -10$ and $\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{8}$, so the coefficient is $-\\frac{10}{8} = -1.25$."
+          "explain": "$(2 + x)^{-3} = 2^{-3}\\left(1 + \\frac{x}{2}\\right)^{-3}$. The $x^{2}$ term of the bracket is $\\frac{(-3)(-4)}{2!}\\left(\\frac{x}{2}\\right)^{2} = \\frac{3}{2}x^{2}$. Multiplying by $2^{-3} = \\frac{1}{8}$ gives $\\frac{3}{16} = 0.1875$. Leaving out the $2^{-3}$ gives $1.5$."
         },
         {
           "type": "example",

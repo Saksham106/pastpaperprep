@@ -543,7 +543,7 @@
         },
         {
           "type": "text",
-          "text": "Binomial $\\mathrm{B}(n, p)$: $n$ is known from the set-up, and estimating $p$ gives $m = 1$. Normal $\\mathrm{N}(\\mu, \\sigma^{2})$: estimating both $\\mu$ and $\\sigma$ gives $m = 2$. A parameter stated in the question, such as a claim, is not estimated, so it costs nothing."
+          "text": "Binomial $\\mathrm{B}(n, p)$: $n$ is known from the set-up, and estimating $p$ gives $m = 1$. Poisson ({{lesson:4.17}}): estimating its mean from the sample mean gives $m = 1$. Normal $\\mathrm{N}(\\mu, \\sigma^{2})$: estimating both $\\mu$ and $\\sigma$ gives $m = 2$, but if $\\sigma$ is given and only $\\mu$ is estimated, $m = 1$. A parameter stated in the question, such as a claim, is not estimated, so it costs nothing."
         },
         {
           "type": "text",
@@ -645,6 +645,22 @@
           "verify": {
             "kind": "exact",
             "truth": "4 - 1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-df-poisson",
+          "prompt": "A café records the number of complaints on each of $80$ days: $0$ on $17$ days, $1$ on $25$, $2$ on $21$, $3$ on $9$, $4$ on $6$ and $5$ on $2$. A Poisson model is fitted, with its mean estimated from the sample mean. Find the degrees of freedom for the χ² goodness of fit test.",
+          "hint": "Estimate the mean, find $80 \\times \\mathrm{P}(X = k)$ for each class (the last class is \"$5$ or more\"), merge any class whose expected frequency is not greater than $5$, then use $k - 1 - m$.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "The sample mean is $\\frac{128}{80} = 1.6$. With $X \\sim \\mathrm{Po}(1.6)$, the expected frequencies are $16.2, 25.8, 20.7, 11.0, 4.41$ and $1.89$. The last two are not greater than $5$, so merge them into \"$4$ or more\" ($6.31$). That leaves $5$ categories, and one parameter was estimated: $\\text{df} = 5 - 1 - 1 = 3$. Forgetting the estimated mean gives $4$; forgetting to merge gives $4$ as well.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Piecewise((4 + 1 - 1 - 1, And(80*poissonpdf(Rational(0*17 + 1*25 + 2*21 + 3*9 + 4*6 + 5*2, 80), 3) > 5, 80*poissonpdf(Rational(0*17 + 1*25 + 2*21 + 3*9 + 4*6 + 5*2, 80), 4) <= 5, 80*(1 - poissoncdf(Rational(0*17 + 1*25 + 2*21 + 3*9 + 4*6 + 5*2, 80), 3)) > 5)))",
+            "dp": 0
           }
         },
         {
@@ -952,7 +968,7 @@
         },
         {
           "type": "fact",
-          "text": "Goodness of fit: $\\text{df} = k - 1 - m$, with $k$ categories after merging and $m$ parameters estimated from the data. Binomial $p$ estimated: $m = 1$; normal $\\mu$ and $\\sigma$ estimated: $m = 2$; parameters given in the question: $m = 0$.",
+          "text": "Goodness of fit: $\\text{df} = k - 1 - m$, with $k$ categories after merging and $m$ parameters estimated from the data. Binomial $p$ estimated: $m = 1$; Poisson mean estimated: $m = 1$; normal $\\mu$ and $\\sigma$ both estimated: $m = 2$, only $\\mu$: $m = 1$; parameters given in the question: $m = 0$.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -991,5 +1007,5 @@
     "Write down the degrees of freedom with the reason, such as \"$6$ categories, $2$ parameters estimated, so df $= 6 - 1 - 2 = 3$\".",
     "State the conclusion of a χ² test and justify it: the p-value comparison, the decision about $\\mathrm{H}_0$, and its meaning in context. A decision with no reason scores nothing."
   ],
-  "readingMinutes": 46
+  "readingMinutes": 47
 }

@@ -19,7 +19,7 @@ from sympy import Interval, Poly, Rational, S, diff, nsimplify, oo, simplify, so
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import (  # noqa: E402
     check_assignments, check_numeric, check_rounded_list, check_same_equation, check_same_set, parse_answer,
-    parse_list, parse_point,
+    parse_list, parse_point, parse_with_unit,
 )
 
 x, y = symbols("x y")
@@ -179,6 +179,15 @@ def find_a():
     return sol
 
 
+def pen_max_area():
+    """ex-pen-max-area: A = x(40 - 2x) with both lengths positive (0 < x < 20). The vertex from A'(x) = 0 must lie
+    inside the domain and A'' < 0 there, so it is the maximum."""
+    area = x * (40 - 2 * x)
+    xv, av = vertex(area)
+    assert 0 < xv < 20 and diff(area, x, 2) < 0
+    return {"x": xv, "A": av}
+
+
 CHECKS = {
     "before-point-on-curve": lambda v, tolerance: check_numeric(
         v, (3 * x**2 - 5 * x + 1).subs(x, 2), dp=0, tolerance=tolerance),
@@ -200,6 +209,7 @@ CHECKS = {
     "ex-complete-square-negative-a": lambda tex: in_vertex_form(tex, -2 * x**2 + 4 * x + 30),
     "check-complete-square": lambda tex: in_vertex_form(tex, x**2 + 8 * x + 3),
     "check-factorise": lambda tex: in_factorised_form(tex, 2 * x**2 - 2 * x - 24),
+    "ex-pen-max-area": lambda tex: check_assignments(parse_with_unit(tex, "m^2"), pen_max_area()),
     "ex-gdc-factorised": lambda tex: rounded_factorised_form(tex, F_GDC, sf=3),
 }
 

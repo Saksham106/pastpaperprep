@@ -353,6 +353,56 @@
           "explain": "Dividing by $x$ gives $\\dfrac{\\frac{5}{x} - 2}{1 + \\frac{3}{x}} \\to \\frac{0 - 2}{1 + 0} = -2$."
         },
         {
+          "type": "text",
+          "text": "If the top has a lower degree than the bottom, the same division leaves $0$ on top, so the fraction tends to $0$. For example, $\\frac{4x + 1}{x^{2} - 3} \\to 0$ as $x \\to \\infty$."
+        },
+        {
+          "type": "text",
+          "text": "A sequence given by a fraction in $n$ works the same way: divide by the highest power of $n$, then let $n \\to \\infty$."
+        },
+        {
+          "type": "check",
+          "id": "check-sequence-limit",
+          "prompt": "The sequence $u_{n}$ is given by $u_{n} = \\dfrac{3n - 1}{n + 2}$. Find $\\displaystyle\\lim_{n \\to \\infty} u_{n}$.",
+          "hint": "Compare the degrees of the top and the bottom. Then divide every term by the highest power of $n$.",
+          "options": [
+            {
+              "text": "$-\\tfrac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$3$",
+              "correct": true
+            },
+            {
+              "text": "$\\infty$",
+              "correct": false
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            }
+          ],
+          "explain": "Dividing by $n$ gives $\\dfrac{3 - \\frac{1}{n}}{1 + \\frac{2}{n}} \\to \\frac{3 - 0}{1 + 0} = 3$. The top does grow without limit, but so does the bottom, so the answer is not $\\infty$. $-\\tfrac{1}{2}$ is $u_{0}$, the ratio of the constant terms, which matter least for large $n$."
+        },
+        {
+          "type": "text",
+          "text": "Exponential decay terms vanish too. For $k > 0$, $\\mathrm{e}^{-kt} = \\frac{1}{\\mathrm{e}^{kt}}$, and $\\mathrm{e}^{kt}$ grows without limit, so $\\mathrm{e}^{-kt} \\to 0$ as $t \\to \\infty$."
+        },
+        {
+          "type": "example",
+          "id": "ex-limit-exponential",
+          "question": "A model for the speed of a cyclist, in $\\text{m s}^{-1}$, $t$ seconds after a race starts, is $v = 12 - 9\\mathrm{e}^{-0.4t}$. Find the limit of $v$ as $t \\to \\infty$.",
+          "steps": [
+            "Write the exponential as a fraction: $\\mathrm{e}^{-0.4t} = \\frac{1}{\\mathrm{e}^{0.4t}}$.",
+            "As $t \\to \\infty$, $\\mathrm{e}^{0.4t}$ grows without limit, so $\\mathrm{e}^{-0.4t} \\to 0$.",
+            "So $v \\to 12 - 9(0) = 12$.",
+            "Check the start: at $t = 0$, $v = 12 - 9 = 3$. The speed rises from $3$ towards $12\\text{ m s}^{-1}$ but never reaches it."
+          ],
+          "answer": "$\\displaystyle\\lim_{t \\to \\infty} v = 12\\text{ m s}^{-1}$",
+          "video": null
+        },
+        {
           "type": "example",
           "id": "ex-gdc-partial-sums",
           "question": "The geometric series $50 + 45 + 40.5 + \\dots$ converges. Use your calculator to find the least number of terms $n$ for which $S_{n}$ is within 1 of $S_{\\infty}$.",

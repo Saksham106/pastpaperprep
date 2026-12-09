@@ -118,6 +118,7 @@ CHECKS = {
     "before-tan-period": lambda tex: same(tex, periodicity(tan(x), x)),
     "ex-simplify-related": lambda tex: same(tex, 2 * cos(pi - x) + sin(pi / 2 + x)),
     "check-cos-quarter-plus": lambda tex: same(tex, cos(pi / 2 + theta)),
+    "check-simplify-pi-three-halves": lambda tex: same(tex, sin(pi + x) + cos(3 * pi / 2 - x)),
     "ex-tan-in-terms-of-p": tan_in_terms_of_p,
     "check-tan-complement-value": lambda v, tolerance: check_numeric(v, tan_complement_value(), sf=3, tolerance=tolerance),
     "ex-show-mirror": lambda tex: chain_is(tex, 2 * sin(x) + sin(3 * x)),

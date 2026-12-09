@@ -219,23 +219,27 @@
         {
           "type": "check",
           "id": "check-compare-size",
-          "prompt": "$P = 4.1 \\times 10^{-6}$ and $Q = 9.7 \\times 10^{-7}$. Which number is larger?",
-          "hint": "Compare the powers of $10$ first. Which is bigger, $-6$ or $-7$?",
+          "prompt": "$P = 4.1 \\times 10^{-6}$, $Q = 52 \\times 10^{-7}$ and $R = 0.43 \\times 10^{-5}$. Which list puts them in order, smallest first?",
+          "hint": "Two of these are not in standard form. Rewrite them before you compare anything.",
           "options": [
             {
-              "text": "$P$",
+              "text": "$Q, P, R$",
+              "correct": false
+            },
+            {
+              "text": "$P, R, Q$",
               "correct": true
             },
             {
-              "text": "$Q$",
+              "text": "$R, P, Q$",
               "correct": false
             },
             {
-              "text": "They are equal",
+              "text": "$Q, R, P$",
               "correct": false
             }
           ],
-          "explain": "$-6 > -7$, so $P$ is larger, even though $4.1 < 9.7$: $P = 0.000\\,004\\,1$ and $Q = 0.000\\,000\\,97$."
+          "explain": "In standard form $Q = 5.2 \\times 10^{-6}$ and $R = 4.3 \\times 10^{-6}$, so all three have power $-6$. Then $4.1 < 4.3 < 5.2$ gives $P, R, Q$. Comparing the powers as written gives $Q, P, R$, which fails because $Q$ and $R$ are not in standard form."
         },
         {
           "type": "text",

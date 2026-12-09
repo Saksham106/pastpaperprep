@@ -701,6 +701,35 @@
             "kind": "choice",
             "truth": "deaths per 100 000 people in each country, not total deaths"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-testing-data",
+          "prompt": "Two countries reported these data for the same month. $\\begin{array}{c|c|c|c} \\text{country} & \\text{population / millions} & \\text{tests per 1000 people} & \\text{confirmed cases} \\\\ \\hline R & 12 & 850 & 96\\,000 \\\\ S & 30 & 210 & 66\\,000 \\end{array}$ Which conclusion do the data support?",
+          "hint": "Work out cases per 100 000 people in each country, then ask how many cases each could find with its level of testing.",
+          "options": [
+            {
+              "text": "The difference in case rates may come mostly from the difference in testing.",
+              "correct": true
+            },
+            {
+              "text": "S had a lower infection rate, so its control measures worked better.",
+              "correct": false
+            },
+            {
+              "text": "R's population was proved to be over three times as likely to be infected.",
+              "correct": false
+            },
+            {
+              "text": "The extra testing in R caused more people there to become infected.",
+              "correct": false
+            }
+          ],
+          "explain": "R recorded 800 cases per 100 000 and S 220, but R tested about four times as much, and about 1% of tests were positive in each. So the true infection levels may be similar. Reading the case rates alone ignores testing, and data like these never prove a difference or show that testing causes infection.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The difference in case rates may come mostly from the difference in testing."
+          }
         }
       ]
     },
@@ -760,5 +789,5 @@
     "In Paper 1A, antibiotics fail against viruses because viruses have no metabolism of their own, not because of resistance.",
     "\"Evaluate\" COVID-19 data in Paper 1B or Paper 2 Section A: give a trend with figures, then a limitation such as totals instead of rates or testing levels."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

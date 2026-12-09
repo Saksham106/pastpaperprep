@@ -566,6 +566,32 @@
           "text": "Two moving objects collide only if they are in the same place at the same time. Paths that cross at different times don't meet. So give both objects the same $t$, and look at the vector between them."
         },
         {
+          "type": "example",
+          "id": "ex-paths-cross-no-collision",
+          "question": "Two boats move with constant velocities. Their positions $t$ hours after 08:00, in km, are $\\boldsymbol{r}_{\\mathrm{A}} = \\begin{pmatrix}1\\\\2\\end{pmatrix} + t\\begin{pmatrix}3\\\\1\\end{pmatrix}$ and $\\boldsymbol{r}_{\\mathrm{B}} = \\begin{pmatrix}10\\\\-2\\end{pmatrix} + t\\begin{pmatrix}-1\\\\2\\end{pmatrix}$. Find the point where their paths cross, and show that the boats do not collide.",
+          "steps": [
+            "The paths are two lines. A boat can pass a point at any time, so give each path its own parameter: $s$ for A and $t$ for B.",
+            "Set the general points equal: $1 + 3s = 10 - t$ and $2 + s = -2 + 2t$.",
+            "The first gives $t = 9 - 3s$. Substitute into the second: $2 + s = -2 + 2(9 - 3s) = 16 - 6s$, so $7s = 14$ and $s = 2$. Then $t = 9 - 3(2) = 3$.",
+            "The crossing point is $\\boldsymbol{r}_{\\mathrm{A}}$ at $s = 2$: $(1 + 6, 2 + 2) = (7, 4)$. Check with B at $t = 3$: $(10 - 3, -2 + 6) = (7, 4)$.",
+            "A is at $(7, 4)$ at 10:00 and B is there at 11:00. A boat passes each point once, so they are never there together: the boats do not collide.",
+            "The same-time test agrees. $\\boldsymbol{r}_{\\mathrm{A}} = \\boldsymbol{r}_{\\mathrm{B}}$ with one $t$ needs $1 + 3t = 10 - t$, so $t = \\frac{9}{4}$. Then the $y$-components are $\\frac{17}{4}$ and $\\frac{5}{2}$, which differ."
+          ],
+          "answer": "$(7, 4), \\; \\text{the boats do not collide}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-drones-collide-k",
+          "prompt": "Two drones have positions $\\boldsymbol{r}_{\\mathrm{P}} = \\begin{pmatrix}2\\\\-1\\\\5\\end{pmatrix} + t\\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix}$ and $\\boldsymbol{r}_{\\mathrm{Q}} = \\begin{pmatrix}8\\\\5\\\\k\\end{pmatrix} + t\\begin{pmatrix}-1\\\\1\\\\2\\end{pmatrix}$, in metres, $t$ seconds after take-off. The drones collide. Find $k$.",
+          "hint": "A collision needs one value of $t$ for both drones. Find it from the components that don't involve $k$.",
+          "answer": {
+            "value": -7,
+            "tolerance": 0
+          },
+          "explain": "From $x$: $2 + t = 8 - t$, so $t = 3$. The $y$-components agree at $t = 3$: both are $8$. Then $5 - 2(3) = k + 2(3)$, so $k = -7$. Giving each drone its own parameter would only show that the paths meet."
+        },
+        {
           "type": "text",
           "text": "The distance between them at time $t$ is the magnitude of that vector, a function of $t$. On Paper 2 you can graph it and find its minimum."
         },
@@ -577,6 +603,7 @@
             "Both positions use the same $t$, so subtract them: $\\boldsymbol{r}_{\\mathrm{B}} - \\boldsymbol{r}_{\\mathrm{A}} = \\begin{pmatrix}-4 - 2\\\\1 - 9\\end{pmatrix} + t\\begin{pmatrix}7 - 5\\\\3 - (-1)\\end{pmatrix} = \\begin{pmatrix}2t - 6\\\\4t - 8\\end{pmatrix}$.",
             "The distance is the magnitude: $d(t) = \\sqrt{(2t - 6)^{2} + (4t - 8)^{2}}$. Write this down. It is the expression you enter, and it earns the method mark.",
             "Graph $d(t)$ for $t \\ge 0$ and find its minimum. The calculator gives $t = 2.2$ and $d = 1.78885\\ldots$.",
+            "Without a calculator, minimise $d^{2}$ instead. It expands to $d^{2} = 20t^{2} - 88t + 100$, a quadratic with its vertex at $t = \\frac{88}{2 \\times 20} = 2.2$. There $d^{2} = 96.8 - 193.6 + 100 = 3.2$, so $d = \\sqrt{3.2}$, the same value.",
             "So the ships are closest at $t = 2.2$, which is 14:12. Check: at noon $d(0) = \\sqrt{36 + 64} = 10$ km, so they do get much closer."
           ],
           "answer": "$d \\approx 1.79\\text{ km}$",

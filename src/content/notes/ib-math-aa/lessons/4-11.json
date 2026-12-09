@@ -200,6 +200,31 @@
         },
         {
           "type": "check",
+          "id": "check-tree-reverse-club",
+          "prompt": "In a running club, $30\\%$ of the members are juniors. $70\\%$ of juniors and $20\\%$ of seniors cycle to training. A member is chosen at random. Given that they cycle to training, find the probability that they are a junior.",
+          "hint": "Draw the tree. The given event goes on the bottom, so add every path that ends in cycling.",
+          "options": [
+            {
+              "text": "$0.7$",
+              "correct": false
+            },
+            {
+              "text": "$0.21$",
+              "correct": false
+            },
+            {
+              "text": "$0.6$",
+              "correct": true
+            },
+            {
+              "text": "$0.35$",
+              "correct": false
+            }
+          ],
+          "explain": "Let $J$ be junior and $C$ cycles. $\\mathrm{P}(C) = 0.3 \\times 0.7 + 0.7 \\times 0.2 = 0.21 + 0.14 = 0.35$, so $\\mathrm{P}(J \\mid C) = \\frac{0.21}{0.35} = 0.6$. The value $0.7$ is $\\mathrm{P}(C \\mid J)$, the condition the wrong way round; $0.21$ is only the top."
+        },
+        {
+          "type": "check",
           "id": "check-change-condition",
           "prompt": "Events $A$ and $B$ have $\\mathrm{P}(B) = 0.25$, $\\mathrm{P}(A \\mid B) = 0.6$ and $\\mathrm{P}(A \\cup B) = 0.6$. Find $\\mathrm{P}(A \\mid B')$.",
           "hint": "Find $\\mathrm{P}(A \\cap B)$, then $\\mathrm{P}(A)$ from the addition rule. Which part of $A$ lies outside $B$?",
@@ -439,19 +464,23 @@
           "hint": "Work out $\\mathrm{P}(A \\mid B)$ and compare it with $\\mathrm{P}(A)$.",
           "options": [
             {
+              "text": "No, because $\\mathrm{P}(A \\mid B) = 0.2 \\ne \\mathrm{P}(A)$",
+              "correct": false
+            },
+            {
               "text": "No, because $\\mathrm{P}(A \\mid B) = 0.48 \\ne \\mathrm{P}(A)$",
               "correct": true
             },
             {
-              "text": "Yes, because $\\mathrm{P}(A \\cap B) \\ne 0$",
+              "text": "No, because $\\mathrm{P}(A \\mid B) = 0.48 \\ne \\mathrm{P}(B)$",
               "correct": false
             },
             {
-              "text": "Yes, because $\\mathrm{P}(A) + \\mathrm{P}(B) < 1$",
+              "text": "Yes, because $\\mathrm{P}(A \\cap B) \\ne 0$",
               "correct": false
             }
           ],
-          "explain": "$\\mathrm{P}(A \\mid B) = \\frac{0.12}{0.25} = 0.48$, but $\\mathrm{P}(A) = 0.6$. Knowing $B$ happened lowers the chance of $A$, so they are not independent. A non-zero overlap only shows they are not mutually exclusive."
+          "explain": "$\\mathrm{P}(A \\mid B) = \\frac{0.12}{0.25} = 0.48$, but $\\mathrm{P}(A) = 0.6$. Knowing $B$ happened lowers the chance of $A$, so they are not independent. Dividing by $\\mathrm{P}(A)$ instead gives $0.2$, which is $\\mathrm{P}(B \\mid A)$. Comparing with $\\mathrm{P}(B)$ is not a test. A non-zero overlap only shows they are not mutually exclusive."
         },
         {
           "type": "check",

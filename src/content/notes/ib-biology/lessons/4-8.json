@@ -287,7 +287,7 @@
         },
         {
           "type": "text",
-          "text": "One gamete then gets an extra chromosome ($n + 1$), and another is missing one ($n - 1$). Most embryos from such gametes don't survive."
+          "text": "Gametes then get an extra chromosome ($n + 1$) or are missing one ($n - 1$). If non-disjunction happens in meiosis I, all four gametes are abnormal: two $n + 1$ and two $n - 1$. If it happens in meiosis II, in one of the two cells, only two are: one $n + 1$ and one $n - 1$, and the other two are normal. Most embryos from abnormal gametes don't survive."
         },
         {
           "type": "text",
@@ -375,6 +375,35 @@
           "verify": {
             "kind": "choice",
             "truth": "an extra chromosome 21 in every body cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nondisjunction-stage",
+          "prompt": "In meiosis in a cat (Felis catus, $2n = 38$), one pair of homologous chromosomes fails to separate in meiosis I. Meiosis II is normal. Which describes the four gametes produced?",
+          "hint": "Follow both cells made by meiosis I. Each one then divides normally in meiosis II.",
+          "options": [
+            {
+              "text": "two with an extra chromosome and two missing one",
+              "correct": true
+            },
+            {
+              "text": "one with an extra chromosome, one missing one and two normal",
+              "correct": false
+            },
+            {
+              "text": "one with an extra chromosome and three normal",
+              "correct": false
+            },
+            {
+              "text": "all four with an extra chromosome",
+              "correct": false
+            }
+          ],
+          "explain": "After meiosis I, one cell has both homologues ($n + 1$, 20) and the other has neither ($n - 1$, 18). Meiosis II splits each normally, so two gametes have 20 and two have 18. One extra, one missing and two normal is the pattern for non-disjunction in meiosis II.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two with an extra chromosome and two missing one"
           }
         }
       ]
@@ -564,5 +593,5 @@
     "In Paper 1A, check which division a question names: homologues separate in anaphase I, sister chromatids in anaphase II.",
     "For variation, name both mechanisms and say when each happens: crossing over in prophase I, random orientation in metaphase I."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

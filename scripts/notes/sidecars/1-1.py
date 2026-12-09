@@ -77,9 +77,15 @@ def word_is(text, truth):
 
 # --- writing ----------------------------------------------------------------------------------------------------------
 def compare_size(text):
-    p, q = dec("4.1") * TEN**-6, dec("9.7") * TEN**-7
-    truth = "$P$" if p > q else ("$Q$" if q > p else "They are equal")
-    word_is(text, truth)
+    """Order P, Q, R smallest first. Q and R are not in standard form, so their values are built from what is written."""
+    values = {"P": dec("4.1") * TEN**-6, "Q": dec("52") * TEN**-7, "R": dec("0.43") * TEN**-5}
+    assert len(set(values.values())) == 3
+    truth = ",".join(sorted(values, key=values.get))
+    published = re.sub(r"[\s$]", "", text)
+    if not re.fullmatch(r"[PQR],[PQR],[PQR]", published):
+        raise ValueError(f"cannot read an order of P, Q and R in {text!r}")
+    if published != truth:
+        raise AssertionError(f"published order {published}, truth {truth}")
 
 
 # --- calculator answers -------------------------------------------------------------------------------------------------

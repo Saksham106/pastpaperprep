@@ -5,7 +5,9 @@ each species from that data and compares the published rate equation with it:
   - "runs": initial-rate experiments, each ({species: concentration}, rate). For each species the sidecar finds two
     runs in which only that concentration changes, and the order is log(rate ratio) / log(concentration ratio). It must
     be within 0.05 of a whole number (the guide assesses integer orders only), else ValueError. A species with no such
-    pair of runs is a ValueError too.
+    pair is then found from a pair in which every other changed species already has an order: its factor
+    (concentration ratio ** order) is divided out of the rate ratio first. A species still left without a pair is a
+    ValueError too.
   - "rds": the equation of the rate-determining step, given in the question as the FIRST step of the mechanism (so no
     intermediate comes before it). Each reactant's order is its coefficient in that step.
 The published text is rate = k[\\ce{species}]^{n}... (\\text{rate} or rate on the left). A zero-order species may be
@@ -45,6 +47,13 @@ CHECKS = {
             ({"ClO2": 0.0120, "OH-": 0.0560}, 2.60e-3),
         ],
     },
+    "ex-deduce-no-hydrogen": {
+        "runs": [
+            ({"NO": 0.00500, "H2": 0.00200}, 3.00e-5),
+            ({"NO": 0.0100, "H2": 0.00200}, 1.20e-4),
+            ({"NO": 0.0150, "H2": 0.00400}, 5.40e-4),
+        ],
+    },
     "check-rds-peroxide": {
         "rds": r"\ce{H2O2(aq) + I-(aq) -> H2O(l) + IO-(aq)}",
     },
@@ -58,25 +67,48 @@ def _key(species):
     return cp.parse_formula(species).key()
 
 
+def _whole(name, found):
+    if abs(found - round(found)) > 0.05:
+        raise ValueError(f"order for {name} is {found:.3f}, not a whole number")
+    return int(round(found))
+
+
 def orders_from_runs(runs):
     species = list(runs[0][0])
-    orders = {}
+    known = {}
     for name in species:
-        found = None
         for i, (conc_a, rate_a) in enumerate(runs):
             for conc_b, rate_b in runs[i + 1:]:
                 others_same = all(math.isclose(conc_a[o], conc_b[o]) for o in species if o != name)
                 if others_same and not math.isclose(conc_a[name], conc_b[name]):
-                    found = math.log(rate_b / rate_a) / math.log(conc_b[name] / conc_a[name])
+                    known[name] = _whole(name, math.log(rate_b / rate_a) / math.log(conc_b[name] / conc_a[name]))
                     break
-            if found is not None:
+            if name in known:
                 break
-        if found is None:
-            raise ValueError(f"no pair of runs changes only {name}")
-        if abs(found - round(found)) > 0.05:
-            raise ValueError(f"order for {name} is {found:.3f}, not a whole number")
-        orders[_key(name)] = int(round(found))
-    return orders
+    progress = True
+    while progress and len(known) < len(species):
+        progress = False
+        for name in species:
+            if name in known:
+                continue
+            for i, (conc_a, rate_a) in enumerate(runs):
+                for conc_b, rate_b in runs[i + 1:]:
+                    if math.isclose(conc_a[name], conc_b[name]):
+                        continue
+                    changed = [o for o in species if o != name and not math.isclose(conc_a[o], conc_b[o])]
+                    if all(o in known for o in changed):
+                        ratio = rate_b / rate_a
+                        for o in changed:
+                            ratio /= (conc_b[o] / conc_a[o]) ** known[o]
+                        known[name] = _whole(name, math.log(ratio) / math.log(conc_b[name] / conc_a[name]))
+                        progress = True
+                        break
+                if name in known:
+                    break
+    missing = [name for name in species if name not in known]
+    if missing:
+        raise ValueError(f"no usable pair of runs for {missing}")
+    return {_key(name): order for name, order in known.items()}
 
 
 def orders_from_rds(equation):

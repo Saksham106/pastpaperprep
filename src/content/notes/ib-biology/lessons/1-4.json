@@ -635,6 +635,24 @@
           "text": "The estimates are uncertain. The oldest likely signs of life are at least 3.7 billion years old, and LUCA may be over 4 billion years old. Life has been evolving for an immense time."
         },
         {
+          "type": "example",
+          "id": "ex-molecular-clock-archaea",
+          "question": "A conserved gene from two archaea differs at 171 of 540 aligned positions. Assume lineages diverge by 1% of positions every 0.11 billion years. Estimate how long ago the two shared an ancestor, to 2 significant figures.",
+          "steps": [
+            "Percentage of positions that differ: $\\dfrac{171}{540} \\times 100 = 31.67\\%$.",
+            "Each 1% took 0.11 billion years: $31.67 \\times 0.11 = 3.48$ billion years.",
+            "Round to 2 significant figures: 3.5 billion years.",
+            "This assumes differences built up at a constant rate in both lineages, so it is only an estimate."
+          ],
+          "answer": "$\\text{time since the common ancestor} \\approx 3.5\\text{ billion years}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "171/540*100*0.11",
+            "sf": 2
+          }
+        },
+        {
           "type": "check",
           "id": "check-molecular-clock",
           "prompt": "A conserved gene from a bacterium and an archaeon differs at 236 of 680 aligned positions. Assume lineages diverge by 1% of positions every 0.12 billion years. Estimate, in billion years, how long ago they shared an ancestor, to 2 decimal places.",
@@ -648,6 +666,35 @@
             "kind": "numeric",
             "truth": "236/680*100*0.12",
             "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-isotopes",
+          "prompt": "Carbon grains in rocks 3.7 billion years old hold a higher ratio of carbon-12 to carbon-13 than carbonate minerals in the same rocks. What does this most likely suggest?",
+          "hint": "Which process takes up one carbon isotope more readily than the other?",
+          "options": [
+            {
+              "text": "carbon-fixing organisms were present when the rocks formed",
+              "correct": true
+            },
+            {
+              "text": "all the carbon on early Earth was richer in carbon-12",
+              "correct": false
+            },
+            {
+              "text": "life first arose at hydrothermal vents",
+              "correct": false
+            },
+            {
+              "text": "the grains are the fossilized remains of whole cells",
+              "correct": false
+            }
+          ],
+          "explain": "Organisms that fix carbon take up carbon-12 slightly more readily, so carbon that passed through them is enriched in it. The carbonate in the same rocks is not, so early Earth's carbon as a whole was not simply richer in carbon-12. The isotope ratio shows life was present, not where it lived or what its cells looked like.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carbon-fixing organisms were present when the rocks formed"
           }
         },
         {
@@ -755,22 +802,6 @@
             "kind": "choice",
             "truth": "It lived alongside other early cells whose lineages died out."
           }
-        },
-        {
-          "type": "check",
-          "id": "check-earth-day",
-          "prompt": "Imagine Earth's 4.54 billion years squeezed into one 24-hour day. Modern humans appeared about 300,000 years ago. For how many seconds at the end of the day have humans existed? Give your answer to 1 decimal place.",
-          "hint": "Find the fraction of Earth's history, then multiply by the seconds in a day: $24 \\times 60 \\times 60$.",
-          "answer": {
-            "value": 5.7,
-            "tolerance": 0
-          },
-          "explain": "$\\dfrac{300\\,000}{4\\,540\\,000\\,000} \\times 86\\,400 = 5.709\\ldots$, so about 5.7 seconds. Life has existed for most of the day.",
-          "verify": {
-            "kind": "numeric",
-            "truth": "300000/(4.54*10**9)*24*60*60",
-            "dp": 1
-          }
         }
       ]
     },
@@ -829,5 +860,5 @@
     "\"Discuss\" whether viruses are living: give both sides (genes and evolution versus no cells, no metabolism, host-only reproduction), then a conclusion.",
     "In Paper 1A questions on early life, distrust options that overclaim: \"proved\", \"made cells\", \"LUCA has been found\". The evidence supports hypotheses; it does not prove them."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

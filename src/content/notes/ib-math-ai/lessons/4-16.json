@@ -373,6 +373,22 @@
             "truth": "avg([312, 287, 335, 298, 321]) - invt(Rational(975, 1000), 4)*sdsample([312, 287, 335, 298, 321])/sqrt(5)",
             "sf": 3
           }
+        },
+        {
+          "type": "check",
+          "id": "check-charge-sums",
+          "prompt": "The times, $x$ minutes, to fully charge $12$ randomly chosen phones of one model give $\\sum x = 1026$ and $\\sum x^{2} = 88\\,020$. Charging times are normally distributed. Find the upper end of a $95\\%$ confidence interval for the mean charging time, to 3 s.f.",
+          "hint": "Find $\\bar{x}$ and $s_{n-1}$ from the sums first, using $s_{n-1}^{2} = \\frac{\\sum x^{2} - \\frac{(\\sum x)^{2}}{n}}{n - 1}$. Then run a T interval with Stats input.",
+          "answer": {
+            "value": 88.8,
+            "tolerance": 0.05
+          },
+          "explain": "$\\bar{x} = \\frac{1026}{12} = 85.5$ and $s_{n-1}^{2} = \\frac{88\\,020 - \\frac{1026^{2}}{12}}{11} = \\frac{297}{11} = 27$, so $s_{n-1} = 5.1961\\ldots$ T interval with $\\nu = 11$: $t^{*} = 2.2009\\ldots$, so $85.5 \\pm 3.3014\\ldots = [82.198\\ldots, 88.801\\ldots]$. The upper end is $88.8$ minutes. Dividing by $n$ instead of $n - 1$ gives $88.7$, and using $z^{*} = 1.96$ gives $88.4$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1026, 12) + invt(Rational(975, 1000), 11)*sqrt((88020 - Rational(1026**2, 12))/11)/sqrt(12)",
+            "sf": 3
+          }
         }
       ]
     },
@@ -444,7 +460,8 @@
             "(a) $\\sigma$ is unknown, so use t with $29$ degrees of freedom: $t^{*} = 2.7563\\ldots$ Margin: $2.7563\\ldots \\times \\frac{14.0}{\\sqrt{30}} = 7.0453\\ldots$",
             "Interval: $52.4 \\pm 7.0453\\ldots = [45.354\\ldots, 59.445\\ldots]$, so $[45.4, 59.4]$ g.",
             "(b) To catch $\\mu$ for $99\\%$ of samples instead of $95\\%$, the interval must reach further: $t^{*}$ rises from $2.045$ to $2.756$.",
-            "(c) With $120$ adults, $\\frac{s_{n-1}}{\\sqrt{n}}$ halves and $t^{*}$ drops a little, so the interval becomes about half as wide: $[49.9, 54.9]$ g."
+            "(c) With $120$ adults, $\\nu = 119$ and $t^{*} = 1.9800\\ldots$ Margin: $1.9800\\ldots \\times \\frac{14.0}{\\sqrt{120}} = 2.5306\\ldots$, so the interval is $52.4 \\pm 2.5306\\ldots = [49.869\\ldots, 54.930\\ldots]$, that is $[49.9, 54.9]$ g.",
+            "$\\frac{s_{n-1}}{\\sqrt{n}}$ halves and $t^{*}$ drops a little, so the interval is a little less than half as wide."
           ],
           "answer": "$\\text{lower} \\approx 45.4,\\ \\text{upper} \\approx 59.4$",
           "video": null,
@@ -486,30 +503,30 @@
         {
           "type": "check",
           "id": "check-claim-juice",
-          "prompt": "A $95\\%$ confidence interval for the mean volume of a brand's juice cartons is $[496.1, 499.3]$ ml. The label says $500$ ml. What is the best comment?",
-          "hint": "Is 500 inside or outside the interval?",
+          "prompt": "A $95\\%$ confidence interval for the mean volume of a brand's juice cartons is $[496.1, 499.3]$ ml. The label says $500$ ml. Which comment is correct?",
+          "hint": "Where is $500$ compared with the interval? And is the interval about the mean volume, or about single cartons?",
           "options": [
             {
-              "text": "500 is outside the interval: evidence against the label",
+              "text": "500 is outside the interval, so there is evidence the mean volume is below 500 ml",
               "correct": true
             },
             {
-              "text": "500 is close to the interval, so the label is plausible",
+              "text": "500 is outside the interval, so the mean volume is definitely below 500 ml",
               "correct": false
             },
             {
-              "text": "It proves every carton holds less than 500 ml",
+              "text": "500 is outside the interval, so 95% of cartons hold less than 500 ml",
               "correct": false
             },
             {
-              "text": "500 is not the sample mean, so the label is false",
+              "text": "There is a 95% probability that the mean volume lies between 496.1 and 499.3 ml",
               "correct": false
             }
           ],
-          "explain": "500 lies outside the interval, so it is not a plausible mean. The interval says nothing certain about single cartons.",
+          "explain": "$500$ is not a plausible value for the mean, so the interval gives evidence that the mean is below $500$ ml. It is not certain: $5\\%$ of such intervals miss the true mean. The interval is about the mean, not single cartons. And the true mean is fixed: the $95\\%$ describes the method, not this one interval.",
           "verify": {
             "kind": "choice",
-            "truth": "500 is outside the interval: evidence against the label"
+            "truth": "500 is outside the interval, so there is evidence the mean volume is below 500 ml"
           }
         }
       ]
@@ -564,5 +581,5 @@
     "**State** an assumption: the variable is normally distributed in the population, or the sample is random (independent values).",
     "**Interpret** an interval: 'We are $95\\%$ confident that the mean [quantity] of all [population] is between $a$ and $b$ [units].'"
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

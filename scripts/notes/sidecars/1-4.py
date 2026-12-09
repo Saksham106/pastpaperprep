@@ -139,6 +139,9 @@ CHECKS = {
     # finance solver
     "ex-solver-months": solver_months,
     "ex-solver-rate": solver_rate,
+    # Zara: option B (4.9% monthly) minus option A (5% yearly), 10000 for 10 years; B is the larger
+    "ex-compare-options": lambda tex: check_rounded(
+        tex, compound(10000, R(49, 10), 12, 10) - compound(10000, 5, 1, 10), dp=2, unit="euros"),
     "check-tvm-n": lambda v, tolerance: check_numeric(v, 12 * 9, sf=3, tolerance=tolerance),
     # A fall of 13% a year is a rate of change of -13% (multiplier 1 + I%/100 = 0.87).
     "check-tvm-depreciation": lambda tex: same(tex, (R(87, 100) - 1) * 100),

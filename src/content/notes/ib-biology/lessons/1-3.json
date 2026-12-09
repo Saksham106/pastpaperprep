@@ -192,20 +192,20 @@
         },
         {
           "type": "example",
-          "id": "ex-moss-adenine",
-          "question": "DNA extracted from a moss is double-stranded, and 21% of its bases are guanine. Calculate the percentage of its bases that are adenine.",
+          "id": "ex-strand-adenine",
+          "question": "One strand of a DNA molecule from a yeast is 18% adenine, 26% guanine, 32% cytosine and 24% thymine. Calculate the percentage of adenine in the whole double-stranded molecule.",
           "steps": [
-            "Guanine pairs with cytosine, so cytosine is also 21%.",
-            "Together: $\\text{G} + \\text{C} = 21 + 21 = 42\\%$.",
-            "The rest are A and T: $100 - 42 = 58\\%$.",
-            "A pairs with T, so they are equal: $58 \\div 2 = 29\\%$.",
-            "Check: $29 + 29 + 21 + 21 = 100\\%$."
+            "Each A on this strand faces a T on the partner strand, and each T faces an A.",
+            "So the partner strand's adenine equals this strand's thymine: 24%.",
+            "Both strands have the same number of bases, so take the mean: $\\dfrac{18 + 24}{2} = 21\\%$.",
+            "Check: the whole molecule's thymine is also $\\dfrac{24 + 18}{2} = 21\\%$, as A = T requires."
           ],
-          "answer": "$\\text{adenine} = 29\\%$",
+          "answer": "$\\text{adenine} = 21\\%$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "(100 - 2*21)/2"
+            "truth": "(18 + 24)/2",
+            "unit": "%"
           }
         },
         {
@@ -365,7 +365,7 @@
         {
           "type": "check",
           "id": "check-jellyfish-gene",
-          "prompt": "When a gene from a jellyfish is transferred into a bacterium, the bacterium can make the jellyfish protein. What does this show?",
+          "prompt": "When the coding sequence of a jellyfish gene is put into a bacterium, the bacterium makes the jellyfish protein. What does this show?",
           "hint": "What must the bacterium do with the jellyfish gene's codons?",
           "options": [
             {
@@ -377,11 +377,15 @@
               "correct": false
             },
             {
-              "text": "bacteria evolved from jellyfish",
+              "text": "the bacterium and the jellyfish are close relatives",
+              "correct": false
+            },
+            {
+              "text": "the bacterium has taken on the jellyfish's genetic code",
               "correct": false
             }
           ],
-          "explain": "The bacterium reads each codon as the same amino acid the jellyfish does. They share the code, not their genes' sequences.",
+          "explain": "The bacterium's own tRNAs and ribosomes read each jellyfish codon as the same amino acid the jellyfish would, so the two share one code. The code is not carried by the gene, and a shared code points to a very distant common ancestor, not a close relationship.",
           "verify": {
             "kind": "choice",
             "truth": "the bacterium reads codons with the same genetic code as the jellyfish"

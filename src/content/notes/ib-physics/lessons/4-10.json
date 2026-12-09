@@ -70,27 +70,18 @@
     },
     {
       "type": "check",
-      "id": "before-steady-flux",
-      "prompt": "A coil sits at rest in a strong, steady magnetic field. What emf is induced in it?",
-      "hint": "Faraday's law needs a change.",
-      "options": [
-        {
-          "text": "zero",
-          "correct": true
-        },
-        {
-          "text": "a large, constant emf",
-          "correct": false
-        },
-        {
-          "text": "an emf that keeps reversing",
-          "correct": false
-        }
-      ],
-      "explain": "The flux through the coil is not changing, so the induced emf is zero, however strong the field. Revise it in {{lesson:4.9}}.",
+      "id": "before-rod-emf",
+      "prompt": "A metal rod $\\pu{0.30 m}$ long moves at $\\pu{2.0 m s-1}$ through a uniform $\\pu{0.15 T}$ magnetic field. The rod, its velocity and the field are all at right angles to each other. Calculate the emf between the ends of the rod, in mV. Give 2 significant figures.",
+      "hint": "Use $\\varepsilon = BvL$, then convert volts to millivolts.",
+      "answer": {
+        "value": 90,
+        "tolerance": 0.5
+      },
+      "explain": "$\\varepsilon = BvL = 0.15 \\times 2.0 \\times 0.30 = \\pu{0.090 V} = \\pu{90 mV}$. In this lesson, each long side of a turning coil acts like this rod. Revise it in {{lesson:4.9}}.",
       "verify": {
-        "kind": "choice",
-        "truth": "zero"
+        "kind": "numeric",
+        "truth": "0.15*2.0*0.30*1000",
+        "sf": 2
       }
     },
     {
@@ -393,6 +384,22 @@
           "verify": {
             "kind": "choice",
             "truth": "peak emf triples; period becomes one-third"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-graph-new-period",
+          "prompt": "An emf–time graph for a generator is a sine curve with a peak of $\\pu{6.0 V}$ and a period of $\\pu{20 ms}$. The same coil, in the same field, is then turned faster, and the new graph has a peak of $\\pu{9.0 V}$. What is the period of the new graph, in ms? Give 2 significant figures.",
+          "hint": "Use the two peaks to find the factor by which the rotation speed changed.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0.5
+          },
+          "explain": "The peak rose by a factor of $\\frac{9.0}{6.0} = 1.5$, so the coil turns 1.5 times as fast. Each turn takes $\\frac{20}{1.5} = 13.3$, so about $\\pu{13 ms}$. Multiplying by 1.5 instead, to $\\pu{30 ms}$, changes the width the wrong way.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20/(9.0/6.0)",
+            "sf": 2
           }
         },
         {

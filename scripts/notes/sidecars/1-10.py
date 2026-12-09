@@ -150,20 +150,21 @@ CHECKS = {
     "ex-expand-neg3": lambda tex: series_is(tex, (1 - 2 * x) ** -3, 3),
     "check-validity": lambda tex: check_same_set(tex, validity_set()),
     "ex-cube-root": lambda tex: after_last_equals(tex, cube_root_estimate()),
-    "check-coefficient-x3": lambda v, tolerance: check_numeric(
-        v, series((1 + x / 2) ** -3, x, 0, 4).removeO().coeff(x, 3), dp=2, tolerance=tolerance),
+    # (2 + x)^-3: SymPy's own series of the whole power, so the 2^-3 factor is part of the truth
+    "check-coefficient-take-out": lambda v, tolerance: check_numeric(
+        v, series((2 + x) ** -3, x, 0, 3).removeO().coeff(x, 2), dp=4, tolerance=tolerance),
     "ex-coefficient-product": lambda tex: same(tex, series((3 - x) / sqrt(1 + 4 * x), x, 0, 3).removeO().coeff(x, 2)),
     "check-find-a": lambda tex: same(tex, find_a_then_x2()),
 }
 
-# Counts are exact whole numbers (dp 0); the x^3 coefficient is an exact decimal (dp 2).
+# Counts are exact whole numbers (dp 0); the x^2 coefficient is an exact decimal (dp 4).
 NUMERIC = {
     "before-ncr-value": {"dp": 0},
     "before-factorial-ratio": {"dp": 0},
     "check-even-three-digit": {"dp": 0},
     "check-squad-at-least": {"dp": 0},
     "check-cars-apart": {"dp": 0},
-    "check-coefficient-x3": {"dp": 2},
+    "check-coefficient-take-out": {"dp": 4},
 }
 
 

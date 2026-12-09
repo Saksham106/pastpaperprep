@@ -31,6 +31,34 @@ def two_sided_limit(expr, var, point):
     return left
 
 
+NO_LIMIT = "The limit does not exist"
+
+
+def limit_claim(text, left_piece, right_piece, var, point):
+    """An option is either a value of the limit or the claim that it does not exist. One-sided limits are computed
+    from the piece used on each side of the point: the limit exists only when they agree."""
+    left = limit(left_piece, var, point, dir="-")
+    right = limit(right_piece, var, point, dir="+")
+    exists = simplify(left - right) == 0
+    if text.strip().startswith(NO_LIMIT):
+        if exists:
+            raise AssertionError(f"the limit exists: both sides tend to {left}")
+        return
+    if not exists:
+        raise AssertionError(f"one-sided limits differ ({left}, {right}), so there is no limit")
+    same(text, left)
+
+
+def jump_table():
+    """check-limit-jump's table is p(x) = 2x + 1 for x < 1 and x^2 + 4 for x > 1; every printed value is exact."""
+    left = {"0.9": "2.8", "0.99": "2.98", "0.999": "2.998"}
+    right = {"1.001": "5.002001", "1.01": "5.0201", "1.1": "5.21"}
+    for xs, ys in left.items():
+        assert 2 * Rational(xs) + 1 == Rational(ys), xs
+    for xs, ys in right.items():
+        assert Rational(xs) ** 2 + 4 == Rational(ys), xs
+
+
 def gradient_at(f, point):
     """Gradient of the curve as the limit of chord gradients (f(a+h) - f(a)) / h as h -> 0."""
     return two_sided_limit((f.subs(x, point + h) - f.subs(x, point)) / h, h, 0)
@@ -67,10 +95,11 @@ CHECKS = {
     "before-gradient-two-points": lambda tex: same(tex, Rational(12 - 3, 4 - 1)),
     "before-general-form-gradient": lambda tex: same(tex, line_gradient(3 * x + 2 * Symbol("y") - 8)),
     # The figure's f is x + 2 except at x = 2 (where f(2) = 1); the limit depends only on nearby values.
-    "check-limit-graph": lambda tex: same(tex, two_sided_limit(x + 2, x, 2)),
+    "check-limit-graph": lambda tex: limit_claim(tex, x + 2, x + 2, x, 2),
     "ex-limit-table": lambda tex: same(tex, two_sided_limit((x**3 - 1) / (x - 1), x, 1)),
     "ex-limit-gdc": lambda tex: check_rounded(tex, two_sided_limit((2**h - 1) / h, h, 0), sf=3),
     "check-limit-sqrt": lambda v, tolerance: check_numeric(v, two_sided_limit((sqrt(x) - 2) / (x - 4), x, 4), sf=3, tolerance=tolerance),
+    "check-limit-jump": lambda tex: jump_table() or limit_claim(tex, 2 * x + 1, x**2 + 4, x, 1),
     "ex-chord-square": lambda tex: same(tex, gradient_at(x**2, 3)),
     "check-chord-gradient": lambda v, tolerance: check_numeric(
         v, ((x**2).subs(x, Rational(3, 2)) - (x**2).subs(x, 1)) / (Rational(3, 2) - 1), sf=3, tolerance=tolerance),

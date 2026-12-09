@@ -637,6 +637,38 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-seismometer-portrait",
+          "question": "For the seismometer model $\\frac{\\mathrm{d}^{2}x}{\\mathrm{d}t^{2}} + 9\\frac{\\mathrm{d}x}{\\mathrm{d}t} + 14x = 0$, with $x = 0$ and $y = \\frac{\\mathrm{d}x}{\\mathrm{d}t} = 40$ at $t = 0$: (a) find the straight-line trajectories in the phase portrait of $x$ against $y$; (b) describe the trajectory that starts at $(0, 40)$; (c) describe the graph of $x$ against $t$.",
+          "steps": [
+            "(a) The eigenvalues are $-2$ and $-7$, with eigenvectors $\\begin{pmatrix}1\\\\ -2\\end{pmatrix}$ and $\\begin{pmatrix}1\\\\ -7\\end{pmatrix}$, of the form $\\begin{pmatrix}1\\\\ \\lambda\\end{pmatrix}$. So the straight-line trajectories lie on $y = -2x$ and $y = -7x$. Both eigenvalues are negative, so the arrows on both lines point into the origin.",
+            "(b) At $(0, 40)$, $y > 0$, so the trajectory heads right. Its velocity falls as the arm swings out.",
+            "It crosses the $x$-axis where $y = 0$: the arm stops at its greatest displacement, $x = 3.46$ (from the earlier example). So it crosses at about $(3.46, 0)$.",
+            "Below the axis $y < 0$, so it heads left, back towards the origin. Near the origin it runs alongside $y = -2x$, the line of the eigenvalue closer to $0$, because the $\\mathrm{e}^{-7t}$ term dies away first.",
+            "It never crosses the $y$-axis again, so the arm does not swing past its rest position.",
+            "(c) $x$ starts at $0$ with gradient $40$, rises to a maximum of $3.46$ at $t \\approx 0.251$ s, then decays towards $0$ without ever reaching it."
+          ],
+          "answer": "(a) $y = -2x$ and $y = -7x$, both towards the origin. (b) From $(0, 40)$ the trajectory curves right, crosses the $x$-axis at about $(3.46, 0)$, then comes into the origin alongside $y = -2x$: the arm swings out once and returns to rest without oscillating. (c) $x$ rises from $0$ to a maximum of $3.46$, then decays towards $0$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lines y = -2x and y = -7x into the origin; from (0, 40) right to (3.46, 0), then into the origin alongside y = -2x without oscillating; x rises to 3.46 then decays",
+            "requires": [
+              "y = -2x",
+              "y = -7x",
+              "3.46",
+              [
+                "without oscillating",
+                "does not oscillate"
+              ]
+            ],
+            "forbids": [
+              "spirals",
+              "alongside $y = -7x$"
+            ]
+          }
+        },
+        {
           "type": "check",
           "id": "check-motion-type",
           "prompt": "A model is $\\frac{\\mathrm{d}^{2}x}{\\mathrm{d}t^{2}} + 5\\frac{\\mathrm{d}x}{\\mathrm{d}t} + 4x = 0$. Which describes the motion?",
@@ -663,6 +695,35 @@
           "verify": {
             "kind": "choice",
             "truth": "It returns to rest without oscillating"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-spiral",
+          "prompt": "A trajectory in the phase portrait of $x$ against $y = \\frac{\\mathrm{d}x}{\\mathrm{d}t}$ spirals clockwise into the origin. It passes through $(0, -3)$. What is the object doing at that moment?",
+          "hint": "Read each coordinate in context: what does $x = 0$ mean, and what does the sign of $y$ say?",
+          "options": [
+            {
+              "text": "Passing through its rest position, moving in the negative direction at 3 units per second",
+              "correct": true
+            },
+            {
+              "text": "Passing through its rest position, moving in the positive direction at 3 units per second",
+              "correct": false
+            },
+            {
+              "text": "Momentarily at rest, 3 units on the negative side of its rest position",
+              "correct": false
+            },
+            {
+              "text": "At rest in its rest position, where it stays",
+              "correct": false
+            }
+          ],
+          "explain": "$x = 0$ means the object is at its rest position, and $y = \\frac{\\mathrm{d}x}{\\mathrm{d}t} = -3$ is its velocity, so it is moving in the negative direction at speed $3$. Momentarily at rest would need $y = 0$, a point on the $x$-axis, not the $y$-axis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Passing through its rest position, moving in the negative direction at 3 units per second"
           }
         },
         {
@@ -741,5 +802,5 @@
     "\"Hence write down the general solution\": $x = A\\mathrm{e}^{\\lambda_{1}t} + B\\mathrm{e}^{\\lambda_{2}t}$ or the vector form both earn the mark. Any non-zero multiple of an eigenvector is accepted.",
     "\"Sketch $x$ against $t$\": start at the given $x$ with the starting gradient $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$, show any maximum or minimum, and show $x$ tending to $0$ when both eigenvalues are negative."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 30
 }

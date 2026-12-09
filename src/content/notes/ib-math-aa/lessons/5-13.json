@@ -196,6 +196,31 @@
           "explain": "The derivatives are $4\\mathrm{e}^{4x}$ and $\\cos x$, so the limit is $\\frac{4\\mathrm{e}^{0}}{\\cos 0} = 4$. Leaving out the chain-rule factor 4 gives 1."
         },
         {
+          "type": "check",
+          "id": "check-substitute-first",
+          "prompt": "Find $\\lim_{x \\to 0}\\dfrac{x + 4}{\\mathrm{e}^{x} + 1}$.",
+          "hint": "Before you choose a method, see what happens when you put $x = 0$ into the top and the bottom.",
+          "options": [
+            {
+              "text": "$1$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$2$",
+              "correct": true
+            }
+          ],
+          "explain": "Substituting gives $\\frac{0 + 4}{1 + 1} = 2$, an ordinary number, so that is the limit. Using l'Hôpital's rule here is wrong: it gives $\\frac{1}{\\mathrm{e}^{0}} = 1$. Taking $\\mathrm{e}^{0}$ as $0$ gives $4$."
+        },
+        {
           "type": "text",
           "text": "The same rule handles $\\frac{\\infty}{\\infty}$ as $x \\to \\infty$. The limit you find is the height of the horizontal asymptote, which you met in {{lesson:2.8}}."
         },
@@ -270,6 +295,31 @@
             }
           ],
           "explain": "Round 1 gives $\\frac{4\\sin(4x)}{2x}$, still $\\frac{0}{0}$. Round 2 gives $\\frac{16\\cos(4x)}{2} \\to 8$."
+        },
+        {
+          "type": "check",
+          "id": "check-repeat-exp-power",
+          "prompt": "Find $\\lim_{x \\to \\infty}\\dfrac{4x^{2}}{\\mathrm{e}^{2x}}$.",
+          "hint": "Check the form, then apply the rule. Check the form again before each new round.",
+          "options": [
+            {
+              "text": "$0$",
+              "correct": true
+            },
+            {
+              "text": "$2$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$\\infty$",
+              "correct": false
+            }
+          ],
+          "explain": "The form is $\\frac{\\infty}{\\infty}$. Round 1 gives $\\frac{8x}{2\\mathrm{e}^{2x}}$, still $\\frac{\\infty}{\\infty}$. Round 2 gives $\\frac{8}{4\\mathrm{e}^{2x}}$, and the bottom grows without limit, so the limit is $0$. Stopping at $\\frac{8}{4} = 2$ forgets the $\\mathrm{e}^{2x}$ left in the bottom. An exponential always beats a power of $x$."
         },
         {
           "type": "example",

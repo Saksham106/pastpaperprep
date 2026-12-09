@@ -311,7 +311,7 @@
           "prompt": "A particle moves at $0.250c$ in frame S. What angle, in degrees, does its world line make with the $ct$ axis? Give 3 significant figures.",
           "hint": "Use $\\tan\\theta = \\frac{v}{c}$.",
           "answer": {
-            "value": 14.0,
+            "value": 14,
             "tolerance": 0.05
           },
           "explain": "$\\theta = \\arctan 0.250 = 14.0^{\\circ}$.",
@@ -383,6 +383,25 @@
           "text": "To find $ct'$ for event E, draw a line through E parallel to the $x'$ axis to meet the $ct'$ axis. For $x'$, draw a line through E parallel to the $ct'$ axis to meet the $x'$ axis."
         },
         {
+          "type": "example",
+          "id": "ex-event-coordinates",
+          "question": "Frame S′ moves at $0.50c$ in the $+x$ direction relative to S, as in the figure above. In S, event E is at $x = \\pu{4.0 km}$, $ct = \\pu{3.0 km}$. Determine the coordinates of E in S′, both in km.",
+          "steps": [
+            "$\\gamma = \\frac{1}{\\sqrt{1 - 0.50^2}} = 1.155$.",
+            "Lorentz transformation, with $ct$ in place of $t$: $x' = \\gamma\\left(x - \\frac{v}{c}\\,ct\\right) = 1.155 \\times (4.0 - 0.50 \\times 3.0) = \\pu{2.887 km}$.",
+            "$ct' = \\gamma\\left(ct - \\frac{v}{c}\\,x\\right) = 1.155 \\times (3.0 - 0.50 \\times 4.0) = \\pu{1.155 km}$.",
+            "In the figure, these are where the dashed lines through E meet the $x'$ and $ct'$ axes. Both are positive, as the figure shows. The primed axes have their own, stretched scale, so don't read them against the S scale.",
+            "Round to 2 significant figures, like the data. Both coordinates are in km."
+          ],
+          "answer": "$(x', ct') \\approx (2.9, 1.2)$",
+          "video": null,
+          "verify": {
+            "kind": "point",
+            "truth": "((4.0 - 0.50*3.0)/sqrt(1 - 0.50**2), (3.0 - 0.50*4.0)/sqrt(1 - 0.50**2))",
+            "sf": 2
+          }
+        },
+        {
           "type": "result",
           "statement": "Events on a line parallel to the $x'$ axis are simultaneous in S′; events on a line parallel to the $x$ axis are simultaneous in S. These lines are not parallel, so events at different places that are simultaneous in one frame are not simultaneous in the other.",
           "why": "A line parallel to $x'$ is a line of constant $ct'$. This is the relativity of [[simultaneity|simultaneity]] as a picture."
@@ -447,6 +466,25 @@
           "text": "Length works the same way. S′ measures a rod at rest in S′ along a line parallel to $x'$: its [[proper-length|proper length]]. S measures between the same two world lines along a horizontal line, and gets a length shorter by $\\gamma$: [[length-contraction|length contraction]]."
         },
         {
+          "type": "example",
+          "id": "ex-rod-on-diagram",
+          "question": "Frame S′ moves at $0.60c$ in the $+x$ direction relative to S. A rod at rest in S′ lies along the $x'$ axis, from $x' = 0$ to $x' = \\pu{5.0 km}$. Use the space–time diagram for S to determine the rod's length measured in S.",
+          "steps": [
+            "Each end is at rest in S′, so its world line is parallel to the $ct'$ axis. The rear end's world line is the $ct'$ axis itself.",
+            "S′ measures the rod along the $x'$ axis, a line of constant $ct'$, and gets its proper length, $L_0 = \\pu{5.0 km}$.",
+            "S marks both ends at one instant in S: along a horizontal line, say the $x$ axis, $ct = 0$. The rear end crosses it at the origin.",
+            "On the $x$ axis $t = 0$, so $x' = \\gamma x$. The front end's world line, $x' = \\pu{5.0 km}$, crosses it at $x = \\frac{5.0}{\\gamma}$, with $\\gamma = \\frac{1}{\\sqrt{1 - 0.60^2}} = 1.25$.",
+            "So S measures $\\frac{5.0}{1.25} = \\pu{4.0 km}$, shorter by $\\gamma$: length contraction. The segment on the $x'$ axis looks longer on the page, but its scale is stretched too."
+          ],
+          "answer": "$L = \\pu{4.0 km}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "5.0*sqrt(1 - 0.60**2)",
+            "unit": "km"
+          }
+        },
+        {
           "type": "check",
           "id": "check-which-simultaneous",
           "prompt": "Frame S′ moves at $0.50c$ relative to S. Event O is at the origin. In S, P is at $(x, ct) = (\\pu{2.0 km}, \\pu{4.0 km})$, Q at $(\\pu{4.0 km}, \\pu{2.0 km})$, R at $(\\pu{4.0 km}, 0)$ and T at $(\\pu{3.0 km}, \\pu{3.0 km})$. Which event is simultaneous with O in S′?",
@@ -477,17 +515,62 @@
         },
         {
           "type": "check",
+          "id": "check-order-in-s-prime",
+          "prompt": "Frame S′ moves at $0.50c$ in the $+x$ direction relative to S. In S, event A is at $(x, ct) = (\\pu{1.0 km}, \\pu{2.0 km})$ and event B is at $(\\pu{5.0 km}, \\pu{3.0 km})$, so A happens first in S. Which is correct in S′?",
+          "hint": "Work out $ct'$ for each event, or compare the slope of line AB with the slope of the $x'$ axis.",
+          "options": [
+            {
+              "text": "B happens before A",
+              "correct": true
+            },
+            {
+              "text": "A happens before B",
+              "correct": false
+            },
+            {
+              "text": "A and B are simultaneous",
+              "correct": false
+            },
+            {
+              "text": "the order cannot be found without the value of γ",
+              "correct": false
+            }
+          ],
+          "explain": "$ct' = \\gamma\\left(ct - \\frac{v}{c}x\\right)$ gives $ct'_\\text{A} = \\gamma(2.0 - 0.50) = 1.5\\gamma$ and $ct'_\\text{B} = \\gamma(3.0 - 2.5) = 0.5\\gamma$, so B comes first. On the diagram, AB slopes less steeply than the $x'$ axis ($\\frac{1.0}{4.0} < 0.50$). $\\gamma$ is positive, so it never changes the order.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B happens before A"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-tick-ly",
           "prompt": "Frame S′ moves at $0.28c$ relative to S. A clock at the origin of S′ reads $ct' = \\pu{4.8 ly}$. What is the $ct$ coordinate of this event in S, in ly? Give 2 significant figures.",
           "hint": "On the $ct'$ axis, $ct = \\gamma\\,ct'$.",
           "answer": {
-            "value": 5.0,
+            "value": 5,
             "tolerance": 0.05
           },
           "explain": "$\\gamma = \\frac{1}{\\sqrt{1 - 0.28^2}} = \\frac{1}{0.96}$, so $ct = \\frac{4.8}{0.96} = \\pu{5.0 ly}$.",
           "verify": {
             "kind": "numeric",
             "truth": "4.8/sqrt(1 - 0.28**2)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rod-proper-from-diagram",
+          "prompt": "Frame S′ moves at $0.60c$ relative to S. A rod is at rest in S′, along the direction of motion. On the space–time diagram for S, the world lines of its two ends cross the $x$ axis at $x = 0$ and $x = \\pu{1.6 ly}$. What is the proper length of the rod, in ly? Give 2 significant figures.",
+          "hint": "Which frame is the rod at rest in? Is the length along the $x$ axis the proper length or the contracted one?",
+          "answer": {
+            "value": 2,
+            "tolerance": 0.05
+          },
+          "explain": "The $x$ axis is a line of constant $ct$, so $\\pu{1.6 ly}$ is the length S measures: the contracted length. $\\gamma = \\frac{1}{\\sqrt{1 - 0.60^2}} = 1.25$, so $L_0 = \\gamma L = 1.25 \\times 1.6 = \\pu{2.0 ly}$. Dividing by $\\gamma$ instead gives $\\pu{1.3 ly}$, shorter than the moving rod, which a proper length can never be.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.6/sqrt(1 - 0.60**2)",
             "sf": 2
           }
         }
@@ -598,46 +681,48 @@
         },
         {
           "type": "check",
-          "id": "check-muon-frame",
-          "prompt": "In the frame of a muon moving down through the atmosphere, which effect explains why it reaches the ground before decaying?",
-          "hint": "In its own frame the muon's clock is at rest. What is moving?",
+          "id": "check-muon-distance",
+          "prompt": "Muons have a mean lifetime of $2.2\\ \\mu\\text{s}$ in their rest frame. A beam of them moves at $0.960c$ relative to the Earth. How far does a muon travel in the Earth frame during one mean lifetime?",
+          "hint": "Which frame is the 2.2 µs measured in? Find the mean lifetime in the Earth frame first, then use distance = speed × time in that frame.",
           "options": [
             {
-              "text": "the atmosphere's thickness is length contracted",
+              "text": "$\\approx \\pu{2.3 km}$",
               "correct": true
             },
             {
-              "text": "the muon's mean lifetime is dilated",
+              "text": "$\\approx \\pu{0.63 km}$",
               "correct": false
             },
             {
-              "text": "the muon moves faster than light",
+              "text": "$\\approx \\pu{0.18 km}$",
               "correct": false
             },
             {
-              "text": "the ground moves slower than the muon",
+              "text": "$\\approx \\pu{0.66 km}$",
               "correct": false
             }
           ],
-          "explain": "The muon's clock is at rest, so it lives its proper $2.2\\ \\mu\\text{s}$. The moving atmosphere is contracted by $\\gamma$.",
+          "explain": "$2.2\\ \\mu\\text{s}$ is proper, and $\\gamma = \\frac{1}{\\sqrt{1 - 0.960^2}} = 3.57$, so the Earth-frame lifetime is $\\gamma\\tau = 7.86\\ \\mu\\text{s}$. Distance $= \\gamma v\\tau = 0.960 \\times 3.00 \\times 10^{8} \\times 7.86 \\times 10^{-6} = \\pu{2.26 km}$. $\\pu{0.63 km}$ is $v\\tau$, mixing the Earth-frame speed with the muon-frame time. $\\pu{0.18 km}$ divides by $\\gamma$ instead of multiplying, and $\\pu{0.66 km}$ is the classical $c\\tau$.",
           "verify": {
-            "kind": "choice",
-            "truth": "the atmosphere's thickness is length contracted"
+            "kind": "rounded",
+            "truth": "0.960*c*2.2e-6/sqrt(1 - 0.960**2)/1000",
+            "sf": 2,
+            "unit": "km"
           }
         },
         {
           "type": "check",
           "id": "check-contracted-layer",
-          "prompt": "Muons move down at $0.980c$ through a layer of air $\\pu{4.0 km}$ thick in the Earth frame. What is its thickness in the muons' frame, in m? Give 2 significant figures.",
+          "prompt": "Muons move down at $0.980c$ through a layer of air $\\pu{4.0 km}$ thick in the Earth frame. What is its thickness in the muons' frame, in km? Give 2 significant figures.",
           "hint": "Find $\\gamma$, then use $L = \\frac{L_0}{\\gamma}$.",
           "answer": {
-            "value": 800,
-            "tolerance": 5
+            "value": 0.8,
+            "tolerance": 0.005
           },
-          "explain": "$\\gamma = \\frac{1}{\\sqrt{1 - 0.980^2}} = 5.03$, so $L = \\frac{4.0 \\times 10^{3}}{5.03} = \\pu{796 m} \\approx \\pu{800 m}$.",
+          "explain": "$\\gamma = \\frac{1}{\\sqrt{1 - 0.980^2}} = 5.03$, so $L = \\frac{4.0}{5.03} = \\pu{0.796 km} \\approx \\pu{0.80 km}$.",
           "verify": {
             "kind": "numeric",
-            "truth": "4.0*10**3*sqrt(1 - 0.980**2)",
+            "truth": "4.0*sqrt(1 - 0.980**2)",
             "sf": 2
           }
         }
@@ -697,5 +782,5 @@
     "“Determine the speed” from a diagram: read two far-apart points on the world line or $ct'$ axis and use $v = c\\,\\frac{\\Delta x}{\\Delta(ct)}$, as a fraction of $c$ or in $\\text{m s}^{-1}$.",
     "“Identify the simultaneous events” for an observer: draw a line through one event parallel to that observer's $x$ axis, and name the events on it."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 31
 }

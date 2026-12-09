@@ -188,8 +188,10 @@
           "id": "ex-methanoate-bonds",
           "question": "Explain why the two carbon–oxygen bonds in the methanoate ion, $\\ce{HCOO^-}$, are the same length, and compare that length with the booklet's $\\ce{C-O}$ and $\\ce{C=O}$ values.",
           "steps": [
-            "One structure has $\\ce{C=O}$ and $\\ce{C-O^-}$; the double bond could go to either oxygen.",
-            "Marking points: delocalization, hybrid, bond order, comparison."
+            "One structure has $\\ce{C=O}$ and $\\ce{C-O^-}$; the double bond could go to either oxygen, so there are two resonance structures.",
+            "The double-bond electrons are delocalized over both bonds, so the real ion is a hybrid of the two.",
+            "Bond order $= \\frac{2 + 1}{2} = 1.5$: three bonds shared over two positions.",
+            "Order 1.5 lies between $\\ce{C-O}$ (1) and $\\ce{C=O}$ (2), so the length lies between theirs."
           ],
           "answer": "Two resonance structures can be drawn, with the double bond to either oxygen. The electrons are delocalized over both bonds, so the ion is a resonance hybrid. Each bond has a bond order of 1.5, so the bonds are identical. Their length is between the $\\ce{C=O}$ ($\\pu{122 pm}$) and $\\ce{C-O}$ ($\\pu{143 pm}$) lengths.",
           "video": null,
@@ -697,6 +699,35 @@
             "kind": "choice",
             "truth": "oxygen"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-fc-sulfate",
+          "prompt": "Two Lewis formulas are drawn for the sulfate ion, $\\ce{SO4^2-}$. Structure X has four $\\ce{S-O}$ single bonds. Structure Y has two $\\ce{S=O}$ and two $\\ce{S-O}$ bonds. Which statement is correct?",
+          "hint": "Work out the formal charge on sulfur and on each kind of oxygen in both structures. Then apply the rule for the preferred structure.",
+          "options": [
+            {
+              "text": "Y is preferred: sulfur is 0 and the two singly bonded oxygens are −1.",
+              "correct": true
+            },
+            {
+              "text": "X is preferred: sulfur keeps an octet, so its formal charge is 0.",
+              "correct": false
+            },
+            {
+              "text": "X is preferred: only its formal charges add up to −2.",
+              "correct": false
+            },
+            {
+              "text": "Y is preferred: every atom in it has a formal charge of 0.",
+              "correct": false
+            }
+          ],
+          "explain": "X: sulfur $6 - 4 - 0 = +2$, each oxygen $6 - 1 - 6 = -1$. Y: sulfur $6 - 6 - 0 = 0$, each $\\ce{S=O}$ oxygen $6 - 2 - 4 = 0$, each $\\ce{S-O}$ oxygen $-1$. Both add up to $-2$, but Y's charges are closer to zero, with the negative ones on oxygen. An octet does not make sulfur's formal charge 0 in X.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Y is preferred: sulfur is 0 and the two singly bonded oxygens are −1."
+          }
         }
       ]
     },
@@ -755,5 +786,5 @@
     "Paper 1A shapes: count domains first, then check which geometry the question asks for.",
     "\"Apply\" formal charge: give the formal charge of every atom in each structure, then the choice with its reason."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

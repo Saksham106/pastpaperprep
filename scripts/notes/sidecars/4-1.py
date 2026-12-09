@@ -168,7 +168,8 @@ def check_continuous(text):
         raise AssertionError(f"{text!r} is {data_type(PHONE_OPTIONS[key])}")
 
 
-# check-population: the question is about every adult in the town; 400 of them were asked.
+# check-population: the question is about every adult in the town; 400 of them were phoned, picked from the phone book
+# (the list sampled from, which not every adult is in).
 TOWN_ADULTS, ASKED = 18000, 400
 
 
@@ -181,6 +182,8 @@ def check_population(text):
         return
     if "bus route" in key:
         raise AssertionError(f"{text!r} is only part of the town's adults")
+    if "phone book" in key:
+        raise AssertionError(f"{text!r} is the list sampled from, not every adult in the town")
     raise ValueError(f"unknown option {text!r}")
 
 
@@ -323,6 +326,17 @@ def systematic_last(tex):
     check_assignments(tex, {"k": k, "t": t})
 
 
+def systematic_not_whole():
+    """check-systematic-not-whole: k = floor(N / n) when N / n is not whole; the 30th book is 29 steps after the start."""
+    population, sample, start = 520, 30, 9
+    k = floor(Rational(population, sample))
+    assert Rational(population, sample).q != 1 and k == 17
+    last = start + (sample - 1) * k
+    assert start <= k and last <= population  # the whole sample fits in the list
+    assert start + (sample - 1) * (k + 1) > population  # rounding up would run past the end
+    return last
+
+
 CHECKS = {
     "before-mean": lambda v, tolerance: check_numeric(v, mean([7, 9, 4, 12, 8]), sf=3, tolerance=tolerance),
     "before-median": lambda v, tolerance: check_numeric(v, median([3, 5, 7, 10, 11, 14]), sf=3, tolerance=tolerance),
@@ -343,6 +357,7 @@ CHECKS = {
     "check-outlier-context": check_outlier_context,
     "ex-stratified-rounding": lambda tex: check_strata(tex, {"day": 212, "evening": 158, "night": 94}, 50),
     "ex-systematic": systematic_last,
+    "check-systematic-not-whole": lambda v, tolerance: check_numeric(v, systematic_not_whole(), sf=3, tolerance=tolerance),
     "check-name-quota": lambda text: check_method(text, QUOTA_SCENE),
     "check-stratified-year1": lambda v, tolerance: check_numeric(v, Rational(432, 1080) * 75, sf=3, tolerance=tolerance),
     "check-best-method": lambda text: check_method(text, HOSPITAL_NEEDS),
@@ -355,6 +370,7 @@ NUMERIC = {
     "check-missing-mean": {"sf": 3},
     "check-scores-fence": {"sf": 3},
     "check-stratified-year1": {"sf": 3},
+    "check-systematic-not-whole": {"sf": 3},
 }
 
 

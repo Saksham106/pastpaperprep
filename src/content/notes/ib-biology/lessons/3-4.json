@@ -763,18 +763,18 @@
         },
         {
           "type": "check",
-          "id": "check-brew-co2-rate",
-          "prompt": "A fermenting brew gives off 96 cm³ of carbon dioxide in 15 minutes. Calculate the mean rate of carbon dioxide release, in cm³ min⁻¹, to 1 decimal place.",
-          "hint": "Rate = volume ÷ time.",
+          "id": "check-yeast-temperature-rate",
+          "prompt": "Yeast in a glucose solution releases 42 cm³ of carbon dioxide in 10 minutes at 20 °C. A second sample, at 35 °C, releases 117 cm³ in 15 minutes. Calculate the percentage increase in the rate of carbon dioxide release at 35 °C, to 3 significant figures.",
+          "hint": "The times differ, so turn each volume into a rate first. Then divide the change by the rate at the starting temperature.",
           "answer": {
-            "value": 6.4,
+            "value": 85.7,
             "tolerance": 0
           },
-          "explain": "$96 \\div 15 = 6.4\\text{ cm}^{3}\\text{ min}^{-1}$.",
+          "explain": "Rates: $42 \\div 10 = 4.2$ and $117 \\div 15 = 7.8\\text{ cm}^{3}\\text{ min}^{-1}$. Increase $= \\frac{7.8 - 4.2}{4.2} \\times 100 = 85.7\\%$. Comparing the volumes directly (179%) ignores the different times. The respiratory enzymes work faster at 35 °C, nearer their optimum.",
           "verify": {
             "kind": "numeric",
-            "truth": "96/15",
-            "dp": 1
+            "truth": "((117/15)-(42/10))/(42/10)*100",
+            "sf": 3
           }
         }
       ]

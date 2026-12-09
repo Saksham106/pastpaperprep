@@ -146,7 +146,7 @@ def parabola_through(tex, points):
     return coefficients
 
 
-m, a, p, lam = symbols("m a p lambda")
+m, a, b, p, lam = symbols("m a b p lambda")
 R = Rational
 
 SYSTEM_ELIMINATION = [(1, 1, 1, 4), (2, -1, 1, 8), (1, 3, -2, -7)]
@@ -160,7 +160,39 @@ SYSTEM_A = [(1, 1, 1, 3), (1, 2, 3, 5), (2, 3, a, 9)]
 SYSTEM_TWO_EQ = [(1, 1, -1, 3), (2, -1, 4, 0)]
 SYSTEM_P = [(1, 2, -1, 3), (3, p, 1, 5), (1, -2, 3, -1)]
 SYSTEM_CHECK_GENERAL = [(1, 1, 1, 2), (1, -1, 3, 4)]
-REDUCED_MATRIX = [(1, -2, 3, 4), (0, 1, -1, 2), (0, 0, 0, 5)]
+PARTLY_REDUCED = [(1, -2, 3, 4), (0, 1, -1, 2), (0, 2, -2, 9)]
+SYSTEM_AB = [(1, 2, -1, 1), (2, 5, 1, 5), (1, 4, a, b)]
+
+
+def reduced_statement(text):
+    """`None: R_3 - 2R_2 gives 0 = 5`: the count must match linsolve, and any `0 = c` must be the row R3 - 2R2."""
+    words = {"none": "none", "exactly one": "one", "infinitely many": "many"}
+    head = text.split(":")[0].strip().lower()
+    if head not in words:
+        raise ValueError(f"cannot read a number of solutions in {text!r}")
+    solutions = solution_set(PARTLY_REDUCED)
+    if solutions == EmptySet:
+        truth = "none"
+    else:
+        (point,) = solutions
+        truth = "many" if any(value.free_symbols for value in point) else "one"
+    if words[head] != truth:
+        raise AssertionError(f"{text!r} says {words[head]}; the system has {truth}")
+    claimed = re.search(r"0\s*=\s*(-?\d+)", text)
+    if claimed:
+        row = [r3 - 2 * r2 for r2, r3 in zip(PARTLY_REDUCED[1], PARTLY_REDUCED[2])]
+        assert row[:3] == [0, 0, 0]
+        if int(claimed.group(1)) != row[3]:
+            raise AssertionError(f"{text!r}: R3 - 2R2 gives 0 = {row[3]}")
+
+
+def two_parameters(tex):
+    """a from det = 0; b from requiring the system with that a to be consistent (rank of the augmented matrix 2);
+    then the published general solution is checked like any other."""
+    (a_value,) = solve(coefficient_matrix(SYSTEM_AB).det(), a)
+    rows = [[entry.subs(a, a_value) if hasattr(entry, "subs") else entry for entry in r] for r in SYSTEM_AB]
+    (b_value,) = solve(Matrix([[r[0], r[1], r[3]] for r in rows]).det(), b)
+    general_solution(tex, SYSTEM_AB, {"a": a_value, "b": b_value})
 
 
 def row_operation(tex):
@@ -190,10 +222,11 @@ CHECKS = {
         sf=3, tolerance=tolerance),
     "ex-inconsistent-show": lambda tex: number_of_solutions(tex, SYSTEM_INCONSISTENT),
     "ex-param-no-solution": lambda tex: check_assignments(tex, {"m": parameter_values(SYSTEM_M, m, "none")}),
-    "check-reduced-row-meaning": lambda tex: count_word(tex, REDUCED_MATRIX),
+    "check-reduced-row-meaning": reduced_statement,
     "check-param-a": lambda v, tolerance: check_numeric(v, parameter_values(SYSTEM_A, a, "none"), sf=3, tolerance=tolerance),
     "ex-general-two-eq": lambda tex: general_solution(tex, SYSTEM_TWO_EQ),
     "ex-general-param": lambda tex: general_solution(tex, SYSTEM_P, {"p": parameter_values(SYSTEM_P, p, "many")}),
+    "ex-two-parameters": two_parameters,
     "check-general-solution": lambda tex: general_solution(tex, SYSTEM_CHECK_GENERAL),
     "check-x-equals-y": x_equals_y_z,
 }

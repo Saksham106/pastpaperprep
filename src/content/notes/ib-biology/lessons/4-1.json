@@ -535,16 +535,16 @@
         {
           "type": "check",
           "id": "check-fourth-marker",
-          "prompt": "The lab adds a fourth marker that a random person matches 1 time in 10. A random person matched all three markers 1 time in 480. Assume the markers are inherited independently. With all four markers, 1 in how many random people would match?",
-          "hint": "Because the markers are independent, multiply the probabilities: 480 × 10.",
+          "prompt": "The lab adds a fourth marker to the three in the example. A random unrelated person matches the four markers 1 time in 8, 1 in 5, 1 in 12 and 1 in 6. Assume the markers are inherited independently. Using all four markers, 1 in how many random people would match the sample?",
+          "hint": "How do you combine the chances of two or more independent events all happening?",
           "answer": {
-            "value": 4800,
+            "value": 2880,
             "tolerance": 0
           },
-          "explain": "$\\frac{1}{480} \\times \\frac{1}{10} = \\frac{1}{4800}$, so 1 person in 4800. Each marker makes a false match less likely.",
+          "explain": "Multiply the four probabilities: $\\frac{1}{8} \\times \\frac{1}{5} \\times \\frac{1}{12} \\times \\frac{1}{6} = \\frac{1}{2880}$, so 1 person in 2880. Adding them would give a bigger chance, but every extra marker must make a chance match rarer.",
           "verify": {
             "kind": "numeric",
-            "truth": "480*10",
+            "truth": "8*5*12*6",
             "dp": 0
           }
         }

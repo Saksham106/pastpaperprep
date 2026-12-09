@@ -335,26 +335,30 @@
         {
           "type": "check",
           "id": "check-threshold-uncertain",
-          "prompt": "Why is the minimum area of Amazon rainforest needed to keep its rainfall going uncertain?",
-          "hint": "Could anyone run a controlled experiment on the whole forest?",
+          "prompt": "Studies estimate that the Amazon rainforest could pass a tipping point after losing anywhere from about 20% to 40% of its original area. Why is the threshold so uncertain?",
+          "hint": "How could anyone test the threshold directly, and what do scientists have to use instead?",
           "options": [
             {
-              "text": "it can only be estimated from models and observations, not tested by experiment",
+              "text": "it can only be estimated from models and observations, which give different values",
               "correct": true
             },
             {
-              "text": "rainfall in the Amazon does not depend on the trees",
+              "text": "the area of forest already cleared has never been measured",
               "correct": false
             },
             {
-              "text": "transpiration releases too little water to affect rainfall",
+              "text": "only rainfall records are available, and no models have been made",
+              "correct": false
+            },
+            {
+              "text": "the forest has already passed the threshold, so it can no longer be found",
               "correct": false
             }
           ],
-          "explain": "The forest does supply much of its own rain, so a threshold exists. But no one can clear part of the Amazon to find it, so scientists rely on models and observations, and their estimates differ.",
+          "explain": "No one can clear part of the Amazon to find the threshold, so scientists rely on models and observations, and these differ in their assumptions. Satellites do measure the cleared area, and many models exist: the uncertainty is in predicting the response, not in measuring the loss.",
           "verify": {
             "kind": "choice",
-            "truth": "it can only be estimated from models and observations, not tested by experiment"
+            "truth": "it can only be estimated from models and observations, which give different values"
           }
         }
       ]

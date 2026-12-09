@@ -563,6 +563,25 @@
         },
         {
           "type": "text",
+          "text": "Populations grow the same way. When a question gives the starting value and one later value, use the later value to find $k$."
+        },
+        {
+          "type": "example",
+          "id": "ex-population-fit-k",
+          "question": "A colony of bacteria has $800$ cells at $t = 0$, and it triples every $5$ hours. Its size is modelled by $P(t) = 800\\mathrm{e}^{kt}$, where $t$ is in hours. (a) Find the exact value of $k$. (b) Find the time when the colony first has more than $50\\,000$ cells. Give your answer to 3 s.f.",
+          "steps": [
+            "(a) Use the data: after $5$ hours there are $3 \\times 800 = 2400$ cells. So $800\\mathrm{e}^{5k} = 2400$.",
+            "Divide by $800$: $\\mathrm{e}^{5k} = 3$. Take natural logs: $5k = \\ln 3$, so $k = \\frac{\\ln 3}{5}$.",
+            "Check with $a^{x} = \\mathrm{e}^{x\\ln a}$: tripling every $5$ hours means $P(t) = 800 \\times 3^{t/5} = 800\\mathrm{e}^{\\frac{t}{5}\\ln 3}$. That is the same $k$.",
+            "(b) Set the model equal to the target: $800\\mathrm{e}^{kt} = 50\\,000$, so $\\mathrm{e}^{kt} = 62.5$.",
+            "Take natural logs: $kt = \\ln 62.5$, so $t = \\frac{5\\ln 62.5}{\\ln 3} = 18.8199\\ldots$",
+            "The model grows smoothly, so it passes $50\\,000$ at this time. Round only now: about $18.8$ hours."
+          ],
+          "answer": "$k = \\frac{\\ln 3}{5}, \\; t \\approx 18.8\\text{ hours}$",
+          "video": null
+        },
+        {
+          "type": "text",
           "text": "On Paper 2, use your GDC to find when a model reaches a value. Write down the equation first: that line earns the method mark."
         },
         {
@@ -701,5 +720,5 @@
     "On Paper 2, write down the equation you solve, such as $2400 \\times 1.035^{t} = 3000$, before the GDC answer. If the question asks for complete years, test the whole numbers either side.",
     "\"Sketch\": label every axis intercept (for the basic graphs, $(0, 1)$ or $(1, 0)$), and draw each asymptote as a dashed line with its equation."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 28
 }

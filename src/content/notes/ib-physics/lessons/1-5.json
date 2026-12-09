@@ -210,6 +210,29 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-block-rests-ramp",
+          "question": "A $\\pu{3.0 kg}$ block rests on a ramp inclined at $25^{\\circ}$ to the horizontal. Between block and ramp, $\\mu_\\text{s} = 0.60$. Determine the friction force on the block.",
+          "steps": [
+            "The block is at rest, so the [[resultant-force|resultant force]] along the ramp is zero. Static friction acts up the ramp and balances the component of the weight down it.",
+            "$F_\\text{f} = mg\\sin 25^{\\circ} = 3.0 \\times 9.8 \\times 0.4226 = \\pu{12.42 N}$.",
+            "Check it can stay at rest: the maximum is $\\mu_\\text{s}mg\\cos 25^{\\circ} = 0.60 \\times 3.0 \\times 9.8 \\times 0.9063 = \\pu{15.99 N}$. $12.42 < 15.99$, so it does not slide.",
+            "The friction is $\\pu{12.42 N}$, not the maximum. Round to 2 significant figures."
+          ],
+          "answer": "$F_\\text{f} \\approx \\pu{12 N}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "3.0*g*sind(25)",
+            "sf": 2,
+            "unit": "N"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $F_\\text{f} = \\mu_\\text{s}mg\\cos\\theta$ for a body at rest. That is only the most static friction can be; at rest, friction is whatever balances the other forces."
+        },
+        {
           "type": "check",
           "id": "check-ramp-normal",
           "prompt": "A box of weight $W$ rests on a ramp at angle $\\theta$ to the horizontal. Only its weight, the normal force and friction act on it. What is the size of the normal force?",
@@ -236,6 +259,22 @@
           "verify": {
             "kind": "expression",
             "truth": "W*cos(theta)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slip-angle",
+          "prompt": "A coin lies on a book. The book is tilted slowly, and the coin starts to slide when the cover is at angle $\\theta$ to the horizontal. Between coin and cover, $\\mu_\\text{s} = 0.45$. What is $\\theta$, in degrees? Give 2 significant figures.",
+          "hint": "Just before it slips, static friction is at its maximum and balances the weight's component down the slope. Write both in terms of $mg$ and $\\theta$.",
+          "answer": {
+            "value": 24,
+            "tolerance": 0.5
+          },
+          "explain": "At the point of slipping, $mg\\sin\\theta = \\mu_\\text{s}mg\\cos\\theta$, so $\\tan\\theta = \\mu_\\text{s} = 0.45$ and $\\theta = 24.2^{\\circ} \\approx 24^{\\circ}$. The mass cancels. Writing $\\sin\\theta = 0.45$ forgets that the normal force is $mg\\cos\\theta$, not $mg$, and gives $27^{\\circ}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "atand(0.45)",
+            "sf": 2
           }
         }
       ]
@@ -328,14 +367,14 @@
           "type": "check",
           "id": "check-hooke-load",
           "prompt": "A spring obeys Hooke's law. A $\\pu{2.0 N}$ load stretches it by $\\pu{3.0 cm}$. What load stretches it by $\\pu{7.5 cm}$?",
-          "hint": "Force is proportional to extension, so scale by the same factor.",
+          "hint": "Force is proportional to extension. Find the force per centimetre first.",
           "options": [
             {
               "text": "$5.0\\text{ N}$",
               "correct": true
             },
             {
-              "text": "$4.5\\text{ N}$",
+              "text": "$3.0\\text{ N}$",
               "correct": false
             },
             {
@@ -343,11 +382,11 @@
               "correct": false
             },
             {
-              "text": "$6.5\\text{ N}$",
+              "text": "$15\\text{ N}$",
               "correct": false
             }
           ],
-          "explain": "$\\frac{7.5}{3.0} = 2.5$, so the load is $2.5 \\times 2.0 = \\pu{5.0 N}$. $\\pu{4.5 N}$ subtracts the extensions, and $\\pu{0.80 N}$ uses the ratio upside down.",
+          "explain": "$k = \\frac{2.0}{3.0} = \\pu{0.667 N cm-1}$, so the load is $0.667 \\times 7.5 = \\pu{5.0 N}$. $\\pu{3.0 N}$ uses only the extra $\\pu{4.5 cm}$, so it is the extra load, not the total. $\\pu{0.80 N}$ uses the ratio upside down, $2.0 \\times \\frac{3.0}{7.5}$. $\\pu{15 N}$ is $2.0 \\times 7.5$, forgetting to divide by the $\\pu{3.0 cm}$.",
           "verify": {
             "kind": "exact",
             "truth": "2.0*7.5/3.0",
@@ -494,26 +533,17 @@
         {
           "type": "check",
           "id": "check-floating-block",
-          "prompt": "A wooden block floats at rest in a pond. How does the buoyancy on it compare with its weight?",
-          "hint": "The block is at rest. What is the resultant force?",
-          "options": [
-            {
-              "text": "the buoyancy equals the weight",
-              "correct": true
-            },
-            {
-              "text": "the buoyancy is greater than the weight",
-              "correct": false
-            },
-            {
-              "text": "the buoyancy is less than the weight",
-              "correct": false
-            }
-          ],
-          "explain": "At rest, the resultant force is zero, so the buoyancy equals the weight.",
+          "prompt": "A wooden block of mass $\\pu{0.45 kg}$ floats at rest in fresh water of density $\\pu{1000 kg m-3}$. What volume of the block is below the surface, in m³? Give 2 significant figures.",
+          "hint": "Floating at rest means zero resultant force. Then $V$ in $F_\\text{b} = \\rho Vg$ is the volume of water displaced.",
+          "answer": {
+            "value": 0.00045,
+            "tolerance": 0.000005
+          },
+          "explain": "At rest, $F_\\text{b} = mg$, so $\\rho Vg = mg$ and $V = \\frac{m}{\\rho} = \\frac{0.45}{1000} = 4.5 \\times 10^{-4}\\ \\text{m}^{3}$. $g$ cancels. The density in $F_\\text{b} = \\rho Vg$ is the water's, not the wood's.",
           "verify": {
-            "kind": "choice",
-            "truth": "the buoyancy equals the weight"
+            "kind": "numeric",
+            "truth": "0.45*g/(1000*g)",
+            "sf": 2
           }
         }
       ]
@@ -757,5 +787,5 @@
     "\"Calculate\" a friction force: find $F_\\text{N}$ first and show it, then multiply by $\\mu$. For a body at rest, say why friction equals the force it balances.",
     "In Paper 1A terminal-speed questions, write the balance first, with drag opposite to the motion: for a falling body, weight = drag + buoyancy. Then pick the option."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 26
 }

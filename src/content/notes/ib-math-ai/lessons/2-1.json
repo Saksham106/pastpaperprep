@@ -599,26 +599,30 @@
         {
           "type": "check",
           "id": "check-parallel-taxi-fares",
-          "prompt": "Two taxi firms charge $C = 2.2d + 4$ and $C = 2.2d + 6.5$ dollars for a trip of $d$ km. Which statement is true?",
-          "hint": "Compare the gradients first. What do equal gradients mean for the two graphs?",
+          "prompt": "Firm A charges $C = 2.2d + 4$ dollars for a taxi trip of $d$ km. Firm B charges a fixed $6.50$ dollars plus $2.20$ dollars per km. Which statement is true?",
+          "hint": "Write Firm B's cost as an equation in $d$, then compare the two gradients.",
           "options": [
             {
-              "text": "The second firm always costs 2.5 dollars more, because the lines are parallel",
+              "text": "Firm B costs 2.50 dollars more for every trip",
               "correct": true
             },
             {
-              "text": "The firms charge the same for a trip of 2.5 km",
+              "text": "Firm B costs 2.50 dollars more per kilometre",
               "correct": false
             },
             {
-              "text": "The second firm charges more per kilometre",
+              "text": "Firm A is cheaper only for short trips",
+              "correct": false
+            },
+            {
+              "text": "The firms cost the same for a trip of about 1.1 km",
               "correct": false
             }
           ],
-          "explain": "Both gradients are $2.2$, so the lines are parallel and never meet. The gap stays at $6.5 - 4 = 2.5$ dollars for every trip.",
+          "explain": "Firm B is $C = 2.2d + 6.5$. Both gradients are $2.2$, so the lines are parallel and never meet: B costs $6.5 - 4 = 2.5$ dollars more for every trip. The $2.5$ is a gap between intercepts, not a cost per km, and parallel lines have no equal-cost trip.",
           "verify": {
             "kind": "choice",
-            "truth": "The second firm always costs 2.5 dollars more, because the lines are parallel"
+            "truth": "Firm B costs 2.50 dollars more for every trip"
           }
         }
       ]

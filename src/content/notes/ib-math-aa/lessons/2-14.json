@@ -386,7 +386,7 @@
         },
         {
           "type": "text",
-          "text": "1. Find where the graph turns: complete the square for a quadratic, or solve $f'(x) = 0$."
+          "text": "1. Find where the graph turns: complete the square for a quadratic, or solve $f'(x) = 0$ ({{lesson:5.8}})."
         },
         {
           "type": "text",
@@ -458,12 +458,12 @@
           "type": "check",
           "id": "check-restrict-k",
           "prompt": "Let $f(x) = 2x^{2} + 10x - 1$, for $x \\ge k$. Find the smallest value of $k$ for which $f$ has an inverse.",
-          "hint": "Find the $x$-coordinate of the vertex, by completing the square or by solving $f'(x) = 0$.",
+          "hint": "Complete the square to find the $x$-coordinate of the vertex.",
           "answer": {
             "value": -2.5,
             "tolerance": 0
           },
-          "explain": "$f'(x) = 4x + 10 = 0$ at $x = -2.5$. To the right of the vertex the parabola only increases, so the smallest $k$ is $-2.5$."
+          "explain": "$2x^{2} + 10x - 1 = 2\\left(x + \\frac{5}{2}\\right)^{2} - \\frac{27}{2}$, so the vertex is at $x = -2.5$. To the right of the vertex the parabola only increases, so the smallest $k$ is $-2.5$."
         },
         {
           "type": "text",
@@ -474,7 +474,7 @@
           "id": "ex-restrict-gdc",
           "question": "Let $f(x) = x^{3} - 4x + 1$, for $x \\ge a$, where $a$ is the smallest value for which $f$ has an inverse. (a) Find the exact value of $a$. (b) Use your calculator to find $f^{-1}(5)$. Give your answer to 3 s.f.",
           "steps": [
-            "(a) $f'(x) = 3x^{2} - 4 = 0$ gives $x = \\pm\\frac{2}{\\sqrt{3}}$. At $x = \\frac{2}{\\sqrt{3}}$, $f''(x) = 6x > 0$, so this is a local minimum, and $f$ only increases after it. So $a = \\frac{2}{\\sqrt{3}} = 1.1547\\ldots$",
+            "(a) This needs differentiation, as in {{lesson:5.8}}. $f'(x) = 3x^{2} - 4 = 0$ gives $x = \\pm\\frac{2}{\\sqrt{3}}$. At $x = \\frac{2}{\\sqrt{3}}$, $f''(x) = 6x > 0$, so this is a local minimum, and $f$ only increases after it. So $a = \\frac{2}{\\sqrt{3}} = 1.1547\\ldots$",
             "(b) $f^{-1}(5)$ is the value of $x \\ge a$ with $f(x) = 5$. Write down the equation you solve: $x^{3} - 4x + 1 = 5$.",
             "Graph $y = x^{3} - 4x + 1$ and $y = 5$ and find where they meet. The calculator gives $x = 2.38297\\ldots$, which is greater than $1.1547\\ldots$, so it is in the domain.",
             "Round only at the end: $f^{-1}(5) \\approx 2.38$."

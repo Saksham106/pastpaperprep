@@ -150,13 +150,9 @@
             "Substitute: $u_{12} = 2350 + (12 - 1)(-85) = 1415$ litres.",
             "Positive amount: $2350 - 85(n - 1) > 0$ gives $n - 1 < 27.64\\ldots$, so $n \\le 28$.",
             "Check: $u_{28} = 55$ litres but $u_{29} = -30$.",
-            "Interpret: the tank runs dry during day $29$, so the model only makes sense up to day $28$."
+            "Interpret: the tank runs dry during day $29$, so the model only makes sense up to day $28$. The last day with a positive amount is $n = 28$."
           ],
-          "answer": "$u_{12} = 1415$",
-          "verify": {
-            "kind": "exact",
-            "truth": "2350 + (12 - 1)*(-85)"
-          },
+          "answer": "$u_{12} = 1415\\text{ litres}, \\; n = 28$",
           "video": null
         },
         {
@@ -679,26 +675,30 @@
         {
           "type": "check",
           "id": "check-comment",
-          "prompt": "With $u_{1} = 520$ and $d \\approx 26.6$, the museum's model predicts $1823$ visitors in week $50$. Which comment is best?",
-          "hint": "How far is week $50$ from the six weeks of data?",
+          "prompt": "With $u_{1} = 520$ and $d \\approx 26.6$, the museum's model predicts $680$ visitors in week $7$ and $1823$ in week $50$. Which comment is best?",
+          "hint": "For each prediction, how far is it from the six weeks of data?",
           "options": [
             {
-              "text": "Unreliable: week 50 is far beyond the data, and the steady rise may not continue.",
+              "text": "Both are reliable, because the weekly differences are fairly steady.",
+              "correct": false
+            },
+            {
+              "text": "Neither is reliable, because the differences are not all equal.",
+              "correct": false
+            },
+            {
+              "text": "Week 7 is fairly reliable, but week 50 is not: it is far beyond the data.",
               "correct": true
             },
             {
-              "text": "Reliable, because d is the mean of the differences.",
-              "correct": false
-            },
-            {
-              "text": "Reliable, because every difference is positive.",
+              "text": "Both are reliable, because d is the mean of all five differences.",
               "correct": false
             }
           ],
-          "explain": "A good estimate of $d$ only describes the weeks measured. By week $50$ visitor numbers could level off or change with the seasons.",
+          "explain": "Week $7$ is one week past the data, so the steady rise very likely holds that far. Week $50$ assumes it carries on for $44$ more weeks, and numbers could level off or change with the seasons. Unequal differences don't make every prediction useless: they are why $d$ is an estimate, which is fine close to the data.",
           "verify": {
             "kind": "choice",
-            "truth": "Unreliable: week 50 is far beyond the data, and the steady rise may not continue."
+            "truth": "Week 7 is fairly reliable, but week 50 is not: it is far beyond the data."
           }
         }
       ]

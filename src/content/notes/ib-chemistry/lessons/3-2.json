@@ -476,7 +476,7 @@
         },
         {
           "type": "text",
-          "text": "Equations to know: $\\ce{Na2O(s) + H2O(l) -> 2NaOH(aq)}$ and $\\ce{CaO(s) + H2O(l) -> Ca(OH)2(aq)}$. Magnesium hydroxide is only slightly soluble, so it is only weakly alkaline."
+          "text": "Equations to know: $\\ce{Na2O(s) + H2O(l) -> 2NaOH(aq)}$, $\\ce{MgO(s) + H2O(l) -> Mg(OH)2(s)}$ and $\\ce{CaO(s) + H2O(l) -> Ca(OH)2(aq)}$. Magnesium hydroxide is only slightly soluble, so it is only weakly alkaline."
         },
         {
           "type": "text",
@@ -559,6 +559,35 @@
           "verify": {
             "kind": "choice",
             "truth": "aluminium oxide"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lowest-ph",
+          "prompt": "Equal amounts of four oxides are each added to equal volumes of water. Which gives the solution with the lowest pH?",
+          "hint": "Write the product each oxide forms with water. Then compare how fully each product ionizes.",
+          "options": [
+            {
+              "text": "sulfur trioxide",
+              "correct": true
+            },
+            {
+              "text": "sulfur dioxide",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "sodium oxide",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{SO3}$ forms sulfuric acid, a strong acid that ionizes fully. $\\ce{SO2}$ forms sulfurous acid and $\\ce{CO2}$ carbonic acid; both are weak and only partly ionized, so their pH is higher. $\\ce{Na2O}$ gives $\\ce{NaOH}$, an alkaline solution with the highest pH.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sulfur trioxide"
           }
         },
         {

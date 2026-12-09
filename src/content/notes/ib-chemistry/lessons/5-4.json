@@ -345,18 +345,56 @@
         },
         {
           "type": "example",
-          "id": "ex-tail-factor",
-          "question": "For one reaction, the fraction of collisions with at least $E_\\text{a}$ is $2.0 \\times 10^{-9}$ at $\\pu{300 K}$ and $6.8 \\times 10^{-9}$ at $\\pu{320 K}$. Calculate how many times larger the fraction is at $\\pu{320 K}$. Give 2 significant figures.",
+          "id": "ex-sketch-mb-two-temps",
+          "question": "Sketch Maxwell–Boltzmann distribution curves for one sample of gas at a temperature $T_1$ and at a higher temperature $T_2$, on the same axes. Annotate your sketch to show why the rate of reaction is greater at $T_2$.",
           "steps": [
-            "Divide: $\\frac{6.8 \\times 10^{-9}}{2.0 \\times 10^{-9}} = 3.4$, to 2 significant figures like the data.",
-            "The temperature rose by under $7\\%$, yet the fraction more than tripled. A small temperature rise can speed a reaction up a lot."
+            "Axes: label the vertical axis \"fraction of particles\" (or \"number of particles\") and the horizontal axis \"kinetic energy\".",
+            "$T_1$ curve: start at the origin, rise to a peak, then fall in a long tail that gets closer to the energy axis without touching it.",
+            "$T_2$ curve: peak lower and further right, tail above the $T_1$ tail at high energy. Keep the areas about equal: the number of particles is the same.",
+            "Draw one vertical line for $E_\\text{a}$, well out in the tail, at the same place for both curves. Shade the area beyond it under each curve.",
+            "Link the sketch to the rate in words."
           ],
-          "answer": "$\\text{factor} \\approx 3.4$",
+          "answer": "The sketch has axes labelled fraction of particles and kinetic energy. Both curves start at the origin, and their tails do not touch the energy axis. The $T_2$ curve has a lower peak at higher energy, with the same area under it as the $T_1$ curve. The activation energy is marked once, in the same place for both curves. The shaded area beyond the activation energy is larger for $T_2$, so a greater proportion of particles have energy greater than or equal to the activation energy. There are more successful collisions per unit time, so the rate is greater at $T_2$.",
           "video": null,
           "verify": {
-            "kind": "rounded",
-            "truth": "6.8/2.0",
-            "sf": 2
+            "kind": "explanation",
+            "truth": "labelled axes; curves from origin, tails off axis; T2 lower peak to the right, same area; Ea marked once; larger area beyond Ea at T2; more successful collisions per unit time",
+            "requires": [
+              [
+                "fraction of particles",
+                "number of particles"
+              ],
+              "kinetic energy",
+              "origin",
+              [
+                "do not touch",
+                "does not touch"
+              ],
+              "lower peak",
+              [
+                "same area",
+                "area under it"
+              ],
+              [
+                "activation energy is marked",
+                "marked once"
+              ],
+              [
+                "shaded area beyond the activation energy is larger",
+                "larger area beyond the activation energy"
+              ],
+              [
+                "greater than or equal to the activation energy",
+                "at least the activation energy"
+              ],
+              "successful collisions per unit time"
+            ],
+            "forbids": [
+              "activation energy moves",
+              "activation energy decreases",
+              "larger area under the curve",
+              "higher peak at higher energy"
+            ]
           }
         },
         {
@@ -643,5 +681,5 @@
     "\"Explain\" a rate change with the Maxwell–Boltzmann curve: what changes (the curve, or $E_\\text{a}$), then more particles with $E \\ge E_\\text{a}$, then more successful collisions per unit time.",
     "In Paper 1A, an option saying a catalyst changes $\\Delta H$, $K$ or the particles' energy is wrong."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 21
 }

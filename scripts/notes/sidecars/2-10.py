@@ -99,6 +99,22 @@ def power_quadratic():
     return real_solutions(4**r - 2 ** (r + 1) - 15)
 
 
+def sqrt_false_root():
+    """sqrt(2x + 3) = x - 6 over the reals: solveset keeps only real x where the principal root equals x - 6."""
+    return real_solutions(sqrt(2 * r + 3) - (r - 6), Interval(Rational(-3, 2), oo))
+
+
+def log_false_root():
+    """log_3 x + log_3(x + 8) = 2 on the domain x > 0 (both logs defined). log_3(x(x + 8)) = 2 is equivalent there to
+    x(x + 8) = 9, so solve that polynomial and keep the roots inside the domain."""
+    candidates = real_solutions(r * (r + 8) - 9)
+    kept = [c for c in candidates if c > 0]
+    for c in kept:
+        if simplify(log(c, 3) + log(c + 8, 3) - 2) != 0:
+            raise AssertionError(f"{c} does not satisfy the original equation")
+    return kept
+
+
 # --- technology ------------------------------------------------------------------------------------------------------
 
 def exp_line_roots():
@@ -196,6 +212,8 @@ CHECKS = {
     "check-ln-quadratic": lambda tex: values_are(
         tex, real_solutions(log(r) ** 2 - log(r) - 6, Interval.open(0, oo))),
     "check-power-quadratic": lambda v, tolerance: check_numeric(v, power_quadratic()[0], sf=3, tolerance=tolerance),
+    "ex-square-false-root": lambda tex: values_are(tex, sqrt_false_root()),
+    "check-log-false-root": lambda tex: values_are(tex, log_false_root()),
     "ex-gdc-intersect": lambda tex: check_rounded_list(tex, exp_line_roots(), sf=3),
     "ex-gdc-poly": lambda tex: check_rounded_list(tex, quintic_roots(), sf=3),
     "check-gdc-one": lambda v, tolerance: check_numeric(v, ln_line_root(), sf=3, tolerance=tolerance),

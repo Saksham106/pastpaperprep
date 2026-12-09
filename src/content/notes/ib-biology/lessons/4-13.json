@@ -212,11 +212,11 @@
               "correct": false
             },
             {
-              "text": "the offspring are haploid",
+              "text": "the offspring can adapt quickly if the field changes",
               "correct": false
             }
           ],
-          "explain": "Asexual offspring are clones of a parent that is adapted to this field, and the field isn't changing.",
+          "explain": "Asexual offspring are clones of a parent that is adapted to this field, and the field isn't changing. Clones carry no new combinations of alleles, so they are less likely, not more, to cope with a change.",
           "verify": {
             "kind": "choice",
             "truth": "the offspring share the parent's adaptations to these conditions"
@@ -522,6 +522,35 @@
             "kind": "choice",
             "truth": "a fall in progesterone"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-hormone-samples",
+          "prompt": "Blood samples P to S were taken from one woman on four different days of a single menstrual cycle. The table gives the level of each hormone. $\\begin{array}{c|cccc} \\text{sample} & \\text{FSH} & \\text{LH} & \\text{oestradiol} & \\text{progesterone} \\\\ \\hline \\text{P} & \\text{rising} & \\text{low} & \\text{low} & \\text{low} \\\\ \\text{Q} & \\text{low} & \\text{low} & \\text{rising} & \\text{low} \\\\ \\text{R} & \\text{medium} & \\text{very high} & \\text{high} & \\text{low} \\\\ \\text{S} & \\text{low} & \\text{low} & \\text{medium} & \\text{high} \\end{array}$ Which sample was taken a few days after ovulation?",
+          "hint": "What forms from the follicle after ovulation, which hormone does it secrete, and what does that hormone do to FSH and LH?",
+          "options": [
+            {
+              "text": "sample S",
+              "correct": true
+            },
+            {
+              "text": "sample R",
+              "correct": false
+            },
+            {
+              "text": "sample Q",
+              "correct": false
+            },
+            {
+              "text": "sample P",
+              "correct": false
+            }
+          ],
+          "explain": "After ovulation, the corpus luteum secretes progesterone, which inhibits FSH and LH: high progesterone with low FSH and LH is S. R shows the LH surge, which comes just before ovulation and triggers it. P fits menstruation, and Q a growing follicle.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sample S"
+          }
         }
       ]
     },
@@ -710,5 +739,5 @@
     "On a Paper 1B hormone graph, the LH peak marks ovulation, and high progesterone marks the time after it, when the corpus luteum is active.",
     "To \"explain\" the advantage of sexual reproduction, link new combinations of alleles to variation, and variation to survival in a changed environment."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

@@ -419,13 +419,27 @@
         {
           "type": "check",
           "id": "check-range-discriminant",
-          "prompt": "The range of $y = \\frac{2x}{x^{2} + 9}$ is $-k \\le y \\le k$. Find $k$. Give your answer to 3 s.f.",
+          "prompt": "The range of $y = \\frac{2x}{x^{2} + 9}$ is $-k \\le y \\le k$. Find the exact value of $k$.",
           "hint": "Rearrange to $yx^{2} - 2x + 9y = 0$ and make its discriminant $\\ge 0$.",
-          "answer": {
-            "value": 0.333,
-            "tolerance": 0.0005
-          },
-          "explain": "$(-2)^{2} - 4(y)(9y) \\ge 0$ gives $4 - 36y^{2} \\ge 0$, so $y^{2} \\le \\frac{1}{9}$. So $k = \\frac{1}{3} \\approx 0.333$."
+          "options": [
+            {
+              "text": "$k = \\frac{1}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$k = \\frac{1}{9}$",
+              "correct": false
+            },
+            {
+              "text": "$k = \\frac{2}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$k = 3$",
+              "correct": false
+            }
+          ],
+          "explain": "$(-2)^{2} - 4(y)(9y) \\ge 0$ gives $4 - 36y^{2} \\ge 0$, so $y^{2} \\le \\frac{1}{9}$ and $k = \\frac{1}{3}$. Stopping at $\\frac{1}{9}$ forgets the square root. The maximum is reached at $x = 3$, which gives $y = \\frac{6}{18} = \\frac{1}{3}$."
         },
         {
           "type": "text",

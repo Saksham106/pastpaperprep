@@ -101,7 +101,7 @@
       "prompt": "A trolley's velocity rises from $\\pu{4.0 m s-1}$ to $\\pu{10.0 m s-1}$ in $\\pu{3.0 s}$. What is its average acceleration, in $\\pu{m s-2}$? Give 2 significant figures.",
       "hint": "Acceleration is change in velocity divided by time taken.",
       "answer": {
-        "value": 2.0,
+        "value": 2,
         "tolerance": 0.05
       },
       "explain": "$a = \\frac{10.0 - 4.0}{3.0} = \\pu{2.0 m s-2}$. Revise it in {{lesson:1.1}}.",
@@ -265,7 +265,7 @@
           "prompt": "A ball rolls up a slope at $\\pu{4.0 m s-1}$ and slows down uniformly at $\\pu{1.6 m s-2}$. How far up the slope does it travel before it stops for an instant? Answer in metres to 2 significant figures.",
           "hint": "Up the slope is positive, so $a = \\pu{-1.6 m s-2}$ and $v = 0$.",
           "answer": {
-            "value": 5.0,
+            "value": 5,
             "tolerance": 0.05
           },
           "explain": "$0 = 4.0^{2} + 2(-1.6)s$, so $s = \\frac{16}{3.2} = \\pu{5.0 m}$.",
@@ -472,6 +472,26 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-throw-up-vt-graph",
+          "question": "A ball is thrown vertically upwards at $\\pu{12 m s-1}$ and caught at the same height. Air resistance is negligible. Taking up as positive, describe its velocity–time graph, and use the graph to determine the time from throw to catch.",
+          "steps": [
+            "The acceleration is $\\pu{-9.8 m s-2}$ the whole time, so the graph is one straight line with gradient $-9.8$. It does not bend or bounce at the top.",
+            "It starts at $v = \\pu{+12 m s-1}$ and crosses the time axis at the top, where $v = 0$: $t = \\frac{12}{9.8} = \\pu{1.224 s}$.",
+            "It lands back at the same height, so the displacement is zero. The area above the axis (going up) must equal the area below it (coming down).",
+            "Two triangles on the same straight line have equal areas only if they are the same size, so the line ends at $v = \\pu{-12 m s-1}$ at $t = 2 \\times 1.224 = \\pu{2.449 s}$.",
+            "Round to 2 significant figures, like the data."
+          ],
+          "answer": "$t \\approx \\pu{2.4 s}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "2*12/g",
+            "sf": 2,
+            "unit": "s"
+          }
+        },
+        {
           "type": "figure",
           "id": "1-2-non-uniform",
           "alt": "Velocity against time graph for non-uniform acceleration. The curve starts at the origin, rises steeply at first, and then becomes less and less steep as time goes on. At a point P on the curve a dashed straight line touches the curve: this tangent's gradient is the acceleration at that instant. The area under the curve is divided into thin vertical strips, each close to a trapezium, whose areas add up to the displacement.",
@@ -583,11 +603,40 @@
         },
         {
           "type": "check",
+          "id": "check-throw-up-st-graph",
+          "prompt": "A ball is thrown vertically upwards and caught at the same height. Air resistance is negligible, and up is positive. Which describes its displacement–time graph?",
+          "hint": "The gradient of a displacement–time graph is the velocity. How does the velocity change during the flight?",
+          "options": [
+            {
+              "text": "a curve shaped like an upside-down U, steepest at the throw and the catch and flat at the top",
+              "correct": true
+            },
+            {
+              "text": "two straight lines, one rising and one falling, meeting in a sharp point at the top",
+              "correct": false
+            },
+            {
+              "text": "one straight line of negative gradient, crossing the time axis at the top",
+              "correct": false
+            },
+            {
+              "text": "a curve shaped like an upside-down U, flattest at the throw and the catch and steepest at the top",
+              "correct": false
+            }
+          ],
+          "explain": "The gradient is the velocity. It starts large and positive, falls steadily to zero at the top, then grows negative, so the graph is a smooth parabola, steepest at both ends and flat at the top. Two straight lines would mean constant speed up and down, with a sudden reversal. The straight line crossing the axis is the velocity–time graph, not displacement–time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a curve shaped like an upside-down U, steepest at the throw and the catch and flat at the top"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-a-t-area",
           "prompt": "A cart starts from rest. Its acceleration is $\\pu{1.5 m s-2}$ for $\\pu{4.0 s}$, then $\\pu{0.50 m s-2}$ for the next $\\pu{6.0 s}$, in the same direction. What is its speed at the end, in $\\pu{m s-1}$? Give 2 significant figures.",
           "hint": "The area under an acceleration–time graph is the change in velocity. Sketch the two rectangles.",
           "answer": {
-            "value": 9.0,
+            "value": 9,
             "tolerance": 0.05
           },
           "explain": "Change in velocity $= 1.5 \\times 4.0 + 0.50 \\times 6.0 = \\pu{9.0 m s-1}$, and it started from rest.",
@@ -648,5 +697,5 @@
     "\"Sketch\" a motion graph: label both axes, and show the key features: straight or curved, where it crosses zero, where it levels off.",
     "In Paper 1A, with uniform acceleration from rest $s = \\tfrac{1}{2}at^{2}$, so doubling the time quadruples the displacement."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 24
 }

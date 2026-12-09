@@ -158,11 +158,11 @@
           "steps": [
             "Name each component, say which way it changes, and give its effect on fluidity."
           ],
-          "answer": "The membrane phospholipids contain a higher proportion of unsaturated fatty acids. The kinks at their double bonds stop the tails packing closely, so the membrane has a lower melting point and stays fluid at low temperatures. Cholesterol between the phospholipids holds the tails apart, which prevents stiffening at low temperatures.",
+          "answer": "The membrane phospholipids contain a higher proportion of unsaturated fatty acids. The kinks at their double bonds stop the tails packing closely, so the membrane has a lower melting point and stays fluid at low temperatures. They contain a lower proportion of saturated fatty acids, whose straight tails pack closely and would make the membrane stiff in the cold.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "more unsaturated fatty acids with kinks, lower melting point, stays fluid; cholesterol holds tails apart and prevents stiffening",
+            "truth": "more unsaturated fatty acids with kinks, lower melting point, stays fluid; fewer saturated fatty acids, whose straight tails pack closely",
             "requires": [
               [
                 "higher proportion of unsaturated fatty acids"
@@ -177,7 +177,10 @@
                 "stays fluid"
               ],
               [
-                "prevents stiffening"
+                "lower proportion of saturated fatty acids"
+              ],
+              [
+                "pack closely"
               ]
             ],
             "forbids": [
@@ -189,13 +192,13 @@
         {
           "type": "check",
           "id": "check-unsaturated-change",
-          "prompt": "Unsaturated fatty acids made up 42% of the membrane fatty acids of a bacterium grown at 37 °C, and 57% when it was grown at 15 °C. Calculate the percentage change in this proportion, to 3 significant figures.",
-          "hint": "Final value minus initial value, divided by the initial value, times 100.",
+          "prompt": "Unsaturated fatty acids made up 42% of the membrane fatty acids of a bacterium grown at 37 °C, and 57% when it was grown at 15 °C. Calculate the percentage change in this proportion, relative to its value at 37 °C, to 3 significant figures.",
+          "hint": "Divide the change by the starting value. The 15-point difference is not the answer.",
           "answer": {
             "value": 35.7,
             "tolerance": 0
           },
-          "explain": "$\\frac{57 - 42}{42} \\times 100 = 35.71...$, so about $35.7\\%$: a rise in the colder conditions.",
+          "explain": "$\\frac{57 - 42}{42} \\times 100 = 35.71...$, so about $35.7\\%$: a rise in the colder conditions. The difference of 15 is in percentage points, not a percentage change.",
           "verify": {
             "kind": "numeric",
             "truth": "(57 - 42)/42*100",

@@ -20,7 +20,8 @@ from sympy import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mathparse import (  # noqa: E402
-    _named_pieces, check_numeric, check_rounded, check_same_equation, check_same_set, parse_list, parse_point,
+    _named_pieces, check_numeric, check_rounded, check_same_equation, check_same_set, parse_answer, parse_list,
+    parse_point,
 )
 
 x, y, b = symbols("x y b")
@@ -78,6 +79,13 @@ def values_are(tex, truth):
     truth = sorted(truth, key=float)
     if len(published) != len(truth) or any(simplify(p - t) != 0 for p, t in zip(published, truth)):
         raise AssertionError(f"published {published}, truth {truth}")
+
+
+def same_value(tex, truth):
+    """One exact value, such as `k = \\frac{1}{3}`."""
+    published = parse_answer(tex)
+    if simplify(published - truth) != 0:
+        raise AssertionError(f"published {published} is not {truth}")
 
 
 def intercept_points(tex, f):
@@ -188,8 +196,7 @@ CHECKS = {
     "ex-ql-sketch": lambda tex: check_same_equation(tex, y - oblique_asymptote(F_SKETCH)),
     "check-ql-unknown": lambda val, tolerance: check_numeric(val, unknown_b(), sf=3, tolerance=tolerance),
     "ex-range-discriminant": lambda tex: check_same_set(tex, range_no_vertical(G_RANGE), var="y"),
-    "check-range-discriminant": lambda val, tolerance: check_numeric(
-        val, range_no_vertical(2 * x / (x**2 + 9)).end, sf=3, tolerance=tolerance),
+    "check-range-discriminant": lambda tex: same_value(tex, range_no_vertical(2 * x / (x**2 + 9)).end),
     "ex-range-gdc": lambda tex: range_rounded(tex, F_GDC),
     "check-range-choice": lambda tex: range_set(tex, (x**2 + 8) / (x - 1)),
 }
@@ -201,7 +208,6 @@ NUMERIC = {
     "check-lq-repeated-factor": {"sf": 3},
     "check-lq-cross": {"sf": 3},
     "check-ql-unknown": {"sf": 3},
-    "check-range-discriminant": {"sf": 3},
 }
 
 

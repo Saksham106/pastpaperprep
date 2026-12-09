@@ -360,6 +360,31 @@
         },
         {
           "type": "check",
+          "id": "check-evaluate-nobr",
+          "prompt": "For $\\ce{2NO(g) + Br2(g) -> 2NOBr(g)}$, experiments give $\\text{rate} = k[\\ce{NO}]^{2}[\\ce{Br2}]$. Which proposed mechanism is consistent with this rate equation?",
+          "hint": "For each mechanism, find the slow step and write the rate equation it predicts. Replace any intermediate in it.",
+          "options": [
+            {
+              "text": "$\\ce{NO + Br2 <=> NOBr2}$ (fast), then $\\ce{NOBr2 + NO -> 2NOBr}$ (slow)",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{NO + Br2 -> NOBr2}$ (slow), then $\\ce{NOBr2 + NO -> 2NOBr}$ (fast)",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{2NO -> N2O2}$ (slow), then $\\ce{N2O2 + Br2 -> 2NOBr}$ (fast)",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Br2 -> 2Br}$ (slow), then $\\ce{NO + Br -> NOBr}$ (fast), twice",
+              "correct": false
+            }
+          ],
+          "explain": "All four add up to the overall equation, so the rate equation decides. In the correct mechanism the slow step has $\\ce{NOBr2}$ and $\\ce{NO}$, and $\\ce{NOBr2}$ comes from $\\ce{NO}$ and $\\ce{Br2}$, so $\\text{rate} = k[\\ce{NO}]^{2}[\\ce{Br2}]$. The same steps with the first one slow predict $k[\\ce{NO}][\\ce{Br2}]$, first order in $\\ce{NO}$. The other two predict $k[\\ce{NO}]^{2}$ and $k[\\ce{Br2}]$."
+        },
+        {
+          "type": "check",
           "id": "check-rate-factor",
           "prompt": "For $\\text{rate} = k[\\ce{NO}]^{2}[\\ce{H2}]$, you triple $[\\ce{NO}]$ and halve $[\\ce{H2}]$. By what factor does the rate change?",
           "hint": "Square the factor for $\\ce{NO}$.",
@@ -696,5 +721,5 @@
     "\"Sketch\" a multistep profile: label each transition state and intermediate, make the rate-determining step the largest climb, and place the products by the sign of $\\Delta H$.",
     "In Paper 1A, read the molecularity off one step's reactants, never its products or the overall equation."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

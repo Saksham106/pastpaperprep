@@ -230,6 +230,36 @@
             }
           ],
           "explain": "$(1 + 3t) - 2(2 + t) - t = -3$ simplifies to $-3 = -3$, true for every $t$. The $t$ terms cancel because $\\boldsymbol{b} \\cdot \\boldsymbol{n} = 3 - 2 - 1 = 0$."
+        },
+        {
+          "type": "text",
+          "text": "The same method finds the point of a plane nearest to a point P. The line through P along the [[normal-vector|normal]] meets the plane at the foot of the perpendicular F, and PF is the shortest distance from P to the plane."
+        },
+        {
+          "type": "example",
+          "id": "ex-foot-perpendicular",
+          "question": "The plane $\\Pi$ has equation $2x - y + 2z = 8$, and P is the point $(4, 1, 5)$. (a) Find the coordinates of F, the foot of the perpendicular from P to $\\Pi$. (b) Find the shortest distance from P to $\\Pi$. (c) Find the coordinates of $\\mathrm{P}'$, the reflection of P in $\\Pi$.",
+          "steps": [
+            "(a) Go from P along the normal $\\boldsymbol{n} = \\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$: $\\boldsymbol{r} = \\begin{pmatrix}4\\\\1\\\\5\\end{pmatrix} + t\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$.",
+            "Substitute the general point $(4 + 2t,\\ 1 - t,\\ 5 + 2t)$ into $\\Pi$: $2(4 + 2t) - (1 - t) + 2(5 + 2t) = 8$.",
+            "Collect: $17 + 9t = 8$, so $t = -1$. Then F is $(4 - 2,\\ 1 + 1,\\ 5 - 2) = (2, 2, 3)$. Check: $2(2) - 2 + 2(3) = 8$.",
+            "(b) $\\overrightarrow{\\mathrm{PF}} = -1\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$, so $\\mathrm{PF} = \\sqrt{4 + 1 + 4} = 3$. In general $\\mathrm{PF} = \\lvert t\\rvert\\lvert\\boldsymbol{n}\\rvert$, not $\\lvert t\\rvert$.",
+            "(c) $\\mathrm{P}'$ is as far beyond F as P is before it, so use $2t$: $\\begin{pmatrix}4\\\\1\\\\5\\end{pmatrix} - 2\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix} = \\begin{pmatrix}0\\\\3\\\\1\\end{pmatrix}$.",
+            "Check: the midpoint of P and $\\mathrm{P}'$ is $\\left(\\frac{4 + 0}{2}, \\frac{1 + 3}{2}, \\frac{5 + 1}{2}\\right) = (2, 2, 3)$, which is F."
+          ],
+          "answer": "$\\mathrm{F}(2, 2, 3), \\; \\mathrm{PF} = 3, \\; \\mathrm{P}'(0, 3, 1)$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-point-plane-distance",
+          "prompt": "Find the shortest distance from the point $\\mathrm{Q}(1, 2, 3)$ to the plane $2x + 3y + 6z = 4$. Give your answer to 3 s.f.",
+          "hint": "Take the line through Q along the plane's normal, and find the value of the parameter where it meets the plane.",
+          "answer": {
+            "value": 3.14,
+            "tolerance": 0.005
+          },
+          "explain": "The general point $(1 + 2t,\\ 2 + 3t,\\ 3 + 6t)$ gives $26 + 49t = 4$, so $t = -\\frac{22}{49}$. The normal has length $\\sqrt{4 + 9 + 36} = 7$, so the distance is $\\frac{22}{49} \\times 7 = \\frac{22}{7} \\approx 3.14$. Giving $\\lvert t\\rvert \\approx 0.449$ forgets to multiply by $\\lvert\\boldsymbol{n}\\rvert$."
         }
       ]
     },

@@ -324,31 +324,18 @@
         },
         {
           "type": "check",
-          "id": "check-volt-unit",
-          "prompt": "Which is equal to one volt?",
-          "hint": "Look at what $V = \\frac{W}{q}$ divides by what.",
-          "options": [
-            {
-              "text": "one joule per coulomb",
-              "correct": true
-            },
-            {
-              "text": "one coulomb per joule",
-              "correct": false
-            },
-            {
-              "text": "one joule per second",
-              "correct": false
-            },
-            {
-              "text": "one coulomb per second",
-              "correct": false
-            }
-          ],
-          "explain": "$V = \\frac{W}{q}$, so $\\pu{1 V} = \\pu{1 J C-1}$. One joule per second is the watt, and one coulomb per second is the ampere.",
+          "id": "check-pump-energy",
+          "prompt": "The pd across the motor of a garden fountain pump is $\\pu{12 V}$, and the current in it is $\\pu{1.5 A}$. Calculate the electrical energy transferred in the motor in $\\pu{8.0 min}$, in kJ to 2 significant figures.",
+          "hint": "Find the charge that flows from the current and the time in seconds, then use the meaning of pd.",
+          "answer": {
+            "value": 8.6,
+            "tolerance": 0.05
+          },
+          "explain": "$q = I\\Delta t = 1.5 \\times 8.0 \\times 60 = \\pu{720 C}$, so $W = qV = 720 \\times 12 = \\pu{8640 J} \\approx \\pu{8.6 kJ}$. Leaving the time in minutes gives $\\pu{0.14 kJ}$.",
           "verify": {
-            "kind": "choice",
-            "truth": "one joule per coulomb"
+            "kind": "numeric",
+            "truth": "1.5*8.0*60*12/1000",
+            "sf": 2
           }
         },
         {

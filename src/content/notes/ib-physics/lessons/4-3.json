@@ -367,6 +367,22 @@
             "sf": 2,
             "signed": true
           }
+        },
+        {
+          "type": "check",
+          "id": "check-launch-energy",
+          "prompt": "A $\\pu{200 kg}$ probe rests on the surface of a non-rotating planet of mass $\\pu{6.4e23 kg}$ and radius $\\pu{3.4e6 m}$. It is to be put into a circular orbit of radius $\\pu{4.0e6 m}$. Calculate the minimum energy needed, in units of $10^{9}$ J. Give 2 significant figures.",
+          "hint": "Find the probe's total energy at the start and in orbit, then subtract.",
+          "answer": {
+            "value": 1.4,
+            "tolerance": 0.05
+          },
+          "explain": "At the start, $E_\\text{k} = 0$ and $E_\\text{p} = -\\frac{GMm}{R} = \\pu{-2.51e9 J}$. In orbit, $E_\\text{T} = -\\frac{GMm}{2r} = \\pu{-1.07e9 J}$. Energy needed $= -1.07 \\times 10^{9} - (-2.51 \\times 10^{9}) = \\pu{1.4e9 J}$. Giving only the orbital kinetic energy, $\\frac{GMm}{2r} = 1.1 \\times 10^{9}$ J, misses the energy needed to climb from $R$ to $r$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(-G*6.4e23*200/(2*4.0e6) - (-G*6.4e23*200/3.4e6))/10**9",
+            "sf": 2
+          }
         }
       ]
     },

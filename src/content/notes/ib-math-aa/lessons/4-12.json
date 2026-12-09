@@ -464,6 +464,17 @@
               "Keep every digit (or store each value) for the two equations"
             ]
           }
+        },
+        {
+          "type": "check",
+          "id": "check-unknown-both",
+          "prompt": "The masses of apples in a crate are normally distributed. $15\\%$ of the apples weigh less than $118$ g and $10\\%$ weigh more than $163$ g. Find the mean mass. Give your answer to 3 s.f.",
+          "hint": "Write $\\frac{x - \\mu}{\\sigma} = z$ for each fact, with $z$ from an area to the left. Subtract the two equations to find $\\sigma$ first.",
+          "answer": {
+            "value": 138,
+            "tolerance": 0.5
+          },
+          "explain": "The areas to the left are $0.15$ and $0.9$, so $z = -1.03643\\ldots$ and $z = 1.28155\\ldots$ This gives $\\mu - 1.03643\\ldots\\sigma = 118$ and $\\mu + 1.28155\\ldots\\sigma = 163$. Subtracting, $2.31798\\ldots\\sigma = 45$, so $\\sigma = 19.4134\\ldots$ and $\\mu = 118 + 1.03643\\ldots \\times 19.4134\\ldots = 138.120\\ldots \\approx 138$ g. Using area $0.1$ for the upper fact makes $\\sigma$ negative."
         }
       ]
     },

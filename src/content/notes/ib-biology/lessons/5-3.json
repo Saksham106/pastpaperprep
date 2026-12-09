@@ -340,26 +340,30 @@
         {
           "type": "check",
           "id": "check-which-extrapolation",
-          "prompt": "Mean root lengths were measured once a day for five days. Which estimate is an extrapolation?",
-          "hint": "Extrapolation goes outside the range of the data.",
+          "prompt": "In the figure, mean root lengths were measured on days 1 to 5. Which estimate is an extrapolation?",
+          "hint": "For each estimate, ask whether it lies inside or outside the range of the data on both axes.",
           "options": [
             {
-              "text": "the length three days after the last measurement",
+              "text": "the root length on day 0, at the start of the experiment",
               "correct": true
             },
             {
-              "text": "the length halfway between two measured days",
+              "text": "the root length on day 4.5, between two measured days",
               "correct": false
             },
             {
-              "text": "the rate of growth between the second and third days",
+              "text": "the root length on day 1.5, near the first measurement",
+              "correct": false
+            },
+            {
+              "text": "the day on which the mean root length reached 20 mm",
               "correct": false
             }
           ],
-          "explain": "Only the first lies beyond the measured range.",
+          "explain": "Day 0 is before the first measurement, so extending the line back to it is an extrapolation, even though day 0 is on the axis. Days 1.5 and 4.5 lie between measured days, and 20 mm lies between the line's values at day 1 and day 5 (4 to 24 mm), so reading the day from it is interpolation too.",
           "verify": {
             "kind": "choice",
-            "truth": "the length three days after the last measurement"
+            "truth": "the root length on day 0, at the start of the experiment"
           }
         }
       ]
@@ -573,8 +577,55 @@
           "text": "A pyramid of energy ([[energy-pyramid|energy pyramid]]) draws each trophic level as a bar, producers at the bottom, its length proportional to energy flow in kJ m⁻² year⁻¹. Energy is lost at each level, mainly as heat from cell respiration, so bars always shrink upwards."
         },
         {
+          "type": "example",
+          "id": "ex-pyramid-scale",
+          "question": "In a grassland, energy flow is 15 000 kJ m⁻² year⁻¹ to producers, 1 200 to primary consumers and 90 to secondary consumers. A student draws a pyramid of energy to scale, with the producer bar 150 mm long. Calculate the lengths of the other two bars.",
+          "steps": [
+            "Scale: $150 \\div 15\\,000 = 0.01$ mm per kJ m⁻² year⁻¹, so 1 mm stands for 100 kJ m⁻² year⁻¹.",
+            "Primary consumers: $1200 \\times 0.01 = 12.0$ mm.",
+            "Secondary consumers: $90 \\times 0.01 = 0.9$ mm, a thin line.",
+            "Draw the bars centred, one on top of the next, producers at the bottom. Label each with its trophic level and energy value, and state the unit, kJ m⁻² year⁻¹."
+          ],
+          "answer": "$\\text{primary consumer bar / mm} = 12.0, \\; \\text{secondary consumer bar / mm} = 0.9$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[1200*150/15000, 90*150/15000]",
+            "dp": 1
+          }
+        },
+        {
           "type": "text",
           "text": "In a [[pedigree-chart|pedigree chart]], squares are males, circles females, and shaded symbols affected. A horizontal line joins parents; a vertical line leads to their children. Generations are I, II, III ({{lesson:4.17}})."
+        },
+        {
+          "type": "check",
+          "id": "check-pedigree-generation",
+          "prompt": "An unaffected man and an affected woman have two children: an affected son and an unaffected daughter. The son has a child with an unaffected woman from outside the family: an unaffected daughter. In a pedigree chart of this family, which symbols make up generation II?",
+          "hint": "Work out who belongs to each generation first, then the shape and shading of each person.",
+          "options": [
+            {
+              "text": "a shaded square, an unshaded circle and an unshaded circle",
+              "correct": true
+            },
+            {
+              "text": "a shaded square and an unshaded circle only",
+              "correct": false
+            },
+            {
+              "text": "a shaded circle, an unshaded square and an unshaded square",
+              "correct": false
+            },
+            {
+              "text": "a shaded square and three unshaded circles",
+              "correct": false
+            }
+          ],
+          "explain": "Generation II is the son (shaded square), the daughter (unshaded circle) and the son's partner (unshaded circle), who joins the chart beside him with a horizontal line. Leaving her out is the most common slip. Their daughter goes below them, in generation III.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a shaded square, an unshaded circle and an unshaded circle"
+          }
         },
         {
           "type": "check",
@@ -678,5 +729,5 @@
     "\"Comment\" on $r$: give its strength and direction, and say significance needs a statistical test.",
     "\"Calculate\" a rate in Paper 1B: read two points far apart on a straight line of best fit (on a curve, draw a tangent at the point asked), and give the unit (such as mm per day)."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 28
 }

@@ -262,6 +262,37 @@
         },
         {
           "type": "check",
+          "id": "check-iron-chlorine-ionic",
+          "prompt": "Chlorine oxidizes iron(II) ions to iron(III) ions in solution, and is itself reduced to chloride ions. Which ionic equation is correct?",
+          "hint": "Balance the chlorine atoms first. Then add up the charges on each side: they must be equal.",
+          "options": [
+            {
+              "text": "$\\ce{2Fe^2+(aq) + Cl2(aq) -> 2Fe^3+(aq) + 2Cl-(aq)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{Fe^2+(aq) + Cl2(aq) -> Fe^3+(aq) + 2Cl-(aq)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Fe^2+(aq) + Cl2(aq) + e- -> Fe^3+(aq) + 2Cl-(aq)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Fe^2+(aq) + Cl(aq) -> Fe^3+(aq) + Cl-(aq)}$",
+              "correct": false
+            }
+          ],
+          "explain": "With one of each iron ion, the atoms balance but the charge is $+2$ on the left and $+1$ on the right. Two of each iron ion give $+4$ on both sides. Electrons never appear in a full ionic equation, and chlorine is $\\ce{Cl2}$, not $\\ce{Cl}$.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Fe^2+(aq) + Cl2(aq) -> Fe^3+(aq) + Cl^-(aq)",
+            "states": true,
+            "reversible": false
+          }
+        },
+        {
+          "type": "check",
           "id": "check-ammonia-ratio",
           "prompt": "Ammonia burns in oxygen: $\\ce{4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)}$. How much oxygen reacts with $\\pu{2 mol}$ of ammonia?",
           "hint": "The ratio $\\ce{NH3}:\\ce{O2}$ is $4:5$.",
@@ -599,6 +630,25 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-aliquot-potassium-carbonate",
+          "question": "A sample of potassium carbonate is dissolved in water and made up to $\\pu{250.0 cm3}$ in a volumetric flask. $\\pu{25.0 cm3}$ portions of this solution need a mean titre of $\\pu{17.85 cm3}$ of $\\pu{0.120 mol dm-3}$ hydrochloric acid: $\\ce{K2CO3(aq) + 2HCl(aq) -> 2KCl(aq) + H2O(l) + CO2(g)}$. Calculate the mass of potassium carbonate in the sample.",
+          "steps": [
+            "Moles of acid: $n(\\ce{HCl}) = 0.120 \\times \\frac{17.85}{1000} = \\pu{0.002142 mol}$.",
+            "Mole ratio $\\ce{K2CO3}:\\ce{HCl}$ is $1:2$, so the $\\pu{25.0 cm3}$ portion holds $\\frac{0.002142}{2} = \\pu{0.001071 mol}$ of $\\ce{K2CO3}$.",
+            "Only one portion was titrated. The flask holds $\\frac{250.0}{25.0} = 10$ times as much: $n(\\ce{K2CO3}) = \\pu{0.01071 mol}$.",
+            "$M(\\ce{K2CO3}) = 2(39.10) + 12.01 + 3(16.00) = \\pu{138.21 g mol-1}$, so $m = 0.01071 \\times 138.21 = \\pu{1.480 g}$."
+          ],
+          "answer": "$m(\\ce{K2CO3}) \\approx \\pu{1.48 g}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.120*(17.85/1000)/2*(250.0/25.0)*Mr('K2CO3')",
+            "sf": 3,
+            "unit": "g"
+          }
+        },
+        {
           "type": "check",
           "id": "check-potassium-hydroxide",
           "prompt": "$\\pu{24.0 cm3}$ of potassium hydroxide solution is neutralized by $\\pu{15.0 cm3}$ of $\\pu{0.200 mol dm-3}$ sulfuric acid: $\\ce{2KOH(aq) + H2SO4(aq) -> K2SO4(aq) + 2H2O(l)}$. What is the concentration of the potassium hydroxide?",
@@ -709,5 +759,5 @@
     "Before using $\\pu{22.7 dm3 mol-1}$, check the question says STP and the substance is a gas.",
     "In Paper 1A, gases at the same conditions react in the coefficient ratio: no molar masses needed."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 23
 }

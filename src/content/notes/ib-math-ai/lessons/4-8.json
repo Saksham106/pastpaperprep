@@ -362,7 +362,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most questions ask about a range of counts, such as \"at most $3$\". Your GDC's binomial cdf adds $\\mathrm{P}(X = 0)$ up to $\\mathrm{P}(X = k)$, giving $\\mathrm{P}(X \\le k)$ in one step."
+          "text": "Most questions ask about a range of counts, such as \"at most $3$\". Your GDC's binomial cdf adds $\\mathrm{P}(X = 0)$ up to $\\mathrm{P}(X = k)$, giving $\\mathrm{P}(X \\le k)$ in one step. On the TI-Nspire and Casio you enter a lower and an upper bound, so they also give $\\mathrm{P}(a \\le X \\le b)$ directly; the TI-84's binomcdf takes only the upper bound."
         },
         {
           "type": "text",
@@ -372,6 +372,10 @@
           "type": "formula",
           "tex": "\\begin{array}{ll} \\text{at most } k & \\mathrm{P}(X \\le k) \\\\ \\text{fewer than } k & \\mathrm{P}(X \\le k - 1) \\\\ \\text{at least } k & \\mathrm{P}(X \\ge k) = 1 - \\mathrm{P}(X \\le k - 1) \\\\ \\text{more than } k & \\mathrm{P}(X > k) = 1 - \\mathrm{P}(X \\le k) \\\\ a \\text{ to } b \\text{ inclusive} & \\mathrm{P}(a \\le X \\le b) = \\mathrm{P}(X \\le b) - \\mathrm{P}(X \\le a - 1) \\end{array}",
           "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "\"Between $3$ and $7$\" without \"inclusive\" can be read either way. Decide whether $3$ and $7$ are included, say which reading you use, then calculate."
         },
         {
           "type": "text",
@@ -439,6 +443,25 @@
           }
         },
         {
+          "type": "example",
+          "id": "ex-repairs-least-n",
+          "question": "A phone repair shop finishes $88\\%$ of repairs within a day. It takes in $60$ repairs one week. Assume each repair is finished within a day with probability $0.88$, independently of the others. Find the smallest whole number $n$ for which the probability that at least $n$ of the week's repairs are finished within a day is below $0.25$.",
+          "steps": [
+            "Let $X$ be the number finished within a day, so $X \\sim \\mathrm{B}(60, 0.88)$. You need the least $n$ with $\\mathrm{P}(X \\ge n) < 0.25$.",
+            "Write it in cdf form: $\\mathrm{P}(X \\ge n) = 1 - \\mathrm{P}(X \\le n - 1)$.",
+            "The mean is $60 \\times 0.88 = 52.8$, and $\\mathrm{P}(X \\ge n)$ gets smaller as $n$ grows, so try values of $n$ above $52.8$ with the binomial cdf, or in a GDC table.",
+            "$\\begin{array}{c|cccc} n & 54 & 55 & 56 & 57 \\\\ \\hline \\mathrm{P}(X \\ge n) & 0.409\\ldots & 0.259\\ldots & 0.139\\ldots & 0.0601\\ldots \\end{array}$",
+            "$\\mathrm{P}(X \\ge 55) = 0.258970\\ldots$ is still above $0.25$, but $\\mathrm{P}(X \\ge 56) = 0.138808\\ldots$ is below it. Write down both of these cross-over values: they earn the method marks.",
+            "So the least value is $n = 56$. Stopping at $55$ because $0.259$ \"rounds to about $0.25$\" is wrong: it is not less than $0.25$."
+          ],
+          "answer": "$n = 56$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Piecewise((55 + 1, And(1 - binomcdf(60, Rational(88, 100), 54) >= Rational(1, 4), 1 - binomcdf(60, Rational(88, 100), 55) < Rational(1, 4))))"
+          }
+        },
+        {
           "type": "check",
           "id": "check-fewer-than-five",
           "prompt": "$X \\sim \\mathrm{B}(25, 0.3)$. Find $\\mathrm{P}(X < 5)$.",
@@ -481,6 +504,22 @@
           "verify": {
             "kind": "numeric",
             "truth": "1 - binomcdf(40, Rational(8, 100), 4)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seeds-given-one",
+          "prompt": "Each seed in a packet germinates with probability $0.35$, independently of the others. Six seeds are planted. Given that at least one seed germinates, find the probability that exactly two germinate. Give your answer to 3 s.f.",
+          "hint": "This is a conditional probability ({{lesson:4.6}}): $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. What is $A \\cap B$ here?",
+          "answer": {
+            "value": 0.355,
+            "tolerance": 0.0005
+          },
+          "explain": "Let $X \\sim \\mathrm{B}(6, 0.35)$. \"Exactly two\" lies inside \"at least one\", so $\\mathrm{P}(X = 2 \\mid X \\ge 1) = \\frac{\\mathrm{P}(X = 2)}{\\mathrm{P}(X \\ge 1)} = \\frac{0.328005\\ldots}{1 - 0.65^{6}} = \\frac{0.328005\\ldots}{0.924581\\ldots} = 0.354760\\ldots \\approx 0.355$. Ignoring the condition gives $\\mathrm{P}(X = 2) \\approx 0.328$, which is too small.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "binompdf(6, Rational(35, 100), 2)/(1 - binompdf(6, Rational(35, 100), 0))",
             "sf": 3
           }
         },
@@ -701,5 +740,5 @@
     "Give a probability exactly or to 3 s.f.; when you round, keep trailing zeros: $0.250$ for $0.24996\\ldots$, not $0.25$; $0.00986$, not $0.01$.",
     "Find an expected number: write $np$, or $n$ times a probability, with the numbers in, then the value. Don't round it to a whole number."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 28
 }

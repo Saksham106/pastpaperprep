@@ -112,7 +112,7 @@
       "prompt": "A cart starts from rest and accelerates uniformly at $\\pu{2.0 m s-2}$ over $\\pu{9.0 m}$. What is its final speed, in $\\pu{m s-1}$? Give 2 significant figures.",
       "hint": "Use $v^{2} = u^{2} + 2as$ with $u = 0$.",
       "answer": {
-        "value": 6.0,
+        "value": 6,
         "tolerance": 0.05
       },
       "explain": "$v = \\sqrt{2 \\times 2.0 \\times 9.0} = \\sqrt{36} = \\pu{6.0 m s-1}$. Revise it in {{lesson:1.2}}.",
@@ -255,7 +255,7 @@
           "prompt": "The spring of a wind-up toy releases $\\pu{2.8 J}$. The toy gains $\\pu{0.65 J}$ of kinetic energy and $\\pu{0.15 J}$ is transferred as sound. The rest is dissipated as thermal energy. How much energy is that, in J? Give 2 significant figures.",
           "hint": "Energy in = sum of all the energies out.",
           "answer": {
-            "value": 2.0,
+            "value": 2,
             "tolerance": 0.05
           },
           "explain": "$2.8 - 0.65 - 0.15 = \\pu{2.0 J}$ is dissipated as thermal energy.",
@@ -347,30 +347,30 @@
         {
           "type": "check",
           "id": "check-sankey-rule",
-          "prompt": "Which statement about a correctly drawn Sankey diagram is true?",
-          "hint": "Think about conservation of energy.",
+          "prompt": "A Sankey diagram for a car engine is drawn to scale. The input arrow, for chemical energy, is $\\pu{50 mm}$ wide. The only outputs drawn are kinetic energy, $\\pu{12 mm}$ wide, and thermal energy, $\\pu{35 mm}$ wide. Which conclusion is correct?",
+          "hint": "Add the widths of the outputs and compare them with the input.",
           "options": [
             {
-              "text": "the input arrow is as wide as all the output arrows added together",
+              "text": "another output arrow, 3 mm wide, is missing from the diagram",
               "correct": true
             },
             {
-              "text": "the useful output arrow is always the widest",
+              "text": "the diagram is wrong, because the useful arrow must be the widest output",
               "correct": false
             },
             {
-              "text": "the output arrows add up to less than the input, because energy is used up",
+              "text": "the diagram is complete, because some of the input is always wasted",
               "correct": false
             },
             {
-              "text": "the length of each arrow shows the amount of energy",
+              "text": "the diagram is complete if the arrows' lengths add up to the input's length",
               "correct": false
             }
           ],
-          "explain": "Energy is conserved, so the output widths add up to the input width. Width, not length, shows the energy, and in many devices the wasted output is the widest.",
+          "explain": "The outputs add up to $12 + 35 = \\pu{47 mm}$, but every joule in must appear in an output, so a $\\pu{3 mm}$ arrow is missing, for example sound. Wasted energy is not a gap: it is drawn as its own arrows, like the thermal one. In an engine the useful arrow is often narrower than the wasted one, and only widths, not lengths, show energy.",
           "verify": {
             "kind": "choice",
-            "truth": "the input arrow is as wide as all the output arrows added together"
+            "truth": "another output arrow, 3 mm wide, is missing from the diagram"
           }
         },
         {
@@ -784,5 +784,5 @@
     "“Explain” an energy change: name each force, say whether its work is positive, negative or zero, and say where the energy ends up.",
     "In Paper 1A, the area under a force-distance graph is work, and the output widths of a Sankey diagram add up to the input width."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

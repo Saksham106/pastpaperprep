@@ -592,23 +592,27 @@
         {
           "type": "check",
           "id": "check-model-negative",
-          "prompt": "A model for the depth of water, $d$ metres, in a draining pool gives $d = -0.4$ when $t = 12$ hours. What should you conclude?",
-          "hint": "Can a depth be negative?",
+          "prompt": "A model for the depth of water, $d$ metres, in a pool being drained gives $d = -0.4$ when $t = 12$ hours. The depth falls steadily. What should you conclude?",
+          "hint": "What does a negative value mean for this quantity? And when would this model have given $d = 0$?",
           "options": [
-            {
-              "text": "The model is not valid at 12 hours, because a depth can't be negative",
-              "correct": true
-            },
             {
               "text": "The pool is 0.4 m deep at 12 hours",
               "correct": false
             },
             {
-              "text": "The water is 0.4 m below the floor of the pool at 12 hours",
+              "text": "The pool empties at exactly 12 hours",
+              "correct": false
+            },
+            {
+              "text": "The model is not valid at 12 hours, because a depth can't be negative",
+              "correct": true
+            },
+            {
+              "text": "The model is valid, and the depth at 12 hours rounds to 0 m",
               "correct": false
             }
           ],
-          "explain": "A depth of water can't be negative, so the model doesn't describe the pool at $12$ hours. The pool has probably emptied before then. Dropping the minus sign hides the problem instead of explaining it.",
+          "explain": "A depth of water can't be negative, so the model doesn't describe the pool at $12$ hours. The model's depth falls steadily and is already below $0$ at $12$ hours, so it reached $0$ earlier: by the model, the pool emptied before $12$ hours, not at exactly $12$. Calling $-0.4$ m \"0 m\" or \"0.4 m\" hides the problem instead of explaining it.",
           "verify": {
             "kind": "choice",
             "truth": "The model is not valid at 12 hours, because a depth can't be negative"

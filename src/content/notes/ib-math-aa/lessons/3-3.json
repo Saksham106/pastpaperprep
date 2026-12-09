@@ -339,6 +339,17 @@
             }
           ],
           "explain": "$\\tan 4^{\\circ} = \\frac{60}{d}$, so $d = \\frac{60}{\\tan 4^{\\circ}} \\approx 858$ m. Using $\\sin 4^{\\circ}$ gives $860$ m, the length of the line of sight. $60\\tan 4^{\\circ} = 4.20$ m has the ratio upside down."
+        },
+        {
+          "type": "check",
+          "id": "check-two-elevations",
+          "prompt": "Sam walks in a straight line on level ground towards the foot of a vertical lighthouse. At point A, the angle of elevation of the top is $18^{\\circ}$. After walking a further $60$ m to point B, the angle of elevation is $31^{\\circ}$. Find the height of the lighthouse in metres, to 3 s.f.",
+          "hint": "Neither right-angled triangle has two known sides. Find the angles of triangle ABT, where T is the top, and use the sine rule there first.",
+          "answer": {
+            "value": 42.5,
+            "tolerance": 0.05
+          },
+          "explain": "In triangle ABT, the angle at B is $180^{\\circ} - 31^{\\circ} = 149^{\\circ}$, so the angle at T is $31^{\\circ} - 18^{\\circ} = 13^{\\circ}$. The sine rule gives $\\text{BT} = \\frac{60\\sin 18^{\\circ}}{\\sin 13^{\\circ}} = 82.42\\ldots$ m. Then the height is $\\text{BT}\\sin 31^{\\circ} = 42.45\\ldots \\approx 42.5$ m. Using $60\\tan 31^{\\circ}$ or $60\\tan 18^{\\circ}$ treats the $60$ m as the distance to the foot, which it is not."
         }
       ]
     },

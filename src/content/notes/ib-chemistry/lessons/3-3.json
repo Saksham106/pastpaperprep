@@ -225,27 +225,32 @@
         },
         {
           "type": "check",
-          "id": "check-sign-first",
-          "prompt": "Which statement about oxidation states is correct?",
-          "hint": "Compare how an oxidation state and an ion charge are written.",
+          "id": "check-ncl3",
+          "prompt": "Deduce the oxidation state of nitrogen in nitrogen trichloride, $\\ce{NCl3}$. Use section 9 of the data booklet.",
+          "hint": "Compare the electronegativities of the two elements, as in the $\\ce{PCl3}$ example.",
           "options": [
             {
-              "text": "The sign is written before the number.",
+              "text": "$+3$",
               "correct": true
             },
             {
-              "text": "The number is written before the sign, like an ion charge.",
+              "text": "$-3$",
               "correct": false
             },
             {
-              "text": "A positive value is written without a sign.",
+              "text": "$3+$",
+              "correct": false
+            },
+            {
+              "text": "$-1$",
               "correct": false
             }
           ],
-          "explain": "Magnesium in $\\ce{MgO}$ is $+2$, while the ion is $\\ce{Mg^2+}$.",
+          "explain": "Chlorine ($3.2$) is more electronegative than nitrogen ($3.0$), so each chlorine takes a pair and is $-1$; nitrogen is $+3$. $-3$ is nitrogen in $\\ce{NH3}$, where nitrogen is the more electronegative atom. $3+$ puts the sign after the number, as for an ion charge, and doesn't score.",
           "verify": {
-            "kind": "choice",
-            "truth": "The sign is written before the number."
+            "kind": "exact",
+            "truth": "0 - 3*(-1)",
+            "signed": true
           }
         },
         {
@@ -677,5 +682,5 @@
     "\"Explain why\" an element is zero: identical atoms, so pairs are shared equally, so no electrons are gained or lost.",
     "\"Oxidation number\" and generic names such as nitrite are accepted."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

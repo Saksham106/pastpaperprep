@@ -216,6 +216,30 @@
           "text": "Some models add a known constant, such as $T = ab^{t} + 20$ for a drink cooling in a room at $20^{\\circ}\\text{C}$. The GDC's exponential regression has no added constant. So subtract $20$ from every $T$ first, then run the regression on $T - 20$ against $t$."
         },
         {
+          "type": "example",
+          "id": "ex-harbour-sinreg",
+          "question": "A harbour master records the depth of water $h$ metres, $t$ hours after 6 am. $t$: $0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5$. $h$: $5.3, 3.2, 2.1, 3.5, 5.5, 5.2, 3.1, 2.0, 3.7, 5.4$. (a) Use sine regression to find a model $h = a\\sin(bt + c) + d$, giving each parameter to 3 s.f. (b) Find the period of the model and interpret it. (c) Find the greatest depth the model predicts.",
+          "steps": [
+            "Set the GDC to radians first. Sine regression in degree mode gives a different $b$ and $c$, and the model is then wrong.",
+            "The depth goes through almost two full cycles, so there is enough data to fit a sine model. Enter $t$ and $h$ in two lists and run sine regression. On a TI-84 you may also enter a period guess: the depth is high near $t = 0$ and again near $t = 11$, so about $12$.",
+            "(a) The GDC gives $a = 1.8093\\ldots$, $b = 0.50860\\ldots$, $c = 2.2546\\ldots$, $d = 3.8775\\ldots$. So $h = 1.81\\sin(0.509t + 2.25) + 3.88$. (Another GDC may show an equivalent $c$, or a negative $a$ with $c$ moved by $\\pi$: the curve is the same.)",
+            "$d = 3.88$ m is the mean water level that the tide rises and falls about.",
+            "(b) Period $= \\frac{2\\pi}{b} = \\frac{2\\pi}{0.50860\\ldots} = 12.353\\ldots \\approx 12.4$ hours. High water comes about every $12.4$ hours, so there are about two high tides a day.",
+            "(c) The sine part is at most $\\lvert a \\rvert$, so the greatest depth is $d + \\lvert a \\rvert = 3.8775\\ldots + 1.8093\\ldots = 5.6868\\ldots \\approx 5.69$ m. It is a little above the largest reading, $5.5$ m: the readings were not taken exactly at high water."
+          ],
+          "answer": "$a \\approx 1.81, \\; b \\approx 0.509, \\; c \\approx 2.25, \\; d \\approx 3.88$",
+          "video": null
+        },
+        {
+          "type": "calculator",
+          "snippet": "regression-sinusoidal",
+          "values": {
+            "xValues": "0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5",
+            "yValues": "5.3, 3.2, 2.1, 3.5, 5.5, 5.2, 3.1, 2.0, 3.7, 5.4",
+            "periodGuess": 12
+          }
+        },
+        {
           "type": "check",
           "id": "check-apple-power",
           "prompt": "Apples of diameter $d$ cm have mass $m$ g. $d$: $4, 5, 6, 7, 8$. $m$: $30, 61, 101, 162, 243$. Use power regression to fit $m = ad^{b}$. Find $b$ to 3 s.f.",
@@ -245,6 +269,17 @@
             "kind": "numeric",
             "truth": "2*pi/0.0172",
             "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-city-sinreg-max",
+          "prompt": "The mean monthly temperature $T$ °C in a city in month $t$ ($t = 1$ for January) is: $5.0, 5.1, 9.5, 13.9, 18.6, 22.0, 22.6, 21.8, 18.1, 14.7, 9.1, 5.5$. Use sine regression to fit $T = a\\sin(bt + c) + d$. Find the greatest mean monthly temperature that the model predicts, to 3 s.f.",
+          "hint": "Check the GDC is in radians. Then think about the largest value that $a\\sin(bt + c)$ can take, and add it to the right parameter.",
+          "explain": "The GDC gives $a = 9.2698\\ldots$, $b = 0.51924\\ldots$, $c = -2.0659\\ldots$, $d = 13.749\\ldots$. The greatest value is $d + \\lvert a \\rvert = 23.018\\ldots \\approx 23.0$ °C. The largest reading, $22.6$ °C, is not the model's maximum, and $d \\approx 13.7$ °C is the mean level the model swings about.",
+          "answer": {
+            "value": 23,
+            "tolerance": 0.05
           }
         },
         {
@@ -733,5 +768,5 @@
     "Interpret $R^{2}$: say what proportion of the variation in the named variable the model accounts for, such as 'about $93\\%$ of the variation in rent'.",
     "Justify which model is better: compare the two values, then give a reason from the context, such as long-term behaviour. A choice with no reason earns no marks."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 34
 }

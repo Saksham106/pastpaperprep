@@ -638,6 +638,10 @@
           "text": "Diatomic elements, such as the halogens, also show molecule peaks at higher $m/z$, one for each pair of isotopes. With two equally common isotopes, a mixed molecule forms two ways (light–heavy or heavy–light), so the three peaks are $1:2:1$."
         },
         {
+          "type": "text",
+          "text": "When the isotopes are not equally common, multiply their shares. Chlorine is $75\\%$ chlorine-35 and $25\\%$ chlorine-37, a ratio of $3 : 1$. So the $\\ce{Cl2}$ peaks at $m/z$ 70, 72 and 74 are $3 \\times 3 : 2 \\times (3 \\times 1) : 1 \\times 1 = 9 : 6 : 1$."
+        },
+        {
           "type": "check",
           "id": "check-lithium-spectrum",
           "prompt": "The mass spectrum of lithium has a peak at $m/z = 6$ of height 8.1 and a peak at $m/z = 7$ of height 100. Calculate the relative atomic mass of lithium, to two decimal places.",
@@ -656,26 +660,30 @@
         {
           "type": "check",
           "id": "check-diatomic-peaks",
-          "prompt": "Element Q has two isotopes, of mass numbers $a$ and $a + 2$, in equal amounts. It forms $\\ce{Q2}$ molecules. What do the molecular peaks in its mass spectrum look like?",
-          "hint": "List every way to pick two atoms, one after the other. How many ways give the mixed molecule?",
+          "prompt": "Element Q has two isotopes, of mass numbers $a$ and $a + 2$, in the ratio $2 : 1$. It forms $\\ce{Q2}$ molecules. What is the ratio of the heights of the molecular peaks at $m/z = 2a$, $2a + 2$ and $2a + 4$?",
+          "hint": "Work out the share of each pair of atoms, as for chlorine. How many ways can the mixed molecule form?",
           "options": [
             {
-              "text": "three peaks, with the middle one twice as tall as the others",
+              "text": "$4 : 4 : 1$",
               "correct": true
             },
             {
-              "text": "two peaks of equal height",
+              "text": "$4 : 2 : 1$",
               "correct": false
             },
             {
-              "text": "three peaks of equal height",
+              "text": "$1 : 2 : 1$",
+              "correct": false
+            },
+            {
+              "text": "$4 : 3 : 2$",
               "correct": false
             }
           ],
-          "explain": "The molecules are light–light ($2a$), light–heavy or heavy–light ($2a + 2$), and heavy–heavy ($2a + 4$). The middle mass forms in two ways, so its peak is twice as tall.",
+          "explain": "Light–light: $2 \\times 2 = 4$. Mixed, formed two ways: $2 \\times (2 \\times 1) = 4$. Heavy–heavy: $1 \\times 1 = 1$. So $4 : 4 : 1$. $4 : 2 : 1$ counts the mixed molecule only once; $1 : 2 : 1$ holds only for equal amounts; $4 : 3 : 2$ adds the shares instead of multiplying them.",
           "verify": {
-            "kind": "choice",
-            "truth": "three peaks, with the middle one twice as tall as the others"
+            "kind": "ratio",
+            "truth": "[2*2, 2*(2*1), 1*1]"
           }
         }
       ]

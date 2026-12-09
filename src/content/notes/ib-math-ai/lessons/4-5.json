@@ -191,18 +191,18 @@
         },
         {
           "type": "check",
-          "id": "check-die-and-coin",
-          "prompt": "A fair six-sided die is rolled and a fair coin is tossed. Write down the number of outcomes in the sample space.",
-          "hint": "Each die result pairs with heads and with tails.",
+          "id": "check-die-spinner-sum",
+          "prompt": "A fair six-sided die is rolled and a fair spinner numbered $1$, $2$, $3$ is spun. The score is the sum of the two numbers. Find the number of outcomes in the sample space that give a score of at least $7$.",
+          "hint": "Draw a table with the die down the side and the spinner along the top, and fill in each sum.",
           "answer": {
-            "value": 12,
+            "value": 6,
             "tolerance": 0
           },
-          "explain": "There are $6$ die results and $2$ coin results, so $6 \\times 2 = 12$ pairs: $1\\text{H}, 1\\text{T}, 2\\text{H}, \\ldots, 6\\text{T}$.",
+          "explain": "The table has $6 \\times 3 = 18$ cells. A sum of at least $7$ needs die $6$ with spinner $1$; die $5$ or $6$ with spinner $2$; or die $4$, $5$ or $6$ with spinner $3$. That is $1 + 2 + 3 = 6$ outcomes. Counting the different scores ($7$, $8$, $9$) gives only $3$, but each cell is one outcome.",
           "verify": {
             "kind": "numeric",
-            "truth": "6*2",
-            "sf": 3
+            "truth": "1 + 2 + 3",
+            "dp": 0
           }
         },
         {
@@ -542,17 +542,17 @@
         },
         {
           "type": "check",
-          "id": "check-not-faulty",
-          "prompt": "The probability that a randomly chosen phone charger from a large batch is faulty is $0.026$. Find the probability that it is not faulty.",
-          "hint": "\"Not faulty\" is the complement of \"faulty\".",
+          "id": "check-two-or-more-cars",
+          "prompt": "A survey of $400$ randomly chosen households finds that $26$ have no car and $188$ have exactly one car. Estimate the probability that a randomly chosen household has at least two cars.",
+          "hint": "\"At least two\" covers many cases. Which cases make up its complement?",
           "answer": {
-            "value": 0.974,
+            "value": 0.465,
             "tolerance": 0
           },
-          "explain": "$\\mathrm{P}(\\text{not faulty}) = 1 - 0.026 = 0.974$.",
+          "explain": "The complement of \"at least two\" is \"none or one\": $\\frac{26 + 188}{400} = \\frac{214}{400}$. So $\\mathrm{P}(\\text{at least two}) = 1 - \\frac{214}{400} = \\frac{186}{400} = 0.465$. Subtracting only the $188$ one-car households gives $0.53$, which wrongly counts the no-car households as having two or more.",
           "verify": {
             "kind": "numeric",
-            "truth": "1 - Rational(26, 1000)",
+            "truth": "1 - Rational(26 + 188, 400)",
             "sf": 3
           }
         }

@@ -399,26 +399,30 @@
         {
           "type": "check",
           "id": "check-why-estimate",
-          "prompt": "A student calculates $\\Delta H$ for burning liquid hexane from bond enthalpies. The result differs from the data-booklet value. Which is the best reason?",
-          "hint": "Think about what the booklet's bond enthalpies are, and what state they refer to.",
+          "prompt": "Bond enthalpies give $\\pu{-3873 kJ mol-1}$ for $\\ce{C6H14(l) + 19/2O2(g) -> 6CO2(g) + 7H2O(l)}$. The data booklet's measured value is $\\pu{-4163 kJ mol-1}$. Which statement best explains why the measured value is more negative?",
+          "hint": "Compare the states in the equation with the state bond enthalpies refer to. Then decide which way each difference pushes $\\Delta H$.",
           "options": [
             {
-              "text": "Bond enthalpies are averages and apply only to gases.",
+              "text": "The calculation assumes steam forms, so it misses the energy released as water condenses.",
               "correct": true
             },
             {
-              "text": "Breaking bonds releases energy, so the sign is wrong.",
+              "text": "The calculation treats hexane as a gas, so it misses the energy needed to vaporise it.",
               "correct": false
             },
             {
-              "text": "Bond enthalpies are exact for each compound but are measured at a different temperature.",
+              "text": "Heat was lost to the surroundings when the booklet value was measured.",
+              "correct": false
+            },
+            {
+              "text": "Breaking the bonds in hexane releases energy that bond enthalpies leave out.",
               "correct": false
             }
           ],
-          "explain": "Bond enthalpies are averages over many compounds and refer to gaseous molecules. Liquid hexane must first be turned into a gas, and no bond enthalpy includes that energy.",
+          "explain": "Bond enthalpies refer to gases, so the calculation makes $\\ce{7H2O(g)}$. Forming liquid water releases extra energy as the steam condenses, so the measured value is more negative. Missing the vaporisation of hexane is also a real gap, but vaporising absorbs energy, so it pushes the other way. Heat loss would make a value less negative, and breaking bonds absorbs energy.",
           "verify": {
             "kind": "choice",
-            "truth": "Bond enthalpies are averages and apply only to gases."
+            "truth": "The calculation assumes steam forms, so it misses the energy released as water condenses."
           }
         }
       ]
@@ -609,5 +613,5 @@
     "In a Paper 1A Hess question, write the target equation first, then match each given equation to it by side and coefficient.",
     "\"State\" Hess's law in one sentence: the enthalpy change is independent of the route, as long as the start and finish are the same."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 20
 }

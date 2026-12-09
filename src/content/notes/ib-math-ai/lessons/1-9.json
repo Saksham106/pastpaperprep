@@ -273,6 +273,35 @@
             "kind": "expression",
             "truth": "logcombine(log(x + 3) + 2*log(x) - log(x - 1), force=True)"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-expand-natural",
+          "prompt": "Given that $p, q > 0$, write $\\ln\\left(\\frac{\\mathrm{e}^{2}p^{3}}{\\sqrt{q}}\\right)$ in terms of $\\ln p$ and $\\ln q$.",
+          "hint": "Split the fraction with the quotient law and the top with the product law. Then write the root as a power and use the power law on each log.",
+          "options": [
+            {
+              "text": "$2 + 3\\ln p - 2\\ln q$",
+              "correct": false
+            },
+            {
+              "text": "$6\\ln p - \\frac{1}{2}\\ln q$",
+              "correct": false
+            },
+            {
+              "text": "$2 + 3\\ln p - \\frac{1}{2}\\ln q$",
+              "correct": true
+            },
+            {
+              "text": "$2 + 3\\ln p + \\frac{1}{2}\\ln q$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ln\\left(\\frac{\\mathrm{e}^{2}p^{3}}{\\sqrt{q}}\\right) = \\ln \\mathrm{e}^{2} + \\ln p^{3} - \\ln q^{\\frac{1}{2}} = 2 + 3\\ln p - \\frac{1}{2}\\ln q$. A square root is the power $\\frac{1}{2}$, not $2$. The $\\mathrm{e}^{2}$ is a factor, so it adds $\\ln \\mathrm{e}^{2} = 2$; it does not multiply $\\ln p^{3}$. Dividing by $\\sqrt{q}$ subtracts its log.",
+          "verify": {
+            "kind": "expression",
+            "truth": "expand_log(log(exp(2)*p**3/sqrt(q)), force=True)"
+          }
         }
       ]
     },

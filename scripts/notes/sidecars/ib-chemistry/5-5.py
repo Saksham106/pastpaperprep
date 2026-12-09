@@ -12,6 +12,11 @@ the published one with it:
 The published text is rate = k[\\ce{A}]^{m}[\\ce{B}]... (\\text{rate} allowed); a coefficient written as a multiplier, a
 + between concentrations, a missing or extra species or a wrong power fails (AssertionError). Text that cannot be read
 raises ValueError.
+
+A CHECKS entry that is a dict, {"overall": equation, "rate": experimental rate equation}, is a multiple-choice check whose
+options are mechanisms, written as "$\\ce{step}$ (slow|fast), then $\\ce{step}$ (slow|fast)", with ", twice" after a step
+that happens twice. An option passes only if its steps add up to the overall equation (intermediates cancel) and the
+rate equation it predicts, by the rules above, matches the experimental one; otherwise AssertionError.
 """
 import re
 import sys
@@ -31,6 +36,10 @@ CHECKS = {
         (r"\ce{NO + O2 <=> NO3}", "fast"),
         (r"\ce{NO3 + NO -> 2NO2}", "slow"),
     ],
+    "check-evaluate-nobr": {
+        "overall": r"\ce{2NO + Br2 -> 2NOBr}",
+        "rate": r"\text{rate} = k[\ce{NO}]^{2}[\ce{Br2}]",
+    },
 }
 
 _CE = r"\\ce\s*\{((?:[^{}]|\{[^{}]*\})*)\}"
@@ -100,7 +109,45 @@ def published_orders(text):
     return orders
 
 
+def _net(equation, times=1):
+    left, _, right = cp.parse_equation(equation)
+    net = {}
+    for sign, side in ((-1, left), (1, right)):
+        for coefficient, formula, _, _ in side:
+            net[formula.key()] = net.get(formula.key(), Fraction(0)) + sign * times * coefficient
+    return {key: amount for key, amount in net.items() if amount != 0}
+
+
+_STEP = re.compile(r"\$\s*(" + _CE + r")\s*\$\s*\((slow|fast)\)\s*(,\s*twice)?")
+
+
+def mechanism_steps(text):
+    """[(equation, speed, times)] read from an option such as "$\\ce{A -> B}$ (slow), then $\\ce{B -> C}$ (fast)"."""
+    steps = [(m.group(1), m.group(3), 2 if m.group(4) else 1) for m in _STEP.finditer(str(text))]
+    leftover = re.sub(r"then|[,\s]", "", _STEP.sub("", str(text)))
+    if not steps or leftover:
+        raise ValueError(f"cannot read the mechanism {text!r}")
+    return steps
+
+
+def verify_mechanism(spec, value):
+    steps = mechanism_steps(value)
+    total = {}
+    for equation, _, times in steps:
+        for key, amount in _net(equation, times).items():
+            total[key] = total.get(key, Fraction(0)) + amount
+    total = {key: amount for key, amount in total.items() if amount != 0}
+    if total != _net(spec["overall"]):
+        raise AssertionError(f"{value!r}: the steps do not add up to the overall equation")
+    predicted = expected_orders([(equation, speed) for equation, speed, _ in steps])
+    if predicted != published_orders(spec["rate"]):
+        raise AssertionError(f"{value!r} predicts a different rate equation")
+
+
 def verify(id_, value, tolerance=None):
+    if isinstance(CHECKS[id_], dict):
+        verify_mechanism(CHECKS[id_], value)
+        return
     want = expected_orders(CHECKS[id_])
     got = published_orders(str(value))
     if set(got) != set(want):

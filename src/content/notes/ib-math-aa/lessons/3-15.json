@@ -476,8 +476,8 @@
         {
           "type": "check",
           "id": "check-no-common-point",
-          "prompt": "The lines $L_1: \\boldsymbol{r} = \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} + \\lambda\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ and $L_2: \\boldsymbol{r} = \\begin{pmatrix}0\\\\4\\\\1\\end{pmatrix} + \\mu\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix}$ have no point in common. How are they related?",
-          "hint": "Before you say skew, compare the direction vectors.",
+          "prompt": "How are the lines $L_1: \\boldsymbol{r} = \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} + \\lambda\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ and $L_2: \\boldsymbol{r} = \\begin{pmatrix}0\\\\4\\\\1\\end{pmatrix} + \\mu\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix}$ related?",
+          "hint": "Compare the direction vectors first. That tells you which test to run next.",
           "options": [
             {
               "text": "Skew",
@@ -496,7 +496,7 @@
               "correct": false
             }
           ],
-          "explain": "$\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix} = -2\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$, so the lines have the same direction. With no common point they are parallel, not skew."
+          "explain": "$\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix} = -2\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$, so the lines are parallel or coincident. Test the point $(0, 4, 1)$ of $L_2$ on $L_1$: the $x$-component needs $\\lambda = -\\frac{1}{2}$ but the $y$-component needs $\\lambda = -4$. So it is not on $L_1$, and the lines are parallel and distinct. Parallel lines can't be skew, and they are coincident only if they share a point."
         }
       ]
     },

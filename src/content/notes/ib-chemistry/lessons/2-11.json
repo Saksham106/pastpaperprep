@@ -402,7 +402,7 @@
             "The point $(2.1, 2.2)$ lies well inside the ionic region.",
             "Prediction: the ions are fixed in the solid, so it does not conduct until molten or dissolved."
           ],
-          "answer": "$(\\Sigma\\chi, \\Delta\\chi) = (2.1, 2.2)$",
+          "answer": "Ionic region, so it conducts only when molten or dissolved, not as a solid. Position: $(\\Sigma\\chi, \\Delta\\chi) = (2.1, 2.2)$",
           "video": null,
           "verify": {
             "kind": "point",
@@ -472,18 +472,32 @@
         },
         {
           "type": "check",
-          "id": "check-bn-average",
-          "prompt": "Boron nitride, $\\ce{BN}$, is a hard binary compound. Calculate its average electronegativity, $\\Sigma\\chi$, using section 9. Give 2 decimal places.",
-          "hint": "Add the two electronegativities, then halve.",
-          "answer": {
-            "value": 2.5,
-            "tolerance": 0.005
-          },
-          "explain": "Boron $2.0$ and nitrogen $3.0$: $\\Sigma\\chi = \\frac{2.0 + 3.0}{2} = 2.50$. With $\\Delta\\chi = 1.0$, it sits in the polar covalent region, which fits a hard covalent network.",
+          "id": "check-most-ionic",
+          "prompt": "Using section 9 of the data booklet, which compound has the most ionic bonding?",
+          "hint": "Ionic character is the height on the bonding triangle. Work out that value for each compound.",
+          "options": [
+            {
+              "text": "$\\ce{AlF3}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{NaCl}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{MgO}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{KI}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\Delta\\chi$: $\\ce{AlF3}$ $|1.6 - 4.0| = 2.4$, $\\ce{NaCl}$ $2.3$, $\\ce{MgO}$ $2.1$, $\\ce{KI}$ $1.9$. The biggest difference is the most ionic. Potassium is the least electronegative metal here, but iodine is the least electronegative non-metal, so $\\ce{KI}$ has the smallest difference. Ion charges do not set the height.",
           "verify": {
-            "kind": "numeric",
-            "truth": "(EN('B') + EN('N'))/2",
-            "dp": 2
+            "kind": "formula",
+            "truth": "formula(\"AlF3\")",
+            "given": true
           }
         },
         {

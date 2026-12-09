@@ -586,6 +586,20 @@
           "video": null
         },
         {
+          "type": "example",
+          "id": "ex-diamine-diacid-unit",
+          "question": "Hexane-1,6-diamine, $\\ce{H2N-(CH2)6-NH2}$, and hexanedioic acid, $\\ce{HOOC-(CH2)4-COOH}$, form a polyamide. Represent the repeating unit of the polymer.",
+          "steps": [
+            "Each monomer has a reacting group at both ends, so the chain alternates: diamine, acid, diamine, acid.",
+            "Remove $\\ce{H}$ from both amine groups: $\\ce{-NH-(CH2)6-NH-}$.",
+            "Remove $\\ce{OH}$ from both acid groups: $\\ce{-CO-(CH2)4-CO-}$.",
+            "Join the two pieces through an amide link, $\\ce{-NH-CO-}$, and leave an open bond at each end.",
+            "Check: $\\ce{C6H16N2} + \\ce{C6H10O4} - 2\\ce{H2O} = \\ce{C12H22N2O2}$. Two links per unit release two water molecules."
+          ],
+          "answer": "$\\ce{-NH-(CH2)6-NH-CO-(CH2)4-CO-}$",
+          "video": null
+        },
+        {
           "type": "mistake",
           "text": "Leaving an $\\ce{-OH}$ or an $\\ce{-H}$ on the ends of a condensation repeating unit. Those atoms left as water; end the unit with an open bond instead."
         },
@@ -617,6 +631,31 @@
             "kind": "choice",
             "truth": "a diamine and a dicarboxylic acid"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-polyester-unit",
+          "prompt": "Benzene-1,4-dicarboxylic acid, $\\ce{HOOC-C6H4-COOH}$, and ethane-1,2-diol, $\\ce{HO-CH2CH2-OH}$, form a polyester. Which is its repeating unit?",
+          "hint": "Take $\\ce{OH}$ from each acid group and $\\ce{H}$ from each alcohol group, then check what is left at each end.",
+          "options": [
+            {
+              "text": "$\\ce{-CO-C6H4-CO-O-CH2CH2-O-}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{-CO-C6H4-CO-O-CH2CH2-OH}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{-CO-C6H4-CO-CH2CH2-O-}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{-CO-C6H4-CO-O-}$",
+              "correct": false
+            }
+          ],
+          "explain": "The unit holds one of each monomer, joined by an ester link, with open bonds at both ends: two water molecules leave per unit. An $\\ce{-OH}$ end shows atoms that left as water. Without the O between $\\ce{CO}$ and $\\ce{CH2CH2}$ there is no ester link, and a unit with only the acid part misses the diol."
         },
         {
           "type": "check",
@@ -725,5 +764,5 @@
     "\"Deduce\" the monomer: a chain section may show several repeating units. Mark off two carbons at a time, then put the double bond back.",
     "\"Explain\" a property of a plastic: name the force between chains, say how chain length or polarity affects its strength, then link that to the property."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 28
 }

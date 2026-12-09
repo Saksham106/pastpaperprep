@@ -210,6 +210,35 @@
         },
         {
           "type": "text",
+          "text": "The chain rule can also wrap a product or a sum. In $\\mathrm{e}^{xy}$ the inside is $xy$, so $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{xy}\\right) = \\mathrm{e}^{xy}\\left(y + x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)$. In the same way, $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\sin(x + y) = \\cos(x + y)\\left(1 + \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)$."
+        },
+        {
+          "type": "check",
+          "id": "check-implicit-exp-product",
+          "prompt": "A curve has equation $\\mathrm{e}^{xy} + y^{2} = 5 + x$. Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in terms of $x$ and $y$.",
+          "hint": "Differentiate $\\mathrm{e}^{xy}$ with the chain rule. Its inside, $xy$, is a product, so it needs the product rule.",
+          "options": [
+            {
+              "text": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{x\\mathrm{e}^{xy} + 2y}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1 - y\\mathrm{e}^{xy}}{x\\mathrm{e}^{xy} + 2y}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1 - y\\mathrm{e}^{xy}}{2y}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1 + y\\mathrm{e}^{xy}}{x\\mathrm{e}^{xy} + 2y}$",
+              "correct": false
+            }
+          ],
+          "explain": "Differentiating gives $\\mathrm{e}^{xy}\\left(y + x\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) + 2y\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1$. Collect the $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ terms: $\\left(x\\mathrm{e}^{xy} + 2y\\right)\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 - y\\mathrm{e}^{xy}$. The first option drops the $y$ from the product rule; the third drops the $x\\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+        },
+        {
+          "type": "text",
           "text": "To find a [[tangent|tangent]] or normal at a point, find $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ implicitly and substitute the point's $x$ and $y$. Then use $y - y_{1} = m(x - x_{1})$, as in {{lesson:5.4}}."
         },
         {

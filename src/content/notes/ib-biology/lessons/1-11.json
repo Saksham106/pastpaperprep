@@ -181,7 +181,7 @@
         },
         {
           "type": "text",
-          "text": "2. Population size. In small populations, chance has more effect on which mutations spread."
+          "text": "2. Population size. In small populations, chance can spread mutations, even slightly harmful ones that selection would remove in a large population. So differences can build up faster."
         },
         {
           "type": "text",
@@ -198,7 +198,7 @@
           "steps": [
             "State the assumption, then give factors that change the rate, each with its effect."
           ],
-          "answer": "The clock assumes differences build up at a constant rate, but the rate varies. Species with a shorter generation time copy their DNA more often, so they gain differences faster per year. In small populations, chance has more effect on which mutations spread, so population size affects the rate. The intensity of selection on a gene also changes how fast differences build up.",
+          "answer": "The clock assumes differences build up at a constant rate, but the rate varies. Species with a shorter generation time copy their DNA more often, so they gain differences faster per year. In small populations, chance can spread even slightly harmful mutations, so differences can build up faster: population size affects the rate. The intensity of selection on a gene also changes how fast differences build up.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -349,7 +349,7 @@
             "Position 3 splits J, L from K, M: 2 changes on cladogram 1, 1 on cladogram 2.",
             "Totals: cladogram 1, $1+1+2+0+1+1 = 6$; cladogram 2, $2+2+1+0+1+2 = 8$. Parsimony selects cladogram 1."
           ],
-          "answer": "$\\text{changes for cladogram 1} = 6$",
+          "answer": "$\\text{changes for cladogram 1} = 6\\text{; cladogram 2 needs 8, so parsimony selects cladogram 1}$",
           "video": null,
           "verify": {
             "kind": "exact",
@@ -404,6 +404,35 @@
           "verify": {
             "kind": "choice",
             "truth": "It needs the fewest changes, so it is the most probable."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hummingbird-cladogram",
+          "prompt": "The table gives the number of amino acid differences in one protein between four hummingbird species, E to H (invented data). $\\begin{array}{c|ccc} & \\text{F} & \\text{G} & \\text{H} \\\\ \\hline \\text{E} & 9 & 3 & 10 \\\\ \\text{F} & & 8 & 4 \\\\ \\text{G} & & & 9 \\end{array}$ Which cladogram do these data best support?",
+          "hint": "Join the closest pair first. Then, for each species left, ask which species it is closest to.",
+          "options": [
+            {
+              "text": "E with G, and F with H, as two clades joined at the root",
+              "correct": true
+            },
+            {
+              "text": "E with G first, then F joined to them, then H nearest the root",
+              "correct": false
+            },
+            {
+              "text": "E with H first, then F joined to them, then G nearest the root",
+              "correct": false
+            },
+            {
+              "text": "F with H first, then E joined to them, then G nearest the root",
+              "correct": false
+            }
+          ],
+          "explain": "E and G differ least (3), so they join first. F differs from H by only 4, but from E and G by 8 or 9, so F and H form a second clade. Adding species to the first pair one at a time ignores how close F and H are. Joining the pair with the most differences first gets the rule backwards.",
+          "verify": {
+            "kind": "choice",
+            "truth": "E with G, and F with H, as two clades joined at the root"
           }
         }
       ]
@@ -667,5 +696,5 @@
     "\"Outline\" root and node: the root is the common ancestor of all organisms shown; a node is a hypothetical common ancestor where a lineage splits.",
     "When a data question (Paper 1B, Paper 2 Section A) gives sequences, write each pair's number of differences before deducing. Either the common or the scientific name of an organism earns the mark."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

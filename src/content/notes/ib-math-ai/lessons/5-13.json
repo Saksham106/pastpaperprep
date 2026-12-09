@@ -246,26 +246,30 @@
         {
           "type": "check",
           "id": "check-dot-meaning",
-          "prompt": "A swimmer's displacement from the end of a pool is $x$ metres after $t$ seconds. At $t = 8$, $\\dot{x} = 1.2$ and $\\ddot{x} = -0.3$. What do these values tell you?",
-          "hint": "One dot is the first derivative of displacement; two dots is the second.",
+          "prompt": "A swimmer's displacement from the end of a pool is $x$ metres after $t$ seconds. At $t = 8$, $\\dot{x} = 1.2$ and $\\ddot{x} = -0.3$. Which describes her motion at that moment?",
+          "hint": "Decide which quantity each dot notation stands for, then use the sign of each.",
           "options": [
             {
-              "text": "Her velocity is 1.2 m/s and her acceleration is −0.3 m/s²",
+              "text": "Moving away from the end of the pool and slowing down",
               "correct": true
             },
             {
-              "text": "She is 1.2 m from the end, and her velocity is −0.3 m/s",
+              "text": "Moving towards the end of the pool and slowing down",
               "correct": false
             },
             {
-              "text": "Her velocity is −0.3 m/s and her acceleration is 1.2 m/s²",
+              "text": "Moving away from the end of the pool and speeding up",
+              "correct": false
+            },
+            {
+              "text": "1.2 m from the end of the pool and moving towards it",
               "correct": false
             }
           ],
-          "explain": "$\\dot{x}$ is velocity and $\\ddot{x}$ is acceleration. Her position is $x$ itself, which you are not given.",
+          "explain": "$\\dot{x} = 1.2$ is her velocity. It is positive, so $x$ is increasing: she is moving away from the end. $\\ddot{x} = -0.3$ is her acceleration, so her positive velocity is falling: she is slowing down. The minus sign on $\\ddot{x}$ does not mean she moves towards the end, and her position $x$ is not given.",
           "verify": {
             "kind": "choice",
-            "truth": "Her velocity is 1.2 m/s and her acceleration is −0.3 m/s²"
+            "truth": "Moving away from the end of the pool and slowing down"
           }
         }
       ]
@@ -334,6 +338,26 @@
             "kind": "inequality",
             "truth": "Union(Interval.open(3, Rational(11, 2)), Interval.Lopen(8, 10))",
             "var": "t"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-robot-max-speed",
+          "question": "A warehouse robot moves along a straight rail. Its velocity is $v = 0.1t^{3} - 1.4t^{2} + 4t$ in $\\text{m s}^{-1}$, for $0 \\le t \\le 10.5$ seconds. Find the robot's maximum speed.",
+          "steps": [
+            "Speed is $\\lvert v\\rvert$, so the maximum speed can come where $v$ is largest or where $v$ is most negative. Check both, and the ends of the interval.",
+            "Differentiate: $a = 0.3t^{2} - 2.8t + 4$. Solve $a = 0$ on the GDC: $t = 1.7607\\ldots$ or $t = 7.5726\\ldots$.",
+            "At these times: $v(1.7607\\ldots) = 3.2485\\ldots$, a local maximum of $v$, and $v(7.5726\\ldots) = -6.5670\\ldots$, a local minimum.",
+            "At the ends: $v(0) = 0$ and $v(10.5) = 3.4125$.",
+            "Compare sizes: $\\lvert -6.5670\\ldots\\rvert$ is the largest. The largest velocity, $3.41\\text{ m s}^{-1}$ at $t = 10.5$, is not the maximum speed.",
+            "Interpret: the robot is fastest at $t \\approx 7.57$ s, moving at about $6.57\\text{ m s}^{-1}$ in the negative direction."
+          ],
+          "answer": "Maximum speed $\\approx 6.57\\text{ m s}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "Max(maximum(0.1*t**3 - 1.4*t**2 + 4*t, t, Interval(0, 10.5)), -minimum(0.1*t**3 - 1.4*t**2 + 4*t, t, Interval(0, 10.5)))",
+            "sf": 3
           }
         },
         {
@@ -809,6 +833,7 @@
     "Leaving the GDC in degrees for a velocity with $\\sin$ or $\\cos$: the boat's displacement becomes $36.0$ m, not $3.66$ m. Set radians first.",
     "Using $\\int v\\,\\mathrm{d}t$ for distance travelled, so backward motion cancels forward motion. Integrate $\\lvert v\\rvert$.",
     "Mixing up $v = 0$ and $a = 0$. At rest means $v = 0$; where $a = 0$, the velocity may be at a maximum or minimum.",
+    "Taking the largest value of $v$ as the maximum speed. Speed is $\\lvert v\\rvert$: compare $\\lvert v\\rvert$ at the local maximum and minimum points of $v$ and at the ends of the time interval.",
     "Giving the position $s(t_{2})$ as the displacement from $t_{1}$ to $t_{2}$. The displacement is $s(t_{2}) - s(t_{1})$.",
     "Writing an integral with no limits or no $\\mathrm{d}t$. The method mark needs the correct limits to be seen."
   ],
@@ -818,5 +843,5 @@
     "\"Justify\" a change of direction: show $v$ changes sign, with a value of $v$ either side. $v = 0$ alone is not enough.",
     "Give exact answers or 3 s.f., unless the question asks for other accuracy, with units such as $\\text{m s}^{-1}$, and keep full GDC values for later parts. A wrong earlier answer used correctly can still earn follow-through (FT) marks."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 31
 }

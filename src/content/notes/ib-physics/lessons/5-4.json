@@ -381,14 +381,8 @@
             "Compare with the work function: $\\pu{2.1 eV} < \\pu{2.3 eV}$, so one photon does not carry enough energy to free an electron.",
             "So no electrons are released, however bright the lamp."
           ],
-          "answer": "$E \\approx 2.1\\ \\text{eV}$",
-          "video": null,
-          "verify": {
-            "kind": "rounded",
-            "truth": "h*c/(590*10**-9)/e",
-            "sf": 2,
-            "unit": "eV"
-          }
+          "answer": "$E \\approx 2.1\\ \\text{eV}$. This is less than the $\\pu{2.3 eV}$ work function, so no electrons are released, however intense the light.",
+          "video": null
         },
         {
           "type": "mistake",
@@ -700,6 +694,35 @@
             "kind": "choice",
             "truth": "it stays the same"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-iv-higher-frequency",
+          "prompt": "A photocell gives one of the curves in the current–voltage graph. The light is changed to a higher frequency, with the same number of photons arriving each second. How does the new curve compare with the old one?",
+          "hint": "Which part of the curve depends on the energy of each photon, and which on the number of photons per second?",
+          "options": [
+            {
+              "text": "It meets zero current at a more negative voltage and levels off at about the same current.",
+              "correct": true
+            },
+            {
+              "text": "It meets zero current at the same voltage and levels off at a higher current.",
+              "correct": false
+            },
+            {
+              "text": "It meets zero current at a more negative voltage and levels off at a higher current.",
+              "correct": false
+            },
+            {
+              "text": "It meets zero current at a less negative voltage and levels off at about the same current.",
+              "correct": false
+            }
+          ],
+          "explain": "Each photon carries more energy, so $E_\\text{max} = hf - \\Phi$ rises and a larger stopping potential is needed: the curve meets the axis further to the left. The number of photons per second, and so of electrons per second, is unchanged, so the saturation current stays about the same. More energetic photons do not release more electrons; only more photons do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It meets zero current at a more negative voltage and levels off at about the same current."
+          }
         }
       ]
     },
@@ -759,5 +782,5 @@
     "Paper 1A options often swap what intensity and frequency do. Only frequency sets the energy of each photon.",
     "In a Paper 1B graph question, read $f_0$ from the frequency intercept and $h$ from the gradient. Convert eV s to J s if the energy axis is in eV."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

@@ -102,6 +102,14 @@ P_WRONG = sum(v for (q, c), v in PATHS.items() if c == "C'")
 assert P_WRONG == R(19) / 60  # the "show that" in part (a)
 HARD_GIVEN_WRONG = PATHS[("E'", "C'")] / P_WRONG
 
+# Running club tree: juniors 30%; cycle to training with 0.7 (juniors) and 0.2 (seniors).
+CLUB_FIRST = {"J": R("0.3"), "S": 1 - R("0.3")}
+CLUB_CYCLE_GIVEN = {"J": R("0.7"), "S": R("0.2")}
+CLUB_PATHS = {(m, c): CLUB_FIRST[m] * (CLUB_CYCLE_GIVEN[m] if c == "C" else 1 - CLUB_CYCLE_GIVEN[m])
+              for m in CLUB_FIRST for c in ("C", "C'")}
+assert sum(CLUB_PATHS.values()) == 1
+JUNIOR_GIVEN_CYCLES = CLUB_PATHS[("J", "C")] / sum(v for (m, c), v in CLUB_PATHS.items() if c == "C")
+
 CHANGE = regions(PB - R("0.25"), ab - R("0.6") * PB, PU - R("0.6"))
 
 # ---------- distributions ----------
@@ -152,10 +160,18 @@ def yes_no(text, truth):
 def check_test_independence(text):
     truth = simplify(TEST[ab] - (TEST[a] + TEST[ab]) * (TEST[ab] + TEST[b])) == 0
     yes_no(text, truth)
-    # The correct option quotes P(A | B): it must be the true value.
-    quoted = re.search(r"=\s*([0-9.]+)\s*\\ne", text)
-    if not quoted or Rational(quoted.group(1)) != cond(A_SET, B_SET, TEST):
-        raise AssertionError(f"quoted P(A|B) {quoted and quoted.group(1)} is not {cond(A_SET, B_SET, TEST)}")
+    # A "No" option quotes P(A | B) and the value it is compared with. Test 1 compares P(A | B) with P(A): the quoted
+    # value must be the true P(A | B), and it must be compared with P(A), not P(B).
+    m = re.fullmatch(r"No, because \$\\mathrm\{P\}\(A \\mid B\) = ([0-9.]+) \\ne \\mathrm\{P\}\((A|B)\)\$",
+                     text.strip())
+    if not m:
+        raise ValueError(f"cannot read the comparison in {text!r}")
+    if Rational(m.group(1)) != cond(A_SET, B_SET, TEST):
+        raise AssertionError(f"quoted P(A|B) {m.group(1)} is not {cond(A_SET, B_SET, TEST)}")
+    if m.group(2) != "A":
+        raise AssertionError(f"P(A|B) is compared with P({m.group(2)}), but the test compares it with P(A)")
+    if cond(A_SET, B_SET, TEST) == PA.subs(TEST):
+        raise AssertionError("P(A|B) equals P(A), so the \\ne in the option is false")
 
 
 COMPLEMENTS = regions(PA - R("0.45"), PB - R("0.2"), ab - PA * PB)
@@ -170,6 +186,7 @@ CHECKS = {
     "ex-def-both-ways": lambda tex: same(tex, cond(B_SET, A_SET, BOTH_WAYS)),
     "check-multiply-form": lambda v, tolerance: check_numeric(v, CANCELLED_AND_LATE, sf=3, tolerance=tolerance),
     "ex-tree-reverse": lambda tex: same(tex, HARD_GIVEN_WRONG),
+    "check-tree-reverse-club": lambda tex: same(tex, JUNIOR_GIVEN_CYCLES),
     "check-change-condition": lambda tex: same(tex, cond(A_SET, NOT_B, CHANGE)),
     # distributions
     "ex-binomial-given": lambda tex: check_rounded(tex, P(THROWS > 7, THROWS <= 9), sf=3),
