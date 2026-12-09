@@ -70,6 +70,34 @@ describe("QuestionExplorer image failure telemetry", () => {
     expect(screen.queryByText("Some question images could not load.")).toBeNull();
   });
 
+  it("keeps Retry images while one question is still failed and another recovers", async () => {
+    let issued = 0;
+    vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      issued += 1;
+      return new Response(JSON.stringify({ expiresIn: 600, assets: body.requests.map((request: { questionId: string; kind: string }) => ({ ...request, urls: [`https://abc123.r2.cloudflarestorage.com/${request.questionId}-v${issued}.webp`] })) }), { status: 200 });
+    }));
+    const [broken, other] = prepareQuestionsForDelivery(loadBankQuestions("igcse").filter((item) => item.questionImageCount === 1).slice(0, 2), [...entitlement]);
+    render(<QuestionExplorer questions={[broken, other]} bankSlug="igcse" access={access} />);
+    const imageOf = (id: string) => screen.getAllByRole("img", { name: /original question/i }).find((image) => image.getAttribute("src")?.includes(id));
+    await waitFor(() => expect(imageOf(other.id)).toBeTruthy());
+
+    const first = imageOf(broken.id)!;
+    fireEvent.error(first);
+    await waitFor(() => expect(imageOf(broken.id)).not.toBe(first));
+    fireEvent.error(imageOf(broken.id)!);
+    await screen.findByRole("button", { name: "Retry images" });
+
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 11 * 60_000);
+    try {
+      const stale = imageOf(other.id)!;
+      fireEvent.error(stale);
+      await waitFor(() => expect(imageOf(other.id)).not.toBe(stale));
+    } finally { now.mockRestore(); }
+    expect(imageOf(broken.id)).toBeUndefined();
+    expect(screen.getByRole("button", { name: "Retry images" })).toBeTruthy();
+  });
+
   it("reports a mark-scheme image that fails to load", async () => {
     vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? "{}"));

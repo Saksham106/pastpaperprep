@@ -1712,6 +1712,9 @@ access: ExplorerAccess;
     setAssetError("Some question images could not load.");
   };
 
+  // Retry stays while any shown question is still failed; another question's successful signing can't clear it.
+  const showsAssetRetry = Boolean(assetError) || shownQuestions.some((question) => failedAssetKeys.has(signedAssetKey(question.id, "question")));
+
   const updateStudyState = async (questionId: string, action: "save" | "unsave" | "attempt") => {
     if (!scopeIsCurrent() || !bank || !resolvedAccess.authenticated) return;
     const response = await fetch("/api/study-state", {
@@ -2020,7 +2023,7 @@ access: ExplorerAccess;
 
 
       {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexLoaded(false); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
-      {assetError && <div className="access-notice" role="alert"><span>{assetError}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
+      {showsAssetRetry && <div className="access-notice" role="alert"><span>{assetError || "Some question images could not load."}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
       {studyError && <div className="access-notice" role="alert">{studyError}</div>}
       {unseenOnly && !studyKnown && (studyFailed
         ? <div className="access-notice" role="alert"><span>We couldn&apos;t load what you&apos;ve practised, so &ldquo;Not practised yet&rdquo; can&apos;t filter yet.</span><button className="text-button" type="button" onClick={() => { setStudyFailed(false); setStudyError(""); setStudyAttempt((attempt) => attempt + 1); }}>Retry</button></div>
