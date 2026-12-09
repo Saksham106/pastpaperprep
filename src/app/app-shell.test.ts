@@ -29,6 +29,11 @@ describe("app shell on iPad", () => {
     expect(ios).toMatch(/\.app-account-menu\s*\{[^}]*position:\s*absolute/);
   });
 
+  it("does not clip the account menu on the collapsed rail, and the nav still scrolls", () => {
+    expect(ios).toMatch(/\.app-sidebar\[data-rail\]\s*\{[^}]*overflow:\s*visible/);
+    expect(ios).toMatch(/\.app-sidebar \.app-nav\s*\{[^}]*overflow-y:\s*auto/);
+  });
+
   it("leaves the sidebar fixed everywhere else", () => {
     expect(css).toMatch(/\.site-frame\[data-app\] \.app-sidebar \{\s*position: fixed;/);
   });

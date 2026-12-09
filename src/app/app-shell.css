@@ -155,6 +155,10 @@
     }
     :root[data-session="1"] .site-frame[data-app] .app-sidebar { position: absolute; inset: 0 auto auto 0; height: 100svh; }
     :root[data-session="1"] .site-frame[data-app] .app-account-menu { position: absolute; left: 0; bottom: calc(100% + 6px); }
+    /* An absolute menu is clipped by the base overflow: hidden (specificity beats .app-sidebar[data-rail]), so the
+       rail would show ~54px of it. The inner nav keeps its own scrolling. */
+    :root[data-session="1"] .site-frame[data-app] .app-sidebar[data-rail] { overflow: visible; }
+    :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav { overflow-y: auto; overflow-x: hidden; }
   }
 }
 
