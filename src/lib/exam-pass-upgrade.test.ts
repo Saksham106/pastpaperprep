@@ -11,11 +11,11 @@ const MAY_JUN = EXAM_PASS_SESSIONS.find((session) => session.id === "may-jun-202
 const row = (overrides: Partial<AccessEntitlement> = {}) => ({
   productId: "exam_pass_banks", selectedBankIds: ["igcse", "ib-hl"], status: "active", startsAt: "2026-12-01T00:00:00Z", expiresAt: "2027-06-30T23:59:59+00:00", ...overrides,
 }) as AccessEntitlement;
-const holding = examPassHolding([row()], NOW)!;
+const holding = { ...examPassHolding([row()], NOW)!, paymentIntentId: "pi_pass" };
 
 describe("exam pass upgrades", () => {
   it("reads the current pass, its sorted banks and its session from the entitlement row", () => {
-    expect(holding).toEqual({ productId: "exam_pass_banks", bankIds: ["ib-hl", "igcse"], session: MAY_JUN });
+    expect(examPassHolding([row()], NOW)).toEqual({ productId: "exam_pass_banks", bankIds: ["ib-hl", "igcse"], session: MAY_JUN });
     expect(examPassHolding([row({ expiresAt: "2026-11-30T23:59:59Z" })], NOW)).toBeNull();
     expect(examPassHolding([row({ expiresAt: "2027-05-01T00:00:00Z" })], NOW)).toBeNull();
     expect(examPassHolding([{ productId: "bundle_all", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null } as AccessEntitlement], NOW)).toBeNull();
@@ -49,7 +49,7 @@ describe("exam pass upgrades", () => {
     const metadata = examPassUpgradeMetadata(upgrade, "user_1", "intent-1");
     expect(metadata).toEqual({
       user_id: "user_1", purchase_type: "exam_pass_upgrade", product_id: "exam_pass_banks", selected_bank_ids: "[\"ib-hl\",\"ib-sl\",\"igcse\"]",
-      from_product_id: "exam_pass_banks", from_bank_ids: "[\"ib-hl\",\"igcse\"]", pass_session: "may-jun-2027", pass_months: "7", billing_intent_id: "intent-1",
+      from_product_id: "exam_pass_banks", from_bank_ids: "[\"ib-hl\",\"igcse\"]", base_payment_intent_id: "pi_pass", pass_session: "may-jun-2027", pass_months: "7", billing_intent_id: "intent-1",
     });
     expect(examPassUpgradeFromMetadata(metadata, "user_1", NOW)).toEqual(upgrade);
     for (const bad of [
@@ -60,6 +60,8 @@ describe("exam pass upgrades", () => {
       { ...metadata, pass_months: "6" },
       { ...metadata, from_product_id: "exam_pass_all" },
       { ...metadata, product_id: "exam_pass_all" },
+      { ...metadata, base_payment_intent_id: "" },
+      { ...metadata, base_payment_intent_id: "cs_123" },
     ]) expect(examPassUpgradeFromMetadata(bad, "user_1", NOW)).toBeNull();
     expect(examPassUpgradeFromMetadata(metadata, "user_1", new Date("2027-02-01T00:00:00Z"))).toBeNull();
   });

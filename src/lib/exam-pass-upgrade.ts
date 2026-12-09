@@ -14,13 +14,18 @@ import {
 
 export const EXAM_PASS_UPGRADE_PURCHASE_TYPE = "exam_pass_upgrade" as const;
 
-/** The pass an account holds now: its product, its banks (none for All Access) and its exam session. */
-export type ExamPassHolding = { productId: ExamPassProductId; bankIds: BankSlug[]; session: ExamPassSession };
+/**
+ * The pass an account holds now: its product, its banks (none for All Access) and its exam session. The checkout
+ * route adds the Stripe payment behind it (`paymentIntentId`), which every upgrade is bound to.
+ */
+export type ExamPassHolding = { productId: ExamPassProductId; bankIds: BankSlug[]; session: ExamPassSession; paymentIntentId?: string };
 
 export type ResolvedExamPassUpgrade = {
   from: { productId: ExamPassProductId; bankIds: BankSlug[] };
   to: { tier: ExamPassTier; productId: ExamPassProductId; bankIds: BankSlug[] };
   session: ExamPassSession;
+  /** The pass payment this upgrade was priced against; the webhook refuses to apply it to any other pass. */
+  basePaymentIntentId: string;
   months: number;
   /** The current pass for the months left. */
   fromCents: number;
@@ -79,7 +84,7 @@ function upgradeTo(holding: ExamPassHolding, tier: ExamPassTier, bankIds: BankSl
   const from = { productId: holding.productId, bankIds: holding.bankIds };
   const quote = examPassUpgradeQuote(from, to, months);
   if (quote.amountCents <= 0) throw new ExamPassInputError("That is already in your pass");
-  return { from, to, session: holding.session, months, ...quote, currency: EXAM_PASS_CURRENCY };
+  return { from, to, session: holding.session, basePaymentIntentId: holding.paymentIntentId ?? "", months, ...quote, currency: EXAM_PASS_CURRENCY };
 }
 
 /**
@@ -125,10 +130,13 @@ export function examPassUpgradeProductMetadata(upgrade: ResolvedExamPassUpgrade)
     ...(upgrade.to.tier === "banks" ? { selected_bank_ids: JSON.stringify(upgrade.to.bankIds) } : {}),
     from_product_id: upgrade.from.productId,
     from_bank_ids: JSON.stringify(upgrade.from.bankIds),
+    base_payment_intent_id: upgrade.basePaymentIntentId,
     pass_session: upgrade.session.id,
     pass_months: String(upgrade.months),
   };
 }
+
+const PAYMENT_INTENT_ID = /^pi_[A-Za-z0-9_]+$/;
 
 /** Clock difference tolerated between the checkout route pricing the upgrade and Stripe stamping the session's `created`. */
 const PRICING_CLOCK_SLACK_MS = 10 * 60 * 1000;
@@ -148,10 +156,11 @@ export function examPassUpgradeFromMetadata(metadata: unknown, userId: string, p
   if (!Number.isFinite(at) || months > EXAM_PASS_MAX_MONTHS) return null;
   if (months < examPassMonths(session, new Date(at + PRICING_CLOCK_SLACK_MS)) || months > examPassMonths(session, new Date(at - PRICING_CLOCK_SLACK_MS))) return null;
   if (value.from_product_id !== "exam_pass_banks" || typeof value.from_bank_ids !== "string") return null;
+  if (typeof value.base_payment_intent_id !== "string" || !PAYMENT_INTENT_ID.test(value.base_payment_intent_id)) return null;
   try {
     const fromBanks = validateCustomBankIds(JSON.parse(value.from_bank_ids));
     if (JSON.stringify(fromBanks) !== value.from_bank_ids) return null;
-    const holding: ExamPassHolding = { productId: "exam_pass_banks", bankIds: fromBanks, session };
+    const holding: ExamPassHolding = { productId: "exam_pass_banks", bankIds: fromBanks, session, paymentIntentId: value.base_payment_intent_id };
     if (value.product_id === "exam_pass_all") {
       return value.selected_bank_ids === undefined ? upgradeTo(holding, "all", [], months) : null;
     }

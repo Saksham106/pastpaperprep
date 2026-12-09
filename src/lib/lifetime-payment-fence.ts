@@ -52,9 +52,11 @@ export async function expireOpenCheckoutSession(stripe: StripeClient, sessionId:
 /**
  * For changing a pass the account already holds: "pending" while any one-time payment (Lifetime, a pass or a pass
  * upgrade) is still processing, "disputed" when a paid one is disputed and not refunded. Unlike
- * oneTimeAccessPaymentBlock, a paid current pass is not a block here.
+ * oneTimeAccessPaymentBlock, a paid current pass is not a block here. `paidUpgrades` lists the succeeded, unrefunded
+ * upgrade payments: the caller must find each in its ledger first, or the webhook hasn't caught up yet.
  */
-export async function oneTimePaymentUnsettled(stripe: StripeClient, customerId: string): Promise<"pending" | "disputed" | null> {
+export async function oneTimePaymentUnsettled(stripe: StripeClient, customerId: string): Promise<{ block: "pending" | "disputed" | null; paidUpgrades: string[] }> {
+  const paidUpgrades: string[] = [];
   let startingAfter: string | undefined;
   do {
     const page = await stripe.checkout.sessions.list({
@@ -68,13 +70,15 @@ export async function oneTimePaymentUnsettled(stripe: StripeClient, customerId: 
       const type = session.metadata?.purchase_type;
       if (session.mode !== "payment" || (type !== "lifetime" && type !== "exam_pass" && type !== "exam_pass_upgrade")) continue;
       const intent = session.payment_intent;
-      if (!intent || typeof intent === "string") return "pending";
+      if (!intent || typeof intent === "string") return { block: "pending", paidUpgrades };
       if (intent.status === "canceled" || intent.status === "requires_payment_method") continue;
-      if (intent.status !== "succeeded") return "pending";
+      if (intent.status !== "succeeded") return { block: "pending", paidUpgrades };
       const charge = intent.latest_charge;
-      if (charge && typeof charge !== "string" && charge.disputed && !charge.refunded) return "disputed";
+      if (charge && typeof charge !== "string" && charge.refunded) continue;
+      if (charge && typeof charge !== "string" && charge.disputed) return { block: "disputed", paidUpgrades };
+      if (type === "exam_pass_upgrade") paidUpgrades.push(intent.id);
     }
-    if (!page.has_more) return null;
+    if (!page.has_more) return { block: null, paidUpgrades };
     startingAfter = page.data.at(-1)?.id;
     if (!startingAfter) throw new Error("Stripe Checkout Session pagination did not advance");
   } while (true);

@@ -60,10 +60,17 @@ async function handlePOST(request: Request) {
     if (reservation !== true) return json({ error: "Another checkout is already in progress", code: "CHECKOUT_IN_PROGRESS" }, 409);
     reserved = true;
 
-    // The pass was bought through Stripe, so the account already has its customer.
-    const { data: customerId, error: mapError } = await admin.rpc("get_stripe_customer_id", { p_user_id: user.id });
+    // The pass was bought through Stripe, so the account already has its customer. The quote is bound to the pass's
+    // own payment, so a delayed upgrade can never attach to a pass bought later.
+    const [{ data: customerId, error: mapError }, { data: basePaymentIntentId, error: baseError }] = await Promise.all([
+      admin.rpc("get_stripe_customer_id", { p_user_id: user.id }),
+      admin.rpc("current_exam_pass_payment", { p_user_id: user.id }),
+    ]);
     if (mapError) throw mapError;
+    if (baseError) throw baseError;
+    if (typeof basePaymentIntentId !== "string" || !basePaymentIntentId) return json({ error: "There is no exam pass on this account to add to", code: "NO_EXAM_PASS" }, 409);
     if (typeof customerId !== "string" || !customerId) return json({ error: "This pass can't be changed online", code: "BILLING_SUPPORT" }, 409);
+    upgrade = { ...upgrade, basePaymentIntentId };
     const config = getStripeConfig();
     const stripe = createStripeClient(config.secretKey);
 
@@ -88,10 +95,18 @@ async function handlePOST(request: Request) {
       await expireOpenCheckoutSession(stripe, openSession.id);
     }
 
-    // An earlier one-time payment (the pass itself, by UPI say) must settle first; a disputed one goes to support.
-    const oneTimeBlock = await oneTimePaymentUnsettled(stripe, customerId);
-    if (oneTimeBlock === "disputed") return json({ error: "A one-time payment on this account was disputed", code: "BILLING_SUPPORT" }, 409);
-    if (oneTimeBlock) return json({ error: "A one-time payment on this account is still being confirmed", code: "ONE_TIME_PAYMENT_PENDING" }, 409);
+    // An earlier one-time payment (the pass itself, by UPI say) must settle first; a disputed one goes to support. A
+    // paid upgrade the webhook hasn't recorded yet would make this quote stale, so it waits too.
+    const unsettled = await oneTimePaymentUnsettled(stripe, customerId);
+    if (unsettled.block === "disputed") return json({ error: "A one-time payment on this account was disputed", code: "BILLING_SUPPORT" }, 409);
+    let pending = unsettled.block === "pending";
+    if (!pending && unsettled.paidUpgrades.length) {
+      const { data: recorded, error: ledgerError } = await admin.from("exam_pass_upgrades").select("payment_intent_id").eq("user_id", user.id).in("payment_intent_id", unsettled.paidUpgrades);
+      if (ledgerError) throw ledgerError;
+      const seen = new Set((recorded ?? []).map((row: { payment_intent_id: string }) => row.payment_intent_id));
+      pending = unsettled.paidUpgrades.some((id) => !seen.has(id));
+    }
+    if (pending) return json({ error: "A one-time payment on this account is still being confirmed", code: "ONE_TIME_PAYMENT_PENDING" }, 409);
 
     if (resumableUrl) return json({ url: resumableUrl });
 

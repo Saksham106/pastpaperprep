@@ -167,8 +167,8 @@ describe("exam pass revocation", () => {
 describe("exam pass upgrade fulfilment", () => {
   // A two-bank pass (ib-hl, igcse) gains ib-sl for the 7 months left: $84 - $63 = $21.
   const FROM = "[\"ib-hl\",\"igcse\"]";
-  const upMeta = { user_id: USER, purchase_type: "exam_pass_upgrade", product_id: "exam_pass_banks", selected_bank_ids: BANKS, from_product_id: "exam_pass_banks", from_bank_ids: FROM, pass_session: "may-jun-2027", pass_months: "7", billing_intent_id: "intent-1" };
-  const upProduct = { purchase_type: "exam_pass_upgrade", product_id: "exam_pass_banks", selected_bank_ids: BANKS, from_product_id: "exam_pass_banks", from_bank_ids: FROM, pass_session: "may-jun-2027", pass_months: "7" };
+  const upMeta = { user_id: USER, purchase_type: "exam_pass_upgrade", product_id: "exam_pass_banks", selected_bank_ids: BANKS, from_product_id: "exam_pass_banks", from_bank_ids: FROM, base_payment_intent_id: "pi_pass", pass_session: "may-jun-2027", pass_months: "7", billing_intent_id: "intent-1" };
+  const upProduct = { purchase_type: "exam_pass_upgrade", product_id: "exam_pass_banks", selected_bank_ids: BANKS, from_product_id: "exam_pass_banks", from_bank_ids: FROM, base_payment_intent_id: "pi_pass", pass_session: "may-jun-2027", pass_months: "7" };
   const upSession = (overrides: Record<string, unknown> = {}) => session({ id: "cs_u", payment_intent: "pi_u", amount_total: 2100, metadata: { ...upMeta }, ...overrides });
   const upItem = (product: Record<string, unknown> = upProduct) => ({ quantity: 1, amount_subtotal: 2100, currency: "usd", price: { unit_amount: 2100, currency: "usd", recurring: null, product: { metadata: { ...product } } } });
 
@@ -182,7 +182,7 @@ describe("exam pass upgrade fulfilment", () => {
   it("changes the pass through upgrade_exam_pass with the server's price and the session end date, and counts it", async () => {
     expect(await fulfillExamPassUpgrade(stripe, admin, upSession(), 1)).toEqual({ status: 200, body: { received: true } });
     expect(rpc).toHaveBeenCalledWith("upgrade_exam_pass", {
-      p_user_id: USER, p_session_id: "cs_u", p_payment_intent_id: "pi_u", p_from_product_id: "exam_pass_banks", p_from_selected_bank_ids: ["ib-hl", "igcse"],
+      p_user_id: USER, p_session_id: "cs_u", p_payment_intent_id: "pi_u", p_base_payment_intent_id: "pi_pass", p_from_product_id: "exam_pass_banks", p_from_selected_bank_ids: ["ib-hl", "igcse"],
       p_product_id: "exam_pass_banks", p_selected_bank_ids: ["ib-hl", "ib-sl", "igcse"], p_pass_session: "may-jun-2027", p_months: 7, p_amount_cents: 2100,
       p_currency: "usd", p_access_until: "2027-06-30T23:59:59.000Z", p_purchased_at: new Date(CREATED * 1000).toISOString(),
     });
@@ -201,6 +201,9 @@ describe("exam pass upgrade fulfilment", () => {
       expect((await fulfillExamPassUpgrade(stripe, admin, bad, 1)).status).toBe(400);
     }
     listLineItems.mockResolvedValueOnce({ data: [upItem({ ...upProduct, from_bank_ids: "[\"igcse\"]" })], has_more: false });
+    expect((await fulfillExamPassUpgrade(stripe, admin, upSession(), 1)).status).toBe(400);
+    // Bound to another pass payment on the product than on the session.
+    listLineItems.mockResolvedValueOnce({ data: [upItem({ ...upProduct, base_payment_intent_id: "pi_other" })], has_more: false });
     expect((await fulfillExamPassUpgrade(stripe, admin, upSession(), 1)).status).toBe(400);
     retrieve.mockResolvedValueOnce(intent({ amount_received: 2100, metadata: { ...upMeta, purchase_type: "exam_pass" } }));
     expect((await fulfillExamPassUpgrade(stripe, admin, upSession(), 1)).status).toBe(400);

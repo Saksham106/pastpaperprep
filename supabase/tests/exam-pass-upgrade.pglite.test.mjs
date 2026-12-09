@@ -24,7 +24,7 @@ async function setup() {
     insert into auth.users values ('${USER}'), ('${OTHER}');
     insert into public.products(id,name) values ('bundle_all','All'),('bundle_custom','Custom'),('bank_igcse','IGCSE'),('lifetime_all_access','Lifetime');
     set request.jwt.claim.role='service_role';`);
-  for (const file of ['20261205000000_exam_pass.sql', '20261205020000_exam_pass_pricing.sql', '20261208000000_exam_pass_upgrades.sql']) {
+  for (const file of ['20261205000000_exam_pass.sql', '20261205020000_exam_pass_pricing.sql', '20261208000000_exam_pass_upgrades.sql', '20261208010000_exam_pass_upgrade_fixes.sql']) {
     const migration = (await readFile(new URL(`../migrations/${file}`, import.meta.url), 'utf8')).replace(/notify pgrst, 'reload schema';\s*/g, '');
     await db.exec(migration);
   }
@@ -37,8 +37,9 @@ async function withPass(db) {
   return (await db.query("select expires_at from public.entitlements where user_id=$1", [USER])).rows[0].expires_at;
 }
 
-const upgrade = (db, until, { user = USER, session = 'cs_u1', pi = 'pi_u1', from = ['ib-hl', 'igcse'], product = 'exam_pass_banks', banks = ['ib-hl', 'ib-sl', 'igcse'], months = 7, amount = 2100 } = {}) =>
-  db.query("select public.upgrade_exam_pass($1,$2,$3,'exam_pass_banks',$4,$5,$6,'may-jun-2027',$7,$8,'usd',$9,now()) as result", [user, session, pi, from, product, banks, months, amount, until]);
+const upgrade = (db, until, { user = USER, session = 'cs_u1', pi = 'pi_u1', base = 'pi_pass', from = ['ib-hl', 'igcse'], product = 'exam_pass_banks', banks = ['ib-hl', 'ib-sl', 'igcse'], months = 7, amount = 2100 } = {}) =>
+  db.query("select public.upgrade_exam_pass($1,$2,$3,$4,'exam_pass_banks',$5,$6,$7,'may-jun-2027',$8,$9,'usd',$10,now()) as result", [user, session, pi, base, from, product, banks, months, amount, until]);
+const ledger = async (db, pi) => (await db.query("select status, base_payment_intent_id from public.exam_pass_upgrades where payment_intent_id=$1", [pi])).rows;
 
 const pass = async (db) => (await db.query("select product_id, selected_bank_ids, status, source_reference from public.entitlements where user_id=$1", [USER])).rows;
 
@@ -77,7 +78,9 @@ test('upgrade prices and shapes are checked again in SQL', async () => {
     // Another account has no pass to upgrade.
     assert.equal((await upgrade(db, until, { user: OTHER, session: 'cs_o', pi: 'pi_o' })).rows[0].result, 'stale');
     // A different end date is a different pass.
-    assert.equal((await db.query("select public.upgrade_exam_pass($1,'cs_x','pi_x','exam_pass_banks',array['ib-hl','igcse'],'exam_pass_banks',array['ib-hl','ib-sl','igcse'],'may-jun-2027',7,2100,'usd',now() + interval '201 days',now()) as r", [USER])).rows[0].r, 'stale');
+    assert.equal((await db.query("select public.upgrade_exam_pass($1,'cs_x','pi_x','pi_pass','exam_pass_banks',array['ib-hl','igcse'],'exam_pass_banks',array['ib-hl','ib-sl','igcse'],'may-jun-2027',7,2100,'usd',now() + interval '201 days',now()) as r", [USER])).rows[0].r, 'stale');
+    // The pass payment must look like one.
+    await assert.rejects(upgrade(db, until, { base: 'not-a-payment' }), /invalid exam pass upgrade/);
   } finally { await db.close(); }
 });
 
@@ -121,10 +124,63 @@ test('only the service role can upgrade a pass or read upgrades', async () => {
   try {
     const until = await withPass(db);
     for (const role of ['anon', 'authenticated']) {
-      assert.equal((await db.query("select has_function_privilege($1,'public.upgrade_exam_pass(uuid,text,text,text,text[],text,text[],text,integer,integer,text,timestamptz,timestamptz)','execute') as ok", [role])).rows[0].ok, false);
+      assert.equal((await db.query("select has_function_privilege($1,'public.upgrade_exam_pass(uuid,text,text,text,text,text[],text,text[],text,integer,integer,text,timestamptz,timestamptz)','execute') as ok", [role])).rows[0].ok, false);
       assert.equal((await db.query("select has_table_privilege($1,'public.exam_pass_upgrades','select') as ok", [role])).rows[0].ok, false);
+      assert.equal((await db.query("select has_function_privilege($1,'public.current_exam_pass_payment(uuid)','execute') as ok", [role])).rows[0].ok, false);
     }
     await db.exec("set request.jwt.claim.role='authenticated'");
     await assert.rejects(upgrade(db, until), /server-only/);
+  } finally { await db.close(); }
+});
+
+test('a paid upgrade that can\'t be applied is recorded for a refund, once', async () => {
+  const db = await setup();
+  try {
+    const until = await withPass(db);
+    assert.equal((await upgrade(db, until, { from: ['ib-hl', 'ib-sl'] })).rows[0].result, 'stale');
+    assert.deepEqual(await ledger(db, 'pi_u1'), [{ status: 'refund_needed', base_payment_intent_id: 'pi_pass' }]);
+    assert.equal((await upgrade(db, until, { from: ['ib-hl', 'ib-sl'] })).rows[0].result, 'duplicate');
+    assert.equal((await db.query("select count(*)::int as n from public.exam_pass_upgrades")).rows[0].n, 1);
+    assert.deepEqual((await pass(db))[0].selected_bank_ids, ['ib-hl', 'igcse']);
+    // Support refunds it: recorded, the pass is untouched.
+    assert.equal((await db.query("select public.revoke_exam_pass('pi_u1','refunded') as r")).rows[0].r, 'revoked');
+    assert.deepEqual(await ledger(db, 'pi_u1'), [{ status: 'revoked', base_payment_intent_id: 'pi_pass' }]);
+    assert.deepEqual((await pass(db))[0], { product_id: 'exam_pass_banks', selected_bank_ids: ['ib-hl', 'igcse'], status: 'active', source_reference: 'exam_pass:pi_pass' });
+  } finally { await db.close(); }
+});
+
+test('an upgrade priced against an earlier pass never attaches to a replacement pass', async () => {
+  const db = await setup();
+  try {
+    const until = await withPass(db);
+    assert.equal((await db.query("select public.current_exam_pass_payment($1) as pi", [USER])).rows[0].pi, 'pi_pass');
+    assert.equal((await db.query("select public.current_exam_pass_payment($1) as pi", [OTHER])).rows[0].pi, null);
+    // The first pass is refunded and the same pass bought again; a delayed upgrade priced on the first one arrives.
+    await db.query("select public.revoke_exam_pass('pi_pass','refunded')");
+    await db.query("select public.fulfill_exam_pass($1,'cs_pass2','pi_pass2','exam_pass_banks',array['ib-hl','igcse'],'may-jun-2027',7,6300,'usd',$2,now())", [USER, until]);
+    assert.equal((await db.query("select public.current_exam_pass_payment($1) as pi", [USER])).rows[0].pi, 'pi_pass2');
+    assert.equal((await upgrade(db, until)).rows[0].result, 'stale');
+    assert.deepEqual(await ledger(db, 'pi_u1'), [{ status: 'refund_needed', base_payment_intent_id: 'pi_pass' }]);
+    assert.deepEqual((await pass(db))[0].selected_bank_ids, ['ib-hl', 'igcse']);
+    assert.equal((await upgrade(db, until, { session: 'cs_u2', pi: 'pi_u2', base: 'pi_pass2' })).rows[0].result, 'applied');
+  } finally { await db.close(); }
+});
+
+test('refunding an upgrade after its pass ended leaves a newer pass alone', async () => {
+  const db = await setup();
+  try {
+    const until = await withPass(db);
+    await upgrade(db, until, { from: ['ib-hl', 'igcse'], product: 'exam_pass_all', banks: null, amount: 9100 });
+    // The All Access pass ends; a new bank pass for the next session takes the exam_pass_banks key.
+    await db.query("update public.entitlements set expires_at = now() - interval '1 day' where user_id=$1", [USER]);
+    await db.query("update public.exam_pass_upgrades set access_until = now() - interval '1 day', purchased_at = now() - interval '30 days'");
+    await db.query("select public.fulfill_exam_pass($1,'cs_next','pi_next','exam_pass_banks',array['igcse'],'oct-nov-2027',7,3500,'usd',now() + interval '200 days',now())", [USER]);
+    assert.equal((await db.query("select public.revoke_exam_pass('pi_u1','refunded') as r")).rows[0].r, 'revoked');
+    const rows = (await db.query("select product_id, selected_bank_ids, status, source_reference from public.entitlements where user_id=$1 order by product_id", [USER])).rows;
+    assert.deepEqual(rows, [
+      { product_id: 'exam_pass_all', selected_bank_ids: null, status: 'active', source_reference: 'exam_pass:pi_pass' },
+      { product_id: 'exam_pass_banks', selected_bank_ids: ['igcse'], status: 'active', source_reference: 'exam_pass:pi_next' },
+    ]);
+    assert.deepEqual(await ledger(db, 'pi_u1'), [{ status: 'revoked', base_payment_intent_id: 'pi_pass' }]);
   } finally { await db.close(); }
 });

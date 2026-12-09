@@ -23,7 +23,7 @@ describe("expectedPurchaseFromSession", () => {
     expect(expectedPurchaseFromSession(session({ mode: "payment" }, { product_id: "exam_pass_all", purchase_type: "exam_pass", pass_session: "may-jun-2027", pass_months: "7" }), "user-1"))
       .toEqual({ productId: "exam_pass_all" });
     // An upgrade settles on the bigger pass it bought.
-    expect(expectedPurchaseFromSession(session({ mode: "payment" }, { product_id: "exam_pass_banks", purchase_type: "exam_pass_upgrade", from_product_id: "exam_pass_banks", from_bank_ids: "[\"igcse\"]", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: JSON.stringify(["ib-sl", "igcse"]) }), "user-1"))
+    expect(expectedPurchaseFromSession(session({ mode: "payment" }, { product_id: "exam_pass_banks", purchase_type: "exam_pass_upgrade", from_product_id: "exam_pass_banks", from_bank_ids: "[\"igcse\"]", base_payment_intent_id: "pi_pass", pass_session: "may-jun-2027", pass_months: "7", selected_bank_ids: JSON.stringify(["ib-sl", "igcse"]) }), "user-1"))
       .toEqual({ productId: "exam_pass_banks", bankIds: ["ib-sl", "igcse"] });
   });
 

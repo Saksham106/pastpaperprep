@@ -23,7 +23,7 @@ const invalid = (error: string): WebhookResult => ({ status: 400, body: { error 
 const retry = (error: string): WebhookResult => ({ status: 500, body: { error } });
 
 const PASS_KEYS = ["purchase_type", "product_id", "pass_session", "pass_months", "selected_bank_ids"];
-const UPGRADE_KEYS = [...PASS_KEYS, "from_product_id", "from_bank_ids"];
+const UPGRADE_KEYS = [...PASS_KEYS, "from_product_id", "from_bank_ids", "base_payment_intent_id"];
 
 function sameMetadata(actual: Record<string, string> | null | undefined, expected: Record<string, string>, keys = PASS_KEYS): boolean {
   if (!actual) return false;
@@ -102,8 +102,9 @@ export async function fulfillExamPass(stripe: StripeReads, admin: Admin, session
 
 /**
  * Adding to a pass: the same checks as a pass (session, single line item, PaymentIntent, customer), then
- * upgrade_exam_pass, which changes the pass only if it is still exactly the one priced. A pass that has changed or
- * ended since ('stale') keeps the payment on record for support to refund; Stripe is not asked to retry.
+ * upgrade_exam_pass, which changes the pass only if it is still exactly the one priced (the same pass payment, end
+ * date and banks). Otherwise ('stale') the SQL records the payment as refund_needed and it is reported for support to
+ * refund; Stripe is not asked to retry.
  */
 export async function fulfillExamPassUpgrade(stripe: StripeReads, admin: Admin, session: Stripe.Checkout.Session, eventCreated: number): Promise<WebhookResult> {
   const metadata = session.metadata ?? {};
@@ -152,7 +153,7 @@ export async function fulfillExamPassUpgrade(stripe: StripeReads, admin: Admin, 
 
   const purchasedAt = pricedAt.toISOString();
   const applied = await admin.rpc("upgrade_exam_pass", {
-    p_user_id: userId, p_session_id: session.id, p_payment_intent_id: paymentIntentId,
+    p_user_id: userId, p_session_id: session.id, p_payment_intent_id: paymentIntentId, p_base_payment_intent_id: upgrade.basePaymentIntentId,
     p_from_product_id: upgrade.from.productId, p_from_selected_bank_ids: upgrade.from.bankIds,
     p_product_id: upgrade.to.productId, p_selected_bank_ids: upgrade.to.tier === "banks" ? upgrade.to.bankIds : null,
     p_pass_session: upgrade.session.id, p_months: upgrade.months, p_amount_cents: upgrade.amountCents, p_currency: EXAM_PASS_CURRENCY,
