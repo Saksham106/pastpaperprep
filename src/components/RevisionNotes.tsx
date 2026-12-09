@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { NotesSignupPrompt } from "@/components/course-notes/NotesSignupPrompt";
+import { NotesSignupPrompt, NotesSignupSlot } from "@/components/course-notes/NotesSignupPrompt";
 import type { NoteTopic, NotesSubject } from "@/lib/revision-notes";
 
 const SITE_URL = "https://pastpaperprep.com";
@@ -73,6 +73,7 @@ export function RevisionNotesTopic({ subject, topic, links }: { subject: NotesSu
             <ul>{topic.commonMistakes.map((mistake) => <li key={mistake}>{mistake}</li>)}</ul>
           </section>
 
+          <NotesSignupSlot />
           <NotesNextSteps practiceHref={links.practiceHref} papersHref={links.papersHref} thresholdsHref={links.thresholdsHref} subjectName={subject.name} topic={topic.topic} />
 
           <nav className="notes-pager" aria-label="More topics">

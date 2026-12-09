@@ -13,6 +13,7 @@ import { ReadingProgress } from "@/components/ReadingProgress";
 import { LessonRail, type RailSection } from "./LessonRail";
 import { LessonShell } from "./LessonShell";
 import { MathHtml } from "./MathHtml";
+import { NotesSignupPrompt, NotesSignupSlot } from "./NotesSignupPrompt";
 import styles from "./course-notes.module.css";
 
 
@@ -166,10 +167,12 @@ export function LessonPage({ course, lesson }: { course: Course; lesson: Lesson 
             </section>
           ) : null}
 
+          <NotesSignupSlot />
           {practice ? <PractiseBand practice={practice} bankPrefix={course.copy.bankPrefix} /> : null}
 
           <LessonFooter item={lesson.item} lessons={neighbours} />
         </article>
+        <NotesSignupPrompt key={lesson.item} course={course.slug} lesson={lesson.item} topicPractice={Boolean(practice && (practice.counts.base > 0 || practice.counts.extension > 0))} />
       </div>
     </LessonShell>
   );

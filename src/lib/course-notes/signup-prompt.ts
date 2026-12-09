@@ -2,15 +2,20 @@
  * When the course notes ask a signed-out reader to create a free account. Pure rules plus small storage helpers, so the
  * component stays thin and every rule is unit-tested.
  *
- * - 1st lesson in a visit: corner card after 45 s of visible reading or half-way down the page.
+ * - 1st lesson in a visit: the card. It floats in the empty margin beside the notes after 45 s of visible reading or
+ *   half-way down the page, but only when the margin is wide enough; otherwise (phones, most laptops) it sits inline
+ *   just above "Practise this", where it never covers the notes.
  * - 2nd lesson: the centred pop-up, once per visit, after 15 s (or half-way).
- * - Later lessons: the corner card again after 15 s (or half-way).
+ * - Later lessons: the card again (margin after 15 s, or inline).
+ * - Timed prompts wait while another dialog (Pepper, a report form) is open or a text field has focus.
  * - At most 3 prompts a visit, never twice on one page, none after the reader clicks through.
  * - 3 dismissals in a row (across visits) rest the prompt for 3 days.
  */
 
 export type PromptVariant = "card" | "dialog";
-export type PromptTrigger = "time" | "scroll";
+export type PromptTrigger = "time" | "scroll" | "reached";
+/** Where the card or pop-up appeared: the margin beside the notes, inline above practice, or the centred pop-up. */
+export type PromptPlacement = "margin" | "inline" | "modal";
 
 /** sessionStorage: this visit's lesson pages and prompts. */
 export const VISIT_KEY = "notes-signup-prompt:visit";
@@ -102,6 +107,15 @@ export function recordDismiss(rest: RestState, now: number): RestState {
 export function scrolledFarEnough(scrollY: number, viewport: number, height: number): boolean {
   const room = height - viewport;
   return room > 0 && scrollY / room >= SCROLL_SHARE;
+}
+
+/** The card's width in the margin, and the space it keeps from the notes and the window edge. */
+export const MARGIN_CARD_WIDTH = 300;
+export const MARGIN_GAP = 24;
+
+/** Whether the card fits in the empty margin right of the notes column without covering it. */
+export function fitsMargin(viewportWidth: number, columnRight: number): boolean {
+  return viewportWidth - columnRight >= MARGIN_CARD_WIDTH + 2 * MARGIN_GAP;
 }
 
 /** Storage that never throws (private mode, full quota, blocked storage). */

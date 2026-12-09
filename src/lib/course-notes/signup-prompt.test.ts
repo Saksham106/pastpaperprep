@@ -3,6 +3,7 @@ import {
   CLICK_TTL_MS,
   emptyRest,
   emptyVisit,
+  fitsMargin,
   FIRST_PAGE_DELAY_MS,
   LATER_PAGE_DELAY_MS,
   parseClick,
@@ -82,5 +83,11 @@ describe("notes sign-up prompt rules", () => {
     expect(parseClick(JSON.stringify(click), now + CLICK_TTL_MS + 1)).toBeNull();
     expect(parseClick(JSON.stringify({ ...click, course: "<script>" }), now)).toBeNull();
     expect(parseClick(JSON.stringify({ ...click, variant: "banner" }), now)).toBeNull();
+  });
+
+  it("floats the card only when the margin beside the notes holds it with room to spare", () => {
+    expect(fitsMargin(1440, 1080)).toBe(true);
+    expect(fitsMargin(1366, 1080)).toBe(false);
+    expect(fitsMargin(390, 390)).toBe(false);
   });
 });
