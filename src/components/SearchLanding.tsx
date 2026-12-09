@@ -76,7 +76,7 @@ function assessmentGroups(papers: AssessmentPaper[]) {
     }));
 }
 
-export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, mathsAiNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; mathsAiNotesHref?: string }) {
+export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, mathsAiNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; mathsAiNotesHref?: string }) {
   const banks = getCatalogBanksForDisplay().filter((bank) => bank.qualification === qualification);
   const path = qualificationInfo(qualification).hubPath;
   const updated = lastUpdated(banks.flatMap((bank) => [`/banks/${bank.slug}`, `/past-papers/${subjectSlugForBank(bank.slug)}`]));
@@ -109,6 +109,7 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IB Physics course notes</Link> with worked examples and checks for every topic.</p> : null}
           {biologyNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={biologyNotesHref}>Notes: IB Biology course notes</Link> with worked examples and checks for every topic.</p> : null}
           {economicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={economicsNotesHref}>Notes: IB Economics course notes</Link> with diagrams, worked answers and checks for every topic.</p> : null}
+          {computerScienceNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={computerScienceNotesHref}>Notes: IB Computer Science course notes</Link> with code in Python and Java, traced examples and checks for every topic.</p> : null}
           <p>Coursework and points: the <Link transitionTypes={PAGE_NAVIGATION} href="/grade-calculator">IB points calculator</Link>, and guides to the {IB_COURSEWORK_GUIDES.map((guide, index) => <Fragment key={guide.slug}>{index ? (index === IB_COURSEWORK_GUIDES.length - 1 ? " and " : ", ") : ""}<Link transitionTypes={PAGE_NAVIGATION} href={`/articles/${guide.slug}`}>{COURSEWORK_LABELS[guide.slug] ?? guide.title}</Link></Fragment>)}.</p>
           <p>Comparing revision platforms? Read <Link transitionTypes={PAGE_NAVIGATION} href="/articles/revisiondojo-vs-save-my-exams">RevisionDojo vs Save My Exams</Link> or our <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-revision-village-alternatives">Revision Village alternatives</Link> guide alongside the official course resources.</p>
         </section>

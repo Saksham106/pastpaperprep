@@ -70,14 +70,29 @@ export type AnnouncementReader = {
   now?: Date;
   updates?: readonly Update[];
   pepper?: boolean;
+  /** Banks the reader practised lately (newest first). With their plan banks, these decide which boards and banks they hear about. */
+  studied?: readonly string[];
 };
 
+/**
+ * What the reader studies: banks they practised lately plus the banks they picked for their plan
+ * (All Access picks nothing, so only practice counts). Empty means we don't know yet.
+ */
+export function studiedBanks({ studied = [], accessible, allAccess, live }: { studied?: readonly string[]; accessible: readonly string[]; allAccess: boolean; live: ReadonlySet<string> }): Set<string> {
+  return new Set([...studied, ...(allAccess ? [] : accessible)].filter((slug) => live.has(slug)));
+}
+
+export const boardsOfBanks = (slugs: Iterable<string>): QualificationId[] => [...new Set([...slugs].map(qualificationIdOfSlug))];
+
 /** Every update that applies to this reader, newest first within each tier. At most one per update. */
-export function announcementCandidates({ banks, accessible, allAccess, now = new Date(), updates = UPDATES, pepper = false }: AnnouncementReader): Announcement[] {
-  const live = new Set(banks.map(({ slug }) => slug));
+export function announcementCandidates({ banks, accessible, allAccess, now = new Date(), updates = UPDATES, pepper = false, studied }: AnnouncementReader): Announcement[] {
+  const live = new Set<string>(banks.map(({ slug }) => slug));
   const owned = new Set<string>(allAccess ? live : accessible);
   const paid = owned.size > 0;
-  const ownedBoards = new Set([...accessible].map(qualificationIdOfSlug));
+  // A student hears about their own boards and banks only (an IB student doesn't need CBSE news). Unknown: no filter here.
+  const focus = studiedBanks({ studied, accessible, allAccess, live });
+  const focusBoards = new Set(boardsOfBanks(focus));
+  const onTheirBoard = (board: QualificationId | undefined) => !board || !focusBoards.size || focusBoards.has(board);
   const name = (slug: BankSlug) => banks.find((bank) => bank.slug === slug)?.shortName ?? slug;
   // One short line instead of the changelog's paragraph: "2020–2026 papers · 2020–2021 free".
   const bankLine = (slug: BankSlug, withFree: boolean) => {
@@ -97,12 +112,13 @@ export function announcementCandidates({ banks, accessible, allAccess, now = new
       if (!linked.length) continue;
       const slugs = linked.map(({ slug }) => slug);
       const board = qualificationIdOfSlug(slugs[0]);
+      if (!onTheirBoard(board)) continue;
       if (allAccess) {
         result.push({ ...base, body: bankLine(slugs[0], false), kind: "bank_included", eyebrow: "Now included", tier: 0, board, bank: slugs[0], cta: { label: "Open it", href: `/banks/${preferredVariant(slugs, owned)}` } });
       } else if (paid) {
-        // Only banks on a board they already study, and only ones they don't have yet.
+        // Only ones they don't have yet (the board check above keeps it to boards they study).
         const missing = slugs.filter((slug) => !owned.has(slug));
-        if (!missing.length || !ownedBoards.has(board)) continue;
+        if (!missing.length) continue;
         const slug = preferredVariant(missing, owned);
         // A launch of several banks where they own one: name only the new one to them.
         const partial = slugs.some((item) => owned.has(item));
@@ -112,7 +128,8 @@ export function announcementCandidates({ banks, accessible, allAccess, now = new
         result.push({ ...base, body: bankLine(slug, true), kind: "bank_free", eyebrow: "New bank", tier: 0, board, bank: slug, cta: hasFreeTier(slug) ? { label: "Try it free", href: bankEntryHref(slug) } : { label: "Take a look", href: `/banks/${slug}` }, secondary: { label: "Unlock every year", href: upgradeHref(slug, "announcement") } });
       }
     } else if (update.tag === "New papers") {
-      const mine = linked.filter(({ slug }) => owned.has(slug));
+      // New papers only for banks they study: All Access owns every bank but only cares about its own.
+      const mine = linked.filter(({ slug }) => owned.has(slug) && (!focus.size || focus.has(slug)));
       if (!mine.length) continue;
       const { slug, href } = mine[0];
       result.push({ ...base, title: name(slug), kind: "new_papers", eyebrow: "New papers", tier: 2, board: qualificationIdOfSlug(slug), bank: slug, cta: { label: href.startsWith("/past-papers") ? "Open papers" : "Practise", href } });
@@ -123,7 +140,9 @@ export function announcementCandidates({ banks, accessible, allAccess, now = new
         if (!pepper) continue;
         result.push({ ...base, body: update.teaser, kind: "feature", eyebrow: "New", tier: 3, cta: { label: "Ask Pepper", action: "pepper" }, secondary: paid ? undefined : plans });
       } else if (link && !link.href.startsWith("http")) {
-        result.push({ ...base, body: update.teaser, kind: "feature", eyebrow: "New", tier: 3, board: boardOfUpdate(update), cta: link, secondary: paid ? undefined : plans });
+        const board = boardOfUpdate(update);
+        if (!onTheirBoard(board)) continue;
+        result.push({ ...base, body: update.teaser, kind: "feature", eyebrow: "New", tier: 3, board, cta: link, secondary: paid ? undefined : plans });
       }
     }
   }

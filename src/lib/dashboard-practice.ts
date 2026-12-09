@@ -1,10 +1,14 @@
 import "server-only";
+import { cache } from "react";
 import type { BankSlug } from "@/lib/banks";
 import { HELPER_NAME } from "@/lib/helper/config";
-import { coverageGap, examMonthChoices, milestones, nextQuestionHref, practiceSuggestions, WEEK_TARGET } from "@/lib/practice-progress";
-import { bankContinue, loadPracticeSnapshot } from "@/lib/practice-progress-server";
+import { coverageGap, examMonthChoices, lastPractisedLine, milestones, nextQuestionHref, practiceSuggestions, WEEK_TARGET } from "@/lib/practice-progress";
+import { bankContinue, loadPracticeSnapshot, practisedTopic } from "@/lib/practice-progress-server";
 import type { PracticeStrip } from "@/lib/practice-slides";
 import { createClient } from "@/lib/supabase/server";
+
+/** One practice read per request, shared by the strip and the subject rows. */
+const practiceSnapshot = cache(async (userId: string) => loadPracticeSnapshot(await createClient(), userId));
 
 /**
  * The strip's practice data, or null for an account that hasn't practised yet. Any read failure is null too.
@@ -12,8 +16,7 @@ import { createClient } from "@/lib/supabase/server";
  */
 export async function dashboardPractice(userId: string, includedBanks: readonly BankSlug[]): Promise<PracticeStrip | null> {
   try {
-    const supabase = await createClient();
-    const snapshot = await loadPracticeSnapshot(supabase, userId);
+    const snapshot = await practiceSnapshot(userId);
     const last = snapshot?.summary.last;
     const recent = last && snapshot.summary.banks.find((bank) => bank.bank === last.bank);
     if (!snapshot || !recent) return null;
@@ -53,5 +56,31 @@ export async function dashboardPractice(userId: string, includedBanks: readonly 
     };
   } catch {
     return null;
+  }
+}
+
+export type SubjectLine = { text: string; href?: string };
+
+/**
+ * "Your subjects" row lines for the given banks the student has practised: the topic last practised there and when
+ * ("Last: Algebra · today"), and that topic for the row's Practise link. Banks not practised yet, or any read failure,
+ * get no line and keep their years.
+ */
+export async function dashboardSubjectLines(userId: string, banks: readonly BankSlug[]): Promise<Record<string, SubjectLine>> {
+  try {
+    const snapshot = await practiceSnapshot(userId);
+    if (!snapshot) return {};
+    const { summary } = snapshot;
+    const practised = summary.banks.filter((entry) => banks.includes(entry.bank as BankSlug));
+    const lines = await Promise.all(practised.map(async (entry) => {
+      // Same latest-event order as Continue, so the row and the pinned card name the same topic.
+      const topic = await practisedTopic(entry.bank, entry.questionIds);
+      const line: SubjectLine = { text: lastPractisedLine(topic, entry.lastDay, summary.today) };
+      if (topic) line.href = nextQuestionHref(entry.bank, topic, { review: true });
+      return [entry.bank, line] as const;
+    }));
+    return Object.fromEntries(lines);
+  } catch {
+    return {};
   }
 }

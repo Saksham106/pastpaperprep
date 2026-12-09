@@ -111,7 +111,9 @@ export function ExplanationMath({ className, text, tex }: Props) {
       else setUnavailable(failed);
     };
     listeners.add(update);
-    if (failed) queueMicrotask(update);
+    // KaTeX may have settled before this subscribed: text that streamed in as plain and only now has maths missed the
+    // notification (Pepper replies stayed as raw `$...$`, 2026-12-09).
+    if (loaded || failed) queueMicrotask(update);
     loadRenderer().catch(() => {});
     return () => void listeners.delete(update);
   }, [plain, renderer, keepsServerMarkup]);

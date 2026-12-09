@@ -218,7 +218,7 @@ export function ExamPassOffer({ authenticated, availableBanks, previewOnly = fal
       selection={tier === "all"
         ? { productId: "exam_pass_all", interval: "one_time", passSession: session.id, selectedBankIds: [] }
         : bankIds.length ? { productId: "exam_pass_banks", interval: "one_time", passSession: session.id, selectedBankIds: [...bankIds].sort() } : null}
-      planLabel={`${name} exam pass · ${total(bankCount)} one payment, until ${until}`}
+      plan={{ name: `${name} exam pass`, price: perMonth(bankCount, months), sub: `${total(bankCount)} once · until ${until}` }}
     />
     : null;
 

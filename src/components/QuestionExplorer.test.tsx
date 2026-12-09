@@ -17,6 +17,14 @@ import { loadBankQuestions as loadEconomicsBankQuestions } from "@/lib/question-
 import { freeAssetIds, freeAssetResponse, isFreeAssetRequest } from "../../test/free-asset-fetch";
 import { sessionFingerprint, writeCachedAccess } from "@/lib/member-session-cache";
 
+/** A still-valid link that fails is signed again once; only a second failure is real. */
+async function failQuestionImageTwice() {
+  const first = await screen.findByRole("img", { name: /original question/i });
+  fireEvent.error(first);
+  await waitFor(() => expect(screen.getByRole("img", { name: /original question/i })).not.toBe(first));
+  fireEvent.error(screen.getByRole("img", { name: /original question/i }));
+}
+
 describe("QuestionExplorer", () => {
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn(async (input, init) => {
@@ -1136,8 +1144,7 @@ describe("QuestionExplorer", () => {
     const questions = prepareQuestionsForDelivery(loadBankQuestions("igcse").slice(0, 1), [{ productId: "bank_igcse", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null }]);
     render(<QuestionExplorer questions={questions} access={fullAccess} />);
 
-    const image = await screen.findByRole("img", { name: /original question/i });
-    fireEvent.error(image);
+    await failQuestionImageTwice();
     expect(screen.getByRole("alert")).toHaveTextContent("Some question images could not load.");
     expect(screen.getByRole("button", { name: /retry images/i })).toBeInTheDocument();
   });
@@ -1165,7 +1172,10 @@ describe("QuestionExplorer", () => {
       await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain("-v2.webp"));
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 
-      // A fresh URL that still fails is a real failure, so the retry banner appears.
+      // A fresh URL that fails is signed again once; failing again is real, so the retry banner appears.
+      fireEvent.error(screen.getByRole("img", { name: /original question/i }));
+      await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain("-v3.webp"));
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
       fireEvent.error(screen.getByRole("img", { name: /original question/i }));
       expect(screen.getByRole("alert")).toHaveTextContent("Some question images could not load.");
     } finally {
@@ -1671,11 +1681,12 @@ describe("QuestionExplorer asset loading", () => {
     const fetchMock = assetFetch(memberBootstrap);
     vi.stubGlobal("fetch", fetchMock);
     render(<QuestionExplorer questions={[paidQuestion]} bankSlug="ib-sl" access={anonymous} initialState={fullBank} bootstrapUrl="/api/banks/bootstrap?bank=ib-sl" hydrateFromLocation />);
-    fireEvent.error(await screen.findByRole("img", { name: /original question/i }));
+    await failQuestionImageTwice();
+    expect(signBodies(fetchMock)).toHaveLength(2);
 
     fireEvent.click(await screen.findByRole("button", { name: "Retry images" }));
 
-    await waitFor(() => expect(signBodies(fetchMock)).toHaveLength(2));
+    await waitFor(() => expect(signBodies(fetchMock)).toHaveLength(3));
   });
 
   it("does not spend paid allowance on pagination intent before activation", async () => {
@@ -1831,7 +1842,7 @@ describe("QuestionExplorer asset loading", () => {
 
     fireEvent.pointerEnter(toggle);
     await waitFor(() => expect(freeCalls(fetchMock, "answer")).toHaveLength(1));
-    fireEvent.error(await screen.findByRole("img", { name: /original question/i }));
+    await failQuestionImageTwice();
     const later = baseTime + 41 * 60 * 1000;
     vi.spyOn(Date, "now").mockReturnValue(later);
     const signedBeforeRetry = freeCalls(fetchMock).length;

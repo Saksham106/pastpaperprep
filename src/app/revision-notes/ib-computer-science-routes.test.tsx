@@ -1,4 +1,4 @@
-// The IB Computer Science course: the same thin route wrappers as IB Economics. Lessons follow the 2027 guide's eight
+// The IB Computer Science course: the same thin route wrappers as IB Economics, published. Lessons follow the 2027 guide's eight
 // topics (A1–A4, B1–B4) plus an exam-skills topic; practice is by bank subtopic, except file processing (no bank
 // questions yet) and the exam-skills lessons. Data-derived: it holds with no lessons written and with all 100.
 import { renderToStaticMarkup } from "react-dom/server";
@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 
-import { getCourse, lessonPath } from "@/lib/course-notes/course";
+import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
 import { lessonPractice, topicStages } from "@/lib/course-notes/practice";
 import { courseNotesVisible } from "@/lib/course-notes/visibility";
@@ -27,8 +27,14 @@ beforeEach(() => { saved = process.env.NOTES_PREVIEW; delete process.env.NOTES_P
 afterEach(() => { if (saved === undefined) delete process.env.NOTES_PREVIEW; else process.env.NOTES_PREVIEW = saved; });
 
 describe("IB Computer Science course", () => {
-  it("has 98 topic lessons and 2 exam-skills lessons, each guide understanding taught once", () => {
+  it("is published, with 98 topic lessons and 2 exam-skills lessons, each guide understanding taught once", () => {
+    expect(course.published).toBe(true);
+    expect(courseNotesVisible(course.slug)).toBe(true);
     expect(course.items.items).toHaveLength(100);
+    expect(course.lessons).toHaveLength(100);
+    expect(coursePaths()).toContain(lessonPath(course, course.lessons[0]!));
+    expect(Object.keys(notesLinksForBank("ib-computer-science-hl") ?? {}).length).toBeGreaterThan(0);
+    expect(notesCardForBank("ib-computer-science-sl")).toBeDefined();
     expect(course.topics.map((topic) => topic.label ?? topic.name)).toEqual(["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "Exam skills"]);
     const ids = course.items.items.flatMap((entry) => entry.bullets.map((bullet) => bullet.id));
     expect(new Set(ids).size).toBe(ids.length);

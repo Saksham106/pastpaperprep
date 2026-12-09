@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetPersistedStoresForTests } from "./persisted-store";
 import { cleanup, render, screen, within } from "@testing-library/react";
@@ -6,7 +8,7 @@ import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import type { Block, GlossaryTerm as Term, Lesson } from "@/lib/course-notes/types";
 import { Inline } from "./Inline";
-import { Blocks } from "./Blocks";
+import { Blocks, figureWidthStyle } from "./Blocks";
 import { ExampleSteps } from "./ExampleSteps";
 import { CheckQuestion } from "./CheckQuestion";
 import { CalculatorSteps } from "./CalculatorSteps";
@@ -215,6 +217,15 @@ describe("Blocks", () => {
     ];
     render(<Blocks blocks={blocks} glossary={[]} lessonHref={lessonHref} bookletLabel={(id) => (id === "bk-me" ? "Mutually exclusive events" : undefined)} />);
     expect(screen.getAllByText("Mutually exclusive events")).toHaveLength(1);
+  });
+
+  it("gives each figure its own width so phones keep labels readable", () => {
+    expect(figureWidthStyle('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450"><marker viewBox="0 0 10 10"/></svg>')).toEqual({ "--fig-w": 680 });
+    expect(figureWidthStyle("<svg viewBox='-20 0 360.5 200'></svg>")).toEqual({ "--fig-w": 360.5 });
+    expect(figureWidthStyle("<svg></svg>")).toBeUndefined();
+    expect(figureWidthStyle(undefined)).toBeUndefined();
+    const css = readFileSync(join(process.cwd(), "src/components/course-notes/course-notes.module.css"), "utf8");
+    expect(css).toMatch(/@media \(max-width: 720px\) \{\s*\.figure > div \{ overflow-x: auto;[^}]*\}\s*\.figure > div > svg \{ min-width: calc\(var\(--fig-w, 0\) \* 0\.85px\); \}/);
   });
 
   it("renders formula, figure and interactive blocks", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { use, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, CalendarCheck, Pause, Play, Sparkle, X } from "@phosphor-icons/react/dist/ssr";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -82,10 +82,11 @@ export function DashboardAnnouncementWithPractice({ practice, ...props }: Omit<D
 }
 
 /**
- * The dashboard's one "for you" strip. For a student who has practised it opens on a pinned "Continue" slide (never
- * dismissible), then at most one Pepper tip, then up to three dismissible cards in all (new banks, the annual-plan
- * nudge, new papers, features). It moves on by itself once round and rests on the first slide, unless the reader
- * swipes, points at it, focuses it, pauses it or prefers reduced motion.
+ * The dashboard's one "for you" strip. For a student who has practised it is the pinned "Continue" card (never
+ * dismissible) with one quiet line under it for the rest: at most one Pepper tip, then up to three dismissible cards in
+ * all (new banks, the annual-plan nudge, new papers, features), shown one at a time. Without practice the cards take
+ * turns as slides: it moves on by itself once round and rests on the first, unless the reader swipes, points at it,
+ * focuses it, pauses it or prefers reduced motion.
  */
 export function DashboardAnnouncement({ userId, candidates, boards, annualCheck, tones = {}, fallback = null, practice }: DashboardAnnouncementProps) {
   usePracticeTimeZone();
@@ -93,6 +94,7 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   const [tip, setTip] = useState<Suggestion | null>(practice?.suggestions[0] ?? null);
   const [savedMonth, setSavedMonth] = useState<string | null>(null);
   const [examSaveFailed, setExamSaveFailed] = useState(false);
+  const examFieldId = useId();
   const [examMonth, setExamMonth] = useState(() => practice?.examChoices.slice(1).find((month) => month.endsWith("-05")) ?? practice?.examChoices[0] ?? "");
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads this device's tip snoozes once after hydration
@@ -174,15 +176,22 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
     // eslint-disable-next-line react-hooks/set-state-in-effect -- records the first paint's order once
     setShownFrom(wantsAnnual && !annualChecked ? "late" : "start");
   }, [slides.length, shownFrom, wantsAnnual, annualChecked]);
-  const active = slides[Math.min(index, slides.length - 1)];
+  // A student who has practised gets "Continue" on its own, and everything else as one quiet line under it (one at a
+  // time; dismissing shows the next). Otherwise the cards take turns in the carousel.
+  const pinned = slides[0]?.pinned ? slides[0] : null;
+  const carousel = useMemo(() => pinned ? [pinned] : slides, [pinned, slides]);
+  const line = pinned ? slides[1] ?? null : null;
+  const active = carousel[Math.min(index, carousel.length - 1)];
 
   useEffect(() => {
-    if (!active || viewed.current.has(active.id)) return;
-    viewed.current.add(active.id);
-    if (active.kind === "practice") return;
-    if (active.tip) trackProductEvent("practice_suggestion_shown", { kind: active.tip, bank: practice?.bank });
-    else trackProductEvent("announcement_view", { updateId: active.id, type: active.kind, bank: active.bank, position: cards.indexOf(active) + 1 });
-  }, [active, cards, practice]);
+    for (const item of [active, line]) {
+      if (!item || viewed.current.has(item.id)) continue;
+      viewed.current.add(item.id);
+      if (item.kind === "practice") continue;
+      if (item.tip) trackProductEvent("practice_suggestion_shown", { kind: item.tip, bank: practice?.bank });
+      else trackProductEvent("announcement_view", { updateId: item.id, type: item.kind, bank: item.bank, position: cards.indexOf(item) + 1 });
+    }
+  }, [active, line, cards, practice]);
 
   const stride = () => {
     const children = track.current?.children;
@@ -197,9 +206,9 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   const takeOver = () => setAuto(false);
 
   useEffect(() => {
-    if (!auto || held || reducedMotion || slides.length < 2) return;
+    if (!auto || held || reducedMotion || carousel.length < 2) return;
     const timer = window.setTimeout(() => {
-      const next = (index + 1) % slides.length;
+      const next = (index + 1) % carousel.length;
       goTo(next);
       // Once round: back on the first card, it stays.
       if (next === 0) setAuto(false);
@@ -207,14 +216,19 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
     return () => window.clearTimeout(timer);
   // goTo only reads refs and reducedMotion.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [auto, held, reducedMotion, slides.length, index]);
+  }, [auto, held, reducedMotion, carousel.length, index]);
 
-  // After a dismissal, focus goes to the card now on show rather than falling to <body>.
+  // After a dismissal, focus goes to the card (or line) now on show rather than falling to <body>.
   useEffect(() => {
     if (!refocus.current) return;
     refocus.current = false;
+    if (pinned) {
+      const root = track.current?.parentElement;
+      (root?.querySelector<HTMLElement>(".dashboard-update-line .dashboard-announcement-dismiss") ?? root?.querySelector<HTMLElement>(".dashboard-announcement .button.primary"))?.focus();
+      return;
+    }
     track.current?.querySelector<HTMLElement>(".dashboard-announcement:not([inert]) .dashboard-announcement-dismiss")?.focus();
-  }, [slides, index]);
+  }, [slides, index, pinned]);
   useEffect(() => () => window.clearTimeout(settle.current), []);
 
   if (!active) return emptied ? null : <>{fallback}</>;
@@ -254,15 +268,16 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
       writeJson(DISMISS_KEY(userId), next);
       setDismissals(next);
     }
+    if (line && item.id === line.id) { refocus.current = true; return; }
     // The last card going leaves the slot empty for this visit rather than swapping in another banner;
     // focus moves to the page heading rather than falling to <body>.
-    if (slides.length === 1) {
+    if (carousel.length === 1) {
       setEmptied(true);
       const heading = document.querySelector<HTMLElement>("main h1, h1");
       if (heading) { if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1"); heading.focus(); }
     } else {
       refocus.current = true;
-      goTo(Math.min(slides.indexOf(item), slides.length - 2));
+      goTo(Math.min(carousel.indexOf(item), carousel.length - 2));
     }
   }
   // Only the card the scroll settles on counts, not the ones a smooth scroll passes.
@@ -272,16 +287,16 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
       const width = stride();
       if (!width || !track.current) return;
       const at = Math.round(track.current.scrollLeft / width);
-      if (at >= 0 && at < slides.length) setIndex(at);
+      if (at >= 0 && at < carousel.length) setIndex(at);
     }, SCROLL_SETTLE_MS);
   };
 
   return (
-    <aside className="dashboard-announcements" aria-label="For you" aria-roledescription={slides.length > 1 ? "carousel" : undefined}
+    <aside className="dashboard-announcements" aria-label="For you" aria-roledescription={carousel.length > 1 ? "carousel" : undefined}
       onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false); }}>
       <div ref={track} className="dashboard-announcements-track" onScroll={onScroll} onPointerDown={takeOver} onWheel={takeOver} onTouchStart={takeOver}>
-        {slides.map((item, at) => {
+        {carousel.map((item, at) => {
           const tone = item.bank ? tones[item.bank] : undefined;
           const icon = item.tip ? <span className="course-icon dashboard-announcement-face" aria-hidden="true"><HelperFace size={30} /></span>
             : tone ? <CourseIcon tone={tone} /> : <span className="course-icon" aria-hidden="true">{item.kind === "annual" ? <CalendarCheck weight="bold" /> : <Sparkle weight="fill" />}</span>;
@@ -289,7 +304,7 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
           const offscreen = at !== index;
           return (
             <div key={item.id} className="dashboard-announcement" data-subject-tone={tone} data-kind={item.kind}
-              role={slides.length > 1 ? "group" : undefined} aria-roledescription={slides.length > 1 ? "slide" : undefined} aria-label={slides.length > 1 ? `${at + 1} of ${slides.length}` : undefined}
+              role={carousel.length > 1 ? "group" : undefined} aria-roledescription={carousel.length > 1 ? "slide" : undefined} aria-label={carousel.length > 1 ? `${at + 1} of ${carousel.length}` : undefined}
               aria-hidden={offscreen || undefined} inert={offscreen || undefined}>
               {icon}
               <div className="dashboard-announcement-copy">
@@ -317,9 +332,30 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
           );
         })}
       </div>
-      {slides.length > 1 ? (
+      {line ? (
+        // A question (exam month) gets its full label above controls that wrap, and the error below; news stays one line.
+        <div className="dashboard-update-line" data-kind={line.kind} data-form={line.examChoices ? "" : undefined}>
+          <span className="dashboard-update-eyebrow">{line.eyebrow}</span>
+          {line.examChoices
+            ? <label className="dashboard-update-label" htmlFor={savedMonth ? undefined : examFieldId}>{line.title}</label>
+            : <span className="dashboard-update-title" title={line.title}>{line.title}</span>}
+          {line.examChoices ? savedMonth ? <span className="dashboard-announcement-saved dashboard-update-controls">Saved: {monthLabel(savedMonth)}</span> : (
+            <span className="dashboard-announcement-exam dashboard-update-controls">
+              <select id={examFieldId} value={examMonth} onChange={(event) => setExamMonth(event.target.value)}>
+                {line.examChoices.map((month) => <option key={month} value={month}>{monthLabel(month)}</option>)}
+              </select>
+              <button type="button" className="dashboard-update-cta" onClick={() => void saveExam(line)}>{examSaveFailed ? "Try again" : "Save"}</button>
+            </span>
+          ) : "action" in line.cta
+            ? <button type="button" className="dashboard-update-cta" onClick={(event) => { log("announcement_click", line, "primary"); window.dispatchEvent(new CustomEvent<PepperOpenDetail>(PEPPER_OPEN_EVENT, { detail: { question: null, opener: event.currentTarget } })); }}>{line.cta.label} <ArrowRight weight="bold" aria-hidden="true" /></button>
+            : <Link transitionTypes={PAGE_NAVIGATION} className="dashboard-update-cta" href={line.cta.href} onClick={() => log("announcement_click", line, "primary")}>{line.cta.label} <ArrowRight weight="bold" aria-hidden="true" /></Link>}
+          <button type="button" className="dashboard-announcement-dismiss" aria-label={line.tip === "exam_ask" ? "Not now" : `Dismiss: ${line.title}`} title={line.tip === "exam_ask" ? "Not now" : undefined} onClick={() => dismiss(line)}><X weight="bold" aria-hidden="true" /></button>
+          {examSaveFailed && line.examChoices ? <span className="dashboard-announcement-error" role="alert">Couldn&apos;t save. Try again.</span> : null}
+        </div>
+      ) : null}
+      {carousel.length > 1 ? (
         <div className="dashboard-announcements-nav">
-          {slides.map((item, at) => <button key={item.id} type="button" className="dashboard-announcements-dot" aria-label={`Show update ${at + 1} of ${slides.length}`} aria-current={at === index || undefined} onClick={() => { takeOver(); goTo(at); }} />)}
+          {carousel.map((item, at) => <button key={item.id} type="button" className="dashboard-announcements-dot" aria-label={`Show update ${at + 1} of ${carousel.length}`} aria-current={at === index || undefined} onClick={() => { takeOver(); goTo(at); }} />)}
           {!reducedMotion ? <button type="button" className="dashboard-announcements-pause" aria-label={auto ? "Pause updates" : "Play updates"} onClick={() => setAuto((on) => !on)}>{auto ? <Pause weight="fill" aria-hidden="true" /> : <Play weight="fill" aria-hidden="true" />}</button> : null}
         </div>
       ) : null}

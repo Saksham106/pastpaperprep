@@ -81,9 +81,11 @@ PRECISION = ("sf", "dp")
 #:          "on": which blocks may use it ("example", "choice" = multiple-choice check, "numeric" = numeric check)}
 #: `unit` (exact, rounded, standard-form) takes chemistry and physics units alike: "kJ mol-1", "m s-2", "kΩ", "MeV",
 #: "J kg-1 K-1", "rad s-1" (see the module docstring). Physics angles: `angle` for degrees, `rounded` + unit "rad".
+#: `direction` (exact, rounded, standard-form): a vector answer's direction, written after the maths, e.g. "due west" in
+#: "$s = \\pu{54 m}$ due west". The answer must end with it; the value and unit before it are checked as usual.
 KINDS = {
-    "exact": {"optional": ["unit", "signed"], "on": ["example", "choice"]},
-    "rounded": {"oneOf": list(PRECISION), "optional": ["unit", "signed"], "on": ["example", "choice"]},
+    "exact": {"optional": ["unit", "signed", "direction"], "on": ["example", "choice"]},
+    "rounded": {"oneOf": list(PRECISION), "optional": ["unit", "signed", "direction"], "on": ["example", "choice"]},
     "numeric": {"oneOf": list(PRECISION), "optional": ["reading", "maxTolerance", "signed"], "on": ["numeric"]},
     "list": {"optional": list(PRECISION), "on": ["example", "choice"]},
     "assignments": {"on": ["example", "choice"]},
@@ -94,7 +96,7 @@ KINDS = {
     "inequality": {"optional": ["var"], "on": ["example", "choice"]},
     "set": {"optional": ["var"], "on": ["example", "choice"]},
     "ratio": {"on": ["example", "choice"]},
-    "standard-form": {"optional": ["sf", "unit", "signed"], "on": ["example", "choice"]},
+    "standard-form": {"optional": ["sf", "unit", "signed", "direction"], "on": ["example", "choice"]},
     "money": {"optional": ["dp"], "on": ["example", "choice"]},
     "time": {"required": ["form"], "on": ["example", "choice"]},
     "bearing": {"optional": ["dp"], "on": ["example", "choice"]},
@@ -157,7 +159,7 @@ def check_spec(verify: dict):
             raise ValueError(f"{name} must be one of {', '.join(ENUMS[name])}")
         if name in BOOLEANS and not isinstance(value, bool):
             raise ValueError(f"{name} must be true or false")
-        if key in ("unit", "var", "per", "vars", "python", "java", "setup") and not (isinstance(value, str) and value.strip()):
+        if key in ("unit", "var", "per", "vars", "python", "java", "setup", "direction") and not (isinstance(value, str) and value.strip()):
             raise ValueError(f"{name} must be a non-empty string")
         if name in ARRAYS:
             _check_phrases(name, value)
@@ -1191,22 +1193,43 @@ _SUBSCRIPT = {"₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅":
 _DIGITS = {2: "01", 8: "0-7", 10: "0-9", 16: "0-9A-Fa-f"}
 
 
+_SIGN_WORDS = ("is", "was", "equals", "gives", "makes", "get", "gets", "value", "answer", "result")
+
+
+def _minus_before(text, start):
+    """True when a minus sign (- or −) belongs to the numeral starting at `start`. Touching the digits (−211) it is a
+    sign unless it follows a letter, digit, dot or bracket (x-3, 0-255). Spaced off (− 211, from TeX $-\\,211$) it is a
+    sign only after =, an opening bracket, a colon or comma, or a word such as "is"; 256 − 45 is a subtraction."""
+    before = text[:start]
+    stripped = before.rstrip()
+    if not stripped or stripped[-1] not in "-−":
+        return False
+    prior = stripped[:-1]
+    if len(stripped) == len(before):
+        return re.search(r"[\w.)\]}]$", prior) is None
+    prior = prior.rstrip()
+    if not prior or prior[-1] in "=([{:,<":
+        return True
+    word = re.search(r"([A-Za-z]+)$", prior)
+    return word is not None and word.group(1).lower() in _SIGN_WORDS
+
+
 def _numerals(text, base):
     """[(digits, marked, negative)] for each numeral in `text` readable in `base`; marked = it carries the base as a
-    subscript (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x); negative = a minus sign (- or −) comes right before it.
+    subscript (_2, _{16}, ₁₆) or a prefix (0b, 0o, 0x); negative = a minus sign comes before it (_minus_before).
     Digit groups split by single spaces (1011 0110, 1001 111, B6 3F, 65 535) join up."""
-    text = str(text).replace("$", " ").replace("\\,", " ").replace("\\;", " ").replace("\\ ", " ").replace("~", " ")
+    text = str(text).replace("$", " ").replace("~", " ").replace("{-}", "-")
+    text = re.sub(r"\\(?:[,;:! ]|quad|qquad|enspace)", " ", text)
     text = re.sub(r"\\(?:text|mathrm|texttt)\s*\{([^{}]*)\}", r"\1", text)
     text = re.sub("[₀-₉]+", lambda m: "_{" + "".join(_SUBSCRIPT[ch] for ch in m.group(0)) + "}", text)
     digits = _DIGITS[base]
     prefix = {2: "0b", 8: "0o", 16: "0x"}.get(base, "")
     group = {2: "{1,4}", 8: "{1,3}", 10: "{3}", 16: "{1,4}"}[base]
-    sign = r"((?<![\w.)\]])[-−])?"  # a minus sign (hyphen or U+2212), not the dash of a range like 0-255
     pattern = re.compile(
-        rf"{sign}(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
-        else rf"{sign}(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
+        rf"(?<![\w.])({prefix})?([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])" if prefix
+        else rf"(?<![\w.])()([{digits}]+(?: [{digits}]{group})*)(_\{{?{base}\}}?)?(?![\w.])"
     )
-    return [(m.group(3).replace(" ", ""), bool(m.group(2) or m.group(4)), bool(m.group(1))) for m in pattern.finditer(text)]
+    return [(m.group(2).replace(" ", ""), bool(m.group(1) or m.group(3)), _minus_before(text, m.start())) for m in pattern.finditer(text)]
 
 
 def k_base(text, truth, opts):
@@ -1344,6 +1367,20 @@ def check(verify: dict, published, tolerance=None, chemistry=False, physics=Fals
     return _check_kind(verify, kind, opts, truth, published, tolerance)
 
 
+def _without_direction(published, opts):
+    """`direction`: the answer ends with the stated direction ("$s = \\pu{54 m}$ due west"); returns the answer before it."""
+    if "direction" not in opts:
+        return published
+    words = opts["direction"].split()
+    found = re.search(r"\s+" + r"\s+".join(re.escape(word) for word in words) + r"\s*\.?\s*$", published, flags=re.IGNORECASE)
+    if not found:
+        raise AssertionError(f"{published!r} does not end with the direction {' '.join(words)!r}")
+    rest = published[: found.start()].rstrip().rstrip(",")
+    if not rest.strip():
+        raise AssertionError(f"{published!r} states a direction but no value")
+    return rest
+
+
 def _check_kind(verify, kind, opts, truth, published, tolerance):
     if kind == "numeric":
         if isinstance(published, str):
@@ -1351,7 +1388,7 @@ def _check_kind(verify, kind, opts, truth, published, tolerance):
         return k_numeric(published, truth, opts, tolerance)
     if not isinstance(published, str):
         raise ValueError(f"{kind} checks published text, got {published!r}")
-    return CHECKERS[kind](published, truth, opts)
+    return CHECKERS[kind](_without_direction(published, opts), truth, opts)
 
 
 if __name__ == "__main__":

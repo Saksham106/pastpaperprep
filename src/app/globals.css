@@ -727,7 +727,15 @@ main { min-height: 72vh; }
 .question-topic { padding: 6px 18px 0; display: flex; align-items: baseline; flex-wrap: wrap; font-size: .84rem; }
 .question-topic strong { font-weight: 750; }
 .question-topic span { color: var(--muted); }
-.question-topic > :not(:last-child)::after { content: "·"; margin: 0 6px; color: var(--muted); font-weight: 400; }
+.question-topic > :not(:last-child, .question-zoom-open):not(:has(+ .question-zoom-open))::after { content: "·"; margin: 0 6px; color: var(--muted); font-weight: 400; }
+/* Enlarge: an icon at the end of the topic line, under Add to PDF. */
+.question-topic:has(.question-zoom-open) { align-items: center; }
+.question-zoom-open { flex: 0 0 auto; width: 30px; height: 30px; margin-left: auto; padding: 0; display: grid; place-items: center; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+.question-zoom-open:hover { background: color-mix(in srgb, var(--cobalt) 8%, var(--surface)); border-color: color-mix(in srgb, var(--cobalt) 40%, var(--line-strong)); }
+.question-zoom-open svg { width: 17px; height: 17px; }
+/* A 44px tap area around the 30px icon, without changing the topic line. */
+.question-zoom-open { position: relative; }
+.question-zoom-open::before { content: ""; position: absolute; inset: -7px; }
 .question-images { margin-top: 12px; padding: 18px clamp(16px, 4vw, 42px); display: grid; gap: 12px; border-block: 1px solid var(--line); }
 .question-images:has(img) { background: #fefefe; }
 .question-images img { width: 100%; max-width: 900px; height: auto; margin: 0 auto; background: #fefefe; border: 0; border-radius: 0; }
@@ -743,6 +751,30 @@ main { min-height: 72vh; }
 .asset-placeholder .placeholder-bars i:last-child { width: 22%; margin-inline: auto; }
 /* One box per question image, as wide as the image; AssetPlaceholder sets the same aspect ratio the image reserves (its real size when known), so swapping one for the other moves nothing. */
 .question-images .asset-placeholder { width: 100%; max-width: 900px; min-height: 0; margin: 0 auto; }
+.question-images[data-zoomable] img { cursor: zoom-in; }
+/* The enlarged question: the page dims, the question sits on its paper, a small bar zooms. */
+.question-zoom { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; background: transparent; border: 0; }
+.question-zoom::backdrop { background: rgb(15 20 30 / .76); }
+.question-zoom-scroll { position: absolute; inset: 0; display: flex; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; padding: 64px 40px 92px; }
+.question-zoom-sheet { flex: 0 0 auto; margin: auto; display: grid; gap: 12px; padding: 24px; background: #fefefe; border-radius: 12px; box-shadow: 0 24px 60px rgb(0 0 0 / .35); }
+.question-zoom-sheet img, .question-zoom-sheet .source-tail-clipped img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border: 0; border-radius: 0; background: #fefefe; }
+/* Dark, ringed and shadowed, so it stays visible over white paper when the question is zoomed under it. */
+.question-zoom-close { position: fixed; top: 14px; right: 16px; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; color: #fff; background: rgb(20 24 34 / .92); border: 1.5px solid rgb(255 255 255 / .6); border-radius: 999px; box-shadow: 0 4px 16px rgb(0 0 0 / .4); cursor: pointer; }
+.question-zoom-close:hover { background: rgb(20 24 34); border-color: #fff; }
+.question-zoom-close svg { width: 20px; height: 20px; }
+.question-zoom-bar { position: fixed; left: 50%; bottom: 20px; z-index: 1; display: flex; align-items: center; gap: 2px; padding: 4px; color: #fff; background: rgb(20 24 34 / .92); border: 1px solid rgb(255 255 255 / .18); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .3); transform: translateX(-50%); }
+.question-zoom-bar button { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; color: inherit; background: none; border: 0; border-radius: 9px; cursor: pointer; }
+.question-zoom-bar button:hover:not(:disabled), .question-zoom-bar button[aria-pressed="true"] { background: rgb(255 255 255 / .16); }
+.question-zoom-bar button:disabled { opacity: .35; cursor: default; }
+.question-zoom-bar button svg { width: 18px; height: 18px; }
+.question-zoom-bar output { min-width: 56px; text-align: center; font: 600 .86rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.question-zoom-bar .question-zoom-fit { width: auto; display: flex; gap: 6px; padding: 0 12px 0 10px; font: 600 .86rem/1 var(--font-body); }
+.question-zoom-loading { display: block; width: 100%; background: #f1f2f4; }
+.question-zoom-divider { width: 1px; height: 22px; margin: 0 4px; background: rgb(255 255 255 / .22); }
+@media (max-width: 599px) {
+  .question-zoom-scroll { padding: 64px 0 88px; }
+  .question-zoom-sheet { padding: 10px; border-radius: 0; }
+}
 .question-locked {
   position: relative;
   margin: 16px 18px 18px;
@@ -1911,7 +1943,8 @@ main { min-height: 72vh; }
 .pricing-option[data-plan-tone="premium"] { --plan-accent: #7f293a; --plan-soft: #f3e5df; }
 .plan-art { position: absolute; z-index: -1; right: -18px; bottom: -4px; width: 68%; height: 220px; object-fit: cover; object-position: center; opacity: .2; mix-blend-mode: multiply; filter: grayscale(1) sepia(.2) contrast(.92); mask-image: linear-gradient(135deg, transparent 0%, #000 54%, #000 100%); -webkit-mask-image: linear-gradient(135deg, transparent 0%, #000 54%, #000 100%); pointer-events: none; }
 .pricing-option .plan-art { z-index: 0; }
-.pricing-option > *:not(.plan-art) { position: relative; z-index: 1; }
+/* Not the parent-pay sheet: a <dialog> must keep its own fixed position. */
+.pricing-option > *:not(.plan-art):not(dialog) { position: relative; z-index: 1; }
 
 .auth-page { grid-template-columns: 1fr; justify-items: center; }
 .auth-page .auth-card { width: min(460px, 100%); padding: 34px; border-left: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); }
@@ -1965,7 +1998,8 @@ main { min-height: 72vh; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
   pointer-events: none;
 }
-.pricing-option > *:not(.plan-art) { position: relative; z-index: 1; }
+/* Not the parent-pay sheet: a <dialog> must keep its own fixed position. */
+.pricing-option > *:not(.plan-art):not(dialog) { position: relative; z-index: 1; }
 
 .auth-layout {
   min-height: calc(100dvh - 68px);
@@ -2294,7 +2328,7 @@ main { min-height: 72vh; }
 .pricing-page .pricing-plan-engraving-builder { opacity: .11; }
 .pricing-page .pricing-plan-engraving-all { opacity: .11; }
 .pricing-page .pricing-option > .pricing-plan-engraving { position: absolute; z-index: 0; }
-.pricing-page .pricing-option > :not(.pricing-plan-engraving) { position: relative; z-index: 1; }
+.pricing-page .pricing-option > :not(.pricing-plan-engraving):not(dialog) { position: relative; z-index: 1; }
 .pricing-page .pricing-option-popular > .pricing-option-heading { position: static; }
 .pricing-page .pricing-option .custom-bundle-selection-note,
 .pricing-page .pricing-option-popular .plan-description,
@@ -2464,9 +2498,26 @@ main { min-height: 72vh; }
 .dashboard-announcement-exam { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dashboard-announcement-exam select { min-height: 42px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface-raised); color: var(--ink); font: inherit; }
 .dashboard-announcement-saved { color: var(--ink-soft); font-weight: 650; }
-.dashboard-announcement-error { flex-basis: 100%; color: #a8401f; font-size: .85rem; text-align: right; }
+.dashboard-announcement-error { flex-basis: 100%; color: var(--danger); font-size: .85rem; text-align: right; }
 .dashboard-announcement[data-kind="practice"] { grid-template-columns: auto minmax(0, 1fr) auto; }
 .dashboard-announcements-skeleton { margin-top: 16px; min-height: 92px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-raised) 60%, transparent); }
+/* Under a pinned "Continue": the other updates as one quiet line (label, title, one link, dismiss), one at a time. */
+.dashboard-update-line { margin-top: 8px; padding-left: 16px; display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: .9rem; }
+.dashboard-update-eyebrow { flex: 0 0 auto; color: var(--burgundy); font: 600 .66rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.dashboard-update-title { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-update-cta { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 0; color: var(--cobalt-strong); background: none; border: 0; font: 700 .9rem/1.2 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.dashboard-update-cta svg { width: 13px; height: 13px; }
+.dashboard-update-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dashboard-update-line .dashboard-announcement-dismiss { flex: 0 0 auto; margin-left: auto; width: 30px; height: 30px; align-self: center; }
+.dashboard-update-line .dashboard-announcement-exam select { min-height: 32px; max-width: 100%; }
+/* A question (exam month): the full label on its own line, controls wrapping below it, then the error. */
+.dashboard-update-line[data-form] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 6px; padding-block: 4px; }
+.dashboard-update-line[data-form] .dashboard-update-eyebrow { display: none; }
+.dashboard-update-label { grid-column: 1; grid-row: 1; min-width: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.dashboard-update-line[data-form] .dashboard-announcement-dismiss { grid-column: 2; grid-row: 1; margin-left: 0; }
+.dashboard-update-line[data-form] .dashboard-update-controls { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+.dashboard-update-line[data-form] .dashboard-announcement-error { grid-column: 1 / -1; grid-row: 3; text-align: left; }
+@media (max-width: 520px) { .dashboard-update-line { padding-left: 4px; } .dashboard-update-eyebrow { display: none; } }
 @media (max-width: 640px) {
   .dashboard-announcement { grid-template-columns: auto minmax(0, 1fr) auto; }
   .dashboard-announcement-actions { grid-column: 1 / -1; justify-content: flex-start; }

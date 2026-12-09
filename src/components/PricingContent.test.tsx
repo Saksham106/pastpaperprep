@@ -56,6 +56,19 @@ describe("approved custom-bank pricing", () => {
     expect(container.querySelectorAll(".pricing-option")).toHaveLength(0);
   });
 
+  it("shows each parent sheet the monthly price big and the billing under it, including an empty annual builder", () => {
+    HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) { this.open = true; };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, json: async () => null })));
+    const { container } = render(<PricingContent authenticated hasPaidAccess={false} parentPay initialInterval="annual" availableBanks={availableBanks} />);
+    expect(screen.getAllByRole("button", { name: "Ask a parent to pay" })).toHaveLength(3);
+    const allAccess = [...container.querySelectorAll("article")].find((card) => card.getAttribute("data-plan-mode") === "all") as HTMLElement;
+    fireEvent.click(within(allAccess).getByRole("button", { name: "Ask a parent to pay" }));
+    const sheet = allAccess.querySelector("dialog") as HTMLElement;
+    expect(within(sheet).getByText("$18")).toBeInTheDocument();
+    expect(within(sheet).getByText("$216 billed yearly")).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+
   it("preserves first-purchase cards for signed-in free students", () => {
     const { container } = render(<PricingContent authenticated hasPaidAccess={false} availableBanks={availableBanks} />);
     expect(container.querySelectorAll(".pricing-decision-grid > article")).toHaveLength(3);

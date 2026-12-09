@@ -13,14 +13,16 @@ type Plan = { title: string; priceLabel: string };
 type Existing = { link: { status: "open" | "paid" | "settling"; plan: Plan | null; parentEmail: string | null; expiresAt: string } | null; pass: { expiresAt: string } | null };
 type Created = { url: string; plan: Plan; pass: { expiresAt: string } | null; emailed: "sent" | "limit" | "failed" | null; parentEmail: string | null };
 
+/** What the sheet shows for the picked plan: the name, the monthly price big, and one line under it. */
+export type ParentPlanCard = { name: string; price: string; sub: string };
+
 const passEnd = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 /**
  * "Ask a parent to pay" under a plan card. The server resolves the plan and price from the selection;
- * the sheet only collects an optional parent email and first name.
+ * the sheet only collects an optional parent email and first name. `plan` is display only.
  */
-export function ParentPayLink({ selection, planLabel }: { selection: Selection; planLabel: string }) {
-  const [planName, planPrice] = planLabel.split(" · ");
+export function ParentPayLink({ selection, plan }: { selection: Selection; plan: ParentPlanCard }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -114,18 +116,22 @@ export function ParentPayLink({ selection, planLabel }: { selection: Selection; 
         {error ? <p className={styles.error} role="alert">{error}</p> : null}
       </> : <>
         <h2 id="parent-pay-title">Ask a parent to pay</h2>
-        <p className={styles.lede}>They pay by card. No account needed.</p>
         {selection ? <>
-          <div className={styles.planRow}><strong>{planName}</strong>{planPrice ? <span>{planPrice}</span> : null}</div>
-          <label className={styles.field}>Your first name<span className={styles.hint}>Shown to your parent</span><input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
+          <div className={styles.planRow}>
+            <span className={styles.planRowName}>{plan.name}</span>
+            <span className={styles.planRowPrice}><strong>{plan.price}</strong> / month</span>
+            <span className={styles.planRowSub}>{plan.sub}</span>
+          </div>
+          <label className={styles.field}>Your name<input type="text" autoComplete="given-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} /></label>
           <label className={styles.field}>Parent&apos;s email<input type="email" autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="parent@example.com" maxLength={254} /></label>
           <div className={styles.actions}>
             <button type="button" className="button primary" onClick={() => create(true)} disabled={busy}>Email the link</button>
-            <button type="button" className="button secondary" onClick={() => create(false)} disabled={busy}>Copy link instead</button>
+            <button type="button" className={styles.quiet} onClick={() => create(false)} disabled={busy}>Copy link instead</button>
           </div>
           {error ? <p className={styles.error} role="alert">{error}</p> : null}
-          <p className={styles.fine}>Works for 7 days, and checkout shows your account email. New here? Your first link also unlocks 3 days of practice.</p>
-        </> : <p className={styles.fine}>Pick your banks first, then your parent gets a link for exactly that plan.</p>}
+          {/* The 3-day practice pass is shown once the server has granted it, never promised up front. */}
+          <p className={styles.fine}>They pay by card, no account needed.</p>
+        </> : <p className={styles.fine}>Pick your banks first.</p>}
       </>}
     </dialog>
   </>;

@@ -141,7 +141,11 @@ describe("ExamPassOffer", () => {
     fireEvent.click(within(card("All Access")).getByRole("button", { name: "Ask a parent to pay" }));
     const sheet = card("All Access").querySelector("dialog") as HTMLElement;
     expect(within(sheet).getByText("All Access exam pass")).toBeInTheDocument();
-    expect(within(sheet).getByText("$154 one payment, until 30 June 2027")).toBeInTheDocument();
+    expect(within(sheet).getByText("$22")).toBeInTheDocument();
+    expect(within(sheet).getByText("$154 once · until 30 June 2027")).toBeInTheDocument();
+    expect(within(sheet).queryByText(/Shown to your parent|checkout shows/)).not.toBeInTheDocument();
+    // The 3-day pass depends on server checks (verified email, history, daily cap), so it is never promised before the link.
+    expect(within(sheet).queryByText(/3 days/)).not.toBeInTheDocument();
     fireEvent.click(within(sheet).getByRole("button", { name: "Copy link instead" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/parent-pay/link", expect.objectContaining({ method: "POST" })));
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST")!;
@@ -150,11 +154,18 @@ describe("ExamPassOffer", () => {
 
   it("asks for a bank before a One Bank parent link, and sends the picked bank once there is one", () => {
     const { unmount } = render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay />);
-    expect(within(card("One Bank")).getByText(/Pick your banks first/)).toBeInTheDocument();
+    expect(within(card("One Bank")).getByText("Pick your banks first.")).toBeInTheDocument();
     unmount();
     render(<ExamPassOffer authenticated availableBanks={banks} now={DEC} parentPay initialBankIds={[banks[0].slug]} />);
     expect(within(card("One Bank")).getByText(`${banks[0].shortName} exam pass`)).toBeInTheDocument();
-    expect(within(card("One Bank")).getByText("$35 one payment, until 30 June 2027")).toBeInTheDocument();
+    expect(within(card("One Bank")).getByText("$35 once · until 30 June 2027")).toBeInTheDocument();
+  });
+
+  it("keeps the parent sheet fixed on screen: card rules that position their children skip the dialog", () => {
+    const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
+    const rules = css.split("\n").filter((line) => /\.pricing-option > [^{]*\{ position: relative/.test(line));
+    expect(rules.length).toBeGreaterThan(0);
+    for (const rule of rules) expect(rule).toContain(":not(dialog)");
   });
 
   it("offers no parent link to visitors, previews or anyone who can't buy a pass", () => {

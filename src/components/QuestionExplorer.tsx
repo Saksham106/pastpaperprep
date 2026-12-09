@@ -13,7 +13,7 @@ import type { CourseTone } from "@/components/CourseIcon";
 import type { NotesCard, NotesCardLesson } from "@/lib/course-notes/group-lessons";
 import { notesCardLesson, notesCardView } from "@/lib/notes-card";
 import { TopicFrequencyFallback, TopicFrequencyLine, useTopicFrequency } from "@/components/TopicFrequency";
-import { BookmarkSimple, BookOpenText, CaretDown, Check, DownloadSimple, FilePlus, FileText, Funnel, MagnifyingGlass, ShareNetwork, X } from "@phosphor-icons/react";
+import { BookmarkSimple, BookOpenText, CaretDown, Check, DownloadSimple, FilePlus, FileText, Funnel, MagnifyingGlass, MagnifyingGlassPlus, ShareNetwork, X } from "@phosphor-icons/react";
 import { GradeControl, ResultBadge, useResultSaved } from "@/components/practice/GradeControl";
 import { isGrade, needsRetry, type Grade, type QuestionResult } from "@/lib/practice-results";
 import type { PdfAnswerPlacement, PdfContent } from "@/lib/pdf-export";
@@ -73,6 +73,7 @@ import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 import { WorksheetEditCard } from "@/components/WorksheetEditCard";
 import { McqAnswerView } from "@/components/McqAnswerView";
 import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components/SourceCropImage";
+import { QuestionImageZoom } from "@/components/QuestionImageZoom";
 import { visiblePlaceholderSize } from "@/lib/reviewed-blank-tails";
 import { QuestionReport } from "@/components/QuestionReport";
 import { fullPaperQuestionHref } from "@/lib/paper-question-links";
@@ -225,7 +226,7 @@ const PLANS_LABEL = "View plans";
 const plansHrefFor = (authenticated: boolean) => (authenticated ? "/pricing" : "/login?next=/pricing");
 const subscribeToNothing = () => () => {};
 // R2 signing never checks an object exists, so a missing image is only visible here.
-function trackAssetLoadFailure(bank: string, questionId: string, kind: "question" | "answer", outcome: "expired_resign" | "public_fallback" | "failed", url: string | undefined) {
+function trackAssetLoadFailure(bank: string, questionId: string, kind: "question" | "answer", outcome: "expired_resign" | "error_resign" | "public_fallback" | "failed", url: string | undefined) {
   trackProductEvent("asset_load_failed", { bank, question_id: questionId.slice(0, 120), kind, outcome, host: assetHost(url), user_id: browserAccountId() });
 }
 const hydratedSnapshot = () => true;
@@ -433,6 +434,10 @@ access: ExplorerAccess;
   // it once per expired URL instead of re-signing every visible question on a timer, which
   // would spend the daily signed-asset allowance on images that already loaded.
   const resignedExpiryRef = useRef(new Map<string, number>());
+  // Questions whose still-valid link failed and already got their one automatic re-sign.
+  const resignedAfterErrorRef = useRef(new Set<string>());
+  // Signed links whose load failure was already handled (each page image reports its own).
+  const handledFailedAssetsRef = useRef(new WeakSet<SignedAsset>());
   const [savedIds, setSavedIds] = useState(new Set(studyState.savedIds));
   const [studyStateLoaded, setStudyStateLoaded] = useState(false);
   const [attemptedIds, setAttemptedIds] = useState(new Set(studyState.attemptedIds));
@@ -1648,13 +1653,15 @@ access: ExplorerAccess;
     if (bank) resetFreeAssetRecovery(bank, catalogQuestions
       .filter((question) => question.bankSlug === bank && isPreviewQuestion(bank, question.id) && failedAssetKeys.has(signedAssetKey(question.id, "question")))
       .map((question) => ({ questionId: question.id, kind: "question" as const })));
+    resignedAfterErrorRef.current.clear();
     setAssetError("");
     setFailedAssetKeys(new Set());
     setAssetEpoch(Date.now());
   };
 
   const markAnswerAssetFailed = (questionId: string, asset: SignedAsset | undefined) => {
-    if (!scopeIsCurrent() || !asset) return;
+    if (!scopeIsCurrent() || !asset || handledFailedAssetsRef.current.has(asset)) return;
+    handledFailedAssetsRef.current.add(asset);
     const publicLinkFailed = isFreePublicAssetUrl(asset.urls[0]);
     // Attribute the failed host before removing the link. Public links retain automatic fallback.
     trackAssetLoadFailure(bank ?? "unknown", questionId, "answer", publicLinkFailed ? "public_fallback" : "failed", asset.urls[0]);
@@ -1669,31 +1676,45 @@ access: ExplorerAccess;
     });
   };
 
-  const markQuestionAssetFailed = (questionId: string) => {
-    if (!scopeIsCurrent()) return;
+  const markQuestionAssetFailed = (questionId: string, asset: SignedAsset | undefined) => {
+    // Every page of a question shares one link and fails with it: only the first error counts.
+    // Before this, page 2 of an expired link marked the question failed while page 1 re-signed it.
+    if (!scopeIsCurrent() || !asset || handledFailedAssetsRef.current.has(asset)) return;
+    handledFailedAssetsRef.current.add(asset);
     const key = signedAssetKey(questionId, "question");
-    const expiredAt = lapsedSignedAssetExpiry(signedAssets.get(key));
-    const retrying = expiredAt !== undefined && resignedExpiryRef.current.get(key) !== expiredAt;
+    const url = asset.urls[0];
+    const expiredAt = lapsedSignedAssetExpiry(asset);
+    const expiredRetry = expiredAt !== undefined && resignedExpiryRef.current.get(key) !== expiredAt;
     // A failed public free link re-queues only this question for transient signed rescue;
     // other questions keep their public links unless a second one fails (host unreachable).
-    const publicLinkFailed = Boolean(bank && isFreePublicAssetUrl(signedAssets.get(key)?.urls[0]));
-    trackAssetLoadFailure(bank ?? "unknown", questionId, "question", retrying ? "expired_resign" : publicLinkFailed ? "public_fallback" : "failed", signedAssets.get(key)?.urls[0]);
+    const publicLinkFailed = Boolean(bank && isFreePublicAssetUrl(url));
+    // A valid link can still fail once (dropped connection, tab waking from sleep): sign it again before giving up.
+    const errorRetry = !expiredRetry && !publicLinkFailed && !resignedAfterErrorRef.current.has(key);
+    trackAssetLoadFailure(bank ?? "unknown", questionId, "question", expiredRetry ? "expired_resign" : publicLinkFailed ? "public_fallback" : errorRetry ? "error_resign" : "failed", url);
     if (bank && publicLinkFailed) preferSignedFreeAssets(bank, { questionId, kind: "question" });
-    if (bank) forgetAsset(bank, key, signedAssets.get(key)?.urls[0] ?? "");
+    if (bank) forgetAsset(bank, key, url ?? "");
     setSignedAssets((current) => {
+      if (current.get(key) !== asset) return current;
       const next = new Map(current);
       next.delete(key);
       return next;
     });
+    // Dropping the entry puts the question back in the signing queue.
     if (publicLinkFailed) return;
-    if (retrying) {
-      // Dropping the stale entry puts the question back in the signing queue.
+    if (expiredRetry) {
       resignedExpiryRef.current.set(key, expiredAt);
+      return;
+    }
+    if (errorRetry) {
+      resignedAfterErrorRef.current.add(key);
       return;
     }
     setFailedAssetKeys((current) => new Set(current).add(key));
     setAssetError("Some question images could not load.");
   };
+
+  // Retry stays while any shown question is still failed; another question's successful signing can't clear it.
+  const showsAssetRetry = Boolean(assetError) || shownQuestions.some((question) => failedAssetKeys.has(signedAssetKey(question.id, "question")));
 
   const updateStudyState = async (questionId: string, action: "save" | "unsave" | "attempt") => {
     if (!scopeIsCurrent() || !bank || !resolvedAccess.authenticated) return;
@@ -2003,7 +2024,7 @@ access: ExplorerAccess;
 
 
       {indexError && <div className="access-notice" role="alert"><span>{indexError}</span><button className="text-button" type="button" onClick={() => { setIndexError(""); setIndexLoaded(false); setIndexAttempt((attempt) => attempt + 1); }}>Retry question index</button></div>}
-      {assetError && <div className="access-notice" role="alert"><span>{assetError}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
+      {showsAssetRetry && <div className="access-notice" role="alert"><span>{assetError || "Some question images could not load."}</span><button className="text-button" type="button" onClick={retryQuestionAssets}>Retry images</button></div>}
       {studyError && <div className="access-notice" role="alert">{studyError}</div>}
       {unseenOnly && !studyKnown && (studyFailed
         ? <div className="access-notice" role="alert"><span>We couldn&apos;t load what you&apos;ve practised, so &ldquo;Not practised yet&rdquo; can&apos;t filter yet.</span><button className="text-button" type="button" onClick={() => { setStudyFailed(false); setStudyError(""); setStudyAttempt((attempt) => attempt + 1); }}>Retry</button></div>
@@ -2083,7 +2104,7 @@ access: ExplorerAccess;
               const unlocked = resolvedAccess.bankAccess || isPreviewQuestion(question.bankSlug, question.id);
               const questionAsset = signedAssets.get(signedAssetKey(question.id, "question"));
               const answerAsset = signedAssets.get(signedAssetKey(question.id, "answer"));
-              return <Fragment key={question.id}><QuestionCard question={question} notesLink={notesLinkFor(notesLinks, question)} notesLesson={notesCardLesson(notesCard, notesLinkFor(notesLinks, question)?.href)} notesTone={notesTone} sentViews={sentUpgradeViews} fullPaperHref={fullPaperQuestionHref(fullPaperHrefs, question.id, question.number)} unlocked={unlocked} authenticated={resolvedAccess.authenticated} localPreview={localPreview} scopeIsCurrent={scopeIsCurrent} freeAnswer={!localPreview && isPreviewQuestion(question.bankSlug, question.id)} priority={index === 0} questionAsset={isSignedAssetFresh(questionAsset, assetEpoch) ? questionAsset : undefined} answerAsset={isSignedAssetFresh(answerAsset, assetEpoch) ? answerAsset : undefined} onQuestionAssetError={() => markQuestionAssetFailed(question.id)} onAnswerAssetError={() => markAnswerAssetFailed(question.id, answerAsset)} onAnswerAsset={(asset) => {
+              return <Fragment key={question.id}><QuestionCard question={question} notesLink={notesLinkFor(notesLinks, question)} notesLesson={notesCardLesson(notesCard, notesLinkFor(notesLinks, question)?.href)} notesTone={notesTone} sentViews={sentUpgradeViews} fullPaperHref={fullPaperQuestionHref(fullPaperHrefs, question.id, question.number)} unlocked={unlocked} authenticated={resolvedAccess.authenticated} localPreview={localPreview} scopeIsCurrent={scopeIsCurrent} freeAnswer={!localPreview && isPreviewQuestion(question.bankSlug, question.id)} priority={index === 0} questionAsset={isSignedAssetFresh(questionAsset, assetEpoch) ? questionAsset : undefined} answerAsset={isSignedAssetFresh(answerAsset, assetEpoch) ? answerAsset : undefined} onQuestionAssetError={() => markQuestionAssetFailed(question.id, questionAsset)} onAnswerAssetError={() => markAnswerAssetFailed(question.id, answerAsset)} onAnswerAsset={(asset) => {
                 if (!scopeIsCurrent()) return;
                 setSignedAssets((current) => new Map(current).set(signedAssetKey(question.id, "answer"), asset));
                 if (asset.details) setCatalogQuestions((current) => current.map((item) => item.id === question.id ? mergeQuestionRichDetails(item, asset.details!) : item));
@@ -2225,6 +2246,14 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
   locked?: { title: string; body: string; href: string; onClick: () => void };
 }) {
   const [answerOpen, setAnswerOpen] = useState(false);
+  // The enlarged question: the width it has on the page when opened, so the zoom % is relative to it.
+  const [zoom, setZoom] = useState<{ pageWidth: number; startPage: number } | null>(null);
+  const questionImagesRef = useRef<HTMLDivElement>(null);
+  const openZoom = (via: "icon" | "image", startPage = 0) => {
+    if (!questionAsset) return;
+    trackProductEvent("question_image_zoom", { bank: question.bankSlug, question_id: question.id, via });
+    setZoom({ pageWidth: questionImagesRef.current?.querySelector("img")?.getBoundingClientRect().width ?? 0, startPage });
+  };
   const [solutionOpen, setSolutionOpen] = useState(false);
   const [answerLoading, setAnswerLoading] = useState(false);
   const [answerError, setAnswerError] = useState("");
@@ -2353,14 +2382,25 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         // CBSE: one theory paper per subject (Class 10 Maths' level is its tab), printed as sets: cite the set once.
         ? <><span>Question {question.number}</span>{question.zone && <span>Set {question.zone}</span>}</>
         : <><span>Paper {question.paper}</span><span>Question {question.number}</span>{question.component && <span>Component {question.component}</span>}{question.zone && <span>{question.zone}</span>}</>}{question.marks !== null && <span>{question.marks} {question.marks === 1 ? "mark" : "marks"}</span>}</div>{unlocked && selectable && <label className="pdf-select"><input aria-label={`Add question ${question.number} to PDF`} type="checkbox" checked={selected} onChange={onSelect} /> Add to PDF</label>}</header>
-      <div className="question-topic"><strong>{formatPublicLabel(question.bankSlug === "igcse" || question.bankSlug === "igcse-additional" ? formatMathsPickerLabel(question.bankSlug, question.primaryTopic) : question.primaryTopic)}</strong>{displayedQuestionSubtopics(question).slice(0, 4).map((topic) => <span key={topic}>{formatPublicLabel(question.bankSlug === "igcse" || question.bankSlug === "igcse-additional" ? formatMathsPickerLabel(question.bankSlug, topic) : topic)}</span>)}</div>
-      {unlocked ? <div className="question-images">{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={question.imageSizes?.[index + 1]} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
+      <div className="question-topic"><strong>{formatPublicLabel(question.bankSlug === "igcse" || question.bankSlug === "igcse-additional" ? formatMathsPickerLabel(question.bankSlug, question.primaryTopic) : question.primaryTopic)}</strong>{displayedQuestionSubtopics(question).slice(0, 4).map((topic) => <span key={topic}>{formatPublicLabel(question.bankSlug === "igcse" || question.bankSlug === "igcse-additional" ? formatMathsPickerLabel(question.bankSlug, topic) : topic)}</span>)}{unlocked && questionAsset ? <button type="button" className="question-zoom-open" aria-label={`Enlarge question ${question.number}`} title="Enlarge" onClick={() => openZoom("icon")}><MagnifyingGlassPlus weight="bold" aria-hidden="true" /></button> : null}</div>
+      {unlocked ? <div ref={questionImagesRef} className="question-images" data-zoomable={questionAsset ? "" : undefined} onClick={(event) => {
+        const target = event.target as HTMLElement;
+        if (target.tagName !== "IMG") return;
+        // Each page is one child of the images box (a crop may wrap its img), so the tapped page opens in view.
+        const page = [...event.currentTarget.children].findIndex((child) => child.contains(target));
+        openZoom("image", Math.max(0, page));
+      }}>{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={question.imageSizes?.[index + 1]} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
       <div className="question-actions">
         <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && <span className="muted" role="alert">{answerError}</span>}{explanationError && <span className="muted" role="alert">{explanationError}</span>}</div>
         <div className="source-links"><ResultBadge result={result} attempted={attempted} />{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
       </div>
       {answerOpen && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
       {explanationOpen && explanation && <div className="answer-panel explanation-panel"><p className="answer-panel-label">Explanation</p><ExplanationPanel explanation={explanation} revise={notesLink} />{onGrade && !answerOpen && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
+      {/* Stays open while a failed or expired link is signed again: blank pages, then the new images at the same zoom. */}
+      {zoom ? <QuestionImageZoom bankSlug={question.bankSlug} questionId={question.id} label={`Question ${question.number}, enlarged`} pageWidth={zoom.pageWidth} startPage={zoom.startPage} onClose={() => setZoom(null)}
+        images={questionAsset
+          ? questionAsset.urls.map((src, index) => ({ src, crop: questionAsset.displayCrops?.[index], size: questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index], alt: `Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}` }))
+          : Array.from({ length: Math.max(1, question.questionImageCount) }, (_, index) => ({ src: "", size: question.imageSizes?.[index], alt: `Original question ${question.number}${question.questionImageCount > 1 ? ` page ${index + 1}` : ""}` }))} /> : null}
     </article>
   );
 }
