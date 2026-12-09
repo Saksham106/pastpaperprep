@@ -1,0 +1,47 @@
+/* Corner card: floats above the Ask Pepper button, never moves the notes. */
+.card {
+  position: fixed;
+  z-index: 56;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 64px);
+  width: min(340px, calc(100vw - 24px));
+  padding: 18px 18px 16px;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgb(16 24 40 / .16);
+  animation: rise 240ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.kicker { margin: 0 0 8px; color: var(--burgundy); font: 700 .7rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.title { margin: 0 0 6px; padding-right: 24px; font: 400 1.3rem/1.2 var(--font-serif); }
+.line { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.signin { color: var(--cobalt-strong); font-size: .9rem; font-weight: 700; }
+.signin:hover { color: var(--burgundy); }
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.close:hover { color: var(--ink); background: var(--paper); }
+.card a:focus-visible, .close:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .card { left: 12px; right: 12px; width: auto; }
+}
+@keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+@media print { .card { display: none; } }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { NotesSignupPrompt } from "@/components/course-notes/NotesSignupPrompt";
 import type { NoteTopic, NotesSubject } from "@/lib/revision-notes";
 
 const SITE_URL = "https://pastpaperprep.com";
@@ -79,6 +80,7 @@ export function RevisionNotesTopic({ subject, topic, links }: { subject: NotesSu
             {next ? <Link href={`${base}/${next.slug}`}>{next.topic} →</Link> : <Link href={base}>All topics</Link>}
           </nav>
         </div>
+        <NotesSignupPrompt key={topic.slug} course={subject.subjectSlug} />
       </article>
     </div>
   );

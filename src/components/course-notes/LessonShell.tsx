@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { readStoredLevel, useNotesLevel } from "./LevelSwitch";
 import { LessonItemContext, useCourse } from "./notes-context";
+import { NotesSignupPrompt } from "./NotesSignupPrompt";
 import { trackLessonView } from "./track";
 import styles from "./course-notes.module.css";
 
@@ -23,6 +24,7 @@ export function LessonShell({ topic, lesson, children }: { topic: number; lesson
     <LessonItemContext.Provider value={lesson}>
       <div className={`${styles.lessonPage} shell`} data-view={course.levels.labels[level]} data-base-view={level === "base" ? "" : undefined} style={{ "--tone": `var(--t${topic})`, "--tone-ink": `var(--t${topic}-ink)` } as CSSProperties}>
         {children}
+        {lesson ? <NotesSignupPrompt key={lesson} course={course.slug} lesson={lesson} /> : null}
       </div>
     </LessonItemContext.Provider>
   );
