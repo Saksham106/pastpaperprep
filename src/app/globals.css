@@ -1911,7 +1911,8 @@ main { min-height: 72vh; }
 .pricing-option[data-plan-tone="premium"] { --plan-accent: #7f293a; --plan-soft: #f3e5df; }
 .plan-art { position: absolute; z-index: -1; right: -18px; bottom: -4px; width: 68%; height: 220px; object-fit: cover; object-position: center; opacity: .2; mix-blend-mode: multiply; filter: grayscale(1) sepia(.2) contrast(.92); mask-image: linear-gradient(135deg, transparent 0%, #000 54%, #000 100%); -webkit-mask-image: linear-gradient(135deg, transparent 0%, #000 54%, #000 100%); pointer-events: none; }
 .pricing-option .plan-art { z-index: 0; }
-.pricing-option > *:not(.plan-art) { position: relative; z-index: 1; }
+/* Not the parent-pay sheet: a <dialog> must keep its own fixed position. */
+.pricing-option > *:not(.plan-art):not(dialog) { position: relative; z-index: 1; }
 
 .auth-page { grid-template-columns: 1fr; justify-items: center; }
 .auth-page .auth-card { width: min(460px, 100%); padding: 34px; border-left: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); }
@@ -1965,7 +1966,8 @@ main { min-height: 72vh; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
   pointer-events: none;
 }
-.pricing-option > *:not(.plan-art) { position: relative; z-index: 1; }
+/* Not the parent-pay sheet: a <dialog> must keep its own fixed position. */
+.pricing-option > *:not(.plan-art):not(dialog) { position: relative; z-index: 1; }
 
 .auth-layout {
   min-height: calc(100dvh - 68px);
@@ -2294,7 +2296,7 @@ main { min-height: 72vh; }
 .pricing-page .pricing-plan-engraving-builder { opacity: .11; }
 .pricing-page .pricing-plan-engraving-all { opacity: .11; }
 .pricing-page .pricing-option > .pricing-plan-engraving { position: absolute; z-index: 0; }
-.pricing-page .pricing-option > :not(.pricing-plan-engraving) { position: relative; z-index: 1; }
+.pricing-page .pricing-option > :not(.pricing-plan-engraving):not(dialog) { position: relative; z-index: 1; }
 .pricing-page .pricing-option-popular > .pricing-option-heading { position: static; }
 .pricing-page .pricing-option .custom-bundle-selection-note,
 .pricing-page .pricing-option-popular .plan-description,

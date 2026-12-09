@@ -31,8 +31,6 @@ export function ParentPayLink({ selection, plan }: { selection: Selection; plan:
   const [created, setCreated] = useState<Created | null>(null);
   const [copied, setCopied] = useState(false);
   const [existing, setExisting] = useState<Existing | null>(null);
-  // Only offered while the account has never had the 3-day practice pass (the server decides who gets one).
-  const [trialOffer, setTrialOffer] = useState(false);
 
   function open() {
     setError(null);
@@ -41,10 +39,7 @@ export function ParentPayLink({ selection, plan }: { selection: Selection; plan:
     if (!created) {
       fetch("/api/parent-pay/link", { cache: "no-store" })
         .then((response) => response.ok ? response.json() : null)
-        .then((body: (Existing & { enabled?: boolean; passUsed?: boolean }) | null) => {
-          setExisting(body?.enabled && (body.link || body.pass) ? { link: body.link, pass: body.pass } : null);
-          setTrialOffer(Boolean(body?.enabled && body.passUsed === false));
-        })
+        .then((body: (Existing & { enabled?: boolean }) | null) => setExisting(body?.enabled && (body.link || body.pass) ? { link: body.link, pass: body.pass } : null))
         .catch(() => undefined);
     }
     trackProductEvent("parent_pay_open", { plan: selection?.productId ?? "none" });
@@ -134,7 +129,8 @@ export function ParentPayLink({ selection, plan }: { selection: Selection; plan:
             <button type="button" className={styles.quiet} onClick={() => create(false)} disabled={busy}>Copy link instead</button>
           </div>
           {error ? <p className={styles.error} role="alert">{error}</p> : null}
-          <p className={styles.fine}>They pay by card, no account needed.{trialOffer ? " You get 3 days of practice meanwhile." : ""}</p>
+          {/* The 3-day practice pass is shown once the server has granted it, never promised up front. */}
+          <p className={styles.fine}>They pay by card, no account needed.</p>
         </> : <p className={styles.fine}>Pick your banks first.</p>}
       </>}
     </dialog>
