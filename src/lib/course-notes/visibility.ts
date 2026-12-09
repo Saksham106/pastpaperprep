@@ -34,6 +34,9 @@ export const IB_BIOLOGY_NOTES_HREF = `/revision-notes/${ibBiologyJson.slug}`;
 /** The IB Economics notes, linked from the footer and the IB hub. */
 export const IB_ECONOMICS_NOTES_HREF = `/revision-notes/${ibEconomicsJson.slug}`;
 
+/** The IB Computer Science notes, linked from the footer and the IB hub. */
+export const IB_COMPUTER_SCIENCE_NOTES_HREF = `/revision-notes/${ibComputerScienceJson.slug}`;
+
 /** The IGCSE Physics 0625 notes, linked from the footer and the Cambridge IGCSE hub. */
 export const IGCSE_PHYSICS_NOTES_HREF = `/revision-notes/${igcsePhysics0625Json.slug}`;
 
@@ -66,6 +69,9 @@ export const ibBiologyNotesVisible = (): boolean => courseNotesVisible(ibBiology
 
 /** True once the IB Economics course is visible (the footer and IB hub link to it). */
 export const ibEconomicsNotesVisible = (): boolean => courseNotesVisible(ibEconomicsJson.slug);
+
+/** True once the IB Computer Science course is visible (the footer and IB hub link to it). */
+export const ibComputerScienceNotesVisible = (): boolean => courseNotesVisible(ibComputerScienceJson.slug);
 
 /** True once the IGCSE Physics 0625 course is visible (the footer and Cambridge IGCSE hub link to it). */
 export const igcsePhysicsNotesVisible = (): boolean => courseNotesVisible(igcsePhysics0625Json.slug);

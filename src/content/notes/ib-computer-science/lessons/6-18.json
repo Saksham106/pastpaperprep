@@ -605,7 +605,7 @@
         },
         {
           "type": "text",
-          "text": "Every line read is a string, so convert it with `int(line)` (Java: `Integer.parseInt(line)`) before comparing it with a number. Python's `int()` ignores the trailing newline; Java's `nextLine()` and `readLine()` don't include one."
+          "text": "Every line read is a string, so convert it with `int(line)` (Java: `Integer.parseInt(line.trim())`) before comparing it with a number. Python's `int()` ignores spaces and the newline around the number; Java's `parseInt` rejects spaces, so `trim()` them first. The line written out is still the original."
         },
         {
           "type": "example",
@@ -661,7 +661,7 @@
           "type": "code",
           "id": "code-copy-passes",
           "python": "def copy_passes(source, target, pass_mark):\n    reader = open(source, \"r\")\n    writer = open(target, \"w\")\n    count = 0\n    line = reader.readline()\n    while line != \"\":\n        if int(line) >= pass_mark:\n            writer.write(line.rstrip(\"\\n\") + \"\\n\")\n            count = count + 1\n        line = reader.readline()\n    reader.close()\n    writer.close()\n    return count",
-          "java": "public static int copyPasses(String source, String target, int passMark) throws IOException {\n    Scanner reader = new Scanner(new File(source));\n    FileWriter writer = new FileWriter(target);\n    int count = 0;\n    while (reader.hasNextLine()) {\n        String line = reader.nextLine();\n        if (Integer.parseInt(line) >= passMark) {\n            writer.write(line + \"\\n\");\n            count = count + 1;\n        }\n    }\n    reader.close();\n    writer.close();\n    return count;\n}",
+          "java": "public static int copyPasses(String source, String target, int passMark) throws IOException {\n    Scanner reader = new Scanner(new File(source));\n    FileWriter writer = new FileWriter(target);\n    int count = 0;\n    while (reader.hasNextLine()) {\n        String line = reader.nextLine();\n        if (Integer.parseInt(line.trim()) >= passMark) {\n            writer.write(line + \"\\n\");\n            count = count + 1;\n        }\n    }\n    reader.close();\n    writer.close();\n    return count;\n}",
           "caption": "Answer to the example above: copies every passing score to a new file."
         },
         {
@@ -837,7 +837,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Lines read from a file are strings: convert with `int(line)` or `Integer.parseInt(line)` before comparing with a number."
+          "text": "Lines read from a file are strings: convert with `int(line)` or `Integer.parseInt(line.trim())` before comparing with a number."
         }
       ]
     }

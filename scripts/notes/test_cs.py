@@ -63,6 +63,16 @@ def test_base_checks_the_sign():
     wrong("base", "128 + 64 + 16 + 2 + 2", "211", base=10)
 
 
+def test_base_reads_a_sign_spaced_off_by_tex():
+    wrong("base", "128 + 64 + 16 + 2 + 1", r"$-\,211$", base=10)
+    wrong("base", "128 + 64 + 16 + 2 + 1", r"So $1101\,0011_2 = -\,211$", base=10)
+    wrong("base", "128 + 64 + 16 + 2 + 1", r"$= {-}211$", base=10)
+    wrong("base", "128 + 64 + 16 + 2 + 1", "The value is − 211", base=10)
+    wrong("base", "11*16 + 6", r"$-\;B6_{16}$", base=16)
+    passes("base", "256 - 45", r"$256 - 45 = 211$", base=10)  # a subtraction, then the answer
+    passes("base", "256 - 45", r"$256 -\, 45 = 211$", base=10)
+
+
 def test_base_needs_a_marked_answer_in_prose():
     fails(lambda: passes("base", "2*91", "The answer is 10110110 in binary", base=2), ValueError)
 

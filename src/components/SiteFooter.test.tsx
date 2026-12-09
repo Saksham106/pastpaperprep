@@ -121,6 +121,20 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "IB Biology notes" })).toHaveAttribute("href", "/revision-notes/ib-biology");
   });
 
+  it("links the IB Computer Science notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "ib-computer-science");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IB Computer Science notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IB Computer Science notes" })).toHaveAttribute("href", "/revision-notes/ib-computer-science");
+  });
+
   it("shows no cookie settings control while there is no consent banner", () => {
     render(<SiteFooter />);
     expect(screen.queryByRole("button", { name: "Cookie settings" })).not.toBeInTheDocument();
