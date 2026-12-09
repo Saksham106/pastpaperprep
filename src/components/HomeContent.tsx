@@ -18,16 +18,30 @@ import { ShellUpgradeLink } from "@/components/shell/ShellUpgradeLink";
 /** One row in "Your subjects", built on the server. */
 export type HomeSubject = { slug: BankSlug; name: string; tone: CourseTone; status: string; topicsHref: string; notesHref: string | null };
 
+/** Streamed per practised subject: "Last: topic · when", and that topic for the row's Practise link. */
+export type SubjectLineData = { text: string; href?: string };
+type SubjectLines = Promise<Record<string, SubjectLineData>>;
+
+/** A row's second line: the last topic practised once the streamed lines arrive, its years (or free years) until then. */
+function SubjectLine({ status, slug, lines }: { status: string; slug: string; lines: SubjectLines }) {
+  return <span>{use(lines)[slug]?.text ?? status}</span>;
+}
+
+/** A row's Practise button. */
+function PractiseLink({ subject, href, onOpen }: { subject: HomeSubject; href: string; onOpen: () => void }) {
+  return <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={href} aria-label={`Practise ${subject.name}`} onClick={onOpen}>Practise</IntentPrefetchLink>;
+}
+
+/** Practise opens the topic the row's "Last:" names once the lines arrive; the subject's topics until then. */
+function StreamedPractiseLink({ subject, lines, onOpen }: { subject: HomeSubject; lines: SubjectLines; onOpen: () => void }) {
+  return <PractiseLink subject={subject} href={use(lines)[subject.slug]?.href ?? subject.topicsHref} onOpen={onOpen} />;
+}
+
 /**
  * The signed-in dashboard: the "For you" strip (Continue first), the student's subjects with their places, and a plan
  * line for free accounts. A student with no subjects yet gets the subject picker instead, so it is never empty and
  * never lists subjects twice.
  */
-/** A row's second line: the last topic practised once the streamed lines arrive, its years (or free years) until then. */
-function SubjectLine({ status, slug, lines }: { status: string; slug: string; lines: Promise<Record<string, string>> }) {
-  return <span>{use(lines)[slug] ?? status}</span>;
-}
-
 export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, newBanks, announcements, tones, practice, lines }: {
   subjects: HomeSubject[];
   shell: ShellState;
@@ -37,8 +51,8 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
   announcements: Omit<DashboardAnnouncementProps, "tones" | "practice">;
   tones: Record<string, CourseTone>;
   practice?: Promise<PracticeStrip | null>;
-  /** Streamed "Last: topic · when" lines by bank, for practised subjects in the plan. */
-  lines?: Promise<Record<string, string>>;
+  /** Streamed "Last: topic · when" lines (and that topic's link) by bank, for practised subjects in the plan. */
+  lines?: SubjectLines;
 }) {
   const paperLinks = usePaperLinks();
   const upgrade = shellUpgrade(shell, "dashboard");
@@ -69,7 +83,9 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
                   <div className="home-subject-actions">
                     {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} data-slot="notes" href={subject.notesHref} aria-label={`Notes for ${subject.name}`} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
                     {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} data-slot="papers" href={papers.href} aria-label={`Past papers for ${subject.name}`} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
-                    <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} aria-label={`Practise ${subject.name}`} onClick={() => open(subject.slug, "topics")}>Practise</IntentPrefetchLink>
+                    {lines
+                      ? <Suspense fallback={<PractiseLink subject={subject} href={subject.topicsHref} onOpen={() => open(subject.slug, "topics")} />}><StreamedPractiseLink subject={subject} lines={lines} onOpen={() => open(subject.slug, "topics")} /></Suspense>
+                      : <PractiseLink subject={subject} href={subject.topicsHref} onOpen={() => open(subject.slug, "topics")} />}
                   </div>
                 </li>
               );

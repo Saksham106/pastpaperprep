@@ -6,7 +6,8 @@ vi.mock("server-only", () => ({}));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 
 import { BANK_CATALOG } from "@/lib/catalog";
-import { bankProgress, loadIndexQuestions, loadPracticePreferences, loadPracticeRows, loadPracticeRowsOrThrow, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
+import { summarizePractice } from "@/lib/practice-progress";
+import { bankContinue, bankProgress, loadIndexQuestions, practisedTopic, loadPracticePreferences, loadPracticeRows, loadPracticeRowsOrThrow, type PracticeReader, type PreferencesReader } from "@/lib/practice-progress-server";
 
 function reader(pages: Array<{ data: unknown[] | null; error: unknown }>) {
   const ranges: Array<[number, number]> = [];
@@ -63,6 +64,27 @@ describe("bankProgress on real banks", () => {
     const covered = progress!.topics.reduce((sum, row) => sum + row.total, 0);
     expect(progress!.topics.length).toBeGreaterThan(2);
     expect(covered).toBeGreaterThanOrEqual(progress!.questionCount * 0.8);
+  });
+});
+
+describe("Continue and the subject row agree", () => {
+  it("both follow a graded revisit of an older topic, not the last first reveal", async () => {
+    const questions = await loadIndexQuestions("ib-hl");
+    const listed = questions.filter((question) => !/earlier syllabus|needing section review/i.test(question.primaryTopic));
+    const first = listed[0];
+    const other = listed.find((question) => question.primaryTopic !== first.primaryTopic)!;
+    const at = (iso: string) => new Date(iso);
+    const summary = summarizePractice([
+      { bank: "ib-hl", questionId: first.id, at: at("2026-12-01T09:00:00Z") },
+      { bank: "ib-hl", questionId: other.id, at: at("2026-12-01T09:10:00Z") },
+      { bank: "ib-hl", questionId: first.id, at: at("2026-12-01T09:20:00Z") },
+    ], { now: at("2026-12-01T12:00:00Z") });
+    const ids = summary.banks[0].questionIds;
+    const topic = await practisedTopic("ib-hl", ids);
+    expect(topic).toBeTruthy();
+    expect(topic).not.toBe(await practisedTopic("ib-hl", [other.id]));
+    expect((await bankContinue("ib-hl", ids, true))?.target.topic).toBe(topic);
+    expect((await bankProgress("ib-hl", ids))?.lastTopic).toBe(topic);
   });
 });
 

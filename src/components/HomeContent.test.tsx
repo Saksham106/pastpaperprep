@@ -9,7 +9,7 @@ vi.mock("@/components/shell/shell-state", () => ({ seedShellState: (...args: unk
 // The strip has its own tests; here it stands in as one block.
 vi.mock("@/components/DashboardAnnouncement", () => ({ DashboardAnnouncement: () => <aside aria-label="For you" />, DashboardAnnouncementWithPractice: () => <aside aria-label="For you" /> }));
 
-import { HomeContent, type HomeSubject } from "@/components/HomeContent";
+import { HomeContent, type HomeSubject, type SubjectLineData } from "@/components/HomeContent";
 import { BANKS, type BankSlug } from "@/lib/banks";
 
 const subjects: HomeSubject[] = [
@@ -45,17 +45,22 @@ describe("HomeContent", () => {
   });
 
   it("swaps a practised subject's years for its last topic, and keeps free years", async () => {
-    let resolve!: (lines: Record<string, string>) => void;
-    const lines = new Promise<Record<string, string>>((done) => { resolve = done; });
+    let resolve!: (lines: Record<string, SubjectLineData>) => void;
+    const lines = new Promise<Record<string, SubjectLineData>>((done) => { resolve = done; });
     await act(async () => {
       render(<HomeContent subjects={subjects} shell={{ subjects: [], plan: "paid", offer: null, name: null }} accessibleBanks={["igcse" as BankSlug]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} lines={lines} />);
     });
     const rows = () => within(screen.getByRole("region", { name: "Your subjects" })).getAllByRole("listitem");
     // Years until the lines arrive.
     expect(within(rows()[0]).getByText("2016–2026")).toBeInTheDocument();
-    await act(async () => { resolve({ igcse: "Last: Algebra · today" }); });
+    const practise = (row: number) => within(rows()[row]).getByRole("link", { name: /^Practise/ });
+    expect(practise(0)).toHaveAttribute("href", "/banks/igcse");
+    await act(async () => { resolve({ igcse: { text: "Last: Algebra · today", href: "/banks/igcse?topic=Algebra" } }); });
     expect(await within(rows()[0]).findByText("Last: Algebra · today")).toBeInTheDocument();
+    // Practise opens the topic the line names; a subject without a line keeps its own link.
+    expect(practise(0)).toHaveAttribute("href", "/banks/igcse?topic=Algebra");
     expect(within(rows()[1]).getByText("Free: 2019–2020")).toBeInTheDocument();
+    expect(practise(1)).toHaveAttribute("href", "/banks/ib-chemistry-hl?free=1");
   });
 
   it("sends a pass or grant without every subject to support, and All Access to Pepper credits", () => {

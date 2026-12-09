@@ -250,6 +250,21 @@ describe("continueTarget", () => {
     expect(continueTarget("ib-hl", bank, topics, ["a1", "a2", "s1", "c1", "c2", "c3"], all)).toMatchObject({ topic: "Calculus", done: 3, total: 3, unseenLeft: false });
   });
 
+  it("continues where the latest event was: Calculus, Functions, then a graded Calculus revisit", () => {
+    const fq = [pq("c1", "Calculus"), pq("c2", "Calculus"), pq("f1", "Functions"), pq("f2", "Functions")];
+    const at = (iso: string) => new Date(iso);
+    const summary = summarizePractice([
+      { bank: "ib-hl", questionId: "c1", at: at("2026-12-01T09:00:00Z") },
+      { bank: "ib-hl", questionId: "f1", at: at("2026-12-01T09:10:00Z") },
+      // practice_results row: a Yes / Partly / No on the first Calculus question.
+      { bank: "ib-hl", questionId: "c1", at: at("2026-12-01T09:20:00Z") },
+    ], { now: at("2026-12-01T12:00:00Z") });
+    const [entry] = summary.banks;
+    expect(entry.questionIds).toEqual(["f1", "c1"]);
+    expect(summary.last?.questionId).toBe("c1");
+    expect(continueTarget("ib-hl", fq, ["Calculus", "Functions"], entry.questionIds, all)).toMatchObject({ topic: "Calculus", done: 1, total: 2, unseenLeft: true });
+  });
+
   it("keeps the last question's route (Core/Extended) for the counts and the link", () => {
     const routed = [pq("e1", "Algebra", "extended"), pq("e2", "Algebra", "extended"), pq("k1", "Algebra", "core"), pq("b1", "Algebra", "both")];
     expect(continueTarget("igcse", routed, ["Algebra"], ["e1"], all)).toMatchObject({ route: "extended", done: 1, total: 3 });
@@ -303,6 +318,6 @@ describe("subject row line", () => {
       { bank: "igcse", questionId: "q2", at: at("2026-11-29T10:00:00Z") },
       { bank: "igcse", questionId: "q1", at: at("2026-11-30T10:00:00Z") },
     ], { now: at("2026-12-01T10:00:00Z") });
-    expect(summary.banks[0]).toMatchObject({ questionIds: ["q1", "q2"], lastQuestionId: "q1", lastDay: "2026-11-30" });
+    expect(summary.banks[0]).toMatchObject({ questionIds: ["q2", "q1"], count: 2, lastDay: "2026-11-30" });
   });
 });

@@ -59,19 +59,25 @@ export async function dashboardPractice(userId: string, includedBanks: readonly 
   }
 }
 
+export type SubjectLine = { text: string; href?: string };
+
 /**
  * "Your subjects" row lines for the given banks the student has practised: the topic last practised there and when
- * ("Last: Algebra · today"). Banks not practised yet, or any read failure, get no line and keep their years.
+ * ("Last: Algebra · today"), and that topic for the row's Practise link. Banks not practised yet, or any read failure,
+ * get no line and keep their years.
  */
-export async function dashboardSubjectLines(userId: string, banks: readonly BankSlug[]): Promise<Record<string, string>> {
+export async function dashboardSubjectLines(userId: string, banks: readonly BankSlug[]): Promise<Record<string, SubjectLine>> {
   try {
     const snapshot = await practiceSnapshot(userId);
     if (!snapshot) return {};
     const { summary } = snapshot;
     const practised = summary.banks.filter((entry) => banks.includes(entry.bank as BankSlug));
     const lines = await Promise.all(practised.map(async (entry) => {
-      const topic = entry.lastQuestionId ? await practisedTopic(entry.bank, entry.lastQuestionId) : null;
-      return [entry.bank, lastPractisedLine(topic, entry.lastDay, summary.today)] as const;
+      // Same latest-event order as Continue, so the row and the pinned card name the same topic.
+      const topic = await practisedTopic(entry.bank, entry.questionIds);
+      const line: SubjectLine = { text: lastPractisedLine(topic, entry.lastDay, summary.today) };
+      if (topic) line.href = nextQuestionHref(entry.bank, topic, { review: true });
+      return [entry.bank, line] as const;
     }));
     return Object.fromEntries(lines);
   } catch {

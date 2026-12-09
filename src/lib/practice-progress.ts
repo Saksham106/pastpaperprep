@@ -46,8 +46,11 @@ export type PracticeSummary = {
   weekday: number;
   daysSinceLast: number | null;
   last: { bank: string; questionId: string; day: string } | null;
-  /** Banks by most recent practice; `lastQuestionId` is the latest event's question (a revisit counts). */
-  banks: { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[]; lastQuestionId?: string }[];
+  /**
+   * Banks by most recent practice. `questionIds` lists each practised question once, ordered by its latest event (a
+   * graded revisit moves it to the end), so the last one is where the student most recently was.
+   */
+  banks: { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[] }[];
   /** Local day each count milestone was reached. */
   reachedTotals: Record<number, string>;
   /** Week start when each streak length was first reached. */
@@ -98,7 +101,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
   const perDay: Record<string, number> = {};
   const allDays = new Map<string, number>();
   const perWeek = new Map<string, number>();
-  const banks = new Map<string, PracticeSummary["banks"][number]>();
+  const banks = new Map<string, Omit<PracticeSummary["banks"][number], "questionIds"> & { ids: Set<string> }>();
   const reachedTotals: Record<number, string> = {};
   let total = 0;
   let last: PracticeSummary["last"] = null;
@@ -118,16 +121,16 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
       perWeek.set(week, (perWeek.get(week) ?? 0) + 1);
     }
     // Recency follows every event, so a revisit makes that question (and its bank) the latest; totals count it once.
-    const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, questionIds: [] };
+    const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, ids: new Set<string>() };
     entry.lastDay = day;
     entry.lastAt = row.at.getTime();
-    entry.lastQuestionId = row.questionId;
+    entry.ids.delete(row.questionId);
+    entry.ids.add(row.questionId);
     last = { bank: row.bank, questionId: row.questionId, day };
     if (!seen.has(key)) {
       seen.add(key);
       total += 1;
       entry.count += 1;
-      entry.questionIds.push(row.questionId);
       if (total === 100 || total === 500) reachedTotals[total] = day;
     }
     banks.set(row.bank, entry);
@@ -198,7 +201,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     daysSinceLast: last ? daysBetween(last.day, today) : null,
     last,
     // By the exact time of each bank's latest reveal, so the bank practised last always leads.
-    banks: [...banks.values()].sort((a, b) => b.lastAt - a.lastAt),
+    banks: [...banks.values()].sort((a, b) => b.lastAt - a.lastAt).map(({ ids, ...entry }) => ({ ...entry, questionIds: [...ids] })),
     reachedTotals,
     reachedStreaks,
   };
@@ -441,7 +444,8 @@ function continueRoute(bank: string, last: PoolQuestion | undefined): CourseRout
 /**
  * Where "Continue" goes: the main topic of the last reveal, counted over the questions this student can actually
  * open (free questions on a bank outside their plan) on that question's route. When that topic has nothing unseen
- * left, the next topic in syllabus order that does; when none do, the last topic again, as a review.
+ * left, the next topic in syllabus order that does; when none do, the last topic again, as a review. `practisedIds` is
+ * in latest-event order (PracticeSummary banks), so a graded revisit of an older question counts as the last reveal.
  */
 export function continueTarget(bank: string, questions: readonly PoolQuestion[], topics: readonly string[], practisedIds: readonly string[], canOpen: (id: string) => boolean): ContinueTarget {
   const byId = new Map(questions.map((question) => [question.id, question]));
