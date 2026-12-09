@@ -11,9 +11,8 @@ import { readPass } from "@/lib/parent-access-pass";
 import type { AccessEntitlement } from "@/lib/access";
 import type { PricingEntitlementRow } from "@/lib/pricing-account";
 import { createClient } from "@/lib/supabase/server";
-import { announcementCandidates, newBankSlugs } from "@/lib/announcements";
+import { announcementCandidates, boardsOfBanks, newBankSlugs, studiedBanks } from "@/lib/announcements";
 import { helperConfigured } from "@/lib/helper/config";
-import { qualificationIdOfSlug } from "@/lib/qualifications";
 import { HomeContent, type HomeSubject } from "@/components/HomeContent";
 import { subjectGroups } from "@/components/CourseCards";
 import type { CourseTone } from "@/components/CourseIcon";
@@ -33,6 +32,7 @@ export default async function DashboardPage() {
   let entitlements: (AccessEntitlement & { source?: unknown })[] = [];
 
   let hasPractice = false;
+  let studied: string[] = [];
   let shell: ShellState | null = null;
 
   if (typeof userId === "string") {
@@ -44,6 +44,7 @@ export default async function DashboardPage() {
       recentBanks(supabase, userId),
     ]);
     hasPractice = practice;
+    studied = recent;
     if (result.error) {
       if (isFutureIssuedJwtError(result.error)) {
         captureServerException(new Error("Access verification failed"), {
@@ -70,8 +71,9 @@ export default async function DashboardPage() {
   const oneTime = entitlements.some((row) => (row.productId === "lifetime_all_access" || row.productId === "exam_pass_banks" || row.productId === "exam_pass_all") && grants(row));
   const announcements = typeof userId === "string" ? {
     userId,
-    candidates: announcementCandidates({ banks, accessible: accessibleBanks, allAccess, now, pepper: helperConfigured() }),
-    boards: allAccess ? [] : [...new Set(accessibleBanks.map(qualificationIdOfSlug))],
+    candidates: announcementCandidates({ banks, accessible: accessibleBanks, allAccess, now, pepper: helperConfigured(), studied }),
+    // Boards they practise or picked; unknown (no practice, All Access) falls back to the board they last chose in the browser.
+    boards: boardsOfBanks(studiedBanks({ studied, accessible: accessibleBanks, allAccess, live: new Set<string>(banks.map(({ slug }) => slug)) })),
     annualCheck: !oneTime && entitlements.some((row) => row.source === "stripe" && grants(row)),
   } : undefined;
   const practiceStrip = typeof userId === "string" && hasPractice ? dashboardPractice(userId, accessibleBanks) : undefined;

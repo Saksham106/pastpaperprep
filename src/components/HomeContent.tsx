@@ -2,7 +2,7 @@
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { Suspense, use, useEffect } from "react";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Target } from "@phosphor-icons/react/dist/ssr";
 import { DashboardAnnouncement, DashboardAnnouncementWithPractice, type DashboardAnnouncementProps } from "@/components/DashboardAnnouncement";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -56,7 +56,7 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
         <section className="home-subjects" aria-labelledby="home-subjects-title">
           <div className="home-subjects-head">
             <h2 id="home-subjects-title">Your subjects</h2>
-            <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/practice">Topic practice <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+            <IntentPrefetchLink className="home-topic-practice" transitionTypes={PAGE_NAVIGATION} href="/practice"><Target weight="bold" aria-hidden="true" />Topic practice</IntentPrefetchLink>
           </div>
           {/* Which link columns any row has, so every row keeps Topics, Past papers and Notes in the same place. */}
           <ul data-papers={subjects.some((subject) => paperLinks[subject.slug]) || undefined} data-notes={subjects.some((subject) => subject.notesHref) || undefined}>
