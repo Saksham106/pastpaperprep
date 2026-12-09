@@ -56,6 +56,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `helper_pack_checkout` | a credit pack button on /account | `pack` (`credits_1000`, `credits_3000`) |
 | `helper_phone_qr` / `helper_signin_click` | "Use your phone's camera" QR shown / sign-in link in the helper panel | `bank`, `freePreview?`, `action?` |
 | `question_full_paper_click` | bank page, "Full paper" link on an unlocked question card | `bank` |
+| `question_image_zoom` | bank page, a question opened enlarged (the magnifier under Add to PDF, or a click on the question image) | `bank`, `question_id`, `via` (`icon`, `image`) |
 | `worked_answer_link_copy` | free past-paper page, copy-link icon on a worked-answer row | `bank`, `paper` (archive id), `question` (number) |
 | `question_notes_click` | bank page, "Learn this topic" link on a question card; only rendered while that bank's notes course is visible | `bank` |
 | `notes_card_view` | bank page, "Revise this topic" card above the questions (1–3 subtopics, or one topic), once half of it is on screen; once per choice (and route) per page, never while closed | `bank`, `kind` (`subtopic`, `topic`), `lessons` (rows shown) |
