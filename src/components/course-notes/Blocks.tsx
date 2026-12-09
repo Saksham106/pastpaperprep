@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { calculatorSteps } from "@/lib/course-notes/calculators";
 import type { Block, CalculatorSnippets, CheckBlock, GlossaryTerm } from "@/lib/course-notes/types";
 import { CalculatorSteps } from "./CalculatorSteps";
@@ -30,6 +30,15 @@ export type BlocksProps = {
   /** The booklet's name for a booklet formula's bookletId (see booklet-label.ts). */
   bookletLabel?: (id: string) => string | undefined;
 };
+
+/**
+ * The figure's own width (its root viewBox), as `--fig-w`. On a phone the CSS keeps a figure at least 0.85 of it wide
+ * and lets it scroll sideways, so 12px labels stay about 10px instead of shrinking to 6–7px.
+ */
+export function figureWidthStyle(svg: string | undefined): CSSProperties | undefined {
+  const width = svg ? Number(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)/.exec(svg)?.[1]) : NaN;
+  return width > 0 ? ({ "--fig-w": width } as CSSProperties) : undefined;
+}
 
 export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOnly = "HL only", calculatorSnippets, markLevel, bookletLabel }: BlocksProps) {
   const inline = (text: string, key?: string | number) => <Inline key={key} text={text} glossary={glossary} lessonHref={lessonHref} />;
@@ -86,7 +95,7 @@ export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOn
       case "figure":
         return (
           <figure className={styles.figure}>
-            <div role="img" aria-label={block.alt} {...(figures[block.id] ? { dangerouslySetInnerHTML: { __html: figures[block.id] } } : { children: block.alt })} />
+            <div role="img" aria-label={block.alt} style={figureWidthStyle(figures[block.id])} {...(figures[block.id] ? { dangerouslySetInnerHTML: { __html: figures[block.id] } } : { children: block.alt })} />
             {block.caption ? <figcaption>{inline(block.caption)}</figcaption> : null}
           </figure>
         );
