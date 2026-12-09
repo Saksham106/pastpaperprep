@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.20",
+  "slug": "monopoly",
+  "title": "Monopoly",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "A [[monopoly|monopoly]] produces where marginal cost equals marginal revenue and charges the price on its demand curve, above marginal cost. So it makes less and charges more than a perfectly competitive industry with the same costs: a [[welfare-loss|welfare loss]]. In a [[natural-monopoly|natural monopoly]], one firm can supply the whole market more cheaply than several could.",
+  "goals": [
+    {
+      "text": "Explain, with a diagram, why a monopolist sets a price above MC, and why its output is allocatively inefficient.",
+      "bullets": [
+        "2.11.6",
+        "2.11.D2"
+      ]
+    },
+    {
+      "text": "Draw the monopolist making [[abnormal-profit|abnormal profit]], [[normal-profit|normal profit]] and losses, and explain why abnormal profit can last.",
+      "bullets": [
+        "2.11.6",
+        "2.11.D2"
+      ]
+    },
+    {
+      "text": "Compare monopoly with [[perfect-competition|perfect competition]] on one diagram, and calculate the [[welfare-loss|welfare loss]].",
+      "bullets": [
+        "2.11.6",
+        "2.11.D2"
+      ]
+    },
+    {
+      "text": "Explain a [[natural-monopoly|natural monopoly]] with a diagram.",
+      "bullets": [
+        "2.11.7",
+        "2.11.D2"
+      ]
+    },
+    {
+      "text": "Evaluate whether monopoly is always worse for consumers than perfect competition.",
+      "bullets": [
+        "2.11.6",
+        "2.11.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.4",
+    "2.5",
+    "2.9",
+    "2.10",
+    "2.18",
+    "2.19"
+  ],
+  "papers": [
+    "P1",
+    "P3"
+  ],
+  "synonyms": [
+    "monopoly diagram",
+    "monopoly welfare loss",
+    "deadweight loss of monopoly",
+    "natural monopoly diagram",
+    "monopoly vs perfect competition",
+    "MC = MR monopoly"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mr-below-ar",
+      "prompt": "A firm faces a straight-line, downward-sloping demand (AR) curve. Which is correct about [[marginal-revenue|marginal revenue (MR)]]?",
+      "hint": "To sell one more unit, the firm must cut the price of every unit it sells.",
+      "options": [
+        {
+          "text": "MR is below AR and falls twice as steeply",
+          "correct": true
+        },
+        {
+          "text": "MR equals AR at every output",
+          "correct": false
+        },
+        {
+          "text": "MR is above AR at every output",
+          "correct": false
+        }
+      ],
+      "explain": "The price cut on earlier units pulls MR below AR. Revise it in {{lesson:2.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "MR is below AR and falls twice as steeply"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-allocative",
+      "prompt": "With no externalities, which condition shows that output is allocatively efficient?",
+      "hint": "Compare what consumers pay for the last unit with what it costs to make.",
+      "options": [
+        {
+          "text": "price equals marginal cost",
+          "correct": true
+        },
+        {
+          "text": "marginal cost equals marginal revenue",
+          "correct": false
+        },
+        {
+          "text": "price equals average cost",
+          "correct": false
+        }
+      ],
+      "explain": "At P = MC the value of the last unit equals its cost. MC = MR is the profit rule. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "price equals marginal cost"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-profit-type",
+      "prompt": "At its profit-maximizing output, a firm's average revenue is 9 euros and its average cost is 11 euros. Which is correct?",
+      "hint": "Profit per unit is AR minus AC.",
+      "options": [
+        {
+          "text": "it makes a loss of 2 euros on each unit",
+          "correct": true
+        },
+        {
+          "text": "it makes abnormal profit of 2 euros on each unit",
+          "correct": false
+        },
+        {
+          "text": "it makes normal profit, because it is maximizing profit",
+          "correct": false
+        }
+      ],
+      "explain": "AR is below AC, so it loses $11 - 9 = 2$ euros a unit. Revise it in {{lesson:2.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it makes a loss of 2 euros on each unit"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "market-power",
+      "heading": "Market power: price above marginal cost",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One ferry company sails to an island. If it raises fares it loses some passengers, not all: there is no rival boat."
+        },
+        {
+          "type": "text",
+          "text": "A [[monopoly|monopoly]] is the only or dominant firm in a market with high [[barriers-to-entry|barriers to entry]] and no close substitutes. It faces the downward-sloping market demand curve, so it is a [[price-maker|price maker]] with [[market-power|market power]]."
+        },
+        {
+          "type": "text",
+          "text": "Demand is its [[average-revenue|average revenue (AR)]] curve. To sell one more unit it must cut the price of every unit, so [[marginal-revenue|marginal revenue (MR)]] lies below AR, twice as steep for a straight line ({{lesson:2.18}})."
+        },
+        {
+          "type": "result",
+          "statement": "A monopolist maximizes profit where MC = MR and charges the price on the AR curve above that output. At that output, price (AR) is greater than marginal cost.",
+          "why": "MR is below AR, so where MC = MR, AR is above MC."
+        },
+        {
+          "type": "text",
+          "text": "With no externalities, [[allocative-efficiency|allocative efficiency]] needs price = [[marginal-cost|marginal cost (MC)]]: the value of the last unit to consumers equals its cost ({{lesson:2.19}})."
+        },
+        {
+          "type": "text",
+          "text": "So the monopolist restricts output and is allocatively inefficient: a [[market-failure|market failure]]."
+        },
+        {
+          "type": "figure",
+          "id": "2-20-market-power",
+          "alt": "Monopoly market power. Vertical axis: costs, revenue. Horizontal axis: output. The demand curve AR = D slopes down. The marginal revenue curve MR slopes down twice as steeply and reaches zero at half the output where AR = D reaches zero. The marginal cost curve MC slopes upward. MC equals MR at output Qm, marked with a dot. A dotted line goes up from Qm to AR = D at price Pm, marked with a dot. A second dotted line goes across from the point where MC equals MR to the vertical axis, labelled MC at Qm. Pm is above MC at Qm: price, or AR, is greater than marginal cost. AR = D crosses MC at the larger output Q* and price P*, marked with a dot: the allocatively efficient output, where price equals marginal cost. The monopolist produces Qm, less than Q*, and charges Pm, more than P*.",
+          "caption": "Profit is maximized at Qm, where MC = MR, at a price Pm above MC. The allocatively efficient output is Q*, where AR = MC."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: costs, revenue (vertical) and output (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. AR = D; MR twice as steep; MC sloping upward."
+        },
+        {
+          "type": "text",
+          "text": "3. Where MC = MR, mark Qm. Go up to AR for Pm, and mark the height of MC at Qm on the vertical axis."
+        },
+        {
+          "type": "text",
+          "text": "4. Where AR meets MC, mark Q* and P*. Qm is less than Q*."
+        },
+        {
+          "type": "text",
+          "text": "Chain: MR is below AR, so at Qm, where MC = MR, price is above MC. Extra units are worth more than they cost, but making them would cut profit, so the firm stops at Qm, below Q*."
+        },
+        {
+          "type": "check",
+          "id": "check-efficient-output",
+          "prompt": "In the figure, which output is allocatively efficient?",
+          "hint": "Allocative efficiency compares price with marginal cost, not with profit.",
+          "options": [
+            {
+              "text": "Q*, where AR meets MC",
+              "correct": true
+            },
+            {
+              "text": "Qm, where MC meets MR",
+              "correct": false
+            },
+            {
+              "text": "the output at which MR reaches zero",
+              "correct": false
+            }
+          ],
+          "explain": "At Q* price equals MC. Qm maximizes profit; where MR is zero, revenue peaks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q*, where AR meets MC"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lumo Broadband is the only internet provider in a mountain valley:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c} \\text{Output (thousand subscriptions per month)} & \\text{AR (euros)} & \\text{MR (euros)} & \\text{MC (euros)} & \\text{AC (euros)} \\\\ \\hline 10 & 14 & 12 & 2 & 15.00 \\\\ 20 & 12 & 8 & 3 & 8.75 \\\\ 30 & 10 & 4 & 4 & 7.00 \\\\ 40 & 8 & 0 & 5 & 6.38 \\\\ 50 & 6 & -4 & 6 & 6.20 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-lumo-table",
+          "question": "Using the table, identify Lumo Broadband's profit-maximizing output and price, and its allocatively efficient output. [3]",
+          "steps": [
+            "MC = MR (4 euros) at 30 thousand subscriptions, where AR is 10 euros.",
+            "AR = MC (6 euros) at 50 thousand subscriptions: the allocatively efficient output."
+          ],
+          "answer": "Lumo Broadband maximizes profit at 30 thousand subscriptions per month, where MC = MR, and charges 10 euros. The allocatively efficient output is 50 thousand subscriptions per month, where AR = MC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "profit-maximizing output 30 thousand where MC = MR, price 10 euros; allocatively efficient output 50 thousand where AR = MC",
+            "requires": [
+              "30 thousand subscriptions",
+              "10 euros",
+              "50 thousand subscriptions",
+              "MC = MR",
+              "AR = MC"
+            ],
+            "forbids": [
+              "40 thousand subscriptions"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-allocative",
+          "question": "Using a diagram, explain why a profit-maximizing monopolist is allocatively inefficient. [4]",
+          "steps": [
+            "Draw the figure above. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "The monopolist faces the downward-sloping market demand, so MR lies below AR. It maximizes profit where MC = MR, at Qm, and charges Pm from the AR curve. At Qm price is greater than marginal cost, so consumers value one more unit above its cost. Allocative efficiency needs price to equal marginal cost, at the larger output Q*. The monopolist restricts output to Qm, so it is allocatively inefficient.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "MR below AR; MC = MR gives Qm and Pm on AR; P > MC at Qm; efficiency needs P = MC at Q*; output restricted",
+            "requires": [
+              "below AR",
+              "MC = MR",
+              "greater than marginal cost",
+              "equal marginal cost",
+              "restricts output",
+              "allocatively inefficient"
+            ],
+            "forbids": [
+              "price equals marginal cost at Qm"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-link",
+          "prompt": "A student writes: \"A monopolist produces where MC = MR. So it is allocatively inefficient.\" Which link is missing?",
+          "hint": "Allocative efficiency compares price with something.",
+          "options": [
+            {
+              "text": "at that output, the price on the AR curve is above marginal cost",
+              "correct": true
+            },
+            {
+              "text": "at that output, MR is above MC",
+              "correct": false
+            },
+            {
+              "text": "a monopolist always makes abnormal profit",
+              "correct": false
+            }
+          ],
+          "explain": "Price is above MC where MC = MR; that is the inefficiency. A monopolist with only normal profit is inefficient too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at that output, the price on the AR curve is above marginal cost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profit-cases",
+      "heading": "Abnormal profit, normal profit and losses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The only cable car up a mountain may earn far more than its costs in a snowy winter and fail to cover them in a mild one."
+        },
+        {
+          "type": "text",
+          "text": "Monopoly doesn't guarantee [[abnormal-profit|abnormal profit]]. Profit at Qm depends on [[average-cost|average cost (AC)]] there ({{lesson:2.18}}): AR > AC gives abnormal profit, AR = AC gives [[normal-profit|normal profit]], and AR < AC a loss."
+        },
+        {
+          "type": "figure",
+          "id": "2-20-abnormal-profit",
+          "alt": "Monopolist making abnormal profit. Vertical axis: costs, revenue. Horizontal axis: output. The demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC slopes upward and cuts the U-shaped average cost curve AC at its lowest point. MC equals MR at output Qm, marked with a dot. A dotted line goes up from Qm, through AC at average cost Cm, to AR = D at price Pm. Pm is above Cm. Area a is the rectangle with height from Cm to Pm and width from zero output to Qm: the monopolist's abnormal profit.",
+          "caption": "At Qm, AR (Pm) is above AC (Cm), so area a is abnormal profit."
+        },
+        {
+          "type": "text",
+          "text": "1. AR = D, MR and MC as before, plus a U-shaped AC that MC cuts at its lowest point."
+        },
+        {
+          "type": "text",
+          "text": "2. From MC = MR, mark Qm. Go up to AC (Cm) and on to AR (Pm), with dotted lines to the vertical axis."
+        },
+        {
+          "type": "text",
+          "text": "3. Shade the rectangle from Cm up to Pm, from zero to Qm: abnormal profit."
+        },
+        {
+          "type": "figure",
+          "id": "2-20-normal-profit",
+          "alt": "Monopolist making normal profit. Vertical axis: costs, revenue. Horizontal axis: output. The demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC slopes upward and cuts the U-shaped average cost curve AC at its lowest point, which lies to the right of Qm. MC equals MR at output Qm, marked with a dot. AC just touches AR = D above Qm, at price Pm, where average cost Cm equals Pm, marked with a dot; a dotted line goes up from Qm to that point and across to the vertical axis, labelled Pm = Cm. AR equals AC, so the monopolist makes normal profit and there is no profit area.",
+          "caption": "AC just touches AR above Qm, so Pm = Cm: normal profit."
+        },
+        {
+          "type": "text",
+          "text": "Normal profit: draw AC just touching AR above Qm. MC still cuts AC at its lowest point, to the right of Qm."
+        },
+        {
+          "type": "figure",
+          "id": "2-20-losses",
+          "alt": "Monopolist making a loss. Vertical axis: costs, revenue. Horizontal axis: output. The demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC slopes upward and cuts the U-shaped average cost curve AC at its lowest point. AC lies above AR = D at every output. MC equals MR at output Qm, marked with a dot. A dotted line goes up from Qm, through AR = D at price Pm, to AC at average cost Cm. Cm is above Pm. Area a is the rectangle with height from Pm to Cm and width from zero output to Qm: the monopolist's loss.",
+          "caption": "AC lies above AR at every output. At Qm, Cm is above Pm, so area a is a loss."
+        },
+        {
+          "type": "text",
+          "text": "Loss: draw AC above AR everywhere. The rectangle from Pm up to Cm, from zero to Qm, is the loss."
+        },
+        {
+          "type": "text",
+          "text": "[[barriers-to-entry|Barriers to entry]] keep rivals out: economies of scale, patents and licences, control of an essential resource, brand loyalty and aggressive tactics. So abnormal profit is not competed away and can last into the [[long-run|long run]]. In perfect competition, entry removes it ({{lesson:2.19}})."
+        },
+        {
+          "type": "text",
+          "text": "A loss-making monopolist may carry on in the [[short-run|short run]] if it expects things to improve. If losses last into the long run it leaves, unless a government owns or subsidizes it."
+        },
+        {
+          "type": "check",
+          "id": "check-loss-distance",
+          "prompt": "In the losses figure, which distance is the loss on each unit at Qm?",
+          "hint": "Loss per unit is AC minus AR.",
+          "options": [
+            {
+              "text": "the gap between Pm and Cm",
+              "correct": true
+            },
+            {
+              "text": "the gap between Pm and the height of MC at Qm",
+              "correct": false
+            },
+            {
+              "text": "the gap between zero and Cm",
+              "correct": false
+            }
+          ],
+          "explain": "Loss per unit is AC minus AR at Qm: Cm minus Pm. Price minus MC shows market power, not profit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the gap between Pm and Cm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bus-loss",
+          "prompt": "A monopoly bus company's profit-maximizing output is 2,500 journeys a week. There its average revenue is 3.20 euros and its average cost 3.60 euros. Calculate its profit in euros per week (a loss as a negative number).",
+          "hint": "Profit per journey is AR minus AC; multiply by the journeys.",
+          "answer": {
+            "value": -1000,
+            "tolerance": 0
+          },
+          "explain": "$(3.20 - 3.60) \\times 2500 = -1000$: a loss of 1,000 euros a week, like area a in the losses figure.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(320,100) - Rational(360,100))*2500",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-long-run",
+          "question": "Explain how a monopolist can earn abnormal profit in the short run, and why barriers to entry let it last into the long run. [10]",
+          "steps": [
+            "Plan: define monopoly, abnormal profit (AR > AC), barriers to entry, short run and long run; draw the abnormal-profit figure; explain short-run profit at MC = MR, then how two or three barriers stop entry, unlike in perfect competition.",
+            "Below: the analysis paragraph, then the conclusion, each tagged with the top-band (9–10) descriptor it meets."
+          ],
+          "answer": "Analysis paragraph: In the short run, the monopolist produces where MC = MR, at Qm, and charges Pm from the AR curve; AR (Pm) is above AC (Cm), so area a is abnormal profit. In the long run, with low barriers, this profit would attract new firms until AR = AC. Here, barriers to entry stop that. With large economies of scale, the monopolist's average cost is far below a small entrant's, so an entrant would make a loss. A patent gives the monopolist the legal right to be the only seller for years. So no new firm enters, and abnormal profit is not competed away. (Top band: a fully labelled diagram explained in the text, each barrier explained, not listed.)\n\nConclusion: a monopolist earns abnormal profit in the short run when AR is above AC at Qm, and keeps it in the long run while the barriers last. (Top band: the explanation answers the question set.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short run: MC = MR gives Qm, AR (Pm) above AC (Cm), abnormal profit area a; long run: low barriers would bring entry until AR = AC; economies of scale and patents block entry; profit lasts while barriers last",
+            "requires": [
+              "MC = MR",
+              "short run",
+              "AR (Pm) is above AC",
+              "abnormal profit",
+              "barriers to entry",
+              "economies of scale",
+              "patent",
+              "not competed away",
+              "long run",
+              "Conclusion"
+            ],
+            "forbids": [
+              "monopolies always make abnormal profit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "welfare-loss",
+      "heading": "Monopoly compared with perfect competition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Suppose one firm buys every bakery in a town, and its costs stay the same."
+        },
+        {
+          "type": "text",
+          "text": "Assume the same costs (the monopolist's MC curve is the competitive industry's supply), the same demand and no externalities. Perfect competition settles where demand meets MC, at Ppc and Qpc, where P = MC and [[social-community-surplus|social/community surplus]] is greatest."
+        },
+        {
+          "type": "text",
+          "text": "The monopolist produces where MC = MR: less output (Qm) at a higher price (Pm)."
+        },
+        {
+          "type": "figure",
+          "id": "2-20-welfare-loss",
+          "alt": "Monopoly compared with perfect competition. Vertical axis: price, costs, revenue. Horizontal axis: quantity. The demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The upward-sloping curve MC = S is the monopolist's marginal cost and the supply curve of the same industry under perfect competition. Perfect competition: D meets MC = S at quantity Qpc and price Ppc. Monopoly: MC equals MR at quantity Qm, smaller than Qpc, and price Pm, read from D, higher than Ppc. Area a is the rectangle from Ppc up to Pm and from zero to Qm: consumer surplus transferred to the monopolist. Area b is the triangle with corners at Qm on Pm, at Qm on Ppc, and at the point where D meets MC = S: consumer surplus lost. Area c is the triangle with corners at Qm on Ppc, at the point where D meets MC = S, and at the point where MC meets MR: producer surplus lost. Areas b and c together are the welfare loss.",
+          "caption": "Perfect competition gives Ppc and Qpc; monopoly gives the higher price Pm and the smaller quantity Qm. Area a moves from consumers to the monopolist; areas b and c are the welfare loss."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: price, costs, revenue (vertical) and quantity (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. AR = D, MR, and an upward-sloping MC labelled MC = S."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark Qpc and Ppc where D meets MC = S, then Qm and Pm from MC = MR."
+        },
+        {
+          "type": "text",
+          "text": "4. Letter a (rectangle from Ppc up to Pm, zero to Qm), b (between D and Ppc, Qm to Qpc) and c (between Ppc and MC, Qm to Qpc). Triangle b + c points to Qpc."
+        },
+        {
+          "type": "text",
+          "text": "Area a is [[consumer-surplus|consumer surplus]] that becomes the monopolist's [[producer-surplus|producer surplus]]: it changes hands. Areas b and c, the surplus on units no longer produced, go to nobody: this is the [[welfare-loss|welfare loss]]."
+        },
+        {
+          "type": "text",
+          "text": "Chain: output falls from Qpc to Qm and price rises to Pm, so units valued above their MC go unproduced and social surplus falls by b + c."
+        },
+        {
+          "type": "check",
+          "id": "check-transfer-area",
+          "prompt": "In the figure, which area is a transfer from consumers to the monopolist, rather than a loss to society?",
+          "hint": "Which area is still someone's surplus after the change?",
+          "options": [
+            {
+              "text": "area a",
+              "correct": true
+            },
+            {
+              "text": "area b",
+              "correct": false
+            },
+            {
+              "text": "areas b and c",
+              "correct": false
+            }
+          ],
+          "explain": "Consumers lose a + b; the monopolist gains a, loses c. Only b + c is lost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area a"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-welfare",
+          "question": "Using a diagram, explain how a monopoly causes a welfare loss compared with a perfectly competitive industry that has the same costs. [4]",
+          "steps": [
+            "Draw the comparison figure with areas b and c shaded. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Perfect competition produces where demand meets supply (MC), at Qpc and Ppc. A monopolist with the same costs produces where MC = MR, at Qm, less than Qpc, and charges Pm, higher than Ppc. Consumers value the units between Qm and Qpc above their marginal cost, but they are not produced. So the surplus on them, areas b and c, is lost: the welfare loss.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "PC at D = MC; monopoly at MC = MR, Qm < Qpc, Pm > Ppc; units valued above MC not produced; b + c lost",
+            "requires": [
+              "Qpc",
+              "MC = MR",
+              "less than Qpc",
+              "higher than Ppc",
+              "above their marginal cost",
+              "welfare loss"
+            ],
+            "forbids": [
+              "area a is the welfare loss"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "With straight-line curves, b + c is one triangle: height Pm minus MC at Qm, base Qpc minus Qm."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Welfare loss of monopoly} = \\tfrac{1}{2} \\times (P_m - \\text{MC}_m) \\times (Q_{pc} - Q_m) \\\\ P_m, Q_m\\text{: monopoly price and quantity; MC}_m\\text{: marginal cost at } Q_m\\text{; } Q_{pc}\\text{: perfectly competitive} \\\\ \\text{quantity; holds for straight-line demand and MC, the same costs under both, no externalities}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "One company runs every ferry crossing to Velsa island. Assume straight-line curves, no externalities, and that its MC curve would be the competitive industry supply."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Monopoly} & \\text{Perfect competition} \\\\ \\hline \\text{Price (euros)} & 40 & 24 \\\\ \\text{Quantity (crossings per week)} & 600 & 1000 \\\\ \\text{MC at that quantity (euros)} & 16 & 24 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-velsa-welfare",
+          "question": "Using the Velsa table, calculate the welfare loss caused by the monopoly. [2]",
+          "steps": [
+            "Height: $P_m - \\text{MC}_m = 40 - 16 = 24$ euros. Base: $Q_{pc} - Q_m = 1000 - 600 = 400$ crossings.",
+            "Welfare loss $= \\tfrac{1}{2} \\times 24 \\times 400 = 4800$ euros per week.",
+            "Check: b $= \\tfrac{1}{2} \\times 16 \\times 400 = 3200$ and c $= \\tfrac{1}{2} \\times 8 \\times 400 = 1600$, which add up to 4,800."
+          ],
+          "answer": "$\\text{Welfare loss} = 4800\\text{ euros per week}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(1,2)*(40-16)*(1000-600)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-velsa-cs",
+          "prompt": "Using the Velsa table, how much consumer surplus (euros per week) do consumers lose under the monopoly, compared with perfect competition?",
+          "hint": "Consumers lose the rectangle a and the triangle b.",
+          "answer": {
+            "value": 12800,
+            "tolerance": 0
+          },
+          "explain": "Area a $= (40 - 24) \\times 600 = 9600$ and b $= \\tfrac{1}{2} \\times 16 \\times 400 = 3200$: 12,800 euros a week.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(40-24)*600 + Rational(1,2)*(40-24)*(1000-600)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "natural-monopoly",
+      "heading": "Natural monopoly",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture two water companies laying pipes under every street of one city: households pay for two networks but use one."
+        },
+        {
+          "type": "definition",
+          "term": "natural monopoly",
+          "statement": "A market in which economies of scale are so large that one firm can supply the whole market at a lower average cost than two or more firms could, because long-run average cost is still falling over the whole range of output the market demands.",
+          "plain": "A market where one supplier is the cheapest way to serve everyone."
+        },
+        {
+          "type": "text",
+          "text": "Very high fixed costs (pipes, rail track, a power grid) and a low cost per extra customer mean spreading the fixed cost keeps cutting average cost: [[economies-of-scale|economies of scale]]. LRAC falls over all the output the market demands, with LRMC below it."
+        },
+        {
+          "type": "figure",
+          "id": "2-20-natural-monopoly",
+          "alt": "Natural monopoly. Vertical axis: costs, revenue. Horizontal axis: output. The demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The long-run average cost curve LRAC falls over the whole range of output, including all the output the market demands, where AR = D meets the output axis. The long-run marginal cost curve LRMC is horizontal and lies below LRAC. LRMC equals MR at output Qm, marked with a dot. A dotted line goes up from Qm, through LRAC at average cost Cm, to AR = D at price Pm: price is above average cost, so the firm makes abnormal profit. AR = D meets LRMC at the larger output Q* and price P*, the allocatively efficient output. At Q*, LRAC is at C*, above P*. Area a is the rectangle from P* up to C* and from zero to Q*: the loss the firm would make if it produced Q* at price P*.",
+          "caption": "LRAC falls over the whole market demand. The firm maximizes profit at Qm, with Pm above LRAC. At the allocatively efficient output Q*, P* is below LRAC, so area a would be a loss."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes as before; AR = D and MR."
+        },
+        {
+          "type": "text",
+          "text": "2. LRAC falling all the way to where AR = D meets the output axis; LRMC below it (horizontal here, a constant cost per extra customer)."
+        },
+        {
+          "type": "text",
+          "text": "3. Where LRMC = MR, mark Qm; go up to LRAC (Cm) and AR (Pm)."
+        },
+        {
+          "type": "text",
+          "text": "4. Where AR meets LRMC, mark Q* and P*; mark LRAC at Q* as C* and shade the rectangle from P* up to C*."
+        },
+        {
+          "type": "text",
+          "text": "Left alone, the firm here produces Qm at Pm, above LRAC: abnormal profit, with price above MC. At the efficient output Q*, P* is below LRAC, so it would make loss a; no private firm chooses Q* without a subsidy ({{lesson:2.22}})."
+        },
+        {
+          "type": "check",
+          "id": "check-nm-regulated",
+          "prompt": "In the natural-monopoly figure, a regulator makes the firm charge P*. Which is correct?",
+          "hint": "Profit or loss depends on price compared with LRAC, not LRMC.",
+          "options": [
+            {
+              "text": "the firm makes a loss, because LRAC is above P* at Q*",
+              "correct": true
+            },
+            {
+              "text": "the firm makes normal profit, because P* equals LRMC",
+              "correct": false
+            },
+            {
+              "text": "output falls below Qm, because the price is lower",
+              "correct": false
+            }
+          ],
+          "explain": "At Q*, LRAC (C*) is above P*: loss a. P* = LRMC makes output efficient, not profitable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the firm makes a loss, because LRAC is above P* at Q*"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-grid-loss",
+          "prompt": "Kestria's electricity grid has fixed costs of 600 million dollars a year and a constant MC of 4 dollars per megawatt-hour (MWh). Regulated at P = MC, it sells 160 million MWh a year. Calculate its profit in million dollars a year (a loss as a negative number).",
+          "hint": "Find AC at 160 million MWh first: fixed cost per unit plus MC.",
+          "answer": {
+            "value": -600,
+            "tolerance": 0
+          },
+          "explain": "$\\text{AC} = 4 + \\tfrac{600}{160} = 7.75$, so profit $= (4 - 7.75) \\times 160 = -600$. At P = MC with a constant MC, the loss is the whole fixed cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(4 - (4 + Rational(600,160)))*160",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-water",
+          "question": "Using a diagram, explain why the supply of water to a city may be a natural monopoly. [4]",
+          "steps": [
+            "Draw the natural-monopoly figure. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Water supply needs pipes, reservoirs and treatment works, so fixed costs are very high, while one more household costs little to supply. As output rises, long-run average cost keeps falling: economies of scale. On the diagram, LRAC is still falling where AR = D meets the output axis, so one firm can supply the whole market at a lower average cost than two firms could.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "high fixed costs, low marginal cost; economies of scale so LRAC falls over whole market demand; one firm supplies whole market at lower AC than two",
+            "requires": [
+              "fixed costs",
+              "economies of scale",
+              "long-run average cost keeps falling",
+              "whole market",
+              "lower average cost",
+              "two firms"
+            ],
+            "forbids": [
+              "LRAC rises"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whether a real monopoly is worse for consumers than many competing firms depends on:"
+        },
+        {
+          "type": "text",
+          "text": "1. Economies of scale. The diagram assumes the same costs. A large firm may have much lower costs, so its MC = MR price can be below the competitive price; natural monopoly is the extreme case ({{lesson:2.22}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Innovation. Protected abnormal profit can fund research and development (R&D); a patent is a temporary monopoly given as the reward. But a firm with no rivals may feel little pressure to innovate ({{lesson:2.22}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Stakeholders. Consumers lose a and b; the owners gain a but lose c; workers may lose jobs as output is restricted."
+        },
+        {
+          "type": "text",
+          "text": "4. Size of the effect. With fewer close substitutes, demand is less price elastic, so, other things equal, price can rise further above MC."
+        },
+        {
+          "type": "text",
+          "text": "Real-world examples. In 2015 Turing Pharmaceuticals bought the US rights to Daraprim, an old drug for a serious parasitic infection, and raised its price from 17.50 dollars to 750 dollars a tablet. In January 2022 a US court found that its former chief executive had illegally blocked cheaper generic rivals, and banned him from the drug industry for life."
+        },
+        {
+          "type": "text",
+          "text": "Since privatization in 1989, each household in England and Wales has bought water from one regional company, because rival pipe networks would multiply fixed costs. Instead, the regulator Ofwat set price limits in five-yearly reviews."
+        },
+        {
+          "type": "text",
+          "text": "A market has demand $P = 30 - Q$ (P in dollars, Q in thousand units a week), so $\\text{MR} = 30 - 2Q$. It could be supplied in two ways:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Market structure} & \\text{Marginal cost (dollars per unit, constant)} \\\\ \\hline \\text{Perfect competition (many small firms)} & 20 \\\\ \\text{Monopoly with economies of scale} & 6 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-scale-economies",
+          "prompt": "Using the table and the demand data, which statement is correct?",
+          "hint": "Monopoly: output where MR = MC, price from demand. Perfect competition: price equals MC.",
+          "options": [
+            {
+              "text": "the monopoly sells more at a lower price, but its price is still above its MC",
+              "correct": true
+            },
+            {
+              "text": "the monopoly charges more than the competitive price, as monopoly always does",
+              "correct": false
+            },
+            {
+              "text": "the monopoly sells more at a lower price, so it is allocatively efficient",
+              "correct": false
+            }
+          ],
+          "explain": "Perfect competition: $P = 20$, $Q = 10$. Monopoly: $30 - 2Q = 6$ gives $Q = 12$, $P = 18$ dollars: lower, but still above its MC of 6.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the monopoly sells more at a lower price, but its price is still above its MC"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-15",
+          "question": "Using real-world examples, evaluate whether consumers are always worse off when one firm supplies a market instead of many competing firms. [15]",
+          "steps": [
+            "Plan, define: monopoly, perfect competition, allocative efficiency, welfare loss.",
+            "Plan, diagrams: monopoly against perfect competition with welfare loss b + c; natural monopoly.",
+            "Plan, for: higher price, less output, allocative inefficiency, abuse of market power (Daraprim, 2015). Against: the same-costs assumption, economies of scale (water in England and Wales), R&D, the word \"always\".",
+            "Descriptors (13–15 band): theory and diagrams explained; the paragraph below is balanced evaluation with examples developed, not just named; the judgement follows from it. Technique: {{lesson:5.2}}."
+          ],
+          "answer": "Evaluation paragraph: The welfare-loss diagram assumes the monopolist has the same costs as a competitive industry. Where fixed costs are huge, as with water pipes, one firm supplies at a lower average cost, so England and Wales kept regional water monopolies after 1989 and regulated their prices. Yet with no cost advantage the diagram fits: in 2015 Turing raised the price of Daraprim from 17.50 dollars to 750 dollars a tablet, and a US court later found that generic rivals had been blocked. In the short run consumers lose from higher prices; in the long run they may gain if abnormal profit funds new products. (Top band: balanced evaluation, examples used as evidence.)\n\nJudgement: consumers are not always worse off. They lose where barriers protect a monopoly with no cost advantage, as with Daraprim, and can gain where economies of scale are large and prices regulated, as with water. (Top band: a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same-costs assumption fails with economies of scale (water, regulated); Daraprim shows abuse with no cost advantage; short run vs long run; judgement: not always",
+            "requires": [
+              "same costs",
+              "economies of scale",
+              "Daraprim",
+              "England and Wales",
+              "short run",
+              "long run",
+              "Judgement",
+              "not always"
+            ],
+            "forbids": [
+              "consumers always lose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Welfare loss of monopoly} = \\tfrac{1}{2} \\times (P_m - \\text{MC}_m) \\times (Q_{pc} - Q_m) \\\\ P_m, Q_m\\text{: monopoly price and quantity; MC}_m\\text{: marginal cost at } Q_m\\text{; } Q_{pc}\\text{: perfectly competitive} \\\\ \\text{quantity; holds for straight-line demand and MC, the same costs under both, no externalities}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Monopoly: profit is maximized where MC = MR, at the price on AR above that output. There AR > MC, so output is below the allocatively efficient level (where P = MC) and the price is higher.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: monopoly against perfect competition (price, costs, revenue against quantity): AR = D, MR, MC = S. Perfect competition at D = MC (Qpc, Ppc); monopoly at MC = MR (Qm below Qpc, Pm above Ppc). Welfare loss: the triangle between D and MC from Qm to Qpc, with the same costs under both.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A monopolist's profit at Qm is abnormal if AR > AC, normal if AR = AC and a loss if AR < AC. Barriers to entry let abnormal profit last into the long run.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: natural monopoly (costs, revenue against output): AR = D, MR, LRAC falling over the whole market demand, LRMC below it. At the efficient output (AR = LRMC), price is below LRAC: a loss without a subsidy.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading the monopoly price off the MR curve. MC = MR fixes the output; go up from Qm to the AR curve for the price.",
+    "Putting maximum profit at AR = MC or MR = 0. AR = MC is the efficient output and MR = 0 maximizes revenue; profit peaks where MC = MR.",
+    "Counting the rectangle between Ppc and Pm, out to Qm, as welfare loss. It is a transfer from consumers to the monopolist; the welfare loss is the triangle between Qm and Qpc.",
+    "Drawing a natural monopoly whose LRAC turns up inside the market. LRAC must still be falling over all the output the market demands."
+  ],
+  "examTips": [
+    "\"Explain\" monopoly profit (Paper 1 (a), 10 marks): a fully labelled diagram your text explains, then how each barrier keeps rivals out. The top band needs points explained, not listed.",
+    "Monopoly against perfect competition (Paper 1 (b), 15 marks): cover both. Mark schemes have capped answers about monopoly alone at 9 marks. Technique: {{lesson:5.2}}.",
+    "\"Identify\" from a figure or table (Paper 3 (a)): profit-maximizing output is where MC = MR, allocatively efficient output (no externalities) where AR = MC. Give units. Technique: {{lesson:5.4}}."
+  ],
+  "readingMinutes": 31
+}

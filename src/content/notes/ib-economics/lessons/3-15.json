@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.15",
+  "slug": "money-creation-and-the-money-market",
+  "title": "Money creation, monetary tools and the money market",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "Commercial banks create money every time they lend, because each loan becomes someone's deposit. The [[central-bank|central bank]] controls how much they can create with four tools, and the money market diagram shows how the [[money-supply|money supply]] and the [[demand-for-money|demand for money]] set the equilibrium [[interest-rate|interest rate]].",
+  "goals": [
+    {
+      "text": "Explain [[money-creation|money creation]] by commercial banks, and what limits it.",
+      "bullets": [
+        "3.5.5"
+      ]
+    },
+    {
+      "text": "Draw the money market diagram and explain how demand for and supply of money set the equilibrium interest rate.",
+      "bullets": [
+        "3.5.7",
+        "3.5.D2"
+      ]
+    },
+    {
+      "text": "Show on the diagram how a shift in money supply or money demand changes the interest rate.",
+      "bullets": [
+        "3.5.7",
+        "3.5.D2"
+      ]
+    },
+    {
+      "text": "Explain how [[open-market-operations|open market operations]], the [[minimum-reserve-requirement|minimum reserve requirement]] and the central bank's lending rate change interest rates.",
+      "bullets": [
+        "3.5.6"
+      ]
+    },
+    {
+      "text": "Explain [[quantitative-easing|quantitative easing]], and evaluate the tools using real-world examples.",
+      "bullets": [
+        "3.5.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3",
+    "3.14"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "money market diagram",
+    "demand and supply of money",
+    "fractional reserve banking",
+    "reserve requirement ratio",
+    "open market operations",
+    "quantitative easing",
+    "base rate",
+    "discount rate",
+    "refinancing rate",
+    "equilibrium interest rate"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-rates-ad",
+      "prompt": "Interest rates fall. What happens to aggregate demand?",
+      "hint": "Think about borrowing for houses, cars and machinery.",
+      "options": [
+        {
+          "text": "AD shifts right",
+          "correct": true
+        },
+        {
+          "text": "AD shifts left",
+          "correct": false
+        },
+        {
+          "text": "AD is unchanged, but SRAS shifts right",
+          "correct": false
+        }
+      ],
+      "explain": "Cheaper borrowing raises consumption and investment. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "AD shifts right"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-who-sets",
+      "prompt": "Who decides [[monetary-policy|monetary policy]] in most economies?",
+      "hint": "Monetary policy is about the money supply and interest rates.",
+      "options": [
+        {
+          "text": "the central bank",
+          "correct": true
+        },
+        {
+          "text": "the government's finance ministry",
+          "correct": false
+        },
+        {
+          "text": "the commercial banks",
+          "correct": false
+        }
+      ],
+      "explain": "The government sets fiscal policy. Revise it in {{lesson:3.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the central bank"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-contractionary",
+      "prompt": "Which is an example of [[contractionary-monetary-policy|contractionary monetary policy]]?",
+      "hint": "Contractionary policy aims to slow the growth of AD.",
+      "options": [
+        {
+          "text": "a rise in the central bank's interest rate",
+          "correct": true
+        },
+        {
+          "text": "a cut in the central bank's interest rate",
+          "correct": false
+        },
+        {
+          "text": "a rise in income tax rates",
+          "correct": false
+        }
+      ],
+      "explain": "Dearer borrowing slows AD. A tax rise is fiscal policy. Revise it in {{lesson:3.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a rise in the central bank's interest rate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "money-creation",
+      "heading": "How commercial banks create money",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Amara pays 1,000 dollars into her bank. The bank lends most of it to a café owner, who pays a builder, who banks it. Amara still has her 1,000 dollars, and the builder now has money too."
+        },
+        {
+          "type": "definition",
+          "term": "money creation",
+          "statement": "The process by which commercial banks increase the money supply by lending: each loan is spent and paid into another bank account as a new deposit, part of which can be lent again, so total deposits grow to a multiple of the original deposit.",
+          "plain": "Banks create new money whenever they lend, because each loan ends up as somebody's bank deposit."
+        },
+        {
+          "type": "text",
+          "text": "Most of the [[money-supply|money supply]] is bank deposits. Customers withdraw only a small share on any day, so a bank keeps a fraction of each deposit as reserves (cash, or its account at the [[central-bank|central bank]]) and lends the rest. The smallest fraction allowed is the [[minimum-reserve-requirement|minimum reserve requirement]]."
+        },
+        {
+          "type": "text",
+          "text": "A deposit of 1,000 dollars with a 10% requirement, when banks keep only the minimum and every loan is paid back into a bank (dollars):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Round} & \\text{New deposit} & \\text{Reserves kept (10\\%)} & \\text{New loan} \\\\ \\hline 1 & 1000.00 & 100.00 & 900.00 \\\\ 2 & 900.00 & 90.00 & 810.00 \\\\ 3 & 810.00 & 81.00 & 729.00 \\\\ 4 & 729.00 & 72.90 & 656.10 \\\\ \\vdots & \\vdots & \\vdots & \\vdots \\\\ \\text{Total} & 10000.00 & 1000.00 & 9000.00 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Deposits add up to 10,000 dollars: the first deposit divided by the requirement ($1000 \\div 0.1$). The 1,000 dollars of cash only changed form; the 9,000 dollars of loans is new money."
+        },
+        {
+          "type": "text",
+          "text": "Chain: a bank lends its excess reserves. The loan is spent and redeposited in another bank, which lends part again, so the money supply rises by a multiple of the first deposit."
+        },
+        {
+          "type": "text",
+          "text": "That is the maximum. Less is created when banks keep spare reserves (fearing withdrawals or bad loans), when people keep cash instead of depositing it, and when households and firms don't want to borrow."
+        },
+        {
+          "type": "check",
+          "id": "check-max-deposits",
+          "prompt": "In Kestria the minimum reserve requirement is 20%. A firm pays 6 million florins of cash into its bank. Banks keep no spare reserves, nobody holds extra cash and every loan is paid back into a bank. What is the maximum increase in total bank deposits, in million florins?",
+          "hint": "Banks keep 20% and lend 80% each round. Use the table's pattern.",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explain": "$6 \\div 0.2 = 30$ million florins ($6 + 4.8 + 3.84 + \\ldots$). Of this, 6 million was existing cash and 24 million is new money created by lending.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6/Rational(20,100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-limits",
+          "prompt": "Which change would let commercial banks create more money from the same deposits?",
+          "hint": "Ask what lets each bank lend a larger share of every deposit.",
+          "options": [
+            {
+              "text": "the central bank cuts the minimum reserve requirement",
+              "correct": true
+            },
+            {
+              "text": "households start keeping more of their money as cash",
+              "correct": false
+            },
+            {
+              "text": "banks decide to hold reserves above the minimum",
+              "correct": false
+            },
+            {
+              "text": "the central bank sells government bonds to the banks",
+              "correct": false
+            }
+          ],
+          "explain": "A lower requirement lets banks lend more of each deposit. The other three all cut money creation: bond sales drain banks' reserves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the central bank cuts the minimum reserve requirement"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-creation",
+          "question": "Explain how a new cash deposit at a commercial bank can increase the money supply by more than the deposit. [4]",
+          "steps": [
+            "One marking point per sentence: reserves, lending, redeposit, rounds."
+          ],
+          "answer": "The bank keeps only a fraction of the deposit as reserves, set by the minimum reserve requirement, and can lend the rest. The borrower spends the loan, and the seller pays it into another bank as a new deposit. That bank keeps its reserves and lends the rest, so further rounds of lending follow. Each round adds to deposits, so the money supply rises by a multiple of the first deposit.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bank keeps a fraction as reserves and lends the rest; the loan is redeposited as a new deposit; it is lent again in further rounds; the money supply rises by a multiple of the deposit",
+            "requires": [
+              [
+                "reserves"
+              ],
+              [
+                "lend"
+              ],
+              [
+                "new deposit"
+              ],
+              [
+                "further rounds"
+              ],
+              [
+                "multiple"
+              ]
+            ],
+            "forbids": [
+              "the bank prints"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "The guide lists no money-creation formula. Given a reserve requirement, show the first rounds of lending and say the requirement limits the total."
+        }
+      ]
+    },
+    {
+      "id": "money-market",
+      "heading": "The money market and the equilibrium interest rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You could keep 500 dollars in your current account, or buy a bond paying 6% a year. Keeping money is convenient, but costs you the interest."
+        },
+        {
+          "type": "definition",
+          "term": "demand for money",
+          "statement": "The quantity of money that households and firms want to hold, as cash and current-account deposits, at each interest rate. It slopes downward because a higher interest rate raises the opportunity cost of holding money instead of interest-earning assets.",
+          "plain": "How much money people want to keep on hand: less when interest rates are high, because holding it then costs more in lost interest."
+        },
+        {
+          "type": "text",
+          "text": "A change in the [[interest-rate|interest rate]] is a movement along the demand for money curve (Dm). A rise in real GDP or the average price level shifts Dm right: more spending needs more money at every rate."
+        },
+        {
+          "type": "text",
+          "text": "The supply of money (Sm) is set by the central bank, using the tools in the next section, and drawn vertical: it doesn't depend on the interest rate."
+        },
+        {
+          "type": "text",
+          "text": "The equilibrium interest rate is where the quantity of money demanded equals the money supply. Above it, people hold more money than they want and buy bonds with it. A bond pays a fixed sum a year, so a higher bond price means a lower interest rate. Rates fall until people will hold the whole money supply; below equilibrium the reverse happens."
+        },
+        {
+          "type": "figure",
+          "id": "3-15-money-market",
+          "alt": "Money market diagram. Vertical axis: interest rate. Horizontal axis: quantity of money. The demand for money curve Dm slopes downward from left to right. The money supply curve Sm is a vertical line at quantity Qm1, set by the central bank. Dm and Sm cross at the equilibrium interest rate r1, with dotted lines to r1 on the vertical axis and Qm1 on the horizontal axis. At a higher interest rate, marked by a dashed horizontal line, the quantity of money demanded is less than Sm: the gap along that line between Dm and Sm is labelled excess supply of money.",
+          "caption": "Equilibrium at r₁; above it, an excess supply of money."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: interest rate (i or r) and quantity of money."
+        },
+        {
+          "type": "text",
+          "text": "2. Sm vertical, Dm downward-sloping; dotted lines from the crossing to r₁ and Qm₁."
+        },
+        {
+          "type": "text",
+          "text": "3. For a change: the new curve with a subscript (Sm₁ → Sm₂), an arrow, and the new rate r₂."
+        },
+        {
+          "type": "text",
+          "text": "More money supply shifts Sm right: at the old rate there is excess supply, people buy bonds, and the rate falls."
+        },
+        {
+          "type": "figure",
+          "id": "3-15-money-supply-increase",
+          "alt": "Increase in the money supply on a money market diagram. Vertical axis: interest rate in percent, marked at 3 and 5. Horizontal axis: quantity of money in billions of dollars, marked at 40 and 60. The demand for money curve Dm slopes downward. The money supply Sm1 is vertical at 40 billion dollars and meets Dm at interest rate r1, 5 percent. An arrow shows the money supply shifting right to Sm2, vertical at 60 billion dollars, which meets Dm at the lower interest rate r2, 3 percent. Dotted lines run from both intersections to both axes.",
+          "caption": "Sm₁ to Sm₂: the interest rate falls from 5% to 3%."
+        },
+        {
+          "type": "text",
+          "text": "More demand for money (say, real GDP rises) shifts Dm right: at the old rate there is excess demand, people sell bonds, and the rate rises."
+        },
+        {
+          "type": "figure",
+          "id": "3-15-money-demand-increase",
+          "alt": "Increase in the demand for money on a money market diagram. Vertical axis: interest rate. Horizontal axis: quantity of money. The money supply Sm is vertical at quantity Qm. The demand for money curve Dm1 slopes downward and meets Sm at interest rate r1. An arrow shows demand for money shifting right to Dm2, parallel to Dm1, which meets Sm at the higher interest rate r2. The quantity of money stays at Qm. Dotted lines run from both intersections to the vertical axis.",
+          "caption": "Dm₁ to Dm₂ with Sm unchanged: the interest rate rises from r₁ to r₂."
+        },
+        {
+          "type": "check",
+          "id": "check-read-supply",
+          "prompt": "Using the diagram of an increase in the money supply, what happens to the interest rate?",
+          "hint": "Read r₁ and r₂ off the vertical axis, and take care with the units.",
+          "options": [
+            {
+              "text": "it falls by 2 percentage points",
+              "correct": true
+            },
+            {
+              "text": "it falls by 40 percentage points",
+              "correct": false
+            },
+            {
+              "text": "it rises by 2 percentage points",
+              "correct": false
+            },
+            {
+              "text": "it falls by 20 percentage points",
+              "correct": false
+            }
+          ],
+          "explain": "From 5% to 3% is 2 percentage points (a 40% fall in the rate itself). The 20 is the rise in the money supply, in billions of dollars.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it falls by 2 percentage points"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-movement-shift",
+          "prompt": "Which of these causes a movement along the demand for money curve, not a shift?",
+          "hint": "Which variable is on the vertical axis?",
+          "options": [
+            {
+              "text": "a fall in the interest rate",
+              "correct": true
+            },
+            {
+              "text": "a rise in real GDP",
+              "correct": false
+            },
+            {
+              "text": "a rise in the average price level",
+              "correct": false
+            },
+            {
+              "text": "a fall in national income",
+              "correct": false
+            }
+          ],
+          "explain": "The interest rate is on the axis, so its change is a movement along Dm. The other three shift Dm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a fall in the interest rate"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-income",
+          "question": "Using a money market diagram, explain the likely effect on the equilibrium interest rate of a rise in national income. [4]",
+          "steps": [
+            "Diagram: the demand-increase figure above. A correct diagram or an accurate explanation earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Higher national income means more spending, so people want to hold more money at every interest rate. The demand for money curve shifts right from Dm₁ to Dm₂. The money supply, set by the central bank, is unchanged, so there is an excess demand for money at r₁. People sell bonds to get money, so the interest rate rises to the higher equilibrium rate r₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "higher income raises demand for money at every rate; Dm shifts right; money supply unchanged; excess demand; interest rate rises from r1 to r2",
+            "requires": [
+              [
+                "demand for money"
+              ],
+              [
+                "shifts right"
+              ],
+              [
+                "money supply"
+              ],
+              [
+                "excess demand"
+              ],
+              [
+                "higher equilibrium rate",
+                "rises"
+              ]
+            ],
+            "forbids": [
+              "money supply shifts right",
+              "interest rate falls"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "policy-tools",
+      "heading": "The four tools of monetary policy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A central bank can't order banks to lend, but it can change how much money they have and what it costs them."
+        },
+        {
+          "type": "text",
+          "text": "The central bank runs [[monetary-policy|monetary policy]], often to meet an [[inflation-targeting|inflation target]] ({{lesson:3.14}}). Each tool changes the money supply or banks' cost of funds, and so interest rates."
+        },
+        {
+          "type": "definition",
+          "term": "open market operations",
+          "statement": "The buying and selling of government bonds (and other securities) by the central bank, to change commercial banks' reserves, the money supply and interest rates.",
+          "plain": "Buying bonds puts money into the banking system; selling takes it out."
+        },
+        {
+          "type": "text",
+          "text": "1. Open market operations. The central bank buys bonds from banks and pays by adding to their reserves. Banks lend more, so the money supply rises (Sm shifts right) and the interest rate falls. Selling bonds does the reverse."
+        },
+        {
+          "type": "definition",
+          "term": "minimum reserve requirement",
+          "statement": "The minimum percentage of their deposits that commercial banks must hold as reserves (cash or deposits at the central bank) rather than lend, set by the central bank.",
+          "plain": "The share of each deposit a bank may not lend."
+        },
+        {
+          "type": "text",
+          "text": "2. The minimum reserve requirement. A lower requirement lets each deposit support more lending, so money creation rises, Sm shifts right and the interest rate falls. A higher one does the reverse."
+        },
+        {
+          "type": "definition",
+          "term": "minimum lending rate",
+          "statement": "The interest rate at which the central bank lends to commercial banks, also called the base rate, discount rate or refinancing rate. Changes in it pass through to the rates banks charge borrowers and pay savers.",
+          "plain": "What banks pay to borrow from the central bank."
+        },
+        {
+          "type": "text",
+          "text": "3. The [[minimum-lending-rate|minimum lending rate]]. A cut makes banks' funds cheaper, so they cut their loan and mortgage rates and borrowing rises. The central bank backs the new rate with open market operations, so on the diagram Sm shifts right and the rate falls."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Tool} & \\text{Expansionary} & \\text{Contractionary} \\\\ \\hline \\text{Open market operations} & \\text{buy government bonds} & \\text{sell government bonds} \\\\ \\text{Minimum reserve requirement} & \\text{lower it} & \\text{raise it} \\\\ \\text{Minimum lending rate} & \\text{cut it} & \\text{raise it} \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "quantitative easing (QE)",
+          "statement": "A monetary policy in which the central bank creates new money electronically (as banks' reserves) to buy large quantities of government bonds and other financial assets, raising the money supply and lowering long-term interest rates, usually when short-term rates are already close to zero.",
+          "plain": "The central bank creates money to buy bonds in bulk when it can't cut its own rate further."
+        },
+        {
+          "type": "text",
+          "text": "4. Quantitative easing. Open market operations on a far bigger scale, often in long-term bonds. Bond prices rise, so long-term interest rates fall and loans get cheaper. Sellers buy shares and other assets, so asset prices and wealth rise, and banks hold more reserves to lend."
+        },
+        {
+          "type": "text",
+          "text": "The 10-mark example below runs the chain from lower interest rates to [[aggregate-demand|aggregate demand (AD)]]; the AD/AS diagram for [[expansionary-monetary-policy|expansionary]] and [[contractionary-monetary-policy|contractionary monetary policy]] is in {{lesson:3.14}}."
+        },
+        {
+          "type": "mistake",
+          "text": "QE is not government spending, which would be fiscal policy. The central bank buys existing bonds, paying with reserves it creates electronically, not banknotes."
+        },
+        {
+          "type": "check",
+          "id": "check-which-tool",
+          "prompt": "Look again at the diagram of an increase in the money supply. Which policy could move the money supply from Sm₁ to Sm₂?",
+          "hint": "The shift is to the right: the money supply rises.",
+          "options": [
+            {
+              "text": "the central bank buys government bonds from commercial banks",
+              "correct": true
+            },
+            {
+              "text": "the central bank raises the minimum reserve requirement",
+              "correct": false
+            },
+            {
+              "text": "the central bank sells government bonds to commercial banks",
+              "correct": false
+            },
+            {
+              "text": "national income rises, so people want to hold more money",
+              "correct": false
+            }
+          ],
+          "explain": "Buying bonds adds to banks' reserves, so they lend more. A higher requirement and bond sales shift Sm left; higher income shifts Dm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the central bank buys government bonds from commercial banks"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-who-uses-qe",
+          "prompt": "Which central bank in the table is most likely to start quantitative easing? $\\begin{array}{l|c|c|c} \\text{Economy} & \\text{Lending rate (\\%)} & \\text{Inflation (\\%)} & \\text{Real GDP growth (\\%)} \\\\ \\hline \\text{Ostria} & 0.25 & 0.4 & -1.5 \\\\ \\text{Brenland} & 4.50 & 2.1 & -0.5 \\\\ \\text{Calvia} & 0.25 & 5.8 & 2.0 \\end{array}$",
+          "hint": "QE is used when the economy needs a boost and the usual tool has little room left.",
+          "options": [
+            {
+              "text": "the central bank of Ostria",
+              "correct": true
+            },
+            {
+              "text": "the central bank of Brenland",
+              "correct": false
+            },
+            {
+              "text": "the central bank of Calvia",
+              "correct": false
+            }
+          ],
+          "explain": "Ostria is shrinking with very low inflation, and its rate is already 0.25%. Brenland can still cut its 4.50% rate. Calvia has high inflation, so it needs contractionary policy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the central bank of Ostria"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-bond-sale",
+          "question": "Using a money market diagram, explain how a central bank's sale of government bonds could affect the interest rate. [4]",
+          "steps": [
+            "Diagram: Dm; vertical Sm₁ shifting left to Sm₂; the rate rising from r₁ to r₂."
+          ],
+          "answer": "Commercial banks pay for the bonds out of their reserves, so their reserves fall. With fewer reserves they lend less, so the money supply falls. On the diagram the vertical money supply curve shifts left from Sm₁ to Sm₂. At the old rate there is an excess demand for money, so the interest rate rises from r₁ to r₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "banks pay with reserves, reserves fall, they lend less, money supply falls, Sm shifts left, interest rate rises from r1 to r2",
+            "requires": [
+              [
+                "reserves"
+              ],
+              [
+                "lend less"
+              ],
+              [
+                "money supply falls"
+              ],
+              [
+                "shifts left"
+              ],
+              [
+                "rate rises",
+                "interest rate rises"
+              ]
+            ],
+            "forbids": [
+              "demand for money falls",
+              "shifts right"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-omo-gap-10",
+          "question": "Explain how a central bank could use open market operations to close a deflationary gap. [10]",
+          "steps": [
+            "Plan: define open market operations and deflationary gap; draw the money market (Sm₁ to Sm₂, r₁ to r₂) and AD/AS (AD₁ to AD₂, {{lesson:3.14}}) diagrams.",
+            "Chain: bond purchase → reserves rise → more lending → Sm right, rate falls → consumption and investment rise → AD right.",
+            "Top band (9–10): theory fully explained, terms used appropriately throughout, both diagrams included and fully explained."
+          ],
+          "answer": "Analysis paragraph: In a deflationary gap real GDP is below potential output. The central bank buys government bonds from commercial banks, paying by adding to their reserves. With spare reserves, banks lend more, and each loan becomes a new deposit, so the money supply rises: Sm₁ shifts right to Sm₂. At r₁ there is now an excess supply of money, so the interest rate falls to r₂. Cheaper borrowing and lower returns on saving raise consumption and investment, both components of AD, so AD shifts right from AD₁ to AD₂ and real GDP rises towards potential output. (Top band: theory and both diagrams fully explained.)\n\nConclusion: bond purchases cut the interest rate (money market diagram), which raises AD and closes the gap (AD/AS diagram), provided banks lend the extra reserves and people want to borrow. (Top band: the question's demands addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "central bank buys bonds; reserves rise; banks lend more; money supply rises, Sm shifts right; excess supply of money; interest rate falls; consumption and investment rise; AD shifts right; real GDP rises towards potential output",
+            "requires": [
+              "buys government bonds",
+              "reserves",
+              "lend more",
+              "money supply rises",
+              "shifts right to Sm₂",
+              "excess supply",
+              [
+                "interest rate falls"
+              ],
+              "consumption",
+              "investment",
+              "AD shifts right",
+              "potential output",
+              "Conclusion"
+            ],
+            "forbids": [
+              "sells government bonds",
+              "interest rate rises",
+              "demand for money shifts",
+              "government spending rises"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What to weigh. Essay technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.3}} (Paper 2)."
+        },
+        {
+          "type": "text",
+          "text": "1. Banks and borrowers must respond. Money is created only if banks want to lend and people want to borrow; in a recession, weak confidence can leave reserves unused."
+        },
+        {
+          "type": "text",
+          "text": "2. Flexibility. Open market operations and lending-rate changes come in small, reversible steps. A reserve-requirement change hits every bank's lending at once, so it is blunter."
+        },
+        {
+          "type": "text",
+          "text": "3. QE's costs. It can feed inflation once spare capacity runs out, and by raising asset prices it helps households owning shares and property most, while savers earn less."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders. Borrowers and firms gain from lower rates; savers lose. Weighing them is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "5. Time lags and alternatives. Effects on spending can take a year or more; near zero rates, expansionary fiscal policy ({{lesson:3.16}}) may be needed too."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, UK QE. On 5 March 2009 the Bank of England cut Bank Rate to 0.5% and began QE; by the end of 2021 it had bought 895 billion pounds of bonds. The 15-mark answer below weighs the evidence on its effects."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, reserve requirements. On 24 September 2024 the People's Bank of China announced a 0.5 percentage point cut in its reserve requirement ratio, freeing about 1 trillion yuan for lending. The US Federal Reserve, by contrast, cut its reserve requirements to zero in March 2020 and relies on other tools."
+        },
+        {
+          "type": "check",
+          "id": "check-eval-data",
+          "prompt": "Lumeria cut its minimum reserve requirement to boost aggregate demand. Which evidence in the table best suggests the cut had little effect? $\\begin{array}{l|c|c} \\text{Lumeria} & \\text{Before the cut} & \\text{A year later} \\\\ \\hline \\text{Minimum reserve requirement (\\%)} & 12 & 9 \\\\ \\text{Spare reserves (billion lums)} & 4 & 19 \\\\ \\text{New loans to firms (billion lums a year)} & 58 & 59 \\\\ \\text{Business confidence index} & 96 & 88 \\end{array}$",
+          "hint": "The tool works only if spare reserves become new loans.",
+          "options": [
+            {
+              "text": "spare reserves rose sharply, but new loans to firms barely changed",
+              "correct": true
+            },
+            {
+              "text": "the reserve requirement fell by 3 percentage points",
+              "correct": false
+            },
+            {
+              "text": "business confidence fell, so the cut must have reduced lending",
+              "correct": false
+            },
+            {
+              "text": "new loans to firms rose, so the cut fully worked",
+              "correct": false
+            }
+          ],
+          "explain": "Spare reserves rose from 4 to 19 billion lums, but new loans only from 58 to 59: banks could lend but didn't. Falling confidence explains why.",
+          "verify": {
+            "kind": "choice",
+            "truth": "spare reserves rose sharply, but new loans to firms barely changed"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-qe-15",
+          "question": "Using real-world examples, discuss the extent to which quantitative easing is an effective way to raise aggregate demand when interest rates are close to zero. [15]",
+          "steps": [
+            "Plan: define QE and aggregate demand; both diagrams as in the 10-mark example; analysis through long-term rates, asset prices and bank reserves; evaluation from points 1, 3 and 5; the UK example.",
+            "Descriptors (13–15 band): terms defined, diagrams explained, balanced evaluation with the example developed, a supported judgement."
+          ],
+          "answer": "Evaluation paragraph: QE moved financial markets, but its effect on spending is less certain. A Bank of England study estimated that its first 200 billion pounds of purchases, from March 2009, lowered UK government bond yields by about 1 percentage point. Yet households and firms that fear for their jobs and sales may not borrow, so much of the new money stays as bank reserves. QE also works by raising asset prices, which a House of Lords committee concluded in 2021 had increased wealth inequality. (Top band: example developed; balanced evaluation.)\n\nJudgement: QE is effective at lowering long-term interest rates when the central bank's own rate can't fall further, but on its own it raises aggregate demand only modestly while confidence is low, so it works best alongside expansionary fiscal policy. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "QE lowered UK bond yields about 1 point; low confidence limits borrowing; asset prices and wealth inequality; judgement: effective on long-term rates, modest on AD, best with fiscal policy",
+            "requires": [
+              "Bank of England",
+              "long-term",
+              [
+                "confidence",
+                "fear"
+              ],
+              "House of Lords",
+              "wealth inequality",
+              "Judgement",
+              "fiscal policy"
+            ],
+            "forbids": [
+              "QE is government spending",
+              "always effective"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text (Velmora, invented). Real GDP shrank by 1.2% last year and inflation fell to 0.8%, below the central bank's 2–3% target. In March the central bank cut its refinancing rate to 0.25% and the minimum reserve requirement from 12% to 9%. Firms are delaying investment because export orders are weak. Household debt is 140% of disposable income."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-velmora-15",
+          "question": "Drawing on the text and your knowledge of economics, evaluate whether Velmora's central bank can close the deflationary gap with its monetary policy tools. [15]",
+          "steps": [
+            "Plan: define deflationary gap and the two tools; both diagrams; theory from the two cuts; evaluation from the text: little room below 0.25%, weak export orders, high household debt, inflation below target.",
+            "Descriptors (13–15 band): every point uses the text as evidence; the judgement rests on it."
+          ],
+          "answer": "Evaluation paragraph: Credit is now cheaper and more plentiful, but demand for loans looks weak. Cutting the requirement from 12% to 9% lets banks lend more of each deposit, and the 0.25% refinancing rate lowers their cost of funds. Yet firms are delaying investment because export orders are weak, and households with debt at 140% of disposable income are unlikely to borrow much more. At 0.25% there is little room for further cuts. On the other hand, inflation below the 2–3% target means little risk of overshooting. (Top band: the text used as evidence throughout.)\n\nJudgement: these tools alone are unlikely to close the gap quickly, because the constraint is low confidence and high debt, not the cost of credit; expansionary fiscal policy would probably be needed too. (Top band: a reasoned judgement that follows from the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tools lower the cost and raise the supply of credit, but weak export orders and 140% household debt limit borrowing; 0.25% leaves little room; inflation below target; judgement: not enough alone, fiscal policy needed",
+            "requires": [
+              "12% to 9%",
+              "0.25%",
+              "export orders",
+              "140%",
+              "below the 2–3% target",
+              "Judgement",
+              "fiscal policy"
+            ],
+            "forbids": [
+              "interest rates rise",
+              "money supply falls"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: money market. Interest rate against quantity of money; Sm vertical (set by the central bank), Dm sloping down; the equilibrium rate is where they cross. Sm right: the rate falls. Dm right (higher real GDP or price level): the rate rises."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Expansionary tools: buy government bonds (open market operations), lower the minimum reserve requirement, cut the minimum lending rate, quantitative easing. Each raises the money supply or cuts banks' cost of funds, so interest rates fall."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Money creation: each loan becomes a new deposit, part of which is lent again; limited by the reserve requirement, spare reserves, cash held outside banks and demand for loans."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Demand for money slopes down: a higher interest rate raises the opportunity cost of holding money. A change in the interest rate is a movement along Dm, not a shift."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "QE: the central bank creates reserves to buy bonds on a large scale, lowering long-term rates when short-term rates are near zero. It is monetary policy, not government spending."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing the money supply sloping upward. In the money market diagram it is vertical, because the central bank sets it.",
+    "Labelling the money market axes \"price\" and \"quantity\". The vertical axis is the interest rate and the horizontal axis the quantity of money.",
+    "Reversing the chain for open market operations or the reserve requirement: \"interest rates fall, so the money supply rises\". These tools change lending and the money supply first, and the interest rate changes as a result."
+  ],
+  "examTips": [
+    "\"Using a diagram, explain\" (Paper 2 (c)–(f), 4 marks): diagram or explanation earns 1–2, both earn 3–4. For a policy tool, shift a vertical Sm, mark r₁ and r₂, and write tool → lending → money supply → interest rate. Mark schemes have capped wrongly labelled diagrams at 3.",
+    "\"Define\" a tool (Paper 2 (a), 2 marks): who acts (the central bank), what it does, and what it changes.",
+    "\"Evaluate\" monetary tools (Paper 1 (b), Paper 2 (g)): weigh confidence, room to cut near zero, QE's side effects and who gains, then judge. In Paper 2 (g), quote the text's figures."
+  ],
+  "readingMinutes": 29
+}

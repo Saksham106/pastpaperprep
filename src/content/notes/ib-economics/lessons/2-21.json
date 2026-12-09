@@ -1,0 +1,925 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.21",
+  "slug": "oligopoly-and-monopolistic-competition",
+  "title": "Oligopoly and monopolistic competition",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "In [[oligopoly|oligopoly]] a few large firms dominate, and each one's best move depends on its rivals' moves. So they are tempted to collude and act as one monopolist, and each is then tempted to cheat. In [[monopolistic-competition|monopolistic competition]] many firms sell slightly different products, and new entrants compete away any extra profit over time. In both, price is usually above marginal cost.",
+  "goals": [
+    {
+      "text": "Explain [[interdependence|interdependence]] in oligopoly, and compare collusive with [[non-collusive-oligopoly|non-collusive oligopoly]].",
+      "bullets": [
+        "2.11.8"
+      ]
+    },
+    {
+      "text": "Use a payoff matrix to explain the incentives to collude and to cheat, and the risk of a [[price-war|price war]].",
+      "bullets": [
+        "2.11.8"
+      ]
+    },
+    {
+      "text": "Draw [[collusive-oligopoly|collusive oligopoly]] acting as a [[monopoly|monopoly]], and explain oligopoly's allocative inefficiency.",
+      "bullets": [
+        "2.11.8",
+        "2.11.9",
+        "2.11.D3"
+      ]
+    },
+    {
+      "text": "Compare price and [[non-price-competition|non-price competition]], and calculate and interpret a [[concentration-ratio|concentration ratio]].",
+      "bullets": [
+        "2.11.9"
+      ]
+    },
+    {
+      "text": "Draw the monopolistically competitive firm with [[abnormal-profit|abnormal profit]], losses and [[normal-profit|normal profit]], and explain how entry and exit change its position over time.",
+      "bullets": [
+        "2.11.10",
+        "2.11.D3"
+      ]
+    },
+    {
+      "text": "Explain why monopolistic competition has more elastic demand, less inefficiency and more variety than monopoly, and evaluate both structures.",
+      "bullets": [
+        "2.11.10",
+        "2.11.D3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.18",
+    "2.20"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "cartel",
+    "collusion",
+    "prisoner's dilemma payoff matrix",
+    "game theory oligopoly",
+    "concentration ratio CR4",
+    "monopolistic competition long run diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mc-mr",
+      "prompt": "At a firm's current output, marginal revenue is 12 dollars and marginal cost is 9 dollars. To maximize profit, what should it do?",
+      "hint": "Compare what one more unit adds to revenue and to cost.",
+      "options": [
+        {
+          "text": "raise output",
+          "correct": true
+        },
+        {
+          "text": "cut output",
+          "correct": false
+        },
+        {
+          "text": "keep output the same",
+          "correct": false
+        }
+      ],
+      "explain": "The next unit adds more to revenue than to cost, so profit rises with output until MC = MR. Revise it in {{lesson:2.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "raise output"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-allocative",
+      "prompt": "Which condition gives [[allocative-efficiency|allocative efficiency]]?",
+      "hint": "It compares the value of one more unit with the cost of making it.",
+      "options": [
+        {
+          "text": "price equals marginal cost",
+          "correct": true
+        },
+        {
+          "text": "marginal cost equals marginal revenue",
+          "correct": false
+        },
+        {
+          "text": "average revenue equals average cost",
+          "correct": false
+        }
+      ],
+      "explain": "Allocative efficiency is where P = MC (MB = MC). MC = MR is the profit-maximizing rule. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "price equals marginal cost"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "oligopoly",
+      "heading": "Oligopoly: interdependence, collusion and price wars",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three mobile networks share a country's customers. If one cuts its prices, the other two lose customers at once, so none can set a price without asking how the others will react."
+        },
+        {
+          "type": "text",
+          "text": "In oligopoly ({{lesson:2.18}}) a handful of big firms dominate, protected by high [[barriers-to-entry|barriers to entry]]. Each is a [[price-maker|price maker]] with a large [[market-share|market share]]."
+        },
+        {
+          "type": "definition",
+          "term": "interdependence",
+          "statement": "In oligopoly, the situation in which each firm's best decisions on price and output depend on what its rivals do and how they are expected to react, because each firm holds a large share of the market.",
+          "plain": "Your best move depends on the few other firms' moves."
+        },
+        {
+          "type": "text",
+          "text": "Chain: a price cut by one firm takes noticeable sales from its rivals, so they are likely to respond. The first firm must predict that response before it acts."
+        },
+        {
+          "type": "definition",
+          "term": "collusive oligopoly",
+          "statement": "An oligopoly in which firms agree, formally or tacitly, to limit competition, for example by fixing prices, setting output quotas or sharing out markets, so that together they act like a single monopolist and raise their joint profits.",
+          "plain": "The firms stop competing and behave as one monopoly."
+        },
+        {
+          "type": "text",
+          "text": "A formal agreement is a cartel; OPEC is a cartel of oil-exporting countries. Collusion can also be tacit: firms follow a price leader without any formal agreement. Competition law bans price-fixing between firms in most countries."
+        },
+        {
+          "type": "definition",
+          "term": "non-collusive oligopoly",
+          "statement": "An oligopoly in which firms compete without any agreement, but each still sets its price and output with its rivals' likely reactions in mind.",
+          "plain": "The firms compete, always watching each other."
+        },
+        {
+          "type": "text",
+          "text": "Incentives to collude: acting as one monopoly maximizes joint profit; firms no longer have to guess rivals' reactions; there is no risk of a price war; and quotas protect each firm's market share."
+        },
+        {
+          "type": "definition",
+          "term": "price war",
+          "statement": "A situation in which rival firms repeatedly cut their prices to undercut each other, so that prices fall, sometimes below average cost, and every firm's profits fall.",
+          "plain": "Rounds of price cuts that leave every firm earning less."
+        },
+        {
+          "type": "text",
+          "text": "Risk of a price war (non-collusive oligopoly): one firm cuts its price to win market share, so rivals match or beat the cut, so profits fall. Consumers gain while it lasts, but weaker firms may leave."
+        },
+        {
+          "type": "text",
+          "text": "Collusive oligopoly acting as a monopoly. The cartel faces the industry demand curve, produces where MC = MR, and gives each member a quota so total output stays there."
+        },
+        {
+          "type": "figure",
+          "id": "2-21-collusive-oligopoly",
+          "alt": "Collusive oligopoly acting as a monopoly. Vertical axis: costs, revenue in dollars, with ticks at 10, 12 and 15. Horizontal axis: output in thousand units per week, with a tick at 25. The industry demand curve AR = D slopes down. The marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC is an upward-sloping line that cuts the U-shaped average cost curve AC at its lowest point. MC equals MR at output Q1 = 25, marked with a dot, where MC is 10 dollars. Dotted lines go up from Q1 to AC at average cost C1 = 12 dollars and on to AR = D at price P1 = 15 dollars. Area a is the rectangle from C1 up to P1 and from zero output to Q1: the cartel's abnormal profit. MC crosses AR = D at a larger output, Q2. Area b is the triangle bounded by AR = D above, MC below and the vertical line at Q1, with its corners at P1 on AR = D at Q1, at 10 dollars on MC at Q1, and at the point where MC crosses AR = D above Q2: the welfare loss from producing Q1 instead of the allocatively efficient output Q2.",
+          "caption": "The cartel produces Q₁, where MC = MR, and charges P₁. Area a is abnormal profit; area b is the welfare loss against the allocatively efficient output Q₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: costs, revenue and output. Draw the industry's AR = D, MR twice as steep, and MC cutting a U-shaped AC at its lowest point."
+        },
+        {
+          "type": "text",
+          "text": "2. At MC = MR mark Q₁; go up to AC for C₁ and to AR = D for P₁, with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "3. Shade C₁ to P₁ from 0 to Q₁: abnormal profit (area a), as AR > AC."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark Q₂ where MC meets AR = D; the triangle between them from Q₁ to Q₂ is the welfare loss (area b)."
+        },
+        {
+          "type": "text",
+          "text": "Allocative inefficiency. At Q₁, P₁ > MC: consumers value one more unit above its cost, yet it isn't made. Non-collusive oligopolists also set MC = MR on downward-sloping demand, so P > MC there too, unless a price war pushes prices down to cost."
+        },
+        {
+          "type": "check",
+          "id": "check-cartel-profit",
+          "prompt": "Using the figure, calculate the cartel's abnormal profit, in thousand dollars per week. Output is in thousand units per week.",
+          "hint": "Profit per unit is the gap between two of the marked values.",
+          "answer": {
+            "value": 75,
+            "tolerance": 0
+          },
+          "explain": "Abnormal profit $= (\\text{AR} - \\text{AC}) \\times Q = (15 - 12) \\times 25 = 75$ thousand dollars a week. Using MC (10 dollars) instead of AC gives 125.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(15-12)*25",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cartel-inefficiency",
+          "prompt": "In the figure, which fact at Q₁ shows that the cartel is allocatively inefficient?",
+          "hint": "Compare what consumers pay with the cost of one more unit.",
+          "options": [
+            {
+              "text": "price is above marginal cost",
+              "correct": true
+            },
+            {
+              "text": "marginal cost equals marginal revenue",
+              "correct": false
+            },
+            {
+              "text": "average revenue is above average cost",
+              "correct": false
+            }
+          ],
+          "explain": "P₁ (15 dollars) is above MC (10 dollars). MC = MR only shows profit is maximized, and AR > AC that profit is abnormal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "price is above marginal cost"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-cartel",
+          "question": "Using a diagram, explain how firms in a collusive oligopoly can earn abnormal profit. [4]",
+          "steps": [
+            "Draw the figure with Q₁, P₁, C₁ and area a. Diagram and explanation together earn 3–4 marks."
+          ],
+          "answer": "The firms agree to act as a single monopolist, so they face the industry's downward-sloping demand curve, AR = D. They maximize joint profit where MC = MR, at Q₁, and keep to quotas so output stays there. Restricting output lets them charge P₁. At Q₁, P₁ is above average cost C₁, so AR > AC and the cartel earns abnormal profit, area a. High barriers to entry stop new firms competing it away.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cartel acts as monopoly, faces industry demand; MC = MR at Q1; quotas restrict output; price P1 from AR; AR > AC so abnormal profit; barriers to entry keep it",
+            "requires": [
+              [
+                "single monopolist",
+                "act as a monopoly"
+              ],
+              [
+                "MC = MR"
+              ],
+              [
+                "quotas",
+                "restricting output"
+              ],
+              [
+                "AR > AC",
+                "above average cost"
+              ],
+              [
+                "abnormal profit"
+              ],
+              [
+                "barriers to entry"
+              ]
+            ],
+            "forbids": [
+              "MC = AR",
+              "normal profit in the long run"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-theory",
+      "heading": "Game theory: why firms collude and why they cheat",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two petrol stations face each other. Each wants the other to keep prices high, and each is tempted to undercut the other."
+        },
+        {
+          "type": "definition",
+          "term": "game theory",
+          "statement": "The study of strategic decisions in which each decision-maker's outcome depends on its own choice and on the choices of others; in oligopoly it is shown with a payoff matrix of each firm's profit for every combination of the firms' strategies.",
+          "plain": "Working out your best move when the result also depends on your rival's."
+        },
+        {
+          "type": "text",
+          "text": "In a payoff matrix one firm's choices are rows and the other's are columns; each cell shows both profits, the row firm's first. Two airlines on one route each choose a high or a low fare:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Weekly profit, thousand dollars (Aero, Bluwing)} & \\text{Bluwing: high fare} & \\text{Bluwing: low fare} \\\\ \\hline \\text{Aero: high fare} & 60,\\ 60 & 25,\\ 80 \\\\ \\text{Aero: low fare} & 80,\\ 25 & 40,\\ 40 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "1. If Bluwing charges high, Aero earns 60 with a high fare and 80 with a low one: low is better."
+        },
+        {
+          "type": "text",
+          "text": "2. If Bluwing charges low, Aero earns 25 with high and 40 with low: low is better again."
+        },
+        {
+          "type": "text",
+          "text": "3. Low is Aero's best choice whatever Bluwing does: its dominant strategy. The matrix is symmetric, so the same holds for Bluwing."
+        },
+        {
+          "type": "text",
+          "text": "4. Both charge low and earn 40, though both would earn 60 at high fares: the prisoner's dilemma."
+        },
+        {
+          "type": "text",
+          "text": "Incentive to collude: agreeing on high fares raises each airline's profit from 40 to 60. Incentive to cheat: once they agree, each gains by secretly cutting its fare, 80 instead of 60. If both cheat, both fall back to 40, so cartels are unstable."
+        },
+        {
+          "type": "text",
+          "text": "Cartels last longer when firms are few and alike, cheating is easy to spot and punish, and the firms deal with each other again and again."
+        },
+        {
+          "type": "check",
+          "id": "check-cheating-gain",
+          "prompt": "In the airline matrix, the airlines agree to keep fares high. By how many thousand dollars a week does Aero's profit rise if it secretly cuts its fare while Bluwing keeps its fare high?",
+          "hint": "Find Aero's profit with the agreement kept, then with only Aero cutting.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Keeping the agreement gives Aero 60; cutting alone gives 80, a gain of 20: the incentive to cheat.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "80-60",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quota-game",
+          "prompt": "Two cement firms, Kalo and Mera, have agreed output quotas. Each can keep or exceed its quota. What is the likely outcome if neither trusts the other? $\\begin{array}{l|c|c} \\text{Monthly profit, million euros (Kalo, Mera)} & \\text{Mera keeps} & \\text{Mera exceeds} \\\\ \\hline \\text{Kalo keeps} & 50,\\ 50 & 30,\\ 65 \\\\ \\text{Kalo exceeds} & 65,\\ 30 & 35,\\ 35 \\end{array}$",
+          "hint": "Find Kalo's best choice in each column, then Mera's in each row.",
+          "options": [
+            {
+              "text": "both firms exceed their quotas and earn 35 million euros each",
+              "correct": true
+            },
+            {
+              "text": "both firms keep their quotas and earn 50 million euros each",
+              "correct": false
+            },
+            {
+              "text": "Kalo exceeds its quota and Mera keeps its quota",
+              "correct": false
+            }
+          ],
+          "explain": "Whatever Mera does, Kalo earns more by exceeding (65 against 50, 35 against 30), and the same holds for Mera. Both exceed and earn 35, less than the 50 each from keeping their quotas.",
+          "verify": {
+            "kind": "choice",
+            "truth": "both firms exceed their quotas and earn 35 million euros each"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-collude-cheat",
+          "question": "Explain why firms in an oligopoly have an incentive to collude, and why each firm also has an incentive to cheat on the agreement. [10]",
+          "steps": [
+            "Plan, terms: oligopoly, interdependence, collusive oligopoly, game theory.",
+            "Plan, diagrams: collusive oligopoly acting as a monopoly, and a payoff matrix; explain each in words.",
+            "Plan, points: collude for joint monopoly profit, certainty and no price war; cheat because the cartel price is above each firm's MC.",
+            "Descriptors (9–10 band): theory fully explained, terms used appropriately throughout, diagrams included and fully explained."
+          ],
+          "answer": "Cheating paragraph: The cartel price is above each firm's marginal cost, so every unit a firm sells beyond its quota adds to its profit. A firm that secretly cuts its price wins sales from rivals who keep the agreement. In the airline payoff matrix, Aero earns 80 by cutting its fare alone, against 60 if it keeps the agreement, so cutting is its dominant strategy, and Bluwing faces the same temptation. If both cheat, both earn 40 and the agreement collapses. (9–10: theory fully explained, payoff matrix included and fully explained.)\n\nConclusion: interdependence gives the firms a reason to collude, since together they can earn monopoly profit, but it also gives each a reason to cheat, so cartels last only where cheating is easily detected and punished. (9–10: the demands of the question addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price above MC so extra sales add profit; cheating wins sales from rivals; payoff matrix shows cheating is the dominant strategy; if both cheat both lose; collusion unstable unless cheating is detected",
+            "requires": [
+              [
+                "marginal cost"
+              ],
+              [
+                "quota"
+              ],
+              [
+                "payoff matrix"
+              ],
+              [
+                "dominant strategy"
+              ],
+              [
+                "both cheat"
+              ],
+              [
+                "interdependence"
+              ],
+              "Conclusion"
+            ],
+            "forbids": [
+              "cheating always pays",
+              "cartels are stable"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "competition",
+      "heading": "Price and non-price competition, and concentration ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two soft-drink giants rarely fight on price for long. They compete with adverts, new flavours and sponsorship instead."
+        },
+        {
+          "type": "text",
+          "text": "Price competition. Rivals are likely to match a price cut, so no one gains share and all earn less. Oligopoly prices therefore tend to be stable, and firms compete in other ways."
+        },
+        {
+          "type": "definition",
+          "term": "non-price competition",
+          "statement": "Competition between firms through means other than price, such as advertising, branding, product quality and design, after-sales service and loyalty schemes, to raise demand for their product and win market share.",
+          "plain": "Winning customers by being better, not cheaper."
+        },
+        {
+          "type": "text",
+          "text": "Chain: a strong brand makes a product seem less like its rivals', so its demand shifts right and becomes less elastic, and the firm can keep its price up. A brand or design takes longer to copy than a price cut."
+        },
+        {
+          "type": "text",
+          "text": "Consumers may gain quality, choice and new products, but advertising costs can raise prices and act as a further barrier to entry."
+        },
+        {
+          "type": "definition",
+          "term": "concentration ratio",
+          "statement": "The combined market share of the largest firms in an industry, written CRn for the n largest firms (CR4 for the four largest), as a percentage of total industry sales or output.",
+          "plain": "How much of the market the biggest few firms hold."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Concentration ratio: } \\text{CR}_n = s_1 + s_2 + \\cdots + s_n \\\\ s_1, \\ldots, s_n\\text{: market shares (\\%) of the } n \\text{ largest firms in the industry}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A high ratio means a few firms dominate, a sign of oligopoly; a ratio near zero means many small firms. A CR1 of 100% is a monopoly."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Firm (Talvera, broadband)} & \\text{Market share (\\%)} \\\\ \\hline \\text{Nexa} & 31 \\\\ \\text{Fibrolink} & 24 \\\\ \\text{Ondo} & 17 \\\\ \\text{Pulsar} & 9 \\\\ \\text{Kiwa} & 6 \\\\ \\text{About 40 small firms} & 13 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-cr4",
+          "question": "Using the table, calculate the four-firm concentration ratio for broadband in Talvera, and state what it suggests about the market structure. [2]",
+          "steps": [
+            "Add the four largest shares: $31 + 24 + 17 + 9 = 81$.",
+            "Four firms sell over four-fifths of the market, which suggests oligopoly."
+          ],
+          "answer": "$\\text{CR}_4 = 81\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "31+24+17+9"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Limits. The ratio measures the largest firms' share, not their [[market-power|market power]]. It hides how the share is split, depends on how the market is defined (national or local), and ignores imports, the threat of entry and whether firms collude."
+        },
+        {
+          "type": "check",
+          "id": "check-cr3",
+          "prompt": "Calculate the three-firm concentration ratio (CR3), as a percentage. $\\begin{array}{l|c} \\text{Firm (Ardena, cinemas)} & \\text{Market share (\\%)} \\\\ \\hline \\text{Lumo} & 18 \\\\ \\text{Starreel} & 34 \\\\ \\text{Vista} & 7 \\\\ \\text{Kinora} & 23 \\\\ \\text{Other firms} & 18 \\end{array}$",
+          "hint": "First rank the firms by market share.",
+          "answer": {
+            "value": 75,
+            "tolerance": 0
+          },
+          "explain": "The three largest are Starreel, Kinora and Lumo: 34 + 23 + 18 = 75%. Adding the first three rows gives 59%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "34+23+18",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cr-power",
+          "prompt": "Two industries have the same CR4. Which conclusion does the data support? $\\begin{array}{l|c|c} \\text{Market share (\\%)} & \\text{Industry X} & \\text{Industry Y} \\\\ \\hline \\text{Largest firm} & 70 & 23 \\\\ \\text{2nd} & 6 & 21 \\\\ \\text{3rd} & 5 & 20 \\\\ \\text{4th} & 3 & 20 \\\\ \\text{CR4} & 84 & 84 \\end{array}$",
+          "hint": "Look at how the 84% is split.",
+          "options": [
+            {
+              "text": "the largest firm in Industry X probably has more market power than any firm in Industry Y",
+              "correct": true
+            },
+            {
+              "text": "both industries have the same degree of market power",
+              "correct": false
+            },
+            {
+              "text": "firms in Industry Y must be colluding because their shares are similar",
+              "correct": false
+            }
+          ],
+          "explain": "In X one firm holds 70%, close to a monopoly; Y's four firms are about equal. Equal ratios don't mean equal market power, and neither shows collusion.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the largest firm in Industry X probably has more market power than any firm in Industry Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "monopolistic-competition",
+      "heading": "Monopolistic competition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A street has eight cafés, each with its own coffee, music and seats. One can charge a little more than the rest, but if it charges much more, customers walk next door."
+        },
+        {
+          "type": "text",
+          "text": "Monopolistic competition ({{lesson:2.18}}) has many firms and no barriers to entering or leaving. Each sells a slightly different product ([[product-differentiation|product differentiation]]), so each faces a downward-sloping AR = D, fairly elastic because there are many close [[substitutes|substitutes]]."
+        },
+        {
+          "type": "text",
+          "text": "[[short-run|Short run]]. The firm produces where MC = MR and reads its price from AR = D. It earns abnormal profit if AC is below the price at that output, and makes a loss if AC is above it."
+        },
+        {
+          "type": "figure",
+          "id": "2-21-mc-abnormal-profit",
+          "alt": "Monopolistically competitive firm making abnormal profit in the short run. Vertical axis: costs, revenue. Horizontal axis: output. The firm's demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC is an upward-sloping line that cuts the U-shaped average cost curve AC at its lowest point. MC equals MR at output Q1, marked with a dot. Dotted lines go up from Q1 to AC at average cost C1 and on to AR = D at price P1, which is above C1. Area a is the rectangle from C1 up to P1 and from zero output to Q1: abnormal profit, because AR is above AC.",
+          "caption": "Short run: at Q₁, AR (P₁) is above AC (C₁), so the firm earns abnormal profit, area a."
+        },
+        {
+          "type": "figure",
+          "id": "2-21-mc-loss",
+          "alt": "Monopolistically competitive firm making a loss in the short run. Vertical axis: costs, revenue. Horizontal axis: output. The firm's demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC is an upward-sloping line that cuts the U-shaped average cost curve AC at its lowest point. AC lies above AR = D at every output. MC equals MR at output Q1, marked with a dot. Dotted lines go up from Q1 to AR = D at price P1 and on to AC at average cost C1, which is above P1. Area b is the rectangle from P1 up to C1 and from zero output to Q1: the loss, because AR is below AC.",
+          "caption": "Short run: at Q₁, AR (P₁) is below AC (C₁), so the firm makes a loss, area b."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes, MR, MC and AC as in the cartel figure; AR = D is now one firm's demand, fairly elastic because rivals sell close substitutes."
+        },
+        {
+          "type": "text",
+          "text": "2. At MC = MR mark Q₁; go up to AR = D for P₁ and to AC for C₁, with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "3. Profit: AC below P₁, shade C₁ to P₁. Loss: AC above P₁, shade P₁ to C₁."
+        },
+        {
+          "type": "text",
+          "text": "[[long-run|Long run]]. With no barriers, abnormal profit attracts new firms. Customers spread across more firms, so each firm's demand shifts left and grows more elastic, until AR = D just touches AC at the output where MC = MR: P = AC, normal profit. Losses work in reverse: firms leave, and demand for the rest shifts right."
+        },
+        {
+          "type": "figure",
+          "id": "2-21-mc-long-run",
+          "alt": "Monopolistically competitive firm in long-run equilibrium. Vertical axis: costs, revenue. Horizontal axis: output. The firm's demand curve AR = D slopes down, and the marginal revenue curve MR slopes down twice as steeply. The marginal cost curve MC is an upward-sloping line that cuts the U-shaped average cost curve AC at its lowest point. MC equals MR at output Q1, marked with a dot. Directly above it, AR = D just touches AC (the two curves are tangent), marked with a second dot, on the falling part of AC to the left of its lowest point. A dotted line goes from Q1 up to this point and across to the vertical axis at P1 = C1: price equals average cost, so the firm makes normal profit. At Q1, price is above MC.",
+          "caption": "Long run: AR = D is tangent to AC at Q₁, where MC = MR, so P₁ = C₁ (normal profit). P₁ is still above MC."
+        },
+        {
+          "type": "text",
+          "text": "4. Long run: draw AR = D just touching AC directly above MC = MR, on the falling part of AC; label P₁ = C₁."
+        },
+        {
+          "type": "check",
+          "id": "check-entry-chain",
+          "prompt": "Cafés in a town are earning abnormal profit. In the long run, what happens to the demand curve facing each existing café?",
+          "hint": "What does abnormal profit do when there are no barriers to entry?",
+          "options": [
+            {
+              "text": "it shifts left and becomes more elastic as new firms enter",
+              "correct": true
+            },
+            {
+              "text": "it shifts right as the cafés raise their prices",
+              "correct": false
+            },
+            {
+              "text": "it stays put, because each café's product is differentiated",
+              "correct": false
+            }
+          ],
+          "explain": "New cafés enter and take customers, so each café's demand shifts left and, with more substitutes, becomes more elastic, until only normal profit is left.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it shifts left and becomes more elastic as new firms enter"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-long-run-figure",
+          "prompt": "In the long-run figure, which statement about the firm at Q₁ is correct?",
+          "hint": "Compare P₁ with AC, then with MC.",
+          "options": [
+            {
+              "text": "price equals average cost but is above marginal cost",
+              "correct": true
+            },
+            {
+              "text": "price equals marginal cost, so the firm is allocatively efficient",
+              "correct": false
+            },
+            {
+              "text": "average cost is at its lowest point",
+              "correct": false
+            }
+          ],
+          "explain": "AR touches AC at Q₁, so P₁ = C₁: normal profit. P₁ is above MC, so the firm is allocatively inefficient. The tangency is left of AC's lowest point.",
+          "verify": {
+            "kind": "choice",
+            "truth": "price equals average cost but is above marginal cost"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-long-run",
+          "question": "Using a diagram, explain why a firm in monopolistic competition earns only normal profit in the long run. [4]",
+          "steps": [
+            "Draw the long-run figure (step 4 above). Diagram and explanation together earn 3–4 marks."
+          ],
+          "answer": "In the short run the firm can earn abnormal profit, where AR > AC at the output where MC = MR. There are no barriers to entry, so new firms selling close substitutes enter. Each existing firm loses customers, so its demand curve, AR = D, shifts left. Entry continues until AR = D is tangent to AC at the profit-maximizing output Q₁, so P₁ = AC and the firm earns only normal profit.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short-run abnormal profit attracts entry because there are no barriers; demand for each firm shifts left until AR is tangent to AC at MC = MR; P = AC so normal profit",
+            "requires": [
+              [
+                "no barriers to entry",
+                "free entry"
+              ],
+              [
+                "new firms"
+              ],
+              [
+                "shifts left"
+              ],
+              [
+                "tangent",
+                "just touches"
+              ],
+              [
+                "MC = MR"
+              ],
+              [
+                "normal profit"
+              ]
+            ],
+            "forbids": [
+              "barriers to entry stop",
+              "abnormal profit in the long run"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "More elastic demand than monopoly. A monopolist has no close substitutes; this firm has many, so if it raises its price many customers switch: it has less market power."
+        },
+        {
+          "type": "figure",
+          "id": "2-21-elastic-demand",
+          "alt": "Demand curves of a monopolist and of a firm in monopolistic competition. Vertical axis: price. Horizontal axis: quantity. Both straight-line demand curves pass through price P1 and quantity Q1, marked with a dot. D (monopoly) is steep. D (monopolistic competition) is much flatter, so at P1 it is more elastic. When the price rises from P1 to P2, quantity demanded falls to Q2 on D (monopoly) but much further, to Q3, on D (monopolistic competition). Dotted lines join P2 to both curves and drop to Q2 and Q3.",
+          "caption": "The same price rise, P₁ to P₂, cuts quantity demanded to Q₃ for the firm in monopolistic competition, but only to Q₂ for the monopolist."
+        },
+        {
+          "type": "text",
+          "text": "Allocative inefficiency, but less of it. The firm still sets MC = MR, so P > MC. But with more elastic demand, MR is closer to AR, so price is usually closer to MC and the welfare loss smaller than in monopoly."
+        },
+        {
+          "type": "text",
+          "text": "More product variety. Differentiation gives consumers a wide choice. The small gap between P and MC can be seen as the price of that variety."
+        },
+        {
+          "type": "check",
+          "id": "check-elastic-figure",
+          "prompt": "In the demand figure, both firms raise their price from P₁ to P₂. What happens to quantity demanded?",
+          "hint": "Follow P₂ across to each curve, then down.",
+          "options": [
+            {
+              "text": "it falls to Q₃ for the firm in monopolistic competition and to Q₂ for the monopolist",
+              "correct": true
+            },
+            {
+              "text": "it falls to Q₂ for the firm in monopolistic competition and to Q₃ for the monopolist",
+              "correct": false
+            },
+            {
+              "text": "it falls by the same amount for both, because the price rise is the same",
+              "correct": false
+            }
+          ],
+          "explain": "The flatter curve is the firm in monopolistic competition: its quantity falls to Q₃. The monopolist's falls only to Q₂, so it loses fewer customers and has more market power.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it falls to Q₃ for the firm in monopolistic competition and to Q₂ for the monopolist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Oligopoly} & \\text{Monopolistic competition} \\\\ \\hline \\text{Number of firms} & \\text{a few large firms dominate} & \\text{many small firms} \\\\ \\text{Barriers to entry} & \\text{high} & \\text{low or none} \\\\ \\text{Interdependence, collusion} & \\text{strong; may collude, then cheat} & \\text{little; too many firms to collude} \\\\ \\text{Long-run profit} & \\text{abnormal profit possible} & \\text{normal profit only} \\\\ \\text{Elasticity of demand, market power} & \\text{less elastic; significant power} & \\text{more elastic; little power} \\\\ \\text{Allocative inefficiency} & \\text{P} > \\text{MC}\\text{; as a monopoly if collusive} & \\text{P} > \\text{MC}\\text{; usually a smaller gap} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Evaluation points for Paper 1 (b), each with its condition:"
+        },
+        {
+          "type": "text",
+          "text": "1. Collusion or competition. Collusion brings monopoly outcomes and a welfare loss; rivalry brings price wars and non-price competition that can help consumers."
+        },
+        {
+          "type": "text",
+          "text": "2. Short run or long run. A price war cuts prices now, but if weak firms leave, the survivors may gain power later."
+        },
+        {
+          "type": "text",
+          "text": "3. Size. Large firms may gain economies of scale, and abnormal profit can fund research and development ({{lesson:2.22}}), helping consumers only if competition or regulation passes the gains on. Small firms in monopolistic competition give more variety but fewer of these gains."
+        },
+        {
+          "type": "text",
+          "text": "4. Regulation. Fines and leniency rules, which reward the first firm to report a cartel, turn each member's incentive to cheat against the cartel ({{lesson:2.22}})."
+        },
+        {
+          "type": "text",
+          "text": "Real-world examples. In July 2016 the European Commission fined truck makers Daimler, DAF, Volvo/Renault and Iveco a record total of about 2.93 billion euros for colluding on prices from 1997 to 2011. MAN paid no fine, because it revealed the cartel under the leniency rules."
+        },
+        {
+          "type": "text",
+          "text": "In September 2016 Reliance Jio entered India's mobile market with free calls and free data for several months. Rivals cut prices and their profits fell sharply, and in 2018 Vodafone India and Idea Cellular merged: lower prices first, then fewer firms."
+        },
+        {
+          "type": "check",
+          "id": "check-market-trend",
+          "prompt": "Which change is the strongest evidence that the soap market in Velland has become less competitive? $\\begin{array}{l|c|c} \\text{Velland soap market} & \\text{2020} & \\text{2025} \\\\ \\hline \\text{CR4 (\\%)} & 58 & 83 \\\\ \\text{Brands sold} & 46 & 44 \\\\ \\text{Average price (index)} & 100 & 131 \\\\ \\text{Average cost (index)} & 100 & 104 \\end{array}$",
+          "hint": "Market power shows when price can rise well beyond cost.",
+          "options": [
+            {
+              "text": "average price rose far faster than average cost as the CR4 rose",
+              "correct": true
+            },
+            {
+              "text": "the number of brands fell by two",
+              "correct": false
+            },
+            {
+              "text": "the CR4 was already above 50% in 2020",
+              "correct": false
+            }
+          ],
+          "explain": "A higher CR4 alone doesn't show power. Price rose 31% while cost rose 4%, so firms are pushing price far above cost, which takes market power.",
+          "verify": {
+            "kind": "choice",
+            "truth": "average price rose far faster than average cost as the CR4 rose"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-oligopoly",
+          "question": "Using real-world examples, discuss the extent to which oligopoly works against the interests of consumers. [15]",
+          "steps": [
+            "Plan: define oligopoly, interdependence and collusion; diagram of collusive oligopoly acting as a monopoly (P₁ > MC, welfare loss b) or a payoff matrix.",
+            "Plan, against consumers: collusion (EU trucks cartel); P > MC; brand spending as a barrier. For consumers: price wars (Reliance Jio); non-price competition; economies of scale; leniency rules (MAN).",
+            "Descriptors (13–15 band): terms defined; diagram explained; examples used as evidence; balanced evaluation; a judgement that follows."
+          ],
+          "answer": "Evaluation paragraph: How far oligopoly harms consumers depends on whether firms collude. The European truck makers fixed prices for 14 years, acting like a monopoly, so buyers paid more and output was below the level where P = MC. Yet interdependence also gives each member an incentive to cheat, and competition law uses it: MAN escaped a fine by reporting the cartel. Without collusion, rivalry can help consumers: when Reliance Jio entered India's mobile market in 2016, prices fell sharply, although the price war then cut the number of firms, which may raise prices in the long run. (13–15: examples developed as evidence; balanced evaluation.)\n\nJudgement: oligopoly works against consumers mainly when firms collude behind high barriers to entry. Where competition law is enforced and firms compete on price and quality, consumers can gain, so regulation matters as much as the structure. (13–15: a reasoned judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "harms consumers when firms collude (EU trucks cartel; P > MC); leniency uses incentive to cheat (MAN); rivalry helps (Jio price war) but may cut firm numbers; judgement depends on collusion, barriers and regulation",
+            "requires": [
+              [
+                "collude"
+              ],
+              [
+                "truck"
+              ],
+              [
+                "MAN",
+                "leniency"
+              ],
+              [
+                "Reliance Jio"
+              ],
+              [
+                "price war"
+              ],
+              [
+                "long run"
+              ],
+              [
+                "P = MC"
+              ],
+              "Judgement"
+            ],
+            "forbids": [
+              "oligopoly always harms consumers",
+              "oligopoly never harms consumers"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) asks you to use an extract as evidence, like this invented one."
+        },
+        {
+          "type": "text",
+          "text": "Text F: Cement in Ostravia. 1. Four firms sell 92% of Ostravia's cement; a new plant needs a quarry licence that takes years to win. 2. Over two years all four raised prices in the same week, three times, by about 18% in total, while their energy and transport costs rose about 4%. 3. The firms blame a building boom. 4. The competition authority is investigating; under its leniency rules, the first firm to report a cartel pays no fine."
+        },
+        {
+          "type": "example",
+          "id": "ex-ostravia-cement",
+          "question": "Using Text F and your own knowledge of economics, evaluate whether the evidence shows that Ostravia's cement firms are acting as a collusive oligopoly. [15]",
+          "steps": [
+            "Plan: define oligopoly, collusive oligopoly and concentration ratio; CR4 = 92% and the licence barrier (paragraph 1) show oligopoly; draw collusive oligopoly acting as a monopoly.",
+            "Plan, evaluate: prices rising far above cost and in step (paragraph 2) against the building boom (paragraph 3); a ratio isn't proof; the leniency rule (paragraph 4).",
+            "Descriptors (13–15 band): the text's data builds the argument; balanced evaluation; a judgement supported by the evidence."
+          ],
+          "answer": "Evaluation paragraph: The market is an oligopoly: the CR4 is 92% and licences make entry slow. The price evidence points to collusion, since prices rose about 18% while costs rose about 4%, and all four firms raised them in the same week three times. But a high concentration ratio does not prove collusion. A building boom shifts demand right, and with entry blocked even non-collusive firms could raise prices; interdependent firms may also follow each other's prices without any agreement. (13–15: text data used as evidence for a balanced argument.)\n\nJudgement: the evidence fits a collusive oligopoly but does not prove one, because higher demand could explain part of the rise. The investigation, helped by a leniency rule that rewards the first firm to report, is the right next step. (13–15: a judgement supported by the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CR4 92% and licences show oligopoly; 18% price rise vs 4% cost rise in step suggests collusion; building boom and tacit price-following are alternatives; CR does not prove collusion; judgement consistent but unproven",
+            "requires": [
+              [
+                "92%"
+              ],
+              [
+                "18%"
+              ],
+              [
+                "4%"
+              ],
+              [
+                "building boom"
+              ],
+              [
+                "does not prove"
+              ],
+              [
+                "leniency"
+              ],
+              "Judgement"
+            ],
+            "forbids": [
+              "proves that the firms are colluding",
+              "supply shifts right"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Concentration ratio: } \\text{CR}_n = s_1 + s_2 + \\cdots + s_n \\\\ s_1, \\ldots, s_n\\text{: market shares (\\%) of the } n \\text{ largest firms in the industry}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Payoff matrix: a dominant strategy is a firm's best choice whatever its rival does. In a prisoner's dilemma, cheating (or cutting price) is each firm's dominant strategy, yet both earn less than if both kept the collusive agreement: the incentives to collude and to cheat.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: collusive oligopoly acting as a monopoly. Costs, revenue against output; industry AR = D, MR twice as steep (straight-line AR), MC cutting a U-shaped AC at its lowest point. Output where MC = MR, price on AR = D; abnormal profit where AR > AC; P > MC.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: monopolistic competition in the long run. Costs, revenue against output; AR = D tangent to AC directly above the output where MC = MR, so P = AC (normal profit) but P > MC.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Monopolistic competition: abnormal profit or losses last only in the short run, because free entry and exit shift each firm's demand until AR = AC at the output where MC = MR. Its demand is more elastic than a monopolist's, so it has less market power.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Confusing monopolistic competition with monopoly. Monopolistic competition has free entry; monopoly has high barriers. Mark schemes have capped answers that confuse them.",
+    "Drawing the long-run monopolistic competition diagram with AR crossing AC, or touching it at AC's lowest point. AR = D just touches AC directly above the output where MC = MR.",
+    "Saying these firms produce where P = MC. They produce where MC = MR, and there P > MC, which is why they are allocatively inefficient.",
+    "Reading a payoff matrix across the rival's choices. Fix the rival's choice, then compare your firm's own payoffs.",
+    "Treating a high concentration ratio as proof of collusion or market power. It shows only that a few firms hold most of the market."
+  ],
+  "examTips": [
+    "\"Distinguish\" or \"explain the differences\" between these two structures (Paper 1 (a), 10 marks): compare them point by point, with a diagram for each. Mark schemes have capped answers that explain only one structure at 6 marks.",
+    "For oligopoly, both a collusive oligopoly diagram and a payoff matrix count as diagrams. Label everything and explain it in words.",
+    "\"Discuss\" market structures (Paper 1 (b), 15 marks): use real-world examples as evidence, weigh collusion against competition and the short run against the long run, and end with a judgement. Technique: {{lesson:5.2}}; Paper 2 (g): {{lesson:5.3}}."
+  ],
+  "readingMinutes": 34
+}

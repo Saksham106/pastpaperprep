@@ -1,0 +1,897 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.11",
+  "slug": "indirect-taxes-and-subsidies",
+  "title": "Indirect taxes and subsidies",
+  "level": "SL",
+  "topic": 2,
+  "summary": "An [[indirect-tax|indirect tax]] raises firms' costs, so supply shifts up by the tax per unit; a [[subsidy|subsidy]] lowers costs, so supply shifts down. Consumers and producers share the effect, and elasticities decide who carries more. You'll draw both diagrams, show who gains and loses, and judge whether the policy works.",
+  "goals": [
+    {
+      "text": "Define a [[specific-tax|specific tax]] and an [[ad-valorem-tax|ad valorem tax]], and draw each one's diagram.",
+      "bullets": [
+        "2.7.6",
+        "2.7.D2"
+      ]
+    },
+    {
+      "text": "Use PED and PES to explain who bears more of a tax.",
+      "bullets": [
+        "2.7.6"
+      ]
+    },
+    {
+      "text": "Draw a subsidy diagram and explain its effects on price, quantity and producers' revenue.",
+      "bullets": [
+        "2.7.6",
+        "2.7.D2"
+      ]
+    },
+    {
+      "text": "Evaluate the effects of taxes and subsidies on consumers, producers, workers, the government and society.",
+      "bullets": [
+        "2.7.6"
+      ]
+    },
+    {
+      "text": "Calculate tax revenue, subsidy spending, each side's share or surplus gain, changes in spending and revenue, and [[welfare-loss|welfare loss]].",
+      "bullets": [
+        "2.7.C2"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6",
+    "2.8",
+    "2.9",
+    "2.10"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "indirect tax diagram",
+    "specific vs ad valorem tax",
+    "tax incidence",
+    "who pays a tax",
+    "subsidy diagram",
+    "tax revenue calculation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cost-shift",
+      "prompt": "A firm's costs rise by the same amount on every unit it makes. What happens to its supply curve?",
+      "hint": "A cost change is not a change in the good's own price.",
+      "options": [
+        {
+          "text": "it shifts up (to the left): less is supplied at every price",
+          "correct": true
+        },
+        {
+          "text": "it shifts down (to the right): more is supplied at every price",
+          "correct": false
+        },
+        {
+          "text": "there is a movement up along the supply curve",
+          "correct": false
+        }
+      ],
+      "explain": "Higher costs shift the whole curve: firms need a higher price for each quantity. Only a change in the good's own price causes a movement along it. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it shifts up (to the left): less is supplied at every price"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-consumer-surplus",
+      "prompt": "On a demand and supply diagram, where is [[consumer-surplus|consumer surplus]]?",
+      "hint": "It is the gap between what buyers would pay and what they do pay.",
+      "options": [
+        {
+          "text": "the area below the demand curve and above the price paid",
+          "correct": true
+        },
+        {
+          "text": "the area above the supply curve and below the price",
+          "correct": false
+        },
+        {
+          "text": "the whole area under the demand curve up to the quantity bought",
+          "correct": false
+        }
+      ],
+      "explain": "Demand shows what buyers would pay; the price is what they do pay. The area above supply and below the price is [[producer-surplus|producer surplus]]. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the area below the demand curve and above the price paid"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ped",
+      "prompt": "Demand for a good is [[price-inelastic|price inelastic]]. Its price rises by 10%. What happens to quantity demanded?",
+      "hint": "Inelastic means quantity responds less than in proportion to the price.",
+      "options": [
+        {
+          "text": "it falls by less than 10%",
+          "correct": true
+        },
+        {
+          "text": "it falls by more than 10%",
+          "correct": false
+        },
+        {
+          "text": "it rises, because demand is inelastic",
+          "correct": false
+        }
+      ],
+      "explain": "PED between 0 and 1 (ignoring the minus sign) means quantity demanded falls by a smaller percentage than the price rises. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it falls by less than 10%"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "taxes",
+      "heading": "Indirect taxes: specific and ad valorem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government adds 50 cents to every can of energy drink sold. The shop hands it over, but who really pays it?"
+        },
+        {
+          "type": "text",
+          "text": "An [[indirect-tax|indirect tax]] is a tax on spending on goods and services. The seller pays it to the government, so it is an extra cost on every unit sold. It raises revenue and cuts consumption of goods such as tobacco and fuel."
+        },
+        {
+          "type": "definition",
+          "term": "specific tax",
+          "statement": "An indirect tax of a fixed amount per unit of the good sold, such as \\$0.50 per litre, whatever the good's price.",
+          "plain": "The same cash amount is added to every unit."
+        },
+        {
+          "type": "definition",
+          "term": "ad valorem tax",
+          "statement": "An indirect tax set as a percentage of the good's price, such as 20% value added tax (VAT), so the tax per unit is larger when the price is higher.",
+          "plain": "The tax grows with the price."
+        },
+        {
+          "type": "text",
+          "text": "Firms now need the old price plus the tax to supply any quantity, so supply shifts vertically up by the tax per unit (a [[shift-of-the-supply-curve|shift of the supply curve]]). A specific tax gives a parallel S + tax; an ad valorem tax adds more at higher prices, so S + tax diverges from S."
+        },
+        {
+          "type": "figure",
+          "id": "2-11-specific-tax",
+          "alt": "Specific tax diagram. Price on the vertical axis, quantity on the horizontal axis. Demand D slopes down and supply S slopes up; they meet at price P1 and quantity Q1. S + tax is parallel to S and higher by the tax per unit, shown by an upward arrow. D meets S + tax at quantity Q2, where consumers pay Pc, above P1. Down at Q2 on S is Pp, the price producers keep, below P1. Area a is the rectangle from P1 up to Pc as far as Q2: the consumers' share of the tax revenue. Area b is the rectangle from Pp up to P1 as far as Q2: the producers' share. Together a and b are the government's tax revenue. Triangle c, between Q2 and Q1 with its point at the old equilibrium, is the welfare loss.",
+          "caption": "Specific tax: consumers pay Pc, producers keep Pp; Pc − Pp is the tax per unit."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes Price and Quantity. Draw D and S, and mark the [[market-equilibrium|market equilibrium]] $P_1$, $Q_1$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw S + tax above S, the vertical gap equal to the tax per unit, with an arrow up."
+        },
+        {
+          "type": "text",
+          "text": "3. Where D meets S + tax, mark $Q_2$ and Pc, the price consumers pay."
+        },
+        {
+          "type": "text",
+          "text": "4. From $Q_2$, drop to S and go across: Pp is the price producers keep after paying the tax."
+        },
+        {
+          "type": "text",
+          "text": "5. Shade the tax revenue, the rectangle from Pp to Pc up to $Q_2$. $P_1$ splits it into the consumers' share (a) and the producers' share (b). Triangle c is the welfare loss."
+        },
+        {
+          "type": "figure",
+          "id": "2-11-ad-valorem",
+          "alt": "Ad valorem tax diagram. Price on the vertical axis, quantity on the horizontal axis. Demand D slopes down and supply S slopes up; they meet at P1 and Q1. S + tax starts just above S at low quantities and rises more steeply, so the vertical gap between the two supply curves, the tax per unit, grows as the price rises; two arrows show a small gap at a low quantity and a large gap at a high quantity. D meets S + tax at quantity Q2, where consumers pay Pc, above P1. Down at Q2 on S is Pp, the price producers keep, below P1.",
+          "caption": "Ad valorem tax: the tax per unit grows as the price rises."
+        },
+        {
+          "type": "text",
+          "text": "The price consumers pay rises from $P_1$ to Pc, and quantity demanded falls along the unchanged demand curve to $Q_2$. With sloping D and S, the price rises by less than the tax: producers keep only Pp."
+        },
+        {
+          "type": "text",
+          "text": "For each [[stakeholder|stakeholder]]: consumers pay more and buy less, losing [[consumer-surplus|consumer surplus]]. Producers keep less and sell less, so revenue and [[producer-surplus|producer surplus]] fall, and some workers may lose jobs. The government gains revenue, a + b."
+        },
+        {
+          "type": "text",
+          "text": "Triangle c is a [[welfare-loss|welfare loss]]: units buyers valued above their cost are no longer traded. This assumes no externality; if the good harms others, the tax can move output towards the social optimum ({{lesson:2.12}})."
+        },
+        {
+          "type": "definition",
+          "term": "tax incidence",
+          "statement": "How the burden of an indirect tax is shared between consumers, who pay a higher price, and producers, who keep a lower price per unit.",
+          "plain": "Who really ends up paying the tax."
+        },
+        {
+          "type": "text",
+          "text": "Who hands the money over doesn't decide who bears the tax. Elasticity does: the side that responds less to price bears more."
+        },
+        {
+          "type": "text",
+          "text": "If demand is [[price-inelastic|price inelastic]] (few substitutes, like petrol) and supply more elastic, firms pass most of the tax on. If demand is [[price-elastic|price elastic]] and supply less elastic, producers absorb most of it. Consumers bear it all only if demand is perfectly inelastic or supply perfectly elastic."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-specific-tax",
+          "question": "Using a diagram, explain how a specific tax on bottled water affects the price consumers pay and the quantity sold. [4]",
+          "steps": [
+            "Draw the diagram: D, S and S + tax parallel to S, with $P_1$, $Q_1$, Pc, Pp, $Q_2$ and a shift arrow.",
+            "Then the chain: cost, shift, price, quantity, who keeps what. A correct diagram or an accurate explanation alone earns at most 2 of the 4 marks; both earn 3–4."
+          ],
+          "answer": "A specific tax is a fixed amount on each bottle, so it raises producers' costs by the same amount on every unit. Supply shifts vertically up by the tax per unit, from S to S + tax. The price consumers pay rises from $P_1$ to Pc, so quantity demanded falls along the demand curve from $Q_1$ to $Q_2$. The price rises by less than the tax, because producers keep only Pp, so the burden is shared.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fixed tax per unit raises costs; S shifts vertically up by the tax; price rises to Pc by less than the tax; quantity demanded falls from Q1 to Q2; producers keep Pp",
+            "requires": [
+              [
+                "fixed amount",
+                "same amount"
+              ],
+              [
+                "vertically up",
+                "shifts up"
+              ],
+              "tax per unit",
+              "Pc",
+              "quantity demanded falls",
+              "less than the tax",
+              "Pp"
+            ],
+            "forbids": [
+              "demand falls",
+              "demand decreases",
+              "demand shifts",
+              "full amount of the tax"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-incidence-petrol",
+          "question": "A government puts a tax of \\$0.40 per litre on petrol. Explain why consumers are likely to bear most of this tax. [4]",
+          "steps": [
+            "Start with PED, then state what you assume about supply.",
+            "Turn the elasticities into prices: who absorbs the tax?"
+          ],
+          "answer": "Demand for petrol is price inelastic, because in the short run drivers have few close substitutes. When the tax shifts supply up, quantity demanded falls only a little, so firms can raise the price by most of the tax without losing many sales. Assuming supply is more elastic than demand, the price producers keep falls only slightly. So most of the tax incidence falls on consumers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "petrol demand is price inelastic (few substitutes), so quantity falls little and firms pass most of the tax on; with supply more elastic, consumers bear most",
+            "requires": [
+              [
+                "price inelastic",
+                "inelastic demand"
+              ],
+              [
+                "few close substitutes",
+                "few substitutes"
+              ],
+              [
+                "falls only a little",
+                "small fall"
+              ],
+              "more elastic",
+              "consumers"
+            ],
+            "forbids": [
+              "demand falls",
+              "consumers pay all of the tax",
+              "because firms pay the tax"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tax-area",
+          "prompt": "In the specific tax figure, which area is the part of the tax revenue paid by consumers?",
+          "hint": "Consumers' share on each unit is how far the price they pay rose.",
+          "options": [
+            {
+              "text": "area a",
+              "correct": true
+            },
+            {
+              "text": "area b",
+              "correct": false
+            },
+            {
+              "text": "areas a and b",
+              "correct": false
+            },
+            {
+              "text": "area c",
+              "correct": false
+            }
+          ],
+          "explain": "Consumers pay Pc instead of $P_1$ on each of the $Q_2$ units: rectangle a. Area b is the producers' share, and c is the welfare loss, which no one collects.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area a"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-incidence-elasticities",
+          "prompt": "For a good, PED is −0.3 and PES is 1.5. A specific tax is imposed. Who bears the larger share of it?",
+          "hint": "Compare the two elasticities, ignoring the minus sign.",
+          "options": [
+            {
+              "text": "consumers, because demand is less elastic than supply",
+              "correct": true
+            },
+            {
+              "text": "producers, because supply is more elastic than demand",
+              "correct": false
+            },
+            {
+              "text": "producers, because they pay the tax to the government",
+              "correct": false
+            },
+            {
+              "text": "each side bears half, because the tax is the same on every unit",
+              "correct": false
+            }
+          ],
+          "explain": "0.3 is smaller than 1.5, so buyers respond less to price. The less elastic side bears more, whoever hands the tax over.",
+          "verify": {
+            "kind": "choice",
+            "truth": "consumers, because demand is less elastic than supply"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ad-valorem-shape",
+          "prompt": "A government replaces a tax of \\$2 per unit with a tax of 25% of the price. How does the new S + tax curve compare with S?",
+          "hint": "A quarter of a high price is more money than a quarter of a low price.",
+          "options": [
+            {
+              "text": "the gap between them widens as the price rises",
+              "correct": true
+            },
+            {
+              "text": "it is parallel to S, with the same gap at every price",
+              "correct": false
+            },
+            {
+              "text": "the gap between them narrows as the price rises",
+              "correct": false
+            },
+            {
+              "text": "it lies to the right of S, because supply increases",
+              "correct": false
+            }
+          ],
+          "explain": "A percentage tax grows with the price, so S + tax diverges from S. The parallel shift was the old specific tax.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the gap between them widens as the price rises"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subsidies",
+      "heading": "Subsidies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A city pays its bus company 40 cents for every passenger trip. Fares fall and more people ride. Who gains, and who pays?"
+        },
+        {
+          "type": "text",
+          "text": "A per-unit [[subsidy|subsidy]] is a payment by the government to producers for each unit they produce or sell, so it lowers their costs of production."
+        },
+        {
+          "type": "text",
+          "text": "Governments use subsidies to lower prices for low-income households, support producers' incomes, raise the use of goods that benefit society ({{lesson:2.13}}) and help domestic firms compete with imports."
+        },
+        {
+          "type": "text",
+          "text": "Lower costs mean more is supplied at every price: supply shifts vertically down by the subsidy per unit, parallel to S."
+        },
+        {
+          "type": "figure",
+          "id": "2-11-subsidy",
+          "alt": "Subsidy diagram. Price on the vertical axis, quantity on the horizontal axis. Demand D slopes down and supply S slopes up; they meet at P1 and Q1. S − subsidy is parallel to S and lower by the subsidy per unit, shown by a downward arrow. D meets S − subsidy at the larger quantity Q2, where consumers pay Pc, below P1. Up at Q2 on S is Pp, the price producers receive including the subsidy, above P1. The government's spending is the rectangle from Pc up to Pp as far as Q2, made of three areas: x, between Pc and P1 and left of D, is the gain in consumer surplus; y, between P1 and Pp and left of S, is the gain in producer surplus; triangle z, between Q1 and Q2 with its point at the old equilibrium, is the welfare loss.",
+          "caption": "Subsidy: consumers pay Pc, producers receive Pp; Pp − Pc is the subsidy per unit."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes, D and S, and mark $P_1$ and $Q_1$. Draw S − subsidy below S, the gap equal to the subsidy per unit, with an arrow down."
+        },
+        {
+          "type": "text",
+          "text": "2. Where D meets S − subsidy, mark the larger quantity $Q_2$ and the lower price consumers pay, Pc. Go up from $Q_2$ to S and across: Pp is what producers receive, price plus subsidy."
+        },
+        {
+          "type": "text",
+          "text": "3. Government spending is the rectangle from Pc to Pp up to $Q_2$: x is the consumers' gain in surplus, y the producers' gain, triangle z the welfare loss."
+        },
+        {
+          "type": "text",
+          "text": "Consumers pay less and buy more (quantity demanded rises along D). The price falls by less than the subsidy unless demand is perfectly inelastic or supply perfectly elastic. Producers receive more per unit on more units, so revenue rises, and output and jobs may rise too."
+        },
+        {
+          "type": "text",
+          "text": "The government spends x + y + z, money with an opportunity cost (schools, hospitals, lower taxes). Foreign producers may lose sales. Triangle z is a welfare loss only if there is no externality; otherwise the subsidy can correct underconsumption ({{lesson:2.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-subsidy",
+          "question": "Using a diagram, explain how a per-unit subsidy to producers of solar panels affects the price consumers pay and producers' revenue. [4]",
+          "steps": [
+            "Draw the diagram: D, S and S − subsidy parallel below S, with $P_1$, $Q_1$, Pc, Pp, $Q_2$ and a shift arrow.",
+            "Then the chain: cost, shift, price, quantity, producers' revenue. The diagram and the explanation together earn 3–4 marks; either alone earns at most 2."
+          ],
+          "answer": "The subsidy is a government payment to producers for each panel, so it lowers their costs. Supply shifts vertically down by the subsidy per unit, from S to S − subsidy. The price consumers pay falls from $P_1$ to Pc, so quantity demanded rises along the demand curve from $Q_1$ to $Q_2$. Producers receive Pp, the price plus the subsidy, above $P_1$, on more panels. So producers' revenue rises from $P_1 \\times Q_1$ to $P_p \\times Q_2$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "subsidy lowers costs; S shifts vertically down by the subsidy; consumers pay Pc below P1 and buy Q2; producers receive Pp above P1 on more units, so revenue rises",
+            "requires": [
+              [
+                "lowers their costs",
+                "lowers costs"
+              ],
+              [
+                "vertically down",
+                "shifts down"
+              ],
+              "subsidy per unit",
+              "Pc",
+              "quantity demanded rises",
+              "Pp",
+              [
+                "revenue rises",
+                "revenue increases"
+              ]
+            ],
+            "forbids": [
+              "demand rises",
+              "demand increases",
+              "demand shifts",
+              "full amount of the subsidy"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-reasons-subsidy",
+          "question": "Explain two reasons why a government might subsidise bus services. [4]",
+          "steps": [
+            "Give each reason a cause and an effect: who benefits, and how lower fares help."
+          ],
+          "answer": "First, bus travel benefits people other than passengers, through less congestion and pollution, so the free market provides too few journeys. A subsidy lowers costs and fares, so passenger numbers rise towards the level best for society. Second, low-income households rely on buses more than others. Lower fares raise their real incomes, which improves equity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1: positive externality (less congestion and pollution), so lower fares raise use towards the social optimum; 2: lower fares help low-income households, improving equity",
+            "requires": [
+              [
+                "congestion",
+                "pollution"
+              ],
+              [
+                "lowers costs and fares",
+                "lower fares"
+              ],
+              [
+                "low-income",
+                "low income"
+              ],
+              "equity"
+            ],
+            "forbids": [
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-subsidy-area",
+          "prompt": "In the subsidy figure, which area shows the gain in producer surplus?",
+          "hint": "Producer surplus lies above S and below the price producers receive. What is added when that price rises?",
+          "options": [
+            {
+              "text": "area y",
+              "correct": true
+            },
+            {
+              "text": "area x",
+              "correct": false
+            },
+            {
+              "text": "area z",
+              "correct": false
+            },
+            {
+              "text": "areas x, y and z",
+              "correct": false
+            }
+          ],
+          "explain": "Area y lies between $P_1$ and Pp, left of S. Area x is the consumers' gain, and z is the welfare loss.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area y"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-subsidy-full",
+          "prompt": "Producers of a good with perfectly elastic supply receive a subsidy of \\$3 per unit. How far does the price consumers pay fall?",
+          "hint": "Perfectly elastic supply is horizontal. Where is it after the shift down?",
+          "options": [
+            {
+              "text": "by the full subsidy",
+              "correct": true
+            },
+            {
+              "text": "by half of the subsidy",
+              "correct": false
+            },
+            {
+              "text": "not at all",
+              "correct": false
+            },
+            {
+              "text": "by more than the subsidy",
+              "correct": false
+            }
+          ],
+          "explain": "Horizontal supply shifts down by the whole subsidy, so the price falls by all of it. Producers still receive the old price per unit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "by the full subsidy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculations",
+      "heading": "Calculating the effects (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you calculate each stakeholder's gain or loss from a diagram or a table. Every answer is a price times a quantity, or a rectangle or triangle area."
+        },
+        {
+          "type": "text",
+          "text": "Key: $t$ is the tax and $s$ the subsidy per unit; $P_1$, $Q_1$ the price and quantity before; $Q_2$ the quantity after; $P_c$ the price consumers pay and $P_p$ the price producers receive (after paying the tax, or including the subsidy)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Tax revenue} = t \\times Q_2, \\qquad \\text{subsidy spending} = s \\times Q_2",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Consumers' share of a tax} = (P_c - P_1) \\times Q_2, \\qquad \\text{producers' share} = (P_1 - P_p) \\times Q_2",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Welfare loss} = \\tfrac{1}{2} \\times (t \\text{ or } s) \\times |Q_1 - Q_2| \\quad \\text{(straight-line D and S, no externality)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Subsidy: consumers' gain } x = \\tfrac{1}{2}(Q_1 + Q_2)(P_1 - P_c), \\quad \\text{producers' gain } y = \\tfrac{1}{2}(Q_1 + Q_2)(P_p - P_1) \\quad \\text{(straight-line D and S)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Consumer spending is $P_c \\times Q_2$ and producer revenue $P_p \\times Q_2$."
+        },
+        {
+          "type": "figure",
+          "id": "2-11-tax-data",
+          "alt": "Data diagram of a tax on sports drinks. Price in dollars per bottle on the vertical axis, marked at 3.5, 4, 5 and 8; quantity in thousands of bottles per week on the horizontal axis, marked at 30 and 40. Demand D falls from 8 dollars at zero quantity to zero at 80 thousand. Supply S rises from 2 dollars at zero quantity. D and S meet at P1, 4 dollars, and 40 thousand bottles. S + tax is parallel to S and 1.50 dollars higher. D meets S + tax at Pc, 5 dollars, and 30 thousand bottles. Down at 30 thousand on S is Pp, 3.50 dollars, the price producers keep.",
+          "caption": "Arandia's market for sports drinks after a specific tax.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-tax-revenue",
+          "question": "The figure shows Arandia's market for sports drinks after the government puts a specific tax on them. Calculate the government's tax revenue per week. [2]",
+          "steps": [
+            "Tax per unit is the vertical gap between S + tax and S at $Q_2$: $5.00 - 3.50 = 1.50$ dollars per bottle.",
+            "Quantity after the tax: $Q_2 = 30$ thousand, so 30,000 bottles per week.",
+            "Tax revenue $= t \\times Q_2 = 1.50 \\times 30\\,000$. Write the working and the unit: both carry marks."
+          ],
+          "answer": "$\\text{Tax revenue} = \\$45{,}000 \\text{ per week}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(5 - 3.5) * 30 * 1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-producer-revenue",
+          "prompt": "Using the figure, calculate the change in producers' revenue per week caused by the tax, in dollars. Use a minus sign for a fall.",
+          "hint": "Before: $P_1 \\times Q_1$. After: producers keep Pp, not Pc.",
+          "answer": {
+            "value": -55000,
+            "tolerance": 0
+          },
+          "explain": "After: $3.50 \\times 30\\,000 = 105\\,000$. Before: $4 \\times 40\\,000 = 160\\,000$. Revenue falls by 55,000 dollars. Using Pc would count the tax as producers' income.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.5 * 30 * 1000 - 4 * 40 * 1000",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-consumer-share",
+          "prompt": "Using the figure, calculate the consumers' share of the tax revenue per week, in dollars.",
+          "hint": "On each bottle, consumers' share is how far the price they pay rose above $P_1$.",
+          "answer": {
+            "value": 30000,
+            "tolerance": 0
+          },
+          "explain": "$(P_c - P_1) \\times Q_2 = (5 - 4) \\times 30\\,000 = 30\\,000$ dollars. Producers pay the other 15,000 dollars of the 45,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(5 - 4) * 30 * 1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-welfare-loss",
+          "prompt": "Using the figure, calculate the welfare loss per week, in dollars. Assume there is no externality.",
+          "hint": "It is a triangle. Its height is the tax per unit; its base is the fall in quantity.",
+          "answer": {
+            "value": 7500,
+            "tolerance": 0
+          },
+          "explain": "$\\tfrac{1}{2} \\times 1.50 \\times 10\\,000 = 7\\,500$ dollars. Quantity is in thousands, so the base is 10,000 bottles, not 10.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2) * (5 - 3.5) * (40 - 30) * 1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now a subsidy. A city gives producers of electric bicycles (e-bikes) a subsidy of 300 dollars per e-bike. Prices are in dollars, quantities per month:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Before} & \\text{After the subsidy} \\\\ \\hline \\text{Price consumers pay} & 1200 & 1000 \\\\ \\text{Price producers receive} & 1200 & 1300 \\\\ \\text{E-bikes sold} & 800 & 1000 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-subsidy-split",
+          "question": "Using the table, calculate in dollars per month the government's spending on the subsidy (G), the gain in consumer surplus (area x in the subsidy figure) and the gain in producer surplus (area y). Assume straight-line demand and supply curves. [6]",
+          "steps": [
+            "Subsidy per e-bike $= P_p - P_c = 1300 - 1000 = 300$ dollars, as stated. $G = s \\times Q_2 = 300 \\times 1000$.",
+            "Area x is a trapezium between $P_c$ and $P_1$, left of D. Its parallel sides are $Q_1 = 800$ and $Q_2 = 1000$; its height is $P_1 - P_c = 200$. So $x = \\tfrac{1}{2}(800 + 1000) \\times 200$.",
+            "Area y is the trapezium between $P_1$ and $P_p$, left of S, with height $P_p - P_1 = 100$. So $y = \\tfrac{1}{2}(800 + 1000) \\times 100$.",
+            "x + y is less than G: the rest is triangle z, the welfare loss. Don't use $(P_1 - P_c) \\times Q_2$ for x: that rectangle is the part of G passed on to consumers, and it includes part of z."
+          ],
+          "answer": "$G = 300\\,000, \\; x = 180\\,000, \\; y = 90\\,000$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{\"G\": (1300 - 1000) * 1000, \"x\": Rational(1, 2) * (800 + 1000) * (1200 - 1000), \"y\": Rational(1, 2) * (800 + 1000) * (1300 - 1200)}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-consumer-spending",
+          "prompt": "Using the table, calculate the change in consumers' total spending on e-bikes per month, in dollars.",
+          "hint": "Spending is the price consumers pay times the quantity, before and after.",
+          "answer": {
+            "value": 40000,
+            "tolerance": 0
+          },
+          "explain": "$1000 \\times 1000 - 1200 \\times 800 = 40\\,000$ dollars. Spending rises although the price fell, because quantity rose by a larger percentage.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1000 * 1000 - 1200 * 800",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-subsidy-welfare-loss",
+          "prompt": "Using the table, calculate the welfare loss from the e-bike subsidy per month, in dollars. Assume straight-line demand and supply curves and no externality.",
+          "hint": "Triangle again: the height is the subsidy per unit, the base the rise in quantity.",
+          "answer": {
+            "value": 30000,
+            "tolerance": 0
+          },
+          "explain": "$\\tfrac{1}{2} \\times 300 \\times (1000 - 800) = 30\\,000$ dollars, out of 300,000 dollars of spending.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2) * (1300 - 1000) * (1000 - 800)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to evaluate a tax or subsidy. How those answers are marked: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Size of effect: with price-inelastic demand, a tax raises much revenue but cuts consumption little."
+        },
+        {
+          "type": "text",
+          "text": "Short versus long run: PED (ignoring its sign) and [[price-elasticity-of-supply|PES]] grow over time as buyers find substitutes and firms adjust, so a tax cuts consumption more in the long run."
+        },
+        {
+          "type": "text",
+          "text": "Equity: indirect taxes tend to be regressive, because low-income households spend a larger share of income on taxed goods. Subsidies on basic goods help them most as a share of their income."
+        },
+        {
+          "type": "text",
+          "text": "Side effects: the right size is hard to know. High taxes can feed illegal markets (smuggled cigarettes); subsidies are hard to remove and can protect inefficient firms."
+        },
+        {
+          "type": "text",
+          "text": "Alternatives: education, regulation or direct provision ({{lesson:2.9}}) may reach the same aim at a different cost."
+        },
+        {
+          "type": "text",
+          "text": "A tax: the UK's Soft Drinks Industry Levy (from April 2018) charges producers and importers per litre, at a higher rate for drinks with more sugar and nothing below 5 g of sugar per 100 ml. Announced in 2016, it led many makers to cut sugar before it started, so much of its effect came from changing the product, not from higher prices."
+        },
+        {
+          "type": "text",
+          "text": "A subsidy: from 2016 Germany paid buyers a bonus on each eligible new electric car, which has the same effects as a per-unit subsidy to producers. After a court ruling on the federal budget it ended suddenly in December 2023, and new battery-electric car registrations fell sharply in 2024 while the total car market barely changed."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-sugar-tax",
+          "question": "Using real-world examples, evaluate the effects on stakeholders of a tax on sugar-sweetened drinks. [15]",
+          "steps": [
+            "Plan the whole answer, then write one evaluation paragraph and the judgement in full, noting which top-band descriptor each meets."
+          ],
+          "answer": "Plan: define indirect tax and specific tax. Diagram: a specific tax on sugary drinks with Pc, Pp, $Q_2$ and the tax revenue. Analysis: effects on consumers, producers, the government and health. Example: the UK Soft Drinks Industry Levy (2018). Evaluation: PED, incidence, producers' response, long run, alternatives. Evaluation paragraph: demand from regular buyers may be price inelastic, so, if supply is more elastic, the price rises by most of the tax and quantity demanded falls only a little: revenue rises, but health improves less than hoped. Low-income households spend a larger share of income on such drinks, so the burden is regressive. However, the UK levy shows producers respond too: many cut sugar before it began, so much of the effect came from reformulation. (Top band: balanced evaluation backed by a real-world example.) Judgement: the tax raises revenue and can improve long-run health, at a cost to low-income buyers and producers' sales. It works best when designed, like the UK levy, to make firms change the product, alongside education. (Top band: a judgement that follows from the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan with diagram and stakeholders; evaluation paragraph on inelastic demand, regressive burden and the UK levy's reformulation; justified judgement",
+            "requires": [
+              "Plan",
+              "diagram",
+              "specific tax",
+              "price inelastic",
+              "regressive",
+              "Soft Drinks Industry Levy",
+              "reformulation",
+              "Judgement"
+            ],
+            "forbids": [
+              "demand falls",
+              "consumers pay all of the tax"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-revenue",
+          "prompt": "A government wants a large, steady revenue from a tax of the same amount per unit on one of three goods, which now sell similar quantities. Which good should it tax?\n\n$\\begin{array}{l|c|c} \\text{Good} & \\text{PED} & \\text{Close substitutes} \\\\ \\hline \\text{Bottled iced tea} & -1.6 & \\text{many} \\\\ \\text{Cooking gas} & -0.2 & \\text{few} \\\\ \\text{Concert tickets} & -1.1 & \\text{some} \\end{array}$",
+          "hint": "Revenue is the tax per unit times the quantity still sold after the tax.",
+          "options": [
+            {
+              "text": "cooking gas",
+              "correct": true
+            },
+            {
+              "text": "bottled iced tea",
+              "correct": false
+            },
+            {
+              "text": "concert tickets",
+              "correct": false
+            }
+          ],
+          "explain": "Cooking gas has the least elastic demand (0.2, ignoring the sign), so quantity falls least and the tax is collected on the most units. But it is a necessity, so the tax is regressive: revenue and equity can pull apart.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cooking gas"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-chain",
+          "prompt": "Which chain of reasoning about a tax on cigarettes is complete and correct?",
+          "hint": "Check each link: cost, curve, price, quantity.",
+          "options": [
+            {
+              "text": "the tax raises firms' costs, so supply shifts up, so the price rises, so quantity demanded falls",
+              "correct": true
+            },
+            {
+              "text": "the tax raises the price, so demand shifts to the left, so quantity falls",
+              "correct": false
+            },
+            {
+              "text": "the tax raises firms' costs, so the price rises by the full tax, so smokers pay all of it",
+              "correct": false
+            },
+            {
+              "text": "the tax shifts supply up, so quantity demanded falls",
+              "correct": false
+            }
+          ],
+          "explain": "The first has every link. The second shifts demand, the third ignores producers' share, and the fourth skips the price rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the tax raises firms' costs, so supply shifts up, so the price rises, so quantity demanded falls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: indirect tax. Axes Price and Quantity; D, S and S + tax, higher by the tax per unit (parallel if specific, diverging if ad valorem). With sloping D and S, consumers pay more than $P_1$ (Pc) and producers keep less (Pp)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: per-unit subsidy. Axes Price and Quantity; D, S and S − subsidy, parallel and lower by the subsidy per unit. With sloping D and S, consumers pay less than $P_1$ (Pc) and producers receive more (Pp)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tax incidence: the side of the market with the less elastic curve bears more of an indirect tax. Consumers bear all of it only if demand is perfectly inelastic or supply perfectly elastic."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Shifting supply left by a guessed amount. A per-unit tax shifts supply vertically up by exactly the tax.",
+    "Writing \"demand falls\" after a tax. The tax shifts supply; quantity demanded falls along the unchanged demand curve.",
+    "Raising the price by the full tax. Unless demand is perfectly inelastic or supply perfectly elastic, the price rises by less and producers bear the rest.",
+    "Drawing an ad valorem tax parallel to S. A percentage tax adds more at higher prices, so S + tax diverges.",
+    "HL: Using Pc for producers' revenue after a tax. Producers keep Pp, so revenue is Pp × Q₂."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" (4 marks): label the axes, every curve, P₁, Q₁, Pc, Pp, Q₂ and the per-unit gap, then write the chain in words. A diagram or an explanation alone earns at most 2 marks.",
+    "\"Define\" a specific or ad valorem tax (2 marks): an indirect tax, plus how it is set (a fixed amount per unit, or a percentage of the price).",
+    "Paper 1 (b) (15 marks) needs real-world examples: country, policy and year, then a justified judgement.",
+    "HL: in \"Calculate\", show the working (tax per unit × quantity) and the units."
+  ],
+  "readingMinutes": 31
+}

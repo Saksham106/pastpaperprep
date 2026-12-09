@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.14",
+  "slug": "measuring-development",
+  "title": "Measuring development",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[economic-development|Economic development]] means longer, healthier, better-educated and freer lives, not just higher income. Measure it with [[single-indicator|single indicators]] and composites such as the HDI, IHDI and GII, and see why [[economic-growth|economic growth]] can bring development but need not.",
+  "goals": [
+    {
+      "text": "Explain why economic development is multidimensional and how it differs from economic growth.",
+      "bullets": [
+        "4.8.1"
+      ]
+    },
+    {
+      "text": "Use single indicators of development, from income per person at PPP to life expectancy, schooling, the Gini, electricity access and emissions, and say what each misses.",
+      "bullets": [
+        "4.8.2"
+      ]
+    },
+    {
+      "text": "Explain the HDI, IHDI, GII and [[happy-planet-index|Happy Planet Index]], and weigh the strengths and limitations of single and [[composite-indicator|composite indicators]].",
+      "bullets": [
+        "4.8.3"
+      ]
+    },
+    {
+      "text": "Explain, with PPC and AD/AS diagrams, how economic growth and economic development can lead to each other, and when they don't.",
+      "bullets": [
+        "4.8.4"
+      ]
+    },
+    {
+      "text": "Evaluate how well growth and the different indicators show development, using real-world examples and data.",
+      "bullets": [
+        "4.8.3",
+        "4.8.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "3.1",
+    "3.2",
+    "3.6",
+    "3.11",
+    "4.13"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "growth versus development",
+    "Human Development Index",
+    "HDI IHDI GII",
+    "development indicators",
+    "GNI per capita at PPP",
+    "economic growth and economic development"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ppp",
+      "prompt": "Why do economists convert GNI per capita at [[purchasing-power-parity|purchasing power parity (PPP)]] before comparing two countries?",
+      "hint": "Think about what the same 100 dollars buys in different countries.",
+      "options": [
+        {
+          "text": "prices differ between countries, so PPP makes the same income buy the same basket",
+          "correct": true
+        },
+        {
+          "text": "PPP removes the effect of inflation from one year to the next",
+          "correct": false
+        },
+        {
+          "text": "PPP adds the net income residents earn from abroad",
+          "correct": false
+        }
+      ],
+      "explain": "Many goods are cheaper in poorer countries, and market exchange rates miss this. Removing inflation gives real values; adding net income from abroad turns GDP into GNI. See {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "prices differ between countries, so PPP makes the same income buy the same basket"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gini",
+      "prompt": "Velstan's [[gini-coefficient|Gini coefficient]] rises from 0.32 to 0.45 over ten years. What has happened?",
+      "hint": "Which end of the 0 to 1 scale is perfect equality?",
+      "options": [
+        {
+          "text": "income has become more unequally distributed",
+          "correct": true
+        },
+        {
+          "text": "income has become more equally distributed",
+          "correct": false
+        },
+        {
+          "text": "average income has risen",
+          "correct": false
+        }
+      ],
+      "explain": "0 is perfect equality and 1 perfect inequality, so a rise means more inequality. The Gini says nothing about average income. Revise it in {{lesson:3.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "income has become more unequally distributed"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-real-growth",
+      "prompt": "Nominal GDP rises by 5% in a year and the average price level also rises by 5%. What has happened to economic growth?",
+      "hint": "Economic growth is measured in real terms.",
+      "options": [
+        {
+          "text": "there is roughly none, because real GDP is about unchanged",
+          "correct": true
+        },
+        {
+          "text": "growth is about 5%, because nominal GDP rose",
+          "correct": false
+        },
+        {
+          "text": "growth is about 10%, adding output and prices",
+          "correct": false
+        }
+      ],
+      "explain": "Adjusted for 5% inflation, real output is about the same, so there is almost no growth. Revise it in {{lesson:3.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "there is roughly none, because real GDP is about unchanged"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "multidimensional",
+      "heading": "Development: more than growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two countries have the same average income. In one, almost every child finishes primary school and few babies die. In the other, many don't. Their incomes match; their development doesn't."
+        },
+        {
+          "type": "definition",
+          "term": "economic development",
+          "statement": "A broad, multidimensional improvement in people's well-being: higher real incomes together with less poverty and inequality, better health and education, more employment opportunities and more freedom to choose how to live.",
+          "plain": "People living longer, healthier, better-educated and freer lives, not just earning more."
+        },
+        {
+          "type": "text",
+          "text": "Economic growth is narrower: a rise in [[real-gdp|real GDP]] over time. It measures output. Development asks what that output does for people's lives, and for whom."
+        },
+        {
+          "type": "text",
+          "text": "Its dimensions include income, health, education, poverty and inequality (including between women and men), freedom and opportunity, and [[sustainability|sustainability]] ({{lesson:4.13}}). No single number captures them all."
+        },
+        {
+          "type": "definition",
+          "term": "economically less developed country (ELDC)",
+          "statement": "A country with low income per capita and low levels of economic development, shown by indicators such as low life expectancy, few years of schooling and widespread poverty.",
+          "plain": "A poorer country where many people lack good health care, schooling and a secure income."
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-vs-development",
+          "question": "Explain the difference between economic growth and economic development. [4]",
+          "steps": [
+            "Define each term precisely, one marking point per sentence.",
+            "Say how each is measured, then show that one can happen without the other."
+          ],
+          "answer": "Economic growth is an increase in real GDP over time: more output, adjusted for inflation. Economic development is a broader, multidimensional improvement in well-being: higher real incomes with better health and education, less poverty and inequality, and more freedom. Growth is measured by one variable, while development needs several indicators, such as life expectancy, or a composite indicator such as the HDI. A country can have growth without much development if the gains go mainly to a small group while health and schooling do not improve.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth is a rise in real GDP; development is a multidimensional rise in well-being measured by several indicators; growth can happen without development",
+            "requires": [
+              "real GDP",
+              "multidimensional",
+              [
+                "health",
+                "education"
+              ],
+              [
+                "several indicators",
+                "HDI"
+              ],
+              [
+                "without much development",
+                "growth without"
+              ]
+            ],
+            "forbids": [
+              "growth and development are the same"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-without-development",
+          "prompt": "Using the data for 2014 to 2024, which country shows the clearest case of economic growth without much economic development? $\\begin{array}{l|c|c|c} & \\text{Larvia} & \\text{Pemara} & \\text{Ostel} \\\\ \\hline \\text{Real GDP per capita growth (\\% a year)} & 6.1 & 0.9 & 3.8 \\\\ \\text{Change in life expectancy (years)} & +0.3 & +3.9 & +2.7 \\\\ \\text{Change in mean years of schooling} & +0.1 & +1.4 & +1.1 \\\\ \\text{Change in Gini coefficient} & +0.08 & -0.03 & -0.01 \\end{array}$",
+          "hint": "Find the fast grower, then check its other rows.",
+          "options": [
+            {
+              "text": "Larvia",
+              "correct": true
+            },
+            {
+              "text": "Pemara",
+              "correct": false
+            },
+            {
+              "text": "Ostel",
+              "correct": false
+            }
+          ],
+          "explain": "Larvia grew fastest, yet health and schooling barely moved and its Gini rose. Pemara had development with little growth; Ostel had both.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Larvia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-indicators",
+      "heading": "Single indicators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A doctor checks pulse, temperature and blood pressure, not one number. Economists read a country the same way: a single indicator measures one variable for one dimension, so you read several together."
+        },
+        {
+          "type": "text",
+          "text": "1. Income: GNI per capita at PPP. GNI counts residents' income, so it leaves out profits foreign-owned firms send home. PPP allows for lower prices in poorer countries. It measures the resources for development, but it is an average and misses informal and non-market output ({{lesson:3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Health: life expectancy at birth, infant mortality (deaths before age 1 per 1,000 live births), maternal mortality, and access to safe water and sanitation."
+        },
+        {
+          "type": "text",
+          "text": "3. Education: adult literacy, mean years of schooling (adults aged 25 and over), expected years of schooling and enrolment rates. Years in school are not the same as learning."
+        },
+        {
+          "type": "text",
+          "text": "4. Inequality: the Gini coefficient, the share below the [[international-poverty-line|international poverty line]], and gaps between women and men in literacy or pay ({{lesson:3.11}})."
+        },
+        {
+          "type": "text",
+          "text": "5. Energy: access to electricity, energy use per person, and use of clean cooking fuels."
+        },
+        {
+          "type": "text",
+          "text": "6. Environment: CO₂ emissions per person, forest cover and air pollution show whether development can last."
+        },
+        {
+          "type": "text",
+          "text": "Strengths: each is clear, comparable over time and between countries, and points to a problem a policy can target. Limitations: each covers one dimension; data for ELDCs can be old or unreliable; an average hides who gains."
+        },
+        {
+          "type": "example",
+          "id": "ex-indicators-table",
+          "question": "Using the table, explain why GNI per capita alone could give a misleading picture of development in Corvadia compared with Sumera. [4] $\\begin{array}{l|c|c} & \\text{Corvadia} & \\text{Sumera} \\\\ \\hline \\text{GNI per capita (US dollars, PPP)} & 18\\,400 & 9\\,600 \\\\ \\text{Life expectancy at birth (years)} & 64.2 & 73.8 \\\\ \\text{Infant mortality (per 1,000 live births)} & 41 & 12 \\\\ \\text{Access to electricity (\\% of people)} & 58 & 97 \\end{array}$",
+          "steps": [
+            "Say what GNI per capita suggests, and what kind of measure it is.",
+            "Quote at least two other indicators with their values, then give the judgement."
+          ],
+          "answer": "Corvadia's GNI per capita at PPP (18,400 dollars) is almost twice Sumera's (9,600 dollars), which suggests it is more developed. But GNI per capita is an average of income only. Corvadia's life expectancy is 9.6 years lower, and its infant mortality is more than three times Sumera's (41 against 12 per 1,000 live births). Only 58% of its people have electricity, against 97%. On these indicators Sumera is more developed, so GNI per capita alone is misleading.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "GNI per capita is an average of income only; lower life expectancy, higher infant mortality and lower electricity access show less development despite higher income",
+            "requires": [
+              "average",
+              "life expectancy",
+              "infant mortality",
+              "electricity",
+              "misleading"
+            ],
+            "forbids": [
+              "Corvadia is more developed on every indicator"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-infant-mortality-change",
+          "prompt": "Using the table, calculate the percentage change in Tavora's infant mortality rate from 2010 to 2024, to 1 decimal place, with its sign. $\\begin{array}{l|c|c} \\text{Tavora} & 2010 & 2024 \\\\ \\hline \\text{Real GNI per capita (US dollars, PPP)} & 4\\,100 & 4\\,600 \\\\ \\text{Infant mortality (per 1,000 live births)} & 48 & 30 \\end{array}$",
+          "hint": "Percentage change = (new − old) ÷ old × 100.",
+          "answer": {
+            "value": -37.5,
+            "tolerance": 0.05
+          },
+          "explain": "(30 − 48) ÷ 48 × 100 = −37.5%. Real GNI per capita rose only about 12%: health improved much faster than income.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(30-48)/48*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-indicator",
+          "prompt": "Ravelo's government opens new clinics in its rural regions. Which single indicator would best show whether they work?",
+          "hint": "Match the dimension the policy targets, and where.",
+          "options": [
+            {
+              "text": "the infant mortality rate in rural regions",
+              "correct": true
+            },
+            {
+              "text": "GNI per capita at PPP for the whole country",
+              "correct": false
+            },
+            {
+              "text": "the adult literacy rate in rural regions",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide emissions per person",
+              "correct": false
+            }
+          ],
+          "explain": "Clinics target rural health, so a rural health outcome fits. The others measure income, education and the environment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the infant mortality rate in rural regions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "composite-indicators",
+      "heading": "Composite indicators: HDI, IHDI, GII and the Happy Planet Index",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school report gives a mark for each subject and one overall grade. A composite indicator does the same for development."
+        },
+        {
+          "type": "definition",
+          "term": "Human Development Index (HDI)",
+          "statement": "A composite indicator of development, published by the UNDP, that combines three dimensions into an index from 0 to 1: health (life expectancy at birth), education (mean and expected years of schooling) and the standard of living (GNI per capita at PPP). Higher means more developed.",
+          "plain": "One score for how long, how educated and how well-off people are."
+        },
+        {
+          "type": "text",
+          "text": "The three dimension scores are combined so that a very low score in one pulls the whole HDI down."
+        },
+        {
+          "type": "text",
+          "text": "Strengths: it goes beyond income, covers almost every country and is easy to rank and track. A country whose HDI rank is well above its GNI per capita rank turns income into human development well."
+        },
+        {
+          "type": "text",
+          "text": "Limitations: it leaves out inequality, poverty, gender gaps, freedom and the environment; each dimension is a national average; years in school are not learning; and equal weights are a value judgement."
+        },
+        {
+          "type": "definition",
+          "term": "Inequality-adjusted Human Development Index (IHDI)",
+          "statement": "The HDI adjusted for inequality in each of its three dimensions. It equals the HDI when there is no inequality and falls further below it as inequality rises.",
+          "plain": "The HDI after allowing for how unequally health, schooling and income are shared."
+        },
+        {
+          "type": "text",
+          "text": "The UNDP reports the loss due to inequality: (HDI − IHDI) ÷ HDI × 100. A large loss means many people are far below the averages."
+        },
+        {
+          "type": "definition",
+          "term": "Gender Inequality Index (GII)",
+          "statement": "A composite indicator of inequality between women and men in reproductive health (maternal mortality, adolescent births), empowerment (seats in parliament, secondary education) and the labour market (participation). It runs from 0, where women and men fare equally, to 1, so higher means more inequality.",
+          "plain": "How far women are held back compared with men; lower is better."
+        },
+        {
+          "type": "text",
+          "text": "The Happy Planet Index ({{lesson:3.2}}) relates life satisfaction and life expectancy to each person's ecological footprint, so it adds sustainability. But satisfaction is self-reported."
+        },
+        {
+          "type": "text",
+          "text": "Single or composite? A composite gives one rankable number, but what to include and how to weight it are value judgements, and it hides which part changed."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-hdi",
+          "question": "Define the term Human Development Index (HDI). [2]",
+          "steps": [
+            "Say what kind of measure it is.",
+            "Name all three dimensions with their measures: two of three earns 1 mark."
+          ],
+          "answer": "The Human Development Index (HDI) is a composite indicator of economic development. It combines three dimensions into one index from 0 to 1: health, measured by life expectancy at birth; education, measured by mean and expected years of schooling; and the standard of living, measured by GNI per capita at PPP.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a composite indicator of development combining health (life expectancy), education (years of schooling) and standard of living (GNI per capita at PPP)",
+            "requires": [
+              "composite",
+              "life expectancy",
+              "years of schooling",
+              [
+                "GNI per capita",
+                "standard of living"
+              ]
+            ],
+            "forbids": [
+              "measures income only"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ihdi-loss",
+          "question": "Using the table, calculate Velaria's percentage loss in human development due to inequality, to 1 decimal place. $\\begin{array}{l|c|c} & \\text{HDI} & \\text{IHDI} \\\\ \\hline \\text{Velaria} & 0.742 & 0.512 \\\\ \\text{Tamberia} & 0.735 & 0.641 \\end{array}$",
+          "steps": [
+            "Loss due to inequality $= \\dfrac{\\text{HDI} - \\text{IHDI}}{\\text{HDI}} \\times 100$.",
+            "$\\dfrac{0.742 - 0.512}{0.742} \\times 100 = \\dfrac{0.230}{0.742} \\times 100 = 30.99\\ldots$",
+            "Round to 1 decimal place: almost a third is lost to unequal health, schooling and income."
+          ],
+          "answer": "$\\text{Loss due to inequality} \\approx 31.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(0.742-0.512)/0.742*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ihdi-tamberia",
+          "prompt": "Using the same table, calculate Tamberia's percentage loss due to inequality, to 1 decimal place.",
+          "hint": "Divide the gap by the HDI, not by the IHDI.",
+          "answer": {
+            "value": 12.8,
+            "tolerance": 0.05
+          },
+          "explain": "(0.735 − 0.641) ÷ 0.735 × 100 = 12.8%. The two HDIs are almost equal, but Velaria shares its gains far less equally.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.735-0.641)/0.735*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gii-table",
+          "prompt": "Using the table, which country has the least gender inequality? $\\begin{array}{l|c|c} & \\text{HDI} & \\text{GII} \\\\ \\hline \\text{Aldora} & 0.81 & 0.48 \\\\ \\text{Brevia} & 0.69 & 0.21 \\\\ \\text{Castel} & 0.77 & 0.35 \\end{array}$",
+          "hint": "Check which direction is better on each index.",
+          "options": [
+            {
+              "text": "Brevia",
+              "correct": true
+            },
+            {
+              "text": "Aldora",
+              "correct": false
+            },
+            {
+              "text": "Castel",
+              "correct": false
+            }
+          ],
+          "explain": "A lower GII is better, so Brevia (0.21) ranks best despite the lowest HDI. Aldora has the highest HDI but the most gender inequality.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Brevia"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-minister-claim",
+          "prompt": "A minister says: \"Our HDI rose this year, so every group is better off.\" Which data would test this best?",
+          "hint": "The claim is about how gains are shared, not the average.",
+          "options": [
+            {
+              "text": "the IHDI and the Gini coefficient",
+              "correct": true
+            },
+            {
+              "text": "the HDI rank among all countries",
+              "correct": false
+            },
+            {
+              "text": "GNI per capita at PPP",
+              "correct": false
+            },
+            {
+              "text": "the Happy Planet Index",
+              "correct": false
+            }
+          ],
+          "explain": "The HDI is an average. If the IHDI fell while the HDI rose, some groups gained much less. The other options are averages too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the IHDI and the Gini coefficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-development",
+      "heading": "Growth and development: the possible relationship",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A village's harvest doubles. Whether its children get a better school depends on what the extra income is spent on, and by whom."
+        },
+        {
+          "type": "text",
+          "text": "Growth can bring development. Real GDP rises, so incomes rise, so families buy more food, health care and schooling. Tax revenue rises, so the government can spend more on clinics, schools and water. Firms hire, so poverty falls."
+        },
+        {
+          "type": "text",
+          "text": "Growth brings little development when: 1. the gains go to a few, so poverty barely falls; 2. revenue goes on military or prestige projects, or is lost to corruption; 3. foreign-owned firms send profits abroad; 4. growth damages the environment; 5. the population grows almost as fast as real GDP."
+        },
+        {
+          "type": "text",
+          "text": "Development with little growth is possible too: vaccination, clean water and girls' schooling can raise life expectancy and literacy cheaply."
+        },
+        {
+          "type": "figure",
+          "id": "4-14-ppc-growth-development",
+          "alt": "PPC diagram showing how economic growth can, but need not, bring economic development. Vertical axis: health and education services. Horizontal axis: other goods and services. PPC₁ is concave to the origin, and point A lies on it. PPC₂ lies outside PPC₁ along its whole length, showing growth in production possibilities. Point B on PPC₂ lies directly to the right of A: all the extra output is other goods and services, and the quantity of health and education services is the same as at A. Point C on PPC₂ lies directly above A: the extra output goes to health and education services, and the quantity of other goods and services is the same as at A. Arrows run from A to B and from A to C.",
+          "caption": "Growth shifts the PPC out. Whether it brings development depends on whether the economy moves towards C or B."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Health and education services\" (vertical) and \"Other goods and services\" (horizontal). Draw PPC₁ concave to the origin and mark A on it."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw PPC₂ outside PPC₁ all the way along: economic growth. Mark B on PPC₂ directly right of A and C directly above A, with arrows from A to each."
+        },
+        {
+          "type": "text",
+          "text": "At B, the extra output is all other goods: growth with little development, though extra food and housing for poor households still count. At C, growth is used for development. Growth makes development possible; it doesn't guarantee it."
+        },
+        {
+          "type": "example",
+          "id": "ex-ppc-growth-development",
+          "question": "Using a production possibilities curve (PPC) diagram, explain how economic growth may not lead to economic development. [4]",
+          "steps": [
+            "Draw the labelled PPC shifting out, with A on PPC₁ and B on PPC₂ directly to the right.",
+            "Explain the shift, then why B brings little development. A correct diagram or an accurate explanation alone earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "Diagram: a PPC with health and education services on the vertical axis and other goods and services on the horizontal axis, PPC₁ shifting outward to PPC₂, and the economy moving from A on PPC₁ to B on PPC₂, directly to the right. Economic growth, a rise in real GDP, is shown by the outward shift. At B, all the extra output is other goods and services, so health and education services stay the same as at A. If the extra income also goes mainly to a rich few, poverty and life expectancy hardly change, so there is little economic development.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth shifts the PPC outward; at B health and education stay the same and gains go to a few, so little development",
+            "requires": [
+              "real GDP",
+              "outward",
+              "health and education",
+              "stay the same",
+              "economic development"
+            ],
+            "forbids": [
+              "development always follows growth",
+              "PPC shifts inward"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Development can bring growth: better health and education raise [[human-capital|human capital]] and productivity, so LRAS shifts right ({{lesson:3.6}})."
+        },
+        {
+          "type": "figure",
+          "id": "4-14-human-capital-lras",
+          "alt": "AD/AS diagram of better health and education raising potential output. Vertical axis: average price level. Horizontal axis: real GDP. AD slopes down. LRAS₁ is vertical at potential output Yp₁ and meets AD at point a, at price level P₁. An arrow shows LRAS shifting right to LRAS₂, vertical at the higher potential output Yp₂, as a healthier, better-educated workforce becomes more productive. AD meets LRAS₂ at point b, at the lower price level P₂. Dotted lines run from a and b to both axes.",
+          "caption": "Better health and education shift LRAS right: potential output rises from Yp₁ to Yp₂."
+        },
+        {
+          "type": "example",
+          "id": "ex-adas-human-capital",
+          "question": "Using an AD/AS diagram, explain how improvements in health and education can lead to economic growth. [4]",
+          "steps": [
+            "Draw the axes (average price level, real GDP), AD, and LRAS₁ at Yp₁ meeting AD at a. Add LRAS₂ to the right with an arrow, and mark b, Yp₂ and P₂.",
+            "Explain one link per sentence: health and education, human capital, productivity, LRAS. Marks 3–4 need diagram and explanation."
+          ],
+          "answer": "Diagram: average price level against real GDP, with AD and LRAS₁ shifting right to LRAS₂. Better health means workers are ill less often, and better education gives them more skills. Both raise human capital, so the productivity of labour rises. More output per worker raises productive capacity, so LRAS shifts right. Potential output rises from Yp₁ to Yp₂: long-term economic growth in real GDP. With AD unchanged, the average price level falls from P₁ to P₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "better health and education raise human capital, so labour productivity rises, so LRAS shifts right and potential output and real GDP rise",
+            "requires": [
+              "human capital",
+              [
+                "productivity",
+                "productive"
+              ],
+              "LRAS shifts right",
+              [
+                "potential output",
+                "Yp₂"
+              ],
+              "real GDP"
+            ],
+            "forbids": [
+              "LRAS shifts left",
+              "AD shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ppc-a-to-c",
+          "prompt": "In the figure, the economy moves from A on PPC₁ to C on PPC₂. Which statement is correct?",
+          "hint": "Compare C with A on both axes.",
+          "options": [
+            {
+              "text": "growth has been used to provide more health and education services",
+              "correct": true
+            },
+            {
+              "text": "more health and education were produced by giving up other goods and services",
+              "correct": false
+            },
+            {
+              "text": "there was economic development but no economic growth",
+              "correct": false
+            }
+          ],
+          "explain": "C is on the outer curve, so there was growth, with as many other goods as at A. Giving up other goods would be a move along PPC₁.",
+          "verify": {
+            "kind": "choice",
+            "truth": "growth has been used to provide more health and education services"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broken-chain",
+          "prompt": "A student writes: \"Real GDP grew, so the government built more schools.\" Which link is missing?",
+          "hint": "Where does the government's money come from?",
+          "options": [
+            {
+              "text": "incomes rose, so tax revenue rose",
+              "correct": true
+            },
+            {
+              "text": "the inflation rate fell",
+              "correct": false
+            },
+            {
+              "text": "imports rose",
+              "correct": false
+            }
+          ],
+          "explain": "Growth raises incomes, so tax revenue rises, so the government can afford schools.",
+          "verify": {
+            "kind": "choice",
+            "truth": "incomes rose, so tax revenue rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) may ask whether one measure is best, or whether growth brings development; Paper 2 (g) asks it about a text. Technique: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Purpose. The best measure depends on the question: GNI per capita for resources, the HDI for a broad view, the IHDI and Gini for who gains, the GII for gender, CO₂ per person for sustainability."
+        },
+        {
+          "type": "text",
+          "text": "Data and time. Statistics are weakest in ELDCs with large informal economies. Growth from mining or logging may lower well-being later; schooling pays off only after a long lag."
+        },
+        {
+          "type": "text",
+          "text": "Correlation versus causation. Income pays for health and schooling, but healthier, better-educated workers also earn more. The HDI includes income, so part of the link is built in."
+        },
+        {
+          "type": "text",
+          "text": "China. After market reforms began in 1978, real GDP grew rapidly. A 2022 report by the World Bank and China's Development Research Center found close to 800 million fewer people below the international poverty line over 40 years. An IMF working paper (2018) found income inequality rose sharply from the early 1980s, easing slightly after 2008."
+        },
+        {
+          "type": "text",
+          "text": "Equatorial Guinea. Oil and gas made it an upper-middle-income country, and it still relies on them. Yet the World Bank estimates that about 6 in 10 people lived in poverty in 2025, and calls its human capital modest."
+        },
+        {
+          "type": "example",
+          "id": "ex-best-measure-15",
+          "question": "Using real-world examples, evaluate whether GNI per capita at PPP is the most useful measure of economic development. [15]",
+          "steps": [
+            "Plan. Define economic development, GNI per capita at PPP and the HDI. Diagram: the growth-and-development PPC (A to C or A to B).",
+            "Plan, for: income pays for health and schooling, and is comparable at PPP. Against: an average that hides inequality and misses health, gender and the environment (Equatorial Guinea). Alternatives: HDI, IHDI, GII, Happy Planet Index, each with limits.",
+            "Write the evaluation paragraph and the judgement in full (below)."
+          ],
+          "answer": "Evaluation paragraph: GNI per capita at PPP is useful because income pays for food, schooling and clinics, and China's rapid growth after 1978 came with close to 800 million fewer people in extreme poverty. But it is an average: China's income inequality rose sharply from the early 1980s, and oil made Equatorial Guinea upper-middle income while about 6 in 10 people lived in poverty in 2025. The HDI adds health and education and the IHDI adjusts for inequality, but composite indicators rest on value judgements about what to include and how to weight it. (Top band: balanced evaluation, with real-world examples developed to test the claim.) Judgement: GNI per capita at PPP is the most useful single measure of the resources for development, not of development itself, which is multidimensional. Read it with the HDI, the IHDI and gender and environmental indicators. (Top band: a judgement that follows from the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "GNI per capita measures resources (China's poverty fall) but is an average hiding inequality (China, Equatorial Guinea); HDI and IHDI add dimensions but rest on value judgements; best single measure of resources, not of development",
+            "requires": [
+              "China",
+              "Equatorial Guinea",
+              "average",
+              [
+                "HDI",
+                "IHDI"
+              ],
+              "value judgements",
+              "Judgement"
+            ],
+            "forbids": [
+              "GNI per capita measures development fully"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-correlation",
+          "prompt": "An essay argues: \"Countries with higher GNI per capita have a higher HDI, so raising income is the way to raise development.\" Which reply evaluates this best?",
+          "hint": "Test the reasoning behind the link.",
+          "options": [
+            {
+              "text": "the link may run both ways, since better health and education also raise income",
+              "correct": true
+            },
+            {
+              "text": "GNI per capita can't be compared between countries",
+              "correct": false
+            },
+            {
+              "text": "the HDI leaves out income completely",
+              "correct": false
+            }
+          ],
+          "explain": "Correlation doesn't show the direction of causation. GNI per capita can be compared at PPP, and income is one of the HDI's three dimensions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the link may run both ways, since better health and education also raise income"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text F (invented). Since 2015 Marovia's real GDP has grown about 6% a year, mostly from copper mines owned by foreign multinationals that send much of their profit abroad. Rural clinics are short of nurses, and air in the mining towns has worsened."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Marovia} & 2015 & 2025 \\\\ \\hline \\text{Real GNI per capita (US dollars, PPP)} & 7\\,800 & 12\\,900 \\\\ \\text{HDI} & 0.611 & 0.648 \\\\ \\text{IHDI} & 0.452 & 0.441 \\\\ \\text{Life expectancy (years)} & 63.0 & 64.1 \\\\ \\text{CO}_2\\text{ per person (tonnes)} & 0.9 & 1.6 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-marovia-g",
+          "question": "Using Text F, the table and your knowledge of economics, discuss whether Marovia's economic growth has brought economic development. [15]",
+          "steps": [
+            "Plan. Define growth and development; draw the PPC with Marovia moving nearer B than C. For: GNI per capita, HDI and life expectancy up. Against: IHDI down, profits abroad, clinics short, CO₂ up.",
+            "Write the evaluation paragraph and the judgement in full (below), quoting the text or table in every point."
+          ],
+          "answer": "Evaluation paragraph: Some development has followed the growth: real GNI per capita at PPP rose by about 65%, the HDI from 0.611 to 0.648 and life expectancy by 1.1 years. But the IHDI fell from 0.452 to 0.441, so the share lost to inequality rose from about 26% to about 32%: the gains went mainly to a few. Text F says foreign mining firms send much of their profit abroad, so residents' income, real GNI, grows more slowly than real GDP. Rural clinics lack nurses, and CO₂ per person almost doubled, so the growth may not be sustainable. (Top band: the text and data build a reasoned argument.) Judgement: Marovia's growth has brought some development, but far less than 6% a year suggests, as inequality widened and the environment suffered. Spending mining tax revenue on rural health would move it towards C. (Top band: a judgement supported by the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "some development (GNI per capita, HDI, life expectancy up) but the IHDI fell so inequality losses rose, profits leave, clinics short, CO2 up: limited and unsustainable development",
+            "requires": [
+              "IHDI",
+              [
+                "inequality",
+                "unequal"
+              ],
+              "Text F",
+              "sustainable",
+              "Judgement"
+            ],
+            "forbids": [
+              "real GDP measures development",
+              "development always follows growth"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marovia-evidence",
+          "prompt": "Using Marovia's table, which evidence best shows that the gains from growth were unequally shared?",
+          "hint": "Which row is adjusted for how gains are spread?",
+          "options": [
+            {
+              "text": "the IHDI fell while the HDI rose",
+              "correct": true
+            },
+            {
+              "text": "real GNI per capita rose by about 65%",
+              "correct": false
+            },
+            {
+              "text": "life expectancy rose by 1.1 years",
+              "correct": false
+            },
+            {
+              "text": "CO₂ emissions per person rose",
+              "correct": false
+            }
+          ],
+          "explain": "The IHDI discounts the HDI for inequality. If it falls while the HDI rises, the loss due to inequality has widened.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the IHDI fell while the HDI rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HDI (UNDP, 0 to 1, higher is more developed): health (life expectancy at birth), education (mean and expected years of schooling), standard of living (GNI per capita at PPP). A definition needs all three."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Economic growth is a rise in real GDP; economic development is a multidimensional rise in well-being. Growth may bring little development when its gains go to a few, leave the country or damage the environment."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IHDI: the HDI adjusted for inequality, equal to it only with no inequality; loss due to inequality = (HDI − IHDI) ÷ HDI × 100. GII: gender inequality from 0 (equal) to 1, so higher is worse."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: PPC for growth and development. Axes Health and education services and Other goods and services; growth shifts PPC₁ out to PPC₂; A to C is growth used for development, A to B (other goods only) is growth with little development."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Single indicators (GNI per capita at PPP, life expectancy, literacy, Gini, electricity access, CO₂ per person) are precise but cover one dimension each; composite indicators cover several but rest on value judgements about weights."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining the HDI with income alone, or with two dimensions. Name all three: health (life expectancy), education (years of schooling) and standard of living (GNI per capita at PPP).",
+    "Reading a higher GII as better. The GII measures gender inequality, so higher is worse, unlike the HDI and IHDI.",
+    "Treating a rise in real GDP as proof of development. Show what happened to health, education, poverty or inequality first.",
+    "Comparing income per capita between countries at market exchange rates. Use GNI per capita at PPP."
+  ],
+  "examTips": [
+    "\"Define\" the HDI on Paper 2 (a): call it a composite indicator of development and name all three dimensions. Mark schemes give 1 of 2 marks for two of them.",
+    "\"List\" two dimensions of the HDI or IHDI: a long and healthy life, knowledge, a decent standard of living. Mark schemes have given indicators such as life expectancy 1 of 2 marks, but both when the question asks for \"components\".",
+    "\"Evaluate\" whether one measure is the best, on Paper 1 (b): weigh it against other measures. A 2024 mark scheme capped answers with no other measure at 12 of 15. See {{lesson:5.2}}.",
+    "Paper 2 (g): quote data on several dimensions (income, HDI against IHDI, health, environment) before you judge. See {{lesson:5.3}}."
+  ],
+  "readingMinutes": 33
+}

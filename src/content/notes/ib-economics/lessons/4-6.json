@@ -1,0 +1,866 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.6",
+  "slug": "trade-agreements-and-trading-blocs",
+  "title": "Trade agreements and trading blocs",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Trade agreements cut barriers between two countries, a region, or many countries through the WTO. [[trading-bloc|Trading blocs]] deepen step by step: a [[free-trade-area|free trade area]], a [[customs-union|customs union]] with a common external [[tariff|tariff]], then a [[common-market|common market]] with free movement of labour and capital. Members gain market access but lose some policy control.",
+  "goals": [
+    {
+      "text": "Tell bilateral, regional and multilateral agreements apart, and explain what makes an agreement a [[preferential-trade-agreement|preferential trade agreement]].",
+      "bullets": [
+        "4.4.1"
+      ]
+    },
+    {
+      "text": "Distinguish a [[free-trade-area|free trade area]], a [[customs-union|customs union]] and a [[common-market|common market]].",
+      "bullets": [
+        "4.4.2"
+      ]
+    },
+    {
+      "text": "Use a diagram to explain how removing tariffs inside a bloc affects prices, imports and stakeholders.",
+      "bullets": [
+        "4.4.3"
+      ]
+    },
+    {
+      "text": "Evaluate membership of a [[trading-bloc|trading bloc]], weighing its gains against lost sovereignty and weaker multilateral talks.",
+      "bullets": [
+        "4.4.3"
+      ]
+    },
+    {
+      "text": "Explain [[trade-creation|trade creation]] and [[trade-diversion|trade diversion]] on a diagram, calculate the net welfare change, and judge when a customs union raises a member's welfare.",
+      "bullets": [
+        "4.4.4"
+      ],
+      "level": "AHL"
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "trading blocs",
+    "free trade area vs customs union",
+    "common market",
+    "trade creation and trade diversion",
+    "economic integration",
+    "preferential trade agreement"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-tariff-price",
+      "prompt": "Imported backpacks have a world price of 15 dollars. The government adds a tariff of 4 dollars per backpack. What price, in dollars, do consumers now pay for an imported backpack?",
+      "hint": "Think about what happens to the backpack's price at the border.",
+      "answer": {
+        "value": 19,
+        "tolerance": 0
+      },
+      "explain": "The domestic price is the world price plus the tariff: $15 + 4 = 19$ dollars. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "15 + 4",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-economies-of-scale",
+      "prompt": "A bicycle maker enters a larger market, raises output from 50,000 to 200,000 bicycles a year, and its average cost per bicycle falls. What is this?",
+      "hint": "Ask what happened to output and to cost per unit.",
+      "options": [
+        {
+          "text": "economies of scale",
+          "correct": true
+        },
+        {
+          "text": "diminishing returns",
+          "correct": false
+        },
+        {
+          "text": "comparative advantage",
+          "correct": false
+        },
+        {
+          "text": "inflation",
+          "correct": false
+        }
+      ],
+      "explain": "Average cost falls as the scale of output rises: [[economies-of-scale|economies of scale]]. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "economies of scale"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "agreements",
+      "heading": "Trade agreements: bilateral, regional and multilateral",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two neighbours scrap tariffs on each other's fruit and machinery, a step towards [[free-trade|free trade]] between them, but keep tariffs on everyone else's. That deal is a [[preferential-trade-agreement|preferential trade agreement]]."
+        },
+        {
+          "type": "definition",
+          "term": "preferential trade agreement",
+          "statement": "An agreement in which the countries that sign it give each other better access to their markets, such as lower tariffs or larger quotas, than they give to countries outside the agreement.",
+          "plain": "A deal that lets members trade with each other on better terms than outsiders get."
+        },
+        {
+          "type": "text",
+          "text": "1. Bilateral: two countries, such as the Australia–UK Free Trade Agreement, in force since 31 May 2023."
+        },
+        {
+          "type": "text",
+          "text": "2. Regional: several countries in one region, such as the African Continental Free Trade Area (AfCFTA), in force since 2019."
+        },
+        {
+          "type": "text",
+          "text": "3. Multilateral: many countries at once, usually through the [[world-trade-organization|World Trade Organization (WTO)]]."
+        },
+        {
+          "type": "definition",
+          "term": "multilateral trade agreement",
+          "statement": "A trade agreement among many countries, usually negotiated through the WTO, in which each member's cuts in trade barriers apply to imports from all the other members.",
+          "plain": "One deal among many countries, where everyone gets the same cuts."
+        },
+        {
+          "type": "text",
+          "text": "The WTO's central rule is non-discrimination: a cut given to one member goes to all. Bilateral and regional deals instead favour their members, which WTO rules allow as an exception ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "All of these deals are steps of [[economic-integration|economic integration]]."
+        },
+        {
+          "type": "definition",
+          "term": "economic integration",
+          "statement": "The process by which countries reduce or remove barriers to trade, and to the movement of labour and capital, between their economies, from trade agreements to trading blocs and monetary union.",
+          "plain": "Countries' economies becoming more joined up as barriers between them come down."
+        },
+        {
+          "type": "example",
+          "id": "ex-bilateral-multilateral",
+          "question": "Distinguish between a bilateral and a multilateral trade agreement. [4]",
+          "steps": [
+            "Who signs each one, and who gets the lower barriers."
+          ],
+          "answer": "A bilateral trade agreement is signed by two countries, which cut trade barriers on each other's goods. Its cuts are preferential: imports from other countries still face the old barriers. A multilateral trade agreement is signed by many countries, usually through the WTO. Under the WTO's non-discrimination rule, each member's cuts apply to imports from all the other members.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bilateral: two countries, preferential, outsiders still face barriers; multilateral: many countries via WTO, cuts apply to all members",
+            "requires": [
+              "two countries",
+              "preferential",
+              "many countries",
+              "WTO",
+              [
+                "all the other members",
+                "all members"
+              ]
+            ],
+            "forbids": [
+              "bilateral agreements are negotiated through the WTO"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tariff-schedule",
+          "prompt": "Veloria, Arlo, Bresk and Cendia are all WTO members. Veloria charges these tariffs on imported cotton cloth: $\\begin{array}{l|c} \\text{Cloth imported from} & \\text{Tariff (\\%)} \\\\ \\hline \\text{Arlo} & 0 \\\\ \\text{Bresk} & 12 \\\\ \\text{Cendia} & 12 \\end{array}$ Which statement does the table support?",
+          "hint": "Look at which supplier is treated differently, and what that says about the deal behind it.",
+          "options": [
+            {
+              "text": "Veloria gives Arlo preferential access",
+              "correct": true
+            },
+            {
+              "text": "Veloria treats all WTO members equally",
+              "correct": false
+            },
+            {
+              "text": "Veloria has removed all its trade barriers on cloth",
+              "correct": false
+            },
+            {
+              "text": "Veloria and Arlo share a common external tariff",
+              "correct": false
+            }
+          ],
+          "explain": "Only Arlo's cloth enters tariff-free, so Arlo gets better access than other WTO members: a preferential agreement. The table shows nothing about Arlo's tariffs, so not a common external tariff.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Veloria gives Arlo preferential access"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blocs",
+      "heading": "Trading blocs: free trade areas, customs unions and common markets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A watch maker sells tariff-free to a neighbour. Can a third country's watches enter tariff-free through the watch maker's country? It depends on the type of bloc."
+        },
+        {
+          "type": "definition",
+          "term": "trading bloc",
+          "statement": "A group of countries, usually in the same region, that agree to reduce or remove trade barriers among themselves while keeping barriers against non-members.",
+          "plain": "A club of countries that trade with each other on easier terms."
+        },
+        {
+          "type": "definition",
+          "term": "free trade area",
+          "statement": "A trading bloc whose members remove trade barriers, such as tariffs and quotas, on trade among themselves, while each member keeps its own separate trade barriers against non-members.",
+          "plain": "Free trade inside the group, but each country picks its own tariffs on outsiders."
+        },
+        {
+          "type": "text",
+          "text": "Members' outside tariffs differ, so free trade areas use rules of origin: only goods made mainly inside the area cross tariff-free. In the USMCA, which replaced NAFTA on 1 July 2020, a car needs 75% North American content."
+        },
+        {
+          "type": "definition",
+          "term": "customs union",
+          "statement": "A trading bloc whose members remove trade barriers on trade among themselves and set a common external tariff (one shared trade policy) on imports from non-members.",
+          "plain": "Free trade inside the group, and the same tariffs on outsiders everywhere in it."
+        },
+        {
+          "type": "text",
+          "text": "Members charge outsiders the same tariff and negotiate trade deals with them as one group."
+        },
+        {
+          "type": "definition",
+          "term": "common market",
+          "statement": "A customs union whose members also allow free movement of factors of production, such as labour and capital, among themselves.",
+          "plain": "A customs union where workers and money can also move freely between members."
+        },
+        {
+          "type": "text",
+          "text": "The European Union (EU) has a common external tariff and, since 1993, a single market where goods, services, capital and people move freely: a common market. Many members also share the euro ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} & \\text{No barriers among members} & \\text{Common external tariff} & \\text{Free movement of labour and capital} & \\text{Common currency} \\\\ \\hline \\text{Free trade area} & \\text{yes} & \\text{no} & \\text{no} & \\text{no} \\\\ \\text{Customs union} & \\text{yes} & \\text{yes} & \\text{no} & \\text{no} \\\\ \\text{Common market} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{no} \\\\ \\text{Monetary union} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{yes} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-fta-vs-customs-union",
+          "question": "Distinguish between a free trade area and a customs union. [4]",
+          "steps": [
+            "What they share, then the one difference: tariffs on non-members."
+          ],
+          "answer": "In both, members remove trade barriers, such as tariffs and quotas, on trade among themselves. In a free trade area, each member keeps its own tariffs on imports from non-members, so those tariffs can differ between members. In a customs union, members also set a common external tariff on imports from non-members.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both remove barriers among members; FTA keeps own external tariffs; customs union adds common external tariff",
+            "requires": [
+              "remove trade barriers",
+              "own tariffs",
+              "common external tariff",
+              "non-members"
+            ],
+            "forbids": [
+              "free trade area has a common external tariff"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bloc-table",
+          "prompt": "Read the facts about the Rendian bloc: $\\begin{array}{l|c} \\text{Feature} & \\text{Rendian bloc} \\\\ \\hline \\text{Tariffs on trade between members} & \\text{none} \\\\ \\text{Tariff on steel from outside} & \\text{6\\% in every member} \\\\ \\text{Members' citizens may work in any member} & \\text{yes} \\\\ \\text{Shared currency} & \\text{no} \\end{array}$ What type of bloc is it?",
+          "hint": "Match each row to a feature in the integration table.",
+          "options": [
+            {
+              "text": "a common market",
+              "correct": true
+            },
+            {
+              "text": "a customs union",
+              "correct": false
+            },
+            {
+              "text": "a free trade area",
+              "correct": false
+            },
+            {
+              "text": "a monetary union",
+              "correct": false
+            }
+          ],
+          "explain": "No internal tariffs, one external tariff and free movement of labour make a common market; a monetary union would also share a currency.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a common market"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Advantages and disadvantages of trading blocs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A small country joins a bloc. Its furniture makers sell to every member tariff-free, but members' furniture enters tariff-free too."
+        },
+        {
+          "type": "text",
+          "text": "Take a good the country imports from the partner. Before joining, the partner's goods pay a [[tariff|tariff]] and cost P₁. After joining, the tariff goes and they cost P₂. Assume the partner is the world's cheapest supplier."
+        },
+        {
+          "type": "figure",
+          "id": "4-6-bloc-tariff-removal",
+          "alt": "Diagram of a small importing country that joins a trading bloc. Price on the vertical axis, quantity on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. Two horizontal lines lie below their crossing point. Before joining, imports from the partner country cost P1, shown by the line Spartner + tariff. After joining, the tariff on the partner's goods is removed and imports cost P2, shown by the lower line Spartner; a downward arrow at the right runs from the upper line to the lower one. At P1, domestic firms produce Q2 and consumers buy Q3, so imports are Q2 to Q3. At P2, domestic firms produce Q1 and consumers buy Q4, so imports grow to Q1 to Q4. Four shaded areas lie between the two price lines. Area a is the trapezium from the price axis to the supply curve. Area b is the triangle between Q1 and Q2, above P2 and below the supply curve. Area c is the rectangle from Q2 to Q3. Area d is the triangle between Q3 and Q4, above P2 and below the demand curve.",
+          "caption": "Joining the bloc removes the tariff on the partner's goods: the price falls from P₁ to P₂, and imports grow from Q₂–Q₃ to Q₁–Q₄."
+        },
+        {
+          "type": "text",
+          "text": "Draw it in this order:"
+        },
+        {
+          "type": "text",
+          "text": "1. Axes \"Price\" and \"Quantity\"; Ddomestic sloping down, Sdomestic sloping up."
+        },
+        {
+          "type": "text",
+          "text": "2. Spartner + tariff, horizontal at P₁ below their crossing; mark Q₂ and Q₃."
+        },
+        {
+          "type": "text",
+          "text": "3. Spartner, lower at P₂, with an arrow down; mark Q₁ and Q₄ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "4. Letter the areas between the two price lines a to d."
+        },
+        {
+          "type": "text",
+          "text": "The chain: the tariff goes, so the price falls from P₁ to P₂. So quantity demanded rises from Q₃ to Q₄ and domestic quantity supplied falls from Q₂ to Q₁. So imports grow from Q₃ − Q₂ to Q₄ − Q₁."
+        },
+        {
+          "type": "text",
+          "text": "Consumers gain [[consumer-surplus|consumer surplus]] a + b + c + d; producers lose [[producer-surplus|producer surplus]] a; the government loses tariff revenue c. Net gain b + d: the tariff's [[welfare-loss|welfare loss]] ({{lesson:4.3}}) is gone."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of membership:"
+        },
+        {
+          "type": "text",
+          "text": "1. Market access. Exporters sell tariff-free to a bigger market, so they expand output, so average costs fall ([[economies-of-scale|economies of scale]])."
+        },
+        {
+          "type": "text",
+          "text": "2. Competition. Members' firms enter each other's markets, so prices fall and high-cost firms must become more efficient."
+        },
+        {
+          "type": "text",
+          "text": "3. Employment. Export industries expand and hire. In a common market, workers can also take jobs in other members."
+        },
+        {
+          "type": "text",
+          "text": "4. Bargaining power. As one group, members win better terms in trade talks with outsiders."
+        },
+        {
+          "type": "text",
+          "text": "5. Political stability. Countries that depend on each other's markets have more to lose from conflict."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages:"
+        },
+        {
+          "type": "text",
+          "text": "1. Loss of sovereignty. A customs union member can't set its own external tariffs or sign its own trade deals; a common market member can't limit migration from other members."
+        },
+        {
+          "type": "text",
+          "text": "2. A challenge to multilateral negotiations. Effort goes into regional deals, not WTO rounds, and non-members keep facing barriers. The WTO's Doha Round, launched in 2001, has still not been concluded."
+        },
+        {
+          "type": "text",
+          "text": "3. Job losses. Firms that can't match members' prices cut jobs."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-consumers",
+          "question": "Using a diagram, explain how joining a trading bloc may affect consumers of a good the country imports from a partner in the bloc. [4]",
+          "steps": [
+            "Draw the figure's diagram with P₁, P₂ and Q₁ to Q₄.",
+            "Explain the price fall and the movement along Ddomestic."
+          ],
+          "answer": "Before joining, imports from the partner pay a tariff, so consumers pay P₁ and buy Q₃. Joining removes the tariff on the partner's goods, so the import supply line falls from Spartner + tariff to Spartner and the price falls to P₂. The lower price causes an increase in quantity demanded from Q₃ to Q₄, a movement along Ddomestic. Consumers pay less and buy more, so consumer surplus rises by areas a + b + c + d.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tariff removed, price falls P1 to P2, increase in quantity demanded Q3 to Q4 (movement along), consumer surplus rises a+b+c+d",
+            "requires": [
+              "P₂",
+              "increase in quantity demanded",
+              "movement along",
+              "consumer surplus rises"
+            ],
+            "forbids": [
+              "demand rises",
+              "demand shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-net-gain",
+          "prompt": "Use the figure. Which areas are the net gain to the country as a whole?",
+          "hint": "Take the consumers' gain, then cancel what simply moves to them from producers and the government.",
+          "options": [
+            {
+              "text": "areas b and d",
+              "correct": true
+            },
+            {
+              "text": "areas a, b, c and d",
+              "correct": false
+            },
+            {
+              "text": "area c",
+              "correct": false
+            },
+            {
+              "text": "areas a and c",
+              "correct": false
+            }
+          ],
+          "explain": "Consumers gain a + b + c + d, but a comes from producers and c from tariff revenue. What is left, b + d, was the old tariff's welfare loss.",
+          "verify": {
+            "kind": "choice",
+            "truth": "areas b and d"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sovereignty",
+          "prompt": "Ardenia is in a customs union. It wants a higher tariff on cheap bicycles from a non-member to protect a local factory, but the union's rules stop it. Which disadvantage does this show?",
+          "hint": "Who decides Ardenia's tariffs on outsiders now?",
+          "options": [
+            {
+              "text": "loss of sovereignty",
+              "correct": true
+            },
+            {
+              "text": "a challenge to multilateral negotiations",
+              "correct": false
+            },
+            {
+              "text": "economies of scale",
+              "correct": false
+            },
+            {
+              "text": "job losses from competition within the bloc",
+              "correct": false
+            }
+          ],
+          "explain": "In a customs union, tariffs on non-members are set jointly, so Ardenia has given up that policy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "loss of sovereignty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creation-diversion",
+      "heading": "Trade creation and trade diversion (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL, ask where imports come from: members trade tariff-free, but non-members still pay the common external tariff."
+        },
+        {
+          "type": "definition",
+          "term": "trade creation",
+          "statement": "A shift in production, after a trading bloc removes trade barriers among its members, from higher-cost producers (often domestic firms) to lower-cost producers in a member country, so resources are allocated more efficiently.",
+          "plain": "Buying from a cheaper partner instead of a dearer home producer."
+        },
+        {
+          "type": "definition",
+          "term": "trade diversion",
+          "statement": "A shift in imports, after a trading bloc forms, from a lower-cost producer in a non-member country to a higher-cost producer in a member country, because the non-member's goods still pay the external tariff; resources are allocated less efficiently.",
+          "plain": "Swapping a cheaper outside supplier for a dearer member."
+        },
+        {
+          "type": "text",
+          "text": "The set-up: a non-member sells at Pw, the partner at a higher Pp. Before the union every import pays tariff t, so the country buys from the non-member at Pw + t. After it, the partner's goods enter tariff-free at Pp, below Pw + t."
+        },
+        {
+          "type": "figure",
+          "id": "4-6-creation-diversion",
+          "alt": "Trade creation and trade diversion diagram for a country that forms a customs union with a partner. Price on the vertical axis, quantity on the horizontal axis. Domestic demand, Ddomestic, slopes down and domestic supply, Sdomestic, slopes up. Three horizontal lines lie below their crossing point. The lowest, Snon-member, is the non-member's price Pw. The middle one, Spartner, is the partner's price Pp, above Pw. The highest, dashed, is Snon-member + tariff at Pw + t. Before the union, every import pays the tariff, so the country imports from the non-member at Pw + t: domestic firms produce Q2, consumers buy Q3 and imports are Q2 to Q3. After the union, the partner's goods enter tariff-free at Pp, below Pw + t, while the non-member still pays the common external tariff: domestic firms produce Q1, consumers buy Q4 and imports from the partner are Q1 to Q4. Areas between Pp and Pw + t: a, the trapezium from the price axis to the supply curve; b, the triangle between Q1 and Q2 above Pp and below the supply curve; c, the rectangle from Q2 to Q3; d, the triangle between Q3 and Q4 above Pp and below the demand curve. Area e is the rectangle from Q2 to Q3 between Pw and Pp.",
+          "caption": "Areas b and d are trade creation; area e is the cost of trade diversion."
+        },
+        {
+          "type": "text",
+          "text": "Draw it in this order:"
+        },
+        {
+          "type": "text",
+          "text": "1. Axes, Ddomestic and Sdomestic as in the SL diagram."
+        },
+        {
+          "type": "text",
+          "text": "2. Snon-member, horizontal at Pw, and Snon-member + tariff, dashed, at Pw + t; mark Q₂ and Q₃ where the dashed line meets Sdomestic and Ddomestic."
+        },
+        {
+          "type": "text",
+          "text": "3. Spartner at Pp, between the two; mark Q₁ and Q₄ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "4. Letter a to d between Pp and Pw + t, as in the SL diagram, and e, the rectangle from Q₂ to Q₃ between Pw and Pp."
+        },
+        {
+          "type": "text",
+          "text": "Trade creation is b + d: partner imports replace dearer home output Q₁ to Q₂ (b), and consumption rises from Q₃ to Q₄ (d). Trade diversion is e: imports Q₂ to Q₃ now cost Pp − Pw more each."
+        },
+        {
+          "type": "text",
+          "text": "Consumers gain a + b + c + d, producers lose a and the government loses c + e, so welfare changes by b + d − e. It is more likely to rise when Pp is close to Pw (a thin e), demand and supply are price elastic and the old tariff was high."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-creation-diversion",
+          "question": "Using a diagram, explain how forming a customs union can cause both trade creation and trade diversion for a member that imports a good. [4]",
+          "steps": [
+            "Draw the figure's diagram, then name each effect and point to its area."
+          ],
+          "answer": "Before the union, all imports pay the tariff t, so the lowest-cost non-member supplies at Pw + t. After it, the partner's goods enter tariff-free at Pp, below Pw + t, while the non-member still pays the common external tariff, so imports switch to the partner. Trade creation: cheaper partner imports replace higher-cost domestic production from Q₁ to Q₂ (area b), and consumption rises from Q₃ to Q₄ (area d). Trade diversion: the imports Q₂ to Q₃ now come from the higher-cost partner at Pp instead of the non-member producing at Pw, an extra cost shown by area e.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "before: non-member at Pw+t; after: partner at Pp, non-member still pays CET; creation = b (production) + d (consumption); diversion = e, higher-cost partner",
+            "requires": [
+              "Pw + t",
+              "Pp",
+              "common external tariff",
+              "trade creation",
+              "area b",
+              "area d",
+              "trade diversion",
+              "area e",
+              "higher-cost partner"
+            ],
+            "forbids": [
+              "area c is the cost of trade diversion"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lirvane charges a 10-dollar tariff per unit on all imports, then forms a customs union with Ostrel; non-member Kandor still pays it. Costs per unit:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Good (dollars per unit)} & \\text{Lirvane's own firms} & \\text{Ostrel (partner)} & \\text{Kandor (non-member)} \\\\ \\hline \\text{Solar panels} & 30 & 24 & 22 \\\\ \\text{Steel bars} & 60 & 46 & 40 \\\\ \\text{Cement} & 18 & 15 & 12 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-area-e",
+          "prompt": "Use the trade creation and diversion figure. Which area is the cost of trade diversion?",
+          "hint": "Which imports change supplier, and at what extra cost per unit?",
+          "options": [
+            {
+              "text": "area e",
+              "correct": true
+            },
+            {
+              "text": "area c",
+              "correct": false
+            },
+            {
+              "text": "areas b and d",
+              "correct": false
+            },
+            {
+              "text": "areas c and e",
+              "correct": false
+            }
+          ],
+          "explain": "Imports Q₂ to Q₃ switch from the non-member (Pw) to the partner (Pp): e = (Pp − Pw) × those imports. Area c passes to consumers as a lower price; b and d are trade creation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area e"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-net-welfare",
+          "prompt": "Tavros imports headphones. A non-member sells at $P_w = 20$ dollars, and Tavros charges a tariff of $t = 6$ dollars on every import. Tavros then forms a customs union with a partner selling at $P_p = 23$ dollars. Assume straight-line curves and no externalities. Weekly quantities: $\\begin{array}{l|c|c} \\text{Price (dollars)} & \\text{Sdomestic (units)} & \\text{Ddomestic (units)} \\\\ \\hline 26 \\; (P_w + t) & 550 & 900 \\\\ 23 \\; (P_p) & 400 & 1100 \\end{array}$ Using the trade creation and diversion figure, calculate the net welfare change b + d − e, in dollars per week.",
+          "hint": "Read Q₁ to Q₄ off the table first. Triangles b and d are as tall as the price fall to Pp; rectangle e is as tall as Pp − Pw.",
+          "answer": {
+            "value": -525,
+            "tolerance": 0
+          },
+          "explain": "$b = \\tfrac{1}{2} \\times (550 - 400) \\times (26 - 23) = 225$ and $d = \\tfrac{1}{2} \\times (1100 - 900) \\times 3 = 300$ (trade creation); $e = (23 - 20) \\times (900 - 550) = 1050$ (trade diversion). Net change $= 225 + 300 - 1050 = -525$ dollars per week: diversion outweighs creation, so welfare falls.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.5*(550-400)*(26-23) + 0.5*(1100-900)*(26-23) - (23-20)*(900-550)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-table",
+          "prompt": "Use the Lirvane table. In which good does the customs union cause trade diversion?",
+          "hint": "Find each good's cheapest source before (add 10 dollars to imports) and after (Ostrel tariff-free), then ask what the new source replaced.",
+          "options": [
+            {
+              "text": "steel bars",
+              "correct": true
+            },
+            {
+              "text": "solar panels",
+              "correct": false
+            },
+            {
+              "text": "cement",
+              "correct": false
+            },
+            {
+              "text": "none of the three goods",
+              "correct": false
+            }
+          ],
+          "explain": "Steel: before, Kandor's 50 (with the tariff) beat Ostrel's 56; after, Ostrel's 46 beats it, though Kandor produces at 40: diversion. Solar panels and cement were made at home before, so Ostrel's imports are trade creation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "steel bars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to evaluate trading blocs; how they are marked is in {{lesson:5.2}} and {{lesson:5.3}}. Handles:"
+        },
+        {
+          "type": "text",
+          "text": "1. Type of bloc: deeper integration can bring bigger gains, but always a bigger loss of control."
+        },
+        {
+          "type": "text",
+          "text": "2. Short run versus long run: job losses in high-cost firms come first; economies of scale and investment build over years."
+        },
+        {
+          "type": "text",
+          "text": "3. Stakeholders: consumers and exporters gain; import-competing firms and their workers lose. Whose interests count most is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "4. Size of country: a small economy gains the most market access relative to its size, but has the least say over shared rules."
+        },
+        {
+          "type": "text",
+          "text": "HL: weigh trade creation against trade diversion.",
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "Leaving a bloc: the UK left the EU's single market and customs union on 31 December 2020. It now sets its own tariffs and deals and controls EU migration, but trade with the EU faces customs checks. The Office for Budget Responsibility (OBR) assumes UK trade will be about 15% lower in the long run than if it had stayed."
+        },
+        {
+          "type": "text",
+          "text": "Joining a bloc: the AfCFTA opens a continent-wide market to small African economies. Trading began in January 2021, but little trade used it at first, partly because rules-of-origin talks were unfinished."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, discuss whether the benefits of membership of a common market outweigh the loss of sovereignty. [15]",
+          "steps": [
+            "Plan: define common market and sovereignty; the tariff-removal diagram; benefits (market access, economies of scale, jobs, bargaining power); costs (no own tariffs, deals or migration control; job losses); example: the UK and the EU. Top band (13–15) needs all of these plus a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: After leaving the EU's single market on 31 December 2020, the UK regained sovereignty: it sets its own tariffs, signs its own deals and controls EU migration. However, the EU is the UK's largest trading partner, and customs checks raised the cost of trading with it: the OBR assumes 15% less UK trade in the long run. (13–15 band: a real-world example developed in balanced evaluation.)\n\nConclusion: for a small, export-dependent economy that trades mainly with its neighbours, the benefits usually outweigh the loss of sovereignty, especially in the long run. For a large economy that values control of migration, it rests on value judgements as much as on trade data. (13–15 band: a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "UK left single market 2020: regained tariffs, deals, migration; however EU largest partner, customs checks, OBR 15% lower trade; conclusion: benefits outweigh for small export-dependent economies, value judgement for large ones",
+            "requires": [
+              "31 December 2020",
+              "sovereignty",
+              "However",
+              "largest trading partner",
+              "15%",
+              "in the long run",
+              "Conclusion",
+              [
+                "value judgements",
+                "value judgement"
+              ]
+            ],
+            "forbids": [
+              "the UK left the WTO",
+              "a common market shares a currency"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 (g) practice. Text H (invented): Marenia, a small lower-middle income country, plans to join the Coral Coast Customs Union (CCCU). Its own tariffs would give way to the CCCU's common external tariff, and its garment firms have higher costs than CCCU garment firms."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Marenia} & \\text{Value} \\\\ \\hline \\text{Exports going to CCCU members (\\% of total)} & 58 \\\\ \\text{Average tariff CCCU members charge on Marenian goods (\\%)} & 11 \\\\ \\text{Marenia's average tariff on imports now (\\%)} & 16 \\\\ \\text{CCCU common external tariff (\\%)} & 7 \\\\ \\text{Workers in Marenian garment firms} & 31{,}000 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Using Text H, the table and your knowledge of economics, evaluate Marenia's plan to join the CCCU. [15]",
+          "steps": [
+            "Plan: define customs union and common external tariff; the tariff-removal diagram; the table's evidence on exports, tariffs and garment jobs; lost sovereignty. Top band (13–15) needs the text and data used as evidence and a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: 58% of Marenia's exports go to CCCU members and would no longer face an average tariff of 11%, so exporters can expand and gain economies of scale. Consumers gain as Marenia's average tariff of 16% falls to zero on CCCU goods and to 7% on others. However, the 31,000 workers in high-cost garment firms may lose jobs in the short run as cheaper CCCU garments enter tariff-free, the government loses tariff revenue, and Marenia gives up the sovereignty to set its own tariffs. (13–15 band: text and data used as evidence in balanced evaluation.)\n\nConclusion: on balance, joining should benefit Marenia in the long run, because most of its exports already go to the CCCU, if garment workers are helped to retrain. (13–15 band: a judgement based on the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "58% exports gain access vs 11% tariff; tariffs fall 16% to 0 and 7%: consumers gain; however 31,000 garment workers at risk short run, lost revenue, lost sovereignty; conclusion: benefits in long run, retrain workers",
+            "requires": [
+              "58%",
+              "11%",
+              "16%",
+              "7%",
+              "However",
+              "31,000",
+              "short run",
+              "sovereignty",
+              "Conclusion",
+              "long run"
+            ],
+            "forbids": [
+              "Marenia keeps its own tariffs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-stakeholder",
+          "prompt": "Use the Marenia table. Which group in Marenia is most likely to lose in the short run when it joins the CCCU?",
+          "hint": "Find the industry that faces cheaper rivals once tariffs inside the CCCU go.",
+          "options": [
+            {
+              "text": "workers in garment firms",
+              "correct": true
+            },
+            {
+              "text": "exporters selling to CCCU members",
+              "correct": false
+            },
+            {
+              "text": "consumers of imported goods",
+              "correct": false
+            },
+            {
+              "text": "firms buying inputs from non-members",
+              "correct": false
+            }
+          ],
+          "explain": "Garment firms lose sales to cheaper, tariff-free CCCU garments, putting 31,000 jobs at risk. The other three groups face lower tariffs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "workers in garment firms"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-best-point",
+          "prompt": "A student argues that joining the CCCU is good for Marenia because its exporters gain market access. Which point evaluates this argument best?",
+          "hint": "Evaluation weighs a claim against a cost or condition it ignores.",
+          "options": [
+            {
+              "text": "Garment firms may lose sales to cheaper CCCU firms, so jobs could fall in the short run.",
+              "correct": true
+            },
+            {
+              "text": "Exporters will pay no tariff when selling to CCCU members.",
+              "correct": false
+            },
+            {
+              "text": "Exporters can sell to a larger market.",
+              "correct": false
+            },
+            {
+              "text": "CCCU members will buy more Marenian goods.",
+              "correct": false
+            }
+          ],
+          "explain": "The others restate the argument; only the garment point weighs it against a cost.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Garment firms may lose sales to cheaper CCCU firms, so jobs could fall in the short run."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Free trade area: no barriers among members, each keeps its own barriers on non-members. Customs union: adds a common external tariff. Common market: adds free movement of labour and capital."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: joining a bloc, for a good imported from a partner that is the lowest-cost supplier. Axes Price and Quantity; Ddomestic, Sdomestic, Spartner + tariff at P₁, Spartner at P₂. The price falls, domestic output falls, consumption rises and imports grow."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Bilateral agreements have two members and regional ones several in one region; both are preferential. Multilateral agreements through the WTO extend each member's cuts to all WTO members."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Trade creation: imports from a lower-cost member replace higher-cost production. Trade diversion: imports switch from a lower-cost non-member to a higher-cost member, because the non-member still pays the external tariff. On the diagram, a customs union raises a member's welfare only if the creation triangles exceed the diversion rectangle.",
+          "level": "AHL"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving a free trade area a common external tariff. Its members keep their own tariffs on non-members; a common external tariff makes it a customs union.",
+    "Defining a common market as sharing a currency. A common market adds free movement of labour and capital; a shared currency is a monetary union.",
+    "Writing \"demand rises\" when the tariff on a partner's goods is removed. The lower price causes an increase in quantity demanded, a movement along Ddomestic.",
+    "HL: Calling every rise in imports from a partner trade creation. If those imports replace cheaper imports from a non-member, it is trade diversion."
+  ],
+  "examTips": [
+    "\"Define\" on Paper 2 (a) [2]: a customs union needs both parts, no barriers among members and a common external tariff on non-members.",
+    "Paper 1 (b) [15], \"discuss\" trading blocs: cover advantages and disadvantages (mark schemes have capped one-sided answers at 9 marks), develop a real-world bloc and end with a justified judgement.",
+    "Paper 2 (c)–(f), \"Using a diagram, explain\" [4]: a labelled diagram and a written explanation together reach 3–4; either alone stays in 1–2.",
+    "HL: in an essay, name trade creation as an advantage and trade diversion as a disadvantage, and say when one outweighs the other."
+  ],
+  "readingMinutes": 30
+}

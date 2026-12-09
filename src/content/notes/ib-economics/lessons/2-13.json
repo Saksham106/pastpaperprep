@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.13",
+  "slug": "positive-externalities-and-merit-goods",
+  "title": "Positive externalities and merit goods",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Some goods benefit people who neither make nor buy them: your vaccination protects your neighbours. Buyers and sellers ignore those benefits, so a free market produces too little and leaves a [[welfare-loss|welfare loss]]. You'll draw the two diagrams for a positive [[externality|externality]] and explain why [[merit-good|merit goods]] are underconsumed.",
+  "goals": [
+    {
+      "text": "Define a [[positive-externality-of-production|positive externality of production]] and draw its diagram, with MSC below MPC.",
+      "bullets": [
+        "2.8.3",
+        "2.8.D2"
+      ]
+    },
+    {
+      "text": "Define a [[positive-externality-of-consumption|positive externality of consumption]] and draw its diagram, with MSB above MPB.",
+      "bullets": [
+        "2.8.3",
+        "2.8.D2"
+      ]
+    },
+    {
+      "text": "Show the welfare loss between the market and socially optimum quantities, and explain why it is a [[market-failure|market failure]].",
+      "bullets": [
+        "2.8.3",
+        "2.8.D2"
+      ]
+    },
+    {
+      "text": "Explain why [[merit-good|merit goods]] are underconsumed in a free market, and why they are not public goods.",
+      "bullets": [
+        "2.8.3"
+      ]
+    },
+    {
+      "text": "Evaluate whether governments should raise the consumption of merit goods, using real-world examples and data.",
+      "bullets": [
+        "2.8.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.4",
+    "2.9",
+    "2.10",
+    "2.12"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "positive externality diagram",
+    "external benefits",
+    "MSB greater than MPB",
+    "MSC below MPC",
+    "merit goods underconsumed",
+    "underproduction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-efficiency",
+      "prompt": "A market has no externalities. At the equilibrium quantity, how does the marginal benefit of the last unit compare with its marginal cost?",
+      "hint": "Demand shows marginal benefit; supply shows marginal cost.",
+      "options": [
+        {
+          "text": "they are equal, so the market is allocatively efficient",
+          "correct": true
+        },
+        {
+          "text": "marginal benefit is higher, so more should be produced",
+          "correct": false
+        },
+        {
+          "text": "marginal cost is higher, so less should be produced",
+          "correct": false
+        }
+      ],
+      "explain": "At equilibrium, marginal benefit equals marginal cost: [[allocative-efficiency|allocative efficiency]]. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they are equal, so the market is allocatively efficient"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-negative",
+      "prompt": "Smoke from a cement works damages crops on nearby farms. On an externalities diagram, where is the [[marginal-social-cost|marginal social cost (MSC)]] curve?",
+      "hint": "Society's cost is the firm's own cost plus the cost to the farms.",
+      "options": [
+        {
+          "text": "above the marginal private cost (MPC) curve",
+          "correct": true
+        },
+        {
+          "text": "below the marginal private cost (MPC) curve",
+          "correct": false
+        },
+        {
+          "text": "on top of the demand curve",
+          "correct": false
+        }
+      ],
+      "explain": "MSC = MPC + external cost, so it lies above MPC. This lesson is the mirror image. Revise it in {{lesson:2.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "above the marginal private cost (MPC) curve"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-welfare-loss",
+      "prompt": "Output is below the allocatively efficient level. Which units make up the welfare loss?",
+      "hint": "Welfare is lost on units that would add more value than they cost.",
+      "options": [
+        {
+          "text": "the units society values above their cost that are not produced",
+          "correct": true
+        },
+        {
+          "text": "the units produced that cost more than society values them",
+          "correct": false
+        },
+        {
+          "text": "all the units the market produces",
+          "correct": false
+        }
+      ],
+      "explain": "A [[welfare-loss|welfare loss]] is surplus never created on units between the market and efficient outputs. Revise it in {{lesson:2.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the units society values above their cost that are not produced"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "production",
+      "heading": "Positive externalities of production",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A beekeeper's bees pollinate the apple trees on nearby farms. The orchards get bigger harvests, but the beekeeper is paid nothing for it."
+        },
+        {
+          "type": "text",
+          "text": "Third parties gain from producing the honey, and its price leaves that benefit out: a positive [[externality|externality]] of production."
+        },
+        {
+          "type": "definition",
+          "term": "positive externality of production",
+          "statement": "A benefit to third parties that arises from producing a good and is not reflected in its price, so the marginal social cost is lower than the marginal private cost (MSC < MPC).",
+          "plain": "Making the good helps people outside the market, and the producer isn't paid for it."
+        },
+        {
+          "type": "text",
+          "text": "The firm's supply curve is its [[marginal-private-cost|marginal private cost (MPC)]]. The [[marginal-social-cost|marginal social cost (MSC)]] is MPC minus the benefit to others, so MSC lies below MPC by the external benefit per unit."
+        },
+        {
+          "type": "text",
+          "text": "Other cases: staff training that later helps other firms, and research that rivals use free. Assume no consumption externality, so D = [[marginal-private-benefit|MPB]] = [[marginal-social-benefit|MSB]]."
+        },
+        {
+          "type": "figure",
+          "id": "2-13-production",
+          "alt": "Positive production externality diagram. Vertical axis: price, costs and benefits. Horizontal axis: quantity. The demand curve D = MPB = MSB slopes down. The supply curve S = MPC slopes up. MSC lies parallel below MPC; the vertical gap between them, shown by a downward arrow, is the external benefit per unit. The free market settles where S = MPC meets D, at price Pm and quantity Qm. The social optimum is where MSC meets MSB, at the lower price P* and the larger quantity Q*. Shaded triangle a has its vertical side at Qm, running from MSB down to MSC, and its point at the social optimum where MSC meets MSB; it lies between Qm and Q* and is the welfare loss.",
+          "caption": "Positive production externality: the market produces Qm, below the social optimum Q*; area a is the welfare loss."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Price, costs, benefits\" and \"Quantity\". Draw D = MPB = MSB and S = MPC."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw MSC below MPC, with an arrow down for the external benefit per unit."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the market outcome where S = MPC meets D: Pm and Qm, with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark the social optimum where MSC meets MSB: the lower P* and the larger Q*."
+        },
+        {
+          "type": "text",
+          "text": "5. Shade triangle a: its side at Qm runs from MSB down to MSC, and it points to the social optimum. Label it welfare loss."
+        },
+        {
+          "type": "text",
+          "text": "The chain. The firm ignores the benefit to others, so the market produces where MPC = MSB, at Qm. Society's best output is where MSC = MSB, at the larger Q*, so the market underproduces and too few resources go to the good."
+        },
+        {
+          "type": "text",
+          "text": "Each unit from Qm to Q* is worth more to society than it costs (MSB above MSC), so area a is a [[welfare-loss|welfare loss]] (a potential welfare gain) and a [[market-failure|market failure]]: [[allocative-efficiency|allocative efficiency]] needs MSB = MSC."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-training",
+          "question": "Many software firms in Corvania train new programmers, who often move to rival firms after a year. Using an externalities diagram, explain why the market provides less training than is socially optimal. [4]",
+          "steps": [
+            "Draw the production diagram: axes, D = MPB = MSB, S = MPC, MSC below MPC, Qm, Q* and triangle a.",
+            "Then the chain. A correct diagram or an accurate explanation alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "When trained programmers move, their new employers gain skills they did not pay for. This is a positive externality of production, so MSC lies below MPC by the external benefit. Firms decide from their own costs, so the market settles where MPC = MSB, at Qm. The social optimum is where MSC = MSB, at the larger Q*. So the market underproduces training, and the units from Qm to Q*, where MSB is above MSC, are a welfare loss.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external benefit to rival firms; MSC below MPC; market at Qm where MPC = MSB; optimum Q* where MSC = MSB is larger; underproduction; welfare loss",
+            "requires": [
+              "positive externality of production",
+              "MSC lies below MPC",
+              "MPC = MSB",
+              "MSC = MSB",
+              [
+                "underproduces",
+                "underprovides"
+              ],
+              "welfare loss"
+            ],
+            "forbids": [
+              "demand increases",
+              "demand rises",
+              "overproduces",
+              "overconsumed",
+              "MSB below MPB",
+              "MSC above MPC"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-production-curves",
+          "prompt": "Rival firms use a battery maker's published research for free. Which describes the curves in the battery market?",
+          "hint": "Who creates the benefit: the firm producing, or the people buying?",
+          "options": [
+            {
+              "text": "MSC lies below MPC, and D = MPB = MSB",
+              "correct": true
+            },
+            {
+              "text": "MSC lies above MPC, and D = MPB = MSB",
+              "correct": false
+            },
+            {
+              "text": "MSB lies above MPB, and S = MPC = MSC",
+              "correct": false
+            }
+          ],
+          "explain": "The benefit comes from production, so MSC lies below MPC. MSB above MPB would be a consumption externality.",
+          "verify": {
+            "kind": "choice",
+            "truth": "MSC lies below MPC, and D = MPB = MSB"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-production-figure",
+          "prompt": "In the production figure, compared with the market outcome, what does the social optimum have?",
+          "hint": "Find where MSC meets MSB, then compare its price and quantity with Pm and Qm.",
+          "options": [
+            {
+              "text": "a lower price and a larger quantity",
+              "correct": true
+            },
+            {
+              "text": "a higher price and a larger quantity",
+              "correct": false
+            },
+            {
+              "text": "a higher price and a smaller quantity",
+              "correct": false
+            }
+          ],
+          "explain": "MSC is below MPC, so it meets the falling MSB lower and further right: P* below Pm, Q* above Qm. A higher P* goes with the consumption case.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a lower price and a larger quantity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consumption",
+      "heading": "Positive externalities of consumption",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A flu vaccination makes you less likely to catch flu. It also makes you less likely to infect your classmates, who gain without paying."
+        },
+        {
+          "type": "definition",
+          "term": "positive externality of consumption",
+          "statement": "A benefit to third parties that arises from consuming a good and is not reflected in its price, so the marginal social benefit is greater than the marginal private benefit (MSB > MPB).",
+          "plain": "Using the good helps other people, but buyers count only their own benefit."
+        },
+        {
+          "type": "text",
+          "text": "Buyers count their own [[marginal-private-benefit|marginal private benefit (MPB)]], so demand is MPB. The [[marginal-social-benefit|marginal social benefit (MSB)]] adds the benefit to others, so MSB lies above MPB."
+        },
+        {
+          "type": "text",
+          "text": "Common cases: vaccinations, education and preventive health care. Assume no production externality, so S = [[marginal-private-cost|MPC]] = [[marginal-social-cost|MSC]]."
+        },
+        {
+          "type": "figure",
+          "id": "2-13-consumption",
+          "alt": "Positive consumption externality diagram. Vertical axis: price, costs and benefits. Horizontal axis: quantity. The supply curve S = MPC = MSC slopes up. The demand curve D = MPB slopes down. MSB lies parallel above MPB; the vertical gap between them, shown by an upward arrow, is the external benefit per unit. The free market settles where D = MPB meets S, at price Pm and quantity Qm. The social optimum is where MSB meets MSC, at the higher price P* and the larger quantity Q*. Shaded triangle a has its vertical side at Qm, running from MSB down to MSC, and its point at the social optimum where MSB meets MSC; it lies between Qm and Q* and is the welfare loss.",
+          "caption": "Positive consumption externality: the market consumes Qm, below the social optimum Q*; area a is the welfare loss."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes as before. Draw S = MPC = MSC and D = MPB."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw MSB above MPB, with an arrow up for the external benefit per unit."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the market outcome where D = MPB meets S: Pm and Qm, with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark the social optimum where MSB meets MSC: the higher P* and the larger Q*."
+        },
+        {
+          "type": "text",
+          "text": "5. Shade triangle a between Qm and Q*, under MSB and above MSC, pointing to the social optimum."
+        },
+        {
+          "type": "text",
+          "text": "The chain. Consumers ignore the benefit to others, so they buy where MPB = MPC, at Qm. Society's best quantity is where MSB = MSC, at Q*. So the good is underconsumed, too few resources go to it, and area a is the welfare loss."
+        },
+        {
+          "type": "mistake",
+          "text": "Choosing the wrong diagram. Ask who creates the benefit: people using the good (education, vaccination) means MSB above MPB; a firm making it means MSC below MPC."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-schooling",
+          "question": "In Marlovia, many families end their children's education at 14. Using an externalities diagram, explain why the free market leads to less secondary education than is socially optimal. [4]",
+          "steps": [
+            "Draw the consumption diagram: axes, S = MPC = MSC, D = MPB, MSB above it, Qm, Q* and triangle a.",
+            "Then the chain: as before, diagram and explanation together earn 3–4 marks."
+          ],
+          "answer": "Education benefits third parties: a more skilled workforce raises other firms' output. This is a positive externality of consumption, so MSB lies above MPB. Families decide from their own benefit, so the market settles where MPB = MPC, at Qm. The social optimum is where MSB = MSC, at the larger Q*. So education is underconsumed, and the units from Qm to Q* are a welfare loss.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external benefits of education; MSB above MPB; market Qm where MPB = MPC; optimum Q* where MSB = MSC; underconsumption; welfare loss",
+            "requires": [
+              "positive externality of consumption",
+              "MSB lies above MPB",
+              "MPB = MPC",
+              "MSB = MSC",
+              "underconsumed",
+              "welfare loss"
+            ],
+            "forbids": [
+              "demand increases",
+              "demand rises",
+              "overproduces",
+              "overconsumed",
+              "MSB below MPB",
+              "MSC above MPC"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-consumption-figure",
+          "prompt": "In the consumption figure, what does area a show?",
+          "hint": "Area a lies between two quantities and between two curves.",
+          "options": [
+            {
+              "text": "the welfare loss on units between Qm and Q*, where MSB is above MSC",
+              "correct": true
+            },
+            {
+              "text": "the welfare loss on units beyond Q*, where MSC is above MSB",
+              "correct": false
+            },
+            {
+              "text": "the external benefit on all the units consumed",
+              "correct": false
+            }
+          ],
+          "explain": "Triangle a sits between Qm and Q*, under MSB and above MSC. The external benefit on all Qm units would be the band between MPB and MSB.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the welfare loss on units between Qm and Q*, where MSB is above MSC"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify",
+          "prompt": "Which is a positive externality of consumption, not of production?",
+          "hint": "Find the case where the benefit comes from someone using a good.",
+          "options": [
+            {
+              "text": "a worker takes a first-aid course and later helps an injured stranger",
+              "correct": true
+            },
+            {
+              "text": "a farmer's bees pollinate a neighbour's orchard",
+              "correct": false
+            },
+            {
+              "text": "a firm's research is used free of charge by rivals",
+              "correct": false
+            }
+          ],
+          "explain": "The worker consumes the course and the stranger gains. Bees and research come from production.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a worker takes a first-aid course and later helps an injured stranger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "merit-goods",
+      "heading": "Merit goods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many people skip a dental check-up until a tooth hurts, though the check-up costs less than the filling."
+        },
+        {
+          "type": "definition",
+          "term": "merit good",
+          "statement": "A good or service, such as education or health care, that benefits the people who consume it (and often third parties) and is underconsumed in a free market, for example because consumers underestimate its benefits or can't afford it.",
+          "plain": "Something good for you that people buy too little of if left alone."
+        },
+        {
+          "type": "text",
+          "text": "A free market underconsumes merit goods for three reasons."
+        },
+        {
+          "type": "text",
+          "text": "1. Positive consumption externalities. Most merit goods also benefit others, so MSB is above MPB and the market stops at Qm, short of Q*."
+        },
+        {
+          "type": "text",
+          "text": "2. Imperfect information. Consumers underestimate their own benefit, such as better health or higher future earnings, so demand is below their true benefit. The cost is paid now; the benefits come later."
+        },
+        {
+          "type": "text",
+          "text": "3. Low incomes. Poorer households may not afford them. Many judge that everyone should have access whatever their income: an [[equity|equity]] argument and a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "Merit goods use the positive consumption externality diagram; they are the opposite of demerit goods ({{lesson:2.12}})."
+        },
+        {
+          "type": "text",
+          "text": "A merit good is not a public good. Most are rivalrous (one child's school place can't go to another) and excludable (a clinic can charge). Government provision doesn't make a good public ({{lesson:2.16}})."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, behavioural economics adds reasons: people with bounded self-control put off check-ups, and nudges can help.",
+          "lesson": "2.5"
+        },
+        {
+          "type": "example",
+          "id": "ex-merit-p1a",
+          "question": "Paper 1 (a). Explain why a free market underprovides preventive health care. [10]",
+          "steps": [
+            "Plan: define merit good and positive externality of consumption; diagram: S = MPC = MSC, D = MPB, MSB above it, Qm below Q*, welfare loss shaded; the chain, then imperfect information; example: vaccinations and check-ups.",
+            "Top band (9–10): terms defined, diagram and theory fully explained, a relevant example."
+          ],
+          "answer": "Analysis paragraph: Preventive health care, such as vaccinations and check-ups, is a merit good: it benefits its users more than they realise. It has a positive externality of consumption: a disease prevented or caught early spreads to fewer people and saves public health spending later, so MSB lies above MPB. Patients weigh only their own benefit, so the market settles where MPB = MPC, at Qm, below Q* where MSB = MSC. Society values each unit from Qm to Q* above its cost, so the triangle between MSB and MSC there is a welfare loss. Imperfect information adds to this: people who feel well underestimate the benefit of a check now, so demand sits below even their true private benefit. (9–10 band: theory and diagram fully explained, a relevant example.)\n\nConclusion: buyers ignore others' benefit and underestimate their own, so a free market underprovides preventive health care, and the welfare loss shows a market failure. (9–10 band: the question's demands addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "merit good; positive externality of consumption, MSB above MPB; market Qm where MPB = MPC below Q* where MSB = MSC; welfare loss between Qm and Q*; imperfect information, consumers underestimate their benefit; conclusion: underprovided, market failure",
+            "requires": [
+              "merit good",
+              "positive externality of consumption",
+              "MSB lies above MPB",
+              "MPB = MPC",
+              "MSB = MSC",
+              [
+                "Qm",
+                "Q*"
+              ],
+              "welfare loss",
+              "imperfect information",
+              "underestimate",
+              "Conclusion",
+              [
+                "underprovides",
+                "underconsumed"
+              ],
+              "market failure"
+            ],
+            "forbids": [
+              "demand increases",
+              "demand rises",
+              "overproduces",
+              "overconsumed",
+              "MSB below MPB",
+              "MSC above MPC",
+              "MSC lies below MPC",
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-merit-or-public",
+          "prompt": "Using the table, which good is a merit good but not a public good? $\\begin{array}{l|c|c|c} \\text{Good} & \\text{Rivalrous?} & \\text{Excludable?} & \\text{Benefits others?} \\\\ \\hline \\text{Dental check-ups} & \\text{yes} & \\text{yes} & \\text{yes} \\\\ \\text{Flood defences} & \\text{no} & \\text{no} & \\text{yes} \\\\ \\text{Cinema tickets} & \\text{yes} & \\text{yes} & \\text{no} \\end{array}$",
+          "hint": "A public good is non-rivalrous and non-excludable.",
+          "options": [
+            {
+              "text": "dental check-ups",
+              "correct": true
+            },
+            {
+              "text": "flood defences",
+              "correct": false
+            },
+            {
+              "text": "cinema tickets",
+              "correct": false
+            }
+          ],
+          "explain": "Check-ups are rivalrous and excludable yet underconsumed: a merit good. Flood defences are a public good. Cinema tickets have no benefit to others.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dental check-ups"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-merit-chain",
+          "prompt": "Which chain explains how imperfect information leads to underconsumption of a merit good?",
+          "hint": "Imperfect information changes how much buyers think the good is worth.",
+          "options": [
+            {
+              "text": "consumers underestimate their benefit, so demand lies below their true MPB, so they buy too little",
+              "correct": true
+            },
+            {
+              "text": "consumers underestimate their own benefit, so supply shifts left, so the price rises",
+              "correct": false
+            },
+            {
+              "text": "firms underestimate the benefit, so MSC lies above MPC, so less is produced",
+              "correct": false
+            }
+          ],
+          "explain": "Imperfect information lowers demand, not supply. The last option describes a negative production externality.",
+          "verify": {
+            "kind": "choice",
+            "truth": "consumers underestimate their benefit, so demand lies below their true MPB, so they buy too little"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-welfare-loss",
+      "heading": "Calculating the welfare loss (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At HL you calculate the welfare loss from a diagram, as in {{lesson:2.12}}. It is triangle a: its height is MSB minus MSC at Qm, and its base is $Q^* - Q_m$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Welfare loss} = \\tfrac{1}{2} \\times (\\text{MSB} - \\text{MSC at } Q_m) \\times (Q^* - Q_m) \\quad \\text{(straight-line curves; } Q_m \\text{ market, } Q^* \\text{ optimum)}",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "2-13-hl-data",
+          "alt": "Data diagram of the market for flu vaccinations. Vertical axis: price in dollars per vaccination, marked at 16, 20 and 28. Horizontal axis: quantity in thousands of vaccinations per year, marked at 48 and 64. Supply S = MPC = MSC slopes up. Demand D = MPB slopes down. MSB lies parallel above MPB, 12 dollars higher at every quantity. D meets S at the market outcome, 16 dollars and 48 thousand vaccinations. MSB meets MSC at the social optimum, 20 dollars and 64 thousand vaccinations. At 48 thousand, MSB is 28 dollars. Shaded triangle a has its vertical side at 48 thousand, from 28 dollars on MSB down to 16 dollars on MSC, and its point at the social optimum: it is the welfare loss.",
+          "caption": "Talvania's market for flu vaccinations.",
+          "level": "AHL"
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-welfare-loss",
+          "question": "The figure shows the market for flu vaccinations in Talvania. Assuming straight-line curves, calculate the welfare loss per year. [2]",
+          "steps": [
+            "Height at $Q_m = 48$ thousand: MSB is 28 and MSC is 16, so $28 - 16 = 12$ dollars.",
+            "Base: $Q^* - Q_m = 64 - 48 = 16$ thousand vaccinations.",
+            "Welfare loss $= \\tfrac{1}{2} \\times 12 \\times 16\\,000$. Show the working and the unit."
+          ],
+          "answer": "$\\text{Welfare loss} = \\$96{,}000 \\text{ per year}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(1, 2) * (28 - 16) * (64 - 48) * 1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hl-apprentices",
+          "prompt": "In Ostria, each apprenticeship gives other firms an external benefit of 6 dollars a week. The market provides 300 apprenticeships; the social optimum is 380. Assuming straight-line curves and a constant external benefit, calculate the welfare loss per week, in dollars.",
+          "hint": "With a constant external benefit, the triangle's height is that benefit.",
+          "answer": {
+            "value": 240,
+            "tolerance": 0
+          },
+          "explain": "$\\tfrac{1}{2} \\times 6 \\times (380 - 300) = 240$ dollars per week. Using the price change as the height is a common slip.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2) * 6 * (380 - 300)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask whether governments should raise consumption. Policies and their diagrams: {{lesson:2.15}}; marking: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Measurement. External benefits are hard to value in money, so the government can't be sure where Q* is."
+        },
+        {
+          "type": "text",
+          "text": "Value judgements. Making people consume more than they choose is paternalistic: accepted for schooling and health, debatable for arts."
+        },
+        {
+          "type": "text",
+          "text": "Stakeholders and cost. Consumers and third parties gain; taxpayers pay, with an opportunity cost. Subsidies may pay for consumption that would happen anyway."
+        },
+        {
+          "type": "text",
+          "text": "Time. The benefits of education and health come over decades; the spending is immediate."
+        },
+        {
+          "type": "text",
+          "text": "Germany. Under its Measles Protection Act, in force from 1 March 2020, children aged one and over need proof of measles vaccination to attend day care, and parents of unvaccinated pupils can be fined up to 2,500 euros. The external benefit is protection for others."
+        },
+        {
+          "type": "text",
+          "text": "Singapore. From January 2016 citizens aged 25 and over received a SkillsFuture Credit of 500 Singapore dollars, usable only on approved training courses: a [[subsidy|subsidy]] to consumers of a merit good."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, discuss the extent to which governments should intervene to raise the consumption of merit goods. [15]",
+          "steps": [
+            "Plan: define merit good; diagram and reasons as in the 10-mark plan above; examples: Germany (2020), Singapore (2016); evaluation: measurement, opportunity cost, paternalism.",
+            "Top band (13–15): terms defined, diagram explained, examples developed, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: Where the external benefit is large and clear, intervention is easy to justify. Germany's Measles Protection Act of 2020 requires proof of vaccination for day care because unvaccinated children put others at risk, so moving towards Q* raises welfare. However, where the benefit is mainly private, the case is weaker. Singapore's SkillsFuture Credit pays for any approved course, so some is likely to go on training people would have bought anyway: an opportunity cost. (13–15 band: balanced evaluation, examples developed.)\n\nConclusion: intervene strongly when external benefits are large and clear, as with vaccination; where they are mainly private, cheaper tools such as information may do. The level is a value judgement. (13–15 band: a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "measles law: clear third-party benefit, strong case; SkillsFuture: some spending on training that would happen anyway, opportunity cost; conclusion: intervene when external benefit is large and clear",
+            "requires": [
+              "Measles Protection Act",
+              "Q*",
+              "However",
+              "SkillsFuture",
+              "opportunity cost",
+              "Conclusion",
+              "value judgement"
+            ],
+            "forbids": [
+              "demand increases",
+              "demand rises",
+              "overproduces",
+              "overconsumed",
+              "MSB below MPB",
+              "MSC above MPC"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text E (invented). Corvania's small engineering firms train few apprentices; many say trained staff soon leave for larger rivals. From 2027 the government will pay firms 5,000 corvas (CVA) for each apprentice who completes a two-year course, costing about CVA 60 million a year. A think tank warns that many firms would have trained apprentices anyway."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Using the text and your knowledge of economics, evaluate Corvania's plan to pay firms for each apprentice they train. [15]",
+          "steps": [
+            "Plan: define positive externality of production; diagram: MSC below MPC, then the payment lowering costs so output moves towards Q* ({{lesson:2.15}}); evidence from Text E; stakeholders: small firms, apprentices, rivals, taxpayers.",
+            "Top band (13–15): the text used as evidence, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: Text E shows a positive externality of production: trained staff leave for rivals, who gain, so MSC lies below MPC. Paying CVA 5,000 per apprentice lowers firms' costs, so training should rise from Qm towards Q*. However, the think tank warns many firms would have trained anyway, so part of the CVA 60 million a year buys no extra training: an opportunity cost. (13–15 band: the text used as evidence for balanced evaluation.)\n\nConclusion: the plan targets a real market failure and should raise training, but it would be better value if payments went only to extra apprenticeships. (13–15 band: a judgement that follows from the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "text: staff leave for rivals, MSC below MPC; payment lowers costs, Qm towards Q*; however firms would train anyway, CVA 60 million opportunity cost; conclusion: target extra training",
+            "requires": [
+              "positive externality of production",
+              "MSC lies below MPC",
+              "Q*",
+              "However",
+              "anyway",
+              "opportunity cost",
+              "Conclusion"
+            ],
+            "forbids": [
+              "demand increases",
+              "demand rises",
+              "overproduces",
+              "overconsumed",
+              "MSB below MPB",
+              "MSC above MPC"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-anyway",
+          "prompt": "Assume that without Corvania's scheme, firms would have trained as many apprentices as the year before. What percentage of the paid apprenticeships would have happened anyway?\n\n$\\begin{array}{l|c|c} & \\text{Year before} & \\text{First year of the scheme} \\\\ \\hline \\text{Apprenticeships completed} & 9\\,000 & 12\\,000 \\end{array}$",
+          "hint": "Every completed apprenticeship is paid for. How many were already happening?",
+          "answer": {
+            "value": 75,
+            "tolerance": 0
+          },
+          "explain": "$\\tfrac{9\\,000}{12\\,000} \\times 100 = 75\\%$. Only 3,000 are extra, which supports the think tank's warning.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9000 / 12000 * 100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-best-point",
+          "prompt": "A student argues the government should pay for everyone's music lessons, because music is a merit good. Which point evaluates this best?",
+          "hint": "Evaluation questions an assumption or weighs a cost.",
+          "options": [
+            {
+              "text": "the external benefit of music lessons is hard to show, so calling them a merit good is a value judgement",
+              "correct": true
+            },
+            {
+              "text": "free lessons would increase the quantity of lessons consumed",
+              "correct": false
+            },
+            {
+              "text": "the market for lessons settles where MPB = MPC",
+              "correct": false
+            }
+          ],
+          "explain": "The others restate analysis. Questioning whether the external benefit exists tests the argument itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the external benefit of music lessons is hard to show, so calling them a merit good is a value judgement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: positive consumption externality (also used for merit goods). Axes Price, costs, benefits and Quantity; S = MPC = MSC, D = MPB, MSB above MPB. Market Qm (MPB = MPC) is below the optimum Q* (MSB = MSC); welfare loss is the triangle between Qm and Q*, under MSB and above MSC."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: positive production externality. Axes Price, costs, benefits and Quantity; D = MPB = MSB, S = MPC, MSC below MPC. Market Qm (MPC = MSB) is below the optimum Q* (MSC = MSB); the welfare-loss triangle lies between Qm and Q*."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Merit goods are underconsumed in a free market: positive consumption externalities, imperfect information (consumers underestimate the benefit) and low incomes. Most are rivalrous and excludable, so they are not public goods."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing MSB below MPB for a consumption externality. External benefits add to private benefit, so MSB lies above MPB.",
+    "Shading the welfare loss in the wrong place. It lies between Qm and Q*, under MSB and above MSC.",
+    "Calling a merit good a public good. Education and health care are rivalrous and excludable.",
+    "HL: Using the change in price as the triangle's height. The height is MSB minus MSC at Qm."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an externalities diagram, explain\" [4]: label the axes, every curve, Qm and Q*, then write the chain.",
+    "\"Define\" merit good [2]: a good that benefits its consumers (and often others), plus that a free market underconsumes it, for example because consumers underestimate its benefits.",
+    "Paper 1 (a) [10]: define the terms, draw and explain the diagram, and give every link and an example. (b) [15]: add real-world examples with country and year, and a justified judgement.",
+    "HL: in \"Calculate\" the welfare loss, write ½ × height × base with values from the diagram, then the unit."
+  ],
+  "readingMinutes": 28
+}

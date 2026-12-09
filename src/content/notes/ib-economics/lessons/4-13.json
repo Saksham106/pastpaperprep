@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "4.13",
+  "slug": "sustainable-development",
+  "title": "Sustainable development",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[sustainable-development|Sustainable development]] means improving lives today without leaving future generations less able to meet their own needs. It covers market overuse of resources, the UN's 17 Sustainable Development Goals and, at HL, the poverty–environment trap.",
+  "goals": [
+    {
+      "text": "Define [[sustainable-development|sustainable development]] and explain its economic, social and environmental dimensions.",
+      "bullets": [
+        "4.7.1"
+      ]
+    },
+    {
+      "text": "Use a negative externality diagram to explain why fast growth can be unsustainable.",
+      "bullets": [
+        "4.7.1"
+      ]
+    },
+    {
+      "text": "Describe the [[sustainable-development-goals|Sustainable Development Goals (SDGs)]], read progress data and explain how goals support or conflict.",
+      "bullets": [
+        "4.7.2"
+      ]
+    },
+    {
+      "text": "Explain how poverty can lead to unsustainable resource use, and how environmental damage deepens poverty.",
+      "bullets": [
+        "4.7.3"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Evaluate whether growth and sustainable development conflict, using real-world examples and data from a text.",
+      "bullets": [
+        "4.7.1",
+        "4.7.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.4",
+    "2.12",
+    "2.14",
+    "2.15"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "sustainable development definition",
+    "Brundtland definition",
+    "SDGs",
+    "UN Sustainable Development Goals",
+    "poverty and the environment",
+    "growth versus sustainability"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sustainability",
+      "prompt": "Which use of a resource fits the meaning of [[sustainability|sustainability]]?",
+      "hint": "Compare how fast the resource is used with how fast it is replaced.",
+      "options": [
+        {
+          "text": "timber cut no faster than the forest regrows",
+          "correct": true
+        },
+        {
+          "text": "fish caught faster than the stock can breed",
+          "correct": false
+        },
+        {
+          "text": "groundwater pumped faster than rain refills it",
+          "correct": false
+        }
+      ],
+      "explain": "The other two use a renewable resource faster than it is replaced. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "timber cut no faster than the forest regrows"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-msc",
+      "prompt": "A cement works releases dust that damages crops on nearby farms. On a diagram of the cement market, which statement is correct?",
+      "hint": "Who bears the cost the firm does not pay, and which curve includes it?",
+      "options": [
+        {
+          "text": "MSC lies above MPC",
+          "correct": true
+        },
+        {
+          "text": "MSB lies above MPB",
+          "correct": false
+        },
+        {
+          "text": "MPC lies above MSC",
+          "correct": false
+        }
+      ],
+      "explain": "The dust is an external cost of production, so MSC = MPC + external cost. Revise it in {{lesson:2.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "MSC lies above MPC"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-common-pool",
+      "prompt": "Fish in open international waters are best described as which kind of resource?",
+      "hint": "Does one boat's catch leave less for others? Can anyone be kept out?",
+      "options": [
+        {
+          "text": "rivalrous and non-excludable",
+          "correct": true
+        },
+        {
+          "text": "non-rivalrous and non-excludable",
+          "correct": false
+        },
+        {
+          "text": "rivalrous and excludable",
+          "correct": false
+        }
+      ],
+      "explain": "One boat's catch leaves less for others, and no one can be kept out. Revise it in {{lesson:2.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "rivalrous and non-excludable"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "meaning",
+      "heading": "What sustainable development means",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A village sells timber and its income rises. If cutting outpaces regrowth, the forest shrinks, and so does the income its children can earn."
+        },
+        {
+          "type": "definition",
+          "term": "sustainable development",
+          "statement": "Development that meets the needs of the present generation without compromising the capacity of future generations to meet their needs, so that gains in living standards last.",
+          "plain": "Make lives better now without leaving the next generation worse off."
+        },
+        {
+          "type": "text",
+          "text": "The idea comes from the UN's Brundtland Report (1987) and builds on [[sustainability|sustainability]] ({{lesson:1.1}}). [[economic-development|Economic development]] means rising well-being; sustainable development adds a time test: the gains must last. Because of [[scarcity|scarcity]], using more resources today can leave less for tomorrow."
+        },
+        {
+          "type": "text",
+          "text": "Three dimensions. Economic: incomes keep rising without debts later generations can't repay. Social: health, education and fairer shares reach everyone. Environmental: resources and ecosystems are kept for the future."
+        },
+        {
+          "type": "text",
+          "text": "1. A renewable resource (forests, fish, groundwater) is used sustainably when it is used no faster than it regrows or is refilled."
+        },
+        {
+          "type": "text",
+          "text": "2. A non-renewable resource (oil, coal, copper) runs down with any use. Use it efficiently, recycle it as a [[circular-economy|circular economy]] does, and invest its income in substitutes such as renewable energy and skills."
+        },
+        {
+          "type": "text",
+          "text": "Why markets overuse resources. Firms pay their private costs, not the costs they put on others, including people not yet born. Coal power releases greenhouse gases that warm the climate for decades: a [[negative-externality-of-production|negative externality of production]] ({{lesson:2.12}})."
+        },
+        {
+          "type": "figure",
+          "id": "4-13-coal-externality",
+          "alt": "Negative production externality diagram for coal-fired electricity. Vertical axis: price, costs and benefits in dollars per MWh, marked at 60, 80 and 90. Horizontal axis: electricity in TWh per year, marked at 40 and 60. Demand, labelled D = MPB = MSB, slopes down. Supply, labelled S = MPC, slopes up. MSC lies parallel above S = MPC, 30 dollars per MWh higher; this vertical gap is the external cost per unit, marked with an upward arrow. The free market settles where S = MPC meets D, at price Pm = 60 and quantity Qm = 60. The social optimum is where MSC meets MSB, at the higher price P* = 80 and the smaller quantity Q* = 40. Shaded triangle a has corners at the social optimum (40, 80), on MSC above Qm (60, 90) and at the market equilibrium (60, 60): it lies between Q* and Qm, with MSC above and MSB below, and points to the social optimum. It is the welfare loss from overproduction.",
+          "caption": "Coal-fired electricity: the market produces Qm, more than the social optimum Q*."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Price, costs, benefits\" and \"Quantity\". Draw D = MPB = MSB sloping down and S = MPC sloping up; mark Pm and Qm with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw MSC above S = MPC (the gap is the external cost per unit) and mark P* and Q* where MSC meets MSB. Shade the welfare loss between Q* and Qm, pointing to Q*."
+        },
+        {
+          "type": "text",
+          "text": "The market ignores the external cost, so it produces where MPC = MPB, at Qm. Between Q* and Qm each unit costs society more (MSC) than it is worth (MSB): overproduction, and triangle a is the [[welfare-loss|welfare loss]]."
+        },
+        {
+          "type": "text",
+          "text": "Future generations bear part of the cost of the extra emissions. A [[carbon-tax|carbon tax]] or [[tradable-permits|tradable permits]] make firms pay and move output toward Q* ({{lesson:2.15}})."
+        },
+        {
+          "type": "text",
+          "text": "Faster growth means more energy, materials and waste, unless each unit of output uses fewer resources; but growth also pays for cleaner technology ({{lesson:3.6}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-sd",
+          "question": "Define sustainable development. [2]",
+          "steps": [
+            "Give both halves, one mark each: present needs met, and future generations not made worse off. \"Protecting the environment\" alone misses both."
+          ],
+          "answer": "Sustainable development is development that meets the needs of the present generation without compromising the capacity of future generations to meet their needs.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "development meeting present needs without compromising future generations' ability to meet their needs",
+            "requires": [
+              "present",
+              "future generations",
+              [
+                "compromising",
+                "reducing"
+              ]
+            ],
+            "forbids": [
+              "only the environment"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-coal-diagram",
+          "question": "Using a negative externality diagram, explain why rapid growth in coal-fired electricity in Tarvonia may not be sustainable. [4]",
+          "steps": [
+            "Draw the figure using the drawing steps above.",
+            "Explain the external cost, the overproduction and who bears it. A correct diagram or an accurate explanation alone earns up to 2; both earn 3–4."
+          ],
+          "answer": "Diagram: as in the figure. Burning coal releases greenhouse gases, an external cost power firms do not pay, so MSC lies above MPC. The market produces where MPC = MPB, at Qm, above the social optimum Q*, where MSC = MSB. Between Q* and Qm marginal social cost exceeds marginal social benefit: a welfare loss. Rapid growth adds emissions faster than is sustainable, passing costs to future generations.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external cost of emissions means MSC above MPC; market output Qm above social optimum Q*; welfare loss; costs passed to future generations",
+            "requires": [
+              [
+                "MSC lies above MPC",
+                "MSC above MPC"
+              ],
+              "external cost",
+              "Qm",
+              [
+                "social optimum",
+                "Q*"
+              ],
+              "welfare loss",
+              "future generations"
+            ],
+            "forbids": [
+              "MSB lies above MPB",
+              "underproduc"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-coal-overproduction",
+          "prompt": "Using the figure, by how many TWh per year does the free market overproduce electricity compared with the social optimum?",
+          "hint": "Read the two quantities off the horizontal axis.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Qm = 60 and Q* = 40, so the market overproduces by 60 − 40 = 20 TWh per year.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "60-40",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-tax-output",
+          "prompt": "Tarvonia taxes coal-fired electricity by the external cost, 30 dollars per MWh at every output. In the figure, where does the market now produce?",
+          "hint": "A tax per unit shifts S = MPC vertically up by the tax.",
+          "options": [
+            {
+              "text": "at Q*, where MSC meets MSB",
+              "correct": true
+            },
+            {
+              "text": "at Qm, because only the price rises",
+              "correct": false
+            },
+            {
+              "text": "at zero, because coal power stops",
+              "correct": false
+            }
+          ],
+          "explain": "S = MPC shifts up 30 dollars onto MSC, so the market settles where MSC meets D = MSB: Q* = 40 TWh.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at Q*, where MSC meets MSB"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-timber-table",
+          "prompt": "Which region uses its timber unsustainably? $\\begin{array}{l|c|c} \\text{Region} & \\text{Regrowth (thousand m}^3\\text{ a year)} & \\text{Timber cut (thousand m}^3\\text{ a year)} \\\\ \\hline \\text{North} & 420 & 380 \\\\ \\text{Central} & 300 & 360 \\\\ \\text{South} & 250 & 250 \\end{array}$",
+          "hint": "Compare the two columns row by row.",
+          "options": [
+            {
+              "text": "the Central region",
+              "correct": true
+            },
+            {
+              "text": "the North region",
+              "correct": false
+            },
+            {
+              "text": "the South region",
+              "correct": false
+            }
+          ],
+          "explain": "Central cuts 360 thousand m³ against regrowth of 300, so its forest shrinks. North and South cut no more than regrows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Central region"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sdgs",
+      "heading": "The Sustainable Development Goals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One budget, many aims: fewer hungry children, cleaner rivers, more jobs. The SDGs list such aims with a deadline."
+        },
+        {
+          "type": "definition",
+          "term": "Sustainable Development Goals (SDGs)",
+          "statement": "The 17 goals, with 169 targets, adopted by all United Nations member states in 2015 as the 2030 Agenda for Sustainable Development, to end poverty and hunger, reduce inequality, protect the environment and promote prosperity and peace in every country by 2030.",
+          "plain": "The world's shared to-do list for 2015 to 2030."
+        },
+        {
+          "type": "text",
+          "text": "They replaced the eight Millennium Development Goals (2000–2015), which targeted extreme poverty in low-income countries; the SDGs apply to every country and weigh the environment far more."
+        },
+        {
+          "type": "text",
+          "text": "Main groups:"
+        },
+        {
+          "type": "text",
+          "text": "1. Poverty and basic needs: 1 no poverty, 2 zero hunger, 3 good health and well-being, 4 quality education, 5 gender equality, 6 clean water and sanitation."
+        },
+        {
+          "type": "text",
+          "text": "2. Prosperity: 7 affordable and clean energy, 8 decent work and economic growth, 9 industry, innovation and infrastructure, 10 reduced inequalities, 11 sustainable cities and communities."
+        },
+        {
+          "type": "text",
+          "text": "3. Planet: 12 responsible consumption and production, 13 climate action, 14 life below water, 15 life on land."
+        },
+        {
+          "type": "text",
+          "text": "4. Peace and partnership: 16 peace, justice and strong institutions, 17 partnerships for the goals."
+        },
+        {
+          "type": "text",
+          "text": "Each goal has measurable targets: SDG 1's first is to end extreme poverty, measured by the share of people below the [[international-poverty-line|international poverty line]]."
+        },
+        {
+          "type": "text",
+          "text": "Goals support each other. Educating girls (SDG 4) raises their future incomes (SDG 1) and tends to lower fertility, which eases pressure on land and water (SDG 6, SDG 15)."
+        },
+        {
+          "type": "text",
+          "text": "Goals can also conflict. Growth based on coal power and clearing forest for farms (SDG 8, SDG 2) raises emissions and cuts forest (SDG 13, SDG 15). Cheap energy for the poor (SDG 7) is sustainable only if it is clean."
+        },
+        {
+          "type": "text",
+          "text": "Judging progress. Compare an indicator with the 2030 target, not just last year: a falling poverty rate is off track if it falls too slowly ({{lesson:4.17}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-sdg-conflict",
+          "question": "Explain how progress toward SDG 8 (decent work and economic growth) may conflict with progress toward SDG 13 (climate action) in a fast-growing economically less developed country. [4]",
+          "steps": [
+            "State each goal's aim, then the chain growth → energy use → emissions, one link per sentence."
+          ],
+          "answer": "SDG 8 aims for sustained growth and productive jobs, while SDG 13 aims to cut greenhouse gas emissions. In a fast-growing ELDC, much new output comes from energy-intensive industry and power stations burning cheap fossil fuels such as coal. More output means more energy use, so emissions rise. That works against SDG 13, so faster progress on one goal slows the other, unless growth switches to cleaner energy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth raises output and energy use from fossil fuels, so emissions rise, working against climate action unless energy becomes cleaner",
+            "requires": [
+              "SDG 13",
+              [
+                "fossil fuels",
+                "coal"
+              ],
+              "emissions rise",
+              [
+                "unless",
+                "cleaner energy"
+              ]
+            ],
+            "forbids": [
+              "always conflict"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sdg-on-track",
+          "prompt": "The table shows the share of Lumeria's people below the international poverty line. If it keeps falling by the same number of percentage points a year as in 2015–2023, what will it be in 2030? Give 1 decimal place. $\\begin{array}{l|c|c} & 2015 & 2023 \\\\ \\hline \\text{Extreme poverty rate (\\%)} & 18.0 & 12.4 \\end{array}$",
+          "hint": "Find the fall per year first, then count the years from 2023 to 2030.",
+          "answer": {
+            "value": 7.5,
+            "tolerance": 0.05
+          },
+          "explain": "The rate fell 5.6 points in 8 years, 0.7 a year. Seven more years gives 12.4 − 4.9 = 7.5%: falling, but off track to end extreme poverty by 2030.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12.4 - (18.0 - 12.4)/8*7",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sdg-tradeoff",
+          "prompt": "Which policy is most likely to create a trade-off between two SDGs?",
+          "hint": "Find a policy that helps one goal but harms another.",
+          "options": [
+            {
+              "text": "clearing rainforest to expand cattle farming",
+              "correct": true
+            },
+            {
+              "text": "giving free school meals that raise attendance",
+              "correct": false
+            },
+            {
+              "text": "replacing kerosene lamps with solar lamps",
+              "correct": false
+            }
+          ],
+          "explain": "Cattle farming can raise food and incomes (SDG 2, SDG 8) but destroys forest and adds emissions (SDG 15, SDG 13). The other two help several goals.",
+          "verify": {
+            "kind": "choice",
+            "truth": "clearing rainforest to expand cattle farming"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poverty-sustainability",
+      "heading": "Poverty and sustainability (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family with no savings and a hungry season ahead can't wait ten years for a forest to regrow. It cuts trees now."
+        },
+        {
+          "type": "text",
+          "text": "The link runs both ways: poverty can push people to overuse resources, and damage deepens poverty, a trap like the poverty cycle ({{lesson:4.15}})."
+        },
+        {
+          "type": "text",
+          "text": "1. Short time horizon. When survival is at stake, the future yield of a forest, soil or fish stock counts for little, so households take more now."
+        },
+        {
+          "type": "text",
+          "text": "2. No savings or credit. Poor farmers can't pay for fertiliser, irrigation or a gas stove, so they farm new land, overgraze and burn wood or charcoal."
+        },
+        {
+          "type": "text",
+          "text": "3. Insecure land rights and shared resources. People without land title, or who share open-access forests and fisheries, gain little from conserving them, so [[common-pool-resource|common pool resources]] are overused: the [[tragedy-of-the-commons|tragedy of the commons]]."
+        },
+        {
+          "type": "text",
+          "text": "4. Population growth. Poorer households tend to have more children, partly for support in old age, raising demand for land, water and fuel."
+        },
+        {
+          "type": "text",
+          "text": "5. Weak public finances. Low tax revenue leaves governments unable to enforce environmental rules, and they may sell logging rights cheaply."
+        },
+        {
+          "type": "figure",
+          "id": "4-13-poverty-environment",
+          "alt": "Poverty and environment flow diagram with six boxes joined by arrows, each pointing from cause to effect. Poverty, with low income and no savings or credit, at the top, leads to: today's needs come first, a short time horizon. That leads to: overuse of land, forest and water. That leads to: degraded soil, lost forest and scarce water. That leads to: lower yields and incomes, which leads back to poverty, closing the loop. A sixth box in the middle, droughts and floods from climate change, is an outside cause that also leads to lower yields and incomes.",
+          "caption": "Poverty and environmental damage can reinforce each other.",
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "To draw it: poverty at the top, arrows from cause to effect back to poverty, and climate shocks as an outside cause of lower yields."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-poverty-cycle-4",
+          "question": "Using a poverty-cycle diagram, explain how environmental degradation can deepen poverty. [4]",
+          "steps": [
+            "Draw the cycle in the figure, then explain each arrow from degradation back to poverty, one link per sentence.",
+            "A correct diagram or an accurate explanation alone earns up to 2 marks; both together earn 3–4."
+          ],
+          "answer": "Diagram: the cycle in the figure. The rural poor live off farming, fishing and firewood. When soil erodes, forest is lost and water becomes scarce, yields fall, so their incomes fall and they sink deeper into poverty. With no savings or credit, they can't pay for fertiliser or irrigation, and today's needs come first. So they clear more land and overwork what is left, which degrades it further, and the cycle repeats. Droughts and floods cut yields again, hitting hardest those with no savings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "degradation cuts the yields and incomes of people who live off the land, deepening poverty; with no savings or credit they overuse land further, so the cycle repeats; climate shocks hit the poor hardest",
+            "requires": [
+              [
+                "yields fall",
+                "lower yields"
+              ],
+              [
+                "incomes fall",
+                "lower incomes"
+              ],
+              [
+                "no savings",
+                "no credit"
+              ],
+              [
+                "clear more land",
+                "overwork"
+              ],
+              "cycle"
+            ],
+            "forbids": [
+              "poverty is the main cause of climate change",
+              "yields rise"
+            ]
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "text",
+          "text": "Breaking the link. Secure land titles give farmers a reason to conserve. Access to credit, such as [[microfinance|microfinance]], lets them invest in better methods. Clean cooking fuel cuts firewood use. Paying people to protect forests turns conservation into income."
+        },
+        {
+          "type": "text",
+          "text": "A caution: emissions per person usually rise with income, so cutting poverty sustainably needs cleaner technology too."
+        },
+        {
+          "type": "example",
+          "id": "ex-hl-poverty-10",
+          "question": "Explain how poverty can lead to unsustainable use of natural resources in an economically less developed country. [10]",
+          "steps": [
+            "Plan, define: poverty (here [[absolute-poverty|absolute poverty]]: income too low to meet basic needs); sustainability; natural resources.",
+            "Plan, diagram: the cycle in the figure, or an externality diagram for charcoal with MSC above S = MPC. Explain what you draw.",
+            "Plan, links: the five above, then the feedback: degraded land lowers yields, so poverty deepens.",
+            "Top band (9–10): every link explained, terms precise, the diagram explained. Below: one link in full, then the conclusion."
+          ],
+          "answer": "Credit paragraph: households in absolute poverty have no savings, and banks will not lend to them without collateral. A farmer who can't pay for fertiliser or irrigation clears more forest and overworks the soil. Families who can't afford gas cook with firewood or charcoal, so trees are cut faster than they regrow. Soil loses nutrients and forests shrink, so yields and incomes fall, so households grow poorer: the cycle in the diagram. (Top band: theory fully explained, link by link, with the diagram.) Conclusion: poverty shortens time horizons and removes the means to invest, so resources future generations need are run down to meet today's needs. (Top band: the explanation answers the question set.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no savings or credit means clearing forest and burning firewood faster than regrowth; degraded land cuts yields and incomes, a cycle; future generations lose",
+            "requires": [
+              [
+                "no savings",
+                "cannot borrow",
+                "not lend"
+              ],
+              "firewood",
+              "faster than they regrow",
+              [
+                "yields and incomes fall",
+                "yields fall"
+              ],
+              "cycle",
+              "future generations"
+            ],
+            "forbids": [
+              "poverty is the main cause of climate change"
+            ]
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-land-title",
+          "prompt": "A government gives farming families legal title to the land they farm. Which arrow in the figure is it most likely to weaken directly?",
+          "hint": "Ask what changes for a farmer who knows the land and its future harvests will stay theirs.",
+          "options": [
+            {
+              "text": "short time horizon to overuse of land",
+              "correct": true
+            },
+            {
+              "text": "droughts and floods to lower yields",
+              "correct": false
+            },
+            {
+              "text": "lower yields to poverty",
+              "correct": false
+            }
+          ],
+          "explain": "Owners keep the future gains from conserving, so they look further ahead and overuse land less. Title doesn't change the weather or, on its own, this year's yields.",
+          "verify": {
+            "kind": "choice",
+            "truth": "short time horizon to overuse of land"
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-hl-correlation",
+          "prompt": "Which conclusion does the data support best? $\\begin{array}{l|c|c} & \\text{District A} & \\text{District B} \\\\ \\hline \\text{Households below the poverty line (\\%)} & 46 & 17 \\\\ \\text{Households cooking with firewood (\\%)} & 83 & 29 \\\\ \\text{Change in forest cover, 2014–2024 (\\%)} & -21 & -6 \\end{array}$",
+          "hint": "The data compare two districts at one time. Can they prove what causes what?",
+          "options": [
+            {
+              "text": "poverty and forest loss go together, which fits poverty driving overuse",
+              "correct": true
+            },
+            {
+              "text": "the data prove that poverty causes forest loss",
+              "correct": false
+            },
+            {
+              "text": "the richer district lost more forest",
+              "correct": false
+            }
+          ],
+          "explain": "The poorer district burns more firewood and lost more forest, fitting the theory. Two districts can't prove causation: roads or logging firms may differ. District B lost less forest, not more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "poverty and forest loss go together, which fits poverty driving overuse"
+          },
+          "level": "AHL"
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply: can growth be sustainable?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Weigh growth against sustainability with these handles, then judge."
+        },
+        {
+          "type": "text",
+          "text": "1. Short run or long run? Clean energy costs more at first but avoids larger costs later: a warmer climate, worn-out soils."
+        },
+        {
+          "type": "text",
+          "text": "2. Stakeholders. Firms and consumers gain from cheap fossil energy now; drought-hit farmers and future generations bear its costs; coal workers lose jobs in a switch."
+        },
+        {
+          "type": "text",
+          "text": "3. Fairness. Rich countries grew on fossil fuels, so who pays for cleaner growth elsewhere is a value judgement; finance and technology transfers help."
+        },
+        {
+          "type": "text",
+          "text": "4. Type of growth. Services and renewable power use fewer resources per unit of output than mining or clearing land."
+        },
+        {
+          "type": "text",
+          "text": "5. Policy and measurement. A [[carbon-tax|carbon tax]] makes polluters pay; [[green-gdp|green GDP]] reveals growth that depletes resources."
+        },
+        {
+          "type": "text",
+          "text": "Costa Rica: paying for forests. Since the 1990s, under its Forest Law (Law 7575), Costa Rica has paid forest owners for environmental services such as storing carbon and protecting water, funded partly by the fuel tax."
+        },
+        {
+          "type": "text",
+          "text": "India: clean cooking fuel. India's Pradhan Mantri Ujjwala Yojana, launched in May 2016, gives women in poor households subsidised LPG (cooking gas) connections to replace firewood. Its target of 80 million connections, set in 2018, was reached in September 2019. The gains last only if families can afford refills."
+        },
+        {
+          "type": "example",
+          "id": "ex-p1b-growth-15",
+          "question": "Using real-world examples, discuss whether economically less developed countries can grow without harming environmental sustainability. [15]",
+          "steps": [
+            "Plan: define economic growth and sustainable development; draw the externality figure. For: growth funds cleaner technology; Costa Rica; India. Against: energy use and land clearing rise with output; external costs go unpriced.",
+            "Top band (13–15): explained theory and diagram, developed examples, balanced evaluation, then the judgement."
+          ],
+          "answer": "Evaluation paragraph: growth and sustainability need not conflict when external costs are priced or external benefits paid for. Costa Rica has paid landowners for the environmental services of their forests since the 1990s, funded partly by the fuel tax, so keeping forest earns rural households an income. India's 2016 Ujjwala scheme shows a limit: subsidised gas connections cut firewood use only while poor families can afford refills. In the short run, cleaner energy costs more than coal; in the long run it avoids external costs that would fall on future generations. (Top band: real-world examples developed to support balanced evaluation.) Judgement: ELDCs can grow without harming sustainability when policies make polluters pay and finance cleaner technology. Where the poor depend on land and firewood and such policies are missing, growth is likely to run down natural resources. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth need not harm sustainability if external costs are priced or benefits paid for (Costa Rica); limits when poverty persists (India Ujjwala refills); short vs long run; judgement depends on policy and finance",
+            "requires": [
+              "Costa Rica",
+              [
+                "Ujjwala",
+                "India"
+              ],
+              "short run",
+              "long run",
+              "external costs",
+              "Judgement"
+            ],
+            "forbids": [
+              "growth always harms",
+              "never conflict"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text (invented). Marenia, a lower-middle-income country, grew by about 7% a year in real terms from 2016 to 2025, led by cattle ranching and coal-fired power. Forest cover fell from 61% to 48% of land area. The share of homes with electricity rose from 55% to 92%, and extreme poverty halved. In 2024 the government introduced a carbon tax of 5 dollars per tonne of CO₂ and opened its first solar-panel factory."
+        },
+        {
+          "type": "example",
+          "id": "ex-p2g-marenia-15",
+          "question": "Using the extract on Marenia and your own knowledge of economics, discuss the extent to which Marenia's recent growth has been sustainable. [15]",
+          "steps": [
+            "Plan: define both terms; draw the externality figure, with the carbon tax shifting S = MPC up toward MSC. For (text): poverty halved, electricity 55% to 92%, carbon tax, solar factory. Against (text): forest 61% to 48%, cattle and coal, a low tax.",
+            "Top band (13–15): text data build the argument, not just quoted; balanced evaluation; a judgement."
+          ],
+          "answer": "Evaluation paragraph: Marenia's growth has met present needs but run down its natural resources. Extreme poverty halved and homes with electricity rose from 55% to 92%, so the social dimension improved. Yet forest cover fell from 61% to 48% of land area, because growth was led by cattle ranching and coal power, whose external costs producers don't pay, so output is above the social optimum. The carbon tax of 5 dollars per tonne shifts S = MPC up toward MSC, but if the external cost per tonne is much larger, output stays well above Q*. (Top band: text data used to build a reasoned, balanced argument.) Judgement: Marenia's growth has been only partly sustainable: it improved lives now at a cost in forest and emissions that future generations will bear. It becomes more sustainable in the long run if the tax rises toward the external cost and solar power replaces coal. (Top band: a judgement supported by the analysis and the text.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "social gains (poverty halved, electricity 55% to 92%) against forest loss 61% to 48% and coal; carbon tax too low to reach Q*; partly sustainable, more so in the long run if tax rises and solar replaces coal",
+            "requires": [
+              "61%",
+              "48%",
+              [
+                "extreme poverty",
+                "92%"
+              ],
+              "carbon tax",
+              "future generations",
+              "long run",
+              "Judgement"
+            ],
+            "forbids": [
+              "demand for coal shifts",
+              "growth is always unsustainable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-emissions-table",
+          "prompt": "Total CO₂ emissions equal real GDP times CO₂ per unit of real GDP. Which country's total emissions grow faster? $\\begin{array}{l|c|c} & \\text{Country X} & \\text{Country Y} \\\\ \\hline \\text{Real GDP growth (\\% a year)} & 8 & 3 \\\\ \\text{Change in CO}_2\\text{ per unit of real GDP (\\% a year)} & -5 & +2 \\end{array}$",
+          "hint": "Multiply the two growth factors for each country, for example 1.08 and 0.95.",
+          "options": [
+            {
+              "text": "Country Y, despite its slower growth",
+              "correct": true
+            },
+            {
+              "text": "Country X, because it grows faster",
+              "correct": false
+            },
+            {
+              "text": "both grow at the same rate",
+              "correct": false
+            }
+          ],
+          "explain": "X: 1.08 × 0.95 ≈ 1.026, about +2.6% a year. Y: 1.03 × 1.02 ≈ 1.051, about +5.1%. The type of growth matters, not just its speed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Country Y, despite its slower growth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sustainable development: meeting the needs of the present generation without compromising the capacity of future generations to meet their needs (Brundtland Report, 1987)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: negative production externality. Axes Price, costs, benefits and Quantity; D = MPB = MSB, S = MPC, MSC above S = MPC. The market produces Qm, more than the social optimum Q* (MSC = MSB), so resources are overused and a welfare-loss triangle points to Q*."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SDGs: 17 goals with 169 targets, adopted by all UN member states in 2015 for 2030. They followed the 8 Millennium Development Goals and apply to every country; some goals support each other and some conflict."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A renewable resource is used sustainably only if it is used no faster than it regrows; a non-renewable resource runs down with any use, so its income should fund substitutes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "Poverty and unsustainability can reinforce each other: poverty shortens time horizons and removes savings and credit, so resources are overused; degraded land and climate shocks then cut the incomes of the poor first."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing a positive externality for a polluting industry. Pollution is an external cost: draw MSC above S = MPC, with output above the social optimum.",
+    "Treating the SDGs as only environmental or only for poor countries: they cover poverty, health, education, growth and the environment everywhere.",
+    "Writing that growth always destroys sustainability. It depends on the type of growth and on policy: name the conditions.",
+    "HL: Stating that poverty always causes environmental damage. Explain the link and its conditions (no credit, insecure land rights, no clean fuel), then the feedback."
+  ],
+  "examTips": [
+    "\"Define\" on Paper 2 (a): give both halves, meeting present needs and not compromising future generations' ability to meet theirs.",
+    "\"Using a diagram, explain\" on Paper 2 (c)–(f): draw MSC above S = MPC, mark Qm and Q*, and explain the overproduction. Diagram and explanation together earn 3–4; either alone, at most 2.",
+    "Paper 2 (g): use the text's figures on growth, poverty and the environment as evidence for both sides, then judge. See {{lesson:5.3}}.",
+    "HL: on poverty and sustainability, draw the cycle and explain every arrow from cause to effect; on Paper 1 (a), define both terms first. See {{lesson:5.2}}."
+  ],
+  "readingMinutes": 30
+}

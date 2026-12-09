@@ -1,0 +1,905 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.3",
+  "slug": "aggregate-demand",
+  "title": "Aggregate demand",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[aggregate-demand|Aggregate demand (AD)]] is all the planned spending on a country's output, C + I + G + (X − M). This lesson draws the AD curve and explains what shifts it.",
+  "goals": [
+    {
+      "text": "Define AD and its components, and calculate AD from data.",
+      "bullets": [
+        "3.2.1"
+      ]
+    },
+    {
+      "text": "Draw the AD curve, explain why it slopes down, and tell a movement along it from a shift.",
+      "bullets": [
+        "3.2.1",
+        "3.2.D1"
+      ]
+    },
+    {
+      "text": "Explain how the determinants of [[consumption|consumption]] and [[investment|investment]] shift AD, using a diagram.",
+      "bullets": [
+        "3.2.2",
+        "3.2.D1"
+      ]
+    },
+    {
+      "text": "Explain how government priorities, trading partners' incomes, exchange rates and trade policies shift AD.",
+      "bullets": [
+        "3.2.2",
+        "3.2.D1"
+      ]
+    },
+    {
+      "text": "Evaluate how far a determinant changes AD, using data and real-world examples.",
+      "bullets": [
+        "3.2.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "2.1",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "AD curve",
+    "components of aggregate demand",
+    "C + I + G + (X − M)",
+    "determinants of consumption",
+    "determinants of investment",
+    "shift in aggregate demand"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-injection",
+      "prompt": "Which of these is an injection into the circular flow?",
+      "hint": "Does it add spending on domestic output, or take income out of the flow?",
+      "options": [
+        {
+          "text": "a firm buys new machinery from a domestic producer",
+          "correct": true
+        },
+        {
+          "text": "a household saves part of its wages",
+          "correct": false
+        },
+        {
+          "text": "a worker pays income tax",
+          "correct": false
+        }
+      ],
+      "explain": "Investment is an injection; saving and taxes are leakages. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a firm buys new machinery from a domestic producer"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-price-movement",
+      "prompt": "Bus fares fall, other things equal. What happens on the demand diagram for bus travel?",
+      "hint": "Is the change in the good's own price, or in something else?",
+      "options": [
+        {
+          "text": "a movement down along the demand curve",
+          "correct": true
+        },
+        {
+          "text": "the demand curve shifts right",
+          "correct": false
+        },
+        {
+          "text": "the demand curve shifts left",
+          "correct": false
+        }
+      ],
+      "explain": "An own-price change is a movement along the curve; only non-price factors shift it. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a movement down along the demand curve"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-real-gdp",
+      "prompt": "Nominal GDP rises by 5% in a year when the [[average-price-level|average price level]] also rises by 5%. What happened to real GDP, approximately?",
+      "hint": "Real GDP is adjusted for inflation.",
+      "options": [
+        {
+          "text": "it stayed about the same",
+          "correct": true
+        },
+        {
+          "text": "it rose by about 5%",
+          "correct": false
+        },
+        {
+          "text": "it rose by about 10%",
+          "correct": false
+        }
+      ],
+      "explain": "The whole rise in nominal GDP came from higher prices, so output barely changed. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it stayed about the same"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "components",
+      "heading": "Aggregate demand and its components",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family buys groceries, a builder buys a cement mixer, the council pays a nurse, and a foreign tourist books a hotel room. All four are spending on the country's output."
+        },
+        {
+          "type": "definition",
+          "term": "aggregate demand (AD)",
+          "statement": "The total planned spending on a country's goods and services at each possible average price level in a given time period. It is the sum of consumption, investment, [[government-spending|government spending]] and [[net-exports|net exports]]: AD = C + I + G + (X − M).",
+          "plain": "All planned spending on the country's output, from home and abroad."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{AD} = C + I + G + (X - M) \\quad (C \\text{ consumption, } I \\text{ investment, } G \\text{ government spending, } X \\text{ exports, } M \\text{ imports})"
+        },
+        {
+          "type": "definition",
+          "term": "consumption",
+          "statement": "Spending by households on goods and services, such as food, clothes and haircuts, in a given time period. It is usually the largest component of aggregate demand.",
+          "plain": "What families spend on things they use."
+        },
+        {
+          "type": "text",
+          "text": "1. Consumption (C): household spending, often more than half of AD."
+        },
+        {
+          "type": "text",
+          "text": "2. [[investment|Investment]] (I): spending by firms on [[capital|capital]] goods, such as machinery and factories. Buying shares or putting money in a bank is saving, not investment."
+        },
+        {
+          "type": "text",
+          "text": "3. Government spending (G): spending on goods and services, such as nurses' wages and new roads. [[transfer-payment|Transfer payments]] such as pensions are not in G: nothing is produced in return."
+        },
+        {
+          "type": "definition",
+          "term": "net exports",
+          "statement": "The value of a country's [[exports|exports]] minus the value of its [[imports|imports]] in a given time period, X − M. Net exports are negative when imports are greater than exports.",
+          "plain": "Foreigners' spending on our output minus our spending on theirs."
+        },
+        {
+          "type": "text",
+          "text": "4. Net exports (X − M): exports add to AD. Imports are subtracted because C, I and G include spending on foreign goods."
+        },
+        {
+          "type": "text",
+          "text": "The same components measure GDP by the [[expenditure-approach|expenditure approach]] ({{lesson:3.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-ad-from-data",
+          "question": "The table shows planned spending in Tavria for one year. Calculate Tavria's aggregate demand. $\\begin{array}{l|c} \\text{Component} & \\text{billion dollars} \\\\ \\hline \\text{Consumption} & 312 \\\\ \\text{Investment} & 84 \\\\ \\text{Government spending} & 121 \\\\ \\text{Exports} & 140 \\\\ \\text{Imports} & 167 \\end{array}$",
+          "steps": [
+            "Write the formula: AD = C + I + G + (X − M).",
+            "Net exports first: $140 - 167 = -27$ billion dollars. Imports are larger, so net exports are negative.",
+            "Add the components: $312 + 84 + 121 + (-27) = 490$ billion dollars."
+          ],
+          "answer": "$\\text{AD} = \\$490 \\text{ billion}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "312 + 84 + 121 + (140 - 167)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-g-from-table",
+          "prompt": "Calculate Lorvia's government spending (G) as counted in AD, in billion dollars. $\\begin{array}{l|c} \\text{Government outlay} & \\text{billion dollars} \\\\ \\hline \\text{Teachers' and nurses' wages} & 46 \\\\ \\text{State pensions} & 31 \\\\ \\text{New hospital building} & 17 \\\\ \\text{Unemployment benefits} & 9 \\end{array}$",
+          "hint": "Which outlays buy goods or services, and which only pass income on?",
+          "answer": {
+            "value": 63,
+            "tolerance": 0
+          },
+          "explain": "Wages (46) and the hospital (17) buy output, so G = 63. Pensions and benefits are transfer payments.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "46 + 17",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-imported-car",
+          "prompt": "A household in Tavria buys a car made abroad. What happens to Tavria's AD, other things equal?",
+          "hint": "The car is counted in consumption. Is it domestic output?",
+          "options": [
+            {
+              "text": "AD is unchanged",
+              "correct": true
+            },
+            {
+              "text": "AD rises by the price of the car",
+              "correct": false
+            },
+            {
+              "text": "AD falls by the price of the car",
+              "correct": false
+            }
+          ],
+          "explain": "C and M both rise by the car's price, so they cancel: no domestic output was bought.",
+          "verify": {
+            "kind": "choice",
+            "truth": "AD is unchanged"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ad-curve",
+      "heading": "The AD curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Prices across the whole economy fall and nothing else changes. The same savings now buy more, so buyers plan to buy more output."
+        },
+        {
+          "type": "definition",
+          "term": "average price level",
+          "statement": "A weighted average of the prices of all the goods and services in an economy at a given time, measured by a price index. It is on the vertical axis of the AD/AS diagram.",
+          "plain": "The typical level of prices in the whole economy."
+        },
+        {
+          "type": "text",
+          "text": "The AD curve shows the quantity of [[real-gdp|real GDP]] demanded at each average price level, other things equal."
+        },
+        {
+          "type": "text",
+          "text": "It slopes down for three reasons, not because buyers switch goods."
+        },
+        {
+          "type": "text",
+          "text": "1. [[wealth|Wealth]] effect. A lower price level raises the real value of savings, so households feel richer and consumption rises."
+        },
+        {
+          "type": "text",
+          "text": "2. [[interest-rate|Interest rate]] effect. At a lower price level people need less money for purchases, so they save or lend more of it. Interest rates fall, so consumption and investment rise."
+        },
+        {
+          "type": "text",
+          "text": "3. International trade effect. If the price level falls relative to other countries' (exchange rate unchanged), exports rise and imports fall, so net exports rise."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-ad-curve",
+          "alt": "The aggregate demand curve. Vertical axis: average price level. Horizontal axis: real GDP. A straight AD curve slopes down from left to right. Point A on AD is at price level P1 and real GDP Y1. Point B, lower down the same curve, is at the lower price level P2 and the larger real GDP Y2. Both points have dotted lines to both axes. An arrow beside the curve runs from A to B: a fall in the average price level is a movement along AD, not a shift.",
+          "caption": "A fall in the average price level from $P_1$ to $P_2$ is a movement along AD, from A to B."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the vertical axis \"Average price level\" and the horizontal axis \"Real GDP\" (or \"Real output\")."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a straight line sloping down from left to right and label it AD."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark point A with dotted lines to $P_1$ and $Y_1$. For a lower price level, mark B lower on the same curve, at $P_2$ and $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "A change in the average price level is a movement along AD, as from A to B. A change in anything else that alters C, I, G or (X − M) shifts the whole curve."
+        },
+        {
+          "type": "example",
+          "id": "ex-ad-slope",
+          "question": "Explain two reasons why the aggregate demand curve slopes downwards. [4]",
+          "steps": [
+            "Say what the curve shows, then give two effects as chains, each ending at a component of AD."
+          ],
+          "answer": "The AD curve shows the real GDP demanded at each average price level. Wealth effect: when the average price level falls, the real value of households' savings rises, so consumption rises. Trade effect: if the price level falls relative to trading partners' and the exchange rate is unchanged, exports rise and imports fall, so net exports rise. So more real GDP is demanded at a lower price level.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "wealth effect raises C and trade effect raises X − M when the average price level falls, so more real GDP is demanded",
+            "requires": [
+              "average price level",
+              [
+                "wealth effect",
+                "interest rate effect",
+                "trade effect"
+              ],
+              [
+                "savings",
+                "interest rates",
+                "exports"
+              ],
+              [
+                "consumption rises",
+                "net exports rise",
+                "investment rises"
+              ],
+              "real GDP"
+            ],
+            "forbids": [
+              "AD shifts",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ad-movement",
+          "prompt": "In the figure, the average price level falls from $P_1$ to $P_2$, other things equal. Which statement is correct?",
+          "hint": "Did a determinant of C, I, G or (X − M) change?",
+          "options": [
+            {
+              "text": "a movement along AD from A to B",
+              "correct": true
+            },
+            {
+              "text": "AD shifts right",
+              "correct": false
+            },
+            {
+              "text": "AD shifts left",
+              "correct": false
+            },
+            {
+              "text": "a movement along AD from B to A",
+              "correct": false
+            }
+          ],
+          "explain": "Only the price level changed, so the economy moves along AD to B, where real GDP demanded is higher.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a movement along AD from A to B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consumption-investment",
+      "heading": "Determinants of consumption and investment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bank cuts its loan rates. A family buys the car it was waiting for, and a bakery borrows for a bigger oven."
+        },
+        {
+          "type": "definition",
+          "term": "interest rate",
+          "statement": "The price of borrowing money, or the reward for saving it, shown as a percentage of the amount borrowed or saved per year.",
+          "plain": "What a loan costs, or savings earn, each year."
+        },
+        {
+          "type": "text",
+          "text": "AD shifts when a determinant changes C, I, G or (X − M) at every average price level: right for a rise, left for a fall, like a [[shift-of-the-demand-curve|shift of the demand curve]]."
+        },
+        {
+          "type": "text",
+          "text": "Determinants of consumption (C):"
+        },
+        {
+          "type": "text",
+          "text": "1. Consumer confidence. Households expecting secure jobs and rising incomes save less, so C rises."
+        },
+        {
+          "type": "definition",
+          "term": "consumer and business confidence",
+          "statement": "How optimistic households are about their future jobs and incomes, and firms about their future sales and [[profit|profits]]. Higher confidence tends to raise consumption and investment, other things equal.",
+          "plain": "How hopeful people and firms feel about the future."
+        },
+        {
+          "type": "text",
+          "text": "2. Interest rates. Lower rates make loans cheaper and saving less rewarding, so C rises."
+        },
+        {
+          "type": "definition",
+          "term": "wealth",
+          "statement": "The value of the assets a household owns, such as property, shares and savings, minus its debts, at a point in time. Wealth is a stock; income is a flow earned over a period.",
+          "plain": "What you own minus what you owe."
+        },
+        {
+          "type": "text",
+          "text": "3. Wealth. When house or share prices rise, owners feel richer and can borrow against their assets, so C rises."
+        },
+        {
+          "type": "text",
+          "text": "4. Income taxes. A cut in income tax raises households' disposable income (income after tax), so C rises."
+        },
+        {
+          "type": "text",
+          "text": "5. Household indebtedness. Indebted households spend more on repayments and find loans harder to get, so C falls."
+        },
+        {
+          "type": "text",
+          "text": "6. Expected price level. If households expect prices to rise soon, they buy durable goods now, so C rises."
+        },
+        {
+          "type": "text",
+          "text": "Determinants of investment (I):"
+        },
+        {
+          "type": "text",
+          "text": "1. Interest rates. Lower rates cut the cost of borrowing, so more projects are profitable and I rises."
+        },
+        {
+          "type": "text",
+          "text": "2. Business confidence. Firms expecting strong sales and profits invest more; fear of a [[recession|recession]] cuts I."
+        },
+        {
+          "type": "text",
+          "text": "3. Technology. New technology makes new capital more productive, so I rises."
+        },
+        {
+          "type": "text",
+          "text": "4. Business taxes. A lower tax on company profits raises the after-tax return on projects, so I rises."
+        },
+        {
+          "type": "text",
+          "text": "5. Corporate indebtedness. Heavily indebted firms find loans dearer and use profits to repay debt, so I falls."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-ad-shifts",
+          "alt": "Shifts of the aggregate demand curve. Vertical axis: average price level. Horizontal axis: real GDP. Three parallel AD curves slope down from left to right: AD1 in the middle, AD2 to its right and AD3 to its left. A dotted line at one average price level, P1, meets AD3 at real GDP Y3, AD1 at Y1 and AD2 at Y2, and each point has a dotted line down to the real GDP axis, so Y3 is less than Y1 and Y2 is more. An arrow pointing right from AD1 to AD2 shows an increase in aggregate demand. An arrow pointing left from AD1 to AD3 shows a decrease.",
+          "caption": "At the same price level $P_1$, real GDP demanded is $Y_2$ after an increase in AD and $Y_3$ after a decrease."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Average price level\" and \"Real GDP\", and draw $\\text{AD}_1$ sloping down."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw $\\text{AD}_2$ parallel to it, right for an increase or left for a decrease, with an arrow."
+        },
+        {
+          "type": "text",
+          "text": "3. At one price level $P_1$, draw dotted lines to both curves and down to $Y_1$ and $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "Write the chain one link per sentence: interest rates fall, so borrowing is cheaper, so households and firms borrow to buy cars and machinery, so C and I rise, so AD shifts right."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you measure how far AD finally shifts as spending is re-spent.",
+          "lesson": "3.17"
+        },
+        {
+          "type": "example",
+          "id": "ex-confidence-diagram",
+          "question": "Using an AD diagram, explain how a fall in business confidence in Marenia could affect aggregate demand. [4]",
+          "steps": [
+            "Draw $\\text{AD}_1$ shifting left to $\\text{AD}_2$, with $Y_1$ and $Y_2$ at $P_1$; explain the chain from confidence to investment to AD.",
+            "A diagram or explanation alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "Diagram: $\\text{AD}_1$ shifts left to $\\text{AD}_2$, and at $P_1$ real GDP demanded falls from $Y_1$ to $Y_2$. Business confidence is how optimistic firms are about future sales and profits. If firms in Marenia expect weaker sales, fewer projects look profitable, so they postpone buying machinery and investment falls. Investment is a component of AD, so AD falls at every average price level and shifts left.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lower business confidence means firms expect lower sales and profits, so investment falls, so AD shifts left",
+            "requires": [
+              "future sales",
+              "investment falls",
+              "component of AD",
+              "shifts left"
+            ],
+            "forbids": [
+              "shifts right",
+              "movement along"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-house-prices-debt",
+          "question": "Explain how a fall in house prices and a rise in household debt could affect aggregate demand. [10]",
+          "steps": [
+            "Plan. Define aggregate demand, wealth and household indebtedness. Diagram: $\\text{AD}_1$ shifts left to $\\text{AD}_2$.",
+            "Plan. Wealth chain: lower house prices, so owners are less wealthy and can borrow less against their homes, so C falls. Give both equal depth."
+          ],
+          "answer": "Debt paragraph: Household indebtedness is what households owe on mortgages, loans and credit cards. When it rises, more income goes on interest and repayments, so less is left to spend, and banks lend less to households that already owe a lot. Consumption, the largest component of AD, falls, so AD shifts left from $\\text{AD}_1$ to $\\text{AD}_2$ and real GDP demanded at $P_1$ falls from $Y_1$ to $Y_2$. (9–10: theory fully explained, terms precise, diagram explained.)\n\nConclusion: lower wealth and higher debt both cut consumption, so together they shift AD further left. (9–10: demands fully addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rising debt means more income goes on repayments and less lending, so consumption falls and AD shifts left; falling house prices cut wealth too",
+            "requires": [
+              "repayments",
+              "consumption",
+              "largest component",
+              "shifts left",
+              "wealth",
+              "Conclusion"
+            ],
+            "forbids": [
+              "shifts right",
+              "movement along"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shift-left",
+          "prompt": "In the figure, which change could shift AD from $\\text{AD}_1$ to $\\text{AD}_3$?",
+          "hint": "Which way is AD₃ from AD₁?",
+          "options": [
+            {
+              "text": "a rise in household debt",
+              "correct": true
+            },
+            {
+              "text": "a fall in interest rates",
+              "correct": false
+            },
+            {
+              "text": "a rise in business confidence",
+              "correct": false
+            },
+            {
+              "text": "a fall in the average price level",
+              "correct": false
+            }
+          ],
+          "explain": "AD₃ is left of AD₁, so a component fell: more debt cuts C. Lower rates and higher confidence shift AD right; a lower price level is a movement.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rise in household debt"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-house-prices",
+          "prompt": "House prices in Delmar rise sharply, other things equal. Which statement is correct?",
+          "hint": "Is an existing home output produced this period, or an asset?",
+          "options": [
+            {
+              "text": "consumption rises through the wealth effect, so AD shifts right",
+              "correct": true
+            },
+            {
+              "text": "the economy moves along AD, because a price has risen",
+              "correct": false
+            },
+            {
+              "text": "investment falls, so AD shifts left",
+              "correct": false
+            }
+          ],
+          "explain": "Existing homes are assets, not goods and services produced this period, so their prices are not in the average price level. Dearer homes make owners wealthier, so C rises.",
+          "verify": {
+            "kind": "choice",
+            "truth": "consumption rises through the wealth effect, so AD shifts right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "government-trade",
+      "heading": "Determinants of government spending and net exports",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country's largest customer falls into recession, and its factories get fewer orders from abroad."
+        },
+        {
+          "type": "text",
+          "text": "Government spending (G) depends on political and economic priorities, not on prices. A government that puts health or roads first raises G; one cutting a budget deficit lowers it ({{lesson:3.16}})."
+        },
+        {
+          "type": "text",
+          "text": "Determinants of net exports (X − M):"
+        },
+        {
+          "type": "text",
+          "text": "1. Income of trading partners. When incomes rise abroad, foreigners buy more exports, so X rises and AD shifts right. A recession in a trading partner cuts X."
+        },
+        {
+          "type": "text",
+          "text": "2. Exchange rates. A [[depreciation|depreciation]] makes exports cheaper abroad and imports dearer at home, so (X − M) tends to rise and AD shifts right. An [[appreciation|appreciation]] tends to do the opposite."
+        },
+        {
+          "type": "text",
+          "text": "3. Trade policies. A [[tariff|tariff]] or [[quota|quota]] on imports tends to cut M, so (X − M) rises. Barriers abroad against the country's exports cut X."
+        },
+        {
+          "type": "example",
+          "id": "ex-depreciation-diagram",
+          "question": "Using an AD diagram, explain how a depreciation of the Kestrian kron could affect aggregate demand in Kestria. [4]",
+          "steps": [
+            "Draw: $\\text{AD}_1$ shifting right to $\\text{AD}_2$ with an arrow; at $P_1$, real GDP demanded rises from $Y_1$ to $Y_2$.",
+            "Explain both sides of net exports: exports cheaper abroad, imports dearer at home."
+          ],
+          "answer": "Diagram: $\\text{AD}_1$ shifts right to $\\text{AD}_2$, and at $P_1$ real GDP demanded rises from $Y_1$ to $Y_2$. Each kron now buys less foreign currency, so Kestria's exports are cheaper for foreign buyers and they buy more. Imports cost more krons, so Kestrians buy fewer. Net exports rise, and as a component of AD this shifts AD right.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "depreciation makes exports cheaper abroad and imports dearer at home, so net exports rise and AD shifts right",
+            "requires": [
+              "exports are cheaper",
+              [
+                "imports cost more",
+                "imports dearer"
+              ],
+              "net exports rise",
+              "shifts right"
+            ],
+            "forbids": [
+              "exports are dearer",
+              "shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-net-change-ad",
+          "prompt": "The table shows changes in Kestria's planned spending in one year, in billion krons. Calculate the change in AD, with its sign. $\\begin{array}{l|c} \\text{Component} & \\text{Change} \\\\ \\hline \\text{Consumption} & +4 \\\\ \\text{Investment} & -6 \\\\ \\text{Government spending} & +3 \\\\ \\text{Exports} & -5 \\\\ \\text{Imports} & -2 \\end{array}$",
+          "hint": "Find the change in (X − M) first.",
+          "answer": {
+            "value": -2,
+            "tolerance": 0
+          },
+          "explain": "Net exports change by −5 − (−2) = −3, so AD changes by 4 − 6 + 3 − 3 = −2 billion krons.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 + (-6) + 3 + ((-5) - (-2))",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-right-shift",
+          "prompt": "Which change would shift a country's AD curve to the right, other things equal?",
+          "hint": "Find the change that raises a component of AD.",
+          "options": [
+            {
+              "text": "a trading partner removes tariffs on the country's exports",
+              "correct": true
+            },
+            {
+              "text": "a recession in its main export market",
+              "correct": false
+            },
+            {
+              "text": "an appreciation of its currency",
+              "correct": false
+            },
+            {
+              "text": "a cut in defence spending",
+              "correct": false
+            }
+          ],
+          "explain": "Lower tariffs abroad raise X. The other three cut X, (X − M) or G.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a trading partner removes tariffs on the country's exports"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply: how much does AD change?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Strong Paper 1 (b) and Paper 2 (g) answers judge how large and lasting a change in AD will be."
+        },
+        {
+          "type": "text",
+          "text": "1. Size. C is usually the largest component, so a small change in it can outweigh a large one in I or G."
+        },
+        {
+          "type": "text",
+          "text": "2. Offsetting changes. Falling exports may cancel extra G."
+        },
+        {
+          "type": "text",
+          "text": "3. Confidence and debt. Cheaper borrowing raises C and I only if people want to borrow. With low confidence or heavy debts, they may repay debt instead."
+        },
+        {
+          "type": "text",
+          "text": "4. Time lags. Tax and interest rate changes take months to reach spending."
+        },
+        {
+          "type": "text",
+          "text": "5. Imports. If extra C or I goes on imports, AD rises by less."
+        },
+        {
+          "type": "text",
+          "text": "6. Short run and long run. Higher investment raises AD now and can raise productive capacity later ({{lesson:3.4}})."
+        },
+        {
+          "type": "text",
+          "text": "United Kingdom, 2020. The Bank of England cut Bank Rate from 0.75% to 0.1% in March. Yet in the April–June lockdown, household spending fell more than in any recorded quarter, and households saved a record share of their income."
+        },
+        {
+          "type": "text",
+          "text": "United States, 2018. The Tax Cuts and Jobs Act cut the top federal tax rate on company profits from 35% to 21%. Business investment rose in 2018, but a 2019 Congressional Research Service report found the rise did not match the tax incentives."
+        },
+        {
+          "type": "example",
+          "id": "ex-confidence-vs-rates",
+          "question": "Using real-world examples, evaluate whether consumer and business confidence matter more than interest rates and taxes in determining aggregate demand. [15]",
+          "steps": [
+            "Plan. Define the terms. Diagram: lower rates or taxes shift AD right; falling confidence shifts it left. Examples: UK 2020, US 2018."
+          ],
+          "answer": "Evaluation paragraph: In normal times, lower rates and taxes cut the cost of borrowing and raise returns, so C and I rise. But they work only if people are willing to spend. In March 2020 the Bank of England cut Bank Rate to 0.1%, yet UK household spending then fell by a record amount, as confidence collapsed and shops closed. The 2018 US cut in the company tax rate came as investment rose, but the Congressional Research Service could not credit the rise to the tax change. (13–15: examples developed in context; balanced.)\n\nConclusion: in a shock or deep recession, confidence matters more, because it decides whether cheaper credit is used at all. In normal times, rates and taxes change AD at the margin and can rebuild confidence, so neither dominates in every period. (13–15: judgement says when it holds.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "confidence dominates in shocks and recessions (UK 2020: Bank Rate 0.1% yet record fall in consumption); rates and taxes move AD in normal times (US 2018 tax cut, effect debated); judgement depends on the period",
+            "requires": [
+              "Bank of England",
+              [
+                "Congressional Research Service",
+                "Tax Cuts and Jobs Act"
+              ],
+              "confidence",
+              "in normal times",
+              [
+                "recession",
+                "shock"
+              ],
+              "Conclusion"
+            ],
+            "forbids": [
+              "confidence never matters",
+              "always matter more"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-kestria-extract",
+          "question": "Text: \"Kestria's largest trading partner went into recession in 2025, and Kestrian export orders fell by 9%. In response, the central bank cut its policy interest rate from 4.5% to 2.75%. Household debt stands at 140% of disposable income, and a survey shows consumer confidence at its lowest level in ten years. The government plans extra spending on rail lines, starting in 2027.\" Using the extract and your own knowledge of economics, evaluate whether aggregate demand in Kestria is likely to rise in 2026. [15]",
+          "steps": [
+            "Plan. Define the terms; draw AD shifts argued from the text. Falling: export orders down 9%; low confidence and debt hold back C. Rising: the rate cut, via C, I and a weaker currency. Timing: rail spending starts in 2027."
+          ],
+          "answer": "Evaluation paragraph: The rate cut from 4.5% to 2.75% makes borrowing cheaper, which alone would raise C and I. But households owe 140% of disposable income and confidence is at a ten-year low, so many will repay debt rather than borrow. Lower rates also cut demand for the currency, so it tends to depreciate: exports become cheaper abroad and imports dearer, so net exports rise. This softens the 9% fall in export orders, but is unlikely to reverse it with the main buyer in recession. Rail spending starts only in 2027, so G gives no offset in 2026. (13–15: extract data as evidence; rates linked to the exchange rate; balanced.)\n\nConclusion: AD is unlikely to rise in 2026, because debt and weak confidence blunt the rate cut and a weaker currency only partly offsets falling exports; it may rise from 2027. (13–15: justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rate cut supports C and I, but 140% household debt and low confidence weaken it; the cut tends to depreciate the currency, raising X − M, which only softens the 9% fall in export orders; G rises only in 2027, so AD unlikely to rise in 2026",
+            "requires": [
+              "4.5%",
+              "140%",
+              "9%",
+              "2027",
+              "confidence",
+              [
+                "depreciate",
+                "depreciation"
+              ],
+              [
+                "cheaper abroad"
+              ],
+              "net exports",
+              "Conclusion"
+            ],
+            "forbids": [
+              "AD will certainly rise",
+              "appreciate",
+              "appreciates",
+              "appreciation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-share-table",
+          "prompt": "The table shows each component's share of Norland's AD. Which change reduces Norland's AD the most, other things equal? $\\begin{array}{l|c} \\text{Component} & \\text{Share of AD (\\%)} \\\\ \\hline \\text{Consumption} & 64 \\\\ \\text{Investment} & 18 \\\\ \\text{Government spending} & 20 \\\\ \\text{Exports} & 28 \\\\ \\text{Imports} & -30 \\end{array}$",
+          "hint": "Multiply each change by the component's share.",
+          "options": [
+            {
+              "text": "a 5% fall in consumption",
+              "correct": true
+            },
+            {
+              "text": "a 10% fall in investment",
+              "correct": false
+            },
+            {
+              "text": "a 10% fall in government spending",
+              "correct": false
+            },
+            {
+              "text": "a 10% fall in exports",
+              "correct": false
+            }
+          ],
+          "explain": "5% of 64 is 3.2% of AD, against 1.8%, 2.0% and 2.8% for the others.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 5% fall in consumption"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-evaluation-reply",
+          "prompt": "An answer says: \"The central bank cut interest rates, so AD will rise.\" Which addition turns this into evaluation?",
+          "hint": "Evaluation asks how much the result holds.",
+          "options": [
+            {
+              "text": "but indebted households with low confidence may repay debt instead, so AD may rise little",
+              "correct": true
+            },
+            {
+              "text": "because lower rates make borrowing cheaper",
+              "correct": false
+            },
+            {
+              "text": "and the AD curve shifts right on the diagram",
+              "correct": false
+            }
+          ],
+          "explain": "The others only extend the analysis. Evaluation names a condition under which the effect is small.",
+          "verify": {
+            "kind": "choice",
+            "truth": "but indebted households with low confidence may repay debt instead, so AD may rise little"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{AD} = C + I + G + (X - M) \\quad (\\text{planned spending on domestic output at each average price level; } C \\text{ consumption, } I \\text{ investment, } G \\text{ government spending, } X \\text{ exports, } M \\text{ imports})"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A change in the average price level is a movement along AD. A change in a determinant of C, I, G or (X − M) at every price level shifts AD: right if spending rises, left if it falls."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: AD curve and shifts. Axes Average price level (vertical) and Real GDP (horizontal); AD slopes down; a shift is drawn as a parallel $\\text{AD}_2$ with an arrow, and at one price level $P_1$ real GDP demanded changes from $Y_1$ to $Y_2$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Determinants. C: consumer confidence, interest rates, wealth, income taxes, household debt, expected price level. I: interest rates, business confidence, technology, business taxes, corporate debt. G: political and economic priorities. X − M: trading partners' incomes, exchange rates, trade policies."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a lower price level \"increases AD\" or shifts it right. A change in the average price level is a movement along AD; only a change in a determinant shifts it.",
+    "Counting pensions and benefits in G. They are transfer payments; they enter AD only when households spend them, as C.",
+    "Skipping links: \"rates fall, so AD rises\". Write: borrowing is cheaper, so C and I rise, so AD shifts right."
+  ],
+  "examTips": [
+    "\"Define\" (Paper 2 (a), 2 marks): AD is total planned spending on the economy's goods and services at each average price level in a period; adding C + I + G + (X − M) shows its components.",
+    "\"Using a diagram, explain\" (Paper 2 (c)–(f), 4 marks): label both axes, draw $\\text{AD}_1$ and $\\text{AD}_2$ with an arrow, and write the chain from determinant to component to AD. Either alone earns at most 2.",
+    "\"Explain\" two determinants (Paper 1 (a), 10 marks): give each its own chain. Mark schemes have capped answers covering only one at 6.",
+    "\"Evaluate\" (Paper 1 (b) or Paper 2 (g), 15 marks): weigh component size, confidence, debt and time lags, then judge. See {{lesson:5.2}} and {{lesson:5.3}}."
+  ],
+  "readingMinutes": 31
+}

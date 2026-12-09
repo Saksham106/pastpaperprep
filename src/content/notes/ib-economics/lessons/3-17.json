@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.17",
+  "slug": "the-keynesian-multiplier",
+  "title": "The Keynesian multiplier",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "New spending in an economy becomes someone's income, and part of that income is spent again, round after round. The [[keynesian-multiplier|Keynesian multiplier]] says how many times larger the final change in real GDP is than the change in an injection: $\\tfrac{1}{1-\\text{MPC}}$, or $\\tfrac{1}{\\text{MPS}+\\text{MPT}+\\text{MPM}}$. The more of each round leaks into saving, tax and imports, the smaller it is.",
+  "goals": [
+    {
+      "text": "Explain, with an AD/AS diagram, how a change in an injection sets off rounds of spending that change real GDP by more than the injection.",
+      "bullets": [
+        "3.6.6"
+      ]
+    },
+    {
+      "text": "Define MPC, MPS, MPT and MPM, and work each one out from income and spending data.",
+      "bullets": [
+        "3.6.6"
+      ]
+    },
+    {
+      "text": "Calculate the Keynesian multiplier with $\\tfrac{1}{1-\\text{MPC}}$ or $\\tfrac{1}{\\text{MPS}+\\text{MPT}+\\text{MPM}}$.",
+      "bullets": [
+        "3.6.6",
+        "3.6.C1"
+      ]
+    },
+    {
+      "text": "Calculate the effect on real GDP of a change in [[investment|investment]], [[government-spending|government spending]] or exports.",
+      "bullets": [
+        "3.6.C1"
+      ]
+    },
+    {
+      "text": "Evaluate how far the multiplier predicts the real effect of [[fiscal-policy|fiscal policy]], using real-world evidence.",
+      "bullets": [
+        "3.6.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.1",
+    "3.3",
+    "3.16"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "multiplier effect",
+    "1/(1-MPC)",
+    "marginal propensity to consume",
+    "marginal propensity to withdraw",
+    "multiplier calculation",
+    "effect of government spending on GDP"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-injection",
+      "prompt": "Which of these adds spending to the circular flow, as an injection?",
+      "hint": "It is spending that does not come out of households' own [[consumption|consumption]].",
+      "options": [
+        {
+          "text": "spending by firms on new machinery",
+          "correct": true
+        },
+        {
+          "text": "saving by households",
+          "correct": false
+        },
+        {
+          "text": "income tax paid to the government",
+          "correct": false
+        },
+        {
+          "text": "spending on imported cars",
+          "correct": false
+        }
+      ],
+      "explain": "Investment, government spending and exports are [[injections|injections]]; saving, taxes and imports are [[leakages|leakages]]. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "spending by firms on new machinery"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ad-shift",
+      "prompt": "Which of these shifts the [[aggregate-demand|aggregate demand (AD)]] curve to the right?",
+      "hint": "A change in the average price level moves along the curve; it does not shift it.",
+      "options": [
+        {
+          "text": "a rise in government spending",
+          "correct": true
+        },
+        {
+          "text": "a fall in the average price level",
+          "correct": false
+        },
+        {
+          "text": "a rise in spending on imports",
+          "correct": false
+        }
+      ],
+      "explain": "G is part of AD, so AD shifts right. A price-level change moves along AD, and more imports shift it left. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a rise in government spending"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-expansionary",
+      "prompt": "Which is an example of [[expansionary-fiscal-policy|expansionary fiscal policy]]?",
+      "hint": "Fiscal policy is the government's spending and taxation.",
+      "options": [
+        {
+          "text": "a cut in income tax rates",
+          "correct": true
+        },
+        {
+          "text": "a rise in the central bank's interest rate",
+          "correct": false
+        },
+        {
+          "text": "a cut in spending on public hospitals",
+          "correct": false
+        }
+      ],
+      "explain": "Lower taxes raise disposable income and spending. Interest rates are monetary policy, and a spending cut is contractionary. Revise it in {{lesson:3.16}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a cut in income tax rates"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rounds",
+      "heading": "Why spending multiplies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A town pays builders to put up a new library. The builders spend much of their pay in local shops, the shopkeepers spend much of theirs, and so on: one payment becomes many people's income."
+        },
+        {
+          "type": "definition",
+          "term": "Keynesian multiplier",
+          "statement": "The ratio of the final change in real GDP ([[national-income|national income]]) to the change in an injection that caused it, when the extra income is spent again in successive rounds.",
+          "plain": "How many dollars of extra real GDP each dollar of new injected spending finally creates."
+        },
+        {
+          "type": "text",
+          "text": "An [[injections|injection]] is [[investment|investment]] (I), [[government-spending|government spending]] (G) or exports (X). When one rises, the money becomes income for the people who produce the extra output, so national income first rises by the same amount."
+        },
+        {
+          "type": "text",
+          "text": "They spend part of it on domestically produced output, which is income for someone else, who spends part again. Each round is smaller, because part of every round leaks out of the circular flow."
+        },
+        {
+          "type": "text",
+          "text": "The [[leakages|leakages]] are saving (S), taxes (T) and imports (M). Money that leaks out creates no further income at home."
+        },
+        {
+          "type": "text",
+          "text": "An injection of \\$40 million of investment, with each round's income split three-quarters to domestic consumption and one-quarter to leakages (\\$ million, 2 decimal places):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Round} & \\text{Income received} & \\text{Spent on domestic output} & \\text{Leaks out} \\\\ \\hline 1 & 40.00 & 30.00 & 10.00 \\\\ 2 & 30.00 & 22.50 & 7.50 \\\\ 3 & 22.50 & 16.88 & 5.63 \\\\ 4 & 16.88 & 12.66 & 4.22 \\\\ \\vdots & \\vdots & \\vdots & \\vdots \\\\ \\text{Total} & 160.00 & 120.00 & 40.00 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Income adds up to \\$160 million, four times the injection, so the multiplier is 4. The rounds die out when total leakages (\\$40 million) equal the injection."
+        },
+        {
+          "type": "check",
+          "id": "check-round-six",
+          "prompt": "Using the table's pattern, how much income (in \\$ million) is received in round 6? Give your answer to 2 decimal places.",
+          "hint": "Each round's income is three-quarters of the round before.",
+          "answer": {
+            "value": 9.49,
+            "tolerance": 0.005
+          },
+          "explain": "Round 5 income is $0.75 \\times 16.875 = 12.65625$, so round 6 is $0.75 \\times 12.65625 \\approx 9.49$ (\\$ million). In one line: $40 \\times 0.75^{5}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40*Rational(3,4)**5",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "On an AD/AS diagram with a Keynesian AS curve ({{lesson:3.4}}) and spare capacity, a \\$10 billion rise in G first shifts [[aggregate-demand|aggregate demand (AD)]] right by \\$10 billion. The extra rounds of [[consumption|consumption]] then shift it further."
+        },
+        {
+          "type": "figure",
+          "id": "3-17-multiplier-ad-shifts",
+          "alt": "Keynesian multiplier on an AD/AS diagram. Average price level against real GDP in billions of dollars. The Keynesian AS curve is horizontal at price level P1 for low output, then slopes upward and becomes vertical at full-employment output Yfe. AD1 meets the horizontal section at Y1 = 20. A 10 billion dollar rise in government spending shifts AD1 right to AD2, which meets AS at Y2 = 30. Further rounds of spending, the multiplier effect, shift AD2 right to AD3, which meets AS at Y3 = 50. The price level stays at P1, so real GDP rises by 30 billion dollars, three times the injection.",
+          "caption": "The injection shifts AD₁ to AD₂; the multiplier effect shifts AD₂ to AD₃. With spare capacity, real GDP rises from Y₁ to Y₃ at the same price level."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: average price level (vertical), real GDP (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. Keynesian AS: horizontal, then upward-sloping, then vertical at full-employment output (Yfe)."
+        },
+        {
+          "type": "text",
+          "text": "3. AD₁ crossing the horizontal section; dotted lines to P₁ and Y₁."
+        },
+        {
+          "type": "text",
+          "text": "4. AD₂, right of AD₁ by the injection, with an arrow labelled ΔG (or ΔI, ΔX); mark Y₂."
+        },
+        {
+          "type": "text",
+          "text": "5. AD₃ further right, with an arrow labelled \"multiplier effect\"; mark Y₃."
+        },
+        {
+          "type": "text",
+          "text": "6. Real GDP rises from Y₁ to Y₃, more than the injection, at price level P₁."
+        },
+        {
+          "type": "text",
+          "text": "Chain: G rises, so AD shifts right and workers earn more income. They spend part of it on domestic output, so other firms' incomes rise. Each round adds to AD, so real GDP finally rises by a multiple of the injection."
+        },
+        {
+          "type": "check",
+          "id": "check-multiplier-from-figure",
+          "prompt": "In the figure, government spending rises by \\$10 billion and AD finally shifts from AD₁ to AD₃. What is the value of the multiplier?",
+          "hint": "Compare the total change in real GDP with the change in G.",
+          "options": [
+            {
+              "text": "$3$",
+              "correct": true
+            },
+            {
+              "text": "$5$",
+              "correct": false
+            },
+            {
+              "text": "$2$",
+              "correct": false
+            },
+            {
+              "text": "$1.5$",
+              "correct": false
+            }
+          ],
+          "explain": "Real GDP rises by $50 - 20 = 30$ (\\$ billion), so $k = \\tfrac{30}{10} = 3$. Using the new level gives 5; counting only AD₂ to AD₃ gives 2.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(50-20)/10"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-link",
+          "prompt": "A student writes: \"Spending on schools rises, so AD shifts right. So real GDP rises by more than the extra spending.\" Which link is missing?",
+          "hint": "What happens to the money after the builders are paid?",
+          "options": [
+            {
+              "text": "the extra income is partly spent again, creating further rounds of income",
+              "correct": true
+            },
+            {
+              "text": "the average price level falls, so real GDP rises",
+              "correct": false
+            },
+            {
+              "text": "saving rises by the same amount, so banks lend more",
+              "correct": false
+            },
+            {
+              "text": "the government collects all the extra income as tax",
+              "correct": false
+            }
+          ],
+          "explain": "The extra rise comes from induced rounds: income is earned, part is spent on domestic output, and that becomes more income.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the extra income is partly spent again, creating further rounds of income"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-investment",
+          "question": "Using an AD/AS diagram, explain how a rise in investment can increase real GDP by more than the rise in investment. [4]",
+          "steps": [
+            "Draw the figure above, labelling the injection and the multiplier effect. Then write one marking point per sentence."
+          ],
+          "answer": "Investment is an injection into the circular flow, so AD shifts right from AD₁ to AD₂. The spending becomes income for workers and firms in the capital-goods industry. They spend part of this income on domestic output, depending on the marginal propensity to consume, so further rounds of income and spending shift AD on to AD₃. With spare capacity the average price level stays at P₁, so real GDP rises from Y₁ to Y₃, by more than the rise in investment.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "investment is an injection that shifts AD right; it becomes income, part is spent again in further rounds depending on MPC, shifting AD further; real GDP rises by a multiple of the injection",
+            "requires": [
+              [
+                "injection"
+              ],
+              [
+                "income"
+              ],
+              [
+                "further rounds"
+              ],
+              [
+                "marginal propensity to consume",
+                "MPC"
+              ],
+              [
+                "AD₃",
+                "further right"
+              ],
+              [
+                "by more than the rise in investment",
+                "multiple"
+              ]
+            ],
+            "forbids": [
+              "price level falls"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-export-fall",
+          "question": "Explain how a fall in a country's export revenue can lead to a larger fall in real GDP. [10]",
+          "steps": [
+            "Plan. Terms: exports as an injection, Keynesian multiplier, MPC, leakages.",
+            "Diagram: Keynesian AS; AD shifts left from AD₁ to AD₂ by the fall in exports, then on to AD₃ through the multiplier. Real GDP falls from Y₁ to Y₃.",
+            "Chain: lower export sales, so lower incomes, so less spending on domestic output, so lower incomes elsewhere, round after round.",
+            "Top band (9–10): the paragraph below explains the theory in full with the terms used correctly; the diagram is drawn and each shift explained; a number makes it concrete."
+          ],
+          "answer": "Exports are an injection, so when export revenue falls by €1 billion, AD shifts left from AD₁ to AD₂. Exporters cut output and jobs, so incomes fall by €1 billion in export industries. These households cut spending on domestic output by the marginal propensity to consume times the fall in income, so other firms' incomes fall too. Each round is smaller, because part of each fall in income would have leaked into saving, tax and imports, but together the rounds shift AD further left to AD₃. With an MPC of 0.5 the multiplier is $\\tfrac{1}{1-0.5} = 2$, so real GDP falls by €2 billion. (Top band: theory explained in full, terms used correctly, the diagram's two shifts explained.)\n\nConclusion: a fall in an injection such as exports cuts real GDP by a multiple of the fall, because each round of lost income cuts spending again; the smaller the leakages, the larger the fall. (Top band: the question's demands addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fall in exports (injection) shifts AD left; incomes fall, consumption falls by MPC times the fall in income, further rounds shift AD further left; fall in real GDP is k times the fall in exports",
+            "requires": [
+              [
+                "injection"
+              ],
+              [
+                "shifts left"
+              ],
+              [
+                "incomes fall"
+              ],
+              [
+                "marginal propensity to consume",
+                "MPC"
+              ],
+              [
+                "further left"
+              ],
+              [
+                "multiplier"
+              ],
+              [
+                "leakages",
+                "leaked"
+              ],
+              [
+                "Conclusion"
+              ]
+            ],
+            "forbids": [
+              "price level rises"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "propensities",
+      "heading": "Marginal propensities and the formula",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your income rises by \\$100. You spend \\$60 on goods made at home, save \\$15, pay \\$15 more tax and spend \\$10 on imports. Each share of the extra \\$100 is a marginal propensity."
+        },
+        {
+          "type": "definition",
+          "term": "marginal propensity to consume (MPC)",
+          "statement": "The fraction of an extra unit of income that is spent on consumption: the change in consumption divided by the change in income, $\\tfrac{\\Delta C}{\\Delta Y}$. In the multiplier it means spending on domestically produced output.",
+          "plain": "Out of each extra dollar earned, the part that is spent."
+        },
+        {
+          "type": "text",
+          "text": "Likewise, the [[marginal-propensity-to-save|marginal propensity to save (MPS)]] is $\\tfrac{\\Delta S}{\\Delta Y}$, the [[marginal-propensity-to-tax|marginal propensity to tax (MPT)]] is $\\tfrac{\\Delta T}{\\Delta Y}$ and the [[marginal-propensity-to-import|marginal propensity to import (MPM)]] is $\\tfrac{\\Delta M}{\\Delta Y}$. Each is a fraction from 0 to 1, with no units."
+        },
+        {
+          "type": "text",
+          "text": "In the multiplier, [[marginal-propensity-to-consume|marginal propensity to consume (MPC)]] means spending on domestically produced output. Every extra dollar is then spent at home, saved, taxed or spent on imports, so the four shares add up to 1. In the example, $0.6 + 0.15 + 0.15 + 0.1 = 1$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{MPC} + \\text{MPS} + \\text{MPT} + \\text{MPM} = 1 \\\\ \\text{when MPC is the share of extra income spent on domestically produced output}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Only the MPC share is passed on as income in the next round, so the smaller $1-\\text{MPC}$, the larger the multiplier. Mark schemes call $\\text{MPS}+\\text{MPT}+\\text{MPM}$ the marginal propensity to withdraw (MPW)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Keynesian multiplier: } k = \\dfrac{1}{1-\\text{MPC}} = \\dfrac{1}{\\text{MPS}+\\text{MPT}+\\text{MPM}} \\\\ \\text{MPC, MPS, MPT, MPM: shares of each extra unit of income spent on domestic} \\\\ \\text{output, saved, taxed and spent on imports (they sum to 1)}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The two formulas give the same answer, because $1-\\text{MPC} = \\text{MPS}+\\text{MPT}+\\text{MPM}$. Use the one the data fit: MPC alone, or the three leakage shares. In the \\$100 example, $k = \\tfrac{1}{1-0.6} = \\tfrac{1}{0.15+0.15+0.1} = 2.5$."
+        },
+        {
+          "type": "mistake",
+          "text": "MPC is also the abbreviation for marginal private cost in market failure. In a multiplier question it always means the marginal propensity to consume."
+        },
+        {
+          "type": "example",
+          "id": "ex-propensities-from-data",
+          "question": "National income in Corvia rises by 200 million crowns. Spending on domestic output rises by 110 million crowns, saving by 30 million, tax payments by 40 million and spending on imports by 20 million. Calculate the MPC and the Keynesian multiplier, to 2 decimal places. [3]",
+          "steps": [
+            "MPC $= \\tfrac{\\Delta C}{\\Delta Y} = \\tfrac{110}{200} = 0.55$.",
+            "Leakages: MPS $= \\tfrac{30}{200} = 0.15$, MPT $= \\tfrac{40}{200} = 0.2$, MPM $= \\tfrac{20}{200} = 0.1$. Check: $0.55 + 0.15 + 0.2 + 0.1 = 1$.",
+            "$k = \\tfrac{1}{1-0.55} = \\tfrac{1}{0.45} = 2.222\\ldots$, and the leakage formula gives the same: $\\tfrac{1}{0.15+0.2+0.1} = \\tfrac{1}{0.45}$.",
+            "Round only at the end: MPC = 0.55 and $k \\approx 2.22$."
+          ],
+          "answer": "MPC $= 0.55$ and $k \\approx 2.22$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "1/(1 - Rational(110,200))",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mpc-from-leakages",
+          "prompt": "In an economy, MPS = 0.2, MPT = 0.25 and MPM = 0.15. What is the MPC?",
+          "hint": "All four shares of extra income add up to 1.",
+          "options": [
+            {
+              "text": "$0.4$",
+              "correct": true
+            },
+            {
+              "text": "$0.8$",
+              "correct": false
+            },
+            {
+              "text": "$0.6$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\text{MPC} = 1 - (0.2 + 0.25 + 0.15) = 1 - 0.6 = 0.4$. Using $1 - 0.2$ forgets tax and imports, and 0.6 is the MPW, not the MPC.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1 - (Rational(2,10) + Rational(25,100) + Rational(15,100))"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-larger-multiplier",
+          "prompt": "Which change would make the Keynesian multiplier larger?",
+          "hint": "The multiplier depends on what share of each round is passed on.",
+          "options": [
+            {
+              "text": "households save a smaller share of any extra income",
+              "correct": true
+            },
+            {
+              "text": "a larger share of extra income is spent on imports",
+              "correct": false
+            },
+            {
+              "text": "the government raises the tax rate on extra income",
+              "correct": false
+            },
+            {
+              "text": "firms raise their investment spending",
+              "correct": false
+            }
+          ],
+          "explain": "A lower MPS means less leaks out of each round, so $k$ rises. More imports or tax shrink $k$. More investment changes the injection, not $k$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "households save a smaller share of any extra income"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculating",
+      "heading": "Calculating the effect on real GDP",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government plans extra spending on roads. The multiplier turns the size of the injection into the final change in real GDP."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\Delta Y = k \\times \\Delta J \\\\ \\Delta Y\\text{: change in real GDP; } \\Delta J\\text{: change in an injection (investment, government} \\\\ \\text{spending or exports); holds with spare capacity, at a constant average price level}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "1. Find the multiplier from the MPC or from the leakages."
+        },
+        {
+          "type": "text",
+          "text": "2. Multiply it by the change in the injection: investment, government spending or exports. A fall in an injection is a negative change, so real GDP falls."
+        },
+        {
+          "type": "text",
+          "text": "3. Give the answer with its currency and units (million, billion)."
+        },
+        {
+          "type": "examTip",
+          "text": "Papers 2 and 3 allow a calculator, but still write each line. Paper 1 has none, so in an essay keep illustrative numbers simple, such as an MPC of 0.5 or 0.75."
+        },
+        {
+          "type": "example",
+          "id": "ex-change-from-mpc",
+          "question": "In Velmora the MPC is 0.6. The government raises spending on rural roads by \\$50 million. Assuming spare capacity, calculate the change in real GDP. [3]",
+          "steps": [
+            "Multiplier: $k = \\tfrac{1}{1-0.6} = \\tfrac{1}{0.4} = 2.5$.",
+            "Change in real GDP $= k \\times \\Delta G = 2.5 \\times 50$.",
+            "So real GDP rises by \\$125 million, two and a half times the injection."
+          ],
+          "answer": "$\\Delta Y = \\$125\\text{ million}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "50/(1 - Rational(6,10))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-change-from-leakages",
+          "question": "In Ostmark the MPS is 0.1, the MPT is 0.25 and the MPM is 0.15. A recession abroad cuts Ostmark's exports by €18 billion. Calculate the change in Ostmark's real GDP. [3]",
+          "steps": [
+            "Here the data are leakage shares, so use $k = \\tfrac{1}{\\text{MPS}+\\text{MPT}+\\text{MPM}} = \\tfrac{1}{0.1+0.25+0.15} = \\tfrac{1}{0.5} = 2$.",
+            "Exports fall, so $\\Delta X = -18$ (€ billion).",
+            "Change in real GDP $= 2 \\times (-18) = -36$: real GDP falls by €36 billion, twice the fall in exports."
+          ],
+          "answer": "$\\Delta Y = -36\\text{ billion euros}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "-18/(Rational(1,10) + Rational(25,100) + Rational(15,100))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-gap-injection",
+          "question": "Real GDP in Tessaly is \\$45 billion below its full-employment level, and the price level is stable. The MPS is 0.15, the MPT is 0.2 and the MPM is 0.25. Calculate the rise in government spending needed to close the deflationary gap, assuming the price level stays constant. [3]",
+          "steps": [
+            "Multiplier: $k = \\tfrac{1}{0.15+0.2+0.25} = \\tfrac{1}{0.6} = \\tfrac{5}{3}$.",
+            "The target is $\\Delta Y = 45$, and $\\Delta Y = k \\times \\Delta G$, so $\\Delta G = \\tfrac{\\Delta Y}{k} = 45 \\times 0.6$.",
+            "So government spending must rise by \\$27 billion. Check: $\\tfrac{5}{3} \\times 27 = 45$."
+          ],
+          "answer": "$\\Delta G = \\$27\\text{ billion}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "45*(Rational(15,100) + Rational(2,10) + Rational(25,100))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The table shows how a country's spending changed when its national income rose."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Change (million rand)} & \\text{Amount} \\\\ \\hline \\text{National income} & +800 \\\\ \\text{Saving} & +80 \\\\ \\text{Tax revenue} & +80 \\\\ \\text{Spending on imports} & +40 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-k-from-table",
+          "prompt": "Using the table, calculate the Keynesian multiplier.",
+          "hint": "First turn each leakage into a share of the 800.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "MPS = 0.1, MPT = 0.1 and MPM = 0.05, so the leakages total $\\tfrac{200}{800} = 0.25$ and $k = \\tfrac{1}{0.25} = 4$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1/((80+80+40)/800)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delta-y-options",
+          "prompt": "In Rennia the MPS is 0.1, the MPT is 0.15 and the MPM is 0.15. Investment rises by \\$12 billion. By how many \\$ billion does real GDP rise, assuming spare capacity?",
+          "hint": "Add all three leakage shares before you divide.",
+          "options": [
+            {
+              "text": "$30$",
+              "correct": true
+            },
+            {
+              "text": "$120$",
+              "correct": false
+            },
+            {
+              "text": "$20$",
+              "correct": false
+            },
+            {
+              "text": "$12$",
+              "correct": false
+            }
+          ],
+          "explain": "$k = \\tfrac{1}{0.1+0.15+0.15} = 2.5$, so real GDP rises by $2.5 \\times 12 = 30$. Using only the MPS gives $\\tfrac{12}{0.1} = 120$, and treating 0.4 as the MPC gives $\\tfrac{12}{0.6} = 20$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "12/(Rational(1,10) + Rational(15,100) + Rational(15,100))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The multiplier is why governments expect [[expansionary-fiscal-policy|expansionary fiscal policy]] to raise real GDP by more than they spend, and [[contractionary-fiscal-policy|contractionary fiscal policy]] to cut it by more than they save. How far that holds depends on these points."
+        },
+        {
+          "type": "text",
+          "text": "1. Leakages. A very open economy with a high MPM, or one with high tax rates, has a small multiplier, because much of each round is spent abroad or taxed."
+        },
+        {
+          "type": "text",
+          "text": "2. Spare capacity. The calculation assumes a constant average price level: the horizontal section of the Keynesian AS. Near full employment, part of the rise in AD raises prices, so real GDP rises by less than $k \\times \\Delta J$."
+        },
+        {
+          "type": "figure",
+          "id": "3-17-multiplier-near-capacity",
+          "alt": "Multiplier near full capacity on an AD/AS diagram. Average price level against real GDP. The Keynesian AS curve is horizontal for low output, then slopes upward ever more steeply and becomes vertical at full-employment output Yfe. AD1 meets AS on its upward-sloping section, close to Yfe, at price level P1 and real GDP Y1. A rise in spending shifts AD1 right to AD2, by the same distance as AD1 to AD3 in the spare-capacity diagram. AD2 meets AS at a higher price level P2 and real GDP Y2. Part of the rise in AD raises the price level instead of output, so real GDP rises by much less than the horizontal shift of AD.",
+          "caption": "The same shift in AD near full employment: the price level rises from P₁ to P₂, and real GDP rises only from Y₁ to Y₂."
+        },
+        {
+          "type": "text",
+          "text": "3. [[crowding-out|Crowding out]] ({{lesson:3.16}}). If government borrowing raises interest rates, private investment falls and offsets part of the injection."
+        },
+        {
+          "type": "text",
+          "text": "4. Time lags and uncertainty. The rounds take months, and the MPC can change: worried households in a recession may save more, shrinking the multiplier just when it is needed."
+        },
+        {
+          "type": "text",
+          "text": "5. Schools of thought. Keynesians stress the multiplier when there is a deflationary gap. Monetarist/new classical economists argue that output returns to potential in the long run, so in their view a lasting rise in AD mainly raises the price level."
+        },
+        {
+          "type": "text",
+          "text": "Real-world examples. In February 2009 the United States passed the American Recovery and Reinvestment Act, extra federal spending and tax cuts during a deep recession. In a 2014 report on the Act, the Congressional Budget Office estimated that each dollar of federal purchases of goods and services raised output by between \\$0.50 and \\$2.50: possibly large, but uncertain."
+        },
+        {
+          "type": "text",
+          "text": "In January 2013, IMF economists Olivier Blanchard and Daniel Leigh studied advanced economies, mainly in Europe, that cut budget deficits after the 2008 crisis. Growth fell furthest below forecasts where the cuts were largest, suggesting the multipliers were larger than forecasters had assumed. The multiplier works in reverse, too."
+        },
+        {
+          "type": "check",
+          "id": "check-near-capacity",
+          "prompt": "In the second figure the economy is close to full employment when AD shifts from AD₁ to AD₂. Which statement is correct?",
+          "hint": "Look at both the price level and real GDP.",
+          "options": [
+            {
+              "text": "real GDP rises by less than the shift in AD, and the price level rises",
+              "correct": true
+            },
+            {
+              "text": "real GDP rises by the full multiplier amount at a constant price level",
+              "correct": false
+            },
+            {
+              "text": "only the price level rises, and real GDP is unchanged",
+              "correct": false
+            }
+          ],
+          "explain": "On the upward-sloping section the price level rises from P₁ to P₂ and real GDP only from Y₁ to Y₂. Real GDP stops rising only on the vertical section, at Yfe.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP rises by less than the shift in AD, and the price level rises"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two economies with spare capacity raise government spending by the same amount."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Economy} & \\text{MPS} & \\text{MPT} & \\text{MPM} \\\\ \\hline \\text{Arlen} & 0.10 & 0.20 & 0.30 \\\\ \\text{Bresk} & 0.05 & 0.15 & 0.05 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-two-economies",
+          "prompt": "Using the table, which statement is correct?",
+          "hint": "Work out each multiplier from the three leakage shares.",
+          "options": [
+            {
+              "text": "real GDP rises 2.4 times as much in Bresk as in Arlen",
+              "correct": true
+            },
+            {
+              "text": "real GDP rises more in Arlen, because its government collects more tax",
+              "correct": false
+            },
+            {
+              "text": "real GDP rises by the same amount, because the injection is the same",
+              "correct": false
+            },
+            {
+              "text": "real GDP rises 4 times as much in Bresk as in Arlen",
+              "correct": false
+            }
+          ],
+          "explain": "Arlen's leakages total 0.6, so $k = \\tfrac{1}{0.6} \\approx 1.67$. Bresk's total 0.25, so $k = 4$, and $4 \\times 0.6 = 2.4$. The value 4 is Bresk's multiplier alone, not the ratio of the two.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP rises 2.4 times as much in Bresk as in Arlen"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-multiplier",
+          "question": "Using real-world examples, discuss whether the Keynesian multiplier makes higher government spending a reliable way to close a deflationary gap. [15]",
+          "steps": [
+            "Plan: define the Keynesian multiplier, a deflationary gap, injections and leakages. Theory, with the first figure: ΔG shifts AD₁ to AD₂, induced rounds shift it to AD₃, and real GDP rises by $k \\times \\Delta G$ at a constant price level. Evaluation: leakages, spare capacity (second figure), crowding out, time lags, a falling MPC. Examples: the 2009 US Recovery Act; Blanchard and Leigh (2013). (Top band: relevant terms defined, theory explained with a diagram.)",
+            "Evaluation paragraph: the multiplier makes extra spending powerful only when its assumptions hold. With spare capacity, on the flat section of AS, a rise in G can raise real GDP by a multiple of the spending. But in an open economy with a high marginal propensity to import, much of each round leaks abroad, and if government borrowing raises interest rates, crowding out reduces private investment. The evidence shows the uncertainty: in a 2014 report on the American Recovery and Reinvestment Act of 2009, the Congressional Budget Office estimated that each dollar of federal purchases raised output by between 0.50 and 2.50 dollars. Yet Blanchard and Leigh's 2013 IMF study found that when European economies cut deficits after 2008, multipliers were larger than forecasters had assumed, so in a deep slump the effect can be large. (Top band: real-world examples developed in a balanced evaluation.)"
+          ],
+          "answer": "Judgement: higher government spending is a fairly reliable way to close a deflationary gap only when the multiplier's conditions hold: a large gap with spare capacity, low leakages, and interest rates low enough that crowding out is weak. In a very open economy, or near full employment, where it mainly raises the price level, it is much less reliable. So the answer depends on these conditions, and the CBO's wide range shows the size is never certain. (Top band: a judgement supported by the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: reliable only with a large gap and spare capacity, low leakages and weak crowding out; less reliable in an open economy or near full employment (price level); depends on conditions; CBO range shows uncertainty",
+            "requires": [
+              "Judgement",
+              "deflationary gap",
+              "spare capacity",
+              [
+                "leakages",
+                "open economy"
+              ],
+              "crowding out",
+              "price level",
+              "depends on",
+              "Top band"
+            ],
+            "forbids": [
+              "always effective",
+              "always closes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Keynesian multiplier: } k = \\dfrac{1}{1-\\text{MPC}} = \\dfrac{1}{\\text{MPS}+\\text{MPT}+\\text{MPM}} \\\\ \\text{MPC, MPS, MPT, MPM: shares of each extra unit of income spent on domestic} \\\\ \\text{output, saved, taxed and spent on imports (they sum to 1)}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\Delta Y = k \\times \\Delta J \\\\ \\Delta Y\\text{: change in real GDP; } \\Delta J\\text{: change in an injection (investment, government} \\\\ \\text{spending or exports); holds with spare capacity, at a constant average price level}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: AD/AS (average price level against real GDP) with a Keynesian AS. An injection shifts AD₁ to AD₂; further rounds of spending shift it on to AD₃. With spare capacity, real GDP rises from Y₁ to Y₃ at an unchanged price level.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading MPC as marginal private cost. In a multiplier question it is the marginal propensity to consume.",
+    "Using $\\tfrac{1}{\\text{MPS}}$ when MPT and MPM are given too. Add all three leakages, or the multiplier comes out far too big.",
+    "Dividing by the MPC instead of $1-\\text{MPC}$: with MPC = 0.6, $k = \\tfrac{1}{0.4} = 2.5$.",
+    "Multiplying $k$ by total spending. Multiply it by the change in the injection to get the change in real GDP.",
+    "Claiming real GDP always rises by $k \\times \\Delta J$. Near full employment, part of the rise in AD raises the price level instead."
+  ],
+  "examTips": [
+    "\"Calculate\" the change in real GDP (Paper 2 (b), Paper 3 (a)): write the multiplier with its numbers, then $k \\times \\Delta J$, then the answer with units. Marks go to each line, so a bare answer can lose one.",
+    "\"Explain\" using the multiplier (Paper 1 (a)): define it, draw AD/AS with both shifts, and write the chain through rounds of income, naming MPC or the leakages.",
+    "\"Evaluate\" fiscal policy (Paper 1 (b)): use the size of the multiplier, spare capacity and crowding out, with a real-world example. Technique: {{lesson:5.2}}."
+  ],
+  "readingMinutes": 29
+}

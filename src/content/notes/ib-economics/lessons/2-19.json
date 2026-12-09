@@ -1,0 +1,869 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.19",
+  "slug": "perfect-competition",
+  "title": "Perfect competition",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "A firm in [[perfect-competition|perfect competition]] takes the market price, so its demand curve is horizontal and P = D = AR = MR. It can make [[abnormal-profit|abnormal profit]] or a loss in the [[short-run|short run]], but free entry and exit leave [[normal-profit|normal profit]] in the [[long-run|long run]]. Each firm produces where price equals marginal cost, so with no externalities the industry is allocatively efficient.",
+  "goals": [
+    {
+      "text": "Explain why a perfectly competitive firm is a [[price-taker|price taker]], with P = D = AR = MR, using the industry and firm diagrams.",
+      "bullets": [
+        "2.11.4",
+        "2.11.D1"
+      ]
+    },
+    {
+      "text": "Draw the firm making abnormal profit, normal profit or a loss at the output where MC = MR.",
+      "bullets": [
+        "2.11.4",
+        "2.11.D1"
+      ]
+    },
+    {
+      "text": "Explain how entry and exit lead to normal profit in the long run.",
+      "bullets": [
+        "2.11.4",
+        "2.11.D1"
+      ]
+    },
+    {
+      "text": "Explain [[allocative-efficiency|allocative efficiency]] and its conditions: P = MC, MB = MC and maximum [[social-community-surplus|social/community surplus]].",
+      "bullets": [
+        "2.11.5",
+        "2.11.D1"
+      ]
+    },
+    {
+      "text": "Evaluate perfect competition using real-world examples and data.",
+      "bullets": [
+        "2.11.4",
+        "2.11.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.18"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "perfectly competitive firm",
+    "price taker diagram",
+    "P = D = AR = MR",
+    "abnormal profit and losses in perfect competition",
+    "long-run equilibrium normal profit",
+    "P = MC allocative efficiency"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mc-mr",
+      "prompt": "A firm's next unit adds \\$9 to revenue (MR) and \\$7 to cost (MC). What should a profit-maximizing firm do?",
+      "hint": "Compare what the unit adds to revenue with what it adds to cost.",
+      "options": [
+        {
+          "text": "produce it, because it adds 2 dollars to profit",
+          "correct": true
+        },
+        {
+          "text": "stop, because profit is already at its maximum",
+          "correct": false
+        },
+        {
+          "text": "cut output, because marginal cost is positive",
+          "correct": false
+        }
+      ],
+      "explain": "MR > MC, so the unit adds \\$2 to profit. Firms expand until MC = MR. Revise it in {{lesson:2.18}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "produce it, because it adds 2 dollars to profit"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-horizontal-demand",
+      "prompt": "A demand curve is horizontal at a price of \\$4. What is its price elasticity of demand?",
+      "hint": "What happens to quantity demanded if the price rises a little above \\$4?",
+      "options": [
+        {
+          "text": "perfectly elastic",
+          "correct": true
+        },
+        {
+          "text": "perfectly inelastic",
+          "correct": false
+        },
+        {
+          "text": "unit elastic",
+          "correct": false
+        }
+      ],
+      "explain": "Any price rise cuts quantity demanded to zero, so PED is infinite: [[perfectly-elastic|perfectly elastic]]. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "perfectly elastic"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mb-mc",
+      "prompt": "For the 50th unit of a good, MB is \\$8 and MC is \\$5. What happens to social/community surplus if it is produced?",
+      "hint": "Surplus from one unit is what it is worth minus what it costs.",
+      "options": [
+        {
+          "text": "it rises by 3 dollars",
+          "correct": true
+        },
+        {
+          "text": "it falls by 3 dollars",
+          "correct": false
+        },
+        {
+          "text": "it does not change",
+          "correct": false
+        }
+      ],
+      "explain": "The unit is worth \\$8 and costs \\$5, so it adds \\$3. Surplus is largest where MB = MC. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it rises by 3 dollars"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "price-taker",
+      "heading": "The firm as a price taker",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rice farmer asks a cent more than the market price. Buyers walk to the next stall, which sells identical rice."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:2.18}} you met [[perfect-competition|perfect competition]]: many small firms, an identical (homogeneous) product, free entry and exit, and [[perfect-information|perfect information]]. Each firm is a [[price-taker|price taker]]: it must accept the price set by market demand and supply."
+        },
+        {
+          "type": "text",
+          "text": "Each firm is too small to move the market price. If it charged more, informed buyers would switch to rivals. It can sell all it makes at that price, so it never charges less."
+        },
+        {
+          "type": "text",
+          "text": "So the firm's demand curve is [[perfectly-elastic|perfectly elastic]] at the market price. Every unit sells at that price, so [[average-revenue|average revenue (AR)]] and [[marginal-revenue|marginal revenue (MR)]] both equal it."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Perfectly competitive firm: } P = D = AR = MR \\\\ \\text{P: market price; D: the firm's demand curve; AR: average revenue; MR: marginal revenue;} \\\\ \\text{holds because the firm is a price taker, so its demand curve is horizontal at the market price}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "2-19-industry-price",
+          "alt": "The market for a perfectly competitive industry. Vertical axis: price in dollars. Horizontal axis: quantity of the whole industry in thousand units per day. The market demand curve D slopes down and the market supply curve S slopes up. They meet at price Pe and quantity Qe, marked with dotted lines to both axes. This price is the one every firm in the industry takes.",
+          "caption": "The industry: market demand and supply set the price Pe."
+        },
+        {
+          "type": "figure",
+          "id": "2-19-price-taker",
+          "alt": "One perfectly competitive firm taking the market price. Vertical axis: costs, revenue in dollars. Horizontal axis: output of one firm in units per day. A horizontal line at the market price Pe, marked on the vertical axis, is labelled P = D = AR = MR: the firm can sell any output it can produce at Pe, so its demand curve is perfectly elastic. Two dotted lines go down from the line at outputs q1 and q2 to show that the price is Pe at both.",
+          "caption": "One firm: it takes Pe, so P = D = AR = MR is horizontal."
+        },
+        {
+          "type": "text",
+          "text": "1. Industry (left): Price against Quantity in thousands; D and S meet at Pe and Qe."
+        },
+        {
+          "type": "text",
+          "text": "2. Firm (right): Costs, revenue against Output in units, a much smaller scale."
+        },
+        {
+          "type": "text",
+          "text": "3. Carry Pe across with a dotted line and draw the firm's horizontal line there, labelled P = D = AR = MR."
+        },
+        {
+          "type": "text",
+          "text": "Chain: industry demand and supply set the price, so each firm takes it, so its demand curve is horizontal: AR = MR = P."
+        },
+        {
+          "type": "check",
+          "id": "check-tr-table",
+          "prompt": "Which firm is a price taker?\n\n$\\begin{array}{c|c|c} \\text{Output (units)} & \\text{TR of Firm A (dollars)} & \\text{TR of Firm B (dollars)} \\\\ \\hline 1 & 7 & 7 \\\\ 2 & 14 & 13 \\\\ 3 & 21 & 18 \\\\ 4 & 28 & 22 \\end{array}$",
+          "hint": "Work out the extra revenue from each extra unit.",
+          "options": [
+            {
+              "text": "Firm A, because each extra unit adds the same 7 dollars",
+              "correct": true
+            },
+            {
+              "text": "Firm B, because its total revenue rises more slowly",
+              "correct": false
+            },
+            {
+              "text": "both firms, because total revenue rises with output",
+              "correct": false
+            }
+          ],
+          "explain": "Firm A's MR is always 7, equal to AR (28 ÷ 4). Firm B's MR falls (7, 6, 5, 4), so it must cut its price to sell more: a price maker.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Firm A, because each extra unit adds the same 7 dollars"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-firm-after-demand-rise",
+          "prompt": "In the industry figure, market demand shifts right. What happens to one firm's D = AR = MR line?",
+          "hint": "Which diagram sets the price, and which takes it?",
+          "options": [
+            {
+              "text": "it shifts up to the new market price",
+              "correct": true
+            },
+            {
+              "text": "it stays at Pe, because the firm is too small",
+              "correct": false
+            },
+            {
+              "text": "it starts to slope down",
+              "correct": false
+            }
+          ],
+          "explain": "The market price rises and the firm takes it, so its horizontal line shifts up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it shifts up to the new market price"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-price-taker",
+          "question": "Using a diagram, explain why a firm in perfect competition is a price taker. [4]",
+          "steps": [
+            "Draw the two figures above side by side. A correct diagram or an accurate explanation earns 1–2 marks; both earn 3–4."
+          ],
+          "answer": "The market price Pe is set where industry demand meets industry supply. Each firm is one of many small firms selling an identical product, so it cannot change Pe. If it charged more, buyers with perfect information would switch to rivals and it would sell nothing. It can sell all its output at Pe, so it does not charge less. Its demand curve is therefore horizontal (perfectly elastic) at Pe, and P = D = AR = MR.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price set by industry D and S; many small firms with identical products cannot affect it; a higher price sells nothing; no need to cut; horizontal perfectly elastic demand, P = D = AR = MR",
+            "requires": [
+              [
+                "industry",
+                "market"
+              ],
+              "many small firms",
+              [
+                "identical",
+                "homogeneous"
+              ],
+              "sell nothing",
+              [
+                "horizontal",
+                "perfectly elastic"
+              ],
+              "P = D = AR = MR"
+            ],
+            "forbids": [
+              "demand curve slopes down",
+              "sets its own price"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-run",
+      "heading": "Profit maximization in the short run",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A frost cuts one region's coffee crop. The world price jumps, and growers elsewhere earn more per sack than it costs."
+        },
+        {
+          "type": "text",
+          "text": "Every firm maximizes profit where MC = MR, with MC rising ([[profit-maximization|profit maximization]]). For a price taker MR = P, so it produces where MC = P."
+        },
+        {
+          "type": "text",
+          "text": "In the [[short-run|short run]] the number of firms is fixed: new firms can't set up and existing firms can't leave. So the price can sit above or below the lowest [[average-cost|average cost (AC)]]."
+        },
+        {
+          "type": "text",
+          "text": "At the MC = MR output, compare AR with AC ({{lesson:2.18}}): AR > AC is [[abnormal-profit|abnormal profit]]; AR = AC is [[normal-profit|normal profit]]; AR < AC is a loss. Profit is (AR − AC) × Q."
+        },
+        {
+          "type": "figure",
+          "id": "2-19-abnormal-profit",
+          "alt": "A perfectly competitive firm making abnormal profit in the short run. Vertical axis: costs, revenue in dollars. Horizontal axis: output in units per day. The firm's demand curve is horizontal at price P1, marked on the vertical axis, and is labelled P1 = D = AR = MR. The marginal cost curve MC falls slightly, then rises steeply. The average cost curve AC is U-shaped, and MC cuts it at its lowest point. MC meets MR at output q1, marked with a dot. A dotted line goes down from that point to q1 on the output axis, and a dotted line goes from AC at q1 across to average cost C1 on the vertical axis, below P1. Area a is the rectangle with height from C1 up to P1 and width from zero output to q1: the firm's abnormal profit.",
+          "caption": "Short run: P₁ is above AC at q₁, so area a is abnormal profit."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: Costs, revenue and Output. Draw AC as a U, and MC dipping then rising through the lowest point of AC."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw P₁ = D = AR = MR above the lowest point of AC."
+        },
+        {
+          "type": "text",
+          "text": "3. Where MC cuts MR from below, drop a dotted line to q₁; read AC at q₁ across to C₁."
+        },
+        {
+          "type": "text",
+          "text": "4. Shade from C₁ up to P₁, from 0 to q₁, and label it abnormal profit."
+        },
+        {
+          "type": "figure",
+          "id": "2-19-losses",
+          "alt": "A perfectly competitive firm making a loss in the short run. Vertical axis: costs, revenue in dollars. Horizontal axis: output in units per day. The firm's demand curve is horizontal at price P2, marked on the vertical axis, and is labelled P2 = D = AR = MR. It lies below the lowest point of the U-shaped average cost curve AC. The marginal cost curve MC falls slightly, then rises and cuts AC at its lowest point. MC meets MR at output q2, marked with a dot. A dotted line goes down from that point to q2, and a dotted line goes from AC at q2 across to average cost C2 on the vertical axis, above P2. Area a is the rectangle with height from P2 up to C2 and width from zero output to q2: the firm's loss.",
+          "caption": "Short run: P₂ is below AC at q₂, so area a is a loss."
+        },
+        {
+          "type": "text",
+          "text": "For a loss, draw the price line below the lowest point of AC. MC = MR gives q₂, where AC (C₂) is above P₂, so the rectangle from P₂ up to C₂ is the loss."
+        },
+        {
+          "type": "example",
+          "id": "ex-profit-from-data",
+          "question": "A cut-flower grower sells in a perfectly competitive market at \\$15 a crate. Using its costs below, calculate its profit-maximizing output and its profit per day. [3]\n\n$\\begin{array}{c|c} \\text{Output (crates per day)} & \\text{Total cost (dollars)} \\\\ \\hline 0 & 20 \\\\ 1 & 28 \\\\ 2 & 34 \\\\ 3 & 42 \\\\ 4 & 54 \\\\ 5 & 70 \\\\ 6 & 90 \\end{array}$",
+          "steps": [
+            "Price taker, so MR = P = \\$15 for every crate.",
+            "MC of each crate is the change in total cost: 8, 6, 8, 12, 16, 20 dollars.",
+            "Crates 1 to 4 add less than \\$15 to cost. The 5th adds \\$16 but earns \\$15, so output is 4 crates.",
+            "Profit = TR − TC $= 15 \\times 4 - 54 = 6$. Check: AC $= \\tfrac{54}{4} = 13.5$, and $(15 - 13.5) \\times 4 = 6$. AR > AC, so this is abnormal profit."
+          ],
+          "answer": "$\\text{Profit at 4 crates} = \\$6 \\text{ per day}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "15*4 - 54",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-profit-rectangle",
+          "prompt": "In the abnormal-profit figure, which measures area a?",
+          "hint": "Profit per unit is average revenue minus average cost.",
+          "options": [
+            {
+              "text": "price minus average cost at q₁, times q₁",
+              "correct": true
+            },
+            {
+              "text": "price minus marginal cost at q₁, times q₁",
+              "correct": false
+            },
+            {
+              "text": "price times q₁",
+              "correct": false
+            },
+            {
+              "text": "price minus the lowest average cost, times q₁",
+              "correct": false
+            }
+          ],
+          "explain": "Profit per unit is P₁ − C₁ at q₁, times q₁ units. MC equals P₁ at q₁, so using MC gives zero; P₁ × q₁ is total revenue.",
+          "verify": {
+            "kind": "choice",
+            "truth": "price minus average cost at q₁, times q₁"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loss-size",
+          "prompt": "A firm in perfect competition sells at \\$9 a unit. At its profit-maximizing output of 500 units a week, its AC is \\$10.40. Calculate its loss per week, in dollars.",
+          "hint": "Find the loss on each unit first.",
+          "answer": {
+            "value": 700,
+            "tolerance": 0
+          },
+          "explain": "AR − AC $= 9 - 10.40 = -1.40$ per unit, so the loss is $1.40 \\times 500 = 700$ dollars a week.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(1040,100) - 9)*500",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-loss",
+          "question": "Using a diagram, explain how a firm in perfect competition can make a loss in the short run. [4]",
+          "steps": [
+            "Draw the loss figure, with P₂ below the lowest point of AC. Diagram and explanation together earn 3–4 marks."
+          ],
+          "answer": "The firm is a price taker, so its demand curve is horizontal at the market price P₂, and P = D = AR = MR. It produces where MC = MR, at q₂. At q₂ average cost C₂ is above average revenue P₂, so it loses C₂ − P₂ on each unit. The loss is the shaded rectangle (C₂ − P₂) × q₂. In the short run firms cannot leave the industry, so the loss lasts until the long run.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price taker with horizontal P = D = AR = MR at P2; produces where MC = MR at q2; AC above AR at q2; loss rectangle; short run so firms cannot leave yet",
+            "requires": [
+              "price taker",
+              [
+                "MC = MR",
+                "marginal cost equals marginal revenue"
+              ],
+              [
+                "average cost C₂ is above",
+                "AC above AR",
+                "above average revenue"
+              ],
+              "rectangle",
+              "short run"
+            ],
+            "forbids": [
+              "demand curve slopes down",
+              "where AC is lowest"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-run",
+      "heading": "The long run: entry, exit and normal profit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One crop earns big profits. By next season, neighbouring farmers have switched land into it, and its price has fallen."
+        },
+        {
+          "type": "text",
+          "text": "In the [[long-run|long run]] firms can enter or leave, and perfect competition has no [[barriers-to-entry|barriers to entry]]."
+        },
+        {
+          "type": "text",
+          "text": "1. Abnormal profit attracts new firms, so industry supply shifts right from S₁ to S₂."
+        },
+        {
+          "type": "text",
+          "text": "2. The market price falls from P₁ to Pe, so each firm's D = AR = MR shifts down and its output falls from q₁ to qe."
+        },
+        {
+          "type": "text",
+          "text": "3. Entry stops when the price reaches the lowest point of AC. Every firm makes normal profit, so no firm wants to enter or leave."
+        },
+        {
+          "type": "figure",
+          "id": "2-19-entry",
+          "alt": "Entry of new firms in a perfectly competitive industry. Vertical axis: price in dollars. Horizontal axis: quantity of the whole industry in thousand units per day. The market demand curve D slopes down. The original supply curve S1 meets D at price P1 and quantity Q1. An arrow labelled entry shows supply shifting right from S1 to S2 as new firms enter. S2 meets D at the lower price Pe and the larger quantity Qe. Dotted lines go from both equilibria to both axes.",
+          "caption": "Industry: entry shifts supply from S₁ to S₂, and the price falls from P₁ to Pe."
+        },
+        {
+          "type": "figure",
+          "id": "2-19-normal-profit",
+          "alt": "A perfectly competitive firm adjusting to the long run as new firms enter. Vertical axis: costs, revenue in dollars. Horizontal axis: output in units per day. The U-shaped average cost curve AC has its lowest point at output qe and price Pe. The marginal cost curve MC rises through that lowest point. Before entry, the firm's demand curve is horizontal at the higher price P1, labelled P1 = D1 = AR1 = MR1; MC cuts it at output q1, where AC is below P1, so the firm makes abnormal profit. An arrow labelled entry points down from the P1 line to a lower horizontal line at Pe, labelled Pe = D2 = AR2 = MR2. MC cuts this line at the lowest point of AC, at the smaller output qe, marked with a dot. Both outputs have dotted lines down to the horizontal axis. A note reads: at qe: MC = MR = AR = AC. Price equals average cost, so the firm makes normal profit.",
+          "caption": "Firm: entry lowers the price from P₁ to Pe, so output falls from q₁ to qe and profit to normal."
+        },
+        {
+          "type": "text",
+          "text": "Draw them side by side at the same prices: an \"entry\" arrow from S₁ to S₂ in the industry, and a down arrow between the firm's two price lines."
+        },
+        {
+          "type": "text",
+          "text": "Losses run the other way: firms leave, so supply shifts left and the price rises until the rest make normal profit."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Long-run equilibrium in perfect competition: } P = MC = MR = AR = AC \\\\ \\text{at the lowest point of AC, because free entry and exit remove abnormal profit and losses}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "mistake",
+          "text": "Normal profit is not \"no profit\": it is counted as a cost, so a firm earning it has no reason to leave ({{lesson:2.18}})."
+        },
+        {
+          "type": "check",
+          "id": "check-exit-chain",
+          "prompt": "Firms in a perfectly competitive industry are making losses. Which chain is complete and correct?",
+          "hint": "Check each link: which curve moves, in which diagram?",
+          "options": [
+            {
+              "text": "firms leave, so supply shifts left, so the price rises to the lowest AC: normal profit",
+              "correct": true
+            },
+            {
+              "text": "firms leave, so demand shifts right, so the price rises to the lowest AC: normal profit",
+              "correct": false
+            },
+            {
+              "text": "firms raise their prices, so revenue rises: normal profit",
+              "correct": false
+            },
+            {
+              "text": "firms leave, so supply shifts left, so the price rises above AC: abnormal profit",
+              "correct": false
+            }
+          ],
+          "explain": "Exit moves supply, not demand, and price takers can't set prices. Exit stops at the lowest AC, so the rest make normal profit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "firms leave, so supply shifts left, so the price rises to the lowest AC: normal profit"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-firm-adjustment",
+          "prompt": "In the firm figure, entry lowers the price from P₁ to Pe. What happens to the firm's output and profit?",
+          "hint": "Find where MC cuts each price line, then compare AR with AC at that output.",
+          "options": [
+            {
+              "text": "output falls from q₁ to qe, and abnormal profit falls to normal profit",
+              "correct": true
+            },
+            {
+              "text": "output rises from q₁ to qe, because the industry now sells more",
+              "correct": false
+            },
+            {
+              "text": "output stays at q₁, and the firm now makes a loss",
+              "correct": false
+            },
+            {
+              "text": "output falls from q₁ to qe, and the firm now makes a loss",
+              "correct": false
+            }
+          ],
+          "explain": "MC = MR moves down MC to qe, where Pe equals the lowest AC, so AR = AC: normal profit. Industry output rises only because there are more firms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "output falls from q₁ to qe, and abnormal profit falls to normal profit"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-long-run",
+          "question": "Explain why a firm in perfect competition can make abnormal profit in the short run but only normal profit in the long run. [10]",
+          "steps": [
+            "Plan: define the terms; draw industry and firm side by side twice, the short-run profit rectangle, then entry (S₁ → S₂) with the firm at the lowest AC.",
+            "Below: the long-run paragraph, then the conclusion, each tagged with the top-band (9–10) descriptor it meets."
+          ],
+          "answer": "Paragraph: In the short run the number of firms is fixed, so a high price P₁ gives each firm abnormal profit, because AR is above AC at the MC = MR output. There are no barriers to entry, so in the long run new firms enter. Industry supply shifts right from S₁ to S₂, so the price falls from P₁ towards Pe. Each firm is a price taker, so its D = AR = MR shifts down. Entry continues until the price equals the lowest point of AC, where AR = AC and every firm makes normal profit. (Top band: theory fully explained, every link stated, terms used throughout.)\n\nConclusion: free entry limits firms to normal profit in the long run, because any abnormal profit attracts entry that competes it away. (Top band: the explanation answers the question set.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short run fixed number of firms, abnormal profit where AR > AC at MC = MR; no barriers so long-run entry; supply shifts right; price falls; firm's D = AR = MR shifts down; stops at lowest AC, AR = AC, normal profit",
+            "requires": [
+              "short run",
+              "no barriers to entry",
+              "enter",
+              "shifts right",
+              [
+                "price falls",
+                "falls from P₁"
+              ],
+              "price taker",
+              "lowest point of AC",
+              "normal profit"
+            ],
+            "forbids": [
+              "demand falls",
+              "abnormal profit in the long run"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "heading": "Allocative efficiency in perfect competition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The last kilogram of tomatoes sold is worth \\$12 to its buyer and costs \\$12 to grow. One more would cost more than anyone would pay."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:2.4}} you met [[allocative-efficiency|allocative efficiency]]: the output where [[marginal-benefit|marginal benefit (MB)]] equals [[marginal-cost|marginal cost (MC)]], so [[social-community-surplus|social/community surplus]] is as large as possible. With no externalities, perfect competition meets all three conditions."
+        },
+        {
+          "type": "text",
+          "text": "1. P = MC. Price shows what buyers will pay for the last unit, its MB. Each firm produces where MC = MR = P."
+        },
+        {
+          "type": "text",
+          "text": "2. MB = MC. Demand shows MB, and industry supply is built from the firms' MC curves, so they meet where MB = MC."
+        },
+        {
+          "type": "text",
+          "text": "3. Maximum social/community surplus. At that output, [[consumer-surplus|consumer surplus]] plus [[producer-surplus|producer surplus]] is as large as it can be."
+        },
+        {
+          "type": "text",
+          "text": "P = MC holds whether the firms make profits, losses or normal profit. A firm with market power sets its price above MC ({{lesson:2.20}})."
+        },
+        {
+          "type": "figure",
+          "id": "2-19-industry-efficiency",
+          "alt": "Allocative efficiency at the equilibrium of a perfectly competitive industry. Vertical axis: price in dollars per kilogram, with 6, 12 and 24 marked. Horizontal axis: quantity in thousand kilograms per week, with 40 marked. The demand curve D = MB slopes down from 24 dollars at zero quantity to zero price at 80 thousand kilograms. The supply curve S = MC slopes up from 6 dollars at zero quantity. They meet at price 12 dollars and quantity 40 thousand kilograms, marked with dotted lines to both axes, where marginal benefit equals marginal cost. Area a is the triangle between the vertical axis, D = MB and the price line at 12 dollars, from zero to 40 thousand kilograms: consumer surplus. Area b is the triangle between the vertical axis, the price line at 12 dollars and S = MC, from zero to 40 thousand kilograms: producer surplus. Together a and b are the social/community surplus, the largest it can be.",
+          "caption": "MB = MC at 40 thousand kg: consumer surplus (a) plus producer surplus (b) is as large as possible."
+        },
+        {
+          "type": "text",
+          "text": "Draw it: Price against Quantity; D = MB and S = MC; dotted lines from the equilibrium; shade consumer surplus above the price and producer surplus below it. Add the long-run firm beside it to show P = MC."
+        },
+        {
+          "type": "text",
+          "text": "This needs firms' costs to be all of society's costs, and buyers' benefits all of society's benefits: no [[externality|externalities]] ({{lesson:2.12}}). If the crop pollutes a river, marginal social cost lies above MC and the market overproduces."
+        },
+        {
+          "type": "check",
+          "id": "check-surplus-from-figure",
+          "prompt": "Using the figure, and assuming no externalities, calculate the social/community surplus at the equilibrium, in thousand dollars per week.",
+          "hint": "Add the two triangles; each has base 40.",
+          "answer": {
+            "value": 360,
+            "tolerance": 0
+          },
+          "explain": "Area a $= \\tfrac12 \\times 40 \\times (24 - 12) = 240$ and area b $= \\tfrac12 \\times 40 \\times (12 - 6) = 120$, so the surplus is 360 thousand dollars per week.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1,2)*40*(24-12) + Rational(1,2)*40*(12-6)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-firm-efficient",
+          "prompt": "The table shows three firms at their profit-maximizing outputs. Which one produces an allocatively efficient output?\n\n$\\begin{array}{l|c|c|c} \\text{Firm} & \\text{Price (dollars)} & \\text{MC (dollars)} & \\text{AC (dollars)} \\\\ \\hline \\text{Hollin Farms} & 6 & 6 & 7 \\\\ \\text{Brack Ltd} & 11 & 6 & 8 \\\\ \\text{Ostra Mills} & 9 & 8 & 9 \\end{array}$",
+          "hint": "Which is the test: P = MC or P = AC?",
+          "options": [
+            {
+              "text": "Hollin Farms, because its price equals its marginal cost",
+              "correct": true
+            },
+            {
+              "text": "Ostra Mills, because its price equals its average cost",
+              "correct": false
+            },
+            {
+              "text": "Brack Ltd, because it makes the largest profit per unit",
+              "correct": false
+            }
+          ],
+          "explain": "Only Hollin Farms has P = MC (6 = 6), even though it makes a short-run loss. Ostra Mills makes normal profit, but P (9) > MC (8).",
+          "verify": {
+            "kind": "choice",
+            "truth": "Hollin Farms, because its price equals its marginal cost"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-efficiency",
+          "question": "Using a diagram, explain why a perfectly competitive industry achieves allocative efficiency. [4]",
+          "steps": [
+            "Draw the industry figure with D = MB, S = MC and the surplus areas. Diagram and explanation together earn 3–4 marks."
+          ],
+          "answer": "Each firm is a price taker, so it produces where MC = MR = P: price equals marginal cost. Demand shows consumers' marginal benefit, and industry supply is built from the firms' marginal cost curves. The market settles where D = MB meets S = MC, so MB = MC. There the social/community surplus, consumer plus producer surplus, is as large as it can be. So, with no externalities, resources are allocated efficiently.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price taker produces where MC = MR = P; demand is MB, supply from firms' MC; equilibrium MB = MC; social surplus maximized; no externalities",
+            "requires": [
+              "price taker",
+              [
+                "price equals marginal cost",
+                "P = MC"
+              ],
+              [
+                "MB = MC",
+                "marginal benefit"
+              ],
+              "social/community surplus",
+              "as large as it can be",
+              "no externalities"
+            ],
+            "forbids": [
+              "price equals average cost",
+              "always efficient"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Consumers. In the long run the price falls to the lowest AC, and P = MC gives allocative efficiency."
+        },
+        {
+          "type": "text",
+          "text": "2. Assumptions. Few markets have identical products, perfect information and no barriers. Farm commodities come closest."
+        },
+        {
+          "type": "text",
+          "text": "3. Externalities. If MC leaves out costs such as farm run-off, the market overproduces."
+        },
+        {
+          "type": "text",
+          "text": "4. Scale. Small firms miss [[economies-of-scale|economies of scale]], so one large firm may produce more cheaply ({{lesson:2.22}})."
+        },
+        {
+          "type": "text",
+          "text": "5. Innovation and choice. Normal profit leaves little for research and development (R&D), and products are identical ({{lesson:2.22}})."
+        },
+        {
+          "type": "text",
+          "text": "6. Time. Shocks hit buyers' prices and producers' incomes at once; entry brings prices down only in the long run."
+        },
+        {
+          "type": "text",
+          "text": "Real-world examples. After Russia invaded Ukraine, the FAO Food Price Index rose in March 2022 to its highest level since it began in 1990, and world wheat prices rose sharply. Wheat farmers, as price takers, received the higher price."
+        },
+        {
+          "type": "text",
+          "text": "Then the supply response: in January 2023 the US Department of Agriculture reported that the area sown with winter wheat for 2023 was 11% larger than for 2022."
+        },
+        {
+          "type": "text",
+          "text": "Market power can fund innovation. Under the WTO's TRIPS Agreement (1994), patents last at least 20 years from filing, a barrier that can let an inventor such as a drug company earn abnormal profit."
+        },
+        {
+          "type": "check",
+          "id": "check-closest-to-pc",
+          "prompt": "Using the table, which market is closest to perfect competition?\n\n$\\begin{array}{l|c|c|c} \\text{Market} & \\text{Sellers} & \\text{Product} & \\text{Barriers to entry} \\\\ \\hline \\text{Soybeans} & \\text{thousands} & \\text{identical} & \\text{low} \\\\ \\text{Soft drinks} & \\text{a few large} & \\text{branded} & \\text{high} \\\\ \\text{Hair salons} & \\text{many} & \\text{differentiated} & \\text{low} \\end{array}$",
+          "hint": "Check all three columns, not just the number of sellers.",
+          "options": [
+            {
+              "text": "soybeans, because they have many sellers, an identical product and low barriers",
+              "correct": true
+            },
+            {
+              "text": "hair salons, because they have many sellers and low barriers",
+              "correct": false
+            },
+            {
+              "text": "soft drinks, because a few large firms compete hard on price",
+              "correct": false
+            }
+          ],
+          "explain": "Only soybeans meet all three. Differentiated salons each have a little market power ({{lesson:2.21}}).",
+          "verify": {
+            "kind": "choice",
+            "truth": "soybeans, because they have many sellers, an identical product and low barriers"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Extract (invented). Lentils in Tarvania are grown on about 30,000 small family farms. Buyers treat all farms' lentils as identical, and the price is set daily on the national commodity exchange. When the price jumped two years ago, thousands of growers switched land into lentils, and the price has since fallen back. River authorities report that fertilizer run-off from lentil fields is killing fish downstream."
+        },
+        {
+          "type": "example",
+          "id": "ex-p2g-lentils",
+          "question": "Using information from the extract and your knowledge of economics, evaluate whether the lentil market in Tarvania achieves allocative efficiency. [15]",
+          "steps": [
+            "Plan, theory: the extract's many farms, identical lentils and exchange price make each farm a price taker, so P = MC. Diagrams: the firm at Pe = MC = lowest AC; the industry with D = MB, S = MC.",
+            "Plan, evaluation: fertilizer run-off is a negative externality of production (MSC > MC). Top band (13–15): the extract used as evidence and a judgement with its condition."
+          ],
+          "answer": "Evaluation paragraph: The extract fits perfect competition: about 30,000 small farms sell identical lentils at an exchange price, so each farm is a price taker and produces where P = MC. Entry after the price jump shows there are no barriers. However, the fertilizer run-off is a negative externality of production. Farmers' MC leaves out the harm to fishing, so marginal social cost is above supply: the market produces more lentils than the social optimum, a welfare loss. (Top band: the text is used as evidence; the evaluation is balanced.)\n\nJudgement: The market meets the private condition P = MC, but because of the run-off it is not allocatively efficient for society. A charge on fertilizer or limits on run-off would be needed. (Top band: a judgement that follows from the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extract shows perfect competition: many small farms, identical product, exchange price, entry, so P = MC; but fertilizer run-off is a negative externality, MSC above supply, overproduction and welfare loss; judgement: privately efficient but not socially efficient without intervention",
+            "requires": [
+              "30,000",
+              "price taker",
+              "P = MC",
+              "negative externality",
+              "marginal social cost",
+              "more lentils than the social optimum",
+              "welfare loss",
+              "Judgement"
+            ],
+            "forbids": [
+              "always efficient",
+              "demand falls"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p1b-desirable",
+          "question": "Using real-world examples, discuss whether perfect competition serves consumers better than markets where firms have market power. [15]",
+          "steps": [
+            "Plan, for: long-run price at the lowest AC; P = MC. Diagrams: industry and firm in long-run equilibrium.",
+            "Plan, against: no economies of scale, little R&D, no variety; patents fund innovation. Examples: wheat 2022–23; TRIPS patents. Top band (13–15): examples developed, not just named."
+          ],
+          "answer": "Evaluation paragraph: Perfect competition gives consumers low prices in the long run, not always in the short run. When the FAO Food Price Index hit its highest level since 1990 in March 2022, no wheat farmer could hold the price down. Supply responded later: the US Department of Agriculture reported 11% more winter wheat sown for 2023. Firms with market power price above MC, but a patent of at least 20 years under the TRIPS Agreement lets a drug company keep the abnormal profit that funds research. (Top band: real-world examples support each side.)\n\nJudgement: For standard goods with few economies of scale, perfect competition serves consumers better, because it gives allocative efficiency and the lowest long-run price. Where innovation or scale matters most, regulated market power can serve them better. (Top band: a judgement with its conditions.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "perfect competition gives low long-run price and allocative efficiency but price takers pass on shocks (FAO 2022) and supply responds only later (USDA 2023); market power funds R&D via patents (TRIPS 20 years); judgement depends on economies of scale and innovation",
+            "requires": [
+              [
+                "FAO",
+                "Food Price Index"
+              ],
+              "US Department of Agriculture",
+              "short run",
+              "TRIPS",
+              "research",
+              "allocative efficiency",
+              "Judgement"
+            ],
+            "forbids": [
+              "always better",
+              "perfect competition is always"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Perfectly competitive firm: } P = D = AR = MR \\\\ \\text{P: market price; D: the firm's demand curve; AR: average revenue; MR: marginal revenue;} \\\\ \\text{holds because the firm is a price taker, so its demand curve is horizontal at the market price}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In perfect competition, free entry and exit remove abnormal profit and losses in the long run: P = MC = MR = AR = AC at the lowest point of AC, and every firm makes normal profit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A perfectly competitive industry is allocatively efficient when there are no externalities: each firm produces where P = MC, the industry where MB = MC, and social/community surplus is maximized.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: the firm (Costs, revenue against Output) beside the industry (Price against Quantity). The firm has a horizontal P = D = AR = MR at the market price, with MC and AC; profit or loss is the rectangle between P and AC at the MC = MR output.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing the firm's demand curve sloping down. In perfect competition it is horizontal at the market price: P = D = AR = MR.",
+    "Measuring profit from the price down to MC. Profit per unit is AR − AC at the MC = MR output, so the rectangle stops at AC.",
+    "Saying entry makes market demand fall. Entry shifts industry supply right, so the price falls and each firm's D = AR = MR shifts down.",
+    "Writing that perfect competition is always allocatively efficient. P = MC gives allocative efficiency only when there are no externalities."
+  ],
+  "examTips": [
+    "\"Explain\" with diagrams (Paper 1 (a)): draw the industry and the firm side by side at the same price, label every curve, mark the MC = MR output and name the shaded area.",
+    "When a 10-mark question compares perfect competition with another structure, answer both parts. Mark schemes have capped answers covering only one structure at 6 marks.",
+    "\"Discuss\" or \"evaluate\" (Paper 1 (b), Paper 2 (g)): weigh efficiency and low long-run prices against externalities, scale and R&D, then judge. Technique: {{lesson:5.2}}, {{lesson:5.3}}."
+  ],
+  "readingMinutes": 30
+}

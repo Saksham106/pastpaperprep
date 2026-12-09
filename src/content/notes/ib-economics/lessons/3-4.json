@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.4",
+  "slug": "aggregate-supply",
+  "title": "Aggregate supply",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Aggregate supply (AS) is the real output firms plan to produce at each [[average-price-level|average price level]]. You'll draw SRAS and its shifts, the two long-run views (LRAS and the Keynesian AS), and [[output-gap|output gaps]], and explain what raises [[potential-output|potential output]].",
+  "goals": [
+    {
+      "text": "Draw the [[short-run-aggregate-supply|short-run aggregate supply (SRAS)]] curve and explain how changes in firms' costs and in taxes on spending shift it.",
+      "bullets": [
+        "3.2.3",
+        "3.2.D2"
+      ]
+    },
+    {
+      "text": "Draw and explain the vertical LRAS of monetarist/new classical economists and the three-section Keynesian AS.",
+      "bullets": [
+        "3.2.4",
+        "3.2.D2"
+      ]
+    },
+    {
+      "text": "Show inflationary and deflationary (recessionary) gaps on an AD/AS diagram.",
+      "bullets": [
+        "3.2.4",
+        "3.2.D2"
+      ]
+    },
+    {
+      "text": "Explain how more or better factors, new technology, greater efficiency and better institutions shift LRAS or Keynesian AS, and draw the shifts.",
+      "bullets": [
+        "3.2.5",
+        "3.2.D2"
+      ]
+    },
+    {
+      "text": "Evaluate ways of raising potential output, using real-world examples.",
+      "bullets": [
+        "3.2.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.4",
+    "2.2",
+    "2.8",
+    "3.1",
+    "3.2",
+    "3.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "SRAS curve",
+    "LRAS curve",
+    "Keynesian AS curve",
+    "shifts of aggregate supply",
+    "deflationary gap diagram",
+    "inflationary gap diagram",
+    "recessionary gap",
+    "potential output diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-wage-cost",
+      "prompt": "The wage a firm pays rises, and the price of its product doesn't change. What happens to the firm's supply curve?",
+      "hint": "Is this a change in the good's own price, or in the cost of each unit?",
+      "options": [
+        {
+          "text": "it shifts up (to the left): less is supplied at every price",
+          "correct": true
+        },
+        {
+          "text": "there is a movement down along the supply curve",
+          "correct": false
+        },
+        {
+          "text": "it shifts down (to the right): more is supplied at every price",
+          "correct": false
+        }
+      ],
+      "explain": "A cost rise on every unit shifts the whole curve. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it shifts up (to the left): less is supplied at every price"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ad-axes",
+      "prompt": "What goes on the two axes of an AD/AS diagram?",
+      "hint": "The whole economy has no single price or quantity.",
+      "options": [
+        {
+          "text": "average price level (vertical) and real GDP (horizontal)",
+          "correct": true
+        },
+        {
+          "text": "price (vertical) and quantity (horizontal)",
+          "correct": false
+        },
+        {
+          "text": "nominal GDP (vertical) and real GDP (horizontal)",
+          "correct": false
+        }
+      ],
+      "explain": "AD/AS shows the whole economy, so it uses the average price level and real output. Revise the AD curve in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "average price level (vertical) and real GDP (horizontal)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-below-potential",
+      "prompt": "An economy's [[real-gdp|real GDP]] is below its potential output. Which is most likely to be true?",
+      "hint": "Potential output uses all resources fully.",
+      "options": [
+        {
+          "text": "some workers and machines are idle",
+          "correct": true
+        },
+        {
+          "text": "firms are producing beyond their normal capacity",
+          "correct": false
+        },
+        {
+          "text": "the economy is at the peak of the business cycle",
+          "correct": false
+        }
+      ],
+      "explain": "Below potential, resources are not fully used: there is [[spare-capacity|spare capacity]]. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "some workers and machines are idle"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sras",
+      "heading": "Short-run aggregate supply (SRAS)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Electricity prices double for a country's factories. Every firm pays more for each unit it makes."
+        },
+        {
+          "type": "definition",
+          "term": "short-run aggregate supply (SRAS)",
+          "statement": "The total real output that firms in an economy plan to produce at each average price level in the short run, when wages and other prices of [[factors-of-production|factors of production]] do not change.",
+          "plain": "Output at each price level, before wages catch up."
+        },
+        {
+          "type": "text",
+          "text": "SRAS slopes upward. In the short run, wages and other factor prices are fixed by contracts. If the average price level rises, firms' prices rise but their costs per unit don't, so profit per unit rises and they produce more."
+        },
+        {
+          "type": "text",
+          "text": "A change in the price level is a movement along SRAS. A change in costs at every level of output shifts it ({{lesson:2.2}}). The determinants:"
+        },
+        {
+          "type": "text",
+          "text": "1. Wages, the largest cost for most firms. A rise in a minimum wage that is above the market wage shifts SRAS left."
+        },
+        {
+          "type": "text",
+          "text": "2. Raw materials and energy. Dearer oil, gas or metals shift SRAS left; cheaper ones shift it right."
+        },
+        {
+          "type": "text",
+          "text": "3. Imported inputs. A weaker currency makes them dearer (SRAS left); an [[appreciation|appreciation]] makes them cheaper (SRAS right)."
+        },
+        {
+          "type": "text",
+          "text": "4. [[indirect-tax|Indirect taxes]]. A higher tax such as value added tax (VAT) is an extra cost on each unit (SRAS left). A [[subsidy|subsidy]] to producers works the other way."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-sras-shift",
+          "alt": "A fall in short-run aggregate supply on an AD/AS diagram. Vertical axis: average price level. Horizontal axis: real GDP. AD slopes down. SRAS1 slopes up and meets AD at price level P1 and real GDP Y1. A rise in firms' costs shifts the short-run aggregate supply curve up and to the left, shown by an arrow, from SRAS1 to SRAS2, which is parallel to SRAS1. SRAS2 meets AD at the higher price level P2 and the lower real GDP Y2. The price level rises from P1 to P2 and real GDP falls from Y1 to Y2, a movement along the unchanged AD curve.",
+          "caption": "Higher costs shift SRAS₁ left (up) to SRAS₂: the price level rises from P₁ to P₂ and real GDP falls from Y₁ to Y₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Average price level\" and \"Real GDP\". Draw AD ({{lesson:3.3}}) and SRAS₁, and mark $P_1$ and $Y_1$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw SRAS₂ above and to the left of SRAS₁ with an arrow. Mark the higher $P_2$ and the lower $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "Chain: energy prices rise, so costs rise at every level of output, so SRAS shifts left, so the price level rises and real GDP falls along AD. This is [[cost-push-inflation|cost-push inflation]] ({{lesson:3.8}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-vat",
+          "question": "Using an AD/AS diagram, explain how a rise in the rate of value added tax (VAT) is likely to affect the average price level and real GDP. [4]",
+          "steps": [
+            "Draw the SRAS figure: labelled axes, AD, SRAS₁, SRAS₂ with an arrow, $P_1$, $P_2$, $Y_1$, $Y_2$.",
+            "Then the chain: tax, cost, shift, price level, real GDP. A diagram or an explanation alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "VAT is an indirect tax, so a higher rate raises firms' costs on every unit they sell. At every price level firms supply less, so SRAS shifts left (up), from SRAS₁ to SRAS₂. AD is unchanged, so the economy moves up along AD to where it meets SRAS₂. The average price level rises from $P_1$ to $P_2$ and real GDP falls from $Y_1$ to $Y_2$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "VAT is an indirect tax that raises firms' costs; SRAS shifts left; along unchanged AD the price level rises from P1 to P2 and real GDP falls from Y1 to Y2",
+            "requires": [
+              "indirect tax",
+              [
+                "raises firms' costs",
+                "raises costs"
+              ],
+              "shifts left",
+              "P₂",
+              [
+                "real GDP falls",
+                "lower real GDP"
+              ]
+            ],
+            "forbids": [
+              "AD shifts left",
+              "LRAS shifts",
+              "demand falls"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-appreciation",
+          "question": "Explain how an appreciation of a country's currency could shift its SRAS curve. [4]",
+          "steps": [
+            "Start with the domestic-currency price of imports, then link it to costs and the shift."
+          ],
+          "answer": "After an appreciation, imported raw materials, energy and components cost less in domestic currency. Firms that use them face lower costs of production at every level of output. So SRAS shifts right (down): firms supply more real output at every price level.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "appreciation makes imported inputs cheaper in domestic currency, so firms' costs fall and SRAS shifts right",
+            "requires": [
+              [
+                "cost less",
+                "cheaper"
+              ],
+              "imported",
+              [
+                "lower costs of production",
+                "costs fall"
+              ],
+              "shifts right"
+            ],
+            "forbids": [
+              "LRAS shifts",
+              "shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sras-figure",
+          "prompt": "In the SRAS figure, the economy moves from $P_1$, $Y_1$ to $P_2$, $Y_2$. Which event could have caused this?",
+          "hint": "Which curve moved, and which way? What changes firms' costs?",
+          "options": [
+            {
+              "text": "a rise in the price of imported oil",
+              "correct": true
+            },
+            {
+              "text": "a rise in consumer confidence",
+              "correct": false
+            },
+            {
+              "text": "a cut in the rate of VAT",
+              "correct": false
+            },
+            {
+              "text": "a rise in the average price level",
+              "correct": false
+            }
+          ],
+          "explain": "Dearer oil raises costs, so SRAS shifts left. Confidence shifts AD, a VAT cut shifts SRAS right, and the price level moves along SRAS.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rise in the price of imported oil"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shift-or-movement",
+          "prompt": "Which change causes a movement along the SRAS curve rather than a shift of it?",
+          "hint": "A shift needs a change in costs at every level of output.",
+          "options": [
+            {
+              "text": "a rise in AD that raises the average price level",
+              "correct": true
+            },
+            {
+              "text": "a rise in nominal wages agreed by unions",
+              "correct": false
+            },
+            {
+              "text": "a cut in the rate of VAT",
+              "correct": false
+            },
+            {
+              "text": "a fall in world copper prices",
+              "correct": false
+            }
+          ],
+          "explain": "Higher AD raises the price level, so firms move up along SRAS. Wages, VAT and copper prices shift it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rise in AD that raises the average price level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "views",
+      "heading": "Two views of aggregate supply, and output gaps",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Factories already run three shifts a day. Can more spending raise output, or only prices? Two schools answer differently ({{lesson:1.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Monetarist/new classical view. In the long run, wages and other costs rise in line with the price level, so firms gain nothing by producing more. Long-run output depends on the quantity and quality of factors of production and on technology."
+        },
+        {
+          "type": "definition",
+          "term": "long-run aggregate supply (LRAS)",
+          "statement": "In the monetarist/new classical view, the real output an economy produces in the long run at every average price level: a vertical line at potential ([[full-employment|full employment]]) output, because in the long run wages and other factor prices adjust fully to changes in the price level.",
+          "plain": "Long-run output is set by what the economy can make, not by prices."
+        },
+        {
+          "type": "definition",
+          "term": "full employment",
+          "statement": "The situation in which the only unemployment is at the natural rate (frictional, structural and seasonal), with no cyclical unemployment, so real GDP equals potential output; it does not mean zero unemployment.",
+          "plain": "Only people between jobs or with the wrong skills are unemployed."
+        },
+        {
+          "type": "text",
+          "text": "LRAS stands at potential output, Yp, where unemployment is at the [[natural-rate-of-unemployment|natural rate of unemployment]]. In this view real GDP can sit either side of LRAS in the short run, but returns to it as wages adjust ({{lesson:3.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Keynesian view."
+        },
+        {
+          "type": "definition",
+          "term": "Keynesian AS curve",
+          "statement": "An aggregate supply curve with three sections: horizontal at low real GDP, where spare capacity lets output rise with no rise in the price level; upward sloping as output nears full employment and bottlenecks raise costs; and vertical at full-employment output, where real GDP cannot rise further.",
+          "plain": "Idle resources: output grows without inflation. None left: it can't."
+        },
+        {
+          "type": "text",
+          "text": "1. Horizontal. In a recession many workers and machines are idle, so firms use them without paying more. Sticky wages stop the price level falling."
+        },
+        {
+          "type": "text",
+          "text": "2. Upward sloping. Near full employment, firms compete for the remaining skilled workers and materials. These bottlenecks raise costs, so more output needs a higher price level."
+        },
+        {
+          "type": "text",
+          "text": "3. Vertical. At full-employment output, Yfe, all factors of production are in use, so extra spending only raises the price level."
+        },
+        {
+          "type": "definition",
+          "term": "deflationary gap",
+          "statement": "The situation in which real GDP is below potential (full employment) output because aggregate demand is too low, so there is spare capacity and cyclical unemployment; also called a recessionary gap.",
+          "plain": "The economy produces less than it could, and jobs are lost."
+        },
+        {
+          "type": "definition",
+          "term": "inflationary gap",
+          "statement": "The situation in which real GDP is above potential (full employment) output because aggregate demand is high, so resources are used beyond their normal capacity and there is upward pressure on the average price level.",
+          "plain": "The economy runs too hot, pushing prices up."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-keynesian-as",
+          "alt": "The Keynesian aggregate supply curve with a deflationary gap. Vertical axis: average price level. Horizontal axis: real GDP. The Keynesian AS curve has three sections: horizontal at low real GDP, labelled spare capacity; then sloping upward ever more steeply, labelled bottlenecks; then vertical at full-employment output Yfe, labelled full capacity. AD meets AS on its horizontal section at price level P1 and real GDP Y1, well below Yfe. A two-way arrow from Y1 to Yfe, just above the real GDP axis, is labelled deflationary gap.",
+          "caption": "Keynesian AS: horizontal, upward sloping, then vertical at Yfe. AD meets it on the horizontal section, leaving a deflationary gap from Y₁ to Yfe."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: AS horizontal, then curving up, then vertical at Yfe. Draw AD crossing the flat section, mark $P_1$ and $Y_1$, and label $Y_1$ to Yfe."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-gaps",
+          "alt": "Output gaps in the monetarist/new classical model. Vertical axis: average price level. Horizontal axis: real GDP. The long-run aggregate supply curve LRAS is vertical at potential output Yp. SRAS slopes up and crosses LRAS. AD1 meets SRAS to the left of LRAS, at price level P1 and real GDP Y1, below Yp: the two-way arrow from Y1 to Yp, just above the real GDP axis, is labelled deflationary gap. AD2 lies to the right of AD1 and meets SRAS to the right of LRAS, at the higher price level P2 and real GDP Y2, above Yp: the two-way arrow from Yp to Y2 is labelled inflationary gap.",
+          "caption": "Monetarist/new classical model: AD₁ leaves a deflationary gap (Y₁ below Yp); AD₂ an inflationary gap (Y₂ above Yp)."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: LRAS vertical at Yp and an upward-sloping SRAS crossing it. AD₁ meeting SRAS left of LRAS gives the deflationary gap $Y_1$ to Yp; AD₂ meeting it on the right gives the inflationary gap Yp to $Y_2$."
+        },
+        {
+          "type": "text",
+          "text": "A gap is a distance along the real GDP axis: the [[output-gap|output gap]] ({{lesson:3.2}}). Real GDP can pass Yp in the short run (overtime, extra shifts) but never Yfe on a Keynesian AS, so draw inflationary gaps on the LRAS diagram. Whether gaps close on their own: {{lesson:3.5}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-deflationary-gap",
+          "question": "Using an AD/AS diagram, explain what is meant by a deflationary gap. [4]",
+          "steps": [
+            "Draw the Keynesian AS figure with Yfe, AD on the horizontal section, $P_1$, $Y_1$ and the gap labelled.",
+            "Then say where real GDP is, why, and what it means for resources and jobs."
+          ],
+          "answer": "A deflationary gap exists when real GDP is below potential (full employment) output because aggregate demand is too low. On the Keynesian diagram, AD meets AS on its horizontal section at real GDP $Y_1$, below full-employment output Yfe. The gap is the distance from $Y_1$ to Yfe along the real GDP axis. There is spare capacity: workers and machines are idle, so there is cyclical unemployment. AD meeting SRAS to the left of a vertical LRAS shows the same gap.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "real GDP below potential output because AD is low; AD meets AS below Yfe; gap is Y1 to Yfe; spare capacity and cyclical unemployment",
+            "requires": [
+              "below",
+              [
+                "potential",
+                "full employment"
+              ],
+              "aggregate demand is too low",
+              "Yfe",
+              "spare capacity",
+              "cyclical unemployment"
+            ],
+            "forbids": [
+              "price level is falling",
+              "real GDP is above"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-keynes-section",
+          "prompt": "In the Keynesian AS figure, AD shifts a little to the right but still meets AS on its horizontal section. What happens?",
+          "hint": "On the horizontal section, firms use idle resources without higher costs.",
+          "options": [
+            {
+              "text": "real GDP rises and the average price level stays at P₁",
+              "correct": true
+            },
+            {
+              "text": "the price level rises and real GDP stays at Y₁",
+              "correct": false
+            },
+            {
+              "text": "real GDP and the price level rise by the same percentage",
+              "correct": false
+            },
+            {
+              "text": "real GDP rises beyond Yfe",
+              "correct": false
+            }
+          ],
+          "explain": "With spare capacity, extra spending is met by more output at the same price level. Real GDP never passes Yfe.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP rises and the average price level stays at P₁"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gap-table",
+          "prompt": "The table gives real GDP and potential output for three economies, each in billions of its own currency. Which has an inflationary gap?\n\n$\\begin{array}{l|c|c} \\text{Economy} & \\text{Real GDP} & \\text{Potential output} \\\\ \\hline \\text{Arvelia} & 410 & 400 \\\\ \\text{Bontara} & 355 & 380 \\\\ \\text{Corvesh} & 500 & 500 \\end{array}$",
+          "hint": "Which side of potential output is each economy on?",
+          "options": [
+            {
+              "text": "Arvelia",
+              "correct": true
+            },
+            {
+              "text": "Bontara",
+              "correct": false
+            },
+            {
+              "text": "Corvesh",
+              "correct": false
+            },
+            {
+              "text": "none of them, because a gap needs a falling real GDP",
+              "correct": false
+            }
+          ],
+          "explain": "Arvelia is above potential: an inflationary gap. Bontara has a deflationary gap; Corvesh is at full employment. A gap needs no fall in real GDP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Arvelia"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lras-why",
+          "prompt": "Why is the LRAS curve vertical in the monetarist/new classical view?",
+          "hint": "What happens to firms' costs in the long run when the price level rises?",
+          "options": [
+            {
+              "text": "wages and costs catch up with prices, so firms gain nothing by producing more",
+              "correct": true
+            },
+            {
+              "text": "the government fixes real output at potential output",
+              "correct": false
+            },
+            {
+              "text": "unemployment is zero at potential output",
+              "correct": false
+            },
+            {
+              "text": "firms cannot raise prices in the long run",
+              "correct": false
+            }
+          ],
+          "explain": "With costs in line with prices, real profit per unit is unchanged, so output is set by factors and technology. Unemployment at potential output is the natural rate, not zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wages and costs catch up with prices, so firms gain nothing by producing more"
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-run-shifts",
+      "heading": "What shifts LRAS and Keynesian AS",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country opens a deep-water port and trains thousands of engineers. Next month's prices don't change, but what the economy can produce does."
+        },
+        {
+          "type": "text",
+          "text": "Anything that raises the quantity or quality of factors of production, or how well they are combined, raises potential output: LRAS shifts right, or the Keynesian AS moves to a higher Yfe."
+        },
+        {
+          "type": "definition",
+          "term": "productivity",
+          "statement": "The output produced per unit of a factor of production in a given time, such as labour productivity, the real output per worker or per hour worked.",
+          "plain": "How much each worker, or each machine, makes."
+        },
+        {
+          "type": "text",
+          "text": "1. Quantity of factors: more workers (population growth, immigration, later retirement), more [[capital|capital]] from investment in machines and [[infrastructure|infrastructure]], or new natural resources."
+        },
+        {
+          "type": "text",
+          "text": "2. Quality of factors: education, training and health raise workers' skills and productivity ([[human-capital|human capital]]); newer machines are better capital."
+        },
+        {
+          "type": "text",
+          "text": "3. Technology: new methods let the same workers and capital make more, such as automated warehouses."
+        },
+        {
+          "type": "text",
+          "text": "4. Efficiency: less waste, as competition pushes firms to cut costs, better management and workers moving to jobs where they are most productive."
+        },
+        {
+          "type": "text",
+          "text": "5. Institutions: secure [[property-rights|property rights]], courts that enforce contracts, honest officials, sound banks and simple rules for starting a firm give people confidence to invest."
+        },
+        {
+          "type": "text",
+          "text": "Policies aimed at these are [[supply-side-policies|supply-side policies]] ({{lesson:3.18}})."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-lras-shift",
+          "alt": "An increase in long-run aggregate supply. Vertical axis: average price level. Horizontal axis: real GDP. LRAS1 is vertical at potential output Yp1. An arrow shows it shifting right to LRAS2, vertical at the higher potential output Yp2. The economy can now produce more real GDP at full employment.",
+          "caption": "Higher potential output: LRAS₁ shifts right to LRAS₂, from Yp₁ to Yp₂."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-keynesian-shift",
+          "alt": "An increase in Keynesian aggregate supply. Vertical axis: average price level. Horizontal axis: real GDP. AS1 is a Keynesian AS curve: horizontal at low real GDP, then sloping upward, then vertical at full-employment output Yfe1. AS2 has the same horizontal section but slopes upward further to the right and becomes vertical at the higher full-employment output Yfe2. An arrow between the vertical sections shows AS shifting right from AS1 to AS2.",
+          "caption": "The Keynesian version: AS₁ shifts right to AS₂, and full-employment output rises from Yfe₁ to Yfe₂."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: LRAS₁ vertical at Yp₁, LRAS₂ further right at Yp₂, with an arrow. For the Keynesian version, AS₂ shares AS₁'s horizontal section but becomes vertical at the higher Yfe₂."
+        },
+        {
+          "type": "text",
+          "text": "Chain: firms train their workers, so each worker produces more per hour, so potential output rises and LRAS shifts right."
+        },
+        {
+          "type": "text",
+          "text": "Dearer oil shifts SRAS left but adds or removes no workers, machines or skills, so LRAS is usually drawn unchanged. Cheap power from new wind farms can shift both right."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-property-rights",
+          "question": "Using an AD/AS diagram, explain how stronger protection of property rights could increase a country's potential output. [4]",
+          "steps": [
+            "Draw LRAS₁ at Yp₁ shifting right to LRAS₂ at Yp₂, with labelled axes.",
+            "Then the chain: institutions, investment, factors of production, potential output."
+          ],
+          "answer": "When property rights are secure, owners expect to keep the returns from investing, so they invest more in capital and start more businesses. This raises the quantity and quality of factors of production and how efficiently they are used. So potential output rises: LRAS shifts right from LRAS₁ at Yp₁ to LRAS₂ at Yp₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "secure property rights let owners keep returns, so investment rises; more and better factors used more efficiently; potential output rises; LRAS shifts right from Yp1 to Yp2",
+            "requires": [
+              [
+                "invest more",
+                "more investment"
+              ],
+              "quantity and quality",
+              "potential output",
+              "shifts right",
+              "Yp₂"
+            ],
+            "forbids": [
+              "SRAS shifts",
+              "AD shifts"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ageing",
+          "question": "Explain why an ageing population could shift a country's LRAS curve to the left. [4]",
+          "steps": [
+            "Which factor of production changes? Link it to potential output, then say what could offset it."
+          ],
+          "answer": "As the population ages, more people retire and fewer young people start work, so the quantity of labour, a factor of production, falls. With fewer workers the economy can produce less when its resources are fully used, so potential output falls and LRAS shifts left. Rising productivity can offset this.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ageing means more retire and fewer join, so the quantity of labour falls, potential output falls and LRAS shifts left unless productivity offsets it",
+            "requires": [
+              "retire",
+              "quantity of labour",
+              "potential output falls",
+              "shifts left",
+              "productivity"
+            ],
+            "forbids": [
+              "SRAS shifts left",
+              "AD shifts left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lras-figure",
+          "prompt": "The LRAS figure shows LRAS₁ shifting to LRAS₂ in Talvia. Which event could cause this?",
+          "hint": "LRAS moves when what the economy can produce changes, not when spending or one cost changes.",
+          "options": [
+            {
+              "text": "a new law lets firms enforce contracts in court within weeks",
+              "correct": true
+            },
+            {
+              "text": "lower interest rates raise consumer spending",
+              "correct": false
+            },
+            {
+              "text": "world prices of imported steel rise",
+              "correct": false
+            },
+            {
+              "text": "the average price level rises",
+              "correct": false
+            }
+          ],
+          "explain": "Faster contract enforcement is a better institution, so firms invest more and potential output rises. Spending shifts AD, dearer steel shifts SRAS, and the price level doesn't move a vertical LRAS.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a new law lets firms enforce contracts in court within weeks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to evaluate ways to raise potential output. Marking: {{lesson:5.2}} and {{lesson:5.3}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Short run versus long run. A cost shock shifts SRAS within months and may reverse; a new port or school system takes years to raise potential output."
+        },
+        {
+          "type": "text",
+          "text": "2. Size, cost and stakeholders. Training and infrastructure raise productivity only if well used, public spending has an opportunity cost, and new technology can make some workers' skills obsolete."
+        },
+        {
+          "type": "text",
+          "text": "Germany. Its Skilled Immigration Act, in force from 1 March 2020, opened jobs to non-EU workers with recognised vocational qualifications, not only graduates, to add skilled labour as the workforce ages."
+        },
+        {
+          "type": "text",
+          "text": "Kenya. M-Pesa, a mobile-phone money service launched in 2007, lets people pay and save without a bank branch. A 2016 study in Science estimated that access to it lifted about 194,000 households, 2% of the total, out of poverty, partly by helping women move from farming into business."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-potential-output",
+          "question": "Using real-world examples, discuss whether increasing the number of workers is the most effective way for a country to raise its potential output. [15]",
+          "steps": [
+            "Plan. Define potential output; draw LRAS shifting right. Analysis: more workers raise the quantity of labour; compare quality, technology, institutions.",
+            "Examples: Germany (2020), Kenya's M-Pesa. Evaluation: total output versus output per worker, time lags, cost. Top band (13–15): developed examples, balanced evaluation, a justified judgement."
+          ],
+          "answer": "Evaluation paragraph: more workers raise potential output, as Germany's Skilled Immigration Act of 2020 aimed to by adding to the quantity of labour where firms reported shortages. However, extra workers raise total output more than output per worker, and the gain depends on recognised qualifications and enough capital. Technology can raise output per worker instead: in Kenya, M-Pesa helped people move into more productive work and was estimated to have lifted about 194,000 households out of poverty. (Top band: real-world examples supporting balanced evaluation.)\n\nJudgement: On balance, adding workers is a quick way to raise potential output when firms face shortages, but not the most effective on its own: higher productivity from training, technology and better institutions raises output per worker, which matters more for living standards. (Top band: a judgement supported by the evaluation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more workers raise potential output (Germany 2020) but total more than per worker and depends on recognition and capital; technology raises output per worker (M-Pesa); judgement: quick but not most effective alone",
+            "requires": [
+              "Skilled Immigration Act",
+              "quantity of labour",
+              "output per worker",
+              "M-Pesa",
+              "productivity",
+              [
+                "on balance",
+                "On balance"
+              ]
+            ],
+            "forbids": [
+              "always raises living standards",
+              "SRAS shifts"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p2g-norvania",
+          "question": "Extract: \"Since 2024 Norvania has spent heavily on rural roads and broadband. Exporters say delivery times have halved. Private investment has not changed, and interest on the extra debt is rising.\"\n\nUsing the extract and your economic knowledge, discuss whether this spending will raise Norvania's potential output. [15]",
+          "steps": [
+            "Paper 2 (g): plan, one evaluation paragraph quoting the extract, then the judgement."
+          ],
+          "answer": "Plan: define potential output. Diagram: LRAS shifts right from Yp₁ to Yp₂. Analysis: roads and broadband are infrastructure, so firms move goods and information at lower cost. The spending also raises AD, but that is not potential output. Evaluation: evidence both ways, time lags, opportunity cost, stakeholders.\n\nEvaluation paragraph: the extract says delivery times have halved, so rural firms move goods more cheaply, productivity may rise and LRAS shift right. However, private investment has not changed: firms are not yet adding capital to use the new links, so the gain may be small or slow. Meanwhile, interest on the extra debt is rising, an opportunity cost, since that money cannot fund schools or health care that also raise potential output. Exporters gain; future taxpayers pay. (Top band: the extract supports balanced evaluation.)\n\nJudgement: the spending will probably raise potential output in the long run, but by less than the halved delivery times suggest unless private investment follows. (Top band: a judgement supported by the extract.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan: LRAS right, infrastructure raises productivity, AD effect is not potential output; evidence: delivery times halved versus flat private investment and rising debt interest (opportunity cost); stakeholders; judgement: modest long-run rise unless private investment follows",
+            "requires": [
+              "Plan",
+              "potential output",
+              "LRAS",
+              [
+                "infrastructure",
+                "Infrastructure"
+              ],
+              "delivery times have halved",
+              "private investment has not changed",
+              "interest on the extra debt",
+              "opportunity cost",
+              "Judgement",
+              "long run"
+            ],
+            "forbids": [
+              "always shifts LRAS",
+              "raises AD, so potential output",
+              "SRAS shifts right"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-model",
+          "prompt": "Two governments raise spending by the same amount.\n\n$\\begin{array}{l|c|c|c} \\text{Economy} & \\text{Unemployment (\\%)} & \\text{Natural rate (\\%)} & \\text{Capacity in use (\\%)} \\\\ \\hline \\text{Elmara} & 11 & 5 & 68 \\\\ \\text{Dovrik} & 5 & 5 & 97 \\end{array}$\n\nWhere is real GDP likely to rise most, with the smallest rise in the price level?",
+          "hint": "Where does each sit on a Keynesian AS?",
+          "options": [
+            {
+              "text": "Elmara: it has spare capacity and cyclical unemployment",
+              "correct": true
+            },
+            {
+              "text": "Dovrik: its firms use nearly all their capacity",
+              "correct": false
+            },
+            {
+              "text": "both equally: the rise in spending is the same",
+              "correct": false
+            },
+            {
+              "text": "Dovrik: its unemployment is lower",
+              "correct": false
+            }
+          ],
+          "explain": "Elmara is on the horizontal section, so output rises with little inflation; Dovrik is at Yfe, so prices mostly rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Elmara: it has spare capacity and cyclical unemployment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Shifts: SRAS shifts when costs of factors of production (wages, raw materials, energy, imported inputs) or indirect taxes change; a change in the average price level is a movement along it. LRAS or Keynesian AS shifts when the quantity or quality of factors, technology, efficiency or institutions change."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: output gaps (monetarist/new classical). Axes Average price level and Real GDP; LRAS vertical at potential output Yp, SRAS, AD. AD meeting SRAS left of Yp gives a deflationary gap, right of Yp an inflationary gap, measured along the real GDP axis."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: Keynesian AS. Axes Average price level and Real GDP; horizontal with spare capacity, upward sloping as bottlenecks raise costs, vertical at full-employment output Yfe. AD meeting AS below Yfe leaves a deflationary gap."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Full employment means unemployment is at the natural rate, with no cyclical unemployment, not zero unemployment."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Shifting SRAS when the price level changes. That is a movement along SRAS; changes in costs or indirect taxes shift it.",
+    "Shifting LRAS after a cost shock such as dearer oil. Costs shift SRAS; LRAS shifts with factors, technology, efficiency or institutions.",
+    "Confusing a deflationary gap with deflation. The gap is real GDP below potential output; deflation is a falling price level.",
+    "Drawing the Keynesian AS as one straight line. It is horizontal, then upward sloping, then vertical at Yfe.",
+    "Labelling AD/AS axes \"Price\" and \"Quantity\". Use \"Average price level\" and \"Real GDP\"."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an AD/AS diagram, explain\" (4 marks): a diagram or an explanation alone earns at most 2; both earn 3–4. For a rise in potential output, the diagram marks need LRAS shifting right with the new Yp marked; AD and SRAS are optional.",
+    "Paper 1 (a) (10 marks): explain both causes when the question names two. Mark schemes have capped answers that cover only one at 6 marks.",
+    "Mark schemes usually accept the Keynesian AS or the LRAS/SRAS model. On a Keynesian AS, AD must not cross the horizontal section if the price level must change, or the vertical section if real GDP must change."
+  ],
+  "readingMinutes": 31
+}

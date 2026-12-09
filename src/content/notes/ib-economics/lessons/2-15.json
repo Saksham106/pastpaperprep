@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "2.15",
+  "slug": "correcting-externalities-and-managing-common-resources",
+  "title": "Correcting externalities and managing common resources",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Governments correct externalities with prices (taxes, subsidies, [[tradable-permits|tradable permits]]), rules, information and their own provision; shared resources also need cooperation. You'll draw each policy and judge which works best, and for whom.",
+  "goals": [
+    {
+      "text": "Explain how Pigouvian and [[carbon-tax|carbon taxes]] correct negative externalities, and draw their diagrams.",
+      "bullets": [
+        "2.8.6",
+        "2.8.D3"
+      ]
+    },
+    {
+      "text": "Explain how tradable permits cap emissions at the lowest cost.",
+      "bullets": [
+        "2.8.6"
+      ]
+    },
+    {
+      "text": "Use diagrams to show how regulation, education and subsidies move output towards the social optimum, and explain government provision.",
+      "bullets": [
+        "2.8.6",
+        "2.8.D3"
+      ]
+    },
+    {
+      "text": "Explain how international agreements and [[collective-self-governance|collective self-governance]] manage shared resources.",
+      "bullets": [
+        "2.8.6"
+      ]
+    },
+    {
+      "text": "Evaluate each policy: measuring the [[externality|externality]], how well it works and who gains or loses.",
+      "bullets": [
+        "2.8.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.2",
+    "2.9",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14"
+  ],
+  "papers": [
+    "P1",
+    "P3"
+  ],
+  "synonyms": [
+    "pigouvian tax diagram",
+    "carbon tax vs tradable permits",
+    "cap and trade",
+    "government responses to externalities",
+    "how to correct a negative externality",
+    "collective self-governance Ostrom"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-msc-mpc",
+      "prompt": "A chemical plant's waste harms people downstream. How does [[marginal-social-cost|marginal social cost (MSC)]] compare with [[marginal-private-cost|marginal private cost (MPC)]]?",
+      "hint": "Social cost adds the cost to third parties to the firm's own cost.",
+      "options": [
+        {
+          "text": "MSC lies above MPC by the external cost per unit",
+          "correct": true
+        },
+        {
+          "text": "MSC lies below MPC, because society gains from the output",
+          "correct": false
+        },
+        {
+          "text": "MSC equals MPC, because the firm pays all of its costs",
+          "correct": false
+        }
+      ],
+      "explain": "MSC = MPC + external cost per unit, so the free market overproduces. Revise it in {{lesson:2.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "MSC lies above MPC by the external cost per unit"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cpr",
+      "prompt": "Anyone can fish a lake, and each catch leaves fewer fish. What is the fish stock?",
+      "hint": "Can people be kept out? Does one person's use leave less for others?",
+      "options": [
+        {
+          "text": "a common pool resource: rivalrous and non-excludable",
+          "correct": true
+        },
+        {
+          "text": "a public good: non-rivalrous and non-excludable",
+          "correct": false
+        },
+        {
+          "text": "a private good: rivalrous and excludable",
+          "correct": false
+        }
+      ],
+      "explain": "Non-excludable but rivalrous, so it is overused. Revise it in {{lesson:2.14}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a common pool resource: rivalrous and non-excludable"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-tax-shift",
+      "prompt": "A tax of 3 euros is put on every unit of a good. How does the supply curve move?",
+      "hint": "The tax is a cost added to every unit sold.",
+      "options": [
+        {
+          "text": "it shifts vertically up by 3 euros",
+          "correct": true
+        },
+        {
+          "text": "it shifts to the left by 3 units",
+          "correct": false
+        },
+        {
+          "text": "it stays put, and demand shifts left",
+          "correct": false
+        }
+      ],
+      "explain": "Firms need 3 euros more per unit to supply it. Revise it in {{lesson:2.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it shifts vertically up by 3 euros"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "taxes",
+      "heading": "Pigouvian and carbon taxes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cement works covers a town in dust. Residents pay for the cleaning, but the firm's costs never show it."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:2.12}}, a [[negative-externality-of-production|negative externality of production]] put marginal social cost (MSC) above marginal private cost (MPC), so the market overproduces. Every response below tries to move output to the social optimum, where [[marginal-social-benefit|marginal social benefit (MSB)]] equals MSC."
+        },
+        {
+          "type": "definition",
+          "term": "Pigouvian tax",
+          "statement": "An [[indirect-tax|indirect tax]] on a good whose production or consumption creates a negative externality, set equal to the external cost per unit at the socially optimum output, so the externality is internalised and output falls to the socially optimum level.",
+          "plain": "Make the polluter pay, on every unit, for the harm it does to others."
+        },
+        {
+          "type": "text",
+          "text": "The tax raises the firm's cost on every unit, so supply shifts vertically up by the tax. Set equal to the external cost, MPC + tax lies on MSC: the firm faces the full social cost."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-pigouvian-tax",
+          "alt": "Pigouvian tax on a negative production externality. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Demand D = MPB = MSB slopes down. Supply S = MPC slopes up. MSC lies parallel above MPC; the vertical gap is the external cost per unit. An arrow labelled tax shows supply shifting up by a tax equal to that gap, so MPC + tax is the same line as MSC. The free market is where S = MPC meets D, at price Pm and quantity Qm. After the tax the market settles where MSC meets MSB, at the higher price P* and the smaller quantity Q*, the social optimum. Shaded triangle a lies between Q* and Qm, between MSC above and MSB below, with its point at the social optimum: it is the welfare loss the tax removes.",
+          "caption": "A Pigouvian tax equal to the external cost moves output from Qm to Q*."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes \"Price, costs, benefits\" and \"Quantity\". Draw D = MPB = MSB, S = MPC, and MSC parallel above MPC. Mark Pm and Qm."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw an arrow up from MPC to MSC, labelled tax, and mark P* and Q* where MSC meets MSB."
+        },
+        {
+          "type": "text",
+          "text": "3. Shade the [[welfare-loss|welfare loss]] triangle between Q* and Qm, pointing to the social optimum: the tax removes it."
+        },
+        {
+          "type": "text",
+          "text": "The chain: costs rise, so supply shifts up, so the price rises to P*, so quantity demanded falls to Q*. Pollution falls and the government gains revenue."
+        },
+        {
+          "type": "definition",
+          "term": "carbon tax",
+          "statement": "A tax on the carbon dioxide released when fossil fuels are burned, charged per tonne emitted or on each fuel's carbon content, to reduce the negative externalities of greenhouse gas emissions; it is a type of Pigouvian tax.",
+          "plain": "The more carbon a fuel releases, the more tax its user pays."
+        },
+        {
+          "type": "text",
+          "text": "Because it charges emissions, not output, firms can also switch to cleaner fuels, which cuts pollution with little loss of output."
+        },
+        {
+          "type": "text",
+          "text": "A carbon tax may be set below the estimated external cost. Then output falls to Q₂ but stays above Q*."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-carbon-tax",
+          "alt": "Carbon tax on a polluting industry. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Demand D = MPB = MSB slopes down. Supply S1 = MPC slopes up and meets D at price P1 and quantity Q1, the free-market outcome. MSC lies parallel above MPC and meets D at Q*, the social optimum. The carbon tax is smaller than the external cost per unit, so S2 = MPC + tax lies between S1 and MSC; an arrow shows supply shifting up. S2 meets D at the higher price P2 and the quantity Q2, between Q* and Q1. Shaded area c lies between Q2 and Q1, between MSC above and D = MPB = MSB below: it is the welfare loss the tax removes. Shaded triangle b lies between Q* and Q2, between MSC above and D = MPB = MSB below, with its point at the social optimum: it is the welfare loss that remains.",
+          "caption": "A carbon tax below the external cost: output falls from Q₁ to Q₂, not all the way to Q*."
+        },
+        {
+          "type": "text",
+          "text": "To draw it, place S₂ = MPC + tax between S₁ and MSC. Area c, between Q₂ and Q₁, is the welfare loss removed; triangle b, between Q* and Q₂, is what remains."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-pigouvian",
+          "question": "Using a diagram, explain how a Pigouvian tax on fertiliser production could bring the market to the socially optimum output. [4]",
+          "steps": [
+            "Draw the externality diagram with Pm, Qm, P*, Q* and the tax arrow, then write the chain. Either alone earns at most 2 marks; both earn 3–4."
+          ],
+          "answer": "Fertiliser run-off pollutes rivers, an external cost producers ignore, so MSC lies above MPC and the market produces Qm, more than Q*. A Pigouvian tax equal to the external cost per unit raises costs, so supply shifts vertically up onto MSC. The price rises from Pm to P*, so quantity demanded falls to Q*, where MSB = MSC, and the welfare loss is removed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external cost so MSC above MPC and Qm > Q*; tax equal to external cost per unit shifts S vertically up onto MSC; price rises to P*, quantity demanded falls to Q* where MSB = MSC; welfare loss removed",
+            "requires": [
+              "external cost",
+              "MSC lies above MPC",
+              "equal to the external cost per unit",
+              [
+                "vertically up",
+                "shifts up"
+              ],
+              "P*",
+              "quantity demanded falls",
+              "MSB = MSC",
+              "welfare loss"
+            ],
+            "forbids": [
+              "demand falls",
+              "demand shifts",
+              "MSC shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-area",
+          "prompt": "In the carbon tax figure, which area shows the welfare loss that remains after the tax?",
+          "hint": "Welfare loss lies between the quantity now produced and the social optimum.",
+          "options": [
+            {
+              "text": "area b",
+              "correct": true
+            },
+            {
+              "text": "area c",
+              "correct": false
+            },
+            {
+              "text": "areas b and c",
+              "correct": false
+            },
+            {
+              "text": "no area, because a carbon tax corrects the whole externality",
+              "correct": false
+            }
+          ],
+          "explain": "Output falls only to Q₂, above Q*, so triangle b remains. Area c is the loss the tax removed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "area b"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-switch",
+          "prompt": "A carbon tax hits electricity generators, which can switch some output to cleaner fuels. Demand for electricity is price inelastic. What is most likely?",
+          "hint": "What is taxed: units of electricity, or tonnes of carbon dioxide?",
+          "options": [
+            {
+              "text": "emissions fall by a larger percentage than electricity output",
+              "correct": true
+            },
+            {
+              "text": "output and emissions fall by the same percentage",
+              "correct": false
+            },
+            {
+              "text": "output falls sharply, because demand is inelastic",
+              "correct": false
+            }
+          ],
+          "explain": "Switching to cleaner fuels cuts emissions per unit, while inelastic demand means quantity falls only a little.",
+          "verify": {
+            "kind": "choice",
+            "truth": "emissions fall by a larger percentage than electricity output"
+          }
+        }
+      ]
+    },
+    {
+      "id": "permits",
+      "heading": "Tradable permits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government wants emissions halved but doesn't know which factories can cut cheaply. Permits let the factories reveal it."
+        },
+        {
+          "type": "definition",
+          "term": "tradable permits",
+          "statement": "Permits to emit a set quantity of pollution, issued by a government or international body up to a cap on total emissions, which firms can buy and sell in a market for permits.",
+          "plain": "Cap the total pollution, then let firms trade the right to pollute."
+        },
+        {
+          "type": "text",
+          "text": "1. Cap: the authority sets total emissions and issues that many permits, free or by auction."
+        },
+        {
+          "type": "text",
+          "text": "2. Comply: each firm needs a permit for every tonne it emits, or it is fined."
+        },
+        {
+          "type": "text",
+          "text": "3. Trade: firms that can cut cheaply cut more and sell spare permits; firms for which cutting is costly buy them. So the cap is met at the lowest total cost."
+        },
+        {
+          "type": "text",
+          "text": "4. Tighten: a falling cap cuts emissions further."
+        },
+        {
+          "type": "text",
+          "text": "The cap fixes permit supply, so it is vertical. A lower cap shifts supply left and raises the permit price, so firms cut more."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-permits",
+          "alt": "Market for tradable permits. Vertical axis: price of permits. Horizontal axis: quantity of permits. Demand for permits D slopes down. Supply of permits S1 is vertical at the cap Q1, because the government fixes the number of permits; D meets S1 at price P1. An arrow shows the cap being cut, shifting supply left to the vertical S2 at the smaller quantity Q2. D meets S2 at the higher price P2.",
+          "caption": "Cutting the cap shifts permit supply left and raises the price of permits."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: axes \"Price of permits\" and \"Quantity of permits\", D sloping down, S₁ vertical at the cap Q₁, then S₂ at the lower cap Q₂ with an arrow and the higher price P₂."
+        },
+        {
+          "type": "text",
+          "text": "Permits on the externality diagram. Each tonne emitted needs a permit, so the permit price is a cost per unit emitted, and S = MPC shifts up to MPC + permit price. With the cap at the socially optimal level of emissions, output falls to Q*, as in the Pigouvian tax figure."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: copy the Pigouvian tax figure but label the arrow permit price. A 10-mark permits answer can draw both diagrams."
+        },
+        {
+          "type": "example",
+          "id": "ex-permits-10",
+          "question": "Explain how a cap-and-trade scheme for sulfur dioxide could cut the external costs of coal-fired power stations. [10]",
+          "steps": [
+            "Plan, then one analysis paragraph and the conclusion in full.",
+            "Top band (9–10): theory fully explained, terms used throughout, diagram explained."
+          ],
+          "answer": "Plan: define tradable permits; draw the permit market and MPC + permit price on the externality diagram; explain cap, trade and emissions.\n\nAnalysis paragraph: Sulfur dioxide causes acid rain, an external cost, so MSC lies above MPC. The government caps total emissions and issues permits up to the cap. A station that can fit filters cheaply cuts emissions and sells spare permits; one for which cutting is costly buys them. Each tonne now costs the permit price, so S = MPC shifts up to MPC + permit price; with the cap at the socially optimal emissions, output falls to Q*. (Top band: theory fully explained, terms used correctly.)\n\nConclusion: emissions fall to the cap at the lowest total cost, and a falling cap cuts them further. (Top band: follows from the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan; paragraph: external cost so MSC above MPC; cap and permits; cheap cutters sell spare permits, costly cutters buy; permit price is a cost per tonne so S = MPC shifts up to MPC + permit price, cap at the optimum gives Q*; conclusion: lowest total cost, lower cap over time",
+            "requires": [
+              "Plan",
+              "external cost",
+              "MSC lies above MPC",
+              "caps total emissions",
+              "sells spare permits",
+              "buys them",
+              "MPC + permit price",
+              "Q*",
+              "lowest total cost",
+              "Conclusion"
+            ],
+            "forbids": [
+              "demand falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-permit-seller",
+          "prompt": "The permit price is 40 euros per tonne. Which firm will cut extra emissions and sell permits?\n\n$\\begin{array}{l|c} \\text{Firm} & \\text{Cost of cutting one more tonne (euros)} \\\\ \\hline \\text{Alder Steel} & 25 \\\\ \\text{Birch Paper} & 70 \\end{array}$",
+          "hint": "Compare each firm's cost of cutting a tonne with what a permit sells for.",
+          "options": [
+            {
+              "text": "Alder Steel, because cutting a tonne costs it less than a permit sells for",
+              "correct": true
+            },
+            {
+              "text": "Birch Paper, because cutting a tonne costs it more than a permit sells for",
+              "correct": false
+            },
+            {
+              "text": "neither, because the cap fixes each firm's emissions",
+              "correct": false
+            }
+          ],
+          "explain": "Alder cuts for 25 euros and sells the permit for 40. Birch would pay 70 to cut, so it buys at 40 instead.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Alder Steel, because cutting a tonne costs it less than a permit sells for"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-permit-saving",
+          "prompt": "Using the table, Alder Steel cuts one more tonne instead of Birch Paper. By how many euros does the total cost of meeting the cap fall?",
+          "hint": "Emissions are the same either way. Compare each firm's cost of that cut.",
+          "answer": {
+            "value": 45,
+            "tolerance": 0
+          },
+          "explain": "70 − 25 = 45 euros: trading moves cuts to the cheapest cutter.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "70 - 25",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "regulation-education",
+      "heading": "Legislation, regulation and education",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One city bans old diesel cars; another runs adverts on what exhaust does to children's lungs. Both want cleaner air."
+        },
+        {
+          "type": "text",
+          "text": "Legislation and regulation are rules backed by law, often [[command-and-control-regulation|command and control regulation]] ({{lesson:2.9}}): emission limits, bans, required technology and limits on output, such as fishing quotas."
+        },
+        {
+          "type": "text",
+          "text": "A legal limit at Q*, where MSB = MSC, stops firms producing more, so the price rises along demand to P*."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-regulation",
+          "alt": "Legal limit on output in a market with a negative production externality. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Demand D = MPB = MSB slopes down; supply S = MPC slopes up; MSC lies parallel above MPC. The free market is where S = MPC meets D, at price Pm and quantity Qm. A vertical line labelled legal limit stands at Q*, the quantity where MSC meets MSB. Firms may not sell more than Q*, so the quantity falls from Qm to Q* and the price rises along D from Pm to P*, the price at the social optimum.",
+          "caption": "A legal limit at Q* holds output at the social optimum."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: the externality diagram as for the tax, then a vertical line labelled legal limit at Q*, and P* where it meets D."
+        },
+        {
+          "type": "text",
+          "text": "Regulation is simple and certain, which matters for dangerous pollutants. But it raises no revenue, enforcement is costly, and firms have no reason to beat the limit."
+        },
+        {
+          "type": "text",
+          "text": "Education creates awareness of harm. For a [[negative-externality-of-consumption|negative externality of consumption]], such as heavy drinking (a [[demerit-good|demerit good]]), [[marginal-private-benefit|marginal private benefit (MPB)]] lies above MSB. Once people learn the harm, they value the good less, so demand shifts left towards MSB."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-education",
+          "alt": "Education campaign in a market with a negative consumption externality. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Supply S = MPC = MSC slopes up. Demand D1 = MPB1 slopes down and meets S at price P1 and quantity Q1, the free-market outcome. MSB lies parallel below MPB1; the gap is the external cost per unit. An arrow shows the campaign shifting demand left from MPB1 to MPB2, drawn on the same line as MSB. MPB2 meets S at the lower price P2 and the smaller quantity Q*, the social optimum.",
+          "caption": "An education campaign shifts demand from MPB₁ towards MSB, so quantity falls from Q₁ towards Q*."
+        },
+        {
+          "type": "text",
+          "text": "To draw it: S = MPC = MSC, D₁ = MPB₁ and MSB below it; mark P₁, Q₁. Shift demand left to MPB₂ with an arrow; if the campaign fully works, MPB₂ lies on MSB, at P₂ and Q*."
+        },
+        {
+          "type": "text",
+          "text": "Education is cheap, but habits change slowly, so its effect is uncertain. For a [[merit-good|merit good]], information shifts MPB right ({{lesson:2.13}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-education",
+          "question": "Using a diagram, explain how a government campaign about the harm of heavy drinking could reduce a negative externality of consumption. [4]",
+          "steps": [
+            "Draw S = MPC = MSC, D₁ = MPB₁ and MSB below it, with Q₁, Q* and the demand shift; then write the chain."
+          ],
+          "answer": "Heavy drinking causes external costs, such as violence and hospital care, so MSB lies below MPB and the market consumes Q₁, more than Q*. The campaign shows drinkers the harm, so they value alcohol less and demand shifts left to MPB₂. Quantity falls from Q₁ towards Q*. If it fully works, MPB₂ lies on MSB and the welfare loss is removed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external costs so MSB below MPB, Q1 > Q*; campaign lowers valuation, demand shifts left; quantity falls towards Q*; full success puts MPB2 on MSB",
+            "requires": [
+              "external costs",
+              "MSB lies below MPB",
+              "value alcohol less",
+              "demand shifts left",
+              "Q*",
+              "welfare loss"
+            ],
+            "forbids": [
+              "supply shifts",
+              "MSB shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-education-figure",
+          "prompt": "In the education figure, what does the campaign change?",
+          "hint": "Who changes behaviour: buyers or sellers?",
+          "options": [
+            {
+              "text": "demand shifts left, because consumers value the good less",
+              "correct": true
+            },
+            {
+              "text": "supply shifts left, because firms' costs rise",
+              "correct": false
+            },
+            {
+              "text": "quantity demanded falls along D₁, because the price rises",
+              "correct": false
+            },
+            {
+              "text": "MSB shifts right until it meets MPB₁",
+              "correct": false
+            }
+          ],
+          "explain": "The campaign changes how much buyers value the good, so MPB shifts left. Nothing raises costs, and the price falls.",
+          "verify": {
+            "kind": "choice",
+            "truth": "demand shifts left, because consumers value the good less"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-rule",
+          "prompt": "One factory dumps a chemical that harms people even in tiny amounts into a river. Which response fits best?",
+          "hint": "How much of it is acceptable, and could anyone trade?",
+          "options": [
+            {
+              "text": "a ban on dumping it, enforced with inspections and fines",
+              "correct": true
+            },
+            {
+              "text": "tradable permits for the chemical",
+              "correct": false
+            },
+            {
+              "text": "an education campaign for the factory's customers",
+              "correct": false
+            }
+          ],
+          "explain": "When the safe level is near zero, a ban gives certainty. Permits need several firms to trade, and education works slowly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a ban on dumping it, enforced with inspections and fines"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subsidies-provision",
+      "heading": "Subsidies and government provision",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Insulating a home cuts its owner's bills and everyone's emissions. Owners count only their own savings, so too few insulate."
+        },
+        {
+          "type": "text",
+          "text": "For a [[positive-externality-of-consumption|positive externality of consumption]], MSB lies above MPB, so the market underproduces ({{lesson:2.13}}). A [[subsidy|subsidy]] to producers lowers their costs, so supply shifts vertically down. If it equals the external benefit per unit, output rises from Q₁ to Q*, where MSB = MSC."
+        },
+        {
+          "type": "figure",
+          "id": "2-15-subsidy",
+          "alt": "Subsidy for a good with a positive consumption externality. Vertical axis: price, costs and benefits. Horizontal axis: quantity. Demand D = MPB slopes down. MSB lies parallel above it; the gap is the external benefit per unit. Supply S1 = MPC = MSC slopes up and meets D at price P1 and quantity Q1, the free-market outcome. The subsidy equals the external benefit per unit, so supply shifts down by that amount to S2 = MPC − subsidy, shown by an arrow. S2 meets D at the lower price P2 and the larger quantity Q*, the same quantity where MSB meets MSC: the social optimum. Shaded triangle a lies between Q1 and Q*, between MSB above and MSC below, with its point at the social optimum: it is the welfare loss the subsidy removes.",
+          "caption": "A subsidy equal to the external benefit raises output from Q₁ to Q*."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw D = MPB, MSB above it and S₁ = MPC = MSC. Mark P₁ and Q₁."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw S₂ = MPC − subsidy below S₁, the gap equal to MSB − MPB, with an arrow down. Mark P₂ and Q* where S₂ meets D."
+        },
+        {
+          "type": "text",
+          "text": "3. Shade triangle a, between Q₁ and Q* and between MSB and MSC: the welfare loss removed."
+        },
+        {
+          "type": "text",
+          "text": "Subsidising a clean substitute, such as solar panels, also shifts demand away from a polluting good. For a [[positive-externality-of-production|positive externality of production]], a subsidy lowers MPC towards MSC."
+        },
+        {
+          "type": "text",
+          "text": "With [[direct-provision|direct provision]], the government supplies the good, often free: vaccinations, schooling, parks. Consumption rises towards or past Q*, paid for by taxpayers."
+        },
+        {
+          "type": "text",
+          "text": "Limits: public money has an opportunity cost, the right subsidy is hard to measure, and subsidies are hard to remove."
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-subsidy",
+          "question": "Using a diagram, explain how a subsidy for home insulation could correct a positive externality of consumption. [4]",
+          "steps": [
+            "Draw D = MPB, MSB above it, S₁ and S₂ with P₁, Q₁, P₂, Q* and the arrow down; then write the chain."
+          ],
+          "answer": "Insulation cuts emissions, so others gain: MSB lies above MPB and the market produces only Q₁, less than Q*. A subsidy lowers producers' costs, so supply shifts vertically down from S₁ to S₂. The price falls from P₁ to P₂, so quantity demanded rises to Q*. With the subsidy equal to the external benefit per unit, MSB = MSC at Q*, and the welfare loss is removed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external benefit so MSB above MPB, Q1 < Q*; subsidy lowers costs, S shifts vertically down; price falls, quantity demanded rises to Q*; subsidy equal to external benefit per unit gives MSB = MSC",
+            "requires": [
+              "MSB lies above MPB",
+              "lowers producers' costs",
+              [
+                "vertically down",
+                "shifts down"
+              ],
+              "quantity demanded rises",
+              "external benefit per unit",
+              "MSB = MSC"
+            ],
+            "forbids": [
+              "demand rises",
+              "demand shifts",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-subsidy-size",
+          "prompt": "In the subsidy figure, how large must the subsidy per unit be for output to reach Q*?",
+          "hint": "Look at the vertical gap the arrow covers.",
+          "options": [
+            {
+              "text": "equal to the external benefit per unit, the gap between MSB and MPB",
+              "correct": true
+            },
+            {
+              "text": "equal to the fall in price, from P₁ to P₂",
+              "correct": false
+            },
+            {
+              "text": "large enough to make the good free",
+              "correct": false
+            }
+          ],
+          "explain": "Supply must shift down by the full external benefit. The price falls by less than the subsidy, so P₁ − P₂ is too small.",
+          "verify": {
+            "kind": "choice",
+            "truth": "equal to the external benefit per unit, the gap between MSB and MPB"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cooperation",
+      "heading": "International agreements and collective self-governance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Carbon dioxide from one country warms the whole planet. No single government can fix that."
+        },
+        {
+          "type": "text",
+          "text": "Some externalities and [[common-pool-resource|common pool resources]] cross borders: the atmosphere, oceans, migrating fish ({{lesson:2.14}}). A country that cuts emissions bears all the cost but gets only part of the benefit, so each waits for others: a global [[tragedy-of-the-commons|tragedy of the commons]]."
+        },
+        {
+          "type": "text",
+          "text": "International agreements set shared limits and timetables. The Montreal Protocol (1987) targeted the chemicals that damage the ozone layer; a 2023 UN-backed assessment found nearly 99% of them phased out and the ozone layer on track to recover."
+        },
+        {
+          "type": "text",
+          "text": "Limits: no world government can fine a country, monitoring is hard, countries can leave, and poorer countries argue that richer ones should cut first."
+        },
+        {
+          "type": "definition",
+          "term": "collective self-governance",
+          "statement": "The management of a common pool resource by the community that uses it, through rules its members agree, monitor and enforce themselves with sanctions, instead of control by the government or private ownership.",
+          "plain": "The users of a shared resource make and police their own rules."
+        },
+        {
+          "type": "text",
+          "text": "Elinor Ostrom (Nobel prize in economics, 2009) showed such communities can manage resources for centuries. It works best when the group is clearly bounded, users make the rules and watch each other, and penalties start small."
+        },
+        {
+          "type": "text",
+          "text": "In Valencia, Spain, the Water Tribunal, eight farmers elected by the irrigators, has settled disputes over water from the Turia river for centuries."
+        },
+        {
+          "type": "check",
+          "id": "check-best-response-table",
+          "prompt": "Which pair of responses fits these cases best?\n\n$\\begin{array}{l|l} \\text{Case} & \\text{Details} \\\\ \\hline \\text{X} & \\text{40 families share grazing land and meet weekly} \\\\ \\text{Y} & \\text{30 countries fish one ocean stock} \\end{array}$",
+          "hint": "Who can make and enforce the rules in each case?",
+          "options": [
+            {
+              "text": "X collective self-governance; Y an international agreement",
+              "correct": true
+            },
+            {
+              "text": "X an international agreement; Y collective self-governance",
+              "correct": false
+            },
+            {
+              "text": "X and Y both need a ban by one national government",
+              "correct": false
+            }
+          ],
+          "explain": "A small group that meets often can police its own rules. A stock shared by many countries is beyond one government, so it needs an agreement.",
+          "verify": {
+            "kind": "choice",
+            "truth": "X collective self-governance; Y an international agreement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) asks you to evaluate a policy. How it is marked: {{lesson:5.2}}."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, Paper 3 (b) asks you to recommend one policy, using data from a text.",
+          "lesson": "5.4"
+        },
+        {
+          "type": "text",
+          "text": "Measuring the externality. Harm to health and the climate has no market price, and estimates differ widely. Too low a tax leaves welfare loss; too high cuts output below Q*."
+        },
+        {
+          "type": "text",
+          "text": "Effectiveness. With [[price-inelastic|price inelastic]] demand (fuel), a tax cuts quantity little in the short run. Firms may move abroad, so pollution shifts rather than falls."
+        },
+        {
+          "type": "text",
+          "text": "[[stakeholder|Stakeholders]]. Consumers pay more, and energy taxes take a larger share of low incomes. Polluting firms and their workers lose sales and jobs. The government gains tax and permit revenue but pays for subsidies. Third parties gain."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Policy} & \\text{Strength} & \\text{Limitation} \\\\ \\hline \\text{Pigouvian or carbon tax} & \\text{revenue; firms choose how to cut} & \\text{external cost hard to measure} \\\\ \\text{Tradable permits} & \\text{emissions certain; lowest cost} & \\text{price uncertain} \\\\ \\text{Regulation} & \\text{simple and certain} & \\text{costly to enforce} \\\\ \\text{Education} & \\text{cheap} & \\text{slow and uncertain} \\\\ \\text{Subsidy or provision} & \\text{raises use of merit goods} & \\text{opportunity cost} \\\\ \\text{Agreements} & \\text{reach shared resources} & \\text{hard to enforce} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Sweden introduced a carbon tax in 1991 at 250 kronor per tonne of carbon dioxide and has raised it many times; industry in the EU permit scheme is exempt. Emissions were about 26% lower in 2017 than in 1990; Sweden's 2019 report to the UN climate convention credits mainly the energy and carbon taxes and earlier investment in carbon-free electricity and district heating."
+        },
+        {
+          "type": "text",
+          "text": "The EU Emissions Trading System has capped emissions from power stations and industry since 2005. After the 2008 crisis a surplus of permits lowered their price and weakened the incentive to cut, until a reserve began removing surplus permits in 2019."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-permits-15",
+          "question": "Using real-world examples, discuss whether tradable permits are a better way than a carbon tax to cut a country's carbon emissions. [15]",
+          "steps": [
+            "Plan the answer; write one evaluation paragraph and the judgement in full.",
+            "Top band (13–15): theory with a diagram, developed examples, balanced evaluation, supported judgement."
+          ],
+          "answer": "Plan: define both; diagrams of the permit market and a carbon tax; both raise MPC towards MSC; examples: EU Emissions Trading System, Sweden; evaluate certainty, measurement, stakeholders, time.\n\nEvaluation paragraph: Permits fix the quantity of emissions, which a tax cannot, but only a tight cap gives a strong price. In the EU Emissions Trading System, a surplus after 2008 lowered the permit price until a reserve removed permits from 2019. A carbon tax, as in Sweden since 1991, gives firms a known price for planning investment, but the government must guess the external cost, and with price inelastic demand for fuel, emissions fall slowly at first. Both weigh most on low-income households. (Top band: examples developed to support balanced evaluation.)\n\nJudgement: permits are the better tool when a firm limit on emissions matters most and the cap keeps falling; a tax is better when price certainty drives investment or the market is too small for trading. Sweden uses both. (Top band: a judgement with its conditions.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan; paragraph: permits fix quantity, EU ETS surplus after 2008 until reserve 2019; tax known price (Sweden 1991), external cost guessed, inelastic demand; regressive; judgement with conditions",
+            "requires": [
+              "Plan",
+              "fix the quantity",
+              "Emissions Trading System",
+              "surplus",
+              "Sweden",
+              "price inelastic",
+              "low-income",
+              "Judgement",
+              "better tool when"
+            ],
+            "forbids": [
+              "demand falls",
+              "permits always",
+              "tax always"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p3-recommend",
+          "question": "HL, Paper 3 (b) style. Using the extract and economic theory, recommend one policy to cut the pollution from Taluria's tanneries. [10]\n\nExtract: Taluria's twelve tanneries discharge chromium waste into the Selo River. Fish catches downstream have fallen by about a third in five years. The tanneries employ 9,000 workers and export most of their leather to buyers who can switch to other countries' suppliers. The environment ministry has three inspectors.",
+          "steps": [
+            "Plan: pick one policy, the theory behind it and the extract's facts you will use.",
+            "Write the analysis paragraph in full, then the recommendation with its condition."
+          ],
+          "answer": "Plan: recommend a charge per tonne of chromium discharged; theory: negative externality of production, MSC above MPC; extract: export buyers can switch, 9,000 jobs, three inspectors; compare with a ban; limitation: measuring the external cost.\n\nAnalysis paragraph: The waste is a negative externality of production: fishers bear costs the tanneries ignore, so MSC lies above MPC. A charge per tonne prices the discharge, so tanneries cut it by treating waste rather than only cutting output. That matters because foreign buyers can switch, so demand is price elastic, and a tax on leather output could cost many of the 9,000 jobs. A ban is simpler but hard to enforce with three inspectors; a charge also needs metering, but its revenue can pay for meters and a shared treatment plant. (Top band: appropriate policy fully explained, relevant theory, text used correctly.)\n\nRecommendation: a charge on each tonne of chromium discharged, with the revenue funding a shared treatment plant. The limitation is measuring the external cost, so the charge should start moderate and rise if catches don't recover. (Top band: balanced evaluation supporting the recommendation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan; paragraph: negative production externality MSC above MPC; charge per tonne on discharge not output; price elastic export demand, 9,000 jobs; ban hard with three inspectors, charge revenue pays for metering; recommendation: charge per tonne, revenue to treatment plant, measurement limitation",
+            "requires": [
+              "Plan",
+              "Recommendation",
+              "negative externality of production",
+              "MSC lies above MPC",
+              "per tonne",
+              "price elastic",
+              "9,000 jobs",
+              "three inspectors",
+              "measuring the external cost"
+            ],
+            "forbids": [
+              "demand falls"
+            ]
+          },
+          "level": "AHL"
+        },
+        {
+          "type": "check",
+          "id": "check-eval-measure",
+          "prompt": "Three studies estimate the external cost of one tonne of a pollutant. A government sets a tax of 55 euros per tonne. Which statement evaluates the tax best?\n\n$\\begin{array}{l|c} \\text{Study} & \\text{External cost per tonne (euros)} \\\\ \\hline \\text{A} & 20 \\\\ \\text{B} & 55 \\\\ \\text{C} & 90 \\end{array}$",
+          "hint": "Where does output end up if the tax is below the true external cost?",
+          "options": [
+            {
+              "text": "if the true cost is 90 euros, output stays above the social optimum and some welfare loss remains",
+              "correct": true
+            },
+            {
+              "text": "the tax removes all welfare loss, because it equals the middle estimate",
+              "correct": false
+            },
+            {
+              "text": "if the true cost is 20 euros, output stays above the social optimum",
+              "correct": false
+            }
+          ],
+          "explain": "Too low a tax leaves output above Q*; at 20 euros it would overshoot.",
+          "verify": {
+            "kind": "choice",
+            "truth": "if the true cost is 90 euros, output stays above the social optimum and some welfare loss remains"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-eval-stakeholder",
+          "prompt": "A carbon tax raises household energy bills. Which group loses the most as a share of income?\n\n$\\begin{array}{l|c|c} \\text{Household group} & \\text{Monthly income (euros)} & \\text{Extra energy cost (euros)} \\\\ \\hline \\text{Low income} & 1200 & 24 \\\\ \\text{Middle income} & 3000 & 36 \\\\ \\text{High income} & 7500 & 60 \\end{array}$",
+          "hint": "Divide each extra cost by the income.",
+          "options": [
+            {
+              "text": "low-income households, at 2% of income",
+              "correct": true
+            },
+            {
+              "text": "high-income households, because they pay the most in euros",
+              "correct": false
+            },
+            {
+              "text": "all three groups lose the same share",
+              "correct": false
+            }
+          ],
+          "explain": "24 ÷ 1,200 = 2%, 36 ÷ 3,000 = 1.2% and 60 ÷ 7,500 = 0.8%. The tax is regressive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "low-income households, at 2% of income"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: Pigouvian tax on a negative production externality. Axes \"Price, costs, benefits\" and \"Quantity\"; D = MPB = MSB, S = MPC, MSC parallel above MPC. A tax equal to the external cost per unit shifts supply up onto MSC, so output falls from Qm to Q*."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tradable permits: a cap fixes total emissions and firms buy and sell permits, so the cap is met at the lowest total cost. Diagram: axes \"Price of permits\" and \"Quantity of permits\"; supply vertical at the cap; a lower cap raises the permit price."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A carbon tax fixes the price of emitting and leaves emissions uncertain; tradable permits fix emissions and leave the permit price uncertain."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: subsidy for a positive consumption externality. Axes \"Price, costs, benefits\" and \"Quantity\"; D = MPB, MSB parallel above it, S = MPC = MSC. A subsidy equal to the external benefit per unit shifts supply down, so output rises from Q₁ to Q*."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Shifting MSC or demand for a Pigouvian tax. The tax is a cost to firms, so supply (MPC) shifts vertically up; MSC doesn't move.",
+    "Defining tradable permits as \"permits firms can trade\". Two marks need the cap on total pollution and the buying and selling.",
+    "Saying a policy \"stops pollution\". It aims at the social optimum, where MSB = MSC, which usually still has some pollution.",
+    "Drawing a subsidy to producers as a shift in demand. It shifts supply down; an education campaign, by contrast, shifts demand."
+  ],
+  "examTips": [
+    "\"Using a diagram, explain\" a policy (4 marks): draw the externality diagram with the shift arrow, the market quantity and Q*, then write the chain. Either alone earns at most 2 marks.",
+    "Paper 1 (b) (15 marks): weigh the policy against an alternative, develop a real-world example (country, scheme, year) and judge when it works best. See {{lesson:5.2}}.",
+    "HL: Paper 3 (b) \"Recommend\" (10 marks): choose one policy and support it with the text's data. Mark schemes have rewarded only the best of several listed policies unless they are compared or shown to work together."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.5",
+  "slug": "macroeconomic-equilibrium",
+  "title": "Macroeconomic equilibrium",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[macroeconomic-equilibrium|Macroeconomic equilibrium]] is where AD meets AS, setting output and the price level. Monetarist/new classical economists argue that wages adjust until output returns to [[potential-output|potential output]]; Keynesians argue that sticky wages can keep output below [[full-employment|full employment]] for years.",
+  "goals": [
+    {
+      "text": "Explain short-run equilibrium, and draw how a shift in AD or SRAS changes the [[average-price-level|average price level]] and [[real-gdp|real GDP]].",
+      "bullets": [
+        "3.2.6",
+        "3.2.D3"
+      ]
+    },
+    {
+      "text": "Draw monetarist/new classical long-run equilibrium, and explain why unemployment is then at its [[natural-rate-of-unemployment|natural rate]].",
+      "bullets": [
+        "3.2.6",
+        "3.2.D3"
+      ]
+    },
+    {
+      "text": "Explain, with diagrams, how [[automatic-adjustment|automatic adjustment]] closes deflationary and [[inflationary-gap|inflationary gaps]].",
+      "bullets": [
+        "3.2.6",
+        "3.2.D3"
+      ]
+    },
+    {
+      "text": "Explain, with a Keynesian AS diagram, why a [[deflationary-gap|deflationary gap]] can persist.",
+      "bullets": [
+        "3.2.7",
+        "3.2.D3"
+      ]
+    },
+    {
+      "text": "Compare the assumptions and policy implications of the two models, and evaluate which fits an economy.",
+      "bullets": [
+        "3.2.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "AD/AS equilibrium",
+    "long-run equilibrium",
+    "self-correcting economy",
+    "Keynesian vs monetarist",
+    "sticky wages",
+    "recessionary gap persists"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ad-left",
+      "prompt": "Which of these shifts the AD curve to the left?",
+      "hint": "A change in the average price level moves along AD; a change in costs moves SRAS.",
+      "options": [
+        {
+          "text": "a fall in business confidence",
+          "correct": true
+        },
+        {
+          "text": "a rise in the average price level",
+          "correct": false
+        },
+        {
+          "text": "a rise in money wages",
+          "correct": false
+        },
+        {
+          "text": "a fall in interest rates",
+          "correct": false
+        }
+      ],
+      "explain": "Lower confidence cuts investment, part of AD. Price changes move along AD; wages shift SRAS. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a fall in business confidence"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lras-vertical",
+      "prompt": "Why is LRAS vertical in the monetarist/new classical model?",
+      "hint": "What limits how much an economy can produce?",
+      "options": [
+        {
+          "text": "long-run output depends on the quantity and quality of factors of production, not on the price level",
+          "correct": true
+        },
+        {
+          "text": "firms cannot raise their prices in the long run",
+          "correct": false
+        },
+        {
+          "text": "the government fixes output at full employment",
+          "correct": false
+        }
+      ],
+      "explain": "A higher price level does not create more workers or machines. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "long-run output depends on the quantity and quality of factors of production, not on the price level"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gap-data",
+      "prompt": "Potential output is 600 billion euros and real GDP is 570 billion euros. What does this show?",
+      "hint": "Compare actual output with potential output.",
+      "options": [
+        {
+          "text": "a deflationary gap of 30 billion euros",
+          "correct": true
+        },
+        {
+          "text": "an inflationary gap of 30 billion euros",
+          "correct": false
+        },
+        {
+          "text": "a fall in potential output of 30 billion euros",
+          "correct": false
+        }
+      ],
+      "explain": "A negative [[output-gap|output gap]]. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a deflationary gap of 30 billion euros"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-run",
+      "heading": "Short-run equilibrium",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Households hear of job losses and spend less, so shops cut prices and output. Where does the economy settle?"
+        },
+        {
+          "type": "definition",
+          "term": "macroeconomic equilibrium",
+          "statement": "The level of real GDP and the average price level at which [[aggregate-demand|aggregate demand (AD)]] equals aggregate supply. In the short run, it is where AD meets [[short-run-aggregate-supply|short-run aggregate supply (SRAS)]].",
+          "plain": "Where total planned spending matches total planned output."
+        },
+        {
+          "type": "text",
+          "text": "Above the equilibrium price level, planned output exceeds planned spending, so unsold stocks build up and firms cut prices and output. Below it, stocks run down and prices rise."
+        },
+        {
+          "type": "text",
+          "text": "Short-run equilibrium can be below, at or above potential output."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-short-run",
+          "alt": "Short-run macroeconomic equilibrium. Vertical axis: average price level. Horizontal axis: real GDP. SRAS slopes upward. AD1 slopes downward and meets SRAS at point A, at price level P1 and real GDP Y1. An arrow shows AD shifting right from AD1 to AD2, which meets SRAS at point B, at the higher price level P2 and the higher real GDP Y2. Dotted lines run from A and B to both axes.",
+          "caption": "Short-run equilibrium at A. AD rises to AD₂, so the economy moves to B: a higher price level and higher real GDP."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: average price level (vertical), real GDP (horizontal)."
+        },
+        {
+          "type": "text",
+          "text": "2. SRAS sloping up and AD₁ sloping down; equilibrium A with dotted lines to P₁ and Y₁."
+        },
+        {
+          "type": "text",
+          "text": "3. AD₂ to the right (arrow); new equilibrium B with dotted lines to P₂ and Y₂."
+        },
+        {
+          "type": "text",
+          "text": "Chain: confidence rises, so investment and AD rise. Spending exceeds output, so firms raise output and prices, moving up along SRAS."
+        },
+        {
+          "type": "text",
+          "text": "Higher wages or oil prices shift SRAS left: the price level rises and real GDP falls. Lower costs shift it right."
+        },
+        {
+          "type": "check",
+          "id": "check-sr-oil",
+          "prompt": "World oil prices jump. In the short run, what happens in an oil-importing economy?",
+          "hint": "Oil is a cost of production. Which curve does a cost change shift?",
+          "options": [
+            {
+              "text": "SRAS shifts left, so the price level rises and real GDP falls",
+              "correct": true
+            },
+            {
+              "text": "AD shifts left, so the price level and real GDP both fall",
+              "correct": false
+            },
+            {
+              "text": "SRAS shifts left, so the price level and real GDP both rise",
+              "correct": false
+            },
+            {
+              "text": "the economy moves along SRAS to a higher price level and higher real GDP",
+              "correct": false
+            }
+          ],
+          "explain": "Higher costs shift SRAS left: up along AD to a higher price level and lower real GDP.",
+          "verify": {
+            "kind": "choice",
+            "truth": "SRAS shifts left, so the price level rises and real GDP falls"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sr-table",
+          "prompt": "The table shows AD and SRAS (real GDP, billion euros). AD then rises by 50 billion euros at every price level. What is the new short-run equilibrium?\n\n$\\begin{array}{c|c|c} \\text{Average price level} & \\text{AD} & \\text{SRAS} \\\\ \\hline 100 & 520 & 420 \\\\ 105 & 500 & 450 \\\\ 110 & 480 & 480 \\\\ 115 & 460 & 510 \\\\ 120 & 440 & 540 \\end{array}$",
+          "hint": "Add 50 to every AD value, then find where AD equals SRAS.",
+          "options": [
+            {
+              "text": "a price level of 115 and real GDP of 510 billion euros",
+              "correct": true
+            },
+            {
+              "text": "a price level of 110 and real GDP of 530 billion euros",
+              "correct": false
+            },
+            {
+              "text": "a price level of 110 and real GDP of 480 billion euros",
+              "correct": false
+            },
+            {
+              "text": "a price level of 120 and real GDP of 540 billion euros",
+              "correct": false
+            }
+          ],
+          "explain": "New AD: 570, 550, 530, 510, 490. It equals SRAS only at 115 (both 510).",
+          "verify": {
+            "kind": "choice",
+            "truth": "a price level of 115 and real GDP of 510 billion euros"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sr-confidence",
+          "question": "Using an AD/AS diagram, explain the short-run effect of a fall in consumer confidence on the average price level and real GDP. [4]",
+          "steps": [
+            "Diagram: SRAS, AD₁ and AD₂ to its left (arrow); equilibrium moves down SRAS from P₁, Y₁ to P₂, Y₂.",
+            "Both diagram and explanation earn 3–4."
+          ],
+          "answer": "Households expect lower incomes, so they cut consumption. Consumption is part of AD, so AD shifts left from AD₁ to AD₂. Planned output now exceeds planned spending, so firms cut output and prices, moving down along SRAS. The new equilibrium has a lower average price level P₂ and lower real GDP Y₂.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "confidence falls, consumption falls, AD shifts left, movement down SRAS to lower price level and lower real GDP",
+            "requires": [
+              [
+                "consumption"
+              ],
+              [
+                "shifts left"
+              ],
+              [
+                "along SRAS"
+              ],
+              [
+                "lower average price level"
+              ],
+              [
+                "lower real GDP"
+              ]
+            ],
+            "forbids": [
+              "SRAS shifts",
+              "demand increases"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "long-run",
+      "heading": "Long-run equilibrium and automatic adjustment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After a slump, workers fearing for their jobs accept smaller pay rises. [[monetarist-new-classical-economics|Monetarist/new classical economists]] argue that this is how an economy heals itself."
+        },
+        {
+          "type": "text",
+          "text": "In their model [[long-run-aggregate-supply|LRAS]] is vertical at potential output (Yp) ({{lesson:3.4}}). Long-run equilibrium is where AD, SRAS and LRAS all meet, so real GDP equals Yp."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-long-run",
+          "alt": "Long-run equilibrium in the monetarist/new classical model. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes upward and AD slopes downward. AD, SRAS and LRAS all meet at one point, A, at price level P1 and real GDP Yp. Dotted lines run from A to both axes.",
+          "caption": "Long-run equilibrium: AD, SRAS and LRAS meet at A, at Yp and P₁."
+        },
+        {
+          "type": "definition",
+          "term": "natural rate of unemployment (NRU)",
+          "statement": "The rate of unemployment when the economy is at full employment (potential output): the sum of structural, frictional and seasonal unemployment, with no cyclical (demand-deficient) unemployment.",
+          "plain": "The unemployment left even when the economy produces at its potential."
+        },
+        {
+          "type": "text",
+          "text": "So full employment is not zero unemployment. You meet each type in {{lesson:3.7}}."
+        },
+        {
+          "type": "check",
+          "id": "check-nru-table",
+          "prompt": "The table shows unemployment in Dravonia by type, as % of the labour force. What is the natural rate of unemployment? Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c} \\text{Type} & \\text{\\% of labour force} \\\\ \\hline \\text{Structural} & 3.4 \\\\ \\text{Frictional} & 1.8 \\\\ \\text{Seasonal} & 0.6 \\\\ \\text{Cyclical} & 2.7 \\end{array}$",
+          "hint": "Which type would disappear at potential output?",
+          "answer": {
+            "value": 5.8,
+            "tolerance": 0.05
+          },
+          "explain": "$3.4 + 1.8 + 0.6 = 5.8\\%$. Cyclical unemployment comes from too little AD, so it is left out.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.4 + 1.8 + 0.6",
+            "dp": 1
+          }
+        },
+        {
+          "type": "definition",
+          "term": "automatic adjustment",
+          "statement": "The monetarist/new classical view that, when real GDP moves away from potential output, wages and other factor prices change and shift SRAS until the economy returns to potential output, without government intervention.",
+          "plain": "Left alone, the economy drifts back to full employment as wages adjust."
+        },
+        {
+          "type": "text",
+          "text": "From a deflationary gap. AD falls from AD₁ to AD₂, so the economy moves from A to B, below Yp, with cyclical unemployment."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-adjust-deflationary",
+          "alt": "Automatic adjustment from a deflationary gap in the monetarist/new classical model. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. The economy starts at point A, where AD1, SRAS1 and LRAS meet, at price level P1 and real GDP Yp. An arrow shows AD shifting left from AD1 to AD2, which meets SRAS1 at point B, at the lower price level P2 and real GDP Y2, below Yp: a deflationary gap. A second arrow shows SRAS shifting right from SRAS1 to SRAS2 as wages fall. SRAS2 meets AD2 on LRAS at point C, at real GDP Yp and the lowest price level, P3. Dotted lines run from each point to the axes.",
+          "caption": "AD falls: A to B. Wages fall, SRAS shifts right, and the economy returns to Yp at C, at the lower price level P₃."
+        },
+        {
+          "type": "text",
+          "text": "With many people seeking work, wages fall. Costs fall, so SRAS shifts right to SRAS₂. The economy moves down AD₂ to C: real GDP is back at Yp, unemployment at its natural rate."
+        },
+        {
+          "type": "text",
+          "text": "Drawing: LRAS at Yp; A on LRAS; AD₂ left (arrow) giving B at P₂, Y₂; SRAS₂ right (arrow) giving C at P₃ on LRAS."
+        },
+        {
+          "type": "text",
+          "text": "From an inflationary gap. AD rises: A to B, above Yp. Labour is scarce, so wages rise and SRAS shifts left until the economy is back at Yp at C."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-adjust-inflationary",
+          "alt": "Automatic adjustment from an inflationary gap in the monetarist/new classical model. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. The economy starts at point A, where AD1, SRAS1 and LRAS meet, at price level P1 and real GDP Yp. An arrow shows AD shifting right from AD1 to AD2, which meets SRAS1 at point B, at the higher price level P2 and real GDP Y2, above Yp: an inflationary gap. A second arrow shows SRAS shifting left from SRAS1 to SRAS2 as wages rise. SRAS2 meets AD2 on LRAS at point C, at real GDP Yp and the highest price level, P3. Dotted lines run from each point to the axes.",
+          "caption": "AD rises: A to B. Wages rise, SRAS shifts left, and the economy returns to Yp at C, at the higher price level P₃."
+        },
+        {
+          "type": "text",
+          "text": "Either way real GDP ends at Yp: in this model a change in AD changes only the price level in the long run."
+        },
+        {
+          "type": "check",
+          "id": "check-adjust-chain",
+          "prompt": "A student writes: \"There is a deflationary gap, so unemployment is above the natural rate. So SRAS shifts right and real GDP returns to potential output.\" Which link is missing?",
+          "hint": "What makes SRAS move?",
+          "options": [
+            {
+              "text": "the surplus of workers pushes down wages, which lowers firms' costs",
+              "correct": true
+            },
+            {
+              "text": "the government raises its spending, so AD shifts right",
+              "correct": false
+            },
+            {
+              "text": "the price level rises, so firms supply more",
+              "correct": false
+            },
+            {
+              "text": "LRAS shifts left to meet AD",
+              "correct": false
+            }
+          ],
+          "explain": "SRAS shifts only when costs change. Government spending is intervention.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the surplus of workers pushes down wages, which lowers firms' costs"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-adjust-deflationary",
+          "question": "Using an AD/AS diagram, explain how, in the monetarist/new classical model, an economy returns to potential output after a fall in AD. [4]",
+          "steps": [
+            "Diagram: the deflationary-gap figure with A, B, C and both arrows; AD₂ stays put.",
+            "Diagram or explanation alone earns at most 2; both earn 3–4."
+          ],
+          "answer": "Weak answer (1–2 marks): AD falls from AD₁ to AD₂, so real GDP falls below Yp. Lower prices encourage spending, so AD moves back to AD₁ and the economy returns to A. The commonest wrong answer: a lower price level is a movement along AD₂, not a shift of AD, and nothing in the model moves AD back. With no wage link and no SRAS shift, it is not automatic adjustment.\n\nStrong answer (3–4 marks): a fall in AD from AD₁ to AD₂ moves the economy from A to B: real GDP falls to Y₂, below potential output Yp, a deflationary gap. AD₂ stays where it is. With unemployment above the natural rate, wages fall. Lower costs shift SRAS right from SRAS₁ to SRAS₂. The economy moves along AD₂ to C, where AD₂, SRAS₂ and LRAS meet at Yp and a lower price level P₃.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "weak: AD shifts back to AD1, a price fall is a movement along AD2 not a shift, no wage link, 1-2 marks; strong: AD falls, deflationary gap, AD2 fixed, unemployment above natural rate lowers wages, SRAS shifts right, back to Yp on LRAS at a lower price level, 3-4 marks",
+            "requires": [
+              [
+                "Weak answer"
+              ],
+              [
+                "1–2 marks"
+              ],
+              [
+                "movement along AD₂",
+                "movement along AD2"
+              ],
+              [
+                "Strong answer"
+              ],
+              [
+                "3–4 marks"
+              ],
+              [
+                "deflationary gap"
+              ],
+              [
+                "AD₂ stays",
+                "AD2 stays"
+              ],
+              [
+                "wages fall"
+              ],
+              [
+                "shift SRAS right"
+              ],
+              [
+                "Yp",
+                "potential output"
+              ],
+              [
+                "lower price level"
+              ],
+              [
+                "LRAS"
+              ]
+            ],
+            "forbids": [
+              "LRAS shifts",
+              "SRAS shifts left",
+              "AD shifts back"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-inflationary-10",
+          "question": "Explain how, according to the monetarist/new classical model, an economy with an inflationary gap returns to long-run equilibrium. [10]",
+          "steps": [
+            "Plan. Terms: inflationary gap, potential output, natural rate, automatic adjustment. Diagram: the inflationary-gap figure.",
+            "Chain: AD rises, output above Yp, unemployment below the natural rate, wages rise, SRAS shifts left, output back to Yp at a higher price level.",
+            "Top band (9–10): theory fully explained, terms used throughout, diagram included and fully explained."
+          ],
+          "answer": "Analysis paragraph: Higher government spending shifts AD right to AD₂, so real GDP rises from Yp to Y₂, an inflationary gap. Unemployment falls below the natural rate, so workers bargain for higher money wages, raising firms' costs. SRAS shifts left from SRAS₁ to SRAS₂: the price level rises further and real GDP falls along AD₂. At C, where AD₂, SRAS₂ and LRAS meet, real GDP is back at Yp and the price level is P₃. (Top band: theory fully explained, with the diagram explained step by step.)\n\nConclusion: in this model the rise in AD raised real GDP only in the short run; in the long run it changed only the average price level. (Top band: the question's demand is fully addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "AD rises above Yp; unemployment below natural rate; wages rise; SRAS shifts left; back to Yp at higher price level; long run only prices change",
+            "requires": [
+              [
+                "inflationary gap"
+              ],
+              [
+                "natural rate"
+              ],
+              [
+                "money wages"
+              ],
+              [
+                "SRAS shifts left"
+              ],
+              [
+                "Yp",
+                "potential output"
+              ],
+              [
+                "only the average price level"
+              ]
+            ],
+            "forbids": [
+              "LRAS shifts"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "keynesian",
+      "heading": "Keynesian equilibrium: gaps that persist",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car factory's orders collapse. Its workers are on a three-year pay deal, so it cuts jobs, not wages. [[keynesian-economics|Keynesians]] argue this can keep an economy stuck."
+        },
+        {
+          "type": "text",
+          "text": "Keynesian equilibrium is where AD meets the [[keynesian-as-curve|Keynesian AS curve]] ({{lesson:3.4}}): horizontal with lots of [[spare-capacity|spare capacity]], then upward-sloping, then vertical at full employment output (Yfe)."
+        },
+        {
+          "type": "figure",
+          "id": "3-5-keynesian-equilibrium",
+          "alt": "Keynesian equilibrium at three levels of aggregate demand. Vertical axis: average price level. Horizontal axis: real GDP. The Keynesian AS curve is horizontal at low real GDP, then slopes upward ever more steeply, then is vertical at full-employment output Yfe. AD1 meets AS on its horizontal section at point A, at price level P1 and real GDP Y1, far below Yfe. A two-way arrow from Y1 to Yfe, just above the real GDP axis, is labelled deflationary gap. AD2 meets AS on its upward-sloping section at point B, at the higher price level P2 and real GDP Y2. AD3 meets AS on its vertical section at point C, at the highest price level P3 and real GDP Yfe. Dotted lines run from each point to the axes.",
+          "caption": "Keynesian equilibrium: A on the horizontal section (a deflationary gap), B on the upward-sloping section, C at Yfe."
+        },
+        {
+          "type": "text",
+          "text": "Drawing: Keynesian AS with its three sections and Yfe; AD₁ crossing the horizontal section at A, dotted lines to P₁ and Y₁; a two-way arrow from Y₁ to Yfe labelled \"deflationary gap\"."
+        },
+        {
+          "type": "text",
+          "text": "Why the gap can persist. Keynesians argue that money wages are sticky downwards:"
+        },
+        {
+          "type": "text",
+          "text": "1. Labour contracts fix wages for a year or more."
+        },
+        {
+          "type": "text",
+          "text": "2. Trade unions resist pay cuts."
+        },
+        {
+          "type": "text",
+          "text": "3. A [[minimum-wage|minimum wage]] sets a legal floor."
+        },
+        {
+          "type": "text",
+          "text": "4. Firms avoid pay cuts that hurt morale."
+        },
+        {
+          "type": "text",
+          "text": "So costs do not fall, and nothing shifts AS back towards Yfe: the economy can stay at A, with [[cyclical-unemployment|cyclical unemployment]], for years. Even falling wages would cut incomes, so AD could fall again."
+        },
+        {
+          "type": "text",
+          "text": "On the horizontal section, more AD raises real GDP but not the price level, as idle resources are used. Nearer Yfe, bottlenecks raise costs, so it raises both (B). At Yfe, only the price level (C)."
+        },
+        {
+          "type": "hlNote",
+          "text": "HL: the Keynesian multiplier shows how far real GDP rises after a change in spending.",
+          "lesson": "3.17"
+        },
+        {
+          "type": "check",
+          "id": "check-k-flat",
+          "prompt": "In the Keynesian figure, AD falls slightly from AD₁, and the economy stays on the horizontal section. What happens?",
+          "hint": "Read the price level off the horizontal section.",
+          "options": [
+            {
+              "text": "real GDP falls and the average price level stays at P₁",
+              "correct": true
+            },
+            {
+              "text": "the price level falls and real GDP returns to Yfe",
+              "correct": false
+            },
+            {
+              "text": "AS shifts right, so real GDP returns to Yfe",
+              "correct": false
+            },
+            {
+              "text": "the price level falls and real GDP stays at Y₁",
+              "correct": false
+            }
+          ],
+          "explain": "On the horizontal section prices do not fall, so the whole fall in AD shows up as lower output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "real GDP falls and the average price level stays at P₁"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-keynes-persist",
+          "question": "Using a Keynesian AD/AS diagram, explain why an economy may remain below its full employment level of output. [4]",
+          "steps": [
+            "Diagram: Keynesian AS with its three sections; AD₁ crossing the horizontal section at Y₁; the gap to Yfe labelled. Both diagram and explanation earn 3–4."
+          ],
+          "answer": "Equilibrium is where AD₁ meets the horizontal section of the Keynesian AS curve, at Y₁, below full employment output Yfe: a deflationary gap. Keynesians argue that money wages are sticky downwards, because of labour contracts, trade unions and minimum wage laws. So firms' costs do not fall, and nothing shifts AS to bring output back to Yfe. Unemployed workers spend less, so AD stays low and the gap persists unless something raises AD.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "equilibrium on horizontal section below Yfe; deflationary gap; sticky wages; no shift of AS; AD stays low so gap persists",
+            "requires": [
+              [
+                "horizontal section"
+              ],
+              [
+                "deflationary gap"
+              ],
+              [
+                "sticky"
+              ],
+              [
+                "labour contracts",
+                "trade unions",
+                "minimum wage"
+              ],
+              [
+                "Yfe"
+              ],
+              [
+                "AD stays low"
+              ]
+            ],
+            "forbids": [
+              "SRAS shifts right"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "heading": "Comparing the two models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two economists see the same recession. One says \"wait: wages will adjust\"; the other, \"act: the gap could last\". Their [[economic-model|economic models]] assume different things."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Monetarist/new classical} & \\text{Keynesian} \\\\ \\hline \\text{Wages and prices} & \\text{flexible both ways} & \\text{sticky downwards} \\\\ \\text{Aggregate supply} & \\text{vertical LRAS at Yp} & \\text{flat, rising, vertical at Yfe} \\\\ \\text{After a fall in AD} & \\text{returns to Yp by itself} & \\text{can stay below Yfe} \\\\ \\text{Unemployment} & \\text{back to the natural rate} & \\text{cyclical can last} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "1. Monetarist/new classical implication. A gap closes by itself, and in the long run more AD only raises prices. Keep inflation low and use [[supply-side-policies|supply-side policies]] to shift LRAS ({{lesson:3.18}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Keynesian implication. A gap can last, wasting output and jobs. Raise AD with [[expansionary-fiscal-policy|expansionary fiscal policy]] ({{lesson:3.16}}) or [[expansionary-monetary-policy|expansionary monetary policy]] ({{lesson:3.14}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Common ground. Near full employment, more AD mainly raises the price level. The models disagree on whether, and how fast, recovery comes unaided."
+        },
+        {
+          "type": "examTip",
+          "text": "Present each model as a view: \"monetarist/new classical economists argue that…\". \"The economy always returns to full employment\" states one school's claim as fact."
+        },
+        {
+          "type": "check",
+          "id": "check-policy-implication",
+          "prompt": "An economy is in a deflationary gap. Using the table, which recommendation follows from the monetarist/new classical column?",
+          "hint": "Read the row \"After a fall in AD\".",
+          "options": [
+            {
+              "text": "leave AD alone and let wages and prices adjust",
+              "correct": true
+            },
+            {
+              "text": "raise government spending to shift AD right",
+              "correct": false
+            },
+            {
+              "text": "cut interest rates so AD rises to meet Yfe",
+              "correct": false
+            },
+            {
+              "text": "raise taxes to bring down inflation",
+              "correct": false
+            }
+          ],
+          "explain": "In this model falling wages close the gap. Raising AD is the Keynesian advice; raising taxes would widen the gap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "leave AD alone and let wages and prices adjust"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-models-4",
+          "question": "Explain two differences between the assumptions of the Keynesian and the monetarist/new classical models. [4]",
+          "steps": [
+            "Two differences, each with its implication: 2 marks each."
+          ],
+          "answer": "First, monetarist/new classical economists assume flexible wages, so high unemployment lowers wages and SRAS shifts right. Keynesians assume wages are sticky downwards, so a deflationary gap can persist. Second, the monetarist/new classical model has LRAS vertical at potential output, so in the long run AD changes only the price level. The Keynesian AS has a horizontal section with spare capacity, where more AD raises real GDP, not prices.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flexible vs sticky wages, with implication; vertical LRAS vs Keynesian AS with horizontal section, with implication",
+            "requires": [
+              [
+                "flexible"
+              ],
+              [
+                "sticky"
+              ],
+              [
+                "vertical"
+              ],
+              [
+                "horizontal section"
+              ],
+              [
+                "spare capacity"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What to weigh when judging whether an economy corrects itself. Technique: {{lesson:5.2}} (Paper 1) and {{lesson:5.3}} (Paper 2)."
+        },
+        {
+          "type": "text",
+          "text": "1. Speed and size. Contracts, unions and minimum wages slow wage cuts, so the \"long run\" may take years, most of all in a deep slump."
+        },
+        {
+          "type": "text",
+          "text": "2. Deflation. Falling prices raise the real value of debts, and buyers may wait for lower prices, so AD can fall further ({{lesson:3.8}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Stakeholders. Waiting costs the unemployed income and skills; intervention can raise government debt or, near Yfe, inflation: a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 1, the United States in the 1930s. Unemployment rose from about 3% of the labour force in 1929 to about 25% in 1933, and was still above 14% in 1937, although prices fell sharply."
+        },
+        {
+          "type": "text",
+          "text": "Real-world example 2, Greece. In February 2012 Greece cut its legal minimum wage by 22%, and by 32% for workers under 25. Unemployment still passed a quarter of the labour force in 2013 and was above 15% in 2019, while spending cuts lowered AD."
+        },
+        {
+          "type": "check",
+          "id": "check-eval-table",
+          "prompt": "After the same fall in AD, two economies show these data. Which fits the monetarist/new classical prediction better?\n\n$\\begin{array}{l|c|c|c|c} \\text{Economy} & \\text{Unemployment, year 1 (\\%)} & \\text{Year 2 (\\%)} & \\text{Year 3 (\\%)} & \\text{Money wages, years 1 to 3} \\\\ \\hline \\text{Arvena} & 9.0 & 7.1 & 5.4 & -4\\% \\\\ \\text{Belmar} & 9.2 & 9.0 & 8.9 & +1\\% \\end{array}$",
+          "hint": "Which way should wages move in a deflationary gap?",
+          "options": [
+            {
+              "text": "Arvena, because money wages fell and unemployment fell back without help",
+              "correct": true
+            },
+            {
+              "text": "Belmar, because its unemployment changed less",
+              "correct": false
+            },
+            {
+              "text": "Arvena, because its government must have raised AD",
+              "correct": false
+            },
+            {
+              "text": "both equally, because both started with a deflationary gap",
+              "correct": false
+            }
+          ],
+          "explain": "Falling wages and unemployment fit automatic adjustment; Belmar fits the Keynesian view. The data say nothing about policy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Arvena, because money wages fell and unemployment fell back without help"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Using real-world examples, discuss the extent to which an economy in a deflationary gap will return to full employment without government intervention. [15]",
+          "steps": [
+            "Plan. Terms: deflationary gap, full employment, automatic adjustment, natural rate of unemployment.",
+            "Plan: both models with diagrams; evaluation from speed, gap size, falling prices and the cost of waiting; the US in the 1930s and Greece after 2012.",
+            "Below: one evaluation paragraph, then the judgement. Top band (13–15): theory with diagrams, developed examples, balanced evaluation, a conditional judgement."
+          ],
+          "answer": "Evaluation paragraph: In the monetarist/new classical model, unemployment above the natural rate pushes wages down, so SRAS shifts right and real GDP returns to potential output. In the United States unemployment reached about 25% in 1933 and was still above 14% in 1937, although prices had fallen. Greece cut its minimum wage by 22% in 2012, yet unemployment passed a quarter of the labour force in 2013. Falling wages cut incomes, so AD fell further, as Keynesians predict, though Greek spending cuts also lowered AD. (Top band: examples developed to support the argument; balanced evaluation.)\n\nJudgement: an economy with a small gap and flexible labour markets may return to full employment on its own. When the gap is deep and confidence low, adjustment may take years, and the cost to the unemployed makes intervention to raise AD the stronger case. (Top band: a judgement supported by the analysis, with its conditions.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "monetarist adjustment via falling wages; US 1930s and Greece 2012 show it can be slow; falling wages cut AD; Greek spending cuts confound; judgement depends on gap size and labour market flexibility",
+            "requires": [
+              [
+                "natural rate"
+              ],
+              [
+                "SRAS shifts right"
+              ],
+              [
+                "1933",
+                "United States"
+              ],
+              [
+                "Greece"
+              ],
+              [
+                "minimum wage"
+              ],
+              [
+                "cut incomes",
+                "AD fell further"
+              ],
+              [
+                "may"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "always returns",
+              "never returns"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A Paper 2 (g) answer must use the text. An invented extract:"
+        },
+        {
+          "type": "text",
+          "text": "Text H. Tarsland's timber exports fell sharply last year after a recession in its main trading partner. Real GDP is an estimated 4% below potential output, and unemployment has risen from 5% to 8%. Most workers are on three-year wage agreements signed before the downturn. Consumer confidence is at a ten-year low. The finance minister says the economy \"will correct itself within two years\"; opposition parties want more spending on rail lines."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Drawing on Text H and your own economic knowledge, evaluate whether Tarsland's government should wait for the economy to return to potential output on its own. [15]",
+          "steps": [
+            "Plan: the text's evidence (gap, 8% unemployment, three-year agreements, confidence, exports); both models with diagrams; rail spending raises AD now and may shift LRAS later.",
+            "Below: one evaluation paragraph that quotes the text, then the judgement."
+          ],
+          "answer": "Evaluation paragraph: The minister follows the monetarist/new classical model: unemployment of 8%, against 5% before the downturn, is probably above the natural rate, so wages should fall and SRAS shift right. But the text says most workers are on three-year wage agreements, so wages are sticky downwards and adjustment may take longer than two years. Consumer confidence is at a ten-year low, so consumption may keep AD low, as Keynesians predict. Yet a recovery in the trading partner could raise exports and AD without action. Rail spending would raise AD and could raise potential output, but time lags may delay it past the recovery. (Top band: the text used as evidence; both sides weighed.)\n\nJudgement: with sticky wages and low confidence, waiting is risky, so a moderate rise in spending is justified while the gap is 4% of potential output, scaled back if exports recover first. (Top band: a judgement that follows from the text and the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "text shows deflationary gap, unemployment 8% vs 5%, three-year agreements make wages sticky, low confidence; exports may recover; rail spending with time lags; judgement: moderate spending, review if exports recover",
+            "requires": [
+              [
+                "three-year wage agreements"
+              ],
+              [
+                "sticky"
+              ],
+              [
+                "confidence"
+              ],
+              [
+                "8%"
+              ],
+              [
+                "natural rate"
+              ],
+              [
+                "exports"
+              ],
+              [
+                "time lags"
+              ],
+              [
+                "Judgement"
+              ]
+            ],
+            "forbids": [
+              "always returns"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Monetarist/new classical long-run equilibrium: AD, SRAS and LRAS meet at potential output (Yp), so unemployment is at the natural rate: structural + frictional + seasonal, with no cyclical unemployment."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Keynesian view: money wages are sticky downwards, so equilibrium on the horizontal section of the Keynesian AS can stay below full employment output (Yfe): a deflationary gap can persist unless AD rises."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Automatic adjustment (monetarist/new classical view): in a deflationary gap wages fall, so SRAS shifts right back to Yp at a lower price level; in an inflationary gap wages rise, so SRAS shifts left back to Yp at a higher price level."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: short-run equilibrium, average price level against real GDP, where AD meets SRAS (P₁, Y₁). It can be below, at or above potential output."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing long-run equilibrium with AD and SRAS crossing off LRAS. All three must meet at potential output.",
+    "Closing a gap by shifting AD back. In automatic adjustment AD stays put; SRAS shifts as wages change.",
+    "Shifting SRAS the wrong way: wages fall in a deflationary gap (SRAS right) and rise in an inflationary gap (SRAS left).",
+    "Saying full employment means zero unemployment. At potential output, unemployment is at the natural rate.",
+    "Letting the price level fall when AD falls on the Keynesian AS's horizontal section. Only output falls."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an AD/AS diagram, explain\" (4 marks): label the axes, every curve, Yp or Yfe, and each equilibrium's P and Y, then write the chain. A diagram or an explanation alone earns at most 2.",
+    "Paper 1 (a), \"Explain\" (10 marks): name the model, draw its diagram with the gap, and explain each link (wages, costs, SRAS).",
+    "Paper 1 (b), \"Discuss\" (15 marks): weigh both models with a dated real-world example, and end with a judgement that names its conditions. Technique: {{lesson:5.2}}."
+  ],
+  "readingMinutes": 30
+}

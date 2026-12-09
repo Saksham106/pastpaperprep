@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-economics-2022",
+  "item": "3.14",
+  "slug": "monetary-policy",
+  "title": "Monetary policy",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[monetary-policy|Monetary policy]] is the [[central-bank|central bank]] making borrowing cheaper or dearer to steer aggregate demand. Cheaper loans lift spending in a slump; dearer loans cool a boom and rising prices. You'll draw both, calculate [[real-interest-rate|real interest rates]] and judge when the policy works.",
+  "goals": [
+    {
+      "text": "Explain how a central bank controls the [[money-supply|money supply]] and the cost of borrowing, and the goals it pursues, including [[inflation-targeting|inflation targeting]].",
+      "bullets": [
+        "3.5.1"
+      ]
+    },
+    {
+      "text": "Distinguish real from nominal [[interest-rate|interest rates]], and calculate a [[real-interest-rate|real interest rate]] from data.",
+      "bullets": [
+        "3.5.2",
+        "3.5.C1"
+      ]
+    },
+    {
+      "text": "Use an AD/AS diagram to explain how expansionary and [[contractionary-monetary-policy|contractionary monetary policy]] close deflationary and [[inflationary-gap|inflationary gaps]].",
+      "bullets": [
+        "3.5.3",
+        "3.5.D1"
+      ]
+    },
+    {
+      "text": "Evaluate how well monetary policy supports growth, jobs and stable prices: its strengths and constraints.",
+      "bullets": [
+        "3.5.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.7",
+    "3.8"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "interest rate policy",
+    "central bank interest rates",
+    "real interest rate calculation",
+    "expansionary monetary policy diagram",
+    "contractionary monetary policy",
+    "inflation targeting"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-interest-ad",
+      "prompt": "Banks cut the interest rates on loans. Which components of aggregate demand respond most directly?",
+      "hint": "Who borrows to buy cars, homes and machines?",
+      "options": [
+        {
+          "text": "consumption and investment",
+          "correct": true
+        },
+        {
+          "text": "government spending and exports",
+          "correct": false
+        },
+        {
+          "text": "exports only",
+          "correct": false
+        }
+      ],
+      "explain": "Households borrow to consume and firms to invest. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "consumption and investment"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gap",
+      "prompt": "Real GDP is below potential output. What is this called, and which unemployment comes with it?",
+      "hint": "Below potential means too little AD.",
+      "options": [
+        {
+          "text": "a deflationary gap, with cyclical unemployment",
+          "correct": true
+        },
+        {
+          "text": "an inflationary gap, with cyclical unemployment",
+          "correct": false
+        },
+        {
+          "text": "a deflationary gap, with structural unemployment",
+          "correct": false
+        }
+      ],
+      "explain": "Too little AD leaves a [[deflationary-gap|deflationary gap]] and [[cyclical-unemployment|cyclical unemployment]]. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a deflationary gap, with cyclical unemployment"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "framework",
+      "heading": "What monetary policy is and what it aims for",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Prices rose 8% last year, and the central bank raises interest rates. Why make borrowing dearer on purpose?"
+        },
+        {
+          "type": "definition",
+          "term": "monetary policy",
+          "statement": "The use of interest rates and the money supply by a country's central bank to influence aggregate demand, and so achieve macroeconomic goals such as low and stable [[inflation|inflation]].",
+          "plain": "Cheaper or dearer borrowing to steer spending."
+        },
+        {
+          "type": "definition",
+          "term": "central bank",
+          "statement": "The institution that issues a country's currency, acts as banker to the government and to commercial banks, and carries out monetary policy.",
+          "plain": "The banks' bank."
+        },
+        {
+          "type": "definition",
+          "term": "money supply",
+          "statement": "The total quantity of money in an economy at a point in time: currency (notes and coins) plus deposits in banks.",
+          "plain": "All the cash and bank balances people can spend."
+        },
+        {
+          "type": "text",
+          "text": "The central bank sets a key policy interest rate, and banks' rates on loans and savings tend to follow it. More money in the banking system pushes rates down; less pushes them up."
+        },
+        {
+          "type": "hlNote",
+          "text": "HL adds the central bank's tools and how commercial banks create money.",
+          "lesson": "3.15"
+        },
+        {
+          "type": "text",
+          "text": "Monetary policy and [[fiscal-policy|fiscal policy]] ({{lesson:3.16}}) are the two [[demand-side-policies|demand-side policies]]. In most countries an independent central bank, not the government, runs monetary policy."
+        },
+        {
+          "type": "text",
+          "text": "Its goals:"
+        },
+        {
+          "type": "text",
+          "text": "1. Low and stable inflation, which protects savings and makes planning easier."
+        },
+        {
+          "type": "definition",
+          "term": "inflation targeting",
+          "statement": "A monetary policy framework in which the central bank announces a target rate of inflation, often 2% a year or a band around it, and changes interest rates to keep inflation close to that target.",
+          "plain": "Announce the inflation you aim for, then steer to it."
+        },
+        {
+          "type": "text",
+          "text": "2. Low unemployment: more AD means more output, so cyclical unemployment falls."
+        },
+        {
+          "type": "text",
+          "text": "3. A smoother [[business-cycle|business cycle]]: raise rates in a boom, cut them in a [[recession|recession]]."
+        },
+        {
+          "type": "text",
+          "text": "4. A stable environment for growth: steady demand and low inflation encourage firms to invest."
+        },
+        {
+          "type": "text",
+          "text": "5. External balance: higher rates tend to make the currency [[appreciation|appreciate]]. That can stop a sharp depreciation, but it hurts exporters."
+        },
+        {
+          "type": "text",
+          "text": "Goals can conflict: cutting unemployment can push inflation above target. Inflation-targeting central banks usually give price stability priority when goals conflict."
+        },
+        {
+          "type": "example",
+          "id": "ex-target-expectations",
+          "question": "Explain how an inflation target can help a central bank keep inflation low. [4]",
+          "steps": [
+            "Define the target, then follow it through expectations, wages and prices: one link per sentence."
+          ],
+          "answer": "An inflation target is an announced inflation rate, such as 2% a year, that the central bank commits to reach. If people believe it, they expect inflation of about 2%. Workers then ask for pay rises near that rate, and firms plan similar price rises. So expected inflation becomes actual inflation near the target.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "target announced; people expect about 2%; pay rises and price rises near the target; expectations become actual inflation",
+            "requires": [
+              "announced",
+              "expect",
+              "pay rises",
+              "price rises",
+              "near the target"
+            ],
+            "forbids": [
+              "government sets interest rates"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-target-band",
+          "prompt": "A central bank's target is 2% inflation, with a band of 1 percentage point either side.\n\n$\\begin{array}{l|c|c|c} \\text{Year} & 2023 & 2024 & 2025 \\\\ \\hline \\text{Inflation (\\%)} & 3.4 & 2.6 & 0.7 \\end{array}$\n\nIn which years was inflation inside the band?",
+          "hint": "Work out the band's lowest and highest rates first.",
+          "options": [
+            {
+              "text": "2024 only",
+              "correct": true
+            },
+            {
+              "text": "2024 and 2025",
+              "correct": false
+            },
+            {
+              "text": "2023 and 2024",
+              "correct": false
+            },
+            {
+              "text": "none of the three years",
+              "correct": false
+            }
+          ],
+          "explain": "The band is 1% to 3%: 3.4% is above it and 0.7% below it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2024 only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "real-rates",
+      "heading": "Real versus nominal interest rates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your savings earn 5% a year, but prices rise 3%. Your money buys only about 2% more."
+        },
+        {
+          "type": "text",
+          "text": "The nominal interest rate is the rate stated on a loan or savings account, not adjusted for inflation."
+        },
+        {
+          "type": "definition",
+          "term": "real interest rate",
+          "statement": "The nominal interest rate adjusted for inflation: the nominal rate minus the inflation rate. It measures the real cost of borrowing and the real return on saving.",
+          "plain": "Interest once rising prices are taken into account."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{real interest rate} \\approx \\text{nominal interest rate} - \\text{inflation rate} \\quad \\text{(each in \\% per year, over the same period)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Exams treat it as a straight subtraction. If inflation is above the nominal rate, the real rate is negative: savers lose purchasing power and borrowers repay money worth less."
+        },
+        {
+          "type": "text",
+          "text": "In October 2022 UK consumer price inflation was 11.1% and the Bank of England's Bank Rate was 2.25%: a real interest rate of about −8.9%."
+        },
+        {
+          "type": "example",
+          "id": "ex-real-rate",
+          "question": "In Norland the nominal interest rate on one-year loans is 6.5% and inflation over the year is 2.0%. Calculate the real interest rate. [2]",
+          "steps": [
+            "Real rate $\\approx$ nominal rate $-$ inflation rate $= 6.5 - 2.0$. Write this working: it carries a mark."
+          ],
+          "answer": "$\\text{Real interest rate} = 4.5\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "6.5 - 2.0"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Velaria} & 2023 & 2024 & 2025 \\\\ \\hline \\text{Policy interest rate (\\%)} & 1.0 & 3.5 & 4.0 \\\\ \\text{Inflation (\\%)} & 4.8 & 3.9 & 2.2 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-real-rate-change",
+          "question": "Using the table, calculate the change in Velaria's real interest rate between 2023 and 2025, in percentage points. [2]",
+          "steps": [
+            "2023: $1.0 - 4.8 = -3.8\\%$. 2025: $4.0 - 2.2 = 1.8\\%$.",
+            "Change: $1.8 - (-3.8) = 5.6$. Falling inflation, not just the higher nominal rate, tightened policy."
+          ],
+          "answer": "$\\text{Change in the real interest rate} = 5.6 \\text{ percentage points}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(4.0 - 2.2) - (1.0 - 4.8)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-real-negative",
+          "prompt": "A savings account pays a nominal 1.25% a year, and inflation is 3.5%. Calculate the real interest rate, in %, with its sign.",
+          "hint": "Nominal rate first, then subtract inflation.",
+          "answer": {
+            "value": -2.25,
+            "tolerance": 0
+          },
+          "explain": "$1.25 - 3.5 = -2.25\\%$: the savings lose purchasing power.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.25 - 3.5",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-highest-real",
+          "prompt": "$\\begin{array}{l|c|c} \\text{Country} & \\text{Nominal rate (\\%)} & \\text{Inflation (\\%)} \\\\ \\hline \\text{Arden} & 8.0 & 7.5 \\\\ \\text{Belmont} & 3.0 & 0.5 \\\\ \\text{Carvo} & 5.5 & 4.0 \\\\ \\text{Dunmere} & 1.0 & -1.0 \\end{array}$\n\nIn which country is the real interest rate highest?",
+          "hint": "Subtract inflation from each nominal rate. Watch the sign where prices are falling.",
+          "options": [
+            {
+              "text": "Belmont",
+              "correct": true
+            },
+            {
+              "text": "Arden",
+              "correct": false
+            },
+            {
+              "text": "Dunmere",
+              "correct": false
+            },
+            {
+              "text": "Carvo",
+              "correct": false
+            }
+          ],
+          "explain": "Real rates: Arden 0.5%, Belmont 2.5%, Carvo 1.5%, Dunmere $1.0 - (-1.0) = 2.0\\%$. The highest nominal rate gives the lowest real rate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Belmont"
+          }
+        }
+      ]
+    },
+    {
+      "id": "policy-gaps",
+      "heading": "Expansionary and contractionary monetary policy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a recession the central bank cuts its rate to 1%. How do cheaper loans create jobs?"
+        },
+        {
+          "type": "definition",
+          "term": "expansionary monetary policy",
+          "statement": "A cut in interest rates and/or an increase in the money supply by the central bank to increase aggregate demand, raising real GDP and employment, for example to close a deflationary gap.",
+          "plain": "Cheaper borrowing, so people spend more."
+        },
+        {
+          "type": "text",
+          "text": "Lower rates raise AD through four links:"
+        },
+        {
+          "type": "text",
+          "text": "1. Borrowing is cheaper and saving earns less, so consumption rises."
+        },
+        {
+          "type": "text",
+          "text": "2. Variable-rate mortgage payments fall, so households have more income left to spend and consumption rises."
+        },
+        {
+          "type": "text",
+          "text": "3. Firms' cost of borrowing falls, so more projects pay: investment rises."
+        },
+        {
+          "type": "text",
+          "text": "4. Foreign savers buy less of the currency, so it tends to depreciate: exports get cheaper abroad and net exports rise."
+        },
+        {
+          "type": "text",
+          "text": "So AD shifts right: a shift, not a movement along AD."
+        },
+        {
+          "type": "figure",
+          "id": "3-14-expansionary",
+          "alt": "Expansionary monetary policy closing a deflationary gap. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes up. AD1 meets SRAS to the left of LRAS, at price level P1 and real GDP Y1, below Yp; the two-way arrow from Y1 to Yp, just above the real GDP axis, is labelled deflationary gap. An arrow shows AD shifting right from AD1 to AD2. AD2 meets SRAS where SRAS crosses LRAS, at real GDP Yp and the higher price level P2. Dotted lines run from both equilibria to the axes.",
+          "caption": "Expansionary monetary policy: AD₁ → AD₂ closes the deflationary gap, and the price level rises from P₁ to P₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes average price level and real GDP. Draw LRAS vertical at potential output Yp, and SRAS."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw AD₁ meeting SRAS left of LRAS; mark P₁ and Y₁ with dotted lines. Y₁ to Yp is the deflationary gap."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw AD₂ to the right, with an arrow, meeting SRAS on LRAS; mark P₂ and Yp."
+        },
+        {
+          "type": "text",
+          "text": "Real GDP rises to Yp, cyclical unemployment falls and the price level rises to P₂."
+        },
+        {
+          "type": "text",
+          "text": "In the labour market. Labour is a derived demand, so as firms raise output, the demand for labour shifts right. In a recession wages are slow to fall, so at W₁ firms hire only Q₁ while Q₂ people want work; the shift raises employment to Q₂."
+        },
+        {
+          "type": "figure",
+          "id": "3-14-labour-demand",
+          "alt": "Expansionary monetary policy in the labour market. Vertical axis: wage rate. Horizontal axis: quantity of labour. The supply of labour SL slopes up. The wage is stuck at W1, shown by a dashed horizontal line. The original demand for labour DL1 meets that line at Q1, so firms employ only Q1 while Q2 workers want work at W1; the two-way arrow from Q1 to Q2, just above the quantity axis, is labelled cyclical unemployment. An arrow shows demand for labour rising, so the curve shifts right to DL2, which meets SL at wage W1 and quantity of labour Q2. Employment rises from Q1 to Q2 and that unemployment disappears.",
+          "caption": "Expansionary policy in the labour market: DL₁ → DL₂ raises employment from Q₁ to Q₂ at the wage W₁, removing cyclical unemployment."
+        },
+        {
+          "type": "text",
+          "text": "Draw it: 1. Axes \"Wage rate\" and \"Quantity of labour\". 2. SL, a dashed line at W₁, and Q₂ where they meet. 3. DL₁ meeting the dashed line at Q₁; label Q₁ to Q₂ \"cyclical unemployment\". 4. DL₂ to the right, with an arrow, through W₁ and Q₂."
+        },
+        {
+          "type": "definition",
+          "term": "contractionary monetary policy",
+          "statement": "A rise in interest rates and/or a reduction in the money supply by the central bank to reduce aggregate demand and so lower inflation, for example to close an inflationary gap.",
+          "plain": "Dearer borrowing, so spending slows."
+        },
+        {
+          "type": "text",
+          "text": "Every link reverses, so AD shifts left."
+        },
+        {
+          "type": "figure",
+          "id": "3-14-contractionary",
+          "alt": "Contractionary monetary policy closing an inflationary gap. Vertical axis: average price level. Horizontal axis: real GDP. LRAS is vertical at potential output Yp. SRAS slopes up. AD1 meets SRAS to the right of LRAS, at price level P1 and real GDP Y1, above Yp; the two-way arrow from Yp to Y1, just above the real GDP axis, is labelled inflationary gap. An arrow shows AD shifting left from AD1 to AD2. AD2 meets SRAS where SRAS crosses LRAS, at real GDP Yp and the lower price level P2. Dotted lines run from both equilibria to the axes.",
+          "caption": "Contractionary monetary policy: AD₁ → AD₂ closes the inflationary gap, and the price level is P₂ instead of P₁."
+        },
+        {
+          "type": "text",
+          "text": "1. Same axes, LRAS at Yp and SRAS. Draw AD₁ meeting SRAS right of LRAS; mark P₁ and Y₁. Yp to Y₁ is the inflationary gap."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw AD₂ to the left, with an arrow, meeting SRAS on LRAS; mark P₂ and Yp."
+        },
+        {
+          "type": "text",
+          "text": "In practice prices rarely fall; inflation falls ([[disinflation|disinflation]]), so P₂ is below where prices would otherwise be."
+        },
+        {
+          "type": "figure",
+          "id": "3-14-keynesian",
+          "alt": "Expansionary monetary policy with a Keynesian AS curve in a deep recession. Vertical axis: average price level. Horizontal axis: real GDP. The Keynesian AS curve is horizontal at price level P1 for low real GDP, then slopes upward ever more steeply, and becomes vertical at full-employment output Yfe. AD1 meets AS on its horizontal section at real GDP Y1. An arrow shows AD shifting right from AD1 to AD2, which still meets AS on the horizontal section, at the higher real GDP Y2 and the same price level P1. Real GDP rises and the price level does not change.",
+          "caption": "With spare capacity, AD₁ → AD₂ raises real GDP from Y₁ to Y₂ at the same price level P₁."
+        },
+        {
+          "type": "text",
+          "text": "Keynesian version: in a deep recession AD meets AS on its horizontal section, so real GDP rises with no rise in the price level. To show contractionary policy lowering prices, start AD₁ where AS slopes up."
+        },
+        {
+          "type": "example",
+          "id": "ex-unemployment-10",
+          "question": "Explain how expansionary monetary policy can reduce cyclical unemployment. [10]",
+          "steps": [
+            "Plan: define expansionary monetary policy and cyclical unemployment. Diagram 1: the expansionary AD/AS figure and the chain from lower rates to AD. Diagram 2: the labour market figure, DL₁ → DL₂.",
+            "Diagram 1 with its chain alone answers a 4-mark Paper 2 question. Mark schemes on monetary policy and unemployment have also rewarded diagram 2."
+          ],
+          "answer": "Paragraph (labour market): The central bank cuts interest rates, so consumption and investment rise and AD shifts right from AD₁ to AD₂. Real GDP rises from Y₁ to Yp, so firms need more workers to make the extra output: labour is a derived demand. The demand for labour shifts right from DL₁ to DL₂. At the wage W₁, firms employed only Q₁ while Q₂ people wanted work; now they employ Q₂. Employment rises from Q₁ to Q₂, so cyclical unemployment falls. (9–10 band: theory fully explained, both diagrams fully explained, terms used appropriately.)\n\nConclusion: expansionary monetary policy reduces cyclical unemployment by raising AD and so the derived demand for labour; it cannot cut structural unemployment, which is not caused by too little AD. (9–10 band: the specific demands of the question are addressed.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rate cut raises C and I; AD shifts right, real GDP Y1 to Yp; labour is a derived demand; DL1 to DL2; employment Q1 to Q2 at W1; cyclical unemployment falls; not structural",
+            "requires": [
+              "interest rates",
+              "shifts right",
+              "derived demand",
+              "demand for labour",
+              "DL₂",
+              "Q₁",
+              "Q₂",
+              "cyclical unemployment falls",
+              "Conclusion",
+              "structural"
+            ],
+            "forbids": [
+              "movement along",
+              "supply of labour shifts",
+              "LRAS shifts",
+              "government cuts interest rates"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-diagram-contractionary",
+          "question": "Using an AD/AS diagram, explain how a rise in interest rates could reduce [[demand-pull-inflation|demand-pull inflation]]. [4]",
+          "steps": [
+            "Draw the contractionary figure. Name the cause of the inflation, then write the chain."
+          ],
+          "answer": "Demand-pull inflation is caused by rising AD; here AD₁ is beyond potential output, an inflationary gap. The central bank raises interest rates, so borrowing costs more and saving earns more. Consumption and investment fall, so AD shifts left from AD₁ to AD₂, and real GDP falls from Y₁ to Yp. The price level is P₂ instead of P₁, so the pressure on prices eases and inflation falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inflationary gap; higher rates make borrowing cost more; consumption and investment fall; AD shifts left; real GDP falls to Yp; lower price level, inflation falls",
+            "requires": [
+              "inflationary gap",
+              "borrowing costs more",
+              "consumption",
+              "investment",
+              "shifts left",
+              "price level",
+              "inflation falls"
+            ],
+            "forbids": [
+              "SRAS shifts right",
+              "demand increases",
+              "saving falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-labour-figure",
+          "prompt": "Use the labour market figure. Which change shows expansionary monetary policy reducing cyclical unemployment?",
+          "hint": "Labour is a derived demand. What happens to it when firms raise output?",
+          "options": [
+            {
+              "text": "the demand for labour shifts right, so employment rises from Q₁ to Q₂",
+              "correct": true
+            },
+            {
+              "text": "the supply of labour shifts right, so more people want work at W₁",
+              "correct": false
+            },
+            {
+              "text": "the demand for labour shifts left, so employment falls to Q₁",
+              "correct": false
+            },
+            {
+              "text": "a movement along the supply of labour from Q₁ to Q₂",
+              "correct": false
+            }
+          ],
+          "explain": "Higher AD raises output, so firms demand more labour at every wage: DL₁ → DL₂. A rate cut doesn't change how many people want work, so SL stays put.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the demand for labour shifts right, so employment rises from Q₁ to Q₂"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broken-chain",
+          "prompt": "Which chain of reasoning about a rise in interest rates is complete and correct?",
+          "hint": "Check each link: rates, borrowing, spending, AD, prices.",
+          "options": [
+            {
+              "text": "dearer borrowing, so less consumption and investment, so AD shifts left, so prices rise more slowly",
+              "correct": true
+            },
+            {
+              "text": "dearer borrowing, so SRAS shifts left, so the price level falls",
+              "correct": false
+            },
+            {
+              "text": "better returns on saving, so people save less, so AD shifts left",
+              "correct": false
+            },
+            {
+              "text": "higher rates, so AD shifts left, so unemployment falls",
+              "correct": false
+            }
+          ],
+          "explain": "A leftward SRAS shift raises prices, better returns mean more saving, and lower AD raises unemployment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dearer borrowing, so less consumption and investment, so AD shifts left, so prices rise more slowly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "effectiveness",
+      "heading": "How effective is monetary policy?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop offers sofas at 0% interest, but your job may go. Do you buy?"
+        },
+        {
+          "type": "text",
+          "text": "Strengths, compared with fiscal policy:"
+        },
+        {
+          "type": "text",
+          "text": "1. Incremental: small steps, such as 0.25 percentage points, so the bank can fine-tune."
+        },
+        {
+          "type": "text",
+          "text": "2. Flexible and reversible: a rate change can be undone at the next meeting."
+        },
+        {
+          "type": "text",
+          "text": "3. Short decision lags: the committee meets every few weeks, while fiscal changes need parliament. Effects on spending take longer (constraint 3)."
+        },
+        {
+          "type": "text",
+          "text": "4. Independent, with no new spending: the bank can raise rates when that is unpopular, and it needs no government spending, so it doesn't directly add to [[government-debt|government debt]] (though higher rates raise the interest the government pays on new borrowing)."
+        },
+        {
+          "type": "text",
+          "text": "Constraints:"
+        },
+        {
+          "type": "text",
+          "text": "1. Limited scope near zero: rates can't go far below zero, or people would hold cash, so a bank starting near zero has little room to cut."
+        },
+        {
+          "type": "text",
+          "text": "2. Low [[consumer-and-business-confidence|confidence]]: worried households and firms may not borrow even when loans are cheap, so AD barely shifts."
+        },
+        {
+          "type": "text",
+          "text": "3. Lags in effect: the full effect takes a year or more, so the bank acts on forecasts, which can be wrong."
+        },
+        {
+          "type": "text",
+          "text": "4. Side effects: higher rates raise mortgage payments and, through appreciation, hurt exporters."
+        },
+        {
+          "type": "text",
+          "text": "5. Supply-side problems: it can't cure structural unemployment, and it cuts cost-push inflation only by cutting output further."
+        },
+        {
+          "type": "text",
+          "text": "Overall, it is strongest at keeping inflation low and stable, and helps jobs and growth when AD is too low. Long-run growth depends on supply-side factors ({{lesson:3.18}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-weak-recession",
+          "question": "Explain two reasons why cutting interest rates may fail to close a large deflationary gap. [4]",
+          "steps": [
+            "Give each reason a cause and its effect on AD."
+          ],
+          "answer": "First, if the interest rate is already close to zero, there is little room to cut, so borrowing can't get much cheaper and AD barely rises. Second, in a deep recession confidence is low: households fear unemployment and firms expect weak sales. They choose not to borrow even when loans are cheap, so AD shifts right too little to close the gap.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rates near zero leave little room to cut; low confidence means households and firms won't borrow, so AD shifts right only a little",
+            "requires": [
+              "close to zero",
+              "little room",
+              "confidence",
+              "choose not to borrow",
+              "AD"
+            ],
+            "forbids": [
+              "demand increases",
+              "government sets interest rates"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-case",
+          "prompt": "$\\begin{array}{l|c|c|c} \\text{Economy} & \\text{Policy rate (\\%)} & \\text{Inflation (\\%)} & \\text{Main cause of unemployment} \\\\ \\hline \\text{Kestra} & 4.0 & 1.2 & \\text{falling AD} \\\\ \\text{Lomar} & 0.1 & 0.3 & \\text{falling AD} \\\\ \\text{Mivon} & 4.0 & 1.5 & \\text{skills mismatch} \\end{array}$\n\nWhere is a cut in interest rates most likely to reduce unemployment?",
+          "hint": "Is there room to cut? Is the unemployment caused by too little AD?",
+          "options": [
+            {
+              "text": "Kestra",
+              "correct": true
+            },
+            {
+              "text": "Lomar",
+              "correct": false
+            },
+            {
+              "text": "Mivon",
+              "correct": false
+            }
+          ],
+          "explain": "Kestra has room to cut and cyclical unemployment. Lomar's rate is almost zero; Mivon's unemployment is structural.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Kestra"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 (b) and Paper 2 (g) can ask you to evaluate monetary policy ({{lesson:5.2}}, {{lesson:5.3}}). Handles:"
+        },
+        {
+          "type": "text",
+          "text": "1. Size of effect: debt levels, variable-rate mortgages, confidence."
+        },
+        {
+          "type": "text",
+          "text": "2. Spare capacity and the long run: with spare capacity, more AD raises output; near full employment, and in the [[monetarist-new-classical-economics|monetarist/new classical]] long run, it mainly raises prices."
+        },
+        {
+          "type": "text",
+          "text": "3. Stakeholders: higher rates help savers and hurt borrowers and exporters. Whose interests count most is a value judgement."
+        },
+        {
+          "type": "text",
+          "text": "4. Alternatives: fiscal policy raises AD directly when rates are near zero ({{lesson:3.16}})."
+        },
+        {
+          "type": "text",
+          "text": "Contractionary policy: the US Federal Reserve raised its target range for the federal funds rate in eleven steps, March 2022 to July 2023. US inflation fell from 9.1% in June 2022 to 3.0% in June 2023, and unemployment stayed below 4% throughout 2023."
+        },
+        {
+          "type": "text",
+          "text": "Limited scope near zero: the Bank of Japan kept a −0.1% interest rate from 2016 to March 2024, yet core inflation stayed below its 2% target until April 2022, when import costs pushed it up."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p1b",
+          "question": "Discuss the extent to which raising interest rates is an effective way to bring inflation down. Refer to real-world examples. [15]",
+          "steps": [
+            "Plan: define contractionary monetary policy; the contractionary figure and chain; for: incremental, reversible, quick to decide, the Fed 2022–23; against: lags, lost output and jobs, cost-push inflation.",
+            "Top band (13–15): terms defined, diagram explained, example developed, balanced evaluation, justified judgement."
+          ],
+          "answer": "Evaluation paragraph: The Federal Reserve raised its target range from 0–0.25% to 5.25–5.5% between March 2022 and July 2023, and US inflation fell from 9.1% to 3.0% within a year while unemployment stayed below 4%. However, part of that inflation came from energy and supply-chain shocks that were already fading. Against cost-push inflation, higher rates work only by cutting AD, which costs output and jobs, and they take a year or more to work fully. (13–15 band: balanced evaluation, example developed.)\n\nConclusion: raising rates is effective against demand-pull inflation, especially when a trusted central bank acts early; against supply shocks it costs more jobs for less effect. (13–15 band: a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Fed 2022-23 rate rises, inflation 9.1% to 3.0% with low unemployment; however supply shocks were fading; cost-push makes rate rises costly; lags; conclusion: effective against demand-pull, less so against supply shocks",
+            "requires": [
+              "Federal Reserve",
+              "9.1%",
+              "However",
+              "cost-push",
+              "a year or more",
+              "Conclusion",
+              "demand-pull"
+            ],
+            "forbids": [
+              "always effective",
+              "government raised interest rates"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Text F (invented). Tarvania's central bank has cut its policy rate four times since early 2024, to 0.5%. Two in three households expect job losses in their area, and many are paying off debts instead of borrowing. The tarv, the currency, has depreciated, and furniture exporters report rising orders."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Tarvania} & 2023 & 2024 & 2025 \\\\ \\hline \\text{Policy interest rate (\\%)} & 3.0 & 1.5 & 0.5 \\\\ \\text{Inflation (\\%)} & 2.6 & 0.8 & -0.4 \\\\ \\text{Unemployment (\\%)} & 5.1 & 6.2 & 7.8 \\\\ \\text{Real GDP growth (\\%)} & 1.9 & 0.3 & -1.2 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-tarvania-real",
+          "prompt": "Using the table, calculate Tarvania's real interest rate in 2025, in %.",
+          "hint": "Inflation is negative in 2025, and subtracting a negative number adds it.",
+          "answer": {
+            "value": 0.9,
+            "tolerance": 0
+          },
+          "explain": "$0.5 - (-0.4) = 0.9\\%$, up from $3.0 - 2.6 = 0.4\\%$ in 2023.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.5 - (-0.4)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-p2g",
+          "question": "Using Text F, the table and your knowledge of economics, evaluate whether further interest rate cuts will close Tarvania's deflationary gap. [15]",
+          "steps": [
+            "Plan: define deflationary gap and expansionary monetary policy; the expansionary figure and chain; evidence: the data, the 0.5% rate, the rising real rate, confidence, the depreciation.",
+            "Top band (13–15): text and data used as evidence, balanced evaluation, justified judgement."
+          ],
+          "answer": "Evaluation paragraph: Real GDP fell 1.2% in 2025 and unemployment rose to 7.8%: a deflationary gap. With the policy rate at 0.5%, there is little scope to cut. Prices are falling, so the real interest rate rose from 0.4% to 0.9% although the nominal rate was cut. With two in three households expecting job losses, low confidence means cheap loans may raise spending little. However, the depreciation is raising furniture exports, so lower rates do work through net exports. (13–15 band: text and data used as evidence.)\n\nConclusion: a further cut might help exporters, but with rates near zero, falling prices and low confidence it is unlikely to close the gap alone; expansionary fiscal policy would add to AD directly. (13–15 band: a judgement that follows from the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "data: real GDP -1.2%, unemployment 7.8%, rate 0.5% near zero; deflation raised the real rate from 0.4% to 0.9%; low confidence; however depreciation helps exports; conclusion: unlikely alone, add fiscal policy",
+            "requires": [
+              "7.8%",
+              "0.5%",
+              "real interest rate",
+              "0.9%",
+              "confidence",
+              "However",
+              "depreciation",
+              "Conclusion",
+              "fiscal policy"
+            ],
+            "forbids": [
+              "real interest rate fell",
+              "demand increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stakeholder",
+          "prompt": "A central bank raises interest rates sharply. Which group is most likely to gain?",
+          "hint": "Who receives interest, and who pays it?",
+          "options": [
+            {
+              "text": "households with large savings and no debts",
+              "correct": true
+            },
+            {
+              "text": "home-buyers with variable-rate mortgages",
+              "correct": false
+            },
+            {
+              "text": "firms that export most of their output",
+              "correct": false
+            }
+          ],
+          "explain": "Savers earn more; mortgage holders pay more; exporters lose sales if the currency appreciates.",
+          "verify": {
+            "kind": "choice",
+            "truth": "households with large savings and no debts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{real interest rate} \\approx \\text{nominal interest rate} - \\text{inflation rate} \\quad \\text{(each in \\% per year, same period; negative when inflation is above the nominal rate)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: monetary policy. Axes average price level and real GDP; LRAS vertical at Yp, and SRAS. Expansionary policy shifts AD right from a deflationary gap to Yp (higher price level); contractionary policy shifts AD left from an inflationary gap to Yp (lower price level, in practice lower inflation)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Chain: lower interest rates → borrowing cheaper, saving less rewarding → consumption and investment rise (and the currency tends to depreciate, so net exports rise) → AD shifts right. A rate rise reverses every link."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Rate cuts work least when rates are near zero or confidence is low, and monetary policy can't cut structural unemployment. Strengths: small, reversible steps decided quickly, with no new government spending."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the government sets interest rates. In most countries an independent central bank does; governments run fiscal policy.",
+    "Drawing a movement along AD after a rate change. The interest rate is a determinant of AD, so the curve shifts.",
+    "Subtracting the wrong way round: a 3% nominal rate with 5% inflation is a real rate of −2%, not +2%.",
+    "Jumping from \"rates rise\" to \"AD falls\". Marks go to each link: cost of borrowing, C or I, AD, then real GDP and the price level."
+  ],
+  "examTips": [
+    "Paper 2 (c)–(f), \"Using an AD/AS diagram, explain\" (4 marks): a labelled diagram with the AD shift, plus the chain in words. Either alone earns at most 2 marks; mark schemes have capped wrongly labelled diagrams at 3.",
+    "\"Calculate\" a real interest rate (Paper 2 (b), Paper 3 (a)): write nominal rate − inflation rate with the numbers, then the answer with % and its sign.",
+    "\"Define\" monetary policy (2 marks): who (the central bank), what (interest rates and/or money supply) and why (to change AD).",
+    "Paper 1: in (a) (10 marks) on unemployment, use the AD/AS and labour market diagrams; in (b) (15 marks), weigh strengths against constraints, give a real example (which central bank, when, what followed) and end with a judgement."
+  ],
+  "readingMinutes": 30
+}
