@@ -1,14 +1,40 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { HEAP_MB, heapOption } from "./next-build.mjs";
+import { MAIN_HEAP_MB, WORKER_HEAP_MB, budgetFailure, heapOptions, treeMemory } from "./next-build.mjs";
 
-test("keeps the worker-visible heap flag wherever the runtime accepts it", () => {
-  expect(heapOption(() => true)).toBe(`--max-heap-size=${HEAP_MB}`);
+test("gives the main process and the page workers separate heap limits where the runtime accepts both", () => {
+  expect(heapOptions(() => true)).toEqual([`--max-old-space-size=${MAIN_HEAP_MB}`, `--max-heap-size=${WORKER_HEAP_MB}`]);
 });
 
-test("falls back to a heap flag stock Node accepts in NODE_OPTIONS", () => {
-  expect(heapOption(() => false)).toBe(`--max-old-space-size=${HEAP_MB}`);
+test("keeps only the main limit where NODE_OPTIONS rejects --max-heap-size (Node 22)", () => {
+  expect(heapOptions(() => false)).toEqual([`--max-old-space-size=${MAIN_HEAP_MB}`]);
+});
+
+test("two full worker heaps plus the idle main process fit Vercel's 8 GB build machine", () => {
+  // The main process peaks while compiling, before the workers start; during page generation it holds ~100 MB.
+  // 1 GB covers it plus native (non-heap) memory, leaving 1 GB for the machine itself.
+  expect(2 * WORKER_HEAP_MB + 1024).toBeLessThanOrEqual(7 * 1024);
+  expect(MAIN_HEAP_MB).toBeLessThanOrEqual(7 * 1024);
+});
+
+test("sums memory over the build's process tree only", () => {
+  const ps = [
+    "  1     0  9000",
+    " 10     1  1024",
+    " 11    10  2048",
+    " 12    10  3072",
+    " 13    11   512",
+    " 99     1  8192",
+  ].join("\n");
+  expect(treeMemory(ps, 10)).toEqual({ totalMb: 7, largestMb: 3, processes: 4 });
+  expect(treeMemory(ps, 404)).toEqual({ totalMb: 0, largestMb: 0, processes: 0 });
+});
+
+test("fails only when a budget is set and the peak is over it", () => {
+  expect(budgetFailure(7000, 0)).toBeNull();
+  expect(budgetFailure(7000, 7168)).toBeNull();
+  expect(budgetFailure(7200, 7168)).toMatch(/7200 MB is over the 7168 MB budget/);
 });
 
 test("the build script goes through the heap-aware wrapper", () => {
