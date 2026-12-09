@@ -113,7 +113,7 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
     },
     async retrieveSession(sessionId) {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
-      return { id: session.id, status: session.status, payment_status: session.payment_status, url: session.url, expires_at: session.expires_at, metadata: session.metadata } satisfies CheckoutSessionLike;
+      return { id: session.id, status: session.status, payment_status: session.payment_status, url: session.url, expires_at: session.expires_at, amount_total: session.amount_total, metadata: session.metadata } satisfies CheckoutSessionLike;
     },
     async student(userId) {
       const { data, error } = await admin.auth.admin.getUserById(userId);
@@ -160,8 +160,13 @@ export function liveParentCheckoutDeps(admin: Admin, stripe: Stripe, config: Str
       return live || foreign || (await oneTimeAccessPaymentBlock(stripe, customerId)) !== null;
     },
     async expireOpenSessions(customerId) {
-      const sessions = await stripe.checkout.sessions.list({ customer: customerId, status: "open", limit: 100 });
-      await Promise.all(sessions.data.map(({ id }) => expireOpenCheckoutSession(stripe, id)));
+      let after: string | undefined;
+      do {
+        const page = await stripe.checkout.sessions.list({ customer: customerId, status: "open", limit: 100, ...(after ? { starting_after: after } : {}) });
+        await Promise.all(page.data.map(({ id }) => expireOpenCheckoutSession(stripe, id)));
+        after = page.has_more ? page.data.at(-1)?.id : undefined;
+        if (page.has_more && !after) throw new Error("Open Checkout pagination did not advance");
+      } while (after);
     },
     referralCode: (userId) => getCheckoutReferral(userId),
     price(snapshot) {

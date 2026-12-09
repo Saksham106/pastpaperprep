@@ -6,8 +6,8 @@ import { isPassSnapshot, type ParentPlanSnapshot, type ParentSubscriptionSnapsho
  * The parent's "Continue to secure checkout". Unauthenticated: the 256-bit token is the only key, and
  * everything else (the student, the plan, the price) comes from our records. All I/O is injected.
  *
- * Order: link still open → reuse its live session → student still has no plan → shared checkout
- * reservation → customer → no conflicting Stripe billing → confirm under the reservation → create the
+ * Order: link still open → reuse its live session (a pass only at today's price) → student still has no plan → shared
+ * checkout reservation → customer → expire open sessions → no conflicting Stripe billing → confirm under the reservation → create the
  * session on the student's own customer → remember it on the link → release the reservation.
  * The session never outlives the link, and one created while the link was being cancelled is expired.
  */
@@ -31,6 +31,8 @@ export type CheckoutSessionLike = {
   payment_status?: string | null;
   url: string | null;
   expires_at: number;
+  /** What the session charges (one-time sessions); compared with today's pass quote before reuse. */
+  amount_total?: number | null;
   metadata?: Record<string, string> | null;
 };
 
@@ -50,6 +52,7 @@ export type ParentCheckoutDeps = {
   customerFor(userId: string, email: string): Promise<string>;
   /** Any subscription that isn't canceled or incomplete_expired, or an unsettled Lifetime payment. */
   hasConflictingBilling(customerId: string, userId: string): Promise<boolean>;
+  /** Expires every open session on the customer; throws when one can't be expired (it was paid meanwhile). */
   expireOpenSessions(customerId: string): Promise<void>;
   referralCode(userId: string): Promise<string | null>;
   price(snapshot: ParentSubscriptionSnapshot): { priceId: string; quantity: number };
@@ -97,6 +100,19 @@ export function snapshotOf(link: ParentLinkRow): ParentPlanSnapshot | null {
   return { productId, interval, selectedBankIds: [...(link.selected_bank_ids ?? [])] };
 }
 
+/** True when a pass link's open session no longer charges today's quote (a pass gets cheaper each month, or went off sale). */
+function passQuoteChanged(deps: ParentCheckoutDeps, link: ParentLinkRow, session: CheckoutSessionLike): boolean {
+  const snapshot = snapshotOf(link);
+  if (!snapshot || !isPassSnapshot(snapshot)) return false;
+  try {
+    const pass = deps.pass(snapshot);
+    return session.amount_total !== pass.amountCents || session.metadata?.pass_months !== String(pass.months);
+  } catch (error) {
+    if (error instanceof ExamPassInputError) return true;
+    throw error;
+  }
+}
+
 export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tokenHash: string; token: string; siteUrl: string }): Promise<ParentCheckoutResult> {
   const link = await deps.findLink(input.tokenHash);
   if (!link) return { kind: "closed", reason: "not_found" };
@@ -118,7 +134,13 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
         await deps.expireSession(existing.id);
         return { kind: "unavailable", reason: "has_plan" };
       }
-      return { kind: "redirect", url: existing.url };
+      if (!passQuoteChanged(deps, link, existing)) return { kind: "redirect", url: existing.url };
+      // The pay page shows today's price, so an older pass session is replaced rather than resumed. Only once Stripe
+      // confirms it expired: one paid meanwhile is settling, and one that won't expire must not get a twin.
+      await deps.expireSession(existing.id);
+      const replaced = await deps.retrieveSession(existing.id);
+      if (replaced.status === "complete") return { kind: "settling" };
+      if (replaced.status !== "expired") return { kind: "unavailable", reason: "busy" };
     }
   }
   if (Date.parse(link.expires_at) <= deps.now()) {
@@ -148,8 +170,10 @@ export async function startParentCheckout(deps: ParentCheckoutDeps, input: { tok
   let keepLease = false;
   try {
     const customerId = await deps.customerFor(link.user_id, student.email);
-    if (await deps.hasConflictingBilling(customerId, link.user_id)) return { kind: "unavailable", reason: "billing" };
+    // Open sessions first (as the student's own pass checkout does): one paid while we look would otherwise slip past
+    // both reads. Expiring throws if it was paid meanwhile, and the billing read below then sees the payment.
     await deps.expireOpenSessions(customerId);
+    if (await deps.hasConflictingBilling(customerId, link.user_id)) return { kind: "unavailable", reason: "billing" };
     if (!await deps.confirm(link.user_id, intentId)) return { kind: "unavailable", reason: "has_plan" };
     // The student may have cancelled or replaced the link since we first read it.
     const current = await deps.findLink(input.tokenHash);

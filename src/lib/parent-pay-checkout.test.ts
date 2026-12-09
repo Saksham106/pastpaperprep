@@ -82,6 +82,18 @@ describe("startParentCheckout", () => {
     expect(expired.createSession).not.toHaveBeenCalled();
   });
 
+  it("expires open sessions before reading billing, so one paid meanwhile is seen rather than left beside a new one", async () => {
+    const d = deps();
+    await startParentCheckout(d, input);
+    expect(vi.mocked(d.expireOpenSessions).mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(d.hasConflictingBilling).mock.invocationCallOrder[0]);
+
+    const paid = deps({ expireOpenSessions: vi.fn(async () => { throw new Error("Checkout Session could not be expired"); }) });
+    await expect(startParentCheckout(paid, input)).rejects.toThrow("could not be expired");
+    expect(paid.hasConflictingBilling).not.toHaveBeenCalled();
+    expect(paid.createSession).not.toHaveBeenCalled();
+    expect(paid.release).toHaveBeenCalledWith(USER, "intent-1");
+  });
+
   it("reuses the link's open session and closes the link once that session is paid", async () => {
     const reuse = deps({
       findLink: vi.fn(async () => openLink({ checkout_session_id: "cs_test_old" })),
@@ -209,6 +221,53 @@ describe("startParentCheckout", () => {
       expect(params).not.toHaveProperty("subscription_data");
       expect(params).not.toHaveProperty("allow_promotion_codes");
       expect(d.release).toHaveBeenCalledWith(USER, "intent-1");
+    });
+
+    const openPassSession = (amount: number, months: string, status: "open" | "expired" | "complete" = "open") => ({
+      id: "cs_test_old", status, url: status === "open" ? "https://checkout.stripe.com/old" : null, expires_at: NOW / 1000 + 3600, amount_total: amount,
+      metadata: { parent_link_id: "link-1", user_id: USER, pass_months: months },
+    });
+
+    it("resumes the link's pass session only while it still charges today's price", async () => {
+      const d = deps({ findLink: vi.fn(async () => passLink({ checkout_session_id: "cs_test_old" })), retrieveSession: vi.fn(async () => openPassSession(6300, "7")) });
+      expect(await startParentCheckout(d, input)).toEqual({ kind: "redirect", url: "https://checkout.stripe.com/old" });
+      expect(d.expireSession).not.toHaveBeenCalled();
+      expect(d.createSession).not.toHaveBeenCalled();
+    });
+
+    it("replaces a pass session priced in an earlier month, so Checkout matches the pay page", async () => {
+      // Made in November for 8 months ($72); today the page shows 7 months ($63).
+      const retrieveSession = vi.fn().mockResolvedValueOnce(openPassSession(7200, "8")).mockResolvedValueOnce(openPassSession(7200, "8", "expired"));
+      const d = deps({ findLink: vi.fn(async () => passLink({ checkout_session_id: "cs_test_old" })), retrieveSession });
+      expect(await startParentCheckout(d, input)).toEqual({ kind: "redirect", url: "https://checkout.stripe.com/c/pay/cs_test_new" });
+      expect(d.expireSession).toHaveBeenCalledWith("cs_test_old");
+      const [params] = vi.mocked(d.createSession).mock.calls[0];
+      expect(params).toMatchObject({ line_items: [{ price_data: { unit_amount: 6300 } }], metadata: { pass_months: "7" } });
+    });
+
+    it("never opens a second checkout when the old pass session was paid or won't expire", async () => {
+      const paidMeanwhile = deps({
+        findLink: vi.fn(async () => passLink({ checkout_session_id: "cs_test_old" })),
+        retrieveSession: vi.fn().mockResolvedValueOnce(openPassSession(7200, "8")).mockResolvedValueOnce(openPassSession(7200, "8", "complete")),
+      });
+      expect(await startParentCheckout(paidMeanwhile, input)).toEqual({ kind: "settling" });
+      const stuck = deps({ findLink: vi.fn(async () => passLink({ checkout_session_id: "cs_test_old" })), retrieveSession: vi.fn(async () => openPassSession(7200, "8")) });
+      expect(await startParentCheckout(stuck, input)).toEqual({ kind: "unavailable", reason: "busy" });
+      for (const d of [paidMeanwhile, stuck]) {
+        expect(d.reserve).not.toHaveBeenCalled();
+        expect(d.createSession).not.toHaveBeenCalled();
+      }
+    });
+
+    it("replaces a pass session once its exam session is off sale, then says so", async () => {
+      const d = deps({
+        findLink: vi.fn(async () => passLink({ checkout_session_id: "cs_test_old" })),
+        retrieveSession: vi.fn().mockResolvedValueOnce(openPassSession(6300, "7")).mockResolvedValueOnce(openPassSession(6300, "7", "expired")),
+        pass: vi.fn((snapshot) => parentPass(snapshot, new Date("2027-06-20T00:00:00Z"))),
+      });
+      expect(await startParentCheckout(d, input)).toEqual({ kind: "unavailable", reason: "pass_closed" });
+      expect(d.expireSession).toHaveBeenCalledWith("cs_test_old");
+      expect(d.createSession).not.toHaveBeenCalled();
     });
 
     it("an All Access pass has no bank list", async () => {
