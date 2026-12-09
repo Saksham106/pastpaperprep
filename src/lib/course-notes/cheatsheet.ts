@@ -12,8 +12,10 @@ export type SheetRow = {
   label?: string;
   /** Set only for an extension-level row inside a base block (0580: an Extended formula in a Core lesson): hidden in the base view. */
   extension?: true;
-  /** Kept on the short sheet (the default view); the full sheet shows every row. */
+  /** Kept on the short sheet in the extension view (AA: HL); the full sheet shows every row. */
   short?: true;
+  /** Kept on the short sheet in the base view (AA: SL), picked from the rows that view shows. */
+  shortBase?: true;
 };
 export type SheetBlock = {
   key: string;
@@ -42,13 +44,14 @@ const words = (text: string) => text.replace(/\$[^$]*\$/g, " x ").split(/\s+/).f
 /**
  * The rows a lesson keeps on the short sheet: its `learn` rows (booklet rows become the topic's pointer line), formulas
  * first, then rows with a condition or trap word, then the rest, longer rows last; capped at SHORT_ROWS_PER_LESSON.
- * `seen` dedupes across the topic, so a formula repeated in a later lesson is kept once.
+ * `seen` dedupes across the topic, so a formula repeated in a later lesson is kept once. `baseView` picks only from
+ * the rows the base view shows (not extension rows), so a base lesson never loses all its rows there.
  */
-export function shortRowIndexes(rows: readonly SheetRow[], seen: Set<string> = new Set()): Set<number> {
+export function shortRowIndexes(rows: readonly SheetRow[], seen: Set<string> = new Set(), baseView = false): Set<number> {
   const rank = (row: SheetRow) => (row.kind === "formula" ? 0 : CONDITION.test(row.value) ? 1 : 2) + (words(row.value) > LONG_ROW_WORDS ? 3 : 0);
   const picked = rows
     .map((row, index) => ({ row, index }))
-    .filter(({ row }) => row.tag === "learn" && row.kind !== "line")
+    .filter(({ row }) => row.tag === "learn" && row.kind !== "line" && !(baseView && row.extension))
     .filter(({ row }) => !seen.has(row.value.replace(/\s+/g, "")))
     .sort((a, b) => rank(a.row) - rank(b.row) || a.index - b.index)
     .slice(0, SHORT_ROWS_PER_LESSON);
@@ -60,6 +63,7 @@ export function shortRowIndexes(rows: readonly SheetRow[], seen: Set<string> = n
 export function topicBlocks(course: Course, topic: Course["topics"][number]): SheetBlock[] {
   const labels = bookletLabels(course.items);
   const shortSeen = new Set<string>();
+  const shortSeenBase = new Set<string>();
   // Booklet rows leave the short sheet; the topic's pointer names what they were, per level.
   const bookletNames: Record<"base" | "extension", string[]> = { base: [], extension: [] };
   const lessonBlocks = lessonsForTopic(course, topic.n).flatMap((lesson): SheetBlock[] => {
@@ -90,7 +94,13 @@ export function topicBlocks(course: Course, topic: Course["topics"][number]): Sh
     const level = allExtension ? course.levels.extension : lesson.level;
     const plainRows: SheetRow[] = allExtension ? unique.map(({ kind, value, tag, label }) => ({ kind, value, tag, ...(label ? { label } : {}) })) : unique;
     const keep = shortRowIndexes(plainRows, shortSeen);
-    const blockRows = plainRows.map((row, index) => (keep.has(index) ? { ...row, short: true as const } : row));
+    // An extension-level block is hidden in the base view, so it needs no base pick.
+    const keepBase = isExtension(course, level) ? new Set<number>() : shortRowIndexes(plainRows, shortSeenBase, true);
+    const blockRows = plainRows.map((row, index) => ({
+      ...row,
+      ...(keep.has(index) ? { short: true as const } : {}),
+      ...(keepBase.has(index) ? { shortBase: true as const } : {}),
+    }));
     for (const row of plainRows) {
       if (row.tag !== "booklet") continue;
       const bucket = isExtension(course, level) || row.extension ? bookletNames.extension : bookletNames.base;
@@ -103,7 +113,7 @@ export function topicBlocks(course: Course, topic: Course["topics"][number]): Sh
     const names = bookletNames[view];
     if (!names.length) return [];
     const value = `${names.join("; ")}.`;
-    return [{ key: `${topic.slug}-booklet-${view}`, title: BOOKLET_TITLE, level: course.levels[view], rows: [{ kind: "line", value, tag: "booklet", short: true }], only: "short" }];
+    return [{ key: `${topic.slug}-booklet-${view}`, title: BOOKLET_TITLE, level: course.levels[view], rows: [{ kind: "line", value, tag: "booklet", short: true, shortBase: true }], only: "short" }];
   });
   const lines = course.cheatSheets[topic.slug]?.lines ?? [];
   const methodBlocks = [course.levels.base, course.levels.extension].flatMap((level): SheetBlock[] => {
