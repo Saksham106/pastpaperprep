@@ -70,20 +70,22 @@ const AA_SUBJECTS: Record<PracticeLevel, string> = {
  *   would vanish.
  * - `subject` pins the current AA course: the same bank holds older-syllabus papers whose legacy
  *   labels reuse some group names (e.g. "Correlation and regression"), and those are not counted.
+ * - `free=0` opens the full list for visitors without the bank too. The explorer defaults them to free questions,
+ *   which are all older-syllabus papers here, so the link would otherwise open empty. Paid questions stay locked.
  */
 export function groupPracticeHref(groupId: string, level: PracticeLevel): string {
   const group = GROUPS.get(groupId);
   if (!group) throw new Error(`Unknown AA group ${groupId}`);
-  return `/banks/${BANKS[level]}?subtopic=${encodeURIComponent(group.studentFacingName)}&subject=${encodeURIComponent(AA_SUBJECTS[level])}`;
+  return `/banks/${BANKS[level]}?subtopic=${encodeURIComponent(group.studentFacingName)}&subject=${encodeURIComponent(AA_SUBJECTS[level])}&free=0`;
 }
 
 /**
  * Bank page filtered to one syllabus item, opening exactly the questions `itemQuestionCount()` counts.
  * `item` only matches accepted current-course records (the only ones carrying item tags), so no
- * `subject` or `topic` param is needed.
+ * `subject` or `topic` param is needed. `free=0` as for groups: no tagged item is in a free year.
  */
 export function itemPracticeHref(item: string, level: PracticeLevel): string {
-  return `/banks/${BANKS[level]}?item=${encodeURIComponent(item)}`;
+  return `/banks/${BANKS[level]}?item=${encodeURIComponent(item)}&free=0`;
 }
 
 /** The group a lesson's practice panel uses: AA groups map one-to-one to items, so the group containing the item. */

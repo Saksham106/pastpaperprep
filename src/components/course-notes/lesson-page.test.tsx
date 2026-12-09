@@ -151,7 +151,7 @@ describe("LessonPage", () => {
     const { container } = render(<LessonPage course={{ ...course, lessons: [...course.lessons] }} lesson={make("5.16", 5, "AHL", "By parts", "by-parts")} />);
     const band = container.querySelector("[data-practise]") as HTMLElement;
     expect(band.textContent).toMatch(/\d+ past-paper questions? on 5\.16 in the AA HL bank, each with a mark scheme and a worked explanation\./);
-    expect(within(band).getByRole("link", { name: "Practise 5.16 →" }).getAttribute("href")).toBe("/banks/ib-hl?item=5.16");
+    expect(within(band).getByRole("link", { name: "Practise 5.16 →" }).getAttribute("href")).toBe("/banks/ib-hl?item=5.16&free=0");
     expect(band.textContent).toContain(`${itemQuestionCount("5.16", "HL")} past-paper question`);
   });
 

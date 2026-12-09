@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lessonFixture } from "./__fixtures__/lesson";
-import { COURSES, getCourse, type Course } from "./course";
+import { COURSES, getCourse, isExtension, type Course } from "./course";
 import { SHORT_ROWS_PER_LESSON, sheetTopics, shortRowIndexes, topicBlocks, type SheetRow } from "./cheatsheet";
 import type { Lesson } from "./types";
 
@@ -50,22 +50,36 @@ describe("short cheat sheet", () => {
     expect(shortRowIndexes([row("formula", "a=b"), row("fact", "Only when $x>0$.")], seen)).toEqual(new Set([1]));
   });
 
-  it("every real course: each lesson keeps a row, booklet rows become one pointer per topic and level, and the sheet is at least 65% shorter", () => {
+  it("base view picks only from rows that view shows", () => {
+    const rows = [row("fact", "A plain base statement."), { ...row("formula", "z^n=r^n\\operatorname{cis}n\\theta"), extension: true as const }];
+    expect(shortRowIndexes(rows)).toEqual(new Set([1, 0]));
+    expect(shortRowIndexes(rows, new Set(), true)).toEqual(new Set([0]));
+  });
+
+  it("every real course, in each level view: each lesson shows a kept row, booklet rows become one pointer per topic and level, and the visible sheet is at least 65% shorter", () => {
     const words = (r: SheetRow) => r.value.split(/\s+/).filter(Boolean).length;
+    const visibleLearn = (r: SheetRow) => r.tag === "learn" && r.kind !== "line";
     for (const course of COURSES) {
-      let full = 0;
-      let short = 0;
-      for (const topic of sheetTopics(course)) {
-        const pointers = topic.blocks.filter((block) => block.only === "short");
-        expect(new Set(pointers.map((block) => block.level)).size, `${course.slug} ${topic.n}`).toBe(pointers.length);
-        for (const block of topic.blocks) {
-          if (block.item) expect(block.rows.some((r) => r.short), `${course.slug} ${block.item}`).toBe(true);
-          if (block.only !== "short") full += block.rows.reduce((sum, r) => sum + words(r), 0);
-          if (block.only !== "full") short += block.rows.filter((r) => r.short).reduce((sum, r) => sum + words(r), 0);
-          for (const r of block.rows) if (r.short && block.only !== "short") expect(r.tag, `${course.slug} ${block.key}`).toBe("learn");
+      // view "ext" shows every block and row; "base" hides extension-level blocks and extension rows.
+      for (const view of ["ext", "base"] as const) {
+        let full = 0;
+        let short = 0;
+        const kept = (r: SheetRow) => (view === "ext" ? r.short : r.shortBase);
+        for (const topic of sheetTopics(course)) {
+          const pointers = topic.blocks.filter((block) => block.only === "short");
+          expect(new Set(pointers.map((block) => block.level)).size, `${course.slug} ${topic.n}`).toBe(pointers.length);
+          for (const block of topic.blocks) {
+            if (view === "base" && isExtension(course, block.level)) continue;
+            const rows = view === "ext" ? block.rows : block.rows.filter((r) => !r.extension);
+            if (block.item && rows.some(visibleLearn)) expect(rows.some(kept), `${course.slug} ${view} ${block.item}`).toBe(true);
+            if (block.only !== "short") full += rows.reduce((sum, r) => sum + words(r), 0);
+            if (block.only !== "full") short += rows.filter(kept).reduce((sum, r) => sum + words(r), 0);
+            for (const r of block.rows) if ((r.short || r.shortBase) && block.only !== "short") expect(r.tag, `${course.slug} ${block.key}`).toBe("learn");
+            for (const r of block.rows) if (r.shortBase) expect(r.extension, `${course.slug} ${block.key}`).toBeFalsy();
+          }
         }
+        if (full) expect(short / full, `${course.slug} ${view}`).toBeLessThan(0.35);
       }
-      expect(short / full, course.slug).toBeLessThan(0.35);
     }
   });
 });
