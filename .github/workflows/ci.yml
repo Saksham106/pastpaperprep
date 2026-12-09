@@ -90,6 +90,13 @@ jobs:
       PASTPAPERPREP_IGCSE_RELEASE_ASSETS_VERIFIED: "true"
       PASTPAPERPREP_ENABLE_IB_ECONOMICS_PRODUCTION: "true"
       PASTPAPERPREP_IB_ECONOMICS_ASSETS_VERIFIED: "true"
+      # The free past-paper archive pages (src/lib/past-paper-nav.ts) are on in production and are the largest
+      # page set; without these CI built ~1,000 fewer pages than Vercel and missed two out-of-memory builds.
+      PAPER_ARCHIVE_ENABLED: "true"
+      PAPER_ARCHIVE_STORAGE_VERIFIED: "true"
+      # Vercel's build machine has 8 GB; this runner has 16. scripts/next-build.mjs fails the build when its
+      # processes together peak above this, so a release that would be killed on Vercel fails here first.
+      NEXT_BUILD_MEMORY_BUDGET_MB: "7168"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
