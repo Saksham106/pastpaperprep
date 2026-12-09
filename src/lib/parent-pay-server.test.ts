@@ -3,7 +3,7 @@ vi.mock("server-only", () => ({}));
 const hasAccess = vi.fn();
 vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: vi.fn(async () => ({ rows: [], error: null })) }));
 vi.mock("@/lib/access", async (original) => ({ ...await original<typeof import("@/lib/access")>(), hasBankAccess: () => hasAccess() }));
-import { settleLinkFromStripe, sweepParentSessions } from "@/lib/parent-pay-server";
+import { liveParentCheckoutDeps, settleLinkFromStripe, sweepParentSessions } from "@/lib/parent-pay-server";
 
 type Call = { table: string; op: string; args: unknown[] };
 
@@ -82,5 +82,28 @@ describe("settleLinkFromStripe", () => {
     const fake = fakeAdmin();
     expect(await settleLinkFromStripe(fake.admin, stripeWith({ payment_status: "paid" }), { ...link, status: "cancelled" })).toBe("paid");
     expect(fake.updates[0].values).toMatchObject({ status: "paid" });
+  });
+});
+
+describe("liveParentCheckoutDeps", () => {
+  const session = (id: string) => ({ id });
+  it("expires every open session on the customer, page by page, and fails if one won't expire", async () => {
+    const list = vi.fn()
+      .mockResolvedValueOnce({ data: [session("cs_test_1"), session("cs_test_2")], has_more: true })
+      .mockResolvedValueOnce({ data: [session("cs_test_3")], has_more: false });
+    const expire = vi.fn(async (id: string) => ({ id, status: "expired" }));
+    const stripe = { checkout: { sessions: { list, expire } } };
+    await liveParentCheckoutDeps({} as never, stripe as never, {} as never).expireOpenSessions("cus_kid");
+    expect(list).toHaveBeenNthCalledWith(2, { customer: "cus_kid", status: "open", limit: 100, starting_after: "cs_test_2" });
+    expect(expire.mock.calls.map(([id]) => id)).toEqual(["cs_test_1", "cs_test_2", "cs_test_3"]);
+
+    const paid = { checkout: { sessions: { list: vi.fn(async () => ({ data: [session("cs_test_paid")], has_more: false })), expire: vi.fn(async () => ({ status: "complete" })) } } };
+    await expect(liveParentCheckoutDeps({} as never, paid as never, {} as never).expireOpenSessions("cus_kid")).rejects.toThrow("could not be expired");
+  });
+
+  it("reads what a session charges, so a pass session can be compared with today's price", async () => {
+    const retrieve = vi.fn(async () => ({ id: "cs_test_1", status: "open", payment_status: "unpaid", url: "u", expires_at: 1, amount_total: 6300, metadata: {} }));
+    const read = await liveParentCheckoutDeps({} as never, { checkout: { sessions: { retrieve } } } as never, {} as never).retrieveSession("cs_test_1");
+    expect(read.amount_total).toBe(6300);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildParentPayEmail, cleanDisplayName, cleanParentEmail, describeParentPlan, hashParentToken, maskParentEmail, newParentToken,
-  PARENT_TOKEN, parentPayLinkEnabled, resolveParentPlan,
+  PARENT_TOKEN, parentPayLinkEnabled, parentPlanBankSlugs, resolveParentPlan,
 } from "@/lib/parent-pay";
 import type { StripeConfig } from "@/lib/stripe-config";
 
@@ -87,5 +87,43 @@ describe("parent pay link rules", () => {
     const email = buildParentPayEmail({ to: "p@example.com", studentName: "Alex", url: "https://pastpaperprep.com/pay/x", plan: annual, expiresAt: new Date("2026-12-11T10:00:00Z"), quote: { quote: "Q", name: "N", detail: "D" } });
     expect(email.text).toContain("$18 a month. $216 billed yearly · cancel any time.");
     expect(email.html).toContain("&ldquo;Q&rdquo;");
+  });
+
+  it("resolves exam passes for a session on sale, and refuses anything else", () => {
+    const now = new Date("2026-12-05T10:00:00Z");
+    expect(resolveParentPlan("exam_pass_banks", "one_time", ["ib-physics-hl", "ib-hl"], config, process.env, "may-jun-2027", now))
+      .toEqual({ productId: "exam_pass_banks", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: ["ib-hl", "ib-physics-hl"] });
+    expect(resolveParentPlan("exam_pass_all", "one_time", undefined, config, process.env, "oct-nov-2027", now))
+      .toEqual({ productId: "exam_pass_all", interval: "one_time", passSession: "oct-nov-2027", selectedBankIds: [] });
+    // Six banks is All Access, as on /pricing.
+    const six = ["ib-hl", "ib-sl", "ib-physics-hl", "ib-physics-sl", "ib-chemistry-hl", "ib-chemistry-sl"];
+    expect(resolveParentPlan("exam_pass_banks", "one_time", six, config, process.env, "may-jun-2027", now).productId).toBe("exam_pass_all");
+    expect(() => resolveParentPlan("exam_pass_all", "monthly", undefined, config, process.env, "may-jun-2027", now)).toThrow("Unknown billing interval");
+    expect(() => resolveParentPlan("exam_pass_all", "one_time", undefined, config, process.env, "may-jun-2026", now)).toThrow("not on sale");
+    expect(() => resolveParentPlan("exam_pass_banks", "one_time", [], config, process.env, "may-jun-2027", now)).toThrow("Select at least one bank");
+    expect(() => resolveParentPlan("bundle_all", "one_time", undefined, config)).toThrow("Unknown billing interval");
+  });
+
+  it("describes a pass as one payment with its end date, in the email too", () => {
+    const now = new Date("2026-12-05T10:00:00Z");
+    const all = describeParentPlan({ productId: "exam_pass_all", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: [] }, now);
+    expect(all).toMatchObject({
+      title: "Exam pass · All Access", amount: "$154", amountSuffix: "one payment", priceLabel: "$154 one payment",
+      billingLine: "Access until 30 June 2027 · never renews", detail: "Every IGCSE, IB, A Level and CBSE question bank, for May/June 2027 exams.",
+    });
+    const one = describeParentPlan({ productId: "exam_pass_banks", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: ["ib-physics-hl"] }, now);
+    expect(one).toMatchObject({ title: "Exam pass · IB Physics HL", amount: "$35", detail: "One question bank, for May/June 2027 exams." });
+    expect(parentPlanBankSlugs({ productId: "exam_pass_all", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: [] })).toBe("all");
+
+    const email = buildParentPayEmail({ to: "p@example.com", studentName: "Alex", url: "https://pastpaperprep.com/pay/x", plan: all, expiresAt: new Date("2026-12-11T10:00:00Z") });
+    expect(email.text).toContain("$154 one payment. Access until 30 June 2027 · never renews.");
+    expect(email.text).not.toContain("a month");
+    expect(email.html).toContain("$154</span>&nbsp;one payment");
+    expect(email.html).not.toContain("cancel any time");
+  });
+
+  it("subscriptions keep their monthly wording", () => {
+    const monthly = describeParentPlan({ productId: "bundle_all", interval: "monthly", selectedBankIds: [] });
+    expect(monthly).toMatchObject({ amount: "$25", amountSuffix: "a month", billingLine: "Billed monthly · cancel any time" });
   });
 });
