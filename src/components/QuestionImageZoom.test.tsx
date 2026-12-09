@@ -68,6 +68,21 @@ describe("the enlarged view", () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it("opens at the page the student tapped, showing pages still loading as blank boxes", () => {
+    const offset = vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
+      const sheet = this.parentElement;
+      return sheet?.classList.contains("question-zoom-sheet") ? [...sheet.children].indexOf(this) * 700 : 0;
+    });
+    const scrolled = vi.fn();
+    const scroll = vi.spyOn(Element.prototype, "scrollTop", "set").mockImplementation(scrolled);
+    try {
+      render(<QuestionImageZoom bankSlug="igcse" questionId="q" label="Question 1, enlarged" pageWidth={600} startPage={1} onClose={() => {}}
+        images={[1, 2, 3].map((page) => ({ src: "", size: [1000, 1400] as [number, number], alt: `Original question 1 page ${page}` }))} />);
+      expect(screen.getAllByRole("img", { name: /page \d, loading/ })).toHaveLength(3);
+      expect(scrolled).toHaveBeenCalledWith(700 - 16);
+    } finally { offset.mockRestore(); scroll.mockRestore(); }
+  });
+
   it("zooms with the + and - keys", () => {
     vi.stubGlobal("innerWidth", 1440);
     vi.stubGlobal("innerHeight", 900);
@@ -98,4 +113,29 @@ it("opens a question enlarged from its magnifier, and from a click on the questi
 
   fireEvent.click(card.querySelector(".question-images img")!);
   expect(card.querySelector("dialog.question-zoom")).not.toBeNull();
+});
+
+
+it("stays open while a question's failed images are signed again, and still closes", async () => {
+  const explorer = (await loadBankExplorer("igcse"))!;
+  const index = buildFreeAssetIndex("igcse", await loadBankAssetManifest("igcse"), (_id, details) => details);
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => String(input) === freeAssetIndexPath("igcse") ? Response.json(index) : Response.json({})));
+  const { container } = render(<QuestionExplorer questions={explorer.initialQuestions} bankSlug="igcse"
+    access={{ authenticated: false, bankAccess: false, canExportPdf: false }} initialState={explorer.initialState} />);
+  const card = container.querySelector("article.question-card")!;
+  await waitFor(() => expect(card.querySelector(".question-images img")).not.toBeNull());
+  const first = explorer.initialQuestions[0];
+  fireEvent.click(card.querySelector(`button[aria-label="Enlarge question ${first.number}"]`)!);
+  fireEvent.click(card.querySelector(".question-zoom-bar button[aria-label='Zoom in']")!);
+  const zoomed = card.querySelector(".question-zoom-bar output")!.textContent;
+
+  // The page image's link fails: the card drops it to sign it again, and the open zoom keeps its place.
+  fireEvent.error(card.querySelector(".question-images img")!);
+  await waitFor(() => expect(card.querySelector(".question-images img")).toBeNull());
+  expect(card.querySelector("dialog.question-zoom")).not.toBeNull();
+  expect(card.querySelector(".question-zoom-bar output")!.textContent).toBe(zoomed);
+  expect(card.querySelectorAll("dialog.question-zoom .question-zoom-loading")).toHaveLength(first.questionImageCount);
+
+  fireEvent.click(card.querySelector("dialog.question-zoom .question-zoom-close")!);
+  await waitFor(() => expect(card.querySelector("dialog.question-zoom")).toBeNull());
 });

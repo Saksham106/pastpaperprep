@@ -733,6 +733,9 @@ main { min-height: 72vh; }
 .question-zoom-open { flex: 0 0 auto; width: 30px; height: 30px; margin-left: auto; padding: 0; display: grid; place-items: center; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
 .question-zoom-open:hover { background: color-mix(in srgb, var(--cobalt) 8%, var(--surface)); border-color: color-mix(in srgb, var(--cobalt) 40%, var(--line-strong)); }
 .question-zoom-open svg { width: 17px; height: 17px; }
+/* A 44px tap area around the 30px icon, without changing the topic line. */
+.question-zoom-open { position: relative; }
+.question-zoom-open::before { content: ""; position: absolute; inset: -7px; }
 .question-images { margin-top: 12px; padding: 18px clamp(16px, 4vw, 42px); display: grid; gap: 12px; border-block: 1px solid var(--line); }
 .question-images:has(img) { background: #fefefe; }
 .question-images img { width: 100%; max-width: 900px; height: auto; margin: 0 auto; background: #fefefe; border: 0; border-radius: 0; }
@@ -765,6 +768,8 @@ main { min-height: 72vh; }
 .question-zoom-bar button:disabled { opacity: .35; cursor: default; }
 .question-zoom-bar button svg { width: 18px; height: 18px; }
 .question-zoom-bar output { min-width: 56px; text-align: center; font: 600 .86rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.question-zoom-bar .question-zoom-fit { width: auto; display: flex; gap: 6px; padding: 0 12px 0 10px; font: 600 .86rem/1 var(--font-body); }
+.question-zoom-loading { display: block; width: 100%; background: #f1f2f4; }
 .question-zoom-divider { width: 1px; height: 22px; margin: 0 4px; background: rgb(255 255 255 / .22); }
 @media (max-width: 599px) {
   .question-zoom-scroll { padding: 64px 0 88px; }

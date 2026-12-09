@@ -7,6 +7,7 @@ import type { BankSlug } from "@/lib/banks";
 import { isImageSize, type ImageSize } from "@/lib/image-sizes";
 import type { VisibleImageCrop } from "@/lib/reviewed-blank-tails";
 
+/** An empty `src` is a page still being signed again (its link failed): a blank box of the same size. */
 export type ZoomImage = { src: string; alt: string; size?: ImageSize | null; crop?: VisibleImageCrop | null };
 
 /** Never more than this many times the size the question has on the page: scans blur past it. */
@@ -47,13 +48,15 @@ const spread = (touches: TouchList) => Math.hypot(touches[0].clientX - touches[1
  * A question's images, large, over a dimmed page. − / + / fit, a two-finger pinch, ctrl+wheel (trackpad pinch)
  * and + / - / 0 keys zoom; the ✕, Escape or a click on the dimmed area close it.
  */
-export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWidth, onClose }: {
+export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWidth, startPage = 0, onClose }: {
   images: readonly ZoomImage[];
   bankSlug: BankSlug;
   questionId: string;
   label: string;
   /** The question's width on the page, so the % reads "how much bigger than on the page". */
   pageWidth: number;
+  /** The page the student tapped, scrolled to on opening. */
+  startPage?: number;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -74,9 +77,13 @@ export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWid
     if (!node) return;
     if (typeof node.showModal === "function") node.showModal();
     else node.setAttribute("open", "");
+    const page = startPage > 0 ? scroller.current?.querySelector(".question-zoom-sheet")?.children[startPage] : null;
+    if (page instanceof HTMLElement && scroller.current) scroller.current.scrollTop = page.offsetTop - 16;
     const resize = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
+    // Opening only: later page changes (a re-signed link) keep the student's place.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const zoomTo = (next: number) => {
@@ -143,7 +150,9 @@ export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWid
         onPointerDown={(event) => { pressedBackdrop.current = event.target === event.currentTarget; }}
         onClick={(event) => { if (pressedBackdrop.current && event.target === event.currentTarget) close(); }}>
         <div className="question-zoom-sheet" style={{ width }}>
-          {images.map((image) => <SourceCropImage key={image.src} bankSlug={bankSlug} questionId={questionId} src={image.src} alt={image.alt} crop={image.crop} size={image.size} />)}
+          {images.map((image, index) => image.src
+            ? <SourceCropImage key={image.src} bankSlug={bankSlug} questionId={questionId} src={image.src} alt={image.alt} crop={image.crop} size={image.size} />
+            : <span key={`loading-${index}`} className="question-zoom-loading" role="img" aria-label={`${image.alt}, loading`} style={{ aspectRatio: image.size ? `${image.size[0]} / ${image.size[1]}` : "1 / 0.7" }} />)}
         </div>
       </div>
       <button type="button" className="question-zoom-close" aria-label="Close" onClick={close}><X weight="bold" aria-hidden="true" /></button>
@@ -152,7 +161,7 @@ export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWid
         <output aria-live="polite">{percent}%</output>
         <button type="button" aria-label="Zoom in" disabled={scale >= limits.max - 1e-6} onClick={() => zoomTo(stepZoom(scale, 1, limits))}><Plus weight="bold" aria-hidden="true" /></button>
         <span className="question-zoom-divider" aria-hidden="true" />
-        <button type="button" aria-label="Fit to screen" aria-pressed={Math.abs(scale - 1) < 1e-6} onClick={() => zoomTo(1)}><CornersOut weight="bold" aria-hidden="true" /></button>
+        <button type="button" className="question-zoom-fit" aria-label="Fit to screen" title="Fit to screen" aria-pressed={Math.abs(scale - 1) < 1e-6} onClick={() => zoomTo(1)}><CornersOut weight="bold" aria-hidden="true" /><span aria-hidden="true">Fit</span></button>
       </div>
     </dialog>
   );
