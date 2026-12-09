@@ -126,6 +126,24 @@ describe("ExplanationMath while KaTeX is still loading", () => {
     expect(displayAfter.outerHTML).toBe(`<div class="d">${renderDisplayMath("x^2")}</div>`);
   });
 
+  it("renders maths that streams into plain text after KaTeX has loaded", async () => {
+    const fresh = await import("@/components/ExplanationMath");
+    const root = mount();
+    let reactRoot!: ReturnType<typeof createRoot>;
+    // A streamed sentence mounts as plain text, before its maths arrives, while KaTeX is still loading for other maths.
+    await act(async () => {
+      reactRoot = createRoot(root);
+      reactRoot.render(<fresh.ExplanationMath text="This comes from the power rule" />);
+    });
+    release();
+    await act(() => fresh.loadRenderer());
+
+    await act(async () => reactRoot.render(<fresh.ExplanationMath text="This comes from the power rule: $x^n$." />));
+    const span = root.firstElementChild as HTMLElement;
+    expect(span.hasAttribute("data-tex-pending")).toBe(false);
+    expect(span.outerHTML).toBe(`<span>${renderInlineMath("This comes from the power rule: $x^n$.")}</span>`);
+  });
+
   it("hydrated A, then B, then A again: never blank, and KaTeX once it loads", async () => {
     const fresh = await import("@/components/ExplanationMath");
     const A = { text: "Use $x = 0$.", tex: "x^2" };
