@@ -2464,7 +2464,7 @@ main { min-height: 72vh; }
 .dashboard-announcement-exam { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dashboard-announcement-exam select { min-height: 42px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface-raised); color: var(--ink); font: inherit; }
 .dashboard-announcement-saved { color: var(--ink-soft); font-weight: 650; }
-.dashboard-announcement-error { flex-basis: 100%; color: #a8401f; font-size: .85rem; text-align: right; }
+.dashboard-announcement-error { flex-basis: 100%; color: var(--danger); font-size: .85rem; text-align: right; }
 .dashboard-announcement[data-kind="practice"] { grid-template-columns: auto minmax(0, 1fr) auto; }
 .dashboard-announcements-skeleton { margin-top: 16px; min-height: 92px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-raised) 60%, transparent); }
 /* Under a pinned "Continue": the other updates as one quiet line (label, title, one link, dismiss), one at a time. */
@@ -2475,8 +2475,14 @@ main { min-height: 72vh; }
 .dashboard-update-cta svg { width: 13px; height: 13px; }
 .dashboard-update-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dashboard-update-line .dashboard-announcement-dismiss { flex: 0 0 auto; margin-left: auto; width: 30px; height: 30px; align-self: center; }
-.dashboard-update-line .dashboard-announcement-exam { flex-wrap: nowrap; }
-.dashboard-update-line .dashboard-announcement-exam select { min-height: 32px; }
+.dashboard-update-line .dashboard-announcement-exam select { min-height: 32px; max-width: 100%; }
+/* A question (exam month): the full label on its own line, controls wrapping below it, then the error. */
+.dashboard-update-line[data-form] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 6px; padding-block: 4px; }
+.dashboard-update-line[data-form] .dashboard-update-eyebrow { display: none; }
+.dashboard-update-label { grid-column: 1; grid-row: 1; min-width: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.dashboard-update-line[data-form] .dashboard-announcement-dismiss { grid-column: 2; grid-row: 1; margin-left: 0; }
+.dashboard-update-line[data-form] .dashboard-update-controls { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+.dashboard-update-line[data-form] .dashboard-announcement-error { grid-column: 1 / -1; grid-row: 3; text-align: left; }
 @media (max-width: 520px) { .dashboard-update-line { padding-left: 4px; } .dashboard-update-eyebrow { display: none; } }
 @media (max-width: 640px) {
   .dashboard-announcement { grid-template-columns: auto minmax(0, 1fr) auto; }

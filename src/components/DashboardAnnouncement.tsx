@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { use, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, CalendarCheck, Pause, Play, Sparkle, X } from "@phosphor-icons/react/dist/ssr";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -94,6 +94,7 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
   const [tip, setTip] = useState<Suggestion | null>(practice?.suggestions[0] ?? null);
   const [savedMonth, setSavedMonth] = useState<string | null>(null);
   const [examSaveFailed, setExamSaveFailed] = useState(false);
+  const examFieldId = useId();
   const [examMonth, setExamMonth] = useState(() => practice?.examChoices.slice(1).find((month) => month.endsWith("-05")) ?? practice?.examChoices[0] ?? "");
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads this device's tip snoozes once after hydration
@@ -332,12 +333,15 @@ export function DashboardAnnouncement({ userId, candidates, boards, annualCheck,
         })}
       </div>
       {line ? (
-        <div className="dashboard-update-line" data-kind={line.kind}>
+        // A question (exam month) gets its full label above controls that wrap, and the error below; news stays one line.
+        <div className="dashboard-update-line" data-kind={line.kind} data-form={line.examChoices ? "" : undefined}>
           <span className="dashboard-update-eyebrow">{line.eyebrow}</span>
-          <span className="dashboard-update-title" title={line.title}>{line.title}</span>
-          {line.examChoices ? savedMonth ? <span className="dashboard-announcement-saved">Saved: {monthLabel(savedMonth)}</span> : (
-            <span className="dashboard-announcement-exam">
-              <select aria-label="Exam month" value={examMonth} onChange={(event) => setExamMonth(event.target.value)}>
+          {line.examChoices
+            ? <label className="dashboard-update-label" htmlFor={savedMonth ? undefined : examFieldId}>{line.title}</label>
+            : <span className="dashboard-update-title" title={line.title}>{line.title}</span>}
+          {line.examChoices ? savedMonth ? <span className="dashboard-announcement-saved dashboard-update-controls">Saved: {monthLabel(savedMonth)}</span> : (
+            <span className="dashboard-announcement-exam dashboard-update-controls">
+              <select id={examFieldId} value={examMonth} onChange={(event) => setExamMonth(event.target.value)}>
                 {line.examChoices.map((month) => <option key={month} value={month}>{monthLabel(month)}</option>)}
               </select>
               <button type="button" className="dashboard-update-cta" onClick={() => void saveExam(line)}>{examSaveFailed ? "Try again" : "Save"}</button>

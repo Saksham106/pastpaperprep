@@ -119,7 +119,10 @@ describe("DashboardAnnouncement with practice", () => {
     render(<DashboardAnnouncement userId="u1" candidates={[]} boards={[]} annualCheck={false} practice={practice({ suggestions: [ask] })} />);
     await screen.findByRole("complementary", { name: "For you" });
     fireEvent.click(within(updateLine()!).getByRole("button", { name: "Save" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't save. Try again.");
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Couldn't save. Try again.");
+    // The error follows the controls, so it sits below them when the form wraps.
+    expect(within(updateLine()!).getByRole("button", { name: "Try again" }).compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(within(updateLine()!).getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("Saved: May 2027")).toBeInTheDocument();
   });
@@ -137,7 +140,9 @@ describe("DashboardAnnouncement with practice", () => {
     const ask = { kind: "exam_ask" as const, id: "exam_ask", text: "Revising for exams? When are they?" };
     const view = render(<DashboardAnnouncement userId="u1" candidates={[]} boards={[]} annualCheck={false} practice={practice({ suggestions: [ask] })} />);
     await screen.findByRole("complementary", { name: "For you" });
-    expect(within(updateLine()!).getByRole("combobox", { name: "Exam month" })).toHaveValue("2027-05");
+    // The full question labels the month picker (it is a form, not a one-line link).
+    expect(within(updateLine()!).getByRole("combobox", { name: "Revising for exams? When are they?" })).toHaveValue("2027-05");
+    expect(updateLine()).toHaveAttribute("data-form");
     fireEvent.click(within(updateLine()!).getByRole("button", { name: "Save" }));
     expect(await screen.findByText("Saved: May 2027")).toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls.at(-1)![1].body)).toEqual({ examMonth: "2027-05" });
