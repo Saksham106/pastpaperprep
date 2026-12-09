@@ -46,8 +46,8 @@ export type PracticeSummary = {
   weekday: number;
   daysSinceLast: number | null;
   last: { bank: string; questionId: string; day: string } | null;
-  /** Banks by most recent practice. */
-  banks: { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[] }[];
+  /** Banks by most recent practice; `lastQuestionId` is the latest event's question (a revisit counts). */
+  banks: { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[]; lastQuestionId?: string }[];
   /** Local day each count milestone was reached. */
   reachedTotals: Record<number, string>;
   /** Week start when each streak length was first reached. */
@@ -98,7 +98,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
   const perDay: Record<string, number> = {};
   const allDays = new Map<string, number>();
   const perWeek = new Map<string, number>();
-  const banks = new Map<string, { bank: string; count: number; lastDay: string; lastAt: number; questionIds: string[] }>();
+  const banks = new Map<string, PracticeSummary["banks"][number]>();
   const reachedTotals: Record<number, string> = {};
   let total = 0;
   let last: PracticeSummary["last"] = null;
@@ -121,6 +121,7 @@ export function summarizePractice(rows: readonly PracticeRow[], { now = new Date
     const entry = banks.get(row.bank) ?? { bank: row.bank, count: 0, lastDay: day, lastAt: 0, questionIds: [] };
     entry.lastDay = day;
     entry.lastAt = row.at.getTime();
+    entry.lastQuestionId = row.questionId;
     last = { bank: row.bank, questionId: row.questionId, day };
     if (!seen.has(key)) {
       seen.add(key);
@@ -455,4 +456,21 @@ export function continueTarget(bank: string, questions: readonly PoolQuestion[],
   const open = ordered.find((row) => row.done < row.total);
   const target = open ?? ordered[0];
   return { topic: target?.topic ?? null, route, done: target?.done ?? 0, total: target?.total ?? 0, unseenLeft: Boolean(open), progress };
+}
+
+/** How long ago a local day was, in the words a subject row uses ("today", "3 days ago", "2 weeks ago"). */
+export function practisedAgo(day: string, today: string): string {
+  const days = Math.max(0, daysBetween(day, today));
+  if (days === 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days < 7) return `${days} days ago`;
+  if (days < 14) return "last week";
+  if (days < 60) return `${Math.floor(days / 7)} weeks ago`;
+  return `${Math.floor(days / 30)} months ago`;
+}
+
+/** A practised subject's row line: the topic last practised and when ("Last: Algebra · today"). */
+export function lastPractisedLine(topic: string | null, day: string, today: string): string {
+  const ago = practisedAgo(day, today);
+  return topic ? `Last: ${topic} · ${ago}` : `Practised ${ago}`;
 }

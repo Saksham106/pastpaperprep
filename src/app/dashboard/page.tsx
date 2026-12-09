@@ -1,5 +1,5 @@
 import { DashboardContent } from "@/components/DashboardContent";
-import { dashboardPractice } from "@/lib/dashboard-practice";
+import { dashboardPractice, dashboardSubjectLines } from "@/lib/dashboard-practice";
 import { hasAnyPractice } from "@/lib/practice-progress-server";
 import { hasBankAccess } from "@/lib/access";
 import { getAvailableBanks, type BankSlug } from "@/lib/banks";
@@ -89,7 +89,9 @@ export default async function DashboardPage() {
         notesHref: notesHrefForBank(subject.slug),
       };
     });
-    return <HomeContent subjects={subjects} shell={shell} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} tones={tones} practice={practiceStrip} />;
+    // Practised subjects in the plan swap their years for the last topic and when; free subjects keep their free years.
+    const lines = hasPractice ? dashboardSubjectLines(userId as string, subjects.filter((subject) => accessibleBanks.includes(subject.slug)).map((subject) => subject.slug)) : undefined;
+    return <HomeContent subjects={subjects} shell={shell} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} tones={tones} practice={practiceStrip} lines={lines} />;
   }
   return <DashboardContent authenticated={typeof userId === "string"} accessibleBanks={accessibleBanks} availableBanks={banks} newBanks={newBankSlugs({ banks, now })} announcements={announcements} practice={practiceStrip} />;
 }

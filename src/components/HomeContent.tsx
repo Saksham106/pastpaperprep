@@ -1,7 +1,7 @@
 "use client";
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
-import { Suspense, useEffect } from "react";
+import { Suspense, use, useEffect } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { DashboardAnnouncement, DashboardAnnouncementWithPractice, type DashboardAnnouncementProps } from "@/components/DashboardAnnouncement";
 import { CourseIcon, type CourseTone } from "@/components/CourseIcon";
@@ -23,7 +23,12 @@ export type HomeSubject = { slug: BankSlug; name: string; tone: CourseTone; stat
  * line for free accounts. A student with no subjects yet gets the subject picker instead, so it is never empty and
  * never lists subjects twice.
  */
-export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, newBanks, announcements, tones, practice }: {
+/** A row's second line: the last topic practised once the streamed lines arrive, its years (or free years) until then. */
+function SubjectLine({ status, slug, lines }: { status: string; slug: string; lines: Promise<Record<string, string>> }) {
+  return <span>{use(lines)[slug] ?? status}</span>;
+}
+
+export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, newBanks, announcements, tones, practice, lines }: {
   subjects: HomeSubject[];
   shell: ShellState;
   accessibleBanks: BankSlug[];
@@ -32,6 +37,8 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
   announcements: Omit<DashboardAnnouncementProps, "tones" | "practice">;
   tones: Record<string, CourseTone>;
   practice?: Promise<PracticeStrip | null>;
+  /** Streamed "Last: topic · when" lines by bank, for practised subjects in the plan. */
+  lines?: Promise<Record<string, string>>;
 }) {
   const paperLinks = usePaperLinks();
   const upgrade = shellUpgrade(shell, "dashboard");
@@ -49,7 +56,7 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
         <section className="home-subjects" aria-labelledby="home-subjects-title">
           <div className="home-subjects-head">
             <h2 id="home-subjects-title">Your subjects</h2>
-            <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/practice">All subjects <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
+            <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} href="/practice">Topic practice <ArrowRight weight="bold" aria-hidden="true" /></IntentPrefetchLink>
           </div>
           {/* Which link columns any row has, so every row keeps Topics, Past papers and Notes in the same place. */}
           <ul data-papers={subjects.some((subject) => paperLinks[subject.slug]) || undefined} data-notes={subjects.some((subject) => subject.notesHref) || undefined}>
@@ -58,11 +65,11 @@ export function HomeContent({ subjects, shell, accessibleBanks, availableBanks, 
               return (
                 <li key={subject.slug} className="home-subject" data-subject-tone={subject.tone}>
                   <CourseIcon tone={subject.tone} />
-                  <div className="home-subject-copy"><strong>{subject.name}</strong><span>{subject.status}</span></div>
+                  <div className="home-subject-copy"><strong>{subject.name}</strong>{lines ? <Suspense fallback={<span>{subject.status}</span>}><SubjectLine status={subject.status} slug={subject.slug} lines={lines} /></Suspense> : <span>{subject.status}</span>}</div>
                   <div className="home-subject-actions">
                     {subject.notesHref ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} data-slot="notes" href={subject.notesHref} aria-label={`Notes for ${subject.name}`} onClick={() => open(subject.slug, "notes")}>Notes</IntentPrefetchLink> : null}
                     {papers ? <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} data-slot="papers" href={papers.href} aria-label={`Past papers for ${subject.name}`} onClick={() => open(subject.slug, "papers")}>Past papers</IntentPrefetchLink> : null}
-                    <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} aria-label={`Topics for ${subject.name}`} onClick={() => open(subject.slug, "topics")}>Topics</IntentPrefetchLink>
+                    <IntentPrefetchLink transitionTypes={PAGE_NAVIGATION} className="button primary" href={subject.topicsHref} aria-label={`Practise ${subject.name}`} onClick={() => open(subject.slug, "topics")}>Practise</IntentPrefetchLink>
                   </div>
                 </li>
               );

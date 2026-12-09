@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  continueTarget, coverageGap, examMonthChoices, isPaperMarked, localDay, looksLikeRevision, milestones, nextQuestionHref, pickSuggestion,
+  continueTarget, coverageGap, lastPractisedLine, practisedAgo, examMonthChoices, isPaperMarked, localDay, looksLikeRevision, milestones, nextQuestionHref, pickSuggestion,
   practiceSuggestions, summarizePractice, topicProgress, validTimeZone, weeksToExams, WEEK_TARGET, MAX_FREEZES, type PracticeRow,
   type SuggestionContext,
 } from "@/lib/practice-progress";
@@ -278,5 +278,31 @@ describe("helpers", () => {
     expect(nextQuestionHref("ib-hl", "Statistics and probability")).toBe("/banks/ib-hl?topic=Statistics+and+probability&unseen=1");
     expect(nextQuestionHref("igcse", "Algebra", { route: "core", free: true })).toBe("/banks/igcse?topic=Algebra&route=core&free=1&unseen=1");
     expect(nextQuestionHref("igcse", "Algebra", { review: true })).toBe("/banks/igcse?topic=Algebra");
+  });
+});
+
+describe("subject row line", () => {
+  it("says how long ago in plain words", () => {
+    expect(practisedAgo("2026-12-01", "2026-12-01")).toBe("today");
+    expect(practisedAgo("2026-11-30", "2026-12-01")).toBe("yesterday");
+    expect(practisedAgo("2026-11-26", "2026-12-01")).toBe("5 days ago");
+    expect(practisedAgo("2026-11-21", "2026-12-01")).toBe("last week");
+    expect(practisedAgo("2026-11-01", "2026-12-01")).toBe("4 weeks ago");
+    expect(practisedAgo("2026-08-01", "2026-12-01")).toBe("4 months ago");
+  });
+
+  it("names the last topic, or just the time without one", () => {
+    expect(lastPractisedLine("Algebra", "2026-12-01", "2026-12-01")).toBe("Last: Algebra · today");
+    expect(lastPractisedLine(null, "2026-11-30", "2026-12-01")).toBe("Practised yesterday");
+  });
+
+  it("remembers the latest question per bank, revisits included", () => {
+    const at = (iso: string) => new Date(iso);
+    const summary = summarizePractice([
+      { bank: "igcse", questionId: "q1", at: at("2026-11-28T10:00:00Z") },
+      { bank: "igcse", questionId: "q2", at: at("2026-11-29T10:00:00Z") },
+      { bank: "igcse", questionId: "q1", at: at("2026-11-30T10:00:00Z") },
+    ], { now: at("2026-12-01T10:00:00Z") });
+    expect(summary.banks[0]).toMatchObject({ questionIds: ["q1", "q2"], lastQuestionId: "q1", lastDay: "2026-11-30" });
   });
 });

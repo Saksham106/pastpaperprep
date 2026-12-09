@@ -2467,6 +2467,17 @@ main { min-height: 72vh; }
 .dashboard-announcement-error { flex-basis: 100%; color: #a8401f; font-size: .85rem; text-align: right; }
 .dashboard-announcement[data-kind="practice"] { grid-template-columns: auto minmax(0, 1fr) auto; }
 .dashboard-announcements-skeleton { margin-top: 16px; min-height: 92px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-raised) 60%, transparent); }
+/* Under a pinned "Continue": the other updates as one quiet line (label, title, one link, dismiss), one at a time. */
+.dashboard-update-line { margin-top: 8px; padding-left: 16px; display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: .9rem; }
+.dashboard-update-eyebrow { flex: 0 0 auto; color: var(--burgundy); font: 600 .66rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.dashboard-update-title { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-update-cta { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 0; color: var(--cobalt-strong); background: none; border: 0; font: 700 .9rem/1.2 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.dashboard-update-cta svg { width: 13px; height: 13px; }
+.dashboard-update-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dashboard-update-line .dashboard-announcement-dismiss { flex: 0 0 auto; margin-left: auto; width: 30px; height: 30px; align-self: center; }
+.dashboard-update-line .dashboard-announcement-exam { flex-wrap: nowrap; }
+.dashboard-update-line .dashboard-announcement-exam select { min-height: 32px; }
+@media (max-width: 520px) { .dashboard-update-line { padding-left: 4px; } .dashboard-update-eyebrow { display: none; } }
 @media (max-width: 640px) {
   .dashboard-announcement { grid-template-columns: auto minmax(0, 1fr) auto; }
   .dashboard-announcement-actions { grid-column: 1 / -1; justify-content: flex-start; }

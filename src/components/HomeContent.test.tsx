@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/dashboard" }));
@@ -32,16 +32,30 @@ describe("HomeContent", () => {
     const list = screen.getByRole("region", { name: "Your subjects" });
     const rows = within(list).getAllByRole("listitem");
     expect(rows).toHaveLength(2);
-    expect(within(rows[0]).getByRole("link", { name: /^Topics for / })).toHaveAttribute("href", "/banks/igcse");
+    expect(within(rows[0]).getByRole("link", { name: /^Practise / })).toHaveAttribute("href", "/banks/igcse");
     expect(within(rows[0]).getByRole("link", { name: /^Notes for / })).toHaveAttribute("href", "/revision-notes/igcse-maths-0580");
     expect(within(rows[1]).queryByRole("link", { name: /^Notes for / })).toBeNull();
     expect(within(rows[1]).getByText("Free: 2019–2020")).toBeInTheDocument();
-    expect(within(list).getByRole("link", { name: /All subjects/ })).toHaveAttribute("href", "/practice");
+    expect(within(list).getByRole("link", { name: /Topic practice/ })).toHaveAttribute("href", "/practice");
     // Never a second subject list; a plan without every subject gets the quiet add-a-subject line instead of Upgrade.
     expect(screen.queryByRole("region", { name: "Pick a subject" })).toBeNull();
     expect(screen.queryByRole("link", { name: /^Upgrade/ })).toBeNull();
     expect(screen.getByRole("link", { name: /Add a subject/ })).toHaveAttribute("href", "/pricing?from=dashboard");
     expect(seed).toHaveBeenCalledWith(shell);
+  });
+
+  it("swaps a practised subject's years for its last topic, and keeps free years", async () => {
+    let resolve!: (lines: Record<string, string>) => void;
+    const lines = new Promise<Record<string, string>>((done) => { resolve = done; });
+    await act(async () => {
+      render(<HomeContent subjects={subjects} shell={{ subjects: [], plan: "paid", offer: null, name: null }} accessibleBanks={["igcse" as BankSlug]} availableBanks={BANKS} newBanks={[]} announcements={announcements} tones={{}} lines={lines} />);
+    });
+    const rows = () => within(screen.getByRole("region", { name: "Your subjects" })).getAllByRole("listitem");
+    // Years until the lines arrive.
+    expect(within(rows()[0]).getByText("2016–2026")).toBeInTheDocument();
+    await act(async () => { resolve({ igcse: "Last: Algebra · today" }); });
+    expect(await within(rows()[0]).findByText("Last: Algebra · today")).toBeInTheDocument();
+    expect(within(rows()[1]).getByText("Free: 2019–2020")).toBeInTheDocument();
   });
 
   it("sends a pass or grant without every subject to support, and All Access to Pepper credits", () => {

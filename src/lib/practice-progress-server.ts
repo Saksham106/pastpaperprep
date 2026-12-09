@@ -169,6 +169,18 @@ export async function bankProgress(bankSlug: string, practisedIds: readonly stri
   }
 }
 
+/** The main topic of one practised question, from the bank's public index. Null if the bank or question can't be read. */
+export async function practisedTopic(bankSlug: string, questionId: string): Promise<string | null> {
+  const bank = getBank(bankSlug);
+  if (!bank) return null;
+  try {
+    const questions = await loadIndexQuestions(bank.slug);
+    return mainTopicOf(questions.find((question) => question.id === questionId), progressTopics(questions));
+  } catch {
+    return null;
+  }
+}
+
 export type PracticeSnapshot = { summary: PracticeSummary; preferences: PracticePreferences; rows: PracticeRow[]; timeZone: string };
 
 export async function loadPracticeSnapshot(supabase: unknown, userId: string): Promise<PracticeSnapshot | null> {
