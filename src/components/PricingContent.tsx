@@ -271,7 +271,11 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
             : isBuilder
               ? builderQuantity >= 2 ? { productId: "bundle_custom", interval, selectedBankIds: builderBankIds } : null
               : singleBankIds.length === 1 && BANK_PRODUCTS[singleBankIds[0]] ? { productId: BANK_PRODUCTS[singleBankIds[0]]!, interval } : null}
-          planLabel={`${plan.mode === "all" ? "All Access" : isBuilder ? `${builderQuantity} banks` : availableBanks.find((bank) => bank.slug === singleBankIds[0])?.shortName ?? plan.name} · ${headlinePrice} a month${interval === "annual" ? ", billed yearly" : ""}`}
+          plan={{
+            name: plan.mode === "all" ? "All Access" : isBuilder ? `${builderQuantity} banks` : availableBanks.find((bank) => bank.slug === singleBankIds[0])?.shortName ?? plan.name,
+            price: headlinePrice,
+            sub: interval === "annual" ? `${formatCents(priceForBankCount("annual", plan.mode === "all" ? 6 : isBuilder ? Math.max(builderQuantity, 2) : 1))} billed yearly` : "Monthly · cancel any time",
+          }}
         /> : null}
         <PlanEngraving stage={plan.mode} />
       </article>

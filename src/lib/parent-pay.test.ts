@@ -104,21 +104,20 @@ describe("parent pay link rules", () => {
     expect(() => resolveParentPlan("bundle_all", "one_time", undefined, config)).toThrow("Unknown billing interval");
   });
 
-  it("describes a pass as one payment with its end date, in the email too", () => {
+  it("describes a pass as the pass cards do: the monthly rate big, the one payment and end date under it, in the email too", () => {
     const now = new Date("2026-12-05T10:00:00Z");
     const all = describeParentPlan({ productId: "exam_pass_all", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: [] }, now);
     expect(all).toMatchObject({
-      title: "Exam pass · All Access", amount: "$154", amountSuffix: "one payment", priceLabel: "$154 one payment",
-      billingLine: "Access until 30 June 2027 · never renews", detail: "Every IGCSE, IB, A Level and CBSE question bank, for May/June 2027 exams.",
+      title: "Exam pass · All Access", amount: "$22", amountSuffix: "a month", priceLabel: "$22 a month", priceCents: 15400,
+      billingLine: "$154 once · until 30 June 2027", detail: "Every IGCSE, IB, A Level and CBSE question bank, for May/June 2027 exams.",
     });
     const one = describeParentPlan({ productId: "exam_pass_banks", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: ["ib-physics-hl"] }, now);
-    expect(one).toMatchObject({ title: "Exam pass · IB Physics HL", amount: "$35", detail: "One question bank, for May/June 2027 exams." });
+    expect(one).toMatchObject({ title: "Exam pass · IB Physics HL", amount: "$5", billingLine: "$35 once · until 30 June 2027", detail: "One question bank, for May/June 2027 exams." });
     expect(parentPlanBankSlugs({ productId: "exam_pass_all", interval: "one_time", passSession: "may-jun-2027", selectedBankIds: [] })).toBe("all");
 
     const email = buildParentPayEmail({ to: "p@example.com", studentName: "Alex", url: "https://pastpaperprep.com/pay/x", plan: all, expiresAt: new Date("2026-12-11T10:00:00Z") });
-    expect(email.text).toContain("$154 one payment. Access until 30 June 2027 · never renews.");
-    expect(email.text).not.toContain("a month");
-    expect(email.html).toContain("$154</span>&nbsp;one payment");
+    expect(email.text).toContain("$22 a month. $154 once · until 30 June 2027.");
+    expect(email.html).toContain("$22</span>&nbsp;a month");
     expect(email.html).not.toContain("cancel any time");
   });
 
