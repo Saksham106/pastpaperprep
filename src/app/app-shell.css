@@ -142,6 +142,22 @@
   :root[data-session="1"] .site-frame[data-app] .app-sidebar .app-nav-group + .app-nav-group { padding-top: 10px; border-top: 1px solid var(--line); }
 }
 
+/* ---------- iPad (iOS WebKit): the sidebar scrolls with the page ----------
+   iOS 26 WebKit can move a fixed element's tap area about a toolbar height (~54px) away from where it is drawn
+   once the page moves without a finger scroll, so a tap lands on the neighbouring item (2026-12-09: 30% of iPad
+   sidebar taps opened the page already open, ~5% elsewhere). Content in the page flow is hit-tested correctly,
+   so on iOS the sidebar is the first screen of the page and scrolls away; its panel colour runs down the
+   page so the column stays. -webkit-touch-callout exists only in iOS WebKit (Safari and every iOS browser). */
+@supports (-webkit-touch-callout: none) {
+  @media (min-width: 768px) {
+    :root[data-session="1"] .site-frame[data-app] {
+      background: linear-gradient(to right, var(--surface) 0 calc(var(--sidebar-w) - 1px), var(--line) 0 var(--sidebar-w), transparent 0);
+    }
+    :root[data-session="1"] .site-frame[data-app] .app-sidebar { position: absolute; inset: 0 auto auto 0; height: 100svh; }
+    :root[data-session="1"] .site-frame[data-app] .app-account-menu { position: absolute; left: 0; bottom: calc(100% + 6px); }
+  }
+}
+
 /* ---------- phone: top bar + bottom tabs ---------- */
 @media (max-width: 767px) {
   :root[data-session="1"] .site-frame[data-app] {
