@@ -30,8 +30,8 @@ type KindSpec = { required?: string[]; oneOf?: string[]; optional?: string[]; on
 const ANSWER: KindSpec["on"] = ["example", "choice"];
 const PRECISION = ["sf", "dp"];
 export const VERIFY_KINDS: Record<string, KindSpec> = {
-  exact: { optional: ["unit", "signed"], on: ANSWER },
-  rounded: { oneOf: PRECISION, optional: ["unit", "signed"], on: ANSWER },
+  exact: { optional: ["unit", "signed", "direction"], on: ANSWER },
+  rounded: { oneOf: PRECISION, optional: ["unit", "signed", "direction"], on: ANSWER },
   numeric: { oneOf: PRECISION, optional: ["reading", "maxTolerance", "signed"], on: ["numeric"] },
   list: { optional: PRECISION, on: ANSWER },
   assignments: { on: ANSWER },
@@ -42,7 +42,7 @@ export const VERIFY_KINDS: Record<string, KindSpec> = {
   inequality: { optional: ["var"], on: ANSWER },
   set: { optional: ["var"], on: ANSWER },
   ratio: { on: ANSWER },
-  "standard-form": { optional: ["sf", "unit", "signed"], on: ANSWER },
+  "standard-form": { optional: ["sf", "unit", "signed", "direction"], on: ANSWER },
   money: { optional: ["dp"], on: ANSWER },
   time: { required: ["form"], on: ANSWER },
   bearing: { optional: ["dp"], on: ANSWER },
@@ -119,7 +119,7 @@ export function verifyErrors(verify: Verify | undefined, on: "example" | "choice
     const name = `${kind}.${key}`;
     if (VERIFY_ENUMS[name] && !VERIFY_ENUMS[name].includes(verify[key] as string)) errors.push(`verify ${name} must be one of ${VERIFY_ENUMS[name].join(", ")}`);
     if (VERIFY_BOOLEANS.includes(name) && typeof verify[key] !== "boolean") errors.push(`verify ${name} must be true or false`);
-    if ((key === "unit" || key === "var" || key === "per" || key === "vars" || key === "python" || key === "java" || key === "setup") && !(typeof verify[key] === "string" && (verify[key] as string).trim())) errors.push(`verify ${name} must be non-empty text`);
+    if ((key === "unit" || key === "var" || key === "per" || key === "vars" || key === "python" || key === "java" || key === "setup" || key === "direction") && !(typeof verify[key] === "string" && (verify[key] as string).trim())) errors.push(`verify ${name} must be non-empty text`);
     if (VERIFY_ARRAYS.includes(name)) {
       const value = verify[key];
       const alternatives = name === "explanation.requires";

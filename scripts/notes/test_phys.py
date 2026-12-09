@@ -116,6 +116,15 @@ def test_degree_trigonometry():
     passes("rounded", "atand(Rational(3, 4))", r"\theta \approx 36.9^{\circ}", sf=3, unit="°")
 
 
+def test_vector_direction():
+    passes("exact", "4.5*12", r"$s = \pu{54 m}$ due west", unit="m", direction="due west")
+    passes("rounded", "2.4*g", r"$F_\text{g} \approx \pu{24 N}$, vertically downwards.", sf=2, unit="N", direction="vertically downwards")
+    wrong("exact", "4.5*12", r"$s = \pu{54 m}$", unit="m", direction="due west")              # direction missing
+    wrong("exact", "4.5*12", r"$s = \pu{54 m}$ due east", unit="m", direction="due west")     # wrong direction
+    wrong("exact", "4.5*12", r"$s = \pu{45 m}$ due west", unit="m", direction="due west")     # wrong value
+    fails(lambda: vk.check_spec({"kind": "exact", "truth": "4.5*12", "direction": " "}), ValueError)
+
+
 # ----------------------------------------------------------------------------------------------------------- units
 
 #: unit declared -> ways a writer may publish it after the number 6 (plain, \text, \mathrm, \, spacing, ^{-1}, ⁻¹, \pu).
