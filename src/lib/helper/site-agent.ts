@@ -99,10 +99,15 @@ export function withoutPlaceholderLine(text: string): string {
  * Anthropic's web search, run on its servers inside a model call. Other revision sites never come back; the pages Pepper
  * cites are sent to the browser as source links. Last in the tool list, after Pepper's own tools. No search limit of our
  * own (owner decision 2026-12-07: watch usage first); a message's model calls are bounded by the round backstop.
+ *
+ * Called directly, not through dynamic filtering: filtered results reach the model as code output, which it can't cite,
+ * so replies came back with no source links (seen live 2026-12-09). Direct calls cost more input tokens per search, but
+ * searches are rare and every fact then links to its page.
  */
 export const PEPPER_WEB_SEARCH: Anthropic.Beta.BetaToolUnion = {
   type: "web_search_20260209",
   name: "web_search",
+  allowed_callers: ["direct"],
   blocked_domains: [...PEPPER_BLOCKED_DOMAINS],
 };
 /** Haiku models only take the basic search tool (no dynamic filtering). */
@@ -186,10 +191,13 @@ export async function runSiteAgent(options: {
     const startedAt = Date.now();
     let final: Anthropic.Beta.BetaMessage;
     let roundText = false;
+    // Words already shown this round, then a web search: the words after it start a new paragraph.
+    let breakNext = false;
     const emit = (text: string) => {
       if (!text) return;
       // Words from an earlier round stay on screen: start this round's on a new paragraph.
-      if (!roundText && sentText) send({ type: "text", text: "\n\n" });
+      if (sentText && (!roundText || breakNext)) send({ type: "text", text: "\n\n" });
+      breakNext = false;
       roundText = true;
       sentText = true;
       send({ type: "text", text });
@@ -225,7 +233,13 @@ export async function runSiteAgent(options: {
     }, { signal: signal ? AbortSignal.any([signal, timer.signal]) : timer.signal });
     for await (const event of stream) {
       // A web search runs on the model's side: show it as a step while it works.
-      if (event.type === "content_block_start" && event.content_block.type === "server_tool_use" && event.content_block.name === "web_search") send({ type: "step", label: "Searching the web" });
+      if (event.type === "content_block_start" && event.content_block.type === "server_tool_use") {
+        if (event.content_block.name === "web_search") send({ type: "step", label: "Searching the web" });
+        // Pepper writes nothing before a tool call: a line still held back is narration ("Need official source."), so
+        // it never shows. Words already on screen stay, and the answer after the search starts a new paragraph.
+        if (opening !== null) opening = "";
+        else if (roundText) breakNext = true;
+      }
       if (event.type === "content_block_delta" && event.delta.type === "citations_delta" && event.delta.citation.type === "web_search_result_location") cited.push({ url: event.delta.citation.url, title: event.delta.citation.title });
       if (event.type === "content_block_delta" && event.delta.type === "text_delta" && event.delta.text) {
         if (opening === null) { emit(event.delta.text); continue; }

@@ -44,6 +44,11 @@ describe("helper LLM analytics", () => {
     for (const webSearches of [0, -1, 1.5, 1001]) expect(buildGenerationProperties("t", { ...round, webSearches }, 1, meta, false)).not.toHaveProperty("web_searches");
   });
 
+  it("counts a reply's attached files, PDFs and visuals, and drops bad counts", () => {
+    expect(buildGenerationProperties("t", round, 1, { ...meta, files: 2, pdfs: 1, visuals: 1 }, false)).toMatchObject({ files: 2, pdfs: 1, visuals: 1 });
+    for (const visuals of [0, -1, 1.5, 11]) expect(buildGenerationProperties("t", round, 1, { ...meta, visuals }, false)).not.toHaveProperty("visuals");
+  });
+
   it("never carries content fields, even when passed", () => {
     const dirty = { ...round, $ai_input: "secret", prompt: "secret", text: "secret" } as unknown as HelperRoundStats;
     const dirtyMeta = { ...meta, reply: "secret", question: "secret", bank: "secret question text!" } as never;

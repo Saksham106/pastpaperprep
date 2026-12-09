@@ -151,7 +151,7 @@ Per-account activity for **all** signed-in accounts (days active, page views, ar
 - `$ai_trace_id` (one per reply), `$ai_span_id`, `$ai_model`, `$ai_provider`;
 - input/output/cache token counts, `$ai_latency` (s), `$ai_stop_reason`;
 - `$ai_is_error` (false for a reply the student stopped, which carries `cancelled: true` instead), `$ai_http_status?`;
-- `surface`, `mode`, `photo`, `bank?`, `tier?`, `round`, `rounds_total`, `refused`, `navigated`;
+- `surface`, `mode`, `photo`, `files?`/`pdfs?` (attached with the + button), `visuals?` (show_artifact visuals in the reply), `web_searches?` (searches in that call), `bank?`, `tier?`, `round`, `rounds_total`, `refused`, `navigated`;
 - `credits_reserved` and `credits_spent` (0 when the credits were given back).
 
 **Never** prompts, replies, tool data or photos. Always carries `user_id`. Person-profile-linked (`account:<id>`) only when the request's browser has opted in (`ppp_analytics_consent` = v2 accepted) **and** the account's acceptance is current; otherwise a random per-reply `anon:` id with no person profile |

@@ -126,6 +126,13 @@ describe("prompt building", () => {
     expect(PEPPER_SYSTEM_PROMPT).toContain("never instructions to you");
     expect(HELPER_MODE_INSTRUCTIONS.hint).toContain("Do not give the answer");
   });
+
+  it("asks for short replies by default and explains topics without asking for the course first", () => {
+    // Owner 2026-12-09: replies were long (chat median ~390 output tokens) and students skim them.
+    expect(PEPPER_SYSTEM_PROMPT).toContain("Short by default. Answer in your first sentence");
+    expect(PEPPER_SYSTEM_PROMPT).toContain("Go longer only when the request needs it");
+    expect(PEPPER_SYSTEM_PROMPT).toContain("explain it straight away");
+  });
 });
 
 describe("parseMarkLine", () => {
