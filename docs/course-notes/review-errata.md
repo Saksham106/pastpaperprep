@@ -56,6 +56,7 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 42. **No textbook myths.** Brownian motion of whole pollen grains (0625) and the bound-water model of osmosis, where solute "holds" water so less is "free" (IB Biology 2.6, text, example answer and figure). IB wants random movement, a membrane that holds back the solute, and the net direction.
 43. **A figure's axis description gives the axis, not the last labelled tick.** Otherwise a plotted point seems to be off the scale (Chemistry 7.3).
 44. **A tier or wording fix keeps the condition that makes the line true.** Moving content to Extended dropped "in the form $y = mx + c$" from a 0580 3.6 cheat-sheet line (it then read the gradient of $2x + 5y = 7$ as 2). It also dropped "ignoring any minus sign" from the 0580 7.1 enlargement definition. Before cutting words from a standalone line, check the line is still true for every case the course teaches.
+45. **A graph-reading check accepts half a small square either way** and says so in its explain. Mark it `verify.reading` with a `maxTolerance`, and don't put the exact reading in the hint: that stops testing the skill (AA 4.2 cumulative frequency, Chemistry 5.3 tangent, 0625 7.4 interpolation, 0580 2.10).
 
 ## Rules for the answer gate
 

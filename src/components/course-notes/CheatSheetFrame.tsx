@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { LevelSwitch, useNotesLevel } from "./LevelSwitch";
 import { useCourse, useNotesContext } from "./notes-context";
 import { trackCheatsheetPrint } from "./track";
@@ -20,14 +20,16 @@ type Props = {
   children: ReactNode;
 };
 
-/** Client shell: level switch (CSS-only hiding, the server HTML stays complete) and Save as PDF. */
+/** Client shell: Short/Full and level switches (CSS-only hiding, the server HTML stays complete) and Save as PDF. */
 export function CheatSheetFrame({ title, slug, crumbs, footer, children }: Props) {
   const course = useCourse();
   const ctx = useNotesContext();
   const [level, setLevel] = useNotesLevel();
   const label = course.levels.labels[level];
+  // Short by default: the rows worth memorising. Full adds every row and the Which method when blocks. Print follows the view.
+  const [full, setFull] = useState(false);
   const print = () => {
-    trackCheatsheetPrint(ctx, slug);
+    trackCheatsheetPrint(ctx, slug, full ? "full" : "short");
     window.print();
   };
   return (
@@ -42,6 +44,10 @@ export function CheatSheetFrame({ title, slug, crumbs, footer, children }: Props
         </div>
         <h1>{title} cheat sheet</h1>
         <div className={styles.actions}>
+          <div className={styles.modeSwitch} role="group" aria-label="Sheet length">
+            <button type="button" aria-pressed={!full} onClick={() => setFull(false)}>Short</button>
+            <button type="button" aria-pressed={full} onClick={() => setFull(true)}>Full sheet</button>
+          </div>
           <LevelSwitch level={level} onChange={setLevel} />
           <button type="button" className={styles.save} onClick={print}>Save as PDF</button>
         </div>
@@ -50,7 +56,7 @@ export function CheatSheetFrame({ title, slug, crumbs, footer, children }: Props
         <span className={`${styles.tg} ${styles.tgB}`}>BOOKLET</span> given in the exam
         <span className={`${styles.tg} ${styles.tgL}`}>LEARN</span> you must remember it · Each block links to its lesson.
       </p>
-      <div className={styles.sheet} data-level={label} data-base-view={level === "base" ? "" : undefined} data-sheet>
+      <div className={styles.sheet} data-level={label} data-base-view={level === "base" ? "" : undefined} data-mode={full ? "full" : "short"} data-sheet>
         <div className={styles.head}>
           <h2>{title}</h2>
           <span>

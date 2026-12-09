@@ -92,8 +92,8 @@ describe("item practice", () => {
     }
   });
   it("itemPracticeHref points at the level's bank with the item param", () => {
-    expect(itemPracticeHref("5.16", "SL")).toBe("/banks/ib-sl?item=5.16");
-    expect(itemPracticeHref("5.16", "HL")).toBe("/banks/ib-hl?item=5.16");
+    expect(itemPracticeHref("5.16", "SL")).toBe("/banks/ib-sl?item=5.16&free=0");
+    expect(itemPracticeHref("5.16", "HL")).toBe("/banks/ib-hl?item=5.16&free=0");
     expect(parseExplorerState(Object.fromEntries(new URL(itemPracticeHref("5.16", "HL"), "https://example.test").searchParams)).filters).toEqual({ officialItems: ["5.16"] });
   });
 });

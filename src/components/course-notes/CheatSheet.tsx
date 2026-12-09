@@ -47,11 +47,16 @@ export function CheatSheet({ course, topic }: { course: Course; topic?: Course["
                   {block.title}
                 </>
               );
+              // Short-sheet visibility, all CSS: a block with no kept rows is full-sheet only; a base block with no row
+              // kept for the base view also hides in the short base view.
+              const kept = block.rows.filter((row) => row.short || row.shortBase);
+              const only = block.only ?? (kept.length ? undefined : "full");
+              const shortAhl = !ahl && kept.length > 0 && !block.rows.some((row) => row.shortBase);
               return (
-                <div key={block.key} className={`${styles.blk}${ahl ? ` ${styles.ahl}` : ""}`} data-block={block.item ?? "method"} data-ahl={ahl ? "" : undefined}>
+                <div key={block.key} className={`${styles.blk}${ahl ? ` ${styles.ahl}` : ""}`} data-block={block.item ?? (block.only === "short" ? "booklet" : "method")} data-ahl={ahl ? "" : undefined} data-only={only} data-short-ahl={shortAhl ? "" : undefined}>
                   <BlockHeading>{block.href ? <Link href={block.href}>{heading}</Link> : heading}</BlockHeading>
                   {block.rows.map((row, i) => (
-                    <div key={i} className={styles.row} data-row={row.kind} data-ahl={row.extension ? "" : undefined}>
+                    <div key={i} className={styles.row} data-row={row.kind} data-ahl={row.extension ? "" : undefined} data-keep={row.short ? "" : undefined} data-keep-base={row.shortBase ? "" : undefined}>
                       {math(row)}
                       <span className={`${styles.tg} ${row.tag === "booklet" ? styles.tgB : styles.tgL}`}>{row.tag === "booklet" ? "BOOKLET" : "LEARN"}</span>
                     </div>

@@ -70,20 +70,22 @@ const AA_SUBJECTS: Record<PracticeLevel, string> = {
  *   would vanish.
  * - `subject` pins the current AA course: the same bank holds older-syllabus papers whose legacy
  *   labels reuse some group names (e.g. "Correlation and regression"), and those are not counted.
+ * - `free=0` opens the full list for visitors without the bank too. The explorer defaults them to free questions,
+ *   which are all older-syllabus papers here, so the link would otherwise open empty. Paid questions stay locked.
  */
 export function groupPracticeHref(groupId: string, level: PracticeLevel): string {
   const group = GROUPS.get(groupId);
   if (!group) throw new Error(`Unknown AA group ${groupId}`);
-  return `/banks/${BANKS[level]}?subtopic=${encodeURIComponent(group.studentFacingName)}&subject=${encodeURIComponent(AA_SUBJECTS[level])}`;
+  return `/banks/${BANKS[level]}?subtopic=${encodeURIComponent(group.studentFacingName)}&subject=${encodeURIComponent(AA_SUBJECTS[level])}&free=0`;
 }
 
 /**
  * Bank page filtered to one syllabus item, opening exactly the questions `itemQuestionCount()` counts.
  * `item` only matches accepted current-course records (the only ones carrying item tags), so no
- * `subject` or `topic` param is needed.
+ * `subject` or `topic` param is needed. `free=0` as for groups: no tagged item is in a free year.
  */
 export function itemPracticeHref(item: string, level: PracticeLevel): string {
-  return `/banks/${BANKS[level]}?item=${encodeURIComponent(item)}`;
+  return `/banks/${BANKS[level]}?item=${encodeURIComponent(item)}&free=0`;
 }
 
 /** The group a lesson's practice panel uses: AA groups map one-to-one to items, so the group containing the item. */
@@ -134,6 +136,8 @@ export function officialCodeHref(practice: CodesPractice, code: string): string 
 // --- Per course: what the lesson and topic pages show --------------------------------------------------------------
 
 const AA_LEVEL: Record<ViewLevel, PracticeLevel> = { base: "SL", extension: "HL" };
+/** Below this many questions on its own item, an AA lesson also links its whole taxonomy group. */
+export const FEW_QUESTIONS = 10;
 const perView = <T,>(make: (view: ViewLevel) => T): PerView<T> => ({ base: make("base"), extension: make("extension") });
 
 export type PracticeInfo = {
@@ -158,7 +162,14 @@ export function lessonPractice(course: Course, item: string): PracticeInfo | und
     const group = practiceGroupForItem(item);
     if (!group) return undefined;
     const stored = course.items.items.find((entry) => entry.item === item);
-    return { group: group.id, items: item, counts: perView((view) => itemQuestionCount(item, AA_LEVEL[view])), hrefs: perView((view) => itemPracticeHref(item, AA_LEVEL[view])), extensionOnly: !!stored && isExtension(course, stored.level) };
+    const counts = perView((view) => itemQuestionCount(item, AA_LEVEL[view]));
+    // A thinly tagged item (under FEW_QUESTIONS in a view) also offers its whole taxonomy group there, so the band never ends at 1–9 questions.
+    const wider = perView((view) => {
+      const total = groupQuestionCounts(group.id)[AA_LEVEL[view]];
+      return counts[view] < FEW_QUESTIONS && total > counts[view] ? total : 0;
+    });
+    const more = wider.base || wider.extension ? [{ name: group.studentFacingName, counts: wider, hrefs: perView((view) => groupPracticeHref(group.id, AA_LEVEL[view])) }] : [];
+    return { group: group.id, items: item, counts, hrefs: perView((view) => itemPracticeHref(item, AA_LEVEL[view])), extensionOnly: !!stored && isExtension(course, stored.level), ...(more.length ? { more } : {}) };
   }
   if (practice.kind === "bank-subtopics") {
     const entry = course.items.items.find((candidate) => candidate.item === item);

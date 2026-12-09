@@ -43,5 +43,5 @@ export const trackSearch = (ctx: NotesContext, found: boolean, query: string) =>
 export const trackReport = (ctx: NotesContext, issue: ReportIssue) => trackProductEvent("notes_report", { ...ctx, issue });
 
 /** `topic` is a topic slug, or "course" for the whole course. */
-export const trackCheatsheetPrint = (ctx: NotesContext, topic: string) =>
-  trackProductEvent("notes_cheatsheet_print", { topic, level: ctx.level, ...(ctx.course ? { course: ctx.course } : {}) });
+export const trackCheatsheetPrint = (ctx: NotesContext, topic: string, mode?: "short" | "full") =>
+  trackProductEvent("notes_cheatsheet_print", { topic, level: ctx.level, ...(mode ? { mode } : {}), ...(ctx.course ? { course: ctx.course } : {}) });
