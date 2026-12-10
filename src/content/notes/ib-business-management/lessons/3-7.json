@@ -244,7 +244,7 @@
           "hint": "Work back to sales revenue from the profit margin first, then rebuild gross profit.",
           "answer": {
             "value": 20,
-            "tolerance": 0.05
+            "tolerance": 0
           },
           "explain": "Sales revenue $= 36{,}000 \\div 0.08 = 450{,}000$ and gross profit $= 36{,}000 + 54{,}000 = 90{,}000$, so the margin is $90{,}000 \\div 450{,}000 \\times 100 = 20\\%$. Treating the expenses as gross profit gives 12%.",
           "verify": {
@@ -404,7 +404,7 @@
           "hint": "Sort the five lines first: which of them count as capital employed?",
           "answer": {
             "value": 16,
-            "tolerance": 0.05
+            "tolerance": 0
           },
           "explain": "Capital employed $= 220{,}000 + 250{,}000 + 130{,}000 = 600{,}000$, so ROCE $= 96{,}000 \\div 600{,}000 \\times 100 = 16.0\\%$. Adding the overdraft and creditors gives about 13.8%.",
           "verify": {
@@ -507,11 +507,11 @@
         {
           "type": "check",
           "id": "check-price-rise-gpm",
-          "prompt": "Tolverne Hammocks Ltd plans to raise every price by 8%. It expects to sell the same number of hammocks, and its cost per hammock stays the same. $\\begin{array}{l|r} \\text{Tolverne Hammocks Ltd, 2025} & \\$000 \\\\ \\hline \\text{Cost of sales} & 390 \\\\ \\text{Expenses} & 150 \\\\ \\text{Sales revenue} & 600 \\end{array}$ Calculate Tolverne's forecast gross profit margin, as a percentage.",
+          "prompt": "Tolverne Hammocks Ltd plans to raise every price by 8%. It expects to sell the same number of hammocks, and its cost per hammock stays the same. $\\begin{array}{l|r} \\text{Tolverne Hammocks Ltd, 2025} & \\$000 \\\\ \\hline \\text{Cost of sales} & 390 \\\\ \\text{Expenses} & 150 \\\\ \\text{Sales revenue} & 600 \\end{array}$ Calculate Tolverne's forecast gross profit margin, as a percentage, to 1 decimal place.",
           "hint": "Rebuild sales revenue and gross profit at the new price, then use the formula.",
           "answer": {
             "value": 39.8,
-            "tolerance": 0.05
+            "tolerance": 0
           },
           "explain": "Sales revenue $= 600 \\times 1.08 = 648$ (\\$000); cost of sales stays at 390, as the same number of hammocks is made. Gross profit $= 648 - 390 = 258$, so the margin is $258 \\div 648 \\times 100 \\approx 39.8\\%$, up from 35.0%. Adding 8 to the old margin gives 43%; raising cost of sales by 8% too leaves 35%; taking off expenses gives the profit margin, about 16.7%.",
           "verify": {
@@ -589,11 +589,11 @@
         {
           "type": "check",
           "id": "check-repay-loan",
-          "prompt": "Harrow Outdoor (profit before interest and tax $\\$96{,}000$, capital employed $\\$600{,}000$, of which $\\$220{,}000$ is a long-term loan) uses $\\$60{,}000$ of spare cash to repay part of the loan. Profit before interest and tax is unchanged. Calculate Harrow's new ROCE, as a percentage.",
+          "prompt": "Harrow Outdoor (profit before interest and tax $\\$96{,}000$, capital employed $\\$600{,}000$, of which $\\$220{,}000$ is a long-term loan) uses $\\$60{,}000$ of spare cash to repay part of the loan. Profit before interest and tax is unchanged. Calculate Harrow's new ROCE, as a percentage, to 1 decimal place.",
           "hint": "Ask which part of capital employed the repayment changes.",
           "answer": {
             "value": 17.8,
-            "tolerance": 0.05
+            "tolerance": 0
           },
           "explain": "Capital employed falls to $600{,}000 - 60{,}000 = 540{,}000$, so ROCE $= 96{,}000 \\div 540{,}000 \\times 100 \\approx 17.8\\%$. The interest saved is below profit before interest and tax, so the top of the ratio doesn't change.",
           "verify": {
