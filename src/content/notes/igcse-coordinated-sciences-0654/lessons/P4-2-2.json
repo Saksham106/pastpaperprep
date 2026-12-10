@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.2.2",
+  "slug": "electric-current",
+  "title": "Electric current",
+  "level": "Core",
+  "topic": 35,
+  "summary": "An [[electric-current|electric current]] is moving charge: the more charge streaming past a point, the bigger the current. In metal wires the moving charges are [[electron|electrons]]. You measure current with an ammeter placed in series, and a supply gives either [[direct-current|direct current]], which always flows one way, or [[alternating-current|alternating current]], which keeps reversing. Extended adds current as charge per second, $I = \\frac{Q}{t}$, and the agreed direction of current.",
+  "goals": [
+    {
+      "text": "Explain what an electric current is, and which particles carry it in a metal wire.",
+      "bullets": [
+        "P4.2.2-1",
+        "P4.2.2-2"
+      ]
+    },
+    {
+      "text": "Use an analogue or digital ammeter: where it goes in the circuit, which [[range|range]] to pick and how to read it.",
+      "bullets": [
+        "P4.2.2-3"
+      ]
+    },
+    {
+      "text": "Tell [[direct-current|d.c.]] from [[alternating-current|a.c.]] using a description, a graph or a set of readings.",
+      "bullets": [
+        "P4.2.2-4"
+      ]
+    },
+    {
+      "text": "Define current as the charge flowing past a point per unit time, and calculate with $I = \\frac{Q}{t}$.",
+      "bullets": [
+        "P4.2.2-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe how [[delocalised-electron|delocalised electrons]] let a metal conduct.",
+      "bullets": [
+        "P4.2.2-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "State the directions of [[conventional-current|conventional current]] and of electron flow round a circuit.",
+      "bullets": [
+        "P4.2.2-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.2",
+    "P3.1",
+    "P4.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "what is an electric current",
+    "reading an ammeter scale",
+    "which ammeter range to use",
+    "ac vs dc",
+    "I = Q/t charge and current",
+    "conventional current direction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-rubbed-strip",
+      "prompt": "A polythene strip is rubbed with a duster and becomes charged. Which particles pass between the strip and the duster?",
+      "hint": "Think about where each kind of particle sits in an atom, and which can be pulled away.",
+      "options": [
+        {
+          "text": "electrons",
+          "correct": true
+        },
+        {
+          "text": "protons",
+          "correct": false
+        },
+        {
+          "text": "neutrons",
+          "correct": false
+        },
+        {
+          "text": "whole atoms",
+          "correct": false
+        }
+      ],
+      "explain": "Only electrons transfer: they sit outside the nucleus, so rubbing can pull them from one material onto the other. Protons and neutrons stay locked in the nuclei, so whole atoms don't move across either. Revise it in {{lesson:P4.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "electrons"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-plug-materials",
+      "prompt": "The pins of a mains plug are made of brass, and its case is made of hard plastic. Why is each material chosen?",
+      "hint": "Decide which material the charge must flow through and which must keep the user safe.",
+      "options": [
+        {
+          "text": "brass conducts electricity and plastic does not",
+          "correct": true
+        },
+        {
+          "text": "plastic conducts electricity and brass does not",
+          "correct": false
+        },
+        {
+          "text": "both are insulators, so no charge can escape",
+          "correct": false
+        }
+      ],
+      "explain": "Charge must flow through the pins, so they are a metal, which conducts. The case must stop charge reaching your hand, so it is an insulator. Revise it in {{lesson:P4.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "brass conducts electricity and plastic does not"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-string-vibrations",
+      "prompt": "A vibrating string has a [[frequency|frequency]] of $4.0\\ \\text{Hz}$. How many complete vibrations does it make in $6.0\\ \\text{s}$?",
+      "hint": "Recall what one hertz means, then scale it up to the time given.",
+      "answer": {
+        "value": 24,
+        "tolerance": 0
+      },
+      "explain": "$4.0\\ \\text{Hz}$ means 4.0 vibrations every second, so in $6.0\\ \\text{s}$ there are $4.0 \\times 6.0 = 24$. Dividing instead gives about 1.5, which is fewer than one second's worth. Revise it in {{lesson:P3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4.0*6.0",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-current-is",
+      "heading": "Current is moving charge",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Charge can sit still on a rubbed rod, as in {{lesson:P4.2.1}}. When charge moves round a circuit instead, that moving charge is an [[electric-current|electric current]]. The more charge that streams past any point each second, the larger the current."
+        },
+        {
+          "type": "text",
+          "text": "Current is measured in amperes, symbol A, often shortened to amps. Small currents are given in milliamperes: $1\\ \\text{mA} = 0.001\\ \\text{A}$, so $1000\\ \\text{mA}$ make $1\\ \\text{A}$."
+        },
+        {
+          "type": "text",
+          "text": "In a metal wire, the charges that move are [[electron|electrons]], which are negative. They travel through the wire while the rest of each metal atom stays in place."
+        },
+        {
+          "type": "text",
+          "text": "A current can also pass through an ionic compound that is molten or dissolved in water. That is how electrolysis works in {{lesson:C4.1}}."
+        },
+        {
+          "type": "check",
+          "id": "check-compare-two-wires",
+          "prompt": "Two copper wires are in different circuits. An ammeter shows $0.3\\ \\text{A}$ in wire P and $0.9\\ \\text{A}$ in wire Q. Which statement is correct?",
+          "hint": "Recall what the size of a current actually measures, then compare the two wires.",
+          "options": [
+            {
+              "text": "three times as much charge passes a point in Q each second",
+              "correct": true
+            },
+            {
+              "text": "each electron in Q carries three times as much charge",
+              "correct": false
+            },
+            {
+              "text": "wire Q contains three times as many electrons",
+              "correct": false
+            },
+            {
+              "text": "charge has been flowing in Q for three times as long",
+              "correct": false
+            }
+          ],
+          "explain": "A bigger current means more charge going past a point every second, so Q has three times the flow. Every electron carries the same charge, so the electrons in Q are not more charged. How many electrons the wire holds, or how long the current has run, does not set the current.",
+          "verify": {
+            "kind": "choice",
+            "truth": "three times as much charge passes a point in Q each second"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Inside a metal, the atoms form a regular lattice of positive ions. Each atom has given up one or more outer electrons that now belong to no single ion. These are [[delocalised-electron|delocalised electrons]], also called mobile electrons; chemistry uses the same picture for metallic bonding.",
+          "level": "Extended"
+        },
+        {
+          "type": "hlNote",
+          "text": "Chemistry explains metallic bonding with the same lattice of positive ions and delocalised electrons.",
+          "lesson": "C2.7"
+        },
+        {
+          "type": "text",
+          "text": "With no cell connected, the delocalised electrons already dart about at random, as many one way as the other. So there is no overall flow of charge. A cell makes them drift, on average, towards its positive terminal, and that drift is the current.",
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "The positive ions are not free: they only vibrate about their places in the lattice. In an electrolyte it is different, because there the ions themselves carry the charge.",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-wire-claim",
+          "level": "Extended",
+          "question": "A student writes: \"In a copper wire with no cell attached, the electrons are still. A cell sets them moving, and the positive ions move along the wire the other way.\" Describe how the wire really conducts, and say what is wrong with each part of the student's statement.",
+          "steps": [
+            "Start with what the metal contains: a lattice of positive ions, and delocalised electrons that are free to move.",
+            "Correct the first claim: with no cell the electrons are already moving, but at random, so nothing flows overall.",
+            "Say what the cell changes: the electrons drift overall in one direction, and that flow of charge is the current.",
+            "Correct the second claim: the ions are held in the lattice."
+          ],
+          "answer": "Copper is a lattice of positive ions with delocalised electrons that are free to move. With no cell, these electrons are not still: they move at random in all directions, so there is no overall flow of charge and no current. The cell makes the delocalised electrons drift overall towards its positive terminal; that overall drift of charge is what we call the current. The ions in the lattice do not travel along the wire; they only vibrate about fixed positions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "delocalised electrons move randomly with no cell (no net flow); cell makes them drift towards + terminal; ions only vibrate in fixed positions",
+            "requires": [
+              [
+                "delocalised"
+              ],
+              [
+                "random"
+              ],
+              [
+                "no overall flow",
+                "no net flow"
+              ],
+              [
+                "drift"
+              ],
+              [
+                "positive terminal"
+              ],
+              [
+                "vibrate"
+              ],
+              [
+                "fixed positions"
+              ]
+            ],
+            "forbids": [
+              "ions move along the wire the other way",
+              "ions drift"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "using-ammeters",
+      "heading": "Measuring current with an ammeter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An ammeter measures current; its circuit symbol is a circle with A inside. Break the circuit at the point you want to measure and connect the ammeter into the gap. It is then in series, so all the charge flowing there passes through the meter."
+        },
+        {
+          "type": "text",
+          "text": "A digital ammeter shows the current as digits on a display. An analogue ammeter has a pointer that swings over a printed scale, and you read the value yourself."
+        },
+        {
+          "type": "text",
+          "text": "Most ammeters offer several [[range|ranges]]. A range is the largest current that setting can measure. The best choice is the smallest range the current still fits inside: it shows more digits, or spreads the reading across more of the scale, so the reading is more precise."
+        },
+        {
+          "type": "text",
+          "text": "If you can't estimate the current, start on the biggest range and step down. Too small a range overloads the meter: a digital display shows an over-range sign such as OL, and an analogue pointer hits its end stop."
+        },
+        {
+          "type": "text",
+          "text": "Before reading an analogue meter, check that the pointer sits on zero with the current off. Then find the value of one small division, look straight at the pointer rather than from the side, and count on from the nearest labelled mark."
+        },
+        {
+          "type": "example",
+          "id": "ex-fan-range",
+          "question": "A digital ammeter has four ranges: 0–20 mA, 0–200 mA, 0–2 A and 0–10 A. A student measures the current in a strip of LED lights on the 0–10 A range, and the display shows 0.08. Explain which range she should switch to, and why.",
+          "steps": [
+            "Convert the rough reading to mA: $0.08\\ \\text{A} \\times 1000 = 80\\ \\text{mA}$.",
+            "Rule out any range below 80 mA: the 0–20 mA range would be overloaded.",
+            "Of the ranges that fit (0–200 mA, 0–2 A and 0–10 A), pick the smallest one.",
+            "That range shows the current to more digits, such as 80.4, so the reading is more precise than 0.08."
+          ],
+          "answer": "She should switch to the 0–200 mA range. The current is about $0.08\\ \\text{A}$, which is $80\\ \\text{mA}$. That is more than 20 mA, so the 0–20 mA range would be overloaded. It is less than 200 mA, so the 0–200 mA range can show it, and it is the smallest range that can. It shows more digits than the 0–10 A range, so the reading is more precise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "0-200 mA range: 80 mA too big for 0-20 mA (overload), smallest range that fits, more digits so more precise",
+            "requires": [
+              [
+                "80mA"
+              ],
+              [
+                "overloaded",
+                "overload"
+              ],
+              [
+                "smallest range"
+              ],
+              [
+                "more precise"
+              ]
+            ],
+            "forbids": [
+              "switch to the 0–20 mA range",
+              "switch to the 0–2 A range"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "When the pointer stops between two small marks, judge where it sits between them. Halfway is easy to see, so you can read the scale to the nearest half division."
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-2-milliammeter-reading",
+          "alt": "Face of an analogue milliammeter with one pointer and one scale. The scale runs from 0 to 50, labelled every 10, with five small divisions between neighbouring labels. The pointer lies halfway between the first and second small marks after the 20 label. Two terminals sit below the face, marked minus and plus, with a lead in each.",
+          "caption": "A milliammeter: find what one small division is worth before you read the pointer."
+        },
+        {
+          "type": "check",
+          "id": "check-milliammeter-reading",
+          "prompt": "The figure shows a milliammeter connected in series with a small buzzer. Estimate the current from the scale, in mA.",
+          "hint": "Count the small marks between 20 and 30 to get the size of each step, then place the pointer between its two nearest marks.",
+          "answer": {
+            "value": 23,
+            "tolerance": 1
+          },
+          "explain": "From 20 to 30 there are five small divisions, so each is worth 2 mA. The pointer is past the first mark after 20, which is 22 mA, and halfway to the next one, 24 mA, so the current is about $23\\ \\text{mA}$. Any answer from 22 to 24 mA is accepted, half a division either side. An answer of 21.5 comes from taking each small division as 1 mA.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20 + 1.5*(30-20)/5",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-over-range",
+          "prompt": "A student connects an analogue ammeter, set to its 0–100 mA range, in series with a small electric motor. When she closes the switch, the pointer swings past the last mark and stays pressed against the stop at the end of the scale. What does this tell her about the current?",
+          "hint": "The stop sits just beyond the highest mark, so think about every current that would leave the pointer there.",
+          "options": [
+            {
+              "text": "it is more than 100 mA",
+              "correct": true
+            },
+            {
+              "text": "it is exactly 100 mA",
+              "correct": false
+            },
+            {
+              "text": "it is less than 100 mA",
+              "correct": false
+            },
+            {
+              "text": "it is zero, because the meter is broken",
+              "correct": false
+            }
+          ],
+          "explain": "The pointer can't move past the stop, so any current above 100 mA leaves it in the same place. All she can say is that the current is more than 100 mA, and she needs a larger range to find its value. Exactly 100 mA would put the pointer on the last mark, a smaller current would leave it short of that, and a broken meter would leave it on zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is more than 100 mA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc-ac",
+      "heading": "Direct and alternating current",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In [[direct-current|direct current]] (d.c.), the charge always flows the same way round the circuit. Cells, batteries and solar cells supply d.c."
+        },
+        {
+          "type": "text",
+          "text": "In [[alternating-current|alternating current]] (a.c.), the current flows one way, then the other, reversing again and again. The mains supply to homes is a.c."
+        },
+        {
+          "type": "text",
+          "text": "In many countries the mains goes through 50 complete back-and-forth cycles each second, a [[frequency|frequency]] of 50 Hz; some countries use 60 Hz."
+        },
+        {
+          "type": "text",
+          "text": "Graphs and data loggers show direction with a sign. A positive current flows one way round the circuit and a negative current flows the other way."
+        },
+        {
+          "type": "text",
+          "text": "Only the direction decides. A current whose size changes is not a.c. unless its direction also reverses."
+        },
+        {
+          "type": "example",
+          "id": "ex-logger-readings",
+          "question": "A data logger measures the current in a lamp every $5\\ \\text{ms}$. In order, it records $+0.40$, $+0.28$, $0$, $-0.28$, $-0.40$, $-0.28$, $0$ and $+0.28\\ \\text{A}$. State whether the lamp is supplied with d.c. or a.c. Explain your answer.",
+          "steps": [
+            "Look at the signs, not the sizes: some readings are positive and some are negative.",
+            "A negative reading means the charge is flowing the opposite way round the circuit.",
+            "The readings go from positive to negative and back again, so the direction keeps reversing."
+          ],
+          "answer": "The supply is a.c. Some readings are positive and some are negative, and a negative current flows the opposite way round the circuit. The readings change from positive to negative and back again, so the direction of the current keeps reversing, which is what alternating current does.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a.c.: readings change sign, negative = opposite direction, so direction keeps reversing",
+            "requires": [
+              [
+                "a.c.",
+                "alternating"
+              ],
+              [
+                "negative"
+              ],
+              [
+                "opposite way",
+                "other way"
+              ],
+              [
+                "reversing",
+                "reverses",
+                "changes direction"
+              ]
+            ],
+            "forbids": [
+              "supply is d.c.",
+              "it is d.c."
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-2-current-time-graphs",
+          "alt": "Four graphs of current against time, labelled A to D. In each, the time axis runs across the middle, so a current above it flows one way and a current below it flows the other way. A: a flat line above the time axis. B: a smooth curve that swings above and below the time axis in turn, crossing it repeatedly. C: a smooth curve that rises and falls but never drops to the time axis. D: a line that jumps between a fixed value above the time axis and the same-sized value below it, again and again.",
+          "caption": "Above the time axis is one direction; below it is the other."
+        },
+        {
+          "type": "check",
+          "id": "check-which-graphs-ac",
+          "prompt": "Which of the current–time graphs in the figure show an alternating current?",
+          "hint": "For each graph, ask whether the current ever goes below the time axis.",
+          "options": [
+            {
+              "text": "B and D",
+              "correct": true
+            },
+            {
+              "text": "B only",
+              "correct": false
+            },
+            {
+              "text": "B, C and D",
+              "correct": false
+            },
+            {
+              "text": "A and C",
+              "correct": false
+            }
+          ],
+          "explain": "B and D both cross the time axis, so their current reverses: both are a.c., even though D keeps the same size each way. C rises and falls but stays above the axis, so it always flows one way: it is d.c. Choosing B only treats smooth waves as the only a.c.; adding C counts any changing current as a.c.; A and C are the two d.c. graphs, so picking them swaps the labels.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B and D"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-minus-reading",
+          "prompt": "A digital ammeter is connected in series with a lamp. For a whole minute its display shows a steady −0.25 on the 0–2 A range. What does the minus sign tell the student?",
+          "hint": "Recall what the sign of a current reading shows, then ask whether this reading ever changes.",
+          "options": [
+            {
+              "text": "the ammeter's two leads are the wrong way round",
+              "correct": true
+            },
+            {
+              "text": "the lamp is supplied with an alternating current",
+              "correct": false
+            },
+            {
+              "text": "the current is too large for the 0–2 A range",
+              "correct": false
+            }
+          ],
+          "explain": "A sign shows direction, so the charge is entering by the terminal the meter expects it to leave by: the leads are the other way round, and swapping them gives $+0.25\\ \\text{A}$. The reading stays at −0.25 without ever turning positive, so the direction never reverses: this is d.c., not a.c. A current too large for the range shows an over-range sign, not a minus.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ammeter's two leads are the wrong way round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "charge-per-time",
+      "heading": "Charge per second, and which way current flows",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "electric current",
+          "statement": "[[electric-current|Electric current]] is the charge flowing past a given point per unit time.",
+          "plain": "How many coulombs of charge go by a point every second."
+        },
+        {
+          "type": "formula",
+          "tex": "I = \\frac{Q}{t}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$I$ is the current in amperes (A), $Q$ the charge in coulombs (C) and $t$ the time in seconds (s). So a current of $1\\ \\text{A}$ means one coulomb goes by each second."
+        },
+        {
+          "type": "text",
+          "text": "Rearranging gives $Q = It$ and $t = \\frac{Q}{I}$. Change minutes or hours into seconds, and mA into A, before you substitute."
+        },
+        {
+          "type": "example",
+          "id": "ex-laptop-charge",
+          "question": "A steady $1.8\\ \\text{A}$ flows in a laptop charger lead for $25$ minutes. How much charge passes through the lead?",
+          "steps": [
+            "Convert the time to seconds: $t = 25 \\times 60 = 1500\\ \\text{s}$.",
+            "Rearrange $I = \\frac{Q}{t}$ to $Q = It$.",
+            "Substitute: $Q = 1.8 \\times 1500 = 2700\\ \\text{C}$.",
+            "Using 25 for the time would give $45\\ \\text{C}$, sixty times too small."
+          ],
+          "answer": "$Q = 2700\\ \\text{C}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1.8*(25*60)",
+            "unit": "C"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-toy-motor-time",
+          "question": "The motor in a toy car takes a current of $150\\ \\text{mA}$. Find the time needed for $27\\ \\text{C}$ of charge to pass through the motor, in seconds.",
+          "steps": [
+            "Convert the current: $150\\ \\text{mA} = 0.150\\ \\text{A}$.",
+            "Rearrange $I = \\frac{Q}{t}$ to $t = \\frac{Q}{I}$.",
+            "Substitute: $t = \\frac{27}{0.150} = 180\\ \\text{s}$.",
+            "Check: $0.150 \\times 180 = 27$, as given. Leaving the current in mA would give $0.18\\ \\text{s}$, far too short."
+          ],
+          "answer": "$t = 180\\ \\text{s}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "27/(150/1000)",
+            "unit": "s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-toaster-current",
+          "prompt": "During a $4.0$-minute test, $2160\\ \\text{C}$ of charge flows through a vacuum cleaner. Calculate the current in the vacuum cleaner, in A, to 2 significant figures.",
+          "hint": "Put the time in seconds, then use the current equation.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "$t = 4.0 \\times 60 = 240\\ \\text{s}$, so $I = \\frac{2160}{240} = 9.0\\ \\text{A}$. Dividing by 4.0 instead gives $540\\ \\text{A}$, a sign the minutes were not converted.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2160/(4.0*60)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-largest-current",
+          "prompt": "Four devices are tested. The motor passes $45\\ \\text{C}$ in $15\\ \\text{s}$, the heater $1200\\ \\text{C}$ in $8.0$ minutes, the fan $300\\ \\text{C}$ in $2.5$ minutes and the lamp $4.4\\ \\text{C}$ in $2.0\\ \\text{s}$. Which device has the largest current?",
+          "hint": "Work out the current for each device, with every time in seconds.",
+          "options": [
+            {
+              "text": "the motor",
+              "correct": true
+            },
+            {
+              "text": "the heater",
+              "correct": false
+            },
+            {
+              "text": "the fan",
+              "correct": false
+            },
+            {
+              "text": "the lamp",
+              "correct": false
+            }
+          ],
+          "explain": "Motor $\\frac{45}{15} = 3.0\\ \\text{A}$; heater $\\frac{1200}{480} = 2.5\\ \\text{A}$; fan $\\frac{300}{150} = 2.0\\ \\text{A}$; lamp $\\frac{4.4}{2.0} = 2.2\\ \\text{A}$. Leaving the heater's time as 8.0 gives $150\\ \\text{A}$: it moves the most charge, but over a far longer time. Dividing time by charge makes the fan look largest, and picking the lamp for its short time ignores how little charge it moves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the motor"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Which way does current flow? The direction was agreed long before electrons were discovered. Current is taken to leave the supply's positive (+) terminal, travel through the components and come back to its negative (−) terminal."
+        },
+        {
+          "type": "text",
+          "text": "This agreed direction is [[conventional-current|conventional current]], and the arrows on circuit diagrams use it. Electrons are negative, so the + terminal attracts them: in the wires they move from − to +, against the conventional current."
+        },
+        {
+          "type": "text",
+          "text": "Both pictures describe the same flow of charge. Negative charge moving one way has the same effect as positive charge moving the other way."
+        },
+        {
+          "type": "check",
+          "id": "check-student-arrows",
+          "prompt": "A student draws arrows on a circuit diagram showing charge leaving the cell's negative terminal and travelling round the circuit to its positive terminal. Which statement about her arrows is correct?",
+          "hint": "Recall the direction agreed for conventional current, then think which way negative charges are pulled.",
+          "options": [
+            {
+              "text": "they match the electron flow, not conventional current",
+              "correct": true
+            },
+            {
+              "text": "they match conventional current, not the electron flow",
+              "correct": false
+            },
+            {
+              "text": "they match the flow of positive ions in the wires",
+              "correct": false
+            },
+            {
+              "text": "they match both conventional current and electron flow",
+              "correct": false
+            }
+          ],
+          "explain": "Conventional current is taken from + to − round the circuit. Being negative, electrons are attracted to +, so they move from − to +, the way she drew. Treating the two as the same direction is the common slip, and positive ions in a metal wire don't travel at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they match the electron flow, not conventional current"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Current is charge on the move; its unit is the ampere (A), and $1\\ \\text{mA} = 0.001\\ \\text{A}$. In a metal wire, electrons are the moving charges."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ammeters go in series with the part whose current they measure. Pick the smallest range the current still fits inside; if you can't estimate the current, begin on the largest range."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "d.c. flows one way only (cells, batteries, solar cells); a.c. keeps reversing (the mains). Changing size alone does not make a current a.c.: only a change of direction does."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "$I = \\frac{Q}{t}$: the current $I$ in A is the charge $Q$ in C that passes a point, divided by the time $t$ in s."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "In a metal, a cell makes the delocalised electrons drift towards its + terminal, while the positive ions only vibrate. Outside the supply, conventional current runs from + to −; the electrons travel from − to +."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Recording a meter reading with digits dropped, such as 0.6 A when the display shows 0.60 A. Write down every digit the meter shows, with the unit.",
+    "Connecting an ammeter in parallel with a component, or using a voltmeter to measure current. The ammeter goes in series, so the current flows through it.",
+    "Taking each small division on an analogue scale as worth 1. Divide the gap between two labelled marks by the number of divisions between them, then count on.",
+    "Labelling a current a.c. just because it rises and falls. A current counts as a.c. only when it flips direction, again and again.",
+    "Extended: putting minutes or milliamperes straight into $I = \\frac{Q}{t}$. Change them to seconds and amperes first.",
+    "Extended: drawing electrons flowing the same way as conventional current. In the wires outside the cell, electrons go from − to +, the opposite way to conventional current."
+  ],
+  "examTips": [
+    "\"Describe\" the use of an ammeter: say it is connected in series with the component, that you choose the smallest range the current fits inside, and that you check the pointer reads zero before switching on.",
+    "\"State\" the difference between d.c. and a.c.: d.c. flows in one direction only, while a.c. keeps changing direction. A sentence about the size of the current earns nothing.",
+    "Extended: \"Define\" current in words, as the charge flowing past a point per unit time. If you write $I = \\frac{Q}{t}$ instead, say what $I$, $Q$ and $t$ stand for.",
+    "Extended: \"Calculate\" with $I = \\frac{Q}{t}$: write the equation, substitute in coulombs, amperes and seconds, and give the answer with its unit."
+  ],
+  "readingMinutes": 26
+}

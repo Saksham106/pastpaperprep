@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.2.4",
+  "slug": "resistance",
+  "title": "Resistance",
+  "level": "Core",
+  "topic": 35,
+  "summary": "[[resistance|Resistance]] measures how strongly a component opposes the current in it: $R = \\frac{V}{I}$, in ohms ($\\Omega$). You find it from two meter readings, a voltmeter's and an ammeter's. Extended adds the straight-line current–[[voltage|voltage]] graph of a resistor and how a metal wire's length and thickness set its resistance.",
+  "goals": [
+    {
+      "text": "Recall $R = \\frac{V}{I}$ and use it, rearranged where needed, to find a resistance, a voltage or a current.",
+      "bullets": [
+        "P4.2.4-1"
+      ]
+    },
+    {
+      "text": "Describe how to determine a resistance with a voltmeter and an ammeter, and calculate it from a set of readings.",
+      "bullets": [
+        "P4.2.4-2"
+      ]
+    },
+    {
+      "text": "Sketch and explain the current–voltage graph for a resistor whose resistance stays fixed.",
+      "bullets": [
+        "P4.2.4-3"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use the facts that a metal wire's resistance is directly proportional to its length and inversely proportional to its cross-sectional area.",
+      "bullets": [
+        "P4.2.4-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P4.2.1",
+    "P4.2.2",
+    "P4.2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "R = V/I",
+    "how to find resistance with an ammeter and voltmeter",
+    "ohms calculation",
+    "current-voltage graph of a resistor",
+    "resistance of a wire, length and area"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-amps-to-milliamps",
+      "prompt": "A digital ammeter set to its amperes range shows $0.45$. What is this current in mA?",
+      "hint": "One ampere is a thousand milliamperes.",
+      "answer": {
+        "value": 450,
+        "tolerance": 0
+      },
+      "explain": "Multiply by 1000: $0.45 \\times 1000 = 450\\ \\text{mA}$. Dividing instead gives $0.00045$, which goes the wrong way. Revise it in {{lesson:P4.2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "0.45*1000",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-series-share",
+      "prompt": "A $9.0\\ \\text{V}$ battery drives a current through a lamp and a resistor in series. A voltmeter across the lamp reads $5.5\\ \\text{V}$. What is the voltage across the resistor, in V?",
+      "hint": "In a series loop, the battery's voltage is shared between the components.",
+      "answer": {
+        "value": 3.5,
+        "tolerance": 0
+      },
+      "explain": "The two shares add up to the battery's $9.0\\ \\text{V}$, so the resistor has $9.0 - 5.5 = 3.5\\ \\text{V}$. Revise it in {{lesson:P4.2.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "9.0-5.5",
+        "dp": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "resistance-equation",
+      "heading": "Resistance and $R = \\frac{V}{I}$",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Connect two different components, one at a time, to the same supply and the [[electric-current|currents]] can be very different. The one that lets less current through has the larger [[resistance|resistance]]: it opposes the current more."
+        },
+        {
+          "type": "text",
+          "text": "Even a good [[electrical-conductor|electrical conductor]], such as a copper wire, has a little resistance. An insulator's resistance is so huge that almost no current gets through."
+        },
+        {
+          "type": "definition",
+          "term": "resistance",
+          "statement": "The resistance of a component is the ratio of the voltage across it to the current through it. Its unit is the ohm ($\\Omega$).",
+          "plain": "A $10\\ \\Omega$ component needs $10$ volts across it for every ampere that flows."
+        },
+        {
+          "type": "formula",
+          "tex": "R = \\frac{V}{I}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$V$ is the [[voltage|voltage]] across the component in volts (V), $I$ is the current in it in amperes (A), and $R$ comes out in ohms. Rearranged, $V = IR$ and $I = \\frac{V}{R}$."
+        },
+        {
+          "type": "text",
+          "text": "Currents are often given in milliamperes, $1\\ \\text{mA} = 0.001\\ \\text{A}$, and resistances in kilohms, $1\\ \\text{k}\\Omega = 1000\\ \\Omega$. Change them to A and $\\Omega$ before you substitute."
+        },
+        {
+          "type": "example",
+          "id": "ex-heat-mat",
+          "question": "A heat mat under a reptile tank runs from a $24\\ \\text{V}$ supply. The current in it is $0.75\\ \\text{A}$. Calculate the resistance of the mat.",
+          "steps": [
+            "Write the equation: $R = \\frac{V}{I}$.",
+            "Substitute the voltage and the current: $R = \\frac{24}{0.75}$.",
+            "Work it out and add the unit: $R = 32\\ \\Omega$."
+          ],
+          "answer": "$R = 32\\ \\Omega$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "24/0.75",
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the current on top. $\\frac{I}{V}$ gives a number far too small; resistance is volts per ampere, so $V$ goes on top."
+        },
+        {
+          "type": "check",
+          "id": "check-sensor-current",
+          "prompt": "A $1.5\\ \\text{k}\\Omega$ resistor in a sensor circuit has $12\\ \\text{V}$ across it. What is the current in it, in mA, to 2 significant figures?",
+          "hint": "Write the resistance in ohms, find the current in amperes, then convert.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "$1.5\\ \\text{k}\\Omega = 1500\\ \\Omega$, so $I = \\frac{12}{1500} = 0.0080\\ \\text{A} = 8.0\\ \\text{mA}$. Forgetting the kilo gives $8.0\\ \\text{A}$, a thousand times too big.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12/1500*1000",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heating-elements",
+          "prompt": "A student tests four heating elements one at a time. Her readings are: W, $9.0\\ \\text{V}$ and $1.0\\ \\text{A}$; X, $1.5\\ \\text{V}$ and $0.60\\ \\text{A}$; Y, $6.0\\ \\text{V}$ and $2.0\\ \\text{A}$; Z, $4.0\\ \\text{V}$ and $0.20\\ \\text{A}$. Which element has the greatest resistance?",
+          "hint": "Work out the resistance of every element before you compare.",
+          "options": [
+            {
+              "text": "element Z",
+              "correct": true
+            },
+            {
+              "text": "element W",
+              "correct": false
+            },
+            {
+              "text": "element X",
+              "correct": false
+            },
+            {
+              "text": "element Y",
+              "correct": false
+            }
+          ],
+          "explain": "$R = \\frac{V}{I}$ gives W $9.0\\ \\Omega$, X $2.5\\ \\Omega$, Y $3.0\\ \\Omega$ and Z $20\\ \\Omega$. W has the biggest voltage, but its current is large too, so picking it skips the division. X wins only if you divide $I$ by $V$, and Y only if you multiply.",
+          "verify": {
+            "kind": "choice",
+            "truth": "element Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring",
+      "heading": "Measuring a resistance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No meter in this experiment reads ohms. You measure two things, the current and the voltage, and work out $R$ from them."
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-4-meters-circuit",
+          "alt": "Circuit diagram. One series loop holds a battery, a switch, an ammeter, the resistor under test and a variable resistor. The voltmeter's two leads go to the two ends of the resistor under test, so the voltmeter sits outside the main loop.",
+          "caption": "The ammeter is part of the loop; the voltmeter bridges just the resistor under test."
+        },
+        {
+          "type": "text",
+          "text": "1. Build one loop from a battery, a switch, an ammeter, the resistor under test and a variable resistor. Join a voltmeter across the resistor under test, one lead at each end."
+        },
+        {
+          "type": "text",
+          "text": "2. Close the switch. Read the current $I$ on the ammeter and the voltage $V$ on the voltmeter, then open the switch again."
+        },
+        {
+          "type": "text",
+          "text": "3. Move the variable resistor's slider and take another pair of readings. Collect at least five pairs."
+        },
+        {
+          "type": "text",
+          "text": "4. Work out $\\frac{V}{I}$ for every pair. Leave out any pair that clearly disagrees with the rest, then take the mean of the others."
+        },
+        {
+          "type": "example",
+          "id": "ex-pencil-lead",
+          "question": "A student wants the resistance of a short piece of pencil lead, held between two crocodile clips. Describe how she could determine it using a voltmeter and an ammeter.",
+          "steps": [
+            "Say how the circuit is built and where each meter goes.",
+            "Say what she reads and what she changes between readings.",
+            "Finish with the calculation."
+          ],
+          "answer": "Connect the pencil lead in series with a battery, a switch, a variable resistor and an ammeter. Connect the voltmeter in parallel, across the pencil lead only. Close the switch and record the ammeter and voltmeter readings. Adjust the variable resistor and repeat to get at least five pairs of readings. Calculate the resistance as voltage divided by current for each pair, then find the mean.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "meter in the loop reads current; voltmeter in parallel with the lead; read both; change the slider and repeat; V/I each time; average",
+            "requires": [
+              [
+                "ammeter"
+              ],
+              [
+                "in series"
+              ],
+              [
+                "voltmeter"
+              ],
+              [
+                "in parallel",
+                "across the pencil lead"
+              ],
+              [
+                "variable resistor"
+              ],
+              [
+                "repeat",
+                "five pairs"
+              ],
+              [
+                "voltage divided by current"
+              ],
+              [
+                "mean",
+                "average"
+              ]
+            ],
+            "forbids": [
+              "voltmeter in series",
+              "ammeter in parallel"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-anomalous-pair",
+          "question": "A student's readings for a coil of wire are: $1.0\\ \\text{V}$ with $0.084\\ \\text{A}$; $2.0\\ \\text{V}$ with $0.17\\ \\text{A}$; $3.0\\ \\text{V}$ with $0.36\\ \\text{A}$; $4.0\\ \\text{V}$ with $0.33\\ \\text{A}$. One pair is anomalous. Calculate the coil's resistance from the other three, to 2 significant figures.",
+          "steps": [
+            "Find $\\frac{V}{I}$ for each pair: $11.9\\ \\Omega$, $11.8\\ \\Omega$, $8.3\\ \\Omega$ and $12.1\\ \\Omega$.",
+            "The third pair, $8.3\\ \\Omega$, is far from the other three, so leave it out.",
+            "Mean of the rest: $\\frac{11.90 + 11.76 + 12.12}{3} = 11.9\\ \\Omega$.",
+            "The data have 2 significant figures, so give $12\\ \\Omega$. Keeping the anomaly would give $11\\ \\Omega$."
+          ],
+          "answer": "$R \\approx 12\\ \\Omega$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1.0/0.084 + 2.0/0.17 + 4.0/0.33)/3",
+            "sf": 2,
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Naming the slider component as just a \"resistor\". Write \"variable resistor\": the arrow through its symbol shows that its resistance can be changed."
+        },
+        {
+          "type": "check",
+          "id": "check-voltmeter-on-battery",
+          "prompt": "A student joins the voltmeter across the battery instead of across the resistor under test. Why does this give the wrong resistance?",
+          "hint": "Think about how the battery's voltage is used in a series loop.",
+          "options": [
+            {
+              "text": "it reads the voltage of the whole loop instead of the resistor's share",
+              "correct": true
+            },
+            {
+              "text": "a voltmeter only works when it is joined in series",
+              "correct": false
+            },
+            {
+              "text": "the current in the battery is larger than in the resistor",
+              "correct": false
+            },
+            {
+              "text": "the ammeter then reads zero, as the voltmeter takes the current",
+              "correct": false
+            }
+          ],
+          "explain": "The battery's voltage is split between the resistor, the variable resistor and the other parts, so the battery reading is too big for the resistor alone. The current is the same all round a series loop, and the ammeter still reads it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it reads the voltage of the whole loop instead of the resistor's share"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-expected-voltmeter",
+          "prompt": "During the experiment the resistor under test has a resistance of $22\\ \\Omega$, and the ammeter reads $180\\ \\text{mA}$. What should the voltmeter read, in V, to 2 significant figures?",
+          "hint": "Change the current to amperes, then use the rearranged equation.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "$V = IR = 0.180 \\times 22 = 3.96\\ \\text{V}$, which is $4.0\\ \\text{V}$ to 2 significant figures. Using $180$ instead of $0.180$ gives a voltage a thousand times too big.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "180/1000*22",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "iv-graph",
+      "heading": "The current–voltage graph of a resistor",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Take pairs of readings with the circuit above, then turn the battery round and take more. Plot current $I$ up the side and the p.d. $V$ along the bottom. The reversed readings are negative."
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-4-iv-graph",
+          "alt": "Graph of current against voltage for a resistor of constant resistance, on a grid. Current I in amperes is on the vertical axis, from minus 0.30 to plus 0.30. Voltage V in volts is on the horizontal axis, from minus 6 to plus 6. A ruled straight line passes through the origin from bottom left to top right, crossing the grid points at 5.0 volts and 0.20 amperes, and at minus 5.0 volts and minus 0.20 amperes.",
+          "caption": "A resistor kept at a steady temperature, tested both ways round."
+        },
+        {
+          "type": "result",
+          "statement": "For a resistor of constant resistance, the current–voltage graph is a straight line through the origin, for both directions of current.",
+          "why": "Doubling the p.d. doubles the current, so dividing $V$ by $I$ gives the same answer, the resistance, all along the line."
+        },
+        {
+          "type": "text",
+          "text": "With $I$ up the side, a steeper line means more current for each volt, so a smaller resistance. To find $R$, read one point well away from the origin and divide its $V$ by its $I$."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-graph",
+          "question": "Use the graph in the figure to find the resistance of the resistor.",
+          "steps": [
+            "Choose a point where the line crosses grid lines, far from the origin: $V = 5.0\\ \\text{V}$, $I = 0.20\\ \\text{A}$.",
+            "Use $R = \\frac{V}{I} = \\frac{5.0}{0.20}$.",
+            "$R = 25\\ \\Omega$. Any other point on the line gives the same value."
+          ],
+          "answer": "$R = 25\\ \\Omega$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "5.0/0.20",
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-straight-line",
+          "question": "A student says the resistance of this resistor must rise as the voltage rises, because the current on the graph keeps going up. Explain why the student is wrong.",
+          "steps": [
+            "Describe the shape of the line.",
+            "Say what that shape means for current and voltage.",
+            "Link it to $\\frac{V}{I}$."
+          ],
+          "answer": "The graph is a straight line through the origin. So the current is directly proportional to the voltage: doubling the voltage doubles the current. The ratio of voltage to current is the same at every point. So the resistance is constant; the current goes up only because the voltage goes up.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "straight line through the origin; current directly proportional to voltage; V/I the same at every point; resistance constant",
+            "requires": [
+              [
+                "straight line"
+              ],
+              [
+                "origin"
+              ],
+              [
+                "proportional"
+              ],
+              [
+                "the same at every point",
+                "constant"
+              ]
+            ],
+            "forbids": [
+              "resistance increases",
+              "resistance rises"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Sketch\" this graph: label both axes with the quantity and unit ($I$/A, $V$/V) and rule a straight line through the origin. Add numbers only if the question gives them."
+        },
+        {
+          "type": "check",
+          "id": "check-steeper-line",
+          "level": "Extended",
+          "prompt": "Resistors P and Q each have a constant resistance. On one set of axes, with current up the side, P's line is steeper than Q's. Which statement is correct?",
+          "hint": "Pick one voltage and compare the two currents.",
+          "options": [
+            {
+              "text": "P has the smaller resistance",
+              "correct": true
+            },
+            {
+              "text": "P has the larger resistance",
+              "correct": false
+            },
+            {
+              "text": "P and Q have equal resistance, as both lines pass through the origin",
+              "correct": false
+            },
+            {
+              "text": "P's resistance grows as the voltage grows",
+              "correct": false
+            }
+          ],
+          "explain": "At any one voltage, P carries more current, so $\\frac{V}{I}$ is smaller for P. A steep line looks like \"more\", but with $I$ up the side it means more current per volt. Passing through the origin shows each resistance is constant, not that they match.",
+          "verify": {
+            "kind": "choice",
+            "truth": "P has the smaller resistance"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proportional-current",
+          "level": "Extended",
+          "prompt": "A resistor of constant resistance carries $0.12\\ \\text{A}$ when the p.d. across it is $3.0\\ \\text{V}$. What is the current when the p.d. is $7.5\\ \\text{V}$, in A, to 2 significant figures?",
+          "hint": "The current is directly proportional to the p.d.",
+          "answer": {
+            "value": 0.3,
+            "tolerance": 0
+          },
+          "explain": "The p.d. is multiplied by $\\frac{7.5}{3.0} = 2.5$, so the current is too: $0.12 \\times 2.5 = 0.30\\ \\text{A}$. Or find $R = \\frac{3.0}{0.12} = 25\\ \\Omega$ first, then $I = \\frac{7.5}{25}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.12*7.5/3.0",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wires",
+      "heading": "Length and area of a metal wire",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Compare wires made of the same metal, kept at the same temperature. Two measurements then set the resistance: the length $l$, and the cross-sectional area $A$, which is the area of the flat face you would see if you sliced straight across the wire."
+        },
+        {
+          "type": "result",
+          "statement": "(a) $R$ is directly proportional to the length: double $l$ with the same $A$, and $R$ doubles. (b) $R$ is inversely proportional to the wire's cross-sectional area: double $A$ with the same $l$, and $R$ halves.",
+          "why": "A longer wire gives the moving electrons more metal to get through. A wider wire gives them more paths side by side, like extra lanes on a road."
+        },
+        {
+          "type": "formula",
+          "tex": "R \\propto l \\qquad R \\propto \\frac{1}{A}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Some questions give a diameter $d$ instead of an area. A round wire's cross-section is a circle, so its area grows with $d^2$: three times the diameter means nine times the area, and so one-ninth of the resistance."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-changes",
+          "question": "An aluminium wire has a resistance of $0.36\\ \\Omega$. A second aluminium wire is twice as long and has one-third of the cross-sectional area. Calculate its resistance, to 2 significant figures.",
+          "steps": [
+            "Deal with one change at a time.",
+            "Twice the length doubles $R$: $0.36 \\times 2 = 0.72\\ \\Omega$.",
+            "One-third of the area makes $R$ three times bigger: $0.72 \\times 3 = 2.16\\ \\Omega$.",
+            "To 2 significant figures, $2.2\\ \\Omega$."
+          ],
+          "answer": "$R \\approx 2.2\\ \\Omega$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.36*2*3",
+            "sf": 2,
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying by the area factor. A bigger cross-sectional area means less resistance, so divide by the area factor."
+        },
+        {
+          "type": "check",
+          "id": "check-longer-wider",
+          "level": "Extended",
+          "prompt": "A copper wire has a resistance of $0.80\\ \\Omega$. It is replaced by copper wire that is three times as long and has twice the cross-sectional area. What is the new resistance?",
+          "hint": "Apply the length change, then the area change, and check the direction of each.",
+          "options": [
+            {
+              "text": "$1.2\\ \\Omega$",
+              "correct": true
+            },
+            {
+              "text": "$4.8\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$0.53\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$0.13\\ \\Omega$",
+              "correct": false
+            }
+          ],
+          "explain": "Three times the length gives $2.4\\ \\Omega$; twice the area halves that to $1.2\\ \\Omega$. $4.8\\ \\Omega$ multiplies by the area factor too ($0.80 \\times 3 \\times 2$). $0.53\\ \\Omega$ swaps both directions ($0.80 \\times 2 \\div 3$), and $0.13\\ \\Omega$ divides by both factors.",
+          "verify": {
+            "kind": "exact",
+            "truth": "0.80*3/2",
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-half-diameter",
+          "level": "Extended",
+          "prompt": "A nichrome wire has a resistance of $8.0\\ \\Omega$. A second nichrome wire has half the length and half the diameter of the first. What is its resistance?",
+          "hint": "Turn the diameter change into an area change first, then apply each change in turn.",
+          "options": [
+            {
+              "text": "$16\\ \\Omega$",
+              "correct": true
+            },
+            {
+              "text": "$8.0\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$32\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$1.0\\ \\Omega$",
+              "correct": false
+            }
+          ],
+          "explain": "Half the length halves $R$ to $4.0\\ \\Omega$. Half the diameter leaves a quarter of the area, so $R$ becomes four times bigger: $16\\ \\Omega$. $8.0\\ \\Omega$ forgets to square the diameter, so the two halvings seem to cancel. $32\\ \\Omega$ ignores the length, and $1.0\\ \\Omega$ divides by the area factor too.",
+          "verify": {
+            "kind": "exact",
+            "truth": "8.0/2*2**2",
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reel-length",
+          "level": "Extended",
+          "prompt": "A $2.0\\ \\text{m}$ length of resistance wire has a resistance of $14\\ \\Omega$. What length of the same wire has a resistance of $3.5\\ \\Omega$, in m, to 2 significant figures?",
+          "hint": "Resistance and length change by the same factor.",
+          "answer": {
+            "value": 0.5,
+            "tolerance": 0
+          },
+          "explain": "$3.5\\ \\Omega$ is a quarter of $14\\ \\Omega$, so the length is a quarter of $2.0\\ \\text{m}$: $0.50\\ \\text{m}$. Multiplying by 4 instead gives $8.0\\ \\text{m}$, which would have more resistance, not less.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2.0*3.5/14",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "R = \\frac{V}{I} \\quad \\text{(resistance } R \\text{ in } \\Omega \\text{, voltage } V \\text{ across the component in V, current } I \\text{ in it in A)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To determine a resistance: ammeter in series with the component, voltmeter in parallel across it, and a variable resistor to change the current. Find $\\frac{V}{I}$ for each pair of readings and take the mean."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "A resistor of constant resistance gives a straight-line current–voltage graph through the origin, because the current and the p.d. are directly proportional."
+        },
+        {
+          "type": "formula",
+          "tex": "R \\propto l \\text{ at fixed } A, \\quad R \\propto \\frac{1}{A} \\text{ at fixed } l \\quad \\text{(metal wires of one material at one temperature; length } l \\text{, cross-sectional area } A\\text{)}",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing current by voltage. Resistance is $\\frac{V}{I}$: volts on top, amperes underneath.",
+    "Leaving a current in mA or a resistance in kΩ. Change them to A and Ω before you substitute.",
+    "Dividing the battery's voltage by the current when other components share the loop. Only a voltmeter joined across the component gives that component's voltage.",
+    "Writing \"resistor\" for the component with a slider. Name it a variable resistor.",
+    "Extended: sketching the graph with unlabelled axes, or with a line that misses the origin. Label $I$/A and $V$/V and rule the line through $(0, 0)$.",
+    "Extended: treating area like length. A larger cross-sectional area means less resistance, not more."
+  ],
+  "examTips": [
+    "\"Calculate\" a resistance: write $R = \\frac{V}{I}$, substitute the readings, then give the answer with its unit, $\\Omega$.",
+    "\"Describe\" the experiment: give the circuit (how each meter is connected), the quantity you vary, the two readings, and how $R$ is calculated.",
+    "Extended: when a wire's length and area both change, apply one factor at a time and ask whether each one makes $R$ bigger or smaller."
+  ],
+  "readingMinutes": 21
+}

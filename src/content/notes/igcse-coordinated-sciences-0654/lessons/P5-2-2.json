@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P5.2.2",
+  "slug": "three-types-of-nuclear-emission",
+  "title": "The three types of nuclear emission",
+  "level": "Core",
+  "topic": 36,
+  "summary": "An unstable nucleus can send out three kinds of [[ionising-radiation|ionising radiation]]. An [[alpha-particle|alpha particle]] is a helium nucleus, a [[beta-particle|beta particle]] is a fast electron, and [[gamma-rays|gamma rays]] are [[electromagnetic-wave|electromagnetic waves]]. Alpha ionises most and gets through least, gamma is the reverse, and beta sits between: that pattern lets you identify an emission from what stops it.",
+  "goals": [
+    {
+      "text": "State what alpha, beta and gamma emissions are, with the charge of each.",
+      "bullets": [
+        "P5.2.2-1"
+      ]
+    },
+    {
+      "text": "Compare the three emissions' ionising effects and penetrating abilities, and name what absorbs each.",
+      "bullets": [
+        "P5.2.2-1"
+      ]
+    },
+    {
+      "text": "Identify the emissions from a source using count rates measured behind different absorbers.",
+      "bullets": [
+        "P5.2.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "C2.2",
+    "P3.3",
+    "P5.1",
+    "P5.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "alpha beta and gamma radiation",
+    "what stops alpha beta and gamma",
+    "ionising and penetrating ability",
+    "what is a beta particle",
+    "identify radiation with paper aluminium and lead"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shortest-wavelength",
+      "prompt": "Which region of the electromagnetic spectrum has the shortest wavelength?",
+      "hint": "Recall the order of the regions, then pick the end with the highest frequency.",
+      "options": [
+        {
+          "text": "gamma rays",
+          "correct": true
+        },
+        {
+          "text": "X-rays",
+          "correct": false
+        },
+        {
+          "text": "radio waves",
+          "correct": false
+        },
+        {
+          "text": "ultraviolet",
+          "correct": false
+        }
+      ],
+      "explain": "Gamma rays sit at the high-frequency end, so their wavelength is the shortest. X-rays come next to them, and radio waves are at the other end, with the longest wavelength. Revise it in {{lesson:P3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "gamma rays"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-count-rate-seconds",
+      "prompt": "A counter records $1386$ counts in $3.0$ minutes. What is the count rate in counts/s? Give your answer to 2 significant figures.",
+      "hint": "Change the time into seconds, then divide.",
+      "answer": {
+        "value": 7.7,
+        "tolerance": 0
+      },
+      "explain": "$3.0$ minutes is $180\\ \\text{s}$, and $1386 \\div 180 = 7.7$ counts/s. Stopping at $1386 \\div 3.0 = 462$ gives the rate per minute instead. Revise it in {{lesson:P5.2.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1386/(3.0*60)",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "nature",
+      "heading": "What alpha, beta and gamma are",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Unstable nuclei send out three kinds of [[ionising-radiation|ionising radiation]], named after the first three Greek letters: alpha ($\\alpha$), beta ($\\beta$) and gamma ($\\gamma$). Two are particles; the third is a wave."
+        },
+        {
+          "type": "text",
+          "text": "An [[alpha-particle|alpha particle]] is two protons and two neutrons held together, which is exactly the [[nucleus-atom|nucleus]] of a helium atom. Its two protons give it a charge of $+2$. With four nucleons, it is by far the heaviest of the three."
+        },
+        {
+          "type": "text",
+          "text": "A [[beta-particle|beta particle]] is an [[electron|electron]] moving at high speed, with charge $-1$ and a tiny mass. It is made inside the nucleus as the nucleus changes, as {{lesson:P5.2.3}} shows. It is not one of the electrons that were already around the nucleus."
+        },
+        {
+          "type": "text",
+          "text": "[[gamma-rays|Gamma rays]] are [[electromagnetic-wave|electromagnetic waves]] given out by a nucleus: the highest-frequency region of the spectrum in {{lesson:P3.3}}. They have no charge and no mass."
+        },
+        {
+          "type": "text",
+          "text": "In this course, \"beta\" always means the negative electron described here. You don't need the positive kind."
+        },
+        {
+          "type": "example",
+          "id": "ex-revision-card",
+          "question": "A student's revision card says: \"Alpha particles are helium atoms with a charge of $-2$. Beta particles are electrons knocked off the outside of the atom. Gamma rays are a stream of tiny uncharged particles.\" Identify each error and correct it.",
+          "steps": [
+            "Take each emission in turn and test what the card says against its nature and its charge.",
+            "Alpha has two mistakes; beta and gamma have one each."
+          ],
+          "answer": "An alpha particle is a helium nucleus, two protons and two neutrons, not a whole helium atom. Its charge is $+2$, because of its two protons. A beta particle is a fast electron made in the nucleus, not one of the electrons outside it. Gamma rays are electromagnetic waves, not particles, although the card is right that they carry no charge.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "alpha is a helium nucleus (2p + 2n) with charge +2; beta comes from the nucleus; gamma rays are electromagnetic waves",
+            "requires": [
+              "helium nucleus",
+              "+2",
+              [
+                "made in the nucleus",
+                "from the nucleus"
+              ],
+              "electromagnetic waves"
+            ],
+            "forbids": [
+              "gamma rays are particles",
+              "beta particle is a proton"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alpha-gains-electrons",
+          "prompt": "Alpha particles given out inside a rock slow down and stop within it. Each one then picks up two electrons from its surroundings. What does each alpha particle become?",
+          "hint": "Write down what an alpha particle is made of, then add the two electrons and total the charge.",
+          "options": [
+            {
+              "text": "an atom of helium",
+              "correct": true
+            },
+            {
+              "text": "an atom of hydrogen",
+              "correct": false
+            },
+            {
+              "text": "a negative ion of helium",
+              "correct": false
+            }
+          ],
+          "explain": "Two protons and two neutrons with two electrons is a neutral helium atom, since the two electrons cancel the $+2$ charge. A negative ion would need more electrons than protons. That is why helium gas collects in rocks that contain radioactive elements.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an atom of helium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Ionising effect and penetrating ability",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You also need to recall two comparisons: how strongly each emission ionises, and how far it gets through materials before it is absorbed (its penetrating ability)."
+        },
+        {
+          "type": "text",
+          "text": "Ionising effect: alpha ionises most strongly, leaving a dense trail of ions along its path. Beta ionises less strongly, and gamma is the weakest ioniser of the three."
+        },
+        {
+          "type": "text",
+          "text": "Penetrating ability runs the other way. Alpha penetrates least: paper, or a few centimetres of air, is enough to absorb it. Beta gets through paper but not through a few millimetres of aluminium. Gamma penetrates most: thick lead or concrete cuts it down, yet some always gets through."
+        },
+        {
+          "type": "figure",
+          "id": "P5-2-2-absorbers",
+          "alt": "A source on the left sends three paths to the right, one for each emission, towards three absorbers in turn: a sheet of paper, a few millimetres of aluminium and a thick block of lead. The alpha path ends at the paper, with plus signs packed closely below its short length to show many ions. The beta path passes the paper and ends at the aluminium, with fewer plus signs. The gamma path passes the paper and the aluminium with only a few plus signs, and continues beyond the lead as a thinner dashed line, reduced but not stopped. A key explains that each plus sign marks an ion made along the path.",
+          "caption": "The more an emission ionises (the + signs), the sooner it is absorbed."
+        },
+        {
+          "type": "text",
+          "text": "The two orders are linked. Making each ion costs the radiation some energy, so the strongest ioniser runs out of energy soonest and penetrates least."
+        },
+        {
+          "type": "mistake",
+          "text": "Ranking gamma as the strongest ioniser because it gets furthest. It gets furthest because it makes the fewest ions on the way."
+        },
+        {
+          "type": "check",
+          "id": "check-swallowed-dust",
+          "prompt": "A worker accidentally swallows a speck of dust containing a radioactive substance. Which emission from the speck would do most damage to the cells right next to it?",
+          "hint": "Inside the body, the radiation has nothing to get through first. Which property then matters?",
+          "options": [
+            {
+              "text": "alpha",
+              "correct": true
+            },
+            {
+              "text": "gamma",
+              "correct": false
+            },
+            {
+              "text": "beta",
+              "correct": false
+            },
+            {
+              "text": "all three equally",
+              "correct": false
+            }
+          ],
+          "explain": "The cells are right beside the speck, so penetration no longer matters and the strongest ioniser, alpha, does most harm. Gamma is the tempting slip: it penetrates most, so much of it leaves the body, making few ions on the way.",
+          "verify": {
+            "kind": "choice",
+            "truth": "alpha"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-range-in-air",
+          "prompt": "Three sources each give out one type of emission. In air, emission X travels about $40\\ \\text{cm}$, emission Y about $4\\ \\text{cm}$, and emission Z passes through the whole laboratory, weakening only slowly. Which emission is beta?",
+          "hint": "Rank the three by how far they get, then match the ranking to the penetration order.",
+          "options": [
+            {
+              "text": "emission X",
+              "correct": true
+            },
+            {
+              "text": "emission Y",
+              "correct": false
+            },
+            {
+              "text": "emission Z",
+              "correct": false
+            }
+          ],
+          "explain": "Penetration runs alpha least, beta in the middle, gamma most, so the middle range, X, is beta. Y's few centimetres is alpha. Picking Z mixes beta up with gamma: only an uncharged wave that ionises so little gets right across a room.",
+          "verify": {
+            "kind": "choice",
+            "truth": "emission X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identify",
+      "heading": "Identifying emissions from absorber readings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To find out what a source gives out, place absorbers between it and a detector one at a time, and record the count rate each time. Keep the detector a centimetre or two from the source, because alpha particles run out of energy after a few centimetres of air."
+        },
+        {
+          "type": "text",
+          "text": "1. A large fall when paper goes in means alpha is present."
+        },
+        {
+          "type": "text",
+          "text": "2. A large further fall when aluminium replaces the paper means beta is present."
+        },
+        {
+          "type": "text",
+          "text": "3. A count rate still well above the background behind the aluminium means gamma is present."
+        },
+        {
+          "type": "examTip",
+          "text": "Emission is random, so two readings can differ by a few counts with nothing absorbed. Look for large falls, and compare the last reading with the background count rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-absorbers-alpha-gamma",
+          "question": "With the source taken away, a detector reads a background of $25$ counts/minute. The student then holds it $1\\ \\text{cm}$ from the source and measures the count rate with each absorber in turn. Nothing: $640$ counts/minute. A sheet of paper: $215$ counts/minute. Aluminium, $5\\ \\text{mm}$ thick: $211$ counts/minute. Lead, $5\\ \\text{cm}$ thick: $62$ counts/minute. Identify the emissions from the source, and explain each decision.",
+          "steps": [
+            "Paper: $640$ falls to $215$. That is a large fall, so the paper has absorbed something.",
+            "Aluminium: $215$ becomes $211$. A change of $4$ is random variation, so the aluminium absorbs nothing more.",
+            "Behind the aluminium, $211$ is far above the background of $25$, and the lead lowers it without reaching background. Something very penetrating is getting through."
+          ],
+          "answer": "The source gives out alpha particles and gamma rays. Alpha is present, because the paper makes the count rate fall sharply. There is no beta, because the aluminium makes almost no further difference. Gamma is present, because radiation passes through the aluminium at a count rate far above the background, and the thick lead only reduces it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "alpha and gamma: paper causes a big fall (alpha); aluminium no further change (no beta); rate above background through aluminium and lead (gamma)",
+            "requires": [
+              "alpha particles and gamma rays",
+              "paper",
+              "no beta",
+              "background",
+              "lead"
+            ],
+            "forbids": [
+              "beta is present",
+              "alpha, beta and gamma"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-absorbers-beta-gamma",
+          "prompt": "A detector $2\\ \\text{cm}$ from a different source gives these count rates. Nothing in between: $520$ counts/minute; paper: $516$ counts/minute; aluminium $4\\ \\text{mm}$ thick: $138$ counts/minute; lead $4\\ \\text{cm}$ thick: $41$ counts/minute. Background: $24$ counts/minute. Which emissions does the source give out?",
+          "hint": "Work through the absorbers one at a time, then compare the reading behind the aluminium with the background.",
+          "options": [
+            {
+              "text": "beta and gamma",
+              "correct": true
+            },
+            {
+              "text": "beta only",
+              "correct": false
+            },
+            {
+              "text": "alpha and gamma",
+              "correct": false
+            },
+            {
+              "text": "alpha, beta and gamma",
+              "correct": false
+            }
+          ],
+          "explain": "Paper changes $520$ to $516$, only random variation, so there is no alpha. Aluminium cuts the rate sharply, so beta is present. But $138$ is still far above the background of $24$, so gamma gets through as well. \"Beta only\" misses that last comparison.",
+          "verify": {
+            "kind": "choice",
+            "truth": "beta and gamma"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-alpha-beta",
+          "prompt": "A source is known to give out alpha and beta particles only. With nothing in the way, a detector $1\\ \\text{cm}$ from it reads $350$ counts/minute, and the background is $19$ counts/minute. What will the counter show with $6\\ \\text{mm}$ of aluminium between the source and the detector?",
+          "hint": "Decide which emissions get through that aluminium, then remember what the detector counts even with no source.",
+          "options": [
+            {
+              "text": "the background count rate",
+              "correct": true
+            },
+            {
+              "text": "no counts at all",
+              "correct": false
+            },
+            {
+              "text": "a rate well above the background",
+              "correct": false
+            }
+          ],
+          "explain": "The aluminium absorbs both the alpha and the beta, and there is no gamma, so only the background is left, so the counter shows close to $19$ counts/minute. \"No counts at all\" is the tempting slip: background radiation ({{lesson:P5.2.1}}) reaches the detector whatever is in the way. A reading well above it would mean gamma.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the background count rate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Alpha ($\\alpha$): a helium nucleus (two protons, two neutrons) with charge $+2$. Beta ($\\beta$): an electron made in the nucleus and emitted at high speed, charge $-1$. Gamma ($\\gamma$): electromagnetic waves with no charge and no mass.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ionising effect: alpha strongest, beta weaker, gamma weakest. Penetrating ability: gamma greatest, beta less, alpha least.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "What absorbs each: paper or a few cm of air for alpha; a few mm of aluminium for beta. Thick lead or concrete reduces gamma but never absorbs all of it.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up the charges. Alpha holds two protons, so it is positive ($+2$); beta is an electron, so it is negative ($-1$).",
+    "Writing that thick lead stops gamma rays completely. It only reduces them; some gamma always gets through.",
+    "Saying a beta particle comes from the atom's outer electrons. It is created in the nucleus and then thrown out.",
+    "Reading a fall of a few counts as absorption. Readings vary at random, so only a large fall shows that something was absorbed."
+  ],
+  "examTips": [
+    "\"State\" the nature of each emission in exact words: alpha is a helium nucleus (two protons and two neutrons), beta a fast electron, gamma an electromagnetic wave.",
+    "\"Compare\" ionising effects or penetrating abilities by putting all three in order, such as \"alpha most, then beta, gamma least\". A fact about one emission alone is not a comparison.",
+    "\"Identify\" emissions from absorber data one absorber at a time, giving the evidence for each decision, including whether the last reading is above the background."
+  ],
+  "readingMinutes": 14
+}

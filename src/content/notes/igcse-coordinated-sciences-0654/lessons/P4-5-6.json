@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.5.6",
+  "slug": "the-transformer",
+  "title": "The transformer",
+  "level": "Extended",
+  "topic": 35,
+  "summary": "A [[transformer|transformer]] is two coils of wire wound on one soft-iron core, and it turns an alternating [[voltage|voltage]] into a larger or a smaller one. The voltages follow the numbers of turns, and when the voltage goes up the current comes down. That trade is why the grid sends electricity at a very high voltage: a small current wastes far less energy heating the cables.",
+  "goals": [
+    {
+      "text": "Describe how a transformer is built, and name its coils and its type (step-up or step-down).",
+      "bullets": [
+        "P4.5.6-1",
+        "P4.5.6-2"
+      ]
+    },
+    {
+      "text": "Use $\\frac{V_\\text{p}}{V_\\text{s}} = \\frac{N_\\text{p}}{N_\\text{s}}$ to find a missing voltage or number of turns.",
+      "bullets": [
+        "P4.5.6-3"
+      ]
+    },
+    {
+      "text": "Use $I_\\text{p}V_\\text{p} = I_\\text{s}V_\\text{s}$ for a transformer that wastes no energy, to find a current.",
+      "bullets": [
+        "P4.5.6-4"
+      ]
+    },
+    {
+      "text": "Describe where step-up and step-down transformers are used between the generator and a home.",
+      "bullets": [
+        "P4.5.6-5"
+      ]
+    },
+    {
+      "text": "Use $P = I^2R$ to calculate cable losses and explain why they shrink when the voltage is raised.",
+      "bullets": [
+        "P4.5.6-6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.6.3",
+    "P4.2.2",
+    "P4.2.4",
+    "P4.2.5",
+    "P4.5.1",
+    "P4.5.3"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "transformer turns ratio",
+    "step-up and step-down transformers",
+    "primary and secondary coil",
+    "IpVp = IsVs",
+    "why the grid uses high voltage",
+    "I squared R cable losses"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-coil-field-reverses",
+      "prompt": "The current in a coil of wire reverses direction again and again. What happens to the field around the coil?",
+      "hint": "Think about what decides the direction of a coil's field.",
+      "options": [
+        {
+          "text": "it reverses each time the current reverses",
+          "correct": true
+        },
+        {
+          "text": "it keeps pointing one way, like a bar magnet's field",
+          "correct": false
+        },
+        {
+          "text": "it vanishes, because the two directions cancel out",
+          "correct": false
+        }
+      ],
+      "explain": "A coil's field points the way its current sets, so a reversing current gives a reversing, ever-changing field. A transformer depends on this. Revise it in {{lesson:P4.5.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it reverses each time the current reverses"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-headlamp-power",
+      "prompt": "A car headlamp takes a current of $3.5\\ \\text{A}$ from a $12\\ \\text{V}$ battery. How many watts is it rated at?",
+      "hint": "Multiply the current by the voltage.",
+      "answer": {
+        "value": 42,
+        "tolerance": 0
+      },
+      "explain": "$P = IV = 3.5 \\times 12 = 42\\ \\text{W}$. Revise it in {{lesson:P4.2.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3.5*12",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "construction",
+      "heading": "Two coils and an iron core",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[transformer|transformer]] takes in an alternating voltage and gives out a larger or a smaller one. A model railway, for example, runs from the mains through a transformer that lowers the voltage to a safe value."
+        },
+        {
+          "type": "text",
+          "text": "It is built from three parts. A closed loop of soft iron forms the core. A coil of insulated wire, usually copper, is wound round one side of the loop, and a second coil round the other side. No wire connects the two coils."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-6-step-down",
+          "alt": "Step-down transformer: a rectangular soft-iron core. Eight turns of insulated copper wire on its left side form the primary coil, the input, wired to an a.c. supply. Four turns on its right side form the secondary coil, the output, wired to a lamp. No wire joins the coils.",
+          "caption": "This one steps the voltage down: 4 output turns against 8 input turns."
+        },
+        {
+          "type": "text",
+          "text": "The primary coil is the input: it is the one connected to the a.c. supply. The secondary coil is the output: it is connected to whatever the transformer runs, like the lamp in the figure."
+        },
+        {
+          "type": "text",
+          "text": "Each material has a job. Copper wire carries the current with little waste. The insulation keeps the current following the wire round every turn. Soft iron gains and loses magnetism very easily, so it can carry a changing field round to the secondary; steel would keep its magnetism, and copper or plastic are not magnetic."
+        },
+        {
+          "type": "text",
+          "text": "That changing field is what makes a transformer work. An [[alternating-current|alternating current]] in the primary makes a [[magnetic-field|magnetic field]] that keeps changing, and a changing field through the secondary induces a voltage across it. This is [[electromagnetic-induction|electromagnetic induction]], from {{lesson:P4.5.1}}. A steady d.c. makes a steady field, so the secondary gives no output."
+        },
+        {
+          "type": "text",
+          "text": "The coils usually have different numbers of turns. In a [[step-up-transformer|step-up transformer]] the secondary is the coil with more turns, and the voltage it gives out is larger than the input. In a step-down transformer the secondary is the coil with fewer turns, and the output voltage is smaller."
+        },
+        {
+          "type": "example",
+          "id": "ex-plan-transformer",
+          "question": "Priya has a ring of soft iron, a reel of insulated copper wire, a $12\\ \\text{V}$ a.c. supply and a lamp marked $6\\ \\text{V}$. Describe how she should build a transformer to light the lamp normally.",
+          "steps": [
+            "Say what goes on the ring, and that nothing joins the coils.",
+            "Say which coil goes to the supply and which to the lamp, using the right names.",
+            "Compare the two voltages to decide the type, then say which coil needs more turns."
+          ],
+          "answer": "She winds two separate coils of the insulated copper wire on the soft-iron ring, one on each side, with no wire joining them. She connects one coil, the primary, to the $12\\ \\text{V}$ a.c. supply. She connects the other coil, the secondary, to the lamp. The lamp needs a smaller voltage than the supply, so this is a step-down transformer: the secondary must have fewer turns than the primary.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "two separate insulated copper coils on the soft-iron ring; primary to the a.c. supply; secondary to the lamp; step-down, so fewer turns on the secondary",
+            "requires": [
+              [
+                "two separate coils",
+                "two coils"
+              ],
+              [
+                "soft-iron ring",
+                "soft iron ring"
+              ],
+              [
+                "primary"
+              ],
+              [
+                "secondary"
+              ],
+              [
+                "step-down"
+              ],
+              [
+                "fewer turns than the primary"
+              ]
+            ],
+            "forbids": [
+              "more turns than the primary",
+              "battery"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-swap-coils",
+          "prompt": "A step-up transformer has 200 turns on one coil and 800 turns on the other. Which change makes it work as a step-down transformer?",
+          "hint": "Decide which coil must be the input if the output voltage is to be smaller.",
+          "options": [
+            {
+              "text": "connect the supply to the coil with more turns",
+              "correct": true
+            },
+            {
+              "text": "wind more turns onto the output coil",
+              "correct": false
+            },
+            {
+              "text": "swap over the two supply wires on the input coil",
+              "correct": false
+            },
+            {
+              "text": "run the input coil from a battery instead",
+              "correct": false
+            }
+          ],
+          "explain": "Step-down needs fewer turns on the output than on the input, so the coil with more turns must become the primary. Swapping the supply wires only reverses the current, so it still steps up. A battery would give no output at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "connect the supply to the coil with more turns"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turns-ratio",
+      "heading": "Voltages and turns",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The voltage across each coil is in proportion to its number of turns. Call the [[potential-difference|potential difference]] across the input coil $V_\\text{p}$ and across the output coil $V_\\text{s}$. Call their numbers of turns $N_\\text{p}$ and $N_\\text{s}$. Then:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{V_\\text{p}}{V_\\text{s}} = \\frac{N_\\text{p}}{N_\\text{s}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "So a secondary with a tenth of the primary's turns has a tenth of its voltage. Rearrange for the quantity you need, for example $V_\\text{s} = V_\\text{p} \\times \\frac{N_\\text{s}}{N_\\text{p}}$. Then sense-check: the coil with more turns always has the larger voltage."
+        },
+        {
+          "type": "example",
+          "id": "ex-desk-lamp",
+          "question": "A desk lamp runs from the $230\\ \\text{V}$ mains through a transformer. The primary coil has 2000 turns and the secondary coil has 104 turns. Calculate the voltage across the lamp, to 3 significant figures.",
+          "steps": [
+            "Write the equation, rearranged for the output: $V_\\text{s} = V_\\text{p} \\times \\frac{N_\\text{s}}{N_\\text{p}}$.",
+            "Substitute: $V_\\text{s} = 230 \\times \\frac{104}{2000} = 11.96\\ \\text{V}$.",
+            "Round to 3 significant figures: $12.0\\ \\text{V}$.",
+            "Sense-check: the secondary has far fewer turns, so this is step-down, and the voltage has dropped."
+          ],
+          "answer": "$V_\\text{s} \\approx 12.0\\ \\text{V}$",
+          "verify": {
+            "kind": "rounded",
+            "truth": "230*104/2000",
+            "sf": 3,
+            "unit": "V"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-microwave-turns",
+          "question": "A microwave oven uses a transformer to raise the $230\\ \\text{V}$ mains to $2070\\ \\text{V}$. There are 2700 turns on its secondary coil. Calculate how many turns the primary coil has.",
+          "steps": [
+            "The voltage goes up, so this is step-up: expect the primary to have fewer turns than the secondary.",
+            "Rearrange for the primary: $N_\\text{p} = N_\\text{s} \\times \\frac{V_\\text{p}}{V_\\text{s}}$.",
+            "Substitute: $N_\\text{p} = 2700 \\times \\frac{230}{2070} = 300$.",
+            "Sense-check: 300 is fewer than 2700, as a step-up transformer needs."
+          ],
+          "answer": "$N_\\text{p} = 300$",
+          "verify": {
+            "kind": "exact",
+            "truth": "2700*230/2070"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-railway-turns",
+          "prompt": "A model railway controller lowers the $230\\ \\text{V}$ mains to $16\\ \\text{V}$. Its primary coil has 1150 turns. How many turns does its secondary coil need?",
+          "hint": "Rearrange the turns equation to make $N_\\text{s}$ the subject.",
+          "answer": {
+            "value": 80,
+            "tolerance": 0
+          },
+          "explain": "$N_\\text{s} = N_\\text{p} \\times \\frac{V_\\text{s}}{V_\\text{p}} = 1150 \\times \\frac{16}{230} = 80$ turns. That is fewer than the primary, as a step-down transformer needs.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1150*16/230",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "power-balance",
+      "heading": "Currents in a transformer",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most transformers waste very little energy. One that wastes none has an [[efficiency|efficiency]] of 100% ({{lesson:P1.6.3}}): the [[power|power]] the secondary gives out equals the power the primary takes in."
+        },
+        {
+          "type": "text",
+          "text": "Electrical power is current × voltage, $P = IV$ ({{lesson:P4.2.5}}). Writing it for each coil, with $I_\\text{p}$ and $I_\\text{s}$ the currents in the primary and secondary, gives:"
+        },
+        {
+          "type": "formula",
+          "tex": "I_\\text{p}V_\\text{p} = I_\\text{s}V_\\text{s}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "So a transformer cannot raise the voltage and the current together: multiply the voltage by 5 and the current is divided by 5. Real transformers warm up a little, so for them this is a close estimate."
+        },
+        {
+          "type": "example",
+          "id": "ex-station-current",
+          "question": "At a power station, the generator gives $25\\ \\text{kV}$ with a current of $4000\\ \\text{A}$. A 100% efficient transformer steps the voltage up to $275\\ \\text{kV}$ for the cables. Calculate the current in the cables, to 3 significant figures.",
+          "steps": [
+            "Rearrange the equation for the output current: $I_\\text{s} = \\frac{I_\\text{p}V_\\text{p}}{V_\\text{s}}$.",
+            "Both voltages are in kV, so the units cancel: $I_\\text{s} = \\frac{4000 \\times 25}{275} = 363.63…\\ \\text{A}$.",
+            "Round to 3 significant figures: $364\\ \\text{A}$.",
+            "Sense-check: the voltage rose 11 times, so the current should fall to an eleventh of $4000\\ \\text{A}$. It does."
+          ],
+          "answer": "$I_\\text{s} \\approx 364\\ \\text{A}$",
+          "verify": {
+            "kind": "rounded",
+            "truth": "4000*25/275",
+            "sf": 3,
+            "unit": "A"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-primary",
+          "prompt": "A 100% efficient transformer runs a $36\\ \\text{W}$ lamp at $24\\ \\text{V}$ from the $230\\ \\text{V}$ mains. What current flows in the primary coil? Give it in amperes, to 2 significant figures.",
+          "hint": "Start from the quantity that is the same for both coils of a 100% efficient transformer.",
+          "answer": {
+            "value": 0.16,
+            "tolerance": 0
+          },
+          "explain": "The primary takes in the same $36\\ \\text{W}$ the lamp uses, so $I_\\text{p} = \\frac{P}{V_\\text{p}} = \\frac{36}{230} = 0.156…$, about $0.16\\ \\text{A}$. Dividing by $24\\ \\text{V}$ instead gives $1.5\\ \\text{A}$, which is the current in the secondary.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "36/230",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-turns-from-currents",
+          "prompt": "A 100% efficient transformer has 1500 turns on its primary coil. The current is $0.40\\ \\text{A}$ in the primary and $2.4\\ \\text{A}$ in the secondary. How many turns are on the secondary coil?",
+          "hint": "Use the currents to find how the voltage changes, then use the turns equation.",
+          "answer": {
+            "value": 250,
+            "tolerance": 0
+          },
+          "explain": "The current rises 6 times, so the voltage must fall 6 times: $\\frac{V_\\text{p}}{V_\\text{s}} = \\frac{I_\\text{s}}{I_\\text{p}} = 6$. The turns follow the voltages, so $N_\\text{s} = \\frac{1500}{6} = 250$. Multiplying by 6 instead, to get 9000, forgets that a larger current goes with a smaller voltage.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1500*0.40/2.4",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmission",
+      "heading": "High-voltage transmission",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most electricity is generated many kilometres from where it is used. Those long cables have [[resistance|resistance]]: the current heats them, and the energy escapes to the air. Transformers keep this loss small:"
+        },
+        {
+          "type": "text",
+          "text": "1. Next to the generators, step-up transformers lift the voltage to hundreds of kilovolts."
+        },
+        {
+          "type": "text",
+          "text": "2. Cables on pylons, or underground, carry the electricity across the country at this voltage."
+        },
+        {
+          "type": "text",
+          "text": "3. Near the users, step-down transformers lower it in several steps, to the mains voltage of homes."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-6-grid",
+          "alt": "Five boxes joined by arrows, left to right: generator at about 25 kV; step-up transformer; cables on pylons at about 400 kV with a small current; step-down transformers in stages; homes at 230 V. A note says these typical voltages vary by country.",
+          "caption": "Where the transformers sit in the grid."
+        },
+        {
+          "type": "text",
+          "text": "Why does a high voltage help? A transformer passes on nearly all the power it receives, and $P = IV$. So with the power fixed, raising $V$ lowers $I$: the cables carry less current."
+        },
+        {
+          "type": "text",
+          "text": "How fast a cable turns electrical energy into heat is set by its current $I$ and its resistance $R$:"
+        },
+        {
+          "type": "formula",
+          "tex": "P = I^2R",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The current is squared, so cutting it has a big effect. Make the current 10 times smaller and the same cable wastes 100 times less power."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-proposals",
+          "question": "An energy company must send $50\\ \\text{MW}$ along a line whose resistance is $2.0\\ \\Omega$. Its engineers compare sending it at $20\\ \\text{kV}$ and at $200\\ \\text{kV}$. Use $P = I^2R$ to compare the power wasted in the line, and explain which voltage the company should choose.",
+          "steps": [
+            "Currents, from $I = \\frac{P}{V}$: $\\frac{50\\,000\\,000}{20\\,000} = 2500\\ \\text{A}$ and $\\frac{50\\,000\\,000}{200\\,000} = 250\\ \\text{A}$.",
+            "Losses, from $P = I^2R$: $2500^2 \\times 2.0 = 12\\,500\\,000\\ \\text{W}$ and $250^2 \\times 2.0 = 125\\,000\\ \\text{W}$. Then link the steps in sentences."
+          ],
+          "answer": "For the same power, $I = \\frac{P}{V}$, so the current is $2500\\ \\text{A}$ at $20\\ \\text{kV}$ but only $250\\ \\text{A}$ at $200\\ \\text{kV}$. The power wasted heating the line is $P = I^2R$. At $20\\ \\text{kV}$ it is $12.5\\ \\text{MW}$, a quarter of the power sent. At $200\\ \\text{kV}$ it is $125\\ \\text{kW}$, a hundred times less, because the current is squared. The resistance is the same either way, so the company should choose $200\\ \\text{kV}$: its smaller current wastes far less energy.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "same power: I = P/V gives 2500 A or 250 A; I^2R gives 12.5 MW or 125 kW; choose 200 kV, smaller current wastes less",
+            "requires": [
+              [
+                "same power"
+              ],
+              [
+                "2500A"
+              ],
+              [
+                "250A"
+              ],
+              [
+                "12.5MW"
+              ],
+              [
+                "125kW"
+              ],
+              [
+                "squared"
+              ],
+              [
+                "choose 200kV"
+              ],
+              [
+                "smaller current"
+              ]
+            ],
+            "forbids": [
+              "larger current wastes less",
+              "choose 20kV"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing only that high voltage \"saves energy\" or is \"faster\". Give the whole chain: a higher voltage, so a smaller current, so less heating in the cables."
+        },
+        {
+          "type": "check",
+          "id": "check-grid-order",
+          "prompt": "Electricity leaves a generator at $11\\ \\text{kV}$ and reaches a house at $230\\ \\text{V}$. Which transformers does it pass through, in order?",
+          "hint": "Think about the voltage in the long cables, not just at the two ends.",
+          "options": [
+            {
+              "text": "step-up, then step-down",
+              "correct": true
+            },
+            {
+              "text": "step-down, then step-up",
+              "correct": false
+            },
+            {
+              "text": "step-down only",
+              "correct": false
+            },
+            {
+              "text": "step-up only",
+              "correct": false
+            }
+          ],
+          "explain": "The voltage is raised for the long cables, so the current there is small, then lowered near the users. Step-down only would give the house the right voltage, but the cables would carry a large current and waste far more energy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "step-up, then step-down"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-smallest-current",
+          "prompt": "In one grid, electricity leaves the generator at $22\\ \\text{kV}$, crosses the country at $132\\ \\text{kV}$, is lowered to $33\\ \\text{kV}$ for a town, and reaches homes at $230\\ \\text{V}$. Treat the transformers as 100% efficient and ignore cable losses, so the same total power passes every stage. Where is the total current smallest?",
+          "hint": "Write $P = IV$ for one stage and ask what $I$ must do when $V$ changes but $P$ doesn't.",
+          "options": [
+            {
+              "text": "in the 132 kV cables across the country",
+              "correct": true
+            },
+            {
+              "text": "in the 230 V supply to the homes",
+              "correct": false
+            },
+            {
+              "text": "it is the same at every stage of the grid",
+              "correct": false
+            }
+          ],
+          "explain": "With $P$ fixed, $I = \\frac{P}{V}$, so the current is smallest where the voltage is largest: in the $132\\ \\text{kV}$ cables it is 6 times smaller than at the generator. Picking the homes makes the current follow the voltage; it is really largest there. Current is the same all round only one series loop, and each transformer starts a new circuit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in the 132 kV cables across the country"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-levers",
+          "prompt": "To cut the power wasted in a transmission line, an engineer can double the voltage the power is sent at, or fit thicker cables with half the resistance. The power sent stays the same. Which change cuts the waste more?",
+          "hint": "Work out what each change does to $I$ and to $R$ in $P = I^2R$.",
+          "options": [
+            {
+              "text": "doubling the voltage",
+              "correct": true
+            },
+            {
+              "text": "halving the resistance",
+              "correct": false
+            },
+            {
+              "text": "both cut it by the same amount",
+              "correct": false
+            },
+            {
+              "text": "neither, as the power sent is unchanged",
+              "correct": false
+            }
+          ],
+          "explain": "Doubling the voltage halves the current, so the waste $I^2R$ falls to $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ of its value. Halving $R$ only halves the waste. Choosing \"the same amount\" treats the current as if it were not squared.",
+          "verify": {
+            "kind": "choice",
+            "truth": "doubling the voltage"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-find-voltage",
+          "prompt": "A line of resistance $0.50\\ \\Omega$ wastes $1800\\ \\text{W}$ as heat while $690\\ \\text{kW}$ is sent along it. At what voltage is the power sent, in kV? Give your answer to 3 significant figures.",
+          "hint": "Find the current from the wasted power first, then use $P = IV$.",
+          "answer": {
+            "value": 11.5,
+            "tolerance": 0
+          },
+          "explain": "$I^2 = \\frac{1800}{0.50} = 3600$, so $I = 60\\ \\text{A}$. Then $V = \\frac{P}{I} = \\frac{690\\,000}{60} = 11\\,500\\ \\text{V}$, which is $11.5\\ \\text{kV}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "690000/(1800/0.50)**0.5/1000",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A transformer has two coils of insulated copper wire on one soft-iron core, with no wire joining them. The primary (input) is joined to the a.c. supply; the secondary gives the output. A steady d.c. input induces no voltage in the secondary."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Step-up: the secondary has the larger number of turns and gives the larger voltage. Step-down: the secondary has fewer turns and a smaller voltage."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{V_\\text{p}}{V_\\text{s}} = \\frac{N_\\text{p}}{N_\\text{s}} \\quad \\text{(voltage } V \\text{ and number of turns } N\\text{; p primary, s secondary)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "I_\\text{p}V_\\text{p} = I_\\text{s}V_\\text{s} \\quad \\text{(100\\% efficient transformer; current } I \\text{, voltage } V\\text{)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transmission: transformers raise the voltage where electricity is generated and lower it in stages near the users. For a fixed power, the current in the cables falls as the voltage rises."
+        },
+        {
+          "type": "formula",
+          "tex": "P = I^2R \\quad \\text{(power wasted as heat in a cable carrying current } I \\text{, resistance } R\\text{)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The wasted power goes with the square of the current: in the same cable, a current 10 times smaller wastes 100 times less power."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the turns ratio upside down, so a step-down transformer comes out with the larger voltage on its secondary. The coil with more turns always has the larger voltage.",
+    "Thinking a step-up transformer raises the current as well as the voltage. The power out can't be more than the power in, so a larger voltage comes with a smaller current.",
+    "Saying a transformer works from a battery. A steady current gives a steady field, and a steady field induces nothing in the secondary.",
+    "Forgetting the square in $P = I^2R$. In the same cable, a current three times smaller wastes nine times less power, not three times less."
+  ],
+  "examTips": [
+    "\"Describe\" the construction: name the soft-iron core, the two coils of insulated wire, the coil joined to the a.c. supply, and which coil has more turns. Make each a separate point.",
+    "\"Calculate\": write the equation, rearrange it, substitute, and finish with the value and its unit. Then check that the coil with more turns has the larger voltage and the smaller current.",
+    "\"Explain\" why high voltage is used: the power is the same, so the current is smaller, so the $I^2R$ heating of the cables is smaller. Write every link in that chain."
+  ],
+  "readingMinutes": 21
+}

@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P3.1",
+  "slug": "general-properties-of-waves",
+  "title": "General properties of waves",
+  "level": "Core",
+  "topic": 34,
+  "summary": "A [[wave|wave]] carries [[energy|energy]] from one place to another, while the rope, spring or water it passes through stays where it is. Learn the words that describe a wave, the equation $v = f\\lambda$, and how waves [[reflection|reflect]] and [[refraction|refract]]. Extended adds [[transverse-wave|transverse]] and [[longitudinal-wave|longitudinal]] waves and [[diffraction|diffraction]] through a gap.",
+  "goals": [
+    {
+      "text": "Explain how waves on ropes, springs and water carry energy while the material stays put.",
+      "bullets": [
+        "P3.1-1",
+        "P3.1-2"
+      ]
+    },
+    {
+      "text": "Describe a wave by its crests, troughs, [[amplitude|amplitude]], [[wavelength|wavelength]], [[frequency|frequency]] and wave [[speed|speed]], and read them from a graph.",
+      "bullets": [
+        "P3.1-3"
+      ]
+    },
+    {
+      "text": "Use $v = f\\lambda$ to find a wave's speed, frequency or wavelength.",
+      "bullets": [
+        "P3.1-5"
+      ]
+    },
+    {
+      "text": "Describe how waves reflect at a plane surface and refract because their speed changes.",
+      "bullets": [
+        "P3.1-4"
+      ]
+    },
+    {
+      "text": "Sort waves into transverse and longitudinal by their direction of vibration, with examples of each.",
+      "bullets": [
+        "P3.1-6",
+        "P3.1-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe diffraction through a narrow gap, and how gap width and wavelength change the spreading.",
+      "bullets": [
+        "P3.1-8",
+        "P3.1-9"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.1",
+    "P1.2",
+    "P1.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "waves transfer energy not matter",
+    "wave equation v = f lambda",
+    "amplitude wavelength frequency",
+    "ripple tank reflection and refraction",
+    "transverse and longitudinal waves",
+    "diffraction through a gap"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-swing-count",
+      "prompt": "A playground swing takes $2.5\\ \\text{s}$ for one complete oscillation. How many complete oscillations does it make in $30\\ \\text{s}$?",
+      "hint": "Every oscillation takes the same time.",
+      "answer": {
+        "value": 12,
+        "tolerance": 0
+      },
+      "explain": "$\\frac{30}{2.5} = 12$ oscillations. The time for one oscillation is the period. Revise it in {{lesson:P1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "30/2.5",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lift-speed",
+      "prompt": "A lift rises at a steady $2.4\\ \\text{m/s}$. How long does it take to rise $36\\ \\text{m}$, in s? Give your answer to 2 significant figures.",
+      "hint": "Rearrange the speed equation for the time.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "$t = \\frac{s}{v} = \\frac{36}{2.4} = 15\\ \\text{s}$. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "36/2.4",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "energy-not-matter",
+      "heading": "Waves carry energy, not material",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Flick one end of a long rope lying on the floor. A hump races to the far end, yet the rope ends up exactly where it was. Something travelled, but not the rope."
+        },
+        {
+          "type": "text",
+          "text": "That something is [[energy|energy]]. On a rope, a spring or water, a [[wave|wave]] is a vibration (oscillation) handed on from each part of the material to the next. It carries energy from one place to another, but no material makes the journey. Light and the other electromagnetic waves need no material at all, so they can even cross a vacuum ({{lesson:P3.3}}). Waves are one of the routes energy takes between stores ({{lesson:P1.6.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "P3-1-rope-spring-motion",
+          "alt": "Two waves moving right, each with an arrow labelled wave travels. Top, a rope shaken up and down by a hand at its left end: a marked point has an up-and-down arrow, labelled each part moves up and down. Bottom, a stretched spring held at its left end, with coils close together in some places and spread out in others: a marked coil has a left-and-right arrow, labelled each coil moves back and forth.",
+          "caption": "In both, the pattern moves along; the material only vibrates about one place."
+        },
+        {
+          "type": "text",
+          "text": "**Rope.** Move one end steadily up and down and a train of waves runs along it. Each part of the rope moves up and down about its rest position, while the wave pattern moves along the rope."
+        },
+        {
+          "type": "text",
+          "text": "**Spring.** Stretch a long, loose spring (a slinky) along a bench and push one end back and forth along its length. Regions where the coils are close together, with spread-out regions between them, travel along the spring. Each coil only moves back and forth about its own place."
+        },
+        {
+          "type": "text",
+          "text": "**Water.** In the lab you watch water waves in a ripple tank, a shallow, glass-bottomed tray of water. A motor dips a straight bar in and out of the water to send out straight ripples. A lamp above casts their shadows onto a screen below, so you can see and measure them."
+        },
+        {
+          "type": "example",
+          "id": "ex-rope-ball-energy",
+          "question": "A long rope lies straight on a smooth floor, with a ping-pong ball beside its far end. A student flicks the near end sideways once. When the pulse reaches the far end, the rope knocks the ball away. Afterwards the rope lies exactly where it was. Explain what this shows about what a wave transfers.",
+          "steps": [
+            "Ask what the ball gained, and where it came from.",
+            "Ask whether any rope moved from the student's end to the ball's end.",
+            "Put the two observations together."
+          ],
+          "answer": "The ball starts moving, so it gains kinetic energy. This energy came from the student's hand and travelled along the rope. Each part of the rope only moved sideways and back, and the rope ended where it started. So no part of the rope travelled from the hand to the ball. The wave transferred energy along the rope without transferring matter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ball gains kinetic energy from the hand; rope parts only move sideways and back; no rope travels to the ball; energy transferred without matter",
+            "requires": [
+              "kinetic energy",
+              "sideways and back",
+              [
+                "no part of the rope travelled",
+                "no rope travelled"
+              ],
+              "without transferring matter"
+            ],
+            "forbids": [
+              "the rope travelled to the ball",
+              "carried the rope"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slinky-ribbon",
+          "prompt": "A ribbon is tied to one coil near the middle of a long, loose spring stretched along a bench. A student pushes one end back and forth, and a wave travels to the far end. Which observation shows that the wave carried energy along the spring but did not carry the coils?",
+          "hint": "You need evidence of two things: energy arriving at the far end, and the coils staying put.",
+          "options": [
+            {
+              "text": "The ribbon returns to its place, and the far-end coil starts moving.",
+              "correct": true
+            },
+            {
+              "text": "The far-end coil starts moving, so energy has reached it.",
+              "correct": false
+            },
+            {
+              "text": "The squashed group of coils travels all the way to the far end.",
+              "correct": false
+            },
+            {
+              "text": "The ribbon travels to the far end along with the wave.",
+              "correct": false
+            }
+          ],
+          "explain": "The far-end coil moving shows energy arrived, but on its own it could mean coils travelled there. The squashed group reaching the end only shows the pattern moved. The ribbon returning to its place shows its coil did not travel, so together the two observations show energy moved without matter. A ribbon carried to the end would show matter moving.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The ribbon returns to its place, and the far-end coil starts moving."
+          }
+        }
+      ]
+    },
+    {
+      "id": "describing",
+      "heading": "Describing a wave",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "P3-1-wave-features",
+          "alt": "A smooth wavy line either side of a dashed line marked rest position. Its tops are marked crest (peak) and its bottoms trough. Two-headed arrows span crest to next crest and trough to next trough, each marked wavelength. A vertical two-headed arrow marked amplitude runs from the dashed line up to a crest. An arrow below shows the direction the wave travels.",
+          "caption": "Amplitude starts at the rest position. A wavelength is one whole wave."
+        },
+        {
+          "type": "text",
+          "text": "Crests (or peaks) are the tops of the wave and troughs are the bottoms. The rest position is where the material sits with no wave passing, such as the level of still water."
+        },
+        {
+          "type": "text",
+          "text": "[[amplitude|Amplitude]] is the largest displacement from the rest position. Measure it upwards from the rest position to a crest; crest to trough is twice as far."
+        },
+        {
+          "type": "text",
+          "text": "[[wavelength|Wavelength]] has the symbol $\\lambda$ (lambda, a Greek letter). It is the length of one whole wave: crest to the next crest, trough to the next trough, or between any two matching points. It is measured in metres."
+        },
+        {
+          "type": "text",
+          "text": "[[frequency|Frequency]], $f$, counts how many waves go past a point every second. Its unit is the hertz (Hz): $1\\ \\text{Hz}$ means one wave per second. It matches the number of vibrations the source makes each second, so a source with a [[period-oscillation|period]] of $0.25\\ \\text{s}$ sends out waves of $4\\ \\text{Hz}$."
+        },
+        {
+          "type": "check",
+          "id": "check-pier-crests",
+          "prompt": "Sea waves roll past a pier. A student starts a stopwatch as a crest passes a post, calling it crest 1. Crest 7 passes the post at $10.0\\ \\text{s}$. What is the frequency of the waves?",
+          "hint": "Sketch crests 1 to 7 in a row, then count the complete waves the timing covers.",
+          "options": [
+            {
+              "text": "$0.60\\ \\text{Hz}$",
+              "correct": true
+            },
+            {
+              "text": "$0.70\\ \\text{Hz}$",
+              "correct": false
+            },
+            {
+              "text": "$1.7\\ \\text{Hz}$",
+              "correct": false
+            },
+            {
+              "text": "$1.4\\ \\text{Hz}$",
+              "correct": false
+            }
+          ],
+          "explain": "Crests 1 to 7 span $6$ whole waves, so $f = \\frac{6}{10.0} = 0.60\\ \\text{Hz}$. $0.70\\ \\text{Hz}$ counts 7 crests as 7 waves. $1.7\\ \\text{Hz}$ ($10.0 \\div 6$) and $1.4\\ \\text{Hz}$ ($10.0 \\div 7$) are seconds per wave, not waves per second.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(7 - 1)/10.0",
+            "unit": "Hz"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The wave speed, $v$, is how far a crest moves each second, in m/s, like any other [[speed|speed]]."
+        },
+        {
+          "type": "text",
+          "text": "These are linked. Suppose a source makes 3 waves each second, and each wave is $2\\ \\text{m}$ long. Each second, 3 new lengths of $2\\ \\text{m}$ leave the source, so every crest moves on $6\\ \\text{m}$. Wave speed is frequency times wavelength:"
+        },
+        {
+          "type": "formula",
+          "tex": "v = f\\lambda",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $v$ is the wave speed in m/s, $f$ the frequency in Hz and $\\lambda$ the wavelength in m. Rearranged, $f = \\frac{v}{\\lambda}$ and $\\lambda = \\frac{v}{f}$."
+        },
+        {
+          "type": "figure",
+          "id": "P3-1-flume-graph",
+          "alt": "Graph of height of water surface in cm (12 to 28, small squares 0.5 cm) against distance along the flume in m (0 to 4.0, small squares 0.1 m). A dashed line at 20 cm is labelled still water level. The wave starts at 18.5 cm, has crests of 24.0 cm at 0.5, 2.1 and 3.7 m and troughs of 16.0 cm at 1.3 and 2.9 m, and ends near 21.5 cm at 4.0 m.",
+          "caption": "Water waves in a laboratory wave flume, at one instant."
+        },
+        {
+          "type": "example",
+          "id": "ex-flume-speed",
+          "question": "The graph shows the water surface in a laboratory wave flume (a long, glass-sided channel of water) at one instant. A paddle at one end makes the waves with a frequency of $0.80\\ \\text{Hz}$. Calculate the speed of the waves, to 2 significant figures.",
+          "steps": [
+            "Find the wavelength from the graph. Crests sit at $0.5\\ \\text{m}$ and $3.7\\ \\text{m}$, two whole waves apart, so $\\lambda = \\frac{3.7 - 0.5}{2} = 1.6\\ \\text{m}$. (Reading across two waves is more accurate than one.)",
+            "Write the equation: $v = f\\lambda$.",
+            "Substitute: $v = 0.80 \\times 1.6 = 1.28\\ \\text{m/s}$, which is $1.3\\ \\text{m/s}$ to 2 significant figures."
+          ],
+          "answer": "$v \\approx 1.3\\ \\text{m/s}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.80*(3.7 - 0.5)/2",
+            "sf": 2,
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flume-amplitude",
+          "prompt": "Use the graph again. Read off the amplitude of the waves, in cm.",
+          "hint": "Recall where amplitude is measured from, then find that level on the graph.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0.25
+          },
+          "explain": "Still water is at $20.0\\ \\text{cm}$ and the crests reach $24.0\\ \\text{cm}$, so the amplitude is $24.0 - 20.0 = 4.0\\ \\text{cm}$; $3.75$ to $4.25\\ \\text{cm}$ (half a small square either way) is accepted. $24\\ \\text{cm}$ is the height above the flume floor, and $8.0\\ \\text{cm}$, crest to trough, is twice the amplitude.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "24.0 - 20.0",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.25
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-string-frequency",
+          "question": "Waves travel along a stretched string at $48\\ \\text{m/s}$. Their wavelength is $40\\ \\text{cm}$. Calculate the frequency of the waves.",
+          "steps": [
+            "Convert the wavelength to metres: $40\\ \\text{cm} = 0.40\\ \\text{m}$.",
+            "Rearrange $v = f\\lambda$ for the frequency: $f = \\frac{v}{\\lambda}$.",
+            "Substitute: $f = \\frac{48}{0.40} = 120\\ \\text{Hz}$."
+          ],
+          "answer": "$f = 120\\ \\text{Hz}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "48/(40/100)",
+            "unit": "Hz"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spring-wavelength",
+          "prompt": "A single pulse travels $12\\ \\text{m}$ along a long stretched spring in $3.0\\ \\text{s}$. The student then moves the end of the same spring back and forth steadily, $1.6$ times each second. What is the wavelength of these waves, in m? Give your answer to 2 significant figures.",
+          "hint": "The spring sets the wave speed. Find the speed from the pulse first.",
+          "answer": {
+            "value": 2.5,
+            "tolerance": 0
+          },
+          "explain": "The speed is $\\frac{12}{3.0} = 4.0\\ \\text{m/s}$, the same for any wave on this spring. Then $\\lambda = \\frac{v}{f} = \\frac{4.0}{1.6} = 2.5\\ \\text{m}$. Multiplying instead, $4.0 \\times 1.6 = 6.4$, is the usual slip.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(12/3.0)/1.6",
+            "sf": 2
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a \"Calculate\" answer, write the equation and the substituted numbers before the result, with its unit. That working usually earns credit even if the final value slips."
+        }
+      ]
+    },
+    {
+      "id": "reflect-refract",
+      "heading": "Reflection and refraction",
+      "blocks": [
+        {
+          "type": "figure",
+          "id": "P3-1-reflect-refract",
+          "alt": "Two views from above of straight water waves drawn as parallel lines. Left, reflection: waves travelling down the page hit a plane barrier at 45 degrees and leave travelling left, labelled same spacing. Right, refraction: waves in deep water travel down and to the right to a dashed boundary. Below it, in a shaded region labelled shallow water: waves slower, the lines are closer together and point nearer to straight down.",
+          "caption": "Reflection keeps the spacing; shallow water closes it up."
+        },
+        {
+          "type": "text",
+          "text": "[[reflection|Reflection]]: stand a flat (plane) barrier in the water. Waves that hit it bounce off and travel away in a new direction. Their angle to the barrier on the way out matches their angle on the way in; you will measure this for light in {{lesson:P3.2.1}}."
+        },
+        {
+          "type": "text",
+          "text": "Reflection does not change the speed, the wavelength or the frequency. The reflected waves are still in the same water, so their wavefronts (the lines of crests you see from above) keep the same spacing."
+        },
+        {
+          "type": "text",
+          "text": "[[refraction|Refraction]]: lay a flat plastic sheet on part of the tank floor, so the water above it is shallower. Water waves travel more slowly in shallow water. When they cross the boundary at an angle, this change of speed turns them onto a new direction."
+        },
+        {
+          "type": "text",
+          "text": "The source still makes the same number of waves each second, so the frequency does not change. With a lower speed and the same frequency, $\\lambda = \\frac{v}{f}$ is smaller: the wavefronts bunch closer together over the shallow part. Waves that meet the boundary head-on slow down but carry straight on."
+        },
+        {
+          "type": "text",
+          "text": "Light refracts for the same reason: it slows down as it passes from air into glass or water, as {{lesson:P3.2.2}} shows."
+        },
+        {
+          "type": "example",
+          "id": "ex-beach-turn",
+          "question": "Far out at sea, straight waves move towards a straight beach at an angle. The sea gets shallower towards the shore. By the time the waves reach the beach, their crests are almost parallel to it. Explain why the waves change direction.",
+          "steps": [
+            "Say how the speed of water waves depends on the depth.",
+            "Compare the two ends of one wavefront: which reaches shallow water first?",
+            "Name the effect, and say what happens to the wavelength and the frequency."
+          ],
+          "answer": "Water waves travel more slowly in shallower water. The end of each wavefront nearer the beach reaches shallower water first, so it slows down first. The rest of the wavefront, still in deeper water, keeps moving faster and swings round. So each wavefront turns until it is almost parallel to the beach. This is refraction, caused by the change of speed. The wavelength gets shorter as the waves slow down, but the frequency stays the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "slower in shallow water; near end slows first; rest keeps moving faster and swings round; refraction due to change of speed; wavelength shorter, frequency same",
+            "requires": [
+              "more slowly in shallower water",
+              "slows down first",
+              "keeps moving faster",
+              "refraction",
+              "change of speed",
+              "frequency stays the same"
+            ],
+            "forbids": [
+              "faster in shallower water",
+              "frequency changes",
+              "frequency gets"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tray-return",
+          "prompt": "A student makes one straight ripple at one end of a rectangular tray of water $0.45\\ \\text{m}$ long. It reflects off the flat wall at the far end and arrives back where it started $6.0\\ \\text{s}$ after it was made. What is the speed of the ripple, in m/s? Give your answer to 2 significant figures.",
+          "hint": "Work out the total distance the ripple covers in the $6.0\\ \\text{s}$.",
+          "answer": {
+            "value": 0.15,
+            "tolerance": 0
+          },
+          "explain": "Reflection does not change the speed, so the ripple covers $2 \\times 0.45 = 0.90\\ \\text{m}$ at one steady speed: $v = \\frac{0.90}{6.0} = 0.15\\ \\text{m/s}$. Using only $0.45\\ \\text{m}$ gives $0.075\\ \\text{m/s}$, half the true speed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*0.45/6.0",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shallow-speed",
+          "prompt": "Ripples cross from deep into shallow water. In the deep water they travel at $24\\ \\text{cm/s}$ with a wavelength of $3.0\\ \\text{cm}$. In the shallow water their wavelength is $2.0\\ \\text{cm}$. What is their speed in the shallow water?",
+          "hint": "Find the frequency in the deep water first, and decide whether it changes.",
+          "options": [
+            {
+              "text": "$16\\ \\text{cm/s}$",
+              "correct": true
+            },
+            {
+              "text": "$24\\ \\text{cm/s}$",
+              "correct": false
+            },
+            {
+              "text": "$36\\ \\text{cm/s}$",
+              "correct": false
+            },
+            {
+              "text": "$0.25\\ \\text{cm/s}$",
+              "correct": false
+            }
+          ],
+          "explain": "$f = \\frac{24}{3.0} = 8.0\\ \\text{Hz}$, and the frequency does not change. So $v = 8.0 \\times 2.0 = 16\\ \\text{cm/s}$. $24\\ \\text{cm/s}$ forgets the speed changes; $36$ uses the wavelength ratio upside down; $0.25$ is $2.0 \\div 8.0$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(24/3.0)*2.0",
+            "unit": "cm/s"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transverse-longitudinal",
+      "heading": "Transverse and longitudinal waves",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Waves are sorted by comparing two directions: the way each part of the material vibrates, and the way the wave travels (its direction of propagation)."
+        },
+        {
+          "type": "definition",
+          "term": "transverse wave",
+          "statement": "A wave in which each part vibrates at $90^\\circ$ to the wave's direction of travel.",
+          "plain": "Each part shakes across the wave's path."
+        },
+        {
+          "type": "definition",
+          "term": "longitudinal wave",
+          "statement": "A wave in which each part vibrates parallel to (along) the wave's direction of travel.",
+          "plain": "Each part shakes back and forth along the wave's path."
+        },
+        {
+          "type": "text",
+          "text": "The rope in the first section carries [[transverse-wave|transverse]] waves; the spring pushed along its length carries [[longitudinal-wave|longitudinal]] waves."
+        },
+        {
+          "type": "text",
+          "text": "Transverse: all electromagnetic radiation (light, radio waves, X-rays and the rest), waves on water, and seismic S-waves (secondary waves). Longitudinal: sound waves and seismic P-waves (primary waves). Seismic waves are the waves an earthquake sends through the Earth."
+        },
+        {
+          "type": "example",
+          "id": "ex-seismometer",
+          "question": "An earthquake happens due south of a seismometer. The first seismic waves to arrive make the ground under the seismometer shake north and south. Waves that arrive later make it shake east and west. Identify each type of wave, and explain your answer.",
+          "steps": [
+            "The waves travel from the earthquake to the seismometer, so they travel due north.",
+            "Compare each direction of vibration with this direction of travel.",
+            "Decide transverse or longitudinal, then name the seismic wave of that type."
+          ],
+          "answer": "The waves travel due north, from the earthquake to the seismometer. The first waves make the ground vibrate north and south, parallel to their direction of travel. So they are longitudinal waves, which are P-waves (primary waves). The later waves make the ground vibrate east and west, at right angles to their direction of travel. So they are transverse waves, which are S-waves (secondary waves).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "travel north; first waves vibrate parallel so longitudinal P-waves; later waves vibrate at right angles so transverse S-waves",
+            "requires": [
+              "due north",
+              "parallel to their direction of travel",
+              "longitudinal waves, which are P-waves",
+              "at right angles to their direction of travel",
+              "transverse waves, which are S-waves"
+            ],
+            "forbids": [
+              "longitudinal waves, which are S-waves",
+              "transverse waves, which are P-waves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stadium-wave",
+          "prompt": "In a stadium, spectators make a \"Mexican wave\". Each person stands up and sits down again in turn, and the wave sweeps sideways round the stands. If you model it as a wave, which type is it?",
+          "hint": "Compare the direction each person moves with the direction the wave moves.",
+          "options": [
+            {
+              "text": "transverse: each person moves at right angles to the wave's travel",
+              "correct": true
+            },
+            {
+              "text": "longitudinal: each person moves along the wave's line of travel",
+              "correct": false
+            },
+            {
+              "text": "longitudinal: nobody is carried round the stadium with it",
+              "correct": false
+            },
+            {
+              "text": "transverse: each person is carried round the stadium with it",
+              "correct": false
+            }
+          ],
+          "explain": "Standing and sitting is up-and-down movement, while the wave sweeps sideways: at right angles, so transverse. No wave carries its material along, so that fact cannot tell the two types apart.",
+          "verify": {
+            "kind": "choice",
+            "truth": "transverse: each person moves at right angles to the wave's travel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diffraction",
+      "heading": "Diffraction through a gap",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Send straight ripples towards a barrier with a gap in it. Beyond the gap the waves do not just carry on as a straight strip: they spread out into the water behind the barrier. This spreading is [[diffraction|diffraction]]."
+        },
+        {
+          "type": "text",
+          "text": "Diffraction changes the direction and shape of the wavefronts, but not the speed, frequency or wavelength of the waves."
+        },
+        {
+          "type": "figure",
+          "id": "P3-1-diffraction-gaps",
+          "alt": "Two views from above of straight water waves, drawn as parallel lines, moving right towards a barrier with a gap. Left, gap about one wavelength: beyond it the waves spread as arcs centred on the gap, reaching well behind the barrier. Right, gap much wider than the wavelength: beyond it each wave stays straight in the middle and curves a little at its ends. The spacing is the same after each gap as before.",
+          "caption": "Same wavelength, two gap widths."
+        },
+        {
+          "type": "text",
+          "text": "The amount of spreading depends on how wide the gap is compared with the wavelength. A gap of roughly one wavelength gives the most: beyond it the wavefronts are nearly semicircular."
+        },
+        {
+          "type": "text",
+          "text": "A gap many wavelengths wide lets most of each wavefront through unchanged, with only the ends curving. So, while the gap is wider than the wavelength, you get more spreading by narrowing the gap or by using longer waves."
+        },
+        {
+          "type": "example",
+          "id": "ex-gap-two-changes",
+          "question": "In a ripple tank, straight ripples of wavelength $1.5\\ \\text{cm}$ reach a gap $9.0\\ \\text{cm}$ wide in a barrier. Describe the ripples beyond the gap. Then describe two changes, one to the gap and one to the vibrating bar, that would each make the ripples spread out more, and explain each.",
+          "steps": [
+            "Compare the gap with the wavelength: $\\frac{9.0}{1.5} = 6$, so the gap is six wavelengths wide.",
+            "A gap many wavelengths wide gives little spreading. Say what the wavefronts look like and what stays the same.",
+            "Then find a change to the gap, and one to the bar, that bring the gap and the wavelength closer in size."
+          ],
+          "answer": "Beyond the gap the ripples are diffracted only a little: the middle of each wavefront carries straight on, and only its ends curve round behind the barrier. The wavelength stays the same. First, make the gap narrower, closer to $1.5\\ \\text{cm}$. Second, lower the frequency of the vibrating bar: the speed stays the same, so the wavelength gets longer. Either change makes the gap closer in width to the wavelength, which gives more spreading.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "little diffraction, straight middle, curved ends, same wavelength; narrower gap; lower frequency gives longer wavelength; gap closer to wavelength gives more spreading",
+            "requires": [
+              "only a little",
+              "only its ends curve",
+              "wavelength stays the same",
+              "narrower",
+              "lower the frequency",
+              "wavelength gets longer",
+              "closer in width to the wavelength"
+            ],
+            "forbids": [
+              "make the gap wider",
+              "raise the frequency",
+              "increase the frequency"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drawn-spacing",
+          "prompt": "A student draws ripples of wavelength $2.0\\ \\text{cm}$ passing through a gap $2.0\\ \\text{cm}$ wide. Beyond the gap she draws curved wavefronts centred on the gap, $1.0\\ \\text{cm}$ apart. What is wrong with these wavefronts?",
+          "hint": "Check each feature of the drawing against what diffraction does and does not change.",
+          "options": [
+            {
+              "text": "they should be as far apart as the arriving ones",
+              "correct": true
+            },
+            {
+              "text": "they should be straight, as the gap is too wide",
+              "correct": false
+            },
+            {
+              "text": "they should be closer still, as ripples slow in the gap",
+              "correct": false
+            },
+            {
+              "text": "they should be further apart, as diffraction stretches waves",
+              "correct": false
+            }
+          ],
+          "explain": "Diffraction leaves the wavelength unchanged, so the wavefronts should stay $2.0\\ \\text{cm}$ apart. Curving them is right: a gap equal to the wavelength spreads waves strongly. The depth is unchanged, so the ripples do not slow down.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they should be as far apart as the arriving ones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Waves carry energy from one place to another, but no matter travels with them. In a rope, spring or water wave, each part just vibrates about its rest position."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Crest (peak): a highest point; trough: a lowest point. Amplitude: greatest displacement from the rest position. Wavelength $\\lambda$: the length of one whole wave, such as crest to crest. Frequency $f$: how many waves go by a point each second, in Hz. Wave speed $v$: distance a crest moves each second."
+        },
+        {
+          "type": "formula",
+          "tex": "v = f\\lambda \\quad (v:\\ \\text{wave speed in m/s};\\ f:\\ \\text{frequency in Hz};\\ \\lambda:\\ \\text{wavelength in m})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reflection at a plane surface: waves bounce off in a new direction with the same speed, wavelength and frequency. Refraction: waves that cross into a medium where their speed is different, at an angle, change direction (water waves slow down in shallower water). The wavelength changes with the speed; the frequency does not."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Transverse: each part vibrates at $90^\\circ$ to the wave's direction of travel (all electromagnetic radiation, water waves, seismic S-waves). Longitudinal: each part vibrates parallel to the wave's direction of travel (sound, seismic P-waves)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Diffraction: waves spread out beyond a gap, keeping the same wavelength. The spreading is largest when the gap is roughly one wavelength wide. While the gap is wider than the wavelength, narrowing the gap or lengthening the waves increases the spreading."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Measuring the amplitude from a trough up to a crest. That is double the amplitude: measure upwards from the rest position instead.",
+    "Thinking the water, or anything floating on it, travels along with the wave. Each bit only vibrates about one place; the energy is what moves on.",
+    "Substituting centimetres or kilohertz straight into $v = f\\lambda$, or dividing the frequency by the speed. Change to m and Hz first, then use $\\lambda = \\frac{v}{f}$.",
+    "Saying the frequency changes when waves refract. The source fixes the frequency; only the speed and the wavelength change.",
+    "Extended: Saying a longitudinal wave vibrates at right angles to its travel, or calling water waves or S-waves longitudinal. Longitudinal means parallel: sound and P-waves.",
+    "Extended: Drawing diffracted wavefronts closer together or further apart than the arriving ones. Diffraction leaves the wavelength unchanged, so keep the spacing."
+  ],
+  "examTips": [
+    "\"Describe\" what waves do in a ripple tank: say separately what happens to their direction, their spacing (wavelength) and their speed.",
+    "Extended: \"Describe\" a transverse or longitudinal wave: say that the particles vibrate, and compare the direction of vibration with the direction the wave travels. \"Moves sideways\" on its own is too vague.",
+    "Extended: \"Explain\" a diffraction pattern by comparing the gap width with the wavelength, not by the gap width alone."
+  ],
+  "readingMinutes": 27
+}

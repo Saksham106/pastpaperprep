@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.2.5",
+  "slug": "electrical-energy-and-electrical-power",
+  "title": "Electrical energy and electrical power",
+  "level": "Core",
+  "topic": 35,
+  "summary": "A circuit moves [[energy|energy]] out of its source, a cell or the mains for example, into its components; from there it spreads into the surroundings. How fast that happens is the [[power|power]], $P = IV$; the energy moved in a time $t$ is $E = IVt$. Electricity bills count energy in [[kilowatt-hour|kilowatt-hours]], so you can work out what an appliance costs to run.",
+  "goals": [
+    {
+      "text": "Explain how a circuit carries energy from its source to the components and then into the surroundings.",
+      "bullets": [
+        "P4.2.5-1"
+      ]
+    },
+    {
+      "text": "Recall $P = IV$ and use it to find a power, a current or a [[voltage|voltage]].",
+      "bullets": [
+        "P4.2.5-2"
+      ]
+    },
+    {
+      "text": "Recall $E = IVt$ and use it, with the time in seconds, to find an energy or a time.",
+      "bullets": [
+        "P4.2.5-3"
+      ]
+    },
+    {
+      "text": "Define the kilowatt-hour and calculate what it costs to run an appliance.",
+      "bullets": [
+        "P4.2.5-4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.6.1",
+    "P1.6.4",
+    "P4.2.2",
+    "P4.2.3",
+    "P4.2.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "P = IV",
+    "E = IVt",
+    "electrical energy and power",
+    "kilowatt hour definition",
+    "cost of electricity calculation",
+    "energy transfer in a circuit"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-blender-power",
+      "prompt": "A blender transfers $27\\ \\text{kJ}$ of energy in $2.0$ minutes. What is its power, in W?",
+      "hint": "Power is energy transferred per second, so use joules and seconds.",
+      "answer": {
+        "value": 225,
+        "tolerance": 0
+      },
+      "explain": "$27\\ \\text{kJ} = 27\\,000\\ \\text{J}$ and $2.0\\ \\text{min} = 120\\ \\text{s}$, so $P = \\frac{27\\,000}{120} = 225\\ \\text{W}$. Revise it in {{lesson:P1.6.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "27*1000/(2.0*60)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-toaster-transfer",
+      "prompt": "The mains drives a current through a toaster. How does energy get from the supply to the toaster's heating element?",
+      "hint": "Name the transfer that happens while the current flows, not what the element does afterwards.",
+      "options": [
+        {
+          "text": "by electrical work",
+          "correct": true
+        },
+        {
+          "text": "by heating",
+          "correct": false
+        },
+        {
+          "text": "by mechanical work",
+          "correct": false
+        },
+        {
+          "text": "by waves",
+          "correct": false
+        }
+      ],
+      "explain": "The current does electrical work on the element. Heating is how the hot element then passes energy to the bread and the air. Revise it in {{lesson:P1.6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "by electrical work"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "energy-route",
+      "heading": "From source to surroundings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells, batteries and the mains all supply electrical energy. While an [[electric-current|electric current]] flows, the source does electrical work, and the moving charges carry energy round the loop to each component."
+        },
+        {
+          "type": "text",
+          "text": "Each component passes that energy on. A lamp gives out light and warms the air near it; a buzzer sends out sound; a heater heats. Light and sound are absorbed by whatever they reach, so in the end the surroundings are slightly warmer."
+        },
+        {
+          "type": "text",
+          "text": "The current coming out of a component equals the current going in. What a component takes from the circuit is energy, not current. By [[conservation-of-energy|conservation of energy]], every joule the source gives out reaches the surroundings, apart from any kept in an [[energy-store|energy store]] along the way."
+        },
+        {
+          "type": "example",
+          "id": "ex-doorbell-buzzer",
+          "question": "Pressing a doorbell button completes a circuit with a cell and a buzzer, and the buzzer sounds. Describe the energy transfers, from the cell to the surroundings.",
+          "steps": [
+            "Start with the store the energy comes from, and how it reaches the buzzer.",
+            "Say what the buzzer gives out, useful and wasted.",
+            "Say where all of it ends up."
+          ],
+          "answer": "The energy comes from the chemical store of the cell. As the current flows, electrical work moves energy to the buzzer. The buzzer vibrates and sends energy out as sound. Some energy is wasted by heating the buzzer and the wires. The sound is absorbed by the air and the walls, so in the end all the energy warms the surroundings slightly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "chemical store of the cell; electrical work by the current; sound from the buzzer; wasted heating; ends in the surroundings",
+            "requires": [
+              [
+                "chemical store"
+              ],
+              [
+                "electrical work"
+              ],
+              [
+                "sound"
+              ],
+              [
+                "heating",
+                "thermal"
+              ],
+              [
+                "surroundings"
+              ]
+            ],
+            "forbids": [
+              "current is used up",
+              "energy is used up",
+              "energy is destroyed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-energy-source",
+          "prompt": "Which of these is a source of electrical energy for a circuit, rather than a component that receives energy from it?",
+          "hint": "Ask which one could drive a current round a loop with nothing else to supply it.",
+          "options": [
+            {
+              "text": "a fuel cell",
+              "correct": true
+            },
+            {
+              "text": "a filament lamp",
+              "correct": false
+            },
+            {
+              "text": "an electric motor",
+              "correct": false
+            },
+            {
+              "text": "a loudspeaker",
+              "correct": false
+            }
+          ],
+          "explain": "A fuel cell turns the chemical energy of hydrogen and oxygen into electrical energy, as in {{lesson:C4.2}}, so it can drive a current. The lamp, motor and loudspeaker each take energy from the circuit and pass it on as light, movement or sound.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a fuel cell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "heading": "Electrical power: $P = IV$",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[power|Power]] is the energy transferred each second, as in {{lesson:P1.6.4}}. For a component, it depends on the current in it and the [[voltage|voltage]] across it. Double either one, keeping the other the same, and the power doubles."
+        },
+        {
+          "type": "formula",
+          "tex": "P = IV",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$P$ is in watts (W), $I$ in amperes (A) and $V$ in volts (V). Rearranged: $I = \\frac{P}{V}$ and $V = \\frac{P}{I}$. Powers are often given in kilowatts, $1\\ \\text{kW} = 1000\\ \\text{W}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-aquarium-pump",
+          "question": "An aquarium pump on the $230\\ \\text{V}$ mains takes a current of $0.040\\ \\text{A}$. What is its power?",
+          "steps": [
+            "Write the equation: $P = IV$.",
+            "Substitute: $P = 0.040 \\times 230$.",
+            "$P = 9.2\\ \\text{W}$."
+          ],
+          "answer": "$P = 9.2\\ \\text{W}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "0.040*230",
+            "unit": "W"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-window-heater-voltage",
+          "question": "A car's rear-window heater has a power of $168\\ \\text{W}$ when the current in it is $14\\ \\text{A}$. Calculate the voltage across the heater.",
+          "steps": [
+            "Rearrange $P = IV$ to $V = \\frac{P}{I}$.",
+            "Substitute: $V = \\frac{168}{14}$.",
+            "$V = 12\\ \\text{V}$, the voltage of a car's electrical system."
+          ],
+          "answer": "$V = 12\\ \\text{V}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "168/14",
+            "unit": "V"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the voltage by the current. That gives the [[resistance|resistance]], not the power; for power, multiply: $P = IV$."
+        },
+        {
+          "type": "check",
+          "id": "check-speaker-power",
+          "prompt": "A portable speaker charges from a $5.0\\ \\text{V}$ supply, and the current into it is $800\\ \\text{mA}$. What is the charging power?",
+          "hint": "Put the current in amperes before you use $P = IV$.",
+          "options": [
+            {
+              "text": "$4.0\\ \\text{W}$",
+              "correct": true
+            },
+            {
+              "text": "$4000\\ \\text{W}$",
+              "correct": false
+            },
+            {
+              "text": "$6.3\\ \\text{W}$",
+              "correct": false
+            },
+            {
+              "text": "$0.0040\\ \\text{W}$",
+              "correct": false
+            }
+          ],
+          "explain": "$800\\ \\text{mA} = 0.80\\ \\text{A}$, so $P = 0.80 \\times 5.0 = 4.0\\ \\text{W}$. Using $800$ as amperes gives $4000\\ \\text{W}$. $6.3\\ \\text{W}$ is $5.0 \\div 0.80$, and $0.0040\\ \\text{W}$ converts the mA wrongly, to $0.00080\\ \\text{A}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "800/1000*5.0",
+            "unit": "W"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-usb-fan-current",
+          "prompt": "A desk fan rated at $2.5\\ \\text{W}$ runs from a $5.0\\ \\text{V}$ USB socket. What is the current in the fan, in A, to 2 significant figures?",
+          "hint": "Rearrange $P = IV$ for the current.",
+          "answer": {
+            "value": 0.5,
+            "tolerance": 0
+          },
+          "explain": "$I = \\frac{P}{V} = \\frac{2.5}{5.0} = 0.50\\ \\text{A}$. Dividing the other way, $\\frac{5.0}{2.5} = 2.0$, puts the voltage on top: that has units of V/W, not amperes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2.5/5.0",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "heading": "Electrical energy: $E = IVt$",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Power tells you the joules moved each second. Multiply it by the time in seconds and you get the energy, $E = Pt$. Swap $IV$ in for $P$ to reach the equation for electrical energy."
+        },
+        {
+          "type": "formula",
+          "tex": "E = IVt",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$E$ comes out in joules (J) when $I$ is in A, $V$ in V and $t$ in seconds (s). Change minutes and hours first: multiply minutes by 60 and hours by 3600."
+        },
+        {
+          "type": "example",
+          "id": "ex-electric-blanket",
+          "question": "An electric blanket takes a current of $0.40\\ \\text{A}$ from the $230\\ \\text{V}$ mains for $2.5$ hours. Calculate the energy it transfers, in MJ, to 2 significant figures.",
+          "steps": [
+            "Convert the time: $t = 2.5 \\times 3600 = 9000\\ \\text{s}$.",
+            "Write the equation: $E = IVt$.",
+            "Substitute: $E = 0.40 \\times 230 \\times 9000 = 828\\,000\\ \\text{J}$.",
+            "In MJ, to 2 significant figures: $0.828\\ \\text{MJ} \\approx 0.83\\ \\text{MJ}$."
+          ],
+          "answer": "$E \\approx 0.83\\ \\text{MJ}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.40*230*2.5*3600/1000000",
+            "sf": 2,
+            "unit": "MJ"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-drill-time",
+          "question": "A cordless drill's motor runs from an $18\\ \\text{V}$ battery, with a current of $5.0\\ \\text{A}$. How long does the motor take to transfer $6.3\\ \\text{kJ}$ of energy?",
+          "steps": [
+            "Convert the energy: $6.3\\ \\text{kJ} = 6300\\ \\text{J}$.",
+            "Rearrange $E = IVt$ to $t = \\frac{E}{IV}$.",
+            "Substitute: $t = \\frac{6300}{5.0 \\times 18} = \\frac{6300}{90}$.",
+            "$t = 70\\ \\text{s}$."
+          ],
+          "answer": "$t = 70\\ \\text{s}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "6.3*1000/(5.0*18)",
+            "unit": "s"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving the time in minutes. $E = IVt$ gives joules only when $t$ is in seconds."
+        },
+        {
+          "type": "check",
+          "id": "check-straightener-energy",
+          "prompt": "A hair straightener takes $0.20\\ \\text{A}$ from the $230\\ \\text{V}$ mains for $4.0$ minutes. How much energy does it transfer, in kJ, to 2 significant figures?",
+          "hint": "Find the energy in joules with the time in seconds, then convert.",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "$t = 240\\ \\text{s}$, so $E = 0.20 \\times 230 \\times 240 = 11\\,040\\ \\text{J}$, which is $11\\ \\text{kJ}$. Leaving the time as $4.0$ gives only $184\\ \\text{J}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.20*230*4.0*60/1000",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-heaters",
+          "prompt": "Heaters X and Y run from the same supply. The current in X is three times the current in Y, but X is switched on for half as long. How does the energy X transfers compare with Y's?",
+          "hint": "Write $E = IVt$ for each heater; the voltage is the same for both.",
+          "options": [
+            {
+              "text": "1.5 times as much as Y",
+              "correct": true
+            },
+            {
+              "text": "6 times as much as Y",
+              "correct": false
+            },
+            {
+              "text": "3 times as much as Y",
+              "correct": false
+            },
+            {
+              "text": "two-thirds as much as Y",
+              "correct": false
+            }
+          ],
+          "explain": "Three times the current triples the energy, and half the time halves it: $3 \\times \\frac{1}{2} = 1.5$. Six times multiplies by 2 for the time instead of halving, and 3 times ignores the time. Two-thirds is the ratio the wrong way round: Y's energy compared with X's, $1 \\div 1.5$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1.5 times as much as Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kilowatt-hour",
+      "heading": "The kilowatt-hour and electricity bills",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A home can use tens of millions of joules in a day. Bills therefore use a far larger energy unit, the [[kilowatt-hour|kilowatt-hour]] (kW h)."
+        },
+        {
+          "type": "definition",
+          "term": "kilowatt-hour",
+          "statement": "One kilowatt-hour is the energy that a $1\\ \\text{kW}$ appliance uses when it runs for $1$ hour.",
+          "plain": "It is the \"unit\" that an electricity bill charges for."
+        },
+        {
+          "type": "text",
+          "text": "Despite the \"watt\" in its name, the kW h measures energy, not power. In joules it is $1000\\ \\text{W} \\times 3600\\ \\text{s} = 3\\,600\\,000\\ \\text{J}$."
+        },
+        {
+          "type": "text",
+          "text": "To cost an appliance, change its power to kW and its running time to hours. Their product is the energy in kW h. Multiply that by what one kW h costs."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{cost} = (\\text{number of kW h used}) \\times (\\text{cost of each kW h})",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-dryer-week",
+          "question": "A $1.8\\ \\text{kW}$ tumble dryer runs for $45$ minutes, $4$ times a week. The price of electricity is $\\$0.25$ for each kW h. Work out how much the dryer costs to run for one week.",
+          "steps": [
+            "Time in hours: $45\\ \\text{min} = 0.75\\ \\text{h}$, so the week's total is $4 \\times 0.75 = 3.0\\ \\text{h}$.",
+            "Energy: $1.8\\ \\text{kW} \\times 3.0\\ \\text{h} = 5.4\\ \\text{kW h}$.",
+            "Cost: $5.4 \\times 0.25 = 1.35$ dollars."
+          ],
+          "answer": "$\\text{cost} = \\$1.35$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "1.8*(45/60)*4*0.25"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-meter-readings",
+          "question": "A home's electricity meter reads $40\\,512\\ \\text{kW h}$ at the start of a month and $40\\,857\\ \\text{kW h}$ at the end. Electricity costs $22$ cents per kW h. Calculate the bill for the month, in dollars.",
+          "steps": [
+            "The meter keeps a running total, so the energy used is the difference: $40\\,857 - 40\\,512 = 345\\ \\text{kW h}$.",
+            "Cost: $345 \\times 22 = 7590$ cents.",
+            "In dollars: $\\$75.90$."
+          ],
+          "answer": "$\\text{cost} = \\$75.90$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(40857-40512)*22/100"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Putting watts or minutes into a kW h sum. A $400\\ \\text{W}$ lamp is $0.4\\ \\text{kW}$, and $30$ minutes is $0.5\\ \\text{h}$."
+        },
+        {
+          "type": "check",
+          "id": "check-one-unit",
+          "prompt": "Which of these transfers exactly $1\\ \\text{kW h}$ of energy?",
+          "hint": "Change each power to kW and each time to hours, then multiply.",
+          "options": [
+            {
+              "text": "a 500 W heater on for 2 hours",
+              "correct": true
+            },
+            {
+              "text": "a 500 W heater on for 30 minutes",
+              "correct": false
+            },
+            {
+              "text": "a 2 kW heater on for 2 hours",
+              "correct": false
+            },
+            {
+              "text": "a 1 kW heater on for 1 second",
+              "correct": false
+            }
+          ],
+          "explain": "$0.5\\ \\text{kW} \\times 2\\ \\text{h} = 1\\ \\text{kW h}$. Halving the time as well as the power gives only $0.25\\ \\text{kW h}$, and doubling both gives $4\\ \\text{kW h}$. One second at $1\\ \\text{kW}$ is $1000\\ \\text{J}$, a kilojoule, which is 3600 times smaller.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 500 W heater on for 2 hours"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-daily-appliances",
+          "prompt": "Each day a household uses: an electric shower, $8.5\\ \\text{kW}$, for $6$ minutes; a television, $150\\ \\text{W}$, for $8$ hours; a heater, $1.0\\ \\text{kW}$, for $1.5$ hours; an iron, $1.8\\ \\text{kW}$, for $45$ minutes. Which appliance costs the most to run each day?",
+          "hint": "Find each appliance's energy in kW h before you compare.",
+          "options": [
+            {
+              "text": "the heater",
+              "correct": true
+            },
+            {
+              "text": "the electric shower",
+              "correct": false
+            },
+            {
+              "text": "the television",
+              "correct": false
+            },
+            {
+              "text": "the iron",
+              "correct": false
+            }
+          ],
+          "explain": "In kW h: shower $8.5 \\times 0.1 = 0.85$, television $0.15 \\times 8 = 1.2$, heater $1.0 \\times 1.5 = 1.5$, iron $1.8 \\times 0.75 = 1.35$. The shower has the biggest power but runs briefly. Leaving the television in watts gives $1200$, and leaving the iron's time in minutes gives $81$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the heater"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heater-for-a-dollar",
+          "prompt": "Electricity costs $20$ cents per kW h. For how many hours can a $2.5\\ \\text{kW}$ heater run on $\\$1.00$ of electricity, to 2 significant figures?",
+          "hint": "First find how many kW h the money buys.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "$100$ cents buys $\\frac{100}{20} = 5.0\\ \\text{kW h}$. The heater uses $2.5\\ \\text{kW h}$ each hour, so it runs for $\\frac{5.0}{2.5} = 2.0$ hours.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(100/20)/2.5",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The source of a circuit (a cell, a battery or the mains) gives energy to the components, and they pass it on into the surroundings. A component takes energy from the circuit, not current: as much current leaves it as enters."
+        },
+        {
+          "type": "formula",
+          "tex": "P = IV \\quad \\text{(power } P \\text{ in W, current } I \\text{ in A, voltage } V \\text{ in V)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "E = IVt \\quad \\text{(energy } E \\text{ in J, current } I \\text{ in A, voltage } V \\text{ in V, time } t \\text{ in s)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$1$ kW h, a unit of energy, is what an appliance of power $1\\ \\text{kW}$ transfers when it runs for $1$ hour."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cost = kW h used × price of each kW h, where kW h used = power in kW × running time in hours."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a component uses up current. The current out of it equals the current in; what it takes is energy.",
+    "Putting a time in minutes or hours into $E = IVt$. Convert it to seconds first.",
+    "Writing an energy in W, or a power in J. Joules (or kW h) measure energy; watts measure power.",
+    "Using watts and minutes in a cost calculation. Use kW and hours, so the energy comes out in kW h.",
+    "Costing a single meter reading. The energy used is the later reading minus the earlier one.",
+    "Multiplying by the voltage when the power is already known. With $P$ given, the energy is simply $Pt$."
+  ],
+  "examTips": [
+    "\"Calculate\": write the equation, substitute with the current in A, the voltage in V and the time in s, then give the answer with its unit.",
+    "\"Define\" the kilowatt-hour as an amount of energy: what a 1 kW appliance transfers in 1 hour.",
+    "In a cost question, show the energy in kW h on its own line before you multiply by the price; that line shows your method."
+  ],
+  "readingMinutes": 19
+}

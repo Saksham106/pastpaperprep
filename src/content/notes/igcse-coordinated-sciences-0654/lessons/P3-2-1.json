@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P3.2.1",
+  "slug": "reflection-of-light",
+  "title": "Reflection of light",
+  "level": "Core",
+  "topic": 34,
+  "summary": "When light bounces off a mirror, the angle it arrives at equals the angle it leaves at, with both angles taken from the [[normal|normal]]. A [[plane-mirror|plane mirror]] forms an image as big as the object, as far behind the glass as the object is in front, with left and right swapped. Extended adds why that image is virtual, and finding it by drawing and calculation.",
+  "goals": [
+    {
+      "text": "Use a ray diagram to show the normal and to mark the angles of incidence and [[reflection|reflection]].",
+      "bullets": [
+        "P3.2.1-1"
+      ]
+    },
+    {
+      "text": "State the law of reflection, then apply it to find unknown angles.",
+      "bullets": [
+        "P3.2.1-3"
+      ]
+    },
+    {
+      "text": "Describe how a vertical plane mirror forms an image, and compare the image with the object: size, distance from the mirror, lateral inversion.",
+      "bullets": [
+        "P3.2.1-2"
+      ]
+    },
+    {
+      "text": "Explain why the image in a plane mirror is virtual.",
+      "bullets": [
+        "P3.2.1-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Locate a plane-mirror image by construction, and use measurements and calculations for reflected rays.",
+      "bullets": [
+        "P3.2.1-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "law of reflection",
+    "angle of incidence and reflection",
+    "mirror image",
+    "lateral inversion",
+    "virtual image in a mirror",
+    "plane mirror ray diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shadow-edges",
+      "prompt": "A small torch shines on a ball in a dark room. The ball's shadow on the wall behind it has sharp edges. What does this tell you about light?",
+      "hint": "Think about whether light from the torch can get round behind the ball.",
+      "options": [
+        {
+          "text": "it travels in straight lines",
+          "correct": true
+        },
+        {
+          "text": "it curves round the edges of objects",
+          "correct": false
+        },
+        {
+          "text": "it needs air to travel through",
+          "correct": false
+        }
+      ],
+      "explain": "A sharp shadow means the light cannot bend round behind the ball, so it travels in straight lines. Your brain relies on this when it locates a mirror image.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it travels in straight lines"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-square-line",
+      "prompt": "A line is drawn at $90^\\circ$ to the edge of a table. A pencil on the table lies at $25^\\circ$ to that line. What angle does the pencil make with the table's edge?",
+      "hint": "The line and the edge make a right angle between them.",
+      "options": [
+        {
+          "text": "$65^{\\circ}$",
+          "correct": true
+        },
+        {
+          "text": "$25^{\\circ}$",
+          "correct": false
+        },
+        {
+          "text": "$115^{\\circ}$",
+          "correct": false
+        },
+        {
+          "text": "$155^{\\circ}$",
+          "correct": false
+        }
+      ],
+      "explain": "The two angles together fill the right angle: $90^\\circ - 25^\\circ = 65^\\circ$. $115^\\circ$ adds the angles instead, and $155^\\circ$ takes $25^\\circ$ from a straight line.",
+      "verify": {
+        "kind": "angle",
+        "truth": "90 - 25"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "angles",
+      "heading": "The normal and the law of reflection",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Light travels in straight lines, so a diagram shows its path as a ray: a ruled line with an arrow for the direction. Light bouncing off a surface is [[reflection|reflection]], which you met for [[wave|waves]] in {{lesson:P3.1}}."
+        },
+        {
+          "type": "text",
+          "text": "A smooth, flat, shiny surface such as a bathroom mirror is a [[plane-mirror|plane mirror]]. Angles at a mirror are measured from a guide line, the [[normal|normal]]."
+        },
+        {
+          "type": "definition",
+          "term": "normal",
+          "statement": "The line at $90^\\circ$ to a surface, drawn through the point where a ray meets that surface.",
+          "plain": "A guide line standing square to the mirror, right where the light lands."
+        },
+        {
+          "type": "definition",
+          "term": "angle of incidence",
+          "statement": "The angle measured from the normal to the incident ray, which is the ray travelling towards the surface.",
+          "plain": "How far the incoming ray leans away from the normal."
+        },
+        {
+          "type": "definition",
+          "term": "angle of reflection",
+          "statement": "The angle measured from the normal to the reflected ray, which is the ray travelling away from the surface.",
+          "plain": "How far the outgoing ray leans away from the normal."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-1-angle-terms",
+          "alt": "Horizontal flat mirror, hatched underneath. A dashed normal rises at right angles from where a ray strikes. The incident ray comes in from the upper left, arrow towards the mirror; the reflected ray leaves to the upper right, arrow away. Angle i lies between incident ray and normal, and an equal angle r between normal and reflected ray. A key below names i as the angle of incidence and r as the angle of reflection.",
+          "caption": "Both angles sit between a ray and the dashed normal."
+        },
+        {
+          "type": "result",
+          "statement": "Law of reflection: for every ray reflected by a surface, angle of incidence = angle of reflection.",
+          "why": "Shine a ray box at a mirror at many different angles and measure both: they match each time, within what a protractor can measure."
+        },
+        {
+          "type": "formula",
+          "tex": "i = r",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In this equation, $i$ stands for the angle of incidence and $r$ for the angle of reflection. The two rays lie on opposite sides of the normal."
+        },
+        {
+          "type": "mistake",
+          "text": "Measuring from the mirror instead of the normal. If you know a ray's angle to the mirror surface, subtract it from $90^\\circ$ to get its angle to the normal."
+        },
+        {
+          "type": "example",
+          "id": "ex-tilted-mirror",
+          "question": "A laser beam travels horizontally along a lab bench. It hits a small plane mirror that leans back at $20^\\circ$ to the vertical, and the beam reflects upwards. Calculate the angle $\\theta$ between the reflected beam and the bench.",
+          "steps": [
+            "The normal is at $90^\\circ$ to the mirror. The mirror is tilted $20^\\circ$ from vertical, so the normal is tilted $20^\\circ$ from horizontal, pointing up and back towards the laser.",
+            "The beam arrives horizontally, so it makes $20^\\circ$ with the normal: $i = 20^\\circ$.",
+            "Law of reflection: $r = i = 20^\\circ$, on the far side of the normal from the incoming beam.",
+            "The normal is already $20^\\circ$ above the bench, and the reflected beam leans another $20^\\circ$ beyond it, so $\\theta = 20^\\circ + 20^\\circ = 40^\\circ$."
+          ],
+          "answer": "$\\theta = 40^{\\circ}$",
+          "video": null,
+          "verify": {
+            "kind": "angle",
+            "truth": "2*20"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mirror-lean",
+          "prompt": "A horizontal beam must reflect from a mirror so that it rises at $50^\\circ$ to the bench, as in the example. At what angle to the vertical must the mirror lean?",
+          "hint": "Work backwards: how does the rise of the reflected beam compare with the angle of incidence?",
+          "options": [
+            {
+              "text": "$25^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$50^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$40^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$65^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "The beam rises at twice the angle of incidence, so $i = 50^\\circ \\div 2 = 25^\\circ$, and the mirror leans $25^\\circ$ from vertical. $50^\\circ$ forgets to halve, and $65^\\circ$ is the mirror's angle to the bench, not to the vertical.",
+          "verify": {
+            "kind": "angle",
+            "truth": "50/2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "On Paper 5 or 6 you may test the law. Stand a mirror upright on a ruled line, draw a normal with a protractor, and shine a narrow ray box beam at a chosen angle of incidence."
+        },
+        {
+          "type": "text",
+          "text": "Mark the reflected beam with two dots well apart, join them, and measure $r$ from the normal. Repeat for at least five angles and tabulate $i$ and $r$."
+        },
+        {
+          "type": "check",
+          "id": "check-results-anomaly",
+          "prompt": "A student's results are: $i = 15^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 75^\\circ$ and $r = 16^\\circ, 29^\\circ, 45^\\circ, 30^\\circ, 74^\\circ$. Which reading is anomalous, and what is the likely cause?",
+          "hint": "Compare each $r$ with its $i$, then ask what a reading taken from the wrong line would give.",
+          "options": [
+            {
+              "text": "the 60° row: the protractor was lined up with the mirror",
+              "correct": true
+            },
+            {
+              "text": "the 60° row: the ray box beam was too wide",
+              "correct": false
+            },
+            {
+              "text": "the 75° row: r should be exactly equal to i",
+              "correct": false
+            },
+            {
+              "text": "the 15° row: r can never be bigger than i",
+              "correct": false
+            }
+          ],
+          "explain": "Measured from the mirror, the reflected ray is at $90^\\circ - 60^\\circ = 30^\\circ$, exactly the value recorded. A wide beam only causes a degree or two of error, like the other rows, which still agree with $i = r$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the 60° row: the protractor was lined up with the mirror"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "heading": "The image in a vertical plane mirror",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look at a mug on a shelf in a mirror. Light leaves every point of the mug in all directions, and some of it reaches the mirror. Each ray reflects there with $i = r$."
+        },
+        {
+          "type": "text",
+          "text": "The reflected rays carry on, still spreading apart, and some enter your eye. Your brain assumes light reaches it in straight lines, so it follows the rays straight back. They seem to come from a point behind the glass, and that is where you see the image."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-1-image-formation",
+          "alt": "Upright mirror, hatched on its right side. An upright arrow, the object, stands d from the mirror on its left. From its tip, two rays hit the mirror close together and bounce down-left, spreading, into an eye. Extended backwards as dashed lines, they cross behind the glass at the tip of an equally tall dashed arrow, the image, also d from the mirror. Notes: same size as the object, same distance d behind; dashed: rays traced back.",
+          "caption": "Traced back, the reflected rays meet behind the mirror, where the image appears."
+        },
+        {
+          "type": "text",
+          "text": "Compared with the object, the image in a vertical plane mirror is:"
+        },
+        {
+          "type": "text",
+          "text": "1. the same size;"
+        },
+        {
+          "type": "text",
+          "text": "2. the same distance from the mirror, but behind it, on a line at $90^\\circ$ to the mirror;"
+        },
+        {
+          "type": "text",
+          "text": "3. laterally inverted: left and right are swapped. Raise your right hand and your image seems to raise its left."
+        },
+        {
+          "type": "text",
+          "text": "The image stays the right way up: only the sides swap."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a plane-mirror image inverted. In optics, inverted means upside down. A plane mirror only swaps left and right, so the word you want is laterally inverted."
+        },
+        {
+          "type": "example",
+          "id": "ex-image-on-glass",
+          "question": "Priya says the face she sees in her bedroom mirror is a picture formed on the surface of the glass. Describe how the mirror really forms the image, and state where the image is.",
+          "steps": [
+            "Follow the light: from her face to the mirror, off the mirror, into her eye. Then say where the rays seem to come from, and how far away that is."
+          ],
+          "answer": "Light leaves every point of Priya's face in all directions, and some of it reaches the mirror. Each ray obeys the law of reflection, $i = r$. The reflected rays spread out and enter her eye. Her brain traces them back in straight lines, so they seem to come from a point behind the mirror. So the image is behind the glass, not on its surface. Its distance behind the mirror equals the distance from her face to the mirror.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reflection with i = r; reflected rays reach her eye; brain follows them back as straight lines to a point behind the mirror, at a matching distance",
+            "requires": [
+              [
+                "law of reflection",
+                "i=r"
+              ],
+              [
+                "enter her eye",
+                "enter the eye",
+                "into her eye"
+              ],
+              [
+                "straight lines",
+                "straight line"
+              ],
+              [
+                "seem to come from",
+                "appear to come from"
+              ],
+              "behind the mirror",
+              [
+                "distance behind the mirror equals",
+                "same distance"
+              ]
+            ],
+            "forbids": [
+              "on the surface of the glass.",
+              "upside down",
+              "real image"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-eye-chart",
+          "question": "In a small optician's room, a patient sits facing a plane mirror on the wall $3.0\\ \\text{m}$ in front of her. The letter chart hangs on the wall $2.5\\ \\text{m}$ behind her head. How far from the patient does the image of the chart appear?",
+          "steps": [
+            "The chart is $3.0 + 2.5 = 5.5\\ \\text{m}$ from the mirror.",
+            "Its image is $5.5\\ \\text{m}$ behind the mirror, matching that distance.",
+            "The patient is $3.0\\ \\text{m}$ in front of the mirror, so the image is $3.0 + 5.5 = 8.5\\ \\text{m}$ from her.",
+            "So a narrow room gives a long viewing distance. The letters are printed back to front, so lateral inversion makes them read correctly."
+          ],
+          "answer": "$d = 8.5\\ \\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3.0 + (3.0 + 2.5)",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vase-reverse",
+          "prompt": "Sana stands $2.4\\ \\text{m}$ in front of a vertical plane mirror. A vase on a low table between her and the mirror has its image $3.0\\ \\text{m}$ from her. How far in front of the mirror is the vase?",
+          "hint": "Work backwards: first find how far the image is behind the mirror.",
+          "options": [
+            {
+              "text": "$0.6\\ \\text{m}$",
+              "correct": true
+            },
+            {
+              "text": "$1.5\\ \\text{m}$",
+              "correct": false
+            },
+            {
+              "text": "$1.8\\ \\text{m}$",
+              "correct": false
+            },
+            {
+              "text": "$0.3\\ \\text{m}$",
+              "correct": false
+            }
+          ],
+          "explain": "The image is $3.0 - 2.4 = 0.6\\ \\text{m}$ behind the mirror, so the vase is $0.6\\ \\text{m}$ in front of it. $1.5\\ \\text{m}$ halves $3.0\\ \\text{m}$, as if Sana were the object; $1.8\\ \\text{m}$ is the vase's distance from Sana, not from the mirror.",
+          "verify": {
+            "kind": "exact",
+            "truth": "3.0 - 2.4",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shirt-letter",
+          "prompt": "Mia's T-shirt has a large capital F printed on the front. She stands facing a vertical plane mirror. What does she see on the T-shirt in the mirror?",
+          "hint": "Which pair of directions does a plane mirror swap?",
+          "options": [
+            {
+              "text": "an F facing the other way, still the right way up",
+              "correct": true
+            },
+            {
+              "text": "an F exactly as other people see it",
+              "correct": false
+            },
+            {
+              "text": "an F upside down, facing the usual way",
+              "correct": false
+            },
+            {
+              "text": "an F upside down and facing the other way",
+              "correct": false
+            }
+          ],
+          "explain": "Lateral inversion swaps left and right but not top and bottom, so the F's arms point the other way and it stays upright. An upside-down F mixes up laterally inverted with inverted.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an F facing the other way, still the right way up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtual-construction",
+      "heading": "Why the image is virtual, and constructions",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look again at the rays leaving the mirror. They travel back into the room, spreading apart, and they never cross. So no light ever meets at the image point."
+        },
+        {
+          "type": "text",
+          "text": "Only the dashed lines you draw back through the mirror meet there. No light goes behind a mirror at all, so a screen held at the image position would stay dark. An image like this is a [[virtual-image|virtual image]]."
+        },
+        {
+          "type": "definition",
+          "term": "virtual image",
+          "statement": "An image at a place the light never actually reaches: the rays only seem to spread out from it, so no screen can show it.",
+          "plain": "You can see it, but you can't catch it on a screen."
+        },
+        {
+          "type": "text",
+          "text": "At a real image, light really does meet, so it shows up on a screen. Lenses can make both kinds: see {{lesson:P3.2.3}}."
+        },
+        {
+          "type": "check",
+          "id": "check-photo-claim",
+          "prompt": "Josh says: \"The image in a plane mirror must be real, because I can take a photo of it.\" Which reply is correct?",
+          "hint": "What does a camera lens collect, and where does that light really travel?",
+          "options": [
+            {
+              "text": "virtual: a camera, like an eye, records rays that seem to come from the image",
+              "correct": true
+            },
+            {
+              "text": "real: any image that a camera can record must be a real image",
+              "correct": false
+            },
+            {
+              "text": "real: the reflected rays meet at the image, behind the mirror",
+              "correct": false
+            },
+            {
+              "text": "virtual: every image that is laterally inverted is a virtual image",
+              "correct": false
+            }
+          ],
+          "explain": "A camera collects the spreading reflected rays, just as your eye does, so it can record an image the light never reaches. Light never travels behind the mirror, so the rays cannot meet there.",
+          "verify": {
+            "kind": "choice",
+            "truth": "virtual: a camera, like an eye, records rays that seem to come from the image"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To find an image by drawing, for example on a Paper 4 or Paper 6 diagram:"
+        },
+        {
+          "type": "text",
+          "text": "1. Draw a construction line from the object O that meets the mirror at a right angle, and continue it through to the far side."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark the image I on that line, as far behind the mirror as O is in front. Check both distances with your ruler."
+        },
+        {
+          "type": "text",
+          "text": "3. Light reaching an eye at E must seem to come from I. Join I to E with a ruler: the point P where this line cuts the mirror is where that ray reflects."
+        },
+        {
+          "type": "text",
+          "text": "4. Finish with solid rays from O to P and from P to E, arrows pointing towards the eye, and a dashed line from P to I. A protractor at P will show $i = r$, so the method agrees with the law of reflection."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-1-construction",
+          "alt": "Top view: the mirror is a vertical line, hatched on its right. Pin O is 2.0 cm left of it; a dotted perpendicular runs from O through N on the mirror to the image I, 2.0 cm behind. Eye E is 5.0 cm left of the mirror and 14.0 cm lower than O. Solid rays with arrows go from O to P on the mirror, below N, and from P to E. From P, a dashed line runs back to I in line with the ray to E. A dashed normal at P makes equal angles i and r with the two rays.",
+          "caption": "P is where the line joining I and E cuts the mirror."
+        },
+        {
+          "type": "example",
+          "id": "ex-reflection-point",
+          "question": "In the figure, pin O is $2.0\\ \\text{cm}$ from the mirror, and the eye E is $5.0\\ \\text{cm}$ from it and $14.0\\ \\text{cm}$ further along it. N is the point on the mirror opposite O. Calculate the distance NP to the point P where the ray from O reflects into the eye. Give your answer to 2 significant figures.",
+          "steps": [
+            "The image I is $2.0\\ \\text{cm}$ behind the mirror, opposite O.",
+            "The ray reaching E seems to come from I, so P lies on the straight line from I to E.",
+            "Across the mirror, I to E is $2.0 + 5.0 = 7.0\\ \\text{cm}$. Along the mirror, it is $14.0\\ \\text{cm}$.",
+            "The line from I reaches the mirror after $2.0\\ \\text{cm}$ of the $7.0\\ \\text{cm}$ across, which is two sevenths of the way. So it has moved two sevenths of $14.0\\ \\text{cm}$ along: $\\text{NP} = \\frac{2.0}{7.0} \\times 14.0 = 4.0\\ \\text{cm}$",
+            "Check: O to P is $2.0\\ \\text{cm}$ across and $4.0\\ \\text{cm}$ along. P to E is $5.0\\ \\text{cm}$ across and $10.0\\ \\text{cm}$ along, the same slope, so the two rays make equal angles with the normal."
+          ],
+          "answer": "$\\text{NP} = 4.0\\ \\text{cm}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2.0/(2.0 + 5.0)*14.0",
+            "unit": "cm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diagonal-mirror",
+          "prompt": "On a centimetre grid, a plane mirror lies along the straight line through the points $(0, 0)$ and $(8, 8)$. A pin stands at $(6, 2)$. At which point is the pin's image?",
+          "hint": "The construction line must meet the mirror at $90^\\circ$. On this grid, which way does that line run?",
+          "options": [
+            {
+              "text": "$(2, 6)$",
+              "correct": true
+            },
+            {
+              "text": "$(6, 10)$",
+              "correct": false
+            },
+            {
+              "text": "$(-2, 2)$",
+              "correct": false
+            },
+            {
+              "text": "$(4, 4)$",
+              "correct": false
+            }
+          ],
+          "explain": "The line from $(6, 2)$ at $90^\\circ$ to this mirror runs diagonally up and to the left, and meets the mirror at $(4, 4)$. The image is the same distance beyond it, at $(2, 6)$. $(6, 10)$ and $(-2, 2)$ come from a construction line drawn along a grid line, which does not meet this mirror at $90^\\circ$. $(4, 4)$ is where the line meets the mirror, not the image.",
+          "verify": {
+            "kind": "point",
+            "truth": "(2*(6 + 2)/2 - 6, 2*(6 + 2)/2 - 2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Normal: the line at $90^\\circ$ to a surface where a ray meets it. The angles $i$ (incidence) and $r$ (reflection) are each taken from the normal, never from the surface.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Law of reflection: for every reflected ray, angle of incidence = angle of reflection ($i = r$), with the two rays on opposite sides of the normal.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Image in a vertical plane mirror: the same size as the object, as far from the mirror as the object but behind it, laterally inverted (left and right swapped) and upright.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A plane-mirror image is virtual: the reflected rays only seem to spread from it, so no screen placed there shows it.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Plane-mirror construction: draw a perpendicular from the object to the mirror, extend it, and mark the image an equal distance behind. The ray into an eye reflects where the straight line joining image and eye cuts the mirror.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking a ray's angle to the mirror surface as $i$ or $r$. Both are measured from the normal, so subtract an angle to the surface from $90^\\circ$ first.",
+    "Calling the image in a plane mirror upside down. It is the right way up; only left and right are swapped (laterally inverted).",
+    "Giving the object's distance from the mirror when asked for the distance from object to image. The image is behind the mirror by that same amount, so double it.",
+    "Extended: calling the image real because you can see it, or drawing the lines behind the mirror solid. No light travels behind the mirror, so those lines are dashed and the image is virtual."
+  ],
+  "examTips": [
+    "\"State\" the law of reflection in full words: angle of incidence equals angle of reflection. Writing only $i = r$ needs a key to the symbols.",
+    "For \"Describe\" questions on mirror images: rays reflect, enter the eye and seem to come from a point behind the mirror. Then give the three characteristics: same size, same distance from the mirror, laterally inverted.",
+    "Ray diagrams: rule every line, draw the normal dashed at $90^\\circ$ to the mirror, and put an arrow on each ray in the direction the light travels.",
+    "Extended: to \"explain\" why the image is virtual, say that the reflected rays never actually reach it, so a screen there would show nothing."
+  ],
+  "readingMinutes": 22
+}

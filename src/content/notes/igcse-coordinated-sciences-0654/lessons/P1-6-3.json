@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.6.3",
+  "slug": "energy-resources",
+  "title": "Energy resources",
+  "level": "Core",
+  "topic": 32,
+  "summary": "Most large power stations boil water: the steam spins a turbine, and the turbine turns a [[generator|generator]]. Moving water and wind turn turbines with no boiler, and solar cells need no turbine at all. You judge each resource on whether it runs out, where and when it works, how much it gives and the harm it does, and you judge a device by its [[efficiency|efficiency]]: how much of its input [[energy|energy]] ends up useful.",
+  "goals": [
+    {
+      "text": "Describe how each resource gives useful energy or electricity, and where a boiler, turbine and generator are used.",
+      "bullets": [
+        "P1.6.3-1"
+      ]
+    },
+    {
+      "text": "Give the strengths and weaknesses of every resource, judged on renewability, availability, reliability, scale and environmental impact.",
+      "bullets": [
+        "P1.6.3-2"
+      ]
+    },
+    {
+      "text": "Explain what makes one device or power station more efficient than another.",
+      "bullets": [
+        "P1.6.3-3"
+      ]
+    },
+    {
+      "text": "Trace most resources back to the Sun's radiation, name the three exceptions, and say that [[nuclear-fusion|nuclear fusion]] powers the Sun while fission powers a reactor.",
+      "bullets": [
+        "P1.6.3-4",
+        "P1.6.3-5",
+        "P1.6.3-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Recall and use the efficiency equations for energy and for power.",
+      "bullets": [
+        "P1.6.3-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.6.1",
+    "C10.2",
+    "B18.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "how a power station works",
+    "renewable and non-renewable resources",
+    "advantages and disadvantages of energy resources",
+    "solar cells and solar thermal collectors",
+    "efficiency equation",
+    "which resources get their energy from the Sun"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gas-burns",
+      "prompt": "Natural gas, which is mostly methane, burns completely in a gas cooker. Which product of the burning adds to global warming?",
+      "hint": "Think about where the carbon in the methane ends up when there is plenty of oxygen.",
+      "options": [
+        {
+          "text": "carbon dioxide",
+          "correct": true
+        },
+        {
+          "text": "carbon monoxide",
+          "correct": false
+        },
+        {
+          "text": "sulfur dioxide",
+          "correct": false
+        }
+      ],
+      "explain": "With plenty of oxygen, the carbon in methane becomes carbon dioxide, and more carbon dioxide in the air means more global warming. Carbon monoxide forms only when oxygen runs short, and sulfur dioxide comes from fuels that contain sulfur. Revise it in {{lesson:C10.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "carbon dioxide"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-coal-origin",
+      "prompt": "Coal, petroleum and natural gas took millions of years to form. What did they form from?",
+      "hint": "Think about what the word fossil tells you.",
+      "options": [
+        {
+          "text": "the buried remains of living things",
+          "correct": true
+        },
+        {
+          "text": "magma that cooled deep underground",
+          "correct": false
+        },
+        {
+          "text": "minerals dissolved in groundwater",
+          "correct": false
+        }
+      ],
+      "explain": "Dead plants and animals were buried and slowly changed, under heat and pressure, into fuels rich in carbon. That takes millions of years. Revise it in {{lesson:B18.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the buried remains of living things"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "steam",
+      "heading": "Power stations that make steam",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most electricity comes from power stations that boil water. A heat source warms water in a boiler until it becomes high-pressure steam."
+        },
+        {
+          "type": "text",
+          "text": "The steam rushes through a turbine, a shaft with rows of angled blades, and makes it spin. The shaft turns a [[generator|generator]], which sends the energy out along cables as electrical energy."
+        },
+        {
+          "type": "figure",
+          "id": "P1-6-3-steam-station",
+          "alt": "Sketch of a steam power station. A furnace or nuclear reactor heats a boiler, where water turns to steam. The steam flows along a pipe into a turbine with rows of blades. A shaft links the turbine to a generator, and cables carry electrical energy to the grid. A second pipe returns the used steam, cooled back to water, to the boiler.",
+          "caption": "Every steam station uses this chain. In a geothermal station, hot rocks underground heat the water instead of a furnace."
+        },
+        {
+          "type": "text",
+          "text": "What differs from station to station is the heat source:"
+        },
+        {
+          "type": "text",
+          "text": "1. [[fossil-fuel|Fossil fuels]] (coal, oil and natural gas) are burned in a furnace. [[combustion|Combustion]] releases energy from their chemical [[energy-store|store]], and this heats the boiler."
+        },
+        {
+          "type": "text",
+          "text": "2. Biofuels come from things that were alive recently: wood, straw, ethanol made from crops, or gas given off by rotting waste. Like fossil fuels, their energy sits in a chemical store, and they are burned in a furnace."
+        },
+        {
+          "type": "text",
+          "text": "3. Nuclear fuel, such as uranium, is not burned. Inside a reactor, [[nuclear-fission|nuclear fission]] releases energy from the fuel's nuclear store, and this heats the water."
+        },
+        {
+          "type": "text",
+          "text": "4. Geothermal stations use rocks that are hot deep underground. Cold water pumped down to them returns as steam, so no fuel is needed. Hot water from the rocks can also warm homes directly."
+        },
+        {
+          "type": "text",
+          "text": "Fission means splitting. In a reactor, large nuclei such as uranium nuclei split into smaller nuclei, and energy is released. You don't need the details of how this happens.",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-straw-station",
+          "question": "A power station in a farming region burns bales of straw left over from the wheat harvest. Describe how the station produces electricity, mentioning the boiler, turbine and generator.",
+          "steps": [
+            "Name the resource and the store its energy starts in.",
+            "Then trace the energy through the parts in the order it reaches them."
+          ],
+          "answer": "Straw is a biofuel, so its energy starts in a chemical store. Burning the straw in a furnace releases thermal energy. This heats water in the boiler until it becomes high-pressure steam. The steam flows through the turbine and makes it spin. The turbine drives the generator, which produces the electrical output.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "biofuel with chemical store; burning releases thermal energy; boiler makes steam; steam spins turbine; turbine turns generator",
+            "requires": [
+              [
+                "biofuel"
+              ],
+              [
+                "chemical"
+              ],
+              [
+                "burning"
+              ],
+              [
+                "boiler"
+              ],
+              [
+                "steam"
+              ],
+              [
+                "turbine"
+              ],
+              [
+                "generator"
+              ]
+            ],
+            "forbids": [
+              "generator turns the turbine",
+              "straw spins the turbine",
+              "creates energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-fuel-used",
+          "prompt": "Four power stations all make steam to spin their turbines. In which one is no fuel burned and no fuel used up?",
+          "hint": "For each station, ask what heats its water, and whether that runs out.",
+          "options": [
+            {
+              "text": "a geothermal power station",
+              "correct": true
+            },
+            {
+              "text": "a nuclear power station",
+              "correct": false
+            },
+            {
+              "text": "a wood-chip power station",
+              "correct": false
+            },
+            {
+              "text": "a gas-fired power station",
+              "correct": false
+            }
+          ],
+          "explain": "Hot rocks heat the water, and nothing is burned or used up. A nuclear station burns nothing either, but its uranium gets used up. Wood chips and gas are burned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a geothermal power station"
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-boiler",
+      "heading": "Moving water, wind and sunlight",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some resources need no boiler, because something already moving turns the turbine. The turbine then turns a generator."
+        },
+        {
+          "type": "text",
+          "text": "1. Hydroelectric dams: a dam traps river water in a high reservoir, where it has [[gravitational-potential-energy|gravitational potential energy]]. Water let out flows downhill through pipes, gains [[kinetic-energy|kinetic energy]] and spins turbines at the foot of the dam."
+        },
+        {
+          "type": "text",
+          "text": "2. Tides: the sea level rises and falls about twice a day. A barrage, a low wall across an estuary, makes the water flow through turbines as the tide comes in and goes out."
+        },
+        {
+          "type": "text",
+          "text": "3. Waves: the sea surface bobs up and down. Wave machines use this motion, for example by squeezing air through a turbine, to drive generators."
+        },
+        {
+          "type": "text",
+          "text": "4. Wind: moving air pushes on the blades of a wind turbine and spins them. The blades turn a generator at the top of the tower."
+        },
+        {
+          "type": "text",
+          "text": "5. Solar cells: light falling on a solar cell produces a current directly. There is no turbine, no generator and nothing moves."
+        },
+        {
+          "type": "text",
+          "text": "6. Solar thermal collectors: water runs through dark pipes in a panel facing the Sun. The panel absorbs the Sun's [[infrared-radiation|infrared]], along with other electromagnetic waves, and this warms the water for washing or heating. A rooftop collector gives hot water, not electricity."
+        },
+        {
+          "type": "example",
+          "id": "ex-hydro-vs-coal",
+          "question": "A coal-fired power station and a hydroelectric power station both use turbines and generators. Compare how the turbines are made to spin in the two stations.",
+          "steps": [
+            "Take each station in turn: what moves through its turbine, and where did that energy come from?",
+            "Finish with the difference: which station has a boiler."
+          ],
+          "answer": "In the coal-fired station, burning coal boils water into steam in a boiler, and the moving steam spins the turbine. In the hydroelectric station, water stored high behind the dam has gravitational potential energy. As it flows down, it gains kinetic energy and spins the turbine directly, so there is no boiler and no fuel. In both, the turbine turns a generator.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "coal: burning heats water into steam in a boiler, steam spins turbine; hydro: stored water's gravitational potential energy becomes kinetic, water spins turbine directly; no boiler in hydro; both turn generators",
+            "requires": [
+              [
+                "steam"
+              ],
+              [
+                "boiler"
+              ],
+              [
+                "gravitational potential"
+              ],
+              [
+                "kinetic"
+              ],
+              [
+                "no boiler"
+              ],
+              [
+                "generator"
+              ]
+            ],
+            "forbids": [
+              "coal spins the turbine",
+              "hydroelectric station boils",
+              "creates energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rooftop-device",
+          "prompt": "A solar thermal collector on a sunny roof is working as it should. Which energy store gains the useful energy?",
+          "hint": "Ask what the collector does to the water flowing through it.",
+          "options": [
+            {
+              "text": "the internal (thermal) store of the water",
+              "correct": true
+            },
+            {
+              "text": "the gravitational potential store of the water",
+              "correct": false
+            },
+            {
+              "text": "the kinetic store of a turbine",
+              "correct": false
+            },
+            {
+              "text": "the chemical store of the panel",
+              "correct": false
+            }
+          ],
+          "explain": "The collector absorbs the Sun's radiation and warms the water, so the water's internal (thermal) store gains energy. It has no turbine or generator: those belong to power stations. The water's height on the roof doesn't change while it is heated, so its gravitational potential store doesn't gain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the internal (thermal) store of the water"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Trace most resources back far enough and you reach radiation from the Sun. Plants store the Sun's energy as they grow ({{lesson:B6.1}}), so biofuels and fossil fuels hold energy that first came from sunlight.",
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "The Sun also heats the land and sea unevenly, which makes winds, and winds raise waves. It evaporates water, which falls as rain on high ground and fills reservoirs.",
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Three resources are the exceptions. Geothermal stations tap heat from deep inside the Earth itself. Uranium's energy has been locked in its nuclei since before the Earth formed. The Moon's gravity is the main cause of the tides.",
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Deep in the Sun's core, [[nuclear-fusion|nuclear fusion]] releases the energy: hydrogen nuclei join together to build heavier nuclei such as helium. A reactor does the opposite, splitting large nuclei by fission. Both release energy; the details are not needed.",
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-tides-not-sun",
+          "prompt": "Tidal and wave power both use the sea, but only wave power gets its energy from the Sun. Why not tidal power?",
+          "hint": "Ask what makes each kind of water movement happen.",
+          "options": [
+            {
+              "text": "the Moon's gravity mostly raises and lowers the sea",
+              "correct": true
+            },
+            {
+              "text": "heat from inside the Earth mostly raises and lowers the sea",
+              "correct": false
+            },
+            {
+              "text": "winds over the ocean mostly raise and lower the sea",
+              "correct": false
+            }
+          ],
+          "explain": "The Moon's pull makes the sea level rise and fall, without help from sunlight. Winds raise waves, and the Sun drives the winds. Heat from inside the Earth powers geothermal stations, not tides.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Moon's gravity mostly raises and lowers the sea"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-leaflet-claim",
+          "prompt": "A leaflet says: \"Our nuclear power station releases energy in the same way as the Sun.\" Which correction is right?",
+          "hint": "Match each place to its process, and recall what each process does to nuclei.",
+          "options": [
+            {
+              "text": "the station splits large nuclei; the Sun joins small ones",
+              "correct": true
+            },
+            {
+              "text": "the station joins small nuclei; the Sun splits large ones",
+              "correct": false
+            },
+            {
+              "text": "the station burns uranium; the Sun burns hydrogen",
+              "correct": false
+            },
+            {
+              "text": "both split large nuclei, so the leaflet is right",
+              "correct": false
+            }
+          ],
+          "explain": "Reactors use fission, splitting large nuclei such as uranium. The Sun uses fusion, joining small nuclei such as hydrogen. The second option swaps them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the station splits large nuclei; the Sun joins small ones"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "Comparing energy resources",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[renewable-energy-resource|renewable energy resource]] is topped up by nature at least as quickly as we take from it, so the supply never ends. Fossil fuels take millions of years to form, and nuclear fuel is mined from a limited supply, so both are non-renewable."
+        },
+        {
+          "type": "text",
+          "text": "Five headings cover every comparison. Renewability: will it ever run out? Availability asks where it can be used, and reliability asks when. Scale is how much power one station delivers. Environmental impact is the damage to air, land and wildlife."
+        },
+        {
+          "type": "text",
+          "text": "Fossil fuels: non-renewable. Stations are large and reliable, and fuel can be shipped to almost any site. Burning gives off carbon dioxide, increasing [[global-warming|global warming]]. Coal and oil that contain sulfur also release sulfur dioxide, a cause of [[acid-rain|acid rain]] ({{lesson:C10.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Biofuels: renewable, because new crops or trees can be grown. The fuel can be stored, so they are reliable. Burning them still gives off carbon dioxide, though the plants took some in as they grew. Fuel crops take land that could grow food or hold forest."
+        },
+        {
+          "type": "text",
+          "text": "Nuclear fuel: non-renewable. One station gives a huge, steady output, and running it emits no carbon dioxide. The radioactive waste stays hazardous for thousands of years, so it has to be stored securely. A serious accident could spread radioactive material."
+        },
+        {
+          "type": "text",
+          "text": "Geothermal: renewable, and reliable day and night. It is available only where hot rocks lie near the surface, usually in volcanic regions, and most stations are fairly small."
+        },
+        {
+          "type": "text",
+          "text": "Hydroelectric: renewable and large-scale. It is reliable while rain keeps the reservoir full, and it can start within minutes when demand rises. It needs a valley to dam, and flooding the valley destroys habitats and can force people from their homes."
+        },
+        {
+          "type": "text",
+          "text": "Tides: renewable, and the tide times are known years ahead, though the output rises and falls through each day. Few estuaries are suitable, and a barrage changes the mudflats where wading birds feed."
+        },
+        {
+          "type": "text",
+          "text": "Waves and wind: renewable. They burn nothing, so they give off no polluting gases while running. Both depend on the weather, so they are unreliable. Each machine is small, so a large output takes hundreds of them; wind farms can be noisy and kill birds."
+        },
+        {
+          "type": "text",
+          "text": "Solar cells and collectors: renewable, with no polluting gases. They give nothing at night and less on cloudy days. A large output needs a very large area, but small panels suit places far from power lines."
+        },
+        {
+          "type": "example",
+          "id": "ex-biofuel-claim",
+          "question": "A student writes: \"Biofuels are renewable, so using them does no harm to the environment.\" Explain why the student is wrong.",
+          "steps": [
+            "Say what renewable means, and what it does not tell you.",
+            "Then give the harm that biofuels can still do."
+          ],
+          "answer": "Renewable only means the resource will not run out, because new crops can replace the ones burned. It says nothing about the damage a resource does. Burning a biofuel still gives off carbon dioxide, a cause of global warming. Land used for fuel crops cannot grow food, and forests may be cleared for them, destroying habitats. So renewability and environmental impact are separate questions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "renewable only means it won't run out; burning still releases carbon dioxide, adding to global warming; land and habitats lost to fuel crops; renewability and impact are separate",
+            "requires": [
+              [
+                "will not run out",
+                "won't run out"
+              ],
+              [
+                "carbon dioxide"
+              ],
+              [
+                "global warming"
+              ],
+              [
+                "habitats",
+                "land"
+              ],
+              [
+                "separate",
+                "different"
+              ]
+            ],
+            "forbids": [
+              "biofuels are non-renewable",
+              "releases no carbon dioxide"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predictable-output",
+          "prompt": "An electricity company wants a renewable station whose output rises and falls at times it can work out years in advance, whatever the weather. Which resource should it choose?",
+          "hint": "For each resource, ask what decides when it gives power.",
+          "options": [
+            {
+              "text": "a tidal barrage",
+              "correct": true
+            },
+            {
+              "text": "a field of solar cells",
+              "correct": false
+            },
+            {
+              "text": "a group of wind turbines",
+              "correct": false
+            },
+            {
+              "text": "a line of wave machines",
+              "correct": false
+            }
+          ],
+          "explain": "Tide times are known years ahead, so a barrage's output can be planned. Solar cells are the tempting slip: night is predictable, but cloud is not. Wind and waves depend on the weather.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a tidal barrage"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-non-renewable",
+          "prompt": "How many of these six are non-renewable energy resources? Coal, wood pellets, uranium, natural gas, geothermal steam, tides.",
+          "hint": "For each one, ask whether nature replaces it as fast as we use it.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Wood pellets come from trees that can be regrown, and the hot rocks and tides keep supplying energy: that is 3 renewable, so $6 - 3 = 3$ are non-renewable (coal, uranium and natural gas). Answering 2 usually means calling uranium renewable because it releases no carbon dioxide.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6 - 3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "efficiency",
+      "heading": "Efficiency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No energy transfer is perfect. Part of the input reaches the store you want, the useful output, and the rest is wasted, mostly warming the device and its surroundings ({{lesson:P1.6.1}})."
+        },
+        {
+          "type": "definition",
+          "term": "efficiency",
+          "statement": "How large a fraction of the total energy input a device or process transfers as useful output.",
+          "plain": "A more efficient machine wastes a smaller share of what you put in."
+        },
+        {
+          "type": "text",
+          "text": "So a more efficient device or power station turns a bigger fraction of its input into useful output. For the same useful output it needs less input: a more efficient power station burns less fuel. By [[conservation-of-energy|conservation of energy]], useful output can't exceed the input."
+        },
+        {
+          "type": "example",
+          "id": "ex-turbine-upgrade",
+          "question": "A gas-fired power station fits a new turbine that wastes less energy by heating and as sound. The station still supplies the same electrical output. Explain what happens to the amount of gas it burns each day.",
+          "steps": [
+            "Start from what the new turbine changes: the wasted energy.",
+            "Link that to the fraction of the input that is useful, then to the input needed."
+          ],
+          "answer": "The new turbine wastes less energy, so a larger fraction of the energy from the gas ends up as electrical energy, and the station is more efficient. To supply the same electrical output, it now needs a smaller total energy input. So it burns less gas each day, and releases less carbon dioxide.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "less wasted, so larger fraction useful; more efficient; same output needs smaller input; burns less gas",
+            "requires": [
+              [
+                "wastes less"
+              ],
+              [
+                "larger fraction",
+                "bigger fraction"
+              ],
+              [
+                "more efficient"
+              ],
+              [
+                "smaller total energy input",
+                "smaller input"
+              ],
+              [
+                "burns less gas"
+              ]
+            ],
+            "forbids": [
+              "burns more gas",
+              "creates energy",
+              "less efficient"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-engine-upgrade",
+          "prompt": "Engineers make a car engine more efficient. Which statement must now be true?",
+          "hint": "Efficiency compares two amounts of energy. Which two?",
+          "options": [
+            {
+              "text": "a larger fraction of the fuel's energy ends up moving the car",
+              "correct": true
+            },
+            {
+              "text": "a larger fraction of the fuel's energy is wasted by heating",
+              "correct": false
+            },
+            {
+              "text": "the engine transfers energy faster than it did before",
+              "correct": false
+            },
+            {
+              "text": "the engine gives out more energy than the fuel supplies",
+              "correct": false
+            }
+          ],
+          "explain": "Efficiency compares useful output with total input. It need not work faster: that is power, a different idea. Getting out more energy than the fuel supplies is impossible.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a larger fraction of the fuel's energy ends up moving the car"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Efficiency can be calculated from energies or from powers. Learn both equations:",
+          "level": "Extended"
+        },
+        {
+          "type": "formula",
+          "tex": "\\textrm{efficiency} = \\frac{\\textrm{useful energy output}}{\\textrm{total energy input}} \\times 100\\%",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "formula",
+          "tex": "\\textrm{efficiency} = \\frac{\\textrm{useful power output}}{\\textrm{total power input}} \\times 100\\%",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Put both energies, or both powers, in the same unit. Without the $\\times 100\\%$ you get a fraction such as $0.35$, the same efficiency as $35\\%$. Power is energy transferred per second ({{lesson:P1.6.4}}).",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-solar-roof-output",
+          "question": "Sunlight delivers $3.5\\ \\text{kW}$ of power to the solar cells on a house roof. The cells are $22\\%$ efficient. Calculate their useful electrical power output.",
+          "steps": [
+            "Write the power form: $\\textrm{efficiency} = \\frac{\\textrm{useful power output}}{\\textrm{total power input}} \\times 100\\%$.",
+            "Rearrange for the output: $\\text{useful power output} = \\frac{\\text{efficiency} \\times \\text{total power input}}{100\\%}$.",
+            "Substitute: $\\text{useful power output} = \\frac{22 \\times 3.5}{100} = 0.77\\ \\text{kW}$.",
+            "Check: the output is smaller than the input, as it must be."
+          ],
+          "answer": "$\\text{useful power output} = 0.77\\ \\text{kW}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "22*3.5/100",
+            "unit": "kW"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Going the other way, from an output to the input, divide by the efficiency. An input smaller than the output is a sign you multiplied instead.",
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-fan-motor",
+          "prompt": "The motor of an electric fan transfers $390\\ \\text{J}$ usefully and wastes $210\\ \\text{J}$ by heating. What is its efficiency?",
+          "hint": "Work out the total energy input first.",
+          "options": [
+            {
+              "text": "$65\\%$",
+              "correct": true
+            },
+            {
+              "text": "$35\\%$",
+              "correct": false
+            },
+            {
+              "text": "$54\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "The total input is everything the motor received: $390 + 210 = 600\\ \\text{J}$. So efficiency $= \\frac{390}{600} \\times 100\\% = 65\\%$. Dividing the wasted $210\\ \\text{J}$ by the useful $390\\ \\text{J}$ gives $54\\%$, but efficiency compares useful output with the total input. $\\frac{210}{600} \\times 100\\% = 35\\%$ is the wasted fraction, not the useful one.",
+          "verify": {
+            "kind": "exact",
+            "truth": "390/(390+210)*100",
+            "unit": "%"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-station-wasted",
+          "prompt": "A gas-fired power station is $48\\%$ efficient, with a useful power output of $520\\ \\text{MW}$. Calculate the power it wastes, in MW, to 3 significant figures.",
+          "hint": "Find the total power input first, then think about where the rest goes.",
+          "answer": {
+            "value": 563,
+            "tolerance": 0
+          },
+          "explain": "Total power input $= \\frac{520 \\times 100}{48} = 1083.3...\\ \\text{MW}$. Wasted power $= 1083.3... - 520 = 563.3...$, which is $563\\ \\text{MW}$ to 3 significant figures. Taking $52\\%$ of the output, $520 \\times 0.52 \\approx 270\\ \\text{MW}$, uses the wrong total.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "520*100/48 - 520",
+            "sf": 3
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-farm-biogas-engine",
+          "prompt": "Each hour, a biogas engine on a dairy farm burns gas that supplies $900\\ \\text{MJ}$. Its generator gives out $330\\ \\text{MJ}$ of electrical energy, and the farm uses $410\\ \\text{MJ}$ of the engine's heat to warm water for cleaning the milking shed. The rest escapes in the exhaust. Calculate the engine's efficiency as a percentage, to 2 significant figures.",
+          "hint": "Use the energy form of the equation, and first decide which outputs count as useful.",
+          "answer": {
+            "value": 82,
+            "tolerance": 0
+          },
+          "explain": "The farm wants both the electricity and the warm water, so the useful output is $330 + 410 = 740\\ \\text{MJ}$. Efficiency $= \\frac{740}{900} \\times 100\\% = 82.2...\\%$, which is $82\\%$. Counting only the electrical energy gives $37\\%$: heat is wasted only when nobody uses it.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(330+410)/900*100",
+            "sf": 2
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fossil-fuel, biofuel and nuclear stations boil water in a boiler; geothermal stations get steam from water heated by hot rocks. The steam spins a turbine, which turns a generator."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hydroelectric, tidal, wave and wind power use moving water or air to drive generators, with no boiler. Solar cells make electricity from light; solar thermal collectors heat water."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fossil fuels and nuclear fuel are non-renewable. Biofuels, geothermal, hydroelectric, tidal, wave, wind and solar energy are all renewable."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Compare resources by renewability (will it run out?), availability (where?), reliability (when?), scale (how much power?) and environmental impact (what harm?)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A more efficient device or power station transfers a larger fraction of its energy input usefully. The rest is wasted, mostly by heating the surroundings, so no real device reaches 100%."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Nearly every resource's energy came from the Sun's radiation; only geothermal, nuclear fuel and tides did not (tides come mainly from the Moon's gravity).",
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Energy is released by nuclear fusion (small nuclei joining) in the Sun, and by nuclear fission (large nuclei splitting) in nuclear reactors.",
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the heat in a power station \"makes electricity\". Name each step: steam spins the turbine, and the turbine turns the generator.",
+    "Calling nuclear fuel renewable because it emits no carbon dioxide. Uranium is mined, and it will run out.",
+    "Adding a boiler or steam to hydroelectric, tidal, wave or wind power. There, moving water or air turns the turbine itself.",
+    "Mixing up solar cells, which give electricity, and solar thermal collectors, which heat water. Either may be called a \"solar panel\", so check what it supplies.",
+    "Extended: Saying wind or hydroelectric power doesn't come from the Sun. Sunshine drives the winds and evaporates the water that fills reservoirs.",
+    "Extended: Putting the wasted energy on top of the efficiency fraction. The top is the useful output; useful plus wasted gives the total input."
+  ],
+  "examTips": [
+    "\"Describe\" how a station generates electricity: one stage per sentence, from the energy source to the generator, with a boiler only where there is one.",
+    "\"Give\" an advantage or disadvantage with its effect, such as \"unreliable, because there is no output on calm days\", not \"better for the environment\". Cost scores nothing when the question rules it out.",
+    "Extended: \"Calculate\" efficiency: write the equation, substitute useful output over total input, and give a percentage. Over 100% means the fraction is upside down."
+  ],
+  "readingMinutes": 27
+}

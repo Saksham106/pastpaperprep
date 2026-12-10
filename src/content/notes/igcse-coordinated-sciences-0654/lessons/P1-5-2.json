@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.5.2",
+  "slug": "turning-effect-of-forces",
+  "title": "Turning effect of forces",
+  "level": "Core",
+  "topic": 32,
+  "summary": "A [[moment|moment]] measures how strongly a [[force|force]] turns something about a pivot. You find it by multiplying the force by its perpendicular distance from the pivot, and it is measured in N m. When an object has neither a [[resultant-force|resultant force]] nor a resultant moment on it, it is in [[equilibrium|equilibrium]].",
+  "goals": [
+    {
+      "text": "Explain what a moment is (how strongly a force turns something) and pick out the pivot in everyday objects that turn.",
+      "bullets": [
+        "P1.5.2-1"
+      ]
+    },
+    {
+      "text": "Define the moment of a force and calculate it, or a missing force or distance, using moment = force × perpendicular distance to the pivot.",
+      "bullets": [
+        "P1.5.2-2"
+      ]
+    },
+    {
+      "text": "State the two conditions for equilibrium and use them to predict whether an object will start to move or turn.",
+      "bullets": [
+        "P1.5.2-3"
+      ]
+    },
+    {
+      "text": "Balance a beam that has a single force either side of its pivot, using the [[principle-of-moments|principle of moments]].",
+      "bullets": [
+        "P1.5.2-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.3",
+    "P1.5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "moments",
+    "moment of a force",
+    "turning effect",
+    "principle of moments",
+    "balancing a beam",
+    "conditions for equilibrium"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cart-resultant",
+      "prompt": "Two horses pull a cart along a level road with forward forces of $230\\ \\text{N}$ and $190\\ \\text{N}$. Friction on the cart acts backwards with a force of $300\\ \\text{N}$. How large is the resultant force on the cart, in N? Give 2 significant figures.",
+      "hint": "Add the forces that point the same way, then compare with the force pointing the other way.",
+      "answer": {
+        "value": 120,
+        "tolerance": 0
+      },
+      "explain": "Forwards: $230 + 190 = 420\\ \\text{N}$. Backwards: $300\\ \\text{N}$. Resultant $= 420 - 300 = 120\\ \\text{N}$ forwards. Adding all three gives $720\\ \\text{N}$, which ignores the direction of friction. Revise it in {{lesson:P1.5.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "230+190-300",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-which-is-a-force",
+      "prompt": "A student lists four quantities for a bag of shopping. Which one is a force?",
+      "hint": "A force is measured in newtons.",
+      "options": [
+        {
+          "text": "its weight",
+          "correct": true
+        },
+        {
+          "text": "its mass",
+          "correct": false
+        },
+        {
+          "text": "its volume",
+          "correct": false
+        },
+        {
+          "text": "its density",
+          "correct": false
+        }
+      ],
+      "explain": "Weight is the pull of gravity on the bag, a force in newtons. Mass is in kilograms, volume in cm³ and density in g/cm³; none of them is a push or a pull. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its weight"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "turning",
+      "heading": "Moments: the turning effect of a force",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Try prising the lid off a paint tin with your fingernails and it won't budge. Slide a screwdriver tip under the rim and press gently on the handle, and the lid pops up. The screwdriver turns about the rim of the tin, and your small push, a long way from that point, turns it strongly."
+        },
+        {
+          "type": "text",
+          "text": "The fixed point that an object turns about is called the pivot. A force whose line does not pass through the pivot has a turning effect on the object, either clockwise or anticlockwise. How strongly it turns is the force's [[moment|moment]]."
+        },
+        {
+          "type": "text",
+          "text": "You meet moments all the time: a tap handle turning on its spindle, scissors turning about their screw, a car-park barrier lifting about its hinge, a spade levering soil over its edge."
+        },
+        {
+          "type": "text",
+          "text": "A moment gets bigger in two ways: push harder, or push further from the pivot. That is why a tap with a long lever handle needs less effort than a small round knob."
+        },
+        {
+          "type": "check",
+          "id": "check-slab-bar-pivot",
+          "prompt": "A worker slides one end of a long steel bar under the edge of a heavy paving slab. She rests the bar on a brick and pushes down on the far end. About which point does the bar turn?",
+          "hint": "The pivot is the point that stays still while the rest of the bar moves.",
+          "options": [
+            {
+              "text": "where the bar rests on the brick",
+              "correct": true
+            },
+            {
+              "text": "where her hands push down on the bar",
+              "correct": false
+            },
+            {
+              "text": "where the bar touches the slab",
+              "correct": false
+            },
+            {
+              "text": "at the middle of the bar",
+              "correct": false
+            }
+          ],
+          "explain": "The brick stays put while both ends of the bar move, so the bar turns about the point resting on the brick. Her hands and the slab are where forces act, not where the bar turns. The middle of the bar has nothing to do with it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "where the bar rests on the brick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculating",
+      "heading": "Calculating a moment",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "moment of a force",
+          "statement": "The moment of a force about a pivot is the force multiplied by the perpendicular distance from the pivot to the line along which the force acts.",
+          "plain": "Force times how far from the pivot it acts, measured at right angles to the force."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{moment} = F \\times d",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $F$ is the force and $d$ is its perpendicular distance from the pivot."
+        },
+        {
+          "type": "text",
+          "text": "With the force in newtons and the distance in metres, the moment is in newton metres, N m. A distance left in centimetres gives N cm, and $100\\ \\text{N cm} = 1\\ \\text{N m}$."
+        },
+        {
+          "type": "text",
+          "text": "Perpendicular means at $90^{\\circ}$. Measure from the pivot to the line of the force, meeting that line at a right angle. If a force is aimed straight at the pivot, its line passes through it, the distance is zero and the force has no turning effect."
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-2-pump-handle",
+          "alt": "Side view of a hand water pump. A long horizontal handle rests on a pivot at the top of the pump body. A downward force of 120 newtons acts on the right-hand end of the handle. A dimension line shows a distance of 65 centimetres from the pivot to the line of the force, measured at right angles to the force.",
+          "caption": "The force acts straight down on a horizontal handle, so the distance along the handle is the perpendicular distance."
+        },
+        {
+          "type": "example",
+          "id": "ex-pump-handle-moment",
+          "question": "A farmer pushes straight down on the end of a horizontal water-pump handle with a force of $120\\ \\text{N}$, as in the diagram. The end of the handle is $65\\ \\text{cm}$ from the pivot. Calculate the moment of her force about the pivot, in N m.",
+          "steps": [
+            "The force is vertical and the handle is horizontal, so they meet at right angles. The perpendicular distance is the $65\\ \\text{cm}$ along the handle.",
+            "The answer is wanted in N m, so change the distance to metres: $65\\ \\text{cm} = 0.65\\ \\text{m}$.",
+            "Write the equation: moment $= F \\times d$.",
+            "Substitute: moment $= 120 \\times 0.65 = 78\\ \\text{N m}$."
+          ],
+          "answer": "$\\text{moment} = 78\\ \\text{N m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "120*0.65",
+            "unit": "N m"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tv-bracket-distance",
+          "question": "A wall bracket for a television can safely take a moment of $90\\ \\text{N m}$ about its fixing on the wall. The television weighs $150\\ \\text{N}$ and hangs from the end of the bracket's horizontal arm. Ignore the weight of the arm. Calculate the greatest distance from the wall at which the television can hang.",
+          "steps": [
+            "The weight acts straight down and the arm is horizontal, so the distance along the arm is the perpendicular distance, $d$.",
+            "Rearrange moment $= F \\times d$ for the distance: $d = \\frac{\\text{moment}}{F}$.",
+            "Substitute: $d = \\frac{90}{150} = 0.60\\ \\text{m}$.",
+            "Check by multiplying back: $150 \\times 0.60 = 90\\ \\text{N m}$. Any further out and the moment would be too big."
+          ],
+          "answer": "$d = 0.60\\ \\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "90/150",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing N m after multiplying by a distance still in centimetres. Divide the centimetres by 100 first, or give the answer in N cm."
+        },
+        {
+          "type": "check",
+          "id": "check-oar-force",
+          "prompt": "A rower pulls on the handle of her oar at right angles to the oar, $0.80\\ \\text{m}$ from the pivot on the side of the boat. Each stroke needs a moment of $260\\ \\text{N m}$ about the pivot. What force must she pull with, in N? Give 3 significant figures.",
+          "hint": "Rearrange the moment equation so the force is on its own.",
+          "answer": {
+            "value": 325,
+            "tolerance": 0
+          },
+          "explain": "$F = \\frac{\\text{moment}}{d} = \\frac{260}{0.80} = 325\\ \\text{N}$. Multiplying instead, $260 \\times 0.80$, gives $208$, which is not a force: check by multiplying back, $325 \\times 0.80 = 260\\ \\text{N m}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "260/0.80",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tap-lever-moment",
+          "prompt": "A gardener pushes on the lever handle of an outdoor tap, at right angles to the lever, with a force of $25\\ \\text{N}$. She pushes $8.0\\ \\text{cm}$ from the spindle the lever turns about. What is the moment of her push about the spindle?",
+          "hint": "Decide which unit the distance must be in for an answer in N m.",
+          "options": [
+            {
+              "text": "$2.0\\ \\text{N m}$",
+              "correct": true
+            },
+            {
+              "text": "$200\\ \\text{N m}$",
+              "correct": false
+            },
+            {
+              "text": "$3.1\\ \\text{N m}$",
+              "correct": false
+            },
+            {
+              "text": "$0.32\\ \\text{N m}$",
+              "correct": false
+            }
+          ],
+          "explain": "$8.0\\ \\text{cm} = 0.080\\ \\text{m}$, so moment $= 25 \\times 0.080 = 2.0\\ \\text{N m}$. $200$ is right in N cm but wrong in N m: the centimetres were never changed. $3.1$ divides the force by the distance, and $0.32$ divides the distance by the force.",
+          "verify": {
+            "kind": "exact",
+            "truth": "25*0.080",
+            "unit": "N m"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sign-post-wind",
+          "prompt": "A shop sign hangs from an arm on a vertical post. The centre of the sign is $2.4\\ \\text{m}$ above the base of the post and $0.50\\ \\text{m}$ out to the side of it. A gust of wind pushes horizontally on the sign with a force of $150\\ \\text{N}$. What is the moment of this force about the base of the post?",
+          "hint": "Draw the line of the force, then find the distance from the base that meets this line at right angles.",
+          "options": [
+            {
+              "text": "$360\\ \\text{N m}$",
+              "correct": true
+            },
+            {
+              "text": "$75\\ \\text{N m}$",
+              "correct": false
+            },
+            {
+              "text": "$368\\ \\text{N m}$",
+              "correct": false
+            },
+            {
+              "text": "$435\\ \\text{N m}$",
+              "correct": false
+            }
+          ],
+          "explain": "The force is horizontal, so its line runs level through the sign, $2.4\\ \\text{m}$ above the base. That height meets the line at right angles: moment $= 150 \\times 2.4 = 360\\ \\text{N m}$. $75$ uses the sideways $0.50\\ \\text{m}$, which runs along the force, not across it. $368$ uses the slanting distance from the base to the sign, $2.45\\ \\text{m}$, and $435$ adds the two distances.",
+          "verify": {
+            "kind": "exact",
+            "truth": "150*2.4",
+            "unit": "N m"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equilibrium",
+      "heading": "Equilibrium: no resultant force, no resultant moment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Forces can do two things to an object at rest: start it moving, or start it turning. A [[resultant-force|resultant force]] starts it moving. A resultant moment, when the turning effects one way outweigh those the other way, starts it turning."
+        },
+        {
+          "type": "definition",
+          "term": "equilibrium",
+          "statement": "An object is in [[equilibrium|equilibrium]] when the forces on it cancel, leaving no resultant force, and their turning effects cancel too, leaving no resultant moment.",
+          "plain": "Nothing pushes it into moving and nothing twists it into turning."
+        },
+        {
+          "type": "text",
+          "text": "You need both conditions. Two equal forces in opposite directions cancel as forces, but if they act along different lines they can still turn the object."
+        },
+        {
+          "type": "example",
+          "id": "ex-picture-equilibrium",
+          "question": "A framed picture hangs at rest from a hook on a wall, and it stays at rest. Explain how you can tell that the picture is in equilibrium.",
+          "steps": [
+            "Deal with moving first: does it start to move, and what does that say about the forces?",
+            "Then turning: does it start to turn, and what does that say about the moments?",
+            "Put the two together."
+          ],
+          "answer": "The picture does not start to move, so there is no resultant force on it: the upward pull of the hook balances its weight. The picture does not start to turn or swing, so there is no resultant moment on it. With no resultant force and no resultant moment, the picture is in equilibrium.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no movement so no resultant force (hook balances weight); no turning so no resultant moment; both, so equilibrium",
+            "requires": [
+              [
+                "no resultant force"
+              ],
+              [
+                "balances its weight"
+              ],
+              [
+                "does not start to turn"
+              ],
+              [
+                "no resultant moment"
+              ],
+              [
+                "in equilibrium"
+              ]
+            ],
+            "forbids": [
+              "there are no forces on it"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-steering-wheel",
+          "prompt": "A driver pushes up on the left side of a steering wheel and pulls down on the right side, with forces of the same size. The wheel was still. What happens next?",
+          "hint": "Look at the forces and the turning effects separately.",
+          "options": [
+            {
+              "text": "it starts to turn: both forces turn it the same way",
+              "correct": true
+            },
+            {
+              "text": "it stays still: the two forces are equal and opposite",
+              "correct": false
+            },
+            {
+              "text": "nothing happens: both forces act the same distance from the centre",
+              "correct": false
+            }
+          ],
+          "explain": "Up and down forces of equal size give no resultant force, so the wheel does not slide. But both forces turn it clockwise, so their moments add and there is a resultant moment: it starts to turn. Choosing \"stays still\" checks only the forces.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it starts to turn: both forces turn it the same way"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling an object balanced because the forces on it cancel. Check the turning effects as well: balanced forces can still turn it."
+        }
+      ]
+    },
+    {
+      "id": "balancing",
+      "heading": "Balancing a beam: the principle of moments",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a beam carries a single force either side of its pivot, one force turns the beam clockwise and the other turns it anticlockwise. If the beam is balanced there is no resultant moment, so those two moments are the same size."
+        },
+        {
+          "type": "result",
+          "statement": "The [[principle-of-moments|principle of moments]]: for an object in equilibrium, the total clockwise moment about a point equals the total anticlockwise moment about that same point.",
+          "why": "A bigger total on one side would leave a resultant moment, and the object would begin turning in that direction."
+        },
+        {
+          "type": "text",
+          "text": "With a single force either side, this becomes $F_1 \\times d_1 = F_2 \\times d_2$, with each distance measured from the pivot. A small force far out can balance a large force close in."
+        },
+        {
+          "type": "text",
+          "text": "A uniform beam pivoted at its middle has its own weight acting through the pivot, so that weight has no moment. {{lesson:P1.5.3}} explains why."
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-2-steelyard",
+          "alt": "A steelyard: a level beam hangs from a hook at its pivot. A fish of unknown weight W hangs from the beam 6.0 centimetres to the left of the pivot. A sliding weight of 2.0 newtons hangs from the beam 42 centimetres right of the pivot. The drawing is not to scale.",
+          "caption": "A steelyard weighs things by balancing moments."
+        },
+        {
+          "type": "example",
+          "id": "ex-steelyard-fish",
+          "question": "A market trader weighs a fish on the steelyard in the diagram. With nothing hung on it, the beam balances level on its pivot. The fish hangs from a hook $6.0\\ \\text{cm}$ left of the pivot. The beam balances again when a sliding $2.0\\ \\text{N}$ weight is $42\\ \\text{cm}$ to the right. Calculate the weight of the fish.",
+          "steps": [
+            "The beam balances on its own, so its weight has no moment about the pivot. Only the fish and the slider count.",
+            "The fish turns the beam anticlockwise; the slider turns it clockwise.",
+            "Principle of moments: $W \\times 6.0 = 2.0 \\times 42 = 84\\ \\text{N cm}$. Both distances are in cm, so the units match.",
+            "Divide: $W = \\frac{84}{6.0} = 14\\ \\text{N}$. Check: the fish is much closer to the pivot, so it should be much heavier than $2.0\\ \\text{N}$, and it is."
+          ],
+          "answer": "$W = 14\\ \\text{N}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2.0*42/6.0",
+            "unit": "N"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Measuring a distance from the end of the beam or from a scale mark. In a moment, every distance starts at the pivot."
+        },
+        {
+          "type": "check",
+          "id": "check-crane-load-distance",
+          "prompt": "The horizontal arm of a tower crane balances on top of the tower by itself. A $60\\,000\\ \\text{N}$ counterweight sits $8.0\\ \\text{m}$ from the tower on one side. How far from the tower, on the other side, must a $24\\,000\\ \\text{N}$ load hang for the arm to stay balanced, in m? Give 2 significant figures.",
+          "hint": "Find the moment on the counterweight side first, then use it on the load side.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Counterweight moment: $60\\,000 \\times 8.0 = 480\\,000\\ \\text{N m}$. Load side: $24\\,000 \\times d = 480\\,000$, so $d = 20\\ \\text{m}$. Swapping the forces gives $3.2\\ \\text{m}$, which puts the lighter load too close in.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "60000*8.0/24000",
+            "sf": 2
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-mobile-moon",
+          "prompt": "A hanging decoration is a light rod hung from a thread tied part-way along it. A $0.30\\ \\text{N}$ star hangs $18\\ \\text{cm}$ to the left of the thread, and a moon hangs $12\\ \\text{cm}$ to the right. The rod hangs level. What is the weight of the moon?",
+          "hint": "The thread is the pivot. Write the moment on each side.",
+          "options": [
+            {
+              "text": "$0.45\\ \\text{N}$",
+              "correct": true
+            },
+            {
+              "text": "$0.20\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$0.30\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$5.4\\ \\text{N}$",
+              "correct": false
+            }
+          ],
+          "explain": "Star: $0.30 \\times 18 = 5.4\\ \\text{N cm}$. Moon: $W \\times 12 = 5.4$, so $W = 0.45\\ \\text{N}$. $0.20\\ \\text{N}$ swaps the two distances; $0.30\\ \\text{N}$ balances the forces instead of the moments; $5.4$ is the moment, not a weight.",
+          "verify": {
+            "kind": "exact",
+            "truth": "0.30*18/12",
+            "unit": "N"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "examTip",
+          "text": "\"Calculate\" with the principle of moments: write clockwise moment = anticlockwise moment in words, substitute each force with its own distance from the pivot, then solve and give the unit."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Moment: how strongly a force turns an object about its pivot. It is larger for a larger force, or for a force whose line is a greater perpendicular distance from the pivot."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{moment} = F \\times d \\quad (F = \\text{force in N},\\ d = \\text{perpendicular distance from the pivot to the force's line, in m})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Equilibrium: the forces on an object cancel (no resultant force) and their turning effects cancel (no resultant moment). Cancelling forces on their own do not guarantee it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Principle of moments: for an object in equilibrium, total clockwise moment = total anticlockwise moment about the same point. With a single force either side of the pivot, $F_1 d_1 = F_2 d_2$, each distance measured from the pivot."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Multiplying when you need to divide. Moment = force × distance, so a force is the moment ÷ distance and a distance is the moment ÷ force.",
+    "Giving the unit of a moment as N/m. A moment is a force times a distance, so its unit is N m (or N cm).",
+    "Taking the distance from the end of a bar instead of from the pivot. Measure every distance from the pivot.",
+    "Saying an object is in equilibrium because the forces on it cancel. There must be no resultant moment as well.",
+    "Extended: making the forces equal on both sides of a beam. A beam balances when force × distance is the same on each side, not when the forces match."
+  ],
+  "examTips": [
+    "\"Describe\" a moment: say it is the turning effect of a force, then give an everyday object and name its pivot.",
+    "\"Calculate\" a moment: write the equation, substitute the force and its distance from the pivot (measured at right angles to the force) in metres, then give the answer in N m.",
+    "\"State\" the conditions for equilibrium: both are needed, a zero resultant force and a zero resultant moment."
+  ],
+  "readingMinutes": 20
+}

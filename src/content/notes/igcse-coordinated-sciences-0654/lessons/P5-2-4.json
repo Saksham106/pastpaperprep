@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P5.2.4",
+  "slug": "half-life",
+  "title": "Half-life",
+  "level": "Core",
+  "topic": 36,
+  "summary": "Every radioactive [[isotope|isotope]] has a [[half-life|half-life]]: how long half the nuclei in a sample of it take to decay. After each half-life, half of what was left remains, so the amount falls to a half, a quarter, an eighth and so on. You use this to read decay curves and tables and to work out amounts, [[count-rate|count rates]] and times.",
+  "goals": [
+    {
+      "text": "Give the definition of half-life for an isotope, and explain why sample size does not change it.",
+      "bullets": [
+        "P5.2.4-1"
+      ]
+    },
+    {
+      "text": "Read a half-life off a decay curve or out of a results table, then confirm it with a second halving.",
+      "bullets": [
+        "P5.2.4-1"
+      ]
+    },
+    {
+      "text": "Use half-life in calculations: amount left, count rate before or after a time, and the half-life from a fall in value.",
+      "bullets": [
+        "P5.2.4-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "C2.3",
+    "P5.2.1",
+    "P5.2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "half life calculations",
+    "half-life from a decay curve",
+    "half-life from a table",
+    "how much is left after half-lives",
+    "what is half-life",
+    "radioactive decay curve"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-count-convert",
+      "prompt": "A counter shows a count rate of $1200\\ \\text{counts/minute}$. What is this in counts/s?",
+      "hint": "How many seconds are there in one minute?",
+      "options": [
+        {
+          "text": "$20\\ \\text{counts/s}$",
+          "correct": true
+        },
+        {
+          "text": "$72\\,000\\ \\text{counts/s}$",
+          "correct": false
+        },
+        {
+          "text": "$1200\\ \\text{counts/s}$",
+          "correct": false
+        }
+      ],
+      "explain": "A minute is 60 s, so $\\frac{1200}{60} = 20$ counts/s. Multiplying by 60 gives $72\\,000$, far more counts in a shorter time. Revise it in {{lesson:P5.2.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "1200/60",
+        "unit": "counts/s"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-predict-large",
+      "prompt": "A sample holds several billion nuclei of a radioactive isotope. Which of these can be predicted well?",
+      "hint": "Decide which describes one nucleus and which describes the whole crowd.",
+      "options": [
+        {
+          "text": "the share of the nuclei that decay in the next hour",
+          "correct": true
+        },
+        {
+          "text": "which nucleus will be the next one to decay",
+          "correct": false
+        },
+        {
+          "text": "the moment one chosen nucleus will decay",
+          "correct": false
+        }
+      ],
+      "explain": "Decay is random for each nucleus, so neither the next nucleus nor one nucleus's moment can be predicted. With billions of nuclei, the share decaying in a given time is very steady. Revise it in {{lesson:P5.2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the share of the nuclei that decay in the next hour"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "meaning",
+      "heading": "What half-life means",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can't tell when one nucleus will undergo [[radioactive-decay|radioactive decay]] ({{lesson:P5.2.3}}). A real sample, though, holds billions of [[nucleus-atom|nuclei]]. Among so many, the same fraction of those still undecayed decays in every equal stretch of time."
+        },
+        {
+          "type": "definition",
+          "term": "half-life",
+          "statement": "The half-life of a particular isotope is the time taken for half of its nuclei in any sample to decay.",
+          "plain": "One half-life from now, only half of today's undecayed nuclei will still be undecayed."
+        },
+        {
+          "type": "text",
+          "text": "Keep counting the undecayed nuclei. One half-life leaves $\\tfrac{1}{2}$ of them, two leave $\\tfrac{1}{4}$, three leave $\\tfrac{1}{8}$. Each half-life halves what is left at its start, not the amount you began with."
+        },
+        {
+          "type": "text",
+          "text": "The [[count-rate|count rate]] from the sample and the mass of isotope remaining fall in the same way, because both depend on how many undecayed nuclei remain. Half-life calculations in this course leave out [[background-radiation|background radiation]], so you halve a count rate directly."
+        },
+        {
+          "type": "text",
+          "text": "Every radioactive [[isotope|isotope]] has its own fixed half-life, from a tiny fraction of a second to billions of years. Sample size makes no difference: a speck and a tonne of one isotope halve in the same time."
+        },
+        {
+          "type": "example",
+          "id": "ex-cobalt-claim",
+          "question": "Cobalt-60 has a half-life of 5.3 years. A student says: \"After 10.6 years, a sample of cobalt-60 will have completely decayed.\" Explain why the student is wrong, and state the fraction of the cobalt-60 nuclei still undecayed after 10.6 years.",
+          "steps": [
+            "Count the half-lives: $\\frac{10.6}{5.3} = 2$.",
+            "In each half-life, half of the nuclei present at its start decay, so halve twice.",
+            "Compare the fraction left with the student's claim."
+          ],
+          "answer": "10.6 years is two half-lives. In each half-life only half of the nuclei present at its start decay, so the first half-life leaves one half and the second leaves half of that. So a quarter of the cobalt-60 nuclei are still undecayed after 10.6 years, not zero.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "two half-lives; each halves what is present at its start; a quarter left, not zero",
+            "requires": [
+              "two half-lives",
+              [
+                "half of the nuclei present",
+                "half of what is left"
+              ],
+              "a quarter",
+              [
+                "not zero",
+                "not none"
+              ]
+            ],
+            "forbids": [
+              "none are left",
+              "all of the nuclei have decayed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-radon-jar",
+          "prompt": "Radon-222 has a half-life of 3.8 days. A sealed jar holds 8000 undecayed radon-222 nuclei. How many of them are still undecayed 11.4 days later?",
+          "hint": "Find how many half-lives fit into the time, then halve that many times.",
+          "options": [
+            {
+              "text": "$1000$",
+              "correct": true
+            },
+            {
+              "text": "$2000$",
+              "correct": false
+            },
+            {
+              "text": "$7000$",
+              "correct": false
+            },
+            {
+              "text": "$2667$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{11.4}{3.8} = 3$ half-lives: $8000 \\to 4000 \\to 2000 \\to 1000$. The tempting $7000$ is the number that have decayed, not the number left. $2667$ divides by 3 instead of halving 3 times.",
+          "verify": {
+            "kind": "exact",
+            "truth": "8000/2**(11.4/3.8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "curve",
+      "heading": "Half-life from a decay curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A decay curve plots undecayed nuclei, or count rate, against time. It drops steeply at first, then more and more gently, and never quite reaches zero."
+        },
+        {
+          "type": "text",
+          "text": "To read a half-life: 1. Pick a starting point on the curve and read its value. 2. Halve that value. 3. Read across at that value until you meet the curve, then read down to the time axis. 4. Half-life = this time − the starting time."
+        },
+        {
+          "type": "figure",
+          "id": "P5-2-4-decay-curve",
+          "alt": "Graph of undecayed nuclei, in millions, against time in days. The time axis runs from 0 to 25 days, with small squares of 1 day. The vertical axis runs from 0 to 70 million, with small squares of 2 million. A smooth curve starts at 64 million at 0 days and drops, getting flatter as it goes, through 32 million at 5 days, 16 million at 10 days, 8 million at 15 days, 4 million at 20 days and 2 million at 25 days.",
+          "caption": "Each halving of the undecayed nuclei takes the same time, wherever you start."
+        },
+        {
+          "type": "example",
+          "id": "ex-curve-reading",
+          "question": "Use the decay curve. Determine the half-life of the isotope, and check it with a second halving that does not start at time zero.",
+          "steps": [
+            "Start at 0 days, where the curve reads 64 million.",
+            "Half of 64 million is 32 million. Go across from 32 to the curve, then down: 5 days.",
+            "Half-life $= 5 - 0 = 5$ days.",
+            "Check from 10 days, where the curve reads 16 million. It reaches 8 million at 15 days, and $15 - 10 = 5$ days again."
+          ],
+          "answer": "$\\text{half-life} = 5\\ \\text{days}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "15 - 10",
+            "unit": "days"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Reading the time at the wrong value, such as a gridline near half rather than half itself. Work out half of the starting value exactly, then read across from that value."
+        },
+        {
+          "type": "check",
+          "id": "check-slower-isotope",
+          "prompt": "A second isotope starts with 48 million undecayed nuclei, and its half-life is twice that of the isotope in the figure. How many million undecayed nuclei of the second isotope are left after 20 days?",
+          "hint": "Read the figure's half-life first, then work out the new one.",
+          "options": [
+            {
+              "text": "$12$",
+              "correct": true
+            },
+            {
+              "text": "$3$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            }
+          ],
+          "explain": "The figure's half-life is 5 days, so the second isotope's is 10 days. 20 days is 2 half-lives: $48 \\to 24 \\to 12$ million. The tempting 3 million uses the figure's 5 days (4 halvings of 48); 4 million is read straight off the curve, which starts from 64 million.",
+          "verify": {
+            "kind": "exact",
+            "truth": "48/2**(20/(2*5))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculations",
+      "heading": "Calculations from tables and data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most half-life sums use a halving chain. Write the starting value, then halve it once for every half-life that passes. Each arrow in the chain stands for one half-life."
+        },
+        {
+          "type": "text",
+          "text": "Number of half-lives = time ÷ half-life. Put the time and the half-life in the same unit before you divide."
+        },
+        {
+          "type": "example",
+          "id": "ex-table-mass",
+          "question": "A hospital measures the mass of a radioactive isotope in a sample every few hours. Time / hours: 0, 4, 6, 10, 12, 18. Mass of isotope left / mg: 40.0, 25.2, 20.0, 12.6, 10.0, 5.0. Determine the half-life of the isotope.",
+          "steps": [
+            "Half of 40.0 mg is 20.0 mg, which the table shows at 6 hours. So one half-life is $6 - 0 = 6$ hours.",
+            "Check with a pair that does not start at zero: 25.2 mg at 4 hours halves to 12.6 mg at 10 hours, and $10 - 4 = 6$ hours."
+          ],
+          "answer": "$\\text{half-life} = 6\\ \\text{hours}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "10 - 4",
+            "unit": "hours"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-table-late-start",
+          "prompt": "A student records the count rate from a source, with background already removed. Time since the source arrived / hours: 3, 4, 7, 10, 15. Count rate / counts per minute: 880, 740, 440, 262, 110. Determine the source's half-life.",
+          "hint": "Find two rows where one count rate is half the other, then work out the time between them.",
+          "options": [
+            {
+              "text": "$4\\ \\text{hours}$",
+              "correct": true
+            },
+            {
+              "text": "$7\\ \\text{hours}$",
+              "correct": false
+            },
+            {
+              "text": "$12\\ \\text{hours}$",
+              "correct": false
+            },
+            {
+              "text": "$6\\ \\text{hours}$",
+              "correct": false
+            }
+          ],
+          "explain": "880 halves to 440, which the table shows 7 hours after arrival, so one half-life lasts $7 - 3 = 4$ hours. Check: $880 \\to 440 \\to 220 \\to 110$ is 3 halvings in $15 - 3 = 12$ hours. The tempting 7 hours is the clock time, not the time taken; 12 hours treats that whole fall as one half-life, and 6 hours counts only 2 halvings.",
+          "verify": {
+            "kind": "exact",
+            "truth": "7 - 3",
+            "unit": "hours"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-minutes-hours",
+          "question": "An isotope has a half-life of 20 minutes. A sample contains 12.8 g of it. Calculate the mass of the isotope left after 2.0 hours.",
+          "steps": [
+            "Put both times in minutes: $2.0\\ \\text{h} = 120\\ \\text{min}$.",
+            "Number of half-lives: $\\frac{120}{20} = 6$.",
+            "Halve 6 times: $12.8 \\to 6.4 \\to 3.2 \\to 1.6 \\to 0.80 \\to 0.40 \\to 0.20$ g.",
+            "Check: $12.8 \\times \\frac{1}{64} = 0.20$. Dividing 2.0 by 20 would mix hours with minutes."
+          ],
+          "answer": "$\\text{mass left} = 0.20\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "12.8/2**(2.0*60/20)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-earlier-rate",
+          "prompt": "A sample's count rate is now $150\\ \\text{counts/minute}$. The isotope's half-life is 15 minutes. What was the count rate 45 minutes ago?",
+          "hint": "Run the halving chain backwards in time.",
+          "options": [
+            {
+              "text": "$1200\\ \\text{counts/minute}$",
+              "correct": true
+            },
+            {
+              "text": "$450\\ \\text{counts/minute}$",
+              "correct": false
+            },
+            {
+              "text": "$600\\ \\text{counts/minute}$",
+              "correct": false
+            },
+            {
+              "text": "$18.75\\ \\text{counts/minute}$",
+              "correct": false
+            }
+          ],
+          "explain": "45 minutes is 3 half-lives. Going back, the rate doubles each time: $150 \\to 300 \\to 600 \\to 1200$. The tempting $18.75$ halves forwards in time instead; $450$ multiplies by 3, and $600$ stops one doubling short.",
+          "verify": {
+            "kind": "exact",
+            "truth": "150*2**(45/15)",
+            "unit": "counts/minute"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-time-to-fraction",
+          "prompt": "A tracer isotope has a half-life of $8.0\\ \\text{days}$. How long does it take until only $6.25\\%$ of its nuclei are still undecayed?",
+          "hint": "Turn the percentage into a fraction, then count how many halvings from 100% reach it.",
+          "options": [
+            {
+              "text": "$32\\ \\text{days}$",
+              "correct": true
+            },
+            {
+              "text": "$128\\ \\text{days}$",
+              "correct": false
+            },
+            {
+              "text": "$24\\ \\text{days}$",
+              "correct": false
+            },
+            {
+              "text": "$50\\ \\text{days}$",
+              "correct": false
+            }
+          ],
+          "explain": "$6.25\\% = \\frac{1}{16}$, and $100\\% \\to 50\\% \\to 25\\% \\to 12.5\\% \\to 6.25\\%$ is 4 halvings. So the time is $4 \\times 8.0 = 32$ days. $128$ days multiplies by 16, the size of the fraction, not by the 4 halvings; $24$ days stops at $12.5\\%$; $50$ days multiplies the half-life by 6.25.",
+          "verify": {
+            "kind": "exact",
+            "truth": "8.0*log(100/6.25, 2)",
+            "unit": "days"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In \"Calculate\" questions, write the number of half-lives and the halving chain before the answer. Those lines show your method even if the final value slips."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Half-life of a particular isotope: the time taken for half of its nuclei in any sample to decay. Sample size does not change it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "After 1, 2, 3 and 4 half-lives, $\\tfrac{1}{2}$, $\\tfrac{1}{4}$, $\\tfrac{1}{8}$ and $\\tfrac{1}{16}$ of the undecayed nuclei remain. The mass of the isotope and its count rate (with background radiation left out) fall in the same way."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Number of half-lives = time ÷ half-life, with both in the same unit. Count the arrows in a halving chain, not the values."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "From a decay curve or table (background left out): halve a value, find the time it is reached, and subtract the starting time; confirm with another halving."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking a sample is all gone after two half-lives. Each half-life halves what is left, so a quarter is still undecayed.",
+    "Reading the time at the wrong value on a decay curve. Work out half the starting value exactly, then read across from it.",
+    "Forgetting to subtract the starting time when a halving begins part-way along a curve or table.",
+    "Halving one time too few or too many. Find the number of half-lives first, then draw that many arrows.",
+    "Mixing units, such as a half-life in minutes with a time in hours. Convert first."
+  ],
+  "examTips": [
+    "\"Define\" half-life with every part: the time taken, half the nuclei, a particular isotope. \"The time for the substance to halve\" is too vague.",
+    "Paper 1/2 options often include the time to a quarter or an eighth. Check that you divided the total time by the number of halvings."
+  ],
+  "readingMinutes": 15
+}

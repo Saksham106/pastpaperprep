@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P2.1.3",
+  "slug": "pressure-changes",
+  "title": "Pressure changes",
+  "level": "Extended",
+  "topic": 33,
+  "summary": "Trap a fixed mass of gas and you can raise its [[gas-pressure|gas pressure]] in two ways: heat it without letting it expand, or squeeze it into less space without letting it warm up. Both make the particles hit the walls more often, and heating also makes every hit harder. Exam questions want each change explained step by step, in terms of particles.",
+  "goals": [
+    {
+      "text": "Use particles to explain why a fixed mass of gas held at constant volume gains [[pressure|pressure]] when heated and loses it when cooled.",
+      "bullets": [
+        "P2.1.3-1"
+      ]
+    },
+    {
+      "text": "Use particles to explain why a fixed mass of gas at constant temperature gains pressure when squeezed into less space and loses it when allowed to expand.",
+      "bullets": [
+        "P2.1.3-1"
+      ]
+    },
+    {
+      "text": "Work back from a description of the collisions to the change that caused it.",
+      "bullets": [
+        "P2.1.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P2.1.2",
+    "C1.1",
+    "P1.7"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "gas pressure and temperature",
+    "why squeezing a gas raises its pressure",
+    "pressure of a fixed mass of gas",
+    "heating a gas in a sealed container",
+    "gas pressure explained with particles"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cooled-gas-speed",
+      "prompt": "A gas cools from $50\\ °\\text{C}$ to $10\\ °\\text{C}$. What happens to the average speed of its particles?",
+      "hint": "Recall how temperature and particle motion are linked.",
+      "options": [
+        {
+          "text": "it decreases",
+          "correct": true
+        },
+        {
+          "text": "it increases",
+          "correct": false
+        },
+        {
+          "text": "it stays the same",
+          "correct": false
+        },
+        {
+          "text": "it falls to zero",
+          "correct": false
+        }
+      ],
+      "explain": "A lower temperature means slower particles on average. They don't stop: at $10\\ °\\text{C}$ air particles still move very fast. Revise it in {{lesson:P2.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it decreases"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-fixed-mass-squeezed",
+      "prompt": "A fixed mass of air is squeezed into half its original space. What happens to the number of air particles in it?",
+      "hint": "Think about what \"fixed mass\" says about gas getting in or out.",
+      "options": [
+        {
+          "text": "it stays the same",
+          "correct": true
+        },
+        {
+          "text": "it halves",
+          "correct": false
+        },
+        {
+          "text": "it doubles",
+          "correct": false
+        }
+      ],
+      "explain": "A fixed mass means no gas enters or leaves, so the number of particles can't change; the same particles are just packed closer. Picking \"doubles\" confuses the number of particles with how crowded they are. Revise it in {{lesson:C1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it stays the same"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heating",
+      "heading": "(a) Heating at constant volume",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Recall from {{lesson:P2.1.2}}: gas particles move fast at random and keep hitting the walls of their container. Each hit pushes on the wall, and the total push on each unit area is the [[gas-pressure|gas pressure]]."
+        },
+        {
+          "type": "text",
+          "text": "So the pressure goes up if the hits come more often, or if each hit is harder. Every explanation in this lesson comes back to those two ideas."
+        },
+        {
+          "type": "text",
+          "text": "Here the gas is a fixed mass (none gets in or out) in a rigid, sealed container, so its volume can't change. Heat it, and its particles move faster on average."
+        },
+        {
+          "type": "text",
+          "text": "Faster particles cross the container in less time, so they reach the walls more often. Each one also strikes harder, pushing on the wall with a bigger force. More frequent, harder hits mean a bigger force on each unit area: the pressure rises."
+        },
+        {
+          "type": "text",
+          "text": "Cooling does the reverse: slower particles reach the walls less frequently and strike them more gently, so the pressure falls. Throughout, the number of particles and their average spacing don't change."
+        },
+        {
+          "type": "example",
+          "id": "ex-tyre-after-drive",
+          "question": "After a long motorway drive, the air in a car tyre is warmer than when the car set off. The tyre's volume hardly changes and no air escapes. Explain, in terms of particles, why the air pressure in the tyre is now higher.",
+          "steps": [
+            "Name what is fixed: the mass of air and, almost, the volume.",
+            "Link the higher temperature to the particles' average speed.",
+            "Give both effects on the collisions with the tyre walls, then the pressure."
+          ],
+          "answer": "The mass and volume of the air stay the same, but its temperature has risen. So the air particles move faster on average. They hit the inside walls of the tyre more often. Each collision is also harder, exerting a greater force. So the force on each unit area of the tyre wall is greater, and the pressure is higher.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same mass and volume; higher temperature; faster on average; more frequent and harder collisions with the walls; more force per unit area; higher pressure",
+            "requires": [
+              "faster on average",
+              [
+                "more often",
+                "more frequently"
+              ],
+              [
+                "harder",
+                "greater force"
+              ],
+              "unit area",
+              [
+                "pressure is higher",
+                "pressure increases"
+              ]
+            ],
+            "forbids": [
+              "particles expand",
+              "particles get bigger",
+              "more particles",
+              "collide with each other"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paint-tin-same",
+          "prompt": "An empty steel paint tin, sealed with its lid, holds only air. It is left on a sunny windowsill and warms up. Which of these stays the same for the air inside?",
+          "hint": "List what a rigid, sealed container fixes, then what warming changes.",
+          "options": [
+            {
+              "text": "the average spacing of its particles",
+              "correct": true
+            },
+            {
+              "text": "the average speed of its particles",
+              "correct": false
+            },
+            {
+              "text": "how often its particles hit the walls",
+              "correct": false
+            },
+            {
+              "text": "the force of each hit on the walls",
+              "correct": false
+            }
+          ],
+          "explain": "The tin is rigid and sealed, so the same particles fill the same space and their average spacing can't change. Warming raises their average speed, so their hits on the walls become more frequent and harder. Picking \"how often\" misses that faster particles reach the walls sooner.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the average spacing of its particles"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tank-gauge-night",
+          "prompt": "A rigid steel tank of nitrogen stands outdoors. Its pressure gauge reads $240\\ \\text{kPa}$ at 3 p.m. and $215\\ \\text{kPa}$ at 5 a.m. the next morning. No gas entered or left. Which describes the nitrogen particles at 5 a.m., compared with 3 p.m.?",
+          "hint": "Decide what the rigid tank keeps constant, then what must have changed to lower the pressure.",
+          "options": [
+            {
+              "text": "they hit the walls less often, and each hit is gentler",
+              "correct": true
+            },
+            {
+              "text": "they hit the walls less often, but each hit is just as hard",
+              "correct": false
+            },
+            {
+              "text": "they hit the walls just as often, but each hit is gentler",
+              "correct": false
+            },
+            {
+              "text": "they crowd closer, so they strike the walls more often",
+              "correct": false
+            }
+          ],
+          "explain": "The tank is rigid and sealed, so only a fall in temperature overnight can lower the pressure. The particles slow down, so they reach the walls less often and strike them more gently. \"Just as hard\" would need an unchanged speed, as when a gas expands at constant temperature, and the tank can't expand. \"Just as often\" forgets that slower particles take longer to cross the tank.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they hit the walls less often, and each hit is gentler"
+          }
+        }
+      ]
+    },
+    {
+      "id": "squeezing",
+      "heading": "(b) Changing the volume at constant temperature",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now keep the temperature the same and change the volume instead, for example by moving a piston slowly so the gas doesn't warm up. The average speed of the particles is unchanged, which means each hit on a wall is no harder than before."
+        },
+        {
+          "type": "text",
+          "text": "Squeeze the gas into a smaller volume. The same particles now share less space: each makes shorter trips between walls, and more of them are near each part of the wall. They hit the walls more often, so the force on each unit area rises and the pressure increases."
+        },
+        {
+          "type": "text",
+          "text": "Give the gas a larger volume instead and every step runs backwards, so the pressure falls. Chemistry's {{lesson:C1.1}} looks at the same gas the other way round, as a change of volume when the pressure on it changes."
+        },
+        {
+          "type": "figure",
+          "id": "P2-1-3-two-changes",
+          "alt": "Three piston-and-cylinder sketches containing an identical set of eight particles. Start: the full volume, with short arrows on the particles. Heated with the piston fixed: the same volume, with longer arrows, labelled faster particles, harder and more frequent hits. Squeezed at the same temperature: the piston pushed in to half the volume, the eight particles crowded together with arrows as short as at the start, labelled same speed, half the space, more frequent hits.",
+          "caption": "Heating speeds the particles up; squeezing only crowds them."
+        },
+        {
+          "type": "mistake",
+          "text": "Claiming that squeezing a gas slowly makes its particles faster. If the temperature is steady, their average speed is steady too; what rises is the number of hits on the walls each second."
+        },
+        {
+          "type": "example",
+          "id": "ex-bottle-squeeze",
+          "question": "The cap is screwed tightly onto an empty plastic drinks bottle. A student squeezes the bottle slowly, so the air inside stays at room temperature. It gets harder and harder to squeeze. Explain this in terms of particles.",
+          "steps": [
+            "Say what stays the same: the temperature, so the particles' average speed.",
+            "Say what changes: the volume of the air.",
+            "Link the smaller volume to how often the particles hit the walls, then to the pressure pushing back on the student's hands."
+          ],
+          "answer": "The temperature stays the same, so the average speed of the air particles does not change. Squeezing makes the volume of the air smaller, so the same particles are crowded into less space. They hit the inside walls of the bottle more often. So the force on each unit area of the walls rises, and the pressure increases. The greater pressure pushes back harder on the student's hands.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same temperature so same average speed; smaller volume; walls hit more often; more force per unit area; pressure increases",
+            "requires": [
+              "average speed",
+              "does not change",
+              [
+                "volume of the air smaller",
+                "smaller volume"
+              ],
+              [
+                "more often",
+                "more frequently"
+              ],
+              "unit area",
+              "pressure increases"
+            ],
+            "forbids": [
+              "move faster",
+              "faster on average",
+              "particles get smaller",
+              "fewer particles"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-pressure-falls",
+          "prompt": "A sealed sample of gas, with nothing added or removed, drops in pressure, but its particles hit the walls just as hard as before, on average. What change was made?",
+          "hint": "Decide first whether the particles' average speed changed.",
+          "options": [
+            {
+              "text": "the volume was increased at constant temperature",
+              "correct": true
+            },
+            {
+              "text": "the gas was cooled at constant volume",
+              "correct": false
+            },
+            {
+              "text": "the volume was decreased at constant temperature",
+              "correct": false
+            },
+            {
+              "text": "the gas was heated at constant volume",
+              "correct": false
+            }
+          ],
+          "explain": "Hits just as hard mean the same average speed, so the temperature didn't change. At the same speed the pressure falls only if the walls are hit less often, which happens when the gas has more room. Cooling would lower the pressure too, but it would also make each hit gentler.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the volume was increased at constant temperature"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pouch-on-plane",
+          "prompt": "A sealed foil pouch of snacks is carried onto a plane. At cruising height the cabin air pressure is lower, and the pouch swells. The cabin stays at the same temperature. Compared with before take-off, how do the air particles inside hit the pouch walls?",
+          "hint": "Fix the speed first from the temperature, then think about the extra room.",
+          "options": [
+            {
+              "text": "just as hard, but less often",
+              "correct": true
+            },
+            {
+              "text": "harder and more often",
+              "correct": false
+            },
+            {
+              "text": "less hard and less often",
+              "correct": false
+            },
+            {
+              "text": "just as hard, but more often",
+              "correct": false
+            }
+          ],
+          "explain": "The temperature is unchanged, so the particles' average speed and the force of each hit are unchanged. The pouch now holds a bigger volume, so each particle travels further between hits and the walls are hit less often. \"Less hard and less often\" is what cooling would do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "just as hard, but less often"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fixed mass of gas, volume kept constant: heating raises the particles' average speed, so their hits on the walls are more frequent and harder and the pressure rises. Cooling lowers the pressure."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fixed mass of gas, temperature kept constant: the particles' average speed doesn't change. In a smaller volume their hits on the walls are more frequent, so the pressure rises; in a larger volume it falls."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Explaining the pressure rise with particles colliding with each other. Only hits on the walls push on the walls.",
+    "Saying the particles expand when the gas is heated. They stay the same size and move faster.",
+    "Giving only \"more collisions\" for heating at constant volume. Each collision is harder too, and a full answer needs both."
+  ],
+  "examTips": [
+    "\"Explain\" a pressure change as a chain: what is kept constant, what happens to the particles' average speed, how often and how hard they hit the walls, then the pressure.",
+    "Write \"collide with the walls\", not just \"collide\": collisions between particles don't push on the container."
+  ],
+  "readingMinutes": 13
+}

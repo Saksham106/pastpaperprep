@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.3",
+  "slug": "mass-and-weight",
+  "title": "Mass and weight",
+  "level": "Core",
+  "topic": 32,
+  "summary": "Your [[mass|mass]], in kilograms, counts the matter you are made of. Your [[weight|weight]], in newtons, is how hard gravity pulls on that matter. The [[gravitational-field-strength|gravitational field strength]] $g$ is the pull on each kilogram, about $9.8\\ \\text{N/kg}$ at the Earth's surface, so $W = mg$. Extended students also learn that weight comes from the field around a planet, and that $g$ equals the acceleration of free fall.",
+  "goals": [
+    {
+      "text": "State what mass and weight are, and the unit each one is measured in.",
+      "bullets": [
+        "P1.3-1",
+        "P1.3-2"
+      ]
+    },
+    {
+      "text": "Define gravitational field strength and use $g = \\frac{W}{m}$ to find a weight, a mass or $g$ itself.",
+      "bullets": [
+        "P1.3-3"
+      ]
+    },
+    {
+      "text": "Describe weight as a gravitational field acting on a mass, and use this to find weights where $g$ is different.",
+      "bullets": [
+        "P1.3-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use the fact that gravitational field strength and the acceleration of free fall are the same quantity.",
+      "bullets": [
+        "P1.3-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "mass vs weight",
+    "W = mg",
+    "what is g in physics",
+    "newtons per kilogram",
+    "weight on another planet",
+    "is weight measured in kg"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-stone-from-bridge",
+      "prompt": "A stone is dropped from a bridge. Its speed keeps rising as it falls towards the river. Which word describes its motion?",
+      "hint": "Ask whether the speed is going up, going down or staying the same.",
+      "options": [
+        {
+          "text": "accelerating",
+          "correct": true
+        },
+        {
+          "text": "decelerating",
+          "correct": false
+        },
+        {
+          "text": "moving at a constant speed",
+          "correct": false
+        }
+      ],
+      "explain": "An object whose speed is increasing is accelerating. Decelerating means the speed is falling, and constant speed means it does not change. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "accelerating"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-grams-to-kilograms",
+      "prompt": "A packet of seeds has a mass of $640\\ \\text{g}$. What is this mass in kilograms? Give 2 significant figures.",
+      "hint": "Recall how many grams make one kilogram.",
+      "answer": {
+        "value": 0.64,
+        "tolerance": 0
+      },
+      "explain": "There are $1000\\ \\text{g}$ in $1\\ \\text{kg}$, so divide by 1000: $640\\ \\text{g} = 0.64\\ \\text{kg}$. Multiplying instead gives $640\\ 000$, far too big.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "640/1000",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "mass-and-weight",
+      "heading": "Mass and weight are different quantities",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lift a packed suitcase and you notice two things. There is a lot of stuff inside it, and the Earth pulls it down hard. Physics gives these two ideas separate names and separate units."
+        },
+        {
+          "type": "definition",
+          "term": "mass",
+          "statement": "[[mass|Mass]] measures how much matter an object contains. Its unit is the kilogram (kg); small masses are often given in grams (g).",
+          "plain": "The amount of stuff the object is made of."
+        },
+        {
+          "type": "text",
+          "text": "Mass changes only when matter is added or taken away. Carrying an object to another room, or turning it upside down, leaves its mass exactly as it was."
+        },
+        {
+          "type": "definition",
+          "term": "weight",
+          "statement": "[[weight|Weight]] is the force with which gravity pulls an object, and it acts because the object has mass. Being a force, it is given in newtons (N).",
+          "plain": "How hard gravity pulls the object down."
+        },
+        {
+          "type": "text",
+          "text": "On Earth, weight points down towards the middle of the planet. To find a mass, use a balance, which reads in g or kg. To find a weight, hang the object from a [[force|force]] meter (newton meter), which reads in N."
+        },
+        {
+          "type": "example",
+          "id": "ex-feathers-and-dumbbell",
+          "question": "A bag holding $2.0\\ \\text{kg}$ of feathers and a $2.0\\ \\text{kg}$ iron dumbbell rest side by side on a shelf. The bag is far bigger. Compare the masses and the weights of the two objects, and explain your answers.",
+          "steps": [
+            "Mass: compare how much matter each object holds.",
+            "Weight: say what weight is, then whether gravity pulls harder on either one.",
+            "Size: say which quantity the bag's bigger size really tells you about."
+          ],
+          "answer": "The two objects have the same mass, because each holds $2.0\\ \\text{kg}$ of matter. Weight is the gravitational force on an object's mass. Both objects are in the same place, so gravity pulls equally on their equal masses and they have the same weight. The feathers only take up more space: they have a larger volume, not a larger mass.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same mass (same amount of matter); weight is the gravitational force on the mass; same place so same weight; the bag has a bigger volume, not more mass",
+            "requires": [
+              [
+                "same mass"
+              ],
+              [
+                "matter"
+              ],
+              [
+                "gravitational force"
+              ],
+              [
+                "same weight"
+              ],
+              [
+                "volume"
+              ]
+            ],
+            "forbids": [
+              "dumbbell has more mass",
+              "feathers have less mass",
+              "weight is measured in kilograms"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Judging mass by size. Mass is the matter inside, not the space taken up, so a large, airy object can have less mass than a small, solid one."
+        },
+        {
+          "type": "check",
+          "id": "check-ice-cube-melts",
+          "prompt": "An ice cube of mass $25\\ \\text{g}$ is sealed in a plastic bag and left in a warm room until all the ice has melted. How does the mass of the water in the bag compare with the mass of the ice?",
+          "hint": "Think about what melting changes, and whether anything can get into or out of a sealed bag.",
+          "options": [
+            {
+              "text": "the same as the ice, because the bag still holds the original matter",
+              "correct": true
+            },
+            {
+              "text": "less than the ice, because the water takes up less space than the ice did",
+              "correct": false
+            },
+            {
+              "text": "more than the ice, because liquid water is heavier than solid ice",
+              "correct": false
+            }
+          ],
+          "explain": "Melting changes the state, not the amount of matter, and the bag is sealed, so the mass stays at $25\\ \\text{g}$. The water does fill slightly less space, but that is a smaller volume, not a smaller mass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the same as the ice, because the bag still holds the original matter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-strength",
+      "heading": "Gravitational field strength",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hang a $1\\ \\text{kg}$ bag of sugar from a force meter near the ground and it reads close to $9.8\\ \\text{N}$. A $2\\ \\text{kg}$ bag reads about twice as much. Gravity pulls on each kilogram with the same force, so weight goes up in step with mass."
+        },
+        {
+          "type": "definition",
+          "term": "gravitational field strength",
+          "statement": "[[gravitational-field-strength|Gravitational field strength]], $g$, is the gravitational force acting on each unit of mass. It is measured in N/kg (newtons per kilogram).",
+          "plain": "The number of newtons of gravity pulling on every kilogram."
+        },
+        {
+          "type": "formula",
+          "tex": "g = \\frac{W}{m}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In this equation $W$ is the weight in N and $m$ is the mass in kg. To find a weight, rearrange it to $W = mg$. To find a mass, use $m = \\frac{W}{g}$."
+        },
+        {
+          "type": "text",
+          "text": "Close to the Earth's surface, $g$ is about $9.8\\ \\text{N/kg}$. Some exam questions round it to $10\\ \\text{N/kg}$, so always use the value the question gives you."
+        },
+        {
+          "type": "example",
+          "id": "ex-brass-mass-g",
+          "question": "In the laboratory, a student hangs a $0.600\\ \\text{kg}$ brass mass from a force meter. The meter reads $5.9\\ \\text{N}$. Calculate the gravitational field strength in the laboratory, to 2 significant figures.",
+          "steps": [
+            "The force meter reads the weight, so $W = 5.9\\ \\text{N}$ and $m = 0.600\\ \\text{kg}$.",
+            "Write the equation: $g = \\frac{W}{m}$.",
+            "Substitute: $g = \\frac{5.9}{0.600} = 9.833\\ldots\\ \\text{N/kg}$.",
+            "Round to 2 significant figures. The result matches the usual value near the Earth's surface."
+          ],
+          "answer": "$g \\approx 9.8\\ \\text{N/kg}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "5.9/0.600",
+            "sf": 2,
+            "unit": "N/kg"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-letter-mass-grams",
+          "question": "A letter is hung from a small force meter at a post office, which reads $0.47\\ \\text{N}$. Taking $g = 9.8\\ \\text{N/kg}$, calculate the mass of the letter in grams, to 2 significant figures.",
+          "steps": [
+            "Rearrange $g = \\frac{W}{m}$ for the mass: $m = \\frac{W}{g}$.",
+            "Substitute: $m = \\frac{0.47}{9.8} = 0.04796\\ldots\\ \\text{kg}$.",
+            "The question asks for grams, so multiply by 1000: $47.96\\ldots\\ \\text{g}$.",
+            "Round to 2 significant figures. Check: $0.048 \\times 9.8 \\approx 0.47\\ \\text{N}$."
+          ],
+          "answer": "$m \\approx 48\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.47/9.8*1000",
+            "sf": 2,
+            "unit": "g"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Putting grams straight into $W = mg$. A $300\\ \\text{g}$ object has $m = 0.300\\ \\text{kg}$; using $300$ makes its weight 1000 times too big."
+        },
+        {
+          "type": "check",
+          "id": "check-juice-multipack",
+          "prompt": "A multipack of juice cartons is $5.4\\ \\text{kg}$. Taking $g = 9.8\\ \\text{N/kg}$, calculate its weight in N to 2 significant figures.",
+          "hint": "Choose the rearranged form of $g = \\frac{W}{m}$ that gives a weight.",
+          "answer": {
+            "value": 53,
+            "tolerance": 0
+          },
+          "explain": "$W = mg = 5.4 \\times 9.8 = 52.92 \\approx 53\\ \\text{N}$. Dividing, $5.4 \\div 9.8 = 0.55$, would be far too small for several kilograms of juice.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5.4*9.8",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-greatest-weight",
+          "prompt": "Near the Earth's surface, $g = 9.8\\ \\text{N/kg}$. Which of these objects has the greatest weight?",
+          "hint": "Change every value into newtons before you compare them.",
+          "options": [
+            {
+              "text": "a tin of paint, mass 2.1 kg",
+              "correct": true
+            },
+            {
+              "text": "a bag of compost, weight 19 N",
+              "correct": false
+            },
+            {
+              "text": "a pile of books, mass 1900 g",
+              "correct": false
+            }
+          ],
+          "explain": "Paint: $2.1 \\times 9.8 = 20.6\\ \\text{N}$. Books: $1.9 \\times 9.8 = 18.6\\ \\text{N}$. Compost: $19\\ \\text{N}$. Picking the books compares 1900 with the other numbers without changing units; picking the compost compares a weight with a mass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a tin of paint, mass 2.1 kg"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-force-meter-odd-reading",
+          "prompt": "In the laboratory, where $g = 9.8\\ \\text{N/kg}$, a student hangs four masses in turn from a force meter and records each reading to the nearest $0.1\\ \\text{N}$: $200\\ \\text{g}$ reads $2.0\\ \\text{N}$, $350\\ \\text{g}$ reads $3.4\\ \\text{N}$, $500\\ \\text{g}$ reads $4.0\\ \\text{N}$ and $650\\ \\text{g}$ reads $6.4\\ \\text{N}$. Which reading does not fit the pattern and should be taken again?",
+          "hint": "Work out the weight each mass should have, then compare it with the reading.",
+          "options": [
+            {
+              "text": "the reading for the 350 g mass",
+              "correct": false
+            },
+            {
+              "text": "the reading for the 500 g mass",
+              "correct": true
+            },
+            {
+              "text": "the reading for the 650 g mass",
+              "correct": false
+            }
+          ],
+          "explain": "$W = mg$ gives $0.350 \\times 9.8 = 3.43$, $0.500 \\times 9.8 = 4.90$ and $0.650 \\times 9.8 = 6.37\\ \\text{N}$. The $3.4$ and $6.4$ readings match to the nearest $0.1\\ \\text{N}$, but $4.0\\ \\text{N}$ is about $0.9\\ \\text{N}$ short. Picking $350$ or $650\\ \\text{g}$ comes from using $g = 10$ and expecting exactly $3.5$ and $6.5\\ \\text{N}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reading for the 500 g mass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight-and-field",
+      "heading": "Weight is a field acting on a mass",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gravitational field is the region around a planet, moon or star where any mass feels a pull. An object's weight is that field acting on the object's mass. The stronger the field at a place, the bigger the force on every kilogram there."
+        },
+        {
+          "type": "text",
+          "text": "So $W = mg$ has two parts. The mass belongs to the object and goes wherever it goes. The field strength belongs to the place. On the Moon, where $g$ is about $1.6\\ \\text{N/kg}$, an object keeps all its mass but weighs about a sixth of its Earth weight."
+        },
+        {
+          "type": "text",
+          "text": "Mass is a [[scalar|scalar]]: it has a size only. Weight and $g$ are [[vector|vectors]]: each has a size and a direction, which points towards the centre of the planet or moon."
+        },
+        {
+          "type": "text",
+          "text": "Drop an object where there is no air resistance, and its weight is the only force on it. Every kilogram is pulled by $g$ newtons, so heavy and light objects speed up at the same rate. That rate is the [[acceleration|acceleration]] of free fall from {{lesson:P1.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Gravitational field strength and the acceleration of free fall are the same quantity in equivalent units. A force of $1\\ \\text{N}$ gives $1\\ \\text{kg}$ an acceleration of $1\\ \\text{m/s}^2$, so $1\\ \\text{N/kg} = 1\\ \\text{m/s}^2$. Near the Earth, $9.8\\ \\text{N/kg}$ means falling objects gain $9.8\\ \\text{m/s}$ of speed every second."
+        },
+        {
+          "type": "example",
+          "id": "ex-titan-lander",
+          "question": "A lander on Titan, Saturn's largest moon, carries a $2.50\\ \\text{kg}$ test mass. Hung from a force meter on Titan's surface, the test mass reads $3.38\\ \\text{N}$. The lander's mass is $285\\ \\text{kg}$. Calculate the lander's weight on Titan, to 3 significant figures.",
+          "steps": [
+            "Find the field strength on Titan from the test mass: $g = \\frac{W}{m} = \\frac{3.38}{2.50} = 1.352\\ \\text{N/kg}$.",
+            "The lander's mass does not depend on where it is: $m = 285\\ \\text{kg}$ on Titan too.",
+            "Use $W = mg = 285 \\times 1.352 = 385.32\\ \\text{N}$.",
+            "Round to 3 significant figures. On Earth the same lander weighs $285 \\times 9.8 \\approx 2790\\ \\text{N}$: the field changed, the mass did not."
+          ],
+          "answer": "$W \\approx 385\\ \\text{N}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "285*3.38/2.50",
+            "sf": 3,
+            "unit": "N"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying an astronaut has less mass on the Moon. The amount of matter is unchanged; only the weight is smaller, because the Moon's field is weaker."
+        },
+        {
+          "type": "check",
+          "id": "check-airless-moon-rock",
+          "prompt": "On an airless moon, a $4.0\\ \\text{kg}$ rock hangs from a force meter that reads $5.2\\ \\text{N}$. The rock is then dropped. What is its acceleration as it falls, in m/s²? Give 2 significant figures.",
+          "hint": "Work out the field strength first, then decide what it is equal to.",
+          "answer": {
+            "value": 1.3,
+            "tolerance": 0
+          },
+          "explain": "$g = \\frac{5.2}{4.0} = 1.3\\ \\text{N/kg}$, and the acceleration of free fall equals $g$, so $1.3\\ \\text{m/s}^2$. Dividing the other way gives $0.77$, and using Earth's $9.8$ ignores the moon's weaker field.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5.2/4.0",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-rocks-mars",
+          "prompt": "On Mars, rock A has a mass of $2.0\\ \\text{kg}$ and rock B a mass of $6.0\\ \\text{kg}$. Both are dropped from the same height, and the thin air has too little effect to matter. Which statement is correct?",
+          "hint": "Use $W = mg$ for the weights, and the link between $g$ and free fall for the motion.",
+          "options": [
+            {
+              "text": "B's weight is three times A's, and the two rocks fall with equal acceleration",
+              "correct": true
+            },
+            {
+              "text": "B's weight is three times A's, so B falls with three times the acceleration",
+              "correct": false
+            },
+            {
+              "text": "the two weights are equal, because Mars pulls equally on every rock",
+              "correct": false
+            },
+            {
+              "text": "B falls faster, because a heavier rock feels a stronger field",
+              "correct": false
+            }
+          ],
+          "explain": "Both rocks are in the same field, so $W = mg$ makes B's weight three times A's. Each kilogram still gets the same pull, $g$, so both accelerate at $g$ and land together. Three times the force on three times the mass gives the same acceleration, not three times as much.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B's weight is three times A's, and the two rocks fall with equal acceleration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mass: how much matter an object contains, in kg or g. Only adding or removing matter changes it. Measure it with a balance."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Weight: the gravitational pull on an object, acting because it has mass. Being a force, it is in newtons (N), never kg. Measure it with a force meter."
+        },
+        {
+          "type": "formula",
+          "tex": "g = \\frac{W}{m} \\quad (g \\text{ in N/kg},\\ W \\text{ the weight in N},\\ m \\text{ the mass in kg})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gravitational field strength $g$ is the gravitational force per unit mass. Near the Earth's surface $g$ is about $9.8\\ \\text{N/kg}$, so there each kilogram has a weight of about $9.8\\ \\text{N}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "A gravitational field acting on a mass produces its weight, $W = mg$. Where $g$ differs (the Moon, another planet), the weight changes while the mass stays fixed. $g$ also equals the acceleration of free fall: close to the Earth, $9.8\\ \\text{N/kg}$ means $9.8\\ \\text{m/s}^2$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a weight in kilograms, as in \"the bag weighs 3 kg\". Kilograms measure mass; give a weight in newtons.",
+    "Multiplying by $g$ when the question wants a mass. To get from newtons to kilograms, divide: $m = \\frac{W}{g}$.",
+    "Leaving a mass in grams inside $W = mg$, or giving kilograms when the question asks for grams. Convert with $1\\ \\text{kg} = 1000\\ \\text{g}$.",
+    "Describing weight as \"how heavy something is\" without naming gravity. Weight is the gravitational force on the object.",
+    "Extended: thinking an object's mass changes on the Moon or another planet. Only its weight changes, because $g$ is different there."
+  ],
+  "examTips": [
+    "\"State\" what weight is by naming the gravitational force on the object; words like \"heaviness\" earn nothing.",
+    "\"Define\" wants words: $g$ is the gravitational force per unit mass. If you write $g = \\frac{W}{m}$ instead, say what $g$, $W$ and $m$ stand for.",
+    "\"Calculate\": show the equation, then the substituted values, then the result with a unit (N for a weight; kg or g for a mass)."
+  ],
+  "readingMinutes": 18
+}

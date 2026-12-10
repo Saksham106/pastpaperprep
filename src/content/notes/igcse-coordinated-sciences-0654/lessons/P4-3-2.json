@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.3.2",
+  "slug": "series-and-parallel-circuits",
+  "title": "Series and parallel circuits",
+  "level": "Core",
+  "topic": 35,
+  "summary": "Components joined end to end in one loop are in [[series-circuit|series]]: the same current passes through every one of them, and their [[resistance|resistances]] add up. Components on separate branches are in [[parallel-circuit|parallel]]: the current from the source divides between the branches, and the combined resistance goes down. That is why the lamps in a building are wired in parallel.",
+  "goals": [
+    {
+      "text": "Explain why every ammeter in a series loop shows the same reading, and use that fact in calculations.",
+      "bullets": [
+        "P4.3.2-1"
+      ]
+    },
+    {
+      "text": "Wire up a series or a parallel circuit from its diagram, placing each ammeter where it measures the current you want.",
+      "bullets": [
+        "P4.3.2-2"
+      ]
+    },
+    {
+      "text": "Add up the resistances of resistors joined in series to find their combined value.",
+      "bullets": [
+        "P4.3.2-3"
+      ]
+    },
+    {
+      "text": "Compare the source current with each branch current, and a parallel pair's combined resistance with each resistor; give the advantages of lamps wired in parallel.",
+      "bullets": [
+        "P4.3.2-4",
+        "P4.3.2-5",
+        "P4.3.2-6"
+      ]
+    },
+    {
+      "text": "Use the junction rule for currents, and the rules for p.d.s in series and in parallel, in calculations.",
+      "bullets": [
+        "P4.3.2-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Find the combined resistance of a parallel pair of resistors, and work back to a missing one.",
+      "bullets": [
+        "P4.3.2-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P4.2.2",
+    "P4.2.3",
+    "P4.2.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "series and parallel circuits",
+    "combined resistance",
+    "resistors in parallel calculation",
+    "current in a parallel circuit",
+    "why lamps are wired in parallel",
+    "current at a junction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-loop-broken",
+      "prompt": "A cell, a switch and a lamp are joined in a loop, and the lamp is lit. When the switch is opened, the lamp goes out at once. Why?",
+      "hint": "Think about the two things a current needs.",
+      "options": [
+        {
+          "text": "the open switch leaves a gap in the loop",
+          "correct": true
+        },
+        {
+          "text": "the open switch stores the charge the lamp needs",
+          "correct": false
+        },
+        {
+          "text": "the voltage of the cell falls to zero",
+          "correct": false
+        },
+        {
+          "text": "the current is used up before it reaches the lamp",
+          "correct": false
+        }
+      ],
+      "explain": "A current needs a source to push the charge and a complete loop. The cell can still push, but the open switch leaves a gap, so no charge flows anywhere in the loop. Revise it in {{lesson:P4.2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the open switch leaves a gap in the loop"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-current-from-r",
+      "prompt": "A $3.0\\ \\text{V}$ battery is connected across a $60\\ \\Omega$ resistor. What is the current in the resistor, in A? Give your answer to 2 significant figures.",
+      "hint": "Rearrange $R = \\frac{V}{I}$ to make $I$ the subject.",
+      "answer": {
+        "value": 0.05,
+        "tolerance": 0
+      },
+      "explain": "$I = \\frac{V}{R} = \\frac{3.0}{60} = 0.050\\ \\text{A}$. Multiplying instead gives $180$, which is far too large for a small battery. Revise it in {{lesson:P4.2.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3.0/60",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "series",
+      "heading": "Series circuits: one path",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[series-circuit|series circuit]], the components are connected end to end to make one loop. Charge leaving the source has a single route: through each component in turn and back again."
+        },
+        {
+          "type": "figure",
+          "id": "P4-3-2-series-loop",
+          "alt": "Circuit diagram of a single loop. A d.c. power supply and ammeter P are on the top wire, a motor is on the right-hand side, and a fixed resistor and ammeter Q are on the bottom wire. There are no junctions anywhere in the loop.",
+          "caption": "Wherever an ammeter goes in this loop, it shows the same reading."
+        },
+        {
+          "type": "result",
+          "statement": "A series circuit has one current: every point in the loop carries the same current.",
+          "why": "Components take energy from the charge, but the charge itself is not used up. With one route, the same amount of charge passes each point every second."
+        },
+        {
+          "type": "text",
+          "text": "So ammeters P and Q give equal readings, and an ammeter fitted between the motor and the resistor would agree with both. The motor spins and the resistor warms because energy is transferred, not because [[electric-current|current]] disappears."
+        },
+        {
+          "type": "text",
+          "text": "Chemistry meets the same rule in {{lesson:C4.1}}: an electrolysis cell in a series loop carries the same current as the wires joined to it, with ions carrying the charge through the electrolyte."
+        },
+        {
+          "type": "text",
+          "text": "To set up a circuit from its diagram (the symbols are in {{lesson:P4.3.1}}), begin at one terminal of the source. Trace the loop and connect each component in the order you meet it, until you arrive back at the other terminal."
+        },
+        {
+          "type": "text",
+          "text": "An ammeter goes into the loop like any other component. Add a voltmeter at the very end, with one lead on each side of the part it measures."
+        },
+        {
+          "type": "text",
+          "text": "The combined [[resistance|resistance]] of a group of resistors is the one resistance that could stand in for the whole group: the same source [[voltage|voltage]] would then drive the same current. In series the charge must get through every resistor in turn, so their resistances add up."
+        },
+        {
+          "type": "formula",
+          "tex": "R = R_1 + R_2 + R_3 + \\dots",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The total is always bigger than the largest resistor in the chain. Each extra resistor in series raises the combined resistance, so the same source then drives a smaller current."
+        },
+        {
+          "type": "example",
+          "id": "ex-heated-jacket",
+          "question": "A heated jacket has three heating panels joined in series: $2.6\\ \\Omega$ in the collar, $3.4\\ \\Omega$ in the back and $2.0\\ \\Omega$ in the front. They run from a $7.2\\ \\text{V}$ battery. Calculate (a) the combined resistance of the panels, in $\\Omega$, (b) the current in the back panel, in A.",
+          "steps": [
+            "(a) The panels are in series, so add their resistances: $R = 2.6 + 3.4 + 2.0 = 8.0\\ \\Omega$.",
+            "Sense check: $8.0\\ \\Omega$ is more than the largest panel, $3.4\\ \\Omega$, as a series total must be.",
+            "(b) Use $I = \\frac{V}{R}$ for the whole loop, with the battery's voltage and the combined resistance: $I = \\frac{7.2}{8.0} = 0.90\\ \\text{A}$.",
+            "There is one loop, so every panel carries this current, the back panel included."
+          ],
+          "answer": "$8.0 \\text{ and } 0.90$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[2.6 + 3.4 + 2.0, 7.2/(2.6 + 3.4 + 2.0)]"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Expecting the current to fall after each component. A component takes energy from the charge, but the charge carries on, so every part of a series loop has the same current."
+        },
+        {
+          "type": "check",
+          "id": "check-missing-resistor",
+          "prompt": "Three resistors are joined in series with a $9.0\\ \\text{V}$ battery, and the current is $0.075\\ \\text{A}$. Two of the resistors are $56\\ \\Omega$ and $22\\ \\Omega$. Calculate the resistance of the third resistor, in $\\Omega$, to 2 significant figures.",
+          "hint": "Find the combined resistance of the whole loop before you look at any one resistor.",
+          "answer": {
+            "value": 42,
+            "tolerance": 0
+          },
+          "explain": "Combined: $R = \\frac{9.0}{0.075} = 120\\ \\Omega$. The three resistances add up to this, so the third is $120 - 56 - 22 = 42\\ \\Omega$. Stopping at $120\\ \\Omega$ gives the whole chain, not the missing resistor.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9.0/0.075 - 56 - 22",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-resistor-voltage",
+          "prompt": "In the series circuit in the figure, ammeter P reads $0.45\\ \\text{A}$ and the resistor is $12\\ \\Omega$. What is the voltage across the resistor?",
+          "hint": "Decide what current passes through the resistor, then rearrange $R = \\frac{V}{I}$.",
+          "options": [
+            {
+              "text": "$5.4\\ \\text{V}$",
+              "correct": true
+            },
+            {
+              "text": "$2.7\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$27\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$0.038\\ \\text{V}$",
+              "correct": false
+            }
+          ],
+          "explain": "P is in the same single loop, so the resistor also carries $0.45\\ \\text{A}$: $V = IR = 0.45 \\times 12 = 5.4\\ \\text{V}$. Halving the current because the motor comes first gives $0.225 \\times 12 = 2.7\\ \\text{V}$. Dividing instead of multiplying gives $\\frac{12}{0.45} \\approx 27$ or $\\frac{0.45}{12} \\approx 0.038$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "0.45*12",
+            "unit": "V"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "heading": "Parallel circuits: branches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[parallel-circuit|parallel circuit]], components sit on separate branches. All the branches start at one junction and end at another, so charge arriving at the first junction can take any branch."
+        },
+        {
+          "type": "figure",
+          "id": "P4-3-2-parallel-branches",
+          "alt": "Circuit diagram. A battery of two cells and ammeter A1 are on the main wire. At junction X the wire divides into two branches, which meet again at junction Y. The upper branch has switch S1, a lamp and ammeter A2. The lower branch has switch S2, a motor and ammeter A3.",
+          "caption": "Each branch has its own switch and its own ammeter; A1 is on the main wire."
+        },
+        {
+          "type": "text",
+          "text": "With S1 and S2 both closed, the current from the battery divides at X. Part of it goes through the lamp and the rest through the motor; the two parts join again at Y and return to the battery."
+        },
+        {
+          "type": "result",
+          "statement": "In a parallel circuit with current in two or more branches, each branch carries only part of the source's current, so the source current is bigger than any single branch current.",
+          "why": "Every branch current comes out of the source current, which divides at the first junction."
+        },
+        {
+          "type": "text",
+          "text": "To build it, wire the main loop first: the battery, A1 and the wires out to X and Y. Then connect each branch between X and Y. A1 shows the current from the source; A2 or A3, inside a branch, shows only that branch's current."
+        },
+        {
+          "type": "result",
+          "statement": "Two resistors connected in parallel have a combined resistance smaller than that of either one alone.",
+          "why": "Adding the second branch opens another route for the charge, so the same source drives a larger current. A larger current from the same voltage means a smaller resistance, since $R = \\frac{V}{I}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallel-from-meters",
+          "question": "A $6.0\\ \\text{V}$ power supply is connected to resistor P alone, and an ammeter on the main wire reads $0.25\\ \\text{A}$. Resistor Q is then connected in parallel with P, and the same ammeter reads $0.40\\ \\text{A}$. Calculate (a) the resistance of P, in $\\Omega$, (b) the combined resistance of P and Q, in $\\Omega$.",
+          "steps": [
+            "(a) $R = \\frac{V}{I} = \\frac{6.0}{0.25} = 24\\ \\Omega$.",
+            "(b) The main-wire ammeter shows the current from the supply, so pair it with the supply's voltage: $R = \\frac{6.0}{0.40} = 15\\ \\Omega$.",
+            "Compare: $15\\ \\Omega$ is less than P's $24\\ \\Omega$. Q added a route, the supply current rose, and the combined resistance fell. It is below Q's own resistance too."
+          ],
+          "answer": "$24 \\text{ and } 15$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[6.0/0.25, 6.0/0.40]"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Adding the resistances of a parallel pair. Adding gives the series value; for two resistors in parallel the combined value must come out below the smaller resistor."
+        },
+        {
+          "type": "check",
+          "id": "check-need-lower",
+          "prompt": "A student needs a resistance of less than $47\\ \\Omega$. She has only a $47\\ \\Omega$ resistor and a $68\\ \\Omega$ resistor, and she must use both. What should she do?",
+          "hint": "Ask which arrangement gives the charge more than one route.",
+          "options": [
+            {
+              "text": "connect them in parallel",
+              "correct": true
+            },
+            {
+              "text": "connect them in series",
+              "correct": false
+            },
+            {
+              "text": "it cannot be done, as two resistors together always have more resistance",
+              "correct": false
+            }
+          ],
+          "explain": "In parallel the combined resistance is below the smaller resistor, $47\\ \\Omega$. In series it would be $47 + 68 = 115\\ \\Omega$, far more. Combining resistors only adds them up when they are in series.",
+          "verify": {
+            "kind": "choice",
+            "truth": "connect them in parallel"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sealed-box",
+          "prompt": "A sealed box has two terminals. Inside, a $39\\ \\Omega$ resistor and a $51\\ \\Omega$ resistor are joined to the terminals, either in series or in parallel. With a $3.6\\ \\text{V}$ battery across the terminals, an ammeter in series with the box reads $0.040\\ \\text{A}$. How are the two resistors joined?",
+          "hint": "Find the box's combined resistance from the meter readings, then compare it with the two resistors.",
+          "options": [
+            {
+              "text": "in series",
+              "correct": true
+            },
+            {
+              "text": "in parallel",
+              "correct": false
+            },
+            {
+              "text": "you cannot tell, because the battery alone sets the current",
+              "correct": false
+            }
+          ],
+          "explain": "Combined: $R = \\frac{3.6}{0.040} = 90\\ \\Omega$, which is $39 + 51$, the series total. In parallel the combined value would be below $39\\ \\Omega$, so the current would be more than $\\frac{3.6}{39} \\approx 0.092\\ \\text{A}$. Choosing parallel comes from adding a parallel pair's resistances. The current depends on the resistance as well as the battery, which is how you can tell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in series"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lantern-battery",
+          "prompt": "A camping lantern has two identical lamps connected in parallel across its battery. With both lamps on, the battery goes flat sooner than with one on. Which statement explains this?",
+          "hint": "Compare the current in the main wire with the current in one branch.",
+          "options": [
+            {
+              "text": "the battery supplies more current than either lamp takes",
+              "correct": true
+            },
+            {
+              "text": "each lamp takes more current than when it is on alone",
+              "correct": false
+            },
+            {
+              "text": "the current is used up twice, once in each lamp",
+              "correct": false
+            }
+          ],
+          "explain": "Both lamp currents come out of the battery's current, which is therefore bigger than either of them: more charge leaves the battery each second. Each lamp takes about the same current as it would alone, and no current is used up in a lamp.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the battery supplies more current than either lamp takes"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lighting circuits in homes and schools are wired in parallel. Each lamp sits on its own branch, so it can have its own switch and be turned on or off without affecting the rest. If one lamp's filament breaks, only its own branch is broken, and the other lamps stay lit."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Each branch also has the full supply p.d. across it (next section), so each lamp shines at full brightness however many others are on. Lamps in series share the supply's voltage, so each is dimmer."
+        },
+        {
+          "type": "example",
+          "id": "ex-shop-display",
+          "question": "A shop window display has six lamps joined in series to one supply. When one lamp's filament breaks, all six go out, and the owner cannot turn off a single lamp on its own. Explain why the series wiring causes both problems, and how wiring the lamps in parallel, each with its own switch, would solve them.",
+          "steps": [
+            "Start with the series loop: how many routes does the charge have?",
+            "A broken filament and an open switch both make a gap in that route.",
+            "Then describe the parallel version: one branch per lamp, each with its own switch."
+          ],
+          "answer": "In series there is only one path for the charge. A broken filament breaks that path, so there is no current anywhere and every lamp goes out. A switch in the loop also breaks the whole loop, so the lamps can only go on and off together. In parallel each lamp is on its own branch. A broken lamp breaks only its own branch, so the other lamps still have a complete path and stay lit. A switch in one branch controls just that lamp.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "series: one path, a break stops the current everywhere and one switch controls all; parallel: own branch each, others stay lit, own switch",
+            "requires": [
+              [
+                "one path"
+              ],
+              [
+                "no current"
+              ],
+              [
+                "own branch"
+              ],
+              [
+                "stay lit"
+              ],
+              [
+                "switch in one branch",
+                "own switch"
+              ]
+            ],
+            "forbids": [
+              "current is used up",
+              "uses up the current"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-switch-meters",
+          "prompt": "In the parallel circuit in the figure, S1 is closed and S2 is open. Which ammeters show a current?",
+          "hint": "Follow the charge from the battery: which branches have a complete route?",
+          "options": [
+            {
+              "text": "A1 and A2 only",
+              "correct": true
+            },
+            {
+              "text": "A2 only",
+              "correct": false
+            },
+            {
+              "text": "A1, A2 and A3",
+              "correct": false
+            },
+            {
+              "text": "A1 and A3 only",
+              "correct": false
+            }
+          ],
+          "explain": "S2 leaves a gap in the motor's branch, so A3 reads zero. The lamp's current passes through A2 and, on the main wire, through A1. Choosing A2 only forgets that the main wire carries every branch's current.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A1 and A2 only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "junctions-and-pds",
+      "heading": "Currents at junctions and p.d.s",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A junction is a point where three or more wires meet, such as X and Y in the parallel figure. Charge cannot pile up at a junction or vanish there."
+        },
+        {
+          "type": "result",
+          "statement": "At any junction, the total current flowing in equals the total current flowing out.",
+          "why": "Current is charge passing per second, and none of that charge collects at, or disappears from, the junction."
+        },
+        {
+          "type": "formula",
+          "tex": "I = I_1 + I_2",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here a current $I$ divides into branch currents $I_1$ and $I_2$. In the parallel figure, A1 reads the sum of A2 and A3."
+        },
+        {
+          "type": "result",
+          "statement": "Series: the total p.d. is the sum of the [[potential-difference|p.d.s]] across the individual components. Parallel: the p.d. across any one branch equals the p.d. across the whole parallel arrangement.",
+          "why": "Series components share the source's voltage between them ({{lesson:P4.2.3}}). Parallel branches all join the same two junctions, so each has the full p.d. between those points."
+        },
+        {
+          "type": "formula",
+          "tex": "V = V_1 + V_2",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-lamp-heater-branches",
+          "question": "A lamp and a small heater are connected in parallel, directly across a $12\\ \\text{V}$ supply. The ammeter on the main wire reads $2.2\\ \\text{A}$, and an ammeter in the heater's branch reads $1.6\\ \\text{A}$. Calculate (a) the current in the lamp, in A, (b) the p.d. across the lamp, in V, (c) the resistance of the lamp, in $\\Omega$.",
+          "steps": [
+            "(a) Current in equals current out at the junction: $2.2 = 1.6 + I_\\text{lamp}$, so $I_\\text{lamp} = 0.60\\ \\text{A}$.",
+            "(b) The pair is joined straight across the supply, and each branch has the p.d. of the whole arrangement: $12\\ \\text{V}$.",
+            "(c) $R = \\frac{V}{I} = \\frac{12}{0.60} = 20\\ \\Omega$, using the lamp's own p.d. and current."
+          ],
+          "answer": "$0.60, \\; 12 \\text{ and } 20$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[2.2 - 1.6, 12, 12/(2.2 - 1.6)]"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Splitting the p.d. between parallel branches as if they were in series. Each branch has the whole p.d. across the arrangement."
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-pd-series",
+          "level": "Extended",
+          "prompt": "A $4.5\\ \\text{V}$ battery drives $0.30\\ \\text{A}$ through a lamp in series with a $5.0\\ \\Omega$ resistor. Calculate the p.d. across the lamp, in V, to 2 significant figures.",
+          "hint": "Find the resistor's p.d. first, then use the rule for p.d.s in series.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Resistor: $V = IR = 0.30 \\times 5.0 = 1.5\\ \\text{V}$. The p.d.s add up to $4.5\\ \\text{V}$, so the lamp has $4.5 - 1.5 = 3.0\\ \\text{V}$. Giving $1.5\\ \\text{V}$ answers for the resistor, not the lamp.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4.5 - 0.30*5.0",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-branch-lamp-r",
+          "level": "Extended",
+          "prompt": "A $10\\ \\Omega$ resistor and a lamp are connected in parallel. A voltmeter across the resistor reads $2.4\\ \\text{V}$, and an ammeter in the lamp's branch reads $0.15\\ \\text{A}$. What is the resistance of the lamp?",
+          "hint": "Which p.d. does the lamp's branch have?",
+          "options": [
+            {
+              "text": "$16\\ \\Omega$",
+              "correct": true
+            },
+            {
+              "text": "$8.0\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$26\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$0.063\\ \\Omega$",
+              "correct": false
+            }
+          ],
+          "explain": "The lamp's branch has the same p.d. as the resistor's, $2.4\\ \\text{V}$, so $R = \\frac{2.4}{0.15} = 16\\ \\Omega$. Halving the p.d. as if in series gives $8.0\\ \\Omega$; adding the $10\\ \\Omega$ gives $26\\ \\Omega$; $\\frac{0.15}{2.4}$ gives $0.063$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2.4/0.15",
+            "unit": "Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel-resistance",
+      "heading": "Calculating resistance in parallel",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For two resistors $R_1$ and $R_2$ in parallel, the combined resistance $R$ comes from their reciprocals. Add $\\frac{1}{R_1}$ and $\\frac{1}{R_2}$: that sum is $\\frac{1}{R}$, so finish by taking its reciprocal."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For exactly two resistors this rearranges to $R = \\frac{R_1 R_2}{R_1 + R_2}$, product over sum, which makes a quick cross-check."
+        },
+        {
+          "type": "example",
+          "id": "ex-blanket-wires",
+          "question": "An electric blanket has two heating wires, of $48\\ \\Omega$ and $80\\ \\Omega$, connected in parallel. Calculate their combined resistance.",
+          "steps": [
+            "Write the equation: $\\frac{1}{R} = \\frac{1}{48} + \\frac{1}{80}$.",
+            "Add: $\\frac{1}{R} = 0.02083… + 0.0125 = 0.03333…$",
+            "Take the reciprocal: $R = \\frac{1}{0.03333…} = 30\\ \\Omega$.",
+            "Cross-check: $\\frac{48 \\times 80}{48 + 80} = \\frac{3840}{128} = 30\\ \\Omega$, and $30\\ \\Omega$ is below the smaller wire, $48\\ \\Omega$."
+          ],
+          "answer": "$R = 30\\ \\Omega$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1/(Rational(1, 48) + Rational(1, 80))",
+            "unit": "Ω"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Stopping once you have $\\frac{1}{R}$. An answer such as $0.033\\ \\Omega$ for two ordinary resistors means the final reciprocal is still missing."
+        },
+        {
+          "type": "check",
+          "id": "check-pair-18-27",
+          "level": "Extended",
+          "prompt": "Resistors of $18\\ \\Omega$ and $27\\ \\Omega$ are connected in parallel. Calculate their combined resistance, in $\\Omega$, to 3 significant figures.",
+          "hint": "Add the two reciprocals, then take the reciprocal of the sum.",
+          "answer": {
+            "value": 10.8,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{1}{R} = \\frac{1}{18} + \\frac{1}{27} = 0.09259…$, so $R = 10.8\\ \\Omega$. Product over sum agrees: $\\frac{18 \\times 27}{45} = 10.8\\ \\Omega$. Adding gives $45\\ \\Omega$, the series value.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1/(Rational(1, 18) + Rational(1, 27))",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-find-partner",
+          "level": "Extended",
+          "prompt": "An $84\\ \\Omega$ resistor is to be joined in parallel with a second resistor so that their combined resistance is $21\\ \\Omega$. What resistance must the second resistor have?",
+          "hint": "Put the known values into $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$ and rearrange for the unknown.",
+          "options": [
+            {
+              "text": "$28\\ \\Omega$",
+              "correct": true
+            },
+            {
+              "text": "$63\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$105\\ \\Omega$",
+              "correct": false
+            },
+            {
+              "text": "$0.036\\ \\Omega$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{1}{R_2} = \\frac{1}{21} - \\frac{1}{84} = \\frac{3}{84}$, so $R_2 = 28\\ \\Omega$. Subtracting as in series gives $84 - 21 = 63\\ \\Omega$, adding gives $105\\ \\Omega$, and $\\frac{3}{84} \\approx 0.036$ forgets the last reciprocal.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1/(Rational(1, 21) - Rational(1, 84))",
+            "unit": "Ω"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Series circuit (one loop, no junctions): every point carries the same current."
+        },
+        {
+          "type": "formula",
+          "tex": "R = R_1 + R_2 + R_3 + \\dots \\quad \\text{(combined resistance } R \\text{ of resistors } R_1, R_2, \\dots \\text{ in series)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parallel circuit with current in two or more branches: the current from the source splits at a junction, so each branch carries less than the source supplies."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Joining two resistors in parallel gives a combined resistance below that of either resistor alone."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lamps wired in parallel, each with its own switch, can be turned on and off separately, and if one breaks the others stay lit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Junction: the currents flowing in add up to the currents flowing out. Series: the total p.d. is the sum of the p.d.s across the separate components. Parallel: any one branch has the full p.d. of the arrangement."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} \\quad \\text{(combined resistance } R \\text{ of two resistors } R_1, R_2 \\text{ in parallel)}",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking a component uses up some of the current, so an ammeter further round a series loop reads less. Every point in a series loop carries the same current.",
+    "Treating a parallel pair's resistances as if they add. Addition gives the series total; a parallel pair always comes out below its smaller resistor.",
+    "Quoting a branch ammeter's reading as the current from the source. When two or more branches carry current, the source current is bigger than any one of them, so read the ammeter on the main wire.",
+    "Drawing lamps in one loop when the question asks for them in parallel. Give each lamp its own branch between two junctions.",
+    "Extended: Stopping at $\\frac{1}{R}$ in a parallel calculation. Take the reciprocal to get $R$.",
+    "Extended: Halving the p.d. between two parallel branches. Each branch has the whole p.d. across the arrangement."
+  ],
+  "examTips": [
+    "\"Calculate\" a combined resistance: write the equation, substitute the values, then give the answer with its unit, $\\Omega$.",
+    "\"State\" questions on parallel lighting: give each advantage as its own point, for example a separate switch for each lamp, and the rest staying lit when one fails.",
+    "Papers 5 and 6: wire the main loop first, then each branch between its two junctions, and connect any voltmeter last."
+  ],
+  "readingMinutes": 24
+}

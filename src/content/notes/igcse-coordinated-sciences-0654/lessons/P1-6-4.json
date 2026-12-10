@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.6.4",
+  "slug": "power",
+  "title": "Power",
+  "level": "Core",
+  "topic": 32,
+  "summary": "[[power|Power]] measures how quickly [[energy|energy]] moves: the joules of [[work-done|work done]] or energy transferred every second. Use $P = \\frac{W}{t}$ or $P = \\frac{\\Delta E}{t}$, with joules and seconds, and the answer is in watts (W).",
+  "goals": [
+    {
+      "text": "Define power as the work done per unit time and as the energy transferred per unit time, and explain what a rating in W or kW tells you.",
+      "bullets": [
+        "P1.6.4-1"
+      ]
+    },
+    {
+      "text": "Calculate power with $P = \\frac{W}{t}$ and with $P = \\frac{\\Delta E}{t}$, after changing kJ, kW, minutes and hours into J, W and s.",
+      "bullets": [
+        "P1.6.4-1"
+      ]
+    },
+    {
+      "text": "Turn the equations round to find an energy, a work done or a time.",
+      "bullets": [
+        "P1.6.4-1"
+      ]
+    },
+    {
+      "text": "Decide which of two machines is more powerful from the energy each transfers and the time each takes.",
+      "bullets": [
+        "P1.6.4-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.6.1",
+    "P1.6.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "power equation P = W/t",
+    "energy transferred per second",
+    "watt and joule per second",
+    "how to calculate power",
+    "power rating of an appliance"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-trolley-work",
+      "prompt": "A shopper pushes a trolley with a steady horizontal force of $35\\ \\text{N}$ along $40\\ \\text{m}$ of level floor. How much work does the push do, in J?",
+      "hint": "Use the force and the distance moved along the line of the force.",
+      "answer": {
+        "value": 1400,
+        "tolerance": 0
+      },
+      "explain": "$W = Fd = 35 \\times 40 = 1400\\ \\text{J}$. Revise it in {{lesson:P1.6.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "35*40",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-beam-store",
+      "prompt": "A crane cable raises a steel beam at a steady speed. Ignore friction and air resistance. Where does the energy transferred by the cable's work go?",
+      "hint": "Ask which quantity of the beam changes as it is raised, and which stays the same.",
+      "options": [
+        {
+          "text": "into the gravitational potential store of the beam",
+          "correct": true
+        },
+        {
+          "text": "into the kinetic store of the beam",
+          "correct": false
+        },
+        {
+          "text": "nowhere, because the speed of the beam stays the same",
+          "correct": false
+        },
+        {
+          "text": "it is used up by the pull of the cable",
+          "correct": false
+        }
+      ],
+      "explain": "Height rises but speed doesn't, so the energy goes into the gravitational potential store; work never uses energy up. Revise it in {{lesson:P1.6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "into the gravitational potential store of the beam"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-power-is",
+      "heading": "Power: the rate of transferring energy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two microwave ovens warm identical bowls of soup by the same amount, so the soup gains the same energy in each. Oven A takes 2 minutes and oven B takes 3. Oven A transfers energy to its soup faster: it delivers the greater power."
+        },
+        {
+          "type": "definition",
+          "term": "power",
+          "statement": "Power is defined as work done per unit time. It is equally the energy transferred per unit time.",
+          "plain": "Power tells you how many joules are transferred every second."
+        },
+        {
+          "type": "formula",
+          "tex": "P = \\frac{W}{t} \\qquad P = \\frac{\\Delta E}{t}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "In these, $t$ is the time taken in seconds (s). $W$ and $\\Delta E$ are the work done and the energy transferred, both in joules (J). The two agree, since doing work is one way of transferring energy ({{lesson:P1.6.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Power is measured in watts (W): $1\\ \\text{W} = 1\\ \\text{J/s}$. Larger powers use $1\\ \\text{kW} = 1000\\ \\text{W}$ and $1\\ \\text{MW} = 1\\,000\\,000\\ \\text{W}$."
+        },
+        {
+          "type": "text",
+          "text": "Italic $W$ means work done, in joules; an upright W after a number, as in $60\\ \\text{W}$, is the unit. For electrical appliances, {{lesson:P4.2.5}} adds a second route, $P = IV$."
+        },
+        {
+          "type": "example",
+          "id": "ex-vacuum-claim",
+          "question": "A robot vacuum cleaner transfers $9000\\ \\text{J}$ of energy in $60\\ \\text{s}$. A hand-held vacuum cleaner transfers $6000\\ \\text{J}$ in $30\\ \\text{s}$. Sam says the robot vacuum is more powerful because it transfers more energy. Explain whether Sam is right.",
+          "steps": [
+            "Find each power with $P = \\frac{\\Delta E}{t}$: robot $\\frac{9000}{60} = 150\\ \\text{W}$, hand-held $\\frac{6000}{30} = 200\\ \\text{W}$.",
+            "Compare powers, not totals, and give the reason from the definition."
+          ],
+          "answer": "Sam is wrong. The robot vacuum's power is $9000 \\div 60 = 150\\ \\text{W}$. The hand-held vacuum's power is $6000 \\div 30 = 200\\ \\text{W}$. Power is the energy transferred per unit time, not the total energy transferred. The hand-held vacuum transfers more energy each second, so the hand-held vacuum is more powerful.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "robot 150 W; hand-held 200 W; power is energy transferred per unit time; the hand-held vacuum is more powerful",
+            "requires": [
+              [
+                "150w"
+              ],
+              [
+                "200w"
+              ],
+              [
+                "per unit time",
+                "per second",
+                "each second"
+              ],
+              [
+                "hand-held vacuum is more powerful",
+                "hand-held vacuum is the more powerful"
+              ]
+            ],
+            "forbids": [
+              "robot vacuum is more powerful",
+              "sam is right"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Treating power as the total energy. A $10\\ \\text{W}$ router left on for a week transfers far more energy than a $2000\\ \\text{W}$ hair dryer used for five minutes."
+        },
+        {
+          "type": "check",
+          "id": "check-two-lamps",
+          "prompt": "Lamp X is rated at $8\\ \\text{W}$ and lamp Y at $40\\ \\text{W}$. Both are switched on for the same hour. Which statement is correct?",
+          "hint": "Write out what each rating means in joules per second, then think about the same length of time.",
+          "options": [
+            {
+              "text": "Y transfers five times as much energy as X",
+              "correct": true
+            },
+            {
+              "text": "X and Y transfer the same energy, as they are on for the same time",
+              "correct": false
+            },
+            {
+              "text": "X transfers five times as much energy as Y",
+              "correct": false
+            },
+            {
+              "text": "Y transfers a total of 40 J during the hour",
+              "correct": false
+            }
+          ],
+          "explain": "Y transfers $40\\ \\text{J}$ each second and X only $8\\ \\text{J}$, so in equal times Y transfers $\\frac{40}{8} = 5$ times as much. $40\\ \\text{J}$ is Y's energy in one second, not in an hour.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Y transfers five times as much energy as X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculating-power",
+      "heading": "Calculating power",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Convert before you divide: energy or work into J (kJ × 1000) and time into s (minutes × 60, hours × 3600). Then the answer is in watts."
+        },
+        {
+          "type": "example",
+          "id": "ex-cyclist-power",
+          "question": "A cyclist rides at a steady speed along a level road. The forward driving force on the bicycle is $45\\ \\text{N}$. She covers $800\\ \\text{m}$ in $2.5$ minutes. Calculate the useful power she develops.",
+          "steps": [
+            "First find the work done by the driving force: $W = Fd = 45 \\times 800 = 36\\,000\\ \\text{J}$.",
+            "Change the time to seconds: $t = 2.5 \\times 60 = 150\\ \\text{s}$.",
+            "Write the equation and substitute: $P = \\frac{W}{t} = \\frac{36\\,000}{150}$.",
+            "$P = 240$. Joules divided by seconds gives watts."
+          ],
+          "answer": "$P = 240\\ \\text{W}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "45*800/(2.5*60)",
+            "unit": "W"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mower-power",
+          "prompt": "The motor of an electric lawnmower transfers $288\\ \\text{kJ}$ of energy in $4.0$ minutes. What is its power?",
+          "hint": "Convert both quantities to base units before you divide.",
+          "options": [
+            {
+              "text": "$1200\\ \\text{W}$",
+              "correct": true
+            },
+            {
+              "text": "$72\\,000\\ \\text{W}$",
+              "correct": false
+            },
+            {
+              "text": "$72\\ \\text{W}$",
+              "correct": false
+            },
+            {
+              "text": "$1.2\\ \\text{W}$",
+              "correct": false
+            }
+          ],
+          "explain": "$P = \\frac{288\\,000}{240} = 1200\\ \\text{W}$. Leaving the time in minutes gives $72\\,000\\ \\text{W}$; leaving the energy in kJ gives $1.2$ (that is kW, not W); leaving both gives $72$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "288*1000/(4.0*60)",
+            "unit": "W"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To measure a motor's useful power, let it lift a load of known weight through a height measured with a metre rule. Time the lift with a stopwatch several times and average. Power = weight × height ÷ mean time."
+        },
+        {
+          "type": "check",
+          "id": "check-motor-practical",
+          "prompt": "A toy motor lifts a $2.0\\ \\text{N}$ load at a steady speed through $0.80\\ \\text{m}$. Three timings of the lift are $3.9\\ \\text{s}$, $4.1\\ \\text{s}$ and $4.3\\ \\text{s}$. Using the average time, what is the motor's useful power, to 2 significant figures?",
+          "hint": "Find the work done on the load, then the mean of the three times.",
+          "options": [
+            {
+              "text": "$\\approx 0.39\\ \\text{W}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 0.37\\ \\text{W}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 0.13\\ \\text{W}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 2.6\\ \\text{W}$",
+              "correct": false
+            }
+          ],
+          "explain": "Work $= 2.0 \\times 0.80 = 1.6\\ \\text{J}$; mean time $= \\frac{3.9 + 4.1 + 4.3}{3} = 4.1\\ \\text{s}$; $P = \\frac{1.6}{4.1} \\approx 0.39\\ \\text{W}$. The last time alone gives $0.37$, the total $12.3\\ \\text{s}$ gives $0.13$, and time ÷ work gives $2.6$.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "2.0*0.80/((3.9+4.1+4.3)/3)",
+            "sf": 2,
+            "unit": "W"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-conveyors-compare",
+          "prompt": "Three conveyor belts in a warehouse raise parcels. Belt P does $30\\ \\text{kJ}$ of work in $40\\ \\text{s}$, belt Q does $54\\ \\text{kJ}$ in $1.5$ minutes and belt R does $84\\ \\text{kJ}$ in $140\\ \\text{s}$. Which belt has the greatest power?",
+          "hint": "Work out each belt's power in watts before you compare.",
+          "options": [
+            {
+              "text": "belt P",
+              "correct": true
+            },
+            {
+              "text": "belt Q",
+              "correct": false
+            },
+            {
+              "text": "belt R",
+              "correct": false
+            }
+          ],
+          "explain": "P: $\\frac{30\\,000}{40} = 750\\ \\text{W}$. Q: $1.5$ minutes is $60 \\times 1.5$ seconds, so $\\frac{54\\,000}{60 \\times 1.5} = 600\\ \\text{W}$. R: $\\frac{84\\,000}{140} = 600\\ \\text{W}$. So P is the most powerful. Dividing Q's energy by $1.5$ without changing minutes to seconds gives $36\\,000\\ \\text{W}$ and picks Q; picking the biggest total work picks R.",
+          "verify": {
+            "kind": "choice",
+            "truth": "belt P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "energy-and-time",
+      "heading": "Finding the energy or the time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If you know the power, rearrange: $\\Delta E = Pt$ (or $W = Pt$) for the energy, and $t = \\frac{\\Delta E}{P}$ for the time. With $P$ in W and $t$ in s, energy is in J."
+        },
+        {
+          "type": "example",
+          "id": "ex-charger-time",
+          "question": "A phone charger delivers energy to a battery at $18\\ \\text{W}$. The battery needs $45\\ \\text{kJ}$ to charge fully. Ignore any wasted energy. Calculate the charging time in minutes, to 2 significant figures.",
+          "steps": [
+            "Change the energy to joules: $45\\ \\text{kJ} = 45\\,000\\ \\text{J}$.",
+            "Rearrange $P = \\frac{\\Delta E}{t}$: $t = \\frac{\\Delta E}{P} = \\frac{45\\,000}{18} = 2500\\ \\text{s}$.",
+            "Change to minutes: $\\frac{2500}{60} = 41.67$, which is $42$ to 2 significant figures."
+          ],
+          "answer": "$t \\approx 42\\ \\text{min}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "45*1000/18/60",
+            "sf": 2,
+            "unit": "min"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-floodlight-energy",
+          "question": "A $12\\ \\text{W}$ LED floodlight shines for $8.0$ hours every night. Calculate the energy it transfers in one night, in MJ, to 2 significant figures.",
+          "steps": [
+            "Change the time to seconds: $8.0 \\times 3600 = 28\\,800\\ \\text{s}$.",
+            "Rearrange $P = \\frac{\\Delta E}{t}$: $\\Delta E = Pt = 12 \\times 28\\,800 = 345\\,600\\ \\text{J}$.",
+            "Change to MJ by dividing by $1\\,000\\,000$: $0.3456$, which is $0.35$ to 2 significant figures."
+          ],
+          "answer": "$\\Delta E \\approx 0.35\\ \\text{MJ}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "12*8.0*3600/10**6",
+            "sf": 2,
+            "unit": "MJ"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying the power by a time in hours or minutes. A watt is a joule per second, so change the time to seconds first."
+        },
+        {
+          "type": "check",
+          "id": "check-boat-force",
+          "prompt": "A boat's engine has a useful power output of $15\\ \\text{kW}$. At a steady speed, the boat travels $300\\ \\text{m}$ in $60\\ \\text{s}$. What is the forward driving force on the boat?",
+          "hint": "Find the work done in the $60\\ \\text{s}$ first, then use the work done equation.",
+          "options": [
+            {
+              "text": "$3000\\ \\text{N}$",
+              "correct": true
+            },
+            {
+              "text": "$50\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$3.0\\ \\text{N}$",
+              "correct": false
+            }
+          ],
+          "explain": "$W = Pt = 15\\,000 \\times 60 = 900\\,000\\ \\text{J}$, so $F = \\frac{900\\,000}{300} = 3000\\ \\text{N}$. Power ÷ distance, with no time, gives $50\\ \\text{N}$; leaving kW gives $3.0\\ \\text{N}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "15*1000*60/300",
+            "unit": "N"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "Extended students also find efficiency from powers: the useful power output as a percentage of the total power input.",
+          "lesson": "P1.6.3"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Power is the rate of doing work or transferring energy: work done ÷ time taken, or energy transferred ÷ time taken."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The unit of power is the watt: $1\\ \\text{W} = 1\\ \\text{J/s}$, $1\\ \\text{kW} = 1000\\ \\text{W}$ and $1\\ \\text{MW} = 1\\,000\\,000\\ \\text{W}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "From $P = \\frac{\\Delta E}{t}$: energy transferred $\\Delta E = Pt$ and time $t = \\frac{\\Delta E}{P}$. With power $P$ in W and time $t$ in s, $\\Delta E$ is in J."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A more powerful machine does a given amount of work in a shorter time; a power rating alone doesn't give the total energy transferred."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing by a time in minutes or hours. Convert to seconds first, or the answer is not in watts.",
+    "Leaving the power in kW or the energy in kJ. Multiply by 1000 before using it with joules and seconds.",
+    "Multiplying the energy by the time when you want the power. Power is energy divided by time.",
+    "Giving a power in joules. Its unit is the watt, W, the same as J/s.",
+    "Thinking the machine that transfers more energy in total is more powerful. Divide each energy by its own time first."
+  ],
+  "examTips": [
+    "\"Define\" power in words: the rate of doing work, or energy transferred divided by time taken. If you write an equation instead, say what each symbol stands for.",
+    "\"Calculate\" a power: show the equation, then the values substituted with the time in seconds, then the answer with the unit W.",
+    "In a Paper 5 or 6 power experiment you may be given an equation for the energy a liquid gains. Work out that energy in joules, then divide by the heating time in seconds."
+  ],
+  "readingMinutes": 14
+}

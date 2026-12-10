@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.3.1",
+  "slug": "circuit-diagrams-and-circuit-components",
+  "title": "Circuit diagrams and circuit components",
+  "level": "Core",
+  "topic": 35,
+  "summary": "Every part of a circuit has an agreed symbol, and the wires are ruled lines. Learn to draw and read the symbols for sources, switches, resistors, heaters, lamps, motors, meters and [[fuse|fuses]], and what each does to the current. Extended adds [[generator|generators]] and LEDs.",
+  "goals": [
+    {
+      "text": "Draw and read circuit diagrams with cells, batteries, power supplies, switches, fixed and variable resistors, heaters, lamps, motors, meters and fuses.",
+      "bullets": [
+        "P4.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe what each component does, and predict how the current changes when one is switched, adjusted or melts.",
+      "bullets": [
+        "P4.3.1-1"
+      ]
+    },
+    {
+      "text": "Draw and read the generator and LED symbols, and predict when each lets a current flow.",
+      "bullets": [
+        "P4.3.1-2"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.6.3",
+    "P4.2.2",
+    "P4.2.3",
+    "P4.2.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "circuit symbols",
+    "how to draw a circuit diagram",
+    "variable resistor symbol",
+    "what does a fuse do",
+    "LED symbol",
+    "generator circuit symbol"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-supply-ac",
+      "prompt": "Which of these supplies gives an alternating current?",
+      "hint": "Ask which supply makes the current reverse its direction.",
+      "options": [
+        {
+          "text": "a mains socket",
+          "correct": true
+        },
+        {
+          "text": "a car battery",
+          "correct": false
+        },
+        {
+          "text": "a solar cell",
+          "correct": false
+        }
+      ],
+      "explain": "Mains current keeps reversing, so it is a.c. Batteries and solar cells push one way only: d.c. Revise it in {{lesson:P4.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a mains socket"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-motor-resistance",
+      "prompt": "The voltage across a small motor is $4.5\\ \\text{V}$ and the current in it is $0.30\\ \\text{A}$. What is its resistance, in $\\Omega$?",
+      "hint": "Use the equation that links resistance, voltage and current.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "$R = \\frac{V}{I} = \\frac{4.5}{0.30} = 15\\ \\Omega$. Multiplying gives $1.35$, which is not a resistance. Revise it in {{lesson:P4.2.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4.5/0.30",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "symbols",
+      "heading": "Symbols and circuit diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A circuit diagram is a plan anyone can read: agreed symbols joined by ruled wires, unbroken all the way round, with a dot marking every junction where wires join."
+        },
+        {
+          "type": "figure",
+          "id": "P4-3-1-core-symbols",
+          "alt": "Row one: cell (long thin line, marked plus, beside a short thick one); battery (two cells end to end); power supply (two open circles), with plus and minus for d.c. or a wavy line for a.c. Row two: open switch; fixed resistor (plain rectangle); variable resistor (diagonal arrow across it); heater (divided into four); fuse (wire straight through). Row three: lamp (cross in a circle); motor, ammeter and voltmeter (M, A, V in circles); junction dot.",
+          "caption": "The Core symbols. A cell's longer, thinner line is its positive (+) side."
+        },
+        {
+          "type": "text",
+          "text": "Look inside each large circle: a cross means a lamp, and M, A or V means a motor, an ammeter or a voltmeter."
+        },
+        {
+          "type": "text",
+          "text": "Rectangles differ in the same way. Plain is a fixed resistor; a diagonal arrow across it makes a variable resistor; divided into sections, a heater; the wire passing straight through, a fuse."
+        },
+        {
+          "type": "text",
+          "text": "Cells joined end to end, each long line facing the same way, make a battery. Two open circles are a power supply: + and − mark d.c., and ~ between them marks a.c."
+        },
+        {
+          "type": "text",
+          "text": "An ammeter sits in the loop, in [[series-circuit|series]] with what it measures. A voltmeter is joined across a component, in [[parallel-circuit|parallel]] with it ({{lesson:P4.3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Chemistry's electrolysis diagrams use the same cell symbol for the d.c. supply; the anode is wired to its long, positive line ({{lesson:C4.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "P4-3-1-toothbrush-faults",
+          "alt": "A student's faulty diagram: one loop with a battery of two cells and an open switch on top, an empty circle labelled motor on the right, a circle containing A on its own wire joined above and below the motor, and a gap in the bottom wire.",
+          "caption": "A student's diagram for testing a toothbrush motor."
+        },
+        {
+          "type": "example",
+          "id": "ex-toothbrush-faults",
+          "question": "A student wants to test an electric toothbrush motor. A battery, a switch and the motor should be in series, with an ammeter measuring the motor's current. Identify three faults in the student's diagram and say how to correct each.",
+          "steps": [
+            "Check each symbol. A plain circle is not a standard symbol.",
+            "Check how the meter is joined: on its own wire, across the motor, or in the loop?",
+            "Trace the wire right round, looking for breaks."
+          ],
+          "answer": "1. The motor is an empty circle: put the letter M inside it. 2. The ammeter is wired across the motor, in parallel: move it into the loop so it is in series with the motor. 3. The bottom wire has a gap: join it so the loop is complete.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "motor needs M; ammeter must be in series, not across the motor; the gap must be joined",
+            "requires": [
+              [
+                "letter m"
+              ],
+              [
+                "in parallel"
+              ],
+              [
+                "in series"
+              ],
+              [
+                "gap"
+              ],
+              [
+                "complete"
+              ]
+            ],
+            "forbids": [
+              "voltmeter"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slot-car-symbol",
+          "prompt": "A slot-car racing controller changes the resistance in the car's circuit as you squeeze it. Which symbol stands for the part inside it?",
+          "hint": "Name the component whose resistance you can change, then picture its symbol.",
+          "options": [
+            {
+              "text": "a rectangle with an arrow drawn diagonally across",
+              "correct": true
+            },
+            {
+              "text": "a rectangle divided into sections",
+              "correct": false
+            },
+            {
+              "text": "a rectangle the wire passes straight through",
+              "correct": false
+            },
+            {
+              "text": "a plain rectangle",
+              "correct": false
+            }
+          ],
+          "explain": "An adjustable resistance is a variable resistor. The plain rectangle is a fixed resistor; the divided one is a heater; the other is a fuse.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rectangle with an arrow drawn diagonally across"
+          }
+        }
+      ]
+    },
+    {
+      "id": "behaviour",
+      "heading": "What each component does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sources push charge round. Cells, batteries and d.c. power supplies give [[direct-current|direct current]], one way only; the mains and other a.c. supplies give [[alternating-current|alternating current]], which keeps reversing. The source's [[voltage|voltage]] drives the [[electric-current|current]] ({{lesson:P4.2.3}})."
+        },
+        {
+          "type": "text",
+          "text": "A switch completes the loop when closed. Open, it leaves a gap, and the current everywhere in that loop stops."
+        },
+        {
+          "type": "text",
+          "text": "A fixed resistor has one set [[resistance|resistance]], which holds the current down. A variable resistor's can be adjusted. For an unchanged supply voltage, more resistance in a series loop gives less current: a dimmer lamp or a slower motor."
+        },
+        {
+          "type": "text",
+          "text": "Lamps, heaters and motors pass the energy on ({{lesson:P4.2.5}}): light from a lamp, warmth from a heater, turning from a motor. More current makes each brighter, hotter or faster."
+        },
+        {
+          "type": "text",
+          "text": "Meters barely disturb a circuit. An ammeter's resistance is tiny, so in series it hardly lowers the current. A voltmeter's is huge, so almost no current passes through it."
+        },
+        {
+          "type": "text",
+          "text": "A [[fuse|fuse]] is a short, thin wire in series. When the current exceeds its rating, the wire overheats and melts, breaking the circuit before the cables overheat. Choosing a rating is in {{lesson:P4.4}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-coin-on-rails",
+          "question": "A model railway runs from a d.c. power supply through a $2\\ \\text{A}$ fuse. The two metal rails carry current to the train. A coin falls across both rails. Describe and explain what happens.",
+          "steps": [
+            "The coin is a metal path of very low resistance between the rails.",
+            "The supply voltage is unchanged, so the current rises sharply.",
+            "Compare that current with the fuse's rating."
+          ],
+          "answer": "The coin gives a path of very low resistance between the rails. With the supply voltage unchanged, the current rises far above 2 A. The fuse wire overheats and melts, which breaks the circuit. The current stops, so the train stops and the wires are protected from overheating.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low-resistance path; current rises above the rating; fuse melts; circuit broken; current stops; wiring protected",
+            "requires": [
+              [
+                "low resistance"
+              ],
+              [
+                "current rises"
+              ],
+              [
+                "melts"
+              ],
+              [
+                "breaks the circuit"
+              ],
+              [
+                "current stops"
+              ],
+              [
+                "overheating"
+              ]
+            ],
+            "forbids": [
+              "resistance increases",
+              "current decreases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slider-positions",
+          "prompt": "A variable resistor is in series with a lamp and a battery. The ammeter reads $0.36\\ \\text{A}$ with the slider at P, $0.52\\ \\text{A}$ at Q and $0.21\\ \\text{A}$ at R. Where is the resistance largest?",
+          "hint": "The battery doesn't change. Link resistance to current.",
+          "options": [
+            {
+              "text": "at R",
+              "correct": true
+            },
+            {
+              "text": "at Q",
+              "correct": false
+            },
+            {
+              "text": "a voltmeter reading is needed to decide",
+              "correct": false
+            }
+          ],
+          "explain": "Same battery, so the largest resistance gives the smallest current: R. Choosing Q pairs a large current with a large resistance, which is backwards.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at R"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-voltmeter-in-loop",
+          "prompt": "A student meaning to measure the voltage across a lamp connects the voltmeter in series with the lamp and a cell instead. How bright is the lamp?",
+          "hint": "Think about the voltmeter's resistance and its effect on the current.",
+          "options": [
+            {
+              "text": "it stays dark",
+              "correct": true
+            },
+            {
+              "text": "it shines as brightly as normal",
+              "correct": false
+            },
+            {
+              "text": "it is a little dimmer than normal",
+              "correct": false
+            }
+          ],
+          "explain": "The voltmeter's huge resistance lets almost no current through, so the lamp stays dark. \"A little dimmer\" treats the voltmeter like a small resistor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stays dark"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fuse-melts-readings",
+          "prompt": "A circuit diagram shows a battery, an ammeter, a $5\\ \\text{A}$ fuse, a closed switch and a heater, in that order round one loop. A fault makes the current rise to $9\\ \\text{A}$, and the fuse melts. What do the ammeter and the heater show afterwards?",
+          "hint": "Trace the loop from the battery and back, noting every part the charge must pass through.",
+          "options": [
+            {
+              "text": "the ammeter reads zero and the heater cools down",
+              "correct": true
+            },
+            {
+              "text": "the ammeter keeps its reading and the heater cools down",
+              "correct": false
+            },
+            {
+              "text": "the ammeter reads a little less and the heater cools a little",
+              "correct": false
+            }
+          ],
+          "explain": "The melted fuse leaves a gap, so the current stops everywhere in the loop, before the fuse as well as after it. \"Keeps its reading\" assumes charge still flows up to the gap; a series loop carries one current all the way round. \"A little less\" treats the fuse as a resistor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ammeter reads zero and the heater cools down"
+          }
+        }
+      ]
+    },
+    {
+      "id": "generators-leds",
+      "heading": "Generators and LEDs",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[generator|generator]] is a source, drawn as a square containing G. It turns kinetic energy into electrical energy, so it drives a current only while it is turned, and faster turning gives a larger voltage. The generators in this course give a.c."
+        },
+        {
+          "type": "text",
+          "text": "A light-emitting diode (LED) passes current one way only, and gives out light when it does. Symbol: a triangle whose tip touches a short bar, with two little arrows leading away."
+        },
+        {
+          "type": "text",
+          "text": "It is forward, conducting and lit, when its triangle points the way the [[conventional-current|conventional current]] goes, from + round to −. Backwards, it blocks almost all current. A series resistor keeps the current safely small."
+        },
+        {
+          "type": "figure",
+          "id": "P4-3-1-led-generator",
+          "alt": "Left: generator, a square containing G; LED, a triangle whose tip touches a short bar, with two little arrows leading away. Right: a loop with a cell, plus side on the left, an LED on the bottom wire and a resistor on the right. Arrows show conventional current leaving the plus side, down the left, rightwards through the LED, which points the same way, and up through the resistor.",
+          "caption": "The generator and LED symbols, and an LED connected the forward way."
+        },
+        {
+          "type": "example",
+          "id": "ex-bike-led",
+          "question": "A bicycle has a small generator turned by its front wheel, connected to an LED and a resistor in series. Describe what the LED does when the bicycle stands still and when it is ridden, and explain each.",
+          "steps": [
+            "Standing still: is anything turning the generator?",
+            "Riding: the generator gives a.c., so the current changes direction every half cycle.",
+            "Apply the LED's one-way rule to each half."
+          ],
+          "answer": "Standing still, the generator is not turning, so there is no voltage, no current, and the LED is dark. When ridden, the generator gives an alternating voltage, so the current keeps reversing. The LED passes current in one direction only, so it lights during the forward halves and flashes on and off rapidly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "still: not turning, no current, dark; ridden: a.c., LED conducts only forwards, so it flashes on and off",
+            "requires": [
+              [
+                "not turning"
+              ],
+              [
+                "no current"
+              ],
+              [
+                "alternating",
+                "reversing"
+              ],
+              [
+                "one direction"
+              ],
+              [
+                "forward"
+              ],
+              [
+                "on and off"
+              ]
+            ],
+            "forbids": [
+              "stores energy",
+              "lit all the time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-led-stays-dark",
+          "prompt": "A $9\\ \\text{V}$ battery, a resistor and an LED are in series. Every part works, but the LED stays dark. Which change makes it light?",
+          "hint": "Check each option against what each part needs before current can flow through it.",
+          "options": [
+            {
+              "text": "turn the LED round",
+              "correct": true
+            },
+            {
+              "text": "move the resistor to the other side of the LED",
+              "correct": false
+            },
+            {
+              "text": "add a second battery in series with the first",
+              "correct": false
+            }
+          ],
+          "explain": "The LED must be backwards; turning it round makes it forward. A second battery still pushes the blocked way, and the order of parts round a series loop changes nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "turn the LED round"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-turbine-model",
+          "prompt": "A model wind turbine's generator is in series with a lamp and an ammeter. The wind strengthens and the blades spin faster. What happens to the ammeter reading?",
+          "hint": "Link the generator's speed to its voltage, then the voltage to the current.",
+          "options": [
+            {
+              "text": "it rises",
+              "correct": true
+            },
+            {
+              "text": "it stays the same",
+              "correct": false
+            },
+            {
+              "text": "it falls",
+              "correct": false
+            }
+          ],
+          "explain": "Faster turning gives a larger voltage, so more current flows. \"Stays the same\" treats the generator like a cell with a fixed voltage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Circuit diagrams use the agreed symbols, ruled wires with no breaks, and a dot at every junction where wires join."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Circles: lamp (cross), motor (M), ammeter (A), voltmeter (V). Rectangles: fixed resistor (plain), variable resistor (diagonal arrow), heater (sections), fuse (wire straight through). A.c. supply: ~ between two circles."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ammeter: in series, tiny resistance. Voltmeter: across the component, in parallel, huge resistance."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For an unchanged supply voltage, more resistance in a series loop means less current."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fuse: a thin wire that melts once the current exceeds its rating, breaking the circuit before the cables overheat."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Generator (square with G): drives a current only while turned; faster turning gives a larger voltage.",
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "LED: passes current and lights only when forward, its triangle pointing along the conventional current; reversed, almost no current flows.",
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Wiring a voltmeter into the loop. Clip its leads to the two ends of the component instead.",
+    "Drawing a lamp as an empty circle, or leaving a gap at a corner. A lamp needs its cross; a gap breaks the circuit.",
+    "Mistaking a fuse for a fixed resistor. The fuse has the wire straight through its rectangle; the fixed resistor's is plain.",
+    "Extended: drawing a generator as a circle with G. It is a square; circles are lamps, motors and meters."
+  ],
+  "examTips": [
+    "\"Identify\" a component by its whole name, for example \"variable resistor\" rather than \"resistor\".",
+    "\"Explain\" a circuit change link by link: the component, then its resistance, then the current, then what the lamp, heater or motor does."
+  ],
+  "readingMinutes": 15
+}

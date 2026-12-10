@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.6.2",
+  "slug": "work",
+  "title": "Work",
+  "level": "Core",
+  "topic": 32,
+  "summary": "[[work-done|Work done]] is [[energy|energy]] transferred, either by a [[force|force]] that moves an object (mechanical work) or by an electric current (electrical work). For a force, $W = Fd$, where $d$ is how far the object travels along the line of the force. Work and energy share a unit, the joule.",
+  "goals": [
+    {
+      "text": "Explain why work done, whether by a force or by a current, equals the energy transferred.",
+      "bullets": [
+        "P1.6.2-1"
+      ]
+    },
+    {
+      "text": "Calculate work done with $W = Fd$, taking $d$ along the direction of the force.",
+      "bullets": [
+        "P1.6.2-2"
+      ]
+    },
+    {
+      "text": "Use $W = \\Delta E$ to find an energy change, a force or a distance, including work done against gravity.",
+      "bullets": [
+        "P1.6.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.3",
+    "P1.5.1",
+    "P1.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "work done formula",
+    "W = Fd",
+    "work done equals energy transferred",
+    "joule and newton metre",
+    "work done against gravity",
+    "mechanical and electrical work"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-steady-push",
+      "prompt": "A box is pushed across a level floor at a steady speed. Ignore air resistance. How does the friction force on the box compare with the push?",
+      "hint": "Think about the [[resultant-force|resultant force]] on something moving at a constant speed in a straight line.",
+      "options": [
+        {
+          "text": "equal in size to the push",
+          "correct": true
+        },
+        {
+          "text": "smaller than the push",
+          "correct": false
+        },
+        {
+          "text": "larger than the push",
+          "correct": false
+        },
+        {
+          "text": "zero once the box is moving",
+          "correct": false
+        }
+      ],
+      "explain": "A steady speed in a straight line means there is no resultant force, so friction balances the push exactly. Revise it in {{lesson:P1.5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "equal in size to the push"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-flour-weight",
+      "prompt": "A bag of flour has a mass of $1500\\ \\text{g}$. Taking $g = 9.8\\ \\text{N/kg}$, what is its weight in N, to 2 significant figures?",
+      "hint": "Check the unit of mass before you multiply by $g$.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "$1500\\ \\text{g} = 1.5\\ \\text{kg}$, so $W = mg = 1.5 \\times 9.8 = 14.7 \\approx 15\\ \\text{N}$. Using $1500$ as kilograms gives $14\\,700\\ \\text{N}$. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1500/1000*g",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-straightener-store",
+      "prompt": "A hair straightener is plugged in and switched on. A minute later its metal plates are too hot to touch. Which [[energy-store|energy store]] of the plates has gained energy?",
+      "hint": "Ask where the energy now sits, not how it got there.",
+      "options": [
+        {
+          "text": "internal (thermal)",
+          "correct": true
+        },
+        {
+          "text": "electrical",
+          "correct": false
+        },
+        {
+          "text": "chemical",
+          "correct": false
+        },
+        {
+          "text": "kinetic",
+          "correct": false
+        }
+      ],
+      "explain": "Hotter plates mean faster-moving particles, so the internal (thermal) store has filled. Electrical work is how the energy arrived from the mains; it is a transfer, not a store. Nothing in the plates is burning or moving, so it is not chemical or kinetic. Revise it in {{lesson:P1.6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "internal (thermal)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "work-is-energy",
+      "heading": "Work done is energy transferred",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:P1.6.1}}, energy moved between [[energy-store|stores]] by four routes. Two of those routes count as doing work: mechanical work, when a [[force|force]] moves an object, and electrical work, when a current flows."
+        },
+        {
+          "type": "definition",
+          "term": "work done",
+          "statement": "Work done is the energy transferred by a force as it moves an object (mechanical work) or by an electric current (electrical work), measured in joules (J).",
+          "plain": "Doing work is one way of handing energy from one store to another."
+        },
+        {
+          "type": "result",
+          "statement": "Work done equals energy transferred. If a force does $350\\ \\text{J}$ of work, $350\\ \\text{J}$ leaves one store and arrives in others.",
+          "why": "Work only moves energy, and by [[conservation-of-energy|conservation of energy]] none appears or disappears on the way."
+        },
+        {
+          "type": "text",
+          "text": "Mechanical work: kick a football, and the push of your foot does work on it. Energy moves from the chemical store of your muscles to the ball's [[kinetic-energy|kinetic]] store. A force only does work if the object moves."
+        },
+        {
+          "type": "text",
+          "text": "Electrical work: a phone on charge has a current flowing into it. That current carries energy from the mains supply to the chemical store of the phone's battery. The same idea drives electrolysis in {{lesson:C4.1}}, where a current's electrical work splits a compound."
+        },
+        {
+          "type": "example",
+          "id": "ex-roof-tank-pump",
+          "question": "An electric pump lifts water from a well into a tank on a roof. Explain, in terms of work done, how energy gets from the electricity supply into the water in the tank.",
+          "steps": [
+            "Start at the supply: what does the current do?",
+            "Then the pump: what does its force do to the water?",
+            "Say how the work links to the energy, and where any wasted energy goes."
+          ],
+          "answer": "The current in the pump's motor does electrical work, so energy is transferred from the supply to the motor. The pump pushes the water upwards, so its force does mechanical work on the water. This work transfers energy to the gravitational potential store of the water in the tank. At each step, the amount of work done and the amount of energy transferred are the same. Some energy is wasted: friction in the pump heats it, filling the internal (thermal) store of the pump and its surroundings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current does electrical work on the motor; pump force does mechanical work on the water; water gains gravitational potential energy; work done equals energy transferred; friction wastes energy to internal stores",
+            "requires": [
+              [
+                "electrical work"
+              ],
+              [
+                "mechanical work"
+              ],
+              [
+                "gravitational potential"
+              ],
+              [
+                "are the same",
+                "is the same"
+              ],
+              [
+                "internal",
+                "thermal"
+              ]
+            ],
+            "forbids": [
+              "energy is used up",
+              "energy is destroyed",
+              "creates energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pinball-spring-work",
+          "prompt": "In a pinball machine, a pulled-back spring is released. As it straightens, its elastic store falls from $0.50\\ \\text{J}$ to $0.02\\ \\text{J}$, and its push sends the ball up the table with $0.40\\ \\text{J}$ in its kinetic store. Friction in the plunger heats it with the rest. How much work did the spring's push do?",
+          "hint": "Which store supplied the energy for the push, and what happened to all of it?",
+          "options": [
+            {
+              "text": "$0.48\\ \\text{J}$",
+              "correct": true
+            },
+            {
+              "text": "$0.40\\ \\text{J}$",
+              "correct": false
+            },
+            {
+              "text": "$0.50\\ \\text{J}$",
+              "correct": false
+            },
+            {
+              "text": "$0.08\\ \\text{J}$",
+              "correct": false
+            }
+          ],
+          "explain": "The push transferred every joule the elastic store lost: $W = \\Delta E = 0.50 - 0.02 = 0.48\\ \\text{J}$. Only $0.40\\ \\text{J}$ reached the ball because friction wasted $0.08\\ \\text{J}$, but the push did that work too. $0.50\\ \\text{J}$ forgets the energy still in the spring.",
+          "verify": {
+            "kind": "exact",
+            "truth": "0.50 - 0.02",
+            "unit": "J"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying that doing work \"uses up\" energy. Work moves energy into other stores, and none of it disappears."
+        }
+      ]
+    },
+    {
+      "id": "calculating",
+      "heading": "Calculating work done",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The bigger the force, and the further the object travels along the line of the force, the more work is done."
+        },
+        {
+          "type": "formula",
+          "tex": "W = Fd = \\Delta E \\quad (W \\text{ work done in J},\\ F \\text{ force in N},\\ d \\text{ distance moved along the line of the force in m},\\ \\Delta E \\text{ energy transferred in J})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "So $1\\ \\text{J} = 1\\ \\text{N m}$: a $1\\ \\text{N}$ force moving an object $1\\ \\text{m}$ along its own direction does $1\\ \\text{J}$ of work. Take care with the letter: $W$ can also mean weight."
+        },
+        {
+          "type": "text",
+          "text": "If the object stays still, or moves at right angles to the force, that force does no work. A shelf holding up a heavy book pushes on it, but does no work on it."
+        },
+        {
+          "type": "example",
+          "id": "ex-horse-plough",
+          "question": "A horse pulls a plough with a steady force of $1.2\\ \\text{kN}$ along a straight furrow $250\\ \\text{m}$ long. The pull acts along the furrow. Calculate the work done by the pull, in kJ.",
+          "steps": [
+            "Change the force to newtons: $1.2\\ \\text{kN} = 1200\\ \\text{N}$.",
+            "$W = Fd = 1200 \\times 250 = 300\\,000\\ \\text{J}$.",
+            "Divide by 1000 to get kJ."
+          ],
+          "answer": "$W = 300\\ \\text{kJ}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1200*250/1000",
+            "unit": "kJ"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stapler",
+          "prompt": "To use a stapler, you push its top down with an average force of $60\\ \\text{N}$, and it moves down $1.5\\ \\text{cm}$. Calculate the work done by your push, in J, to 2 significant figures.",
+          "hint": "Check that every quantity is in the unit the equation needs.",
+          "answer": {
+            "value": 0.9,
+            "tolerance": 0
+          },
+          "explain": "Change centimetres to metres: $1.5\\ \\text{cm} = 0.015\\ \\text{m}$. Then $W = 60 \\times 0.015 = 0.90\\ \\text{J}$. Treating $1.5$ as metres gives $90\\ \\text{J}$, a hundred times too big.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "60*1.5/100",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mortar-bucket",
+          "prompt": "A rope over a pulley holds a bucket of mortar, of weight $250\\ \\text{N}$, still at $6.0\\ \\text{m}$ above the ground for $2.0$ minutes. A builder then hauls it up a further $3.0\\ \\text{m}$, keeping its speed steady. What is the total work done on the bucket by the rope's pull?",
+          "hint": "Use $W = Fd$ for each stage, and decide what $d$ is in each.",
+          "options": [
+            {
+              "text": "$750\\ \\text{J}$",
+              "correct": true
+            },
+            {
+              "text": "$2250\\ \\text{J}$",
+              "correct": false
+            },
+            {
+              "text": "$30\\,750\\ \\text{J}$",
+              "correct": false
+            },
+            {
+              "text": "$83\\ \\text{J}$",
+              "correct": false
+            }
+          ],
+          "explain": "While the bucket hangs still it moves no distance, so the pull does no work, however long it waits. In the haul it moves $3.0\\ \\text{m}$ along the pull: $W = 250 \\times 3.0 = 750\\ \\text{J}$. $2250\\ \\text{J}$ uses the full $9.0\\ \\text{m}$ height above the ground; $30\\,750\\ \\text{J}$ adds force × time ($250 \\times 120$) for the wait; $83\\ \\text{J}$ divides the force by the distance.",
+          "verify": {
+            "kind": "exact",
+            "truth": "250*3.0",
+            "unit": "J"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving a force in kN or a distance in cm. Change them to N and m before you use $W = Fd$, so the work comes out in J."
+        }
+      ]
+    },
+    {
+      "id": "using-w-equals-e",
+      "heading": "Using work done to find energy, force or distance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Because $W = \\Delta E$, an energy change tells you the work done, and the work done tells you the energy change. Rearrange first when you need a force or a distance: $F = \\frac{W}{d}$ and $d = \\frac{W}{F}$."
+        },
+        {
+          "type": "text",
+          "text": "When something is lifted at a steady speed, the upward pull matches its [[weight|weight]] (air resistance aside). So the work done is the weight multiplied by the vertical height gained, and that work fills the object's [[gravitational-potential-energy|gravitational potential]] store."
+        },
+        {
+          "type": "example",
+          "id": "ex-lift-height",
+          "question": "The cable of a lift does $54\\ \\text{kJ}$ of work raising the lift car, of weight $7200\\ \\text{N}$, at a steady speed. Calculate how far the car rises.",
+          "steps": [
+            "At a steady speed, the cable's pull equals the weight: $F = 7200\\ \\text{N}$.",
+            "Change the work to joules: $54\\ \\text{kJ} = 54\\,000\\ \\text{J}$.",
+            "Rearrange: $d = \\frac{W}{F} = \\frac{54\\,000}{7200} = 7.5\\ \\text{m}$."
+          ],
+          "answer": "$d = 7.5\\ \\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "54*1000/7200",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "P1-6-2-ramp-trolley",
+          "alt": "Side view, not to scale. A straight ramp rises from the ground to the top of a loading bay. The ramp is 5.0 m long along its surface, and the top of the bay is 0.80 m above the ground, measured vertically. A trolley on the ramp has a push of 90 N acting along the ramp, up the slope, and its weight of 400 N acting straight down.",
+          "caption": "The push moves the trolley along the ramp; the weight is lifted only through the vertical height."
+        },
+        {
+          "type": "example",
+          "id": "ex-ramp-wasted",
+          "question": "A worker pushes a loaded trolley up the ramp in the diagram, at a steady speed. The push is $90\\ \\text{N}$ along the ramp, and the trolley's weight is $400\\ \\text{N}$. Calculate how much of the work done by the push is wasted.",
+          "steps": [
+            "Work done by the push: the trolley moves $5.0\\ \\text{m}$ along the push, so $W = 90 \\times 5.0 = 450\\ \\text{J}$.",
+            "Gain in the gravitational potential store: the weight acts straight down, so use the vertical height. $400 \\times 0.80 = 320\\ \\text{J}$.",
+            "The trolley's speed does not change, so neither does its kinetic store. Wasted energy $= 450 - 320 = 130\\ \\text{J}$, which friction passes to the internal (thermal) stores of the wheels, the ramp and the air."
+          ],
+          "answer": "$\\text{wasted energy} = 130\\ \\text{J}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "90*5 - 400*80/100",
+            "unit": "J"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bulldozer-force",
+          "prompt": "A bulldozer pushes a heap of soil $12\\ \\text{m}$ across level ground, doing $66\\ \\text{kJ}$ of work. What is the average force of its push?",
+          "hint": "Rearrange $W = Fd$, and check the units of each quantity first.",
+          "options": [
+            {
+              "text": "$5500\\ \\text{N}$",
+              "correct": true
+            },
+            {
+              "text": "$5.5\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$792\\,000\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$0.18\\ \\text{N}$",
+              "correct": false
+            }
+          ],
+          "explain": "$F = \\frac{W}{d} = \\frac{66\\,000}{12} = 5500\\ \\text{N}$. Forgetting to change kJ to J gives $5.5\\ \\text{N}$, far too small to move a heap of soil. Multiplying gives $792\\,000\\ \\text{N}$; dividing $12$ by $66$ gives $0.18\\ \\text{N}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "66*1000/12",
+            "unit": "N"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Multiple choice: only force × distance along the force gives a work done in joules. Force × time is not an energy, and work done ÷ time is power ({{lesson:P1.6.4}})."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Work done = energy transferred, in joules ($1\\ \\text{J} = 1\\ \\text{N m}$). Mechanical work is done when a force moves an object; electrical work is done when a current flows."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In $W = Fd$, $d$ is how far the object travels along the line of the force. If the object stays put, or travels at right angles to a force, that force does no work on it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lifting at a steady speed, with air resistance too small to matter: work done = weight × vertical height gained = gain in the gravitational potential store."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Rearranged: $F = \\frac{W}{d}$ and $d = \\frac{W}{F}$, with $W$ in J, $F$ in N and $d$ in m."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing $W = \\frac{F}{d}$. Work done is the force multiplied by the distance.",
+    "Using the length of a slope for work done against gravity. The weight acts straight down, so use the vertical height gained.",
+    "Giving work done in N or N/m. Its unit is the joule (J), the same as a newton metre.",
+    "Leaving a distance in cm or a force or energy in k units. Convert to m, N and J first.",
+    "Saying work uses up energy. It transfers energy between stores, and the total stays the same."
+  ],
+  "examTips": [
+    "\"Calculate\" work done: write $W = Fd$, substitute the numbers, then give the value with its unit, J. Some questions give the unit a mark of its own.",
+    "\"Explain\" an energy change in terms of work: say what does the work (a force or a current), which store loses energy and which gains it, and that the work done equals the energy transferred."
+  ],
+  "readingMinutes": 15
+}

@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "PS1.4",
+  "slug": "processing-data-graphs-and-conclusions",
+  "title": "Processing data, graphs and conclusions",
+  "level": "Core",
+  "topic": 38,
+  "summary": "Raw readings rarely answer the question on their own. You process them with a calculator, plot them with a [[line-of-best-fit|line of best fit]], read values, [[gradient|gradients]] and intercepts off the graph, and finish with a [[conclusion|conclusion]] the data back up.",
+  "goals": [
+    {
+      "text": "Process readings into [[mean|means]], differences and other calculated values, to a sensible number of significant figures.",
+      "bullets": [
+        "PS1.4-1"
+      ]
+    },
+    {
+      "text": "Plot a graph on a good scale and draw a line of best fit.",
+      "bullets": [
+        "PS1.4-2"
+      ]
+    },
+    {
+      "text": "Describe and interpret the patterns in observations, tables and graphs.",
+      "bullets": [
+        "PS1.4-3"
+      ]
+    },
+    {
+      "text": "Find values, a gradient and an intercept from a graph, by [[interpolation|interpolation]] or [[extrapolation|extrapolation]].",
+      "bullets": [
+        "PS1.4-4"
+      ]
+    },
+    {
+      "text": "Back a conclusion with values from your data, and explain it with science.",
+      "bullets": [
+        "PS1.4-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.2",
+    "PS1.2",
+    "PS1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "line of best fit",
+    "gradient from a graph",
+    "interpolation and extrapolation",
+    "intercept on a graph",
+    "writing a conclusion in a practical",
+    "significant figures in calculated answers"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dt-gradient",
+      "prompt": "A cyclist's graph of distance against time is a straight line with a gradient of 4 m/s. How far does she travel in 15 s, in m?",
+      "hint": "Decide what the gradient of this graph stands for, then use it over 15 s.",
+      "answer": {
+        "value": 60,
+        "tolerance": 0
+      },
+      "explain": "The gradient of a graph of distance against time is the speed, so she covers 4 m every second: $4 \\times 15 = 60$ m. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4*15",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-x-axis",
+      "prompt": "A student measures how the volume of water given each day affects the height of tomato plants after three weeks. Which quantity goes along the x-axis of her graph?",
+      "hint": "Decide which quantity she chooses and which she measures.",
+      "options": [
+        {
+          "text": "the volume of water given each day",
+          "correct": true
+        },
+        {
+          "text": "the height of the plants after three weeks",
+          "correct": false
+        },
+        {
+          "text": "the three weeks the plants grow for",
+          "correct": false
+        },
+        {
+          "text": "the number of plants in each group",
+          "correct": false
+        }
+      ],
+      "explain": "The x-axis takes the quantity she chooses and changes, the volume of water. Height is what she measures, so it goes up the y-axis; the time and the number of plants stay the same. Revise it in {{lesson:PS1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the volume of water given each day"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "processing",
+      "heading": "Processing data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Processing turns raw readings into the numbers you need, with a calculator: a difference, a [[mean|mean]], a rate, a percentage, or a value from an equation such as speed = distance ÷ time. Sometimes the processed value is what you plot."
+        },
+        {
+          "type": "text",
+          "text": "Take differences the right way round. A burette volume is the later reading minus the earlier one; a temperature rise is the highest temperature minus the starting one."
+        },
+        {
+          "type": "check",
+          "id": "check-titre",
+          "prompt": "A burette reads $0.85\\ \\text{cm}^3$ before a titration and $23.40\\ \\text{cm}^3$ after it. What volume of solution was run out, in cm³, to 2 decimal places?",
+          "hint": "Decide which reading is larger, then subtract.",
+          "answer": {
+            "value": 22.55,
+            "tolerance": 0
+          },
+          "explain": "$23.40 - 0.85 = 22.55\\ \\text{cm}^3$. A burette's numbers grow as liquid runs out, so the later reading is the larger. Adding the readings, 24.25, has no meaning.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "23.40 - 0.85",
+            "dp": 2
+          }
+        },
+        {
+          "type": "definition",
+          "term": "mean",
+          "statement": "The total of a set of values divided by how many values were added, with any [[anomalous-result|anomalous result]] left out first.",
+          "plain": "The average of your repeats."
+        },
+        {
+          "type": "text",
+          "text": "Drop any [[anomalous-result|anomalous result]] before adding, then divide by how many values are left. Give a mean to the decimal places of its readings; a mean of whole-number counts may take one more."
+        },
+        {
+          "type": "text",
+          "text": "Carry the unrounded value in your calculator into the next step. Round only the final answer, to suit the [[precision|precision]] of the data (usually the significant figures of the least precise reading), and give its unit."
+        },
+        {
+          "type": "example",
+          "id": "ex-marble-rate",
+          "question": "Marble chips react with hydrochloric acid in a flask on a balance, and carbon dioxide escapes. In three repeats a student records the mass at the start and after 3.0 min: 85.62 g → 84.90 g, 86.10 g → 85.36 g and 85.88 g → 85.47 g. Calculate the mean rate of mass loss in g/min, to 2 significant figures.",
+          "steps": [
+            "Process each repeat first. Mass lost $= 85.62 - 84.90 = 0.72$ g, $86.10 - 85.36 = 0.74$ g and $85.88 - 85.47 = 0.41$ g.",
+            "The raw masses all look alike, but the losses show 0.41 g is anomalous, far below the other two. Leave it out: mean loss $= \\frac{0.72 + 0.74}{2} = 0.73$ g.",
+            "Rate $= 0.73 \\div 3.0 = 0.243\\ldots\\ \\text{g/min} \\approx 0.24\\ \\text{g/min}$, 2 significant figures to match 3.0 min. Keeping 0.41 g in would give only 0.21 g/min."
+          ],
+          "answer": "$\\text{mean rate} \\approx 0.24\\ \\text{g/min}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((85.62 - 84.90) + (86.10 - 85.36))/2/3.0",
+            "sf": 2,
+            "unit": "g/min"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stopper-density",
+          "prompt": "A glass stopper has a mass of 23.6 g and a volume of 9.0 cm³. Which value of its density should a student record?",
+          "hint": "Count the significant figures in each measurement.",
+          "options": [
+            {
+              "text": "$\\approx 2.6\\ \\text{g/cm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 2.62\\ \\text{g/cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 2.622\\ \\text{g/cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 0.38\\ \\text{g/cm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "$23.6 \\div 9.0 = 2.622\\ldots$. The volume has only 2 significant figures, so the density gets 2. Both 2.62 and 2.622 claim more precision than the volume gives, and 0.38 is volume ÷ mass.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "23.6/9.0",
+            "sf": 2,
+            "unit": "g/cm^3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plotting",
+      "heading": "Plotting graphs and lines of best fit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot a line graph when both variables are numbers that can take any value, such as time and temperature. When the [[independent-variable|independent variable]] is a set of categories, such as types of food, draw a bar chart."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: the [[independent-variable|independent variable]] along the x-axis and the [[dependent-variable|dependent variable]] up the y-axis, each labelled quantity / unit."
+        },
+        {
+          "type": "text",
+          "text": "2. Scales: the points should spread over more than half the grid both ways. Pick a step of 1, 2 or 5 per large square (or 10, 20, 50, or 0.1, 0.2, 0.5), so each small square has an easy value. An axis need not start at zero."
+        },
+        {
+          "type": "text",
+          "text": "3. Points: plot each as a neat cross, accurate to half a small square."
+        },
+        {
+          "type": "definition",
+          "term": "line of best fit",
+          "statement": "One thin line, ruled straight or drawn as a smooth curve, that runs through the general pattern of the points, leaving about as many points above it as below and ignoring any anomalous point.",
+          "plain": "The one line that sums up all the points."
+        },
+        {
+          "type": "text",
+          "text": "Look at the pattern before you draw a [[line-of-best-fit|line of best fit]]. Rule it if the points lie roughly in a line; otherwise draw one smooth curve freehand. It need not pass through any point or the origin, and it never zigzags from dot to dot."
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-scale",
+          "prompt": "A student plots lamp distances from 10 cm to 55 cm on an x-axis of 6 large squares, each with 10 small squares. She labels the large-square lines 10, 17.5, 25, 32.5, 40, 47.5 and 55 cm. What distance does one small square stand for, in cm, to 2 decimal places?",
+          "hint": "Divide the step between two labelled lines by the small squares between them.",
+          "answer": {
+            "value": 0.75,
+            "tolerance": 0
+          },
+          "explain": "$7.5 \\div 10 = 0.75$ cm. Every point fits, but plotting 32 cm means counting 29.3 small squares from the 10 cm line, so this is a poor scale. 10 cm per large square from 0 makes each small square 1 cm and still spreads the points over three-quarters of the axis.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7.5/10",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-graphs",
+      "heading": "Reading values, gradients and intercepts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To describe a graph, say which way y goes as x increases, name the shape (a straight line, or a curve that steepens or levels off) and quote values with units."
+        },
+        {
+          "type": "check",
+          "id": "check-fertiliser-pattern",
+          "prompt": "Wheat seedlings are grown in pots given 0, 1, 2, 3 and 4 g of fertiliser. Their mean heights after four weeks are 21, 30, 36, 39 and 40 cm. Which description of the change in mean height does the data support?",
+          "hint": "Work out the rise in height from each mass to the next.",
+          "options": [
+            {
+              "text": "it increases, with a smaller rise for each extra gram",
+              "correct": true
+            },
+            {
+              "text": "it increases, with the same rise for each extra gram",
+              "correct": false
+            },
+            {
+              "text": "it increases, with a bigger rise for each extra gram",
+              "correct": false
+            },
+            {
+              "text": "it is directly proportional to the mass of fertiliser",
+              "correct": false
+            }
+          ],
+          "explain": "The rises are 9, 6, 3 and 1 cm, so each extra gram adds less and the graph would curve and level off. Equal rises would give a straight line. Direct proportion would need 0 cm at 0 g, and 60 cm at 2 g, double the 30 cm at 1 g.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it increases, with a smaller rise for each extra gram"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[interpolation|Interpolation]] is reading off the line between your plotted points. Rule a construction line from the axis to the line of best fit, then across to the other axis, and leave it on the graph."
+        },
+        {
+          "type": "text",
+          "text": "[[extrapolation|Extrapolation]] is carrying the line on beyond your points, dashed, and reading off the extension. It assumes the pattern continues, so it is less certain."
+        },
+        {
+          "type": "text",
+          "text": "For a straight line, [[gradient|gradient]] = change in y ÷ change in x. Use a triangle spanning more than half the line, with both corners read off the line, not off crosses. Its unit is the y unit per x unit."
+        },
+        {
+          "type": "text",
+          "text": "On a [[distance-time-graph|distance–time graph]] the gradient is the speed, and on a [[speed-time-graph|speed–time graph]] it is the acceleration ({{lesson:P1.2}}). With time along the x-axis, any gradient is a rate of change."
+        },
+        {
+          "type": "text",
+          "text": "An intercept is where the line meets an axis. The y-intercept is the value of y at x = 0, so read it off the y-axis only when the x scale starts at zero."
+        },
+        {
+          "type": "figure",
+          "id": "PS1-4-candle-graph",
+          "alt": "Graph of length of candle in centimetres, from 6 to 16, against time in minutes, from 0 to 40. Each small square is 1 minute across and 0.2 centimetres up. Six crosses, at 5-minute steps from 5 to 30 minutes, show lengths of 12.9, 11.9, 10.6, 9.6, 8.6 and 7.3 centimetres. A ruled line of best fit runs from 5 to 30 minutes, falling from 12.9 to 7.4 centimetres. Dashed extensions of the same line run back to the length axis at 0 minutes, and forward until the line reaches the time axis, which is drawn at 6 centimetres.",
+          "caption": "A burning candle measured every 5 minutes, starting 5 minutes after it was lit."
+        },
+        {
+          "type": "example",
+          "id": "ex-candle-gradient",
+          "question": "Use the graph. Determine the gradient of the line, with its unit, and say what it tells you about the candle.",
+          "steps": [
+            "Choose two widely separated points that lie on the line: $(5\\ \\text{min},\\ 12.9\\ \\text{cm})$ and $(30\\ \\text{min},\\ 7.4\\ \\text{cm})$.",
+            "Change in length $= 7.4 - 12.9 = -5.5\\ \\text{cm}$; change in time $= 30 - 5 = 25\\ \\text{min}$.",
+            "Gradient $= -5.5 \\div 25 = -0.22\\ \\text{cm/min}$. It is negative because the length falls as time passes."
+          ],
+          "answer": "The gradient is $-0.22\\ \\text{cm/min}$, negative because the length falls. It shows that the candle gets 0.22 cm shorter every minute, at a steady rate, because the line is straight.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gradient (7.4 - 12.9)/(30 - 5) = -0.22 cm/min; candle shortens by 0.22 cm each minute, steadily",
+            "requires": [
+              "-0.22cm/min",
+              "negative",
+              "shorter",
+              "every minute",
+              "steady"
+            ],
+            "forbids": [
+              "longer every minute"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-candle-12",
+          "prompt": "Read from the graph the length of the candle 12 minutes after it was lit, in cm.",
+          "hint": "Go up from the time axis to the line, then across.",
+          "answer": {
+            "value": 11.4,
+            "tolerance": 0.1
+          },
+          "explain": "No reading was taken at 12 min, so read the line between points (interpolation): about 11.4 cm. Anything from 11.3 to 11.5 cm, within half a small square, counts as correct.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12.9 + (7.4 - 12.9)/25*(12 - 5)",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-candle-lit",
+          "prompt": "The candle was lit at 0 min. Read from the graph its length when it was lit, in cm.",
+          "hint": "Follow the line back to the time you need.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0.1
+          },
+          "explain": "The first reading was at 5 min, so extrapolate: the dashed line meets the length axis at 14.0 cm, the y-intercept; 13.9 to 14.1 cm is accepted. The first cross, 12.9 cm, was taken after 5 minutes of burning.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12.9 - (7.4 - 12.9)/25*5",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-candle-6cm",
+          "prompt": "The student will blow the candle out when it is 6.0 cm long. Use the graph to estimate when that will be, in minutes after lighting.",
+          "hint": "Extend the line until it reaches 6.0 cm, then read the time below.",
+          "answer": {
+            "value": 36,
+            "tolerance": 0.5
+          },
+          "explain": "The dashed line reaches 6.0 cm at about 36 min; 35.5 to 36.5 is accepted. It meets the time axis there only because that axis is drawn at 6 cm, so 36 min is not when the candle would burn away. Extrapolating assumes it keeps burning at the same rate.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 + (6.0 - 12.9)/((7.4 - 12.9)/25)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusions",
+      "heading": "Conclusions from data and observations",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "conclusion",
+          "statement": "A statement of what the results show, usually how the dependent variable changes as the independent variable changes, backed by values from the data and explained with science.",
+          "plain": "What you found out, and why."
+        },
+        {
+          "type": "text",
+          "text": "A full [[conclusion|conclusion]] has three parts. The pattern: \"as the temperature rises, the time falls\". The evidence: values with units from the table or graph, such as the two ends of the trend. The explanation: the science behind it."
+        },
+        {
+          "type": "text",
+          "text": "Claim no more than the data show. Only a straight line through the origin means the two variables are directly proportional. A pattern found from 10 °C to 40 °C says nothing certain about 60 °C."
+        },
+        {
+          "type": "text",
+          "text": "Observations lead to conclusions too: a gas that relights a glowing splint is oxygen, and a food that turns biuret solution purple contains protein."
+        },
+        {
+          "type": "example",
+          "id": "ex-refraction-conclusion",
+          "question": "A student shines a ray of light into a glass block at different angles of incidence $i$ and measures each angle of refraction $r$. $\\begin{array}{c|cccccc} i / {}^\\circ & 10 & 20 & 30 & 40 & 50 & 60 \\\\ \\hline r / {}^\\circ & 7 & 13 & 20 & 25 & 31 & 35 \\end{array}$ State a conclusion and explain it.",
+          "steps": [
+            "Pattern: as $i$ goes up, $r$ goes up.",
+            "Test for proportion: doubling $i$ from 30° to 60° takes $r$ from 20° to 35°, less than double.",
+            "Compare the angles: in every row $r$ is smaller than $i$, so the ray bends towards the normal ({{lesson:P3.2.2}})."
+          ],
+          "answer": "As the angle of incidence increases, the angle of refraction increases. They are not directly proportional: doubling i from 30° to 60° raises r only from 20° to 35°. In every result r is smaller than i, so on entering the glass the ray bends towards the normal. This happens because light travels more slowly in glass than in air.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "r increases with i but not in proportion (30 to 60 gives 20 to 35); r < i, bends towards normal; light slower in glass",
+            "requires": [
+              "angle of refraction increases",
+              "not directly proportional",
+              "35",
+              "smaller than",
+              "towards the normal",
+              "more slowly in glass"
+            ],
+            "forbids": [
+              "away from the normal",
+              "faster in glass"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-food-tests",
+          "prompt": "A student tests a food sample. Benedict's solution, heated: blue to brick-red. Biuret solution: blue to purple. Iodine solution: stays orange-brown. Which conclusion do these observations support?",
+          "hint": "Take the three tests one at a time and decide what each result shows.",
+          "options": [
+            {
+              "text": "it contains reducing sugar and protein, but no starch",
+              "correct": true
+            },
+            {
+              "text": "it contains starch and protein, but no reducing sugar",
+              "correct": false
+            },
+            {
+              "text": "it contains reducing sugar and starch, but no protein",
+              "correct": false
+            },
+            {
+              "text": "it contains reducing sugar, but no protein or starch",
+              "correct": false
+            }
+          ],
+          "explain": "Brick-red with Benedict's shows reducing sugar, and purple with biuret shows protein. Iodine staying orange-brown means no starch, which would turn it blue-black. Missing the biuret change leaves protein out; reading the iodine result as positive adds starch.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it contains reducing sugar and protein, but no starch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mean: exclude any anomalous result, then total the remaining values and divide by their number; give it the readings' decimal places (a mean of whole-number counts may take one more). In a calculation, round only the final answer, usually to the significant figures of the least precise reading."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Line graph: x-axis for the independent variable, both axes labelled quantity / unit, a step of 1, 2 or 5 per large square (or 10, 20, 50, or 0.1, 0.2, 0.5), points spread over more than half the grid, plotted as small crosses."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Line of best fit: one thin straight line or smooth curve through the trend, about as many points above as below, anomalies ignored; never dot to dot, and not forced through the origin."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interpolation: a value read off the line inside the [[range|range]] of plotted points. Extrapolation: the line continued past the points, as a dashed line, to estimate a value outside that range; less certain, as it assumes the pattern holds."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gradient of a straight-line graph = change in y ÷ change in x, measured with a triangle covering most of the line, its corners read off the line; unit = y unit per x unit. The y-intercept is the y value at x = 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Conclusion: state the pattern, quote data with units as evidence, and explain it with science. Two variables are directly proportional only if their graph is a straight line through the origin."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Rounding a mean before using it in the next step. Carry every digit forward, and round just once, at the end.",
+    "Giving more significant figures than the data allow, such as 2.622 from a volume of 9.0 cm³. Match the least precise reading.",
+    "Joining the points dot to dot, or bending the line through every point. Draw one smooth line through the trend.",
+    "Reading an intercept where the line crosses an axis that starts above zero. The y-intercept is at x = 0.",
+    "Calling any rising line proportional. Only a straight line through the origin shows proportion; otherwise just describe the pattern."
+  ],
+  "examTips": [
+    "\"Describe\" a graph: say how y changes as x increases, name the shape, and quote at least two values read from it, with units.",
+    "\"Determine\" a gradient or intercept: leave the triangle or the dashed extension drawn on the graph, and show the readings you took from it.",
+    "\"Explain\" a conclusion: give the pattern, the data that show it, then the science behind it."
+  ],
+  "readingMinutes": 19
+}
