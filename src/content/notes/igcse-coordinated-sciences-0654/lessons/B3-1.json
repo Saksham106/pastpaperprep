@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "B3.1",
+  "slug": "diffusion",
+  "title": "Diffusion",
+  "level": "Core",
+  "topic": 3,
+  "summary": "[[diffusion|Diffusion]] is how [[particle|particles]] spread out by themselves: their random movement carries more of them from crowded regions to emptier ones than back again. It costs a cell no energy, yet it brings oxygen and dissolved food into cells and carries carbon dioxide away.",
+  "goals": [
+    {
+      "text": "Say what diffusion is, using the ideas of net movement, a [[concentration-gradient|concentration gradient]] and random movement, and say what powers it.",
+      "bullets": [
+        "B3.1-1"
+      ]
+    },
+    {
+      "text": "Know that the [[cell-membrane|cell membrane]] lets some substances in and out by diffusion, and describe how organisms depend on diffusion to move gases and dissolved substances.",
+      "bullets": [
+        "B3.1-2",
+        "B3.1-3"
+      ]
+    },
+    {
+      "text": "Explain the effect of [[surface-area|surface area]], temperature, concentration gradient and distance on how fast diffusion happens, and describe an investigation into one of them.",
+      "bullets": [
+        "B3.1-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "B2.1",
+    "C1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "what is diffusion in biology",
+    "diffusion net movement definition",
+    "concentration gradient explained",
+    "examples of diffusion in the body",
+    "factors affecting the rate of diffusion",
+    "copper sulfate agar diffusion practical"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-damaged-membrane",
+      "prompt": "A cell's membrane is damaged so that it lets every substance through. Which job can the cell no longer carry out?",
+      "hint": "Recall what each cell structure does, then pick the job that belongs to the membrane.",
+      "options": [
+        {
+          "text": "controlling which substances enter and leave",
+          "correct": true
+        },
+        {
+          "text": "releasing energy in aerobic respiration",
+          "correct": false
+        },
+        {
+          "text": "making proteins from amino acids",
+          "correct": false
+        },
+        {
+          "text": "storing the genetic information",
+          "correct": false
+        }
+      ],
+      "explain": "Control of what enters and leaves is the membrane's job. Mitochondria carry out aerobic respiration, ribosomes make proteins and the nucleus stores the genetic information. Revise it in {{lesson:B2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "controlling which substances enter and leave"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-warmed-air",
+      "prompt": "A sealed jar of air is warmed from 15 °C to 35 °C. What happens to the gas particles inside?",
+      "hint": "Think about what heating gives to particles, and how that shows in their motion.",
+      "options": [
+        {
+          "text": "they move more quickly",
+          "correct": true
+        },
+        {
+          "text": "they each get bigger",
+          "correct": false
+        },
+        {
+          "text": "they move more slowly",
+          "correct": false
+        },
+        {
+          "text": "they stop colliding",
+          "correct": false
+        }
+      ],
+      "explain": "Heating gives the particles more kinetic energy, so they move more quickly. The particles themselves don't grow; that is a common mix-up with a substance expanding. Revise it in {{lesson:C1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they move more quickly"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "heading": "What diffusion is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a liquid or a gas, every particle is constantly on the move. It travels a short way, collides with another particle and shoots off in a new, unpredictable direction. This is random movement."
+        },
+        {
+          "type": "text",
+          "text": "Now picture a substance's particles packed into one part of a liquid. Each particle is as likely to head one way as any other. But there are more of them on the crowded side, so more cross from crowded to sparse than the other way."
+        },
+        {
+          "type": "figure",
+          "id": "B3-1-spreading-stages",
+          "alt": "Three boxes of the same liquid, left to right, labelled start, a few minutes later and much later. Each holds 24 dots for the particles of a dissolved substance. At the start all the dots are crowded into the left part of the box, a higher concentration, leaving the right part empty, a lower concentration. A few minutes later the dots have spread across the box but are still more crowded on the left. Under these two boxes a wide arrow points right, labelled net movement, down the concentration gradient. Much later the dots are evenly spread; two small arrows point in opposite directions, labelled particles still move, no net movement.",
+          "caption": "The same particles spreading through a still liquid. Particles go both ways all the time; the arrow shows the overall direction."
+        },
+        {
+          "type": "text",
+          "text": "That overall result, more particles going one way than the other, is called the net movement. It carries the substance from where it is more concentrated towards where it is less concentrated."
+        },
+        {
+          "type": "definition",
+          "term": "diffusion",
+          "statement": "The net movement of particles from where their [[concentration|concentration]] is higher to where it is lower (down a concentration gradient), caused by the random movement of the particles.",
+          "plain": "Particles drift from crowded places to emptier ones simply because they wander about at random."
+        },
+        {
+          "type": "text",
+          "text": "A [[concentration-gradient|concentration gradient]] exists wherever a substance is more concentrated in one place than in another. Diffusion always runs down it, from higher to lower. A larger difference makes a steeper gradient."
+        },
+        {
+          "type": "text",
+          "text": "Once the concentration is equal everywhere, the particles carry on moving. Equal numbers now cross each way, so the net movement stops."
+        },
+        {
+          "type": "text",
+          "text": "Diffusion is passive. The particles move using their own [[kinetic-energy|kinetic energy]], so a cell spends no energy from [[respiration|respiration]] on it. Chemistry explains the same process with particle theory in {{lesson:C1.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-sugar-jar",
+          "question": "A student gently pours pure water on top of an equal volume of $2\\%$ sugar solution in a tall jar, without mixing them. She leaves the jar perfectly still and tests the sugar concentration in each layer every few weeks. $\\begin{array}{c|c|c} \\text{week} & \\text{top layer / \\%} & \\text{bottom layer / \\%} \\\\ \\hline 0 & 0.0 & 2.0 \\\\ 4 & 0.5 & 1.5 \\\\ 8 & 0.9 & 1.1 \\\\ 12 & 1.0 & 1.0 \\\\ 16 & 1.0 & 1.0 \\end{array}$ Explain these results.",
+          "steps": [
+            "Say where the sugar molecules are more concentrated at the start.",
+            "Link their random movement to a net movement, and name its direction and the process.",
+            "Explain why the values stop changing after week 12."
+          ],
+          "answer": "At the start, sugar molecules are at a higher concentration in the bottom layer than in the top layer. The molecules move randomly in all directions. More of them move up out of the bottom layer than move down into it, so there is a net movement of sugar upwards, down the concentration gradient. This is diffusion, so the top layer gains sugar while the bottom layer loses it. By week 12 the concentration is the same in both layers. The molecules still move, but as many go down as go up, so there is no net movement and both values stay the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "higher concentration at the bottom; random movement; net movement upwards down the gradient (diffusion); equal by week 12, molecules still move, no net movement",
+            "requires": [
+              "higher concentration in the bottom layer",
+              "move randomly",
+              "net movement of sugar upwards",
+              "down the concentration gradient",
+              "diffusion",
+              "same in both layers",
+              "still move",
+              "no net movement"
+            ],
+            "forbids": [
+              "stop moving",
+              "from a lower concentration to a higher",
+              "osmosis",
+              "energy from respiration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pond-oxygen",
+          "prompt": "In a still pond on a calm day, the water near the surface holds 8 units of dissolved oxygen and the water just above the mud holds 3 units. Ignoring any living things, what happens to the oxygen?",
+          "hint": "Compare the two concentrations, then work out which way is down the gradient.",
+          "options": [
+            {
+              "text": "a net movement of oxygen downwards, towards the mud",
+              "correct": true
+            },
+            {
+              "text": "a net movement of oxygen upwards, towards the surface",
+              "correct": false
+            },
+            {
+              "text": "no movement of oxygen, because the water is still",
+              "correct": false
+            },
+            {
+              "text": "every oxygen molecule moves down and none moves up",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen is more concentrated near the surface (8 units) than near the mud (3 units), so its net movement is downwards. Still water doesn't stop diffusion, because the molecules' own random movement drives it. Some molecules do travel upwards; more simply travel down.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a net movement of oxygen downwards, towards the mud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "living-things",
+      "heading": "Diffusion in living things",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[cell-membrane|cell membrane]] lets certain substances pass straight through it by diffusion. Oxygen and carbon dioxide, both small molecules, cross it easily, in or out, depending on which side they are more concentrated."
+        },
+        {
+          "type": "text",
+          "text": "Water crosses membranes too, by a special kind of diffusion through a [[partially-permeable-membrane|partially permeable membrane]] called [[osmosis|osmosis]], taught in {{lesson:B3.2}}."
+        },
+        {
+          "type": "text",
+          "text": "A living cell keeps its own gradients going. It uses up oxygen in respiration, so oxygen stays less concentrated inside and goes on diffusing in. The carbon dioxide it makes goes on diffusing out."
+        },
+        {
+          "type": "text",
+          "text": "This matters because diffusion delivers gases and [[solute|solutes]] (dissolved substances) where they are needed without the organism spending energy. Some key places:"
+        },
+        {
+          "type": "text",
+          "text": "1. Lungs: oxygen in the alveoli (tiny air sacs) passes into the blood by diffusion. Carbon dioxide goes the opposite way, out of the blood, and you breathe it out."
+        },
+        {
+          "type": "text",
+          "text": "2. Leaves in the light: carbon dioxide diffuses in through the [[stomata|stomata]] to the cells that use it in [[photosynthesis|photosynthesis]], and oxygen diffuses out."
+        },
+        {
+          "type": "text",
+          "text": "3. Small intestine: some of the small, soluble molecules made by digestion, such as glucose, diffuse into the blood."
+        },
+        {
+          "type": "example",
+          "id": "ex-fish-gills",
+          "question": "Water flowing over a fish's gills contains dissolved oxygen. The blood arriving at the gills has just come from the fish's respiring body cells. Explain how oxygen enters the blood at the gills and how carbon dioxide leaves it.",
+          "steps": [
+            "For oxygen, say where it is more concentrated and why, then give its direction and the process.",
+            "Do the same for carbon dioxide, which moves the other way.",
+            "Say what keeps both gradients in place."
+          ],
+          "answer": "The blood reaching the gills has given up oxygen to respiring cells, so the water holds a higher concentration of oxygen than the blood does. Because the oxygen molecules move at random, more enter the blood than leave it: oxygen diffuses into the blood, crossing the cell membrane of each thin gill cell. Respiring body cells release carbon dioxide into the blood, so the blood holds a higher concentration of carbon dioxide than the water does. So carbon dioxide diffuses out of the blood into the water, down its concentration gradient. Fresh water keeps flowing over the gills and blood keeps flowing through them, and this keeps the concentration gradients.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "water higher in oxygen than blood; random movement; oxygen diffuses into the blood across cell membranes; blood higher in carbon dioxide; carbon dioxide diffuses out into the water; flowing water and blood keep the gradients",
+            "requires": [
+              "water holds a higher concentration of oxygen than the blood",
+              "move at random",
+              "oxygen diffuses into the blood",
+              "cell membrane",
+              "blood holds a higher concentration of carbon dioxide than the water",
+              "carbon dioxide diffuses out of the blood into the water",
+              "keeps the concentration gradients"
+            ],
+            "forbids": [
+              "oxygen diffuses out of the blood",
+              "carbon dioxide diffuses into the blood",
+              "osmosis",
+              "active transport",
+              "from a lower to a higher concentration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-placenta-gases",
+          "prompt": "In the placenta, a fetus's blood flows very close to its mother's blood, but the two never mix. The fetus's cells respire, and the mother breathes for both of them. Which way does each gas diffuse?",
+          "hint": "Work out which blood the fetus's respiration changes, and how.",
+          "options": [
+            {
+              "text": "oxygen into the fetus's blood, carbon dioxide into the mother's blood",
+              "correct": true
+            },
+            {
+              "text": "oxygen into the mother's blood, carbon dioxide into the fetus's blood",
+              "correct": false
+            },
+            {
+              "text": "both oxygen and carbon dioxide into the fetus's blood",
+              "correct": false
+            },
+            {
+              "text": "both oxygen and carbon dioxide into the mother's blood",
+              "correct": false
+            }
+          ],
+          "explain": "The fetus's cells use oxygen and make carbon dioxide, so its blood is lower in oxygen and higher in carbon dioxide than the mother's. Each gas diffuses down its own gradient: oxygen to the fetus, carbon dioxide to the mother. Sending both gases the same way would need one of them to move up its gradient.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen into the fetus's blood, carbon dioxide into the mother's blood"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glucose-row",
+          "prompt": "A capillary runs beside a row of three cells: X touches the capillary, then comes Y, then Z. Their glucose concentrations are: capillary 12, X 8, Y 5 and Z 3 units. Where is there a net movement of glucose out of cell Y?",
+          "hint": "Compare Y with each of its neighbours in turn.",
+          "options": [
+            {
+              "text": "into Z",
+              "correct": true
+            },
+            {
+              "text": "into X",
+              "correct": false
+            },
+            {
+              "text": "into both X and Z",
+              "correct": false
+            },
+            {
+              "text": "into neither cell",
+              "correct": false
+            }
+          ],
+          "explain": "Y (5 units) is more concentrated than Z (3 units), so glucose diffuses from Y into Z. X holds more glucose than Y (8 units), so the net movement there is from X into Y, not out of Y. Glucose doesn't spread equally both ways from Y: it follows each gradient.",
+          "verify": {
+            "kind": "choice",
+            "truth": "into Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "heading": "What changes the rate of diffusion",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rate of diffusion means the amount of substance that crosses, or the distance it spreads, each second or minute. If everything else stays the same, four factors change it."
+        },
+        {
+          "type": "text",
+          "text": "1. [[surface-area|Surface area]]: a bigger surface lets more particles cross at once, so more diffuses each second."
+        },
+        {
+          "type": "text",
+          "text": "2. Temperature: warmer particles have more kinetic energy and move faster, so they diffuse faster."
+        },
+        {
+          "type": "text",
+          "text": "3. Concentration gradient: a larger difference in concentration gives a quicker net movement."
+        },
+        {
+          "type": "text",
+          "text": "4. Distance: a thinner barrier or a shorter path gets particles across sooner. Over more than a few millimetres, diffusion is very slow."
+        },
+        {
+          "type": "text",
+          "text": "Organisms use all four: thin, folded surfaces, short paths to the blood, and blood flow that keeps gradients large. For gases, {{lesson:C1.2}} adds one more factor: at the same temperature, molecules with a lower relative molecular mass diffuse faster."
+        },
+        {
+          "type": "check",
+          "id": "check-mouse-distance",
+          "prompt": "A single-celled organism in a pond gets all the oxygen it needs by diffusion through its surface. A mouse could not survive this way and needs lungs and blood. Why?",
+          "hint": "Go through the four factors and ask which one differs most between one cell and a whole mouse.",
+          "options": [
+            {
+              "text": "the mouse's inner cells are too far from its surface",
+              "correct": true
+            },
+            {
+              "text": "the mouse is warmer, and warmth slows diffusion",
+              "correct": false
+            },
+            {
+              "text": "the mouse has less total surface than one cell",
+              "correct": false
+            },
+            {
+              "text": "the mouse's cells take in oxygen by osmosis",
+              "correct": false
+            }
+          ],
+          "explain": "In one cell, oxygen travels a tiny distance. In a mouse, cells deep inside are millimetres or more from the skin, and diffusion over that distance is far too slow. A higher temperature would speed diffusion up, the mouse has far more total surface than a cell, and osmosis concerns only water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the mouse's inner cells are too far from its surface"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To investigate one factor, change only that factor, the [[independent-variable|independent variable]]. Measure how fast a coloured substance spreads, the [[dependent-variable|dependent variable]]. Keep everything else the same: these are the [[control-variable|control variables]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-copper-agar-plan",
+          "question": "Copper sulfate solution is blue, and agar jelly is colourless. Describe how you could use them to find out how temperature affects the rate of diffusion. Include the result you would expect and the reason for it.",
+          "steps": [
+            "Name the independent variable and how you would set its values.",
+            "Say what you would measure, with what, and when.",
+            "List the variables you would keep the same, then add repeats.",
+            "Predict the result and explain it in terms of particles."
+          ],
+          "answer": "Pour the same depth of agar into five identical test tubes and let it set. Stand each tube in a water bath at a different temperature, such as 10, 20, 30, 40 and 50 °C; temperature is the independent variable. Add the same volume of copper sulfate solution of the same concentration on top of the agar in every tube, and cover each tube. After a fixed time, such as 24 hours, measure the depth the blue colour has reached into the agar with a ruler, in mm; this is the dependent variable. Keep the volume and concentration of copper sulfate, the tube size and the time the same. Repeat at each temperature and calculate a mean, leaving out any anomalous results. The blue colour should reach further at higher temperatures, because at higher temperatures the copper sulfate particles gain kinetic energy and travel faster, so they spread further in the same time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "water baths at different temperatures; same volume and concentration of copper sulfate; depth of blue measured with a ruler after a fixed time; repeat and mean; further at higher temperature because particles gain kinetic energy and travel faster",
+            "requires": [
+              "water bath",
+              "different temperature",
+              "same volume",
+              "same concentration",
+              "depth the blue colour has reached",
+              "fixed time",
+              "ruler",
+              "repeat",
+              "mean",
+              "further at higher temperatures",
+              "gain kinetic energy",
+              "travel faster"
+            ],
+            "forbids": [
+              "enzymes",
+              "particles expand",
+              "less kinetic energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-copper-mean",
+          "prompt": "In this investigation, the three depths at 30 °C after 24 hours were 11 mm, 12 mm and 6 mm. Calculate the mean depth in mm, leaving out the anomalous result, to 1 decimal place.",
+          "hint": "Decide which reading doesn't fit with the others, then average the rest.",
+          "answer": {
+            "value": 11.5,
+            "tolerance": 0
+          },
+          "explain": "The 6 mm reading is far below the other two, so leave it out: $(11 + 12) \\div 2 = 11.5$ mm. Keeping it in gives $(11 + 12 + 6) \\div 3 \\approx 9.7$ mm, dragged down by the faulty tube.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "avg([11,12])",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-copper-concentration",
+          "prompt": "A second student keeps every tube at 20 °C and changes the concentration of the copper sulfate solution instead. After 24 hours the blue had reached 4 mm with a 5% solution, 7 mm with 10% and 11 mm with 20%. Which conclusion do these results support?",
+          "hint": "Check each claim against all three rows of results, not just one pair.",
+          "options": [
+            {
+              "text": "the higher the concentration, the further the blue spreads in 24 hours",
+              "correct": true
+            },
+            {
+              "text": "the depth the blue reaches doubles every time the concentration doubles",
+              "correct": false
+            },
+            {
+              "text": "a higher concentration gives the copper sulfate particles more kinetic energy",
+              "correct": false
+            },
+            {
+              "text": "concentration has no effect, since only temperature changes kinetic energy",
+              "correct": false
+            }
+          ],
+          "explain": "Depth rises from 4 to 7 to 11 mm as the concentration rises: a stronger solution makes a steeper concentration gradient into the colourless agar, so the net movement is quicker. Doubling 5% to 10% takes 4 mm to 7 mm, not 8 mm, so the depth doesn't double. The temperature was fixed, so the particles' kinetic energy didn't change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the higher the concentration, the further the blue spreads in 24 hours"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Diffusion is the overall (net) spreading of particles out of a region of high concentration into a region of low concentration, down a concentration gradient, driven by the particles' random motion. Once concentrations are equal, the particles keep moving but the net movement stops.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diffusion is passive: it runs on the kinetic energy of the moving particles and uses no energy from respiration.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Oxygen, carbon dioxide and some other substances enter and leave cells by diffusing across the cell membrane.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In organisms, diffusion moves gases (oxygen from the alveoli into the blood; carbon dioxide into a leaf while it is light) and dissolved substances (some digested food, such as glucose, from the small intestine into the blood).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "With other conditions fixed, diffusion speeds up with more surface area, a warmer temperature, a bigger concentration difference or a shorter distance.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that diffusion carries particles towards the higher concentration. It always goes down the gradient; moving up a gradient is active transport, which needs energy.",
+    "Writing that diffusion uses energy from respiration. The particles' own kinetic energy drives it, so the cell spends none.",
+    "Calling the diffusion of oxygen or glucose osmosis. Osmosis is the name for water crossing a partially permeable membrane.",
+    "Thinking particles stop once they are evenly spread. They carry on moving at random; it is the net movement that ends.",
+    "Leaving the word \"net\" out of a definition. Particles cross in both directions, so the definition needs the overall direction.",
+    "Extended: explaining faster diffusion when warmer as \"the particles move more\". Say they gain kinetic energy and move faster, so they diffuse faster."
+  ],
+  "examTips": [
+    "For \"Describe diffusion\", include all four ideas: it is a net movement, it is of particles, it heads down a concentration gradient towards the lower concentration, and random movement causes it.",
+    "\"Explain\" gas exchange in an organism: for each gas, say where it is more concentrated and why, give its direction, name diffusion and say what keeps the gradient.",
+    "Extended: \"Describe\" results by stating the pattern and quoting the lowest and highest values with units; then \"explain\" it using what the factor does to the particles."
+  ],
+  "readingMinutes": 20
+}
