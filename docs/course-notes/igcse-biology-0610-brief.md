@@ -6,7 +6,7 @@ This brief covers one lesson per section of Cambridge IGCSE Biology 0610 (syllab
 
 **Read first:**
 - `docs/course-notes/aa-style-guide.md` §1–4, §6, §7, §9, §10, §13, §16 and §19 only: voice, lesson shape, blocks, worked examples, checks, glossary, links, mistakes, figures and the "don't" list. Skip §5, §8 (no interactives), §11–12, §14–15, §17–18. Everything you read applies unless this brief says otherwise.
-- **`docs/course-notes/review-errata.md` (rules 1–66)**: the errors owner reviews caught in earlier courses. Build to them from the start; the verifier checks every rule that applies. The ones that bit IGCSE courses most: 1 and 32 (standalone lines keep their conditions), 25 and 27 (tier on standalone lines and recalled values), 44 (a tier fix keeps the condition), 45–66 (practice quality).
+- **`docs/course-notes/review-errata.md` (rules 1–67)**: the errors owner reviews caught in earlier courses. Build to them from the start; the verifier checks every rule that applies. The ones that bit IGCSE courses most: 1 and 32 (standalone lines keep their conditions), 25 and 27 (tier on standalone lines and recalled values), 44 (a tier fix keeps the condition), 45–67 (practice quality).
 
 **Examples of the standard (copy their shape, not their content):**
 - `src/content/notes/igcse-biology-0610/lessons/9-2.json` (this course's pilot, verified and reviewed): a Core lesson with Extended sections and blocks, figures, a graph reading, an investigation method, `explanation` examples, `choice` and `numeric` checks, takeaways and `Extended: ` top-level mistakes. At 31 minutes it is at the top of the range: aim shorter.
@@ -107,7 +107,7 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
 - **JSON quoting:** a double quote inside a string is `\"` (one backslash). Edit lessons with the Edit tool or Python's `json.load`/`json.dump`; never build JSON text in a Python raw string, where `\\` stays doubled and breaks the TeX.
 - **`truth` is the computation from the question's own data**, never your answer typed back in.
 
-## Practice that is exam-ready (errata 45–66)
+## Practice that is exam-ready (errata 45–67)
 
 - **A check applies the idea** to a new case: a new organism, a new set of results, a new graph or data table, a diagram to interpret, a cross to work out, an unfamiliar adaptation to explain. Never ask a student to recognise a sentence they just read ("Which statement describes osmosis?" with the lesson's own sentence as the key is out).
 - **A check is never the worked example above it again** (rules 48, 60): change the deciding condition, not just the numbers, and the answer must not be printed anywhere above it in the section (an example's steps, a mistake, a text block). Neighbouring lessons don't repeat an example; the split halves share a pack, so compare with the other half.
@@ -119,6 +119,7 @@ Each example and check carries `"verify": { "kind": …, "truth": …, …option
 - **Variables in a method:** a control variable is never one of the values of the independent variable (if the exercise type is changed, "the same exercise" can't be controlled); give each variable once.
 - **Avoid number collisions** (rule 55): don't use data where two different quantities have the same value, or a confused method lands on the key.
 - **Multi-part worked examples:** the ANSWER line covers every part, and the verify (or a sidecar) checks every part (rule 49).
+- **Calculated answers** state their precision in the prompt ("to 1 decimal place") and publish the rounded value with `tolerance: 0`: half a unit would accept 64.35 for 64.3 (errata 67).
 - **Graph and scale readings** accept half a small square either way (`verify.reading`, `maxTolerance`); the prompt must say "read from the graph", "use the graph" or "estimate", and the hint never contains the reading (rule 45).
 - **Tag Extended practice.** A check that uses Supplement content carries `"level": "Extended"`, so the Core view hides it. Every section a Core student sees still has at least one Core check.
 

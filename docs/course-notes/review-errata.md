@@ -80,6 +80,7 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 64. **A pack question's option grid is a set-up too.** IGCSE Biology 5.1 put temperatures into a check that kept a pack question's 2×2 grid (less kinetic energy or shape change, below and above the optimum) as its four options; the lint compares numbers and word runs, so it passed. Compare each check's options with the pack's option grids.
 65. **Colour coding in a figure is part of the biology.** The IGCSE Biology 9.2 heart filled the right side (vena cava, pulmonary artery) red and the left side (aorta, pulmonary veins) blue; the labels were right, but a student copying the colours learns the oxygenation backwards. Red is oxygenated and blue deoxygenated in every figure; check the render, not only the labels.
 66. **A control variable can't be the independent variable.** IGCSE Biology 9.2's heart-rate method let the student change the kind of exercise (walking, jogging, running) and then listed "the same kind of exercise" as a control variable. List each variable once, under the role it has in this method.
+67. **A calculated answer the student is told to round gets zero tolerance.** IGCSE Biology gave 43 calculated checks a tolerance of half a unit in the last place (64.3 ± 0.05), so the browser marked 64.35 right, though it rounds to 64.4 (owner review, 6.1.1 and 14.2). Ask for the precision in the prompt and publish the rounded value with `tolerance: 0`; only graph and scale readings (rule 45) get a range.
 
 ## Rules for the answer gate
 

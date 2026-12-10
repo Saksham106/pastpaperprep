@@ -143,12 +143,16 @@
 
 /* Figure and interactive placeholder */
 .figure { margin: 22px 0; }
-.figure > div > svg { width: 100%; height: auto; }
+.figureImg > svg { width: 100%; height: auto; }
 /* Phones: a figure keeps 0.85 of its own width (--fig-w, from its viewBox) and scrolls sideways, so labels stay readable. */
 @media (max-width: 720px) {
-  .figure > div { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
-  .figure > div > svg { min-width: calc(var(--fig-w, 0) * 0.85px); }
+  .figureScroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .figureImg > svg { min-width: calc(var(--fig-w, 0) * 0.85px); }
 }
+/* Once a figure overflows (FigureScroll): a fade over the hidden right edge, a focus ring for keyboard scrolling, and a cue. */
+.figureScroll[data-fade] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.figureScroll:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 6px; }
+.figureCue { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .figure figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .interactive { margin: 22px 0; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface); }
 

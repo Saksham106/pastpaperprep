@@ -68,6 +68,24 @@ describe("IGCSE Biology 0610 course", () => {
     }
   });
 
+  it("marks a calculated answer exactly: only graph and scale readings accept a range (errata 67)", () => {
+    const loose: string[] = [];
+    let numeric = 0;
+    const visit = (node: unknown): void => {
+      if (Array.isArray(node)) return node.forEach(visit);
+      if (!node || typeof node !== "object") return;
+      const record = node as { id?: string; answer?: { tolerance?: number }; verify?: { reading?: boolean } };
+      if (record.answer && typeof record.answer.tolerance === "number") {
+        numeric += 1;
+        if (record.answer.tolerance > 0 && !record.verify?.reading) loose.push(record.id ?? "?");
+      }
+      Object.values(record).forEach(visit);
+    };
+    visit(course.lessons);
+    expect(numeric).toBeGreaterThan(40);
+    expect(loose).toEqual([]);
+  });
+
   it("links every content lesson to its bank questions, on each level's route", () => {
     for (const entry of course.items.items) {
       const practice = lessonPractice(course, entry.item);

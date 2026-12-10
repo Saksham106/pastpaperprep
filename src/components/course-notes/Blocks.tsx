@@ -6,6 +6,7 @@ import { CalculatorSteps } from "./CalculatorSteps";
 import { CheckQuestion } from "./CheckQuestion";
 import { CodeBlock } from "./CodeBlock";
 import { ExampleSteps } from "./ExampleSteps";
+import { FigureScroll } from "./FigureScroll";
 import { FORMULA_TAG_LABEL, FormulaBlock } from "./FormulaBlock";
 import { INTERACTIVES } from "./interactives/registry";
 import { Inline, type LessonHref } from "./Inline";
@@ -33,7 +34,7 @@ export type BlocksProps = {
 
 /**
  * The figure's own width (its root viewBox), as `--fig-w`. On a phone the CSS keeps a figure at least 0.85 of it wide
- * and lets it scroll sideways, so 12px labels stay about 10px instead of shrinking to 6–7px.
+ * and lets it scroll sideways (FigureScroll adds the cue and keyboard scrolling), so 12px labels stay about 10px instead of shrinking to 6–7px.
  */
 export function figureWidthStyle(svg: string | undefined): CSSProperties | undefined {
   const width = svg ? Number(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)/.exec(svg)?.[1]) : NaN;
@@ -95,7 +96,9 @@ export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOn
       case "figure":
         return (
           <figure className={styles.figure}>
-            <div role="img" aria-label={block.alt} style={figureWidthStyle(figures[block.id])} {...(figures[block.id] ? { dangerouslySetInnerHTML: { __html: figures[block.id] } } : { children: block.alt })} />
+            <FigureScroll>
+              <div role="img" aria-label={block.alt} className={styles.figureImg} style={figureWidthStyle(figures[block.id])} {...(figures[block.id] ? { dangerouslySetInnerHTML: { __html: figures[block.id] } } : { children: block.alt })} />
+            </FigureScroll>
             {block.caption ? <figcaption>{inline(block.caption)}</figcaption> : null}
           </figure>
         );
