@@ -36,6 +36,7 @@ import { project0610Sections } from "@/lib/igcse-0610-official.mjs";
 import { project0654Sections } from "@/lib/igcse-0654-official.mjs";
 import { project0625Sections } from "@/lib/igcse-0625-official.mjs";
 import { project0620Sections } from "@/lib/igcse-0620-official.mjs";
+import { currentLabelTags, legacyAaItems } from "@/lib/current-syllabus-tags.mjs";
 import { ibChemistryExtensionLabels } from "@/lib/reviewed-ib-chemistry-labels";
 
 const GRANULAR_LABELS = new Map<string, string[]>();
@@ -274,7 +275,10 @@ function normalizeQuestion(slug: BankSlug, raw: RawQuestion, economicsAssetMode:
   const ibChemistryExtension = ibChemistryExtensionLabels(slug, text(raw.id), text(raw.primaryTopic), strings(raw.subtopics), strings(raw.secondaryTopics));
   const primaryTopic = aa?.primaryTopic ?? biology?.primaryTopic ?? chemistry0620?.primaryTopic ?? physics0625?.primaryTopic ?? coordinated?.primaryTopic ?? igcseBiology?.primaryTopic ?? additional?.primaryTopic ?? ibChemistryExtension?.primaryTopic ?? (text(raw.primaryTopic) || "Other");
   const originalSecondaryTopics = aa?.secondaryTopics ?? biology?.secondaryTopics ?? chemistry0620?.secondaryTopics ?? physics0625?.secondaryTopics ?? coordinated?.secondaryTopics ?? igcseBiology?.secondaryTopics ?? additional?.secondaryTopics ?? ibChemistryExtension?.secondaryTopics ?? strings(raw.secondaryTopics);
-  const secondaryTopics = slug === "igcse" ? [...new Set([...originalSecondaryTopics, ...(sourceAddition?.secondaryTopics ?? []), ...(official0580?.secondaryTopics ?? [])])].filter((topic) => topic !== primaryTopic) : slug === "igcse-additional" ? [...new Set([...originalSecondaryTopics, ...(official0606?.secondaryTopics ?? [])])].filter(topic => topic !== primaryTopic) : originalSecondaryTopics;
+  // Reviewed current-syllabus labels for an older-syllabus row (src/lib/current-syllabus-tags.mjs).
+  const currentTags = currentLabelTags(slug, text(raw.id));
+  const taggedSecondaryTopics = currentTags ? [...new Set([...originalSecondaryTopics, ...currentTags.topics])].filter((topic) => topic !== primaryTopic) : originalSecondaryTopics;
+  const secondaryTopics = slug === "igcse" ? [...new Set([...originalSecondaryTopics, ...(sourceAddition?.secondaryTopics ?? []), ...(official0580?.secondaryTopics ?? [])])].filter((topic) => topic !== primaryTopic) : slug === "igcse-additional" ? [...new Set([...originalSecondaryTopics, ...(official0606?.secondaryTopics ?? [])])].filter(topic => topic !== primaryTopic) : taggedSecondaryTopics;
   const controlledSkills = aa?.skills ?? biology?.skills ?? strings(raw.skills);
   const studentSubtopics = aa?.subtopics ?? biology?.subtopics ?? chemistry0620?.subtopics ?? physics0625?.subtopics ?? coordinated?.subtopics ?? igcseBiology?.subtopics ?? economics0455?.subtopics ?? ibChemistryExtension?.subtopics ?? strings(raw.subtopics);
   const secondarySubtopics = biology ? biology.subtopics.slice(1) : strings(raw.secondarySubtopics);
@@ -286,7 +290,7 @@ function normalizeQuestion(slug: BankSlug, raw: RawQuestion, economicsAssetMode:
         ? detailedSubtopics
         : controlledSkills,
   ));
-  for (const label of [...(sourceAddition?.subtopics ?? []), ...(official0580?.subtopics ?? []), ...(official0606?.subtopics ?? [])]) if (!subtopics.includes(label)) subtopics.push(label);
+  for (const label of [...(sourceAddition?.subtopics ?? []), ...(official0580?.subtopics ?? []), ...(official0606?.subtopics ?? []), ...(currentTags?.labels ?? [])]) if (!subtopics.includes(label)) subtopics.push(label);
   // `detailedSubtopics` is the richer classification vocabulary used by the
   // reconciled 0580 source. Keep every vocabulary during the runtime
   // migration: v2-native `skills`, legacy `subtopics`, and detailed labels may
@@ -356,7 +360,7 @@ function normalizeQuestion(slug: BankSlug, raw: RawQuestion, economicsAssetMode:
     granularLabels: aa || biology ? [] : GRANULAR_LABELS.get(`${overlayBankForSlug(slug)}:${text(raw.id)}`) ?? [],
     officialCodeRefs: biology ? biology.record.officialCodes : chemistry0620?.codeRefs ?? physics0625?.codeRefs ?? coordinated?.codeRefs ?? igcseBiology?.codeRefs ?? economics0455?.codeRefs ?? [...strings(raw.officialCodeRefs), ...(official0580?.codeRefs ?? []), ...(official0606?.codeRefs ?? [])],
     retrievalFacets: strings(raw.retrievalFacets),
-    ...(aa?.record.officialItems?.length ? { officialItems: [...aa.record.officialItems] } : {}),
+    ...(aa?.record.officialItems?.length ? { officialItems: [...aa.record.officialItems] } : legacyAaItems(slug, text(raw.id))?.length ? { officialItems: [...legacyAaItems(slug, text(raw.id))!] } : {}),
     classificationProvenance: aa?.provenance ?? biology?.provenance,
     subject: text(raw.subject) || text(raw.course),
     courseEra: biology?.record.era ?? text(raw.courseEra),

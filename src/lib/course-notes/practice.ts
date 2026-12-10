@@ -4,6 +4,7 @@
 // - IB Chemistry (`bank-subtopics`): the bank's own subtopic labels, counted ahead of time (subtopic-practice.ts).
 import overlayJson from "@/data/aa-official-subtopics/overlay.json";
 import retrieval0580Json from "@/data/igcse-0580-section-retrieval-v3.json";
+import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import type { PracticeConfig } from "./config";
 import { isExtension, lessonPath, type Course } from "./course";
 import { GROUPS as GROUP_LIST, type Group } from "./groups";
@@ -30,7 +31,8 @@ for (const record of ACCEPTED) {
 }
 
 const countsByItem = new Map<string, { SL: number; HL: number }>();
-for (const record of ACCEPTED) {
+// Item links also open older-syllabus rows tagged with current items (current-syllabus-tags.mjs); group links don't (they pin the current course).
+for (const record of [...ACCEPTED, ...(CURRENT_SYLLABUS_TAG_FILES.aa.rows as { level: PracticeLevel; officialItems: string[] }[])]) {
   for (const item of new Set(record.officialItems ?? [])) {
     const entry = countsByItem.get(item) ?? { SL: 0, HL: 0 };
     entry[record.level] += 1;
@@ -81,8 +83,8 @@ export function groupPracticeHref(groupId: string, level: PracticeLevel): string
 
 /**
  * Bank page filtered to one syllabus item, opening exactly the questions `itemQuestionCount()` counts.
- * `item` only matches accepted current-course records (the only ones carrying item tags), so no
- * `subject` or `topic` param is needed. `free=0` as for groups: no tagged item is in a free year.
+ * `item` matches accepted current-course records and older-syllabus rows reviewed onto a current item, so no
+ * `subject` or `topic` param is needed. `free=0` opens the locked current-course questions too for visitors without the bank.
  */
 export function itemPracticeHref(item: string, level: PracticeLevel): string {
   return `/banks/${BANKS[level]}?item=${encodeURIComponent(item)}&free=0`;

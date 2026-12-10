@@ -13,6 +13,7 @@ import { project0610Sections } from "../src/lib/igcse-0610-official.mjs";
 import { project0654Sections } from "../src/lib/igcse-0654-official.mjs";
 import { project0625Sections } from "../src/lib/igcse-0625-official.mjs";
 import { project0620Sections } from "../src/lib/igcse-0620-official.mjs";
+import { currentLabelTags, legacyAaItems } from "../src/lib/current-syllabus-tags.mjs";
 import { applyIbChemistryLabels } from "../src/lib/ib-chemistry-labels.mjs";
 import { calculatorAllowed } from "../src/lib/calculator-policy.mjs";
 import { publishedIndexBanks } from "../src/lib/held-banks.mjs";
@@ -237,6 +238,11 @@ function currentAaRecord(bank, raw) {
       : null;
   return level ? aaRecords.get(`${level}:${raw.id}`) ?? (() => { throw new Error(`Missing official AA classification for ${raw.id}`); })() : null;
 }
+/** A tagged row's secondary topics plus the bank topics of its reviewed current-syllabus labels (never its primary); untagged rows unchanged, as in questions.ts. */
+function withCurrentTopics(secondaryTopics, tags, primaryTopic) {
+  if (!tags) return secondaryTopics;
+  return [...new Set([...secondaryTopics, ...tags.topics])].filter((topic) => topic !== primaryTopic);
+}
 function currentBiologyRecord(bank, raw) {
   if (bank !== "ib-biology-hl" && bank !== "ib-biology-sl") return null;
   return biologyRecords.get(`${bank}:${raw.id}`) ?? (() => { throw new Error(`Missing official Biology classification for ${raw.id}`); })();
@@ -317,6 +323,9 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
         : controlledSkills,
   )];
   for (const label of [...(sourceAddition?.subtopics ?? []), ...(official0580?.subtopics ?? []), ...(official0606?.subtopics ?? [])]) if (!subtopics.includes(label)) subtopics.push(label);
+  // Reviewed current-syllabus labels for an older-syllabus row (src/lib/current-syllabus-tags.mjs).
+  const currentTags = currentLabelTags(bank, String(raw.id));
+  for (const label of currentTags?.labels ?? []) if (!subtopics.includes(label)) subtopics.push(label);
   const skillSeed = controlledSkills.length
     ? controlledSkills
     : detailedSubtopics.length
@@ -350,13 +359,13 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
     year: integer(raw.year),
     session: typeof raw.session === "string" ? raw.session : "",
     primaryTopic: chemistry0620 ? chemistry0620.primaryTopic : physics0625 ? physics0625.primaryTopic : coordinated ? coordinated.primaryTopic : official0610 ? projected0610.primaryTopic : biology ? biologyPrimaryTopic(biology, raw) : aa ? aa.primaryTopic : additional ? additional.primaryTopic : ibChemistry ? ibChemistry.primaryTopic : (typeof raw.primaryTopic === "string" && raw.primaryTopic ? raw.primaryTopic : "Other"),
-    secondaryTopics: bank === "igcse" ? [...new Set([...strings(raw.secondaryTopics), ...(sourceAddition?.secondaryTopics ?? []), ...(official0580?.secondaryTopics ?? [])])].filter((topic) => topic !== raw.primaryTopic) : chemistry0620 ? chemistry0620.secondaryTopics : physics0625 ? physics0625.secondaryTopics : coordinated ? coordinated.secondaryTopics : official0610 ? projected0610.secondaryTopics : biology ? [...new Set(biology.secondary.map((group) => group.parentTopic))] : aa ? aa.secondaryTopics : additional ? [...new Set([...additional.secondaryTopics, ...(official0606?.secondaryTopics ?? [])])].filter(topic => topic !== additional.primaryTopic) : ibChemistry ? ibChemistry.secondaryTopics : strings(raw.secondaryTopics),
+    secondaryTopics: bank === "igcse" ? [...new Set([...strings(raw.secondaryTopics), ...(sourceAddition?.secondaryTopics ?? []), ...(official0580?.secondaryTopics ?? [])])].filter((topic) => topic !== raw.primaryTopic) : chemistry0620 ? chemistry0620.secondaryTopics : physics0625 ? physics0625.secondaryTopics : coordinated ? coordinated.secondaryTopics : official0610 ? projected0610.secondaryTopics : biology ? [...new Set(biology.secondary.map((group) => group.parentTopic))] : aa ? aa.secondaryTopics : additional ? [...new Set([...additional.secondaryTopics, ...(official0606?.secondaryTopics ?? [])])].filter(topic => topic !== additional.primaryTopic) : ibChemistry ? ibChemistry.secondaryTopics : withCurrentTopics(strings(raw.secondaryTopics), currentTags, raw.primaryTopic),
     skills,
     subtopics,
     granularLabels: aa || biology ? [] : granularByKey.get(`${overlayBank}:${raw.id}`) ?? [],
     ...(officialCodeRefs.length ? { officialCodeRefs } : {}),
     ...(strings(raw.retrievalFacets).length ? { retrievalFacets: strings(raw.retrievalFacets) } : {}),
-    ...(aa && strings(aa.officialItems).length ? { officialItems: strings(aa.officialItems) } : {}),
+    ...(aa && strings(aa.officialItems).length ? { officialItems: strings(aa.officialItems) } : legacyAaItems(bank, String(raw.id))?.length ? { officialItems: [...legacyAaItems(bank, String(raw.id))] } : {}),
     subject: (typeof raw.subject === "string" && raw.subject) || (typeof raw.course === "string" ? raw.course : ""),
     option: typeof raw.p3Option === "string" ? raw.p3Option : "",
     zone: (typeof raw.timezone === "string" && raw.timezone) || (typeof raw.zone === "string" ? raw.zone : ""),

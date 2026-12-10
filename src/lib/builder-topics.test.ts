@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 import { buildTopicIndex, countNodes, knownKeys, partlyCovered, selectionMatcher, subtopicKey, toggleKey, topicKey, type BuilderQuestion } from "@/lib/builder-topics";
 import type { BankSlug } from "@/lib/catalog";
+import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
+import { PHYSICS_0625_SECTIONS } from "@/lib/igcse-0625-official.mjs";
 import { getMathsPickerTopics } from "@/lib/maths-picker";
 import { filterQuestions } from "@/lib/question-filter";
 import type { PublicBankIndex } from "@/lib/question-index";
@@ -113,10 +115,34 @@ describe("main-topic scope", () => {
   it("keeps older-syllabus questions under their own topic", () => {
     const physics = load("igcse-physics-0625");
     const index = buildTopicIndex(physics, "igcse-physics-0625");
-    const older = physics.filter((question) => question.primaryTopic === "Earlier syllabus topics" && question.secondaryTopics[0] === "Motion, forces and energy");
+    // Logic-gate questions: dropped from the 2023 syllabus, so they stay in the earlier-syllabus bucket. (Older
+    // motion/forces questions all carry reviewed current sections since 2026-12-09, so none are left there.)
+    const older = physics.filter((question) => question.primaryTopic === "Earlier syllabus topics" && question.secondaryTopics[0] === "Electricity and magnetism");
     expect(older.length).toBeGreaterThan(20);
-    const match = selectionMatcher(index, new Set([topicKey("Motion, forces and energy")]));
+    const match = selectionMatcher(index, new Set([topicKey("Electricity and magnetism")]));
     expect(older.every((question) => match(question.id))).toBe(true);
+  });
+
+  it("files older questions with reviewed current sections under their most-marked section's topic", () => {
+    const physics = load("igcse-physics-0625");
+    const index = buildTopicIndex(physics, "igcse-physics-0625");
+    const byId = new Map(physics.map((question) => [question.id, question]));
+    const tagged = (CURRENT_SYLLABUS_TAG_FILES.physics0625.rows as { id: string; codes?: string[] }[]).filter((row) => row.codes?.length);
+    expect(tagged.length).toBeGreaterThan(1000);
+    const sources = new Map((JSON.parse(readFileSync(join(process.cwd(), "src", "data", "production", "igcse-physics-0625.json"), "utf8")) as { questions: { id: string; primaryTopic: string }[] }).questions.map((raw) => [raw.id, raw.primaryTopic]));
+    const sectionTopic = new Map(PHYSICS_0625_SECTIONS.map((section) => [section.code, section.topic]));
+    const matchers = new Map<string, (id: string) => boolean>();
+    let moved = 0;
+    for (const row of tagged) {
+      const topic = sectionTopic.get(row.codes![0])!;
+      expect(byId.get(row.id)?.primaryTopic, row.id).toBe(topic);
+      if (topic !== sources.get(row.id)) moved += 1;
+      const match = matchers.get(topic) ?? selectionMatcher(index, new Set([topicKey(topic)]));
+      matchers.set(topic, match);
+      expect(match(row.id), row.id).toBe(true);
+    }
+    // Most keep their old topic; questions whose marks are mostly another topic's (e.g. pressure in a gas question) move.
+    expect(moved).toBeLessThan(tagged.length / 10);
   });
 
   it("names the picked topics a partial match covers", () => {
