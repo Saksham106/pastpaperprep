@@ -62,6 +62,10 @@ describe("formulas that must wrap in a column or on paper", () => {
     expect(formulaProse("\\frac{\\text{absolute uncertainty in the reading}}{\\text{measured value}}")).toBeNull();
     expect(formulaProse("\\begin{array}{ll} \\text{at most } k & \\mathrm{P}(X \\le k) \\end{array}")).toBeNull();
     expect(formulaProse("A = \\pi r^2")).toBeNull();
+    // Words in an optional argument belong to the arrow: pulling them out would leave "\xrightarrow[" (IGCSE Biology 6.1.1).
+    expect(
+      formulaProse("\\text{photosynthesis: }\\; \\text{carbon dioxide} + \\text{water} \\xrightarrow[\\text{chlorophyll}]{\\text{light}} \\text{glucose} + \\text{oxygen}"),
+    ).toBeNull();
   });
 
   it("splits a gathered block into lines, joining only a legend sentence wrapped by hand", () => {

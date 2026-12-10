@@ -237,7 +237,13 @@ function standsAlone(tex: string): boolean {
     if (depth < 0) return false;
   }
   const count = (pattern: RegExp) => (tex.match(pattern) ?? []).length;
-  return depth === 0 && count(/\\left(?![a-zA-Z])/g) === count(/\\right(?![a-zA-Z])/g) && !/[_^\\]$/.test(tex);
+  // Square brackets must pair too: words pulled out of an optional argument (\xrightarrow[\text{…}]) leave "\xrightarrow[".
+  return (
+    depth === 0 &&
+    count(/\\left(?![a-zA-Z])/g) === count(/\\right(?![a-zA-Z])/g) &&
+    count(/\[/g) === count(/\]/g) &&
+    !/[_^\\]$/.test(tex)
+  );
 }
 
 /** Test me: a formula splits at its one top-level "=" into a visible left side and a hidden right side; null when it can't. */
