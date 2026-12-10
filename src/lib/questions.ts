@@ -2,6 +2,7 @@ import { economicsStorageObjectPath, storageObjectPath } from "@/lib/assets";
 import { explanationObjectPath, hasExplanation } from "@/lib/explanations";
 import { calculatorAllowed } from "@/lib/calculator-policy.mjs";
 import { getBank, isLocalEconomicsBank, type BankSlug } from "@/lib/banks";
+import { isMcqRow } from "@/lib/mcq-papers";
 import { isPrivateRuntimeBank, privateStorageObjectPath } from "@/lib/private-runtime-mapping";
 import { verified0580RetrievalAdditions } from "@/lib/igcse-0580-source-retrieval.mjs";
 import { project0580Sections } from "@/lib/igcse-0580-section-retrieval-v3.mjs";
@@ -159,6 +160,8 @@ export type UnifiedQuestion = {
   component: string;
   calculator: boolean | null;
   marks: number | null;
+  /** A multiple-choice question (see isMcqRow), set when the bank is loaded: PDFs trim the blank tail of its crop. */
+  multipleChoice?: true;
   summary: string;
   accessibleText: string;
   searchText: string;
@@ -343,6 +346,7 @@ function normalizeQuestion(slug: BankSlug, raw: RawQuestion, economicsAssetMode:
     .toLocaleLowerCase();
 
   const paper = integer(raw.paper);
+  const marks = reviewed0580SplitMarks(slug, text(raw.id), reviewedIbBoundaryMarks(slug, text(raw.id), removedPartMarks(slug, text(raw.id), reviewed0606SplitMarks(slug, text(raw.id), printedMarks(slug, text(raw.id), historicalMarks(slug, text(raw.id), typeof raw.marks === "number" ? raw.marks : null))))));
 
   return {
     id: text(raw.id),
@@ -368,7 +372,9 @@ function normalizeQuestion(slug: BankSlug, raw: RawQuestion, economicsAssetMode:
     zone: text(raw.timezone) || text(raw.zone),
     component: text(raw.component),
     calculator: calculatorAllowed(slug, { paper, year: integer(raw.year) }),
-    marks: reviewed0580SplitMarks(slug, text(raw.id), reviewedIbBoundaryMarks(slug, text(raw.id), removedPartMarks(slug, text(raw.id), reviewed0606SplitMarks(slug, text(raw.id), printedMarks(slug, text(raw.id), historicalMarks(slug, text(raw.id), typeof raw.marks === "number" ? raw.marks : null)))))),
+    marks,
+    // Decided here, from the raw row, because CBSE needs its `format`, which nothing downstream keeps.
+    ...(isMcqRow(slug, { marks, component: text(raw.component), format: raw.format }) ? { multipleChoice: true as const } : {}),
     summary,
     accessibleText,
     searchText: searchable,

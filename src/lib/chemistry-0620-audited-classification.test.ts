@@ -119,6 +119,8 @@ describe("Chemistry 0620 audited base classification production overlay", () => 
       delete row.hasExplanation;
       // So are image sizes, a layout hint for card placeholders (src/data/image-shapes).
       delete (row as { imageSizes?: unknown }).imageSizes;
+      // So is the multiple-choice flag, a print hint for worksheet PDFs derived from component and marks (src/lib/mcq-papers.mjs).
+      delete (row as { multipleChoice?: unknown }).multipleChoice;
       if (printedMarks.has(row.id)) row.marks = printedMarks.get(row.id);
       // So is a reviewed removed-part total (docs/igcse-science-removed-part-marks.md).
       const removed = (removedPartMarks.entries as Record<string, Record<string, { old: number | null }>>)["igcse-chemistry-0620"]?.[row.id];

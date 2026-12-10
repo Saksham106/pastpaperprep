@@ -81,7 +81,7 @@ describe("CBSE worksheet PDFs on real rows", () => {
   it("Physics: a disputed key prints CBSE's letter with the owner-approved note; a 'no option correct' item prints its scheme line", async () => {
     await downloadQuestionPdf([exportRow("cbse-12-physics", "cbse12p-2023-m-121-q5"), exportRow("cbse-12-physics", "cbse12p-2023-m-112-q4")], "answers");
     expect(texts()).toContain("B");
-    expect(texts()).toContainEqual(["CBSE's marking scheme gives (B). The physics suggests (A): the electric attraction between the beams is far stronger than their magnetic repulsion, so they attract."]);
+    expect(texts()).toContainEqual(["Q1: CBSE's marking scheme gives (B). The physics suggests (A): the electric attraction between the beams is far stronger than their magnetic repulsion, so they attract."]);
     expect(texts()).toContain("2023 Main · Set 55/1/2 · Q4");
     const scheme = sizeOf("cbse-12-physics/releases/full1624-v1-d2e3683c8e1d/markschemes/cbse12p-2023-m-112/q4-3-1.webp");
     const placed = addImage.mock.calls.filter((call) => call[1] === "JPEG");
