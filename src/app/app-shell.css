@@ -328,6 +328,15 @@
     width: min(var(--app-page), calc(100% - 48px));
   }
 }
+/* Page notices (failed renewal, plan ending, finish checkout) sit above the page: same width as it, not the
+   public site's wider .shell. Bank pages: a gap so the notice doesn't sit flush on the header band. */
+@media (min-width: 621px) {
+  :root[data-session="1"] .site-frame[data-app]:not([data-workspace]) main .shell[data-placement] {
+    width: min(var(--app-page), calc(100% - 48px));
+  }
+}
+:root[data-session="1"] .site-frame[data-app] main .shell[data-placement="bank"] { margin-bottom: 14px; }
+:root[data-session="1"] .site-frame[data-app] main .shell[data-placement="bank"] + .shell[data-placement="bank"] { margin-top: 0; }
 :root[data-session="1"] .site-frame[data-app] .account-settings-content > *,
 :root[data-session="1"] .site-frame[data-app] .account-settings-content :is(.account-page, .account-section-page) { max-width: none; }
 
