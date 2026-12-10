@@ -1,0 +1,938 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.2",
+  "slug": "lean-production-and-quality-management-hl",
+  "title": "Lean production and quality management (HL)",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "[[lean-production|Lean production]] cuts waste so a business makes more with fewer resources, through [[kaizen|kaizen]] and just-in-time. [[quality|Quality]] can be checked after production or built into every stage, helped by [[quality-circle|quality circles]], [[benchmarking|benchmarking]], TQM and recognized standards. [[cradle-to-cradle-design|Cradle to cradle design]] plans for every material to be used again.",
+  "goals": [
+    {
+      "text": "Describe how lean production cuts waste and raises efficiency, and spot the kinds of waste in a business.",
+      "bullets": [
+        "5.3.1"
+      ]
+    },
+    {
+      "text": "Explain how kaizen and JIT work, with an advantage and a disadvantage of each.",
+      "bullets": [
+        "5.3.2"
+      ]
+    },
+    {
+      "text": "State the features of cradle to cradle design and explain its benefits and costs for a business.",
+      "bullets": [
+        "5.3.3"
+      ]
+    },
+    {
+      "text": "Distinguish [[quality-control|quality control]] from [[quality-assurance|quality assurance]], and explain why national and international standards matter.",
+      "bullets": [
+        "5.3.4",
+        "5.3.7"
+      ]
+    },
+    {
+      "text": "Explain how quality circles, benchmarking and TQM improve quality.",
+      "bullets": [
+        "5.3.5"
+      ]
+    },
+    {
+      "text": "Evaluate how lean production and TQM affect a whole organization, using a case's data.",
+      "bullets": [
+        "5.3.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "2.1",
+    "2.6",
+    "3.5",
+    "5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "lean production IB business",
+    "kaizen continuous improvement",
+    "just in time JIT production",
+    "cradle to cradle design",
+    "quality control vs quality assurance",
+    "TQM benchmarking quality circles"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mass-production",
+      "prompt": "Corvane Tins makes 40,000 identical paint tins a day on a production line that never stops. Which operations method is this?",
+      "hint": "Ask how many units are made, and whether each one is different.",
+      "options": [
+        {
+          "text": "mass/flow production",
+          "correct": true
+        },
+        {
+          "text": "batch production",
+          "correct": false
+        },
+        {
+          "text": "job production",
+          "correct": false
+        },
+        {
+          "text": "mass customization",
+          "correct": false
+        }
+      ],
+      "explain": "Continuous, high-volume output of identical products is [[mass-production|mass production]]; batch production makes groups of identical items, then switches. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "mass/flow production"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-empowerment",
+      "prompt": "At Pinlow Insurance, call-centre agents may now refund a customer up to 200 dollars without asking a manager. What is this an example of?",
+      "hint": "Ask what the agents have been given: more tasks, different tasks, or the authority to decide.",
+      "options": [
+        {
+          "text": "empowerment",
+          "correct": true
+        },
+        {
+          "text": "job rotation",
+          "correct": false
+        },
+        {
+          "text": "job enlargement",
+          "correct": false
+        },
+        {
+          "text": "induction training",
+          "correct": false
+        }
+      ],
+      "explain": "The agents can now decide about their own work: [[empowerment|empowerment]]. Job rotation moves staff between tasks; job enlargement adds tasks at the same level. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "empowerment"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "lean",
+      "heading": "Lean production: less waste, greater efficiency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kittering Cabinets builds kitchen cabinets. Cut panels wait in piles between machines, and workers walk across the building for every box of hinges. About 1 door in 20 is scratched and remade, and unsold cabinets fill the yard."
+        },
+        {
+          "type": "definition",
+          "term": "lean production",
+          "statement": "An approach to production that cuts waste of every kind (unneeded materials, waiting time, movement, defects, space) at each stage, so that a business makes the same or better output with fewer resources.",
+          "plain": "Do only what adds value for the customer."
+        },
+        {
+          "type": "text",
+          "text": "Feature 1: less waste. Anything that uses resources without adding value for the customer is waste; the May 2026 mark scheme lists eight kinds."
+        },
+        {
+          "type": "text",
+          "text": "1. Overproduction: making more than was ordered. 2. Waiting. 3. Transport: moving things further or more often than needed. 4. Excess [[stock|stock]]. 5. Unnecessary movement by workers. 6. Over-processing: work the customer doesn't value. 7. Defects. 8. Unused talent: ignoring workers' ideas."
+        },
+        {
+          "type": "text",
+          "text": "Feature 2: greater efficiency. The same output needs fewer labour hours, less space and less cash in stock, so average cost falls."
+        },
+        {
+          "type": "example",
+          "id": "ex-brackley-features",
+          "question": "State two features of lean production. [2]",
+          "steps": [
+            "One mark per feature; no description is needed."
+          ],
+          "answer": "Less waste: it cuts every kind of waste, such as excess stock, waiting time and defects [1]. Greater efficiency: it makes the same output with fewer resources [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "less waste (stock, waiting, defects); greater efficiency (same output from fewer resources)",
+            "requires": [
+              [
+                "less waste"
+              ],
+              [
+                "greater efficiency"
+              ],
+              [
+                "fewer resources"
+              ]
+            ],
+            "forbids": [
+              "quality circle",
+              "benchmarking"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brackley-waste",
+          "prompt": "Kittering's lean team lists four problems. Which one is the waste of over-processing?",
+          "hint": "Match each problem to one of the eight wastes.",
+          "options": [
+            {
+              "text": "polishing hidden drawer backs to a mirror finish",
+              "correct": true
+            },
+            {
+              "text": "stacking cut panels beside each machine",
+              "correct": false
+            },
+            {
+              "text": "walking across the workshop for hinges",
+              "correct": false
+            },
+            {
+              "text": "remaking doors scratched during assembly",
+              "correct": false
+            }
+          ],
+          "explain": "A mirror finish no customer sees is work beyond what the customer values: over-processing. The panels are excess stock, the walking is movement, and the remade doors are defects.",
+          "verify": {
+            "kind": "choice",
+            "truth": "polishing hidden drawer backs to a mirror finish"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brackley-saving",
+          "prompt": "Kittering's waste before and after a lean project: $\\begin{array}{l|c|c} & \\text{March} & \\text{June} \\\\ \\hline \\text{Doors scratched and remade} & 46 & 18 \\\\ \\text{Overtime hours spent waiting for panels} & 64 & 20 \\end{array}$ Remaking a door costs $\\$38$ and an overtime hour costs $\\$22$. Calculate how much less these two wastes cost in June than in March, in dollars.",
+          "hint": "Find the fall in each waste, cost each fall, then add.",
+          "answer": {
+            "value": 2032,
+            "tolerance": 0
+          },
+          "explain": "Doors: $(46 - 18) \\times 38 = 1{,}064$. Overtime: $(64 - 20) \\times 22 = 968$. Saving $= 2{,}032$ dollars. June's own cost, $18 \\times 38 + 20 \\times 22 = 1{,}124$ dollars, is not the saving.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(46-18)*38+(64-20)*22",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaizen-jit",
+      "heading": "Methods of lean production: kaizen and just-in-time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rendell Cycles assembles 150 electric bikes a week and keeps about six weeks of parts, worth $\\$420{,}000$, in a rented warehouse. Its batteries slowly lose charge in storage. Its frames come from one overseas supplier, with a five-week shipping time."
+        },
+        {
+          "type": "definition",
+          "term": "kaizen",
+          "statement": "Continuous improvement: a lean method in which employees at every level regularly suggest and make small, step-by-step improvements to products and processes, so that waste falls over time.",
+          "plain": "Get a little better every week, using everyone's ideas."
+        },
+        {
+          "type": "text",
+          "text": "Staff see waste first, and trusting them to fix it is [[empowerment|empowerment]], which can motivate. Drawbacks: it is too slow for one big change such as a new layout, meetings and [[training|training]] take time, and suggestions stop if they cost jobs."
+        },
+        {
+          "type": "definition",
+          "term": "just-in-time (JIT)",
+          "statement": "A lean method in which goods are made only when customers order them and materials arrive just as each stage needs them, so stocks of raw materials, work in progress and finished goods are kept to a minimum.",
+          "plain": "Parts arrive as they are used, and products leave as they are made."
+        },
+        {
+          "type": "text",
+          "text": "JIT needs reliable suppliers that deliver small amounts often, flexible workers, good information (such as kanban cards signalling when a part is needed) and right-first-time quality, since no spare stock covers a fault."
+        },
+        {
+          "type": "text",
+          "text": "Advantages: less cash tied up in stock, less storage space, less stock spoiling. Disadvantages: one late delivery stops production, a demand spike can't be met from stock, and small orders lose bulk discounts ([[purchasing-economies-of-scale|purchasing economies of scale]]). JIT against [[just-in-case|just-in-case]] is in {{lesson:5.6}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-velto-jit",
+          "question": "Explain one advantage and one disadvantage to Rendell of switching to just-in-time (JIT) production. [4]",
+          "steps": [
+            "Mark as 2 + 2: explain each point [1], then apply it with Rendell's facts [1]."
+          ],
+          "answer": "Advantage. JIT cuts the cash tied up in stock, as parts arrive only when bikes are assembled [1]. Rendell holds about 420,000 dollars of parts, so freeing most of it improves cash flow, and batteries stop losing charge in storage [1]. Disadvantage. With almost no spare stock, one late delivery stops production [1]. Rendell's frames come from one overseas supplier with a five-week shipping time, so one delayed ship could halt 150 bikes a week [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: less cash tied up in 420,000 dollars of stock, batteries don't lose charge; disadvantage: a late delivery from the single overseas frame supplier (five-week shipping) halts 150 bikes a week",
+            "requires": [
+              [
+                "tied up in stock"
+              ],
+              [
+                "420,000 dollars"
+              ],
+              [
+                "cash flow"
+              ],
+              [
+                "late delivery"
+              ],
+              [
+                "one overseas supplier"
+              ],
+              [
+                "five-week"
+              ]
+            ],
+            "forbids": [
+              "JIT increases stock",
+              "holds buffer stock"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-velto-practice",
+          "prompt": "$\\begin{array}{l|l} \\text{A} & \\text{workers suggest a new rack, then another small change next month} \\\\ \\text{B} & \\text{the battery supplier delivers twice a day, matching that day's orders} \\\\ \\text{C} & \\text{Rendell buys a year of tyres at once for a bulk discount} \\\\ \\text{D} & \\text{a team leader inspects every 20th bike before dispatch} \\end{array}$ Which of Rendell's practices is just-in-time?",
+          "hint": "Ask whether each practice changes how work is done, when materials arrive, or how output is checked.",
+          "options": [
+            {
+              "text": "Practice A",
+              "correct": false
+            },
+            {
+              "text": "Practice B",
+              "correct": true
+            },
+            {
+              "text": "Practice C",
+              "correct": false
+            },
+            {
+              "text": "Practice D",
+              "correct": false
+            }
+          ],
+          "explain": "In B, batteries arrive as that day's orders need them: JIT. A is kaizen, C builds stock (the opposite of JIT), and D is quality control.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Practice B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-jit-define",
+          "prompt": "\"Define just-in-time (JIT). [2]\" Answer 1: Keeping stocks of raw materials as low as possible to save storage space and costs. Answer 2: Holding enough buffer stock that a late delivery or a sudden order never stops production. Answer 3: Producing only when an order arrives, with parts delivered just as the line needs them, so little stock is held. Answer 4: A lean production method in which a business cuts waste of every kind to raise efficiency. Which answer earns both marks?",
+          "hint": "A 2-mark definition needs the core meaning and a second element; check what each answer leaves out.",
+          "options": [
+            {
+              "text": "Answer 1",
+              "correct": false
+            },
+            {
+              "text": "Answer 2",
+              "correct": false
+            },
+            {
+              "text": "Answer 3",
+              "correct": true
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 3 links production to orders and the timing of deliveries to minimal stock [2]. Answer 1 is stock control only, which the November 2021 mark scheme capped at 1 mark; Answer 4 places JIT within lean production but never says what it does [1]; Answer 2 describes just-in-case.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-velto-holding",
+          "prompt": "Rendell's figures for JIT: $\\begin{array}{l|r} \\text{Average stock now (\\$)} & 420{,}000 \\\\ \\text{Average stock under JIT (\\$)} & 95{,}000 \\\\ \\text{Yearly holding cost (\\% of average stock)} & 18 \\\\ \\text{Extra yearly delivery costs under JIT (\\$)} & 26{,}500 \\end{array}$ Calculate Rendell's net yearly saving from JIT, in dollars.",
+          "hint": "Cost the fall in average stock, then allow for every new cost.",
+          "answer": {
+            "value": 32000,
+            "tolerance": 0
+          },
+          "explain": "Holding cost saved $= 0.18 \\times (420{,}000 - 95{,}000) = 58{,}500$. Net saving $= 58{,}500 - 26{,}500 = 32{,}000$ dollars. Forgetting delivery costs gives 58,500; taking 18% of the whole 420,000 before subtracting delivery costs gives 49,100.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(18,100)*(420000-95000)-26500",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cradle",
+      "heading": "Cradle to cradle design and manufacturing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tolvik Seating makes 30,000 office chairs a year. Foam is glued to each frame and covers are bonded on, so nothing can be separated, and old chairs go to landfill."
+        },
+        {
+          "type": "definition",
+          "term": "cradle to cradle design",
+          "statement": "An approach to design and manufacturing in which every material is chosen so that, at the end of a product's life, it either returns safely to nature or is reused at full quality in new products, so nothing becomes waste.",
+          "plain": "The end of one product feeds the next."
+        },
+        {
+          "type": "text",
+          "text": "Cradle to cradle is one way to build a [[circular-business-model|circular business model]] ({{lesson:6.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Features. 1. Safe materials, harmless to people and nature. 2. Materials loop: metals and plastics are taken back and reused at full quality; natural materials such as wool return to the soil as compost. 3. Design for disassembly: parts screw or clip together. 4. Renewable energy. 5. Care for water and fair treatment of people."
+        },
+        {
+          "type": "text",
+          "text": "Recycling a material into something of lower quality that can't be recycled again only delays the landfill."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-cradle-loops",
+          "alt": "Two diagrams, one above the other. Top, in a frame labelled Cradle to grave: a line that ends in waste, a line of four boxes joined by arrows from left to right: Take raw materials, Make, Use, Landfill or incinerate. The line ends at the last box. Bottom, in a frame labelled Cradle to cradle: a loop with no waste, four boxes joined by arrows in a clockwise loop: Design with safe, separable materials at top left; an arrow right to Make with renewable energy at top right; an arrow down to Use at bottom right; an arrow labelled end of life left to Take back and separate materials at bottom left; and an arrow labelled inputs again up to the first box, closing the loop. Inside the loop a box reads: Technical loop: metals and plastics reused at full quality. Biological loop: natural materials composted safely.",
+          "caption": "Cradle to grave ends in waste; cradle to cradle loops every material back as an input."
+        },
+        {
+          "type": "text",
+          "text": "Benefits: lower long-run material and disposal costs, and support for [[sustainability|sustainability]] objectives, the brand and sales to buyers who must buy sustainably. Costs: redesign and safe materials need research and development before savings arrive, and take-back schemes need collection and sorting."
+        },
+        {
+          "type": "example",
+          "id": "ex-tolvik-benefits",
+          "question": "Tolvik's new chair unscrews into a steel frame, a one-plastic seat shell and a compostable wool cover, and offices will return old chairs. Steel costs Tolvik $\\$46$ per chair. A bank with 9,000 staff now buys only furniture with a take-back scheme. Explain two ways Tolvik could benefit from cradle to cradle design and manufacturing. [4]",
+          "steps": [
+            "2 + 2: each benefit [1], applied with Tolvik's facts [1]."
+          ],
+          "answer": "Lower material costs [1]: returned frames can be reused at full quality, so Tolvik buys less new steel, which costs it 46 dollars per chair [1]. New customers and a stronger brand [1]: the bank with 9,000 staff buys only furniture with a take-back scheme, so Tolvik's returnable chairs could win that order [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lower material costs (frames reused at full quality, steel 46 dollars per chair); new customers and brand (bank with 9,000 staff needs a take-back scheme)",
+            "requires": [
+              [
+                "lower material costs"
+              ],
+              [
+                "reused at full quality"
+              ],
+              [
+                "46 dollars"
+              ],
+              [
+                "brand"
+              ],
+              [
+                "9,000 staff"
+              ],
+              [
+                "take-back scheme"
+              ]
+            ],
+            "forbids": [
+              "sent to landfill",
+              "higher material costs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-c2c-products",
+          "prompt": "$\\begin{array}{l|l} \\text{A} & \\text{glass jars crushed into road surfacing that is never recovered} \\\\ \\text{B} & \\text{a phone case with 30\\% recycled plastic, thrown away after use} \\\\ \\text{C} & \\text{a cotton shirt coloured with toxic dyes, collected and composted} \\\\ \\text{D} & \\text{a carpet tile whose nylon becomes new carpet nylon; non-toxic backing} \\end{array}$ Which product follows cradle to cradle principles?",
+          "hint": "Test each product twice: are its materials safe, and does each return at full quality or safely to nature?",
+          "options": [
+            {
+              "text": "Product A",
+              "correct": false
+            },
+            {
+              "text": "Product B",
+              "correct": false
+            },
+            {
+              "text": "Product C",
+              "correct": false
+            },
+            {
+              "text": "Product D",
+              "correct": true
+            }
+          ],
+          "explain": "D's nylon loops back at full quality and its backing is safe. A becomes a lower-grade use that is never recovered, B still ends in the bin, and C's toxic dyes make the compost unsafe.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Product D"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tolvik-disadvantage",
+          "prompt": "\"Explain one disadvantage for Tolvik of cradle to cradle design. [2]\" Answer 1: Costs will be higher, so Tolvik's profit may fall. Answer 2: Redesigning chairs to unscrew into safe materials needs research and testing, so costs rise before reused steel lowers them. Answer 3: Reusable chairs could improve Tolvik's brand and help it win the bank's order. Answer 4: Old chairs would still go to landfill. Which answer earns both marks?",
+          "hint": "Mark each as an examiner would: a real disadvantage [1], developed with Tolvik's facts [1].",
+          "options": [
+            {
+              "text": "Answer 1",
+              "correct": false
+            },
+            {
+              "text": "Answer 2",
+              "correct": true
+            },
+            {
+              "text": "Answer 3",
+              "correct": false
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 2 links the higher cost to the redesign the approach needs [1] and applies it to Tolvik [1]. Answer 1 gives higher costs with no cause, which the May 2025 scheme credited only when linked to redesign. Answer 3 is a benefit; Answer 4 describes cradle to grave.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qc-qa",
+      "heading": "Quality control, quality assurance and quality standards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ardley Glassworks makes about 8,000 glasses a day. Four inspectors at the end of the line check a sample and reject chipped or cloudy ones. Last month a furnace ran too cool for a morning, and the fault was found only after 2,600 cloudy glasses."
+        },
+        {
+          "type": "definition",
+          "term": "quality",
+          "statement": "How well a good or service meets or exceeds customers' expectations, so that it is fit for its purpose and worth the price paid.",
+          "plain": "Good enough for what the customer wants and paid for."
+        },
+        {
+          "type": "definition",
+          "term": "quality control",
+          "statement": "A system of checking output, usually by inspectors at the end of production or at set points, to detect and remove defective products before they reach customers.",
+          "plain": "Catch faults after they happen (detection)."
+        },
+        {
+          "type": "definition",
+          "term": "quality assurance",
+          "statement": "A system that builds quality into every stage of production, with agreed standards and every worker checking their own work, so that defects are prevented rather than found at the end.",
+          "plain": "Stop faults before they happen (prevention)."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Quality control} & \\text{Quality assurance} \\\\ \\hline \\text{Aim} & \\text{detect faults} & \\text{prevent faults} \\\\ \\text{When} & \\text{at the end or set points, often a sample} & \\text{at every stage} \\\\ \\text{Who} & \\text{specialist inspectors} & \\text{every worker, to agreed standards} \\\\ \\text{Main costs} & \\text{inspectors, scrap and rework} & \\text{training and better processes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Quality control stops most defects reaching customers, but faulty products have already been made, sampling lets some through, and workers may leave quality to inspectors. Quality assurance prevents waste and can motivate; but every worker needs training, the culture must change, and some staff resist the responsibility."
+        },
+        {
+          "type": "example",
+          "id": "ex-ardley-qa",
+          "question": "Under quality assurance, each Ardley furnace team would check temperature and glass every hour against agreed standards. Explain one advantage and one disadvantage to Ardley of moving from quality control to quality assurance. [4]",
+          "steps": [
+            "2 + 2: each point [1], applied with Ardley's facts [1]."
+          ],
+          "answer": "Advantage. Quality assurance prevents faults where they start, so less output is wasted [1]. An hourly check would have caught the cool furnace within an hour, not after 2,600 cloudy glasses [1]. Disadvantage. Every worker needs training to check against the standards, which costs time and money [1]. Ardley's teams have always relied on four inspectors, so they may resist the extra responsibility while they learn [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: prevents faults, cool furnace caught within an hour instead of 2,600 cloudy glasses; disadvantage: training cost and resistance from teams used to four inspectors",
+            "requires": [
+              [
+                "prevents faults"
+              ],
+              [
+                "2,600"
+              ],
+              [
+                "training"
+              ],
+              [
+                "four inspectors"
+              ],
+              [
+                "resist"
+              ]
+            ],
+            "forbids": [
+              "quality assurance detects",
+              "quality control prevents"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ardley-cost",
+          "prompt": "$\\begin{array}{l|c|c} & \\text{Quality control} & \\text{Quality assurance} \\\\ \\hline \\text{One-off training and sensors (\\$)} & 0 & 150{,}000 \\\\ \\text{Yearly cost of quality staff (\\$)} & 124{,}000 & 36{,}000 \\\\ \\text{Glasses scrapped per year} & 70{,}000 & 20{,}000 \\end{array}$ Each scrapped glass costs Ardley $\\$0.60$. Over the first two years, how much less would quality assurance cost than quality control, in dollars?",
+          "hint": "Total each system's cost over both years, including scrap and any one-off cost, then subtract.",
+          "answer": {
+            "value": 86000,
+            "tolerance": 0
+          },
+          "explain": "Quality control: $2 \\times (124{,}000 + 70{,}000 \\times 0.60) = 332{,}000$. Quality assurance: $150{,}000 + 2 \\times (36{,}000 + 20{,}000 \\times 0.60) = 246{,}000$. Difference: 86,000 dollars. In year one alone quality assurance is 32,000 dollars dearer, so a one-year comparison points the wrong way.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*(124000+70000*Rational(60,100))-(150000+2*(36000+20000*Rational(60,100)))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Nolan Circuits makes circuit boards for small firms at home. A car maker abroad invites bids for a contract worth $\\$2.4$ million a year, but only from suppliers certified to ISO 9001, an international [[quality-standards|quality standard]]."
+        },
+        {
+          "type": "definition",
+          "term": "quality standards",
+          "statement": "Recognized specifications for products or quality systems, set by national or international standards bodies; a business that passes an independent audit is certified as meeting them.",
+          "plain": "A recognized badge showing an outside body has checked your quality."
+        },
+        {
+          "type": "text",
+          "text": "Why they matter: buyers trust a certified business without checking it, which opens contracts and export markets; some accept only certified suppliers. Limits: fees and regular re-audits cost money every year, and certification covers the quality system, not every product."
+        },
+        {
+          "type": "check",
+          "id": "check-iso-flaw",
+          "prompt": "Nolan's finance manager says: \"ISO 9001 costs about 18,000 dollars a year and won't improve our boards, so it is wasted money.\" What is the main flaw?",
+          "hint": "Ask what certification would let the business do that it can't do now.",
+          "options": [
+            {
+              "text": "it forgets that the car maker's contract needs certification",
+              "correct": true
+            },
+            {
+              "text": "it forgets that certification guarantees defect-free boards",
+              "correct": false
+            },
+            {
+              "text": "it forgets that ISO 9001 counts only in the home country",
+              "correct": false
+            },
+            {
+              "text": "it forgets that certification fees are paid only once",
+              "correct": false
+            }
+          ],
+          "explain": "The manager leaves out the 2.4 million dollar contract that needs certification. Certification doesn't guarantee every board, ISO 9001 is international, and audits recur.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it forgets that the car maker's contract needs certification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "managing-quality",
+      "heading": "Methods of managing quality: quality circles, benchmarking and TQM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quenby Hotels runs 12 country-house hotels. Guests make 24 complaints per 1,000 stays, against 9 at Corrick Hotels, the best-rated group in the country. Many complain that rooms aren't ready at check-in: reception hands out keys before housekeeping has finished."
+        },
+        {
+          "type": "definition",
+          "term": "quality circle",
+          "statement": "A small group of employees from the same area of work who meet regularly to identify quality problems, find their causes and suggest solutions to managers.",
+          "plain": "The people who do the job meet to fix its problems."
+        },
+        {
+          "type": "text",
+          "text": "Cheap, and uses the knowledge of the people closest to the problem, which can motivate them. Drawbacks: meetings take time from work, members need training, and staff lose interest if managers ignore their ideas."
+        },
+        {
+          "type": "definition",
+          "term": "benchmarking",
+          "statement": "Comparing a business's products, processes or performance with those of the best performer in its industry or in another industry, to set targets and adopt better practices.",
+          "plain": "Find who does it best, measure the gap, and learn from them."
+        },
+        {
+          "type": "text",
+          "text": "It gives realistic targets and proven methods. But rivals rarely share data, a practice may not fit a different business, and copying can discourage staff's own ideas."
+        },
+        {
+          "type": "definition",
+          "term": "total quality management (TQM)",
+          "statement": "An approach in which every employee in every department takes responsibility for quality at every stage, treating colleagues as internal customers, with the aim of zero defects and full customer satisfaction.",
+          "plain": "Quality is everyone's job, everywhere."
+        },
+        {
+          "type": "text",
+          "text": "TQM cuts defects, complaints and waste. But it needs a whole-culture change and managers who trust staff, takes years and training, and can add pressure. Kaizen works inside TQM, and the May 2026 mark scheme accepted TQM as a lean method too."
+        },
+        {
+          "type": "example",
+          "id": "ex-quenby-tqm",
+          "question": "Explain how total quality management (TQM) could help Quenby Hotels reduce guest complaints. [2]",
+          "steps": [
+            "Explain how TQM works [1], then apply it to the cause of Quenby's complaints [1]."
+          ],
+          "answer": "Under TQM each department treats the next as an internal customer and takes responsibility for what it passes on [1]. If Quenby's housekeepers tell reception the moment each room is ready, guests stop being sent to unfinished rooms, a main cause of its 24 complaints per 1,000 stays [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "internal customers: each department responsible for what it passes on; housekeeping tells reception when rooms are ready, cutting 24 complaints per 1,000 stays",
+            "requires": [
+              [
+                "internal customer"
+              ],
+              [
+                "responsibility"
+              ],
+              [
+                "housekeepers"
+              ],
+              [
+                "reception"
+              ],
+              [
+                "24 complaints"
+              ]
+            ],
+            "forbids": [
+              "inspectors check every room"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-quenby-benchmark",
+          "question": "Quenby's check-in takes 7 minutes, against 4 at Corrick's modern city hotels. Details of Corrick's methods would cost Quenby $\\$15{,}000$ from a research firm, and Quenby's hotels have narrow entrance halls. Explain one advantage and one disadvantage to Quenby of benchmarking its check-in against Corrick. [4]",
+          "steps": [
+            "2 + 2: each point [1], applied with the case's facts [1]."
+          ],
+          "answer": "Advantage. Benchmarking gives a realistic target and a proven practice [1]: Corrick checks guests in within 4 minutes, so Quenby knows it can cut 3 minutes from its 7-minute check-in [1]. Disadvantage. A rival's data is costly and its methods may not fit another business [1]: Quenby must pay 15,000 dollars, and a system built for modern city hotels may not work in narrow country-house halls [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: realistic target (4 against 7 minutes); disadvantage: 15,000 dollars for data, and city-hotel methods may not fit country houses",
+            "requires": [
+              [
+                "realistic target"
+              ],
+              [
+                "4 minutes"
+              ],
+              [
+                "7-minute"
+              ],
+              [
+                "15,000 dollars"
+              ],
+              [
+                "may not fit",
+                "may not work"
+              ],
+              [
+                "country-house",
+                "country house"
+              ]
+            ],
+            "forbids": [
+              "Corrick shares its data free"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quenby-gap",
+          "prompt": "$\\begin{array}{l|c|c} \\text{Measure (lower is better)} & \\text{Quenby} & \\text{Corrick} \\\\ \\hline \\text{Check-in time (minutes)} & 7 & 4 \\\\ \\text{Room-service delivery (minutes)} & 38 & 26 \\\\ \\text{Complaints per 1,000 stays} & 24 & 9 \\\\ \\text{Rooms re-cleaned per 100 inspected} & 6 & 2 \\end{array}$ On which measure is Quenby furthest behind Corrick, as a percentage of Corrick's figure?",
+          "hint": "For each row, divide the gap by Corrick's figure.",
+          "options": [
+            {
+              "text": "check-in time",
+              "correct": false
+            },
+            {
+              "text": "room-service delivery",
+              "correct": false
+            },
+            {
+              "text": "complaints per 1,000 stays",
+              "correct": false
+            },
+            {
+              "text": "rooms re-cleaned",
+              "correct": true
+            }
+          ],
+          "explain": "Check-in $3 \\div 4 = 75\\%$; room service $12 \\div 26 \\approx 46\\%$; complaints $15 \\div 9 \\approx 167\\%$; rooms re-cleaned $4 \\div 2 = 200\\%$. Complaints has the biggest raw gap, but gaps in different units can't be compared directly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rooms re-cleaned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Costs and customers. Savings on stock, space and defects build up over years; training, equipment, new suppliers and lost bulk discounts cost money first."
+        },
+        {
+          "type": "text",
+          "text": "Employees. Efficiency gains can bring [[redundancy|redundancies]] and conflict with a [[trade-union|trade union]], and staff who fear for their jobs stop suggesting savings."
+        },
+        {
+          "type": "text",
+          "text": "Judging. Say who gains and who loses, and question the data. [[force-field-analysis|Force field analysis]] ({{lesson:6.8}}) weighs the forces for and against the change."
+        },
+        {
+          "type": "text",
+          "text": "Ostra Kettles introduced lean production (JIT deliveries, weekly kaizen meetings) and TQM three years ago, at a cost of $\\$650{,}000$ for training and equipment. The trade union says workers feel pressure to suggest savings that could cost colleagues their jobs."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & 2023 & 2026 \\\\ \\hline \\text{Average stock held (\\$000)} & 1{,}240 & 430 \\\\ \\text{Faulty kettles returned per 1,000 sold} & 18 & 6 \\\\ \\text{Days from order to delivery} & 12 & 5 \\\\ \\text{Employees} & 260 & 228 \\\\ \\text{Staff suggestions put into practice} & 40 & 310 \\\\ \\text{Labour turnover (\\%)} & 9 & 15 \\\\ \\text{Production days lost to late deliveries} & 2 & 11 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-ostra-stock",
+          "prompt": "Using the table, calculate the percentage fall in Ostra's average stock held between 2023 and 2026, to 1 decimal place.",
+          "hint": "Divide the change by the starting value, then multiply by 100.",
+          "answer": {
+            "value": 65.3,
+            "tolerance": 0.05
+          },
+          "explain": "Fall $= 1{,}240 - 430 = 810$ thousand dollars, so the percentage fall $= 810 \\div 1{,}240 \\times 100 \\approx 65.3\\%$. Dividing by the 2026 figure gives 188.4%; 34.7% is the share that remains.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1240-430)/1240*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ostra-jit-cost",
+          "prompt": "Which change in Ostra's table is the clearest evidence of a cost of just-in-time?",
+          "hint": "Think about what JIT removes, and what follows when something goes wrong outside the business.",
+          "options": [
+            {
+              "text": "the rise in days lost to late deliveries",
+              "correct": true
+            },
+            {
+              "text": "the rise in labour turnover",
+              "correct": false
+            },
+            {
+              "text": "the fall in the number of employees",
+              "correct": false
+            },
+            {
+              "text": "the fall in average stock held",
+              "correct": false
+            }
+          ],
+          "explain": "With almost no spare stock, late deliveries stop the line: lost days rose from 2 to 11. Turnover and job cuts reflect lean production and TQM as a whole; the fall in stock is a benefit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the rise in days lost to late deliveries"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ostra-evaluate",
+          "question": "Evaluate the effects that lean production and TQM have had on Ostra Kettles. [10]",
+          "steps": [
+            "Plan. For: stock down 65.3%, faulty returns 18 to 6 per 1,000, delivery 12 to 5 days, suggestions 40 to 310. Against: 650,000 dollars spent, 32 jobs cut, labour turnover 9% to 15%, lost days 2 to 11, union pressure. Limitation: figures for only 2023 and 2026, other causes possible, no profit data.",
+            "Evaluation paragraph. Staff suggestions put into practice rose from 40 to 310 a year, showing that kaizen and TQM have empowered workers, which helps explain why faulty returns fell from 18 to 6 per 1,000 kettles. Yet 32 jobs went and labour turnover rose from 9% to 15%, so experienced workers are leaving just when TQM depends on their commitment. If staff fear their ideas cost colleagues' jobs, suggestions may dry up. With figures for only 2023 and 2026, we can't tell whether turnover is still rising. (9–10 band: theory applied with Ostra's data, both sides weighed, a limitation noted.)"
+          ],
+          "answer": "Conclusion. The effects have been positive so far: Ostra holds 65.3% less stock, faulty returns have fallen by two-thirds and orders arrive in 5 days instead of 12. The gains are not secure: JIT left Ostra exposed to late suppliers (11 production days lost), and rising labour turnover threatens the commitment TQM needs. Ostra should keep both, but promise that suggestions won't lead to redundancies and hold a small buffer of the parts most often late. (9–10 band: a justified judgement that follows from the evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "positive so far (65.3% less stock, returns down two-thirds, 5 days not 12) but not secure (11 days lost to late deliveries, labour turnover up); keep both, protect jobs from suggestions, small buffer of late parts",
+            "requires": [
+              "Conclusion",
+              [
+                "positive"
+              ],
+              [
+                "65.3%"
+              ],
+              [
+                "two-thirds"
+              ],
+              [
+                "11 production days"
+              ],
+              [
+                "labour turnover"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "faulty returns have risen",
+              "Ostra holds more stock",
+              "Ostra should abandon lean production"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Lean production: less waste (overproduction, waiting, transport, excess stock, movement, over-processing, defects, unused talent) and greater efficiency. Its methods: kaizen (small, continuous improvements by all staff) and JIT (goods made to order, materials arriving as needed, minimal stock).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Quality control detects: inspectors check output, usually at the end, and remove defects. Quality assurance prevents: quality is built into every stage, with agreed standards and every worker checking their own work.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Managing quality: quality circles (a small group from one area meets regularly to solve its problems), benchmarking (compare with the best performer and close the gap), TQM (everyone responsible for quality at every stage). ISO 9001 certification covers the quality system, after an independent audit, not each product.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cradle to cradle: safe materials, designed to come apart, that return to nature as compost or are reused at full quality, made with renewable energy. Cradle to grave ends in landfill or incineration.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"kaizen\" or \"JIT\" as a feature of lean production with nothing more. Say what improves or what is cut.",
+    "Giving quality circles, benchmarking or quality standards as lean methods: they manage quality, and the May 2026 mark scheme refused them. Give kaizen and JIT (TQM was also accepted).",
+    "Defining JIT as stock control only, which the November 2021 mark scheme capped at 1 mark. Add that goods are made to order, with materials arriving as needed.",
+    "Giving \"higher costs\" for cradle to cradle design with no cause: the May 2025 mark scheme credited them only when linked to the research or redesign it needs.",
+    "Treating the business's name or product as application. The second mark needs its facts, such as a five-week shipping time."
+  ],
+  "examTips": [
+    "\"State two features\" or \"State two methods\" (2 marks, usually Paper 2): one mark per correct item, no description needed.",
+    "\"Explain one advantage and one disadvantage\" (4 marks) is marked 2 + 2: explain each point [1] and apply it with the case's facts [1].",
+    "10-mark \"Evaluate\" or \"Recommend\": weigh benefits against costs with the case's figures, note a limitation of the data, and end with a judgement; a recommendation picks one option and says why the other loses."
+  ],
+  "readingMinutes": 32
+}

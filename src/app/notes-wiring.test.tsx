@@ -98,6 +98,17 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     expect(find(IbPage(), QualificationHub)[0].props.computerScienceNotesHref).toBe("/revision-notes/ib-computer-science");
   });
 
+  it("/ib hub links the Business Management notes only when that course is visible", () => {
+    delete process.env.NOTES_PREVIEW;
+    const restore = setCoursePublishedForTests(false, "ib-business-management");
+    try {
+      expect(find(IbPage(), QualificationHub)[0].props.businessManagementNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(IbPage(), QualificationHub)[0].props.businessManagementNotesHref).toBe("/revision-notes/ib-business-management");
+  });
+
   it("/cambridge-igcse hub links the Physics 0625 notes only when that course is visible", () => {
     const restore = setCoursePublishedForTests(false, "igcse-physics-0625");
     try {

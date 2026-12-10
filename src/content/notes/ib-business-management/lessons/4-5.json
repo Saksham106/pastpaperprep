@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "4.5",
+  "slug": "product-life-cycle-and-portfolio",
+  "title": "Product: the product life cycle and portfolio",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Most products pass through a life cycle: development, introduction, growth, maturity and decline. Each stage needs a different [[marketing-mix|marketing mix]] and brings different [[profit|profit]] and [[cash-flow|cash flow]], so a business keeps a portfolio of products at different stages and uses extension strategies to keep mature products selling.",
+  "goals": [
+    {
+      "text": "Describe the stages of the [[product-life-cycle|product life cycle]] and identify a product's stage from sales data.",
+      "bullets": [
+        "4.5.1"
+      ]
+    },
+    {
+      "text": "Explain how the [[marketing-mix|marketing mix]] changes from one stage to the next.",
+      "bullets": [
+        "4.5.1"
+      ]
+    },
+    {
+      "text": "Explain how [[investment|investment]], profit and cash flow change over the life cycle, and calculate cumulative cash flow.",
+      "bullets": [
+        "4.5.3"
+      ]
+    },
+    {
+      "text": "Explain how the life cycle helps a business balance its [[product-portfolio|product portfolio]].",
+      "bullets": [
+        "4.5.1",
+        "4.5.3"
+      ]
+    },
+    {
+      "text": "Evaluate [[extension-strategy|extension strategies]] and calculate whether one pays for itself.",
+      "bullets": [
+        "4.5.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.10",
+    "3.11",
+    "4.1",
+    "4.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "product life cycle stages",
+    "PLC diagram",
+    "extension strategies",
+    "product portfolio",
+    "balanced product range",
+    "life cycle cash flow"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ruda-closing",
+      "prompt": "In May, Ruda Florist's cash inflows are $\\$18{,}000$ and its cash outflows are $\\$21{,}500$. Its opening balance is $\\$5{,}000$. What is its closing balance, in dollars?",
+      "hint": "Find the net cash flow first, then add it to the opening balance.",
+      "answer": {
+        "value": 1500,
+        "tolerance": 0
+      },
+      "explain": "Net cash flow $= 18{,}000 - 21{,}500 = -\\$3{,}500$, so the closing balance is $5{,}000 - 3{,}500 = \\$1{,}500$. Revise it in {{lesson:3.10}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "5000+(18000-21500)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-brevan-growth",
+      "prompt": "Sales in Brevan's tea market rose from $\\$2.5$m in 2025 to $\\$2.8$m in 2026. What was the [[market-growth|market growth]], in %?",
+      "hint": "Divide the change by the old value, then multiply by 100.",
+      "answer": {
+        "value": 12,
+        "tolerance": 0
+      },
+      "explain": "$\\tfrac{2.8 - 2.5}{2.5} \\times 100 = 12\\%$. Dividing by the new value gives about 10.7%, the usual slip. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(Rational(28,10)-Rational(25,10))/Rational(25,10)*100",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stages-mix",
+      "heading": "The life cycle and the marketing mix",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ada Brennan's firm, Glint, launched a rechargeable bike light in 2022. It sells for $\\$35$ through 120 bike shops. Sales rose fast for three years, then almost stopped growing, and since 2025 three rivals have sold similar lights."
+        },
+        {
+          "type": "definition",
+          "term": "product life cycle",
+          "statement": "The stages a product's sales pass through over time: development, introduction, growth, maturity and decline. Sales, profit and cash flow differ at each stage, so the business manages the product differently in each.",
+          "plain": "The life story of a product's sales, from launch to withdrawal."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-life-cycle-stages",
+          "alt": "Product life cycle. The vertical axis is Sales, starting at 0; the horizontal axis is Time. Dotted lines divide the time into five stages: Development, Introduction, Growth, Maturity and Decline. Sales are zero during development, rise slowly in introduction and steeply in growth, then level off, peak and start to fall during maturity, and keep falling in decline.",
+          "caption": "The sales curve of a typical product. Label both axes and every stage when you draw it."
+        },
+        {
+          "type": "text",
+          "text": "Development. The product is researched, designed and tested. There are no sales yet, but the work costs money."
+        },
+        {
+          "type": "text",
+          "text": "Introduction. The product is launched. Sales grow slowly because few customers know it, and promotion costs are high, so it usually makes a loss."
+        },
+        {
+          "type": "text",
+          "text": "Growth. Sales rise quickly as more customers buy and come back. Profit appears, and rivals notice and start to copy."
+        },
+        {
+          "type": "text",
+          "text": "Maturity. Sales growth slows and sales peak. Most target customers already buy the product, and rivals fight for each sale. Some mark schemes call the point where sales stop rising saturation."
+        },
+        {
+          "type": "text",
+          "text": "Decline. Sales fall as tastes change or better products arrive. The business decides whether to extend the product's life, keep selling it at low cost, or withdraw it."
+        },
+        {
+          "type": "mistake",
+          "text": "Assuming every product follows the same timetable. Stages vary in length, a fad can rise and fall within months, and some products fail at launch. Judge the stage from the sales data, not the product's age."
+        },
+        {
+          "type": "example",
+          "id": "ex-glint-growth",
+          "question": "Glint's sales of the light: $\\begin{array}{l|r|r|r|r|r} \\text{Year} & 2022 & 2023 & 2024 & 2025 & 2026 \\\\ \\hline \\text{Sales (units)} & 6{,}000 & 15{,}000 & 27{,}000 & 31{,}500 & 32{,}130 \\end{array}$ Calculate the percentage change in Glint's sales in 2026.",
+          "steps": [
+            "Percentage change = (this year's sales − last year's sales) ÷ last year's sales × 100.",
+            "$\\tfrac{32{,}130 - 31{,}500}{31{,}500} \\times 100 = \\tfrac{630}{31{,}500} \\times 100 = 2\\%$.",
+            "Compare earlier years: 2024 was $\\tfrac{12{,}000}{15{,}000} \\times 100 = 80\\%$ and 2025 was $\\tfrac{4{,}500}{27{,}000} \\times 100 \\approx 16.7\\%$.",
+            "Sales are the highest ever, but growth has slowed from 80% to 2%. That is the sign of maturity, not growth."
+          ],
+          "answer": "$\\text{Change in sales in 2026} = 2\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(32130-31500)/31500*100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kesra-mature",
+          "prompt": "Kesra Home sells four products. $\\begin{array}{l|r|r} \\text{Product} & \\text{Sales 2025 (\\$000)} & \\text{Sales 2026 (\\$000)} \\\\ \\hline \\text{Kettle} & 3{,}000 & 3{,}060 \\\\ \\text{Steam iron} & 5{,}200 & 4{,}160 \\\\ \\text{Hand mixer} & 2{,}000 & 3{,}000 \\\\ \\text{Smart toaster} & 600 & 1{,}300 \\end{array}$ Which product is most likely in the maturity stage of its life cycle?",
+          "hint": "Work out each product's percentage change in sales, then match it to a stage.",
+          "options": [
+            {
+              "text": "the kettle",
+              "correct": true
+            },
+            {
+              "text": "the steam iron",
+              "correct": false
+            },
+            {
+              "text": "the hand mixer",
+              "correct": false
+            },
+            {
+              "text": "the smart toaster",
+              "correct": false
+            }
+          ],
+          "explain": "Kettle sales rose only $\\tfrac{60}{3{,}000} \\times 100 = 2\\%$ and stay high: maturity. The iron still sells the most, but its sales fell $\\tfrac{1{,}040}{5{,}200} \\times 100 = 20\\%$: decline. The mixer's sales rose by the most dollars (a million, or 50%) and the toaster's the fastest (about 117%): both are in growth.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the kettle"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The mix changes with the stage, because the customers, the rivals and the money available change. The usual pattern for a good:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l|l} \\text{Stage} & \\text{Product} & \\text{Price} & \\text{Promotion} & \\text{Place} \\\\ \\hline \\text{Introduction} & \\text{one basic version} & \\text{low to win buyers, or high if unique} & \\text{heavy, to build awareness} & \\text{few outlets} \\\\ \\text{Growth} & \\text{improve, add versions} & \\text{hold, or lower as unit costs fall} & \\text{build brand preference} & \\text{more outlets} \\\\ \\text{Maturity} & \\text{new features and versions} & \\text{close to rivals', offers} & \\text{remind, reward loyalty} & \\text{widest coverage} \\\\ \\text{Decline} & \\text{fewer versions, or withdraw} & \\text{cut to clear stock} & \\text{little or none} & \\text{drop weak outlets} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A low launch price is [[penetration-pricing|penetration pricing]] ({{lesson:4.7}}); a high one suits a new product with no rival. For a service, people, processes and physical evidence change too: more staff training in growth, faster processes in maturity."
+        },
+        {
+          "type": "example",
+          "id": "ex-glint-mix",
+          "question": "Glint's light is now in maturity. Explain two ways Glint could change its marketing mix for the light. [6]",
+          "steps": [
+            "Mark as 3 + 3: identify the change [1], explain why it suits maturity [1], and apply it with Glint's facts [1]. One mark for each sentence below."
+          ],
+          "answer": "Product. Glint could add a new feature, such as a rear light that brightens when the cyclist brakes [1]. In maturity most cyclists already own a light, so a new feature gives them a reason to replace it and to choose Glint over the copies [1]. Sales growth is down to 2% and three rivals have sold similar lights since 2025, so a feature they lack could restart growth [1]. Place. Glint could sell online as well as through its 120 bike shops [1]. A mature product needs the widest coverage, because the remaining buyers are scarce and must be reached wherever they shop [1]. Online sales would reach cyclists who live far from those shops, lifting sales beyond 32,130 units without the cost of new stockists [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "product: add a new feature to give owners a reason to replace and beat copies, as growth is 2% and three rivals entered; place: sell online as well as 120 shops for the widest coverage, lifting sales beyond 32,130",
+            "requires": [
+              [
+                "feature"
+              ],
+              [
+                "2%"
+              ],
+              [
+                "three rivals"
+              ],
+              [
+                "online"
+              ],
+              [
+                "120"
+              ],
+              [
+                "widest coverage"
+              ]
+            ],
+            "forbids": [
+              "heavy awareness",
+              "in the growth stage"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pell-price-marks",
+          "prompt": "Dunlin Bakery's seeded loaf sells for 4 dollars, and its sales fell 18% last year as customers switched to sourdough. Which answer earns all 3 marks for \"Explain one way Dunlin could change the loaf's price. [3]\"? Answer 1: Dunlin could lower the price, as firms often cut prices for older products. Answer 2: Dunlin could cut the price to 3.50 dollars; buyers drifting to sourdough compare prices, so a cut could slow the 18% fall. Answer 3: Price is what customers pay for a product, one of the seven Ps. Answer 4: Dunlin could cut the price, because the loaf is in growth and a low price wins new buyers.",
+          "hint": "Check each answer for three things: a change, its effect, and the bakery's own facts.",
+          "options": [
+            {
+              "text": "Answer 1",
+              "correct": false
+            },
+            {
+              "text": "Answer 2",
+              "correct": true
+            },
+            {
+              "text": "Answer 3",
+              "correct": false
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 2 identifies a change (3.50 dollars), explains its effect (slowing the fall) and uses the case (18%, sourdough). Answer 1 is generic, Answer 3 only defines price, and Answer 4 names the wrong stage: an 18% fall in sales means decline.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cash-portfolio",
+      "heading": "Investment, profit, cash flow and the portfolio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mireva Cosmetics spent $\\$240{,}000$ developing a sunscreen stick before selling a single one. Its moisturiser, launched nine years ago, earns 60% of its revenue and its sales have barely changed for three years; its lip balm's sales are falling by about 15% a year."
+        },
+        {
+          "type": "text",
+          "text": "A product needs [[investment|investment]] in research, design, machinery and launch promotion long before it earns anything. So [[profit|profit]] and [[cash-flow|cash flow]] follow a different path from sales."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-cash-profit",
+          "alt": "Product life cycle with cash flow and profit. The vertical axis shows sales, cash flow and profit, with 0 marked; the Time axis runs along zero, divided by dotted lines into Development, Introduction, Growth, Maturity and Decline. Sales are zero in development, rise slowly in introduction and steeply in growth, peak in maturity and fall in decline. Profit and cash flow are below zero in development and introduction, cash flow further below. Profit rises above zero early in growth, cash flow later in growth. Both peak in maturity, cash flow higher than profit, and fall in decline, staying just above zero.",
+          "caption": "Cash flow turns positive after profit does, and both peak in maturity."
+        },
+        {
+          "type": "text",
+          "text": "Development and introduction. Spending is high and sales are small, so cash flow is negative and the product makes a loss."
+        },
+        {
+          "type": "text",
+          "text": "Growth. Profit turns positive as sales rise. Cash flow turns positive later, because the business is still paying for extra capacity, stock and promotion, and some customers buy on credit."
+        },
+        {
+          "type": "text",
+          "text": "Maturity. Profit and cash flow peak: sales are high, the launch spending is over, and [[economies-of-scale|economies of scale]] keep unit costs low."
+        },
+        {
+          "type": "text",
+          "text": "Decline. As sales fall, profit and cash flow fall too. Deep price cuts or extra promotion can push the product into a loss."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that a product in growth must have a healthy cash flow. Profit can be positive while cash flow is negative, because cash pays for capacity, stock and promotion before customers pay."
+        },
+        {
+          "type": "text",
+          "text": "To see when a product has paid back the cash spent on it, add each year's net cash flow to the running total from earlier years. Until that cumulative total turns positive, the product has not yet repaid its investment. Brackets mean negative."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Cumulative net cash flow at the end of a year} \\\\ = \\text{cumulative net cash flow at the end of the year before} + \\text{that year's net cash flow}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-mireva-cumulative",
+          "question": "Mireva's cash forecast for the sunscreen stick: $\\begin{array}{l|r|r|r|r|r} \\text{Year} & 0 & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Cash in (\\$000)} & 0 & 150 & 420 & 640 & 700 \\\\ \\text{Cash out (\\$000)} & 240 & 210 & 330 & 460 & 490 \\end{array}$ Year 0 is development and Year 1 the launch. Calculate the cumulative net cash flow from the stick at the end of Year 4.",
+          "steps": [
+            "Net cash flow each year = cash in − cash out: (240), (60), 90, 180 and 210, in thousands of dollars.",
+            "Carry the running total forward: $-240$, then $-240 - 60 = -300$, then $-300 + 90 = -210$, then $-210 + 180 = -30$, then $-30 + 210 = 180$.",
+            "Yearly cash flow turns positive in Year 2, but the cumulative total stays negative until Year 4, because the development and launch spending is paid back first.",
+            "The table is in thousands of dollars, so 180 means $\\$180{,}000$."
+          ],
+          "answer": "Cumulative net cash flow at the end of Year 4 $= \\$180{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "((0-240)+(150-210)+(420-330)+(640-460)+(700-490))*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tovi-year4",
+          "prompt": "Tovi Kitchen spent $\\$180{,}000$ developing an air fryer in Year 0. $\\begin{array}{l|r|r|r} \\text{Year} & 1 & 2 & 3 \\\\ \\hline \\text{Net cash flow (\\$)} & (40{,}000) & 70{,}000 & 95{,}000 \\end{array}$ Brackets mean negative. What net cash flow, in dollars, does Tovi need in Year 4 for the air fryer's cumulative net cash flow to reach exactly zero at the end of Year 4?",
+          "hint": "Find the cumulative total at the end of Year 3 first.",
+          "answer": {
+            "value": 55000,
+            "tolerance": 0
+          },
+          "explain": "At the end of Year 3 the total is $-180{,}000 - 40{,}000 + 70{,}000 + 95{,}000 = -\\$55{,}000$, so Year 4 needs $\\$55{,}000$. Forgetting Year 1's negative flow gives $\\$15{,}000$, too little.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-(-180000-40000+70000+95000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "definition",
+          "term": "product portfolio",
+          "statement": "The full range of products a business sells, managed as a whole so that products at different stages of their life cycles balance each other's sales, cash flow and risk.",
+          "plain": "All the products a business sells, viewed together."
+        },
+        {
+          "type": "text",
+          "text": "A balanced portfolio. New products are launched while older ones are still mature, so a new product reaches growth as an older one declines. Cash from mature products pays for developing and launching new ones, and no single product carries all the risk."
+        },
+        {
+          "type": "text",
+          "text": "An unbalanced portfolio. One made only of mature and declining products earns cash today but has nothing to replace them. One made mostly of new products needs more cash than it earns."
+        },
+        {
+          "type": "text",
+          "text": "The [[boston-consulting-group-matrix|BCG matrix]] ({{lesson:6.3}}) analyses a portfolio by market growth and relative market share. Its [[cash-cow|cash cows]] are often mature products whose cash funds [[question-mark|question marks]] and [[star|stars]], while [[dog|dogs]] are often in decline."
+        },
+        {
+          "type": "example",
+          "id": "ex-mireva-portfolio",
+          "question": "Explain two ways the product life cycle could help Mireva Cosmetics manage its product portfolio. [6]",
+          "steps": [
+            "Mark as 3 + 3: identify the way [1], explain it with the life cycle [1], and apply it with Mireva's stages and figures [1]. Name the stage of each product you use: answers that never identify a stage stay in the lower marks."
+          ],
+          "answer": "Timing launches. The life cycle shows when Mireva needs new products to replace old ones [1]. Its moisturiser is mature and its lip balm is in decline, with sales falling about 15% a year, so their sales will not last [1]. Launching the sunscreen stick now means it should reach growth before the moisturiser, which earns 60% of revenue, starts to decline [1]. Planning cash. The life cycle shows that new products use cash before they earn it, while mature products need little new investment [1]. So Mireva can use the moisturiser's steady cash to cover the stick's 240,000-dollar development cost and its negative cash flow of 60,000 dollars in Year 1 [1]. Without it, Mireva would need a loan or an overdraft until the stick's cumulative cash flow turns positive in Year 4 [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "timing launches: moisturiser mature, lip balm in decline at 15% a year, so launch the stick to reach growth before the moisturiser (60% of revenue) declines; planning cash: mature moisturiser's cash covers the stick's 240,000 development and 60,000 Year 1 outflow until cumulative cash turns positive in Year 4",
+            "requires": [
+              [
+                "moisturiser is mature"
+              ],
+              [
+                "decline"
+              ],
+              [
+                "60%"
+              ],
+              [
+                "240,000"
+              ],
+              [
+                "Year 4"
+              ],
+              [
+                "little new investment"
+              ]
+            ],
+            "forbids": [
+              "moisturiser is in decline",
+              "mature products need the most investment"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-portfolio-cash-risk",
+          "prompt": "Each firm sells three products, at these stages of their life cycles. Firm W: introduction, introduction, growth. Firm X: growth, maturity, decline. Firm Y: maturity, maturity, decline. Which firm is most likely to run short of cash within the next year?",
+          "hint": "Think about which stages use cash and which stages earn it.",
+          "options": [
+            {
+              "text": "Firm W",
+              "correct": true
+            },
+            {
+              "text": "Firm X",
+              "correct": false
+            },
+            {
+              "text": "Firm Y",
+              "correct": false
+            }
+          ],
+          "explain": "Firm W has no mature product: its products are still absorbing cash for launch promotion, stock and capacity, and nothing pays for them. Firm Y earns plenty of cash now; its problem is later, with no new products to replace its mature ones. Firm X is balanced.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Firm W"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extension",
+      "heading": "Extension strategies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vantor makes a home rowing machine that sells for $\\$400$, with a variable cost of $\\$310$ per machine. Sales have been flat at 2,500 machines a year for three years. Without action, Vantor forecasts 1,800, then 1,200, then 600 machines over the next three years."
+        },
+        {
+          "type": "definition",
+          "term": "extension strategy",
+          "statement": "An action a business takes to lengthen a product's life cycle, usually during maturity, by giving its sales a new boost so that decline is delayed and the product earns for longer.",
+          "plain": "A way to keep an ageing product selling."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-extension",
+          "alt": "Product life cycle with an extension strategy. The vertical axis is Sales, starting at 0; the horizontal axis is Time, divided by dotted lines into Introduction, Growth, Maturity and Decline. The solid sales curve rises slowly in introduction and steeply in growth, peaks in maturity and falls in decline. Late in maturity a dashed curve labelled Extension strategy branches off, rises above the old peak into the decline stage, then falls slowly.",
+          "caption": "The dashed line shows sales after an extension strategy launched late in maturity."
+        },
+        {
+          "type": "text",
+          "text": "New markets. Sell to a new segment or country, such as an adult edition of a children's game. It suits a product whose home market is saturated, but new customers may need a changed product."
+        },
+        {
+          "type": "text",
+          "text": "New uses. Promote a new way to use the product, such as baking soda promoted as a cleaner. Little changes in the product, but customers may not believe the claim."
+        },
+        {
+          "type": "text",
+          "text": "New features or versions. Improve the product or add sizes, flavours or colours. Buyers get a reason to switch or replace; development costs money and rivals can copy."
+        },
+        {
+          "type": "text",
+          "text": "Repackaging or rebranding. A new look, pack size or name makes the product feel new. It costs less than a redesign, but the product itself is unchanged, so the boost may be short."
+        },
+        {
+          "type": "text",
+          "text": "Price changes and offers. A lower price or a special offer draws price-sensitive buyers. Each unit then earns less, and a cheap image may stick."
+        },
+        {
+          "type": "text",
+          "text": "New promotion or channels. A fresh campaign, or a new place to buy such as online, reaches lapsed or new buyers, but the costs continue."
+        },
+        {
+          "type": "text",
+          "text": "When to use one. Act while the product is still mature and profitable, not after sales collapse. It is worth it only if the extra contribution it brings, compared with doing nothing, is more than it costs; otherwise withdrawing the product frees money and staff for new ones."
+        },
+        {
+          "type": "example",
+          "id": "ex-vantor-gain",
+          "question": "Vantor could add an app-linked screen for a one-off cost of $\\$150{,}000$. This is forecast to hold sales at 2,500 machines a year for the next three years, and the variable cost stays at $\\$310$. Calculate the gain to Vantor from the upgrade over the three years.",
+          "steps": [
+            "Count only the extra machines, compared with doing nothing: $(2{,}500 - 1{,}800) + (2{,}500 - 1{,}200) + (2{,}500 - 600) = 700 + 1{,}300 + 1{,}900 = 3{,}900$ machines.",
+            "Each machine adds $\\$400 - \\$310 = \\$90$ above its variable cost: its [[contribution-per-unit|contribution]].",
+            "Extra contribution: $3{,}900 \\times 90 = \\$351{,}000$.",
+            "Gain: $\\$351{,}000 - \\$150{,}000 = \\$201{,}000$. Multiplying all 7,500 machines by 90 dollars would wrongly count sales Vantor makes anyway."
+          ],
+          "answer": "Gain from the upgrade $= \\$201{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "((2500-1800)+(2500-1200)+(2500-600))*(400-310)-150000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-vantor-adv-dis",
+          "question": "Explain one advantage and one disadvantage for Vantor of using the app-linked screen as an extension strategy. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify each side [1], then develop it with Vantor's figures [1]."
+          ],
+          "answer": "Advantage. The upgrade is forecast to add 201,000 dollars over three years, so the machine keeps earning instead of sliding to 600 sales a year [1]. Vantor keeps its place in shops without paying to develop a whole new machine [1]. Disadvantage. The 150,000 dollars is paid up front, but the extra sales are only a forecast [1]. Vantor needs about 1,667 extra machines just to cover the cost (150,000 ÷ 90, rounded up), and if rivals add app screens too, it may not sell them [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: forecast gain of 201,000 dollars instead of falling to 600 a year, without developing a new machine; disadvantage: 150,000 paid up front on a forecast, 1,667 extra machines needed to cover it, rivals may copy",
+            "requires": [
+              [
+                "201,000"
+              ],
+              [
+                "600"
+              ],
+              [
+                "forecast"
+              ],
+              [
+                "150,000"
+              ],
+              [
+                "1,667"
+              ]
+            ],
+            "forbids": [
+              "guaranteed",
+              "all 7,500"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kilo-rope",
+          "prompt": "Kilo Ropes' best-selling climbing rope has reached maturity. Kilo gives it a stronger core and three new colours, keeps its name, and sells it to the same climbers through the same shops. Which extension strategy is Kilo using?",
+          "hint": "Ask what has changed: the product, its customers, its name or its purpose.",
+          "options": [
+            {
+              "text": "adding new features",
+              "correct": true
+            },
+            {
+              "text": "entering a new market",
+              "correct": false
+            },
+            {
+              "text": "rebranding the product",
+              "correct": false
+            },
+            {
+              "text": "finding a new use",
+              "correct": false
+            }
+          ],
+          "explain": "The rope itself has changed, so Kilo is adding new features. The customers and shops are the same, so it isn't a new market; the name is unchanged, so it isn't rebranding; and it is still used for climbing, so there is no new use.",
+          "verify": {
+            "kind": "choice",
+            "truth": "adding new features"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oskel-compare",
+          "prompt": "Oskel Studio sells 8,000 yoga mats a year at $\\$45$, with a variable cost of $\\$24$ a mat. Without action it expects to sell 6,000 next year. Its two extension strategies for next year: $\\begin{array}{l|r|r|r} \\text{Option} & \\text{One-off cost (\\$)} & \\text{Price (\\$)} & \\text{Forecast sales (mats)} \\\\ \\hline \\text{A: new colours and a carry strap} & 20{,}000 & 45 & 8{,}000 \\\\ \\text{B: a lower price} & 0 & 40 & 8{,}800 \\end{array}$ Which option adds more to next year's profit, compared with doing nothing?",
+          "hint": "For each option, find the total contribution next year, take off the one-off cost, and compare with doing nothing.",
+          "options": [
+            {
+              "text": "Option A, which adds 22,000 dollars against 14,800 for Option B",
+              "correct": true
+            },
+            {
+              "text": "Option B, which adds 44,800 dollars against 22,000 for Option A",
+              "correct": false
+            },
+            {
+              "text": "Option B, which adds 58,800 dollars against 22,000 for Option A",
+              "correct": false
+            },
+            {
+              "text": "Option A, which adds 42,000 dollars against 14,800 for Option B",
+              "correct": false
+            }
+          ],
+          "explain": "Doing nothing earns $6{,}000 \\times 21 = \\$126{,}000$ above variable costs. A: $8{,}000 \\times 21 - 20{,}000 = \\$148{,}000$, adding $\\$22{,}000$. B: each mat now adds only $\\$16$, so $8{,}800 \\times 16 = \\$140{,}800$, adding $\\$14{,}800$. Counting only B's 2,800 extra mats ($\\$44{,}800$, or $\\$58{,}800$ at the old $\\$21$) misses that the cut also lowers the price of the 6,000 mats sold anyway; that shortcut works only when the price is unchanged, as for Vantor. Forgetting A's one-off cost gives $\\$42{,}000$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Option A, which adds 22,000 dollars against 14,800 for Option B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sarn-price-cut",
+          "prompt": "Sarn Foods sells 50,000 cartons a month of its mature oat drink at $\\$2.00$, with a variable cost of $\\$1.20$ per carton. To extend the drink's life it plans to cut the price to $\\$1.80$. How many cartons a month must it sell at the new price to earn the same total above variable costs as now?",
+          "hint": "Work out what each carton adds above its variable cost, before and after the cut.",
+          "answer": {
+            "value": 66667,
+            "tolerance": 0
+          },
+          "explain": "Now: $50{,}000 \\times (2.00 - 1.20) = \\$40{,}000$ a month. At $\\$1.80$ each carton adds $\\$0.60$, and $40{,}000 \\div 0.60 \\approx 66{,}666.7$, so round up to 66,667 cartons. A 10% price cut needs a third more sales, not 10% more (55,000 cartons).",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(50000*(2-Rational(6,5))/(Rational(9,5)-Rational(6,5)))",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Is the stage clear? A stage is judged from data, often only afterwards. One weak year may come from a recession or a new rival, not decline, so check several years and the market's growth."
+        },
+        {
+          "type": "text",
+          "text": "2. Cost, life and opportunity cost. Compare the cost with the extra sales and how long the boost lasts: a new pack may help for a year, a new market for many. The same money could develop a new product instead."
+        },
+        {
+          "type": "text",
+          "text": "3. Brand and stakeholders. Price cuts can cheapen a premium brand, and withdrawing a product affects staff, suppliers and loyal customers."
+        },
+        {
+          "type": "text",
+          "text": "4. Ethics and sustainability. Refills, repairs or recyclable packs extend a product's life and cut waste; trivial features that push buyers to replace a working product draw criticism."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. The [[boston-consulting-group-matrix|BCG matrix]] ({{lesson:6.3}}) checks a portfolio's balance. The [[ansoff-matrix|Ansoff matrix]] ({{lesson:6.2}}) shows an extension strategy's risk: a new market is [[market-development|market development]], a new version [[product-development|product development]]. [[steeple-analysis|STEEPLE analysis]] ({{lesson:6.1}}) helps explain why sales are falling."
+        },
+        {
+          "type": "text",
+          "text": "Halvi Foods makes frozen dumplings. Sales were 1.30 million packs in 2024, 1.24 million in 2025 and 1.15 million in 2026, after a rival launched cheaper dumplings in 2025. Each pack adds 0.80 dollars above its variable cost. For 300,000 dollars Halvi could add two new flavours and recyclable packaging; in a taste test, 62% of 150 shoppers preferred the new flavours. Halvi also wants to launch a chilled noodle range, which needs the same 300,000 dollars."
+        },
+        {
+          "type": "check",
+          "id": "check-halvi-cover",
+          "prompt": "Using the Halvi Foods case, how many extra packs of dumplings must the extension strategy sell, in total, to cover its cost?",
+          "hint": "Divide the cost by what each extra pack adds above its variable cost.",
+          "answer": {
+            "value": 375000,
+            "tolerance": 0
+          },
+          "explain": "Each extra pack adds 0.80 dollars, so $300{,}000 \\div 0.80 = 375{,}000$ extra packs, about a third of a year's sales.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "300000/Rational(4,5)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-halvi-discuss",
+          "question": "Discuss whether Halvi Foods should spend 300,000 dollars on the extension strategy for its frozen dumplings. [10]",
+          "steps": [
+            "Plan. For: sales down about 11.5% in two years; 375,000 extra packs cover the cost; 62% preferred the flavours; recyclable packs. Against: a cheaper rival started the fall; the noodle range loses the money; a small test. Limitation: no forecast of extra sales.",
+            "Evaluation paragraph. Sales fell from 1.30 million to 1.15 million packs in two years, about 11.5%, and the fall sped up from 60,000 to 90,000 packs a year, so the dumplings are sliding towards decline. The strategy pays for itself after 375,000 extra packs; restoring sales to 1.30 million adds 150,000 packs a year, covering the cost in about two and a half years. New flavours suit the 62% of tasters who preferred them, and recyclable packs may win shoppers who care about waste. But the fall began when a cheaper rival arrived: if price drove customers away, flavours may not win them back. And 150 tasters is a small test; preferring a flavour once is not buying it every week. (9–10 band: both sides weighed with the case's figures and a limitation of the evidence.)"
+          ],
+          "answer": "Conclusion. Halvi should go ahead, but trial the new flavours and packs in a few stores before spending the full 300,000 dollars. Restoring sales to 1.30 million packs would cover the cost in about two and a half years, and the dumplings would keep earning cash that can later fund the noodle range. Doing nothing loses, because sales are falling faster each year. (9–10 band: a justified judgement that answers the question and allows for the weak evidence.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "go ahead after a trial in a few stores; restoring 1.30 million packs covers the 300,000 in about two and a half years; the dumplings' cash can fund the noodle range; doing nothing loses as sales fall faster",
+            "requires": [
+              "Conclusion",
+              [
+                "trial"
+              ],
+              [
+                "1.30 million"
+              ],
+              [
+                "two and a half years"
+              ],
+              [
+                "noodle range"
+              ],
+              [
+                "falling faster"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "should not go ahead",
+              "guaranteed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Product life cycle: development (no sales, spending), introduction (slow sales, usually a loss and negative cash flow), growth (sales rise fast, profit turns positive, cash flow later), maturity (sales peak, profit and cash flow highest), decline (sales, profit and cash flow fall)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Extension strategies (new markets, new uses, new features, repackaging or rebranding, price changes and offers, new promotion or channels) lengthen the life cycle, usually in maturity. Use one only if the extra contribution it brings, compared with doing nothing, is more than it costs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: product life cycle. Sales on the vertical axis, time on the horizontal, every stage labelled. An extension strategy is a dashed rise in sales starting late in maturity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A balanced product portfolio has products at different stages: cash from mature products funds new launches, and new products reach growth as old ones decline."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Cumulative net cash flow at the end of a year} \\\\ = \\text{cumulative net cash flow at the end of the year before} + \\text{that year's net cash flow}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Marketing mix by stage: introduction builds awareness; growth adds versions and outlets; maturity adds features, matches rivals' prices and rewards loyalty; decline cuts versions, outlets and promotion."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering a life cycle question without naming any stage: the November 2020 Paper 1 scheme capped such answers at 3 marks. Use the case's data to name each product's stage.",
+    "Recommending an extension strategy without its cost. Compare the cost with the extra contribution it brings; sometimes withdrawing the product is better.",
+    "Mixing up the life cycle and the BCG matrix. The life cycle tracks one product's sales over time; the BCG matrix compares products by market growth and relative market share."
+  ],
+  "examTips": [
+    "\"Explain two ways\" [6] to change the marketing mix is marked 3 + 3: name the element [1], explain the change [1] and apply it to the case [1].",
+    "A sketch of the life cycle can support an answer, but the marks come from the explanation: the May 2021 Paper 2 scheme gave none for a diagram on its own.",
+    "Paper 2 can give sales or cash flows by year: work out growth rates or cumulative cash flow before you judge a stage or a strategy.",
+    "In a 10-mark \"discuss\", weigh an extension strategy's cost against the extra sales it brings, and name a limitation such as a small test or a missing forecast."
+  ],
+  "readingMinutes": 32
+}

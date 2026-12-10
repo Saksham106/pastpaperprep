@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.13",
+  "slug": "make-or-buy-contribution-absorption-costing",
+  "title": "Contribution: make or buy, contribution and absorption costing (HL)",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "Three costing tools for HL decisions. [[make-or-buy-analysis|Make or buy analysis]] compares the [[cost-to-make|cost to make]] something with the [[cost-to-buy|cost to buy]] it, then weighs quality, reliability and control. [[contribution-costing|Contribution costing]] judges each product by what it adds towards the shared costs, and [[absorption-costing|absorption costing]] shares those costs out to find each product's full cost per unit.",
+  "goals": [
+    {
+      "text": "Compare the cost to make with the cost to buy, including price bands and the quantity where they are equal.",
+      "bullets": [
+        "T.CONTR.1"
+      ]
+    },
+    {
+      "text": "Weigh the non-financial factors of a make or buy decision and explain an advantage and a disadvantage of buying in.",
+      "bullets": [
+        "T.CONTR.1"
+      ]
+    },
+    {
+      "text": "Calculate each product's contribution and the business's [[profit|profit]] with contribution costing, and use it to decide whether to keep a product.",
+      "bullets": [
+        "T.CONTR.2"
+      ]
+    },
+    {
+      "text": "Allocate overheads with absorption costing to find a product's full cost per unit and its profit or loss.",
+      "bullets": [
+        "T.CONTR.3"
+      ]
+    },
+    {
+      "text": "Explain when each method misleads, and recommend a make or buy or costing decision on a case.",
+      "bullets": [
+        "T.CONTR.1",
+        "T.CONTR.2",
+        "T.CONTR.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3",
+    "3.14",
+    "4.7",
+    "5.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "make or buy decision",
+    "CTM vs CTB",
+    "contribution costing vs absorption costing",
+    "full costing",
+    "marginal costing",
+    "allocating overheads"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-contribution-per-service",
+      "prompt": "A bike repair stall charges $\\$30$ per service. Parts cost $\\$12$ per service, and the stall's rent is $\\$1{,}500$ a month. It carries out 300 services a month. What is the contribution per service?",
+      "hint": "[[contribution-per-unit|Contribution per unit]] uses the price and the costs that change with each service.",
+      "options": [
+        {
+          "text": "$\\$18$",
+          "correct": true
+        },
+        {
+          "text": "$\\$13$",
+          "correct": false
+        },
+        {
+          "text": "$\\$42$",
+          "correct": false
+        }
+      ],
+      "explain": "Contribution per unit = price − [[variable-cost|variable cost]] per unit $= \\$30 - \\$12 = \\$18$. $\\$13$ also takes off the rent per service ($\\$1{,}500 \\div 300 = \\$5$), but contribution ignores [[fixed-cost|fixed costs]]; $\\$42$ adds instead of subtracting. Revise it in {{lesson:5.4}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "30 - 12",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-indirect-kitchen",
+      "prompt": "A bakery makes loaves and cakes in one shared kitchen. Which of its costs is an [[indirect-cost|indirect cost]]?",
+      "hint": "Ask which cost can't be traced to just one of the two products.",
+      "options": [
+        {
+          "text": "the rent for the kitchen",
+          "correct": true
+        },
+        {
+          "text": "the flour for the loaves",
+          "correct": false
+        },
+        {
+          "text": "the icing for the cakes",
+          "correct": false
+        },
+        {
+          "text": "the boxes for the cakes",
+          "correct": false
+        }
+      ],
+      "explain": "The kitchen is shared by both products, so its rent can't be traced to one of them: an indirect cost, or overhead. Flour, icing and boxes are each used for one product, so they are [[direct-cost|direct costs]]. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the rent for the kitchen"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "make-or-buy",
+      "heading": "Make or buy analysis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ashcombe Sofas, a privately held company, sews the seat cushions for its sofas in its own workshop. A supplier has offered to deliver finished cushions instead. Should Ashcombe keep making them or buy them in?"
+        },
+        {
+          "type": "definition",
+          "term": "make or buy analysis",
+          "statement": "Comparing the cost to make (CTM) a product or component in-house with the cost to buy (CTB) it from an external supplier, then weighing non-financial factors such as quality, reliability and control, to decide which option the business should use.",
+          "plain": "Do it yourself or pay someone else: compare the costs, then everything else."
+        },
+        {
+          "type": "text",
+          "text": "You calculated both costs in {{lesson:5.7}}: making has [[fixed-cost|fixed costs]] plus a [[variable-cost|variable cost]] per unit; buying has only the supplier's price."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{CTM} = \\text{FC} + (\\text{VC} \\times Q) \\qquad \\text{CTB} = P \\times Q \\\\ \\text{FC: fixed costs of making; VC: variable cost per unit; } P\\text{: supplier's price per unit; } Q\\text{: quantity}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "On cost alone, choose the cheaper option."
+        },
+        {
+          "type": "example",
+          "id": "ex-ctm-cushions",
+          "question": "Ashcombe needs 4,600 cushions next year. Making them has fixed costs of $\\$17{,}600$ a year and a variable cost of $\\$11$ per cushion. The supplier charges $\\$15$ per cushion. Calculate the cost to make 4,600 cushions (show all your working). [2]",
+          "steps": [
+            "Write the formula: CTM = fixed costs + (variable cost per unit × quantity).",
+            "Put in Ashcombe's figures: $\\text{CTM} = \\$17{,}600 + (\\$11 \\times 4{,}600) = \\$17{,}600 + \\$50{,}600$.",
+            "For comparison, $\\text{CTB} = \\$15 \\times 4{,}600 = \\$69{,}000$, so making is $\\$800$ cheaper at this quantity."
+          ],
+          "answer": "$\\text{CTM} = \\$68{,}200$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "17600 + 11*4600",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-equal-cost-coaches",
+          "prompt": "Kestrel Coaches, a bus company, could service its own buses or pay a garage. Servicing in-house would cost $\\$45{,}000$ a year in fixed costs (a mechanic and tools) plus $\\$150$ in parts per service. The garage charges $\\$330$ per service. At how many services a year are the cost to make and the cost to buy equal?",
+          "hint": "Write CTM and CTB for an unknown number of services and set them equal.",
+          "answer": {
+            "value": 250,
+            "tolerance": 0
+          },
+          "explain": "$45{,}000 + 150Q = 330Q$, so $180Q = 45{,}000$ and $Q = 250$ services. Dividing by 330 (about 136) forgets that each in-house service still costs $\\$150$ in parts.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "45000/(330 - 150)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Suppliers may charge less per unit for a bigger order. When the band's price applies to the whole order, find the quantity's band before you multiply; when each price applies only to the units inside its band, cost each slice and add."
+        },
+        {
+          "type": "check",
+          "id": "check-price-bands-rolls",
+          "prompt": "Copperleaf Cafés needs 36,000 bread rolls a year. Baking them itself would cost $\\$8{,}400$ a year in fixed costs plus $\\$0.30$ per roll. A bakery quotes these prices, and the band's price applies to the whole order: $\\begin{array}{l|c} \\text{Rolls ordered per year} & \\text{Price per roll (\\$)} \\\\ \\hline \\text{up to } 20{,}000 & 0.85 \\\\ 20{,}001 \\text{ to } 40{,}000 & 0.65 \\\\ \\text{over } 40{,}000 & 0.50 \\end{array}$ Which statement is correct?",
+          "hint": "Work out CTM and CTB separately, using the band that 36,000 rolls falls in.",
+          "options": [
+            {
+              "text": "making is cheaper by 4,200 dollars",
+              "correct": true
+            },
+            {
+              "text": "buying is cheaper by 1,200 dollars",
+              "correct": false
+            },
+            {
+              "text": "making is cheaper by 11,400 dollars",
+              "correct": false
+            },
+            {
+              "text": "making is cheaper by 12,600 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "$\\text{CTM} = \\$8{,}400 + \\$0.30 \\times 36{,}000 = \\$19{,}200$ and $\\text{CTB} = \\$0.65 \\times 36{,}000 = \\$23{,}400$, so making is $\\$4{,}200$ cheaper. Buying cheaper by 1,200 dollars uses the over-40,000 price; 11,400 dollars uses the first band's price; 12,600 dollars leaves the fixed costs out of CTM.",
+          "verify": {
+            "kind": "choice",
+            "truth": "making is cheaper by 4,200 dollars"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Non-financial factors often settle the decision:"
+        },
+        {
+          "type": "text",
+          "text": "Quality and control. Making lets the business check every unit itself. A supplier's quality has to be monitored, and its faults reach customers under the business's own brand."
+        },
+        {
+          "type": "text",
+          "text": "Reliability and lead time. A supplier can deliver late, raise its price or stop trading. Making keeps the timing in the business's hands, though its own machines can break down too."
+        },
+        {
+          "type": "text",
+          "text": "Capacity. Making uses space, staff and managers' time. Buying frees them for the core product, so the [[opportunity-cost|opportunity cost]] of making is what that capacity could earn instead."
+        },
+        {
+          "type": "text",
+          "text": "Expertise and flexibility. A specialist supplier may have better skills and equipment. Buying also turns fixed costs into variable ones, which lowers the risk if demand falls."
+        },
+        {
+          "type": "text",
+          "text": "Staff. Buying in can mean redundancies and lower morale."
+        },
+        {
+          "type": "text",
+          "text": "Confidentiality, ethics and sustainability. A design or recipe shared with a supplier may leak. Check the supplier's working conditions and how far the goods travel."
+        },
+        {
+          "type": "text",
+          "text": "Buying in work the business could do itself is [[outsourcing|outsourcing]] ({{lesson:5.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-buy-cushions",
+          "question": "Ashcombe's supplier (the data above) is in another country and needs six weeks to deliver each order. If Ashcombe stopped making cushions, its workshop could make a new range of footstools. Explain one advantage and one disadvantage for Ashcombe of buying its cushions from the supplier. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each side, then develop it with Ashcombe's facts.",
+            "Advantage: the freed workshop. Disadvantage: the higher cost, or the six-week delivery; a second one earns nothing extra."
+          ],
+          "answer": "Advantage: buying in frees Ashcombe's workshop and its staff, so the business can use that capacity for work that earns more. [1] Ashcombe could make its new range of footstools there, adding revenue that could outweigh the extra cost of buying. [1] Disadvantage: at this quantity buying costs more than making, which lowers profit. [1] For 4,600 cushions the supplier would charge 69,000 dollars against 68,200 dollars to make them, so Ashcombe's costs would rise by 800 dollars a year. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: frees the workshop for footstools; disadvantage: buying costs 69,000 dollars against 68,200 dollars to make, 800 dollars more",
+            "requires": [
+              "workshop",
+              "footstools",
+              "buying costs more",
+              "69,000 dollars",
+              "68,200 dollars",
+              "800 dollars"
+            ],
+            "forbids": [
+              "buying is cheaper",
+              "buying costs less"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contribution-costing",
+      "heading": "Contribution costing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marlow Ridge Dairy, a family farm business, sells yoghurt, cheese and milk. The owners want to know how much each product adds to the business's profit."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} & \\text{Yoghurt} & \\text{Cheese} & \\text{Milk} \\\\ \\hline \\text{Sold per month} & 8{,}000\\text{ pots} & 1{,}000\\text{ cheeses} & 12{,}000\\text{ litres} \\\\ \\text{Price per unit (\\$)} & 1.50 & 13.00 & 1.20 \\\\ \\text{Variable cost per unit (\\$)} & 0.60 & 6.20 & 0.95 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Fixed costs are $\\$11{,}500$ a month: rent of $\\$8{,}000$ for the dairy buildings and the manager's salary of $\\$3{,}500$."
+        },
+        {
+          "type": "definition",
+          "term": "contribution costing",
+          "statement": "A costing method that charges each product with only its variable costs and judges it by its contribution: its sales revenue minus its variable costs. Fixed costs are kept as one total and paid from all the products' contributions, not shared out between them.",
+          "plain": "Ask what each product adds towards the bills, not what share of the bills it should carry."
+        },
+        {
+          "type": "text",
+          "text": "Method. Find each product's [[total-contribution|total contribution]] (sales revenue − variable costs, or [[contribution-per-unit|contribution per unit]] × units sold), add them, then subtract the total fixed costs."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{contribution of a product} = \\text{its sales revenue} - \\text{its variable costs} \\\\ \\text{profit} = \\text{sum of all products' contributions} - \\text{total fixed costs}\\end{gathered}"
+        },
+        {
+          "type": "example",
+          "id": "ex-profit-dairy",
+          "question": "Using the table, calculate Marlow Ridge's profit for the month with contribution costing (show all your working). [3]",
+          "steps": [
+            "Yoghurt: $(\\$1.50 - \\$0.60) \\times 8{,}000 = \\$7{,}200$.",
+            "Cheese: $(\\$13.00 - \\$6.20) \\times 1{,}000 = \\$6{,}800$.",
+            "Milk: $(\\$1.20 - \\$0.95) \\times 12{,}000 = \\$3{,}000$.",
+            "Total contribution $= \\$7{,}200 + \\$6{,}800 + \\$3{,}000 = \\$17{,}000$. Subtract the fixed costs: $\\$17{,}000 - \\$11{,}500$."
+          ],
+          "answer": "$\\text{Profit} = \\$5{,}500$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(Rational(150,100) - Rational(60,100))*8000 + (13 - Rational(620,100))*1000 + (Rational(120,100) - Rational(95,100))*12000 - 11500",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The decision rule. While the fixed costs stay the same and nothing else fills the freed capacity, a product with a positive contribution raises total profit, so dropping it cuts profit by its contribution."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-keep-milk",
+          "question": "Marlow Ridge's owners are thinking of stopping milk sales to focus on yoghurt and cheese. The rent and the manager's salary would not change. Explain how contribution costing can help the owners make this decision. [2]",
+          "steps": [
+            "One mark for what contribution costing shows, one for applying it with Marlow Ridge's figures.",
+            "Profit without milk: $\\$17{,}000 - \\$3{,}000 - \\$11{,}500 = \\$2{,}500$."
+          ],
+          "answer": "Contribution costing shows how much each product adds towards the fixed costs, without sharing those costs out on a basis that is a judgement. [1] Milk adds 3,000 dollars a month, so with the 11,500 dollars of fixed costs unchanged, dropping it would cut Marlow Ridge's monthly profit from 5,500 dollars to 2,500 dollars, which supports keeping milk. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "milk adds 3,000 dollars towards fixed costs, so dropping it cuts profit from 5,500 to 2,500 dollars",
+            "requires": [
+              "adds towards the fixed costs",
+              "3,000 dollars",
+              "5,500 dollars",
+              "2,500 dollars",
+              "keeping milk"
+            ],
+            "forbids": [
+              "dropping milk would raise profit",
+              "milk makes a loss"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sort-costs-lasagne",
+          "prompt": "Brookfield Kitchens sells frozen lasagnes at $\\$7.50$ each. Its costs, in alphabetical order: $\\begin{array}{l|r} \\text{Cost} & \\text{Amount (\\$)} \\\\ \\hline \\text{Delivery van lease} & 900 \\text{ a month} \\\\ \\text{Ingredients} & 2.80 \\text{ per lasagne} \\\\ \\text{Kitchen rent} & 2{,}300 \\text{ a month} \\\\ \\text{Packaging} & 0.45 \\text{ per lasagne} \\\\ \\text{Packers' pay} & 0.75 \\text{ per lasagne} \\\\ \\text{Supervisor's salary} & 2{,}600 \\text{ a month} \\end{array}$ What is the contribution per lasagne?",
+          "hint": "Sort the costs into fixed and variable first.",
+          "options": [
+            {
+              "text": "$\\$3.50$",
+              "correct": true
+            },
+            {
+              "text": "$\\$4.25$",
+              "correct": false
+            },
+            {
+              "text": "$\\$3.95$",
+              "correct": false
+            },
+            {
+              "text": "$\\$4.70$",
+              "correct": false
+            }
+          ],
+          "explain": "Only the costs per lasagne are variable: $\\$7.50 - (\\$2.80 + \\$0.45 + \\$0.75) = \\$3.50$. $\\$4.25$ treats the packers' pay as fixed, though it is paid per lasagne; $\\$3.95$ leaves out packaging; $\\$4.70$ subtracts only the ingredients. The van, rent and salary are fixed, so they stay out of contribution.",
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(750,100) - (Rational(280,100) + Rational(45,100) + Rational(75,100))",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-buy-in-lamps",
+          "prompt": "Tamsin Lamps makes desk lamps with a variable cost of $\\$29$ each. A hotel group orders 350 lamps at $\\$48$ each, but Tamsin's workshop is full this month, so it would buy all 350 from a wholesaler at $\\$41$ each. The workshop rent of $\\$1{,}200$ a month is paid either way. What total contribution would Tamsin earn on the hotel order?",
+          "hint": "Total contribution = (price − variable cost per unit) × units. Which cost per lamp applies here?",
+          "options": [
+            {
+              "text": "$\\$2{,}450$",
+              "correct": true
+            },
+            {
+              "text": "$\\$6{,}650$",
+              "correct": false
+            },
+            {
+              "text": "$\\$1{,}250$",
+              "correct": false
+            },
+            {
+              "text": "$\\$16{,}800$",
+              "correct": false
+            }
+          ],
+          "explain": "For bought-in lamps the wholesaler's price is the variable cost: $(\\$48 - \\$41) \\times 350 = \\$2{,}450$. $\\$6{,}650$ uses the $\\$29$ cost of making a lamp, but none of these lamps is made; $\\$1{,}250$ also subtracts the rent, a fixed cost that contribution leaves out; $\\$16{,}800$ is the order's revenue, not its contribution.",
+          "verify": {
+            "kind": "money",
+            "truth": "(48 - 41)*350",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marks-delivery",
+          "prompt": "Ravenhill Florists runs a shop and a delivery service. Last month the delivery service brought in $\\$5{,}400$ of revenue and had $\\$3{,}500$ of variable costs (fuel and the driver's hourly pay). The van lease is paid whatever happens. Which answer earns both marks for: Explain how contribution costing helps Ravenhill decide whether to keep its delivery service. [2]",
+          "hint": "A 2-mark explain needs the method's point and the case's own figures.",
+          "options": [
+            {
+              "text": "It shows deliveries add 1,900 dollars a month towards fixed costs such as the van lease, so ending them would cut profit by that much.",
+              "correct": true
+            },
+            {
+              "text": "It is quick to use because fixed costs are not shared between products, so managers can decide faster and at lower cost.",
+              "correct": false
+            },
+            {
+              "text": "Deliveries bring in 5,400 dollars of revenue a month, which is a large amount, so contribution costing shows they should stay.",
+              "correct": false
+            },
+            {
+              "text": "It shares the van lease fairly between the shop and deliveries, so the true profit of each one can be compared directly.",
+              "correct": false
+            }
+          ],
+          "explain": "The key says what contribution costing shows and applies it with Ravenhill's figures: $\\$5{,}400 - \\$3{,}500 = \\$1{,}900$. The quick-to-use answer is true but has no application, so it earns 1 mark at most. Revenue is not contribution. Sharing out the lease is absorption costing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It shows deliveries add 1,900 dollars a month towards fixed costs such as the van lease, so ending them would cut profit by that much."
+          }
+        }
+      ]
+    },
+    {
+      "id": "absorption-costing",
+      "heading": "Absorption costing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marlow Ridge's owners also want each product's own profit, and a cheese price that covers all its costs. That needs the $\\$11{,}500$ of fixed costs shared out."
+        },
+        {
+          "type": "definition",
+          "term": "absorption costing",
+          "statement": "A costing method that charges all costs to products, including indirect costs (overheads), which are shared out on a chosen basis such as floor space or labour hours. Each product then has a full cost and its own profit or loss.",
+          "plain": "Every product carries a share of the shared bills."
+        },
+        {
+          "type": "text",
+          "text": "Method. 1. Choose a basis for each overhead that reflects how much each product uses it: rent by floor space, a manager's pay by hours spent on each product. 2. Allocate each overhead by its basis."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{full cost per unit} = \\dfrac{\\text{product's direct costs} + \\text{its allocated overheads}}{\\text{number of units}} \\\\ \\text{product's profit} = \\text{its sales revenue} - \\text{its direct costs} - \\text{its allocated overheads} \\\\ \\text{direct costs: its variable costs plus any fixed cost spent on it alone}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Marlow Ridge shares the rent by floor space and the salary by the manager's hours:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} & \\text{Yoghurt} & \\text{Cheese} & \\text{Milk} \\\\ \\hline \\text{Share of floor space} & 25\\% & 50\\% & 25\\% \\\\ \\text{Share of manager's hours} & 30\\% & 20\\% & 50\\% \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-milk-absorption",
+          "question": "Using both of Marlow Ridge's tables, calculate the profit or loss on milk for the month under absorption costing (show all your working). [3]",
+          "steps": [
+            "Milk's share of the rent: $25\\% \\times \\$8{,}000 = \\$2{,}000$.",
+            "Milk's share of the salary: $50\\% \\times \\$3{,}500 = \\$1{,}750$. Allocated overheads $= \\$2{,}000 + \\$1{,}750 = \\$3{,}750$.",
+            "Milk has no fixed cost of its own, so its sales revenue minus its direct costs is its contribution, from the contribution costing example: $\\$3{,}000$. Profit $= \\$3{,}000 - \\$3{,}750$, a loss of $\\$750$."
+          ],
+          "answer": "$\\text{Profit on milk} = -\\$750$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(Rational(120,100) - Rational(95,100))*12000 - (Rational(25,100)*8000 + Rational(50,100)*3500)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The same steps give yoghurt overheads of $\\$3{,}050$ and a profit of $\\$4{,}150$, and cheese overheads of $\\$4{,}700$ and a profit of $\\$2{,}100$. The three results add up to $\\$4{,}150 + \\$2{,}100 - \\$750 = \\$5{,}500$: the same total profit as contribution costing, split differently."
+        },
+        {
+          "type": "example",
+          "id": "ex-full-cost-cheese",
+          "question": "Calculate the full cost of one Marlow Ridge cheese under absorption costing (show all your working). [2]",
+          "steps": [
+            "Variable costs: $\\$6.20 \\times 1{,}000 = \\$6{,}200$. Allocated overheads: $50\\% \\times \\$8{,}000 + 20\\% \\times \\$3{,}500 = \\$4{,}000 + \\$700 = \\$4{,}700$.",
+            "Full cost per cheese $= (\\$6{,}200 + \\$4{,}700) \\div 1{,}000$.",
+            "[[cost-plus-pricing|Cost-plus pricing]] ({{lesson:4.7}}) adds its mark-up to this figure. At $\\$13.00$, each cheese covers its full cost with $\\$2.10$ to spare."
+          ],
+          "answer": "$\\text{Full cost per cheese} = \\$10.90$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(Rational(620,100)*1000 + Rational(50,100)*8000 + Rational(20,100)*3500)/1000",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-absorption-dairy",
+          "question": "Explain how absorption costing would split Marlow Ridge's costs between its three products. [2]",
+          "steps": [
+            "One mark for the idea that all costs, direct and indirect, are charged to products; one for the case's basis.",
+            "The question asks how, so describe the method with the case's basis rather than a page of calculations."
+          ],
+          "answer": "Absorption costing charges all of the dairy's costs to its products: each product's variable costs plus a share of the overheads, such as the rent and the manager's salary. [1] Marlow Ridge would share the 8,000-dollar rent by floor space, so cheese, which uses half the space, carries 4,000 dollars, and the 3,500-dollar salary by the manager's hours, so milk carries 50% of it, or 1,750 dollars. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "all costs, overheads included, are charged to products; rent shared by floor space (cheese 4,000 dollars), salary by the manager's hours",
+            "requires": [
+              "all of the dairy's costs",
+              "overheads",
+              "floor space",
+              "4,000 dollars",
+              "manager's hours"
+            ],
+            "forbids": [
+              "only variable costs",
+              "shared equally"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Milk shows a loss, so should Marlow Ridge drop it? Not on these figures: its $\\$3{,}750$ of overheads would still be paid, by yoghurt and cheese instead, so profit would fall to $\\$2{,}500$, as contribution costing showed."
+        },
+        {
+          "type": "check",
+          "id": "check-full-cost-chairs",
+          "prompt": "Hollis Joinery makes tables and chairs in one workshop. The rent of $\\$6{,}000$ a month is shared by floor space: tables use 60% and chairs 40%. Hollis makes 300 chairs a month, each with a variable cost of $\\$22$. What is the full cost of one chair under absorption costing?",
+          "hint": "Find the chairs' share of the rent, spread it over the chairs, then add the variable cost.",
+          "options": [
+            {
+              "text": "$\\$30$",
+              "correct": true
+            },
+            {
+              "text": "$\\$34$",
+              "correct": false
+            },
+            {
+              "text": "$\\$42$",
+              "correct": false
+            },
+            {
+              "text": "$\\$8$",
+              "correct": false
+            }
+          ],
+          "explain": "Chairs carry $40\\% \\times \\$6{,}000 = \\$2{,}400$, which is $\\$2{,}400 \\div 300 = \\$8$ per chair, so the full cost is $\\$22 + \\$8 = \\$30$. $\\$34$ uses the tables' 60%; $\\$42$ puts all the rent on chairs; $\\$8$ is the overhead share without the variable cost.",
+          "verify": {
+            "kind": "money",
+            "truth": "22 + Rational(40,100)*6000/300",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drop-pies",
+          "prompt": "Carden Bakes uses absorption costing. Last month its pies showed a loss of $\\$300$ after being charged $\\$2{,}900$ of overheads. All of those overheads would still be paid if pies were dropped. What would happen to Carden's monthly profit if it stopped making pies?",
+          "hint": "Work out what the pies add before their overheads are charged.",
+          "options": [
+            {
+              "text": "profit would fall by 2,600 dollars",
+              "correct": true
+            },
+            {
+              "text": "profit would rise by 300 dollars",
+              "correct": false
+            },
+            {
+              "text": "profit would fall by 2,900 dollars",
+              "correct": false
+            },
+            {
+              "text": "profit would fall by 3,200 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Loss = contribution − overheads, so the pies' contribution is $\\$2{,}900 - \\$300 = \\$2{,}600$. Dropping pies loses that and saves no overheads, so profit falls by $\\$2{,}600$. Rising by 300 dollars assumes the overheads go with the pies; 2,900 dollars mistakes the overheads for the contribution; 3,200 dollars adds the loss to the overheads instead of subtracting it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "profit would fall by 2,600 dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each tool can mislead: in a 10-mark answer, use the numbers, then weigh what they leave out."
+        },
+        {
+          "type": "text",
+          "text": "1. Contribution costing suits short-term choices, such as keeping or dropping a product or accepting an extra order at a lower price ([[contribution-pricing|contribution pricing]], {{lesson:4.7}}), as long as the fixed costs stay the same. It is simple and needs no sharing out of costs."
+        },
+        {
+          "type": "text",
+          "text": "2. But every product can have a positive contribution while the business still makes a loss, if the contributions together don't cover the fixed costs. Prices based on contribution alone may never cover the overheads."
+        },
+        {
+          "type": "text",
+          "text": "3. Absorption costing shows whether each product covers its full cost, which cost-plus pricing needs. It also shows each [[cost-centre|cost centre]] or [[profit-centre|profit centre]] ({{lesson:3.14}}) a share of the overheads."
+        },
+        {
+          "type": "text",
+          "text": "4. But the basis is a judgement. Share Marlow Ridge's manager's salary by units sold and milk, with the most units, carries even more of it."
+        },
+        {
+          "type": "text",
+          "text": "5. Make or buy figures are forecasts. The quantity and the supplier's price can change, and a small cost gap can reverse."
+        },
+        {
+          "type": "text",
+          "text": "6. Stakeholders, ethics and sustainability. Dropping a product can cost jobs, and buying in raises the staff and supplier questions above. Key concept: sustainability."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A break-even chart ({{lesson:5.4}}) shows the output that covers fixed costs; a decision tree ({{lesson:6.5}}) weighs make or buy when demand is uncertain."
+        },
+        {
+          "type": "check",
+          "id": "check-method-sandwich",
+          "prompt": "The owner of Juniper Café wants to price each sandwich so that it covers a share of the rent and the manager's pay as well as its ingredients. Which tool gives her the cost figure she needs?",
+          "hint": "Ask which costs she wants each sandwich's figure to include.",
+          "options": [
+            {
+              "text": "absorption costing",
+              "correct": true
+            },
+            {
+              "text": "contribution costing",
+              "correct": false
+            },
+            {
+              "text": "make or buy analysis",
+              "correct": false
+            }
+          ],
+          "explain": "She needs a full cost per sandwich, overheads included, which absorption costing gives. Contribution costing leaves the rent and the manager's pay out of each product's figure; make or buy analysis compares making with buying.",
+          "verify": {
+            "kind": "choice",
+            "truth": "absorption costing"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-fins",
+          "question": "Saltmarsh Surfboards, a partnership, sells about 2,400 surfboards a year, each with a set of fins. It makes the fins itself, with fixed costs of $\\$15{,}000$ a year (a moulding machine lease of $\\$10{,}000$, which runs out this year, and $\\$5{,}000$ of a technician's salary) and materials of $\\$9$ per set. A supplier in another country offers fins at $\\$13$ per set, delivered five weeks after each order; the partners have not yet tested them. The partners forecast sales of 3,000 boards next year. Customers wait six weeks for a hand-shaped board, because the technician also shapes boards. Recommend whether Saltmarsh should continue to make its fins or buy them from the supplier. [10]",
+          "steps": [
+            "Plan. This year's lease is already committed, so the choice applies from next year, once the lease ends. Next year: CTM = 15,000 + 9 × 3,000 = 42,000 dollars; CTB = 13 × 3,000 = 39,000 dollars, so buying is 3,000 dollars cheaper on the formula. That figure counts the technician's 5,000 dollars as saved, but the technician moves to shaping and is still paid: in cash, buying costs 2,000 dollars more (39,000 against 10,000 + 27,000 = 37,000), so the gain comes from the technician's time freed for shaping (an opportunity cost). The costs are equal at 15,000 ÷ (13 − 9) = 3,750 sets. For buying: the lease ending, the technician's time. For making: cash cost, quality control, no five-week lead time, rising sales. (9–10: relevant tools used accurately.)",
+            "Paragraph. Buying the fins could pay off from next year, once the lease runs out. On the formula, at the forecast 3,000 sets the supplier charges 39,000 dollars against 42,000 dollars to make them, so buying is 3,000 dollars cheaper. Switching now would cost more, not less: this year's lease is already committed, so buying would save only the 9 dollars of materials per set while paying 13 dollars. In cash, though, buying costs 2,000 dollars more, because the technician is not dismissed but moved to shaping, so the case for buying rests on that time: customers wait six weeks for a hand-shaped board, so moving the technician from fins to shaping could cut that wait and raise sales. However, fins affect how a board performs, and the partners have not tested the supplier's fins, so a fault would harm a brand built on hand-made quality. The gap also shrinks as sales grow and is gone at 3,750 sets, and the 3,000-board forecast is only an estimate. (9–10: stimulus integrated, arguments substantiated and balanced, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion: Saltmarsh should buy its fins from next year, when the machine lease ends, starting with a trial order to test their quality. Buying is 3,000 dollars cheaper on the formula at the forecast 3,000 sets, but only because the technician's time is freed: moved to shaping, it can cut the six-week wait for boards and raise sales, which should be worth more than the 2,000 dollars of extra cash that buying costs. The risk to quality is real, but a trial order this year tests it before the lease runs out, and the partners should review the choice if sales approach 3,750 sets, where making costs the same as buying. (9–10: a justified judgement that answers the question.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "buy the fins from next year, after a trial order: once the lease ends, buying is 3,000 dollars cheaper on CTM/CTB at 3,000 sets because the technician's time moves to shaping (in cash it costs 2,000 dollars more); review if sales near 3,750 sets",
+            "requires": [
+              "Conclusion",
+              "buy its fins",
+              "trial order",
+              "3,000 dollars",
+              "six-week wait",
+              "3,750 sets",
+              "9–10"
+            ],
+            "forbids": [
+              "making is cheaper this year",
+              "no risk"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{CTM} = \\text{FC} + (\\text{VC} \\times Q) \\qquad \\text{CTB} = P \\times Q \\\\ \\text{FC: fixed costs of making; VC: variable cost per unit; } P\\text{: supplier's price per unit; } Q\\text{: quantity; on cost alone, choose the lower}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Contribution costing: a product's contribution = its sales revenue − its variable costs, and profit = all products' contributions − total fixed costs. While fixed costs stay the same and nothing replaces it, dropping a product with a positive contribution cuts profit by that contribution."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{full cost per unit} = \\dfrac{\\text{product's direct costs} + \\text{its allocated overheads}}{\\text{number of units}} \\\\ \\text{absorption costing; direct costs: its variable costs plus any fixed cost spent on it alone; overheads allocated on a chosen basis}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Absorption costing shares overheads between products on a chosen basis (floor space, labour hours); a product's profit = its contribution − any fixed cost spent on it alone − its allocated overheads. When everything made is sold, the total profit matches contribution costing, but each product's profit depends on the basis."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Make or buy is not decided on cost alone: weigh quality and control, the supplier's reliability and lead time, spare capacity and its opportunity cost, expertise, staff, confidentiality, ethics and sustainability."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving the fixed costs out of the cost to make, or adding them to the cost to buy. CTM = fixed costs + variable cost per unit × quantity; CTB is the supplier's price × quantity only.",
+    "Calling total contribution the profit. Contribution still has to pay the fixed costs, so subtract them first.",
+    "Dropping a product because absorption costing shows a loss. If its overheads stay and nothing replaces it, look at its contribution: a positive contribution means dropping it lowers profit.",
+    "Answering \"explain how absorption costing would allocate costs\" with calculations only. A May 2026 HL Paper 2 mark scheme gave 0 for calculations instead of an explanation: say that all costs, overheads included, are charged to products, then name the case's basis."
+  ],
+  "examTips": [
+    "\"Calculate\" CTM, CTB, a contribution or a product's profit on Paper 2: recent mark schemes reward the working as well as the correct answer with its dollar sign, so write the formula with the figures in, then the answer.",
+    "\"Explain how\" a costing method helps [2]: one mark for what the method does, one for applying it with the case's figures or basis.",
+    "\"Recommend\" make or buy [10]: use CTM and CTB as evidence, add at least two non-financial factors from the case, note that quantities and prices are forecasts, and choose one option, saying why the other loses. Technique: {{lesson:7.3}}."
+  ],
+  "readingMinutes": 33
+}

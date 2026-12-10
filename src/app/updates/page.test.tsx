@@ -25,7 +25,7 @@ describe("Updates page", () => {
   });
 
   it("links IB banks by level, never to a bare subject slug with no page", () => {
-    const bm = UPDATES.filter((update) => hrefs(update.links).some((href) => href.includes("ib-business-management")));
+    const bm = UPDATES.filter((update) => hrefs(update.links).some((href) => href.startsWith("/banks/ib-business-management")));
     expect(bm.length).toBeGreaterThanOrEqual(2);
     for (const update of bm) expect(hrefs(update.links).filter((href) => href.startsWith("/banks/"))).toEqual(["/banks/ib-business-management-hl", "/banks/ib-business-management-sl"]);
   });

@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.2",
+  "slug": "sources-of-finance",
+  "title": "Sources of finance",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A business pays for what it needs from inside (the owner's savings, profit it keeps, assets it sells) or from outside (investors, lenders and suppliers). The best source matches how long the money is needed: [[short-term-finance|short-term finance]] for day-to-day gaps, [[long-term-finance|long-term finance]] for assets that last years.",
+  "goals": [
+    {
+      "text": "Describe the three internal sources of finance and who can use each.",
+      "bullets": [
+        "3.2.1"
+      ]
+    },
+    {
+      "text": "Describe the eight external sources, with an advantage and a drawback of each.",
+      "bullets": [
+        "3.2.2"
+      ]
+    },
+    {
+      "text": "Calculate how much external finance a plan needs and the true cost of a source.",
+      "bullets": [
+        "3.2.1",
+        "3.2.2"
+      ]
+    },
+    {
+      "text": "Tell short-term from long-term finance and match a source to its use.",
+      "bullets": [
+        "3.2.3"
+      ]
+    },
+    {
+      "text": "Recommend a source of finance for a situation, weighing cost, control and risk.",
+      "bullets": [
+        "3.2.2",
+        "3.2.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.5",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "internal and external sources of finance",
+    "short-term vs long-term finance",
+    "overdraft vs bank loan",
+    "what is crowdfunding",
+    "features of microfinance",
+    "leasing advantages and disadvantages"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-capital-expenditure",
+      "prompt": "In June, Marlow Print buys a new printing press for 45,000 dollars and pays 3,000 dollars of staff wages. Which is [[capital-expenditure|capital expenditure]]?",
+      "hint": "Ask which payment buys something the business will use for more than a year.",
+      "options": [
+        {
+          "text": "the printing press",
+          "correct": true
+        },
+        {
+          "text": "the staff wages",
+          "correct": false
+        },
+        {
+          "text": "both of them",
+          "correct": false
+        },
+        {
+          "text": "neither of them",
+          "correct": false
+        }
+      ],
+      "explain": "The press is a non-current asset used for years: [[capital-expenditure|capital expenditure]]. Wages are a day-to-day running cost, so they are [[revenue-expenditure|revenue expenditure]]. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the printing press"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sell-shares-public",
+      "prompt": "Which of these can raise money by selling its shares to the general public on a stock exchange?",
+      "hint": "Think about which legal form lets anyone buy a piece of the business.",
+      "options": [
+        {
+          "text": "a publicly held company",
+          "correct": true
+        },
+        {
+          "text": "a privately held company",
+          "correct": false
+        },
+        {
+          "text": "a partnership",
+          "correct": false
+        },
+        {
+          "text": "a sole trader",
+          "correct": false
+        }
+      ],
+      "explain": "Only a [[publicly-held-company|publicly held company]] sells shares to the public. A [[privately-held-company|privately held company]] sells shares privately, and [[sole-trader|sole traders]] and [[partnership|partnerships]] have no shares at all. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a publicly held company"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "internal",
+      "heading": "Internal sources: personal funds, retained profit and sale of assets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ines Varga wants to open Fernleaf, a plant nursery, as a sole trader. She has 9,000 dollars of savings. Across town, Crumbwell Bakery Ltd made a profit last year and owns two delivery vans it no longer uses. Both can find money without asking anyone outside the business."
+        },
+        {
+          "type": "text",
+          "text": "Internal sources come from inside the business or from its owner, so no outsider has to agree and nothing is owed. External sources come from outside: investors, lenders or suppliers."
+        },
+        {
+          "type": "text",
+          "text": "Personal funds. The owner's own savings, put into the business. For a sole trader like Ines, owner and business are the same in law, so her savings are the business's own money. No interest, full control. But the sums are usually small, and her savings are at risk."
+        },
+        {
+          "type": "definition",
+          "term": "retained profit",
+          "statement": "Profit for the period left after any [[dividend|dividends]] have been paid, which the business keeps and reinvests; an internal source of finance that is never repaid and carries no interest.",
+          "plain": "The profit the owners leave in the business."
+        },
+        {
+          "type": "text",
+          "text": "Retained profit. No interest, no repayments and no new owners. But only a business that has made a profit has any (new Fernleaf has none), and every dollar kept is a dollar not paid as dividends, so [[shareholder|shareholders]] may object."
+        },
+        {
+          "type": "text",
+          "text": "Retained profit is not a pile of cash: it may already be tied up in stock or equipment."
+        },
+        {
+          "type": "text",
+          "text": "Sale of assets. Selling things the business no longer needs, such as Crumbwell's unused vans, turns them into cash, with no interest and no new owners. Drawbacks: it needs spare assets and a buyer, a hurried sale may fetch a low price, and each asset sells only once."
+        },
+        {
+          "type": "example",
+          "id": "ex-crumbwell-external-needed",
+          "question": "Crumbwell Bakery Ltd plans to buy a new oven line. It will use internal finance first and raise the rest from outside. Assume last year's retained profit is still held as cash. $\\begin{array}{l|r} \\text{Crumbwell Bakery Ltd} & \\text{\\$} \\\\ \\hline \\text{Cost of the new oven line} & 260{,}000 \\\\ \\text{Dividends paid for last year} & 90{,}000 \\\\ \\text{Profit for the period, last year} & 240{,}000 \\\\ \\text{Value of the two unused vans, if sold} & 35{,}000 \\end{array}$ Calculate how much external finance Crumbwell needs (show all your working). [3]",
+          "steps": [
+            "Retained profit is profit for the period minus dividends: $240{,}000 - 90{,}000 = \\$150{,}000$.",
+            "Selling the vans is a second internal source: $\\$35{,}000$.",
+            "Internal finance available: $150{,}000 + 35{,}000 = \\$185{,}000$.",
+            "External finance needed: $260{,}000 - 185{,}000 = \\$75{,}000$. Forgetting the dividends would wrongly show that no external finance is needed."
+          ],
+          "answer": "$\\text{External finance needed} = \\$75{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "260000-(240000-90000)-35000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ostrow-payout",
+          "prompt": "Ostrow Tools Ltd published these figures for last year. $\\begin{array}{l|r} \\text{Ostrow Tools Ltd} & \\text{\\$} \\\\ \\hline \\text{Profit for the period} & 180{,}000 \\\\ \\text{Retained profit} & 108{,}000 \\\\ \\text{Sales revenue} & 1{,}200{,}000 \\end{array}$ What percentage of its profit for the period did Ostrow pay out as dividends? Give your answer to 1 decimal place.",
+          "hint": "Work out the dividends first: they are the part of profit for the period that was not retained.",
+          "answer": {
+            "value": 40,
+            "tolerance": 0.05
+          },
+          "explain": "Dividends $= 180{,}000 - 108{,}000 = \\$72{,}000$, so $\\tfrac{72000}{180000} \\times 100 = 40.0\\%$. The answer 60.0% is the share Ostrow kept, and 6.0% divides by sales revenue instead of profit.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(180000-108000)/180000*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "heading": "Investors and backers: share capital, business angels and crowdfunding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The three founders of Kito Labs Ltd have built an app that teaches sign language. They need 200,000 dollars to hire developers. The company has no profit yet and few assets, so banks are wary of lending. Instead, they can sell part of the business."
+        },
+        {
+          "type": "definition",
+          "term": "share capital",
+          "statement": "Money a company raises by selling shares; it is permanent finance, never repaid and with no interest, but the new shareholders own part of the company and may expect dividends.",
+          "plain": "Money from selling part-ownership of a company."
+        },
+        {
+          "type": "text",
+          "text": "Only companies issue shares, and only publicly held ones sell them to the public ({{lesson:1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "With nothing to repay, it suits long-term or risky projects. Drawback: the existing owners' control is diluted."
+        },
+        {
+          "type": "definition",
+          "term": "business angel",
+          "statement": "A wealthy individual who invests their own money in a small or new business in return for a share of its ownership, often adding advice and business contacts.",
+          "plain": "A rich investor who backs young businesses with their own money."
+        },
+        {
+          "type": "text",
+          "text": "Business angel. Suits a young firm like Kito Labs that banks turn down, and the advice and contacts can be worth as much as the money. Drawbacks: the founders give up part of the business and the angel may want a say in decisions. Angels invest relatively small sums, so they don't suit a large company."
+        },
+        {
+          "type": "definition",
+          "term": "crowdfunding",
+          "statement": "Raising finance from a large number of people, usually through an online platform, each giving a small amount in return for a reward, a share of the business, or nothing (a donation).",
+          "plain": "Lots of people each chip in a little, online."
+        },
+        {
+          "type": "text",
+          "text": "Crowdfunding. Advantages: it reaches money banks won't lend, and a campaign tests demand before launch. Drawbacks: the platform takes a fee, rewards cost money, a campaign that misses its target may raise nothing, and a public idea can be copied. Only equity crowdfunding, which gives backers shares, dilutes ownership."
+        },
+        {
+          "type": "example",
+          "id": "ex-pellow-describe-two",
+          "question": "Pellow Games Ltd, a privately held company, publishes board games. In 2025 it raised 60,000 dollars from 1,500 backers on a crowdfunding platform, and each backer received a copy of its first game. In 2026 a business angel, Ruth Abara, paid 90,000 dollars for 20% of Pellow's shares and joined its board. Describe two sources of finance used by Pellow. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each source [1], then describe it as Pellow used it [1]. One mark for each sentence below."
+          ],
+          "answer": "Crowdfunding raises money from a large number of people, usually online [1]. Pellow raised 60,000 dollars from 1,500 backers, rewarded with a copy of its first game, and the money does not have to be repaid [1]. A business angel is a wealthy individual who invests their own money in a young business for a share of it [1]. Ruth Abara put 90,000 dollars into Pellow for 20% of its shares, and her seat on the board brings advice as well as money [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "crowdfunding: many people online, 60,000 dollars from 1,500 backers rewarded with a game, not repaid; business angel: wealthy individual investing own money for a share, Ruth paid 90,000 dollars for 20% and joined the board",
+            "requires": [
+              [
+                "large number of people"
+              ],
+              [
+                "60,000 dollars"
+              ],
+              [
+                "does not have to be repaid"
+              ],
+              [
+                "wealthy individual"
+              ],
+              [
+                "90,000 dollars"
+              ],
+              [
+                "20%"
+              ]
+            ],
+            "forbids": [
+              "Ruth lent",
+              "repay the backers"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pavia-crowdfunding-net",
+          "prompt": "Pavia Pasta ran a reward crowdfunding campaign to buy a pasta machine. $\\begin{array}{l|r} \\text{Pavia's campaign} & \\text{\\$} \\\\ \\hline \\text{Pledges from 1,200 backers} & 48{,}000 \\\\ \\text{Platform fee} & 5\\% \\text{ of pledges} \\\\ \\text{Cost of making and posting the rewards} & 9{,}500 \\end{array}$ How much finance, in dollars, does the campaign leave Pavia for the machine?",
+          "hint": "Take every cost of the campaign off the pledges.",
+          "answer": {
+            "value": 36100,
+            "tolerance": 0
+          },
+          "explain": "The fee is $5\\% \\times 48{,}000 = \\$2{,}400$, so Pavia keeps $48{,}000 - 2{,}400 - 9{,}500 = \\$36{,}100$. The answer 45,600 forgets that the rewards cost money; 38,500 forgets the fee.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "48000-Rational(5,100)*48000-9500",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrowing",
+      "heading": "Borrowing and renting: loan capital, microfinance and leasing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Garrow Joinery, a partnership, needs a 36,000-dollar cutting machine that will last eight years: it can borrow or lease. In a highland village, Amaru Quispe weaves bags and needs 350 dollars for a second loom, but banks won't lend to him: he has nothing to offer as security."
+        },
+        {
+          "type": "definition",
+          "term": "loan capital",
+          "statement": "Money borrowed from a bank or other lender for an agreed period, usually several years, and repaid in instalments with interest; the lender often asks for collateral, an asset it can take if the loan is not repaid.",
+          "plain": "Money you borrow and pay back, with interest, over years."
+        },
+        {
+          "type": "text",
+          "text": "Advantages: the owners keep control, because a lender owns nothing. Repayments are agreed in advance, which helps planning, and large sums are possible. Drawbacks: interest and repayments fall due even when sales fall, so borrowing adds risk. Lenders may refuse a new business with no track record."
+        },
+        {
+          "type": "text",
+          "text": "Large businesses often borrow at lower interest rates: one of the [[financial-economies-of-scale|financial economies of scale]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-garrow-loan-interest",
+          "question": "Garrow borrows 36,000 dollars for 4 years. It repays 9,000 dollars of the loan at the end of each year, and pays interest of 8% a year on the amount owed at the start of that year. Calculate the total interest Garrow pays. [2]",
+          "steps": [
+            "Amount owed at the start of each year: $\\$36{,}000$, $\\$27{,}000$, $\\$18{,}000$ and $\\$9{,}000$.",
+            "Interest each year at 8%: $\\$2{,}880$, $\\$2{,}160$, $\\$1{,}440$ and $\\$720$.",
+            "Total interest: $2{,}880 + 2{,}160 + 1{,}440 + 720 = \\$7{,}200$, so the machine costs Garrow $36{,}000 + 7{,}200 = \\$43{,}200$ in all. Charging 8% of 36,000 dollars every year gives 11,520 dollars: the amount owed falls."
+          ],
+          "answer": "$\\text{Total interest} = \\$7{,}200$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(8,100)*(36000+27000+18000+9000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "definition",
+          "term": "leasing",
+          "statement": "Paying regular amounts to use an asset, such as a machine or vehicle, for an agreed period instead of buying it; it avoids a large outlay, but the business does not own the asset and may pay more in total.",
+          "plain": "Renting equipment instead of buying it."
+        },
+        {
+          "type": "text",
+          "text": "Leasing. With no large payment up front, cash stays free for stock and wages, and some leases include repairs or an upgrade to newer equipment. But at the end the business has no asset to sell."
+        },
+        {
+          "type": "definition",
+          "term": "microfinance provider",
+          "statement": "An organization that lends small amounts, and often offers other financial services such as savings accounts, to low-income [[entrepreneur|entrepreneurs]] who cannot get loans from banks.",
+          "plain": "A lender for people the banks turn away."
+        },
+        {
+          "type": "text",
+          "text": "Microfinance. Loans are usually short term and need little or no collateral; many borrowers live where banks don't operate, and many providers are [[social-enterprise|social enterprises]]. It suits Amaru's 350-dollar loom, which the extra bags can pay for within months. Drawbacks: the sums are too small for most expansion, and interest is still charged."
+        },
+        {
+          "type": "check",
+          "id": "check-larkspur-lease-or-buy",
+          "prompt": "Larkspur Café needs a coffee machine for the next four years. $\\begin{array}{l|l} \\text{Option} & \\text{Data} \\\\ \\hline \\text{Buy with a loan} & \\text{price \\$18{,}000; total interest \\$2{,}700; sells for \\$5{,}000 after 4 years} \\\\ \\text{Lease} & \\text{\\$350 a month for 4 years; machine handed back at the end} \\end{array}$ Over the four years, which option costs Larkspur less, and by how much?",
+          "hint": "Find the net cost of each option over the whole four years, counting everything paid and anything received back.",
+          "options": [
+            {
+              "text": "buying, by 1,100 dollars",
+              "correct": true
+            },
+            {
+              "text": "leasing, by 3,900 dollars",
+              "correct": false
+            },
+            {
+              "text": "buying, by 3,800 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Buying costs $18{,}000 + 2{,}700 - 5{,}000 = \\$15{,}700$; leasing costs $350 \\times 48 = \\$16{,}800$, so buying is cheaper by 1,100 dollars. Forgetting the resale value makes leasing look 3,900 dollars cheaper; forgetting the interest gives 3,800.",
+          "verify": {
+            "kind": "choice",
+            "truth": "buying, by 1,100 dollars"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-microfinance-features-marks",
+          "prompt": "Which answer earns both marks for \"State two features of microfinance. [2]\"? Answer 1: Borrowers usually have low incomes, for example street traders. Answer 2: The loans are small. Interest rates are very high. Answer 3: The sums lent are small. Most borrowers don't have to offer security. Answer 4: It is a loan. The money must be paid back.",
+          "hint": "Mark each sentence alone: does it add a new feature of microfinance that a mark scheme would credit?",
+          "options": [
+            {
+              "text": "Answer 1",
+              "correct": false
+            },
+            {
+              "text": "Answer 2",
+              "correct": false
+            },
+            {
+              "text": "Answer 3",
+              "correct": true
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 3 gives two separate features: 2 marks. Answer 1 is one feature with an example of it: 1 mark. Answer 2's claim about interest rates earns nothing: 1 mark. Answer 4's two sentences make one point that holds for any loan: at most 1 mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-term-sources",
+      "heading": "Short-term sources: overdrafts and trade credit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tidewell Garden Centre spends 30,000 dollars on spring plants each March, but most customers buy in May and June. Tidewell needs money for weeks, not years."
+        },
+        {
+          "type": "definition",
+          "term": "overdraft",
+          "statement": "An agreement that lets a business take its bank balance below zero, up to a limit set by the bank; short-term finance with interest charged on the amount overdrawn, which the bank can ask to be repaid at short notice.",
+          "plain": "Permission to spend below zero in your bank account, up to a limit."
+        },
+        {
+          "type": "text",
+          "text": "Overdraft. Flexible and quick to arrange; interest runs only while overdrawn. But the bank can cut the limit or demand repayment at short notice, and fees may apply, so it suits short gaps in cash, not assets that take years to pay for themselves."
+        },
+        {
+          "type": "definition",
+          "term": "trade credit",
+          "statement": "An arrangement in which suppliers let a business receive goods now and pay for them later, for example after 30 or 60 days; short-term finance with no interest, though a discount for paying early may be lost.",
+          "plain": "Buy now, pay the supplier later."
+        },
+        {
+          "type": "text",
+          "text": "Trade credit. The goods can often be sold before the bill is due. Drawbacks: an early-payment discount is lost, paying late harms the relationship and future credit, and a new business may not be offered it. On a balance sheet, money owed to suppliers appears as trade creditors."
+        },
+        {
+          "type": "example",
+          "id": "ex-tidewell-overdraft",
+          "question": "Tidewell's bank offers it an overdraft with a limit of 20,000 dollars. Explain one advantage and one disadvantage for Tidewell of using the overdraft to buy its spring plants. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify each side [1], then develop it with Tidewell's facts [1]. One mark for each sentence below."
+          ],
+          "answer": "Advantage. An overdraft is flexible: Tidewell pays interest only on the amount overdrawn, while it is overdrawn [1]. It needs the money from March to May only, so the cost stops once spring sales refill the account [1]. Disadvantage. The bank can demand repayment at short notice [1]. If it cut the 20,000-dollar limit in April, before spring sales, Tidewell might be unable to pay its suppliers [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: interest only on the amount overdrawn while overdrawn, needed March to May only; disadvantage: repayable at short notice, a cut to the 20,000-dollar limit in April could leave suppliers unpaid",
+            "requires": [
+              [
+                "only on the amount"
+              ],
+              [
+                "March to May"
+              ],
+              [
+                "short notice"
+              ],
+              [
+                "20,000-dollar limit"
+              ],
+              [
+                "suppliers"
+              ]
+            ],
+            "forbids": [
+              "no interest",
+              "never has to be repaid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tidewell-early-discount",
+          "prompt": "Tidewell buys plant pots from a supplier. $\\begin{array}{l|l} \\text{Item} & \\text{Data} \\\\ \\hline \\text{Value of the order} & \\$25{,}000 \\\\ \\text{Supplier's terms} & \\text{2\\% off if paid within 10 days; otherwise full price within 60 days} \\\\ \\text{Overdraft interest} & \\text{12\\% a year, charged daily} \\end{array}$ Tidewell's account is at zero, so paying early means using the overdraft from day 10 to day 60. Which choice is better for Tidewell, and why?",
+          "hint": "Compare the discount Tidewell gains by paying early with the interest it pays for the days it is overdrawn.",
+          "options": [
+            {
+              "text": "pay on day 10 using the overdraft: it saves 97 dollars",
+              "correct": true
+            },
+            {
+              "text": "pay on day 60: trade credit costs Tidewell nothing",
+              "correct": false
+            },
+            {
+              "text": "pay on day 10 using the overdraft: it saves 500 dollars",
+              "correct": false
+            },
+            {
+              "text": "pay on day 60: the overdraft would cost 2,940 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Paying early saves $2\\% \\times 25{,}000 = \\$500$ but means borrowing $\\$24{,}500$ for 50 days: $24{,}500 \\times 12\\% \\times \\tfrac{50}{365} \\approx \\$402.74$. Net saving: about 97 dollars. Calling trade credit free ignores the discount; 500 ignores the interest; 2,940 charges a full year's interest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pay on day 10 using the overdraft: it saves 97 dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-or-long-term",
+      "heading": "Short or long term: matching the source to the need",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ardent Print Ltd needs two things this year: 300,000 dollars for a new press that will print for ten years, and 40,000 dollars of paper for a large order whose customer pays in 60 days. Should one source pay for both?"
+        },
+        {
+          "type": "definition",
+          "term": "short-term finance",
+          "statement": "Finance that must be repaid within 12 months, usually used to pay for day-to-day needs such as stock and wages.",
+          "plain": "Money borrowed for weeks or months."
+        },
+        {
+          "type": "definition",
+          "term": "long-term finance",
+          "statement": "Finance repaid over more than 12 months, or never repaid in the case of share capital and retained profit, used to pay for non-current assets such as buildings and machinery.",
+          "plain": "Money for things that last for years."
+        },
+        {
+          "type": "text",
+          "text": "The matching rule: the finance should last about as long as the need, so long-term finance for capital expenditure that takes years to pay for itself, and short-term finance for revenue expenditure, short gaps in cash and small items that pay for themselves within months."
+        },
+        {
+          "type": "text",
+          "text": "A mismatch costs money or adds risk: an overdraft for the press could be called in before the press pays for itself, and a ten-year loan for paper means interest long after the need has gone."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Source} & \\text{Type} & \\text{Usual term} & \\text{What it costs the business} \\\\ \\hline \\text{Personal funds} & \\text{internal} & \\text{long} & \\text{the owner's savings are at risk} \\\\ \\text{Retained profit} & \\text{internal} & \\text{long} & \\text{profit not paid as dividends} \\\\ \\text{Sale of assets} & \\text{internal} & \\text{either} & \\text{the asset is gone} \\\\ \\text{Share capital} & \\text{external} & \\text{long} & \\text{dividends; owners' control diluted} \\\\ \\text{Business angel} & \\text{external} & \\text{long} & \\text{a share of ownership} \\\\ \\text{Crowdfunding} & \\text{external} & \\text{long} & \\text{fee, plus rewards or shares} \\\\ \\text{Loan capital} & \\text{external} & \\text{long} & \\text{interest and repayments} \\\\ \\text{Microfinance} & \\text{external} & \\text{usually short} & \\text{interest and repayments} \\\\ \\text{Leasing} & \\text{external} & \\text{usually long} & \\text{lease payments; not owned} \\\\ \\text{Overdraft} & \\text{external} & \\text{short} & \\text{interest while overdrawn} \\\\ \\text{Trade credit} & \\text{external} & \\text{short} & \\text{any early-payment discount lost} \\end{array}$"
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also measure how much of a business's long-term finance is borrowed, using the gearing ratio.",
+          "lesson": "3.9"
+        },
+        {
+          "type": "example",
+          "id": "ex-ardent-press-source",
+          "question": "Explain one appropriate source of finance for Ardent's new press. [2]",
+          "steps": [
+            "Name a source that suits the need [1], then explain why it suits Ardent, using the case [1]."
+          ],
+          "answer": "A long-term bank loan [1]. The press will print for ten years, so Ardent can repay the 300,000 dollars in instalments from the revenue it earns over that time, and the shareholders keep full control because the bank owns no part of the company [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "long-term bank loan; press lasts ten years so repay 300,000 dollars in instalments from its revenue; shareholders keep control",
+            "requires": [
+              [
+                "bank loan"
+              ],
+              [
+                "300,000 dollars"
+              ],
+              [
+                "ten years"
+              ],
+              [
+                "instalments"
+              ],
+              [
+                "keep full control"
+              ]
+            ],
+            "forbids": [
+              "overdraft",
+              "trade credit"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corvo-describe-long-term",
+          "prompt": "Corvo Ferries Ltd bought an electric ferry with an 8-year bank loan, leases a second ferry for 10 years at 90,000 dollars a year, and uses an overdraft of up to 160,000 dollars each winter. An answer to \"Describe two long-term sources of finance Corvo used. [4]\" earns 2 marks for the bank loan. Which second source completes the 4 marks? Answer 1: Leasing, paying to use an asset it does not own; Corvo pays 90,000 dollars a year for its second ferry. Answer 2: An overdraft, letting the balance fall below zero; Corvo uses up to 160,000 dollars each winter. Answer 3: Retained profit, profit kept instead of paid as dividends; Corvo could put its profits into the ferry. Answer 4: Leasing, paying to use an asset instead of buying it.",
+          "hint": "Mark the second source alone: is it long-term, does Corvo actually use it, and is it described as Corvo uses it?",
+          "options": [
+            {
+              "text": "Answer 1",
+              "correct": true
+            },
+            {
+              "text": "Answer 2",
+              "correct": false
+            },
+            {
+              "text": "Answer 3",
+              "correct": false
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 1 describes a 10-year lease, which is long-term, and applies it to Corvo's second ferry [2]. The overdraft is short-term, so it earns nothing here; the case never says Corvo used retained profit; Answer 4 describes leasing [1] without applying it, so the answer reaches 3.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quarry-lane-long-external",
+          "prompt": "Quarry Lane Packaging Ltd lists its sources of finance at 31 December 2025, in alphabetical order. $\\begin{array}{l|r} \\text{Quarry Lane Packaging Ltd} & \\text{\\$000} \\\\ \\hline \\text{Bank loan, repayable in 2032} & 260 \\\\ \\text{Bank overdraft} & 35 \\\\ \\text{Retained profit} & 140 \\\\ \\text{Share capital} & 400 \\\\ \\text{Trade creditors} & 75 \\end{array}$ How much of this finance is both external and long-term, in \\$000?",
+          "hint": "Sort each line twice: inside or outside the business, then repaid within 12 months or not.",
+          "answer": {
+            "value": 660,
+            "tolerance": 0
+          },
+          "explain": "Share capital and the loan are external and last beyond 12 months: $400 + 260 = 660$ (\\$000). The overdraft and trade creditors (trade credit) are short-term, and retained profit is long-term but internal. Adding retained profit gives 800; adding every external line gives 770.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "400+260",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-velda-inappropriate",
+          "prompt": "Velda Energy, a large publicly held company, needs 40 million dollars for a wind farm that will run for 25 years. Which source of finance is least appropriate?",
+          "hint": "Check each source against the size and the life of the need.",
+          "options": [
+            {
+              "text": "a business angel",
+              "correct": true
+            },
+            {
+              "text": "new share capital",
+              "correct": false
+            },
+            {
+              "text": "a 20-year bank loan",
+              "correct": false
+            },
+            {
+              "text": "retained profit",
+              "correct": false
+            }
+          ],
+          "explain": "Angels invest relatively small sums in small or new firms, so one is unlikely to supply 40 million dollars. Velda can sell shares to the public, borrow long-term or use retained profit, all of which last as long as the wind farm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a business angel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Term and total cost. Match the finance to the need, and count the total cost, not the headline: interest, fees, rewards and lost discounts, less any resale value."
+        },
+        {
+          "type": "text",
+          "text": "2. Control against risk. Shares and angels need no repayments but dilute ownership; loans keep control but must be repaid even in a bad year."
+        },
+        {
+          "type": "text",
+          "text": "3. Legal form and size. Sole traders and partnerships have no shares to sell, so they rely on personal funds, retained profit, sale of assets, borrowing, leasing, trade credit or reward crowdfunding. Lenders look at size, profit, collateral and track record."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A cash-flow forecast ({{lesson:3.10}}) shows whether repayments are affordable; investment appraisal ({{lesson:3.12}}) shows whether a project earns back its cost; a [[business-plan|business plan]] ({{lesson:6.4}}) persuades lenders and investors."
+        },
+        {
+          "type": "text",
+          "text": "Saltmarsh Soap Ltd makes natural soaps. Its two founders own all the shares and want to keep control. A supermarket chain has offered a two-year contract, and Saltmarsh needs a 150,000-dollar production line that will last ten years. Last year's [[profit|profit]] before interest and tax was 90,000 dollars, and it has no loans."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} & \\text{How Saltmarsh raises the \\$150{,}000} \\\\ \\hline \\text{Option A} & \\text{equity crowdfunding from its online customers; platform fee 6\\% of money raised; backers get 15\\% of the shares; nothing raised if the target is missed} \\\\ \\text{Option B} & \\text{10-year bank loan of \\$150{,}000; interest 8\\% a year on the amount owed; repays \\$15{,}000 a year; secured on the production line} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-saltmarsh-target",
+          "prompt": "Under Option A, the money left after the platform's 6% fee must be at least 150,000 dollars. What is the smallest target Saltmarsh can set, to the nearest dollar?",
+          "hint": "Saltmarsh keeps 94% of whatever it raises, so work backwards from the 150,000 dollars it must keep.",
+          "answer": {
+            "value": 159575,
+            "tolerance": 0
+          },
+          "explain": "Saltmarsh keeps 94%, so the target is $150{,}000 \\div 0.94 \\approx 159{,}574.47$, rounded up to 159,575 dollars so the money kept is not short. Adding 6% to 150,000 gives 159,000 dollars, which leaves only $0.94 \\times 159{,}000 = \\$149{,}460$ after the fee.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(150000/(1-Rational(6,100)))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-saltmarsh-discuss",
+          "question": "Discuss whether Saltmarsh should finance the production line with equity crowdfunding (Option A) or the bank loan (Option B). [10]",
+          "steps": [
+            "Plan. Objective: keep control. A: no repayments; but 15% of the shares go for good, a fee of $0.06 \\times 159{,}575 \\approx 9{,}575$ dollars, and nothing if the target is missed. B: founders keep every share; year-one interest $0.08 \\times 150{,}000 = 12{,}000$ dollars plus the 15,000 repayment, so 27,000 dollars out in year one, due even if the contract ends. Limitation: one year's profit; a two-year contract against a ten-year loan.",
+            "Evaluation paragraph. The bank loan looks affordable: year-one interest of 12,000 dollars is 13.33% of last year's 90,000 dollars of profit before interest and tax, and the founders keep every share, which fits their aim of keeping control. Its risk is a two-year contract against a ten-year loan: if the supermarket does not renew, repayments still fall due. Crowdfunding removes that risk, but hands over 15% of all future dividends and costs about 9,575 dollars in fees. The 90,000 dollars is one year's figure, so a cash-flow forecast is needed before deciding. (9–10 band: both options weighed with the case's figures and the founders' objective, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Saltmarsh should take the bank loan (Option B), provided a cash-flow forecast shows it can pay about 27,000 dollars a year in the early years even without the supermarket contract. The production line lasts ten years, so ten-year finance matches it, and the founders keep full control. Option A loses because it gives away 15% of the business for good to pay for an asset a loan can fund, and the campaign may raise nothing. (9–10 band: a justified judgement that answers the question and says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Option B (bank loan) provided a cash-flow forecast shows about 27,000 dollars a year is affordable without the contract; ten-year finance matches a ten-year asset and founders keep control; Option A loses because it gives away 15% for good and may raise nothing",
+            "requires": [
+              "Conclusion",
+              [
+                "bank loan"
+              ],
+              [
+                "Option B"
+              ],
+              [
+                "27,000 dollars"
+              ],
+              [
+                "ten years"
+              ],
+              [
+                "15%"
+              ],
+              [
+                "Option A loses"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "Option B loses",
+              "backers must be repaid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Internal sources (from the business or its owner): personal funds (a sole trader's own savings), retained profit, sale of assets. External sources: loans, overdrafts and microfinance (borrowed); leasing (rented); trade credit (paying suppliers later); share capital, business angels and crowdfunding (investors)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Match the term to the need: short-term finance (repaid within 12 months, such as an overdraft or trade credit) for stock, wages and short cash gaps; long-term finance (repaid over more than 12 months, or never repaid) for non-current assets such as buildings and machinery."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Debt or ownership: loans, overdrafts, microfinance and leasing must be paid for even in a bad year, but the owners keep control. Share capital, business angels and equity crowdfunding are never repaid, but dilute ownership and may expect dividends."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Retained profit = profit for the period − dividends. It is profit kept in the business, not necessarily cash in the bank."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "External finance needed = cost of the project − internal finance available (a sole trader's savings put in, retained profit still held as cash, and money from selling spare assets)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving the owner's savings or retained profit when the question asks for external sources. Both are internal and earn nothing there.",
+    "Defining short-term finance by an example (\"an overdraft\", \"a short-term loan\") or with no time period. Give the period: repaid within 12 months.",
+    "Suggesting an overdraft or trade credit for a building or machine. They are short-term, so mark schemes treat them as unsuitable for long-term spending; use a loan, retained profit or, for a company, share capital.",
+    "Saying microfinance charges high (or low) interest. The May 2024 mark scheme gave no marks for claims about interest rates; give a feature such as small loans with little or no collateral.",
+    "Calling a business angel a lender. An angel buys a share of the business, and nothing is repaid."
+  ],
+  "examTips": [
+    "\"State two sources of finance\" [2], often the first part of a Paper 2 question: one mark each, and the names alone are enough. Give only the kind asked for (external, long-term).",
+    "\"Describe two sources of finance used by …\" [4] on Paper 1 is 2 + 2: name the source [1], then say how the case uses it, with its amount or purpose [1]. A source the case doesn't use earns nothing.",
+    "In a 10-mark answer on finance, compare the options with the case's numbers (interest against profit, fees, the share of ownership given up), match the term of the finance to the life of what it buys, and choose one."
+  ],
+  "readingMinutes": 33
+}

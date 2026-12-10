@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.7",
+  "slug": "profitability-ratios",
+  "title": "Profitability ratios",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Profitability ratios turn [[profit|profit]] into a percentage, so you can compare years and businesses of any size. The [[gross-profit-margin|gross profit margin]] and the [[profit-margin|profit margin]] compare profit with [[sales-revenue|sales revenue]]; [[return-on-capital-employed|ROCE]] compares profit before interest and tax with the long-term finance invested. Paper 2 asks you to calculate them, explain changes and suggest ways to improve them.",
+  "goals": [
+    {
+      "text": "Calculate the [[gross-profit-margin|gross profit margin]] and the [[profit-margin|profit margin]] from a set of accounts, and say what each one shows.",
+      "bullets": [
+        "3.5.1"
+      ]
+    },
+    {
+      "text": "Calculate [[return-on-capital-employed|return on capital employed (ROCE)]], finding [[capital-employed|capital employed]] from the long-term finance in the accounts.",
+      "bullets": [
+        "3.5.1"
+      ]
+    },
+    {
+      "text": "Explain a change in a profitability ratio from the lines of the accounts behind it.",
+      "bullets": [
+        "3.5.1"
+      ]
+    },
+    {
+      "text": "Explain strategies to improve each ratio, with the risk each one carries.",
+      "bullets": [
+        "3.5.2"
+      ]
+    },
+    {
+      "text": "Recommend a strategy to improve profitability, using ratios as evidence.",
+      "bullets": [
+        "3.5.1",
+        "3.5.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.3",
+    "3.4",
+    "3.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "gross profit margin formula",
+    "net profit margin",
+    "how to calculate ROCE",
+    "return on capital employed",
+    "how to improve profit margin",
+    "profitability ratio analysis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pbit",
+      "prompt": "A shop has sales revenue of $\\$90{,}000$, [[cost-of-sales|cost of sales]] of $\\$54{,}000$, expenses of $\\$21{,}000$ and interest of $\\$2{,}000$. What is its profit before interest and tax?",
+      "hint": "Work down the [[profit-and-loss-account|profit and loss account]] and stop at the right line.",
+      "options": [
+        {
+          "text": "$\\$15{,}000$",
+          "correct": true
+        },
+        {
+          "text": "$\\$13{,}000$",
+          "correct": false
+        },
+        {
+          "text": "$\\$36{,}000$",
+          "correct": false
+        },
+        {
+          "text": "$\\$69{,}000$",
+          "correct": false
+        }
+      ],
+      "explain": "[[gross-profit|Gross profit]] $= 90{,}000 - 54{,}000 = 36{,}000$; less expenses, $\\$15{,}000$. Interest comes after this line, so 13,000 takes off too much. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "90000 - 54000 - 21000",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ncl",
+      "prompt": "Which of these is a non-current liability?",
+      "hint": "Non-current means due after more than 12 months.",
+      "options": [
+        {
+          "text": "a bank loan repayable in six years",
+          "correct": true
+        },
+        {
+          "text": "a bank overdraft",
+          "correct": false
+        },
+        {
+          "text": "money owed to suppliers for stock",
+          "correct": false
+        },
+        {
+          "text": "a delivery van the business owns",
+          "correct": false
+        }
+      ],
+      "explain": "It is repaid after more than 12 months. An overdraft and money owed to suppliers are current liabilities; a van is an asset. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a bank loan repayable in six years"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-equity",
+      "prompt": "Which two items make up a company's [[equity|equity]] on its [[balance-sheet|balance sheet]]?",
+      "hint": "Equity is what the owners have put in and left in.",
+      "options": [
+        {
+          "text": "share capital and retained earnings",
+          "correct": true
+        },
+        {
+          "text": "share capital and long-term loans",
+          "correct": false
+        },
+        {
+          "text": "cash and retained earnings",
+          "correct": false
+        },
+        {
+          "text": "total assets and share capital",
+          "correct": false
+        }
+      ],
+      "explain": "Owners put in share capital and leave profits in as retained earnings. Loans come from lenders; cash is an asset. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "share capital and retained earnings"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "margins",
+      "heading": "Gross profit margin and profit margin",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ostra Frames made $\\$150{,}000$ of gross profit on $\\$500{,}000$ of sales; Halvard Frames made $\\$90{,}000$ on $\\$200{,}000$. Which keeps more of each dollar it sells?"
+        },
+        {
+          "type": "text",
+          "text": "A ratio answers that. Halvard keeps $90{,}000 \\div 200{,}000 \\times 100 = 45\\%$ of its sales as gross profit, Ostra only 30%. The smaller business is more profitable per dollar of sales."
+        },
+        {
+          "type": "definition",
+          "term": "gross profit margin",
+          "statement": "Gross profit as a percentage of sales revenue. It shows how much of each dollar of sales is left after paying the cost of sales.",
+          "plain": "The share of your sales left once you have paid for the goods you sold."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Gross profit margin} = \\dfrac{\\text{gross profit}}{\\text{sales revenue}} \\times 100"
+        },
+        {
+          "type": "definition",
+          "term": "profit margin",
+          "statement": "Profit before interest and tax as a percentage of sales revenue. It shows how much of each dollar of sales is left after cost of sales and all expenses have been paid.",
+          "plain": "The share of your sales left once the goods and the running costs are paid for."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Profit margin} = \\dfrac{\\text{profit before interest and tax}}{\\text{sales revenue}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "Both formulas are on the formulae sheet. The profit margin uses [[profit-before-interest-and-tax|profit before interest and tax]], never [[profit-for-the-period|profit for the period]]. Papers before 2024 call it the net profit margin."
+        },
+        {
+          "type": "text",
+          "text": "Higher is better for both. The gap between them is expenses as a percentage of sales revenue, since profit before interest and tax is gross profit minus expenses."
+        },
+        {
+          "type": "text",
+          "text": "Quarry Lane Pottery Ltd makes mugs and bowls. Paper 2 tables often list figures in alphabetical order, like this one."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Quarry Lane Pottery Ltd, 2025} & \\$000 \\\\ \\hline \\text{Cash} & 35 \\\\ \\text{Cost of sales} & 1{,}140 \\\\ \\text{Debtors} & 60 \\\\ \\text{Dividends} & 50 \\\\ \\text{Expenses} & 520 \\\\ \\text{Interest} & 40 \\\\ \\text{Sales revenue} & 1{,}850 \\\\ \\text{Tax} & 30 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-gpm-quarry",
+          "question": "Using the table, work out Quarry Lane's gross profit margin for 2025, showing your working. [2]",
+          "steps": [
+            "Pick out the lines you need. Cash and debtors belong in the balance sheet; [[dividend|dividends]], interest and tax come below gross profit.",
+            "Gross profit $= 1{,}850 - 1{,}140 = 710$ (\\$000).",
+            "Gross profit margin $= \\dfrac{710}{1{,}850} \\times 100 = 38.378\\ldots\\%$. Both figures are in \\$000, so the scale cancels. Keep the % sign."
+          ],
+          "answer": "$\\text{Gross profit margin} \\approx 38.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1850 - 1140)/1850*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pm-quarry",
+          "question": "Using the same table, work out Quarry Lane's profit margin for 2025, showing your working. [2]",
+          "steps": [
+            "Take expenses off gross profit: $710 - 520 = 190$ (\\$000) of profit before interest and tax.",
+            "Profit margin $= \\dfrac{190}{1{,}850} \\times 100 = 10.270\\ldots\\%$.",
+            "Check the gap: $38.4\\% - 10.3\\% = 28.1\\%$, and $520 \\div 1{,}850 \\times 100 \\approx 28.1\\%$."
+          ],
+          "answer": "$\\text{Profit margin} \\approx 10.3\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1850 - 1140 - 520)/1850*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Taking off interest and tax first in the profit margin. Profit for the period ($190 - 40 - 30 = 120$) gives about 6.5%, which earns no answer mark."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-gpm",
+          "prompt": "Dunmore Florists has a profit margin of 8%. Its profit before interest and tax is $\\$36{,}000$ and its expenses are $\\$54{,}000$. Calculate its gross profit margin, as a percentage.",
+          "hint": "Work back to sales revenue from the profit margin first, then rebuild gross profit.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0.05
+          },
+          "explain": "Sales revenue $= 36{,}000 \\div 0.08 = 450{,}000$ and gross profit $= 36{,}000 + 54{,}000 = 90{,}000$, so the margin is $90{,}000 \\div 450{,}000 \\times 100 = 20\\%$. Treating the expenses as gross profit gives 12%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(36000 + 54000)/(36000/Rational(8,100))*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "The table compares Quarry Lane's 2024 and 2025 results."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Quarry Lane Pottery Ltd} \\; (\\$000) & 2024 & 2025 \\\\ \\hline \\text{Sales revenue} & 1{,}600 & 1{,}850 \\\\ \\text{Cost of sales} & 1{,}024 & 1{,}140 \\\\ \\text{Expenses} & 376 & 520 \\\\ \\hline \\text{Gross profit margin} & 36.0\\% & 38.4\\% \\\\ \\text{Profit margin} & 12.5\\% & 10.3\\% \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-change",
+          "question": "Using the table, explain one reason why Quarry Lane's profit margin fell in 2025 while its gross profit margin rose. [2]",
+          "steps": [
+            "Don't just restate the ratios: give the cause, from the lines behind them.",
+            "Sales revenue rose by $(1{,}850 - 1{,}600) \\div 1{,}600 \\times 100 \\approx 15.6\\%$; expenses by $(520 - 376) \\div 376 \\times 100 \\approx 38.3\\%$."
+          ],
+          "answer": "Expenses grew faster than sales revenue, about 38% against 16%, so they took 28.1% of sales revenue in 2025 against 23.5% in 2024. [1] The gross profit margin rose from 36.0% to 38.4%, so cost of sales was under control; the profit margin fell from 12.5% to 10.3% because of higher overheads such as rent, salaries or marketing. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "expenses grew faster than sales revenue (28.1% of sales in 2025 vs 23.5%); GPM rose so cost of sales was under control; the PM fall came from overheads",
+            "requires": [
+              "expenses grew faster than sales revenue",
+              [
+                "28.1%"
+              ],
+              [
+                "cost of sales was under control"
+              ],
+              "overheads"
+            ],
+            "forbids": [
+              "cost of sales grew faster than sales revenue",
+              "because of interest",
+              "because of tax"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Selwyn Signs Ltd makes shop signs. The table shows selected data for two years."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Selwyn Signs Ltd} & 2024 & 2025 \\\\ \\hline \\text{Sales revenue} \\; (\\$000) & 800 & 900 \\\\ \\text{Gross profit margin} & 52.0\\% & 52.0\\% \\\\ \\text{Profit margin} & 15.0\\% & 9.0\\% \\\\ \\text{Interest} \\; (\\$000) & 10 & 30 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-trend-cause",
+          "prompt": "Using the table, which is the most likely reason for the fall in Selwyn's profit margin?",
+          "hint": "Ask which lines of the account each margin includes.",
+          "options": [
+            {
+              "text": "its expenses grew faster than its sales revenue",
+              "correct": true
+            },
+            {
+              "text": "its cost of sales grew faster than its sales revenue",
+              "correct": false
+            },
+            {
+              "text": "it paid more interest on its bank loans",
+              "correct": false
+            },
+            {
+              "text": "it paid more tax as its sales grew",
+              "correct": false
+            }
+          ],
+          "explain": "The gross profit margin held at 52.0%, so cost of sales kept pace with sales revenue. Interest and tax come after profit before interest and tax, so they can't move the profit margin. Only expenses sit between the two margins.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its expenses grew faster than its sales revenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "roce",
+      "heading": "Return on capital employed (ROCE)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dalby Car Wash made $\\$90{,}000$ of profit before interest and tax, Wren Car Wash $\\$60{,}000$. But Dalby needed $\\$750{,}000$ of long-term finance to do it, and Wren only $\\$300{,}000$."
+        },
+        {
+          "type": "definition",
+          "term": "capital employed",
+          "statement": "The long-term finance invested in a business by its lenders and its owners: [[non-current-liabilities|non-current liabilities]] plus [[equity|equity]], taken from the balance sheet.",
+          "plain": "All the money put into the business for the long term."
+        },
+        {
+          "type": "definition",
+          "term": "return on capital employed (ROCE)",
+          "statement": "Profit before interest and tax as a percentage of capital employed. It measures how much operating profit a business earns from the long-term finance invested in it.",
+          "plain": "How many cents of profit each dollar invested in the business earns in a year."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{ROCE} = \\dfrac{\\text{profit before interest and tax}}{\\text{capital employed}} \\times 100, \\quad \\text{capital employed} = \\text{non-current liabilities} + \\text{equity}"
+        },
+        {
+          "type": "text",
+          "text": "Wren's ROCE is $60{,}000 \\div 300{,}000 \\times 100 = 20\\%$; Dalby's is 12%. Dalby earns more profit, but each dollar invested in Wren earns more."
+        },
+        {
+          "type": "text",
+          "text": "Capital employed includes lenders' money, so ROCE uses profit before interest: the profit available to both lenders and owners. The formula is on the formulae sheet."
+        },
+        {
+          "type": "text",
+          "text": "Higher is better. Compare a ROCE with earlier years, with rivals or the industry average, and with what investors could earn elsewhere."
+        },
+        {
+          "type": "text",
+          "text": "The table lists Quarry Lane's [[balance-sheet|balance sheet]] figures at 31 December 2025. Its 2025 profit before interest and tax was $\\$190{,}000$."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Quarry Lane Pottery Ltd, 31 December 2025} & \\$000 \\\\ \\hline \\text{Bank loan (repayable 2031)} & 400 \\\\ \\text{Bank overdraft} & 30 \\\\ \\text{Cash} & 35 \\\\ \\text{Creditors} & 110 \\\\ \\text{Debtors} & 60 \\\\ \\text{Non-current assets} & 1{,}300 \\\\ \\text{Retained earnings} & 350 \\\\ \\text{Share capital} & 600 \\\\ \\text{Stock} & 95 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-roce-quarry",
+          "question": "Using the table, work out Quarry Lane's ROCE for 2025, showing your working. [2]",
+          "steps": [
+            "Sort the lines. The bank loan is due after 12 months: a non-current liability. The overdraft and creditors are current liabilities, so leave them out.",
+            "Capital employed $= 400 + (600 + 350) = 1{,}350$ (\\$000): the loan plus equity (share capital and retained earnings).",
+            "Check: total assets $= 1{,}300 + 95 + 60 + 35 = 1{,}490 = 30 + 110 + 1{,}350$.",
+            "ROCE $= \\dfrac{190}{1{,}350} \\times 100 = 14.074\\ldots\\%$."
+          ],
+          "answer": "$\\text{ROCE} \\approx 14.1\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "190/(400 + 600 + 350)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Using total assets (1,490) or equity alone (950) as capital employed. They give 12.8% and 20.0%; use non-current liabilities plus equity."
+        },
+        {
+          "type": "check",
+          "id": "check-roce-harrow",
+          "prompt": "Harrow Outdoor Ltd has profit before interest and tax of $\\$96{,}000$. Its balance sheet shows: $\\begin{array}{l|r} \\text{Harrow Outdoor Ltd} & \\$ \\\\ \\hline \\text{Creditors} & 55{,}000 \\\\ \\text{Long-term loan} & 220{,}000 \\\\ \\text{Overdraft} & 40{,}000 \\\\ \\text{Retained earnings} & 130{,}000 \\\\ \\text{Share capital} & 250{,}000 \\end{array}$ Calculate Harrow's ROCE, as a percentage.",
+          "hint": "Sort the five lines first: which of them count as capital employed?",
+          "answer": {
+            "value": 16,
+            "tolerance": 0.05
+          },
+          "explain": "Capital employed $= 220{,}000 + 250{,}000 + 130{,}000 = 600{,}000$, so ROCE $= 96{,}000 \\div 600{,}000 \\times 100 = 16.0\\%$. Adding the overdraft and creditors gives about 13.8%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "96000/(220000 + 250000 + 130000)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-roce-target",
+          "prompt": "Harrow's owners want a ROCE of 20% next year, with capital employed unchanged. By how much must its profit before interest and tax rise, in dollars?",
+          "hint": "Rearrange the ROCE formula to find the profit a 20% return needs.",
+          "answer": {
+            "value": 24000,
+            "tolerance": 0
+          },
+          "explain": "Profit needed $= 20\\% \\times 600{,}000 = 120{,}000$, a rise of $120{,}000 - 96{,}000 = 24{,}000$ dollars. 120,000 is the new profit, not the rise.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(20,100)*(220000 + 250000 + 130000) - 96000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Wren is choosing a new site. Site A needs $\\$300{,}000$ of long-term finance and adds $\\$45{,}000$ a year of profit before interest and tax; Site B needs $\\$160{,}000$ and adds $\\$28{,}000$."
+        },
+        {
+          "type": "check",
+          "id": "check-compare-sites",
+          "prompt": "On ROCE alone, which site should Wren choose, and why?",
+          "hint": "Divide each site's added profit by the finance it needs.",
+          "options": [
+            {
+              "text": "Site B: 17.5 cents of profit a year per dollar, against 15 cents",
+              "correct": true
+            },
+            {
+              "text": "Site A: 45,000 dollars of profit a year, against 28,000 dollars",
+              "correct": false
+            },
+            {
+              "text": "Site B: it needs 140,000 dollars less finance than Site A",
+              "correct": false
+            },
+            {
+              "text": "Site A: 300,000 dollars of finance builds a larger business",
+              "correct": false
+            }
+          ],
+          "explain": "Site A returns $45{,}000 \\div 300{,}000 \\times 100 = 15\\%$, Site B $28{,}000 \\div 160{,}000 \\times 100 = 17.5\\%$. A adds more profit, but less per dollar. Needing less finance is the wrong reason: a cheap site with tiny profits has a low ROCE.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Site B: 17.5 cents of profit a year per dollar, against 15 cents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategies",
+      "heading": "Strategies to improve the ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quarry Lane's directors want its profit margin back above 12.5%. Each ratio is a fraction: raise the profit on top, or make it grow faster than the figure underneath."
+        },
+        {
+          "type": "text",
+          "text": "The table shows which ratios each strategy moves, if sales volume and the other lines stay the same."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Strategy} & \\text{Gross profit margin} & \\text{Profit margin} & \\text{ROCE} \\\\ \\hline \\text{Raise prices} & \\text{rises} & \\text{rises} & \\text{rises} \\\\ \\text{Cut cost of sales} & \\text{rises} & \\text{rises} & \\text{rises} \\\\ \\text{Cut expenses} & \\text{no change} & \\text{rises} & \\text{rises} \\\\ \\text{Sell unused assets, repay loans} & \\text{no change} & \\text{no change} & \\text{rises} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Raise prices. Each unit earns more gross profit at the same cost. It suits a product valued for its quality or brand, or priced below rivals. Drawback: if customers switch to rivals, total profit can fall even though the margin rises."
+        },
+        {
+          "type": "text",
+          "text": "Cut cost of sales. Find a cheaper supplier, negotiate bulk-buying discounts or cut waste. Drawback: cheaper materials can lower quality and harm the brand, and bulk buying ties up cash in stock."
+        },
+        {
+          "type": "text",
+          "text": "Shift the sales mix towards the products with the highest margins. Drawback: a low-margin product may be what brings customers in."
+        },
+        {
+          "type": "text",
+          "text": "Cut expenses: cheaper premises, lower energy use, marketing that brings no sales. This lifts the profit margin and ROCE, not the gross profit margin. Drawback: cutting training, maintenance or marketing can raise profit now and cost sales later."
+        },
+        {
+          "type": "text",
+          "text": "Raise ROCE from the same capital. If sales hold up, every strategy above raises profit before interest and tax, and so ROCE. Using idle machines or space more fully does the same."
+        },
+        {
+          "type": "text",
+          "text": "Reduce capital employed: sell assets the business no longer uses and repay long-term loans with the cash. ROCE rises because capital employed falls; the interest saved doesn't change profit before interest and tax. Drawback: the asset may be needed when sales grow."
+        },
+        {
+          "type": "check",
+          "id": "check-price-rise-gpm",
+          "prompt": "Tolverne Hammocks Ltd plans to raise every price by 8%. It expects to sell the same number of hammocks, and its cost per hammock stays the same. $\\begin{array}{l|r} \\text{Tolverne Hammocks Ltd, 2025} & \\$000 \\\\ \\hline \\text{Cost of sales} & 390 \\\\ \\text{Expenses} & 150 \\\\ \\text{Sales revenue} & 600 \\end{array}$ Calculate Tolverne's forecast gross profit margin, as a percentage.",
+          "hint": "Rebuild sales revenue and gross profit at the new price, then use the formula.",
+          "answer": {
+            "value": 39.8,
+            "tolerance": 0.05
+          },
+          "explain": "Sales revenue $= 600 \\times 1.08 = 648$ (\\$000); cost of sales stays at 390, as the same number of hammocks is made. Gross profit $= 648 - 390 = 258$, so the margin is $258 \\div 648 \\times 100 \\approx 39.8\\%$, up from 35.0%. Adding 8 to the old margin gives 43%; raising cost of sales by 8% too leaves 35%; taking off expenses gives the profit margin, about 16.7%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(600*Rational(108,100) - 390)/(600*Rational(108,100))*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Quarry Lane pays $\\$84{,}000$ a year in rent and staff costs for a city showroom that brings in 4% of sales revenue. 80% of its sales come through its website."
+        },
+        {
+          "type": "example",
+          "id": "ex-strategy-showroom",
+          "question": "Explain one strategy Quarry Lane could use to improve its profit margin. [2]",
+          "steps": [
+            "One mark for a strategy and how it moves the ratio, one for tying it to a fact in the case."
+          ],
+          "answer": "Quarry Lane could close its city showroom, cutting expenses by up to 84,000 dollars a year, so profit before interest and tax rises while sales revenue falls by at most 4%. [1] The showroom brings in only 4% of sales revenue and 80% of sales already come through its website, so few sales would be lost and the profit margin would rise from 10.3%. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "close the showroom: expenses fall by up to 84,000 dollars; only 4% of sales and 80% online, so few sales lost and the profit margin rises from 10.3%",
+            "requires": [
+              [
+                "close its city showroom",
+                "close the showroom"
+              ],
+              [
+                "expenses",
+                "84,000"
+              ],
+              [
+                "4%",
+                "80%"
+              ],
+              "profit margin would rise"
+            ],
+            "forbids": [
+              "gross profit margin would rise",
+              "profit margin would fall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-strategy",
+          "prompt": "Selwyn Signs Ltd makes shop signs. Which change would raise its profit margin but leave its gross profit margin the same?",
+          "hint": "Find where each change sits in the profit and loss account.",
+          "options": [
+            {
+              "text": "moving its sales office to cheaper rented premises",
+              "correct": true
+            },
+            {
+              "text": "buying sheet metal in bulk at a discount",
+              "correct": false
+            },
+            {
+              "text": "raising the price of every sign by 5%",
+              "correct": false
+            },
+            {
+              "text": "repaying a long-term loan with spare cash",
+              "correct": false
+            }
+          ],
+          "explain": "Office rent is an expense, below gross profit. Sheet metal is part of cost of sales and a price rise changes sales revenue, so both move the gross profit margin too. Loan interest comes after profit before interest and tax, so neither margin moves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "moving its sales office to cheaper rented premises"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-repay-loan",
+          "prompt": "Harrow Outdoor (profit before interest and tax $\\$96{,}000$, capital employed $\\$600{,}000$, of which $\\$220{,}000$ is a long-term loan) uses $\\$60{,}000$ of spare cash to repay part of the loan. Profit before interest and tax is unchanged. Calculate Harrow's new ROCE, as a percentage.",
+          "hint": "Ask which part of capital employed the repayment changes.",
+          "answer": {
+            "value": 17.8,
+            "tolerance": 0.05
+          },
+          "explain": "Capital employed falls to $600{,}000 - 60{,}000 = 540{,}000$, so ROCE $= 96{,}000 \\div 540{,}000 \\times 100 \\approx 17.8\\%$. The interest saved is below profit before interest and tax, so the top of the ratio doesn't change.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "96000/(220000 - 60000 + 250000 + 130000)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Marlin Sails makes racing sails. It has a six-month waiting list, and its prices are 10% below its rivals'."
+        },
+        {
+          "type": "check",
+          "id": "check-strategy-answer",
+          "prompt": "A question asks: \"Explain one strategy Marlin could use to improve its gross profit margin. [2]\" Which answer would earn both marks?",
+          "hint": "A 2-mark explain needs a strategy that works on this ratio, tied to a fact in the case.",
+          "options": [
+            {
+              "text": "Raise prices to rivals' level: with a six-month waiting list, few buyers would leave, so the gross profit margin rises.",
+              "correct": true
+            },
+            {
+              "text": "Raise prices, so that each sail sold earns more gross profit and the gross profit margin goes up.",
+              "correct": false
+            },
+            {
+              "text": "Cut the advertising budget, as the sails already sell well, so the gross profit margin goes up.",
+              "correct": false
+            },
+            {
+              "text": "Cut costs to increase profits, as most businesses do when their profit margins are too low.",
+              "correct": false
+            }
+          ],
+          "explain": "The key uses the case: the waiting list and the price gap show demand would hold up. The second answer never uses the case, so it earns 1 mark. Advertising is an expense, so it can't move the gross profit margin, and \"cut costs\" is too vague for either mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Raise prices to rivals' level: with a six-month waiting list, few buyers would leave, so the gross profit margin rises."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When you use profitability ratios to judge a business or a decision, weigh these points."
+        },
+        {
+          "type": "text",
+          "text": "1. Compare. Set a ratio against earlier years, rivals and the industry average."
+        },
+        {
+          "type": "text",
+          "text": "2. A ratio shows the symptom, not the cause. A falling profit margin points to expenses, not to which ones or why."
+        },
+        {
+          "type": "text",
+          "text": "3. Short term against long term. Cutting training or maintenance lifts this year's margin and can cost quality later."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders. Price rises fall on customers, cost cuts on employees and suppliers, while [[shareholder|shareholders]] gain from a higher ROCE."
+        },
+        {
+          "type": "text",
+          "text": "5. Ethics and sustainability. A cheaper supplier with poor labour or environmental standards raises the margin and can damage the brand. A [[social-enterprise|social enterprise]] may accept a lower margin."
+        },
+        {
+          "type": "text",
+          "text": "6. The data. Accounts cover one period, forecasts rest on assumptions, and a margin is a percentage, not an amount."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: a falling margin is a weakness in a [[swot-analysis|SWOT analysis]] ({{lesson:6.1}}). Check [[liquidity|liquidity]] too ({{lesson:3.8}}): a profitable business can still struggle to pay its bills."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also use efficiency ratios and the gearing ratio, which shows how much of capital employed is borrowed.",
+          "lesson": "3.9"
+        },
+        {
+          "type": "text",
+          "text": "Brisa Hotels has grown fast. The table shows three years of data."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r} \\text{Brisa Hotels} & 2023 & 2024 & 2025 \\\\ \\hline \\text{Sales revenue} \\; (\\$000) & 2{,}000 & 2{,}600 & 3{,}400 \\\\ \\text{Profit margin} & 18.0\\% & 15.0\\% & 12.0\\% \\\\ \\text{ROCE} & 12.0\\% & 10.0\\% & 8.5\\% \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-brisa-conclusion",
+          "prompt": "Which conclusion does the table support?",
+          "hint": "Turn each margin back into an amount before you judge.",
+          "options": [
+            {
+              "text": "its profit before interest and tax rose every year",
+              "correct": true
+            },
+            {
+              "text": "its profit before interest and tax fell every year",
+              "correct": false
+            },
+            {
+              "text": "its capital employed fell every year",
+              "correct": false
+            },
+            {
+              "text": "it will soon be unable to pay its short-term debts",
+              "correct": false
+            }
+          ],
+          "explain": "Profit before interest and tax $= 18\\% \\times 2{,}000 = 360$, then $15\\% \\times 2{,}600 = 390$, then $12\\% \\times 3{,}400 = 408$ (\\$000): it rose although the margin fell. Capital employed rose too ($360 \\div 0.12 = 3{,}000$, then 3,900, then 4,800). Profitability ratios say nothing about liquidity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its profit before interest and tax rose every year"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Quarry Lane's mugs and bowls are painted by hand; gift shops that stock them for that reason buy 70% of its output. Its prices are about 10% below similar potteries."
+        },
+        {
+          "type": "text",
+          "text": "Option 1: replace hand-painting with printed transfers, cutting cost of sales by 12%. Option 2: raise prices by 10%; a survey of 150 customers forecasts a 10% fall in sales volume. Expenses stay the same."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r} \\text{Quarry Lane} \\; (\\$000) & \\text{2025 actual} & \\text{Option 1} & \\text{Option 2} \\\\ \\hline \\text{Sales revenue} & 1{,}850 & 1{,}850 & 1{,}831.5 \\\\ \\text{Cost of sales} & (1{,}140) & (1{,}003.2) & (1{,}026) \\\\ \\hline \\text{Gross profit} & 710 & 846.8 & 805.5 \\\\ \\text{Expenses} & (520) & (520) & (520) \\\\ \\hline \\text{Profit before interest and tax} & 190 & 326.8 & 285.5 \\\\ \\hline \\text{Gross profit margin} & 38.4\\% & 45.8\\% & 44.0\\% \\\\ \\text{Profit margin} & 10.3\\% & 17.7\\% & 15.6\\% \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Brackets mean the amount is taken away. Option 2: sales revenue $= 1{,}850 \\times 1.10 \\times 0.90 = 1{,}831.5$, and cost of sales $= 1{,}140 \\times 0.90 = 1{,}026$ as fewer units are made."
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-quarry",
+          "question": "Using the table and the information above, recommend which option Quarry Lane should choose to improve its profitability. [10]",
+          "steps": [
+            "Plan. Option 1 for: the higher forecast profit margin, 17.7%, with no price rise. Against: the hand-painted look behind 70% of sales is lost; skilled painters lose their jobs. Option 2 for: the margin still rises from 10.3% to 15.6%; prices are below rivals; the brand is kept. Against: the volume forecast rests on 150 customers. Limitations: forecasts only, no rival margins. (9–10 band: both options weighed with the case's data and its limits.)",
+            "Paragraph (Option 1). Option 1 gives the higher forecast profit margin, 17.7% against 15.6%, because a 12% cut in cost of sales lifts gross profit to 846,800 dollars. But it assumes sales stay at 1,850,000 dollars, which is doubtful. Quarry Lane could no longer sell its pottery as hand-painted, and the gift shops that buy 70% of its output stock it for that reason. Losing just a tenth of that trade, 7% of sales, would leave Option 1 with less gross profit than Option 2: about 787,500 dollars against 805,500 dollars. Cutting skilled painters' jobs would also hurt staff morale and Quarry Lane's local reputation. (9–10 band: argument substantiated with case figures, ethics and stakeholders weighed.)"
+          ],
+          "answer": "Judgement: Quarry Lane should choose Option 2. Its forecast profit margin of 15.6% is below Option 1's 17.7%, but it keeps the hand-painted designs behind 70% of sales, which Option 1 puts at risk. Prices are 10% below similar potteries, so customers have room to accept a rise. The forecast comes from a survey of only 150 customers, so Quarry Lane should raise prices on one range first and watch gift-shop orders. (9–10 band: a justified recommendation that says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "choose Option 2: margin 15.6% vs 17.7% but keeps the hand-painted designs behind 70% of sales; prices 10% below rivals; forecast from 150 customers, so trial on one range first",
+            "requires": [
+              "Judgement",
+              "choose Option 2",
+              "profit margin",
+              [
+                "hand-painted",
+                "painted by hand"
+              ],
+              "70%",
+              [
+                "survey",
+                "forecast"
+              ],
+              "Option 1"
+            ],
+            "forbids": [
+              "choose Option 1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Gross profit margin} = \\dfrac{\\text{gross profit}}{\\text{sales revenue}} \\times 100 \\\\ \\text{Profit margin} = \\dfrac{\\text{profit before interest and tax}}{\\text{sales revenue}} \\times 100 \\\\ \\text{Both on the formulae sheet; give answers as a percentage}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{ROCE} = \\dfrac{\\text{profit before interest and tax}}{\\text{capital employed}} \\times 100 \\\\ \\text{capital employed} = \\text{non-current liabilities} + \\text{equity (current liabilities left out)}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Improving the ratios: the gross profit margin rises with higher prices or a lower cost of sales per unit; the profit margin also with lower expenses at the same sales revenue; ROCE with higher profit before interest and tax from the same capital, or less capital employed (sell unused assets and repay long-term loans with the cash). Each strategy can cost sales, quality or goodwill."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reading margins: the gap between the gross profit margin and the profit margin is expenses as a percentage of sales revenue. A steady gross profit margin with a falling profit margin points to expenses, not cost of sales. A margin is a percentage, not an amount."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using profit for the period or profit before tax in the profit margin or ROCE. The formulae sheet uses profit before interest and tax for both.",
+    "Adding current liabilities, such as an overdraft or creditors, to capital employed, or using total assets. Capital employed is non-current liabilities plus equity.",
+    "Cutting off the decimals instead of rounding, or dropping the % sign. The May 2025 mark scheme accepted 46% for a margin of 45.6% but gave 0 for 45%: round correctly (1 decimal place is safest) and keep the %.",
+    "Only restating the change in an \"explain\" answer. The November 2022 mark scheme gave 0 for merely restating a fall in two ratios: give the cause, such as expenses growing faster than sales revenue.",
+    "Saying that cutting rent or marketing raises the gross profit margin. Expenses come below gross profit, so they move the profit margin and ROCE only."
+  ],
+  "examTips": [
+    "\"Calculate\" a profitability ratio (Paper 2, usually 2 marks): one mark for the working, one for the answer with its % sign. A part marked \"no working required\" is worth 1 mark for the answer alone.",
+    "\"Explain one strategy\" to improve a ratio (2 marks): say how it moves the ratio, then tie it to a fact in the case. Pick one the case supports: a May 2023 scheme dismissed cutting overheads in a case that said they were already at a minimum.",
+    "In a 10-mark question, use the ratios as evidence and say what they can't show: one year, a forecast, no industry average. The top markband asks for the limitations of the case or stimulus."
+  ],
+  "readingMinutes": 29
+}

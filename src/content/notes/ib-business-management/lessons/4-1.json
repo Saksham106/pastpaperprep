@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "4.1",
+  "slug": "introduction-to-marketing",
+  "title": "Introduction to marketing",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[marketing|Marketing]] means finding out what customers want and meeting that need at a profit. A business can start from the customer ([[market-orientation|market orientation]]) or from the product ([[product-orientation|product orientation]]). [[market-share|Market share]] and [[market-growth|market growth]] show how a business and its market are doing; Paper 2 asks you to calculate and comment on both.",
+  "goals": [
+    {
+      "text": "Define [[marketing|marketing]], and distinguish [[market-orientation|market orientation]] from [[product-orientation|product orientation]] with an advantage and a disadvantage of each.",
+      "bullets": [
+        "4.1.1"
+      ]
+    },
+    {
+      "text": "Calculate [[market-share|market share]] by value or by volume, and work back from a share to a business's sales.",
+      "bullets": [
+        "4.1.2"
+      ]
+    },
+    {
+      "text": "Calculate [[market-growth|market growth]], including a fall, and comment on what growth and share together show about a business.",
+      "bullets": [
+        "4.1.2",
+        "4.1.3"
+      ]
+    },
+    {
+      "text": "Explain why a large market share and being the [[market-leader|market leader]] matter, and their limits.",
+      "bullets": [
+        "4.1.4"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Discuss a marketing decision using share and growth data and their limits.",
+      "bullets": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "3.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "market share formula",
+    "how to calculate market growth",
+    "market orientation vs product orientation",
+    "product orientated business advantages",
+    "benefits of being market leader",
+    "what is marketing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-revenue",
+      "prompt": "A market stall sells 240 candles at $\\$15$ each. Each candle costs the stall $\\$6$ to make. What is the stall's [[sales-revenue|sales revenue]]?",
+      "hint": "Sales revenue counts what customers pay, before any costs.",
+      "options": [
+        {
+          "text": "$\\$3{,}600$",
+          "correct": true
+        },
+        {
+          "text": "$\\$2{,}160$",
+          "correct": false
+        },
+        {
+          "text": "$\\$1{,}440$",
+          "correct": false
+        },
+        {
+          "text": "$\\$5{,}040$",
+          "correct": false
+        }
+      ],
+      "explain": "Sales revenue $= 240 \\times 15 = \\$3{,}600$. Taking off the cost of each candle gives $\\$2{,}160$, which is gross profit, not revenue. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "240*15",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-percent-change",
+      "prompt": "A gym's members rose from 250 to 290 in a year. By what percentage did its membership rise?",
+      "hint": "Find the size of the rise, then compare it with one of the two figures.",
+      "answer": {
+        "value": 16,
+        "tolerance": 0
+      },
+      "explain": "The rise is $290 - 250 = 40$, and $40 \\div 250 \\times 100 = 16\\%$. Dividing by the new figure, 290, gives about 13.8%: compare with the starting figure.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(290-250)/250*100",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "orientation",
+      "heading": "Marketing: market and product orientation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two firms make kayaks in Country K. Brannock Kayaks' founder, a former racing paddler, designs the fastest carbon-fibre kayak she can build, then looks for buyers. Lissom Paddles first asks families and clubs what they want, then builds a stable, low-priced plastic kayak to match."
+        },
+        {
+          "type": "definition",
+          "term": "marketing",
+          "statement": "The management process of finding out what customers need and want, now and in future, and meeting those needs so the organization reaches its objectives, usually profit.",
+          "plain": "Finding out what customers want and giving it to them at a profit."
+        },
+        {
+          "type": "definition",
+          "term": "market orientation",
+          "statement": "An approach in which a business researches customers' needs and wants first, then designs and sells products to meet them. Decisions start from the market: it is outward-looking.",
+          "plain": "Ask customers first, then make what they want."
+        },
+        {
+          "type": "definition",
+          "term": "product orientation",
+          "statement": "An approach in which a business concentrates on making the best product it can, efficiently, and then looks for buyers, with little research into what customers want. Decisions start from the product: it is inward-looking.",
+          "plain": "Make the best product you can, then find people to buy it."
+        },
+        {
+          "type": "text",
+          "text": "Market orientation: advantages. Products match what buyers want, so a launch is less likely to fail, and changes in taste are spotted early."
+        },
+        {
+          "type": "text",
+          "text": "Market orientation: disadvantages. Research and frequent redesigns cost money and time, and customers can't always picture a product that doesn't exist yet."
+        },
+        {
+          "type": "text",
+          "text": "Product orientation: advantages. Effort goes into quality, with little spent on research into customers. A firm with a new invention can launch first and gain a first-mover advantage."
+        },
+        {
+          "type": "text",
+          "text": "Product orientation: disadvantages. The business may make something few people want, or miss a change in taste, and rivals that listen take its sales."
+        },
+        {
+          "type": "text",
+          "text": "When each suits. Product orientation suits markets where buyers choose on performance, such as specialist equipment; market orientation, markets where tastes change quickly, such as clothing and food."
+        },
+        {
+          "type": "example",
+          "id": "ex-brannock-product",
+          "question": "Brannock's racing kayak won three national races in 2025. Brannock makes it in one design only, for competitive paddlers. In sports shops, Lissom's family kayaks now outsell it three to one. Explain one advantage and one disadvantage for Brannock of being product-orientated. [4]",
+          "steps": [
+            "Mark as 2 + 2: for each side, name it [1], then develop it with a fact from the case [1].",
+            "Advantage: here, a focus on performance. Disadvantage: here, ignoring what most buyers want."
+          ],
+          "answer": "Advantage. Brannock puts all its effort into building the fastest kayak, without redesigning to follow customer surveys [1]. Its kayak won three national races in 2025, so serious racers trust it and buy it [1]. Disadvantage. Brannock doesn't ask what most buyers want, so its one design suits only a small group of paddlers [1]. Lissom's family kayaks now outsell it three to one in sports shops, so Brannock is missing most of the market [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: focus on the fastest kayak, three national race wins, racers trust it; disadvantage: ignores most buyers, one design for a small group, Lissom outsells it three to one",
+            "requires": [
+              "fastest kayak",
+              "three national races",
+              [
+                "small group"
+              ],
+              "three to one"
+            ],
+            "forbids": [
+              "Brannock is market-orientated",
+              "Lissom is product-orientated"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-orientation",
+          "prompt": "Tarrin Games tests early versions of each new board game with 200 players. It drops any rule they dislike, and only then sets the size of the first print run. Which orientation does this show?",
+          "hint": "Ask where each decision about the game starts.",
+          "options": [
+            {
+              "text": "market orientation, as Tarrin lets its players shape each game before launch",
+              "correct": true
+            },
+            {
+              "text": "product orientation, as Tarrin designs each game itself before testing",
+              "correct": false
+            },
+            {
+              "text": "market orientation, as Tarrin sells a large number of games",
+              "correct": false
+            },
+            {
+              "text": "product orientation, as Tarrin decides the size of each print run",
+              "correct": false
+            }
+          ],
+          "explain": "Player feedback shapes each game before launch, so Tarrin starts from the market. Designing a first version doesn't make it product-orientated, and sales or print runs show neither approach.",
+          "verify": {
+            "kind": "choice",
+            "truth": "market orientation, as Tarrin lets its players shape each game before launch"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Corrin Glassworks makes hand-blown vases in three traditional designs. Its sales fell in 2023, 2024 and 2025, while rivals sell brightly coloured modern vases."
+        },
+        {
+          "type": "check",
+          "id": "check-orientation-answer",
+          "prompt": "A question asks: \"Explain one disadvantage for Corrin of being product-orientated. [2]\" Which answer would earn both marks?",
+          "hint": "A 2-mark explain needs a disadvantage, developed with a fact from the case.",
+          "options": [
+            {
+              "text": "Corrin may keep making designs few buyers want: its sales have fallen for three years while rivals sell modern vases.",
+              "correct": true
+            },
+            {
+              "text": "Product-orientated firms pay little attention to customers, so they may make products that few people want to buy.",
+              "correct": false
+            },
+            {
+              "text": "Corrin makes hand-blown vases in three traditional designs, which shows that it is a product-orientated business.",
+              "correct": false
+            },
+            {
+              "text": "Corrin must spend a lot on market research before each new design, which raises its costs and lowers profit.",
+              "correct": false
+            }
+          ],
+          "explain": "The key ties a disadvantage to Corrin's falling sales. The general answer never uses the case (1 mark); describing the designs only shows the orientation; research costs belong to market orientation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Corrin may keep making designs few buyers want: its sales have fallen for three years while rivals sell modern vases."
+          }
+        }
+      ]
+    },
+    {
+      "id": "market-share",
+      "heading": "Market share",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Halden Scooters sold $\\$12.19$m of e-scooters in Rastova in 2025. Is that a lot? It depends on the size of the whole market."
+        },
+        {
+          "type": "definition",
+          "term": "market share",
+          "statement": "A business's sales as a percentage of the total sales of all the businesses in its market over a period. It shows how large the business is compared with its rivals.",
+          "plain": "Your slice of all the sales in your market."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Market share} = \\dfrac{\\text{the business's sales}}{\\text{total sales in the market}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "Measure sales by value (sales revenue in dollars) or by volume (units sold). Use the same measure and the same period on the top and the bottom."
+        },
+        {
+          "type": "text",
+          "text": "You may need [[sales-revenue|sales revenue]] (price × quantity sold) first. The table shows Rastova's e-scooter market in 2025."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Rastova e-scooter market, 2025} & \\\\ \\hline \\text{Average price of a Halden scooter} & \\$460 \\\\ \\text{Halden scooters sold} & 26{,}500 \\\\ \\text{Market sales by value} & \\$80\\text{m} \\\\ \\text{Market sales by volume} & 200{,}000 \\text{ scooters} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-share-value-halden",
+          "question": "Using the table, calculate Halden's market share by value in 2025 (show all your working). [2]",
+          "steps": [
+            "Halden's sales revenue $= 26{,}500 \\times 460 = \\$12{,}190{,}000$.",
+            "Put both figures in the same units: the market's $\\$80$m is $\\$80{,}000{,}000$.",
+            "Market share $= \\dfrac{12{,}190{,}000}{80{,}000{,}000} \\times 100 = 15.2375\\%$. Keep the % sign."
+          ],
+          "answer": "$\\text{Market share by value} \\approx 15.24\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "26500*460/80000000*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-share-volume-halden",
+          "question": "Using the table, calculate Halden's market share by volume in 2025. [2]",
+          "steps": [
+            "Volume uses units on the top and the bottom: $\\dfrac{26{,}500}{200{,}000} \\times 100$.",
+            "$26{,}500 \\div 200{,}000 = 0.1325$, and $0.1325 \\times 100 = 13.25\\%$."
+          ],
+          "answer": "$\\text{Market share by volume} = 13.25\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(26500,200000)*100"
+          }
+        },
+        {
+          "type": "text",
+          "text": "What the two figures mean. Halden's share by value (15.24%) is higher than its share by volume (13.25%), so its scooters sell above the market's average price of $80{,}000{,}000 \\div 200{,}000 = \\$400$."
+        },
+        {
+          "type": "text",
+          "text": "A share says nothing about profit: a firm in a [[niche-market|niche market]] can have a tiny share and high margins."
+        },
+        {
+          "type": "mistake",
+          "text": "Mixing measures or scales, such as Halden's revenue over the market's units, or 12.19 over 80,000,000. Put both figures in the same measure and units before dividing."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-share",
+          "question": "Define the term market share. [2]",
+          "steps": [
+            "A 2-mark definition gives the core meaning [1] and a second element, such as how it is measured [1]. No application or example is needed."
+          ],
+          "answer": "Market share is the percentage of the total sales in a market that one business makes over a period [1]. It can be measured by value, from sales revenue, or by volume, from units sold [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "percentage of total market sales made by one business over a period; measured by value (revenue) or volume (units)",
+            "requires": [
+              "percentage",
+              "total sales in a market",
+              [
+                "by value"
+              ],
+              [
+                "by volume"
+              ]
+            ],
+            "forbids": [
+              "percentage of the profit",
+              "number of shares"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-share-reverse",
+          "prompt": "Merrow Oats has a 6.5% share by value of Country T's breakfast-cereal market, which was worth $\\$34$m in 2025. Calculate Merrow's sales revenue in 2025, in dollars.",
+          "hint": "Rearrange the market share formula to make the business's sales the subject.",
+          "answer": {
+            "value": 2210000,
+            "tolerance": 0
+          },
+          "explain": "Merrow's sales $= 6.5\\% \\times 34{,}000{,}000 = 0.065 \\times 34{,}000{,}000 = \\$2{,}210{,}000$. Dividing the market by 6.5 gives about $\\$5.23$m, which would be a share of over 15%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(65,1000)*34000000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Country P garden furniture, 2025} & \\text{Units sold} & \\text{Sales revenue } (\\$\\text{m}) \\\\ \\hline \\text{Firm A} & 12{,}000 & 3.90 \\\\ \\text{Firm B} & 21{,}000 & 2.94 \\\\ \\text{Whole market} & 60{,}000 & 12.00 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-share-compare",
+          "prompt": "Using the table, which of the two firms has the larger market share by value, and how large is that share?",
+          "hint": "Decide which column measures value, then work out both firms' shares.",
+          "options": [
+            {
+              "text": "Firm A, with a 32.5% share",
+              "correct": true
+            },
+            {
+              "text": "Firm B, with a 35% share",
+              "correct": false
+            },
+            {
+              "text": "Firm A, with a 20% share",
+              "correct": false
+            }
+          ],
+          "explain": "By value, Firm A has $3.90 \\div 12.00 \\times 100 = 32.5\\%$ and Firm B $24.5\\%$. Firm B leads by volume, $21{,}000 \\div 60{,}000 \\times 100 = 35\\%$, because its furniture is cheaper. 20% is Firm A's share by volume.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Firm A, with a 32.5% share"
+          }
+        }
+      ]
+    },
+    {
+      "id": "market-growth",
+      "heading": "Market growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rastova's e-scooter market grew from $\\$64$m in 2023 to $\\$80$m in 2025. Halden's sales grew too. Did they keep up?"
+        },
+        {
+          "type": "definition",
+          "term": "market growth",
+          "statement": "The percentage change in the total sales of a market from one period to another, by value or by volume. A negative figure means the market is shrinking.",
+          "plain": "How fast the whole market is getting bigger, or smaller."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Market growth} = \\dfrac{\\text{market sales this period} - \\text{market sales in the earlier period}}{\\text{market sales in the earlier period}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "Always divide by the earlier figure. A fall gives a negative answer: keep the minus sign, or say \"a fall of\"."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r} \\text{Rastova e-scooter market} & 2023 & 2024 & 2025 & 2026 \\text{ (forecast)} \\\\ \\hline \\text{Market sales } (\\$\\text{m}) & 64 & 72 & 80 & 86 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-rastova",
+          "question": "Using the table, calculate the growth of Rastova's e-scooter market from 2024 to 2025 (show all your working). [2]",
+          "steps": [
+            "The change is $80 - 72 = 8$ ($\\$$m).",
+            "Divide by the earlier year: $\\dfrac{8}{72} \\times 100 = 11.111\\ldots\\%$.",
+            "Check: the market grew by $\\$8$m in 2024 too, but from a smaller base, so that year's growth was higher: $8 \\div 64 \\times 100 = 12.5\\%$."
+          ],
+          "answer": "$\\text{Market growth} \\approx 11.11\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(80-72)/72*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-growth-comment",
+          "question": "Using the table, comment on the forecast growth of Rastova's e-scooter market in 2026. [2]",
+          "steps": [
+            "Work out the figure first: $(86 - 80) \\div 80 \\times 100 = 7.5\\%$.",
+            "Then say what it means for a business in the market, and how far to trust it. One mark per relevant comment."
+          ],
+          "answer": "The market is forecast to keep growing in 2026, by 7.5%, so Halden can raise its sales without taking customers from rivals [1]. But growth is slowing, from 12.5% in 2024 and 11.11% in 2025 to 7.5%, and the 2026 figure is only a forecast, so Halden shouldn't plan on fast growth [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "growth forecast 7.5% in 2026, so sales can rise without taking rivals' customers; but slowing from 12.5% and 11.11%, and only a forecast",
+            "requires": [
+              "7.5%",
+              "slowing",
+              "12.5%",
+              "forecast"
+            ],
+            "forbids": [
+              "market is shrinking",
+              "growth is speeding up"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Growth and share together. If a market grows and a business's share holds steady, its sales grow at the market's rate. Its share falls when its sales grow more slowly than the market, and rises when they grow faster."
+        },
+        {
+          "type": "text",
+          "text": "Halden's sales grew from $\\$10.4$m in 2023 to $\\$12.19$m in 2025, about 17.2%. The market grew 25%, so Halden's share fell from $10.4 \\div 64 \\times 100 = 16.25\\%$ to 15.24%. Halden grew, but its rivals grew faster."
+        },
+        {
+          "type": "check",
+          "id": "check-growth-falling",
+          "prompt": "Sales of DVD players in Country M were 41,000 units in 2024 and 35,260 units in 2025. Calculate the market growth from 2024 to 2025, as a percentage.",
+          "hint": "Use the market growth formula, and decide which year is the base.",
+          "answer": {
+            "value": -14,
+            "tolerance": 0.05
+          },
+          "explain": "$(35{,}260 - 41{,}000) \\div 41{,}000 \\times 100 = -5{,}740 \\div 41{,}000 \\times 100 = -14.0\\%$: the market shrank by 14%. Dividing by the 2025 figure gives about $-16.3\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(35260-41000)/41000*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Kestrel Maps, Country L} & 2024 & 2025 \\\\ \\hline \\text{Kestrel's sales } (\\$\\text{m}) & 2.0 & 1.9 \\\\ \\text{Market sales for printed maps } (\\$\\text{m}) & 16 & 13 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-share-shrinking",
+          "prompt": "Using the table, which statement about Kestrel Maps is correct?",
+          "hint": "Work out Kestrel's market share in each year before you judge.",
+          "options": [
+            {
+              "text": "its sales fell but its market share rose",
+              "correct": true
+            },
+            {
+              "text": "its sales and its market share both fell",
+              "correct": false
+            },
+            {
+              "text": "its market share fell because the market shrank",
+              "correct": false
+            },
+            {
+              "text": "its sales rose because its market share rose",
+              "correct": false
+            }
+          ],
+          "explain": "Kestrel's share rose from $2.0 \\div 16 \\times 100 = 12.5\\%$ to $1.9 \\div 13 \\times 100 \\approx 14.6\\%$, while its sales fell by $\\$0.1$m. The market shrank faster than Kestrel's sales, so its share rose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its sales fell but its market share rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "heading": "Why market share and leadership matter (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quillon Paints sells 41% of the house paint bought in Country D; its nearest rival sells 19%. It buys pigment in bulk, every large DIY chain stocks it, and rivals usually follow when it changes its prices."
+        },
+        {
+          "type": "definition",
+          "term": "market leader",
+          "statement": "The business, or brand, with the largest market share in its market. Its size gives it influence over prices and over how its rivals compete.",
+          "plain": "The biggest seller in the market."
+        },
+        {
+          "type": "text",
+          "text": "Why leadership matters. 1. Lower costs: the largest output can gain the most [[economies-of-scale|economies of scale]], so the leader can match rivals' prices and still earn a higher margin."
+        },
+        {
+          "type": "text",
+          "text": "2. Power over prices: rivals often follow the leader, which can charge a premium or cut prices to defend its share."
+        },
+        {
+          "type": "text",
+          "text": "3. Recognition: the best-known name tends to win repeat buyers and the most shelf space."
+        },
+        {
+          "type": "text",
+          "text": "4. Bargaining power: suppliers want its large orders, so it gets better prices and terms."
+        },
+        {
+          "type": "text",
+          "text": "5. Profit to reinvest in new products, to launch first and stay ahead."
+        },
+        {
+          "type": "text",
+          "text": "The limits. A leader that buys share with deep price cuts can earn less profit. A large share of a shrinking market still means falling sales. Rivals and new entrants aim at the leader."
+        },
+        {
+          "type": "example",
+          "id": "ex-quillon-benefits",
+          "question": "Explain two benefits for Quillon of being the market leader in Country D's house-paint market. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each benefit [1], then develop it with a fact from the case [1]."
+          ],
+          "answer": "Benefit 1. Quillon gains purchasing economies of scale, lowering its average cost [1]. It buys pigment in bulk for 41% of the country's paint, so it can earn a higher margin than rivals at the same price [1]. Benefit 2. Quillon has power over prices in the market [1]. Rivals usually follow when it changes its prices, so it can raise them without losing customers to cheaper rivals [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "economies of scale from bulk pigment buying for 41% of the market, lower average cost, higher margin; power over prices because rivals follow its price changes",
+            "requires": [
+              "economies of scale",
+              "41%",
+              "pigment in bulk",
+              [
+                "power over prices"
+              ],
+              "rivals usually follow"
+            ],
+            "forbids": [
+              "higher total cost",
+              "rivals set its prices"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Country D house paint } (\\$\\text{m}) & 2025 & 2026 \\\\ \\hline \\text{Quillon} & 90.2 & 92.5 \\\\ \\text{Ardent} & 41.8 & 43.0 \\\\ \\text{Vasco} & 30.0 & 45.0 \\\\ \\text{Whole market} & 220.0 & 250.0 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-leader-table",
+          "prompt": "Using the table, which statement about Country D's house-paint market in 2026 is correct?",
+          "hint": "Work out each firm's 2026 share; compare its sales across the two years separately.",
+          "options": [
+            {
+              "text": "Quillon still leads, though its share fell from 41% to 37%",
+              "correct": true
+            },
+            {
+              "text": "Quillon's share fell from 41% to 37% because its sales fell",
+              "correct": false
+            },
+            {
+              "text": "Vasco is now the market leader, as its sales grew fastest",
+              "correct": false
+            },
+            {
+              "text": "Ardent is still the second-largest firm in the market",
+              "correct": false
+            }
+          ],
+          "explain": "Quillon's share fell from $90.2 \\div 220 \\times 100 = 41\\%$ to $92.5 \\div 250 \\times 100 = 37\\%$, although its sales rose. Vasco now has 18% and Ardent 17.2%, so Vasco has passed Ardent into second place. The largest share, not the fastest growth, makes the leader.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Quillon still leads, though its share fell from 41% to 37%"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Wrenfold led Country N's toothpaste market until Pashley's new whitening range overtook it in 2025. Supermarkets give the leading brand the best shelf space. Wrenfold's marketing director wants a 10% price cut for a year, forecast to lift its share to 36%; it would cut Wrenfold's profit before interest and tax from 4.0 million to 2.4 million dollars."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Country N toothpaste } (\\$\\text{m}) & 2024 & 2025 \\\\ \\hline \\text{Market sales} & 80.0 & 90.0 \\\\ \\text{Wrenfold's sales revenue} & 28.0 & 28.8 \\\\ \\text{Pashley's sales revenue} & 24.0 & 30.6 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-wrenfold",
+          "question": "Discuss whether Wrenfold should cut its prices by 10% to win back market leadership. [10]",
+          "steps": [
+            "Plan. For: the leader gets the best shelf space; Wrenfold's share fell from $28.0 \\div 80.0 \\times 100 = 35.0\\%$ to $28.8 \\div 90.0 \\times 100 = 32.0\\%$, while Pashley's rose from 30.0% to 34.0%; the forecast 36% would win back the lead. Against: profit before interest and tax falls by 40%; Pashley can match the cut; Pashley won with a new product, not a lower price. Limitations: the 36% is a forecast; two years; value data only. (9–10 band: both sides, with the case's data and its limits.)",
+            "Paragraph (against). A price cut may not keep the lead for long. Wrenfold's sales still rose, from 28.0 million to 28.8 million dollars; it lost first place because Pashley's sales grew by 27.5% after its whitening launch. If Pashley matches the cut, the forecast 36% may never come, yet Wrenfold's profit before interest and tax still falls by 40%, from 4.0 million to 2.4 million dollars. (9–10 band: an argument substantiated with the case's figures.)"
+          ],
+          "answer": "Judgement: Wrenfold should not cut all its prices. Leadership matters here because of the shelf space, but a price war could cost 40% of its profit and still leave it second if Pashley matches the cut. A whitening range of its own would compete where Pashley is winning. The 36% is only a forecast, so Wrenfold should first test the cut in one region. (9–10 band: a justified conclusion that answers the question and notes the data's limits.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "do not cut all prices: shelf space matters, but the cut costs 40% of profit and Pashley can match it; launch a whitening range; 36% is only a forecast, so test in one region",
+            "requires": [
+              "Judgement",
+              "should not cut",
+              "shelf space",
+              "40%",
+              [
+                "matches the cut"
+              ],
+              "whitening range",
+              "forecast"
+            ],
+            "forbids": [
+              "Wrenfold's sales fell",
+              "Pashley's share fell"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Objectives and size. A small firm in a niche may not want a large share. Judge against what the business is trying to achieve."
+        },
+        {
+          "type": "text",
+          "text": "2. Short term against long term. Price cuts win share quickly but cut profit; research costs money now and pays back later, if at all."
+        },
+        {
+          "type": "text",
+          "text": "3. The data. Market sizes are estimates and forecasts rest on assumptions. Two years show a change, not a trend."
+        },
+        {
+          "type": "text",
+          "text": "4. Sustainability. Chasing every change in taste can mean short-lived, wasteful products; a firm that builds for durability may serve customers and the environment better."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: the BCG matrix ({{lesson:6.3}}) uses market growth and [[relative-market-share|relative market share]]; the Ansoff matrix ({{lesson:6.2}}) covers winning more share of an existing market; [[market-research|market research]] ({{lesson:4.4}}) tells a market-orientated firm what customers want."
+        },
+        {
+          "type": "check",
+          "id": "check-share-objective",
+          "prompt": "Ferris Candles halved its prices in 2025, and its market share by volume rose from 8% to 11%. Its owners' main objective is profit. What should they check before calling the price cut a success?",
+          "hint": "Go back to the owners' objective, and ask what the price cut did to it.",
+          "options": [
+            {
+              "text": "whether its total profit rose after the price cut",
+              "correct": true
+            },
+            {
+              "text": "whether its share by volume rose again the next year",
+              "correct": false
+            },
+            {
+              "text": "whether the total candle market grew after the price cut",
+              "correct": false
+            },
+            {
+              "text": "whether rival firms' shares fell after the price cut",
+              "correct": false
+            }
+          ],
+          "explain": "Each candle now brings in half the revenue, so total profit may have fallen although Ferris sells more. Share, market growth and rivals' shares don't show profit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "whether its total profit rose after the price cut"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Back to Brannock Kayaks. The table shows Country K's kayak market. Brannock sells four in every five racing kayaks bought in the country. Research into customers and a new family kayak would cost $\\$180{,}000$; the founder fears a family kayak would weaken Brannock's racing name."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Country K kayaks} & 2023 & 2025 \\\\ \\hline \\text{Market sales } (\\$\\text{m}) & 40.0 & 47.5 \\\\ \\text{Brannock's sales revenue } (\\$\\text{m}) & 8.8 & 7.6 \\\\ \\text{Brannock's market share} & 22.0\\% & 16.0\\% \\\\ \\text{Lissom's market share} & 15.0\\% & 24.0\\% \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-brannock",
+          "question": "Discuss whether Brannock should change from a product orientation to a market orientation. [10]",
+          "steps": [
+            "Plan. For: the market grew 18.75%, yet Brannock's sales fell about 13.6% and its share fell from 22.0% to 16.0%, while research-led Lissom rose to 24.0%. Against: Brannock sells four in five racing kayaks; race wins are its brand; 180,000 dollars is a cost and a risk; a family kayak may weaken the racing name. Limitations: two years, value only, no racing-only figures. (9–10 band: both sides, with the case's data and its limits.)",
+            "Working: market growth $= (47.5 - 40.0) \\div 40.0 \\times 100 = 18.75\\%$; Brannock's sales change $= (7.6 - 8.8) \\div 8.8 \\times 100 \\approx -13.6\\%$; research cost $= 180{,}000 \\div 7{,}600{,}000 \\times 100 \\approx 2.4\\%$ of 2025 revenue.",
+            "Paragraph (for changing). Brannock is losing ground in a growing market. Kayak sales in Country K rose by 18.75% between 2023 and 2025, from 40 million to 47.5 million dollars, yet Brannock's sales revenue fell by about 13.6%, from 8.8 million to 7.6 million dollars. Its market share fell from 22.0% to 16.0%, while Lissom, which asks families and clubs what they want, rose from 15.0% to 24.0%. The growth seems to be among buyers Brannock never asks about. Research costing 180,000 dollars, about 2.4% of one year's revenue, is small next to the 1.2 million dollars of sales a year already lost. (9–10 band: an argument substantiated with the case's figures.)"
+          ],
+          "answer": "Judgement: Brannock should partly change. It should keep designing its racing kayaks for speed, where it sells four in five, but spend the 180,000 dollars on research before launching a family kayak, perhaps under a separate brand to protect its racing name. The data cover only two years and give no figures for racing kayaks alone, so Brannock should first check whether its racing sales are falling too. (9–10 band: a justified conclusion that answers the question and notes the data's limits.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "partly change: keep racing kayaks product-led (four in five), spend 180,000 dollars on research before a family kayak under a separate brand; two years only and no racing-segment data",
+            "requires": [
+              "Judgement",
+              "partly change",
+              "four in five",
+              "180,000",
+              "separate brand",
+              "two years"
+            ],
+            "forbids": [
+              "should not change at all",
+              "should stop making racing kayaks"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Market share} = \\dfrac{\\text{the business's sales}}{\\text{total sales in the market}} \\times 100 \\\\ \\text{by value (revenue) or by volume (units): the same measure and period on top and bottom; not on the formulae sheet}\\end{gathered}",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Market growth} = \\dfrac{\\text{market sales this period} - \\text{market sales in the earlier period}}{\\text{market sales in the earlier period}} \\times 100 \\\\ \\text{a negative answer means the market shrank; not on the formulae sheet}\\end{gathered}",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Market orientation: research customers' needs first, then make the product (outward-looking). Product orientation: make the best product, then find buyers (inward-looking). Each has a cost: research and redesigns, or making what few want."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Share and growth together: a business's share falls when its sales grow more slowly than its market, and can rise while its sales fall if the market shrinks faster. A share says nothing about profit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "HL: the market leader has the largest market share. Leadership can bring economies of scale, power over prices, brand recognition and bargaining power with suppliers, but rivals target the leader and buying share with price cuts can lower profit."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining market share with the formula alone. The Nov 2024 scheme gave the formula alone less than 2 marks: give the meaning in words.",
+    "Dropping the % sign from a market share answer. The Nov 2022 and Nov 2024 schemes required it for the answer mark.",
+    "Dividing by the new figure in a growth calculation. Divide the change by the earlier period's sales, and keep the minus sign for a fall.",
+    "Reading a rising share as rising sales. If the market shrinks, a business's share can rise while its sales fall; check both.",
+    "HL: Listing the benefits of market leadership without the case. Tie each benefit to the leader's own share, costs or prices."
+  ],
+  "examTips": [
+    "\"Calculate\" a market share or growth rate (Paper 2, usually 2 marks): show your working; a later part can use your own earlier figure.",
+    "\"Explain one advantage and one disadvantage\" of an orientation (Paper 1 section A, 4 marks): mark as 2 + 2, each side named and then developed with the case.",
+    "\"Comment on\" a growth or share figure (Paper 2): give the figure, what it means for the business and how far to trust it."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.5",
+  "slug": "changes-in-break-even-and-limitations",
+  "title": "Changes in break-even, and its limitations",
+  "level": "SL",
+  "topic": 5,
+  "summary": "A change in price or costs changes the [[contribution-per-unit|contribution per unit]] or the [[fixed-cost|fixed costs]]. So the [[break-even-quantity|break-even quantity]], the [[margin-of-safety|margin of safety]] and [[profit|profit]] all move: you recalculate them, or show which line moves on the chart. Break-even analysis also rests on simple assumptions and forecasts, so it is a starting point for a decision, not the answer.",
+  "goals": [
+    {
+      "text": "Calculate the new break-even quantity, margin of safety and profit after a change in price, [[variable-cost|variable cost]] per unit or fixed costs.",
+      "bullets": [
+        "5.5.4"
+      ]
+    },
+    {
+      "text": "Show each change on a break-even chart: which line moves, how, and where the break-even point goes.",
+      "bullets": [
+        "5.5.4"
+      ]
+    },
+    {
+      "text": "Comment on the effect of a change, giving its direction and the reason, and question whether sales will stay the same.",
+      "bullets": [
+        "5.5.4"
+      ]
+    },
+    {
+      "text": "Explain the limitations of break-even analysis, applied to a business's own figures.",
+      "bullets": [
+        "5.5.5"
+      ]
+    },
+    {
+      "text": "Judge how far break-even results should guide a business decision.",
+      "bullets": [
+        "5.5.4",
+        "5.5.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.3",
+    "5.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "effect of price change on break even",
+    "change in fixed costs break-even chart",
+    "break even limitations",
+    "assumptions of break-even analysis",
+    "what if analysis break even"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-beq",
+      "prompt": "A market stall has fixed costs of $\\$1{,}200$ a month. It sells each item for $\\$10$, and each item costs $\\$4$ to make. What is its break-even quantity, in items per month?",
+      "hint": "Divide the fixed costs by what one item contributes.",
+      "answer": {
+        "value": 200,
+        "tolerance": 0
+      },
+      "explain": "Contribution per item $= 10 - 4 = 6$ dollars, so break-even $= 1200 \\div 6 = 200$ items. Dividing by the price gives 120, too few. Revise it in {{lesson:5.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1200/(10 - 4)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mos",
+      "prompt": "A café forecasts 650 lunches a month and breaks even at 520 lunches. What is its margin of safety?",
+      "hint": "How far can sales fall before the café makes a loss?",
+      "options": [
+        {
+          "text": "130 lunches",
+          "correct": true
+        },
+        {
+          "text": "650 lunches",
+          "correct": false
+        },
+        {
+          "text": "520 lunches",
+          "correct": false
+        },
+        {
+          "text": "1,170 lunches",
+          "correct": false
+        }
+      ],
+      "explain": "Margin of safety = forecast − break-even quantity $= 650 - 520 = 130$ lunches; 1,170 adds instead. Revise it in {{lesson:5.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "130 lunches"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-fixed-cost",
+      "prompt": "A taxi firm has these costs. Which one is a fixed cost?",
+      "hint": "Ask which cost stays the same however many trips are driven.",
+      "options": [
+        {
+          "text": "the yearly licence for each taxi",
+          "correct": true
+        },
+        {
+          "text": "the fuel used on each trip",
+          "correct": false
+        },
+        {
+          "text": "the card fee charged on each fare",
+          "correct": false
+        },
+        {
+          "text": "the road toll paid on each trip",
+          "correct": false
+        }
+      ],
+      "explain": "The licence costs the same however many trips a taxi makes; fuel, card fees and tolls rise with each trip. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the yearly licence for each taxi"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "price-change",
+      "heading": "A change in price",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Larkspur Soap makes handmade soap bars in a rented workshop. Each bar sells for 8 dollars and its oils, lye and wrapping cost 3 dollars. Fixed costs are 4,200 dollars a month, and Larkspur forecasts sales of 1,000 bars a month."
+        },
+        {
+          "type": "text",
+          "text": "As {{lesson:5.4}} showed, each bar contributes $8 - 3 = 5$ dollars, so Larkspur breaks even at $4200 \\div 5 = 840$ bars. Its margin of safety is $1000 - 840 = 160$ bars, and its profit at the forecast is $160 \\times 5 = 800$ dollars."
+        },
+        {
+          "type": "text",
+          "text": "The owner plans to raise the price to 10 dollars. Costs stay the same, so each bar now contributes $10 - 3 = 7$ dollars."
+        },
+        {
+          "type": "text",
+          "text": "The method: the new [[contribution-per-unit|contribution per unit]] first, then the new break-even quantity (rounded up), then the new margin of safety and [[profit|profit]]."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{new break-even quantity} = \\dfrac{\\text{new FC}}{\\text{new } P - \\text{new AVC}} \\\\ \\text{FC: fixed costs; } P\\text{: price per unit; AVC: variable cost per unit; round up to a whole unit}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "For Larkspur: the break-even quantity falls to $4200 \\div 7 = 600$ bars. The margin of safety rises to $1000 - 600 = 400$ bars. If sales stay at 1,000 bars, profit rises to $1000 \\times 7 - 4200 = 2800$ dollars."
+        },
+        {
+          "type": "mistake",
+          "text": "Keeping the old contribution per unit after a price change. Larkspur's 4,200 dollars ÷ 5 gives the old 840 bars; recalculate the contribution first, then divide."
+        },
+        {
+          "type": "text",
+          "text": "On the chart, only the [[total-revenue|total revenue]] line moves. Zero sales still bring zero revenue, so the new TR line starts at the origin too, but it is steeper. FC and TC do not move, so the break-even point slides left along TC."
+        },
+        {
+          "type": "figure",
+          "id": "5-5-larkspur-price-rise",
+          "alt": "Break-even chart for Larkspur Soap before and after a price rise: variable cost 3 dollars per bar, fixed costs 4,200 dollars a month. The axes are numbered to scale: output at 200, 400, 600, 840, 1,000, 1,200 and 1,400 units; costs and revenue at 2,000, 4,200, 6,000, 6,720, 8,000, 10,000, 12,000 and 14,000 dollars. Costs and revenue in dollars on the vertical axis against output in units (bars of soap) on the horizontal axis; the lines are drawn from 0 to 1,400 units. The fixed cost line FC is horizontal at 4,200 dollars. The total cost line TC starts at 4,200 dollars at zero output and rises to 8,400 dollars at 1,400 units. The total revenue line TR, at the old price of 8 dollars, starts at the origin and rises to 11,200 dollars at 1,400 units. A dashed line TR₂, at the new price of 10 dollars, also starts at the origin but rises more steeply, to 14,000 dollars at 1,400 units. TR crosses TC at the break-even point, marked with a dot and dashed lines to 840 units on the output axis and 6,720 dollars on the vertical axis. TR₂ crosses TC at a second dot, with dashed lines to 600 units and 6,000 dollars. The area between TC and TR to the left of 840 units is shaded and labelled Loss; the area between TR and TC to the right of it is shaded and labelled Profit. A dashed line rises from the forecast output of 1,000 units up to TR, and a double-headed arrow from 840 to 1,000 units is labelled Margin of safety: 160 units.",
+          "caption": "At 10 dollars, TR₂ is steeper and crosses TC at 600 bars instead of 840. The arrow shows the old margin of safety; at the new price it runs from 600 to 1,000 bars."
+        },
+        {
+          "type": "text",
+          "text": "Will sales stay at 1,000 bars? The calculation assumes so, but customers often buy less at a higher price."
+        },
+        {
+          "type": "text",
+          "text": "Larkspur made 800 dollars at the old price. At 7 dollars a bar it needs $\\dfrac{4200 + 800}{7} = 714.3$ bars to match that, so the rise pays only if it still sells at least 715 bars."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, price elasticity of demand measures how strongly sales respond to a price change, which shows whether a price rise is likely to raise revenue.",
+          "lesson": "4.7"
+        },
+        {
+          "type": "example",
+          "id": "ex-price-cut-beq",
+          "question": "Corbel Climbing Wall charges $\\$24$ per visit. Chalk, cleaning and the insurance charge per visit cost $\\$6$, and fixed costs are $\\$9{,}000$ a month. To attract more climbers, Corbel plans to cut its price by 12.5%. Calculate Corbel's new break-even quantity (show all your working). [2]",
+          "steps": [
+            "New price: $\\$24 \\times (1 - 0.125) = \\$21$.",
+            "New contribution per visit: $\\$21 - \\$6 = \\$15$.",
+            "New break-even quantity: $\\dfrac{9000}{15} = 600$ visits.",
+            "Before the cut, break-even was $9000 \\div 18 = 500$ visits, so Corbel now needs 100 more."
+          ],
+          "answer": "$\\text{New break-even quantity} = 600\\text{ visits}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "9000/(24*(1 - Rational(125,1000)) - 6)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-comment-price-rise",
+          "question": "Okapi Juice Bar sells fresh juices for $\\$5.00$ each. The fruit and cup for each juice cost $\\$2.00$. Okapi plans to raise its price to $\\$5.50$. Comment on the effect of the price rise on Okapi's break-even quantity. [2]",
+          "steps": [
+            "State the direction of the change, then give the reason with Okapi's figures."
+          ],
+          "answer": "Okapi's break-even quantity falls. [1] The contribution per unit rises from 3.00 to 3.50 dollars a juice, so Okapi needs fewer juices to cover the same fixed costs. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "break-even quantity falls because contribution per unit rises from 3.00 to 3.50 dollars, so fewer juices cover the same fixed costs",
+            "requires": [
+              "break-even quantity falls",
+              "contribution per unit rises",
+              "3.50 dollars",
+              "same fixed costs"
+            ],
+            "forbids": [
+              "break-even quantity rises",
+              "contribution per unit falls"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Nettle & Rye, a food truck, plans a price cut. Its monthly figures:"
+        },
+        {
+          "type": "check",
+          "id": "check-new-mos-table",
+          "prompt": "Using the table, calculate Nettle & Rye's margin of safety after the price cut, in meals. $\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Price per meal before the cut (\\$)} & 11 \\\\ \\text{Price per meal after the cut (\\$)} & 10 \\\\ \\text{Variable cost per meal (\\$)} & 5 \\\\ \\text{Fixed costs per month (\\$)} & 5{,}400 \\\\ \\text{Forecast meals after the cut} & 1{,}150 \\end{array}$",
+          "hint": "Find the break-even quantity at the price that will apply, then compare it with the forecast.",
+          "answer": {
+            "value": 70,
+            "tolerance": 0
+          },
+          "explain": "After the cut each meal contributes $10 - 5 = 5$ dollars, so break-even $= 5400 \\div 5 = 1080$ meals and the margin of safety $= 1150 - 1080 = 70$ meals. The old price gives 250 meals, which overstates the safety.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1150 - 5400/(10 - 5)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-profit-sales-fall",
+          "prompt": "After Larkspur raises its price to $\\$10$, sales fall to 650 bars a month. Its variable cost is still $\\$3$ a bar and fixed costs $\\$4{,}200$. What is its monthly profit?",
+          "hint": "Use the new contribution per bar and the new level of sales.",
+          "options": [
+            {
+              "text": "$\\$350$",
+              "correct": true
+            },
+            {
+              "text": "$\\$2{,}800$",
+              "correct": false
+            },
+            {
+              "text": "$\\$2{,}300$",
+              "correct": false
+            },
+            {
+              "text": "$-\\$950$",
+              "correct": false
+            }
+          ],
+          "explain": "Profit $= 650 \\times 7 - 4200 = 350$ dollars, below the old 800. 2,800 dollars assumes sales stay at 1,000; 2,300 dollars forgets the variable costs; a 950-dollar loss uses the old contribution of 5 dollars.",
+          "verify": {
+            "kind": "money",
+            "truth": "650*(10 - 3) - 4200",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost-change",
+      "heading": "A change in fixed or variable costs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Back at the old price of 8 dollars, Larkspur faces two possible cost rises: 600 dollars more rent a month, or oil prices that add 1 dollar to each bar."
+        },
+        {
+          "type": "text",
+          "text": "A fixed-cost rise leaves the contribution at 5 dollars a bar, but there is more to cover. Break-even rises to $4800 \\div 5 = 960$ bars, the margin of safety shrinks to $1000 - 960 = 40$ bars, and profit falls to $1000 \\times 5 - 4800 = 200$ dollars."
+        },
+        {
+          "type": "text",
+          "text": "On the chart, FC and TC both move up by 600 dollars and stay parallel to the old lines. TR does not move, so the break-even point slides right along TR."
+        },
+        {
+          "type": "figure",
+          "id": "5-5-larkspur-rent-rise",
+          "alt": "Break-even chart for Larkspur Soap before and after a rent rise: price 8 dollars and variable cost 3 dollars per bar. The axes are numbered to scale: output at 200, 400, 600, 840, 960, 1,000 and 1,200 units; costs and revenue at 2,000, 4,200, 6,000, 6,720 and 7,680 dollars. Costs and revenue in dollars on the vertical axis against output in units (bars of soap) on the horizontal axis; the lines are drawn from 0 to 1,200 units. The fixed cost line FC is horizontal at 4,200 dollars, and a dashed line FC₂ is horizontal at 4,800 dollars, a value not numbered on the axis. The total cost line TC starts at 4,200 dollars at zero output and rises to 7,800 dollars at 1,200 units. A dashed line TC₂, parallel to TC, starts at 4,800 dollars and rises to 8,400 dollars at 1,200 units. The total revenue line TR starts at the origin and rises to 9,600 dollars at 1,200 units. TR crosses TC at the break-even point, marked with a dot and dashed lines to 840 units on the output axis and 6,720 dollars on the vertical axis. TR crosses TC₂ at a second dot, with dashed lines to 960 units and 7,680 dollars. The area between TC and TR to the left of 840 units is shaded and labelled Loss; the area between TR and TC to the right of it is shaded and labelled Profit. A dashed line rises from the forecast output of 1,000 units up to TR, and a double-headed arrow from 840 to 1,000 units is labelled Margin of safety: 160 units.",
+          "caption": "FC₂ and TC₂ sit 600 dollars above FC and TC, so TR now crosses TC₂ at 960 bars."
+        },
+        {
+          "type": "text",
+          "text": "A variable-cost rise cuts the contribution to $8 - 4 = 4$ dollars a bar. Break-even rises to $4200 \\div 4 = 1050$ bars, above the forecast of 1,000."
+        },
+        {
+          "type": "text",
+          "text": "The margin of safety is now $1000 - 1050 = -50$ bars. A negative margin means the forecast is below break-even: at 1,000 bars Larkspur makes a loss of $4200 - 1000 \\times 4 = 200$ dollars."
+        },
+        {
+          "type": "text",
+          "text": "On the chart, TC still starts at 4,200 dollars, because fixed costs have not changed, but it is steeper: each bar adds 4 dollars instead of 3. FC and TR do not move."
+        },
+        {
+          "type": "figure",
+          "id": "5-5-larkspur-oil-rise",
+          "alt": "Break-even chart for Larkspur Soap before and after a rise in variable cost: price 8 dollars, fixed costs 4,200 dollars a month. The axes are numbered to scale: output at 200, 400, 600, 840, 1,000, 1,050, 1,200 and 1,400 units; costs and revenue at 2,000, 4,200, 6,720, 8,400 and 10,000 dollars. Costs and revenue in dollars on the vertical axis against output in units (bars of soap) on the horizontal axis; the lines are drawn from 0 to 1,400 units. The fixed cost line FC is horizontal at 4,200 dollars. The total cost line TC, with a variable cost of 3 dollars per bar, starts at 4,200 dollars at zero output and rises to 8,400 dollars at 1,400 units. A dashed line TC₂, with a variable cost of 4 dollars per bar, starts at the same point, 4,200 dollars at zero output, and rises more steeply, to 9,800 dollars at 1,400 units. The total revenue line TR starts at the origin and rises to 11,200 dollars at 1,400 units. TR crosses TC at the break-even point, marked with a dot and dashed lines to 840 units on the output axis and 6,720 dollars on the vertical axis. TR crosses TC₂ at a second dot, with dashed lines to 1,050 units and 8,400 dollars. The area between TC and TR to the left of 840 units is shaded and labelled Loss; the area between TR and TC to the right of it is shaded and labelled Profit. A dashed line rises from the forecast output of 1,000 units up to TR, and a double-headed arrow from 840 to 1,000 units is labelled Margin of safety: 160 units.",
+          "caption": "TC₂ pivots up from 4,200 dollars and crosses TR at 1,050 bars, beyond the forecast of 1,000."
+        },
+        {
+          "type": "mistake",
+          "text": "Moving TR when a cost changes. Costs move only the FC and TC lines; TR moves only when the price changes."
+        },
+        {
+          "type": "text",
+          "text": "The effects of each change, when forecast sales stay the same:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Change} & \\text{Contribution per unit} & \\text{Break-even quantity} & \\text{Margin of safety and profit} \\\\ \\hline \\text{Price rises} & \\text{rises} & \\text{falls} & \\text{rise} \\\\ \\text{Price falls} & \\text{falls} & \\text{rises} & \\text{fall} \\\\ \\text{Variable cost per unit rises} & \\text{falls} & \\text{rises} & \\text{fall} \\\\ \\text{Variable cost per unit falls} & \\text{rises} & \\text{falls} & \\text{rise} \\\\ \\text{Fixed costs rise} & \\text{no change} & \\text{rises} & \\text{fall} \\\\ \\text{Fixed costs fall} & \\text{no change} & \\text{falls} & \\text{rise} \\end{array}$"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{change in profit} = Q \\times \\text{change in contribution per unit} - \\text{change in FC} \\\\ Q\\text{: forecast sales, assumed unchanged; FC: fixed costs}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "With sales unchanged, this gives the change in profit in one line. For Larkspur's oil rise: $1000 \\times (-1) - 0 = -1000$ dollars, so profit falls from 800 dollars to a loss of 200 dollars."
+        },
+        {
+          "type": "text",
+          "text": "Copperleaf Car Wash lists its monthly figures in no particular order:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Insurance, per month} & 400 \\\\ \\text{Water and soap, per wash} & 2.20 \\\\ \\text{Price per wash} & 15 \\\\ \\text{Site lease, per month} & 3{,}000 \\\\ \\text{Electricity, per wash} & 0.80 \\\\ \\text{Card terminal rental, per month} & 200 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-cost-rise-mos",
+          "question": "Copperleaf forecasts 380 washes a month. Its supplier raises the cost of water and soap to $\\$3.40$ per wash. Using the table, calculate Copperleaf's new margin of safety (show all your working). [2]",
+          "steps": [
+            "Sort the costs. Fixed costs: $\\$3{,}000 + \\$400 + \\$200 = \\$3{,}600$ a month. New variable cost: $\\$3.40 + \\$0.80 = \\$4.20$ per wash.",
+            "New contribution per wash: $\\$15 - \\$4.20 = \\$10.80$.",
+            "New break-even quantity: $\\dfrac{3600}{10.80} = 333.3\\ldots$, which rounds up to 334 washes.",
+            "New margin of safety: $380 - 334 = 46$ washes. Before the rise it was $380 - 3600 \\div 12 = 80$ washes, so the cushion has fallen by 34 washes."
+          ],
+          "answer": "$\\text{New margin of safety} = 46\\text{ washes}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "380 - ceiling((3000 + 400 + 200)/(15 - (Rational(340,100) + Rational(80,100))))"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-chart-change",
+          "question": "Describe how the supplier's price rise changes Copperleaf's break-even chart. [2]",
+          "steps": [
+            "Name the line that moves and how, then what happens to the break-even point, with Copperleaf's numbers."
+          ],
+          "answer": "The total cost line still starts at 3,600 dollars at zero output but becomes steeper, because each wash now adds 4.20 dollars of cost instead of 3.00 dollars. [1] The total revenue and fixed cost lines do not move, so the break-even point moves right along TR, from 300 to 334 washes. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "TC starts at the same 3,600 dollars but is steeper (4.20 instead of 3.00 dollars per wash); TR and FC do not move; break-even point moves right from 300 to 334 washes",
+            "requires": [
+              "3,600 dollars",
+              "steeper",
+              "do not move",
+              "moves right",
+              "334"
+            ],
+            "forbids": [
+              "parallel",
+              "moves left"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rent-chart",
+          "prompt": "A gym's landlord raises its monthly rent. The gym's prices and its cost per member visit do not change. Which describes the change to its break-even chart?",
+          "hint": "Ask which kind of cost rent is, and which lines include that cost.",
+          "options": [
+            {
+              "text": "FC and TC both shift up by the same amount; the break-even point moves right",
+              "correct": true
+            },
+            {
+              "text": "TC pivots upwards from its start on the vertical axis; the break-even point moves right",
+              "correct": false
+            },
+            {
+              "text": "FC shifts up but TC stays where it was; the break-even point does not move",
+              "correct": false
+            },
+            {
+              "text": "FC and TC both shift up by the same amount; the break-even point moves left",
+              "correct": false
+            }
+          ],
+          "explain": "Rent is a fixed cost and TC includes it, so both lines rise by the same amount while TR stays put; TR now meets TC further right. A pivot of TC comes from a variable-cost change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "FC and TC both shift up by the same amount; the break-even point moves right"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fc-rise-reverse",
+          "prompt": "Penrose Leather sells belts for $\\$40$ each, and each belt costs $\\$15$ to make. After its fixed costs rose, its break-even quantity went from 400 to 460 belts a month. Its price and variable cost did not change. By how much did its fixed costs rise, in dollars a month?",
+          "hint": "Each extra belt needed to break even must cover one contribution's worth of the new costs.",
+          "answer": {
+            "value": 1500,
+            "tolerance": 0
+          },
+          "explain": "Contribution per belt $= 40 - 15 = 25$ dollars, so fixed costs rose by $(460 - 400) \\times 25 = 1500$ dollars. Multiplying the 60 belts by the price gives 2,400 dollars, which forgets each belt's own cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(460 - 400)*(40 - 15)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Wrenfield Lamps sells lamps for 32 dollars and forecasts 500 lamps a month. It can take one of two cost-cutting options:"
+        },
+        {
+          "type": "check",
+          "id": "check-compare-cost-cuts",
+          "prompt": "Using the table, which option gives Wrenfield the higher monthly profit at its forecast sales? $\\begin{array}{l|c|c} & \\text{Option A: smaller unit} & \\text{Option B: new supplier} \\\\ \\hline \\text{Fixed costs per month (\\$)} & 4{,}500 & 6{,}000 \\\\ \\text{Variable cost per lamp (\\$)} & 12 & 8 \\end{array}$",
+          "hint": "Work out what each option earns at 500 lamps, not just its break-even quantity.",
+          "options": [
+            {
+              "text": "Option B: a profit of 6,000 dollars against 5,500 dollars",
+              "correct": true
+            },
+            {
+              "text": "Option A: it breaks even at 225 lamps against 250",
+              "correct": false
+            },
+            {
+              "text": "Option A: its fixed costs are 1,500 dollars lower",
+              "correct": false
+            },
+            {
+              "text": "Both equally: each breaks even below 500 lamps",
+              "correct": false
+            }
+          ],
+          "explain": "A: contribution $32 - 12 = 20$ dollars, break-even 225, profit $500 \\times 20 - 4500 = 5500$ dollars. B: contribution $32 - 8 = 24$ dollars, break-even 250, profit $500 \\times 24 - 6000 = 6000$ dollars. A breaks even sooner, but at 500 lamps B's extra 4 dollars a lamp is worth 2,000 dollars, more than A's 1,500-dollar saving.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Option B: a profit of 6,000 dollars against 5,500 dollars"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-price-hold-beq",
+          "prompt": "Tinmouth Sailing School charges $\\$50$ a lesson, and fuel, cleaning and kit hire cost $\\$20$ a lesson. Fixed costs are $\\$6{,}000$ a month, and it forecasts 300 lessons a month. The harbour raises its mooring fee by $\\$1{,}500$ a month. What price per lesson would keep Tinmouth's break-even quantity where it was before the rise?",
+          "hint": "Work backwards through the break-even formula, starting from the contribution each lesson would need.",
+          "options": [
+            {
+              "text": "$\\$57.50$",
+              "correct": true
+            },
+            {
+              "text": "$\\$55.00$",
+              "correct": false
+            },
+            {
+              "text": "$\\$62.50$",
+              "correct": false
+            },
+            {
+              "text": "$\\$37.50$",
+              "correct": false
+            }
+          ],
+          "explain": "Before the rise each lesson contributes $50 - 20 = 30$ dollars, so break-even is $6000 \\div 30 = 200$ lessons. To break even at 200 lessons with fixed costs of 7,500 dollars, each lesson must contribute $7500 \\div 200 = 37.50$ dollars, so the price is $20 + 37.50 = 57.50$ dollars. 55 dollars spreads the 1,500 dollars over the 300 forecast lessons: that keeps profit at the forecast, not the break-even quantity. 62.50 dollars raises the price by the same 25% as fixed costs; 37.50 dollars forgets the cost of each lesson.",
+          "verify": {
+            "kind": "money",
+            "truth": "20 + (6000 + 1500)/(6000/(50 - 20))",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "heading": "Limitations of break-even analysis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ines runs Saltmarsh Kayak Tours. She worked out that she breaks even at 260 places a month. How far can she trust that number? Only as far as the assumptions behind it, and each one fails in some businesses."
+        },
+        {
+          "type": "text",
+          "text": "Every unit is sold. The chart treats output and sales as the same. Bread left at closing time has costs but no revenue, so the business must make more than the chart shows."
+        },
+        {
+          "type": "text",
+          "text": "One price for every unit. TR is a straight line only if every unit sells at the same price. Bulk-buyer discounts, student prices or end-of-season sales mean the break-even quantity depends on the mix of customers."
+        },
+        {
+          "type": "text",
+          "text": "The same variable cost per unit. Bulk-buying discounts can lower it at high output, and overtime pay or rush delivery can raise it. Then TC is not a straight line either."
+        },
+        {
+          "type": "text",
+          "text": "Fixed costs stay fixed. They do only up to the business's capacity. Producing more needs another machine, van or building, so fixed costs rise in a step and the break-even quantity jumps."
+        },
+        {
+          "type": "text",
+          "text": "One product. Most businesses sell several products that share fixed costs such as rent. Any split of those costs is a judgement, and it shifts when the sales mix changes."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, contribution costing and absorption costing show two ways of handling fixed costs shared between products.",
+          "lesson": "6.13"
+        },
+        {
+          "type": "text",
+          "text": "Beyond the assumptions, break-even analysis has wider limits."
+        },
+        {
+          "type": "text",
+          "text": "Forecasts. Costs, prices and above all forecast sales are estimates. A margin of safety built on an optimistic forecast gives false comfort."
+        },
+        {
+          "type": "text",
+          "text": "One moment in time. Inflation, suppliers and rivals change costs and prices, so the chart must be redrawn after each change."
+        },
+        {
+          "type": "text",
+          "text": "Demand. Break-even says how many units must be sold, not how many customers will buy at that price, or how rivals will react."
+        },
+        {
+          "type": "text",
+          "text": "Numbers only. It leaves out quality, staff morale, the brand, ethics and sustainability, and it does not show whether money invested earns a good return."
+        },
+        {
+          "type": "text",
+          "text": "Its strengths are still real: it is quick, it gives a clear sales target, and it tests what-if changes, as you did above. Use it as a starting point, not the whole decision."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-limitations",
+          "question": "Saltmarsh Kayak Tours sells places on guided kayak trips. Adults pay 45 dollars a place and school groups pay 36 dollars. Each place costs 9 dollars in snacks, insurance and wetsuit cleaning. Fixed costs are 9,360 dollars a month, and Ines worked out a break-even quantity of 260 places using the adult price. In summer she hires four extra kayaks for 1,200 dollars a month. Explain two limitations of break-even analysis for Saltmarsh. [4]",
+          "steps": [
+            "Group places: $36 - 9 = 27$ dollars contribution, so $9360 \\div 27 = 346.7$, which rounds up to 347 places.",
+            "Summer: fixed costs $9360 + 1200 = 10{,}560$ dollars, and $10560 \\div 36 = 293.3$, which rounds up to 294 places.",
+            "Each limitation earns 1 mark for the assumption and 1 for its effect on Saltmarsh, with these figures."
+          ],
+          "answer": "First, break-even analysis assumes one selling price. [1] Saltmarsh charges school groups 36 dollars, so a group place contributes only 27 dollars against 36 for an adult; if every place went to a group, Saltmarsh would need 347 places, not 260. [1] Second, it assumes fixed costs stay the same at every output. [1] When Ines hires four extra kayaks in summer, fixed costs rise by 1,200 dollars to 10,560 dollars a month, so even at the adult price she needs 294 places to break even. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "single price assumption fails (group places contribute 27 dollars, up to 347 places needed); fixed costs not fixed (extra kayaks add 1,200 dollars, 294 places needed)",
+            "requires": [
+              "one selling price",
+              "27 dollars",
+              "347",
+              "fixed costs stay the same",
+              "1,200 dollars",
+              "294"
+            ],
+            "forbids": [
+              "fixed costs fall",
+              "break-even quantity falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-assumption",
+          "prompt": "A printing firm pays its staff one and a half times the normal hourly rate for any work above 2,000 leaflets a day. Which assumption of break-even analysis does this break?",
+          "hint": "Ask which cost changes for each leaflet printed above 2,000.",
+          "options": [
+            {
+              "text": "each leaflet has the same variable cost at every level of output",
+              "correct": true
+            },
+            {
+              "text": "each leaflet sells at the same price at every level of output",
+              "correct": false
+            },
+            {
+              "text": "the fixed costs stay the same at every level of output",
+              "correct": false
+            },
+            {
+              "text": "every leaflet the firm prints is sold to a customer",
+              "correct": false
+            }
+          ],
+          "explain": "Overtime makes each leaflet above 2,000 cost more in wages, so variable cost per unit rises and TC bends upwards. Price, fixed costs and sales are untouched.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each leaflet has the same variable cost at every level of output"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Dunmore Couriers delivers parcels with three vans. Its monthly figures:"
+        },
+        {
+          "type": "check",
+          "id": "check-stepped-fixed-costs",
+          "prompt": "Using the table, calculate Dunmore's break-even quantity, in parcels a month. $\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Price per parcel (\\$)} & 9 \\\\ \\text{Variable cost per parcel (\\$)} & 4 \\\\ \\text{Fixed costs with three vans, per month (\\$)} & 11{,}000 \\\\ \\text{Extra fixed costs for a fourth van, per month (\\$)} & 1{,}800 \\\\ \\text{Parcels one van can carry, per month} & 700 \\end{array}$",
+          "hint": "Check any answer against what the vans can actually carry.",
+          "answer": {
+            "value": 2560,
+            "tolerance": 0
+          },
+          "explain": "With three vans, $11000 \\div (9 - 4) = 2200$ parcels, but three vans carry only $3 \\times 700 = 2100$. A fourth van takes fixed costs to $12{,}800$ dollars, so break-even is $12800 \\div 5 = 2560$ parcels, within the four vans' 2,800. 2,200 ignores the step.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(11000 + 1800)/(9 - 4)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-explain-limitation-marks",
+          "prompt": "Larch Street Fish Bar fries 400 portions of fish a week and throws away about 40 unsold at closing time. Its manager used break-even analysis to set a target of 320 portions a week. Which answer would earn both marks for 'Explain one limitation of break-even analysis for the fish bar' [2]?",
+          "hint": "Two marks need the limitation and why it matters for this business.",
+          "options": [
+            {
+              "text": "It assumes every portion is sold, but the fish bar throws away about 40 of its 400 portions a week, which cost money and earn nothing, so it must fry more than its break-even number.",
+              "correct": true
+            },
+            {
+              "text": "It assumes all output is sold, which is often unrealistic because many businesses are left with food or stock that they have to throw away or sell off cheaply.",
+              "correct": false
+            },
+            {
+              "text": "It assumes every portion is sold, but the fish bar throws away about 40 of its 400 portions a week, so its fixed costs are more than the manager's figures show.",
+              "correct": false
+            },
+            {
+              "text": "The fish bar throws away about 40 of its 400 portions a week, so the manager's target of 320 portions a week, worked out with break-even analysis, may well be wrong.",
+              "correct": false
+            }
+          ],
+          "explain": "The key names the assumption and uses the fish bar's figures to show its effect. The generic answer never mentions the fish bar; wasted portions raise the cost of each portion sold, not the fixed costs; the last answer uses the case without naming the assumption.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It assumes every portion is sold, but the fish bar throws away about 40 of its 400 portions a week, which cost money and earn nothing, so it must fry more than its break-even number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a question asks how far break-even results should guide a decision, weigh them against these points."
+        },
+        {
+          "type": "text",
+          "text": "1. Recalculate, don't assume. Work out break-even, the margin of safety and profit after each likely change. A plan that a small cost rise pushes into loss is risky."
+        },
+        {
+          "type": "text",
+          "text": "2. The data. Who made the forecast, and how? A survey of loyal customers, one year's figures or a supplier's quote can all be wrong."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A decision tree ({{lesson:6.5}}) weighs the chances of high and low sales. SWOT and STEEPLE ({{lesson:6.1}}) test the forecast against the market. Investment appraisal ({{lesson:3.12}}) shows whether money invested earns a good return."
+        },
+        {
+          "type": "text",
+          "text": "A student analyses a price rise at Dalby Preserves, which sells jars of jam:"
+        },
+        {
+          "type": "check",
+          "id": "check-flaw-price-rise",
+          "prompt": "The student writes: \"The price rise cuts Dalby's break-even quantity, so Dalby will definitely make more profit.\" Using the table, what is the main flaw? $\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Price per jar (\\$)} & 6 & 7 \\\\ \\text{Break-even quantity (jars)} & 1{,}500 & 1{,}200 \\end{array}$",
+          "hint": "Ask what the break-even calculation takes as given about customers.",
+          "options": [
+            {
+              "text": "it assumes the number of jars sold stays the same after the rise",
+              "correct": true
+            },
+            {
+              "text": "the break-even quantity should rise, not fall, when the price rises",
+              "correct": false
+            },
+            {
+              "text": "a price rise changes the fixed costs, so both figures are wrong",
+              "correct": false
+            },
+            {
+              "text": "profit depends on the break-even quantity, not on the number sold",
+              "correct": false
+            }
+          ],
+          "explain": "The figures are right: a higher price raises the contribution per jar, so fewer jars cover the fixed costs. But profit depends on how many jars Dalby sells, and customers may buy fewer at 7 dollars.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it assumes the number of jars sold stays the same after the rise"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-canned-cider",
+          "question": "Hollis Cider makes bottled cider from local apples and is considering a canned line. Each can would sell to shops for 2.50 dollars; apples, can and label would cost 1.10 dollars. A leased canning machine and one extra worker would add 28,000 dollars of fixed costs a year. Tastings at three farm shops suggest first-year sales of 26,000 cans, and the shops expect the cans to replace sales of about 3,000 of Hollis's bottles a year, each of which contributes 1.80 dollars. The line would share Hollis's existing warehouse, and a supermarket chain wants a lower price on large orders. The owners want the line to earn at least 6,000 dollars in its first year. To what extent can break-even analysis support Hollis's decision to launch canned cider? [10]",
+          "steps": [
+            "Plan. Contribution 2.50 − 1.10 = 1.40 dollars; break-even 28,000 ÷ 1.40 = 20,000 cans; margin of safety 6,000 cans (about 23% of forecast); profit at forecast 26,000 × 1.40 − 28,000 = 8,400 dollars; [[target-profit-output|target profit output]] (28,000 + 6,000) ÷ 1.40 = 24,286 cans. Lost bottles: 3,000 × 1.80 = 5,400 dollars of contribution, so Hollis as a whole gains only 8,400 − 5,400 = 3,000 dollars. Limits: the farm-shop forecast, the lost bottle sales, the supermarket discount, the shared warehouse left out of fixed costs. (9–10: relevant tools used accurately.)",
+            "Paragraph. Break-even analysis gives Hollis a clear target: 20,000 cans a year cover the 28,000 dollars of new fixed costs, and the forecast of 26,000 cans gives a margin of safety of 6,000 cans and a profit of 8,400 dollars, above the owners' aim. However, the analysis looks at the canned line alone. If cans replace about 3,000 bottles a year, Hollis loses 5,400 dollars of bottle contribution, so the business as a whole gains only 3,000 dollars, half the owners' aim. The supermarket's lower price would also break the single-price assumption: the more Hollis sells to the chain, the higher its true break-even quantity. The forecast also comes only from tastings at farm shops, whose visitors already seek out local cider. (9–10: stimulus integrated, arguments substantiated and balanced, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion: break-even analysis supports Hollis's decision only as a starting point. It shows the canned line can pay its way at the forecast, with a margin of safety of 6,000 cans, but it ignores the bottle sales the cans would replace, which cut the gain to 3,000 dollars, and it rests on a farm-shop forecast and a single price the supermarket wants to cut. Before launching, Hollis should test demand beyond the farm shops, check how many bottle buyers would switch, and rerun the figures at the supermarket's price. (9–10: clear focus on the demands of the question, with a justified judgement.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "break-even is a starting point only: 20,000 cans to break even, margin of safety 6,000 at the forecast, but lost bottle sales cut the gain to 3,000 dollars, and the farm-shop forecast and the supermarket's lower price limit it; test demand and rerun the figures",
+            "requires": [
+              "Conclusion",
+              "starting point",
+              "margin of safety",
+              "forecast",
+              [
+                "bottle sales",
+                "bottle buyers"
+              ],
+              [
+                "supermarket's price",
+                "supermarket wants to cut"
+              ],
+              "9–10"
+            ],
+            "forbids": [
+              "break-even analysis proves",
+              "certain to make a profit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Effects of a change, sales unchanged: a price rise raises contribution per unit, so the break-even quantity falls and the margin of safety and profit rise. A rise in variable cost per unit (lower contribution) or in fixed costs (same contribution) raises the break-even quantity and cuts the margin of safety and profit. Falls work the other way."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{new break-even quantity} = \\dfrac{\\text{new FC}}{\\text{new } P - \\text{new AVC}}, \\quad \\text{change in profit} = Q \\times \\text{change in } (P - \\text{AVC}) - \\text{change in FC} \\\\ \\text{FC: fixed costs; } P\\text{: price; AVC: variable cost per unit; } Q\\text{: sales, assumed unchanged; round the quantity up}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: break-even chart with costs and revenue in dollars against output in units. A price change pivots TR about the origin. A change in variable cost per unit pivots TC about its start at the fixed-cost level. A change in fixed costs shifts FC and TC up or down in parallel. The break-even point moves to where TR and TC now cross."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limitations: break-even assumes every unit is sold, one price, the same variable cost per unit, and fixed costs that stay fixed within capacity, for one product at one moment in time. It relies on forecasts and ignores demand, rivals and qualitative factors, so it is a starting point for a decision."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing a rise in variable cost per unit as a parallel shift of TC. A parallel shift is a fixed-cost change; a variable-cost rise makes TC steeper from the same starting point.",
+    "Assuming a price rise must raise profit. It does only if sales do not fall too far, so say what may happen to demand.",
+    "Listing limitations in a 10-mark answer without the case. The May 2026 mark scheme capped a list of limitations with little development or application at 4 marks."
+  ],
+  "examTips": [
+    "\"Calculate the new break-even quantity\" [2] on Paper 2: write the new price or cost, the new contribution per unit and the division, then the answer with its unit. One mark is for the working, one for the answer.",
+    "\"Comment on the effect\" of a change on the break-even quantity [2]: one mark for the direction (it rises or falls), one for why, usually that the contribution per unit has changed.",
+    "A 10-mark question on the limitations of break-even analysis wants each limitation tied to the case's figures; the May 2026 mark scheme kept generic theory out of the top markbands. End with a judgement, such as a useful starting point but not the whole decision. Technique: {{lesson:7.1}}."
+  ],
+  "readingMinutes": 32
+}

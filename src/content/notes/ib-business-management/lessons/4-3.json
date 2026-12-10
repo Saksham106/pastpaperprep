@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "4.3",
+  "slug": "sales-forecasting",
+  "title": "Sales forecasting (HL)",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "[[sales-forecasting|Sales forecasting]] predicts how much a business will sell, often by extending a past trend. Every department plans with the forecast, so it lowers risk. But it assumes the past carries on, and it gets less reliable the further ahead it looks. HL Paper 2 asks you to explain and discuss both sides using the case.",
+  "goals": [
+    {
+      "text": "Define [[sales-forecasting|sales forecasting]] and explain how a forecast is made by extending a past trend.",
+      "bullets": [
+        "4.3.1"
+      ]
+    },
+    {
+      "text": "Forecast sales from an average change or an average growth rate, and work back from a forecast to past sales.",
+      "bullets": [
+        "4.3.1"
+      ]
+    },
+    {
+      "text": "Explain the benefits of sales forecasting for a business, applied to its case.",
+      "bullets": [
+        "4.3.1"
+      ]
+    },
+    {
+      "text": "Explain the limitations of sales forecasting, including why a forecast further ahead is less reliable.",
+      "bullets": [
+        "4.3.1"
+      ]
+    },
+    {
+      "text": "Discuss whether a business should rely on a sales forecast for a decision.",
+      "bullets": [
+        "4.3.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sales forecasting benefits and limitations",
+    "how to forecast sales from a trend",
+    "extrapolation sales forecast",
+    "limitations of sales forecasts",
+    "advantages of sales forecasting"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-percent-rise",
+      "prompt": "A bakery sold 160 cakes in March and 184 in April. By what percentage did its sales rise?",
+      "hint": "Find the size of the rise, then compare it with one of the two months.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "The rise is $184 - 160 = 24$ cakes, and $24 \\div 160 \\times 100 = 15\\%$. Dividing by April's 184 gives about 13.0%: compare with the earlier figure. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(184-160)/160*100",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-primary-research",
+      "prompt": "A toy maker asks 500 parents how many board games they plan to buy next year. Which kind of research is this?",
+      "hint": "Ask who collected the data, and for what purpose.",
+      "options": [
+        {
+          "text": "primary, quantitative research",
+          "correct": true
+        },
+        {
+          "text": "secondary, quantitative research",
+          "correct": false
+        },
+        {
+          "text": "primary, qualitative research",
+          "correct": false
+        },
+        {
+          "text": "secondary, qualitative research",
+          "correct": false
+        }
+      ],
+      "explain": "The toy maker collects the answers itself, so it is [[primary-research|primary research]], and the answers are numbers of games, so it is quantitative. Data from people outside the firm are still primary when the firm gathers them. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "primary, quantitative research"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "trends",
+      "heading": "Forecasting from past trends",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mirabel Tiles makes ceramic floor tiles in Country V. Before it orders next year's clay and decides whether to hire, it needs one number: how many boxes will it sell?"
+        },
+        {
+          "type": "definition",
+          "term": "sales forecasting",
+          "statement": "Predicting a business's future sales, by volume or by value, over a set period, from past sales data, customer research or managers' judgement. The forecast is used to plan production, staffing, stock and finance.",
+          "plain": "An informed estimate of how much you will sell, used to plan ahead."
+        },
+        {
+          "type": "text",
+          "text": "The commonest method uses the past. Sales over time follow a trend, their general direction. Extending that trend beyond the last known figure is [[extrapolation|extrapolation]]. It assumes the conditions behind past sales carry on."
+        },
+        {
+          "type": "text",
+          "text": "Two quick ways to extend a trend. 1. Average change: work out how much sales changed per year on average, then add that amount for each year ahead."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Average change per year} = \\dfrac{\\text{latest sales} - \\text{earliest sales}}{\\text{number of years between them}}"
+        },
+        {
+          "type": "text",
+          "text": "2. Average growth rate: if sales grow by $g\\%$ a year, multiply by $\\left(1 + \\tfrac{g}{100}\\right)$ once for each year ahead. Neither formula is on the formulae sheet, so learn both."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Forecast after } n \\text{ years} = \\text{current sales} \\times \\left(1 + \\dfrac{g}{100}\\right)^{n}"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r|r} \\text{Year} & 2021 & 2022 & 2023 & 2024 & 2025 \\\\ \\hline \\text{Mirabel's sales (000 boxes)} & 40 & 44 & 47 & 52 & 55 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-mirabel-average-change",
+          "question": "Using the table, forecast Mirabel's sales for 2027 by extending the average change per year. [3]",
+          "steps": [
+            "Total change from 2021 to 2025: $55 - 40 = 15$ thousand boxes.",
+            "Count the gaps between years, not the years listed: 2021 to 2025 is 4 years. Average change $= 15 \\div 4 = 3.75$ thousand boxes a year.",
+            "2027 is two years after 2025: $55 + 2 \\times 3.75 = 62.5$ thousand boxes.",
+            "Check year by year: $55 + 3.75 = 58.75$ for 2026, and $58.75 + 3.75 = 62.5$ for 2027, which is 62,500 boxes."
+          ],
+          "answer": "$\\text{Forecast sales for 2027} = 62.5\\text{ thousand boxes}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "55+(2027-2025)*Rational(55-40,2025-2021)"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "4-3-mirabel-trend",
+          "alt": "Line graph of Mirabel Tiles' sales in thousands of boxes, axis running from 0 to 70 and numbered every 10 up to 50, against the year, marked 2021 to 2027. Actual sales are dots joined by a solid line: 40 in 2021, 44 in 2022, 47 in 2023, 52 in 2024 and 55 in 2025. A dashed line, labelled trend extended, continues from 55 in 2025 at the same average rise of 3.75 a year to 2027. Its 2027 point is marked, with a dotted line across to 62.5 on the sales axis: the forecast for 2027.",
+          "caption": "Extrapolation: the dashed line carries Mirabel's average rise of 3.75 thousand boxes a year on to 2027."
+        },
+        {
+          "type": "example",
+          "id": "ex-mirabel-growth-rate",
+          "question": "Mirabel's sales revenue in 2025 was $\\$3.2$m. Its managers expect revenue to grow by 5% a year. Forecast its sales revenue for 2027. [2]",
+          "steps": [
+            "2026: $3{,}200{,}000 \\times 1.05 = \\$3{,}360{,}000$.",
+            "2027: $3{,}360{,}000 \\times 1.05 = \\$3{,}528{,}000$. In one line, $3{,}200{,}000 \\times 1.05^{2}$.",
+            "Not 10% in total: the second year's 5% is of the larger 2026 figure. Adding 10% gives $\\$3{,}520{,}000$, which is $\\$8{,}000$ too low."
+          ],
+          "answer": "$\\text{Forecast revenue for 2027} = \\$3{,}528{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "3200000*(1+Rational(5,100))**2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Trends aren't the only basis. A forecast can also come from [[market-research|market research]], such as asking customers what they plan to buy, or from the judgement of sales staff and experts. A [[line-of-best-fit|line of best fit]] found by [[simple-linear-regression|simple linear regression]] is a more careful way to find a trend: see {{lesson:6.14}}."
+        },
+        {
+          "type": "check",
+          "id": "check-bookings-forecast",
+          "prompt": "A bike-hire firm in Country R recorded these yearly bookings. $\\begin{array}{l|r|r|r|r} \\text{Year} & 2020 & 2021 & 2022 & 2023 \\\\ \\hline \\text{Bookings} & 1{,}200 & 1{,}290 & 1{,}440 & 1{,}560 \\end{array}$ Using the average change per year, forecast its bookings for 2026.",
+          "hint": "Find the average yearly change, then count how many years ahead 2026 is.",
+          "answer": {
+            "value": 1920,
+            "tolerance": 0
+          },
+          "explain": "Average change $= (1{,}560 - 1{,}200) \\div 3 = 120$ bookings a year, and 2026 is three years after 2023: $1{,}560 + 3 \\times 120 = 1{,}920$. Dividing by 4, the number of years listed, gives 90 a year and 1,830.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1560+(2026-2023)*Rational(1560-1200,2023-2020)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-reverse",
+          "prompt": "Vantor Coffee forecasts sales revenue of $\\$2{,}704{,}000$ for 2027. The forecast assumes revenue grows by 4% a year from its 2025 figure. What was its sales revenue in 2025, in dollars?",
+          "hint": "Write the forecast as the 2025 figure times the growth factor for each year, then undo it.",
+          "answer": {
+            "value": 2500000,
+            "tolerance": 0
+          },
+          "explain": "$2025\\text{ revenue} \\times 1.04^{2} = 2{,}704{,}000$, so 2025 revenue $= 2{,}704{,}000 \\div 1.0816 = 2{,}500{,}000$ dollars. Dividing by 1.08 gives about 2,503,704, and taking 8% off gives 2,487,680: both treat the growth as simple.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2704000/(1+Rational(4,100))**2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "benefits",
+      "heading": "Benefits of sales forecasting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mirabel forecasts 62,500 boxes for 2027, 7,500 more than it sold in 2025. Its kiln can fire at most 60,000 boxes a year. Every department now has a number to plan with, instead of a guess."
+        },
+        {
+          "type": "text",
+          "text": "1. Production and capacity. Operations know how much to make, and when output will hit the limit of its capacity, so new machines can be ordered in time."
+        },
+        {
+          "type": "text",
+          "text": "2. Staffing. [[workforce-planning|Workforce planning]] can recruit and train staff before demand arrives, not in a rush once orders pile up."
+        },
+        {
+          "type": "text",
+          "text": "3. Stock and purchasing. Materials are bought to match expected sales, so there are fewer stock-outs and less unsold stock."
+        },
+        {
+          "type": "text",
+          "text": "4. Finance. Forecast sales are the starting point of the [[cash-flow-forecast|cash-flow forecast]] and of [[budget|budgets]], so the business sees early when it will need finance. Comparing actual sales with the forecast gives a [[variance|variance]] to investigate."
+        },
+        {
+          "type": "text",
+          "text": "5. Targets and marketing. The sales team gets realistic targets, and marketing can time promotions for weak periods."
+        },
+        {
+          "type": "text",
+          "text": "6. Strategy and lenders. A forecast supports decisions to grow, enter or leave a market, and backs a loan request or a [[business-plan|business plan]]."
+        },
+        {
+          "type": "text",
+          "text": "Together these lower risk: decisions rest on evidence, not hope. The benefit is largest in a steady market, where the trend is likely to hold."
+        },
+        {
+          "type": "example",
+          "id": "ex-mirabel-benefit",
+          "question": "Explain one benefit of sales forecasting for Mirabel Tiles. [2]",
+          "steps": [
+            "Name the benefit [1], then tie it to Mirabel's own numbers [1]. A benefit with no link to the case earns 1 mark."
+          ],
+          "answer": "Sales forecasting helps Mirabel plan its production capacity ahead [1]. Its forecast of 62,500 boxes for 2027 is above the 60,000 boxes its kiln can fire, so it knows it must add capacity or buy in tiles before 2027 rather than turn orders away [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plan capacity ahead; forecast 62,500 boxes for 2027 exceeds the kiln's 60,000, so add capacity or buy in tiles before 2027",
+            "requires": [
+              "plan",
+              "62,500",
+              "60,000",
+              [
+                "before 2027"
+              ]
+            ],
+            "forbids": [
+              "the forecast guarantees",
+              "sales will fall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-capacity-year",
+          "prompt": "Aldgrove Glassworks makes and sells bottles. $\\begin{array}{l|r} \\text{Monthly sales, 2025} & 8{,}000 \\text{ bottles} \\\\ \\text{Furnace capacity} & 10{,}000 \\text{ bottles a month} \\\\ \\text{Forecast growth in sales} & 8\\% \\text{ a year} \\end{array}$ In which year will forecast monthly sales first exceed the furnace's capacity?",
+          "hint": "Apply the growth rate one year at a time, each year to the figure before.",
+          "options": [
+            {
+              "text": "during 2027",
+              "correct": false
+            },
+            {
+              "text": "during 2028",
+              "correct": true
+            },
+            {
+              "text": "during 2029",
+              "correct": false
+            }
+          ],
+          "explain": "Growing 8% a year: 8,640 in 2026, about 9,331 in 2027 and about 10,078 in 2028, the first figure above 10,000. Adding 640 a year (8% of 2025 only) reaches 9,920 in 2028, so it points to 2029. Counting 2025 as the first year of growth gives 2027.",
+          "verify": {
+            "kind": "choice",
+            "truth": "during 2028"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Brisa Boat Tours runs harbour trips in Country S. Its forecast shows July bookings 40% above May's. A new skipper needs three weeks of training."
+        },
+        {
+          "type": "check",
+          "id": "check-benefit-answer",
+          "prompt": "A question asks: \"Explain one benefit of sales forecasting for Brisa. [2]\" Which answer would earn both marks?",
+          "hint": "A 2-mark explain needs a benefit, developed with a fact from the case.",
+          "options": [
+            {
+              "text": "Brisa's forecast lets it recruit skippers in May and train them for three weeks before the 40% rise in July.",
+              "correct": true
+            },
+            {
+              "text": "A forecast lets a business plan the staff it needs, so it is not short of workers when demand rises.",
+              "correct": false
+            },
+            {
+              "text": "Brisa's forecast shows July bookings 40% above May's, so its sales are expected to rise in summer.",
+              "correct": false
+            },
+            {
+              "text": "Brisa's forecast may be wrong if bad weather in July keeps tourists away from the harbour.",
+              "correct": false
+            }
+          ],
+          "explain": "The key names a benefit, planning staff, and develops it with Brisa's training time and the 40% rise. The general answer earns 1 mark; repeating the forecast states no benefit; bad weather is a limitation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Brisa's forecast lets it recruit skippers in May and train them for three weeks before the 40% rise in July."
+          }
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "heading": "Limitations of sales forecasting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pelham Prints sold more wall calendars every year from 2018 to 2023, so its trend forecast for 2024 showed another rise. Instead, sales fell by 30% as buyers moved to calendar apps."
+        },
+        {
+          "type": "text",
+          "text": "1. It assumes the past carries on. A trend breaks when something changes: a new rival, new tastes or technology, a recession, a new tax or law. [[steeple-analysis|STEEPLE analysis]] ({{lesson:6.1}}) lists what could change."
+        },
+        {
+          "type": "text",
+          "text": "2. The further ahead, the less reliable. Each extra year of extrapolation gives conditions more time to change. A forecast for next year is more reliable than one for five years ahead."
+        },
+        {
+          "type": "text",
+          "text": "3. Too little or unusual data. A new product has no sales history, two years can't show a trend, and one unusual year, such as a strike, bends it."
+        },
+        {
+          "type": "text",
+          "text": "4. Yearly figures hide swings within the year. A yearly forecast doesn't show seasonal peaks, so on its own it can't plan monthly staff or stock."
+        },
+        {
+          "type": "text",
+          "text": "5. Judgement can be biased. Sales staff may forecast low so that their targets are easy; managers keen on a project may forecast high."
+        },
+        {
+          "type": "text",
+          "text": "6. Cost and false certainty. Gathering data takes time and money, and one precise number can look like a fact."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a forecast accurate because it uses past data. The past figures can be exact and the forecast still wrong, because it assumes the trend continues. Say what could break it."
+        },
+        {
+          "type": "text",
+          "text": "Dunstan Pools builds garden swimming pools in Country N. In 2025 the government announced that, because of water shortages, every new private pool will need a costly water licence from 2027. $\\begin{array}{l|r|r|r|r|r|r} \\text{Year} & 2022 & 2023 & 2024 & 2025 & 2026 & 2027 \\\\ \\hline \\text{Pools built} & 300 & 420 & 540 & 660 & 780^{*} & 900^{*} \\end{array}$ The figures marked * are Dunstan's trend forecast."
+        },
+        {
+          "type": "example",
+          "id": "ex-calloway-benefit-limitation",
+          "question": "Using the table, explain one benefit and one limitation of sales forecasting for Dunstan Pools. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each side [1], then develop it with the table's figures [1].",
+            "Check the forecast first: pools built rose by 120 every year, and $660 + 120 = 780$, $780 + 120 = 900$."
+          ],
+          "answer": "Benefit. A forecast helps Dunstan plan how many pool builders it needs [1]. Pools built rose by exactly 120 a year, from 300 in 2022 to 660 in 2025, so it can expect about 780 in 2026 and recruit and train builders in advance [1]. Limitation. A trend forecast assumes the conditions behind past sales continue [1]. From 2027 every new pool needs a costly water licence, so demand may stop growing or fall, and the 900 pools forecast for 2027 may be far too high [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefit: plan builders, rise of 120 a year to 780 in 2026; limitation: assumes conditions continue, a costly water licence from 2027 so 900 may be too high",
+            "requires": [
+              "builders",
+              "120 a year",
+              "780",
+              "water licence",
+              "900"
+            ],
+            "forbids": [
+              "the forecast is certain",
+              "pools built have fallen",
+              "too low"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seasonal-limit",
+          "prompt": "Dunmore Ice Cream's yearly sales rose steadily, so it forecast sales of 120,000 tubs for 2026 and planned to make 10,000 tubs every month. In July it ran out of stock; in January it had tubs left unsold. Which limitation of its forecast does this show?",
+          "hint": "Compare the period the forecast covers with the period the plan needed.",
+          "options": [
+            {
+              "text": "a yearly forecast hides the seasonal peaks and troughs in sales",
+              "correct": true
+            },
+            {
+              "text": "the forecast extends the trend too many years beyond the data",
+              "correct": false
+            },
+            {
+              "text": "the trend rests on too few years of past sales data",
+              "correct": false
+            },
+            {
+              "text": "managers' judgement pushed the forecast too high",
+              "correct": false
+            }
+          ],
+          "explain": "The yearly total may be right, but splitting it evenly ignores the summer peak and winter trough. The forecast is one year ahead, nothing suggests short data, and running out in July shows demand above plan, not a forecast pushed too high.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a yearly forecast hides the seasonal peaks and troughs in sales"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reliability-compare",
+          "prompt": "A business has four sales forecasts. $\\begin{array}{l|c|c|l} \\text{Forecast} & \\text{Years of past data} & \\text{Years ahead} & \\text{Known changes} \\\\ \\hline \\text{A} & 12 & 5 & \\text{none} \\\\ \\text{B} & 6 & 1 & \\text{none} \\\\ \\text{C} & 6 & 1 & \\text{packaging law starts next year} \\\\ \\text{D} & 2 & 1 & \\text{none} \\end{array}$ Which forecast is likely to be the most reliable?",
+          "hint": "Weigh all three columns, not just the amount of data.",
+          "options": [
+            {
+              "text": "Forecast A",
+              "correct": false
+            },
+            {
+              "text": "Forecast B",
+              "correct": true
+            },
+            {
+              "text": "Forecast C",
+              "correct": false
+            },
+            {
+              "text": "Forecast D",
+              "correct": false
+            }
+          ],
+          "explain": "B looks one year ahead, from six years of data, with no known change. A has the most data but extrapolates five years, giving conditions longer to change. C faces a new law that may break the trend, and D's two years can't show a trend.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Forecast B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whether a business should rely on a forecast depends on these points."
+        },
+        {
+          "type": "text",
+          "text": "1. How far ahead, and how steady the past data are. A short forecast from a long, smooth record deserves more trust."
+        },
+        {
+          "type": "text",
+          "text": "2. What could change. Rivals, tastes, the economy and the law can all break a trend; a STEEPLE scan shows which matter here."
+        },
+        {
+          "type": "text",
+          "text": "3. The cost of being wrong. A forecast behind a long lease or a new factory needs more checking than one behind a month's stock."
+        },
+        {
+          "type": "text",
+          "text": "4. How it was made. When a trend, market research and the sales team's view agree, the forecast is more reliable."
+        },
+        {
+          "type": "text",
+          "text": "5. Keeping it up to date. Compare actual sales with the forecast every month (variances, {{lesson:3.14}}), and plan for the case where it is wrong ([[contingency-planning|contingency planning]], {{lesson:5.8}})."
+        },
+        {
+          "type": "text",
+          "text": "6. Ethics and sustainability. An over-optimistic forecast can mean overproduction and waste, or staff hired and later made redundant."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: simple linear regression ({{lesson:6.14}}) finds the trend from every data point, not just the first and last. A [[decision-tree|decision tree]] ({{lesson:6.5}}) puts probabilities on high and low sales instead of relying on one figure."
+        },
+        {
+          "type": "check",
+          "id": "check-forecast-growth-flaw",
+          "prompt": "Corvane Umbrellas' owner forecasts sales growing by 8% a year until 2030 and wants to rent a warehouse twice the size of the current one. $\\begin{array}{l|r|r|r|r} \\text{Year} & 2022 & 2023 & 2024 & 2025 \\\\ \\hline \\text{Umbrellas sold} & 20{,}000 & 21{,}600 & 22{,}680 & 23{,}134 \\end{array}$ Which conclusion about the forecast do the data support?",
+          "hint": "Work out each year's percentage change, then compare it with the rate the forecast uses.",
+          "options": [
+            {
+              "text": "the forecast can be trusted, as it rests on four years of actual sales",
+              "correct": false
+            },
+            {
+              "text": "yearly sales growth has slowed, but the forecast keeps the fastest past rate",
+              "correct": true
+            },
+            {
+              "text": "sales rose by a similar amount each year, so the trend is safe to extend",
+              "correct": false
+            },
+            {
+              "text": "the forecast is cautious, as sales have risen in every year",
+              "correct": false
+            }
+          ],
+          "explain": "Growth was $1{,}600 \\div 20{,}000 = 8.0\\%$ in 2023, $1{,}080 \\div 21{,}600 = 5.0\\%$ in 2024 and $454 \\div 22{,}680 \\approx 2.0\\%$ in 2025. Sales still rise, but more slowly each year, so 8% a year to 2030 repeats the best year, not the trend. Exact past figures don't make a forecast right, the yearly rises shrink from 1,600 to 454, and rising sales don't make an 8% forecast cautious.",
+          "verify": {
+            "kind": "choice",
+            "truth": "yearly sales growth has slowed, but the forecast keeps the fastest past rate"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Back to Mirabel Tiles. Its clay supplier offers a 10% discount, from $\\$5.00$ to $\\$4.50$ of clay per box of tiles, if Mirabel signs a three-year contract for 2026 to 2028. Mirabel must pay for clay for at least 58,000 boxes a year, even in a year when it needs less. About half of Mirabel's tiles go into new homes."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r} \\text{Mirabel (000 boxes)} & 2025 & 2026 & 2027 & 2028 \\\\ \\hline \\text{Sales (2025 actual, then forecast)} & 55 & 58.75 & 62.5 & 66.25 \\\\ \\text{Contract minimum} & - & 58 & 58 & 58 \\end{array}$ $\\begin{array}{l|r|r|r} \\text{Country V} & 2023 & 2024 & 2025 \\\\ \\hline \\text{New-home building permits} & 24{,}000 & 22{,}200 & 19{,}800 \\\\ \\text{New floors laid in vinyl or wood (\\%)} & 24 & 27 & 31 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-mirabel-clay",
+          "question": "Discuss whether Mirabel Tiles should rely on its sales forecast when deciding whether to sign the three-year clay contract. [10]",
+          "steps": [
+            "Plan. For relying on it: sales rose every year, 40,000 to 55,000 boxes; the 2026 forecast of 58,750 boxes is already above the 58,000 minimum and keeps rising; the discount saves 29,000 dollars a year on the minimum alone. Against: half its tiles go into new homes, and building permits are falling; more new floors are vinyl or wood; the contract runs to 2028, three years beyond the data. Limits: five years of sales data, no figures on how many of Country V's new floors use Mirabel's tiles. (9–10 band: both sides, with the case's data and its limits.)",
+            "Working: saving on the minimum alone $= 58{,}000 \\times (\\$5.00 - \\$4.50) = \\$29{,}000$ a year. If sales stay at 55,000 boxes, it pays for 3,000 boxes of clay it doesn't need, $3{,}000 \\times \\$4.50 = \\$13{,}500$, against a saving of $55{,}000 \\times \\$0.50 = \\$27{,}500$, so it is still $\\$14{,}000$ ahead. The two are equal at $0.50 \\times 52{,}200 = 4.50 \\times (58{,}000 - 52{,}200) = 26{,}100$, so below 52,200 boxes, 2,800 under 2025's sales, the contract costs more than it saves. Permits fell by $(24{,}000 - 19{,}800) \\div 24{,}000 \\times 100 = 17.5\\%$.",
+            "Paragraph (against relying on it). The forecast extends a trend that the case data suggest may break. It assumes 2026 to 2028 look like 2021 to 2025, yet about half of Mirabel's tiles go into new homes, and new-home building permits in Country V fell 17.5% from 2023 to 2025. Tiles are laid near the end of a build, so that fall may not have reached Mirabel's sales yet. If its new-home sales, about 27,500 boxes, fell by the same 17.5%, Mirabel would lose about 4,800 boxes, taking sales to about 50,200, below the 52,200 boxes at which the contract starts to cost more than it saves. The share of new floors laid in vinyl or wood also rose from 24% to 31%, a change in taste that a trend of past tile sales can't show. (9–10 band: an argument substantiated with the case's figures.)"
+          ],
+          "answer": "Judgement: Mirabel should use the forecast but not rely on it alone for a three-year commitment. Even if sales stay at 55,000 boxes the contract saves 14,000 dollars a year, so the risk is only that sales fall below 52,200 boxes, 2,800 under 2025. But falling permits and the move to vinyl and wooden floors are exactly the changes a trend misses. Mirabel should ask for a lower minimum or a one-year contract first, commit to three years only if sales keep rising even as permits fall, and compare actual sales with the forecast each quarter. The forecast rests on five years of data and is least reliable for 2028, the contract's last year. (9–10 band: a justified conclusion that answers the question and notes the data's limits.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "use but don't rely on it alone; still 14,000 dollars ahead at 55,000 boxes, loses below 52,200; permits falling and a move to vinyl or wood break the trend; five years of data, 2028 least reliable",
+            "requires": [
+              "Judgement",
+              "not rely on it alone",
+              "14,000",
+              "52,200",
+              [
+                "falling permits",
+                "permits fall"
+              ],
+              [
+                "vinyl",
+                "wooden"
+              ],
+              "five years"
+            ],
+            "forbids": [
+              "the forecast is certain",
+              "should never use the forecast",
+              "permits rise",
+              "rising permits"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Average change per year} = \\dfrac{\\text{latest sales} - \\text{earliest sales}}{\\text{number of years between them}} \\\\ \\text{forecast} = \\text{latest sales} + \\text{average change} \\times \\text{years ahead; not on the formulae sheet}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Forecast after } n \\text{ years} = \\text{current sales} \\times \\left(1 + \\dfrac{g}{100}\\right)^{n} \\\\ g = \\text{growth rate per year (\\%)},\\ n = \\text{years ahead; not on the formulae sheet}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Benefits of sales forecasting: planning production and capacity, staff, stock, cash-flow forecasts and budgets, and targets; it also supports strategy and loan requests. It lowers risk most in a steady market."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limitations: a trend forecast assumes the past carries on; it is less reliable further ahead and with little or unusual data; it misses new rivals, tastes, laws and the economy; yearly figures hide seasonal swings; judgement can be biased."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: sales (vertical axis) against years (horizontal axis); past sales drawn solid, the trend extended dashed beyond the last year. That extension is extrapolation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing the total change by the number of years listed. From 2021 to 2025 there are four yearly changes, not five, so divide by 4.",
+    "Adding growth rates: 5% a year for two years is not 10%. Multiply by 1.05 once for each year, because each year's growth is on a larger figure.",
+    "Explaining a benefit with no link to the case. The Nov 2024 scheme gave the second mark only for a benefit tied to the business's own facts (its courses and trainers).",
+    "Ignoring the table when the question points you to it. The Nov 2021 HL Paper 1 scheme gave full marks only to answers that used the table's figures."
+  ],
+  "examTips": [
+    "\"Explain one benefit (or advantage) of sales forecasting\" (Paper 2, 2 marks): the benefit [1], then applied to the case [1], such as the staff or capacity it lets this business plan.",
+    "\"Explain one benefit and one limitation\" with a table (4 marks): mark as 2 + 2, and quote the forecast's figures on both sides.",
+    "\"Discuss\" sales forecasting for a decision (Paper 2, 10 marks): benefits and limitations with the case's numbers, a weakness of the data, and a conclusion on how far to rely on the forecast.",
+    "Forecast calculations: show the average change or growth factor, and give the unit (boxes, bookings, dollars)."
+  ],
+  "readingMinutes": 26
+}

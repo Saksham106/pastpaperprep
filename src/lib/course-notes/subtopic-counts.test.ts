@@ -17,8 +17,8 @@ import type { ViewLevel } from "./types";
 
 const VIEWS: ViewLevel[] = ["base", "extension"];
 
-/** Lessons with no bank practice on purpose: IB Biology's skills lessons (no bank label fits). Any other gap fails. */
-const UNPRACTISED: Record<string, string[]> = { "ib-biology": ["5.1", "5.2", "5.3", "5.4"], "ib-economics": ["1.4", "5.1", "5.2", "5.3", "5.4"], "ib-computer-science": ["6.18", "9.1", "9.2"] };
+/** Lessons with no bank practice on purpose: IB Biology's skills lessons (no bank label fits); BM Hofstede and exam skills. Any other gap fails. */
+const UNPRACTISED: Record<string, string[]> = { "ib-biology": ["5.1", "5.2", "5.3", "5.4"], "ib-economics": ["1.4", "5.1", "5.2", "5.3", "5.4"], "ib-computer-science": ["6.18", "9.1", "9.2"], "ib-business-management": ["6.11", "7.1", "7.2", "7.3", "7.4"] };
 
 /** The generated public index (what the explorer loads in the browser), converted the way the client does. */
 function loadIndex(bank: string) {

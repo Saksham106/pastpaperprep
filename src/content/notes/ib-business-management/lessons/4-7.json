@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "4.7",
+  "slug": "price",
+  "title": "Price",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Price is the one element of the [[marketing-mix|marketing mix]] that brings money in. A business can build its price up from its costs ([[cost-plus-pricing|cost-plus pricing]]), set it low to win customers, or set it high to signal quality, depending on its costs, objectives, customers and rivals.",
+  "goals": [
+    {
+      "text": "Calculate a [[cost-plus-pricing|cost-plus]] price from a list of costs, and work back from a price to its mark-up.",
+      "bullets": [
+        "4.5.6"
+      ]
+    },
+    {
+      "text": "Explain when [[penetration-pricing|penetration pricing]] and [[premium-pricing|premium pricing]] suit a business.",
+      "bullets": [
+        "4.5.6"
+      ]
+    },
+    {
+      "text": "Distinguish a [[loss-leader|loss leader]] from [[predatory-pricing|predatory pricing]], and judge when either fits a case.",
+      "bullets": [
+        "4.5.6"
+      ]
+    },
+    {
+      "text": "Explain when [[dynamic-pricing|dynamic]] and [[competitive-pricing|competitive]] pricing suit a business, and when to price by contribution.",
+      "bullets": [
+        "4.5.7"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Calculate [[price-elasticity-of-demand|price elasticity of demand]] and use it to predict how a price change affects revenue.",
+      "bullets": [
+        "4.5.8"
+      ],
+      "level": "AHL"
+    },
+    {
+      "text": "Discuss a pricing decision using the business's costs, capacity and customers.",
+      "bullets": [
+        "4.5.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.5",
+    "3.3",
+    "4.2",
+    "4.6",
+    "5.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "cost plus pricing formula",
+    "penetration vs premium pricing",
+    "loss leader vs predatory pricing",
+    "price elasticity of demand business management",
+    "contribution pricing special order",
+    "dynamic pricing and competitive pricing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-average-cost",
+      "prompt": "A toy workshop spent $\\$18{,}000$ making 1,200 wooden toys in June. What was its [[average-cost|average cost]] per toy, in dollars?",
+      "hint": "Share the total cost equally over the output.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "$18{,}000 \\div 1{,}200 = \\$15$ per toy. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "18000/1200",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-contribution",
+      "prompt": "A dog groomer charges $\\$12$ per wash, and the [[variable-cost|variable cost]] of each wash is $\\$4.80$. What is the [[contribution-per-unit|contribution per unit]]?",
+      "hint": "Compare the price with the cost that comes with each wash.",
+      "options": [
+        {
+          "text": "$\\$7.20$",
+          "correct": true
+        },
+        {
+          "text": "$\\$16.80$",
+          "correct": false
+        },
+        {
+          "text": "$\\$2.50$",
+          "correct": false
+        }
+      ],
+      "explain": "Price minus variable cost per unit: $12 - 4.80 = \\$7.20$. Adding gives $\\$16.80$; dividing gives 2.5. Revise it in {{lesson:5.4}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "12-Rational(48,10)",
+        "dp": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost-plus",
+      "heading": "Cost-plus (mark-up) pricing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Oakmere Benches wants a price for its oak garden benches that covers every cost and leaves a profit."
+        },
+        {
+          "type": "definition",
+          "term": "cost-plus (mark-up) pricing",
+          "statement": "Setting the price by adding a mark-up, a percentage or a fixed amount, to the full cost of one unit, so that each unit sold covers its share of fixed costs and its variable cost and earns a profit.",
+          "plain": "Work out what one unit costs, then add a profit on top."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Price} = \\text{average cost per unit} \\times \\left(1 + \\dfrac{\\text{mark-up }\\%}{100}\\right)"
+        },
+        {
+          "type": "text",
+          "text": "The full cost of one unit is its [[average-cost|average cost]]: the [[fixed-cost|fixed costs]] shared over the output, plus the [[variable-cost|variable cost]] per unit. Learn both formulae: neither is on the formulae sheet."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Average cost per unit} = \\dfrac{\\text{fixed costs}}{\\text{output}} + \\text{variable cost per unit}"
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Quick to work out and easy to justify. If the costs are right and the units sell, each one makes a profit."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. It ignores rivals' prices and what customers will pay. If sales fall, each unit carries more of the fixed costs, so the price rises just when demand is weak."
+        },
+        {
+          "type": "text",
+          "text": "When it suits. Clear costs and little price competition, such as goods made to order."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Oakmere Benches: costs} & \\\\ \\hline \\text{Fittings and varnish} & \\$15 \\text{ per bench} \\\\ \\text{Insurance} & \\$800 \\text{ per month} \\\\ \\text{Rent} & \\$3{,}000 \\text{ per month} \\\\ \\text{Salaries} & \\$9{,}000 \\text{ per month} \\\\ \\text{Timber} & \\$45 \\text{ per bench} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-oakmere-price",
+          "question": "Oakmere makes and sells 400 benches a month and adds a 40% mark-up to the full cost of each bench. Using the table, calculate the price of one bench (show all your working). [3]",
+          "steps": [
+            "Sort the costs. Fixed each month: rent, salaries and insurance, $3{,}000 + 9{,}000 + 800 = \\$12{,}800$. Variable per bench: timber and fittings, $45 + 15 = \\$60$.",
+            "Share the fixed costs over the output: $12{,}800 \\div 400 = \\$32$ per bench.",
+            "Average cost per bench $= 32 + 60 = \\$92$.",
+            "Add the mark-up: $92 \\times 1.4 = \\$128.80$."
+          ],
+          "answer": "$\\text{Price per bench} = \\$128.80$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(Rational(3000+9000+800,400) + 45 + 15)*Rational(140,100)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Adding the mark-up to the variable cost alone: $\\$60 \\times 1.4 = \\$84$ leaves the rent, salaries and insurance unpaid. Cost-plus starts from the full unit cost."
+        },
+        {
+          "type": "example",
+          "id": "ex-oakmere-adv-disadv",
+          "question": "Two rival workshops sell oak benches of similar quality for about $\\$110$. Timber prices rose 20% last year. Explain one advantage and one disadvantage for Oakmere of using cost-plus pricing. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each side [1], then develop it with a fact from the case [1]."
+          ],
+          "answer": "Advantage. Each bench covers its full cost and earns a profit [1]. When timber prices rose 20% last year, Oakmere could pass the rise straight on and keep its 40% mark-up [1]. Disadvantage. Cost-plus pricing ignores what rivals charge [1]. At 128.80 dollars, Oakmere is about 17% above the 110 dollars rivals charge for similar benches, so it may sell fewer than 400 a month [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: covers full cost, passes the 20% timber rise on, keeps the 40% mark-up; disadvantage: ignores rivals, 128.80 dollars is about 17% above rivals' 110 dollars, may sell fewer than 400",
+            "requires": [
+              "full cost",
+              "timber prices rose 20%",
+              "ignores what rivals charge",
+              "110 dollars",
+              "fewer than 400"
+            ],
+            "forbids": [
+              "below the 110 dollars",
+              "cheaper than its rivals"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-markup-reverse",
+          "prompt": "A furniture maker prices its bookcase with cost-plus pricing. $\\begin{array}{l|r} \\text{Bookcase} & \\\\ \\hline \\text{Price} & \\$150 \\\\ \\text{Full unit cost} & \\$120 \\end{array}$ What mark-up does it use?",
+          "hint": "Find the profit on one unit, then compare it with the figure the mark-up is added to.",
+          "options": [
+            {
+              "text": "$25\\%$",
+              "correct": true
+            },
+            {
+              "text": "$20\\%$",
+              "correct": false
+            },
+            {
+              "text": "$125\\%$",
+              "correct": false
+            },
+            {
+              "text": "$80\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "Profit per bookcase $= 150 - 120 = \\$30$, and $30 \\div 120 \\times 100 = 25\\%$. Dividing by the price, $30 \\div 150 \\times 100 = 20\\%$, gives the profit margin; 125% and 80% compare price and cost directly.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(150-120)/Rational(120)*100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "penetration-premium",
+      "heading": "Penetration and premium pricing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tellwyn, a new audiobook app, charges $\\$3$ a month while established rivals charge $\\$9$."
+        },
+        {
+          "type": "definition",
+          "term": "penetration pricing",
+          "statement": "Setting a low price when a product enters a market, to win customers and market share quickly, usually aiming to raise the price once the product is established.",
+          "plain": "Start cheap to win customers; raise the price later if you can."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Customers try the product and switch from rivals, and higher sales can bring [[economies-of-scale|economies of scale]]. Disadvantages. Thin margins at first need cash to survive; customers won by price may leave when it rises."
+        },
+        {
+          "type": "text",
+          "text": "When it suits. A [[mass-market|mass market]] of similar products where customers compare prices, and a business able to make large volumes."
+        },
+        {
+          "type": "definition",
+          "term": "premium pricing",
+          "statement": "Setting a price consistently above rivals' prices to signal high quality, exclusivity or a strong brand, aimed at customers willing to pay more for these.",
+          "plain": "Charge more because buyers value the product more."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. A high margin on each unit, so fewer sales earn a profit, and the price itself signals quality. Disadvantages. Fewer customers can afford it, and the quality and promotion that justify it cost money."
+        },
+        {
+          "type": "text",
+          "text": "When it suits. A unique, high-quality or patented product, high [[brand-value|brand value]], and a [[target-market|target market]] that cares more about quality than price."
+        },
+        {
+          "type": "text",
+          "text": "Tilde Robotics has patented a robot lawnmower that maps a garden in 10 minutes, half the time of rivals' models, which sell for $\\$900$ to $\\$1{,}100$. Tilde makes only 2,000 mowers a year, so its unit costs are high."
+        },
+        {
+          "type": "example",
+          "id": "ex-tilde-two-methods",
+          "question": "Explain two pricing methods that would suit Tilde's new mower. [6]",
+          "steps": [
+            "Mark as 3 + 3: name a method [1], explain how it works [1], apply it to Tilde [1].",
+            "Choose methods the case supports. Penetration pricing needs large volumes, which 2,000 mowers a year can't supply."
+          ],
+          "answer": "Method 1. Premium pricing [1]. Tilde prices above rivals because its product is better and hard to copy [1]. Its patent protects the 10-minute mapping, half rivals' time, so buyers who value it may pay more than the 900 to 1,100 dollars rivals charge [1]. Method 2. Cost-plus pricing [1]. Tilde adds a mark-up to the full cost of each mower, so every sale covers its costs [1]. With only 2,000 mowers a year, Tilde's unit costs are high, so a price built up from them stops it selling at a loss [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "premium pricing: patent protects the 10-minute mapping, buyers pay above rivals' 900 to 1,100 dollars; cost-plus pricing: mark-up on full cost, 2,000 mowers a year means high unit costs",
+            "requires": [
+              "Premium pricing",
+              "patent",
+              "10-minute",
+              "Cost-plus pricing",
+              "full cost",
+              "2,000 mowers"
+            ],
+            "forbids": [
+              "penetration pricing would suit",
+              "below rivals' prices"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Tellwyn app} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Price per month} & \\$3 & \\$6 \\\\ \\text{Subscribers} & 200{,}000 & 120{,}000 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-tellwyn-rise",
+          "prompt": "Tellwyn doubled its price in year 2, as planned at launch. Using the table, which statement is correct?",
+          "hint": "Work out the monthly revenue in each year, then the change in subscribers.",
+          "options": [
+            {
+              "text": "Monthly revenue rose 20%: the doubled price outweighed losing 40% of subscribers",
+              "correct": true
+            },
+            {
+              "text": "Monthly revenue fell: losing 40% of subscribers outweighed the doubled price",
+              "correct": false
+            },
+            {
+              "text": "Monthly revenue doubled: each subscriber now pays twice as much",
+              "correct": false
+            },
+            {
+              "text": "Monthly revenue rose 60%: the price rose 100% and subscribers fell 40%",
+              "correct": false
+            }
+          ],
+          "explain": "Revenue rose from $200{,}000 \\times 3 = \\$600{,}000$ to $120{,}000 \\times 6 = \\$720{,}000$, only 20%, because 40% of subscribers left. Adding the percentages, $100\\% - 40\\% = 60\\%$, is the slip: revenue is $2 \\times 0.6 = 1.2$ times its old value. Losing customers won by the low price is penetration pricing's key risk.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Monthly revenue rose 20%: the doubled price outweighed losing 40% of subscribers"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hollis-answer",
+          "prompt": "Hollis Knives sells hand-forged kitchen knives at $\\$180$; rivals' knives cost about $\\$70$. Each Hollis knife has a 10-year guarantee, and 70% of its buyers are repeat customers. Which answer earns both marks for \"Explain one advantage for Hollis of premium pricing. [2]\"?",
+          "hint": "A 2-mark explain needs an advantage, developed with a fact from the case.",
+          "options": [
+            {
+              "text": "A high margin on each knife, and buyers who value the 10-year guarantee return: 70% are repeat customers.",
+              "correct": true
+            },
+            {
+              "text": "Hollis can charge more than its rivals, so its revenue and its profit will both rise.",
+              "correct": false
+            },
+            {
+              "text": "A high margin on each unit, and the high price signals quality to buyers who link price with value.",
+              "correct": false
+            },
+            {
+              "text": "Hollis charges 180 dollars against its rivals' 70 dollars, which shows that it uses premium pricing.",
+              "correct": false
+            }
+          ],
+          "explain": "The key ties an advantage, a high margin, to Hollis's guarantee and repeat buyers. \"Revenue will increase\" earns nothing; the general answer ignores the case; the last only shows the method.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A high margin on each knife, and buyers who value the 10-year guarantee return: 70% are repeat customers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "loss-leader-predatory",
+      "heading": "Loss leaders and predatory pricing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kerrow Market, a supermarket, sells 10-kg bags of rice at $\\$9$, a dollar below cost. It wants more shoppers through the door."
+        },
+        {
+          "type": "definition",
+          "term": "loss leader",
+          "statement": "A product sold at a price below its cost to draw customers in, so that they also buy other products that earn the business a profit.",
+          "plain": "Lose a little on one item to sell more of everything else."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. A cheap, often-bought item draws shoppers, whose other purchases can earn more than the loss. Disadvantages. Some shoppers buy only the bargain, and customers may come to expect the low price."
+        },
+        {
+          "type": "definition",
+          "term": "predatory pricing",
+          "statement": "Deliberately setting prices below cost to force competitors out of a market, then raising prices once they have gone. It is illegal in many countries.",
+          "plain": "Sell at a loss until rivals give up, then charge more."
+        },
+        {
+          "type": "text",
+          "text": "It needs large cash reserves, so it is usually a large firm against a smaller rival. If it works, customers get less choice and higher prices later, which raises a clear question of [[ethics|ethics]]."
+        },
+        {
+          "type": "text",
+          "text": "Telling low prices apart: ask what the low price is for. Penetration pricing wins customers for a new product; a loss leader sells other products; predatory pricing removes rivals."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Kerrow Market: rice offer, per week} & \\\\ \\hline \\text{Bags of rice sold (one per shopper)} & 2{,}000 \\\\ \\text{Loss per bag} & \\$1 \\\\ \\text{Rice buyers who would not have come without the offer} & 35\\% \\\\ \\text{Profit on each such shopper's other purchases} & \\$6 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-kerrow-net",
+          "question": "Using the table, calculate the weekly effect of the rice offer on Kerrow's profit. [3]",
+          "steps": [
+            "Loss on rice: $2{,}000 \\times \\$1 = \\$2{,}000$ a week.",
+            "Extra shoppers: $35\\% \\times 2{,}000 = 700$. Their other purchases add $700 \\times 6 = \\$4{,}200$ of profit.",
+            "Net effect $= 4{,}200 - 2{,}000 = \\$2{,}200$ more profit a week."
+          ],
+          "answer": "$\\text{Change in weekly profit} = \\$2{,}200$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(35,100)*2000*6 - 2000*1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-mossgate",
+          "prompt": "Mossgate Books, Brenford's largest bookshop chain, cut its bestseller prices below cost only in the street where a new independent bookshop opened, and plans to restore them once the newcomer closes. Which pricing method is this?",
+          "hint": "Ask what the low price is for, and what happens to it later.",
+          "options": [
+            {
+              "text": "predatory pricing: the aim is to force the newcomer out, then raise prices",
+              "correct": true
+            },
+            {
+              "text": "penetration pricing: the aim is to win market share with low prices",
+              "correct": false
+            },
+            {
+              "text": "a loss leader: the bestsellers are sold below what they cost to buy",
+              "correct": false
+            }
+          ],
+          "explain": "The cut targets one rival and ends when it closes, so the aim is to remove a competitor. Mossgate isn't launching a product, and a loss leader must sell other products.",
+          "verify": {
+            "kind": "choice",
+            "truth": "predatory pricing: the aim is to force the newcomer out, then raise prices"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hl-methods",
+      "heading": "Dynamic, competitive and contribution pricing (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kelda Coaches charges one fare all day; peak coaches fill and off-peak seats go empty."
+        },
+        {
+          "type": "definition",
+          "term": "dynamic pricing",
+          "statement": "Changing the price of a product often, sometimes in real time and by computer program, in response to demand, the time of purchase, rivals' prices or the type of customer.",
+          "plain": "The price moves with demand, sometimes minute by minute."
+        },
+        {
+          "type": "text",
+          "text": "When it suits. Seats, rooms or slots that can't be stored, with demand that varies by time. Drawbacks. It needs data and software, and customers may see sudden rises as unfair."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r} \\text{Kelda Coaches, one day} & \\text{Single fare} & \\text{Passengers} & \\text{Dynamic fare} & \\text{Passengers (forecast)} \\\\ \\hline \\text{Peak coaches} & \\$40 & 300 & \\$55 & 280 \\\\ \\text{Off-peak coaches} & \\$40 & 120 & \\$25 & 260 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-kelda-dynamic",
+          "prompt": "Using the table, calculate the change in Kelda's daily revenue, in dollars, if it switches to dynamic fares.",
+          "hint": "Find the daily revenue under each fare plan, then subtract.",
+          "answer": {
+            "value": 5100,
+            "tolerance": 0
+          },
+          "explain": "Single fare: $(300 + 120) \\times 40 = \\$16{,}800$. Dynamic fares: $280 \\times 55 + 260 \\times 25 = \\$21{,}900$. The change is $+\\$5{,}100$ a day.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "280*55+260*25-(300+120)*40",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "definition",
+          "term": "competitive pricing",
+          "statement": "Setting a price by reference to rivals' prices for similar products, at, just below or just above them, rather than starting from the business's own costs.",
+          "plain": "Price in line with your rivals."
+        },
+        {
+          "type": "text",
+          "text": "When it suits. Similar products whose prices customers compare easily. Advantages. Buyers who compare prices have no reason to switch to a rival, and matching rivals avoids a price war. Drawbacks. The price may not cover the firm's own costs; rivals, often the [[market-leader|market leader]], in effect set it; and a high-quality product priced like its rivals may look ordinary."
+        },
+        {
+          "type": "text",
+          "text": "Dunmore Tyres prices its standard car tyre at $\\$95$, the average of its three rivals' prices. Its small factory makes each tyre for $\\$81$; its largest rival's cost is about $\\$70$ a tyre."
+        },
+        {
+          "type": "example",
+          "id": "ex-dunmore-competitive",
+          "question": "Explain two disadvantages for Dunmore of pricing its tyre in line with its rivals. [4]",
+          "steps": [
+            "Mark as 2 + 2: each disadvantage identified [1], then developed with Dunmore's figures [1]."
+          ],
+          "answer": "Disadvantage 1. Competitive pricing ignores Dunmore's own costs, so its margin can be thin [1]. Dunmore makes 14 dollars a tyre, while its largest rival makes about 25 dollars at the same price, so Dunmore has less profit to reinvest [1]. Disadvantage 2. Dunmore's price is set by its rivals, not by itself [1]. If the largest rival cut its price to 85 dollars, Dunmore would have to follow and would earn only 4 dollars a tyre [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ignores own costs: 14 dollars a tyre against the rival's 25 dollars; price set by rivals: a cut to 85 dollars leaves Dunmore 4 dollars a tyre",
+            "requires": [
+              "own costs",
+              "14 dollars",
+              "25 dollars",
+              "set by its rivals",
+              "4 dollars"
+            ],
+            "forbids": [
+              "higher margin than its rival",
+              "Dunmore sets the market price"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "contribution pricing",
+          "statement": "Setting a price above the variable cost per unit, so that each unit sold contributes towards fixed costs and then profit, even when the price is below the full unit cost.",
+          "plain": "Any price above variable cost helps pay the fixed costs."
+        },
+        {
+          "type": "text",
+          "text": "Why it works. [[contribution-per-unit|Contribution per unit]] is price minus variable cost per unit. With spare capacity, fixed costs are paid anyway, so a price above variable cost raises profit. Drawbacks. Full-price sales must still cover fixed costs, and regular customers may demand the low price."
+        },
+        {
+          "type": "text",
+          "text": "Hexley Print has spare capacity in July. A school offers to buy 3,000 yearbooks at $\\$7$ each. Hexley's variable cost is $\\$5.20$ per yearbook; with its share of fixed costs, the full cost is $\\$8.50$."
+        },
+        {
+          "type": "example",
+          "id": "ex-hexley-order",
+          "question": "Calculate the change in Hexley's profit if it accepts the school's order. [2]",
+          "steps": [
+            "Contribution per yearbook $= 7.00 - 5.20 = \\$1.80$.",
+            "Total contribution $= 1.80 \\times 3{,}000 = \\$5{,}400$.",
+            "Fixed costs are paid with or without the order, so profit rises by the whole contribution. Using the full cost would wrongly show a loss of $\\$4{,}500$."
+          ],
+          "answer": "$\\text{Change in profit} = \\$5{,}400$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(7-Rational(52,10))*3000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hotel-flaw",
+          "prompt": "A seaside hotel lets its empty winter rooms at $\\$45$ a night. Each extra room-night adds $\\$30$ of variable costs; the full cost, including fixed costs, is $\\$70$. The manager says each booking loses $\\$25$. What is wrong with this reasoning?",
+          "hint": "Compare the price with the costs that one more booking actually adds.",
+          "options": [
+            {
+              "text": "Each booking adds 15 dollars towards fixed costs, which are paid anyway",
+              "correct": true
+            },
+            {
+              "text": "Each booking adds 45 dollars of profit, as all the costs are paid anyway",
+              "correct": false
+            },
+            {
+              "text": "Each booking loses 55 dollars, as variable and full costs are both paid",
+              "correct": false
+            },
+            {
+              "text": "Each booking earns 25 dollars of profit, as the price covers the full cost",
+              "correct": false
+            }
+          ],
+          "explain": "Contribution per room-night $= 45 - 30 = \\$15$. Fixed costs are paid whether or not a room is let, so each booking raises profit by $\\$15$. Counting the variable cost twice gives 55 dollars.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Each booking adds 15 dollars towards fixed costs, which are paid anyway"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ped",
+      "heading": "Price elasticity of demand and pricing decisions (HL)",
+      "level": "AHL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whitcombe Ski Hire raised its daily rate and hired fewer skis. Did revenue fall? That depends on how strongly customers react to price."
+        },
+        {
+          "type": "definition",
+          "term": "price elasticity of demand (PED)",
+          "statement": "The responsiveness of the quantity demanded of a product to a change in its price, measured as the percentage change in quantity demanded divided by the percentage change in price.",
+          "plain": "How much sales react when the price changes."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{PED} = \\dfrac{\\%\\text{ change in quantity demanded}}{\\%\\text{ change in price}}"
+        },
+        {
+          "type": "text",
+          "text": "PED is usually negative: judge its size ignoring the sign. Above 1, demand is elastic; below 1, inelastic. The formula isn't on the formulae sheet."
+        },
+        {
+          "type": "text",
+          "text": "PED and revenue, other things equal. Elastic: a price cut raises [[total-revenue|total revenue]] and a rise lowers it. Inelastic: a price rise raises total revenue and a cut lowers it."
+        },
+        {
+          "type": "text",
+          "text": "Demand is less elastic with few close substitutes, necessities, a small share of income and strong brand loyalty. So premium pricing suits inelastic demand, penetration pricing elastic demand."
+        },
+        {
+          "type": "example",
+          "id": "ex-whitcombe-ped",
+          "question": "Whitcombe raised its daily rate from $\\$25$ to $\\$30$, and hires fell from 800 a week to 720. Calculate the PED for Whitcombe's ski hire (show all your working). [2]",
+          "steps": [
+            "% change in quantity demanded $= (720 - 800) \\div 800 \\times 100 = -10\\%$.",
+            "% change in price $= (30 - 25) \\div 25 \\times 100 = +20\\%$.",
+            "PED $= -10 \\div 20 = -0.5$. Ignoring the sign, 0.5 is below 1: inelastic, so revenue rose, from $\\$20{,}000$ to $720 \\times 30 = \\$21{,}600$."
+          ],
+          "answer": "$\\text{PED} = -0.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((720-800)/Rational(800)*100)/((30-25)/Rational(25)*100)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pellar-forecast",
+          "question": "Pellar Pet Foods sells 4,000 bags of dog food a month at $\\$15$ a bag. It estimates the PED at $-1.6$ and plans a 10% price cut. Calculate Pellar's forecast monthly sales revenue after the cut. [3]",
+          "steps": [
+            "New price $= 15 \\times 0.9 = \\$13.50$.",
+            "% change in quantity $=$ PED $\\times$ % change in price $= -1.6 \\times (-10) = +16\\%$, so sales rise to $4{,}000 \\times 1.16 = 4{,}640$ bags.",
+            "Revenue $= 4{,}640 \\times 13.50 = \\$62{,}640$, up $\\$2{,}640$ from $\\$60{,}000$, as elastic demand predicts for a price cut."
+          ],
+          "answer": "$\\text{Forecast monthly revenue} = \\$62{,}640$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "4000*(1+Rational(16,10)*Rational(10,100))*15*Rational(90,100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Limits. PED estimates come from past data, hold only for small price changes, and assume nothing else changes, such as rivals' prices."
+        },
+        {
+          "type": "check",
+          "id": "check-brodie-ped",
+          "prompt": "Brodie's sandwich kiosk cut the price of its lunch box. $\\begin{array}{l|r|r} \\text{Brodie's kiosk} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Price} & \\$10 & \\$8 \\\\ \\text{Lunch boxes sold a day} & 300 & 390 \\end{array}$ Using the table, which statement is correct?",
+          "hint": "Work out both percentage changes before you divide.",
+          "options": [
+            {
+              "text": "a PED of −1.5: elastic, so the price cut raised revenue",
+              "correct": true
+            },
+            {
+              "text": "a PED of −0.67: inelastic, so the price cut lowered revenue",
+              "correct": false
+            },
+            {
+              "text": "a PED of −1.5: elastic, so the price cut lowered revenue",
+              "correct": false
+            },
+            {
+              "text": "a PED of −0.67: inelastic, so the price cut raised revenue",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity rose $90 \\div 300 \\times 100 = 30\\%$ and price fell 20%, so PED $= 30 \\div (-20) = -1.5$: elastic, and revenue rose from $\\$3{,}000$ to $390 \\times 8 = \\$3{,}120$. Dividing the price change by the quantity change gives −0.67.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a PED of −1.5: elastic, so the price cut raised revenue"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-avonley-reverse",
+          "prompt": "Avonley Zoo estimates the PED for its tickets at $-1.25$. It wants to sell 15% more tickets. By what percentage should it change its ticket price? Give a negative answer for a cut.",
+          "hint": "Rearrange the PED formula to make the % change in price the subject.",
+          "answer": {
+            "value": -12,
+            "tolerance": 0
+          },
+          "explain": "% change in price $= 15 \\div (-1.25) = -12\\%$, a 12% cut. Multiplying instead, $15 \\times 1.25 = 18.75$, gives the wrong size.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15/Rational(-125,100)",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Objectives. A drive for market share justifies thin margins; profit or a luxury image needs high ones."
+        },
+        {
+          "type": "text",
+          "text": "2. Costs and capacity. Prices must cover costs over time, and extra demand helps only if the business can meet it."
+        },
+        {
+          "type": "text",
+          "text": "3. Customers and rivals. Price-sensitive buyers and close substitutes pull prices down; a strong brand holds them up."
+        },
+        {
+          "type": "text",
+          "text": "4. Ethics and sustainability. Predatory pricing is illegal in many countries; a premium can pay for sustainable materials."
+        },
+        {
+          "type": "text",
+          "text": "5. The data. Forecasts at a new price are estimates, and rivals may respond."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: a decision tree ({{lesson:6.5}}) compares pricing options with uncertain outcomes; break-even analysis ({{lesson:5.4}}) shows how many units a new price needs."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, Porter's generic strategies link a firm's prices to cost leadership or differentiation.",
+          "lesson": "6.12"
+        },
+        {
+          "type": "text",
+          "text": "Rivano E-bikes sells its commuter e-bike at a premium price. In 2025 a rival, Zento, began selling a similar e-bike at $\\$1{,}450$, and Rivano's sales fell from 3,400 to 3,000. 55% of Rivano owners say they chose it for its five-year battery warranty. Shareholders want profit held at its 2025 level."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Rivano E-bikes} & \\\\ \\hline \\text{Price now} & \\$2{,}200 \\\\ \\text{Proposed price} & \\$1{,}650 \\\\ \\text{Bikes sold in 2025} & 3{,}000 \\\\ \\text{Forecast sales at the proposed price} & 4{,}600 \\\\ \\text{Variable cost per bike} & \\$1{,}300 \\\\ \\text{Fixed costs per year} & \\$1.8\\text{m} \\\\ \\text{Factory capacity per year} & 5{,}000 \\text{ bikes} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-vantor-breakeven",
+          "prompt": "Using the table, how many e-bikes a year would Rivano need to sell at the proposed price to break even?",
+          "hint": "Find the contribution per bike at the new price first.",
+          "answer": {
+            "value": 5143,
+            "tolerance": 0
+          },
+          "explain": "Contribution per bike $= 1{,}650 - 1{,}300 = \\$350$, so $1{,}800{,}000 \\div 350 = 5{,}142.9$, rounded up to 5,143 bikes: more than the factory can make. Dividing by the price gives about 1,091.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(Rational(1800000,1650-1300))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-vantor",
+          "question": "Discuss whether Rivano should cut the price of its e-bike to $\\$1{,}650$. [10]",
+          "steps": [
+            "Working: profit now $= (2{,}200 - 1{,}300) \\times 3{,}000 - 1{,}800{,}000 = \\$900{,}000$; sales fell $(3{,}000 - 3{,}400) \\div 3{,}400 \\times 100 \\approx -11.8\\%$.",
+            "Plan. For: sales fell 11.8% after Zento arrived at 1,450 dollars; forecast sales rise 53%. Against: contribution falls from 900 to 350 dollars a bike; break-even (5,143) is above capacity (5,000); 55% chose Rivano for its warranty. Limits: 4,600 is a forecast. (9–10 band: both sides, with the case's data and its limits.)",
+            "Paragraph (against). The cut lowers contribution from 900 to 350 dollars a bike. Even at the forecast 4,600 sales, total contribution of 1.61 million dollars would not cover fixed costs of 1.8 million, so a 900,000-dollar profit becomes a 190,000-dollar loss. Break-even needs 5,143 sales, more than the factory's capacity of 5,000, so no level of demand makes the cut pay. And as 55% of owners chose Rivano for its warranty, the cut gives away margin to buyers already paying 2,200 dollars. (9–10 band: an argument substantiated with the case's figures.)"
+          ],
+          "answer": "Judgement: Rivano should not cut its price to 1,650 dollars. It could not break even within its 5,000-bike capacity, and shareholders want 900,000 dollars of profit. It should keep its premium and promote the warranty that 55% of owners value, perhaps testing a smaller cut. The 4,600 is only a forecast, so Rivano should track its sales through 2026. (9–10 band: a justified conclusion that answers the question and notes the data's limits.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "do not cut to 1,650 dollars: cannot break even within 5,000-bike capacity, shareholders want 900,000 dollars profit; keep the premium and promote the warranty 55% value; 4,600 is a forecast",
+            "requires": [
+              "Judgement",
+              "should not cut",
+              "5,000",
+              "900,000",
+              "55%",
+              "warranty",
+              "forecast"
+            ],
+            "forbids": [
+              "Rivano should cut the price",
+              "the cut would raise profit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Cost-plus price} = \\text{average cost per unit} \\times \\left(1 + \\dfrac{\\text{mark-up }\\%}{100}\\right) \\\\ \\text{average cost per unit} = \\text{fixed costs} \\div \\text{output} + \\text{variable cost per unit; not on the formulae sheet}\\end{gathered}",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Penetration: a low price on entry to win customers, usually raised once established. Premium: above rivals where quality, exclusivity or brand allow. Loss leader: below cost to sell other, profitable products. Predatory: below cost to force rivals out; illegal in many countries."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Mark-up } \\% = \\dfrac{\\text{price} - \\text{average cost per unit}}{\\text{average cost per unit}} \\times 100 \\\\ \\text{divide by the cost; a profit margin divides by the price}\\end{gathered}",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "level": "AHL",
+          "tex": "\\begin{gathered}\\text{HL: PED} = \\dfrac{\\%\\text{ change in quantity demanded}}{\\%\\text{ change in price}} \\\\ \\text{ignoring the sign, other things equal: above 1 elastic (a price cut raises total revenue);} \\\\ \\text{below 1 inelastic (a price rise raises total revenue)}\\end{gathered}",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "AHL",
+          "text": "HL: with spare capacity, a price above variable cost per unit adds to profit, as fixed costs are paid anyway, provided full-price sales aren't lost. Dynamic pricing moves with demand; competitive pricing follows rivals'."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Explaining premium pricing as \"it can charge more\" or \"revenue will rise\". The May 2024 and November 2025 Paper 2 schemes gave nothing for these: say what the high price does, such as a higher margin per unit, and tie it to the case.",
+    "Choosing a pricing method the case can't support. The May 2025 Paper 1 scheme gave no application mark for a loss leader or predatory pricing when nothing in the case fitted.",
+    "HL: Turning the PED formula upside down. The % change in quantity demanded goes on top."
+  ],
+  "examTips": [
+    "\"Explain two pricing methods\" (Paper 1 section A, 6 marks): mark as 3 + 3. For each, name the method [1], explain how it works [1] and apply it to the case [1].",
+    "HL: \"Calculate\" PED (Paper 2): show both percentage changes, then say whether demand is elastic or inelastic and what happens to revenue."
+  ],
+  "readingMinutes": 32
+}
