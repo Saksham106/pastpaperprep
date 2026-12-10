@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C2.3",
+  "slug": "isotopes",
+  "title": "Isotopes",
+  "level": "Core",
+  "topic": 21,
+  "summary": "The number of [[proton|protons]] fixes which [[element|element]] an [[atom|atom]] is, but the number of [[neutron|neutrons]] beside them can change. Atoms of one element that differ only in neutrons are [[isotope|isotopes]]. You'll learn to read and write symbols such as $\\ce{^{12}_{6}C}$ and $\\ce{^{35}_{17}Cl-}$, and (Extended) why isotopes behave the same in reactions.",
+  "goals": [
+    {
+      "text": "Define isotopes, and decide from the numbers of protons and neutrons whether two atoms are isotopes of one element.",
+      "bullets": [
+        "C2.3-1"
+      ]
+    },
+    {
+      "text": "Read a symbol such as $\\ce{^{12}_{6}C}$ or $\\ce{^{35}_{17}Cl-}$ to count the particles in an atom or ion, and build the symbol from those counts.",
+      "bullets": [
+        "C2.3-2"
+      ]
+    },
+    {
+      "text": "Explain why isotopes of one element share their chemical properties: equal electron counts give an identical [[electronic-configuration|electronic configuration]].",
+      "bullets": [
+        "C2.3-3"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.1",
+    "C2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is an isotope",
+    "define isotopes igcse",
+    "nuclide notation chemistry",
+    "protons neutrons electrons from a symbol",
+    "number of electrons in an ion",
+    "why do isotopes react the same"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nucleon-count",
+      "prompt": "An atom has 11 protons, 12 neutrons and 11 electrons. What is its nucleon number?",
+      "hint": "Recall which particles the nucleon number counts, and where they are.",
+      "answer": {
+        "value": 23,
+        "tolerance": 0
+      },
+      "explain": "The nucleon number counts the particles in the nucleus, protons plus neutrons: $11 + 12 = 23$. Electrons are outside the nucleus, so adding them as well gives 34, which is wrong. Revise it in {{lesson:C2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "11+12",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-config-protons",
+      "prompt": "An atom has the electronic configuration 2,8,4. How many protons are in its nucleus?",
+      "hint": "Add up the electrons, then think about how electrons and protons compare in an atom.",
+      "answer": {
+        "value": 14,
+        "tolerance": 0
+      },
+      "explain": "The shells hold $2 + 8 + 4 = 14$ electrons. An atom has no overall charge, so it has as many protons as electrons: 14. Reading only the outer shell gives 4. Revise it in {{lesson:C2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2+8+4",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "isotopes",
+      "heading": "What isotopes are",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[proton-number|proton number]] decides the element. Any atom with 3 protons is lithium; give it a fourth proton and it becomes beryllium."
+        },
+        {
+          "type": "text",
+          "text": "Neutrons are different. A [[nucleus-atom|nucleus]] can hold a few more or a few fewer of them and still belong to the same element. Most lithium atoms carry 4 neutrons, but some carry only 3."
+        },
+        {
+          "type": "definition",
+          "term": "isotopes",
+          "statement": "Isotopes are atoms of one element that have equal numbers of protons but unequal numbers of neutrons.",
+          "plain": "Same element, same protons, a different count of neutrons."
+        },
+        {
+          "type": "figure",
+          "id": "C2-3-lithium-isotopes",
+          "alt": "Two lithium atoms drawn side by side. Lithium-6, symbol 6 over 3 Li, has 3 protons and 3 neutrons in its nucleus. Lithium-7, symbol 7 over 3 Li, has 3 protons and 4 neutrons. Both have 3 electrons, 2 in the inner shell and 1 in the outer shell. Key: filled circle proton, open circle neutron, small dot electron.",
+          "caption": "Lithium-6 and lithium-7: the same 3 protons and 3 electrons, one neutron apart."
+        },
+        {
+          "type": "text",
+          "text": "Because their neutron counts differ, isotopes have different [[mass-number|nucleon numbers]]. That is how we name them: lithium-6 and lithium-7, or carbon-12 and carbon-14."
+        },
+        {
+          "type": "text",
+          "text": "An atom is neutral, with one [[electron|electron]] for every proton. So atoms of two isotopes of one element hold the same number of electrons as well."
+        },
+        {
+          "type": "text",
+          "text": "Physics uses isotopes too: some of them are radioactive, as you'll see in {{lesson:P5.1}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-neon-isotopes",
+          "question": "Neon has proton number 10. Two neon atoms have nucleon numbers 20 and 22. Explain why these two atoms are isotopes.",
+          "steps": [
+            "Both atoms are neon, so each has 10 protons.",
+            "Neutrons = nucleon number − proton number: $20 - 10 = 10$ and $22 - 10 = 12$.",
+            "Match both parts of the definition: same element with the same protons, and a different count of neutrons."
+          ],
+          "answer": "Both atoms are neon, so each holds 10 protons. Their neutron counts differ, 10 against 12. Matching protons with unmatched neutrons makes them isotopes of neon.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "isotopes of neon: 10 protons each; 10 and 12 neutrons",
+            "requires": [
+              "10 protons",
+              [
+                "10 against 12",
+                "10 and 12"
+              ],
+              "isotopes of neon"
+            ],
+            "forbids": [
+              "different numbers of protons",
+              "different numbers of electrons"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iron-isotope",
+          "prompt": "A common iron atom has 26 protons and 30 neutrons. A rarer isotope of iron has a nucleon number of 54. How many neutrons does an atom of this rarer isotope have?",
+          "hint": "Decide which particle count two isotopes must share, then use what the nucleon number adds up.",
+          "answer": {
+            "value": 28,
+            "tolerance": 0
+          },
+          "explain": "Isotopes of iron share the 26 protons, so neutrons $= 54 - 26 = 28$. Subtracting the common atom's 30 neutrons instead gives 24, which mixes up the two atoms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "54-26",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nitrogen-isotope",
+          "prompt": "Atom W has nucleon number 15 and 8 neutrons. Atom Z is another isotope of the same element, with 9 neutrons. Which describes atom Z?",
+          "hint": "Find W's proton count first; the Periodic Table then names the element.",
+          "options": [
+            {
+              "text": "nitrogen, nucleon number 16",
+              "correct": true
+            },
+            {
+              "text": "nitrogen, nucleon number 15",
+              "correct": false
+            },
+            {
+              "text": "oxygen, nucleon number 17",
+              "correct": false
+            },
+            {
+              "text": "phosphorus, nucleon number 24",
+              "correct": false
+            }
+          ],
+          "explain": "W has $15 - 8 = 7$ protons, so it is nitrogen. Z keeps those 7 protons, so its nucleon number is $7 + 9 = 16$. Isotopes never share a nucleon number, which rules out 15. Taking W's 8 neutrons as protons gives oxygen and 17; taking 15 as the proton number gives phosphorus and 24.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nitrogen, nucleon number 16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "symbols",
+      "heading": "Symbols for atoms and ions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[nuclide-notation|nuclide symbol]] writes an atom's numbers around its element symbol. In $\\ce{^{12}_{6}C}$, the top-left 12 is the nucleon number, protons plus neutrons. The bottom-left 6 is the proton number."
+        },
+        {
+          "type": "text",
+          "text": "An [[ion|ion]] also shows its charge at the top right, as in $\\ce{^{35}_{17}Cl-}$. Physics writes the same symbol as $^{A}_{Z}\\text{X}$, with $A$ the nucleon number and $Z$ the proton number ({{lesson:P5.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "C2-3-calcium-ion-symbol",
+          "alt": "The symbol for a calcium ion: Ca with 40 at the upper left, 20 at the lower left and 2+ at the upper right. Labels: 40 is the nucleon (mass) number, protons plus neutrons. 20 is the proton number, which counts the protons. 2+ is the charge, shown for ions only, meaning 2 fewer electrons than protons. Ca is the element symbol for calcium.",
+          "caption": "Each part of $\\ce{^{40}_{20}Ca^2+}$, a calcium ion."
+        },
+        {
+          "type": "text",
+          "text": "1. Protons: read the bottom number. It also names the element."
+        },
+        {
+          "type": "text",
+          "text": "2. Neutrons: subtract the bottom number from the top number."
+        },
+        {
+          "type": "text",
+          "text": "3. Electrons: an atom has as many as its protons. For an ion, adjust by the charge."
+        },
+        {
+          "type": "text",
+          "text": "A charge of $2+$ means 2 electrons were lost, so there are 2 fewer electrons than protons. A charge of $2-$ means 2 were gained, so there are 2 more. The nucleus is untouched: protons and neutrons stay as they were."
+        },
+        {
+          "type": "example",
+          "id": "ex-cobalt-selenide",
+          "question": "For (a) the atom $\\ce{^{59}_{27}Co}$ and (b) the ion $\\ce{^{79}_{34}Se^2-}$, deduce how many of each particle (proton, neutron, electron) there are.",
+          "steps": [
+            "(a) Protons: the bottom number, 27. Neutrons: $59 - 27 = 32$.",
+            "(a) No charge is shown, so it is an atom: electrons = protons = 27.",
+            "(b) Protons: 34. Neutrons: $79 - 34 = 45$.",
+            "(b) A selenium atom would hold 34 electrons. The $2-$ charge means 2 extra were gained: $34 + 2 = 36$."
+          ],
+          "answer": "(a) Cobalt atom: 27 protons, 32 neutrons, 27 electrons. (b) Selenide ion: 34 protons, 45 neutrons, 36 electrons.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) 27 p, 32 n, 27 e; (b) 34 p, 45 n, 36 e",
+            "requires": [
+              "27 protons",
+              "32 neutrons",
+              "27 electrons",
+              "34 protons",
+              "45 neutrons",
+              "36 electrons"
+            ],
+            "forbids": [
+              "32 electrons",
+              "34 electrons"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Turning the charge round. An ion with charge $3+$ has 3 fewer electrons than protons; a $3-$ ion has 3 more. Say \"lost\" or \"gained\" to yourself before you add or subtract."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-potassium-ion",
+          "question": "One particle contains 19 protons, 21 neutrons and 18 electrons. Give its nuclide symbol, with the nucleon number, the proton number and the charge.",
+          "steps": [
+            "Proton number 19 is potassium, K, in the Periodic Table.",
+            "Nucleon number = protons + neutrons $= 19 + 21 = 40$.",
+            "Charge: 18 electrons is one fewer than the 19 protons, so one electron was lost and the charge is $1+$, written $+$."
+          ],
+          "answer": "It is potassium with nucleon number 40, proton number 19 and charge 1+: $\\ce{^{40}_{19}K+}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "potassium, nucleon number 40, proton number 19, charge 1+",
+            "requires": [
+              "potassium",
+              "nucleon number 40",
+              "proton number 19",
+              "charge 1+"
+            ],
+            "forbids": [
+              "nucleon number 21",
+              "charge 1-"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A nucleon number is always a whole number. The 35.5 printed for chlorine in the [[periodic-table|Periodic Table]] is a [[relative-atomic-mass|relative atomic mass]], an average over chlorine's isotopes, taught in {{lesson:C3.2}}."
+        },
+        {
+          "type": "check",
+          "id": "check-same-neutrons-argon",
+          "prompt": "Which particle has the same number of neutrons as an atom of ⁴⁰₁₈Ar?",
+          "hint": "Work out the neutrons in argon-40, then in each option, using only the two left-hand numbers.",
+          "options": [
+            {
+              "text": "⁴²₂₀Ca",
+              "correct": true
+            },
+            {
+              "text": "⁴⁰₂₀Ca²⁺",
+              "correct": false
+            },
+            {
+              "text": "³⁸₁₈Ar",
+              "correct": false
+            },
+            {
+              "text": "⁴⁰₁₉K⁺",
+              "correct": false
+            }
+          ],
+          "explain": "Argon-40 has $40 - 18 = 22$ neutrons, and so does ⁴²₂₀Ca: $42 - 20 = 22$. ⁴⁰₂₀Ca²⁺ shares only the nucleon number (20 neutrons). ³⁸₁₈Ar is the same element with 20 neutrons. ⁴⁰₁₉K⁺ has 18 electrons like argon, but 21 neutrons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "⁴²₂₀Ca"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ion-back-to-neutrons",
+          "prompt": "An ion has a charge of $2+$, 18 electrons and a nucleon number of 44. Find the number of neutrons in its nucleus.",
+          "hint": "Work back from the electrons and the charge to the number of protons first.",
+          "answer": {
+            "value": 24,
+            "tolerance": 0
+          },
+          "explain": "A $2+$ ion lost 2 electrons, so it has $18 + 2 = 20$ protons (calcium). Neutrons $= 44 - 20 = 24$. Subtracting the electrons, $44 - 18$, gives 26; taking the charge the wrong way, 16 protons, gives 28.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "44-(18+2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-atom-or-isotope-aluminium",
+          "prompt": "A student says that ²⁷₁₃Al and ²⁷₁₃Al³⁺ are two isotopes of aluminium. Which reply is correct?",
+          "hint": "Count each kind of particle in both, then test the counts against every part of the isotope definition.",
+          "options": [
+            {
+              "text": "they are not isotopes: their neutron counts are equal",
+              "correct": true
+            },
+            {
+              "text": "they are isotopes: their electron counts differ",
+              "correct": false
+            },
+            {
+              "text": "they are not isotopes: their proton counts differ",
+              "correct": false
+            },
+            {
+              "text": "they are isotopes: their proton counts are equal",
+              "correct": false
+            }
+          ],
+          "explain": "Both particles have 13 protons and $27 - 13 = 14$ neutrons; the $3+$ charge only means 3 electrons were lost (10, not 13). Isotopes must differ in neutrons, so this is one isotope, as an atom and its ion. Different electrons is the tempting slip, but a charge changes electrons, never protons, and equal protons alone don't make two isotopes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are not isotopes: their neutron counts are equal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-chemistry",
+      "heading": "Why isotopes react alike",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chemical reactions are about electrons. Atoms react by losing, gaining or sharing electrons from the outer shell, while the nucleus stays as it was."
+        },
+        {
+          "type": "text",
+          "text": "Two isotopes of an element match in protons. A neutral atom balances each proton with an electron, so their electron counts match too. Equal electrons fill the shells in an identical [[electronic-configuration|electronic configuration]], and that gives identical chemical properties."
+        },
+        {
+          "type": "text",
+          "text": "The extra neutrons only add mass. That can change a mass-based physical property such as density a little, but not the way the atoms react."
+        },
+        {
+          "type": "example",
+          "id": "ex-magnesium-isotopes-acid",
+          "question": "A sample of pure magnesium-24 and a sample of pure magnesium-26 both fizz in dilute hydrochloric acid and form magnesium chloride. Explain why the two isotopes react in the same way.",
+          "steps": [
+            "Both are magnesium, so each atom has 12 protons and, being neutral, 12 electrons.",
+            "The same number of electrons fills the shells the same way: 2,8,2.",
+            "Tie it to the chemistry: reactions depend on the electrons, and the 2 extra neutrons in magnesium-26 play no part."
+          ],
+          "answer": "Each isotope is magnesium with 12 protons, so each neutral atom carries 12 electrons: the same number of electrons. These fill the shells as 2,8,2 in both, which is the same electronic configuration. Reactions involve electrons rather than neutrons, so the two isotopes have the same chemical properties.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same number of electrons, same electronic configuration (2,8,2), so same chemical properties",
+            "requires": [
+              "same number of electrons",
+              "same electronic configuration",
+              "same chemical properties"
+            ],
+            "forbids": [
+              "same number of neutrons",
+              "same mass"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chlorine-37-precipitate",
+          "level": "Extended",
+          "prompt": "Sodium chloride made only with chlorine-37 ($\\ce{^{37}_{17}Cl}$) is added to silver nitrate solution. The same white precipitate of silver chloride forms as with ordinary salt. How many electrons does each chloride ion in this precipitate have?",
+          "hint": "Start from the proton number, which the isotope does not change, then add the electron a chlorine atom gains to become $\\ce{Cl-}$.",
+          "answer": {
+            "value": 18,
+            "tolerance": 0
+          },
+          "explain": "Chlorine-37 has 17 protons, so each neutral atom has 17 electrons; gaining one gives $\\ce{Cl-}$ with 18 electrons, arranged 2,8,8. A chloride ion from chlorine-35 has the same 18, which is why the precipitate is the same. The 20 neutrons only make each ion heavier; 20 is the neutron count, and 17 forgets the gained electron.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "17+1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Isotopes: atoms of one element with equal proton numbers but unequal neutron counts, and therefore different nucleon numbers (lithium-6 and lithium-7).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In a nuclide symbol $\\ce{^{A}_{Z}X}$, the top-left $A$ is the nucleon (mass) number, protons + neutrons, and the bottom-left $Z$ is the proton number. Neutrons $= A - Z$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An atom has as many electrons as protons. When an atom forms an ion, a charge of $n+$ means $n$ electrons were lost and a charge of $n-$ means $n$ were gained. Protons and neutrons stay the same.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Isotopes of one element have the same chemical properties: with equal numbers of electrons, their atoms share one electronic configuration.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying isotopes have different numbers of electrons. Atoms of two isotopes of one element have the same protons and so the same electrons; only the neutrons differ.",
+    "Calling two atoms isotopes because they share a nucleon number. Argon-40 holds 18 protons and calcium-40 holds 20, so they belong to two elements. Check the protons before anything else.",
+    "Giving the top or bottom number of a symbol as the neutron count. Neutrons are the nucleon number minus the proton number.",
+    "Extended: giving \"the same number of protons\" as the reason isotopes react alike. Carry it on: the same protons means the same electrons, so the same electronic configuration."
+  ],
+  "examTips": [
+    "\"Define\" isotopes with every part: atoms of one element, equal numbers of protons, unequal numbers of neutrons. Writing only \"same element, different mass\" leaves out the particles.",
+    "\"Deduce\" or \"Determine\" particle counts in a fixed order: the bottom number gives protons, subtracting gives neutrons, and the charge adjusts the electrons.",
+    "Extended: to \"State\" why isotopes share chemical properties, give the whole chain: equal electron counts, hence one electronic configuration, hence the same reactions."
+  ],
+  "readingMinutes": 17
+}

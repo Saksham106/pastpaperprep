@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C4.1",
+  "slug": "electrolysis",
+  "title": "Electrolysis",
+  "level": "Core",
+  "topic": 23,
+  "summary": "[[electrolysis|Electrolysis]] uses a d.c. current to break a melted or dissolved ionic [[compound|compound]] into simpler substances. You learn the parts of a cell and three named cells: dilute sulfuric acid, molten lead(II) bromide and concentrated aqueous sodium chloride. Extended students also follow the charge through [[electron|electrons]] and [[ion|ions]], write [[cathode|cathode]] [[half-equation|half-equations]] and compare electrodes in copper(II) sulfate.",
+  "goals": [
+    {
+      "text": "Define electrolysis, and name the [[anode|anode]], [[cathode|cathode]] and [[electrolyte|electrolyte]] of a cell from a diagram.",
+      "bullets": [
+        "C4.1-1",
+        "C4.1-2"
+      ]
+    },
+    {
+      "text": "For dilute sulfuric acid, molten lead(II) bromide and concentrated aqueous sodium chloride, name each electrode's product and say what you would see.",
+      "bullets": [
+        "C4.1-3"
+      ]
+    },
+    {
+      "text": "State which electrode metals, hydrogen and other non-metals form at, and predict the products from a molten binary compound.",
+      "bullets": [
+        "C4.1-6",
+        "C4.1-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe the paths of electrons and ions through the circuit, and write ionic half-equations for the cathode.",
+      "bullets": [
+        "C4.1-4",
+        "C4.1-8"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe what happens when aqueous copper(II) sulfate is electrolysed with carbon electrodes, and with copper electrodes.",
+      "bullets": [
+        "C4.1-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.2",
+    "C2.4",
+    "C3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "electrolysis of molten lead bromide",
+    "anode cathode electrolyte",
+    "electrolysis of brine",
+    "electrolysis of dilute sulfuric acid",
+    "electrolysis of copper sulfate",
+    "cathode half equations"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sulfide-ion",
+      "prompt": "A sulfur atom becomes a sulfide ion, $\\ce{S^2-}$. What happened to the atom?",
+      "hint": "Think about which particle carries a negative charge, and which particles never change when an ion forms.",
+      "options": [
+        {
+          "text": "it gained two electrons",
+          "correct": true
+        },
+        {
+          "text": "it lost two electrons",
+          "correct": false
+        },
+        {
+          "text": "it gained two protons",
+          "correct": false
+        },
+        {
+          "text": "it lost two protons",
+          "correct": false
+        }
+      ],
+      "explain": "Electrons are negative, so gaining two gives a $2-$ charge. Losing electrons would leave a positive ion, and the number of protons never changes when an atom becomes an ion. Revise it in {{lesson:C2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it gained two electrons"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-white-solid",
+      "prompt": "A white solid melts at $770\\ °\\text{C}$. It does not conduct electricity as a solid, but it does when molten and when dissolved in water. What type of substance is it most likely to be?",
+      "hint": "Match each property to the kinds of substance that show it.",
+      "options": [
+        {
+          "text": "an ionic compound",
+          "correct": true
+        },
+        {
+          "text": "a metal",
+          "correct": false
+        },
+        {
+          "text": "a simple molecular substance",
+          "correct": false
+        }
+      ],
+      "explain": "A high melting point, and conducting only when molten or dissolved, fit an ionic compound. A metal conducts as a solid too; a simple molecular substance has a low melting point and does not conduct when molten. Revise it in {{lesson:C2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an ionic compound"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cell",
+      "heading": "What electrolysis is, and the parts of a cell",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Heating breaks some compounds down. [[electrolysis|Electrolysis]] uses a d.c. current instead, and new substances appear at the rods where the current enters and leaves."
+        },
+        {
+          "type": "text",
+          "text": "The compound must be ionic, and molten (melted) or aqueous (dissolved in water). A solid ionic compound does not conduct, so nothing happens."
+        },
+        {
+          "type": "definition",
+          "term": "electrolysis",
+          "statement": "Electrolysis is the [[decomposition|decomposition]] of an ionic compound by an electric current passing through it, while the compound is molten or in aqueous [[solution|solution]].",
+          "plain": "A current breaks a melted or dissolved ionic compound into simpler substances."
+        },
+        {
+          "type": "text",
+          "text": "A cell has three parts to name. Two rods called electrodes carry the current into and out of the liquid. The one wired to the positive terminal of the supply is the [[anode|anode]]. The one wired to the negative terminal is the [[cathode|cathode]]."
+        },
+        {
+          "type": "text",
+          "text": "The [[electrolyte|electrolyte]] is the liquid in the cell: the melted or dissolved compound being broken down. Platinum and carbon (graphite) electrodes are inert: they carry the current without reacting."
+        },
+        {
+          "type": "figure",
+          "id": "C4-1-acid-cell",
+          "alt": "A beaker of dilute sulfuric acid, labelled electrolyte, with two carbon rods coming up through its base. Each rod sits inside an upturned test tube full of acid, and bubbles rise from both rods. A d.c. power supply under the beaker is drawn as a cell symbol, long line marked plus, short line marked minus. The left rod is wired to plus and labelled anode, positive; gas at the top of its tube is labelled oxygen. The right rod is wired to minus and labelled cathode, negative; its tube holds about twice as much gas, labelled hydrogen.",
+          "caption": "Electrolysis of dilute sulfuric acid. The next section explains the two gases."
+        },
+        {
+          "type": "examTip",
+          "text": "To identify an electrode in a diagram, follow its wire back to the supply. In a cell symbol, the longer line is the positive terminal."
+        },
+        {
+          "type": "example",
+          "id": "ex-glucose-iodide",
+          "question": "A student passes a current through two colourless solutions using carbon electrodes. With aqueous glucose, no current flows and nothing happens at the electrodes. With aqueous sodium iodide, a current flows, bubbles form at one electrode and a brown colour spreads from the other. Explain why only one of these is electrolysis.",
+          "steps": [
+            "Test each solution against the definition: ionic, molten or aqueous, and broken down by the current?",
+            "Glucose is covalent, not ionic, so its solution does not conduct.",
+            "Sodium iodide is ionic and aqueous, and new substances appear at the electrodes."
+          ],
+          "answer": "Sodium iodide is an ionic compound, and here it is aqueous. The current passes through it and new substances form at the electrodes, so it is decomposed by the current: that is electrolysis. Glucose is not an ionic compound, so its solution does not conduct. No current passes and nothing is decomposed, so that is not electrolysis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NaI: ionic, aqueous, decomposed by current (new substances) = electrolysis; glucose: not ionic, does not conduct, nothing decomposed",
+            "requires": [
+              "sodium iodide is an ionic compound",
+              "aqueous",
+              [
+                "new substances form",
+                "decomposed by the current"
+              ],
+              "glucose is not an ionic compound",
+              [
+                "does not conduct",
+                "no current passes"
+              ]
+            ],
+            "forbids": [
+              "glucose is an ionic compound",
+              "sodium iodide is not an ionic compound"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Defining electrolysis as \"a solution conducting electricity\". Give all three parts: an ionic compound, molten or aqueous, broken down by the current."
+        },
+        {
+          "type": "figure",
+          "id": "C4-1-lettered-cell",
+          "alt": "An electrolytic cell with three labels. A d.c. power supply at the top is drawn as a cell symbol with its minus terminal on the left and its plus terminal on the right. The minus terminal connects to the left rod, P, and the plus terminal to the right rod, Q. Both rods dip into a liquid in a beaker, R.",
+          "caption": "A cell with labels P, Q and R, for the next check."
+        },
+        {
+          "type": "check",
+          "id": "check-lettered-anode",
+          "prompt": "Look at the cell in the figure above. Which label is the anode?",
+          "hint": "Trace each rod's wire back to the supply and read which terminal it reaches.",
+          "options": [
+            {
+              "text": "Q",
+              "correct": true
+            },
+            {
+              "text": "P",
+              "correct": false
+            },
+            {
+              "text": "R",
+              "correct": false
+            }
+          ],
+          "explain": "Q is wired to the $+$ terminal, so it is the anode; P is the cathode. Picking P comes from assuming the left-hand rod is always the anode. R is the electrolyte, not an electrode.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deduce-ionic",
+          "prompt": "A current is passed through molten substance Z using carbon electrodes. A metal forms at one electrode and a gas at the other, and Z is slowly used up. What can you deduce about Z?",
+          "hint": "Use the definition: what kind of substance does electrolysis break down?",
+          "options": [
+            {
+              "text": "it is an ionic compound",
+              "correct": true
+            },
+            {
+              "text": "it is a metal",
+              "correct": false
+            },
+            {
+              "text": "it is a mixture of two elements",
+              "correct": false
+            },
+            {
+              "text": "it is a simple molecular compound",
+              "correct": false
+            }
+          ],
+          "explain": "Only ionic compounds are decomposed by electrolysis. Two elements coming out does not make Z a mixture: they were chemically combined, so a current was needed to split them. A metal carries a current without changing; a simple molecular compound does not conduct.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is an ionic compound"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-cells",
+      "heading": "Three cells you must know",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The syllabus names three electrolytes, each with inert electrodes. For each one, learn which product forms at which electrode, and what you would see."
+        },
+        {
+          "type": "text",
+          "text": "Molten lead(II) bromide, $\\ce{PbBr2}$. The solid is melted by strong heating in a crucible, in a fume cupboard because bromine vapour is toxic. Lead forms at the cathode, as a silvery-grey liquid metal that collects beneath it. Bromine forms at the anode, as red-brown fumes."
+        },
+        {
+          "type": "text",
+          "text": "Concentrated aqueous sodium chloride, a solution with a high [[concentration|concentration]] of salt. Bubbles of colourless hydrogen form at the cathode; no sodium appears. Bubbles of chlorine, a pale yellow-green gas, form at the anode. Sodium hydroxide is left behind, so the solution becomes alkaline."
+        },
+        {
+          "type": "text",
+          "text": "Dilute sulfuric acid. Colourless bubbles form at both electrodes: hydrogen at the negative cathode, oxygen at the positive anode. About twice as much hydrogen collects, as the tubes in the first figure show. No sulfur or sulfur dioxide forms."
+        },
+        {
+          "type": "text",
+          "text": "Gas tests confirm each product. A lighted splint pops in hydrogen. A glowing splint bursts back into flame in oxygen. Chlorine turns damp litmus paper white. See {{lesson:C12.5}} for the tests."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-anodes",
+          "question": "Concentrated aqueous sodium chloride and dilute sulfuric acid are each electrolysed with carbon electrodes. Compare what you would see at the anode in the two cells, and describe one test that tells the two anode gases apart.",
+          "steps": [
+            "Name each anode product first: chlorine from the sodium chloride, oxygen from the acid.",
+            "\"Compare\" needs a likeness and a difference, so say what is the same as well as what differs.",
+            "The test must give a different result with each gas."
+          ],
+          "answer": "In both cells, bubbles of gas form at the anode. From the sodium chloride the gas is chlorine, which is pale yellow-green. From the dilute sulfuric acid the gas is oxygen, which is colourless. Hold damp blue litmus paper in each gas: chlorine bleaches it, but oxygen leaves it unchanged.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both: bubbles at anode; NaCl(aq): chlorine, pale yellow-green; acid: oxygen, colourless; damp litmus bleached by chlorine, unchanged by oxygen",
+            "requires": [
+              "in both cells",
+              "bubbles",
+              "chlorine",
+              "pale yellow-green",
+              "oxygen",
+              "colourless",
+              "damp",
+              [
+                "bleaches",
+                "bleached"
+              ],
+              [
+                "oxygen leaves it unchanged",
+                "no change"
+              ]
+            ],
+            "forbids": [
+              "hydrogen at the anode",
+              "oxygen is pale yellow-green",
+              "chlorine is colourless"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Giving sodium as the cathode product of concentrated aqueous sodium chloride. The solution gives hydrogen at the cathode."
+        },
+        {
+          "type": "check",
+          "id": "check-swap-leads",
+          "prompt": "Molten lead(II) bromide is electrolysed between two graphite rods, and lead collects under the right-hand rod. Which change would make the lead collect under the left-hand rod instead?",
+          "hint": "Decide what fixes which rod the lead forms at, then find the change that alters it.",
+          "options": [
+            {
+              "text": "swapping the two wires at the power supply",
+              "correct": true
+            },
+            {
+              "text": "using platinum rods instead of graphite",
+              "correct": false
+            },
+            {
+              "text": "turning up the voltage of the supply",
+              "correct": false
+            },
+            {
+              "text": "heating the lead(II) bromide more strongly",
+              "correct": false
+            }
+          ],
+          "explain": "Lead always forms at the cathode, the rod joined to the negative terminal. Swapping the wires makes the left-hand rod the cathode. Another inert rod, a higher voltage or more heat may change how fast lead forms, but not which rod is negative.",
+          "verify": {
+            "kind": "choice",
+            "truth": "swapping the two wires at the power supply"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-acid-observation",
+          "prompt": "A student lists four observations for the electrolysis of dilute sulfuric acid with platinum electrodes. Which one is wrong?",
+          "hint": "Name the product at each electrode, then test each observation against it.",
+          "options": [
+            {
+              "text": "the anode gives off a greenish gas",
+              "correct": true
+            },
+            {
+              "text": "bubbles form at both electrodes",
+              "correct": false
+            },
+            {
+              "text": "the gas at the cathode pops with a lighted splint",
+              "correct": false
+            },
+            {
+              "text": "more gas collects over the cathode than the anode",
+              "correct": false
+            }
+          ],
+          "explain": "A greenish gas would be chlorine, which needs a chloride; the acid gives colourless oxygen at the anode. The rest are right: hydrogen pops, and about twice as much of it collects as oxygen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the anode gives off a greenish gas"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-acid-concentration-control",
+          "prompt": "A student investigates how the concentration of dilute sulfuric acid affects the volume of hydrogen collected in 3 minutes, using carbon electrodes. Which of these must she keep the same in every run?",
+          "hint": "Sort the factors into the one she changes, the one she measures and the ones she controls.",
+          "options": [
+            {
+              "text": "the voltage of the power supply",
+              "correct": true
+            },
+            {
+              "text": "the concentration of the acid",
+              "correct": false
+            },
+            {
+              "text": "the volume of hydrogen collected",
+              "correct": false
+            }
+          ],
+          "explain": "A higher voltage gives more hydrogen in 3 minutes whatever the concentration, so the voltage must stay the same. The concentration is the factor she changes, and the hydrogen volume is what she measures, so neither can be kept the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the voltage of the power supply"
+          }
+        }
+      ]
+    },
+    {
+      "id": "charge-and-predict",
+      "heading": "Where products form, and how charge moves",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "result",
+          "statement": "At the cathode the product is always a metal or hydrogen. At an inert anode it is a non-metal other than hydrogen, such as chlorine, bromine or oxygen.",
+          "why": "Positive ions, which include metal ions and $\\ce{H+}$, are attracted to the negative cathode. Ions of the other non-metals, such as $\\ce{Br-}$ and $\\ce{Cl-}$, are negative, so they are drawn to the positive anode."
+        },
+        {
+          "type": "text",
+          "text": "A binary compound contains only two elements. Melted, it has one kind of positive ion and one kind of negative ion, and no water to supply hydrogen. So the cathode gives the metal and the anode gives the non-metal."
+        },
+        {
+          "type": "example",
+          "id": "ex-predict-molten",
+          "question": "Predict the product at each electrode when each compound is electrolysed molten, with inert electrodes: (a) zinc iodide, $\\ce{ZnI2}$; (b) lithium oxide, $\\ce{Li2O}$.",
+          "steps": [
+            "Both are binary and molten, so each holds only its own two ions: $\\ce{Zn^2+}$ and $\\ce{I-}$; $\\ce{Li+}$ and $\\ce{O^2-}$.",
+            "The metal ion goes to the cathode; the non-metal ion goes to the anode.",
+            "Give elements as products: write iodine and oxygen, never iodide or oxide."
+          ],
+          "answer": "(a) The cathode gives zinc and the anode gives iodine. (b) The cathode gives lithium and the anode gives oxygen.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) Zn cathode, I2 anode; (b) Li cathode, O2 anode",
+            "requires": [
+              "cathode gives zinc",
+              "anode gives iodine",
+              "cathode gives lithium",
+              "anode gives oxygen"
+            ],
+            "forbids": [
+              "gives iodide",
+              "gives oxide",
+              "hydrogen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-molten-vs-aqueous",
+          "prompt": "Molten calcium chloride and concentrated aqueous sodium chloride are each electrolysed with inert electrodes. Which product forms in both cells?",
+          "hint": "Predict both products for each cell first, then compare.",
+          "options": [
+            {
+              "text": "chlorine at the anode",
+              "correct": true
+            },
+            {
+              "text": "hydrogen at the cathode",
+              "correct": false
+            },
+            {
+              "text": "a metal at the cathode",
+              "correct": false
+            },
+            {
+              "text": "oxygen at the anode",
+              "correct": false
+            }
+          ],
+          "explain": "Both contain chloride ions, so both give chlorine at the anode. The molten salt has no water, so its cathode gives calcium, while the solution's gives hydrogen: a metal forms only in the molten cell. Oxygen comes from dilute sulfuric acid, not from a concentrated chloride.",
+          "verify": {
+            "kind": "choice",
+            "truth": "chlorine at the anode"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now follow the charge. In the wires the current is a flow of electrons, as in any metal ({{lesson:P4.2.2}}). Electrons leave the anode, pass through the supply and reach the cathode."
+        },
+        {
+          "type": "text",
+          "text": "Electrons cannot cross the electrolyte. There, ions carry the charge: [[cation|cations]] (positive ions) move towards the cathode, [[anion|anions]] (negative ions) towards the anode."
+        },
+        {
+          "type": "figure",
+          "id": "C4-1-charge-flow",
+          "alt": "Molten sodium iodide in a crucible with a graphite rod on each side. A d.c. power supply at the top has its minus terminal on the left, wired to the left rod, labelled cathode, negative, and its plus terminal on the right, wired to the right rod, labelled anode, positive. Arrows on the wires, labelled electron flow, point up from the anode to the plus terminal and down from the minus terminal to the cathode. In the liquid, one arrow shows sodium ions, Na plus, moving left to the cathode; another shows iodide ions, I minus, moving right to the anode.",
+          "caption": "Electrons carry the charge in the wires; ions carry it through the molten electrolyte."
+        },
+        {
+          "type": "text",
+          "text": "The two flows meet at the electrodes. At the cathode, cations gain electrons and become atoms: a gain of electrons is [[reduction|reduction]]. At the anode, particles lose electrons: a loss of electrons is [[oxidation|oxidation]], as {{lesson:C6.3}} explains."
+        },
+        {
+          "type": "example",
+          "id": "ex-zinc-chloride-charge",
+          "question": "Molten zinc chloride is electrolysed with graphite electrodes. Describe the transfer of charge during the electrolysis: in the external circuit, at each electrode and in the electrolyte.",
+          "steps": [
+            "Wires: electrons travel through the supply from one electrode to the other.",
+            "Electrodes: $\\ce{Zn^2+}$ goes to the cathode and gains electrons; $\\ce{Cl-}$ goes to the anode and loses them.",
+            "Electrolyte: say which ions move, and which way."
+          ],
+          "answer": "In the external circuit, electrons leave the anode, move along the wires and through the power supply, and are delivered to the cathode. At the cathode, each zinc ion gains two electrons and becomes a zinc atom. At the anode, chloride ions lose electrons and form chlorine molecules. In the molten electrolyte, zinc ions move towards the cathode and chloride ions move towards the anode.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "electrons: anode -> supply -> cathode in wires; Zn2+ gains 2e at cathode; Cl- loses e at anode; Zn2+ to cathode, Cl- to anode in the melt",
+            "requires": [
+              "electrons leave the anode",
+              "delivered to the cathode",
+              "zinc ion gains two electrons",
+              "chloride ions lose electrons",
+              "zinc ions move towards the cathode",
+              "chloride ions move towards the anode"
+            ],
+            "forbids": [
+              "electrons flow through the electrolyte",
+              "zinc ions move towards the anode",
+              "chloride ions move towards the cathode",
+              "zinc ion loses"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Each electrode's change can be written as a half-equation, an [[ionic-equation|ionic equation]] that includes electrons, $\\ce{e-}$. At the cathode the electrons go on the left, because the ions gain them. Balance the atoms first, then add enough electrons to balance the charge. For the sodium iodide cell above: $\\ce{Na+(l) + e- -> Na(l)}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-brine-cathode",
+          "question": "Concentrated aqueous sodium chloride gives hydrogen, not sodium, at the cathode. Construct the ionic half-equation, with state symbols, for this cathode reaction.",
+          "steps": [
+            "The hydrogen comes from hydrogen ions, $\\ce{H+}$, in the solution. Hydrogen gas is $\\ce{H2}$, so two ions are needed: $\\ce{2H+}$.",
+            "Charge: $2+$ on the left and $0$ on the right, so add $\\ce{2e-}$ to the left.",
+            "States: the ions are dissolved, (aq); hydrogen is a gas, (g). Electrons are gained, so this is reduction."
+          ],
+          "answer": "$\\ce{2H+(aq) + 2e- -> H2(g)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "H^+(aq) + e- -> H2(g)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tin-half",
+          "prompt": "During an electrolysis, this change happens at one electrode: $\\ce{Sn^2+(l) + 2e- -> Sn(l)}$. Which statement describes it?",
+          "hint": "See which side the electrons are on, then decide which electrode attracts positive ions.",
+          "options": [
+            {
+              "text": "tin ions gain electrons at the cathode, which is reduction",
+              "correct": true
+            },
+            {
+              "text": "tin ions lose electrons at the anode, which is oxidation",
+              "correct": false
+            },
+            {
+              "text": "tin ions gain electrons at the anode, which is reduction",
+              "correct": false
+            },
+            {
+              "text": "tin ions gain electrons at the cathode, which is oxidation",
+              "correct": false
+            }
+          ],
+          "explain": "The electrons are on the left, so the tin ions gain them: reduction. Positive ions are attracted to the negative cathode. Calling a gain of electrons oxidation swaps the two terms; oxidation is loss of electrons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tin ions gain electrons at the cathode, which is reduction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copper-sulfate",
+      "heading": "Aqueous copper(II) sulfate: two kinds of electrode",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Aqueous copper(II) sulfate is blue because of its copper ions, $\\ce{Cu^2+}$. Water also supplies a few hydrogen ions. Hydrogen is more reactive than copper, so copper ions, not hydrogen ions, are discharged at the cathode."
+        },
+        {
+          "type": "text",
+          "text": "Carbon (graphite) electrodes: the cathode turns pink-brown as copper coats it, and the anode gives off colourless bubbles of oxygen. Copper ions leave the solution, so its blue colour slowly fades."
+        },
+        {
+          "type": "text",
+          "text": "With copper electrodes, the cathode still gains copper. But the copper anode dissolves instead of giving oxygen: its atoms lose electrons and enter the solution as $\\ce{Cu^2+}$ ions. No gas forms. Copper ions are added as fast as they are removed, so the blue colour stays the same."
+        },
+        {
+          "type": "text",
+          "text": "The cathode reaction is the same with either kind of electrode:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{Cu^2+(aq) + 2e- -> Cu(s)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-copper-electrode-masses",
+          "question": "A student electrolyses aqueous copper(II) sulfate using two copper electrodes for 30 minutes. She washes, dries and weighs each electrode before and after. Anode: $12.46\\ \\text{g}$ before, $12.08\\ \\text{g}$ after. Cathode: $11.90\\ \\text{g}$ before, $12.28\\ \\text{g}$ after. (a) Calculate the change in mass of each electrode. (b) Explain these changes, and state what happens to the blue colour of the solution.",
+          "steps": [
+            "(a) Subtract: anode $12.46 - 12.08 = 0.38\\ \\text{g}$ lost; cathode $12.28 - 11.90 = 0.38\\ \\text{g}$ gained.",
+            "(b) At the anode, copper atoms lose electrons and pass into the solution as ions.",
+            "At the cathode, copper ions gain electrons and coat it as copper metal.",
+            "Washing and drying before each weighing removes solution that would add to the mass."
+          ],
+          "answer": "(a) The anode loses $0.38\\ \\text{g}$ and the cathode gains $0.38\\ \\text{g}$. (b) Copper atoms of the anode lose electrons and become copper ions, which dissolve, so the anode gets lighter. At the cathode, copper ions gain electrons and are deposited as copper, so the cathode gets heavier. The anode adds one copper ion to the solution for each one deposited, so the blue colour stays the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) anode -0.38 g (12.46-12.08), cathode +0.38 g (12.28-11.90); (b) Cu atoms lose e- at anode -> Cu2+; Cu2+ gain e- at cathode -> Cu; colour unchanged",
+            "requires": [
+              "anode loses 0.38g",
+              "cathode gains 0.38g",
+              "copper atoms of the anode lose electrons",
+              "copper ions gain electrons",
+              "deposited as copper",
+              "blue colour stays the same"
+            ],
+            "forbids": [
+              "blue colour fades",
+              "oxygen",
+              "cathode loses"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 5 or 6 plan that changes one factor, such as the voltage, keep the time the current flows the same for every run. Weigh the electrode dry, before and after."
+        },
+        {
+          "type": "check",
+          "id": "check-same-in-both",
+          "prompt": "Two cells hold the same blue copper(II) sulfate solution. Cell 1 has carbon electrodes; cell 2 has copper electrodes. Both run for 20 minutes. Which observation is seen in both cells?",
+          "hint": "Work out what happens at each electrode in each cell, then compare.",
+          "options": [
+            {
+              "text": "a pink-brown layer forms on the cathode",
+              "correct": true
+            },
+            {
+              "text": "the blue colour of the solution fades",
+              "correct": false
+            },
+            {
+              "text": "bubbles of gas form at the anode",
+              "correct": false
+            },
+            {
+              "text": "the anode becomes thinner",
+              "correct": false
+            }
+          ],
+          "explain": "Copper ions are discharged at the cathode in both cells, so both cathodes gain pink-brown copper. A fading colour and oxygen bubbles happen only with carbon electrodes. A thinner anode happens only when the anode is copper.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a pink-brown layer forms on the cathode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Electrolysis: an electric current decomposes an ionic compound that is molten or in aqueous solution. Anode: the positive electrode. Cathode: the negative electrode. Electrolyte: the molten or aqueous substance being broken down.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Inert electrodes. Dilute sulfuric acid: hydrogen (cathode), oxygen (anode), about 2 : 1 by volume. Molten lead(II) bromide: grey lead (cathode), red-brown bromine (anode). Concentrated aqueous sodium chloride: hydrogen (cathode), pale yellow-green chlorine (anode).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Extended: the cathode always gives a metal or hydrogen; an inert anode gives a non-metal other than hydrogen. Melted binary compound: metal at the cathode, non-metal at the anode.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Extended: charge in electrolysis. Wires: electrons go anode → supply → cathode. Electrolyte: ions move, cations towards the cathode and anions towards the anode. At the cathode, cations gain electrons (reduction).",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Extended: a cathode half-equation has the electrons on the left, as ions gain them: $\\ce{Cu^2+(aq) + 2e- -> Cu(s)}$, $\\ce{2H+(aq) + 2e- -> H2(g)}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Extended: aqueous copper(II) sulfate. Carbon electrodes: copper coats the cathode, oxygen bubbles off at the anode and the blue fades. Copper electrodes: the cathode gains copper, the anode dissolves, no gas forms and the blue stays the same.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Swapping the electrodes: calling the negative electrode the anode, or putting bromine or chlorine there. The anode is the positive electrode, and those two form at it.",
+    "Writing \"bromide\" or \"chloride\" as a product. The product is the element: bromine or chlorine.",
+    "Giving sulfur or sulfur dioxide as a product of dilute sulfuric acid. Only hydrogen and oxygen form.",
+    "Extended: saying electrons carry the current across the molten or dissolved compound. Only ions move through it; electrons stay in the wires and electrodes.",
+    "Extended: putting the electrons on the right of a cathode half-equation. Ions gain electrons at the cathode, so they go on the left: $\\ce{Pb^2+(l) + 2e- -> Pb(l)}$."
+  ],
+  "examTips": [
+    "\"Describe the observations\": say what you would see at each electrode, such as bubbles, a colour or a metal forming. A product's name alone is not an observation.",
+    "\"Identify the products\": name the element and its electrode for each one, for example \"hydrogen at the cathode\".",
+    "Extended: to \"construct\" a half-equation, balance the atoms, then add electrons to balance the charge, then give state symbols."
+  ],
+  "readingMinutes": 27
+}

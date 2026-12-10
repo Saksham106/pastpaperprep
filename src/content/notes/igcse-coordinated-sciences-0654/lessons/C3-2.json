@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C3.2",
+  "slug": "relative-masses-of-atoms-and-molecules",
+  "title": "Relative masses of atoms and molecules",
+  "level": "Core",
+  "topic": 22,
+  "summary": "No balance can weigh a single [[atom|atom]], so chemists rate every atom against carbon-12 instead. That scale gives each element a [[relative-atomic-mass|relative atomic mass]], the bottom number in its Periodic Table square. Sum those values across a formula and you can predict the masses that react and form, with nothing more than proportion.",
+  "goals": [
+    {
+      "text": "Describe relative atomic mass, $A_\\text{r}$, as an average over an element's [[isotope|isotopes]], measured against one twelfth of a carbon-12 atom.",
+      "bullets": [
+        "C3.2-1"
+      ]
+    },
+    {
+      "text": "Add up $A_\\text{r}$ values to get a [[relative-molecular-mass|relative molecular mass]] (or, for an ionic compound, a relative formula mass), and run the sum backwards to find an unknown $A_\\text{r}$.",
+      "bullets": [
+        "C3.2-2"
+      ]
+    },
+    {
+      "text": "Scale reacting masses in simple proportion, from a balanced equation or from one set of measured masses.",
+      "bullets": [
+        "C3.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "C2.1",
+    "C2.3",
+    "C3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "relative atomic mass Ar",
+    "how to work out Mr",
+    "relative formula mass",
+    "reacting mass by proportion",
+    "masses from a balanced equation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-silicon-isotopes",
+      "prompt": "Silicon-28 and silicon-30 are two isotopes of silicon. How does an atom of silicon-30 differ from an atom of silicon-28?",
+      "hint": "Ask which particle count fixes the element, and which one can change without changing it.",
+      "options": [
+        {
+          "text": "it has two more neutrons",
+          "correct": true
+        },
+        {
+          "text": "it has two more protons",
+          "correct": false
+        },
+        {
+          "text": "it has two more electrons",
+          "correct": false
+        },
+        {
+          "text": "it has one more proton and one more neutron",
+          "correct": false
+        }
+      ],
+      "explain": "Every silicon atom has 14 protons, and a neutral atom has as many electrons as protons. So the extra mass of 2 must come from two extra neutrons. Adding a proton would make it a different element, phosphorus. Revise it in {{lesson:C2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it has two more neutrons"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-calcium-hydrogencarbonate-oxygen",
+      "prompt": "How many oxygen atoms does the formula of calcium hydrogencarbonate, $\\ce{Ca(HCO3)2}$, show?",
+      "hint": "A small number after a bracket applies to everything inside that bracket, and to nothing outside it.",
+      "options": [
+        {
+          "text": "$6$",
+          "correct": true
+        },
+        {
+          "text": "$3$",
+          "correct": false
+        },
+        {
+          "text": "$5$",
+          "correct": false
+        }
+      ],
+      "explain": "Each $\\ce{HCO3}$ group holds 3 oxygen atoms, and the 2 after the bracket means two such groups: $2 \\times 3 = 6$. Ignoring the 2 gives 3; treating it as an extra 2 atoms gives 5. Revise it in {{lesson:C3.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2*3"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "relative-atomic-mass",
+      "heading": "Relative atomic mass",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One [[atom|atom]] is far too light for any balance to detect. So chemists don't quote atomic masses in grams. They say how heavy each atom is compared with one chosen atom."
+        },
+        {
+          "type": "text",
+          "text": "The chosen atom is carbon-12, and it is given a mass of exactly 12. So one unit on the scale is a twelfth of a carbon-12 atom's mass. A magnesium-24 atom is twice as heavy as a carbon-12 atom, so it scores 24."
+        },
+        {
+          "type": "check",
+          "id": "check-titanium-vs-carbon",
+          "prompt": "An atom of titanium-48 has a relative mass of 48. How many times heavier is it than one carbon-12 atom?",
+          "hint": "Remember what a whole carbon-12 atom scores on this scale.",
+          "options": [
+            {
+              "text": "$4$",
+              "correct": true
+            },
+            {
+              "text": "$48$",
+              "correct": false
+            },
+            {
+              "text": "$576$",
+              "correct": false
+            },
+            {
+              "text": "$0.25$",
+              "correct": false
+            }
+          ],
+          "explain": "A carbon-12 atom scores 12, so the titanium atom is $48 \\div 12 = 4$ times heavier. 48 compares it with one twelfth of the carbon atom, not the whole atom. 576 multiplies by 12, and 0.25 divides the wrong way round.",
+          "verify": {
+            "kind": "exact",
+            "truth": "48/12"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Most elements are a mixture of [[isotope|isotopes]], atoms with the same number of protons but different masses ({{lesson:C2.3}}). So one element has atoms of several masses. Its relative atomic mass averages them, counting each isotope by how common it is."
+        },
+        {
+          "type": "definition",
+          "term": "relative atomic mass",
+          "statement": "The [[relative-atomic-mass|relative atomic mass]], $A_\\text{r}$, of an element is the average mass of its isotopes, measured against $\\frac{1}{12}$ of the mass of an atom of $\\ce{^{12}C}$.",
+          "plain": "The typical mass of the element's atoms, on a scale where carbon-12 counts as exactly 12."
+        },
+        {
+          "type": "text",
+          "text": "Because it compares two masses, $A_\\text{r}$ has no unit. The Periodic Table on your exam paper prints it at the bottom of each element's square. On that table most values are whole numbers; chlorine's is 35.5."
+        },
+        {
+          "type": "figure",
+          "id": "C3-2-sodium-box",
+          "alt": "The sodium square of the Periodic Table, reading 11, Na, sodium and 23 from top to bottom. Labels point to each line: 11 is the proton (atomic) number, Na is the element symbol, sodium is the name, and 23 is the relative atomic mass, the value to use in formula-mass sums.",
+          "caption": "Read $A_\\text{r}$ from the bottom of the square, not the proton number at the top."
+        },
+        {
+          "type": "text",
+          "text": "Physics meets the same isotopes from the nucleus side in {{lesson:P5.1}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-gallium-average",
+          "question": "Gallium's atoms are gallium-69 and gallium-71. A data book gives its relative atomic mass as 69.7. Explain why gallium's $A_\\text{r}$ is not a whole number, and deduce which isotope is more common.",
+          "steps": [
+            "Recall what $A_\\text{r}$ is: an average over all the element's atoms, set against $\\frac{1}{12}$ of a carbon-12 atom.",
+            "Each gallium atom has a relative mass of 69 or 71. An average of a mix of the two must lie between 69 and 71.",
+            "Halfway would be 70. The value 69.7 sits nearer 69, so the lighter atoms must outnumber the heavier ones."
+          ],
+          "answer": "Relative atomic mass is the average mass of an element's atoms, taken over its isotopes, measured against one twelfth of the mass of a carbon-12 atom. Gallium is a mixture of two isotopes, so the average falls between 69 and 71 and need not be a whole number. No single gallium atom has a mass of 69.7. The value is nearer 69 than 71, so gallium-69 atoms are more common than gallium-71 atoms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Ar averages the isotopes against 1/12 of C-12; a mix of Ga-69 and Ga-71 averages between them; 69.7 is nearer 69 so Ga-69 is more common",
+            "requires": [
+              "average",
+              "isotopes",
+              "carbon-12",
+              "between 69 and 71",
+              "gallium-69 atoms are more common"
+            ],
+            "forbids": [
+              "hydrogen",
+              "total mass",
+              "gallium-71 atoms are more common"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iridium-ar",
+          "prompt": "Iridium has two isotopes, iridium-191 and iridium-193. About 63% of iridium atoms are iridium-193. Which value could be iridium's relative atomic mass?",
+          "hint": "Decide which two masses the average must lie between, then which end it leans towards.",
+          "options": [
+            {
+              "text": "$\\approx 192.3$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 191.7$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 192.0$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 193.0$",
+              "correct": false
+            }
+          ],
+          "explain": "The average must lie between 191 and 193. More atoms are iridium-193, so it leans above the halfway value of 192 but stays below 193. 191.7 leans towards the rarer isotope; 192.0 assumes equal numbers; 193.0 treats every atom as the common isotope.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(100 - 63)*191/100 + 63*193/100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "relative-molecular-mass",
+      "heading": "Relative molecular mass and relative formula mass",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A water [[molecule|molecule]] is two hydrogen atoms joined to one oxygen atom. Its relative mass is just their $A_\\text{r}$ values added: $1 + 1 + 16 = 18$."
+        },
+        {
+          "type": "definition",
+          "term": "relative molecular mass",
+          "statement": "The [[relative-molecular-mass|relative molecular mass]], $M_\\text{r}$, of a substance is the sum of the relative atomic masses of all the atoms in its formula.",
+          "plain": "Add up $A_\\text{r}$ for every atom the formula shows."
+        },
+        {
+          "type": "text",
+          "text": "An ionic compound such as magnesium oxide has no molecules. It is a lattice of [[ion|ions]] ({{lesson:C2.4}}). Here the sum goes by the name relative formula mass. It keeps the symbol $M_\\text{r}$ and, like $A_\\text{r}$, it has no unit."
+        },
+        {
+          "type": "text",
+          "text": "To find $M_\\text{r}$, count the atoms of each element first. A small number written after a bracket applies to the whole group in that bracket. Then multiply each count by that element's $A_\\text{r}$ and add them up."
+        },
+        {
+          "type": "example",
+          "id": "ex-ammonium-phosphate-mr",
+          "question": "Ammonium phosphate, $\\ce{(NH4)3PO4}$, is a fertiliser made of ammonium ions and phosphate ions. Calculate its relative formula mass. ($A_\\text{r}$: N = 14, H = 1, P = 31, O = 16)",
+          "steps": [
+            "One ammonium group, $\\ce{NH4}$: $14 + 4 \\times 1 = 18$.",
+            "The 3 after the bracket means three of them: $3 \\times 18 = 54$.",
+            "The phosphate part, $\\ce{PO4}$: $31 + 4 \\times 16 = 95$.",
+            "Total: $54 + 95 = 149$. Count check: 3 N, 12 H, 1 P and 4 O.",
+            "It is ionic, so 149 is a relative formula mass, with no unit."
+          ],
+          "answer": "$M_\\text{r} = 149$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3*(14 + 4*1) + 31 + 4*16"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Applying a bracket's number to the last atom only. In $\\ce{(NH4)3PO4}$, tripling just the hydrogen gives $14 + 12 + 95 = 121$. Multiply the whole group: $3 \\times 18 = 54$."
+        },
+        {
+          "type": "check",
+          "id": "check-ethanoic-acid-mr",
+          "prompt": "What is the relative molecular mass of ethanoic acid, $\\ce{CH3COOH}$? ($A_\\text{r}$: C = 12, H = 1, O = 16)",
+          "hint": "Count every atom of each element in the formula, wherever it is written.",
+          "options": [
+            {
+              "text": "$60$",
+              "correct": true
+            },
+            {
+              "text": "$59$",
+              "correct": false
+            },
+            {
+              "text": "$48$",
+              "correct": false
+            },
+            {
+              "text": "$32$",
+              "correct": false
+            }
+          ],
+          "explain": "Ethanoic acid has 2 C, 4 H and 2 O: $24 + 4 + 32 = 60$. 59 misses the hydrogen in COOH. 48 counts carbon once. 32 adds the proton numbers ($2 \\times 6 + 4 + 2 \\times 8$) instead of the $A_\\text{r}$ values.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2*12 + 4*1 + 2*16"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exam questions also run the sum backwards. Write $M_\\text{r}$ as a sum with the unknown $A_\\text{r}$ in it. Take away the atoms you know, then share what is left between the unknown atoms."
+        },
+        {
+          "type": "check",
+          "id": "check-green-oxide-ar",
+          "prompt": "A green oxide of metal M has the formula $\\ce{M2O3}$ and a relative formula mass of 152. What is the relative atomic mass of M? ($A_\\text{r}$: O = 16)",
+          "hint": "Subtract the mass of all the oxygen atoms, then think about how many M atoms share the rest.",
+          "options": [
+            {
+              "text": "$52$",
+              "correct": true
+            },
+            {
+              "text": "$104$",
+              "correct": false
+            },
+            {
+              "text": "$68$",
+              "correct": false
+            },
+            {
+              "text": "$136$",
+              "correct": false
+            }
+          ],
+          "explain": "Three oxygen atoms weigh $3 \\times 16 = 48$, leaving $152 - 48 = 104$ for two M atoms, so $A_\\text{r} = 52$ (chromium). 104 forgets to halve. 68 takes away one oxygen only and halves; 136 takes away one oxygen and doesn't halve.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(152 - 3*16)/2"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "Extended students also use $M_\\text{r}$ to compare gases: at the same temperature, a gas with a lower $M_\\text{r}$ diffuses faster.",
+          "lesson": "C1.2"
+        }
+      ]
+    },
+    {
+      "id": "reacting-masses",
+      "heading": "Reacting masses by proportion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A reaction only rearranges atoms; it never creates or destroys any. So the [[product|products]] weigh exactly as much as the reactants that formed them."
+        },
+        {
+          "type": "text",
+          "text": "Each reaction also uses its reactants in one fixed ratio by mass. If 3 g of one reactant uses up 2 g of another, then 6 g uses up 4 g. Every mass that reacts or forms scales by the same factor."
+        },
+        {
+          "type": "text",
+          "text": "A [[symbol-equation|balanced symbol equation]] hands you that ratio. For each substance, multiply its $M_\\text{r}$ by the big number written before it. Read those masses in grams, or in kg or tonnes: the ratio is the same in any unit."
+        },
+        {
+          "type": "text",
+          "text": "1. Write the equation mass of the substance you know and of the one you want."
+        },
+        {
+          "type": "text",
+          "text": "2. Divide the mass you are given by the equation mass of that same substance. This is the scale factor."
+        },
+        {
+          "type": "text",
+          "text": "3. Multiply the wanted substance's equation mass by that factor."
+        },
+        {
+          "type": "example",
+          "id": "ex-copper-oxide-to-sulfate",
+          "question": "Copper(II) oxide dissolves in warm dilute sulfuric acid: $\\ce{CuO + H2SO4 -> CuSO4 + H2O}$. Calculate the mass of copper(II) sulfate formed from 4.0 g of copper(II) oxide. ($A_\\text{r}$: Cu = 64, S = 32, O = 16)",
+          "steps": [
+            "Equation masses: $\\ce{CuO}$ is $64 + 16 = 80$ and $\\ce{CuSO4}$ is $64 + 32 + 4 \\times 16 = 160$. So 80 g of the oxide gives 160 g of the sulfate.",
+            "Scale factor from the substance you know: $4.0 \\div 80 = 0.05$.",
+            "Mass of copper(II) sulfate: $160 \\times 0.05 = 8.0$ g.",
+            "Sense check: the sulfate is twice as heavy per formula, so twice the mass of oxide makes sense."
+          ],
+          "answer": "$\\text{mass of copper(II) sulfate} = 8.0\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4.0*(64 + 32 + 4*16)/(64 + 16)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hydrogen-for-ammonia",
+          "question": "Ammonia is made from nitrogen and hydrogen: $\\ce{N2 + 3H2 -> 2NH3}$. Calculate the mass of hydrogen needed to make 8.5 kg of ammonia. ($A_\\text{r}$: N = 14, H = 1)",
+          "steps": [
+            "Hydrogen: $\\ce{H2}$ has $M_\\text{r} = 2$, and 3 molecules appear in the equation, so it counts as $3 \\times 2 = 6$.",
+            "Ammonia: $\\ce{NH3}$ has $M_\\text{r} = 14 + 3 = 17$, and 2 appear, so it counts as $2 \\times 17 = 34$.",
+            "So 6 kg of hydrogen makes 34 kg of ammonia. Kilograms work here because only the ratio matters.",
+            "Scale factor from the substance you know: $8.5 \\div 34 = 0.25$.",
+            "Hydrogen needed: $6 \\times 0.25 = 1.5$ kg."
+          ],
+          "answer": "$\\text{mass of hydrogen} = 1.5\\ \\text{kg}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "8.5*3*2*1/(2*(14 + 3*1))",
+            "unit": "kg"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dropping the numbers in front of the formulas. For the ammonia equation that turns 6 to 34 into 2 to 17, and gives 1.0 kg instead of 1.5 kg. Each $M_\\text{r}$ needs multiplying by the big number before its formula."
+        },
+        {
+          "type": "check",
+          "id": "check-potash-acid-mass",
+          "prompt": "Potassium hydroxide is neutralised by sulfuric acid: $\\ce{2KOH + H2SO4 -> K2SO4 + 2H2O}$. What mass of sulfuric acid reacts exactly with 5.6 g of potassium hydroxide? ($A_\\text{r}$: K = 39, O = 16, H = 1, S = 32)",
+          "hint": "Find both equation masses, including any number in front, before you scale.",
+          "options": [
+            {
+              "text": "$4.9\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$9.8\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$6.4\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$1.8\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "$2 \\times 56 = 112$ g of the hydroxide reacts with 98 g of acid. $5.6 \\div 112 = 0.05$, and $98 \\times 0.05 = 4.9$ g. Leaving out the 2 gives 9.8 g; $5.6 \\times \\frac{112}{98} = 6.4$ g inverts the ratio; 1.8 g is the water formed.",
+          "verify": {
+            "kind": "exact",
+            "truth": "5.6*(2*1 + 32 + 4*16)/(2*(39 + 16 + 1))",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "text",
+          "text": "You don't always need an equation. Masses measured in an experiment give the ratio too, and you scale them in exactly the same way. A result that breaks the ratio the other results share is anomalous."
+        },
+        {
+          "type": "check",
+          "id": "check-iron-copper-anomaly",
+          "prompt": "A student adds iron powder to excess copper(II) sulfate solution, then filters off the copper, washes it, dries it and weighs it. She repeats this with four masses of iron. $\\begin{array}{l|cccc} \\text{mass of iron / g} & 1.40 & 2.10 & 2.80 & 3.50 \\\\ \\text{mass of copper / g} & 1.60 & 2.40 & 2.95 & 4.00 \\end{array}$ One result is anomalous. Calculate the mass of copper that experiment should have given. Give your answer in g to 3 significant figures.",
+          "hint": "Find the copper-to-iron ratio that most of the results share, then apply it to the one that doesn't fit.",
+          "answer": {
+            "value": 3.2,
+            "tolerance": 0
+          },
+          "explain": "Three results share one ratio: $1.60 \\div 1.40 = 2.40 \\div 2.10 = 4.00 \\div 3.50$. The 2.80 g result breaks it, so that experiment should give $2.80 \\times \\frac{1.60}{1.40} = 3.20$ g. Some copper lost while filtering would explain the low 2.95 g. Answering 2.95 g just copies the anomalous reading.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2.80*1.60/1.40",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-barium-sulfate-precipitate",
+          "prompt": "Excess barium chloride solution is added to a solution of sodium sulfate: $\\ce{BaCl2 + Na2SO4 -> BaSO4 + 2NaCl}$. The white precipitate of barium sulfate is filtered, washed, dried and weighed: 2.33 g. What mass of sodium sulfate was dissolved? ($A_\\text{r}$: Ba = 137, S = 32, O = 16, Na = 23, Cl = 35.5)",
+          "hint": "Work from the substance you have a mass for back to the one you want.",
+          "options": [
+            {
+              "text": "$1.42\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$3.82\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$1.17\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$2.08\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "233 g of $\\ce{BaSO4}$ comes from 142 g of $\\ce{Na2SO4}$. $2.33 \\div 233 = 0.01$, so $142 \\times 0.01 = 1.42$ g. 3.82 g inverts the ratio; 1.17 g is the sodium chloride formed; 2.08 g is the barium chloride used.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2.33*(2*23 + 32 + 4*16)/(137 + 32 + 4*16)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "Extended students go further with moles: masses from any equation, gas volumes at r.t.p. and limiting reactants.",
+          "lesson": "C3.3"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Relative atomic mass, $A_\\text{r}$: the average mass of the atoms of an element over all its isotopes, set against one twelfth of the mass of a carbon-12 atom. No unit; it is the bottom number in each square of the exam Periodic Table.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Relative molecular mass, $M_\\text{r}$: the sum of the $A_\\text{r}$ values of every atom in the formula, with a bracket's number multiplying everything inside it. Ionic compounds have no molecules, so their $M_\\text{r}$ is called the relative formula mass. Neither has a unit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mass is conserved: the products together weigh the same as the reactants that formed them. In any one reaction the masses that react and form are always in the same ratio, so they all scale by the same factor.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Reacting masses from a balanced equation: equation mass of each substance = number in front × $M_\\text{r}$ (in g, kg or tonnes). Scale factor = given mass ÷ equation mass of that same substance; multiply the wanted substance's equation mass by it.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the proton number instead of $A_\\text{r}$. In each Periodic Table square the relative atomic mass is the bottom number; for sodium that is 23, not 11.",
+    "Adding a unit such as g to $A_\\text{r}$ or $M_\\text{r}$. Both are ratios of two masses, so they are plain numbers; only actual masses carry grams.",
+    "Thinking every atom of an element has the mass its $A_\\text{r}$ gives. Chlorine's 35.5 is an average: each chlorine atom is either chlorine-35 or chlorine-37.",
+    "Inverting the scale factor. Always divide the mass you are given by the equation mass of that very substance, not of the one you want."
+  ],
+  "examTips": [
+    "For \"Describe\" relative atomic mass, two points earn the marks: it is an average mass over the element's isotopes, and it is measured against $\\frac{1}{12}$ of the mass of one carbon-12 atom.",
+    "\"Calculate\" an $M_\\text{r}$ or a reacting mass by writing the sum or the equation masses out in full. On Papers 3 and 4 that line of working can still score if your final number is wrong.",
+    "On Papers 1 and 2, work a reacting-mass answer out before you read the options: the wrong options often come from a dropped number in front or an inverted ratio."
+  ],
+  "readingMinutes": 20
+}

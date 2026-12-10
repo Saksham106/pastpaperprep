@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C1.2",
+  "slug": "diffusion",
+  "title": "Diffusion",
+  "level": "Core",
+  "topic": 20,
+  "summary": "[[diffusion|Diffusion]] is how a smell crosses a still room with no draught to carry it. Because [[particle|particles]] move at random, more of them leave a crowded region than enter it, so a substance spreads out by itself, fastest in gases and at higher temperatures. Extended students also compare how fast different gases diffuse.",
+  "goals": [
+    {
+      "text": "Describe diffusion and explain it with randomly moving particles and a net movement from higher to lower concentration.",
+      "bullets": [
+        "C1.2-1"
+      ]
+    },
+    {
+      "text": "Explain why diffusion is quick in gases, slow in liquids and faster when the particles are warmer.",
+      "bullets": [
+        "C1.2-1"
+      ]
+    },
+    {
+      "text": "Use $M_\\text{r}$ values to predict which gas diffuses faster, and reason back from a diffusion result to the gas's $M_\\text{r}$.",
+      "bullets": [
+        "C1.2-2"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C1.1",
+    "B3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "what is diffusion",
+    "diffusion and random motion of particles",
+    "why do smells spread",
+    "bromine gas jar diffusion",
+    "rate of diffusion and relative molecular mass",
+    "lighter gases diffuse faster"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-liquid-motion",
+      "prompt": "Which describes how the particles in liquid water move?",
+      "hint": "Picture the particles of a liquid: close together, but not held in a pattern.",
+      "options": [
+        {
+          "text": "they stay close but slide past one another",
+          "correct": true
+        },
+        {
+          "text": "they stay close but only vibrate on the spot",
+          "correct": false
+        },
+        {
+          "text": "they spread far apart and move fast",
+          "correct": false
+        },
+        {
+          "text": "they stay close and do not move at all",
+          "correct": false
+        }
+      ],
+      "explain": "Liquid particles are close together but slide past one another. Vibrating on the spot describes a solid, far apart describes a gas, and particles are never still. Revise it in {{lesson:C1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they stay close but slide past one another"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-warmed-jar",
+      "prompt": "A sealed jar of air is warmed in sunlight. What happens to the air particles inside it?",
+      "hint": "Think about what temperature measures for particles.",
+      "options": [
+        {
+          "text": "they speed up",
+          "correct": true
+        },
+        {
+          "text": "they grow bigger",
+          "correct": false
+        },
+        {
+          "text": "they crowd closer together",
+          "correct": false
+        },
+        {
+          "text": "they slow down",
+          "correct": false
+        }
+      ],
+      "explain": "Particles move faster at a higher temperature. They never change size, and in a sealed jar they share the same space. Revise it in {{lesson:C1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they speed up"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "random-to-net",
+      "heading": "Diffusion explained with particles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Peel an orange at one side of a still classroom, and before long someone on the far side can smell it. No one carries the smell across: the orange's own moving particles spread it."
+        },
+        {
+          "type": "text",
+          "text": "[[kinetic-particle-theory|Kinetic particle theory]] says the [[particle|particles]] of a gas or a liquid never stop moving. Each one travels in a straight line until it hits another particle, then shoots off in a new, random direction."
+        },
+        {
+          "type": "text",
+          "text": "Close to the orange, the smell particles are crowded: their [[concentration|concentration]], the number in each bit of space, is high. Across the room it is low."
+        },
+        {
+          "type": "text",
+          "text": "Every particle is as likely to head one way as any other. But far more of them start in the crowded region, so more leave it than drift back in. That overall result is the net movement, and it runs from high concentration to low."
+        },
+        {
+          "type": "definition",
+          "term": "diffusion",
+          "statement": "[[diffusion|Diffusion]] is the spreading of a substance by the random motion of its particles, giving a net movement from a region of high concentration of those particles towards one of low concentration.",
+          "plain": "Moving at random, particles end up spreading out of crowded places."
+        },
+        {
+          "type": "text",
+          "text": "The particles don't stop when the spreading is complete. Once they are evenly spread they keep moving, but equal numbers now cross each way, so there is no net movement."
+        },
+        {
+          "type": "text",
+          "text": "Biology relies on the same process to move oxygen, carbon dioxide and dissolved food into and out of cells: see {{lesson:B3.1}}."
+        },
+        {
+          "type": "figure",
+          "id": "C1-2-gas-jars",
+          "alt": "Two pictures of a pair of gas jars stood mouth to mouth. At the start, the upper jar holds only open circles for air particles, and the lower jar is crowded with brown dots for bromine particles; an upward arrow beside the jars is labelled net movement of bromine. Some time later, brown dots and open circles are mixed evenly through both jars, labelled evenly spread, paler brown, particles still moving.",
+          "caption": "Bromine spreads up into the air jar until its particles are evenly mixed through both."
+        },
+        {
+          "type": "example",
+          "id": "ex-bromine-jars",
+          "question": "A gas jar of brown bromine vapour stands on a bench. A gas jar of air is placed upside down on top of it, mouth to mouth, with a glass cover between them. The cover is pulled out. Bromine vapour is denser than air. (a) Explain why bromine particles reach the upper jar. (b) Some hours later, both jars are the same shade of brown, and the colour no longer changes. State whether the bromine particles are still moving, and explain why the colour stays the same.",
+          "steps": [
+            "(a) Being denser doesn't decide where a single particle goes. Start from how each particle moves, then say which way more of them end up going.",
+            "(b) Ask whether particles ever stop. Then compare how many cross upwards with how many cross downwards once the concentration is the same everywhere."
+          ],
+          "answer": "(a) The bromine and air particles move randomly in all directions and collide with each other, so some bromine particles move upwards even though bromine is denser than air. More bromine particles leave the lower jar, where their concentration is higher, than come back from the upper jar, where it is lower, so there is a net movement upwards. This is diffusion. (b) Yes, the particles are still moving randomly. The bromine concentration is now the same in both jars, so each second as many bromine particles move up as move down. There is no net movement, so the colour stays the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) random motion in all directions, some move up; net movement from higher to lower concentration; diffusion. (b) still moving; concentration the same, as many up as down, no net movement",
+            "requires": [
+              [
+                "randomly",
+                "random"
+              ],
+              [
+                "net movement upwards"
+              ],
+              [
+                "concentration is higher"
+              ],
+              [
+                "is lower"
+              ],
+              [
+                "diffusion"
+              ],
+              [
+                "still moving"
+              ],
+              [
+                "as many bromine particles move up as move down"
+              ],
+              [
+                "no net movement"
+              ]
+            ],
+            "forbids": [
+              "particles stop moving",
+              "particles expand",
+              "air currents",
+              "convection",
+              "stopped moving"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving out the word concentration. \"Particles move from high to low\" earns little: say they move from a higher concentration of those particles to a lower one."
+        },
+        {
+          "type": "check",
+          "id": "check-green-dye",
+          "prompt": "A teacher uses a long dropper to place a drop of green food colouring at the bottom of a tall glass of still water, kept at a steady temperature. A day later the green has spread about a centimetre upwards, fading as it rises. How did the colouring particles move upwards?",
+          "hint": "Think about which way each particle moves, then about how many particles start in each region.",
+          "options": [
+            {
+              "text": "each went in unpredictable directions, but many left the crowded bottom and few returned",
+              "correct": true
+            },
+            {
+              "text": "they all travelled upwards, away from the crowded bottom of the glass",
+              "correct": false
+            },
+            {
+              "text": "a current in the water carried them up from the bottom of the glass",
+              "correct": false
+            },
+            {
+              "text": "they swelled up in the water and took up more room",
+              "correct": false
+            }
+          ],
+          "explain": "Each particle moves at random, but most start at the bottom, so many more leave that crowded region than return: a net upward spread. They don't all head one way, still water at a steady temperature has no current to carry them, and particles never swell.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each went in unpredictable directions, but many left the crowded bottom and few returned"
+          }
+        }
+      ]
+    },
+    {
+      "id": "how-fast",
+      "heading": "What speeds diffusion up",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gases diffuse fastest. With wide gaps between particles, each one covers a good distance before its next collision."
+        },
+        {
+          "type": "text",
+          "text": "In a liquid the particles are packed close, so each keeps bumping into neighbours and makes slow progress. In still water, a dye can take hours to spread even a few millimetres."
+        },
+        {
+          "type": "text",
+          "text": "In a solid, particles only vibrate about fixed positions and can't move past one another, so there is almost no diffusion."
+        },
+        {
+          "type": "check",
+          "id": "check-gold-lead-blocks",
+          "prompt": "A block of gold is clamped tightly against a block of lead and left at room temperature for five years. The blocks are then cut through. What is found?",
+          "hint": "Apply the particle description of a solid to the atoms on either side of the join.",
+          "options": [
+            {
+              "text": "a thin layer at the join where the two metals have mixed",
+              "correct": true
+            },
+            {
+              "text": "the two metals evenly mixed all through both blocks",
+              "correct": false
+            },
+            {
+              "text": "no mixing at all, as the atoms in a solid stay still",
+              "correct": false
+            }
+          ],
+          "explain": "Atoms in a solid vibrate about fixed positions and only very rarely swap places, so even years of contact mix the metals only in a thin layer at the join. An even mix all through is what gases reach quickly, not solids. The atoms do move, so \"no mixing at all\" is the slip of thinking solid particles are still.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a thin layer at the join where the two metals have mixed"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Temperature matters too. Warmer particles have more energy and move faster, so they spread out sooner: diffusion is faster at a higher temperature."
+        },
+        {
+          "type": "check",
+          "id": "check-stopwatch-seconds",
+          "prompt": "A student puts damp red litmus paper at one end of a long glass tube of air and cotton wool soaked in ammonia solution at the other. Ammonia gas turns the paper blue when it arrives. Her stopwatch reads 02:07.36 (minutes : seconds) when the paper changes. Record this time in seconds, to the nearest second.",
+          "hint": "Change the minutes into seconds first, then add on the seconds shown.",
+          "answer": {
+            "value": 127,
+            "tolerance": 0
+          },
+          "explain": "02:07.36 is 2 minutes and 7.36 seconds: $2 \\times 60 + 7.36 = 127.36\\ \\text{s}$, which is $127\\ \\text{s}$ to the nearest second. Reading the digits straight across as 207 treats the minutes as if they were seconds.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*60 + 7.36",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-warmest-run",
+          "prompt": "The student repeats the ammonia and litmus experiment three times, with the tube in a water bath at a different temperature each time. Run P takes $95\\ \\text{s}$, run Q takes $140\\ \\text{s}$ and run R takes $70\\ \\text{s}$. Which conclusion is correct?",
+          "hint": "Decide what a shorter time says about how fast the ammonia spread, then link that to temperature.",
+          "options": [
+            {
+              "text": "run R was warmest, because its particles moved fastest",
+              "correct": true
+            },
+            {
+              "text": "run Q was warmest, because its particles moved fastest",
+              "correct": false
+            },
+            {
+              "text": "run R was warmest, because its particles were largest",
+              "correct": false
+            }
+          ],
+          "explain": "Run R's ammonia reached the paper soonest, so its particles moved fastest, and particles move faster at a higher temperature. Picking run Q reads the longest time as the fastest spread. Particles never get bigger when warmed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "run R was warmest, because its particles moved fastest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "molecular-mass",
+      "heading": "Lighter gases diffuse faster",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At one temperature, different gases still diffuse at different rates. The lighter the [[molecule|molecules]], the faster the gas spreads."
+        },
+        {
+          "type": "text",
+          "text": "Compare molecules by their [[relative-molecular-mass|relative molecular mass]], $M_\\text{r}$: the total of the relative atomic masses of the atoms in one molecule ({{lesson:C3.2}}). For water, $\\ce{H2O}$: $M_\\text{r} = 2 \\times 1 + 16 = 18$."
+        },
+        {
+          "type": "text",
+          "text": "Give two gases the same temperature and the lighter molecules, those with the lower $M_\\text{r}$, travel faster on average. They cover more ground each second, so that gas diffuses faster."
+        },
+        {
+          "type": "text",
+          "text": "In a well-known demonstration, ammonia and hydrogen chloride enter opposite ends of a tube and meet as a white ring of solid, nearer the end where the heavier hydrogen chloride started."
+        },
+        {
+          "type": "example",
+          "id": "ex-indicator-tube",
+          "question": "The litmus-tube experiment is done with ammonia, $\\ce{NH3}$, and then, at the same temperature, with methylamine, $\\ce{CH3NH2}$, another alkaline gas. (a) Work out $M_\\text{r}$ for both gases. (b) Predict, with a reason, the gas that turns the litmus blue first. (c) A third alkaline gas, X, takes longer than both. State what this shows about X. ($A_\\text{r}$: H = 1, C = 12, N = 14)",
+          "steps": [
+            "(a) Add the relative atomic masses of every atom in each formula.",
+            "Ammonia, $\\ce{NH3}$: $14 + 3 \\times 1 = 17$.",
+            "Methylamine, $\\ce{CH3NH2}$: $12 + 3 \\times 1 + 14 + 2 \\times 1 = 31$.",
+            "(b) Compare the values, then link the lower $M_\\text{r}$ to faster molecules and faster diffusion.",
+            "(c) Work backwards: a longer time means slower diffusion, so heavier molecules."
+          ],
+          "answer": "(a) $M_\\text{r}$ of ammonia $= 17$ and $M_\\text{r}$ of methylamine $= 31$. (b) Ammonia turns the paper blue first. Ammonia has the lower relative molecular mass, so its molecules travel faster when both gases are at one temperature. Ammonia diffuses faster along the tube and reaches the paper sooner. (c) X has a higher relative molecular mass than methylamine, so its $M_\\text{r}$ is greater than 31.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ammonia 17, methylamine 31; ammonia first, lower Mr, faster molecules, faster diffusion; X has Mr above 31",
+            "requires": [
+              [
+                "17"
+              ],
+              [
+                "31"
+              ],
+              [
+                "Ammonia turns the paper blue first"
+              ],
+              [
+                "lower relative molecular mass"
+              ],
+              [
+                "travel faster"
+              ],
+              [
+                "diffuses faster"
+              ],
+              [
+                "higher relative molecular mass than methylamine"
+              ]
+            ],
+            "forbids": [
+              "Methylamine turns the paper blue first",
+              "heavier molecules move faster",
+              "lower relative molecular mass than ammonia"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-storeroom-last",
+          "prompt": "Three gases leak at the same moment from cylinders at one end of a still storeroom, all at one temperature: chlorine, $\\ce{Cl2}$; sulfur dioxide, $\\ce{SO2}$; and carbon monoxide, $\\ce{CO}$. Which gas reaches the far end of the room last? ($A_\\text{r}$: C = 12, O = 16, S = 32, Cl = 35.5)",
+          "hint": "Work out the $M_\\text{r}$ of each gas from its formula before you compare them.",
+          "options": [
+            {
+              "text": "chlorine",
+              "correct": true
+            },
+            {
+              "text": "sulfur dioxide",
+              "correct": false
+            },
+            {
+              "text": "carbon monoxide",
+              "correct": false
+            }
+          ],
+          "explain": "$M_\\text{r}$: $\\ce{Cl2} = 2 \\times 35.5 = 71$, $\\ce{SO2} = 32 + 2 \\times 16 = 64$, $\\ce{CO} = 12 + 16 = 28$. Chlorine is heaviest, so slowest. Using 35.5 for chlorine forgets its two atoms and makes sulfur dioxide look heaviest; carbon monoxide is the pick if you think heavier means faster.",
+          "verify": {
+            "kind": "choice",
+            "truth": "chlorine"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Diffusion: random motion carries a substance's particles, overall, out of regions where they are crowded into regions where they are sparse (a net movement). Evenly spread particles keep moving, but with no net movement.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Gases diffuse fastest. With wide gaps between particles, each one covers a good distance before its next collision.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Compare gases at one temperature by $M_\\text{r}$: the lighter the molecules, the faster they move and the faster that gas diffuses.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying diffusion has stopped because the particles have stopped. When the spread is even, the particles still move; only the overall one-way drift has ended.",
+    "Writing that particles spread because they \"want\" to fill the space. Each one moves at random; the spreading is just the overall result of that motion.",
+    "Extended: assuming a heavier molecule is the faster one. At one temperature, a smaller $M_\\text{r}$ means faster molecules and faster diffusion."
+  ],
+  "examTips": [
+    "\"Explain\" a diffusion result with three linked ideas: the particles move randomly, there is a net movement, and its direction is from where that substance is more concentrated to where it is less.",
+    "Extended: to \"Explain\" which gas diffuses faster, quote both $M_\\text{r}$ values, state that the lighter molecules travel faster when the temperature is the same, and finish with the faster-diffusing gas."
+  ],
+  "readingMinutes": 15
+}
