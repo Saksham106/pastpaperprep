@@ -61,7 +61,7 @@
       "hint": "Use normal cdf on your GDC with a very large negative lower bound. Enter the [[standard-deviation|standard deviation]] $6$, not the variance.",
       "answer": {
         "value": 0.909,
-        "tolerance": 0.0005
+        "tolerance": 0
       },
       "explain": "Normal cdf with lower $-10^{99}$, upper $58$, $\\mu = 50$, $\\sigma = 6$ gives $0.9087\\ldots \\approx 0.909$. Revise it in {{lesson:4.9}}.",
       "verify": {
@@ -268,7 +268,7 @@
           "hint": "Eight different people: the total has variance $8 \\times 12^{2}$, not $8^{2} \\times 12^{2}$.",
           "answer": {
             "value": 0.0495,
-            "tolerance": 0.00005
+            "tolerance": 0
           },
           "explain": "The total $T \\sim \\mathrm{N}(8 \\times 78, 8 \\times 12^{2}) = \\mathrm{N}(624, 1152)$. Then $\\mathrm{P}(T > 680) = 0.04948\\ldots \\approx 0.0495$: about $1$ random group of eight adults in $20$ is over the limit.",
           "verify": {
@@ -562,7 +562,7 @@
           "hint": "$n = 40 > 30$, so $\\bar{X}$ is approximately $\\mathrm{N}\\left(3.5, \\frac{35}{12 \\times 40}\\right)$. Enter the standard deviation, not the variance.",
           "answer": {
             "value": 0.133,
-            "tolerance": 0.0005
+            "tolerance": 0
           },
           "explain": "The scores are not normal, but by the central limit theorem $\\bar{X} \\approx \\mathrm{N}(3.5, 0.07291\\ldots)$. Normal cdf with lower $3.8$, upper $10^{99}$ and $\\sigma = \\sqrt{0.07291\\ldots} = 0.2700\\ldots$ gives $0.1332\\ldots \\approx 0.133$.",
           "verify": {
