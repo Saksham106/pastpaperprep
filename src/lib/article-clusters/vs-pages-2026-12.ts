@@ -128,7 +128,7 @@ const VS_REVISIONDOJO: Article = {
         "RevisionDojo's question bank is written in the style of the exam. That is useful for volume and for topics the old papers cover thinly. But no written question has been through IB setting and moderation, and the wording and mark allocation can drift from the real thing.",
         "Real past-paper questions show you the IB's phrasing, the command terms it actually uses and how the markscheme splits marks between method and answer. That is the most direct preparation for the exam you will sit. RevisionDojo does include real past papers too, from Pro upwards.",
       ],
-      links: [{ href: "/articles/real-past-papers-vs-exam-style-questions", label: "Real past papers vs exam-style questions" }],
+      links: [{ href: "/articles/improve-ib-grades-past-paper-practice", label: "How to improve your IB grades with past papers" }],
     },
     {
       heading: "Coursework: where RevisionDojo is ahead",
@@ -304,7 +304,7 @@ const RD_VS_CLASTIFY: Article = {
         "RevisionDojo's schools page claims 35,000+ exam-style IB questions with markschemes. Clastify's bank has 12,530 questions written and checked by IB examiners. Both are newly written questions in the exam's style. RevisionDojo also offers real past papers with video walkthroughs from Pro upwards.",
         "Written questions are good for volume. For the final weeks, real past papers are the better test, because they show the IB's actual wording and markschemes.",
       ],
-      links: [{ href: "/articles/real-past-papers-vs-exam-style-questions", label: "Real past papers vs exam-style questions" }],
+      links: [{ href: "/articles/improve-ib-grades-past-paper-practice", label: "How to improve your IB grades with past papers" }],
     },
     {
       heading: "Price",
