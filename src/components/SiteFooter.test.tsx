@@ -79,6 +79,34 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "IGCSE Physics notes" })).toHaveAttribute("href", "/revision-notes/igcse-physics-0625");
   });
 
+  it("links the IGCSE Chemistry notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "igcse-chemistry-0620");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IGCSE Chemistry notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IGCSE Chemistry notes" })).toHaveAttribute("href", "/revision-notes/igcse-chemistry-0620");
+  });
+
+  it("links the IGCSE Biology notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "igcse-biology-0610");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IGCSE Biology notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IGCSE Biology notes" })).toHaveAttribute("href", "/revision-notes/igcse-biology-0610");
+  });
+
   it("links the IB Maths AI notes only while that course is visible", () => {
     vi.stubEnv("NOTES_PREVIEW", "");
     const restore = setCoursePublishedForTests(false, "ib-math-ai");
@@ -133,6 +161,20 @@ describe("SiteFooter", () => {
     }
     render(<SiteFooter />);
     expect(screen.getByRole("link", { name: "IB Computer Science notes" })).toHaveAttribute("href", "/revision-notes/ib-computer-science");
+  });
+
+  it("links the IB Business Management notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "ib-business-management");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IB Business Management notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IB Business Management notes" })).toHaveAttribute("href", "/revision-notes/ib-business-management");
   });
 
   it("shows no cookie settings control while there is no consent banner", () => {

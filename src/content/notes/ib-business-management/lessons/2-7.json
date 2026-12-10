@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "2.7",
+  "slug": "labour-turnover-appraisal-and-recruitment",
+  "title": "Labour turnover, appraisal and recruitment (HL)",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "[[labour-turnover|Labour turnover]] tells you how fast staff leave; a high rate costs money and output. [[appraisal|Appraisal]] checks and develops the staff you keep, in four types. [[recruitment|Recruitment]] replaces and adds staff, from inside the business or outside it, and each choice has its price.",
+  "goals": [
+    {
+      "text": "Calculate labour turnover from staff numbers, work back from a rate to the leavers, and explain its causes and consequences.",
+      "bullets": [
+        "2.4.10"
+      ]
+    },
+    {
+      "text": "Distinguish the four types of appraisal by when the feedback comes and who gives it, and explain when each suits a business.",
+      "bullets": [
+        "2.4.11"
+      ]
+    },
+    {
+      "text": "Outline the steps of recruitment and choose the method of attracting applicants that suits a job.",
+      "bullets": [
+        "2.4.12"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of [[internal-recruitment|internal]] and [[external-recruitment|external]] recruitment for a business.",
+      "bullets": [
+        "2.4.13"
+      ]
+    },
+    {
+      "text": "Recommend a recruitment plan using labour turnover data, costs and the limits of the evidence.",
+      "bullets": [
+        "2.4.10",
+        "2.4.12",
+        "2.4.13"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.6"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "labour turnover formula",
+    "staff turnover rate",
+    "types of appraisal",
+    "360-degree feedback",
+    "internal vs external recruitment",
+    "recruitment process IB business"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-workforce-gap",
+      "prompt": "A dental group's workforce plan says it needs 64 dental nurses next year. It employs 58 now and expects 7 to leave. How many nurses must it recruit?",
+      "hint": "Work out how many nurses it will have after the leavers go, then compare with the number needed.",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "explain": "After the leavers it has $58 - 7 = 51$, so it must recruit $64 - 51 = 13$. Taking $64 - 58 = 6$ forgets the leavers. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "64 - (58 - 7)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-induction",
+      "prompt": "A new receptionist at a hotel spends her first two days learning the booking system and the fire drill, and meeting each department. What is this?",
+      "hint": "Ask who it is for and when it happens.",
+      "options": [
+        {
+          "text": "induction training",
+          "correct": true
+        },
+        {
+          "text": "off-the-job training",
+          "correct": false
+        },
+        {
+          "text": "an appraisal",
+          "correct": false
+        }
+      ],
+      "explain": "[[training|Training]] that introduces a new starter to the business, its systems and its people is [[induction-training|induction training]], wherever it takes place. An appraisal reviews the performance of someone already in the job. Revise it in {{lesson:2.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "induction training"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "labour-turnover",
+      "heading": "Labour turnover: calculation, causes and consequences",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ridgeway Cafés runs 14 coffee shops in one city. Its area manager sees new faces behind the counter almost every week. Before she can say whether that is a problem, she needs a number."
+        },
+        {
+          "type": "text",
+          "text": "Every business loses staff as people retire, move away, are dismissed or take other jobs. [[labour-turnover|Labour turnover]] measures how fast."
+        },
+        {
+          "type": "definition",
+          "term": "labour turnover",
+          "statement": "The number of staff who leave an organization during a period, usually a year, expressed as a percentage of the average number of staff it employed in that period.",
+          "plain": "The share of the workforce that leaves in a year."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{labour turnover} = \\dfrac{\\text{number of staff who left during the period}}{\\text{average number of staff employed in the period}} \\times 100 \\\\ \\text{average number of staff} = \\dfrac{\\text{staff at the start} + \\text{staff at the end}}{2}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "It is not on the formulae sheet, so learn it. The average allows for a workforce that grows or shrinks during the year."
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeway-turnover",
+          "question": "On 1 January 2025 Ridgeway employed 148 staff, and on 31 December 2025 it employed 172. During 2025, 36 staff left. Calculate Ridgeway's labour turnover for 2025. [2]",
+          "steps": [
+            "Average number of staff: $\\dfrac{148 + 172}{2} = 160$.",
+            "Labour turnover: $\\dfrac{36}{160} \\times 100 = 22.5\\%$.",
+            "Check: $22.5\\%$ of 160 is $0.225 \\times 160 = 36$ leavers. So more than one in five of Ridgeway's staff left during 2025."
+          ],
+          "answer": "$\\text{Labour turnover} = 22.5\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "36/((148+172)/2)*100"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the leavers by the staff at the end of the year, or at the start. The formula uses the average: dividing Ridgeway's 36 leavers by its 172 staff at the year end gives about $20.9\\%$, not the correct $22.5\\%$ (36 ÷ the average of 160 staff)."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-leavers",
+          "prompt": "A builders' merchant had labour turnover of $12.5\\%$ in 2025. It employed 84 staff on 1 January and 76 on 31 December. How many staff left during 2025?",
+          "hint": "Rearrange the labour turnover formula so that the number of leavers is the subject.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "Average staff $= \\dfrac{84 + 76}{2} = 80$, so leavers $= 0.125 \\times 80 = 10$. Using the start figure gives $0.125 \\times 84 = 10.5$, which can't be a number of people.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.125*(84+76)/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Pellham Cinemas compares its two sites. Each figure is for 2025. $\\begin{array}{l|c|c|c} \\text{Site} & \\text{Staff on 1 Jan} & \\text{Staff on 31 Dec} & \\text{Staff who left} \\\\ \\hline \\text{Eastbrook} & 30 & 34 & 9 \\\\ \\text{Millford} & 20 & 18 & 6 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-pellham-compare",
+          "prompt": "Using the table, which Pellham site had the higher labour turnover in 2025?",
+          "hint": "Work out each site's average staff first, then its rate.",
+          "options": [
+            {
+              "text": "the Millford site",
+              "correct": true
+            },
+            {
+              "text": "the Eastbrook site",
+              "correct": false
+            },
+            {
+              "text": "both sites equally",
+              "correct": false
+            }
+          ],
+          "explain": "Eastbrook: $\\tfrac{9}{32} \\times 100 \\approx 28.1\\%$. Millford: $\\tfrac{6}{19} \\times 100 \\approx 31.6\\%$. Eastbrook lost more people, but from a bigger workforce. Dividing by the start figures gives $30\\%$ at both sites.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Millford site"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tarnby-raw",
+          "prompt": "Tarnby Buses employed 116 drivers on 1 January 2025. During 2025, 29 drivers left and 37 new drivers joined. Calculate Tarnby's labour turnover for drivers in 2025, to one decimal place.",
+          "hint": "The formula needs the staff at both ends of the year: work out the missing figure from the year's movements first.",
+          "answer": {
+            "value": 24.2,
+            "tolerance": 0
+          },
+          "explain": "Drivers on 31 December $= 116 - 29 + 37 = 124$, so the average is $\\tfrac{116 + 124}{2} = 120$ and labour turnover $= \\tfrac{29}{120} \\times 100 \\approx 24.2\\%$. Dividing by the 116 at the start gives 25.0%, and counting the 37 joiners instead of the leavers gives about 30.8%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "29/((116 + (116 - 29 + 37))/2)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "A rate means little on its own. Compare it with past years, other sites and similar businesses: seasonal and entry-level jobs often have high turnover."
+        },
+        {
+          "type": "text",
+          "text": "Causes inside the business: pay below rivals', poor management, heavy workloads or poor conditions, little training or promotion, and recruiting people who don't suit the job."
+        },
+        {
+          "type": "text",
+          "text": "Causes outside it: a rival opening nearby, low unemployment that makes other jobs easy to find, and personal reasons such as retirement or moving away."
+        },
+        {
+          "type": "text",
+          "text": "Consequences of high turnover. Recruitment, induction and training costs rise with every replacement. Output and quality dip while newcomers learn. Staff who stay cover the gaps, so morale can fall and more people leave."
+        },
+        {
+          "type": "text",
+          "text": "Some turnover is healthy. Newcomers bring fresh ideas, and a business that needs fewer staff can let numbers fall as people leave instead of making anyone redundant."
+        },
+        {
+          "type": "text",
+          "text": "Marlowe Packaging, a factory, asked each of its 50 leavers in 2025 for their main reason. $\\begin{array}{l|c} \\text{Main reason for leaving} & \\text{Leavers} \\\\ \\hline \\text{Higher pay at a new factory nearby} & 23 \\\\ \\text{Night shifts} & 11 \\\\ \\text{Retired} & 9 \\\\ \\text{Moved out of the area} & 7 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-marlowe-cause",
+          "prompt": "Using the table, which action targets the biggest cause of Marlowe's labour turnover?",
+          "hint": "Find the largest group of leavers, then ask what Marlowe can change about it.",
+          "options": [
+            {
+              "text": "review its pay against the new factory",
+              "correct": true
+            },
+            {
+              "text": "end night shifts for most staff",
+              "correct": false
+            },
+            {
+              "text": "advertise more often to replace leavers",
+              "correct": false
+            },
+            {
+              "text": "nothing, since the main cause is outside the firm",
+              "correct": false
+            }
+          ],
+          "explain": "23 of the 50 left for higher pay nearby. The rival is outside Marlowe, but Marlowe can still respond with its own pay. Night shifts drove only 11, and adverts replace leavers without stopping them going.",
+          "verify": {
+            "kind": "choice",
+            "truth": "review its pay against the new factory"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeway-reduce",
+          "question": "Ridgeway's leavers give two main reasons: rotas are posted only two days ahead, and every supervisor job in 2025 went to an outsider. Explain two methods Ridgeway could use to reduce its labour turnover. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify each method [1], then explain how it tackles a cause at Ridgeway [1]. One mark for each sentence below."
+          ],
+          "answer": "Method 1. Ridgeway could post its rotas at least two weeks ahead [1]. Staff who can plan study, childcare or a second job around their shifts are less likely to quit, so this tackles one of the two main reasons its leavers gave [1]. Method 2. Ridgeway could fill supervisor jobs by internal recruitment, training baristas who apply [1]. Baristas would see a route to promotion at Ridgeway, so fewer would leave to progress elsewhere, cutting its 22.5% turnover and the cost of replacing 36 staff a year [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "post rotas two weeks ahead (tackles a stated reason); promote baristas to supervisor internally (route to promotion), cutting the 22.5% rate and the cost of replacing 36 staff",
+            "requires": [
+              [
+                "two weeks ahead"
+              ],
+              [
+                "internal recruitment"
+              ],
+              [
+                "promotion"
+              ],
+              [
+                "22.5%"
+              ],
+              [
+                "36 staff"
+              ]
+            ],
+            "forbids": [
+              "recruit supervisors externally",
+              "make staff redundant"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "appraisal",
+      "heading": "Types of appraisal",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Holloway & Shah, an accountancy firm, has 64 accountants in 9 offices. Each December the office head grades every accountant from 1 to 5, and the grade sets their bonus. Staff say they hear about problems only once a year."
+        },
+        {
+          "type": "text",
+          "text": "An [[appraisal|appraisal]] reviews performance against targets and sets new ones ({{lesson:2.1}}). The four types differ in when the feedback comes (during the period or at its end) and who gives it."
+        },
+        {
+          "type": "definition",
+          "term": "formative appraisal",
+          "statement": "Ongoing appraisal during the period, in which the employee gets regular feedback on progress so that they can improve and develop before the period ends.",
+          "plain": "Coaching as you go."
+        },
+        {
+          "type": "definition",
+          "term": "summative appraisal",
+          "statement": "Appraisal at the end of a period that judges, and often grades, the employee's performance against the targets set, usually to inform decisions on pay, bonuses or promotion.",
+          "plain": "A final verdict on the year."
+        },
+        {
+          "type": "definition",
+          "term": "360-degree feedback",
+          "statement": "Appraisal in which feedback on an employee is gathered from the people they work with all around them: managers, colleagues at the same level, staff who report to them and sometimes customers, often anonymously.",
+          "plain": "Everyone around you rates you, not just your boss."
+        },
+        {
+          "type": "definition",
+          "term": "self-appraisal",
+          "statement": "Appraisal in which employees assess their own performance against their targets, usually on a form that they then discuss with their manager.",
+          "plain": "You mark your own work first."
+        },
+        {
+          "type": "text",
+          "text": "[[formative-appraisal|Formative]]. Suits new staff and anyone learning a role, because problems are caught early and training needs show up. Drawback: frequent meetings take managers' time and interrupt work."
+        },
+        {
+          "type": "text",
+          "text": "[[summative-appraisal|Summative]]. Suits decisions on pay and promotion, such as [[performance-related-pay|performance-related pay]], because everyone is judged at the same point. Drawback: problems surface only at the end of the year, and a grade tied to money can make staff defensive."
+        },
+        {
+          "type": "text",
+          "text": "[[360-degree-feedback|360-degree feedback]]. Suits managers and team roles, where how someone treats others matters, and reduces one manager's bias. Drawback: many views cost time and money to gather, and colleagues may mark too kindly or settle scores."
+        },
+        {
+          "type": "text",
+          "text": "[[self-appraisal|Self-appraisal]]. Suits professional staff who know their own work best; it is cheap and makes staff own their targets. Drawback: people may rate themselves too generously or too harshly."
+        },
+        {
+          "type": "text",
+          "text": "Businesses often combine types, such as formative check-ins, then a self-appraisal form before a summative review."
+        },
+        {
+          "type": "example",
+          "id": "ex-holloway-360",
+          "question": "Holloway & Shah plans to add 360-degree feedback, asking each accountant's colleagues, assistants and clients about their work. Explain one advantage and one disadvantage for Holloway & Shah of 360-degree feedback. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify the advantage and the disadvantage [1 each], then develop each with Holloway & Shah's facts [1 each]. One mark for each sentence below."
+          ],
+          "answer": "Advantage. 360-degree feedback collects views from everyone an accountant works with, not only the office head [1]. Clients and assistants see how each of the 64 accountants deals with people every day, so the grade that sets their bonus would rest on a fuller and less biased picture [1]. Disadvantage. Gathering and reading many views on every employee takes time and money [1]. The 9 office heads would have to process feedback on 64 accountants each year, and colleagues may mark too kindly or unfairly, so a bonus could rest on doubtful comments [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: views from everyone around the accountant, fuller and less biased basis for the bonus grade; disadvantage: time and cost of processing many views, which may be unfair or too kind",
+            "requires": [
+              [
+                "everyone"
+              ],
+              [
+                "64 accountants"
+              ],
+              [
+                "less biased"
+              ],
+              [
+                "time and money"
+              ],
+              [
+                "9 office heads"
+              ],
+              [
+                "unfairly",
+                "too kindly"
+              ]
+            ],
+            "forbids": [
+              "the office head alone is fairer",
+              "costs nothing"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Larchfield Design reviews its 22 designers like this: $\\begin{array}{l} \\text{How Larchfield Design reviews its designers} \\\\ \\hline \\text{Every week, a team leader comments on each designer's drafts} \\\\ \\text{Each March, a designer's year is graded and the grade sets their bonus} \\\\ \\text{Before the March meeting, each designer scores their own year on a form} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-larchfield-missing",
+          "prompt": "Using the table, which type of appraisal does Larchfield not use?",
+          "hint": "Match each row to one type by asking when the comments come and who makes them.",
+          "options": [
+            {
+              "text": "the 360-degree type",
+              "correct": true
+            },
+            {
+              "text": "the self-appraisal type",
+              "correct": false
+            },
+            {
+              "text": "the formative type",
+              "correct": false
+            },
+            {
+              "text": "the summative type",
+              "correct": false
+            }
+          ],
+          "explain": "Weekly comments on drafts are formative, the March grade is summative, and scoring your own year is self-appraisal. No row gathers views from colleagues, juniors or clients, so 360-degree feedback is missing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the 360-degree type"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-state-two-types",
+          "prompt": "A Paper 2 question asks: \"State two types of employee appraisal. [2]\" Which answer earns both marks?",
+          "hint": "Each answer names two things: check whether each one is a type of appraisal, rather than a tool, a target or a reward.",
+          "options": [
+            {
+              "text": "formative appraisal and 360-degree feedback",
+              "correct": true
+            },
+            {
+              "text": "self-appraisal and setting individual targets",
+              "correct": false
+            },
+            {
+              "text": "summative appraisal and performance-related pay",
+              "correct": false
+            },
+            {
+              "text": "appraisal interviews and appraisal forms",
+              "correct": false
+            }
+          ],
+          "explain": "Formative and 360-degree feedback are both types [1 + 1]. Targets are part of every appraisal, and a recent mark scheme refused \"individual targets\"; performance-related pay is a reward; interviews and forms are tools. Each wrong answer earns 1 mark at most.",
+          "verify": {
+            "kind": "choice",
+            "truth": "formative appraisal and 360-degree feedback"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recruitment-methods",
+      "heading": "Methods of recruitment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Osprey Engineering, a maker of farm machinery, needs new staff next spring: a head of quality, 25 assembly workers on four-month contracts for its busy season, and two graduate engineers. One method won't suit all three jobs."
+        },
+        {
+          "type": "text",
+          "text": "[[recruitment|Recruitment]] ({{lesson:2.1}}) follows the same five steps for any job."
+        },
+        {
+          "type": "text",
+          "text": "1. Identify the vacancy from the [[workforce-planning|workforce plan]] or a leaver, and check that the job is needed."
+        },
+        {
+          "type": "text",
+          "text": "2. Describe the job and the person. A job description sets out the title, duties and responsibilities; a person specification, the qualifications, skills and experience the right candidate needs."
+        },
+        {
+          "type": "text",
+          "text": "3. Attract applicants, using the methods below."
+        },
+        {
+          "type": "text",
+          "text": "4. Shortlist the applications that best match the person specification."
+        },
+        {
+          "type": "text",
+          "text": "5. Select, using interviews, skills tests, assessment centres (a day of group tasks, tests and interviews) and references, then make the offer."
+        },
+        {
+          "type": "text",
+          "text": "[[induction-training|Induction training]] ({{lesson:2.6}}) follows once the offer is accepted; it is not a recruitment step."
+        },
+        {
+          "type": "text",
+          "text": "Internal advert on the intranet or noticeboard. Quick and almost free, but reaches only current staff."
+        },
+        {
+          "type": "text",
+          "text": "Company website and online job boards. Reach many people cheaply, but bring many unsuitable applications."
+        },
+        {
+          "type": "text",
+          "text": "Social media and professional networks. Reach specialists and people not actively looking; reach depends on the firm's following."
+        },
+        {
+          "type": "text",
+          "text": "Local newspapers and trade magazines. Reach local people or one industry's specialists, but an advert can be costly for the replies it brings."
+        },
+        {
+          "type": "text",
+          "text": "Recruitment agencies advertise, screen and shortlist for a fee. They save the firm's time and suit many temporary jobs, but the fee raises the cost of each hire."
+        },
+        {
+          "type": "text",
+          "text": "Headhunting. A specialist approaches people already doing a similar job elsewhere. Suits senior jobs and rare skills, but is usually the dearest method."
+        },
+        {
+          "type": "text",
+          "text": "Employee referrals. Staff recommend people they know. Cheap, and recruits often settle well, but staff tend to recommend people like themselves."
+        },
+        {
+          "type": "text",
+          "text": "Careers fairs, university links and internships. Reach graduates and school leavers early, but suit only entry-level jobs."
+        },
+        {
+          "type": "example",
+          "id": "ex-osprey-steps",
+          "question": "Outline two stages Osprey should follow when recruiting its head of quality. [4]",
+          "steps": [
+            "Mark as 2 + 2: name the stage [1], then describe it for Osprey's post [1]. One mark for each sentence below."
+          ],
+          "answer": "Write a person specification [1]. Osprey should list what its head of quality needs, such as an engineering degree and years of running quality checks on machinery, so that it can compare every applicant with the same standard [1]. Select through interviews and tests [1]. A poor choice for this senior post would affect every machine Osprey builds, so it could use a panel interview and ask the shortlisted candidates to analyse a real quality report [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "person specification listing qualifications and experience for the head of quality; selection by interview and a test on a quality report",
+            "requires": [
+              [
+                "person specification"
+              ],
+              [
+                "head of quality"
+              ],
+              [
+                "interview"
+              ],
+              [
+                "quality report"
+              ]
+            ],
+            "forbids": [
+              "induction"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-osprey-method",
+          "prompt": "Osprey's vacancies are: $\\begin{array}{l|c|l} \\text{Job} & \\text{Number} & \\text{Needed} \\\\ \\hline \\text{Head of quality} & 1 & \\text{by June} \\\\ \\text{Assembly worker (four-month contract)} & 25 & \\text{in three weeks} \\\\ \\text{Graduate engineer} & 2 & \\text{by September} \\end{array}$ Osprey's two-person HR team can't sort hundreds of applications. Which method best suits the assembly workers?",
+          "hint": "Match the method to the number of jobs, the deadline and the time Osprey's own staff have.",
+          "options": [
+            {
+              "text": "a recruitment agency",
+              "correct": true
+            },
+            {
+              "text": "headhunting",
+              "correct": false
+            },
+            {
+              "text": "a university careers fair",
+              "correct": false
+            },
+            {
+              "text": "an internal advert",
+              "correct": false
+            }
+          ],
+          "explain": "An agency can advertise, screen and shortlist 25 temporary workers quickly, which saves Osprey's small HR team. Headhunting suits the single senior post, careers fairs the graduates, and an internal advert can't add 25 extra people to the workforce.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a recruitment agency"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-steps-marks",
+          "prompt": "A student answers \"Outline two steps Osprey should take to recruit its two graduate engineers. [4]\": \"Step 1: advertise at university careers fairs, because Osprey wants new graduates by September. Step 2: induction training, so the graduates learn Osprey's safety rules.\" What is the most this answer can earn?",
+          "hint": "Mark as 2 + 2, and check whether each step really belongs to recruitment.",
+          "options": [
+            {
+              "text": "2 marks",
+              "correct": true
+            },
+            {
+              "text": "4 marks",
+              "correct": false
+            },
+            {
+              "text": "3 marks",
+              "correct": false
+            },
+            {
+              "text": "1 mark",
+              "correct": false
+            }
+          ],
+          "explain": "Step 1 names a stage, attracting applicants, and applies it to Osprey: 2 marks. The May 2023 Paper 1 mark scheme refused any training, induction included, as a recruitment step, so step 2 earns nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2 marks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "internal-external",
+      "heading": "Internal and external recruitment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Brookfield Library Trust's head librarian retires in June. Her deputy has worked at Brookfield for 11 years and wants the job. Some board members think an outsider would bring the new ideas the trust needs."
+        },
+        {
+          "type": "definition",
+          "term": "internal recruitment",
+          "statement": "Filling a vacancy with a person already employed by the organization, by promoting them or transferring them from another job or site.",
+          "plain": "Promote or move someone you already employ."
+        },
+        {
+          "type": "definition",
+          "term": "external recruitment",
+          "statement": "Filling a vacancy with a person from outside the organization, attracted by methods such as public job adverts, agencies or headhunting.",
+          "plain": "Bring in someone new."
+        },
+        {
+          "type": "text",
+          "text": "[[internal-recruitment|Internal]]: advantages. Usually cheaper and quicker, with no outside adverts and a shorter induction, unless the insider needs training first. Past appraisals show the candidate's record, so it is less risky. A visible route to promotion motivates staff and can cut [[labour-turnover|labour turnover]]."
+        },
+        {
+          "type": "text",
+          "text": "Internal: disadvantages. A smaller pool, and fewer new ideas when the business must change. The promotion leaves another job to fill, and colleagues passed over may resent the winner."
+        },
+        {
+          "type": "text",
+          "text": "[[external-recruitment|External]]: advantages. A wider pool, with skills the business lacks and ideas from other organizations. The only option when a business needs many extra staff, and often the quickest way to get a skill no one inside has."
+        },
+        {
+          "type": "text",
+          "text": "External: disadvantages. Usually dearer and slower, with fees and a longer induction. Riskier, since an interview reveals less than years of appraisals. Staff who hoped for promotion may lose motivation."
+        },
+        {
+          "type": "example",
+          "id": "ex-brookfield-external",
+          "question": "Explain one advantage and one disadvantage for Brookfield Library Trust of recruiting its new head librarian externally. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify each side [1], then develop it with Brookfield's facts [1]. One mark for each sentence below."
+          ],
+          "answer": "Advantage. External recruitment opens the job to a much wider pool of candidates, including people with experience of other library services [1]. Brookfield's board wants new ideas, and an outsider who has run, say, digital lending elsewhere could bring them, while a deputy who has spent 11 years at Brookfield may know only its current ways [1]. Disadvantage. Recruiting from outside costs more and adds risk, because Brookfield knows far less about an outsider than about its deputy [1]. The deputy, who wants the job, may also lose motivation or leave if she is passed over, so Brookfield could lose 11 years of experience just as its head librarian retires [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: wider pool and new ideas the board wants, unlike the 11-year deputy; disadvantage: cost and risk of an unknown outsider, and the passed-over deputy may lose motivation or leave",
+            "requires": [
+              [
+                "wider pool"
+              ],
+              [
+                "new ideas"
+              ],
+              [
+                "11 years"
+              ],
+              [
+                "costs more",
+                "cost"
+              ],
+              [
+                "risk"
+              ],
+              [
+                "lose motivation",
+                "leave"
+              ]
+            ],
+            "forbids": [
+              "cheaper than promoting",
+              "shorter induction"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Three businesses each have one senior job to fill. $\\begin{array}{l|l|l} \\text{Business} & \\text{Job} & \\text{Situation} \\\\ \\hline \\text{Gorsley Hotels} & \\text{head chef} & \\text{the sous-chef, trained in-house for 6 years, wants it; menus are well reviewed} \\\\ \\text{Corvid Insurance} & \\text{data scientist} & \\text{a new job; no current employee has the skills} \\\\ \\text{Tolland Toys} & \\text{sales director} & \\text{sales fell 3 years running; the board wants a new strategy} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-internal-case",
+          "prompt": "Using the table, which business has the strongest case for internal recruitment?",
+          "hint": "For each business, ask whether it needs new skills or new ideas, or wants to keep what already works.",
+          "options": [
+            {
+              "text": "Gorsley Hotels",
+              "correct": true
+            },
+            {
+              "text": "Corvid Insurance",
+              "correct": false
+            },
+            {
+              "text": "Tolland Toys",
+              "correct": false
+            }
+          ],
+          "explain": "Gorsley has a proven insider and a kitchen that is working, so promotion is cheaper, less risky and motivating. Corvid needs a skill no employee has, and Tolland needs fresh ideas after three years of falling sales: both point outside, whatever internal recruitment saves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Gorsley Hotels"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Short term or long term. External recruitment fills a skills gap now; a promotion route builds loyalty and lowers turnover over the years."
+        },
+        {
+          "type": "text",
+          "text": "2. Full cost and time. Count fees, induction, lost output and the vacancy an internal move leaves, against the cost of each leaver avoided."
+        },
+        {
+          "type": "text",
+          "text": "3. Objectives. A business that must change or grow fast needs outside skills; one whose methods work can promote from within."
+        },
+        {
+          "type": "text",
+          "text": "4. Reliability of the data. One year's rate may be a blip, a rate doesn't say whether the best or the weakest left, and leavers may hide their real reason."
+        },
+        {
+          "type": "text",
+          "text": "5. Ethics. Open selection gives everyone a chance; filling jobs only through referrals can shut people out."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. Descriptive statistics ({{lesson:6.6}}) summarise exit-interview and appraisal data, and a force field analysis ({{lesson:6.8}}) weighs the forces for and against a change such as new appraisals."
+        },
+        {
+          "type": "text",
+          "text": "Willowmere Care runs six care homes. It employed 196 care workers on 1 January 2025 and 204 on 31 December; 76 left during the year, so its [[labour-turnover|labour turnover]] was $\\tfrac{76}{200} \\times 100 = 38\\%$. In exit interviews, 41 of the 76 said there was no route to promotion. Willowmere must fill six new senior carer posts."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Option 1: promote six care workers} & \\text{Option 2: hire six senior carers through an agency} \\\\ \\hline \\text{Cost} & \\text{\\$4,300 each for a training course} & \\text{\\$5,500 fee each} \\\\ \\text{Time to fill} & 10 \\text{ weeks} & 6 \\text{ weeks} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Every care worker who leaves costs Willowmere about 1,400 dollars to recruit a replacement, and each promotion in Option 1 leaves a care worker post empty."
+        },
+        {
+          "type": "check",
+          "id": "check-willowmere-full-cost",
+          "prompt": "Including the six care worker posts that Option 1's promotions leave empty, how many dollars more does Option 1 cost than Option 2?",
+          "hint": "Add the cost of filling the empty posts to Option 1's training costs before you compare the totals.",
+          "answer": {
+            "value": 1200,
+            "tolerance": 0
+          },
+          "explain": "Option 1: $6 \\times 4300 + 6 \\times 1400 = \\$34{,}200$. Option 2: $6 \\times 5500 = \\$33{,}000$. Option 1 costs $\\$1{,}200$ more. Leaving out the empty posts makes Option 1 look $\\$7{,}200$ cheaper.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6*4300 + 6*1400 - 6*5500",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-willowmere-recommend",
+          "question": "Recommend whether Willowmere Care should fill its six senior carer posts by internal recruitment (Option 1) or external recruitment (Option 2). [10]",
+          "steps": [
+            "Plan. Evidence: turnover 38% (76 of an average 200); 41 of 76 leavers cite no route to promotion. Option 1: 34,200 dollars including the empty posts, 10 weeks, insiders who know the homes. Option 2: 33,000 dollars, 6 weeks, experienced outsiders. Limitation: exit interviews are self-reported, for one year only, and agency hires' induction costs are not given.",
+            "Evaluation paragraph. Option 1 targets the cause most leavers give: 41 of the 76 said there was no route to promotion, so six visible promotions show the other care workers that they can progress at Willowmere. If that keeps just one care worker, it saves the 1,400 dollars a replacement costs, more than the 1,200-dollar gap with Option 2. Option 2 fills the posts four weeks sooner with experienced senior carers, which matters for residents' safety. But six outsiders appointed over existing staff could push turnover above 38%. Leavers may not give their real reasons, and one year may not be typical. (9–10 band: both options weighed with the case's figures, and a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Willowmere should choose Option 1, internal recruitment. It costs 1,200 dollars more and takes four weeks longer, but it tackles the main reason for its 38% labour turnover, and keeping just one more care worker covers the extra cost. Option 2 loses because hiring outsiders over existing staff would tell care workers again that promotion goes elsewhere. Willowmere should cover the four extra weeks with agency staff and check whether turnover falls in 2026. (9–10 band: a clear recommendation that follows from the analysis and says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "choose Option 1: it targets the main cause of 38% turnover (41 of 76 leavers cite no promotion route); it costs only 1,200 dollars more, which one retained care worker covers; Option 2 signals promotion goes elsewhere",
+            "requires": [
+              "Conclusion",
+              "Option 1",
+              [
+                "38%"
+              ],
+              [
+                "1,200 dollars"
+              ],
+              [
+                "promotion"
+              ],
+              [
+                "Option 2 loses"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "choose Option 2",
+              "Option 1 is cheaper"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{labour turnover} = \\dfrac{\\text{number of staff who left during the period}}{\\text{average number of staff employed in the period}} \\times 100 \\\\ \\text{average number of staff} = \\tfrac{1}{2}(\\text{staff at the start} + \\text{staff at the end})\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Internal recruitment is usually cheaper, quicker and less risky, unless the insider needs training first, and can motivate staff, but has a smaller pool, fewer new ideas and leaves another vacancy. External recruitment widens the pool and brings new skills and ideas, but usually costs more, takes longer and is riskier."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Appraisal types: formative (ongoing feedback during the period, to develop), summative (a judgement at the end, often for pay or promotion), 360-degree feedback (views from managers, peers, juniors and sometimes customers) and self-appraisal (the employee rates their own performance)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recruitment steps: identify the vacancy, write the job description and person specification, attract applicants, shortlist, then select (interviews, tests, assessment centres, references). Induction training comes after recruitment, not as a step in it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "High labour turnover raises recruitment, induction and training costs and cuts output and quality while newcomers learn. Some turnover is healthy: it brings new ideas."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing leavers by the staff at the start or end of the year. Labour turnover uses the average number of staff employed in the period.",
+    "Giving \"individual targets\" as a type of appraisal. Name formative, summative, 360-degree feedback or self-appraisal.",
+    "Counting induction training as a step in recruitment. The May 2023 Paper 1 mark scheme refused any kind of training there; the steps run from identifying the vacancy to selection.",
+    "Writing generic advantages, such as \"internal recruitment is cheaper\", with no link to the case. Mark schemes cap answers that stay theoretical.",
+    "Forgetting that internal recruitment leaves another job empty. Count that vacancy in any cost or time comparison."
+  ],
+  "examTips": [
+    "\"State\" (2 marks), such as two types of appraisal: one mark for each correct type named. No explanation or application is needed.",
+    "\"Explain one advantage and one disadvantage\" of internal or external recruitment (4 marks, HL Paper 2 in recent sessions): mark as 2 + 2. Identify each side, then develop it with the case's facts, such as an agency fee, a deadline or an insider who wants the job.",
+    "\"Outline two steps\" in recruitment (4 marks): name the stage, then say what it means for this job and this business. Training, including induction, earned nothing in May 2023.",
+    "HL Paper 3: staff resigning or overworked staff in the resources can be identified as a human resource challenge, such as high labour turnover. Identify it, explain its effect on the organization, then apply it with the resources' evidence."
+  ],
+  "readingMinutes": 32
+}

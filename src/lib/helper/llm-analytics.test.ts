@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ consent: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/server-conversion-analytics", () => ({ hasCurrentConsent: mocks.consent }));
 
-import { buildGenerationProperties, captureHelperGenerations, conversationProperties, type HelperRoundStats } from "@/lib/helper/llm-analytics";
+import { buildGenerationProperties, replyTotalProperties, captureHelperGenerations, conversationProperties, type HelperRoundStats } from "@/lib/helper/llm-analytics";
 
 const round: HelperRoundStats = { round: 0, model: "claude-sonnet-5-5", stopReason: "end_turn", inputTokens: 10, outputTokens: 20, cacheReadTokens: 5, cacheWriteTokens: 2, latencyMs: 1234, error: false };
 const meta = { surface: "question" as const, mode: "hint", photo: true, bank: "igcse", refused: false, navigated: false, creditsReserved: 20, creditsSpent: 20, tier: "free" };
@@ -44,12 +44,23 @@ describe("helper LLM analytics", () => {
     for (const webSearches of [0, -1, 1.5, 1001]) expect(buildGenerationProperties("t", { ...round, webSearches }, 1, meta, false)).not.toHaveProperty("web_searches");
   });
 
+  it("counts a reply's attached files and PDFs, and drops bad counts", () => {
+    expect(buildGenerationProperties("t", round, 1, { ...meta, files: 2, pdfs: 1 }, false)).toMatchObject({ files: 2, pdfs: 1 });
+    for (const visuals of [0, -1, 1.5, 11]) expect(replyTotalProperties({ ...meta, visuals })).toEqual({});
+  });
+
   it("never carries content fields, even when passed", () => {
     const dirty = { ...round, $ai_input: "secret", prompt: "secret", text: "secret" } as unknown as HelperRoundStats;
     const dirtyMeta = { ...meta, reply: "secret", question: "secret", bank: "secret question text!" } as never;
     const p = buildGenerationProperties("t", dirty, 1, dirtyMeta, false);
     expect(JSON.stringify(p)).not.toContain("secret");
     for (const key of ["$ai_input", "$ai_output_choices", "$ai_output", "prompt", "text", "reply", "question", "bank"]) expect(p).not.toHaveProperty(key);
+  });
+
+  it("sends a reply's visuals once, on its last round, so a sum counts each visual once", async () => {
+    await captureHelperGenerations({ userId: "u1", browserConsent: false, rounds: [round, { ...round, round: 1 }, { ...round, round: 2 }], meta: { ...meta, visuals: 1 } });
+    const visuals = sent().batch.map((e) => e.properties.visuals);
+    expect(visuals).toEqual([undefined, undefined, 1]);
   });
 
   it("ties events to the account only when this browser opted in and the account's acceptance is current", async () => {

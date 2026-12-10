@@ -345,7 +345,7 @@
           "hint": "Let $X$ be the number of electric cars, $X \\sim \\mathrm{B}(32, 0.14)$. Use binomial pdf with $x = 6$.",
           "answer": {
             "value": 0.135,
-            "tolerance": 0.0005
+            "tolerance": 0
           },
           "explain": "$X \\sim \\mathrm{B}(32, 0.14)$, and binomial pdf gives $\\mathrm{P}(X = 6) = 0.135191\\ldots \\approx 0.135$.",
           "verify": {
@@ -498,7 +498,7 @@
           "hint": "Let $X \\sim \\mathrm{B}(40, 0.08)$. The complement of \"at least $5$\" is \"at most $4$\".",
           "answer": {
             "value": 0.213,
-            "tolerance": 0.0005
+            "tolerance": 0
           },
           "explain": "$\\mathrm{P}(X \\ge 5) = 1 - \\mathrm{P}(X \\le 4) = 1 - 0.786792\\ldots = 0.213207\\ldots \\approx 0.213$. Using $1 - \\mathrm{P}(X \\le 5)$ gives $0.0967$, which leaves out $X = 5$.",
           "verify": {
@@ -514,7 +514,7 @@
           "hint": "This is a conditional probability ({{lesson:4.6}}): $\\mathrm{P}(A \\mid B) = \\frac{\\mathrm{P}(A \\cap B)}{\\mathrm{P}(B)}$. What is $A \\cap B$ here?",
           "answer": {
             "value": 0.355,
-            "tolerance": 0.0005
+            "tolerance": 0
           },
           "explain": "Let $X \\sim \\mathrm{B}(6, 0.35)$. \"Exactly two\" lies inside \"at least one\", so $\\mathrm{P}(X = 2 \\mid X \\ge 1) = \\frac{\\mathrm{P}(X = 2)}{\\mathrm{P}(X \\ge 1)} = \\frac{0.328005\\ldots}{1 - 0.65^{6}} = \\frac{0.328005\\ldots}{0.924581\\ldots} = 0.354760\\ldots \\approx 0.355$. Ignoring the condition gives $\\mathrm{P}(X = 2) \\approx 0.328$, which is too small.",
           "verify": {
@@ -672,7 +672,7 @@
           "hint": "First find $np$. Then \"more than $np$\" starts at the next whole number.",
           "answer": {
             "value": 0.463,
-            "tolerance": 0.0005
+            "tolerance": 0
           },
           "explain": "$X \\sim \\mathrm{B}(850, 0.06)$ and $\\mathrm{E}(X) = 850 \\times 0.06 = 51$. $\\mathrm{P}(X > 51) = 1 - \\mathrm{P}(X \\le 51) = 1 - 0.537166\\ldots = 0.462833\\ldots \\approx 0.463$.",
           "verify": {

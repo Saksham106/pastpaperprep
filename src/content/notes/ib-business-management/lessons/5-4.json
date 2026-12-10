@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.4",
+  "slug": "break-even-analysis",
+  "title": "Break-even analysis",
+  "level": "SL",
+  "topic": 5,
+  "summary": "Each unit sold contributes its price minus its [[variable-cost|variable cost]] towards [[fixed-cost|fixed costs]], then [[profit|profit]]. Fixed costs divided by this [[contribution-per-unit|contribution per unit]] give the [[break-even-quantity|break-even quantity]], where [[total-revenue|total revenue]] equals total cost. The same idea gives the [[margin-of-safety|margin of safety]], the output needed for a target profit, and the price that reaches it.",
+  "goals": [
+    {
+      "text": "Distinguish contribution per unit from [[total-contribution|total contribution]], and use total contribution to find profit or loss.",
+      "bullets": [
+        "5.5.1"
+      ]
+    },
+    {
+      "text": "Calculate the break-even quantity, the fewest whole units that avoid a loss, and the profit or loss at any output.",
+      "bullets": [
+        "5.5.2"
+      ]
+    },
+    {
+      "text": "Draw a labelled break-even chart to scale, and read the break-even point, profit, loss and margin of safety from it.",
+      "bullets": [
+        "5.5.2"
+      ]
+    },
+    {
+      "text": "Calculate the [[target-profit-output|target profit output]], the profit at a planned output and the [[target-price|target price]].",
+      "bullets": [
+        "5.5.3"
+      ]
+    },
+    {
+      "text": "Use break-even results, with their limits, to discuss a business decision.",
+      "bullets": [
+        "5.5.2",
+        "5.5.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "break even point",
+    "breakeven chart",
+    "contribution per unit",
+    "margin of safety",
+    "target profit output",
+    "target price formula"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-variable-cost",
+      "prompt": "A candle maker has these costs. Which one is a variable cost?",
+      "hint": "Ask which cost rises with each extra unit made.",
+      "options": [
+        {
+          "text": "the wax poured into each candle",
+          "correct": true
+        },
+        {
+          "text": "the monthly rent of the workshop",
+          "correct": false
+        },
+        {
+          "text": "the yearly insurance on the equipment",
+          "correct": false
+        },
+        {
+          "text": "the salary of the workshop manager",
+          "correct": false
+        }
+      ],
+      "explain": "Wax is bought for each candle, so its cost changes with output. The others are [[fixed-cost|fixed costs]]. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the wax poured into each candle"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-total-cost",
+      "prompt": "A stall's fixed costs are $\\$800$ a week and its variable cost is $\\$3$ per unit. What is its total cost for a week in which it makes 200 units?",
+      "hint": "Total cost is fixed costs plus all the variable costs.",
+      "options": [
+        {
+          "text": "$\\$1400$",
+          "correct": true
+        },
+        {
+          "text": "$\\$800$",
+          "correct": false
+        },
+        {
+          "text": "$\\$600$",
+          "correct": false
+        },
+        {
+          "text": "$\\$803$",
+          "correct": false
+        }
+      ],
+      "explain": "Total cost $= 800 + 3 \\times 200 = 1400$ dollars. 803 dollars adds the cost of one unit only. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "800 + 3*200",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-profit",
+      "prompt": "A shop's total revenue for a year is $\\$9000$ and its total costs are $\\$9600$. Which is correct?",
+      "hint": "Profit is total revenue minus total costs.",
+      "options": [
+        {
+          "text": "a loss of 600 dollars",
+          "correct": true
+        },
+        {
+          "text": "a profit of 600 dollars",
+          "correct": false
+        },
+        {
+          "text": "a loss of 9,600 dollars",
+          "correct": false
+        },
+        {
+          "text": "a profit of 9,000 dollars",
+          "correct": false
+        }
+      ],
+      "explain": "$9000 - 9600 = -600$, so costs are higher than revenue: a loss of 600 dollars. Revise [[profit|profit]] in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a loss of 600 dollars"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "contribution",
+      "heading": "Contribution per unit and total contribution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kerrow Candles is a sole trader that pours scented candles in a rented workshop. Each candle sells for 18 dollars, and its wax, wick, jar and label cost 7 dollars. Rent, insurance and a website subscription cost 2,200 dollars a month, however many candles are made."
+        },
+        {
+          "type": "text",
+          "text": "Of the 18 dollars each candle brings in, 7 dollars pays for its own materials. The other 11 dollars helps pay the 2,200 dollars of [[fixed-cost|fixed costs]]: that is the candle's contribution."
+        },
+        {
+          "type": "definition",
+          "term": "contribution per unit",
+          "statement": "The selling price of one unit minus its [[variable-cost|variable cost]] per unit: the amount each unit sold adds towards paying the fixed costs and, once they are covered, towards profit.",
+          "plain": "What one sale leaves over after paying for that unit's own costs."
+        },
+        {
+          "type": "definition",
+          "term": "total contribution",
+          "statement": "Contribution per unit multiplied by the number of units sold, which equals [[total-revenue|total revenue]] minus total variable costs: what all the sales together add towards fixed costs and then profit.",
+          "plain": "What all your sales leave over, after their own costs, to pay the fixed costs."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{contribution per unit} = P - \\text{AVC} \\\\ \\text{total contribution} = (P - \\text{AVC}) \\times Q = \\text{TR} - \\text{TVC} \\\\ P\\text{: price per unit; AVC: variable cost per unit; } Q\\text{: units sold; TR: total revenue; TVC: total variable costs}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Total contribution pays the fixed costs first. What is left is [[profit|profit]]; a shortfall is a loss."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{profit} = \\text{total contribution} - \\text{fixed costs} \\\\ \\text{a negative result is a loss}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Kerrow's profit or loss in a month, at three levels of sales. Brackets mean a negative value, a loss."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Candles sold} & \\text{Total contribution (\\$)} & \\text{Fixed costs (\\$)} & \\text{Profit or loss (\\$)} \\\\ \\hline 100 & 1{,}100 & 2{,}200 & (1{,}100) \\\\ 200 & 2{,}200 & 2{,}200 & 0 \\\\ 300 & 3{,}300 & 2{,}200 & 1{,}100 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Each extra 100 candles adds 1,100 dollars. At 200 candles total contribution exactly covers the fixed costs: the next section names this point."
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-contribution",
+          "question": "Kerrow Candles sold 300 candles in March. Distinguish between Kerrow's contribution per unit and its total contribution for March. [2]",
+          "steps": [
+            "Give each term its meaning and its number for Kerrow, one sentence each."
+          ],
+          "answer": "Contribution per unit is the price minus the variable cost of one unit: for Kerrow, 18 − 7 = 11 dollars per candle. [1] Total contribution is the contribution per unit multiplied by the number of units sold: for March, 11 × 300 = 3,300 dollars towards Kerrow's 2,200 dollars of fixed costs. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "contribution per unit = price minus variable cost of one unit (11 dollars per candle); total contribution = contribution per unit times units sold (3,300 dollars for March)",
+            "requires": [
+              "price minus the variable cost of one unit",
+              "11 dollars per candle",
+              [
+                "multiplied by the number of units sold",
+                "times the number of units sold"
+              ],
+              "3,300 dollars"
+            ],
+            "forbids": [
+              "total revenue minus total costs",
+              "price minus fixed costs"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-profit-from-contribution",
+          "question": "Tidewater Smoothies sells smoothies for $\\$6.50$ each. For each smoothie, the fruit costs $\\$1.90$, the cup and straw $\\$0.35$ and the card-payment fee $\\$0.25$. Fixed costs are $\\$7{,}800$ a month. In May Tidewater sold 2,400 smoothies. Using total contribution, calculate Tidewater's profit for May (show all your working). [2]",
+          "steps": [
+            "Variable cost per smoothie: $\\$1.90 + \\$0.35 + \\$0.25 = \\$2.50$. The card fee is paid on every sale, so it is a variable cost too.",
+            "Contribution per unit: $\\$6.50 - \\$2.50 = \\$4.00$.",
+            "Total contribution: $\\$4.00 \\times 2400 = \\$9{,}600$.",
+            "Profit: $\\$9{,}600 - \\$7{,}800 = \\$1{,}800$."
+          ],
+          "answer": "$\\text{Profit for May} = \\$1{,}800$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "2400*(Rational(650,100) - (Rational(190,100) + Rational(35,100) + Rational(25,100))) - 7800",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-total-contribution",
+          "prompt": "In June, Ottery Noodle Bar sold 3,000 bowls for $\\$12{,}000$ in total. The noodles, toppings and bowls cost $\\$4{,}500$ in total, and its rent and salaries were $\\$5{,}000$. What was its total contribution for June?",
+          "hint": "Ask which of the costs change with the number of bowls sold.",
+          "options": [
+            {
+              "text": "$\\$7{,}500$",
+              "correct": true
+            },
+            {
+              "text": "$\\$2{,}500$",
+              "correct": false
+            },
+            {
+              "text": "$\\$7{,}000$",
+              "correct": false
+            },
+            {
+              "text": "$\\$2.50$",
+              "correct": false
+            }
+          ],
+          "explain": "Total contribution $= 12000 - 4500 = 7500$ dollars: revenue minus the costs that vary with bowls sold. 2,500 dollars also takes away the rent and salaries, so it is profit; 7,000 dollars takes away the fixed costs instead of the variable ones; 2.50 dollars is the contribution of one bowl, $7500 \\div 3000$.",
+          "verify": {
+            "kind": "money",
+            "truth": "12000 - 4500",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Brindle Bakery's sourdough loaves in one week:"
+        },
+        {
+          "type": "check",
+          "id": "check-total-contribution-table",
+          "prompt": "Using the table, calculate Brindle's total contribution for the week, in dollars. $\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Price per loaf (\\$)} & 4.60 \\\\ \\text{Flour and other ingredients per loaf (\\$)} & 1.15 \\\\ \\text{Paper bag per loaf (\\$)} & 0.25 \\\\ \\text{Loaves sold} & 1{,}500 \\end{array}$",
+          "hint": "Find what one loaf contributes before multiplying.",
+          "answer": {
+            "value": 4800,
+            "tolerance": 0
+          },
+          "explain": "Variable cost per loaf $= 1.15 + 0.25 = 1.40$ dollars, so contribution per loaf $= 4.60 - 1.40 = 3.20$ dollars and total contribution $= 3.20 \\times 1500 = 4800$ dollars. Forgetting the bag gives $3.45 \\times 1500 = 5175$ dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1500*(Rational(460,100) - (Rational(115,100) + Rational(25,100)))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-price-from-contribution",
+          "prompt": "A florist sold 400 bouquets in a month. Its total contribution was $\\$6{,}000$, and the flowers and wrapping for each bouquet cost $\\$9$. What price did it charge per bouquet?",
+          "hint": "Work back from total contribution to the contribution of one bouquet.",
+          "options": [
+            {
+              "text": "$\\$24$",
+              "correct": true
+            },
+            {
+              "text": "$\\$15$",
+              "correct": false
+            },
+            {
+              "text": "$\\$6$",
+              "correct": false
+            }
+          ],
+          "explain": "Contribution per bouquet $= 6000 \\div 400 = 15$ dollars, so price $= 15 + 9 = 24$ dollars. 15 dollars is the contribution, and 6 dollars subtracts the variable cost.",
+          "verify": {
+            "kind": "money",
+            "truth": "6000/400 + 9",
+            "dp": 0
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also use contribution to decide whether to make a product or buy it in, and to compare contribution costing with absorption costing.",
+          "lesson": "6.13"
+        }
+      ]
+    },
+    {
+      "id": "break-even",
+      "heading": "Break-even quantity, profit or loss, and the margin of safety",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "How many candles must Kerrow sell before it stops making a loss? The table above showed 200, where total contribution exactly paid the fixed costs."
+        },
+        {
+          "type": "definition",
+          "term": "break-even quantity",
+          "statement": "The level of output and sales at which [[total-revenue|total revenue]] equals total cost, so the business makes neither a profit nor a loss; it equals [[fixed-cost|fixed costs]] divided by [[contribution-per-unit|contribution per unit]], which must be positive (price above variable cost per unit), and it can be a fraction of a unit.",
+          "plain": "How many units you must sell to cover all your costs."
+        },
+        {
+          "type": "text",
+          "text": "The break-even point is the same idea on a chart: the point where the total revenue line crosses the total cost line. Read down from it for the break-even quantity and across for the break-even revenue."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{break-even quantity} = \\dfrac{\\text{fixed costs}}{\\text{contribution per unit}} = \\dfrac{\\text{FC}}{P - \\text{AVC}} \\\\ \\text{needs } P > \\text{AVC}\\text{; if it is a fraction, round up for the fewest whole units that avoid a loss (they make a small profit)} \\\\ \\text{break-even revenue} = \\text{break-even quantity} \\times P\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Why it works: each unit sold pays off one contribution's worth of fixed costs. Kerrow needs $2200 \\div 11 = 200$ candles, and its break-even revenue is $200 \\times 18 = 3600$ dollars."
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing fixed costs by the price. Only 11 dollars of each candle pays fixed costs, so 2,200 ÷ 18 (about 122 candles) is far too few."
+        },
+        {
+          "type": "example",
+          "id": "ex-beq-round-up",
+          "question": "Harlow Print Studio sells framed posters for $\\$35$ each. Each poster's print, frame and packaging cost $\\$14.50$. Harlow's fixed costs are $\\$4{,}250$ a month. Calculate the fewest posters Harlow must sell each month to avoid making a loss (show all your working). [2]",
+          "steps": [
+            "Contribution per unit: $\\$35 - \\$14.50 = \\$20.50$.",
+            "Break-even quantity: $\\dfrac{4250}{20.50} = 207.3\\ldots$ posters, the exact output where profit is zero.",
+            "Harlow sells whole posters. 207 posters contribute $207 \\times 20.50 = 4243.50$ dollars, a loss of 6.50 dollars; 208 contribute $208 \\times 20.50 = 4264$ dollars, a profit of 14 dollars. So round up: Harlow needs 208."
+          ],
+          "answer": "$\\text{Fewest posters to avoid a loss} = 208$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "ceiling(4250/(35 - Rational(1450,100)))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To construct a break-even chart, find the break-even quantity first and choose a maximum output beyond any forecast: for Kerrow, 400 candles."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw both axes to scale, with a ruler. Label the horizontal axis output (units) and the vertical axis costs and revenue, in dollars."
+        },
+        {
+          "type": "text",
+          "text": "2. Fixed costs (FC): a horizontal line at 2,200 dollars. Total cost (TC): a straight line from 2,200 dollars at zero output to $2200 + 7 \\times 400 = 5000$ dollars at 400 candles."
+        },
+        {
+          "type": "text",
+          "text": "3. Total revenue (TR): a straight line from the origin to $18 \\times 400 = 7200$ dollars at 400 candles."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark the break-even point where TR crosses TC, with dashed lines to both axes. Label the loss and profit areas, and any forecast output with its margin of safety."
+        },
+        {
+          "type": "figure",
+          "id": "5-4-kerrow-break-even",
+          "alt": "Break-even chart for Kerrow Candles: price 18 dollars, variable cost 7 dollars per candle, fixed costs 2,200 dollars a month. The axes are numbered to scale: output at 50, 100, 150, 200, 250, 300, 350 and 400 units; costs and revenue at 1,000, 2,200, 3,000, 3,600, 5,000, 6,000 and 7,000 dollars. Costs and revenue in dollars on the vertical axis against output in units (candles) on the horizontal axis; the lines are drawn from 0 to 400 units. The fixed cost line FC is horizontal at 2,200 dollars. The total cost line TC starts at 2,200 dollars at zero output and rises to 5,000 dollars at 400 units. The total revenue line TR starts at the origin and rises to 7,200 dollars at 400 units. TR crosses TC at the break-even point, marked with a dot and dashed lines to 200 units on the output axis and 3,600 dollars on the vertical axis. The area between TC and TR to the left of the break-even point is shaded and labelled Loss; the area between TR and TC to the right of it is shaded and labelled Profit. A dashed line rises from the forecast output of 300 units up to TR, and a double-headed arrow from 200 to 300 units is labelled Margin of safety: 100 units.",
+          "caption": "Kerrow Candles' monthly break-even chart. TR crosses TC at 200 candles and 3,600 dollars; at the forecast of 300 candles the margin of safety is 100 candles."
+        },
+        {
+          "type": "text",
+          "text": "Profit or loss at any output is the vertical gap between TR and TC at that output. Below the break-even quantity TC is above TR, a loss. Above it TR is above TC, a profit."
+        },
+        {
+          "type": "definition",
+          "term": "margin of safety",
+          "statement": "Actual (or forecast) output minus the [[break-even-quantity|break-even quantity]]: how far sales can fall before the business starts to make a loss (negative when output is below break-even). It is usually given in units, or in revenue when multiplied by the price.",
+          "plain": "How many sales you could lose and still not make a loss."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{margin of safety} = \\text{actual (or forecast) output} - \\text{break-even quantity} \\\\ \\text{in units; multiply by the price for the margin of safety in revenue} \\\\ \\text{a negative value means output is below break-even, a loss}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Kerrow forecasts 300 candles: its margin of safety is $300 - 200 = 100$ candles, or $100 \\times 18 = 1800$ dollars of sales. Its profit is $100 \\times 11 = 1100$ dollars, because every candle above break-even adds its whole contribution to profit."
+        },
+        {
+          "type": "example",
+          "id": "ex-margin-of-safety",
+          "question": "Harlow Print Studio forecasts sales of 260 posters a month. Using the break-even quantity above, calculate Harlow's margin of safety in posters, to 1 decimal place. [2]",
+          "steps": [
+            "Margin of safety = forecast output − break-even quantity $= 260 - 207.3\\ldots = 52.7$ posters (to 1 d.p.).",
+            "In whole posters, sales could fall by 52, to 208, before Harlow makes a loss. In revenue the margin is about $52.7 \\times 35 \\approx 1844$ dollars."
+          ],
+          "answer": "$\\text{Margin of safety} \\approx 52.7\\text{ posters}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "260 - 4250/(35 - Rational(1450,100))",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-loss-below-break-even",
+          "question": "In a quiet month Harlow sells only 180 posters. Calculate Harlow's profit or loss for that month (show all your working). [2]",
+          "steps": [
+            "Total contribution: $\\$20.50 \\times 180 = \\$3{,}690$.",
+            "Profit $= \\$3{,}690 - \\$4{,}250 = -\\$560$.",
+            "The result is negative because 180 posters is below the break-even quantity: Harlow makes a loss of 560 dollars."
+          ],
+          "answer": "$\\text{Profit} = -\\$560$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "180*(35 - Rational(1450,100)) - 4250",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-chart-150",
+          "prompt": "Using Kerrow's chart, what is Kerrow's result if it sells 150 candles in a month?",
+          "hint": "Compare the two lines that decide profit at that output.",
+          "options": [
+            {
+              "text": "a loss, because total cost is above total revenue",
+              "correct": true
+            },
+            {
+              "text": "a profit, because total revenue is above fixed costs",
+              "correct": false
+            },
+            {
+              "text": "break-even, because total revenue has passed fixed costs",
+              "correct": false
+            },
+            {
+              "text": "a profit, because total revenue is rising faster than total cost",
+              "correct": false
+            }
+          ],
+          "explain": "150 candles is left of the break-even point, where TC (fixed plus variable costs) is above TR: a loss of $2200 - 150 \\times 11 = 550$ dollars. TR is above FC there, but variable costs must be paid too; and TR rises faster than TC but has not caught up yet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a loss, because total cost is above total revenue"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Bramble Pet Grooming runs a small salon. Its price and costs:"
+        },
+        {
+          "type": "check",
+          "id": "check-beq-cost-list",
+          "prompt": "Using the table, calculate the fewest grooms Bramble must do each month to avoid a loss. $\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Price per groom} & 45 \\\\ \\text{Salon rent, per month} & 1{,}150 \\\\ \\text{Shampoo and conditioner, per groom} & 5.50 \\\\ \\text{Insurance, per month} & 210 \\\\ \\text{Towel laundry, per groom} & 3.50 \\\\ \\text{Booking software, per month} & 90 \\end{array}$",
+          "hint": "Sort each cost into fixed or variable by how it is charged, then apply the break-even formula. Think about rounding.",
+          "answer": {
+            "value": 41,
+            "tolerance": 0
+          },
+          "explain": "Fixed costs $= 1150 + 210 + 90 = 1450$ dollars a month; variable cost $= 5.50 + 3.50 = 9$ dollars per groom, so contribution $= 45 - 9 = 36$ dollars and the break-even quantity is $1450 \\div 36 = 40.3$ grooms. Bramble can only do whole grooms, so it needs 41. 40 grooms would leave a loss of 10 dollars. Leaving out the towel laundry gives 37, and dividing by the price gives 33.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling((1150 + 210 + 90)/(45 - (Rational(550,100) + Rational(350,100))))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-price-from-beq",
+          "prompt": "A tutoring business has fixed costs of $\\$9{,}000$ a month and a variable cost of $\\$22$ per session. It breaks even at 300 sessions a month. What price does it charge per session?",
+          "hint": "Find the contribution per session that break-even needs, then work back to the price.",
+          "options": [
+            {
+              "text": "$\\$52$",
+              "correct": true
+            },
+            {
+              "text": "$\\$30$",
+              "correct": false
+            },
+            {
+              "text": "$\\$8$",
+              "correct": false
+            }
+          ],
+          "explain": "At break-even, contribution per session $= 9000 \\div 300 = 30$ dollars, so price $= 30 + 22 = 52$ dollars. 30 dollars is the contribution, and 8 dollars subtracts the variable cost.",
+          "verify": {
+            "kind": "money",
+            "truth": "9000/300 + 22",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Fernhill Bikes hires out bikes by the day. Its forecast for July:"
+        },
+        {
+          "type": "check",
+          "id": "check-mos-table",
+          "prompt": "Using the table, calculate Fernhill's margin of safety for July, in hires. $\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Price per day's hire (\\$)} & 40 \\\\ \\text{Variable cost per hire (\\$)} & 12 \\\\ \\text{Fixed costs for July (\\$)} & 5{,}180 \\\\ \\text{Forecast hires} & 230 \\end{array}$",
+          "hint": "Find the break-even quantity first, then compare it with the forecast.",
+          "answer": {
+            "value": 45,
+            "tolerance": 0
+          },
+          "explain": "Contribution per hire $= 40 - 12 = 28$ dollars, so break-even $= 5180 \\div 28 = 185$ hires and the margin of safety $= 230 - 185 = 45$ hires.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "230 - 5180/(40 - 12)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "targets",
+      "heading": "Target profit, target profit output and target price",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kerrow's owner wants a profit of 1,650 dollars a month. How many candles must she sell, and what price would get her there if she sells only 250?"
+        },
+        {
+          "type": "text",
+          "text": "A target profit is the [[profit|profit]] a business sets as its aim for a period. Break-even is the special case where the target profit is zero."
+        },
+        {
+          "type": "definition",
+          "term": "target profit output",
+          "statement": "The output a business must sell to earn a chosen target profit: fixed costs plus the target profit, divided by the [[contribution-per-unit|contribution per unit]].",
+          "plain": "How many units you must sell to make the profit you want."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{target profit output} = \\dfrac{\\text{FC} + \\text{target profit}}{P - \\text{AVC}} \\\\ \\text{if it is a fraction, round up for the fewest whole units that reach the target; with a target profit of zero it is the break-even quantity}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Kerrow: $\\dfrac{2200 + 1650}{11} = \\dfrac{3850}{11} = 350$ candles. Total contribution must now cover the fixed costs and the profit."
+        },
+        {
+          "type": "figure",
+          "id": "5-4-kerrow-target-profit",
+          "alt": "Break-even chart for Kerrow Candles with a target profit of 1,650 dollars: price 18 dollars, variable cost 7 dollars per candle, fixed costs 2,200 dollars a month. The axes are numbered to scale: output at 50, 100, 150, 200, 250, 300, 350 and 400 units; costs and revenue at 1,000, 2,200, 3,000, 3,600, 5,000, 6,000 and 7,000 dollars. Costs and revenue in dollars on the vertical axis against output in units (candles) on the horizontal axis; the lines are drawn from 0 to 400 units. The fixed cost line FC is horizontal at 2,200 dollars. The total cost line TC starts at 2,200 dollars at zero output and rises to 5,000 dollars at 400 units. The total revenue line TR starts at the origin and rises to 7,200 dollars at 400 units. TR crosses TC at the break-even point, marked with a dot and dashed lines to 200 units on the output axis and 3,600 dollars on the vertical axis. The area between TC and TR to the left of the break-even point is shaded and labelled Loss; the area between TR and TC to the right of it is shaded and labelled Profit. A dashed line rises from 350 units on the output axis, the target profit output, up to TC. From there a double-headed arrow spans the vertical gap between TC (4,650 dollars, not labelled) and TR (6,300 dollars, not labelled), labelled Target profit 1,650 dollars.",
+          "caption": "At the target profit output of 350 candles, the vertical gap between TR and TC is the target profit."
+        },
+        {
+          "type": "text",
+          "text": "On the chart the target profit is the vertical gap between TR and TC at the target profit output: $18 \\times 350 - (2200 + 7 \\times 350) = 6300 - 4650 = 1650$ dollars."
+        },
+        {
+          "type": "text",
+          "text": "Target profit at a planned output uses the same numbers the other way round: profit $= Q \\times (P - \\text{AVC}) - \\text{FC}$. If Kerrow sells 320 candles, its profit is $320 \\times 11 - 2200 = 1320$ dollars, 330 dollars short of its target."
+        },
+        {
+          "type": "definition",
+          "term": "target price",
+          "statement": "The price per unit a business must charge to earn a chosen target profit at an expected level of output: fixed costs plus the target profit, divided by that output, plus the [[variable-cost|variable cost]] per unit.",
+          "plain": "The price that makes the profit you want from the sales you expect."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{target price} = \\dfrac{\\text{FC} + \\text{target profit}}{Q} + \\text{AVC} \\\\ Q\\text{: the output the business expects to sell; AVC: variable cost per unit}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Kerrow at 250 candles: each candle must contribute $\\dfrac{3850}{250} = 15.40$ dollars, so the target price is $15.40 + 7 = 22.40$ dollars."
+        },
+        {
+          "type": "example",
+          "id": "ex-target-profit-output",
+          "question": "Sable Ceramics sells mugs for $\\$16$ each. Each mug's clay, glaze and firing cost $\\$6.40$, and Sable's fixed costs are $\\$5{,}500$ a month. Sable's target profit is $\\$2{,}000$ a month. Calculate the number of mugs Sable must sell each month to reach it (show all your working). [2]",
+          "steps": [
+            "Contribution per unit: $\\$16 - \\$6.40 = \\$9.60$.",
+            "Target profit output: $\\dfrac{5500 + 2000}{9.60} = \\dfrac{7500}{9.60} = 781.25$ mugs.",
+            "Round up: 781 mugs give a profit of $781 \\times 9.60 - 5500 = 1997.60$ dollars, just short, so Sable needs 782."
+          ],
+          "answer": "$\\text{Target profit output} = 782\\text{ mugs}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "ceiling((5500 + 2000)/(16 - Rational(640,100)))"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-target-price",
+          "question": "Sable now expects to sell only 600 mugs a month. Calculate the price per mug that would still give Sable its target profit of 2,000 dollars a month. [2]",
+          "steps": [
+            "Fixed costs plus target profit: $\\$5{,}500 + \\$2{,}000 = \\$7{,}500$.",
+            "Contribution needed per mug: $\\dfrac{7500}{600} = \\$12.50$.",
+            "Target price: $\\$12.50 + \\$6.40 = \\$18.90$. Check: $600 \\times (18.90 - 6.40) = 7500$, which covers the fixed costs and the target profit."
+          ],
+          "answer": "$\\text{Target price} = \\$18.90$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(5500 + 2000)/600 + Rational(640,100)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Quill Stationery's notebooks, monthly figures:"
+        },
+        {
+          "type": "check",
+          "id": "check-target-output-table",
+          "prompt": "Using the table, calculate how many notebooks Quill must sell in a month to reach its target profit. $\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Price per notebook (\\$)} & 9.50 \\\\ \\text{Variable cost per notebook (\\$)} & 3.70 \\\\ \\text{Fixed costs (\\$)} & 6{,}200 \\\\ \\text{Target profit (\\$)} & 3{,}000 \\end{array}$",
+          "hint": "Add what must be covered, then divide by what one notebook contributes. Think about rounding.",
+          "answer": {
+            "value": 1587,
+            "tolerance": 0
+          },
+          "explain": "Contribution $= 9.50 - 3.70 = 5.80$ dollars, so $\\dfrac{6200 + 3000}{5.80} = 1586.2\\ldots$, which rounds up to 1,587 notebooks. 1,586 notebooks would leave the profit about a dollar short of the target.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling((6200 + 3000)/(Rational(950,100) - Rational(370,100)))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-target-price",
+          "prompt": "Harbour Kites has fixed costs of $\\$4{,}000$ a month and a variable cost of $\\$8.50$ per kite. It expects to sell 550 kites a month and wants a profit of $\\$2{,}600$. What is its target price?",
+          "hint": "Find the contribution each kite needs, then add what each kite costs to make.",
+          "options": [
+            {
+              "text": "$\\$20.50$",
+              "correct": true
+            },
+            {
+              "text": "$\\$12.00$",
+              "correct": false
+            },
+            {
+              "text": "$\\$3.50$",
+              "correct": false
+            },
+            {
+              "text": "$\\$15.77$",
+              "correct": false
+            }
+          ],
+          "explain": "Each kite must contribute $\\dfrac{4000 + 2600}{550} = 12$ dollars, so the target price is $12 + 8.50 = 20.50$ dollars. 12 dollars forgets the variable cost, 3.50 dollars subtracts it, and 15.77 dollars leaves out the target profit.",
+          "verify": {
+            "kind": "money",
+            "truth": "(4000 + 2600)/550 + Rational(850,100)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-profit-at-output",
+          "prompt": "Brisco Piano Tuning charges $\\$60$ a tuning. Travel and parts cost $\\$15$ a tuning, and fixed costs are $\\$3{,}600$ a month. It plans 110 tunings in August. What profit would that give?",
+          "hint": "Find the total contribution, then take away what it has to pay first.",
+          "options": [
+            {
+              "text": "$\\$1{,}350$",
+              "correct": true
+            },
+            {
+              "text": "$\\$4{,}950$",
+              "correct": false
+            },
+            {
+              "text": "$\\$3{,}000$",
+              "correct": false
+            },
+            {
+              "text": "$\\$1{,}800$",
+              "correct": false
+            }
+          ],
+          "explain": "Total contribution $= 110 \\times (60 - 15) = 4950$ dollars, so profit $= 4950 - 3600 = 1350$ dollars. 4,950 dollars forgets the fixed costs; 3,000 dollars is TR − FC $= 6600 - 3600$, which forgets the variable costs; 1,800 dollars is the margin of safety in revenue, $(110 - 80) \\times 60$, not profit.",
+          "verify": {
+            "kind": "money",
+            "truth": "110*(60 - 15) - 3600",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Break-even results are only as good as the data behind them. In a 10-mark answer, weigh them against these points."
+        },
+        {
+          "type": "text",
+          "text": "1. The forecast. A [[margin-of-safety|margin of safety]] is only as reliable as the sales forecast, and a forecast for a new product or from a small survey may be far out."
+        },
+        {
+          "type": "text",
+          "text": "2. The size of the margin. Turn it into a share of forecast sales: 40 units out of a forecast of 220 is about 18%, so a fall in demand of a fifth would cause a loss."
+        },
+        {
+          "type": "text",
+          "text": "3. Objectives. A charity or social enterprise may only aim to break even. A start-up may accept a loss for its first months."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders, ethics and sustainability. A higher [[target-price|target price]] may lose customers; cheaper materials or lower pay may hurt quality, workers or the environment."
+        },
+        {
+          "type": "text",
+          "text": "5. One period only. Costs and prices change; the chart's assumptions and the effect of changes are in {{lesson:5.5}}."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. SWOT and STEEPLE ({{lesson:6.1}}) test the sales forecast against the business's situation. A decision tree ({{lesson:6.5}}) compares options when sales are uncertain. Break-even figures also belong in a business plan ({{lesson:6.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Two market stalls, monthly figures:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Stall A} & \\text{Stall B} \\\\ \\hline \\text{Forecast sales (units)} & 900 & 260 \\\\ \\text{Break-even quantity (units)} & 780 & 160 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-safer-stall",
+          "prompt": "Using the table, which stall is better protected against a fall in sales?",
+          "hint": "Work out each margin of safety, then compare stalls of different sizes fairly.",
+          "options": [
+            {
+              "text": "Stall B: its margin of safety is about 38% of forecast sales",
+              "correct": true
+            },
+            {
+              "text": "Stall A: its margin of safety is larger, 120 units against 100",
+              "correct": false
+            },
+            {
+              "text": "Stall A: its forecast sales are more than three times as high",
+              "correct": false
+            },
+            {
+              "text": "Both equally: each forecast is above its break-even quantity",
+              "correct": false
+            }
+          ],
+          "explain": "Stall A's margin of safety is $900 - 780 = 120$ units, but that is only about 13% of its forecast; Stall B's is $260 - 160 = 100$ units, about 38%. A fall in sales of just over 13% puts Stall A into loss, while Stall B can lose over a third of its forecast. Compare the margin as a share of the forecast, not in units.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Stall B: its margin of safety is about 38% of forecast sales"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-supper-club",
+          "question": "Rook & Fern, a café run as a partnership, is considering a Sunday-evening supper club. Each meal would sell for 28 dollars; ingredients and extra serving staff cost 12 dollars per meal; a chef's salary and heating add 2,880 dollars of fixed costs a month. A survey of 60 regular customers suggests 220 meals a month. The partners want the supper club to earn at least 1,200 dollars a month, and two other restaurants in the town open on Sunday evenings. Discuss whether Rook & Fern should open the supper club. [10]",
+          "steps": [
+            "Plan. Contribution 28 − 12 = 16 dollars; break-even 2,880 ÷ 16 = 180 meals; margin of safety 220 − 180 = 40 meals (about 18%); profit at forecast 40 × 16 = 640 dollars; target profit output (2,880 + 1,200) ÷ 16 = 255 meals. For: profit at the forecast. Against: thin margin, target missed, forecast from loyal customers, two rivals. (9–10: relevant tools used accurately.)",
+            "Paragraph. Rook & Fern breaks even at 180 meals, below the forecast of 220, so at the forecast the club makes a profit of 640 dollars a month. However, the margin of safety is only 40 meals, about 18% of forecast sales: 41 fewer meals than the survey suggests means a loss. The forecast is also the weakest number in the case, because 60 regular customers are likely to be keener than the wider town, and two rivals already open on Sunday evenings. Even at the forecast, the partners' target of 1,200 dollars needs 255 meals, or a target price of about 30.55 dollars at 220 meals, which may push customers to the rivals. (9–10: stimulus integrated, arguments substantiated and balanced, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion: Rook & Fern should open the supper club as a three-month trial, not a permanent change. The forecast is above the break-even quantity of 180, so a trial is likely to cover its costs, but the thin margin of safety and a forecast from loyal customers make the profit uncertain, and it falls short of the 1,200-dollar target. The trial gives real sales data: at 255 meals a month or more the target is met, and below 180 the partners can stop before losses build up. (9–10: a justified judgement that answers the question.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "open as a trial: forecast 220 above break-even 180, but thin margin of safety (40 meals) and unreliable forecast, below the 1,200-dollar target (255 meals); trial gives real data",
+            "requires": [
+              "Conclusion",
+              "trial",
+              "break-even quantity of 180",
+              "margin of safety",
+              "forecast",
+              [
+                "1,200-dollar target",
+                "target of 1,200"
+              ],
+              "255",
+              "9–10"
+            ],
+            "forbids": [
+              "certain to make a profit",
+              "margin of safety is large"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{break-even quantity} = \\dfrac{\\text{FC}}{P - \\text{AVC}} \\\\ \\text{FC: fixed costs; } P\\text{: price per unit; AVC: variable cost per unit; needs } P > \\text{AVC} \\\\ \\text{a fraction is the exact zero-profit output; round up for the fewest whole units that avoid a loss}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{margin of safety} = \\text{actual (or forecast) output} - \\text{break-even quantity} \\\\ \\text{in units; } \\times P \\text{ for revenue; negative when output is below break-even}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{target profit output} = \\dfrac{\\text{FC} + \\text{target profit}}{P - \\text{AVC}} \\text{ (round up for whole units)}, \\quad \\text{target price} = \\dfrac{\\text{FC} + \\text{target profit}}{Q} + \\text{AVC} \\\\ Q\\text{: expected output; FC: fixed costs; } P\\text{: price; AVC: variable cost per unit}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{contribution per unit} = P - \\text{AVC}, \\quad \\text{total contribution} = (P - \\text{AVC}) \\times Q, \\quad \\text{profit} = \\text{total contribution} - \\text{FC} \\\\ Q\\text{: units sold; a negative profit is a loss}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: break-even chart with costs and revenue in dollars against output in units. FC is horizontal; TC starts at FC; TR starts at the origin. The break-even point is where TR crosses TC; loss to its left, profit to its right; margin of safety from break-even to the forecast output."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting a dollar sign on a break-even quantity, or on a margin of safety given in units. These are numbers of units (posters, meals).",
+    "Rounding down when the question asks how many units must be sold. Harlow's break-even quantity is 207.3 posters, but 207 posters still make a small loss, so it must sell 208 (a profit of 14 dollars).",
+    "Leaving a per-unit cost out of the variable cost: packaging, a card fee or a donation per item all count.",
+    "Giving the forecast as the margin of safety. Subtract the break-even quantity from the forecast output.",
+    "Answering \"construct a break-even chart\" with a table of figures. A table alone earns no marks."
+  ],
+  "examTips": [
+    "\"Calculate … (show all your working)\" [2] on Paper 2: one mark for the working with the figures written in, one for the answer. Give its unit too: the May 2024 scheme asked for it, though Nov 2023 did not penalize leaving it out. A bare correct answer usually earns only 1 mark.",
+    "\"Construct\" a break-even chart [4] on Paper 2: marks go to both axes labelled (costs and revenue; output in units), accurate, labelled TC and TR lines, and the break-even point labelled where they cross. A chart not drawn to scale or with a ruler is capped at 2 marks.",
+    "\"Discuss\" [10] (section B of Paper 1 or 2): give the margin of safety as a share of the forecast, question where the forecast came from, and end with a judgement. Technique: {{lesson:7.1}}."
+  ],
+  "readingMinutes": 32
+}

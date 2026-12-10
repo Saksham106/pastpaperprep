@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.11",
+  "slug": "management-information-systems-uses-risks-and-ethics",
+  "title": "Management information systems: uses, risks and ethics (HL)",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "A [[customer-loyalty-programme|customer loyalty programme]] rewards repeat buying and usually records data on every purchase. [[data-mining|Data mining]] searches data like this for patterns that guide decisions, and [[digital-taylorism|Digital Taylorism]] uses data to measure and control staff's work. Exams ask what each gains and costs a business, and how new technology's risks and [[ethics|ethics]] fall on each [[stakeholder|stakeholder]].",
+  "goals": [
+    {
+      "text": "Describe the features of a [[customer-loyalty-programme|customer loyalty programme]] and explain its advantages and disadvantages for a given business.",
+      "bullets": [
+        "5.9.5"
+      ]
+    },
+    {
+      "text": "Explain how a business uses data to manage and monitor employees, and the benefits and drawbacks of [[digital-taylorism|Digital Taylorism]].",
+      "bullets": [
+        "5.9.6"
+      ]
+    },
+    {
+      "text": "Explain how data mining finds patterns that inform decisions on stock, marketing and pricing, and why a pattern can mislead.",
+      "bullets": [
+        "5.9.7"
+      ]
+    },
+    {
+      "text": "Analyse what advanced technologies such as AI bring to business decisions and to each stakeholder group: gains, risks and ethical questions.",
+      "bullets": [
+        "5.9.8"
+      ]
+    },
+    {
+      "text": "Discuss whether a business should adopt a data-driven system, using its figures on both sides and naming the data's limits.",
+      "bullets": [
+        "5.9.6",
+        "5.9.7",
+        "5.9.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "1.4",
+    "2.4",
+    "2.7",
+    "4.6",
+    "4.7",
+    "5.10"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "customer loyalty programme advantages and disadvantages",
+    "digital Taylorism",
+    "data mining in business",
+    "monitoring employees with data",
+    "ethics of AI in business",
+    "loyalty card features"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-taylor-belief",
+      "prompt": "A factory owner runs her plant on [[taylors-scientific-management|Taylor's scientific management]]. Which belief about workers is she acting on?",
+      "hint": "Recall how Taylor paid workers, and what that says about what he thought drives them.",
+      "options": [
+        {
+          "text": "workers are motivated mainly by money",
+          "correct": true
+        },
+        {
+          "text": "workers are motivated mainly by praise",
+          "correct": false
+        },
+        {
+          "text": "workers do best when they choose their methods",
+          "correct": false
+        },
+        {
+          "text": "workers need to feel they belong to a team",
+          "correct": false
+        }
+      ],
+      "explain": "Taylor assumed money motivates, so he paid by output (piece rates) and set one best way to do each task. Praise and belonging come from later theories, and Taylor gave workers no say over methods. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "workers are motivated mainly by money"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-big-data",
+      "prompt": "Which description fits [[big-data|big data]]?",
+      "hint": "Think about size, variety and speed, and what is needed to analyse it.",
+      "options": [
+        {
+          "text": "huge, varied data sets that arrive fast and need special tools",
+          "correct": true
+        },
+        {
+          "text": "a spreadsheet listing the addresses of a firm's 200 customers",
+          "correct": false
+        },
+        {
+          "text": "any data stored in the cloud instead of on a firm's servers",
+          "correct": false
+        },
+        {
+          "text": "any survey data that a firm buys from a research agency",
+          "correct": false
+        }
+      ],
+      "explain": "Big data is defined by its size, variety and speed, which ordinary tools can't handle. A 200-row spreadsheet is small, cloud storage is about where data sits, and a bought survey is secondary research of any size. Revise it in {{lesson:5.10}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "huge, varied data sets that arrive fast and need special tools"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "loyalty",
+      "heading": "Customer loyalty programmes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tallis Pet Stores has 14 shops. Last year it launched a free app: members earn a point for every dollar they spend, and 500 points buy a $\\$10$ voucher. Each time a member scans the app at the till, Tallis records what they bought, where and when. Its two local rivals have no app."
+        },
+        {
+          "type": "definition",
+          "term": "customer loyalty programme",
+          "statement": "A scheme that rewards customers for repeat purchases with points, discounts or other benefits, to keep them buying from the business; most also record what each member buys.",
+          "plain": "Rewards for coming back, in exchange for your shopping data."
+        },
+        {
+          "type": "text",
+          "text": "Features. Members sign up with an app, card or online account. They earn points, discounts or free delivery with each purchase, and get personalised offers. The business records every purchase: item, price, shop, time and member."
+        },
+        {
+          "type": "figure",
+          "id": "5-11-loyalty-data-loop",
+          "alt": "Four boxes in a loop, joined by arrows that run clockwise. Top left: 1. Member buys and scans the app. An arrow leads right to top right: 2. Each purchase is stored in the customer database. An arrow leads down to bottom right: 3. Data mining finds buying patterns. An arrow leads left to bottom left: 4. Personal offers and rewards bring the member back. An arrow leads up from box 4 to box 1.",
+          "caption": "Rewards bring members back, and every visit adds data that makes the next offer better targeted."
+        },
+        {
+          "type": "text",
+          "text": "Advantages for the business. Retention: rewards give customers a reason to come back instead of trying a rival. Customer data: every scan adds to the [[database|database]], so the business can target promotions and plan stock. Higher spending: members may buy more to reach the next reward. New customers: where rivals have no scheme, rewards can draw shoppers in."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Cost: rewards cut the profit on each sale, and the app and the staff who run it and read the data cost money. Little difference: rivals often run similar schemes, and many shoppers join several. Data risk: a leak damages trust and needs [[cybersecurity|cybersecurity]] spending. Poor running: hard-to-reach rewards or a failing app can annoy customers more than no scheme."
+        },
+        {
+          "type": "check",
+          "id": "check-state-features",
+          "prompt": "\"State two features of a customer loyalty programme. [2]\" Which answer earns both marks?",
+          "hint": "A feature describes what the programme has or does, not what it achieves.",
+          "options": [
+            {
+              "text": "members collect points on purchases; data is recorded on each purchase",
+              "correct": true
+            },
+            {
+              "text": "it increases customer loyalty; it helps the firm to beat its rivals",
+              "correct": false
+            },
+            {
+              "text": "it raises sales revenue; it gives the firm data to target its offers",
+              "correct": false
+            },
+            {
+              "text": "customers save money; customers feel valued by the business",
+              "correct": false
+            }
+          ],
+          "explain": "Points and recorded data are features. Raising sales and targeting offers are benefits, not features. \"Increases loyalty\" repeats the name, and saving money or feeling valued are what customers get, not what the programme is.",
+          "verify": {
+            "kind": "choice",
+            "truth": "members collect points on purchases; data is recorded on each purchase"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tallis-adv-disadv",
+          "question": "Explain one advantage and one disadvantage for Tallis Pet Stores of its customer loyalty programme. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify each side [1], then develop it with Tallis's facts [1]. One mark for each sentence below."
+          ],
+          "answer": "Advantage. The programme gives Tallis data on what each member buys [1]. Because its two local rivals have no app, only Tallis can see, for example, which dog owners buy food every month, so it can send them a reminder offer and win sales the rivals miss [1]. Disadvantage. Rewards cut the profit on every sale to a member [1]. A 10-dollar voucher for every 500 dollars spent gives away 2 cents of every dollar, so if members would have shopped at Tallis anyway, that money is profit lost for nothing [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: member purchase data, two local rivals have no app, targeted offers win sales; disadvantage: rewards cut profit, 2 cents of every dollar given away if members would have come anyway",
+            "requires": [
+              [
+                "data"
+              ],
+              [
+                "two local rivals"
+              ],
+              [
+                "profit"
+              ],
+              [
+                "2 cents"
+              ],
+              [
+                "anyway"
+              ]
+            ],
+            "forbids": [
+              "increases customer loyalty",
+              "rewards raise the profit on each sale"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brisa-benefit",
+          "prompt": "Brisa runs three cafés in Portvale. In May a new coffee chain opened opposite its biggest café, giving a free drink for every eight bought. Which answer to \"Explain one benefit for Brisa of having a customer loyalty programme. [2]\" earns both marks?",
+          "hint": "One mark is for a benefit to the business, explained; the other is for tying it to Brisa's situation.",
+          "options": [
+            {
+              "text": "A stamp card rewards repeat visits, giving Brisa's regulars a reason to stay rather than try the new chain opposite.",
+              "correct": true
+            },
+            {
+              "text": "A stamp card rewards repeat visits, giving customers a reason to keep coming back rather than try a rival café.",
+              "correct": false
+            },
+            {
+              "text": "A loyalty programme increases customer loyalty, so Brisa's regulars stay loyal to its three cafés in Portvale.",
+              "correct": false
+            },
+            {
+              "text": "Brisa's customers would get a free coffee after a set number of visits, which saves each of them money.",
+              "correct": false
+            }
+          ],
+          "explain": "The key explains retention and ties it to the new chain opposite: [2]. The general answer names \"a rival\" with no Brisa detail: [1]. \"Increases loyalty\" repeats the name (refused as a tautology in Nov 2025), and the free coffee is the customer's gain, not the business's.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A stamp card rewards repeat visits, giving Brisa's regulars a reason to stay rather than try the new chain opposite."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Does a programme pay? Compare the extra gross profit from members' extra spending with what the programme costs. Extra revenue overstates the gain, because the goods sold still cost the business money."
+        },
+        {
+          "type": "check",
+          "id": "check-tallis-net-gain",
+          "prompt": "Tallis's estimates for next year: $\\begin{array}{l|r} \\text{Item} & \\text{Estimate} \\\\ \\hline \\text{Members} & 8{,}000 \\\\ \\text{Extra spending per member per year (\\$)} & 40 \\\\ \\text{Gross profit margin on that spending} & 35\\% \\\\ \\text{Cost of rewards and app per year (\\$)} & 95{,}000 \\end{array}$ By how many dollars does the extra gross profit exceed the programme's cost?",
+          "hint": "Find the members' extra revenue, turn it into gross profit, then subtract the cost.",
+          "answer": {
+            "value": 17000,
+            "tolerance": 0
+          },
+          "explain": "Extra revenue is $8{,}000 \\times \\$40 = \\$320{,}000$, so extra gross profit is $\\$320{,}000 \\times 0.35 = \\$112{,}000$. Then $\\$112{,}000 - \\$95{,}000 = \\$17{,}000$. Subtracting the cost from the extra revenue gives $\\$225{,}000$, which ignores what the goods cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8000*40*0.35-95000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "monitor-employees",
+      "heading": "Digital Taylorism: managing staff by data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marlow Assist runs a call centre whose advisers answer customer queries for an energy company. New software records each adviser's call lengths, the gaps between calls, their breaks and the words they use. A screen ranks every adviser, and bonuses depend on the ranking."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:2.4}} you met [[taylors-scientific-management|Taylor's scientific management]]: split work into simple tasks, time each one, set a standard and pay by output. Software can now measure every worker, all the time."
+        },
+        {
+          "type": "definition",
+          "term": "Digital Taylorism",
+          "statement": "Using digital technology such as software, sensors and algorithms to measure, monitor and control employees' work in close detail, setting standard tasks and targets as Taylor's scientific management did.",
+          "plain": "Taylor's stopwatch, replaced by software that watches every task."
+        },
+        {
+          "type": "text",
+          "text": "How data is used on staff. Monitoring: firms track output, speed, location (GPS in vans), keystrokes and breaks, often through [[internet-of-things|internet of things]] devices such as handheld scanners. Managing: software sets targets, hands out tasks and ranks staff; in the [[gig-economy|gig economy]] an app's algorithm gives riders their jobs and rates them. Reviewing: the data feeds appraisal, pay and promotion decisions."
+        },
+        {
+          "type": "text",
+          "text": "Benefits for the business. Productivity: staff who know they are measured may work faster, and the data shows where time is lost, raising [[labour-productivity|labour productivity]]. Evidence: managers can train and reward staff on facts, not opinion. Consistency and safety: standard methods cut errors, and data can flag tiredness or unsafe practice."
+        },
+        {
+          "type": "text",
+          "text": "Drawbacks. Motivation: constant watching signals distrust and removes control over the job. In Herzberg's terms, supervision is a hygiene factor: close, distrustful supervision causes dissatisfaction, and staff lose the responsibility he lists as a motivator. Stressed staff leave, so [[labour-turnover|labour turnover]] rises."
+        },
+        {
+          "type": "text",
+          "text": "Measuring the wrong thing: staff aim at what is counted, so unmeasured quality can fall. Cost: hardware, software and analysts cost money, and higher turnover adds recruitment and training costs. Privacy: tracking breaks or location can feel intrusive, and data protection law may limit what is collected."
+        },
+        {
+          "type": "text",
+          "text": "When it suits. Repetitive, measurable work (picking orders, data entry, deliveries), where the firm explains what it measures and why. It suits creative or caring work poorly."
+        },
+        {
+          "type": "text",
+          "text": "Marlow Assist's figures, the year before and the year after the software: $\\begin{array}{l|r|r} & \\text{Year before} & \\text{Year after} \\\\ \\hline \\text{Calls answered per adviser per day} & 62 & 71 \\\\ \\text{Callers ringing back within a week (\\%)} & 9 & 16 \\\\ \\text{Advisers at the start of the year} & 172 & 180 \\\\ \\text{Advisers at the end of the year} & 180 & 184 \\\\ \\text{Advisers who left during the year} & 22 & 46 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-marlow-disadvantage",
+          "question": "Using the table, explain one disadvantage for Marlow Assist of its use of Digital Taylorism. [2]",
+          "steps": [
+            "Award [1] for a disadvantage explained and [1] for applying it with the table's figures. A disadvantage explained with no figures from the table earns [1]."
+          ],
+          "answer": "Digital Taylorism makes staff chase the measured target, here call speed, at the cost of quality that isn't measured [1]. Marlow's advisers answer more calls, 71 a day instead of 62, but callers ringing back within a week rose from 9% to 16%, so more problems are left unsolved and the energy company may question Marlow's service [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "staff chase the measured target (call speed) at the cost of quality; calls up from 62 to 71 a day but call-backs up from 9% to 16%",
+            "requires": [
+              [
+                "target"
+              ],
+              [
+                "quality"
+              ],
+              [
+                "71"
+              ],
+              [
+                "9%"
+              ],
+              [
+                "16%"
+              ]
+            ],
+            "forbids": [
+              "call-backs fell",
+              "fewer callers rang back"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrenmoor-disadvantage",
+          "prompt": "Wrenmoor Parcels plans to give its 90 loaders wristbands that log every scan and every pause. Two new warehouses nearby are hiring loaders at the same pay. Which answer to \"Explain one disadvantage for Wrenmoor of introducing Digital Taylorism. [2]\" earns both marks?",
+          "hint": "Mark each answer as the scheme does: a disadvantage for the business explained [1], then applied to Wrenmoor [1].",
+          "options": [
+            {
+              "text": "Loaders who resent having every pause logged may lose motivation and trust in their managers, and feel unhappy at work.",
+              "correct": false
+            },
+            {
+              "text": "Loaders who resent having every pause logged may leave for the two new warehouses nearby, raising Wrenmoor's recruitment and training costs.",
+              "correct": true
+            },
+            {
+              "text": "Staff who resent close monitoring may leave for other employers, raising the firm's labour turnover and its recruitment costs.",
+              "correct": false
+            },
+            {
+              "text": "The wristbands log every scan and pause, so Wrenmoor's managers can see which loaders are slowest and train them.",
+              "correct": false
+            }
+          ],
+          "explain": "The key links resentment to loaders leaving for the new warehouses, a cost to Wrenmoor: [2]. The May 2026 scheme credited demotivation only when linked to an effect on the business, such as productivity or labour turnover, so feeling unhappy earns nothing. The answer about \"other employers\" has no Wrenmoor detail: [1]. Spotting slow loaders is a benefit, not a disadvantage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Loaders who resent having every pause logged may leave for the two new warehouses nearby, raising Wrenmoor's recruitment and training costs."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marlow-turnover",
+          "prompt": "Using the table, calculate Marlow Assist's labour turnover in the year after the software. Give your answer as a percentage to 1 decimal place.",
+          "hint": "Divide the staff who left by the average number employed during that year.",
+          "answer": {
+            "value": 25.3,
+            "tolerance": 0
+          },
+          "explain": "Average staff $= (180 + 184) \\div 2 = 182$, so turnover $= 46 \\div 182 \\times 100 \\approx 25.3\\%$. Dividing by the start figure gives $25.6\\%$, and by the end figure $25.0\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "46/((180+184)/2)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-mining",
+      "heading": "Data mining to inform decisions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ridgeway Outdoor sells camping gear in 20 shops and online. It holds five years of till, website and loyalty-card records: millions of rows nobody has time to read. It wants to know what to stock, whom to target and when."
+        },
+        {
+          "type": "definition",
+          "term": "data mining",
+          "statement": "Using software to search large data sets, such as sales or customer records, for hidden patterns, links and trends that help managers make better-informed decisions.",
+          "plain": "Digging through mountains of data for patterns worth acting on."
+        },
+        {
+          "type": "text",
+          "text": "Data mining is one use of [[data-analytics|data analytics]] on [[big-data|big data]] ({{lesson:5.10}}). Analytics can answer a question a manager asks; mining looks for patterns nobody thought to ask about."
+        },
+        {
+          "type": "text",
+          "text": "Links between purchases. Shoppers who buy one product often buy another in the same basket. The strength of the link is the share of baskets holding the first product that also hold the second."
+        },
+        {
+          "type": "text",
+          "text": "Groups, trends and predictions. Mining sorts customers into groups with similar habits, shows which products rise in which weeks, and flags members about to stop buying or payments that look like fraud."
+        },
+        {
+          "type": "text",
+          "text": "Decisions it informs. Stock: order what each shop actually sells, which supports [[just-in-time|just-in-time]] stock control. Marketing: aim offers at each customer group and time promotions, or change prices with demand ([[dynamic-pricing|dynamic pricing]]). Products and place: spot unmet demand and choose shop layouts. Staffing: plan rotas for busy hours."
+        },
+        {
+          "type": "text",
+          "text": "Limits. A pattern isn't a cause: two things that rise together may both be driven by something else. Past patterns may break after a new rival or a change in fashion. Missing, old or biased records mislead. Mining also needs specialists, and using personal data raises privacy questions."
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeway-stock",
+          "question": "Explain one way in which data mining could help Ridgeway Outdoor make better stock decisions. [2]",
+          "steps": [
+            "Award [1] for a relevant way explained and [1] for applying it to Ridgeway."
+          ],
+          "answer": "Data mining shows which products sell in which shops and weeks, so stock can be matched to demand [1]. Searching five years of till records could show, say, that family tents sell mainly in Ridgeway's lakeside shops in early summer, so it sends them there before June and holds less unsold stock elsewhere, cutting storage costs [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mining shows which products sell where and when, so stock matches demand; five years of till records, tents sent to lakeside shops, less unsold stock",
+            "requires": [
+              [
+                "which products sell"
+              ],
+              [
+                "demand"
+              ],
+              [
+                "five years"
+              ],
+              [
+                "unsold stock"
+              ]
+            ],
+            "forbids": [
+              "proves why customers buy",
+              "more unsold stock"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ridgeway-link",
+          "prompt": "Ridgeway's records for last summer: $\\begin{array}{l|r} \\text{Transactions containing} & \\text{Number} \\\\ \\hline \\text{anything (all transactions)} & 40{,}000 \\\\ \\text{a tent} & 3{,}200 \\\\ \\text{a sleeping mat} & 5{,}600 \\\\ \\text{a tent and a sleeping mat} & 2{,}080 \\end{array}$ What percentage of transactions containing a tent also contained a sleeping mat?",
+          "hint": "Decide which group of baskets you are taking the share of.",
+          "answer": {
+            "value": 65,
+            "tolerance": 0
+          },
+          "explain": "Of the $3{,}200$ tent baskets, $2{,}080$ also held a mat: $2{,}080 \\div 3{,}200 \\times 100 = 65\\%$. Dividing by all $40{,}000$ transactions gives $5.2\\%$, and dividing by the mat baskets gives $37.1\\%$, the share of mat buyers who bought a tent.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2080/3200*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sunscreen-flaw",
+          "prompt": "Ridgeway's data show that shops selling more sunscreen also sell more tents. A manager says: \"Put a sunscreen display at every entrance and our tent sales will rise.\" What is the main flaw in the argument?",
+          "hint": "Ask what else could make both products sell well in the same shops.",
+          "options": [
+            {
+              "text": "warm weather could lift sunscreen and tent sales alike, so one need not cause the other",
+              "correct": true
+            },
+            {
+              "text": "sunscreen and tents are in different product lines, so the data could not link them",
+              "correct": false
+            },
+            {
+              "text": "past sales data are always out of date, so no pattern in them can be used",
+              "correct": false
+            },
+            {
+              "text": "sunscreen is cheap, so its sales are too small to have any effect on tent sales",
+              "correct": false
+            }
+          ],
+          "explain": "The data show a link, not a cause: sunny areas or weeks may drive both. Mining often links different product lines, past data help while conditions are stable, and price doesn't decide whether one product causes another's sales.",
+          "verify": {
+            "kind": "choice",
+            "truth": "warm weather could lift sunscreen and tent sales alike, so one need not cause the other"
+          }
+        }
+      ]
+    },
+    {
+      "id": "benefits-risks-ethics",
+      "heading": "Benefits, risks and ethics of advanced technologies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vantor Insurance sells car insurance online. It now uses [[artificial-intelligence|artificial intelligence]] to set each driver's price from hundreds of pieces of data, including a phone app that tracks how they drive. AI also checks claims, and 60 claims handlers lost their jobs this year."
+        },
+        {
+          "type": "text",
+          "text": "Advanced computer technologies ({{lesson:5.10}}) change how decisions are made: faster, from more data, and sometimes by software with no person involved."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Stakeholder} & \\text{Possible benefits} & \\text{Possible risks} \\\\ \\hline \\text{Customers} & \\text{personal offers, faster service} & \\text{lost privacy, unexplained prices} \\\\ \\text{Employees} & \\text{less routine work, new skilled roles} & \\text{surveillance, stress, jobs replaced} \\\\ \\text{Managers, shareholders} & \\text{faster decisions, lower costs} & \\text{set-up cost, cyberattacks, fines} \\\\ \\text{Suppliers} & \\text{real-time orders, better forecasts} & \\text{smaller, more frequent deliveries} \\\\ \\text{Community, government} & \\text{new firms and jobs} & \\text{unemployment, data breaches} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Risks to the business. Cyber risk: more data held means more to steal, and [[cybercrime|cybercrime]] can stop operations and bring fines. Over-reliance: an algorithm learns from past data, so it repeats past patterns, including bias, and can be wrong in new situations. Cost and change: systems are expensive, date quickly and may meet staff resistance."
+        },
+        {
+          "type": "text",
+          "text": "Ethical implications. [[ethics|Ethics]] asks whether a decision is right, not only whether it pays. Ask five questions. Consent and privacy: do people know what is collected, and did they agree? Fairness: does the system treat some groups worse? Transparency: can the business explain its software's decision? Use of data: is it sold or shared beyond what people expected? Jobs: who bears the cost when software replaces people?"
+        },
+        {
+          "type": "text",
+          "text": "Ethics and profit can point the same way. Customers who trust a firm with their data are more likely to keep sharing it, while a scandal over its use can lose customers and staff."
+        },
+        {
+          "type": "example",
+          "id": "ex-vantor-stakeholders",
+          "question": "Explain how Vantor's use of artificial intelligence could impact two of its stakeholder groups. [4]",
+          "steps": [
+            "Mark as 2 + 2: [1] for each stakeholder group with an impact, and [1] for explaining it with Vantor's facts."
+          ],
+          "answer": "Customers [1]. Careful drivers whose app data show smooth driving may pay a lower price, but no driver can see why the AI set their price and every trip is tracked, so some may feel watched and move to another insurer [1]. Employees [1]. The 60 claims handlers who lost their jobs bear the cost of the AI, while staff who remain may move to checking the cases the AI can't settle, which needs new training [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "customers: careful drivers may pay less, but prices unexplained and trips tracked, may switch insurer; employees: 60 claims handlers lost jobs, others retrained to check harder cases",
+            "requires": [
+              [
+                "Customers"
+              ],
+              [
+                "price"
+              ],
+              [
+                "Employees"
+              ],
+              [
+                "60 claims handlers"
+              ],
+              [
+                "training"
+              ]
+            ],
+            "forbids": [
+              "every customer pays less",
+              "no jobs were lost"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Vantor's claims figures, before and after the AI: $\\begin{array}{l|r|r} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Claims handled per day} & 900 & 2{,}400 \\\\ \\text{Average days to settle a claim} & 12 & 3 \\\\ \\text{Complaints per 1{,}000 claims} & 4 & 11 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-vantor-conclusion",
+          "prompt": "Using Vantor's claims figures, which conclusion is best supported?",
+          "hint": "Check what each row measures, especially which rows are already rates.",
+          "options": [
+            {
+              "text": "claims are settled four times faster, yet complaints per 1,000 claims nearly tripled",
+              "correct": true
+            },
+            {
+              "text": "every customer gained, as each claim is now settled in a quarter of the time",
+              "correct": false
+            },
+            {
+              "text": "complaints rose with the number of claims handled, so service is unchanged",
+              "correct": false
+            },
+            {
+              "text": "employees gained, as each handler now deals with far more claims per day",
+              "correct": false
+            }
+          ],
+          "explain": "Days to settle fell from 12 to 3 (four times faster), and complaints rose from 4 to 11 per 1,000 claims. That row is already a rate, so more claims can't explain the rise. An average hides customers whose claims went badly, and 60 handlers lost their jobs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "claims are settled four times faster, yet complaints per 1,000 claims nearly tripled"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loan-ethics",
+          "prompt": "A bank's software turns down loan applicants from two districts more often, because past loans there were repaid less often. Which ethical implication does this raise most directly?",
+          "hint": "Ask what the software is basing each applicant's decision on.",
+          "options": [
+            {
+              "text": "unfair treatment of applicants based on where they live",
+              "correct": true
+            },
+            {
+              "text": "a risk that hackers steal the applicants' personal data",
+              "correct": false
+            },
+            {
+              "text": "the loss of jobs for the bank's own loan officers",
+              "correct": false
+            },
+            {
+              "text": "the high cost to the bank of buying the software",
+              "correct": false
+            }
+          ],
+          "explain": "The software judges each person by their district's past, a fairness problem that repeats past bias. Data theft and lost jobs are real issues, but this case doesn't raise them, and the software's cost is a financial point, not an ethical one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unfair treatment of applicants based on where they live"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Time. Set-up costs and staff resistance come now; better decisions and lower costs come later, if at all."
+        },
+        {
+          "type": "text",
+          "text": "2. Stakeholders. Who gains (shareholders, some customers), who loses (monitored staff, customers whose data is used), and how much each matters here."
+        },
+        {
+          "type": "text",
+          "text": "3. Size. A large chain spreads a system's cost over many sales."
+        },
+        {
+          "type": "text",
+          "text": "4. Culture and ethics. Close monitoring fits a firm competing on low cost but clashes with an [[organizational-culture|organizational culture]] built on trust; lost trust over data is slow to win back."
+        },
+        {
+          "type": "text",
+          "text": "5. Reliability of the data. Early results, short trials, a few sites, and links that are not causes."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. STEEPLE ({{lesson:6.1}}) checks the legal and ethical limits on data use, force field analysis ({{lesson:6.8}}) weighs the forces for and against a new system, and a decision tree ({{lesson:6.5}}) compares expected values when results are uncertain."
+        },
+        {
+          "type": "text",
+          "text": "Coralie Grocers runs 45 food shops in one region and made a profit before interest and tax of $\\$6$m last year. Its loyalty app has 210,000 members, who buy 64% of its goods. A software firm offers a system that mines the app data and sets a personal price for each member on 3,000 products, changing weekly. It costs $\\$1.8$m a year for all 45 shops. Members can't see the prices other members pay."
+        },
+        {
+          "type": "text",
+          "text": "Coralie's six-month trial (sales compared with the same months last year): $\\begin{array}{l|c|c} & \\text{5 trial shops} & \\text{40 other shops} \\\\ \\hline \\text{Change in sales revenue} & +7\\% & +2\\% \\\\ \\text{Gross profit margin, before} \\to \\text{during} & 31\\% \\to 33\\% & 31\\% \\to 31\\% \\\\ \\text{Members leaving the app} & 4\\% & 1\\% \\\\ \\text{Complaints about prices per month} & 120 & 15 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-coralie-gross-profit",
+          "prompt": "Before the trial, the 5 trial shops had sales revenue of $\\$30$m a year. If the trial's results held for a full year, by how many million dollars would these shops' annual gross profit rise? Give your answer to 2 decimal places.",
+          "hint": "Work out gross profit before and after, each as revenue times the margin, then subtract.",
+          "answer": {
+            "value": 1.29,
+            "tolerance": 0
+          },
+          "explain": "Before: $\\$30\\text{m} \\times 0.31 = \\$9.3\\text{m}$. After: $\\$30\\text{m} \\times 1.07 = \\$32.1\\text{m}$, and $\\$32.1\\text{m} \\times 0.33 = \\$10.593\\text{m}$. The rise is $\\$1.293\\text{m} \\approx \\$1.29\\text{m}$. Using only the higher margin gives $\\$0.60$m, and only the extra sales $\\$0.65$m.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30*1.07*0.33-30*0.31",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-coralie-discuss",
+          "question": "Discuss whether Coralie Grocers should use the personal pricing system in all 45 of its shops. [10]",
+          "steps": [
+            "Plan. For: trial sales up 7% against 2% elsewhere; margin up from 31% to 33%; about 1.29 million dollars more gross profit a year from 5 shops; the data also guides stock and offers. Against: 4% of trial members left the app against 1%; 120 price complaints a month from 5 shops against 15 from 40; members can't see others' prices, so loyal members may pay more (fairness, transparency); the system costs 1.8 million dollars a year, 30% of last year's profit. Limitations: six months, five shops that may not be typical, part of the growth is the 2% trend.",
+            "Evaluation paragraph (stakeholders and ethics). The strongest argument for the system is profit. Trial sales grew 7%, against 2% in the other 40 shops, and the margin rose from 31% to 33%, adding about 1.29 million dollars of gross profit a year in five shops, though part of that is growth the other shops also saw. However, the gain comes partly from members. Each pays a price they can't compare with anyone else's, so a loyal weekly shopper may pay more than a casual one: a problem of fairness and transparency. Members seem to notice: 4% of trial members left the app, four times the rate elsewhere, and complaints ran at 120 a month from 5 shops against 15 from 40. As members buy 64% of Coralie's goods, losing their trust could cost more than the margin gained, and a six-month trial can't show whether leaving would settle or grow. (9–10 band: both sides argued with Coralie's figures, ethics weighed against profit, and a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Coralie should not use personal pricing as trialled. It should use the mined data for personal discounts only, so that no member pays more than the shelf price, and extend this in stages while tracking how many members leave the app. That keeps much of the data's value and protects the trust of the members who buy 64% of its goods. The judgement depends on whether discounts alone lift sales enough to cover the 1.8 million dollars a year, which a second trial should test. (9–10 band: a justified judgement that answers the question and states what it depends on.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "do not use personal pricing as trialled; use mined data for personal discounts only, no member pays above the shelf price, extend in stages tracking members leaving; protects members who buy 64% of goods; depends on discounts covering the 1.8 million dollars a year",
+            "requires": [
+              "Conclusion",
+              [
+                "discounts"
+              ],
+              [
+                "in stages"
+              ],
+              [
+                "64%"
+              ],
+              [
+                "1.8 million dollars"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "use the system in all 45 shops now",
+              "members can see the prices others pay"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Customer loyalty programme. Features: sign-up by app or card, points or discounts on each purchase, personalised offers, data recorded on every purchase. Advantages: retention, customer data, higher spending. Disadvantages: cost of rewards and running it, rivals' similar schemes, data risk."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Digital Taylorism: software and sensors measure, monitor and control each worker's tasks against set targets, as Taylor did with a stopwatch. Gains: productivity, evidence for appraisal, consistency. Costs: lower motivation and trust, higher labour turnover, staff chasing what is measured, privacy, system costs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data mining searches large data sets for hidden patterns (links between purchases, customer groups, trends, predictions) to inform stock, marketing, pricing and staffing decisions. A pattern shows a link, not a cause, and past patterns may not continue."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Advanced technologies: judge them stakeholder by stakeholder. Risks: cybercrime, over-reliance on algorithms that repeat past bias, cost and resistance. Ethics: consent and privacy, fairness, transparency, use of data, jobs."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing only \"increases customer loyalty\". Nov 2025 refused it as a tautology, May 2025 as a feature; explain the mechanism, such as rewarded repeat purchases or data used to target offers.",
+    "Giving a benefit when the question asks for a feature, or the customer's gain when it asks about the business. \"Raises sales\" is a benefit, and \"members get gifts\" on its own earns nothing as a business benefit.",
+    "Writing \"competitors\" as application. The May 2024 scheme wanted the case's detail, such as a new rival or one that already runs a scheme, not the bare word."
+  ],
+  "examTips": [
+    "\"State two features\" or \"state two benefits\" of a customer loyalty programme [2] (HL Paper 2): one mark each, no application needed. A feature says what the programme has; a benefit says what the business gains.",
+    "\"Using the table, explain one disadvantage of Digital Taylorism\" [2]: one mark for a disadvantage for the business explained, one for applying it with the table's data. May 2026 didn't credit demotivation alone: link it to productivity or labour turnover.",
+    "A 10-mark discuss on data mining and monitoring staff (HL Paper 2): the November 2024 mark scheme wanted an argument for and against each impact, capped an answer on one impact at 5 and an answer ignoring the table at 6.",
+    "Paper 3 (HL): staff unease over monitoring can be one strand of a plan of action; say what changes, who acts and the cost."
+  ],
+  "readingMinutes": 32
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import taxonomy from "@/data/aa-official-subtopics/taxonomy.json";
 import overlay from "@/data/aa-official-subtopics/overlay.json";
+import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import { parseExplorerState } from "@/lib/explorer-state";
 import { COURSES } from "./course";
 import type { Group } from "./groups";
@@ -77,18 +78,20 @@ describe("practice links for lessons", () => {
 
 describe("item practice", () => {
   const overlayRecords = (overlay.records as { level: "SL" | "HL"; status: string; officialItems?: string[] }[]).filter((r) => r.status === "accepted");
-  it("itemQuestionCount counts accepted records carrying the item, per level", () => {
+  const olderRecords = CURRENT_SYLLABUS_TAG_FILES.aa.rows as { level: "SL" | "HL"; officialItems: string[] }[];
+  const carrying = (records: { level: string; officialItems?: string[] }[], item: string, level: string) => records.filter((r) => r.level === level && r.officialItems?.includes(item)).length;
+  it("itemQuestionCount counts accepted records and reviewed older-syllabus rows carrying the item, per level", () => {
     for (const lesson of COURSES[0].lessons) {
       for (const level of ["SL", "HL"] as const) {
-        expect(itemQuestionCount(lesson.item, level), `${lesson.item} ${level}`).toBe(overlayRecords.filter((r) => r.level === level && r.officialItems?.includes(lesson.item)).length);
+        expect(itemQuestionCount(lesson.item, level), `${lesson.item} ${level}`).toBe(carrying(overlayRecords, lesson.item, level) + carrying(olderRecords, lesson.item, level));
       }
     }
     expect(itemQuestionCount("9.99", "HL")).toBe(0);
   });
-  it("is never more than its group's count", () => {
+  it("counts no more current-course questions than its group (older rows reach item links only)", () => {
     for (const lesson of COURSES[0].lessons) {
       const group = practiceGroupForItem(lesson.item)!;
-      for (const level of ["SL", "HL"] as const) expect(itemQuestionCount(lesson.item, level)).toBeLessThanOrEqual(groupQuestionCounts(group.id)[level]);
+      for (const level of ["SL", "HL"] as const) expect(itemQuestionCount(lesson.item, level) - carrying(olderRecords, lesson.item, level)).toBeLessThanOrEqual(groupQuestionCounts(group.id)[level]);
     }
   });
   it("itemPracticeHref points at the level's bank with the item param", () => {

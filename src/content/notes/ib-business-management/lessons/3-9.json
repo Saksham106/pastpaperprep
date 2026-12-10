@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.9",
+  "slug": "efficiency-ratios-gearing-and-insolvency",
+  "title": "Efficiency ratios, gearing and insolvency",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "Efficiency ratios show how fast a business sells its [[stock|stock]], collects from customers and pays suppliers; the [[gearing-ratio|gearing ratio]] shows how much of its [[long-term-finance|long-term finance]] is borrowed. Paper 2 asks you to calculate them, work back to missing figures, suggest improvements and explain why a business may become insolvent, which is not the same as bankrupt.",
+  "goals": [
+    {
+      "text": "Calculate [[stock-turnover|stock turnover]] in times and in days, and work back to a missing stock figure.",
+      "bullets": [
+        "3.6.1"
+      ]
+    },
+    {
+      "text": "Calculate [[debtor-days|debtor days]] and [[creditor-days|creditor days]], and judge them against the credit terms.",
+      "bullets": [
+        "3.6.1"
+      ]
+    },
+    {
+      "text": "Calculate the gearing ratio, including after a new loan, and judge whether it is high.",
+      "bullets": [
+        "3.6.1"
+      ]
+    },
+    {
+      "text": "Explain strategies to improve each ratio and what each could cost the business.",
+      "bullets": [
+        "3.6.2"
+      ]
+    },
+    {
+      "text": "Distinguish [[insolvency|insolvency]] from [[bankruptcy|bankruptcy]], and explain why a profitable business can become insolvent.",
+      "bullets": [
+        "3.6.3"
+      ]
+    },
+    {
+      "text": "Use these ratios as evidence in a 10-mark answer and say what they can't show.",
+      "bullets": [
+        "3.6.1",
+        "3.6.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.7",
+    "3.8"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "stock turnover ratio",
+    "debtor days and creditor days",
+    "gearing ratio formula",
+    "efficiency ratios IB business",
+    "insolvency vs bankruptcy",
+    "how to improve gearing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-capital-employed",
+      "prompt": "Penwick Dairy (all in \\$000): [[non-current-liabilities|non-current liabilities]] 450, [[share-capital|share capital]] 300, retained earnings 250, [[current-liabilities|current liabilities]] 120. What is its [[capital-employed|capital employed]], in \\$000?",
+      "hint": "Capital employed is long-term finance only.",
+      "answer": {
+        "value": 1000,
+        "tolerance": 0
+      },
+      "explain": "Non-current liabilities + [[equity|equity]] $= 450 + 300 + 250 = 1{,}000$ (\\$000). Adding current liabilities gives 1,120. Revise it in {{lesson:3.7}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "450 + 300 + 250",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cost-of-sales",
+      "prompt": "Which line of a shoe shop's statement of profit or loss shows what the shoes it sold cost the shop?",
+      "hint": "Revenue is what customers paid; you want what the shop paid.",
+      "options": [
+        {
+          "text": "cost of sales",
+          "correct": true
+        },
+        {
+          "text": "sales revenue",
+          "correct": false
+        },
+        {
+          "text": "gross profit",
+          "correct": false
+        },
+        {
+          "text": "expenses",
+          "correct": false
+        }
+      ],
+      "explain": "[[cost-of-sales|Cost of sales]] is the cost of the goods sold. [[sales-revenue|Sales revenue]] is what customers paid, gross profit the difference, and expenses are costs such as rent. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "cost of sales"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stock-turnover",
+      "heading": "Stock turnover",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tarn Valley Cycles paid for every bike on its shop floor, but a bike earns nothing until it sells. The owner wants to know how long stock sits in the shop."
+        },
+        {
+          "type": "definition",
+          "term": "stock turnover",
+          "statement": "An efficiency ratio showing how quickly a business sells its stock: the number of times average stock is sold and replaced in a year, or the average number of days stock is held before it is sold.",
+          "plain": "How fast the shelves empty and refill."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Stock turnover (number of times)} = \\dfrac{\\text{cost of sales}}{\\text{average stock}} \\\\ \\text{Stock turnover (number of days)} = \\dfrac{\\text{average stock}}{\\text{cost of sales}} \\times 365 \\\\ \\text{average stock} = \\dfrac{\\text{opening stock} + \\text{closing stock}}{2}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "These are on the formulae sheet. Use [[cost-of-sales|cost of sales]], not sales revenue: stock is valued at cost. Days $= 365 \\div$ times. More times, or fewer days, means stock sells faster, so less cash is tied up in it."
+        },
+        {
+          "type": "text",
+          "text": "Tarn Valley's figures for the year, with one you don't need: closing stock $\\$76{,}000$; cost of sales $\\$420{,}000$; opening stock $\\$64{,}000$; [[sales-revenue|sales revenue]] $\\$630{,}000$."
+        },
+        {
+          "type": "example",
+          "id": "ex-tarn-days",
+          "question": "Calculate Tarn Valley's stock turnover (number of days) (show all your working). [2]",
+          "steps": [
+            "Average stock $= (64{,}000 + 76{,}000) \\div 2 = \\$70{,}000$.",
+            "Stock turnover $= 70{,}000 \\div 420{,}000 \\times 365 = 60.83$ days, about 61 days.",
+            "In times: $420{,}000 \\div 70{,}000 = 6$ times. Check: $365 \\div 6 = 60.83$. Sales revenue isn't used."
+          ],
+          "answer": "$\\text{Stock turnover} \\approx 61\\text{ days}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((64000 + 76000)/2)/420000*365",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exams also run the formula backwards. Kestrel Office Supplies ended this year with $\\$95{,}000$ of stock. Next year it forecasts cost of sales of $\\$730{,}000$ and wants a stock turnover of 40 days."
+        },
+        {
+          "type": "example",
+          "id": "ex-kestrel-closing",
+          "question": "Calculate the closing stock Kestrel needs at the end of next year for a stock turnover of 40 days (show all your working). [2]",
+          "steps": [
+            "Average stock $= 40 \\div 365 \\times 730{,}000 = \\$80{,}000$.",
+            "Next year's opening stock is this year's closing stock, $\\$95{,}000$.",
+            "$(95{,}000 + \\text{closing}) \\div 2 = 80{,}000$, so closing $= 160{,}000 - 95{,}000 = \\$65{,}000$.",
+            "Check: $80{,}000 \\div 730{,}000 \\times 365 = 40$ days."
+          ],
+          "answer": "$\\text{Closing stock} = \\$65{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "2*(40*730000/365) - 95000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Wychwood Garden Centre, year to 31 March} & \\$ \\\\ \\hline \\text{Closing stock} & 46{,}000 \\\\ \\text{Cost of sales} & 306{,}600 \\\\ \\text{Opening stock} & 38{,}000 \\\\ \\text{Sales revenue} & 511{,}000 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-brisa-days",
+          "prompt": "Using the table, what is Wychwood Garden Centre's stock turnover (number of days)?",
+          "hint": "Work out average stock first, then use the days version.",
+          "options": [
+            {
+              "text": "$50\\text{ days}$",
+              "correct": true
+            },
+            {
+              "text": "$55\\text{ days}$",
+              "correct": false
+            },
+            {
+              "text": "$30\\text{ days}$",
+              "correct": false
+            },
+            {
+              "text": "$7.3\\text{ times}$",
+              "correct": false
+            }
+          ],
+          "explain": "Average stock $= (38{,}000 + 46{,}000) \\div 2 = 42{,}000$; $42{,}000 \\div 306{,}600 \\times 365 = 50$ days. Closing stock alone gives 55 days, sales revenue gives 30 days, and 7.3 times is the version not asked for.",
+          "verify": {
+            "kind": "exact",
+            "truth": "((38000 + 46000)/2)/306600*365"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-larchmont-times",
+          "prompt": "Larchmont Pet Supplies: sales revenue $\\$810{,}000$; [[debtors|debtors]] $\\$45{,}000$; opening stock $\\$52{,}000$; cost of sales $\\$540{,}000$; closing stock $\\$68{,}000$. Calculate its stock turnover (number of times), to 1 decimal place.",
+          "hint": "Pick out only the figures the times formula uses.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "Average stock $= (52{,}000 + 68{,}000) \\div 2 = 60{,}000$, so $540{,}000 \\div 60{,}000 = 9.0$ times. Closing stock alone gives 7.9; sales revenue gives 13.5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "540000/((52000 + 68000)/2)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-grindle-opening",
+          "prompt": "Grindle Hardware's stock turnover this year was 55 days. This year's figures: sales revenue $\\$985{,}500$; closing stock $\\$112{,}000$; cost of sales $\\$657{,}000$. Calculate Grindle's opening stock for this year (last year's closing stock), in dollars.",
+          "hint": "Rearrange the days formula to find average stock, then use the average stock formula backwards.",
+          "answer": {
+            "value": 86000,
+            "tolerance": 0
+          },
+          "explain": "Average stock $= 55 \\div 365 \\times 657{,}000 = 99{,}000$; opening stock $= 2 \\times 99{,}000 - 112{,}000 = 86{,}000$ dollars. Stopping at 99,000 gives average stock, not opening stock; using sales revenue gives 185,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*(55*657000/365) - 112000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "debtor-creditor",
+      "heading": "Debtor days and creditor days",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Halden Catering Supplies sells to restaurants on credit. It gives them 30 days to pay, and its own suppliers give Halden 60 days."
+        },
+        {
+          "type": "definition",
+          "term": "debtor days",
+          "statement": "An efficiency ratio showing the average number of days a business's customers take to pay for goods or services bought on credit: debtors divided by total sales revenue, multiplied by 365.",
+          "plain": "How long the business waits to be paid."
+        },
+        {
+          "type": "definition",
+          "term": "creditor days",
+          "statement": "An efficiency ratio showing the average number of days a business takes to pay its suppliers for goods bought on credit: [[creditors|creditors]] divided by cost of sales, multiplied by 365.",
+          "plain": "How long the business takes to pay its own bills."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Debtor days} = \\dfrac{\\text{debtors}}{\\text{total sales revenue}} \\times 365 \\\\ \\text{Creditor days} = \\dfrac{\\text{creditors}}{\\text{cost of sales}} \\times 365\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Both are on the formulae sheet. Sales revenue stands in for credit sales, and cost of sales for credit purchases."
+        },
+        {
+          "type": "text",
+          "text": "Fewer debtor days means cash comes in sooner. More creditor days keeps cash longer, but suppliers wait. Judge each against the credit terms."
+        },
+        {
+          "type": "text",
+          "text": "Halden's year-end figures, in \\$000, alphabetically: cash 18; cost of sales 1,460; creditors 140; debtors 270; sales revenue 2,190; stock 160."
+        },
+        {
+          "type": "example",
+          "id": "ex-halden-debtor-days",
+          "question": "Calculate Halden's debtor days (show all your working). [2]",
+          "steps": [
+            "Debtors 270 and sales revenue 2,190, both in \\$000.",
+            "Debtor days $= 270 \\div 2{,}190 \\times 365 = 45$ days."
+          ],
+          "answer": "$\\text{Debtor days} = 45\\text{ days}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "270/2190*365"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-halden-creditor-days",
+          "question": "Calculate Halden's creditor days (show all your working). [2]",
+          "steps": [
+            "Creditors 140 go over cost of sales 1,460, not sales revenue: Halden buys at cost.",
+            "Creditor days $= 140 \\div 1{,}460 \\times 365 = 35$ days."
+          ],
+          "answer": "$\\text{Creditor days} = 35\\text{ days}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "140/1460*365"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-halden-comment",
+          "question": "Comment on Halden's debtor days and creditor days. [2]",
+          "steps": [
+            "Judge each ratio against its terms, quoting the figures."
+          ],
+          "answer": "Restaurants take 45 days to pay, 15 days more than the 30 days Halden allows, so its credit control is weak. [1] Yet Halden pays its suppliers in 35 days although they allow 60, so cash leaves before it comes in, straining its cash flow. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "debtor days 45 vs 30 allowed: customers pay late; creditor days 35 vs 60 allowed: Halden pays early, so cash leaves before it arrives",
+            "requires": [
+              [
+                "45 days"
+              ],
+              [
+                "30 days"
+              ],
+              [
+                "35 days"
+              ],
+              [
+                "60"
+              ],
+              [
+                "pays its suppliers"
+              ],
+              [
+                "cash leaves"
+              ]
+            ],
+            "forbids": [
+              "restaurants pay early",
+              "Halden pays its suppliers late"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} & \\text{Ardent Print} & \\text{Belcourt Print} \\\\ \\hline \\text{Debtor days} & 40 & 52 \\\\ \\text{Credit terms given to customers} & 30\\text{ days} & 60\\text{ days} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-ardent-belcourt",
+          "prompt": "Using the table, which printing firm has the more serious problem collecting payment?",
+          "hint": "Compare each firm's debtor days with its own credit terms.",
+          "options": [
+            {
+              "text": "Ardent, as its customers pay ten days after the deadline",
+              "correct": true
+            },
+            {
+              "text": "Belcourt, as its customers take the most days to pay",
+              "correct": false
+            },
+            {
+              "text": "Neither, as both debtor days figures are under 60 days",
+              "correct": false
+            },
+            {
+              "text": "Belcourt, as it gives customers twice as long to pay",
+              "correct": false
+            }
+          ],
+          "explain": "Ardent's customers take 40 days against 30 allowed. Belcourt's 52 days is higher but inside its 60-day terms, so on average its customers pay on time. Longer terms are a policy choice, not a collection problem.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Ardent, as its customers pay ten days after the deadline"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marsh-creditors",
+          "prompt": "Marsh Timber: sales revenue $\\$1{,}460{,}000$, cost of sales $\\$912{,}500$, creditor days 48 days. What are its creditors?",
+          "hint": "Rearrange the creditor days formula to make creditors the subject.",
+          "options": [
+            {
+              "text": "$\\$120{,}000$",
+              "correct": true
+            },
+            {
+              "text": "$\\$192{,}000$",
+              "correct": false
+            },
+            {
+              "text": "$\\$19{,}010$",
+              "correct": false
+            },
+            {
+              "text": "$\\$2{,}500$",
+              "correct": false
+            }
+          ],
+          "explain": "Creditors $= 48 \\div 365 \\times 912{,}500 = 120{,}000$ dollars. 192,000 uses sales revenue; 19,010 divides cost of sales by 48 and drops the 365; 2,500 is one day's cost of sales, before multiplying by 48.",
+          "verify": {
+            "kind": "money",
+            "truth": "48*912500/365",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gearing",
+      "heading": "The gearing ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bramlow Kitchens' two founders own all its shares. They want to borrow for a showroom, but first they want to know how much of the business is already financed by debt."
+        },
+        {
+          "type": "definition",
+          "term": "gearing ratio",
+          "statement": "A ratio showing the share of a business's capital employed that comes from long-term borrowing: non-current liabilities as a percentage of capital employed (non-current liabilities plus equity).",
+          "plain": "How much of the long-term money is borrowed."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Gearing ratio} = \\dfrac{\\text{non-current liabilities}}{\\text{capital employed}} \\times 100 \\\\ \\text{capital employed} = \\text{non-current liabilities} + \\text{equity}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "This is on the formulae sheet. [[non-current-liabilities|Non-current liabilities]] are debts due after more than a year, such as a long-term loan. For a company, [[equity|equity]] is share capital plus retained earnings. [[current-liabilities|Current liabilities]], such as an overdraft, are left out."
+        },
+        {
+          "type": "text",
+          "text": "High gearing means more interest and repayments, due even when profit falls, and lenders may refuse more credit. There is no single safe level: compare with the industry average and earlier years. Above about 50% is often called highly geared."
+        },
+        {
+          "type": "text",
+          "text": "Bramlow's figures, in \\$000, unordered: bank loan repayable in 2031, 600; bank overdraft 40; creditors 150; retained earnings 520; share capital 380; stock 210."
+        },
+        {
+          "type": "example",
+          "id": "ex-bramlow-gearing",
+          "question": "Calculate Bramlow's gearing ratio (show all your working). [2]",
+          "steps": [
+            "Non-current liabilities: the 2031 loan, $\\$600{,}000$. The overdraft and creditors are current.",
+            "Capital employed $= 600 + 380 + 520 = \\$1{,}500{,}000$.",
+            "Gearing ratio $= 600 \\div 1{,}500 \\times 100 = 40\\%$."
+          ],
+          "answer": "$\\text{Gearing ratio} = 40\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "600/(600 + 380 + 520)*100"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-bramlow-new-loan",
+          "question": "Bramlow takes a new five-year loan of $\\$400{,}000$. Calculate its gearing ratio after the loan (show all your working). [2]",
+          "steps": [
+            "Non-current liabilities rise to $600 + 400 = \\$1{,}000{,}000$, and capital employed to $1{,}000 + 900 = \\$1{,}900{,}000$.",
+            "Gearing ratio $= 1{,}000 \\div 1{,}900 \\times 100 = 52.63\\%$.",
+            "To explain the change, give the cause and both figures: borrowing grows faster than capital employed, so gearing rises from 40% to 52.63%."
+          ],
+          "answer": "$\\text{Gearing ratio} \\approx 52.63\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(600 + 400)/(600 + 400 + 380 + 520)*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ferrow-gearing",
+          "prompt": "Ferrow Tiles: bank loan repayable in 2032, $\\$360{,}000$; creditors, $\\$90{,}000$; share capital, $\\$250{,}000$; retained earnings, $\\$520{,}000$. What is its gearing ratio?",
+          "hint": "Decide which figures are long-term finance before you divide.",
+          "options": [
+            {
+              "text": "$\\approx 31.86\\%$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 46.75\\%$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 36.89\\%$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 29.51\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "$360 \\div (360 + 250 + 520) \\times 100 = 31.86\\%$. 46.75% divides by equity only; 36.89% counts creditors as long-term debt; 29.51% adds creditors to capital employed only.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "360000/(360000 + 250000 + 520000)*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tessaly-max-loan",
+          "prompt": "Tessaly Hotels has non-current liabilities of $\\$2.4\\text{m}$ and equity of $\\$3.6\\text{m}$. Its bank will lend only if gearing after the loan is at most 50%. What is the largest new long-term loan, in \\$m?",
+          "hint": "A new loan raises non-current liabilities and capital employed by the same amount.",
+          "answer": {
+            "value": 1.2,
+            "tolerance": 0
+          },
+          "explain": "At 50%, non-current liabilities equal equity, \\$3.6m, so the loan is $3.6 - 2.4 = 1.2$ (\\$m). Check: $3.6 \\div 7.2 \\times 100 = 50\\%$. Taking 50% of today's capital employed gives 0.6, forgetting that the loan raises capital employed too.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.6 - 2.4",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategies",
+      "heading": "Strategies to improve the ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "\"Improve\" points a different way for each ratio: fewer stock days (more times), fewer debtor days, more creditor days within the agreed terms, and usually lower gearing."
+        },
+        {
+          "type": "text",
+          "text": "Stock turnover. Order smaller amounts more often, or use [[just-in-time|just-in-time]] deliveries; discount slow-selling lines. Drawback: running out of stock, and losing bulk-buying discounts."
+        },
+        {
+          "type": "text",
+          "text": "Debtor days. Shorten credit terms, offer an early-payment discount, check customers before giving credit, chase late payers, or use [[debt-factoring|debt factoring]] ({{lesson:3.11}}). Drawback: customers may go to rivals with better terms, and discounts or factoring cut the revenue received."
+        },
+        {
+          "type": "text",
+          "text": "Creditor days. Negotiate longer credit and pay on the last day allowed. Drawback: early-payment discounts and supplier goodwill are lost, and small suppliers can be hurt by waiting."
+        },
+        {
+          "type": "text",
+          "text": "Gearing. Repay long-term loans (for example with cash from selling unused non-current assets), or fund projects from retained profit or new shares instead of loans. Drawback: new shares dilute the owners' control and share of profit."
+        },
+        {
+          "type": "mistake",
+          "text": "Saying retained earnings can repay a loan. Retained earnings is part of equity, not cash in the bank: loans are repaid with cash."
+        },
+        {
+          "type": "example",
+          "id": "ex-halden-discount",
+          "question": "Halden plans to offer restaurants a 2% discount if they pay within 10 days. Explain the impact this could have on one of Halden's efficiency ratios. [2]",
+          "steps": [
+            "Name the ratio and its direction, then explain why with Halden's figures."
+          ],
+          "answer": "Halden's debtor days should fall from 45 days, because the 2% discount rewards restaurants for paying within 10 days. [1] Cash then arrives sooner, before Halden pays its suppliers after 35 days, though Halden collects 2% less on each early payment. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "debtor days fall from 45 because the 2% discount rewards paying within 10 days; cash arrives sooner, but 2% less is collected",
+            "requires": [
+              "debtor days",
+              [
+                "fall",
+                "lower"
+              ],
+              [
+                "45 days"
+              ],
+              [
+                "2%"
+              ],
+              [
+                "sooner"
+              ]
+            ],
+            "forbids": [
+              "debtor days rise",
+              "creditor days fall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-larchmont-plan",
+          "prompt": "Larchmont Pet Supplies wants to raise its stock turnover (number of times). Which plan would do this?",
+          "hint": "Ask which plan changes the average amount of stock held.",
+          "options": [
+            {
+              "text": "order smaller deliveries weekly and clear slow-selling lines",
+              "correct": true
+            },
+            {
+              "text": "buy pet food in larger loads to win a bulk-buying discount",
+              "correct": false
+            },
+            {
+              "text": "give its trade customers 60 days to pay instead of 30 days",
+              "correct": false
+            },
+            {
+              "text": "take 50 days instead of 30 days to pay its own suppliers",
+              "correct": false
+            }
+          ],
+          "explain": "Smaller orders and clearing slow lines lower average stock, so cost of sales ÷ average stock rises. Bulk buying raises average stock; the credit changes move debtor or creditor days.",
+          "verify": {
+            "kind": "choice",
+            "truth": "order smaller deliveries weekly and clear slow-selling lines"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bramlow-strategy",
+          "prompt": "Bramlow has a 600,000-dollar loan, equity of 900,000 dollars and gearing of 40%. Which answer earns both marks for \"Explain one strategy Bramlow could use to reduce its gearing ratio. [2]\"?",
+          "hint": "Two marks need a strategy that changes the ratio, applied with Bramlow's figures.",
+          "options": [
+            {
+              "text": "Bramlow could sell 300,000 dollars of new shares and repay half its loan, cutting gearing to 20%.",
+              "correct": true
+            },
+            {
+              "text": "Bramlow could sell new shares rather than borrow, as more equity lowers the gearing ratio.",
+              "correct": false
+            },
+            {
+              "text": "Bramlow could repay half its loan from its 520,000 dollars of retained earnings, cutting gearing.",
+              "correct": false
+            },
+            {
+              "text": "Bramlow could sell 100,000 dollars of its 210,000 dollars of stock, cutting gearing below 40%.",
+              "correct": false
+            }
+          ],
+          "explain": "The key changes the ratio and applies it: $300 \\div 1{,}500 \\times 100 = 20\\%$. The general answer is correct but not applied, so it earns 1 mark. Retained earnings are not cash, and stock is not in the gearing ratio.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Bramlow could sell 300,000 dollars of new shares and repay half its loan, cutting gearing to 20%."
+          }
+        }
+      ]
+    },
+    {
+      "id": "insolvency",
+      "heading": "Insolvency versus bankruptcy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Corran Builders made a bigger profit this year than last, yet this month it can't pay its timber supplier. Profit is not cash."
+        },
+        {
+          "type": "definition",
+          "term": "insolvency",
+          "statement": "The financial position of a business that cannot pay its debts when they fall due, or whose liabilities are greater than its assets.",
+          "plain": "The bills are due and the business can't pay them."
+        },
+        {
+          "type": "definition",
+          "term": "bankruptcy",
+          "statement": "A legal declaration by a court that a person (in some countries, also a business) cannot pay their debts, after which their assets are sold to repay creditors.",
+          "plain": "A court rules that the debts can't be paid, and assets are sold."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Insolvency} & \\text{Bankruptcy} \\\\ \\hline \\text{What it is} & \\text{a financial position} & \\text{a legal process} \\\\ \\text{Who decides} & \\text{shown by the figures} & \\text{a court} \\\\ \\text{What follows} & \\text{the business may recover} & \\text{assets are sold to repay creditors} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "An insolvent business can still recover: it can raise finance, sell assets, agree to pay creditors later or restructure its debts. If it can't, creditors can go to court. For a company the court process is usually called liquidation, and the company closes."
+        },
+        {
+          "type": "text",
+          "text": "A sole trader or ordinary partner has [[unlimited-liability|unlimited liability]], so bankruptcy can take their home and savings. Company shareholders have [[limited-liability|limited liability]]: they lose at most what they paid for their shares ({{lesson:1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "A profitable business can become insolvent when its cash is tied up in stock and debtors, it pays suppliers faster than customers pay it, or loan repayments fall due."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Corran Builders} & 2025 & 2026 \\\\ \\hline \\text{Profit for the year } (\\$000) & 150 & 180 \\\\ \\text{Cash at year end } (\\$000) & 85 & 12 \\\\ \\text{Debtor days} & 48 & 95 \\\\ \\text{Creditor days} & 40 & 28 \\\\ \\text{Gearing ratio} & 35\\% & 58\\% \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-corran-reason",
+          "question": "Using the table, explain one reason why Corran could become insolvent even though its profit rose. [2]",
+          "steps": [
+            "Name a cause and link it to cash with the figures. The fall in cash alone isn't enough: say what drained it."
+          ],
+          "answer": "Corran's clients now take 95 days to pay instead of 48, so much of its 180,000 dollars of profit is still owed to it, not held as cash. [1] Meanwhile it pays suppliers in 28 days instead of 40, so cash leaves faster than it comes in; cash fell to 12,000 dollars, and Corran may be unable to pay bills when they fall due. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "debtor days 48 to 95: profit owed, not cash; creditor days 40 to 28: cash leaves faster; cash down to 12,000, can't pay debts when due",
+            "requires": [
+              [
+                "95 days"
+              ],
+              [
+                "48"
+              ],
+              [
+                "owed"
+              ],
+              [
+                "28 days"
+              ],
+              [
+                "12,000 dollars"
+              ],
+              [
+                "when they fall due"
+              ]
+            ],
+            "forbids": [
+              "profit fell",
+              "pays suppliers more slowly"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insolvency-effect",
+          "prompt": "Which answer earns the mark for \"State one possible effect of insolvency on a business. [1]\"?",
+          "hint": "An effect is something insolvency causes: test each option against that.",
+          "options": [
+            {
+              "text": "suppliers may refuse to give it trade credit",
+              "correct": true
+            },
+            {
+              "text": "its cash balance may become very low",
+              "correct": false
+            },
+            {
+              "text": "its liquidity ratios may become weaker",
+              "correct": false
+            },
+            {
+              "text": "it may need to borrow more money",
+              "correct": false
+            }
+          ],
+          "explain": "Losing [[trade-credit|trade credit]] is an effect of insolvency, like lost sales or staff leaving. Low cash, weak [[liquidity|liquidity]] and needing to borrow describe a cash-flow problem, which the May 2026 scheme didn't credit as effects.",
+          "verify": {
+            "kind": "choice",
+            "truth": "suppliers may refuse to give it trade credit"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-insolvent",
+          "prompt": "Which situation describes insolvency but not bankruptcy?",
+          "hint": "Ask two things: are debts paid on time, and has a court ruled?",
+          "options": [
+            {
+              "text": "a profitable café has missed this month's supplier payments",
+              "correct": true
+            },
+            {
+              "text": "a court orders a sole trader's van and savings sold to pay creditors",
+              "correct": false
+            },
+            {
+              "text": "a gift shop made a loss but paid every bill on time from savings",
+              "correct": false
+            },
+            {
+              "text": "a factory's current ratio fell to 1.4, with every bill paid on time",
+              "correct": false
+            }
+          ],
+          "explain": "The café can't pay debts that are due, and no court has ruled. The court order is bankruptcy. A loss or a weaker [[current-ratio|current ratio]] is not insolvency while bills are paid on time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a profitable café has missed this month's supplier payments"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Compare like with like: earlier years, the industry average, the credit terms. A florist turns its stock in days, a jeweller in months."
+        },
+        {
+          "type": "text",
+          "text": "2. Reliability of the data. Stock, debtors and creditors are counted on one day, which may be untypical. One year shows no trend."
+        },
+        {
+          "type": "text",
+          "text": "3. Objectives and risk. Growth may justify higher gearing if forecast profit covers the interest. STEEPLE ({{lesson:6.1}}) helps you judge outside risks such as rising interest rates."
+        },
+        {
+          "type": "check",
+          "id": "check-ashdown-flaw",
+          "prompt": "Ashdown Tools sold mainly to builders on credit. This year it opened a shop selling for cash, and its debtor days fell from 41 to 23. The manager says builders now pay faster. What is the flaw?",
+          "hint": "Look at what the debtor days formula divides by.",
+          "options": [
+            {
+              "text": "the shop's cash sales add to sales revenue but not to debtors, lowering debtor days",
+              "correct": true
+            },
+            {
+              "text": "debtor days should divide debtors by cost of sales, not by sales revenue",
+              "correct": false
+            },
+            {
+              "text": "a fall in debtor days shows builders are taking longer to pay Ashdown",
+              "correct": false
+            },
+            {
+              "text": "debtor days measures how long Ashdown takes to pay its own suppliers",
+              "correct": false
+            }
+          ],
+          "explain": "Sales revenue stands in for credit sales. Cash sales raise it without adding debtors, so the ratio falls even if builders pay as slowly as before. Cost of sales belongs in creditor days, the ratio about paying suppliers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the shop's cash sales add to sales revenue but not to debtors, lowering debtor days"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A 10-mark case. Bramlow's showroom costs $\\$400{,}000$. Option A: the loan at 8% a year, $\\$32{,}000$ of interest, gearing up from 40% to 52.63%. Option B: an investor pays $\\$400{,}000$ for 30% of the shares; equity rises to $\\$1{,}300{,}000$, so gearing falls to $600 \\div 1{,}900 \\times 100 = 31.58\\%$."
+        },
+        {
+          "type": "text",
+          "text": "Profit before interest and tax was $\\$210{,}000$ last year, and the founders forecast the showroom adds $\\$70{,}000$ a year. The industry average gearing is 35%."
+        },
+        {
+          "type": "example",
+          "id": "ex-bramlow-discuss",
+          "question": "Discuss whether Bramlow should finance its showroom with the bank loan or by selling shares to the investor. [10]",
+          "steps": [
+            "Plan. Loan: founders keep control; interest is about 15% of profit before interest and tax; but gearing 52.63% against 35%. Shares: gearing 31.58%, no interest; but 30% of future profit goes to an outsider. Limitation: the founders' own forecast.",
+            "Evaluation paragraph. The loan keeps Bramlow in its founders' hands but makes it riskier than its rivals. Gearing would jump from 40% to 52.63%, against an industry average of 35%, so lenders might refuse Bramlow more credit later. The 32,000 dollars of interest is affordable now, about 15% of last year's 210,000 dollars of profit before interest and tax, but it is due even if a housing slowdown cuts orders. The share sale avoids that risk, yet the investor would take 30% of every future year's profit, likely more than 32,000 dollars once the showroom earns. Both views rest on a 70,000-dollar forecast for a showroom that doesn't exist yet. (9–10 band: both options weighed with the case's figures, plus a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Bramlow should take the bank loan if it can fix the 8% rate: the 32,000 dollars of interest is well covered by 210,000 dollars of profit before interest and tax, and the founders keep all profit and control. The share sale loses because 30% of a growing firm's profit is likely to cost more than the interest. If the rate can't be fixed, Bramlow should borrow less until the showroom proves the 70,000-dollar forecast. (9–10 band: a clear judgement that says why the other option loses and what it depends on.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "take the loan if the rate can be fixed: interest 32,000 covered by PBIT 210,000, founders keep control and profit; share sale loses because 30% of future profit costs more; condition on the 70,000 forecast",
+            "requires": [
+              "Conclusion",
+              "bank loan",
+              [
+                "32,000 dollars"
+              ],
+              [
+                "210,000"
+              ],
+              [
+                "30%"
+              ],
+              [
+                "control"
+              ],
+              [
+                "70,000"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "the share sale is the better option",
+              "gearing falls with the loan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Stock turnover (times)} = \\dfrac{\\text{cost of sales}}{\\text{average stock}}, \\quad \\text{(days)} = \\dfrac{\\text{average stock}}{\\text{cost of sales}} \\times 365 \\\\ \\text{average stock} = \\dfrac{\\text{opening stock} + \\text{closing stock}}{2}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Debtor days} = \\dfrac{\\text{debtors}}{\\text{total sales revenue}} \\times 365, \\quad \\text{Creditor days} = \\dfrac{\\text{creditors}}{\\text{cost of sales}} \\times 365 \\\\ \\text{Gearing ratio} = \\dfrac{\\text{non-current liabilities}}{\\text{non-current liabilities} + \\text{equity}} \\times 100\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fewer stock days and debtor days bring cash back sooner; more creditor days keep it longer but strain suppliers. Judge debtor and creditor days against the credit terms, and gearing against the industry average (above about 50% is often called high)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Insolvency: a business can't pay its debts when they fall due (or its liabilities exceed its assets), and may still recover. Bankruptcy: a court's legal declaration, after which assets are sold to repay creditors. A profitable business can be insolvent when cash is tied up in stock and debtors."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using closing stock instead of average stock. Add opening and closing stock and halve, and show it: the May 2024 scheme gave a mark for the right average stock alone.",
+    "Giving stock turnover in times when the question asks for days, or the reverse. The November 2024 scheme gave the wrong version at most 1 mark.",
+    "Swapping the bottom lines. Debtors go over total sales revenue; creditors and average stock go over cost of sales.",
+    "Dividing non-current liabilities by equity, or counting an overdraft as long-term debt. Divide by capital employed, and give gearing as a percentage.",
+    "Treating a low cash balance as the whole reason for insolvency. Link it to its cause, such as slow-paying customers or rising stock days."
+  ],
+  "examTips": [
+    "\"Calculate\" an efficiency ratio or gearing (Paper 2): with \"no working required\" the answer alone earns 1 mark; otherwise 1 for working and 1 for the answer with its unit (days, times or %). The May 2026 scheme gave nothing for the formula alone, and recent schemes (November 2024) accept 366 in a leap year.",
+    "\"Explain\" a reason or an impact using ratios (2 marks per point): mark schemes usually give 1 for the point and 1 for applying it with the case's figures, such as the credit terms or the industry average."
+  ],
+  "readingMinutes": 33
+}

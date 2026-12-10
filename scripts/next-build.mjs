@@ -53,20 +53,25 @@ function acceptsInNodeOptions(option) {
   return probe.status === 0;
 }
 
-// Sums the resident memory of rootPid and every process below it, from `ps -A -o pid=,ppid=,rss=` output (RSS in KB).
+// Sums the resident memory of rootPid and every process below it, from `ps -A -o pid=,ppid=,rss=,comm=` output (RSS in
+// KB). `detail` lists each process's MB and command, largest first, so a peak can be traced to the process behind it.
 export function treeMemory(psOutput, rootPid) {
   const children = new Map();
   const rss = new Map();
+  const names = new Map();
   for (const line of psOutput.split("\n")) {
-    const [pid, ppid, kb] = line.trim().split(/\s+/).map(Number);
+    const [pidText, ppidText, kbText, ...command] = line.trim().split(/\s+/);
+    const [pid, ppid, kb] = [pidText, ppidText, kbText].map(Number);
     if (!Number.isFinite(pid) || !Number.isFinite(ppid) || !Number.isFinite(kb)) continue;
     rss.set(pid, kb);
+    names.set(pid, command.join(" ").split("/").pop() || "?");
     if (!children.has(ppid)) children.set(ppid, []);
     children.get(ppid).push(pid);
   }
   let totalKb = 0;
   let largestKb = 0;
   let processes = 0;
+  const parts = [];
   const queue = rss.has(rootPid) ? [rootPid] : [];
   while (queue.length) {
     const pid = queue.pop();
@@ -74,9 +79,11 @@ export function treeMemory(psOutput, rootPid) {
     totalKb += kb;
     largestKb = Math.max(largestKb, kb);
     processes += 1;
+    parts.push([kb, names.get(pid)]);
     queue.push(...(children.get(pid) ?? []));
   }
-  return { totalMb: Math.round(totalKb / 1024), largestMb: Math.round(largestKb / 1024), processes };
+  const detail = parts.sort((a, b) => b[0] - a[0]).map(([kb, name]) => `${Math.round(kb / 1024)} ${name}`).join(", ");
+  return { totalMb: Math.round(totalKb / 1024), largestMb: Math.round(largestKb / 1024), processes, detail };
 }
 
 export function budgetFailure(peakMb, budgetMb) {
@@ -86,7 +93,7 @@ export function budgetFailure(peakMb, budgetMb) {
 
 function sampleTree(rootPid) {
   try {
-    return treeMemory(execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss="], { encoding: "utf8" }), rootPid);
+    return treeMemory(execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss=,comm="], { encoding: "utf8" }), rootPid);
   } catch {
     return null;
   }
@@ -102,7 +109,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     env: { ...process.env, NODE_OPTIONS: nodeOptions },
     stdio: "inherit",
   });
-  let peak = { totalMb: 0, largestMb: 0, processes: 0 };
+  let peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "" };
   const timer = setInterval(() => {
     const now = sampleTree(child.pid);
     if (now && now.totalMb > peak.totalMb) peak = now;
@@ -110,7 +117,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   child.on("exit", (code) => {
     clearInterval(timer);
     if (peak.totalMb) {
-      console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB)`);
+      console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB): ${peak.detail}`);
     }
     if (code !== 0) process.exit(code ?? 1);
     const failure = budgetFailure(peak.totalMb, Number(process.env.NEXT_BUILD_MEMORY_BUDGET_MB) || 0);

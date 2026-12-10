@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "6.4",
+  "slug": "redox",
+  "title": "Redox",
+  "level": "Core",
+  "topic": 6,
+  "summary": "In a [[redox-reaction|redox reaction]], one substance is oxidised while another is reduced. At Core level, [[oxidation|oxidation]] is gaining oxygen and [[reduction|reduction]] is losing it, and a Roman numeral in a name gives an [[element|element]]'s [[oxidation-number|oxidation number]]. Extended adds [[electron|electrons]], oxidation-number rules, the agents that cause redox, and two colour tests.",
+  "goals": [
+    {
+      "text": "Use a Roman numeral to give an element's [[oxidation-number|oxidation number]] in a compound, and use it to name compounds and write their formulae.",
+      "bullets": [
+        "6.4-1"
+      ]
+    },
+    {
+      "text": "Define [[oxidation|oxidation]] and [[reduction|reduction]] as gaining and losing oxygen, and a [[redox-reaction|redox reaction]] as one where both happen at the same time.",
+      "bullets": [
+        "6.4-2",
+        "6.4-3"
+      ]
+    },
+    {
+      "text": "Identify a redox reaction from its equation, and say which substance is oxidised and which is reduced.",
+      "bullets": [
+        "6.4-4",
+        "6.4-5"
+      ]
+    },
+    {
+      "text": "Define oxidation and reduction in terms of electrons, and use electron transfer to identify redox reactions.",
+      "bullets": [
+        "6.4-6",
+        "6.4-7",
+        "6.4-8"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Work out oxidation numbers with four rules, and use increases and decreases to identify oxidation, reduction and redox.",
+      "bullets": [
+        "6.4-6",
+        "6.4-7",
+        "6.4-9"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Define and identify [[oxidising-agent|oxidising agents]] and [[reducing-agent|reducing agents]], including from the colour changes of acidified potassium manganate(VII) and potassium iodide.",
+      "bullets": [
+        "6.4-10",
+        "6.4-11",
+        "6.4-12",
+        "6.4-13"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.2",
+    "2.4",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "oxidation and reduction",
+    "OIL RIG",
+    "redox reactions",
+    "oxidation number rules",
+    "oxidising agent and reducing agent",
+    "potassium manganate(VII) colour change",
+    "Roman numerals in chemical names"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sodium-ion",
+      "prompt": "A sodium atom, $\\ce{Na}$, forms a sodium [[ion|ion]], $\\ce{Na+}$. What happens to the atom?",
+      "hint": "Think about which particle in an atom can be lost or gained in a reaction, and which charge it carries.",
+      "options": [
+        {
+          "text": "it loses one electron",
+          "correct": true
+        },
+        {
+          "text": "it gains one electron",
+          "correct": false
+        },
+        {
+          "text": "it gains one proton",
+          "correct": false
+        },
+        {
+          "text": "it loses one proton",
+          "correct": false
+        }
+      ],
+      "explain": "An electron carries a negative charge, so losing one leaves the ion $1+$. The nucleus, with its protons, never changes in a reaction. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it loses one electron"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-iron-chloride",
+      "prompt": "A compound is made of $\\ce{Fe^3+}$ ions and $\\ce{Cl-}$ ions. What is its formula?",
+      "hint": "Find how many of each ion make the total charge zero.",
+      "options": [
+        {
+          "text": "$\\ce{FeCl3}$",
+          "correct": true
+        },
+        {
+          "text": "$\\ce{FeCl2}$",
+          "correct": false
+        },
+        {
+          "text": "$\\ce{Fe3Cl}$",
+          "correct": false
+        },
+        {
+          "text": "$\\ce{FeCl}$",
+          "correct": false
+        }
+      ],
+      "explain": "Three $\\ce{Cl-}$ ions ($-3$) balance one $\\ce{Fe^3+}$ ion ($+3$). $\\ce{Fe3Cl}$ puts the 3 on the wrong ion. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "formula",
+        "truth": "ionic_formula(\"Fe^3+\", \"Cl^-\")"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "roman-numerals",
+      "heading": "Roman numerals in names",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some metals form more than one kind of [[ion|ion]]. Iron forms $\\ce{Fe^2+}$ and $\\ce{Fe^3+}$, so \"iron chloride\" could mean two different compounds."
+        },
+        {
+          "type": "text",
+          "text": "A Roman numeral in brackets after an [[element|element]]'s name gives its [[oxidation-number|oxidation number]] in that compound. For a metal ion, this is the charge on the ion."
+        },
+        {
+          "type": "text",
+          "text": "So iron(II) chloride, $\\ce{FeCl2}$, contains $\\ce{Fe^2+}$ ions: iron's oxidation number is $+2$. Iron(III) chloride, $\\ce{FeCl3}$, contains $\\ce{Fe^3+}$ ions: iron's oxidation number is $+3$."
+        },
+        {
+          "type": "text",
+          "text": "The numeral belongs to the element written just before it. In a negative ion whose name ends in -ate, that is the element the ion is built on. In potassium manganate(VII), $\\ce{KMnO4}$, the (VII) is manganese's oxidation number, $+7$, not potassium's."
+        },
+        {
+          "type": "text",
+          "text": "The numeral never counts atoms. Copper(I) [[oxide|oxide]] is $\\ce{Cu2O}$: it needs two $\\ce{Cu+}$ ions to balance one $\\ce{O^2-}$ ion."
+        },
+        {
+          "type": "example",
+          "id": "ex-tin-oxides",
+          "question": "Tin forms two oxides, $\\ce{SnO}$ and $\\ce{SnO2}$. Each contains oxide ions, $\\ce{O^2-}$. Name each oxide.",
+          "steps": [
+            "Each oxide ion has a charge of $2-$.",
+            "$\\ce{SnO}$: one tin ion balances one $\\ce{O^2-}$, so it is $\\ce{Sn^2+}$, oxidation number $+2$.",
+            "$\\ce{SnO2}$: two $\\ce{O^2-}$ make $4-$, so one tin ion must be $\\ce{Sn^4+}$, oxidation number $+4$.",
+            "Write each oxidation number as a Roman numeral after \"tin\"."
+          ],
+          "answer": "$\\ce{SnO}$ is tin(II) oxide and $\\ce{SnO2}$ is tin(IV) oxide.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SnO tin(II) oxide; SnO2 tin(IV) oxide",
+            "requires": [
+              "SnO is tin(II) oxide",
+              "SnO2 is tin(IV) oxide"
+            ],
+            "forbids": [
+              "SnO2 is tin(II) oxide",
+              "SnO is tin(IV) oxide"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chromium-oxide",
+          "prompt": "Chromium(III) oxide is a green pigment used in paints. What is its formula?",
+          "hint": "Write the two ions from the name, then balance their charges.",
+          "options": [
+            {
+              "text": "$\\ce{Cr2O3}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{Cr3O2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CrO3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CrO}$",
+              "correct": false
+            }
+          ],
+          "explain": "Two $\\ce{Cr^3+}$ ions ($+6$) balance three $\\ce{O^2-}$ ions ($-6$). $\\ce{Cr3O2}$ swaps the numbers, and $\\ce{CrO3}$ reads the (III) as three oxygen atoms.",
+          "verify": {
+            "kind": "formula",
+            "truth": "ionic_formula(\"Cr^3+\", \"O^2-\")"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sodium-chlorate",
+          "prompt": "Sodium chlorate(V), $\\ce{NaClO3}$, has been used as a weedkiller. What does the (V) in its name tell you?",
+          "hint": "Find which word the numeral follows, and which element that word comes from.",
+          "options": [
+            {
+              "text": "chlorine has oxidation number +5",
+              "correct": true
+            },
+            {
+              "text": "sodium has oxidation number +5",
+              "correct": false
+            },
+            {
+              "text": "chlorine has oxidation number −5",
+              "correct": false
+            },
+            {
+              "text": "the formula contains five oxygen atoms",
+              "correct": false
+            }
+          ],
+          "explain": "The (V) follows \"chlorate\", which is built on chlorine, so chlorine is $+5$: the numerals in the names you meet are positive. Giving it to sodium, the first element, is the commonest slip: sodium is always $+1$. The numeral never counts atoms, and there are three oxygen atoms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "chlorine has oxidation number +5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxygen",
+      "heading": "Oxidation and reduction: gaining and losing oxygen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When magnesium burns, it joins with oxygen to make magnesium [[oxide|oxide]]. When iron is made in a blast furnace, iron(III) oxide has its oxygen taken away. These are the two halves of one idea."
+        },
+        {
+          "type": "definition",
+          "term": "oxidation and reduction (oxygen)",
+          "statement": "[[oxidation|Oxidation]] is the gain of oxygen by a substance. [[reduction|Reduction]] is the loss of oxygen by a substance.",
+          "plain": "Gain oxygen: oxidised. Lose oxygen: reduced."
+        },
+        {
+          "type": "text",
+          "text": "Oxygen taken from one substance has to go somewhere. So whenever one substance is reduced, another is oxidised at the same moment."
+        },
+        {
+          "type": "definition",
+          "term": "redox reaction",
+          "statement": "A [[redox-reaction|redox reaction]] is a reaction in which oxidation and reduction take place at the same time.",
+          "plain": "Redox is short for reduction plus oxidation."
+        },
+        {
+          "type": "figure",
+          "id": "6-4-oxygen-transfer",
+          "alt": "The equation CuO plus H2 gives Cu plus H2O. A curved arrow above the equation goes from H2 to H2O, labelled gains oxygen: oxidised. A curved arrow below the equation goes from CuO to Cu, labelled loses oxygen: reduced.",
+          "caption": "Copper(II) oxide loses its oxygen to hydrogen."
+        },
+        {
+          "type": "text",
+          "text": "To identify oxidation and reduction, compare each reactant with what it becomes. The reactant that gains oxygen is oxidised; the reactant that loses oxygen is reduced."
+        },
+        {
+          "type": "example",
+          "id": "ex-copper-oxide-hydrogen",
+          "question": "Hydrogen gas is passed over hot black copper(II) oxide in a tube. The solid turns pink-brown, and droplets of water collect further along the tube: $\\ce{CuO + H2 -> Cu + H2O}$. Identify the substance oxidised and the substance reduced. Explain your answer.",
+          "steps": [
+            "Follow the copper: $\\ce{CuO}$ becomes $\\ce{Cu}$. It has lost its oxygen.",
+            "Follow the hydrogen: $\\ce{H2}$ becomes $\\ce{H2O}$. It has gained oxygen.",
+            "The pink-brown solid is copper metal, which matches the loss of oxygen."
+          ],
+          "answer": "Hydrogen is oxidised, because it gains oxygen to form water. Copper(II) oxide is reduced, because it loses oxygen to form copper.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hydrogen oxidised (gains oxygen); copper(II) oxide reduced (loses oxygen)",
+            "requires": [
+              "hydrogen is oxidised",
+              "gains oxygen",
+              "copper(II) oxide is reduced",
+              "loses oxygen"
+            ],
+            "forbids": [
+              "copper(II) oxide is oxidised",
+              "hydrogen is reduced",
+              "water is oxidised"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-magnesium-carbon-dioxide",
+          "question": "A burning strip of magnesium is lowered into a gas jar of carbon dioxide. It keeps burning, and leaves white magnesium oxide with black specks of carbon: $\\ce{2Mg + CO2 -> 2MgO + C}$. Explain why this is a redox reaction.",
+          "steps": [
+            "Magnesium becomes magnesium oxide, so it has gained oxygen.",
+            "Carbon dioxide becomes carbon, so it has lost oxygen. Carbon dioxide contains oxygen, but here it is the substance giving oxygen away.",
+            "Say that the two changes happen together."
+          ],
+          "answer": "Magnesium gains oxygen to form magnesium oxide, so magnesium is oxidised. Carbon dioxide loses oxygen to form carbon, so carbon dioxide is reduced. Oxidation and reduction happen at the same time, so this is a redox reaction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Mg gains oxygen (oxidised); CO2 loses oxygen (reduced); both at the same time",
+            "requires": [
+              "magnesium gains oxygen",
+              "magnesium is oxidised",
+              "carbon dioxide loses oxygen",
+              "carbon dioxide is reduced",
+              "at the same time"
+            ],
+            "forbids": [
+              "carbon dioxide is oxidised",
+              "magnesium is reduced"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Not every reaction is redox. When an acid neutralises an alkali, when two solutions form a precipitate, or when a carbonate splits up on heating, no substance gains oxygen. So nothing is oxidised or reduced."
+        },
+        {
+          "type": "check",
+          "id": "check-catalytic-converter",
+          "prompt": "A [[catalytic-converter|catalytic converter]] in a car exhaust turns two pollutants into less harmful gases: $\\ce{2CO + 2NO -> 2CO2 + N2}$. Which substance is reduced?",
+          "hint": "Compare each reactant with the product it turns into.",
+          "options": [
+            {
+              "text": "nitrogen monoxide",
+              "correct": true
+            },
+            {
+              "text": "carbon monoxide",
+              "correct": false
+            },
+            {
+              "text": "nitrogen",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide",
+              "correct": false
+            }
+          ],
+          "explain": "Nitrogen monoxide loses its oxygen and becomes nitrogen, so it is reduced. Carbon monoxide gains oxygen, so it is oxidised. Nitrogen and carbon dioxide are products: the question asks which reactant loses oxygen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nitrogen monoxide"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-redox",
+          "prompt": "Which of these reactions is a redox reaction?",
+          "hint": "For each reaction, look for one reactant that gains oxygen while another loses it.",
+          "options": [
+            {
+              "text": "$\\ce{2PbO + C -> 2Pb + CO2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{ZnCO3 -> ZnO + CO2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{NaOH + HCl -> NaCl + H2O}$",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon gains oxygen and lead(II) oxide loses it, so both changes happen together. Heating zinc carbonate only splits one compound into two oxides; no other substance gains oxygen. The neutralisation forms water, but no reactant gains oxygen.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "PbO + C -> Pb + CO2"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "When asked which substance is oxidised or reduced, name a reactant and give the reason, such as \"carbon gains oxygen\". Naming a product doesn't answer the question."
+        }
+      ]
+    },
+    {
+      "id": "electrons",
+      "heading": "Oxidation and reduction: electrons",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many redox reactions involve no oxygen at all. Defining oxidation and reduction by electrons covers these too."
+        },
+        {
+          "type": "definition",
+          "term": "oxidation and reduction (electrons)",
+          "statement": "Oxidation is the loss of electrons. Reduction is the gain of electrons.",
+          "plain": "OIL RIG: Oxidation Is Loss, Reduction Is Gain."
+        },
+        {
+          "type": "text",
+          "text": "Electrons lost by one substance are gained by another. So a reaction in which electrons move from one substance to another is a redox reaction."
+        },
+        {
+          "type": "text",
+          "text": "A half-equation shows one of these changes on its own, with electrons written as $\\ce{e-}$. Electrons appear on the right in an oxidation and on the left in a reduction."
+        },
+        {
+          "type": "example",
+          "id": "ex-zinc-silver",
+          "question": "Zinc powder is stirred into colourless aqueous silver nitrate. Grey crystals of silver form: $\\ce{Zn(s) + 2Ag+(aq) -> Zn^2+(aq) + 2Ag(s)}$. Explain, in terms of electrons, why this is a redox reaction.",
+          "steps": [
+            "Zinc atoms become $\\ce{Zn^2+}$ ions, so each loses two electrons: $\\ce{Zn(s) -> Zn^2+(aq) + 2e-}$.",
+            "Silver ions become silver atoms, so each gains one electron: $\\ce{Ag+(aq) + e- -> Ag(s)}$.",
+            "Link each change to its name, then say they happen together."
+          ],
+          "answer": "Each zinc atom loses two electrons to form a zinc ion, so zinc is oxidised. Each silver ion gains one electron to form a silver atom, so the silver ions are reduced. Electrons are lost and gained at the same time, so this is a redox reaction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "zinc loses electrons (oxidised); silver ions gain electrons (reduced); at the same time",
+            "requires": [
+              "zinc atom loses two electrons",
+              "zinc is oxidised",
+              "silver ion gains one electron",
+              "silver ions are reduced",
+              "at the same time"
+            ],
+            "forbids": [
+              "zinc is reduced",
+              "silver ions are oxidised",
+              "silver ion loses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-oxidation",
+          "prompt": "Which change is an oxidation?",
+          "hint": "For each change, decide whether electrons are lost or gained.",
+          "options": [
+            {
+              "text": "a copper atom forming a copper(II) ion",
+              "correct": true
+            },
+            {
+              "text": "an iron(III) ion forming an iron(II) ion",
+              "correct": false
+            },
+            {
+              "text": "a chlorine molecule forming chloride ions",
+              "correct": false
+            },
+            {
+              "text": "a silver ion forming a silver atom",
+              "correct": false
+            }
+          ],
+          "explain": "A copper atom loses two electrons to become $\\ce{Cu^2+}$, so it is oxidised. Iron(III) to iron(II) is the tempting one: the charge falls from $3+$ to $2+$ because the ion gains an electron, so it is reduced. Chlorine and silver ions gain electrons too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a copper atom forming a copper(II) ion"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-iodide-half-equation",
+          "question": "Chlorine water is added to colourless aqueous potassium iodide, and the solution turns brown: $\\ce{Cl2(aq) + 2I-(aq) -> 2Cl-(aq) + I2(aq)}$. Construct the half-equation, with state symbols, for the oxidation.",
+          "steps": [
+            "Find what loses electrons: iodide ions, $\\ce{I-}$, become neutral iodine, $\\ce{I2}$.",
+            "One $\\ce{I2}$ molecule needs two $\\ce{I-}$ ions.",
+            "Each $\\ce{I-}$ loses one electron, so 2 electrons are lost. Write them on the right, and check the charge: $-2$ on each side."
+          ],
+          "answer": "$\\ce{2I-(aq) -> I2(aq) + 2e-}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "I^- -> I2 + e-"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lead-half-equation",
+          "prompt": "Magnesium ribbon is placed in aqueous lead(II) nitrate, and a grey coating of lead forms: $\\ce{Mg(s) + Pb^2+(aq) -> Mg^2+(aq) + Pb(s)}$. Which is the half-equation for the reduction?",
+          "hint": "Decide which species gains electrons, then balance the charge.",
+          "options": [
+            {
+              "text": "$\\ce{Pb^2+(aq) + 2e- -> Pb(s)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{Mg(s) -> Mg^2+(aq) + 2e-}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Pb^2+(aq) -> Pb(s) + 2e-}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Pb^2+(aq) + e- -> Pb(s)}$",
+              "correct": false
+            }
+          ],
+          "explain": "Lead ions gain two electrons, so they are reduced. The magnesium half-equation is correct, but it is the oxidation. Electrons on the right, or only one electron, leave the charges unbalanced.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Pb^2+ + e- -> Pb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxidation-numbers",
+      "heading": "Working out oxidation numbers",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every atom in a substance has an oxidation number. Four rules find it."
+        },
+        {
+          "type": "text",
+          "text": "1. An uncombined element, such as $\\ce{Mg}$, $\\ce{O2}$ or $\\ce{Cl2}$, has oxidation number $0$."
+        },
+        {
+          "type": "text",
+          "text": "2. A [[monatomic|monatomic]] ion (an ion made from one atom) has an oxidation number equal to its charge: $\\ce{Na+}$ is $+1$ and $\\ce{O^2-}$ is $-2$."
+        },
+        {
+          "type": "text",
+          "text": "3. In a compound, the oxidation numbers of all the atoms add up to $0$."
+        },
+        {
+          "type": "text",
+          "text": "4. In an ion made of more than one atom, they add up to the ion's charge."
+        },
+        {
+          "type": "text",
+          "text": "In most compounds oxygen is $-2$ and hydrogen is $+1$. Use these, and rules 3 and 4, to find the element you don't know."
+        },
+        {
+          "type": "result",
+          "statement": "An increase in oxidation number is oxidation. A decrease in oxidation number is reduction.",
+          "why": "Losing electrons (negative charges) makes the number go up; gaining them makes it go down."
+        },
+        {
+          "type": "text",
+          "text": "Transition elements such as iron have a [[variable-oxidation-number|variable oxidation number]], and so do some other metals, such as tin. That is why their names need a Roman numeral."
+        },
+        {
+          "type": "example",
+          "id": "ex-nitrate-oxidation-number",
+          "question": "Work out the oxidation number of nitrogen in the nitrate ion, $\\ce{NO3-}$.",
+          "steps": [
+            "Each oxygen is $-2$, so three oxygens give $3 \\times (-2) = -6$.",
+            "Rule 4: the total equals the ion's charge, $-1$. So $\\text{N} + (-6) = -1$.",
+            "$\\text{N} = -1 + 6 = +5$. This matches the name nitrate(V), which you may meet."
+          ],
+          "answer": "$\\text{oxidation number of N} = +5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-1 - 3*(-2)",
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-chloride-redox",
+          "question": "Chlorine gas is bubbled into pale green aqueous iron(II) chloride, which turns yellow-brown: $\\ce{2FeCl2(aq) + Cl2(g) -> 2FeCl3(aq)}$. Use oxidation numbers to show that this is a redox reaction.",
+          "steps": [
+            "Iron: $+2$ in $\\ce{FeCl2}$ (from the name), $+3$ in $\\ce{FeCl3}$.",
+            "Chlorine: $0$ in $\\ce{Cl2}$ (rule 1), $-1$ in each chloride (rule 2). The chlorine already in $\\ce{FeCl2}$ stays at $-1$.",
+            "Say which number goes up and which goes down."
+          ],
+          "answer": "The oxidation number of iron increases from $+2$ in $\\ce{FeCl2}$ to $+3$ in $\\ce{FeCl3}$, so iron(II) chloride is oxidised. The oxidation number of chlorine decreases from $0$ in $\\ce{Cl2}$ to $-1$ in $\\ce{FeCl3}$, so chlorine is reduced. Oxidation and reduction happen together, so this is a redox reaction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Fe +2 to +3 increases (oxidised); Cl 0 to -1 decreases (reduced)",
+            "requires": [
+              "iron increases from +2",
+              "to +3",
+              "iron(II) chloride is oxidised",
+              "chlorine decreases from 0",
+              "to -1",
+              "chlorine is reduced"
+            ],
+            "forbids": [
+              "iron(II) chloride is reduced",
+              "chlorine is oxidised"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chromate",
+          "prompt": "What is the oxidation number of chromium in the chromate ion, $\\ce{CrO4^2-}$?",
+          "hint": "Add up the oxygens first, then use the rule for an ion.",
+          "options": [
+            {
+              "text": "$+6$",
+              "correct": true
+            },
+            {
+              "text": "$+8$",
+              "correct": false
+            },
+            {
+              "text": "$+10$",
+              "correct": false
+            },
+            {
+              "text": "$+2$",
+              "correct": false
+            }
+          ],
+          "explain": "Four oxygens give $-8$, and the total must be $-2$, so chromium is $+6$. Making the total $0$, as for a compound, gives $+8$. Using $+2$ as the total gives $+10$, and taking oxygen as $-1$ gives $+2$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "-2 - 4*(-2)",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-not-redox",
+          "prompt": "In which reaction does no element change its oxidation number?",
+          "hint": "Work out the oxidation number of each element on both sides.",
+          "options": [
+            {
+              "text": "$\\ce{Zn^2+(aq) + 2OH-(aq) -> Zn(OH)2(s)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{2Na(s) + Cl2(g) -> 2NaCl(s)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{H2(g) + Cl2(g) -> 2HCl(g)}$",
+              "correct": false
+            }
+          ],
+          "explain": "Zinc stays $+2$, oxygen $-2$ and hydrogen $+1$, so the precipitation is not redox. The zinc and copper reaction has no oxygen, but it is still redox: zinc goes from $0$ to $+2$. Sodium and hydrogen go from $0$ to $+1$, and chlorine from $0$ to $-1$.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Zn^2+ + OH^- -> Zn(OH)2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "heading": "Oxidising agents, reducing agents and two colour tests",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "oxidising agent",
+          "statement": "An [[oxidising-agent|oxidising agent]] oxidises another substance. In doing so, it is reduced itself.",
+          "plain": "It takes electrons from something else."
+        },
+        {
+          "type": "definition",
+          "term": "reducing agent",
+          "statement": "A [[reducing-agent|reducing agent]] reduces another substance. In doing so, it is oxidised itself.",
+          "plain": "It gives electrons to something else."
+        },
+        {
+          "type": "text",
+          "text": "So find what is reduced: that is the oxidising agent. What is oxidised is the reducing agent. In $\\ce{CuO(s) + H2(g) -> Cu(s) + H2O(g)}$, copper(II) oxide is the oxidising agent and hydrogen is the reducing agent."
+        },
+        {
+          "type": "example",
+          "id": "ex-copper-oxide-ammonia",
+          "question": "Ammonia gas is passed over hot copper(II) oxide: $\\ce{3CuO(s) + 2NH3(g) -> 3Cu(s) + N2(g) + 3H2O(g)}$. Use oxidation numbers to identify the oxidising agent and the reducing agent.",
+          "steps": [
+            "Copper: $+2$ in $\\ce{CuO}$, $0$ in $\\ce{Cu}$. It decreases, so copper(II) oxide is reduced.",
+            "Nitrogen in $\\ce{NH3}$: $\\text{N} + 3 \\times (+1) = 0$, so $\\text{N} = -3$. In $\\ce{N2}$ it is $0$. It increases, so ammonia is oxidised.",
+            "Hydrogen stays $+1$ and oxygen stays $-2$. The substance reduced is the oxidising agent."
+          ],
+          "answer": "The oxidation number of copper decreases from $+2$ to $0$, so copper(II) oxide is reduced: copper(II) oxide is the oxidising agent. The oxidation number of nitrogen increases from $-3$ to $0$, so ammonia is oxidised: ammonia is the reducing agent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Cu +2 to 0 (CuO reduced, oxidising agent); N -3 to 0 (NH3 oxidised, reducing agent)",
+            "requires": [
+              "copper decreases from +2 to 0",
+              "copper(II) oxide is the oxidising agent",
+              "nitrogen increases from -3 to 0",
+              "ammonia is the reducing agent"
+            ],
+            "forbids": [
+              "ammonia is the oxidising agent",
+              "copper(II) oxide is the reducing agent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hydrogen-sulfide",
+          "prompt": "Hydrogen sulfide reacts with chlorine: $\\ce{H2S(g) + Cl2(g) -> S(s) + 2HCl(g)}$. Which is correct?",
+          "hint": "Find the oxidation number of sulfur and of chlorine on each side.",
+          "options": [
+            {
+              "text": "chlorine is the oxidising agent; hydrogen sulfide is the reducing agent",
+              "correct": true
+            },
+            {
+              "text": "hydrogen sulfide is the oxidising agent; chlorine is the reducing agent",
+              "correct": false
+            },
+            {
+              "text": "chlorine is the oxidising agent; hydrogen chloride is the reducing agent",
+              "correct": false
+            },
+            {
+              "text": "hydrogen sulfide is the oxidising agent; it is itself oxidised",
+              "correct": false
+            }
+          ],
+          "explain": "Sulfur goes from $-2$ to $0$, so hydrogen sulfide is oxidised: it is the reducing agent. Chlorine goes from $0$ to $-1$, so it is reduced: it is the oxidising agent. Calling the oxidised substance the oxidising agent is the commonest slip.",
+          "verify": {
+            "kind": "choice",
+            "truth": "chlorine is the oxidising agent; hydrogen sulfide is the reducing agent"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Acidified aqueous potassium manganate(VII) is an oxidising agent. With a reducing agent it turns from purple to colourless, as the manganate(VII) ions are reduced."
+        },
+        {
+          "type": "text",
+          "text": "Aqueous potassium iodide is a reducing agent. With an oxidising agent it turns from colourless to brown, as iodide ions are oxidised to iodine."
+        },
+        {
+          "type": "example",
+          "id": "ex-solution-x-tests",
+          "question": "A student tests colourless solution X and records these results. Test 1: X is added to acidified aqueous potassium manganate(VII); the purple colour changes to colourless. Test 2: X is added to aqueous potassium iodide; there is no change. What do the results show about X?",
+          "steps": [
+            "Test 1: potassium manganate(VII) has been reduced, so X reduced it.",
+            "Test 2: no brown iodine formed, so X did not oxidise the iodide ions.",
+            "Give a conclusion for each test, including the \"no change\" result."
+          ],
+          "answer": "Test 1 shows that X is a reducing agent, because it reduces the manganate(VII) ions. Test 2 shows that X is not an oxidising agent, because no iodine forms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "X is a reducing agent (decolourises KMnO4); not an oxidising agent (no iodine from KI)",
+            "requires": [
+              "X is a reducing agent",
+              "X is not an oxidising agent",
+              "no iodine forms"
+            ],
+            "forbids": [
+              "X is an oxidising agent",
+              "X is not a reducing agent"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 5 or 6 table, give the colour before and after, such as \"purple to colourless\". Write \"colourless\", not \"clear\": a clear solution can still be coloured. If the purple only looks paler (pink) because it was diluted, record no change."
+        },
+        {
+          "type": "check",
+          "id": "check-tin-chloride",
+          "prompt": "Tin(II) ions react with iron(III) ions: $\\ce{Sn^2+(aq) + 2Fe^3+(aq) -> Sn^4+(aq) + 2Fe^2+(aq)}$. A few drops of acidified aqueous potassium manganate(VII) are then added to aqueous tin(II) chloride. What colour change is seen?",
+          "hint": "Use oxidation numbers in the equation to decide which kind of agent tin(II) ions are.",
+          "options": [
+            {
+              "text": "purple to colourless",
+              "correct": true
+            },
+            {
+              "text": "it stays purple",
+              "correct": false
+            },
+            {
+              "text": "purple to pink",
+              "correct": false
+            },
+            {
+              "text": "colourless to brown",
+              "correct": false
+            }
+          ],
+          "explain": "Tin goes from $+2$ to $+4$, so tin(II) ions are oxidised: they are a reducing agent and decolourise the manganate(VII). \"It stays purple\" comes from calling the substance oxidised the oxidising agent. The final colour is not pink, and colourless to brown is the potassium iodide test.",
+          "verify": {
+            "kind": "choice",
+            "truth": "purple to colourless"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-solution-y",
+          "prompt": "Solution Y turns aqueous potassium iodide brown. Acidified aqueous potassium manganate(VII) stays purple when Y is added. What is Y?",
+          "hint": "Work out what each reagent detects, then combine the two results.",
+          "options": [
+            {
+              "text": "an oxidising agent",
+              "correct": true
+            },
+            {
+              "text": "a reducing agent",
+              "correct": false
+            },
+            {
+              "text": "both an oxidising and a reducing agent",
+              "correct": false
+            },
+            {
+              "text": "neither an oxidising nor a reducing agent",
+              "correct": false
+            }
+          ],
+          "explain": "Iodine formed, so Y oxidised the iodide ions: it is an oxidising agent. The purple stayed, so Y is not a reducing agent. \"Both\" ignores the no-change result.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an oxidising agent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A Roman numeral in a name is the oxidation number of the element named just before it (in an -ate ion, the element the ion is built on), not a count of atoms. For a metal named first, it is the charge on its ion: iron(III) chloride, $\\ce{FeCl3}$, contains $\\ce{Fe^3+}$ (iron $+3$).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Oxidation is gain of oxygen; reduction is loss of oxygen. In a redox reaction both happen at the same time: one substance gains the oxygen another loses.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Oxidation is loss of electrons or an increase in oxidation number. Reduction is gain of electrons or a decrease in oxidation number (OIL RIG).",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Oxidation number rules: an uncombined element is $0$; a monatomic ion equals its charge; a compound's oxidation numbers add up to $0$; an ion's add up to its charge. Oxygen is usually $-2$ and hydrogen $+1$ in compounds.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "An oxidising agent oxidises another substance and is itself reduced. A reducing agent reduces another substance and is itself oxidised.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Acidified aqueous potassium manganate(VII) turns from purple to colourless with a reducing agent. Aqueous potassium iodide turns from colourless to brown (iodine) with an oxidising agent.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading the Roman numeral as a number of atoms. Copper(I) oxide is $\\ce{Cu2O}$: the (I) is copper's oxidation number, $+1$.",
+    "Giving the numeral to the first element in the name. In potassium manganate(VII), the (VII) belongs to manganese, not potassium.",
+    "Deciding a substance is oxidised because the reaction is hot or contains oxygen. Compare each reactant with its product: the one that loses oxygen is reduced.",
+    "Naming a product, such as copper or water, as the substance oxidised or reduced. Name the reactant that gains or loses the oxygen.",
+    "Extended: mixing up an agent with what happens to it. An oxidising agent gets reduced, and a reducing agent gets oxidised.",
+    "Extended: saying acidified potassium manganate(VII) turns pink, brown or \"clear\" with a reducing agent. It turns from purple to colourless."
+  ],
+  "examTips": [
+    "\"Identify\" the substance oxidised or reduced by naming the reactant, then give the reason in a few words, such as \"it loses oxygen\".",
+    "Extended: when a question says \"in terms of oxidation numbers\", give the element's oxidation number before and after and say whether it increases or decreases. \"Electrons are transferred\" doesn't answer it."
+  ],
+  "readingMinutes": 30
+}

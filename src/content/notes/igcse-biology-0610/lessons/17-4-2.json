@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "17.4.2",
+  "slug": "codominance-blood-groups-and-sex-linkage",
+  "title": "Codominance, blood groups and sex linkage",
+  "level": "Extended",
+  "topic": 17,
+  "summary": "Not every pair of [[allele|alleles]] has a [[dominant|dominant]] one. With [[codominance|codominance]], both alleles show in a heterozygote, as in blood group AB. A [[sex-linked-characteristic|sex-linked characteristic]] has its [[gene|gene]] on a [[sex-chromosome|sex chromosome]], so males and females inherit it differently: that is why red-green colour blindness is much more common in men.",
+  "goals": [
+    {
+      "text": "Describe codominance and use [[genetic-diagram|genetic diagrams]] to predict crosses in which both alleles show in the heterozygote.",
+      "bullets": [
+        "17.4-14",
+        "17.4-18"
+      ]
+    },
+    {
+      "text": "Explain how the alleles $I^\\text{A}$, $I^\\text{B}$ and $I^\\text{o}$ give the four ABO blood groups, and predict the blood groups of children.",
+      "bullets": [
+        "17.4-15",
+        "17.4-18"
+      ]
+    },
+    {
+      "text": "Describe a sex-linked characteristic and explain why it is more common in one sex.",
+      "bullets": [
+        "17.4-16"
+      ]
+    },
+    {
+      "text": "Use red-green colour blindness to predict sex-linked crosses, with the sex of each [[phenotype|phenotype]], and read its family trees.",
+      "bullets": [
+        "17.4-17",
+        "17.4-18"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "17.1",
+    "17.4.1"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "codominance genetic diagram",
+    "ABO blood group inheritance",
+    "sex-linked inheritance",
+    "red-green colour blindness genetics",
+    "carrier female",
+    "1 : 2 : 1 ratio"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-female-sex-chromosomes",
+      "prompt": "Which sex chromosomes are in the nucleus of a body cell from a human female?",
+      "hint": "Think about the pair that decides sex, and whether a body cell has one or two of each kind.",
+      "options": [
+        {
+          "text": "XX",
+          "correct": true
+        },
+        {
+          "text": "XY",
+          "correct": false
+        },
+        {
+          "text": "X",
+          "correct": false
+        }
+      ],
+      "explain": "Females are XX and males are XY. A single X is what an egg cell carries: a gamete has one sex chromosome, a body cell has a pair. Revise it in {{lesson:17.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "XX"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-moth-ratio",
+      "prompt": "In a species of moth, the allele for dark wings, $D$, is dominant to the allele for pale wings, $d$. Two $Dd$ moths are crossed. What is the expected ratio of dark-winged to pale-winged offspring?",
+      "hint": "Draw the square of gametes, then decide the wing colour of each box.",
+      "options": [
+        {
+          "text": "$3 : 1$",
+          "correct": true
+        },
+        {
+          "text": "$1 : 2 : 1$",
+          "correct": false
+        },
+        {
+          "text": "$1 : 1$",
+          "correct": false
+        }
+      ],
+      "explain": "The boxes are $DD$, $Dd$, $Dd$ and $dd$. $DD$ and $Dd$ both have dark wings, because $D$ is dominant, so 3 boxes in 4 are dark. 1 : 2 : 1 is the ratio $DD : Dd : dd$, not the ratio of wing colours. Revise it in {{lesson:17.4.1}}.",
+      "verify": {
+        "kind": "ratio",
+        "truth": "[1 + 2, 1]"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "codominance",
+      "heading": "Codominance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:17.4.1}}, one allele was [[dominant|dominant]] and hid the other in a [[heterozygous|heterozygous]] organism. Some genes work differently: in the heterozygote, you can see the effect of both alleles."
+        },
+        {
+          "type": "definition",
+          "term": "codominance",
+          "statement": "Both alleles of a gene are expressed in a heterozygous organism, so each of them contributes to its phenotype.",
+          "plain": "Neither allele hides the other."
+        },
+        {
+          "type": "text",
+          "text": "A capital and a small letter would mean one allele is dominant, so codominant alleles are written differently. Use one capital letter for the gene and a superscript for each allele. In one breed of goat, $G^\\text{B}$ gives black hair and $G^\\text{W}$ gives white hair."
+        },
+        {
+          "type": "text",
+          "text": "Each [[genotype|genotype]] now has its own [[phenotype|phenotype]]. The [[homozygous|homozygous]] goats are black ($G^\\text{B}G^\\text{B}$) or white ($G^\\text{W}G^\\text{W}$). Heterozygous $G^\\text{B}G^\\text{W}$ goats have a mixture of black hairs and white hairs, so their coat looks grey."
+        },
+        {
+          "type": "example",
+          "id": "ex-grey-goats",
+          "question": "Two grey goats are crossed. Use a genetic diagram to predict the phenotypes of their offspring and the phenotypic ratio.",
+          "steps": [
+            "Parental phenotypes: grey $\\times$ grey. Parental genotypes: $G^\\text{B}G^\\text{W} \\times G^\\text{B}G^\\text{W}$.",
+            "Gametes: each parent makes $G^\\text{B}$ and $G^\\text{W}$ gametes in equal numbers.",
+            "[[punnett-square|Punnett square]]: $\\begin{array}{c|cc} & G^\\text{B} & G^\\text{W} \\\\ \\hline G^\\text{B} & G^\\text{B}G^\\text{B} & G^\\text{B}G^\\text{W} \\\\ G^\\text{W} & G^\\text{B}G^\\text{W} & G^\\text{W}G^\\text{W} \\end{array}$",
+            "Offspring genotypes: 1 $G^\\text{B}G^\\text{B}$ : 2 $G^\\text{B}G^\\text{W}$ : 1 $G^\\text{W}G^\\text{W}$.",
+            "Offspring phenotypes: 1 box black, 2 boxes grey, 1 box white. Every genotype looks different, so the phenotypic ratio matches the genotype ratio."
+          ],
+          "answer": "$\\text{black} : \\text{grey} : \\text{white} = 1 : 2 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1, 1 + 1, 1]"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Giving 3 : 1 for a cross between two heterozygotes when the alleles are codominant. A 3 : 1 ratio needs a dominant allele; here the heterozygotes look different from both homozygotes, so for a gene not on a sex chromosome the ratio is 1 : 2 : 1."
+        },
+        {
+          "type": "check",
+          "id": "check-streaked-petals",
+          "prompt": "In a species of flowering plant, the alleles for red petals, $F^\\text{R}$, and white petals, $F^\\text{W}$, are codominant. Heterozygous plants have red petals with white streaks. Seeds from one cross grow into 58 plants with red petals and 55 with streaked petals. What were the phenotypes of the two parents?",
+          "hint": "Write the genotype of each kind of offspring, then work out which alleles each parent must be able to pass on.",
+          "options": [
+            {
+              "text": "red × streaked",
+              "correct": true
+            },
+            {
+              "text": "streaked × streaked",
+              "correct": false
+            },
+            {
+              "text": "red × white",
+              "correct": false
+            },
+            {
+              "text": "white × streaked",
+              "correct": false
+            }
+          ],
+          "explain": "Every offspring has $F^\\text{R}$, and about half also have $F^\\text{W}$: about 1 : 1. So one parent is $F^\\text{R}F^\\text{R}$ (red) and the other $F^\\text{R}F^\\text{W}$ (streaked). Two streaked parents would also give white plants, 1 : 2 : 1. Red $\\times$ white gives only streaked plants.",
+          "verify": {
+            "kind": "choice",
+            "truth": "red × streaked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blood-groups",
+      "heading": "ABO blood groups",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your ABO blood group is controlled by one [[gene|gene]] with three [[allele|alleles]]: $I^\\text{A}$, $I^\\text{B}$ and $I^\\text{o}$. Each person has only two of them, one from each parent."
+        },
+        {
+          "type": "text",
+          "text": "$I^\\text{A}$ and $I^\\text{B}$ are codominant: a person with both has blood group AB. Both are dominant to $I^\\text{o}$, which is [[recessive|recessive]]. So blood group O needs two $I^\\text{o}$ alleles."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{array}{c|c} \\text{genotype} & \\text{ABO blood group} \\\\ \\hline I^\\text{A}I^\\text{A} \\text{ or } I^\\text{A}I^\\text{o} & \\text{A} \\\\ I^\\text{B}I^\\text{B} \\text{ or } I^\\text{B}I^\\text{o} & \\text{B} \\\\ I^\\text{A}I^\\text{B} & \\text{AB} \\\\ I^\\text{o}I^\\text{o} & \\text{O} \\end{array}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "example",
+          "id": "ex-ab-father",
+          "question": "A man with blood group AB and a woman with genotype $I^\\text{A}I^\\text{o}$ have children. Use a genetic diagram to predict the blood groups of their children and the ratio.",
+          "steps": [
+            "Parental phenotypes: blood group AB $\\times$ blood group A. Parental genotypes: $I^\\text{A}I^\\text{B} \\times I^\\text{A}I^\\text{o}$.",
+            "Gametes: the man makes $I^\\text{A}$ and $I^\\text{B}$; the woman makes $I^\\text{A}$ and $I^\\text{o}$.",
+            "Punnett square (the man's gametes along the top): $\\begin{array}{c|cc} & I^\\text{A} & I^\\text{B} \\\\ \\hline I^\\text{A} & I^\\text{A}I^\\text{A} & I^\\text{A}I^\\text{B} \\\\ I^\\text{o} & I^\\text{A}I^\\text{o} & I^\\text{B}I^\\text{o} \\end{array}$",
+            "Offspring phenotypes: $I^\\text{A}I^\\text{A}$ and $I^\\text{A}I^\\text{o}$ are group A, $I^\\text{A}I^\\text{B}$ is group AB and $I^\\text{B}I^\\text{o}$ is group B.",
+            "No child can be group O: every child receives $I^\\text{A}$ or $I^\\text{B}$ from the father."
+          ],
+          "answer": "$\\text{A} : \\text{AB} : \\text{B} = 2 : 1 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1 + 1, 1, 1]"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-group-o-daughter",
+          "question": "A woman with blood group B and a man with blood group O have a daughter with blood group O. Explain how this is possible, and state the woman's genotype. [4]",
+          "steps": [
+            "Start with the person whose genotype is certain from their blood group.",
+            "Work out which allele each parent passed on, then what that tells you about the mother."
+          ],
+          "answer": "Blood group O needs two recessive alleles, so the daughter is $I^\\text{o}I^\\text{o}$. She received one $I^\\text{o}$ allele from each parent. Her mother has blood group B, so she has an $I^\\text{B}$ allele, and her other allele must be $I^\\text{o}$. The woman is heterozygous, $I^\\text{B}I^\\text{o}$: $I^\\text{B}$ is dominant to $I^\\text{o}$, so she has blood group B.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "daughter IoIo with two recessive alleles; one Io from each parent; mother has IB and Io; heterozygous IBIo, IB dominant to Io",
+            "requires": [
+              "two recessive alleles",
+              [
+                "from each parent",
+                "one from each parent"
+              ],
+              "heterozygous",
+              "dominant to"
+            ],
+            "forbids": [
+              "codominant with",
+              "homozygous for blood group B",
+              "mutation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-o-and-ab-parents",
+          "prompt": "A man with blood group O and a woman with blood group AB plan a family. Which blood groups could their children have?",
+          "hint": "Write each parent's genotype, then list the gametes each one can make.",
+          "options": [
+            {
+              "text": "A or B only",
+              "correct": true
+            },
+            {
+              "text": "AB or O only",
+              "correct": false
+            },
+            {
+              "text": "A, B, AB or O",
+              "correct": false
+            },
+            {
+              "text": "AB only",
+              "correct": false
+            }
+          ],
+          "explain": "The man is $I^\\text{o}I^\\text{o}$ and passes on $I^\\text{o}$. The woman passes on $I^\\text{A}$ or $I^\\text{B}$. Every child is $I^\\text{A}I^\\text{o}$ (group A) or $I^\\text{B}I^\\text{o}$ (group B), so no child has either parent's blood group. Expecting the children to match the parents gives \"AB or O only\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "A or B only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sex-linkage",
+      "heading": "Sex-linked characteristics",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Humans have one pair of [[sex-chromosome|sex chromosomes]]: females are XX and males are XY. The X [[chromosome|chromosome]] is large and carries many genes. The Y is much smaller and carries few, so most genes on the X have no partner allele on the Y."
+        },
+        {
+          "type": "definition",
+          "term": "sex-linked characteristic",
+          "statement": "A feature controlled by a gene that is on a sex chromosome. Because of where the gene is, one sex shows the feature more often than the other.",
+          "plain": "Males and females inherit it differently."
+        },
+        {
+          "type": "text",
+          "text": "Red-green colour blindness is a sex-linked characteristic. A person with it finds red and green hard to tell apart. The allele that causes it is recessive and is carried on the X chromosome."
+        },
+        {
+          "type": "text",
+          "text": "Write each allele on its X: $\\text{X}^\\text{B}$ for normal colour vision and $\\text{X}^\\text{b}$ for colour blindness. The Y has no allele of this gene, so it is written as plain $\\text{Y}$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{array}{l|l} \\text{genotype} & \\text{red-green colour vision} \\\\ \\hline \\text{X}^\\text{B}\\text{X}^\\text{B} & \\text{female, normal} \\\\ \\text{X}^\\text{B}\\text{X}^\\text{b} & \\text{female, normal (a carrier)} \\\\ \\text{X}^\\text{b}\\text{X}^\\text{b} & \\text{female, colour blind} \\\\ \\text{X}^\\text{B}\\text{Y} & \\text{male, normal} \\\\ \\text{X}^\\text{b}\\text{Y} & \\text{male, colour blind} \\end{array}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "A carrier is a female with one $\\text{X}^\\text{b}$: she has normal colour vision but can pass the allele on. A son gets his X from his mother and his Y from his father. A daughter gets one X from each parent."
+        },
+        {
+          "type": "example",
+          "id": "ex-more-common-in-males",
+          "question": "Explain why red-green colour blindness is more common in males than in females. [4]",
+          "steps": [
+            "Say where the allele is and whether it is dominant or recessive.",
+            "Then compare how many copies of the X chromosome each sex has."
+          ],
+          "answer": "The allele for colour blindness is recessive and is on the X chromosome. The Y chromosome has no allele of this gene. A male has only one X chromosome, so a single recessive allele makes him colour blind. A female has two X chromosomes, so she has the condition only if both carry the recessive allele; with one, she is a carrier with normal colour vision.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "recessive allele on the X; Y has no allele; males have one X so one recessive allele is expressed; females need two, one copy makes a carrier",
+            "requires": [
+              "recessive",
+              "on the X chromosome",
+              [
+                "Y chromosome has no allele",
+                "no allele on the Y"
+              ],
+              [
+                "only one X chromosome",
+                "one X chromosome"
+              ],
+              [
+                "two X chromosomes",
+                "both carry"
+              ],
+              "carrier"
+            ],
+            "forbids": [
+              "on the Y chromosome",
+              "dominant allele for colour blindness",
+              "males have two X"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-colour-blind-girl",
+          "prompt": "A girl has red-green colour blindness. What can you conclude about her father?",
+          "hint": "Write her genotype, then decide which of her X chromosomes came from which parent.",
+          "options": [
+            {
+              "text": "he is colour blind",
+              "correct": true
+            },
+            {
+              "text": "he is a carrier with normal colour vision",
+              "correct": false
+            },
+            {
+              "text": "he has normal colour vision",
+              "correct": false
+            }
+          ],
+          "explain": "She is $\\text{X}^\\text{b}\\text{X}^\\text{b}$, and one of those X chromosomes came from her father. His only X carries $\\text{X}^\\text{b}$, so he is $\\text{X}^\\text{b}\\text{Y}$ and colour blind. He can't be a carrier: with one X, any $\\text{X}^\\text{b}$ he has is expressed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "he is colour blind"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-son-of-colour-blind-man",
+          "prompt": "A colour-blind man and a woman who is homozygous for normal colour vision have a son. What is the probability that the son is colour blind?",
+          "hint": "Decide which chromosome the son received from each parent.",
+          "options": [
+            {
+              "text": "$0$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$1$",
+              "correct": false
+            }
+          ],
+          "explain": "A son gets his father's Y, so the father's $\\text{X}^\\text{b}$ can't reach him. His X comes from his mother, and both of hers are $\\text{X}^\\text{B}$. Thinking the father's X goes to his son gives 1; $\\frac{1}{2}$ is the chance that any child is a boy.",
+          "verify": {
+            "kind": "fraction",
+            "truth": "0/2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sex-linked-crosses",
+      "heading": "Sex-linked crosses and family trees",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Set out a sex-linked cross like any other [[genetic-diagram|genetic diagram]], but write every allele on its chromosome. A carrier female makes $\\text{X}^\\text{B}$ and $\\text{X}^\\text{b}$ gametes. A male makes X gametes and Y gametes."
+        },
+        {
+          "type": "text",
+          "text": "Give every offspring phenotype with its sex, such as \"colour-blind male\". The two sexes inherit the gene differently, so a ratio without the sexes is incomplete."
+        },
+        {
+          "type": "example",
+          "id": "ex-carrier-and-colour-blind-man",
+          "question": "A woman who is a carrier of red-green colour blindness has children with a colour-blind man. Use a genetic diagram to predict the phenotypes of their children, with their sexes, and the phenotypic ratio.",
+          "steps": [
+            "Parental phenotypes: female with normal colour vision (carrier) $\\times$ colour-blind male. Parental genotypes: $\\text{X}^\\text{B}\\text{X}^\\text{b} \\times \\text{X}^\\text{b}\\text{Y}$.",
+            "Gametes: the woman makes $\\text{X}^\\text{B}$ and $\\text{X}^\\text{b}$; the man makes $\\text{X}^\\text{b}$ and $\\text{Y}$.",
+            "Punnett square (the man's gametes along the top): $\\begin{array}{c|cc} & \\text{X}^\\text{b} & \\text{Y} \\\\ \\hline \\text{X}^\\text{B} & \\text{X}^\\text{B}\\text{X}^\\text{b} & \\text{X}^\\text{B}\\text{Y} \\\\ \\text{X}^\\text{b} & \\text{X}^\\text{b}\\text{X}^\\text{b} & \\text{X}^\\text{b}\\text{Y} \\end{array}$",
+            "Offspring phenotypes: $\\text{X}^\\text{B}\\text{X}^\\text{b}$ is a female with normal colour vision (a carrier), $\\text{X}^\\text{b}\\text{X}^\\text{b}$ a colour-blind female, $\\text{X}^\\text{B}\\text{Y}$ a male with normal colour vision and $\\text{X}^\\text{b}\\text{Y}$ a colour-blind male.",
+            "A colour-blind daughter is possible here because both parents can pass on $\\text{X}^\\text{b}$."
+          ],
+          "answer": "$\\text{normal female} : \\text{colour-blind female} : \\text{normal male} : \\text{colour-blind male} = 1 : 1 : 1 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1/2 * 1/2, 1/2 * 1/2, 1/2 * 1/2, 1/2 * 1/2]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vole-litters",
+          "prompt": "In a species of vole, a gene for fur colour is on the X chromosome (females XX, males XY). Dark fur is dominant to pale fur. One pair of voles had these offspring:\n\n$\\begin{array}{l|c|c} & \\text{number with dark fur} & \\text{number with pale fur} \\\\ \\hline \\text{female offspring} & 34 & 0 \\\\ \\text{male offspring} & 17 & 15 \\end{array}$\n\nWhich were the parents?",
+          "hint": "Read the daughters and the sons separately: which parent gave each sex its X chromosome?",
+          "options": [
+            {
+              "text": "heterozygous dark female × dark male",
+              "correct": true
+            },
+            {
+              "text": "heterozygous dark female × pale male",
+              "correct": false
+            },
+            {
+              "text": "pale female × dark male",
+              "correct": false
+            }
+          ],
+          "explain": "Each daughter gets her father's X; none is pale, so he is a dark male. Sons get their X from their mother; about half are pale, so she has one allele of each: a heterozygous dark female. A pale father would give about half pale daughters, and a pale mother only pale sons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heterozygous dark female × dark male"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To read a [[pedigree-diagram|pedigree diagram]] for a sex-linked characteristic, write a genotype under each symbol. Start with the males: a male has one X, so his phenotype gives his genotype straight away."
+        },
+        {
+          "type": "figure",
+          "id": "17-4-2-pedigree-colour-blindness",
+          "alt": "Pedigree diagram of red-green colour blindness over three generations. Generation I: male 1, who is colour blind, and female 2, with normal colour vision, are parents. Generation II, their children: male 3 and female 4, both with normal colour vision. Female 4 is joined to male 5, with normal colour vision, from outside the family. Generation III, the children of 4 and 5: female 6 with normal colour vision, male 7 who is colour blind, and male 8 with normal colour vision. Key: squares are males, circles are females, shaded symbols are colour blind.",
+          "caption": "Red-green colour blindness in one family."
+        },
+        {
+          "type": "check",
+          "id": "check-pedigree-source",
+          "prompt": "Use the diagram. Individual 7 is colour blind. Which of his parents passed the allele for colour blindness to him?",
+          "hint": "Decide which sex chromosome 7 received from each parent.",
+          "options": [
+            {
+              "text": "4, his mother",
+              "correct": true
+            },
+            {
+              "text": "5, his father",
+              "correct": false
+            },
+            {
+              "text": "both 4 and 5",
+              "correct": false
+            }
+          ],
+          "explain": "7 is $\\text{X}^\\text{b}\\text{Y}$. His Y came from his father, 5, so his X came from his mother, 4. She has normal colour vision, so she is a carrier, $\\text{X}^\\text{B}\\text{X}^\\text{b}$, with the $\\text{X}^\\text{b}$ from her colour-blind father, 1. \"Both\" treats the gene as if it were not on the X: a male needs only one copy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "4, his mother"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pedigree-daughter",
+          "prompt": "Use the same diagram. What is the probability that individual 6 is a carrier?",
+          "hint": "Write the gametes of 4 and 5, then look only at the boxes that give a daughter.",
+          "options": [
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$1$",
+              "correct": false
+            }
+          ],
+          "explain": "6 got $\\text{X}^\\text{B}$ from her father, 5, and $\\text{X}^\\text{B}$ or $\\text{X}^\\text{b}$ from her mother, 4, with equal chances: $\\frac{1}{2}$. Normal colour vision doesn't rule out a hidden $\\text{X}^\\text{b}$, so 0 is wrong. $\\frac{1}{4}$ is the chance that any child of 4 and 5 is a carrier daughter, before you know the child is a girl.",
+          "verify": {
+            "kind": "fraction",
+            "truth": "1 * 1/2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Codominance: a heterozygous organism expresses both alleles, so the heterozygote has its own phenotype, different from both homozygotes (with two codominant alleles, each of the three genotypes looks different). Write the alleles as one capital letter with superscripts, such as $G^\\text{B}$ and $G^\\text{W}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "For a gene not on a sex chromosome with two codominant alleles, crossing two heterozygotes gives a 1 : 2 : 1 phenotypic ratio: one homozygote : the heterozygote : the other homozygote.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "ABO blood groups: $I^\\text{A}$ and $I^\\text{B}$ are codominant, and both are dominant to $I^\\text{o}$. Blood group O is $I^\\text{o}I^\\text{o}$; blood group AB is $I^\\text{A}I^\\text{B}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A sex-linked characteristic is controlled by a gene on a sex chromosome, so one sex shows it more often than the other.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Red-green colour blindness comes from a recessive allele carried on the X chromosome, so males have it more often: a male needs one copy ($\\text{X}^\\text{b}\\text{Y}$), a female two ($\\text{X}^\\text{b}\\text{X}^\\text{b}$). A female with one copy is a carrier with normal colour vision.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A son gets his X chromosome from his mother and his Y from his father, so a father can't pass an allele on his X to his sons; every daughter of a colour-blind father receives his $\\text{X}^\\text{b}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling codominance \"incomplete dominance\", or saying one allele is dominant. In codominance both alleles in the heterozygote are expressed, so neither hides the other.",
+    "Writing codominant alleles as $G$ and $g$. A small letter means a recessive allele; use superscripts on one capital letter, such as $G^\\text{B}$ and $G^\\text{W}$.",
+    "Giving a person with blood group A the genotype $I^\\text{A}I^\\text{A}$ without checking the family. $I^\\text{A}I^\\text{o}$ is also group A, and that person can pass on $I^\\text{o}$.",
+    "Giving a male two alleles of a sex-linked gene, or a gamete with both X and Y. A male is $\\text{X}^\\text{B}\\text{Y}$ or $\\text{X}^\\text{b}\\text{Y}$, and each of his gametes carries an X or a Y.",
+    "Saying a colour-blind father passes the allele to his son. A son gets his father's Y; his X, with any allele for colour blindness, comes from his mother.",
+    "Writing a sex-linked ratio as \"1 normal : 1 colour blind\" without the sexes. Give each phenotype with its sex, because sons and daughters inherit the gene differently."
+  ],
+  "examTips": [
+    "To \"Describe\" codominance, say that both alleles in a heterozygote contribute to the phenotype, then give an example such as blood group AB ($I^\\text{A}I^\\text{B}$).",
+    "To \"Explain\" why a sex-linked condition such as colour blindness is more common in males, make separate points: the allele is recessive and on the X chromosome; the Y has no allele of the gene; a male has one X, so one recessive allele is expressed; a female needs two.",
+    "To complete a sex-linked genetic diagram, write the alleles as superscripts on X, write the Y with no allele, and keep the gametes as single chromosomes: $\\text{X}^\\text{B}$, $\\text{X}^\\text{b}$ or $\\text{Y}$."
+  ],
+  "readingMinutes": 21
+}

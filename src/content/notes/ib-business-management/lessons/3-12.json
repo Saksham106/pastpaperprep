@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.12",
+  "slug": "investment-appraisal-payback-and-arr",
+  "title": "Investment appraisal: payback period and ARR",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[investment-appraisal|Investment appraisal]] asks whether a project's forecast returns justify its cost. The [[payback-period|payback period]] measures how quickly the cost comes back; the [[average-rate-of-return|average rate of return (ARR)]] measures the average yearly [[profit|profit]] as a percentage of the cost. Paper 2 asks you to calculate both, and both papers ask you to recommend a project from them.",
+  "goals": [
+    {
+      "text": "Calculate the payback period in years and months, for equal or uneven [[net-cash-flow|net cash flows]], and work back from a payback period to a missing figure.",
+      "bullets": [
+        "3.8.1"
+      ]
+    },
+    {
+      "text": "Calculate the average rate of return with the formulae sheet, and work back from an ARR to the total returns.",
+      "bullets": [
+        "3.8.2"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of each method, and the [[opportunity-cost|opportunity cost]] of choosing one project.",
+      "bullets": [
+        "3.8.1",
+        "3.8.2"
+      ]
+    },
+    {
+      "text": "Recommend an [[investment|investment]] using both methods, the reliability of the forecasts and factors beyond the numbers.",
+      "bullets": [
+        "3.8.1",
+        "3.8.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.2",
+    "3.10",
+    "3.11"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "payback period calculation",
+    "ARR formula",
+    "average rate of return",
+    "investment appraisal methods",
+    "payback in years and months",
+    "how to choose between two investments"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-capital-expenditure",
+      "prompt": "A dairy farm spends money on four things this year. Which is [[capital-expenditure|capital expenditure]]?",
+      "hint": "Capital expenditure buys something the business keeps and uses for more than a year.",
+      "options": [
+        {
+          "text": "a milking robot expected to last ten years",
+          "correct": true
+        },
+        {
+          "text": "cattle feed bought for the winter",
+          "correct": false
+        },
+        {
+          "text": "a vet's visit to treat a sick cow",
+          "correct": false
+        },
+        {
+          "text": "repainting the walls of the milking shed",
+          "correct": false
+        }
+      ],
+      "explain": "The robot is a non-current asset used for years. Feed, the vet's visit and repainting are day-to-day costs, so they are revenue expenditure. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a milking robot expected to last ten years"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-net-cash-flow",
+      "prompt": "In March a florist's cash inflows are $\\$8{,}500$ and its cash outflows are $\\$11{,}200$. What is its net cash flow for March, in dollars? Use a minus sign if it is negative.",
+      "hint": "Net cash flow compares the money coming in with the money going out.",
+      "answer": {
+        "value": -2700,
+        "tolerance": 0
+      },
+      "explain": "Net cash flow $= 8{,}500 - 11{,}200 = -2{,}700$ dollars: more cash left than came in. Revise it in {{lesson:3.10}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "8500 - 11200",
+        "dp": 0,
+        "signed": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "payback",
+      "heading": "The payback period",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Oriel Dental Clinic could buy a 3D scanner for $\\$38{,}500$. Before spending that much, the owner wants to know how long it will take to get the money back."
+        },
+        {
+          "type": "definition",
+          "term": "investment appraisal",
+          "statement": "The use of quantitative methods to judge whether a planned investment is worthwhile, by comparing its capital cost with the returns it is forecast to bring.",
+          "plain": "Checking, with numbers, whether a project is worth its cost."
+        },
+        {
+          "type": "text",
+          "text": "Returns. The extra net cash flow a project brings each year: the extra cash coming in minus the extra cash going out. Capital cost is what the project costs at the start, often called year 0."
+        },
+        {
+          "type": "text",
+          "text": "SL uses two methods: the payback period, in this section, and the average rate of return, in the next."
+        },
+        {
+          "type": "definition",
+          "term": "payback period",
+          "statement": "The length of time a project's net cash flows take to repay its initial capital cost, given in years and months.",
+          "plain": "How long until the project has earned back what it cost."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Payback period (equal yearly returns)} = \\dfrac{\\text{capital cost}}{\\text{net cash flow per year}}"
+        },
+        {
+          "type": "text",
+          "text": "The answer comes out in years. Turn the decimal part into months by multiplying it by 12. Payback assumes each year's cash arrives evenly through the year."
+        },
+        {
+          "type": "example",
+          "id": "ex-payback-oriel",
+          "question": "The scanner would bring Oriel $\\$8{,}800$ of net cash flow every year. Calculate its payback period, showing your working. [2]",
+          "steps": [
+            "Payback in years $= 38{,}500 \\div 8{,}800 = 4.375$ years.",
+            "Months: $0.375 \\times 12 = 4.5$ months.",
+            "After 4 years and 4 months the cost isn't quite repaid yet, so round the months up: 4 years and 5 months.",
+            "Check: $4 \\times 8{,}800 = 35{,}200$, leaving $38{,}500 - 35{,}200 = 3{,}300$; that is $3{,}300 \\div 8{,}800 \\times 12 = 4.5$ months of year 5."
+          ],
+          "answer": "$\\text{Payback period} = 4 \\text{ years } 5 \\text{ months} = 53 \\text{ months}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "ceiling(38500/8800*12)"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Reading the decimal as months. 4.375 years is not 4 years and 3.75 months: multiply the decimal part by 12, which gives 4.5 months."
+        },
+        {
+          "type": "text",
+          "text": "When the returns differ from year to year, dividing by an average gives the wrong answer, unless the question tells you to assume the average return every year. Add the returns up year by year instead, as a cumulative net cash flow, until the capital cost is covered."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Payback (uneven returns)} = \\text{full years before repayment} + \\dfrac{\\text{amount still to repay}}{\\text{net cash flow in the next year}} \\times 12 \\text{ months} \\\\ \\text{amount still to repay: capital cost minus the cumulative net cash flow of the full years}\\end{gathered}"
+        },
+        {
+          "type": "example",
+          "id": "ex-payback-linden",
+          "question": "Linden Brewery plans a canning line costing $\\$180{,}000$. Its forecast net cash flows are $\\$38{,}000$ in year 1, $\\$52{,}000$ in year 2, $\\$60{,}000$ in year 3, $\\$72{,}000$ in year 4 and $\\$66{,}000$ in year 5. Calculate the payback period, showing your working. [2]",
+          "steps": [
+            "Build the cumulative column. Brackets mean a negative value: cost not yet repaid.",
+            "$\\begin{array}{c|r|r} \\text{Year} & \\text{Net cash flow } (\\$) & \\text{Cumulative } (\\$) \\\\ \\hline 0 & (180{,}000) & (180{,}000) \\\\ 1 & 38{,}000 & (142{,}000) \\\\ 2 & 52{,}000 & (90{,}000) \\\\ 3 & 60{,}000 & (30{,}000) \\\\ 4 & 72{,}000 & 42{,}000 \\\\ 5 & 66{,}000 & 108{,}000 \\end{array}$",
+            "The cumulative figure turns positive during year 4, so payback is 3 full years plus part of year 4.",
+            "Still to repay after year 3: $\\$30{,}000$. Months of year 4: $30{,}000 \\div 72{,}000 \\times 12 = 5$ months.",
+            "Payback period: 3 years and 5 months, or $3 + 30{,}000 \\div 72{,}000 \\approx 3.42$ years."
+          ],
+          "answer": "$\\text{Payback period} = 3 \\text{ years } 5 \\text{ months} = 41 \\text{ months}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "12*3 + (180000 - 38000 - 52000 - 60000)/72000*12"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-12-linden-cumulative",
+          "alt": "Line graph of cumulative returns in thousands of dollars, marked 60, 120, 180, 240 and 300, against years after purchase, marked 1 to 5. The cumulative returns line joins 0 at year 0, then 38, 90, 150, 222 and 288 at year 5. A horizontal line at 180 is labelled capital cost. The returns line crosses it between years 3 and 4, at about 3.42 years, where a dotted line drops to the time axis: the payback period.",
+          "caption": "Cumulative returns add up the net cash flows from year 1, leaving out the year 0 cost. Payback is where they reach the capital cost."
+        },
+        {
+          "type": "examTip",
+          "text": "Recent mark schemes give 1 mark for working and 1 for the answer with its units (years and months), and refuse months rounded down, because the cost isn't fully repaid by then: round up, or give the months to 1 decimal place."
+        },
+        {
+          "type": "check",
+          "id": "check-payback-pell",
+          "prompt": "Pell's Garden Centre installs a glasshouse heating system for $\\$64{,}000$. $\\begin{array}{c|c|c|c|c|c} \\text{Year} & 1 & 2 & 3 & 4 & 5 \\\\ \\hline \\text{Net cash flow } (\\$) & 15{,}000 & 18{,}000 & 20{,}000 & 24{,}000 & 24{,}000 \\end{array}$ What is the payback period?",
+          "hint": "Add the net cash flows year by year until you pass the capital cost.",
+          "options": [
+            {
+              "text": "3 years and 6 months",
+              "correct": true
+            },
+            {
+              "text": "3 years and 5 months",
+              "correct": false
+            },
+            {
+              "text": "3 years and 7 months",
+              "correct": false
+            },
+            {
+              "text": "3 years and 2 months",
+              "correct": false
+            }
+          ],
+          "explain": "After 3 years $15{,}000 + 18{,}000 + 20{,}000 = 53{,}000$ is repaid, leaving 11,000 dollars. $11{,}000 \\div 24{,}000 \\times 12 = 5.5$ months, rounded up to 6. Rounding 5.5 down gives 5 months; dividing by year 3's 20,000 gives 6.6, so 7 months; dividing 64,000 by the average return of 20,200 gives about 3 years and 2 months.",
+          "verify": {
+            "kind": "choice",
+            "truth": "3 years and 6 months"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mossgate Pottery is pricing a new kiln. Its accountant lists the yearly figures the kiln would add."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Mossgate Pottery: new kiln} & \\$ \\\\ \\hline \\text{Capital cost} & 46{,}000 \\\\ \\text{Extra sales revenue per year} & 31{,}000 \\\\ \\text{Extra clay and glaze per year} & 8{,}200 \\\\ \\text{Extra electricity per year} & 6{,}100 \\\\ \\text{Extra part-time wages per year} & 5{,}200 \\\\ \\text{Depreciation of the kiln per year} & 4{,}600 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-payback-mossgate",
+          "prompt": "Using the table, calculate the kiln's payback period in years.",
+          "hint": "Find the kiln's yearly net cash flow from the table first, then divide.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Net cash flow $= 31{,}000 - 8{,}200 - 6{,}100 - 5{,}200 = 11{,}500$ dollars a year, so payback $= 46{,}000 \\div 11{,}500 = 4$ years. Depreciation isn't cash leaving the business, so it is left out: taking it off too gives $46{,}000 \\div 6{,}900 \\approx 6.67$ years.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "46000/(31000 - 8200 - 6100 - 5200)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-payback-reverse",
+          "prompt": "Brook Lane Cinema fits reclining seats for $\\$54{,}000$. The seats bring the same net cash flow every year, and their payback period is 3 years and 9 months. What is the yearly net cash flow, in dollars?",
+          "hint": "Write the payback period in years before you divide.",
+          "answer": {
+            "value": 14400,
+            "tolerance": 0
+          },
+          "explain": "3 years and 9 months is $3 + 9 \\div 12 = 3.75$ years, so the yearly net cash flow $= 54{,}000 \\div 3.75 = 14{,}400$ dollars. Check: $14{,}400 \\times 3.75 = 54{,}000$. Treating it as 3.9 years gives about 13,846 dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "54000/(3 + 9/12)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "arr",
+      "heading": "The average rate of return (ARR)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Payback tells Linden how fast its money comes back, not how much profit the canning line makes over its life. For that, it needs a second measure."
+        },
+        {
+          "type": "definition",
+          "term": "average rate of return (ARR)",
+          "statement": "The average yearly profit from an investment over its years of use, expressed as a percentage of its capital cost.",
+          "plain": "On average, what percentage of the cost the project earns as profit each year."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{ARR} = \\dfrac{(\\text{total returns} - \\text{capital cost}) \\div \\text{years of use}}{\\text{capital cost}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "The formula is on the formulae sheet. Read it in three steps: total returns minus capital cost is the total profit; divide by the years of use for the average yearly profit; divide by the capital cost and multiply by 100."
+        },
+        {
+          "type": "text",
+          "text": "Total returns are all the yearly net cash flows added together, without the year 0 cost. If the asset is sold at the end, its resale value counts as part of the last year's return."
+        },
+        {
+          "type": "example",
+          "id": "ex-arr-linden",
+          "question": "Using Linden Brewery's forecast from the payback example, calculate the ARR of the canning line, showing your working. [2]",
+          "steps": [
+            "Total returns $= 38{,}000 + 52{,}000 + 60{,}000 + 72{,}000 + 66{,}000 = \\$288{,}000$.",
+            "Total profit $= 288{,}000 - 180{,}000 = \\$108{,}000$. It matches the last cumulative figure in the payback table.",
+            "Average yearly profit $= 108{,}000 \\div 5 = \\$21{,}600$.",
+            "$\\text{ARR} = 21{,}600 \\div 180{,}000 \\times 100 = 12\\%$."
+          ],
+          "answer": "$\\text{ARR} = 12\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(38000 + 52000 + 60000 + 72000 + 66000 - 180000)/5/180000*100"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-arr-sandling",
+          "question": "Exams often put the cost in year 0 of the table. Sandling Golf Club plans floodlights for its driving range. $\\begin{array}{c|c|c|c|c|c} \\text{Year} & 0 & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Net cash flow } (\\$) & (95{,}000) & 22{,}000 & 28{,}000 & 31{,}000 & 34{,}000 \\end{array}$ Calculate the ARR of the floodlights, showing your working. [2]",
+          "steps": [
+            "Total returns, years 1 to 4: $22{,}000 + 28{,}000 + 31{,}000 + 34{,}000 = \\$115{,}000$.",
+            "Total profit $= 115{,}000 - 95{,}000 = \\$20{,}000$.",
+            "Years of use: 4. Year 0 is the day the money is spent, not a year of use.",
+            "Average yearly profit $= 20{,}000 \\div 4 = \\$5{,}000$.",
+            "$\\text{ARR} = 5{,}000 \\div 95{,}000 \\times 100 = 5.263\\ldots \\approx 5.26\\%$."
+          ],
+          "answer": "$\\text{ARR} \\approx 5.26\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(22000 + 28000 + 31000 + 34000 - 95000)/4/95000*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Counting year 0 as a year of use. Sandling's table has five columns but four years of returns: dividing by 5 gives about 4.21% instead of 5.26%."
+        },
+        {
+          "type": "check",
+          "id": "check-arr-tavish",
+          "prompt": "Tavish Joinery buys a computer-controlled cutting machine for $\\$72{,}000$. $\\begin{array}{c|c|c|c|c|c|c} \\text{Year} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Net cash flow } (\\$) & 10{,}000 & 14{,}000 & 18{,}000 & 22{,}000 & 26{,}000 & 27{,}000 \\end{array}$ What is the ARR?",
+          "hint": "Follow the formulae sheet in order: total profit, then per year, then as a percentage of the cost.",
+          "options": [
+            {
+              "text": "$\\approx 10.42\\%$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 27.08\\%$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 62.50\\%$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 6.41\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "Total returns $= 117{,}000$, so total profit $= 117{,}000 - 72{,}000 = 45{,}000$ and $45{,}000 \\div 6 = 7{,}500$ a year. $7{,}500 \\div 72{,}000 \\times 100 \\approx 10.42\\%$. Not taking off the cost gives 27.08%; not dividing by 6 gives 62.50%; dividing by total returns instead of cost gives 6.41%.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(10000 + 14000 + 18000 + 22000 + 26000 + 27000 - 72000)/6/72000*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-arr-resale-rink",
+          "prompt": "Harlan Ice Rink buys an ice resurfacing machine for $\\$58{,}000$ and plans to use it for 4 years. $\\begin{array}{c|c|c|c|c} \\text{Year} & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Net cash flow } (\\$) & 12{,}000 & 17{,}000 & 18{,}000 & 15{,}000 \\end{array}$ At the end of year 4 the rink expects to sell the machine for $\\$9{,}000$. Calculate the ARR, as a percentage to 2 decimal places.",
+          "hint": "Find the total returns over the machine's whole life first, then follow the formulae sheet.",
+          "answer": {
+            "value": 5.6,
+            "tolerance": 0
+          },
+          "explain": "The sale is part of year 4's return, so total returns $= 12{,}000 + 17{,}000 + 18{,}000 + 15{,}000 + 9{,}000 = 71{,}000$ dollars. Total profit $= 71{,}000 - 58{,}000 = 13{,}000$, and $13{,}000 \\div 4 = 3{,}250$ a year. $\\text{ARR} = 3{,}250 \\div 58{,}000 \\times 100 \\approx 5.60\\%$. Leaving out the sale gives about 1.72%; counting the sale as a fifth year of use gives about 4.48%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(12000 + 17000 + 18000 + 15000 + 9000 - 58000)/4/58000*100",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-arr-reverse",
+          "prompt": "Fairlie Climbing Centre builds a bouldering wall for $\\$260{,}000$. It expects to use it for 4 years, and the forecast ARR is 7.5%. What total returns does the forecast assume over the 4 years, in dollars?",
+          "hint": "Run the formula backwards: from the percentage to the yearly profit, then to the total.",
+          "answer": {
+            "value": 338000,
+            "tolerance": 0
+          },
+          "explain": "Average yearly profit $= 7.5\\% \\times 260{,}000 = 19{,}500$ dollars, so total profit $= 4 \\times 19{,}500 = 78{,}000$. Total returns $= 260{,}000 + 78{,}000 = 338{,}000$ dollars. Stopping at 78,000 forgets that the returns also repay the cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "260000 + 260000*7.5/100*4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing between projects",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ashby Veterinary Practice has $\\$120{,}000$ to spend and two options, each lasting 5 years. Option A is a digital X-ray room; returns fall because two rival clinics plan to buy their own machines. Option B is a hydrotherapy pool for injured dogs; returns grow as vets and pet insurers start to refer animals."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|r|r} & \\text{Option A: X-ray room} & \\text{Option B: pool} \\\\ \\text{Year} & \\text{net cash flow } (\\$) & \\text{net cash flow } (\\$) \\\\ \\hline 0 & (120{,}000) & (120{,}000) \\\\ 1 & 50{,}000 & 10{,}000 \\\\ 2 & 40{,}000 & 20{,}000 \\\\ 3 & 30{,}000 & 40{,}000 \\\\ 4 & 20{,}000 & 60{,}000 \\\\ 5 & 10{,}000 & 70{,}000 \\\\ \\hline \\text{Total returns} & 150{,}000 & 200{,}000 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-payback-ashby-b",
+          "question": "Calculate Option B's payback period, showing your working. [2]",
+          "steps": [
+            "Cumulative net cash flow: $(120{,}000)$, then $(110{,}000)$ after year 1, $(90{,}000)$ after year 2, $(50{,}000)$ after year 3 and $10{,}000$ after year 4.",
+            "Payback falls in year 4. Still to repay after year 3: $\\$50{,}000$.",
+            "Months of year 4: $50{,}000 \\div 60{,}000 \\times 12 = 10$ months."
+          ],
+          "answer": "$\\text{Payback period} = 3 \\text{ years } 10 \\text{ months} = 46 \\text{ months}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "12*3 + (120000 - 10000 - 20000 - 40000)/60000*12"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compare-ashby",
+          "prompt": "Using Ashby's table, work out the other payback period and both ARRs. Which statement is correct?",
+          "hint": "Find each option's payback year from its cumulative figures, then use the formulae sheet for each ARR.",
+          "options": [
+            {
+              "text": "Option A pays back sooner, but Option B has the higher ARR",
+              "correct": true
+            },
+            {
+              "text": "Option A pays back sooner and also has the higher ARR",
+              "correct": false
+            },
+            {
+              "text": "Option B pays back sooner and also has the higher ARR",
+              "correct": false
+            },
+            {
+              "text": "Option B pays back sooner, but Option A has the higher ARR",
+              "correct": false
+            }
+          ],
+          "explain": "Option A repays $50{,}000 + 40{,}000 + 30{,}000 = 120{,}000$ in exactly 3 years, before Option B's 3 years and 10 months. ARR: A $= (150{,}000 - 120{,}000) \\div 5 \\div 120{,}000 \\times 100 = 5\\%$; B $= (200{,}000 - 120{,}000) \\div 5 \\div 120{,}000 \\times 100 \\approx 13.33\\%$. The two methods rank the options differently.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Option A pays back sooner, but Option B has the higher ARR"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The methods disagree because each measures something different, so a business weighs both."
+        },
+        {
+          "type": "text",
+          "text": "Payback: advantages. It is quick to work out and easy to understand. It shows how soon the cash comes back, which matters when cash is short or the money is borrowed. Early returns are the least uncertain part of a forecast, so a short payback lowers the risk, especially in fast-changing markets."
+        },
+        {
+          "type": "text",
+          "text": "Payback: disadvantages. It ignores every return after the payback point, so it understates projects like Option B whose returns grow. It says nothing about how profitable the project is overall."
+        },
+        {
+          "type": "text",
+          "text": "ARR: advantages. It uses the returns of every year, so it measures profitability over the whole life. As a percentage, it can be compared with other projects, with a target rate and with the interest rate on a loan or on savings."
+        },
+        {
+          "type": "text",
+          "text": "ARR: disadvantages. It ignores when the returns arrive: Option B's 70,000 dollars in year 5 counts the same as money in year 1, although later forecasts are less reliable. As an average, it hides a slow start that could strain [[cash-flow|cash flow]]."
+        },
+        {
+          "type": "hlNote",
+          "text": "Neither method allows for money received later being worth less than money now. HL students also use net present value, which discounts each year's return.",
+          "lesson": "3.13"
+        },
+        {
+          "type": "definition",
+          "term": "opportunity cost",
+          "statement": "The benefit of the next best alternative that is given up when a choice is made.",
+          "plain": "What you miss out on by choosing one option over the next best one."
+        },
+        {
+          "type": "text",
+          "text": "Choosing one of Ashby's options gives up the returns of the other. Borrowed money has an interest rate to beat, and savings would have earned interest. Comparing the ARR with that rate is a quick test of the opportunity cost."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-payback-ashby",
+          "question": "Explain one advantage and one disadvantage for Ashby of using the payback period to choose between the two options. [4]",
+          "steps": [
+            "Plan: 2 + 2. For each side, make the point, then apply it with Ashby's figures."
+          ],
+          "answer": "Advantage. Payback shows how quickly Ashby gets its 120,000 dollars back, which matters for a practice spending that much in one go. [1] Option A repays its cost in exactly 3 years, from early returns such as 50,000 dollars in year 1, which are more certain than forecasts four or five years ahead while rival clinics are buying X-ray machines. [1] Disadvantage. Payback ignores the returns after the payback point, so it can reject the more profitable project. [1] It ranks Option A first, although Option B brings 70,000 dollars in year 5 alone and total returns of 200,000 dollars against 150,000 dollars for Option A. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: shows how fast the 120,000 dollars returns; A repays in 3 years from early, more certain returns (50,000 in year 1); disadvantage: ignores returns after payback; B earns 70,000 in year 5 and 200,000 in total against 150,000",
+            "requires": [
+              "Advantage",
+              [
+                "3 years"
+              ],
+              [
+                "50,000 dollars"
+              ],
+              "Disadvantage",
+              [
+                "after the payback"
+              ],
+              [
+                "70,000 dollars",
+                "200,000 dollars"
+              ]
+            ],
+            "forbids": [
+              "Option B pays back sooner",
+              "ignores the returns before"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-arr-corvin",
+          "prompt": "Corvin Arcade plans to buy virtual-reality game booths. VR games go out of fashion quickly, so its forecast returns are high in years 1 and 2 and fall sharply after that. Which answer earns both marks for \"Explain one disadvantage for Corvin of using the ARR. [2]\"?",
+          "hint": "A 2-mark explain needs a correct point about the method and the case's own facts.",
+          "options": [
+            {
+              "text": "ARR averages Corvin's returns over every year, so it hides how sharply they fall once VR games go out of fashion.",
+              "correct": true
+            },
+            {
+              "text": "ARR averages the returns over every year, so it hides the pattern of the yearly returns of any project.",
+              "correct": false
+            },
+            {
+              "text": "ARR ignores every return Corvin earns after the booths have paid back their cost in the first two years.",
+              "correct": false
+            },
+            {
+              "text": "ARR only measures Corvin's cash flow, so it cannot show whether the VR booths would make any profit.",
+              "correct": false
+            }
+          ],
+          "explain": "The key applies a true drawback to Corvin's falling returns. The general answer has no application, so it earns 1 mark. Ignoring returns after payback is payback's drawback, and ARR measures average profit, not cash.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ARR averages Corvin's returns over every year, so it hides how sharply they fall once VR games go out of fashion."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-opportunity-cost",
+          "prompt": "Dalia owns a café. She spends $\\$15{,}000$ of her savings on a coffee roaster. Her next best choice was a delivery scooter. What is the opportunity cost of the roaster?",
+          "hint": "Opportunity cost is about what is given up, not what is paid.",
+          "options": [
+            {
+              "text": "the benefits the delivery scooter would have brought",
+              "correct": true
+            },
+            {
+              "text": "the 15,000 dollars she paid for the roaster",
+              "correct": false
+            },
+            {
+              "text": "the benefits of every other option she could have chosen",
+              "correct": false
+            },
+            {
+              "text": "the cost of running the roaster over its life",
+              "correct": false
+            }
+          ],
+          "explain": "Opportunity cost is the next best alternative given up: the scooter's benefits. The price paid is the roaster's cost, every other option goes beyond the next best one, and running costs are costs of the roaster itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the benefits the delivery scooter would have brought"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A question that asks you to recommend or discuss an investment wants more than the two numbers. Weigh these points."
+        },
+        {
+          "type": "text",
+          "text": "1. Reliability of the forecasts. Returns are estimates, and the further ahead, the less certain. Say how much of a project's return comes late, and what could change it."
+        },
+        {
+          "type": "text",
+          "text": "2. Interest rates and opportunity cost. Compare the ARR with the interest on the loan that funds the project, or the interest the savings would earn. A project that can't beat that rate isn't worth the risk on financial grounds."
+        },
+        {
+          "type": "text",
+          "text": "3. Cash and finance. A business short of cash, or repaying a loan, values a short payback. How the project is financed matters too ({{lesson:3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "4. Objectives and risk. A business aiming to grow may accept a longer payback for a higher ARR; one focused on survival may not."
+        },
+        {
+          "type": "text",
+          "text": "5. Beyond the numbers. Staff, customers and the community, ethics and sustainability, and whether the project fits the business's aims can outweigh a few percentage points."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. STEEPLE ({{lesson:6.1}}) lists external changes that could make the forecasts wrong. When returns depend on uncertain demand, a decision tree ({{lesson:6.5}}) gives an expected return to use in the payback and ARR."
+        },
+        {
+          "type": "check",
+          "id": "check-flaw-ashby",
+          "prompt": "Ashby's practice manager says: \"Option B's ARR is 13.33%, so the pool will make 16,000 dollars of profit every year.\" What is wrong with the argument?",
+          "hint": "Work out what the 16,000 dollars is in the ARR formula.",
+          "options": [
+            {
+              "text": "ARR is an average, and the pool's yearly returns climb from 10,000 to 70,000 dollars",
+              "correct": true
+            },
+            {
+              "text": "ARR is a total for all 5 years, so it must be divided by 5 to give a yearly figure",
+              "correct": false
+            },
+            {
+              "text": "ARR shows how quickly the pool repays its cost, not how much profit it makes",
+              "correct": false
+            },
+            {
+              "text": "the 16,000 dollars is the yearly return before the pool's 120,000 dollar cost is taken off",
+              "correct": false
+            }
+          ],
+          "explain": "16,000 dollars is the average yearly profit, after the cost is taken off, and the ARR formula already divides by the years of use. Measuring how fast the cost comes back is payback, not ARR. The real flaw is that an average hides the pattern: the pool earns only 30,000 dollars in its first two years.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ARR is an average, and the pool's yearly returns climb from 10,000 to 70,000 dollars"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Extra facts for Ashby. It would fund either option with a 5-year bank loan at 7% interest. Ashby aims to grow. No other hydrotherapy pool operates within 40 km, but the pool needs a qualified hydrotherapist, whom Ashby has not yet recruited."
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-ashby",
+          "question": "Recommend whether Ashby should choose Option A or Option B. [10]",
+          "steps": [
+            "Plan. Option B for: ARR about 13.33% against a 7% loan rate; returns grow, with no local rival; 200,000 dollars of total returns. Option B against: payback 3 years and 10 months; only 30,000 dollars in years 1 and 2 while the loan is repaid; 130,000 dollars of its returns come in years 4 and 5; no hydrotherapist yet. Option A for: payback in exactly 3 years from early, more certain returns. Option A against: ARR 5%, below the loan rate; returns fall as rivals buy machines. Limitation: 5-year forecasts and no figures on running risks.",
+            "Evaluation paragraph. Option B is the more profitable choice: its ARR of about 13.33% is well above the 7% interest on Ashby's loan, while Option A's 5% is below it, so the X-ray room would earn less than the money costs to borrow. Option B also fits Ashby's growth aim, as no other pool operates within 40 km. However, Option B depends on late returns: 130,000 dollars of its 200,000 dollars arrive in years 4 and 5, the least reliable part of the forecast, and it takes 3 years and 10 months to pay back against 3 years for Option A. In years 1 and 2 it brings in only 30,000 dollars while loan repayments are due, so Ashby must check its cash flow can cope. (9–10 band: both options weighed with the case's figures, and a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Ashby should choose Option B, the hydrotherapy pool. Its ARR of about 13.33% beats the 7% loan rate, while Option A's 5% does not, and Option A's returns are forecast to fall as rival clinics buy their own machines. The longer payback of 3 years and 10 months is the main risk, so Ashby should recruit the hydrotherapist and confirm referrals before committing, and arrange enough cash to meet loan repayments in the first two years. (9–10 band: a clear recommendation that follows from the analysis and says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "choose Option B: ARR about 13.33% beats the 7% loan rate while A's 5% does not; A's returns fall; main risk is the 3 years and 10 months payback and late, uncertain returns; recruit the hydrotherapist and secure cash for the early loan repayments",
+            "requires": [
+              "Conclusion",
+              "Option B",
+              [
+                "13.33%"
+              ],
+              [
+                "7%"
+              ],
+              [
+                "5%"
+              ],
+              [
+                "3 years and 10 months"
+              ],
+              [
+                "hydrotherapist"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "choose Option A",
+              "Option B pays back sooner"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Payback} = \\text{full years before repayment} + \\dfrac{\\text{amount still to repay}}{\\text{net cash flow in the next year}} \\times 12 \\text{ months} \\\\ \\text{equal yearly returns: payback (years)} = \\text{capital cost} \\div \\text{net cash flow per year}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{ARR} = \\dfrac{(\\text{total returns} - \\text{capital cost}) \\div \\text{years of use}}{\\text{capital cost}} \\times 100 \\\\ \\text{total returns: the yearly net cash flows added up, without the year 0 cost, plus any resale value at the end}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Give payback in years and months, assuming cash arrives evenly through the year; if the months aren't whole, round them up (or give them to 1 decimal place), never down. Give ARR with a % sign."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Payback ignores returns after the payback point; ARR ignores when the returns arrive. Neither allows for money received later being worth less than money now."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Opportunity cost is the benefit of the next best alternative given up. A project whose ARR is below the interest rate on its loan, or on savings, earns less than the money's next best use."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the units. A payback period needs years and months, and an ARR needs its % sign: mark schemes hold back the answer mark without them.",
+    "Rounding the months down. 4.5 months becomes 5, not 4: after 4 months the cost is not yet fully repaid.",
+    "Dividing the capital cost by the average return when returns differ each year, unless the question says to assume that average every year. Build the cumulative net cash flow and find the year it turns positive.",
+    "Forgetting to take the capital cost off the total returns in ARR, or forgetting to divide by the years of use. Follow the formulae sheet in order.",
+    "Counting year 0 as a year of use, or counting depreciation as a cash outflow. Years of use are the years with returns, and depreciation never leaves the bank."
+  ],
+  "examTips": [
+    "\"Calculate the payback period\" or \"Calculate the ARR (show all your working)\" on Paper 2 is usually worth 2 marks: 1 for correct working and 1 for the answer with its units. A later part that uses your answer earns marks with your own figure.",
+    "\"Recommend\" (10 marks): use both methods' figures for both options, add a limitation of the forecast, then choose one option and say why the other loses.",
+    "\"Explain one disadvantage\" of a method (2 marks): state the drawback, then show it with the case's numbers, such as returns that come after the payback point."
+  ],
+  "readingMinutes": 31
+}

@@ -368,12 +368,18 @@ describe("real worksheet image placement", () => {
       expect(attachPdfAssetMetadata([q16], signed)[0]).toMatchObject({ markschemeImages: [], mcqAnswer: { answers: ["C"], note: null } });
     });
 
-    it("prints answers-last MCQs as compact letter lines, many to a page, with no images", async () => {
-      const questions = Array.from({ length: 30 }, (_, index) => mcq(index + 1));
+    it("prints answers-last MCQs as a compact key, five to a row, with no images", async () => {
+      const questions = Array.from({ length: 30 }, (_, index) => mcq(index + 1, index === 6 ? ["A", "B"] : ["B"], index === 6 ? "Question removed; all candidates credited" : null));
       await downloadQuestionPdf(questions, "answers");
       expect(answerText()).toHaveLength(30);
-      expect(text.mock.calls.some(([value]) => value === "Q1")).toBe(true);
-      expect(text.mock.calls.some(([value]) => value === "2025 Oct/Nov · Paper 12 · Q1")).toBe(true);
+      expect(answerText()[6]).toBe("A or B");
+      const cells = text.mock.calls.filter(([value]) => typeof value === "string" && /^Q\d+$/.test(value));
+      expect(cells.map(([value]) => value)).toEqual(questions.map((_, index) => `Q${index + 1}`));
+      // Six rows of five: Q1–Q5 share a baseline, Q6 starts the next row 7 mm lower.
+      expect(cells[4][2]).toBe(cells[0][2]);
+      expect(cells[5][2]).toBeCloseTo(cells[0][2] + 7, 6);
+      expect(cells[29][2]).toBeCloseTo(cells[0][2] + 35, 6);
+      expect(text.mock.calls.some(([value]) => Array.isArray(value) && value[0] === "Q7: Question removed; all candidates credited")).toBe(true);
       expect(addImage.mock.calls.filter((call) => call[1] === "JPEG")).toHaveLength(0);
       expect(addPage).not.toHaveBeenCalled();
     });
@@ -385,7 +391,7 @@ describe("real worksheet image placement", () => {
       expect(addImage.mock.calls.filter((call) => call[1] === "JPEG")).toHaveLength(2);
     });
 
-    it("starts each answer, and each question after it, on a new page", async () => {
+    it("starts each answer on a new page, and lets the next question follow it there", async () => {
       // Short question crops leave room below, which is exactly where the answer must not go.
       const short = (number: number) => ({ ...mcq(number), questionImages: ["https://signed.test/ib-mcq-crop.webp"] });
       await downloadQuestionPdf([short(1), short(2)], "both", undefined, undefined, "after-each-question");
@@ -394,8 +400,8 @@ describe("real worksheet image placement", () => {
       const images = addImage.mock.calls.flatMap((call, index) => call[1] === "JPEG" ? [addImage.mock.invocationCallOrder[index]] : []);
       const events = [...pageStarts.map((at) => ({ at, kind: "page" })), ...images.map((at) => ({ at, kind: "question" })), ...answers.map((at) => ({ at, kind: "answer" }))].sort((x, y) => x.at - y.at);
       expect(answers).toHaveLength(2);
-      // Question 1 opens the PDF; every later answer or question follows a page break.
-      expect(events.map((event) => event.kind)).toEqual(["question", "page", "answer", "page", "question", "page", "answer"]);
+      // Each answer turns the page, so it is never in view of its own question; the next question shares that page.
+      expect(events.map((event) => event.kind)).toEqual(["question", "page", "answer", "question", "page", "answer"]);
     });
 
     it("never enlarges a tiny answer crop that still prints as an image", async () => {

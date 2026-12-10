@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.8",
+  "slug": "liquidity-ratios",
+  "title": "Liquidity ratios",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[liquidity|Liquidity]] is whether a business can pay the debts that fall due in the next 12 months. The [[current-ratio|current ratio]] and the [[acid-test-ratio|acid test (quick) ratio]] measure it from the [[balance-sheet|balance sheet]], and Paper 2 asks you to calculate both and comment on them. To improve the ratios, bring cash in from outside the [[current-assets|current assets]] without adding short-term debt, or turn short-term debt into long-term debt.",
+  "goals": [
+    {
+      "text": "Calculate the [[current-ratio|current ratio]] from a balance sheet or an unsorted list of balances, and say what it shows.",
+      "bullets": [
+        "3.5.3"
+      ]
+    },
+    {
+      "text": "Calculate the [[acid-test-ratio|acid test (quick) ratio]], explain why it leaves out [[stock|stock]], and comment on liquidity using both ratios.",
+      "bullets": [
+        "3.5.3"
+      ]
+    },
+    {
+      "text": "Work back from a liquidity ratio to a missing figure, such as [[current-liabilities|current liabilities]] or stock.",
+      "bullets": [
+        "3.5.3"
+      ]
+    },
+    {
+      "text": "Explain strategies to improve the liquidity ratios and calculate their effect on each ratio.",
+      "bullets": [
+        "3.5.4"
+      ]
+    },
+    {
+      "text": "Evaluate a liquidity strategy for a business, weighing cost, risk and the limits of ratio data.",
+      "bullets": [
+        "3.5.3",
+        "3.5.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.2",
+    "3.4",
+    "3.5"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "liquidity ratios",
+    "current ratio formula",
+    "quick ratio",
+    "acid test ratio",
+    "how to improve liquidity",
+    "comment on liquidity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-current-asset",
+      "prompt": "A sports shop draws up its balance sheet. Which of these is a [[current-assets|current asset]]?",
+      "hint": "A current asset will become cash, or be used up, within 12 months.",
+      "options": [
+        {
+          "text": "money a school still owes the shop for football kit",
+          "correct": true
+        },
+        {
+          "text": "the delivery van the shop uses every day",
+          "correct": false
+        },
+        {
+          "text": "money the shop owes its suppliers for trainers",
+          "correct": false
+        },
+        {
+          "text": "the bank overdraft the shop uses to pay wages",
+          "correct": false
+        }
+      ],
+      "explain": "The school is a debtor, and debtors are a current asset. The van is a non-current asset; money owed to suppliers and the [[overdraft|overdraft]] are current liabilities. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "money a school still owes the shop for football kit"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-overdraft-type",
+      "prompt": "How is a bank [[overdraft|overdraft]] classed?",
+      "hint": "Ask how soon the bank can ask for the money back.",
+      "options": [
+        {
+          "text": "short-term external finance, shown as a current liability",
+          "correct": true
+        },
+        {
+          "text": "long-term external finance, shown as a non-current liability",
+          "correct": false
+        },
+        {
+          "text": "internal finance, shown as part of equity",
+          "correct": false
+        },
+        {
+          "text": "short-term finance, shown as a current asset",
+          "correct": false
+        }
+      ],
+      "explain": "An overdraft comes from a bank and can be called in at short notice, so it is short-term external finance and a current liability. The cash it gives is a current asset, but the overdraft itself is a debt. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "short-term external finance, shown as a current liability"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "current-ratio",
+      "heading": "Liquidity and the current ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bramblewick Garden Centre sells plants, tools and compost. Its compost supplier wants paying within 30 days, and the bank can ask for its overdraft back at short notice. Will Bramblewick have the money when these bills fall due?"
+        },
+        {
+          "type": "definition",
+          "term": "liquidity",
+          "statement": "The ability of a business to pay its short-term debts (current liabilities) as they fall due, using cash or assets that can be turned into cash quickly.",
+          "plain": "Whether the business can pay the bills due soon."
+        },
+        {
+          "type": "text",
+          "text": "Liquidity is not profit: a profitable business can still run short of money for this month's bills."
+        },
+        {
+          "type": "text",
+          "text": "Liquidity ratios use two lines of the [[balance-sheet|balance sheet]]. [[current-assets|Current assets]] are cash, [[debtors|debtors]] and [[stock|stock]]. [[current-liabilities|Current liabilities]] are debts due within 12 months, such as a bank [[overdraft|overdraft]] and trade [[creditors|creditors]]."
+        },
+        {
+          "type": "definition",
+          "term": "current ratio",
+          "statement": "A liquidity ratio that divides current assets by current liabilities, showing how many times a business's short-term debts are covered by assets that will become cash within 12 months.",
+          "plain": "How many dollars of current assets the business has for each dollar it owes soon."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Current ratio} = \\frac{\\text{current assets}}{\\text{current liabilities}}"
+        },
+        {
+          "type": "text",
+          "text": "The formula is on the formulae sheet. The answer is a plain number, such as 1.6, sometimes written 1.6 : 1, with no dollar sign and no %."
+        },
+        {
+          "type": "text",
+          "text": "Reading it. Below 1, current assets don't cover current liabilities, so [[working-capital|working capital]] is negative."
+        },
+        {
+          "type": "text",
+          "text": "About 1.5 to 2 is often taken as comfortable, but this rule of thumb varies by industry."
+        },
+        {
+          "type": "text",
+          "text": "Exam tables often list balances in alphabetical order, mixing lines from the whole balance sheet. Here are Bramblewick's."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Bramblewick Garden Centre, as at 31 March 2026} & \\$000 \\\\ \\hline \\text{Bank overdraft} & 14 \\\\ \\text{Cash} & 9 \\\\ \\text{Debtors} & 6 \\\\ \\text{Glasshouses and fittings} & 85 \\\\ \\text{Long-term bank loan} & 95 \\\\ \\text{Stock} & 51 \\\\ \\text{Trade creditors} & 22 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-current-ratio-bramblewick",
+          "question": "Using the table, calculate Bramblewick's current ratio at 31 March 2026 (show all your working). [2]",
+          "steps": [
+            "Sort the list. Cash, debtors and stock are current assets. The bank overdraft and trade creditors are current liabilities. The glasshouses are a non-current asset and the long-term loan is a non-current liability, so both are left out.",
+            "Current assets $= 9 + 6 + 51 = 66$ ($\\$000$).",
+            "Current liabilities $= 14 + 22 = 36$ ($\\$000$).",
+            "Current ratio $= \\dfrac{66}{36} = 1.833\\ldots$, which is 1.83 to 2 decimal places (or 1.83 : 1). The thousands cancel, so you can divide the figures in thousands directly."
+          ],
+          "answer": "$\\text{Current ratio} \\approx 1.83$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(9 + 6 + 51)/(14 + 22)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Adding the long-term loan to current liabilities gives $66 \\div 131 \\approx 0.50$, which wrongly says Bramblewick can't cover its bills. Only debts due within 12 months are current liabilities."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Kestle Music Store, as at 30 June 2026} & \\$ \\\\ \\hline \\text{Bank overdraft} & 3{,}800 \\\\ \\text{Cash} & 4{,}800 \\\\ \\text{Debtors} & 2{,}700 \\\\ \\text{Loan repayable in 2030} & 25{,}000 \\\\ \\text{Shop fittings} & 14{,}000 \\\\ \\text{Stock} & 19{,}500 \\\\ \\text{Trade creditors} & 11{,}200 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-current-ratio-kestle",
+          "prompt": "Kestle Music Store sells guitars and keyboards. Using the table, what is Kestle's current ratio at 30 June 2026, to 2 decimal places?",
+          "hint": "Sort every line into current, non-current or neither before you divide.",
+          "options": [
+            {
+              "text": "$1.80$",
+              "correct": true
+            },
+            {
+              "text": "$0.68$",
+              "correct": false
+            },
+            {
+              "text": "$2.73$",
+              "correct": false
+            },
+            {
+              "text": "$0.56$",
+              "correct": false
+            }
+          ],
+          "explain": "Current assets $= 4{,}800 + 2{,}700 + 19{,}500 = 27{,}000$ and current liabilities $= 3{,}800 + 11{,}200 = 15{,}000$, so the ratio is $27{,}000 \\div 15{,}000 = 1.80$. Adding the loan to current liabilities gives $27{,}000 \\div 40{,}000 \\approx 0.68$; adding the shop fittings to current assets gives $41{,}000 \\div 15{,}000 \\approx 2.73$; dividing the wrong way up gives $15{,}000 \\div 27{,}000 \\approx 0.56$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(4800 + 2700 + 19500)/(3800 + 11200)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exams also ask the reverse: from a ratio back to a missing figure. Rearrange the formula: current assets = current ratio × current liabilities."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-current-liabilities",
+          "prompt": "Haverly Pet Supplies has current assets of $\\$27{,}300$ and a current ratio of 1.3. Calculate its current liabilities, in dollars.",
+          "hint": "Rearrange the current ratio formula so current liabilities is on its own.",
+          "answer": {
+            "value": 21000,
+            "tolerance": 0
+          },
+          "explain": "Current liabilities $= 27{,}300 \\div 1.3 = 21{,}000$ dollars. Check: $27{,}300 \\div 21{,}000 = 1.3$. Multiplying instead gives $27{,}300 \\times 1.3 = 35{,}490$, which would make the ratio below 1.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "27300/Rational(13,10)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "acid-test",
+      "heading": "The acid test (quick) ratio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bramblewick's current ratio of 1.83 looks comfortable. But 51,000 dollars of its 66,000 dollars of current assets is stock: seedlings and bulbs that sell mainly in spring. If the supplier wants paying in early April, the plants can't pay it."
+        },
+        {
+          "type": "definition",
+          "term": "acid test (quick) ratio",
+          "statement": "A liquidity ratio that divides current assets minus stock by current liabilities, testing whether a business could pay its short-term debts without having to sell any stock.",
+          "plain": "Can the business pay what it owes soon from cash and debtors alone?"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Acid test (quick) ratio} = \\frac{\\text{current assets} - \\text{stock}}{\\text{current liabilities}}"
+        },
+        {
+          "type": "text",
+          "text": "This formula is on the formulae sheet too. Stock is left out because it is the slowest current asset to turn into cash: it must be sold first, and it may need a discount or go out of date."
+        },
+        {
+          "type": "text",
+          "text": "Reading it. About 1 is often taken as comfortable: cash and debtors just cover current liabilities. Below 1, the business relies on selling stock, or on new cash, to pay its bills on time."
+        },
+        {
+          "type": "text",
+          "text": "The rule of thumb varies by industry. A supermarket or café sells stock for cash every day, so it can run safely with an acid test well below 1. A business with almost no stock, such as an accountancy firm, has an acid test close to its current ratio."
+        },
+        {
+          "type": "text",
+          "text": "The gap between the two ratios is stock ÷ current liabilities. The bigger the gap, the more the business depends on selling stock to pay its bills."
+        },
+        {
+          "type": "example",
+          "id": "ex-acid-test-bramblewick",
+          "question": "Using Bramblewick's table in the section above, calculate its acid test ratio at 31 March 2026 (no working required). [1]",
+          "steps": [
+            "Current assets minus stock $= 66 - 51 = 15$ ($\\$000$): the cash and debtors.",
+            "Acid test ratio $= \\dfrac{15}{36} = 0.416\\ldots$, which is 0.42 to 2 decimal places."
+          ],
+          "answer": "$\\text{Acid test ratio} \\approx 0.42$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((9 + 6 + 51) - 51)/(14 + 22)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-comment-bramblewick",
+          "question": "Comment on Bramblewick's liquidity at 31 March 2026. [2]",
+          "steps": [
+            "\"Comment\" asks for a judgement. Use both ratios and say what the gap between them shows for this business."
+          ],
+          "answer": "Bramblewick's current ratio of 1.83 looks comfortable, inside the usual range of 1.5 to 2. [1] But its acid test ratio is only 0.42: without its 51,000 dollars of stock it has just 15,000 dollars of cash and debtors against 36,000 dollars of current liabilities, so it relies on selling its spring plants quickly to pay its bills on time. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current ratio 1.83 looks comfortable; acid test 0.42 is low because 51,000 dollars is stock, so it relies on selling plants to pay its bills",
+            "requires": [
+              "1.83",
+              "0.42",
+              [
+                "stock",
+                "plants"
+              ],
+              [
+                "relies",
+                "depends"
+              ]
+            ],
+            "forbids": [
+              "acid test ratio of 0.42 is comfortable",
+              "current ratio of 1.83 is too low"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\$000 & \\text{Larkspur Pharmacy} & \\text{Tavo Bookshop} \\\\ \\hline \\text{Current assets} & 60 & 52 \\\\ \\text{of which stock} & 42 & 12 \\\\ \\text{Current liabilities} & 40 & 40 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-compare-larkspur-tavo",
+          "prompt": "Larkspur Pharmacy and Tavo Bookshop each have bills to suppliers due within the next 30 days. Using the table, which business is better placed to pay its current liabilities on time?",
+          "hint": "Work out both liquidity ratios for each business before you decide.",
+          "options": [
+            {
+              "text": "Tavo, with an acid test ratio of 1.0 against 0.45",
+              "correct": true
+            },
+            {
+              "text": "Larkspur, with a current ratio of 1.5 against 1.3",
+              "correct": false
+            },
+            {
+              "text": "Larkspur, holding 8,000 dollars more in cash, debtors and stock",
+              "correct": false
+            },
+            {
+              "text": "both equally, as each owes 40,000 dollars due within a year",
+              "correct": false
+            }
+          ],
+          "explain": "Larkspur leads on the current ratio ($60 \\div 40 = 1.5$ against $52 \\div 40 = 1.3$), but its acid test is $(60 - 42) \\div 40 = 0.45$ against Tavo's $(52 - 12) \\div 40 = 1.0$. Most of Larkspur's current assets are stock, so it must sell stock first; Tavo can pay from cash and debtors.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Tavo, with an acid test ratio of 1.0 against 0.45"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-comment-brockwell",
+          "prompt": "Brockwell Fuel Stop is a petrol station with a shop, and customers pay when they buy. At 31 May 2026 it had cash of $\\$9{,}000$, debtors of $\\$3{,}000$, stock of $\\$51{,}000$ and current liabilities of $\\$45{,}000$. Which answer earns both marks for \"Comment on Brockwell's liquidity at 31 May 2026. [2]\"?",
+          "hint": "Work out both ratios yourself first, then look for a judgement on liquidity that uses this business's facts.",
+          "options": [
+            {
+              "text": "Its acid test of 0.27 is low, as 51,000 dollars of its current assets is stock, but customers pay for fuel and food at once, so it can still pay its bills.",
+              "correct": true
+            },
+            {
+              "text": "Its current ratio is 1.4 and its acid test is 0.27, so its current assets are 1.4 times its current liabilities and its cash and debtors 0.27 times.",
+              "correct": false
+            },
+            {
+              "text": "Its acid test of 1.13 is above 1, so even without selling any fuel or food it could pay all 45,000 dollars of its short-term debts.",
+              "correct": false
+            },
+            {
+              "text": "Its current ratio of 1.4 means it earns 1.40 dollars of profit for each dollar it owes, so it can easily pay its bills.",
+              "correct": false
+            }
+          ],
+          "explain": "Current ratio $= 63{,}000 \\div 45{,}000 = 1.4$ and acid test $= (63{,}000 - 51{,}000) \\div 45{,}000 \\approx 0.27$. The key judges liquidity using the stock and the cash sales; restating the ratios earns nothing. 1.13 divides the stock itself by current liabilities ($51{,}000 \\div 45{,}000$), and a comment built on a wrong ratio earns nothing. The current ratio measures liquidity, not profit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Its acid test of 0.27 is low, as 51,000 dollars of its current assets is stock, but customers pay for fuel and food at once, so it can still pay its bills."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-stock",
+          "prompt": "Vellum Stationers has current assets of $\\$71{,}000$, current liabilities of $\\$35{,}000$ and an acid test ratio of 0.6. Calculate the value of its stock, in dollars.",
+          "hint": "Use the acid test to find current assets minus stock first.",
+          "answer": {
+            "value": 50000,
+            "tolerance": 0
+          },
+          "explain": "Current assets − stock $= 0.6 \\times 35{,}000 = 21{,}000$ dollars, so stock $= 71{,}000 - 21{,}000 = 50{,}000$ dollars. Stopping at 21,000 gives the cash and debtors, not the stock.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "71000 - Rational(6,10)*35000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "HL: stock turnover and debtor days measure how quickly stock and debtors turn into cash, which helps explain a low acid test.",
+          "lesson": "3.9"
+        }
+      ]
+    },
+    {
+      "id": "improve",
+      "heading": "Strategies to improve the liquidity ratios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rennick Cycles Ltd makes bicycles. Its bank is worried: Rennick's current ratio is 0.9 and its acid test ratio is 0.25."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Rennick Cycles Ltd, as at 30 September 2026} & \\$ \\\\ \\hline \\text{Cash} & 12{,}000 \\\\ \\text{Debtors} & 38{,}000 \\\\ \\text{Stock} & 130{,}000 \\\\ \\text{Bank overdraft} & 90{,}000 \\\\ \\text{Trade creditors} & 110{,}000 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The rule. A ratio rises when current assets grow with money that comes from outside them without adding a current liability, or when current liabilities shrink without using current assets. Moving value from one current asset to another, such as debtors into cash, leaves the current ratio unchanged."
+        },
+        {
+          "type": "text",
+          "text": "Sell unused non-current assets. Cash comes in and no current liability is added, so both ratios rise. Suits a business with idle machines, vehicles or land. Drawback: it works once, a quick sale may fetch a low price, and capacity is lost."
+        },
+        {
+          "type": "text",
+          "text": "Turn the overdraft into a long-term loan. Current liabilities fall and current assets stay the same, so both ratios rise. Suits a business that has used its overdraft for years as if it were [[long-term-finance|long-term finance]]. Drawback: interest and repayments run for years, and the bank may ask for security."
+        },
+        {
+          "type": "text",
+          "text": "Raise new long-term finance. New [[share-capital|share capital]] (companies only) or a long-term [[loan-capital|loan]] brings in cash without adding current liabilities. Drawback: new shares dilute the owners' control, and a loan adds interest and repayments."
+        },
+        {
+          "type": "text",
+          "text": "Reduce stock. Selling surplus stock at cost swaps stock for cash, so the current ratio stays the same but the acid test rises. Selling below cost lowers the current ratio a little, though the acid test still rises. Drawback: too little stock can mean lost sales, and discounts cut the profit margin."
+        },
+        {
+          "type": "text",
+          "text": "Keep more cash from trading. Cutting costs, raising profit or paying smaller [[dividend|dividends]] leaves more cash in current assets over time. Drawback: it is slow, cost cuts can hurt quality or morale, and shareholders may object to lower dividends."
+        },
+        {
+          "type": "text",
+          "text": "Collect debts faster. Chasing debtors or [[debt-factoring|debt factoring]] brings cash in sooner, which helps pay bills on time. But debtors and cash are both current assets, so the ratios barely move, and a factoring fee lowers them slightly. Timing moves like these belong to cash-flow management ({{lesson:3.11}})."
+        },
+        {
+          "type": "text",
+          "text": "Two moves don't do what they seem. Paying current liabilities from cash pushes a ratio away from 1: up when it is above 1, but down when it is below 1, as Rennick's is. A bigger overdraft or a short-term loan, with the cash held, adds the same amount to both sides, which pulls the ratio towards 1, so it can never lift a ratio from below 1 to above it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-strategies-rennick",
+          "question": "Rennick has used its overdraft every month for two years. Since it outsourced painting, its paint-spraying machine, worth about $\\$30{,}000$, has stood unused. Explain two strategies Rennick could use to improve its liquidity ratios. [6]",
+          "steps": [
+            "Each strategy earns up to 3 marks: name it [1], explain how it changes current assets or current liabilities [1], and apply it to Rennick's facts [1]."
+          ],
+          "answer": "Strategy 1: sell the unused paint-spraying machine. [1] Selling a non-current asset brings cash into current assets without adding any current liability, so both liquidity ratios rise. [1] Rennick's machine has stood idle since painting was outsourced, so selling it for about 30,000 dollars loses no capacity and lifts current assets from 180,000 dollars. [1] Strategy 2: turn part of the overdraft into a five-year loan. [1] A long-term loan is a non-current liability, so current liabilities fall while current assets stay the same, and both ratios rise. [1] Rennick has used its 90,000-dollar overdraft every month for two years, as if it were long-term finance, so a loan matches how it uses the money, although Rennick will pay interest for five years. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sell the idle machine (cash in, no new current liability, both ratios rise, about 30,000 dollars); turn part of the 90,000-dollar overdraft into a five-year loan (current liabilities fall, current assets unchanged)",
+            "requires": [
+              "machine",
+              "non-current asset",
+              [
+                "five-year loan",
+                "long-term loan"
+              ],
+              "current liabilities fall",
+              "30,000",
+              "90,000"
+            ],
+            "forbids": [
+              "current liabilities rise",
+              "debt factoring raises the current ratio"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-new-ratio-rennick",
+          "question": "Rennick sells the machine for $\\$30{,}000$, and the bank turns $\\$60{,}000$ of the overdraft into a five-year loan. Calculate Rennick's new current ratio. [2]",
+          "steps": [
+            "Current assets were $12{,}000 + 38{,}000 + 130{,}000 = 180{,}000$ dollars. The sale adds cash: $180{,}000 + 30{,}000 = 210{,}000$ dollars.",
+            "Current liabilities were $90{,}000 + 110{,}000 = 200{,}000$ dollars. The new loan is non-current, so $200{,}000 - 60{,}000 = 140{,}000$ dollars.",
+            "New current ratio $= \\dfrac{210{,}000}{140{,}000} = 1.5$, up from 0.9."
+          ],
+          "answer": "$\\text{New current ratio} = 1.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(12000 + 38000 + 130000 + 30000)/(90000 + 110000 - 60000)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stock-sale-rennick",
+          "prompt": "Go back to Rennick's original table. Suppose instead it sells $\\$50{,}000$ of bicycles from stock to a cycle-hire firm, at cost, for cash. What happens to Rennick's ratios?",
+          "hint": "Change the cash and stock lines, then recalculate each ratio from the new figures.",
+          "options": [
+            {
+              "text": "current ratio stays at 0.9; acid test rises to 0.5",
+              "correct": true
+            },
+            {
+              "text": "current ratio rises to 1.15; acid test rises to 0.5",
+              "correct": false
+            },
+            {
+              "text": "current ratio falls to 0.65; acid test stays at 0.25",
+              "correct": false
+            },
+            {
+              "text": "current ratio stays at 0.9; acid test stays at 0.25",
+              "correct": false
+            }
+          ],
+          "explain": "Stock falls by 50,000 and cash rises by 50,000, so current assets stay at 180,000 and the current ratio stays at 0.9. Cash and debtors rise to $62{,}000 + 38{,}000 = 100{,}000$, so the acid test is $100{,}000 \\div 200{,}000 = 0.5$. Adding the cash without removing the stock gives 1.15; removing the stock without adding the cash gives 0.65.",
+          "verify": {
+            "kind": "choice",
+            "truth": "current ratio stays at 0.9; acid test rises to 0.5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pay-suppliers-flaw",
+          "prompt": "Corlett's Deli has current assets of $\\$60{,}000$ and current liabilities of $\\$75{,}000$, a current ratio of 0.8. Its owner plans to use $\\$20{,}000$ of cash to pay suppliers now, \"to improve our current ratio\". What is wrong with the plan?",
+          "hint": "Recalculate the ratio after the payment, changing every line it affects.",
+          "options": [
+            {
+              "text": "the ratio falls to about 0.73, as current assets fall by a larger share than current liabilities",
+              "correct": true
+            },
+            {
+              "text": "the ratio stays at 0.8, as current assets and current liabilities fall by the same amount",
+              "correct": false
+            },
+            {
+              "text": "the ratio rises to about 1.09, as current liabilities fall by 20,000 dollars",
+              "correct": false
+            },
+            {
+              "text": "the ratio falls to about 0.53, as only current assets fall by 20,000 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "After the payment, current assets are 40,000 and current liabilities 55,000, so the ratio is $40{,}000 \\div 55{,}000 \\approx 0.73$: 20,000 is a third of 60,000 but only about a quarter of 75,000. Forgetting the cash falls gives $60{,}000 \\div 55{,}000 \\approx 1.09$; forgetting the creditors fall gives $40{,}000 \\div 75{,}000 \\approx 0.53$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ratio falls to about 0.73, as current assets fall by a larger share than current liabilities"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-explain-one-strategy",
+          "prompt": "Moss and Pike Opticians Ltd has a current ratio of 0.9. Its customers take about 60 days to pay, and its two directors have offered to buy $\\$40{,}000$ of new shares. Which answer earns both marks for \"Explain one strategy Moss and Pike could use to improve its current ratio. [2]\"?",
+          "hint": "A 2-mark explain needs a strategy that really moves the ratio, plus a reason tied to the case.",
+          "options": [
+            {
+              "text": "Sell 40,000 dollars of new shares to its directors: cash comes in while current liabilities stay the same, so its ratio rises above 0.9.",
+              "correct": true
+            },
+            {
+              "text": "Extend its overdraft by 40,000 dollars: it then has more cash to pay suppliers, so its ratio of 0.9 rises above 1.",
+              "correct": false
+            },
+            {
+              "text": "Factor its debts: customers take 60 days to pay, so cash comes in sooner and its ratio of 0.9 rises above 1.",
+              "correct": false
+            },
+            {
+              "text": "Cut its costs: the business becomes more efficient and its profit margin rises, which is what its ratio of 0.9 measures.",
+              "correct": false
+            }
+          ],
+          "explain": "New share capital brings cash in from outside the current assets without adding a current liability, and the directors' offer makes it realistic. A bigger overdraft adds the same amount to both sides, moving 0.9 towards 1 but never above it. Factoring swaps debtors for cash, so the ratio barely changes, however slowly customers pay. The cost answer confuses profitability with liquidity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Sell 40,000 dollars of new shares to its directors: cash comes in while current liabilities stay the same, so its ratio rises above 0.9."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. One date only. The ratios use the balance sheet on a single day; a seasonal business, such as a toy shop in November, can look very different months later."
+        },
+        {
+          "type": "text",
+          "text": "2. Compare. Set the ratios against earlier years and the industry average, not only against the rules of thumb."
+        },
+        {
+          "type": "text",
+          "text": "3. Too much liquidity has a cost. Idle cash and surplus stock earn nothing, when the money could repay debt or fund investment, so very high ratios can hold back profitability ({{lesson:3.7}})."
+        },
+        {
+          "type": "text",
+          "text": "4. Quality of the current assets. Debtors who may never pay and out-of-date stock still count at full value."
+        },
+        {
+          "type": "text",
+          "text": "5. Ratios don't show timing. A [[cash-flow-forecast|cash-flow forecast]] ({{lesson:3.10}}) shows when money comes in and goes out."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: weak liquidity is a weakness in a SWOT analysis ({{lesson:6.1}})."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} \\text{Galloway Tyres} & 2023 & 2024 & 2025 & \\text{Industry average, 2025} \\\\ \\hline \\text{Current ratio} & 1.9 & 1.6 & 1.4 & 1.5 \\\\ \\text{Acid test ratio} & 0.8 & 0.6 & 0.4 & 0.7 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-galloway-trend",
+          "prompt": "Galloway Tyres sells and fits car tyres. Using the table of its year-end ratios, which conclusion about Galloway's liquidity is best supported?",
+          "hint": "Read each ratio across the years, then against the last column.",
+          "options": [
+            {
+              "text": "its liquidity has weakened, and both ratios are now below the industry average",
+              "correct": true
+            },
+            {
+              "text": "its liquidity is sound, as its current ratio is still well above 1",
+              "correct": false
+            },
+            {
+              "text": "its liquidity has improved, as the gap between its two ratios has narrowed",
+              "correct": false
+            },
+            {
+              "text": "its profit must have fallen, as both of its liquidity ratios have fallen",
+              "correct": false
+            }
+          ],
+          "explain": "Both ratios fell each year, and in 2025 both are below the industry average: 1.4 against 1.5, and 0.4 against 0.7. A current ratio above 1 hides the weak acid test. The gap between the ratios is stock ÷ current liabilities, so a narrower gap doesn't mean better liquidity: here the acid test halved. Liquidity ratios say nothing about profit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its liquidity has weakened, and both ratios are now below the industry average"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Tallis Boatyard Ltd builds and repairs small boats. Its bank wants better liquidity before it renews the overdraft."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Tallis Boatyard Ltd, as at 31 October 2026} & \\$000 \\\\ \\hline \\text{Cash} & 20 \\\\ \\text{Debtors} & 70 \\\\ \\text{Stock (timber and engines)} & 220 \\\\ \\text{Bank overdraft (interest 11\\% a year)} & 150 \\\\ \\text{Trade creditors} & 100 \\\\ \\hline \\text{Industry average: current ratio 1.6, acid test 0.8} & \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Option 1: sell a spare boat lift for $\\$80{,}000$ (hiring one each spring would cost $\\$9{,}000$), and sell $\\$60{,}000$ of engines from stock to another boatyard at cost. Option 2: turn $\\$120{,}000$ of the overdraft into a six-year bank loan at 7% interest a year."
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-tallis",
+          "question": "Recommend which option Tallis should choose to improve its liquidity. [10]",
+          "steps": [
+            "Now: current ratio $= \\dfrac{20 + 70 + 220}{150 + 100} = \\dfrac{310}{250} = 1.24$; acid test $= \\dfrac{90}{250} = 0.36$.",
+            "Option 1: cash $= 20 + 80 + 60 = 160$ and stock $= 220 - 60 = 160$, so current assets $= 390$. Current ratio $= \\dfrac{390}{250} = 1.56$; acid test $= \\dfrac{390 - 160}{250} = 0.92$.",
+            "Option 2: current liabilities $= 250 - 120 = 130$. Current ratio $= \\dfrac{310}{130} \\approx 2.38$; acid test $= \\dfrac{90}{130} \\approx 0.69$. Interest: the loan costs $7\\% \\times 120{,}000 = 8{,}400$ dollars a year, against $11\\% \\times 120{,}000 = 13{,}200$ dollars on the overdraft, a saving of 4,800 dollars a year.",
+            "Plan. Option 1 for: it tackles the stock problem, lifting the acid test from 0.36 to 0.92, above the 0.8 average. Against: one-off; 9,000 dollars a year to hire a lift; fewer engines for spring refits. Option 2 for: the strongest current ratio, 2.38, and 4,800 dollars a year less interest. Against: the acid test stays at 0.69, below 0.8; six years of repayments. Limitations: one date at the season's end, an industry average that may include larger yards, no cash-flow forecast. (9–10 band: both options weighed with case figures and the data's limits.)",
+            "Paragraph (Option 2 against Option 1). Option 2 makes Tallis's current ratio look the strongest, rising from 1.24 to about 2.38, and it cuts interest by 4,800 dollars a year. But it leaves the real problem untouched: 220,000 dollars, about 71% of current assets, is still stock, so the acid test only reaches about 0.69, below the industry's 0.8. Option 1 turns idle assets into cash and lifts the acid test to 0.92, so Tallis could pay its creditors without waiting to sell timber and engines. However, the figures are for one date at the end of the boating season, when stock may be unusually high, so the gap may narrow by spring. (9–10 band: case figures integrated, argument substantiated, a limitation of the data explained.)"
+          ],
+          "answer": "Judgement: Tallis should choose Option 1. It is the only option that lifts the acid test above the industry average, from 0.36 to 0.92, against 0.69 for Option 2, and it fixes the cause of the weak liquidity, too much cash tied up in stock, without six years of loan repayments. The 9,000 dollars a year to hire a lift is a real cost, so the choice depends on the boat lift really being spare and on the engines not being needed for spring refits. Once Option 1 has brought in cash, Tallis could use some of it to cut the expensive overdraft and save interest, as long as the acid test stays above 0.8. (9–10 band: a justified recommendation that says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "choose Option 1: acid test rises to 0.92 (above the 0.8 average) against 0.69 for Option 2; fixes the stock problem without six years of repayments; depends on the lift being spare and the engines not being needed",
+            "requires": [
+              "Judgement",
+              "Option 1",
+              "acid test",
+              "0.92",
+              "0.69",
+              [
+                "depends",
+                "provided"
+              ]
+            ],
+            "forbids": [
+              "Tallis should choose Option 2",
+              "Option 2 lifts the acid test above"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Current ratio} = \\frac{\\text{current assets}}{\\text{current liabilities}} \\qquad \\text{Acid test (quick) ratio} = \\frac{\\text{current assets} - \\text{stock}}{\\text{current liabilities}} \\\\ \\text{current assets: cash, debtors, stock; current liabilities: debts due within 12 months; both on the formulae sheet}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To raise a liquidity ratio, bring cash in from outside the current assets without adding a current liability (sell an unused non-current asset, raise long-term finance, retain profit) or turn current liabilities into long-term debt. Swapping debtors for cash leaves the current ratio unchanged; selling stock at cost for cash raises only the acid test."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Rules of thumb: a current ratio of about 1.5–2 and an acid test of about 1 are often taken as comfortable, but they vary by industry. Businesses that sell stock for cash daily, such as supermarkets, run safely with lower ratios."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paying current liabilities from cash pushes a ratio away from 1 (up if above 1, down if below). A bigger overdraft or short-term loan, with the cash held, pulls it towards 1, never past it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Comment on liquidity: use both ratios, and explain the gap between them (stock ÷ current liabilities) with a figure from the case."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting a long-term loan in current liabilities, or a non-current asset in current assets. Only items due, or turning into cash, within 12 months count.",
+    "Claiming that debt factoring or chasing debtors raises the current ratio. Debtors and cash are both current assets, so swapping one for the other barely changes either ratio.",
+    "Suggesting a bigger overdraft or a short-term loan. It adds the same amount to both sides, so a ratio above 1 falls and one below 1 rises towards 1 but never past it."
+  ],
+  "examTips": [
+    "\"Calculate\" the current ratio (Paper 2, 2 marks): one mark for the working, one for the answer as a plain number, such as 1.25 or 1.25 : 1, never with % or a dollar sign. The acid test is often 1 mark with no working required.",
+    "\"Comment on\" liquidity (Paper 2, 2 marks): one mark for showing you understand liquidity, the second for depth, such as both ratios and the stock behind the gap between them. The May 2024 scheme gave nothing for ratios with no comment, or for a comment built on a miscalculated ratio.",
+    "\"Explain\" a strategy to improve liquidity (2 marks, or 3 + 3 for two): name it, say how it changes current assets or current liabilities, and use the case's figures. Schemes differ on debt factoring (May 2021 refused it as it doesn't move the ratios; May 2026 accepted it), so when a question names the ratios, pick a strategy that moves them."
+  ],
+  "readingMinutes": 32
+}

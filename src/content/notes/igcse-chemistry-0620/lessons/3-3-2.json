@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "3.3.2",
+  "slug": "solutions-titrations-formulae-and-yield",
+  "title": "Solutions, titrations, formulae and yield",
+  "level": "Core",
+  "topic": 3,
+  "summary": "[[concentration|Concentration]] tells you how much [[solute|solute]] is dissolved in a given volume of [[solution|solution]]. It is measured in $\\text{g/dm}^3$ or $\\text{mol/dm}^3$. Extended adds the calculations: concentrations and volumes, [[titration|titration]] results, empirical and molecular formulae, and [[percentage-yield|percentage yield]], composition and purity.",
+  "goals": [
+    {
+      "text": "Say what the concentration of a solution means, and give its two units, $\\text{g/dm}^3$ and $\\text{mol/dm}^3$.",
+      "bullets": [
+        "3.3.2-1"
+      ]
+    },
+    {
+      "text": "Calculate concentrations in $\\text{g/dm}^3$ and $\\text{mol/dm}^3$, and volumes of solutions, changing $\\text{cm}^3$ to $\\text{dm}^3$.",
+      "bullets": [
+        "3.3.2-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use titration results to work out an amount of solute, an unknown concentration or a volume of solution.",
+      "bullets": [
+        "3.3.2-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Work out empirical and molecular formulae from masses or percentages.",
+      "bullets": [
+        "3.3.2-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Calculate percentage yields, what percentage of a formula's mass comes from one kind of atom, and how pure a sample is.",
+      "bullets": [
+        "3.3.2-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "3.1",
+    "3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "concentration g/dm3 and mol/dm3",
+    "titration calculation",
+    "concordant titres",
+    "empirical formula calculation",
+    "molecular formula from Mr",
+    "percentage yield and purity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mr-ammonium-sulfate",
+      "prompt": "What is the [[relative-formula-mass|relative formula mass]] of ammonium sulfate, $\\ce{(NH4)2SO4}$?",
+      "hint": "The 2 after the bracket multiplies everything inside the bracket, and nothing outside it.",
+      "options": [
+        {
+          "text": "$132$",
+          "correct": true
+        },
+        {
+          "text": "$114$",
+          "correct": false
+        },
+        {
+          "text": "$228$",
+          "correct": false
+        },
+        {
+          "text": "$84$",
+          "correct": false
+        }
+      ],
+      "explain": "Two N, eight H, one S and four O: $2 \\times (14 + 4 \\times 1) + 32 + 4 \\times 16 = 132$. $114$ ignores the bracket, $228$ doubles the sulfate as well, and $84$ counts only one O. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2*(14 + 4*1) + 32 + 4*16"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-carbon-dioxide-proportion",
+      "prompt": "$12\\ \\text{g}$ of carbon burns completely to make $44\\ \\text{g}$ of carbon dioxide. What mass of carbon dioxide forms when $3.0\\ \\text{g}$ of carbon burns completely?",
+      "hint": "What fraction of $12\\ \\text{g}$ is $3.0\\ \\text{g}$?",
+      "options": [
+        {
+          "text": "$11\\ \\text{g}$",
+          "correct": true
+        },
+        {
+          "text": "$0.82\\ \\text{g}$",
+          "correct": false
+        },
+        {
+          "text": "$132\\ \\text{g}$",
+          "correct": false
+        },
+        {
+          "text": "$47\\ \\text{g}$",
+          "correct": false
+        }
+      ],
+      "explain": "$3.0\\ \\text{g}$ is a quarter of $12\\ \\text{g}$, so it makes a quarter of $44\\ \\text{g}$: $11\\ \\text{g}$. $0.82\\ \\text{g}$ turns the ratio upside down ($3.0 \\times \\frac{12}{44}$), $132\\ \\text{g}$ multiplies $3.0$ by $44$, and $47\\ \\text{g}$ adds them. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "3.0/12*44",
+        "unit": "g"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "concentration",
+      "heading": "Concentration of a solution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Orange squash tastes strong with a little water and weak with a lot. The amount of squash is the same. What changes is how much liquid it is spread through."
+        },
+        {
+          "type": "definition",
+          "term": "concentration",
+          "statement": "The [[concentration|concentration]] of a [[solution|solution]] is the amount of [[solute|solute]] dissolved in a given volume of the solution.",
+          "plain": "How much dissolved substance each bit of the liquid holds."
+        },
+        {
+          "type": "text",
+          "text": "Concentration can be measured in two units. In $\\text{g/dm}^3$, it is the mass of solute, in grams, in each $1\\ \\text{dm}^3$ of solution. In $\\text{mol/dm}^3$, it is the amount of solute, counted in the chemist's unit called the mol, in each $1\\ \\text{dm}^3$."
+        },
+        {
+          "type": "text",
+          "text": "A $\\text{dm}^3$ (cubic decimetre) is the same as a litre: $1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3$."
+        },
+        {
+          "type": "text",
+          "text": "A [[concentrated-solution|concentrated solution]] has a lot of solute in a given volume. A [[dilute-solution|dilute solution]] has only a little."
+        },
+        {
+          "type": "text",
+          "text": "Adding more [[solvent|solvent]], usually water, makes a solution more dilute. The solute is all still there, but it is spread through a bigger volume."
+        },
+        {
+          "type": "example",
+          "id": "ex-saline-poured",
+          "question": "A bottle of saline for rinsing contact lenses is labelled \"sodium chloride solution, $9\\ \\text{g/dm}^3$\". A student pours $100\\ \\text{cm}^3$ of it into a beaker. State the concentration of the solution in the beaker, and explain your answer.",
+          "steps": [
+            "Read the unit: $\\text{g/dm}^3$ means grams of solute in each $1\\ \\text{dm}^3$ of solution.",
+            "So every $1\\ \\text{dm}^3$ in the bottle holds $9\\ \\text{g}$ of dissolved sodium chloride.",
+            "Pouring takes water and sodium chloride out together. No water is added and no solute is removed from the part poured out."
+          ],
+          "answer": "The concentration in the beaker is still the same, $9\\ \\text{g/dm}^3$. Pouring out part of a solution takes solute and water in the same proportion. So each $1\\ \\text{dm}^3$ of the solution in the beaker would still hold $9\\ \\text{g}$ of sodium chloride.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "still 9 g/dm3; solute and water removed in the same proportion",
+            "requires": [
+              [
+                "still the same",
+                "unchanged"
+              ],
+              [
+                "same proportion"
+              ],
+              [
+                "sodium chloride"
+              ]
+            ],
+            "forbids": [
+              "concentration decreases",
+              "lower concentration",
+              "more dilute",
+              "0.9"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-copper-sulfate-water",
+          "prompt": "A student adds $50\\ \\text{cm}^3$ of water to $50\\ \\text{cm}^3$ of blue copper(II) sulfate solution and stirs. What happens to the dissolved copper(II) sulfate and to the solution?",
+          "hint": "Ask what the water adds to the beaker: solute, volume, or both?",
+          "options": [
+            {
+              "text": "same mass of copper(II) sulfate, more dilute solution",
+              "correct": true
+            },
+            {
+              "text": "same mass of copper(II) sulfate, same concentration",
+              "correct": false
+            },
+            {
+              "text": "less copper(II) sulfate, more dilute solution",
+              "correct": false
+            },
+            {
+              "text": "same mass of copper(II) sulfate, more concentrated solution",
+              "correct": false
+            }
+          ],
+          "explain": "Water adds volume but no solute. The same mass of copper(II) sulfate spreads through about twice the volume, so the solution is more dilute and paler blue. \"Less copper(II) sulfate\" is the tempting slip: water can't remove solute.",
+          "verify": {
+            "kind": "choice",
+            "truth": "same mass of copper(II) sulfate, more dilute solution"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sugar-most-concentrated",
+          "prompt": "Which sugar solution is the most concentrated?",
+          "hint": "Compare the mass of sugar each one would have in the same volume.",
+          "options": [
+            {
+              "text": "10 g of sugar in 250 cm³ of solution",
+              "correct": true
+            },
+            {
+              "text": "10 g of sugar in 500 cm³ of solution",
+              "correct": false
+            },
+            {
+              "text": "5 g of sugar in 250 cm³ of solution",
+              "correct": false
+            },
+            {
+              "text": "20 g of sugar in 1000 cm³ of solution",
+              "correct": false
+            }
+          ],
+          "explain": "In $1000\\ \\text{cm}^3$, the four would hold $40\\ \\text{g}$, $20\\ \\text{g}$, $20\\ \\text{g}$ and $20\\ \\text{g}$ of sugar. Picking $20\\ \\text{g}$ in $1000\\ \\text{cm}^3$ looks only at the biggest mass, not at the volume it is spread through.",
+          "verify": {
+            "kind": "choice",
+            "truth": "10 g of sugar in 250 cm³ of solution"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "Extended: the calculations below build on amounts in mol and $n = \\frac{m}{M}$.",
+          "lesson": "3.3.1"
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "To calculate a concentration in $\\text{mol/dm}^3$, you need the amount of solute in [[mole|moles]] and the volume of the solution in $\\text{dm}^3$."
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{concentration (mol/dm}^3\\text{)} = \\dfrac{\\text{amount of solute (mol)}}{\\text{volume of solution (dm}^3\\text{)}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Rearrange it to find the moles, $n = c \\times V$, or the volume, $V = \\frac{n}{c}$. Here $c$ is the concentration in $\\text{mol/dm}^3$, $n$ the amount in mol and $V$ the volume in $\\text{dm}^3$."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "The volume must be in $\\text{dm}^3$. To change $\\text{cm}^3$ into $\\text{dm}^3$, divide by 1000: $250\\ \\text{cm}^3 = 0.250\\ \\text{dm}^3$."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "For $\\text{g/dm}^3$, use the mass instead: concentration $=$ mass of solute (g) $\\div$ volume of solution ($\\text{dm}^3$). To change $\\text{mol/dm}^3$ into $\\text{g/dm}^3$, multiply by the [[molar-mass|molar mass]] in g/mol. To go back, divide by it."
+        },
+        {
+          "type": "example",
+          "id": "ex-sodium-carbonate-solution",
+          "level": "Extended",
+          "question": "A technician makes $250\\ \\text{cm}^3$ of sodium carbonate solution, $\\ce{Na2CO3(aq)}$, with a concentration of $0.150\\ \\text{mol/dm}^3$. Calculate the mass of sodium carbonate she must dissolve.",
+          "steps": [
+            "Change the volume to $\\text{dm}^3$: $\\frac{250}{1000} = 0.250\\ \\text{dm}^3$.",
+            "Moles of solute: $n = c \\times V = 0.150 \\times 0.250 = 0.0375$ mol.",
+            "$M_\\text{r}(\\ce{Na2CO3}) = 2 \\times 23 + 12 + 3 \\times 16 = 106$, so the molar mass is $106\\ \\text{g/mol}$.",
+            "Mass $= n \\times M = 0.0375 \\times 106 = 3.975\\ \\text{g}$, which is $3.98\\ \\text{g}$ to 3 significant figures."
+          ],
+          "answer": "$\\text{mass of sodium carbonate} \\approx 3.98\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.150*(250/1000)*(2*23 + 12 + 3*16)",
+            "sf": 3,
+            "unit": "g"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sea-water-solids",
+          "level": "Extended",
+          "question": "A student filters some sea water. She puts $40.0\\ \\text{cm}^3$ of the filtrate in a weighed evaporating basin and heats it until all the water has gone. The solid left has a mass of $1.42\\ \\text{g}$. Calculate the concentration of dissolved solids in the sea water, in $\\text{g/dm}^3$.",
+          "steps": [
+            "Filtering removed anything undissolved, so the solid left was all dissolved in the water.",
+            "Change the volume to $\\text{dm}^3$: $\\frac{40.0}{1000} = 0.0400\\ \\text{dm}^3$.",
+            "Concentration $= \\frac{1.42}{0.0400} = 35.5\\ \\text{g/dm}^3$.",
+            "Sense check: $1000\\ \\text{cm}^3$ is 25 times $40.0\\ \\text{cm}^3$, and $25 \\times 1.42 = 35.5$."
+          ],
+          "answer": "$\\text{concentration} = 35.5\\ \\text{g/dm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1.42/(40.0/1000)",
+            "unit": "g/dm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-magnesium-sulfate-concentration",
+          "level": "Extended",
+          "prompt": "$3.00\\ \\text{g}$ of magnesium sulfate, $\\ce{MgSO4}$, is dissolved in water to make $125\\ \\text{cm}^3$ of solution. What is the concentration in $\\text{mol/dm}^3$?",
+          "hint": "Find the moles of solute and the volume in $\\text{dm}^3$, then divide.",
+          "options": [
+            {
+              "text": "$0.200\\ \\text{mol/dm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$0.000200\\ \\text{mol/dm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$24.0\\ \\text{mol/dm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$0.00313\\ \\text{mol/dm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "$M_\\text{r} = 24 + 32 + 4 \\times 16 = 120$, so $n = \\frac{3.00}{120} = 0.0250$ mol, and $c = \\frac{0.0250}{0.125} = 0.200\\ \\text{mol/dm}^3$. Dividing by 125 instead of $0.125$ gives $0.000200$. $24.0$ is the concentration in $\\text{g/dm}^3$, and $0.00313$ multiplies by the volume.",
+          "verify": {
+            "kind": "exact",
+            "truth": "3.00/(24 + 32 + 4*16)/(125/1000)",
+            "unit": "mol/dm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sodium-hydroxide-g-to-mol",
+          "level": "Extended",
+          "prompt": "A solution of sodium hydroxide, $\\ce{NaOH}$, has a concentration of $6.00\\ \\text{g/dm}^3$. What is its concentration in $\\text{mol/dm}^3$? Give your answer to 3 significant figures.",
+          "hint": "Each $\\text{dm}^3$ holds $6.00\\ \\text{g}$. Turn that mass into moles.",
+          "answer": {
+            "value": 0.15,
+            "tolerance": 0
+          },
+          "explain": "$M_\\text{r}(\\ce{NaOH}) = 23 + 16 + 1 = 40$, so $\\frac{6.00}{40} = 0.150\\ \\text{mol/dm}^3$. Multiplying by 40 instead gives $240$, a far too concentrated solution.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6.00/(23 + 16 + 1)",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "titrations",
+      "heading": "Titration calculations",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[titration|titration]] finds exactly what volume of one solution reacts with a measured volume of another. A pipette puts, say, $25.0\\ \\text{cm}^3$ of one solution into a conical flask with a few drops of indicator."
+        },
+        {
+          "type": "text",
+          "text": "A burette then adds the other solution until the indicator just changes colour: the [[end-point|end-point]]. The volume added is the titre: final burette reading minus initial reading."
+        },
+        {
+          "type": "text",
+          "text": "Read the burette to the nearest $0.05\\ \\text{cm}^3$, so every reading has 2 decimal places and ends in 0 or 5. The first, rough titre usually overshoots the end-point."
+        },
+        {
+          "type": "text",
+          "text": "Repeat until you have concordant titres: results within $0.20\\ \\text{cm}^3$ of each other. The mean titre is the average of the concordant titres only."
+        },
+        {
+          "type": "text",
+          "text": "1. Moles of the solution you know: $n = c \\times V$, with $V$ in $\\text{dm}^3$."
+        },
+        {
+          "type": "text",
+          "text": "2. Use the mole ratio from the balanced equation to find the moles of the other substance."
+        },
+        {
+          "type": "text",
+          "text": "3. Concentration of the other solution: $c = \\frac{n}{V}$. Or, if you need its volume, $V = \\frac{n}{c}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-potassium-hydroxide-titration",
+          "question": "A student titrates $25.0\\ \\text{cm}^3$ of potassium hydroxide solution with $0.120\\ \\text{mol/dm}^3$ nitric acid: $\\ce{KOH(aq) + HNO3(aq) -> KNO3(aq) + H2O(l)}$. Her titres are: rough $21.30\\ \\text{cm}^3$, then $20.60\\ \\text{cm}^3$, $20.95\\ \\text{cm}^3$ and $20.70\\ \\text{cm}^3$. Calculate the concentration of the potassium hydroxide in $\\text{mol/dm}^3$.",
+          "steps": [
+            "Concordant titres: $20.60$ and $20.70$ differ by $0.10\\ \\text{cm}^3$. $20.95$ is $0.25$ above $20.70$, so leave it out, with the rough titre.",
+            "Mean titre $= \\frac{20.60 + 20.70}{2} = 20.65\\ \\text{cm}^3$.",
+            "Moles of nitric acid $= 0.120 \\times \\frac{20.65}{1000} = 0.002478$ mol.",
+            "The ratio is 1 : 1, so $0.002478$ mol of potassium hydroxide was in the flask.",
+            "Concentration $= \\frac{0.002478}{0.0250} = 0.09912$, which is $0.0991\\ \\text{mol/dm}^3$ to 3 significant figures."
+          ],
+          "answer": "$\\text{concentration} \\approx 0.0991\\ \\text{mol/dm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "0.120*((20.60 + 20.70)/2/1000)/(25.0/1000)",
+            "sf": 3,
+            "unit": "mol/dm^3"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sodium-carbonate-acid-volume",
+          "question": "Sodium carbonate solution reacts with hydrochloric acid: $\\ce{Na2CO3(aq) + 2HCl(aq) -> 2NaCl(aq) + H2O(l) + CO2(g)}$. What volume of $0.150\\ \\text{mol/dm}^3$ hydrochloric acid reacts exactly with $25.0\\ \\text{cm}^3$ of $0.0900\\ \\text{mol/dm}^3$ sodium carbonate solution?",
+          "steps": [
+            "Moles of sodium carbonate $= 0.0900 \\times \\frac{25.0}{1000} = 0.00225$ mol.",
+            "1 mol of $\\ce{Na2CO3}$ reacts with 2 mol of $\\ce{HCl}$, so moles of acid $= 2 \\times 0.00225 = 0.00450$ mol.",
+            "Volume of acid $= \\frac{n}{c} = \\frac{0.00450}{0.150} = 0.0300\\ \\text{dm}^3$.",
+            "Change to $\\text{cm}^3$: $0.0300 \\times 1000 = 30.0\\ \\text{cm}^3$."
+          ],
+          "answer": "$\\text{volume of acid} = 30.0\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2*0.0900*(25.0/1000)/0.150*1000",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the moles of the unknown by the titre. Divide by the unknown solution's own volume: here the $25.0\\ \\text{cm}^3$ in the flask, or $0.0250\\ \\text{dm}^3$."
+        },
+        {
+          "type": "examTip",
+          "text": "In Paper 5 and 6 results tables, give every burette reading the same number of decimal places: 2 is best, such as $0.00$ and $23.45$, and 1 is accepted if you use it for every reading."
+        },
+        {
+          "type": "check",
+          "id": "check-mean-titre",
+          "prompt": "A student's titres are: rough $24.30\\ \\text{cm}^3$, then $23.85\\ \\text{cm}^3$, $23.40\\ \\text{cm}^3$ and $23.50\\ \\text{cm}^3$. What mean titre should she use?",
+          "hint": "Decide which titres are concordant before you average anything.",
+          "options": [
+            {
+              "text": "$23.45\\ \\text{cm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$23.58\\ \\text{cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$23.76\\ \\text{cm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "Only $23.40$ and $23.50$ are within $0.20\\ \\text{cm}^3$ of each other, so the mean is $\\frac{23.40 + 23.50}{2} = 23.45\\ \\text{cm}^3$. Averaging the three accurate runs gives $23.58$, but $23.85$ is $0.35$ above $23.50$. Including the rough titre too gives $23.76$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(23.40 + 23.50)/2",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-limewater-titration",
+          "prompt": "$25.0\\ \\text{cm}^3$ of limewater, calcium hydroxide solution, needs a mean titre of $21.25\\ \\text{cm}^3$ of $0.0400\\ \\text{mol/dm}^3$ hydrochloric acid: $\\ce{Ca(OH)2(aq) + 2HCl(aq) -> CaCl2(aq) + 2H2O(l)}$. What is the concentration of the calcium hydroxide?",
+          "hint": "Work out the moles of acid first, then use the mole ratio.",
+          "options": [
+            {
+              "text": "$0.0170\\ \\text{mol/dm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$0.0340\\ \\text{mol/dm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$0.0680\\ \\text{mol/dm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$1.70 \\times 10^{-5}\\ \\text{mol/dm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "Acid: $0.0400 \\times 0.02125 = 0.000850$ mol. The ratio is 2 : 1, so $0.000425$ mol of $\\ce{Ca(OH)2}$, and $\\frac{0.000425}{0.0250} = 0.0170\\ \\text{mol/dm}^3$. $0.0340$ ignores the ratio, $0.0680$ doubles instead of halving, and $1.70 \\times 10^{-5}$ divides by $25.0$, not $0.0250$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "0.0400*(21.25/1000)/2/(25.0/1000)",
+            "unit": "mol/dm^3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "formulae",
+      "heading": "Percentage composition, empirical and molecular formulae",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A formula tells you which [[element|elements]] are in a [[compound|compound]] and how many atoms of each. From it you can work out what share of the compound's mass each element provides."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage of an element by mass} = \\dfrac{\\text{number of its atoms in the formula} \\times A_\\text{r}}{M_\\text{r}\\text{ of the compound}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This is the [[percentage-composition-by-mass|percentage composition by mass]]. $A_\\text{r}$ is the element's [[relative-atomic-mass|relative atomic mass]] and $M_\\text{r}$ the compound's relative formula mass."
+        },
+        {
+          "type": "example",
+          "id": "ex-ammonium-nitrate-nitrogen",
+          "question": "Ammonium nitrate, $\\ce{NH4NO3}$, is used as a fertiliser. Calculate the percentage by mass of nitrogen in ammonium nitrate.",
+          "steps": [
+            "$M_\\text{r} = 14 + 4 \\times 1 + 14 + 3 \\times 16 = 80$.",
+            "The formula has two nitrogen atoms, so nitrogen provides $2 \\times 14 = 28$.",
+            "Percentage $= \\frac{28}{80} \\times 100 = 35.0\\%$."
+          ],
+          "answer": "$\\text{percentage of nitrogen} = 35.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2*14/(14 + 4*1 + 14 + 3*16)*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-water-in-hydrated-copper-sulfate",
+          "prompt": "What is the percentage by mass of water in hydrated copper(II) sulfate, $\\ce{CuSO4.5H2O}$?",
+          "hint": "Find the $M_\\text{r}$ of the whole hydrated formula first.",
+          "options": [
+            {
+              "text": "$36.0\\%$",
+              "correct": true
+            },
+            {
+              "text": "$56.3\\%$",
+              "correct": false
+            },
+            {
+              "text": "$7.20\\%$",
+              "correct": false
+            },
+            {
+              "text": "$64.0\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "$M_\\text{r} = 64 + 32 + 4 \\times 16 + 5 \\times 18 = 250$, and the water provides $5 \\times 18 = 90$, so $\\frac{90}{250} \\times 100 = 36.0\\%$. $56.3\\%$ divides by 160, leaving the water out of $M_\\text{r}$. $7.20\\%$ counts one water, and $64.0\\%$ is the $\\ce{CuSO4}$ part.",
+          "verify": {
+            "kind": "exact",
+            "truth": "5*(2*1 + 16)/(64 + 32 + 4*16 + 5*(2*1 + 16))*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Working backwards, from masses or percentages to a formula, gives the [[empirical-formula|empirical formula]]: the simplest whole-number ratio of atoms of each element in the compound."
+        },
+        {
+          "type": "text",
+          "text": "1. Write down the mass, or the percentage, of each element."
+        },
+        {
+          "type": "text",
+          "text": "2. Divide each one by the element's $A_\\text{r}$. This gives the moles of atoms."
+        },
+        {
+          "type": "text",
+          "text": "3. Divide every answer by the smallest one."
+        },
+        {
+          "type": "text",
+          "text": "4. If a ratio ends in about .5, multiply them all by 2. If it ends in about .33 or .67, multiply them all by 3, and for about .25 or .75, by 4."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-oxide-empirical",
+          "question": "A student heats $2.24\\ \\text{g}$ of iron powder in air until its mass stops changing. The iron oxide formed has a mass of $3.20\\ \\text{g}$. Calculate the empirical formula of the oxide.",
+          "steps": [
+            "The extra mass is oxygen: $3.20 - 2.24 = 0.96\\ \\text{g}$.",
+            "Moles of atoms: iron $\\frac{2.24}{56} = 0.0400$; oxygen $\\frac{0.96}{16} = 0.0600$.",
+            "Divide by the smaller, $0.0400$: iron 1, oxygen 1.5.",
+            "1.5 is not a whole number, so multiply both by 2: iron 2, oxygen 3."
+          ],
+          "answer": "$\\ce{Fe2O3}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "empirical_formula({\"Fe\": 2.24, \"O\": 3.20 - 2.24})"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the oxygen by 32, the $M_\\text{r}$ of $\\ce{O2}$. You are counting atoms in the compound, so divide by the $A_\\text{r}$, 16."
+        },
+        {
+          "type": "check",
+          "id": "check-black-iron-oxide",
+          "prompt": "A black oxide of iron contains $72.4\\%$ iron by mass. The rest is oxygen. What is its empirical formula?",
+          "hint": "Find the percentage of oxygen, then follow the four steps.",
+          "options": [
+            {
+              "text": "$\\ce{Fe3O4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{FeO}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Fe3O2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Fe4O3}$",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen is $100 - 72.4 = 27.6\\%$. Iron $\\frac{72.4}{56} = 1.293$, oxygen $\\frac{27.6}{16} = 1.725$, a ratio of 1 : 1.33. Multiply by 3 to get 3 : 4. $\\ce{FeO}$ rounds 1.33 down to 1. $\\ce{Fe3O2}$ divides oxygen by 32, and $\\ce{Fe4O3}$ divides each $A_\\text{r}$ by the percentage, upside down.",
+          "verify": {
+            "kind": "formula",
+            "truth": "empirical_formula({\"Fe\": 72.4, \"O\": 100 - 72.4})"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The same steps find the water in a [[hydrated|hydrated]] salt such as $\\ce{CuSO4.xH2O}$. Heat it until its mass stops changing. The mass lost is water: divide it by 18, the $M_\\text{r}$ of $\\ce{H2O}$. Divide the mass left by the $M_\\text{r}$ of the [[anhydrous|anhydrous]] salt. The ratio of the two gives $x$."
+        },
+        {
+          "type": "check",
+          "id": "check-cobalt-chloride-hydrate",
+          "prompt": "Pink hydrated cobalt(II) chloride, $\\ce{CoCl2.xH2O}$, is heated until its mass stops changing. $4.76\\ \\text{g}$ of the hydrated salt leaves $2.60\\ \\text{g}$ of blue anhydrous cobalt(II) chloride. What is the value of $x$?",
+          "hint": "Find the moles of water lost and the moles of anhydrous salt left, then compare them.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "Water lost $= 4.76 - 2.60 = 2.16\\ \\text{g}$, so $\\frac{2.16}{18} = 0.120$ mol. $M_\\text{r}(\\ce{CoCl2}) = 59 + 2 \\times 35.5 = 130$, so $\\frac{2.60}{130} = 0.0200$ mol. $\\frac{0.120}{0.0200} = 6$: $\\ce{CoCl2.6H2O}$. Dividing $4.76\\ \\text{g}$, the hydrated mass, by 130 gives $3.28$, not a whole number: a sign of a slip.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((4.76 - 2.60)/(2*1 + 16))/(2.60/(59 + 2*35.5))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The molecular formula gives the actual number of atoms of each element in one molecule. It is a whole-number multiple of the empirical formula."
+        },
+        {
+          "type": "text",
+          "text": "To find it, divide the compound's $M_\\text{r}$ by the $M_\\text{r}$ of the empirical formula. Then multiply every number in the empirical formula by the answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-dichloroethane-molecular",
+          "question": "A liquid used as a solvent contains $24.2\\%$ carbon, $4.0\\%$ hydrogen and $71.7\\%$ chlorine by mass. Its $M_\\text{r}$ is 99. Calculate its molecular formula.",
+          "steps": [
+            "Moles of atoms: carbon $\\frac{24.2}{12} = 2.017$; hydrogen $\\frac{4.0}{1} = 4.0$; chlorine $\\frac{71.7}{35.5} = 2.020$.",
+            "Divide by the smallest, $2.017$: carbon 1, hydrogen 1.98, chlorine 1.00. Within rounding, that is 1 : 2 : 1, so the empirical formula is $\\ce{CH2Cl}$.",
+            "$M_\\text{r}(\\ce{CH2Cl}) = 12 + 2 \\times 1 + 35.5 = 49.5$.",
+            "$\\frac{99}{49.5} = 2$, so double every number: $\\ce{C2H4Cl2}$."
+          ],
+          "answer": "$\\ce{C2H4Cl2}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 24.2, \"H\": 4.0, \"Cl\": 71.7}), 99)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yield-purity",
+      "heading": "Percentage yield and purity",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The balanced equation tells you the most product you could make: the theoretical mass. In practice you get less. Some reactant may not react, some product is lost when you filter or pour, and other reactions may use up reactants."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage yield} = \\dfrac{\\text{actual mass of product (g)}}{\\text{theoretical mass of product (g)}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This is the [[percentage-yield|percentage yield]]. Find the theoretical mass from the [[limiting-reactant|limiting reactant]], using moles and the mole ratio from the equation."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-sulfide-yield",
+          "question": "$4.20\\ \\text{g}$ of iron is heated with excess sulfur: $\\ce{Fe(s) + S(s) -> FeS(s)}$. The student obtains $6.27\\ \\text{g}$ of iron(II) sulfide. Calculate the percentage yield.",
+          "steps": [
+            "Sulfur is in excess, so iron decides the theoretical mass. Moles of iron $= \\frac{4.20}{56} = 0.0750$ mol.",
+            "The ratio is 1 : 1, so at most $0.0750$ mol of $\\ce{FeS}$ can form.",
+            "$M_\\text{r}(\\ce{FeS}) = 56 + 32 = 88$, so the theoretical mass is $0.0750 \\times 88 = 6.60\\ \\text{g}$.",
+            "Percentage yield $= \\frac{6.27}{6.60} \\times 100 = 95.0\\%$."
+          ],
+          "answer": "$\\text{percentage yield} = 95.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "6.27/(4.20/56*(56 + 32))*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the mass of product by the mass of reactant used. Percentage yield compares two masses of the same product: the mass you got and the mass the equation predicts."
+        },
+        {
+          "type": "check",
+          "id": "check-iron-hydroxide-yield",
+          "prompt": "A student heats $10.7\\ \\text{g}$ of iron(III) hydroxide: $\\ce{2Fe(OH)3(s) -> Fe2O3(s) + 3H2O(g)}$. She obtains $7.20\\ \\text{g}$ of iron(III) oxide. What is the percentage yield?",
+          "hint": "Find the theoretical mass of iron(III) oxide first, using the mole ratio.",
+          "options": [
+            {
+              "text": "$90.0\\%$",
+              "correct": true
+            },
+            {
+              "text": "$45.0\\%$",
+              "correct": false
+            },
+            {
+              "text": "$67.3\\%$",
+              "correct": false
+            },
+            {
+              "text": "$111\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "$M_\\text{r}(\\ce{Fe(OH)3}) = 56 + 3 \\times 17 = 107$, so $0.100$ mol. 2 mol give 1 mol of $\\ce{Fe2O3}$: $0.0500 \\times 160 = 8.00\\ \\text{g}$. Yield $= \\frac{7.20}{8.00} \\times 100 = 90.0\\%$. $45.0\\%$ ignores the 2 : 1 ratio, $67.3\\%$ divides by the reactant's mass, and $111\\%$ turns the fraction upside down.",
+          "verify": {
+            "kind": "exact",
+            "truth": "7.20/(10.7/(56 + 3*(16 + 1))/2*(2*56 + 3*16))*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Many samples are not pure. The [[percentage-purity|percentage purity]] tells you how much of a sample is the substance you want."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage purity} = \\dfrac{\\text{mass of pure substance in the sample (g)}}{\\text{total mass of the sample (g)}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In a practical, you can find the percentage of an insoluble solid in a mixture. Let the other substances dissolve or react, then filter, wash and dry the solid left. Weigh it, dry it again, and repeat until its mass stops changing."
+        },
+        {
+          "type": "example",
+          "id": "ex-limestone-purity",
+          "question": "A $2.50\\ \\text{g}$ sample of limestone reacts with excess hydrochloric acid: $\\ce{CaCO3(s) + 2HCl(aq) -> CaCl2(aq) + H2O(l) + CO2(g)}$. The impurities do not react. The gas collected is $480\\ \\text{cm}^3$ of carbon dioxide at [[room-temperature-and-pressure|room temperature and pressure]] (r.t.p.). Calculate the percentage purity of the calcium carbonate.",
+          "steps": [
+            "Moles of carbon dioxide $= \\frac{480}{24\\,000} = 0.0200$ mol, using $24\\,000\\ \\text{cm}^3$ per mole at r.t.p.",
+            "The ratio is 1 : 1, so the sample held $0.0200$ mol of $\\ce{CaCO3}$.",
+            "$M_\\text{r}(\\ce{CaCO3}) = 40 + 12 + 3 \\times 16 = 100$, so the mass of pure calcium carbonate is $0.0200 \\times 100 = 2.00\\ \\text{g}$.",
+            "Percentage purity $= \\frac{2.00}{2.50} \\times 100 = 80.0\\%$."
+          ],
+          "answer": "$\\text{percentage purity} = 80.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "480/24000*(40 + 12 + 3*16)/2.50*100",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "A percentage yield or purity over 100% means a slip. Check you haven't turned the fraction upside down. In a practical, the product may still be wet or impure."
+        },
+        {
+          "type": "check",
+          "id": "check-sodium-hydroxide-purity",
+          "prompt": "A $2.00\\ \\text{g}$ sample of impure sodium hydroxide is dissolved in water. A titration shows that the solution contains $0.0455$ mol of $\\ce{NaOH}$. What is the percentage purity of the sample? Give your answer to 3 significant figures.",
+          "hint": "Turn the moles of sodium hydroxide into a mass first.",
+          "answer": {
+            "value": 91,
+            "tolerance": 0
+          },
+          "explain": "$M_\\text{r}(\\ce{NaOH}) = 40$, so the mass of pure sodium hydroxide is $0.0455 \\times 40 = 1.82\\ \\text{g}$. Purity $= \\frac{1.82}{2.00} \\times 100 = 91.0\\%$. Dividing the moles by the mass instead gives $2.28\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.0455*(23 + 16 + 1)/2.00*100",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Concentration is the amount of solute dissolved in a given volume of solution. It can be measured in $\\text{g/dm}^3$ or $\\text{mol/dm}^3$, where $1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Adding more solvent makes a solution more dilute: the same amount of solute is spread through a bigger volume.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{concentration (mol/dm}^3\\text{)} = \\dfrac{\\text{amount of solute (mol)}}{\\text{volume of solution (dm}^3\\text{)}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Change $\\text{cm}^3$ to $\\text{dm}^3$ by dividing by 1000. Concentration in $\\text{g/dm}^3$ $=$ concentration in $\\text{mol/dm}^3$ $\\times$ molar mass in g/mol.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Titration: the mean titre uses only concordant titres (within $0.20\\ \\text{cm}^3$). Then find the moles of the solution you know (concentration $\\times$ volume in $\\text{dm}^3$), use the mole ratio, and divide the other substance's moles by its volume in $\\text{dm}^3$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Empirical formula: divide each element's mass or percentage by its $A_\\text{r}$, then by the smallest answer, and scale to whole numbers. Molecular formula: multiply the empirical formula by $M_\\text{r}$ of the compound $\\div$ $M_\\text{r}$ of the empirical formula.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Percentage yield $=$ actual mass of product $\\div$ theoretical mass of product $\\times 100$. Percentage purity $=$ mass of pure substance $\\div$ mass of sample $\\times 100$. Percentage of an element by mass $=$ (number of its atoms $\\times A_\\text{r}$) $\\div M_\\text{r}$ of the compound $\\times 100$.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking that adding water to a solution removes some of the solute. The solute is all still there; it is spread through a bigger volume, so the solution is more dilute.",
+    "Extended: dividing by a volume in $\\text{cm}^3$ in concentration $= n \\div V$. Change it to $\\text{dm}^3$ first: $25.0\\ \\text{cm}^3 = 0.0250\\ \\text{dm}^3$.",
+    "Extended: leaving out the mole ratio in a titration. If 1 mol of acid reacts with 2 mol of alkali, the moles of alkali are twice the moles of acid.",
+    "Extended: averaging every titre, including the rough one. The mean titre uses only concordant titres, within $0.20\\ \\text{cm}^3$ of each other.",
+    "Extended: stopping at a ratio such as 1 : 1.5 and putting a decimal in a formula. Multiply every number by 2 (by 3 for .33 or .67, by 4 for .25 or .75) to reach whole numbers."
+  ],
+  "examTips": [
+    "\"State\" the units of concentration with a short answer: $\\text{g/dm}^3$ or $\\text{mol/dm}^3$. Units such as g/mol or $\\text{dm}^3$ alone are not concentrations.",
+    "Extended: \"Calculate\" in a titration question: write the moles of the solution you know, the mole ratio, the moles of the other substance, then the answer with its unit. Each line can earn credit even if a later number slips.",
+    "Extended: set out an empirical formula as a table with one column per element: mass or percentage, $\\div A_\\text{r}$, $\\div$ smallest, whole-number ratio. Examiners can then follow every step."
+  ],
+  "readingMinutes": 31
+}

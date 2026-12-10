@@ -328,7 +328,7 @@ export function PaperBuilder({ banks, initialBank, existingTitles = [], exportMa
     if (!confirmedLarge && sheet.length >= LARGE_PDF_QUESTIONS) { setLargeExportPlacement(answerPlacement); return; }
     setLargeExportPlacement(null);
     const run = ++exportRunRef.current;
-    const properties = { bank, questionCount: sheet.length, content: "both", source: "builder" };
+    const properties = { bank, questionCount: sheet.length, content: "both", source: "builder", answerPlacement };
     setBusy("exporting"); setMessage({ kind: "info", text: `Preparing ${sheet.length} questions…` });
     trackProductEvent("pdf_export_attempt", properties);
     try {

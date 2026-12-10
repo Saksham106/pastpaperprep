@@ -112,7 +112,7 @@ describe("IB Maths AI course routes", () => {
     expect(hl["Partial fractions"]).toBeUndefined();
     // The extra labels have counts to show.
     const practice = lessonPractice(course, "4.11")!;
-    expect(practice.more).toEqual([{ name: "The t-test", counts: { base: expect.any(Number), extension: expect.any(Number) }, hrefs: { base: "/banks/ib-ai-sl?free=0&subtopic=The+t-test", extension: "/banks/ib-ai-hl?free=0&subtopic=The+t-test" } }]);
+    expect(practice.more).toEqual([{ name: "The t-test", counts: { base: expect.any(Number), extension: expect.any(Number) }, hrefs: { base: "/banks/ib-ai-sl?free=0&subtopic=The+t-test", extension: "/banks/ib-ai-hl?free=0&subtopic=The+t-test" }, free: { base: expect.any(Number), extension: expect.any(Number) } }]);
   });
 
   it("adds an Also line to the practise band for the subtopics a lesson also teaches", () => {

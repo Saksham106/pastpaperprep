@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { hasFreeTier } from "@/lib/access";
+import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import { matchesCourseRoute } from "@/lib/course-route";
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 import type { BankSlug } from "@/lib/banks";
@@ -17,8 +17,8 @@ import type { ViewLevel } from "./types";
 
 const VIEWS: ViewLevel[] = ["base", "extension"];
 
-/** Lessons with no bank practice on purpose: IB Biology's skills lessons (no bank label fits). Any other gap fails. */
-const UNPRACTISED: Record<string, string[]> = { "ib-biology": ["5.1", "5.2", "5.3", "5.4"], "ib-economics": ["1.4", "5.1", "5.2", "5.3", "5.4"], "ib-computer-science": ["6.18", "9.1", "9.2"] };
+/** Lessons with no bank practice on purpose: skills lessons such as IB Biology's and IGCSE Biology's practical skills (no bank label fits); BM Hofstede and exam skills. Any other gap fails. */
+const UNPRACTISED: Record<string, string[]> = { "ib-biology": ["5.1", "5.2", "5.3", "5.4"], "ib-economics": ["1.4", "5.1", "5.2", "5.3", "5.4"], "ib-computer-science": ["6.18", "9.1", "9.2"], "igcse-biology-0610": ["22.1", "22.2", "22.3", "22.4", "22.5"], "ib-business-management": ["6.11", "7.1", "7.2", "7.3", "7.4"] };
 
 /** The generated public index (what the explorer loads in the browser), converted the way the client does. */
 function loadIndex(bank: string) {
@@ -41,7 +41,7 @@ describe.each(COURSES.filter((course) => course.practice.kind === "bank-subtopic
       expect(lessonPractice(course, item), item).toBeUndefined();
     }
     const questions = Object.fromEntries(await Promise.all(levels.map(async (level) => [level, await loadBankQuestions(course.banks[level] as BankSlug)] as const)));
-    const fresh = buildSubtopicPractice(course, course.items, questions, (bank) => hasFreeTier(bank as BankSlug));
+    const fresh = buildSubtopicPractice(course, course.items, questions, (bank) => hasFreeTier(bank as BankSlug), (bank, id) => isPreviewQuestion(bank as BankSlug, id));
     expect(file, `src/data/notes-practice/${slug}.json is stale; run npm run generate:notes-practice`).toEqual(fresh);
   });
 
@@ -49,6 +49,12 @@ describe.each(COURSES.filter((course) => course.practice.kind === "bank-subtopic
     expect(Object.fromEntries(levels.map((level) => [level, file.banks[level].slug]))).toEqual(course.banks);
     expect(Object.keys(file.subtopics)).toEqual(practiceLabels(course.items));
     for (const [label, counts] of Object.entries(file.subtopics)) expect(Math.max(...Object.values(counts)), label).toBeGreaterThan(0);
+  });
+
+  it("counts each set's free-year questions within it, and each label's bank topic for the free alternative", () => {
+    expect(Object.keys(file.free)).toEqual(Object.keys(file.subtopics));
+    for (const [label, counts] of Object.entries(file.free)) for (const level of levels) expect(counts[level], `${label} ${level}`).toBeLessThanOrEqual(file.subtopics[label][level]);
+    expect(Object.keys(file.freeTopics).sort()).toEqual([...new Set(Object.values(file.parents))].sort());
   });
 
   for (const view of VIEWS) {

@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.11",
+  "slug": "investment-profit-and-cash-flow-dealing-with-cash-flow-problems",
+  "title": "Investment, profit and cash flow; dealing with cash-flow problems",
+  "level": "SL",
+  "topic": 3,
+  "summary": "An [[investment|investment]] uses cash now and adds [[profit|profit]] only later, so even a profitable business can run short of cash. When it does, there are three fixes: cut or delay cash outflows, bring cash inflows in sooner, or arrange additional finance.",
+  "goals": [
+    {
+      "text": "Explain why an investment affects profit and [[cash-flow|cash flow]] differently, in the year it is made and over its life.",
+      "bullets": [
+        "3.7.3"
+      ]
+    },
+    {
+      "text": "Explain how profit and cash flow limit how much a business can invest.",
+      "bullets": [
+        "3.7.3"
+      ]
+    },
+    {
+      "text": "Identify the cause of a cash-flow problem from a case or a [[cash-flow-forecast|cash-flow forecast]].",
+      "bullets": [
+        "3.7.4"
+      ]
+    },
+    {
+      "text": "Explain ways to reduce cash outflows and improve cash inflows, including [[debt-factoring|debt factoring]], and recalculate a forecast after one.",
+      "bullets": [
+        "3.7.4"
+      ]
+    },
+    {
+      "text": "Evaluate additional finance and recommend a strategy that fits the cause, the cost and the timing.",
+      "bullets": [
+        "3.7.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.1",
+    "3.2",
+    "3.5",
+    "3.8",
+    "3.10"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "how to solve cash flow problems",
+    "improve cash flow",
+    "debt factoring",
+    "investment profit and cash flow",
+    "causes of cash flow problems",
+    "reduce cash outflows"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-closing-balance",
+      "prompt": "On 1 March a shop has 2,300 dollars in the bank. In March its cash inflows are 6,450 dollars and its cash outflows are 7,180 dollars. What is its closing balance at the end of March, in dollars?",
+      "hint": "Work out [[net-cash-flow|net cash flow]] first.",
+      "answer": {
+        "value": 1570,
+        "tolerance": 0
+      },
+      "explain": "Net cash flow $= 6450 - 7180 = -730$, so the closing balance is $2300 - 730 = 1570$ dollars. Revise it in {{lesson:3.10}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2300 + 6450 - 7180",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-capex",
+      "prompt": "Which of these is [[capital-expenditure|capital expenditure]] for a bus company?",
+      "hint": "Ask whether the spending buys something the company keeps and uses for years.",
+      "options": [
+        {
+          "text": "buying a new bus",
+          "correct": true
+        },
+        {
+          "text": "repairing a bus engine",
+          "correct": false
+        },
+        {
+          "text": "paying the drivers' wages",
+          "correct": false
+        },
+        {
+          "text": "buying diesel for the buses",
+          "correct": false
+        }
+      ],
+      "explain": "A new bus is a non-current asset used for years, so buying it is capital expenditure. Repairs, wages and fuel are day-to-day running costs. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "buying a new bus"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-internal-source",
+      "prompt": "Which of these is an internal source of finance?",
+      "hint": "Ask whether the money comes from inside the business or from someone outside it.",
+      "options": [
+        {
+          "text": "retained profit",
+          "correct": true
+        },
+        {
+          "text": "an overdraft",
+          "correct": false
+        },
+        {
+          "text": "trade credit",
+          "correct": false
+        },
+        {
+          "text": "a business angel",
+          "correct": false
+        }
+      ],
+      "explain": "[[retained-profit|Retained profit]] is profit the business keeps from its own trading. A bank, a supplier and an angel investor are all outside the business. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "retained profit"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "investment-profit-cash",
+      "heading": "Investment, profit and cash flow",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tidewell Laundry washes table linen for restaurants. It buys a large industrial washer to take on more contracts. The washer will raise profit, yet in the year it is bought the bank balance falls sharply."
+        },
+        {
+          "type": "definition",
+          "term": "investment",
+          "statement": "Spending now on [[non-current-assets|non-current assets]] or projects, such as new machinery or a new branch, to earn returns over future years. The cash is paid out before the extra profit and cash come back.",
+          "plain": "Paying out cash today so that the business earns more in later years."
+        },
+        {
+          "type": "text",
+          "text": "An investment paid in cash is one large outflow in the year it is made. Profit is treated differently: only a share of the asset's cost is charged against each year's profit, spread over its working life. The returns then add to profit and cash over the following years."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you calculate that yearly share of the cost, called depreciation.",
+          "lesson": "3.6"
+        },
+        {
+          "type": "example",
+          "id": "ex-tidewell-profit-cash",
+          "question": "At the start of year 1, Tidewell pays 24,000 dollars in cash for a washer that will last four years. The washer brings in extra cash of 9,000 dollars a year after its running costs, and all customers pay within the year. Tidewell charges 6,000 dollars of the washer's cost against each year's profit. Calculate, in dollars, the washer's effect on Tidewell's profit in year 1, P, and the net cash flow from the washer in year 1, N. [4]",
+          "steps": [
+            "Profit counts the year's extra earnings minus the share of the washer's cost charged to year 1: $P = 9000 - 6000 = \\$3{,}000$.",
+            "Cash counts the whole price, because all 24,000 dollars leaves the bank in year 1: $N = 9000 - 24000 = -\\$15{,}000$."
+          ],
+          "answer": "$P = 3000, \\; N = -15000$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'P': 9000 - 6000, 'N': 9000 - 24000}"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Over the washer's four years (brackets mean negative):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r|r} \\text{Tidewell's washer (\\$)} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} & \\text{Year 4} & \\text{Total} \\\\ \\hline \\text{Effect on profit} & 3{,}000 & 3{,}000 & 3{,}000 & 3{,}000 & 12{,}000 \\\\ \\text{Net cash flow} & (15{,}000) & 9{,}000 & 9{,}000 & 9{,}000 & 12{,}000 \\\\ \\text{Cumulative net cash flow} & (15{,}000) & (6{,}000) & 3{,}000 & 12{,}000 & \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Profit is spread evenly, but cumulative cash is negative until year 3. Over the whole life both total 12,000 dollars here, because customers pay within the year and the washer ends up worth nothing, so only the timing differs. The time the cash takes to come back is the payback period ({{lesson:3.12}})."
+        },
+        {
+          "type": "text",
+          "text": "The link also runs the other way. Profit pays for investment through [[retained-profit|retained profit]], but only once it has become cash. If Tidewell made 40,000 dollars of profit last year but restaurants still owe it 25,000 dollars, that part of the profit is not yet in the bank to spend."
+        },
+        {
+          "type": "text",
+          "text": "A business short of cash may have to postpone a profitable investment, or borrow for it."
+        },
+        {
+          "type": "check",
+          "id": "check-sorrel-cumulative",
+          "prompt": "Sorrel Kitchens, a catering firm, buys a delivery van for 30,000 dollars in cash at the start of year 1. What is the cumulative net cash flow from the van by the end of year 2, in dollars? Use a minus sign if it is negative. $\\begin{array}{l|r|r|r} \\text{Sorrel's van (\\$)} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} \\\\ \\hline \\text{Extra cash from new contracts, after running costs} & 8{,}000 & 11{,}000 & 13{,}000 \\\\ \\text{Share of the van's cost charged against profit} & 5{,}000 & 5{,}000 & 5{,}000 \\end{array}$",
+          "hint": "Start from the cash paid for the van, then add each year's cash.",
+          "answer": {
+            "value": -11000,
+            "tolerance": 0
+          },
+          "explain": "Cash: $-30000 + 8000 + 11000 = -11000$ dollars. The 5,000 dollar charges move no cash, so leave them out. Adding the two years' profits instead, $3000 + 6000$, gives 9,000; forgetting the van's price gives 19,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-30000 + 8000 + 11000",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brava-two-marks",
+          "prompt": "Brava Gym spends 60,000 dollars of cash on new rowing machines in January. Which answer earns both marks for \"Explain one impact of this investment on Brava's cash flow\" [2]?",
+          "hint": "A 2-mark explain needs the impact and the case behind it.",
+          "options": [
+            {
+              "text": "Outflows rise by 60,000 dollars in January, before new members pay",
+              "correct": true
+            },
+            {
+              "text": "Profit falls by 60,000 dollars, so cash falls by the same amount",
+              "correct": false
+            },
+            {
+              "text": "Inflows rise at once, as the machines attract new members",
+              "correct": false
+            },
+            {
+              "text": "Cash flow worsens, as equipment is a cost to the business",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the outflow, its size and month, and why it matters for Brava. Only a share of the machines' cost is charged against profit; members bring cash later, not at once; the last answer has no case detail, so it earns at most 1 mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Outflows rise by 60,000 dollars in January, before new members pay"
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "heading": "Causes of cash-flow problems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Brindle Toys sells toys to shops. It makes a profit every year, yet every autumn its bank balance goes negative."
+        },
+        {
+          "type": "text",
+          "text": "A cash-flow problem means a business may not have enough cash to pay its bills when they are due. Every cause does one of two things: cash comes in too little or too late, or cash goes out too much or too soon."
+        },
+        {
+          "type": "text",
+          "text": "Cash in too little or too late. Falling sales or prices; customers given too long to pay, or paying late (poor credit control); seasonal demand, when most cash arrives in a few months of the year."
+        },
+        {
+          "type": "text",
+          "text": "Cash out too much or too soon. Rising costs, including higher interest on an [[overdraft|overdraft]] or variable-rate loan when interest rates rise; paying suppliers too quickly; holding too much stock; a large investment paid in cash; and overtrading, when a business grows so fast that it pays for stock and wages long before customers pay."
+        },
+        {
+          "type": "example",
+          "id": "ex-brindle-causes",
+          "question": "Brindle buys most of its stock in August and September for the Christmas season. To win orders, it now gives shops 60 days to pay instead of 30. State two possible causes of Brindle's cash-flow problem. [2]",
+          "steps": [
+            "One mark for each of two different causes."
+          ],
+          "answer": "Seasonal demand: Brindle pays for most of its stock in August and September, months before shops pay for their Christmas orders [1]. Customers taking longer to pay: shops now have 60 days instead of 30, so cash from each sale arrives later [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "seasonal demand (stock paid for in August and September before Christmas orders are paid); customers given 60 days instead of 30, so cash arrives later",
+            "requires": [
+              [
+                "seasonal"
+              ],
+              [
+                "August and September"
+              ],
+              [
+                "60 days"
+              ],
+              [
+                "arrives later",
+                "longer to pay"
+              ]
+            ],
+            "forbids": [
+              "sales are falling",
+              "shops pay sooner"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, debtor days and creditor days measure how quickly customers pay and how quickly a business pays its suppliers.",
+          "lesson": "3.9"
+        },
+        {
+          "type": "check",
+          "id": "check-pell-cause",
+          "prompt": "Pell Office Supplies sells only on credit. Using its forecast (brackets mean negative), which is the main cause of its worsening cash flow? $\\begin{array}{l|r|r|r} \\text{All figures in \\$} & \\text{Jan} & \\text{Feb} & \\text{Mar} \\\\ \\hline \\text{Credit sales made} & 20{,}000 & 22{,}000 & 24{,}000 \\\\ \\text{Cash received from debtors} & 19{,}000 & 17{,}500 & 16{,}000 \\\\ \\text{Total cash outflows} & 18{,}500 & 18{,}500 & 18{,}500 \\\\ \\text{Net cash flow} & 500 & (1{,}000) & (2{,}500) \\end{array}$",
+          "hint": "Compare how each row changes from January to March.",
+          "options": [
+            {
+              "text": "customers taking longer to pay",
+              "correct": true
+            },
+            {
+              "text": "a fall in the number of sales",
+              "correct": false
+            },
+            {
+              "text": "a rise in the business's costs",
+              "correct": false
+            },
+            {
+              "text": "paying its suppliers too quickly",
+              "correct": false
+            }
+          ],
+          "explain": "Credit sales rise every month, yet cash received from [[debtors|debtors]] falls from 19,000 to 16,000 dollars, so customers are paying more slowly. Sales are rising, and total outflows stay at 18,500 dollars, so neither costs nor supplier payments have grown.",
+          "verify": {
+            "kind": "choice",
+            "truth": "customers taking longer to pay"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflows-outflows",
+      "heading": "Reducing outflows and improving inflows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Saltmarsh Signs makes shop signs. Its forecast shows the bank balance going negative in February and staying negative in March."
+        },
+        {
+          "type": "definition",
+          "term": "debt factoring",
+          "statement": "Selling the debts that customers (debtors) owe to a factoring company, which pays the business most or all of the money at once in return for a fee. Cash arrives sooner, but the business receives less than the full amount owed.",
+          "plain": "Getting paid now by a specialist firm for money customers will pay later, minus its fee."
+        },
+        {
+          "type": "text",
+          "text": "Ways to reduce or delay cash outflows:"
+        },
+        {
+          "type": "text",
+          "text": "1. Longer [[trade-credit|trade credit]]. Ask suppliers for more time to pay. It suits a business with a good record with its suppliers, but they may refuse, and the bill still has to be paid later."
+        },
+        {
+          "type": "text",
+          "text": "2. Cheaper suppliers. Switching helps only if the new supplier charges less or gives longer credit. Quality and reliability may suffer."
+        },
+        {
+          "type": "text",
+          "text": "3. Postpone or cut spending. Delay an investment or cut marketing. Cash is saved now, but future sales and profit may fall."
+        },
+        {
+          "type": "text",
+          "text": "4. Lease instead of buying. [[leasing|Leasing]] replaces one large outflow with regular payments, but it usually costs more in total and the business doesn't own the asset."
+        },
+        {
+          "type": "text",
+          "text": "5. Hold less stock. Buy in smaller, more frequent orders. The business may run out, or lose discounts for buying in bulk."
+        },
+        {
+          "type": "text",
+          "text": "Ways to improve cash inflows:"
+        },
+        {
+          "type": "text",
+          "text": "1. Tighter credit control. Give customers less time to pay and chase late payers. Customers may switch to rivals that offer longer credit."
+        },
+        {
+          "type": "text",
+          "text": "2. Cash up front. Ask for deposits or payment in advance, or offer a small discount for paying early. A discount lowers the revenue from each sale."
+        },
+        {
+          "type": "text",
+          "text": "3. Debt factoring. It suits a business whose customers are reliable but slow to pay. The fee reduces profit, and customers now deal with the factor."
+        },
+        {
+          "type": "text",
+          "text": "4. Sell surplus stock. This turns stock into cash quickly, but often at a discount that cuts the profit margin."
+        },
+        {
+          "type": "text",
+          "text": "5. Change the price. A price rise brings in more cash only if sales fall by a smaller percentage than the price rises; a price cut helps only if sales rise by a larger percentage than the price falls."
+        },
+        {
+          "type": "example",
+          "id": "ex-saltmarsh-trade-credit",
+          "question": "Saltmarsh's figures for January to March: opening balance on 1 January, 1,200 dollars; wages and rent, 5,000 dollars a month; cash received from customers, 9,000 dollars in January, 8,400 in February and 10,500 in March; aluminium and paint bought, 4,800 dollars in January, 5,200 in February and 4,600 in March, each paid for in the month it is bought. Its supplier now agrees to 30 days' credit from 1 January, so each month's materials are paid for the following month (materials bought before January are already paid for). Calculate Saltmarsh's closing balance at the end of March with the new credit terms. [4]",
+          "steps": [
+            "Original forecast first. Outflows are materials plus 5,000 dollars: $9800$, $10200$ and $9600$. Closing balances: $1200 - 800 = 400$, then $400 - 1800 = -1400$, then $-1400 + 900 = -500$.",
+            "With 30 days' credit, January pays nothing for materials, February pays January's 4,800 dollars and March pays February's 5,200 dollars.",
+            "Work one month at a time and carry each closing balance forward: $\\begin{array}{l|r|r|r} \\text{All figures in \\$} & \\text{Jan} & \\text{Feb} & \\text{Mar} \\\\ \\hline \\text{Opening balance} & 1{,}200 & 5{,}200 & 3{,}800 \\\\ \\text{Cash from customers} & 9{,}000 & 8{,}400 & 10{,}500 \\\\ \\hline \\text{Materials} & 0 & 4{,}800 & 5{,}200 \\\\ \\text{Wages and rent} & 5{,}000 & 5{,}000 & 5{,}000 \\\\ \\text{Total cash outflows} & 5{,}000 & 9{,}800 & 10{,}200 \\\\ \\hline \\text{Net cash flow} & 4{,}000 & (1{,}400) & 300 \\\\ \\text{Closing balance} & 5{,}200 & 3{,}800 & 4{,}100 \\end{array}$",
+            "Check: the gain by March, $4100 - (-500) = 4600$, is March's materials bill, now owed to the supplier and due in April."
+          ],
+          "answer": "Closing balance at the end of March $= \\$4{,}100$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "1200 + (9000 + 8400 + 10500) - 3*5000 - (4800 + 5200)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-saltmarsh-credit-terms",
+          "question": "Saltmarsh gives shops 60 days to pay, while most rival sign makers give 30 days. Explain one method Saltmarsh could use to improve its cash inflows. [2]",
+          "steps": [
+            "One mark for a relevant method, one for applying it to Saltmarsh."
+          ],
+          "answer": "Saltmarsh could shorten the credit it gives shops from 60 days to 30 days [1]. Cash from each sign would then arrive about a month sooner, easing the shortfall in February and March, and shops are unlikely to switch because most rival sign makers already ask for payment within 30 days [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "shorten credit terms from 60 to 30 days; cash arrives a month sooner, easing February and March, and rivals already give 30 days",
+            "requires": [
+              [
+                "60 days"
+              ],
+              [
+                "30 days"
+              ],
+              [
+                "sooner"
+              ],
+              [
+                "February and March"
+              ],
+              [
+                "rival"
+              ]
+            ],
+            "forbids": [
+              "longer credit to shops",
+              "arrive later"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corvid-method",
+          "prompt": "Corvid Software writes booking systems for ferry companies, which pay 90 days after each system goes live. Its main cost is staff salaries; it holds no stock and buys little from suppliers. Which method would do most to improve Corvid's cash flow?",
+          "hint": "Find where Corvid's cash is held up, then pick the method that releases it.",
+          "options": [
+            {
+              "text": "selling its customers' debts to a factor",
+              "correct": true
+            },
+            {
+              "text": "asking its suppliers for longer credit",
+              "correct": false
+            },
+            {
+              "text": "selling off its surplus stock",
+              "correct": false
+            },
+            {
+              "text": "cutting the price of its systems",
+              "correct": false
+            }
+          ],
+          "explain": "Corvid's cash is tied up in 90-day debts, and factoring turns them into cash now, less a fee. It buys little from suppliers and holds no stock, so those methods barely help; a price cut still leaves the cash 90 days away.",
+          "verify": {
+            "kind": "choice",
+            "truth": "selling its customers' debts to a factor"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halden-target",
+          "prompt": "Halden Bakery's forecast for June: opening balance (1,300), total cash inflows 7,400 dollars and total cash outflows 8,900 dollars (brackets mean negative). By how much, in dollars, must Halden cut its June cash outflows to end June with a closing balance of zero?",
+          "hint": "Find the forecast closing balance first.",
+          "answer": {
+            "value": 2800,
+            "tolerance": 0
+          },
+          "explain": "Net cash flow $= 7400 - 8900 = -1500$, so the closing balance is $-1300 - 1500 = -2800$. Halden must cut outflows by 2,800 dollars. Fixing only the net cash flow gives 1,500; fixing only the opening balance gives 1,300.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-(-1300 + 7400 - 8900)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "additional-finance",
+      "heading": "Additional finance",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ostra Boat Repairs earns most of its cash in spring, when owners get their boats ready to sail. From November to February its balance is negative while wages and parts still have to be paid."
+        },
+        {
+          "type": "text",
+          "text": "Additional finance adds an inflow now, to cover the gap until trading cash catches up. It buys time but doesn't remove the cause."
+        },
+        {
+          "type": "text",
+          "text": "1. Overdraft. The business borrows only what it needs, up to a limit, and pays interest only on that. The rate is usually higher than a loan's, and the bank can cut the limit at short notice."
+        },
+        {
+          "type": "text",
+          "text": "2. Short-term loan. A fixed sum, repaid with interest within a year. The repayments become regular outflows, which can deepen a later gap."
+        },
+        {
+          "type": "text",
+          "text": "3. Owner's funds or new share capital. No repayments or interest. The owner risks personal savings, and new shareholders (in a company only) share control and profit."
+        },
+        {
+          "type": "text",
+          "text": "4. Selling assets. Selling an asset the business no longer needs raises cash once. Selling one it still uses and leasing it back frees cash, but adds lease payments."
+        },
+        {
+          "type": "text",
+          "text": "Match the finance to the gap: a gap of a few months suits [[short-term-finance|short-term finance]] ({{lesson:3.2}}), not a ten-year loan with years of interest."
+        },
+        {
+          "type": "example",
+          "id": "ex-ostra-loan",
+          "question": "Ostra's bank offers a loan of 9,000 dollars, received in October, at an interest rate of 8% a year charged on the full 9,000 dollars for six months. Ostra would repay the loan and the interest in six equal monthly instalments from November to April. Calculate, in dollars, the monthly repayment, R, and the total interest, I. [3]",
+          "steps": [
+            "Six months is half a year: $I = 9000 \\times \\frac{8}{100} \\times \\frac{6}{12} = 360$.",
+            "Total repaid $= 9000 + 360 = 9360$, so $R = 9360 \\div 6 = 1560$.",
+            "Each 1,560 dollars is a cash outflow from November to April, in the months Ostra is already short. Only the 360 dollars of interest reduces profit; repaying the 9,000 dollars borrowed is not a cost."
+          ],
+          "answer": "$R = 1560, \\; I = 360$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'R': (9000 + 9000*8/100*6/12)/6, 'I': 9000*8/100*6/12}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ostra-overdraft",
+          "question": "Ostra's lowest forecast closing balance is (7,600) in December, and the balance is positive again by March. Instead of the loan, the bank would give an overdraft limit of 8,000 dollars at 14% a year, charged only on the amount overdrawn. Explain one advantage and one disadvantage for Ostra of using the overdraft instead of the loan. [4]",
+          "steps": [
+            "Each side: the point, Ostra's figure, then the consequence. One mark for each sentence below.",
+            "The 14% rate is not a disadvantage here: 7,600 dollars overdrawn for all four months costs $7600 \\times \\frac{14}{100} \\times \\frac{4}{12} \\approx \\$355$, below the loan's 360 dollars."
+          ],
+          "answer": "Advantage. Ostra borrows only what it needs each month, up to its low of 7,600 dollars in December, and pays interest only on the amount overdrawn [1]. It has no fixed repayments of 1,560 dollars a month from November, when its cash is already short, and it pays nothing once the balance turns positive by March [1]. Disadvantage. The 8,000 dollar limit leaves Ostra only 400 dollars of headroom above its forecast low of 7,600 dollars in December [1]. If a boat owner pays late or parts cost more than forecast, Ostra would go over the limit, and the bank can also cut the limit at short notice, so Ostra could be unable to pay wages in its worst month [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: borrows only what it needs up to 7,600 dollars and avoids fixed 1,560 dollar repayments in the short months; disadvantage: the 8,000 dollar limit leaves only 400 dollars of headroom over the December low, and the bank can cut it at short notice",
+            "requires": [
+              [
+                "Advantage"
+              ],
+              [
+                "7,600 dollars"
+              ],
+              [
+                "only what it needs"
+              ],
+              [
+                "1,560 dollars"
+              ],
+              [
+                "Disadvantage"
+              ],
+              [
+                "400 dollars"
+              ],
+              [
+                "short notice"
+              ]
+            ],
+            "forbids": [
+              "interest-free",
+              "never has to be repaid",
+              "costs more in total"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-darrow-interest",
+          "prompt": "Darrow Tools borrows 15,000 dollars and repays it in 12 monthly instalments of 1,320 dollars each. By how much does the loan reduce Darrow's profit over the 12 months, in dollars?",
+          "hint": "Separate the part of the repayments that is a cost from the part that returns the money borrowed.",
+          "answer": {
+            "value": 840,
+            "tolerance": 0
+          },
+          "explain": "Total repaid $= 12 \\times 1320 = 15840$. Only the interest, $15840 - 15000 = 840$ dollars, is a cost. Counting every repayment as a cost gives 15,840; one instalment gives 1,320.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12*1320 - 15000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-juniper-rate",
+          "prompt": "Juniper Bike Hire takes a six-month bank loan to cover the gap before its summer season. Interest is charged on the full sum borrowed for the six months. An extract from its forecast: $\\begin{array}{l|r|r} \\text{All figures in \\$} & \\text{Jan} & \\text{Feb to Jul, each month} \\\\ \\hline \\text{Bank loan received} & 7{,}500 & \\\\ \\text{Loan repayment with interest} & & 1{,}315 \\end{array}$ What annual interest rate is Juniper paying, in %? Give your answer to 1 decimal place.",
+          "hint": "Split the repayments into the sum borrowed and the interest, then compare the interest with the sum borrowed.",
+          "answer": {
+            "value": 10.4,
+            "tolerance": 0
+          },
+          "explain": "Total repaid $= 6 \\times 1315 = 7890$, so the interest is $7890 - 7500 = 390$ dollars. That is $390 \\div 7500 \\times 100 = 5.2\\%$ for six months, so $10.4\\%$ a year. Stopping at six months gives 5.2%; dividing the interest by the 7,890 dollars repaid gives about 4.9%, or 9.9% a year.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(6*1315 - 7500)/7500*100*12/6",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. The cause. A one-off dip can be bridged with finance; a gap that recurs needs lower outflows or faster inflows as well."
+        },
+        {
+          "type": "text",
+          "text": "2. Timing and certainty. Will the cash arrive before the month the balance turns negative, and how sure is it?"
+        },
+        {
+          "type": "text",
+          "text": "3. Cost. Fees, discounts and interest all cut profit. Compare them in dollars, not percentages."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders, ethics and the long term. Paying a small supplier late protects your cash but hurts theirs, and every forecast figure is an estimate."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A decision tree ({{lesson:6.5}}) compares options with uncertain outcomes, such as how many customers will take a discount. STEEPLE ({{lesson:6.1}}) flags outside changes, such as a rise in interest rates, that could reopen the gap."
+        },
+        {
+          "type": "text",
+          "text": "It is early April. Kestrel Joinery fits kitchens in new flats for property developers, who pay 90 days after each kitchen is installed. Its lowest forecast closing balance is (14,000) in May, but its overdraft limit is 5,000 dollars, so it needs 9,000 dollars more by May. Developers already owe it 40,000 dollars, due in June and July."
+        },
+        {
+          "type": "check",
+          "id": "check-kestrel-cost",
+          "prompt": "Kestrel has two options. A: factor its 40,000 dollars of current debts for a fee of 4%. B: give developers a 3% discount for paying within 10 days, on 70,000 dollars of kitchens to be installed from April to June. If every developer takes the discount, how many dollars more does Option B cost than Option A? Use a minus sign if B costs less.",
+          "hint": "Work out each cost in dollars before comparing.",
+          "explain": "A's fee is $0.04 \\times 40000 = 1600$ dollars; B's discounts are $0.03 \\times 70000 = 2100$ dollars, so B costs 500 dollars more despite its lower rate. Applying B's 3% to the 40,000 dollars of debts gives 1,200 and an answer of $-400$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.03*70000 - 0.04*40000",
+            "dp": 0,
+            "signed": true
+          },
+          "answer": {
+            "value": 500,
+            "tolerance": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-kestrel-recommend",
+          "question": "Recommend whether Kestrel should choose Option A or Option B to solve its cash-flow problem. [10]",
+          "steps": [
+            "Plan. A: cash in April and certain; fee 1,600 dollars, or 400 dollars if only 10,000 dollars of debts are factored; June and July inflows fall. B: a lasting fix that shortens the cycle, but take-up is unknown and cash arrives only as kitchens are installed; 2,100 dollars a quarter if all accept. Limitation: a forecast. Decision: A.",
+            "Evaluation paragraph. Option A closes the May gap with certainty. Factoring all 40,000 dollars of debts would bring 38,400 dollars in April, far more than the 9,000 dollars needed, so Kestrel could factor just 10,000 dollars and receive 9,600 dollars for a fee of 400 dollars. But those debts would have paid Kestrel in June and July, so it is a one-off fix, and developers may dislike dealing with a factor. Option B tackles the cause, since prompt payers shorten Kestrel's [[working-capital-cycle|working capital cycle]] every quarter, but it costs 2,100 dollars a quarter if all accept. Its cash comes only as kitchens are installed, and take-up is unknown, so little may arrive before the May low. The May figure is itself a forecast: one late payment would widen the gap. (9–10 band: both options weighed with the case's figures, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Kestrel should choose Option A, factoring only enough debt to cover the 9,000 dollar gap, because the cash arrives in April with certainty and at a known cost of about 400 dollars. Option B loses for now because its cash depends on developers accepting the discount and may come too late for May, though Kestrel could offer it once the shortfall has passed, to shorten its cycle for good. (9–10 band: a justified recommendation that says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "choose Option A, factoring only enough debt to cover the 9,000 dollar gap, because the cash is certain and arrives in April; Option B is uncertain and may be too late for May",
+            "requires": [
+              "Conclusion",
+              [
+                "choose Option A"
+              ],
+              [
+                "9,000 dollar"
+              ],
+              [
+                "April"
+              ],
+              [
+                "Option B loses"
+              ],
+              [
+                "May"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "choose Option B",
+              "Option A loses"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Three ways to solve a cash-flow problem: reduce or delay cash outflows (longer trade credit, cheaper suppliers, postponing spending, leasing, holding less stock); improve cash inflows (tighter credit control, deposits or early-payment discounts, debt factoring, selling surplus stock); or arrange additional finance (overdraft, short-term loan, owner's funds or share capital, selling assets).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An investment in a non-current asset paid in cash cuts cash by its full cost in the year it is bought, but cuts that year's profit only by the share of its cost charged to that year; its returns add to profit and cash over its working life.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Finance and trade credit buy time but don't remove the cause: a loan adds repayments and interest to later outflows, and trade credit moves the bill to a later month. Only the interest, not the repayment of the sum borrowed, reduces profit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Profit pays for investment only once it has become cash: profit still owed by debtors, or cash tied up in unsold stock, can't buy a machine.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"change suppliers\" with no reason. It helps cash flow only if the new supplier is cheaper or gives longer credit, so say which.",
+    "Using the business's name as the only application. Mark schemes want a fact or figure from the case, such as the month the balance turns negative or the credit period customers get.",
+    "Saying an investment improves cash flow because it raises profit. Paid in cash, the full cost leaves now; the returns come back over later years.",
+    "Mixing up the directions: trade credit delays an outflow, while debt factoring and tighter credit control bring an inflow forward. Name the forecast row that changes."
+  ],
+  "examTips": [
+    "\"State two causes\" of a cash-flow problem (Paper 1 section A, 2 marks): two different causes, one mark each; no explanation or application is needed.",
+    "\"Explain one method\" to solve a cash-flow problem (2 marks): one mark for a relevant method and one for explaining it with the business's facts, such as the credit period it gives customers.",
+    "\"Comment on\" an impact on cash flow (Paper 2, 2 marks): say whether cash flow improves or worsens, using the words cash flow, cash inflows or cash outflows, and link it to the case, such as a rise in interest on an overdraft.",
+    "\"Recommend\" a strategy (10 marks, Paper 1 or Paper 2 section B): weigh both options with the case's figures, choose one, and say why the other loses."
+  ],
+  "readingMinutes": 32
+}

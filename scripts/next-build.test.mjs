@@ -20,15 +20,17 @@ test("two full worker heaps plus the idle main process fit Vercel's 8 GB build m
 
 test("sums memory over the build's process tree only", () => {
   const ps = [
-    "  1     0  9000",
-    " 10     1  1024",
-    " 11    10  2048",
-    " 12    10  3072",
-    " 13    11   512",
-    " 99     1  8192",
+    "  1     0  9000 init",
+    " 10     1  1024 /usr/bin/node",
+    " 11    10  2048 node",
+    " 12    10  3072 next-server (v16)",
+    " 13    11   512 esbuild",
+    " 99     1  8192 other",
   ].join("\n");
-  expect(treeMemory(ps, 10)).toEqual({ totalMb: 7, largestMb: 3, processes: 4 });
-  expect(treeMemory(ps, 404)).toEqual({ totalMb: 0, largestMb: 0, processes: 0 });
+  expect(treeMemory(ps, 10)).toEqual({ totalMb: 7, largestMb: 3, processes: 4, detail: "3 next-server (v16), 2 node, 1 node, 1 esbuild" });
+  expect(treeMemory(ps, 404)).toEqual({ totalMb: 0, largestMb: 0, processes: 0, detail: "" });
+  // Older ps output without a command column still sums.
+  expect(treeMemory(" 10 1 1024\n 11 10 2048", 10)).toMatchObject({ totalMb: 3, processes: 2 });
 });
 
 test("fails only when a budget is set and the peak is over it", () => {

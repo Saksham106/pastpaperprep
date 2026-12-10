@@ -9,7 +9,6 @@ import { freeTierScope } from "@/lib/free-tier-scope";
 import { lastUpdated } from "@/lib/updates";
 import available from "@/data/explanations/available.json";
 import { COURSES, coursePath, isCourseVisible } from "@/lib/course-notes/course";
-import { NOTES_SUBJECTS } from "@/lib/revision-notes";
 import { GRADE_THRESHOLDS } from "@/lib/grade-thresholds";
 import { bankForSubjectSlug } from "@/lib/past-paper-catalog";
 import { getCatalogBank } from "@/lib/catalog";
@@ -45,10 +44,7 @@ export async function GET() {
       const none = partial.filter((bank) => explained(bank) === 0).map((bank) => qualifiedBankTitle(bank));
       return `Every question has a worked explanation, except in ${[...some, ...(none.length ? [`${none.join(", ")} (none yet)`] : [])].join("; ")}.`;
     })();
-  const notes = [
-    ...COURSES.filter(isCourseVisible).map((course) => `- [${course.name} course notes](${SITE_URL}${coursePath(course)}): ${course.lessons.length} lessons with worked examples and links to practice questions`),
-    ...NOTES_SUBJECTS.map((subject) => `- [${subject.name} revision notes](${SITE_URL}/revision-notes/${subject.subjectSlug}): ${subject.topics.length} topic summaries`),
-  ];
+  const notes = COURSES.filter(isCourseVisible).map((course) => `- [${course.name} course notes](${SITE_URL}${coursePath(course)}): ${course.lessons.length} lessons with worked examples and links to practice questions`);
   // Same syllabus guides the sitemap lists: one per bank with a landing manifest.
   const syllabusGuides = (await getLandingManifests()).flatMap(({ bankSlug }) => {
     const bank = getCatalogBank(bankSlug);

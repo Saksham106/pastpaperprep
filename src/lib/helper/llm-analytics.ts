@@ -41,6 +41,8 @@ export type HelperTraceMeta = {
   /** Files attached with the + button, and how many were PDFs (counts only, never names). */
   files?: number;
   pdfs?: number;
+  /** Visuals (show_artifact) sent with the reply: a whole-reply total, so it rides on the last round only. */
+  visuals?: number;
   bank?: string;
   refused?: boolean;
   navigated?: boolean;
@@ -147,6 +149,12 @@ export function buildGenerationProperties(
   return properties;
 }
 
+/** Whole-reply totals, sent once, on the reply's last round, so summing them over events counts each reply once. */
+export function replyTotalProperties(meta: HelperTraceMeta): Record<string, number> {
+  const visuals = meta.visuals;
+  return typeof visuals === "number" && Number.isInteger(visuals) && visuals > 0 && visuals <= 10 ? { visuals } : {};
+}
+
 /**
  * Best-effort: one batched POST for all rounds of a message. Never throws, no token means no-op. One consent lookup
  * per message, and only when the request's own browser has opted in. Linked to the account only when the browser's
@@ -172,11 +180,11 @@ export async function captureHelperGenerations(input: { userId: string | null; b
       distinct_id: distinctId,
       timestamp,
       // The account id rides on every reply; consent only adds the person profile (and email) via the distinct id.
-      // The text rides on the last round only: the whole exchange, once.
+      // The text and the whole-reply totals ride on the last round only: the whole exchange, once.
       properties: {
         ...buildGenerationProperties(traceId, round, input.rounds.length, input.meta, consented),
         ...(input.userId ? { user_id: input.userId } : {}),
-        ...(index === last ? conversationProperties(input.conversation) : {}),
+        ...(index === last ? { ...replyTotalProperties(input.meta), ...conversationProperties(input.conversation) } : {}),
       },
     }));
     const controller = new AbortController();

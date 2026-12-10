@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.13",
+  "slug": "net-present-value",
+  "title": "Net present value (HL)",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "[[net-present-value|Net present value (NPV)]] turns each year's forecast return into what it is worth today, using a [[discount-rate|discount rate]] and the discount table, then subtracts the cost. A positive NPV means the [[investment|investment]] beats that rate. Unlike payback and ARR, it values money by when it arrives.",
+  "goals": [
+    {
+      "text": "Explain why money received later is worth less today, and read discount factors from a discount table.",
+      "bullets": [
+        "3.8.3"
+      ]
+    },
+    {
+      "text": "Calculate present values and the NPV of an investment, starting from raw revenue and cost data when needed.",
+      "bullets": [
+        "3.8.3"
+      ]
+    },
+    {
+      "text": "Work backwards from a present value to a missing cash flow.",
+      "bullets": [
+        "3.8.3"
+      ]
+    },
+    {
+      "text": "Interpret an NPV and compare options using NPV alongside payback.",
+      "bullets": [
+        "3.8.3"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of NPV, and recommend an investment using it.",
+      "bullets": [
+        "3.8.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.10",
+    "3.11",
+    "3.12"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "net present value",
+    "NPV calculation",
+    "discount table",
+    "discounted cash flow",
+    "present value",
+    "time value of money"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-net-cash-flow",
+      "prompt": "In its first year, a new car-wash bay brings in 26,000 dollars of cash and its wages, water and power cost 9,500 dollars in cash. What is the bay's [[net-cash-flow|net cash flow]] for the year, in dollars?",
+      "hint": "Compare the cash coming in with the cash going out.",
+      "answer": {
+        "value": 16500,
+        "tolerance": 0
+      },
+      "explain": "Net cash flow = cash inflows − cash outflows $= 26000 - 9500 = 16500$ dollars. Revise it in {{lesson:3.10}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "26000 - 9500",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-payback",
+      "prompt": "A food truck costs 30,000 dollars and brings a net cash flow of 12,000 dollars a year. What is its [[payback-period|payback period]]?",
+      "hint": "Divide the cost by the yearly net cash flow, then turn the decimal part into months.",
+      "options": [
+        {
+          "text": "2 years and 6 months",
+          "correct": true
+        },
+        {
+          "text": "2 years and 5 months",
+          "correct": false
+        },
+        {
+          "text": "3 years",
+          "correct": false
+        }
+      ],
+      "explain": "$30000 \\div 12000 = 2.5$ years, and $0.5 \\times 12 = 6$ months. Reading 2.5 as 2 years 5 months mixes decimals with months; 3 years rounds to whole years. Revise it in {{lesson:3.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "2 years and 6 months"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-shared-weakness",
+      "prompt": "Which weakness do the payback period and the [[average-rate-of-return|average rate of return (ARR)]] share?",
+      "hint": "Think about when each method counts a dollar of return.",
+      "options": [
+        {
+          "text": "both ignore the time value of money",
+          "correct": true
+        },
+        {
+          "text": "both ignore returns after the cost is repaid",
+          "correct": false
+        },
+        {
+          "text": "both need a discount table",
+          "correct": false
+        },
+        {
+          "text": "both ignore the capital cost",
+          "correct": false
+        }
+      ],
+      "explain": "Both treat a dollar in year 5 like a dollar in year 1. Only payback ignores returns after the cost is repaid; neither uses a discount table, and both use the capital cost. Revise it in {{lesson:3.12}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "both ignore the time value of money"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "time-value",
+      "heading": "Money later is worth less",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Arlo, who owns Kestrel Coaches, is offered 10,000 dollars today or 10,000 dollars in three years' time. He should take the money today. Saved at 10% a year, it would grow to 13,310 dollars by year 3."
+        },
+        {
+          "type": "text",
+          "text": "That is the time value of money: a dollar today is worth more than a dollar later. You can invest it or earn interest on it now, prices may rise in the meantime, and money promised for later might never arrive."
+        },
+        {
+          "type": "text",
+          "text": "So a later return must be scaled down to compare it with a cost paid today. Its value today is its present value: the cash flow multiplied by a discount factor."
+        },
+        {
+          "type": "definition",
+          "term": "discount rate",
+          "statement": "The percentage rate used to convert future cash flows into their present values. A business usually sets it at the interest it pays to borrow or the return the money could earn elsewhere, and raises it for a riskier project.",
+          "plain": "The yearly return the business needs, used to shrink future money to what it is worth today."
+        },
+        {
+          "type": "text",
+          "text": "A discount factor is what 1 dollar received in a given year is worth today. At 10%, 1 dollar received in one year is worth 0.9091 dollars today, because $0.9091 \\times 1.10 \\approx 1$."
+        },
+        {
+          "type": "text",
+          "text": "You never work the factors out. When an NPV question is set, the paper prints a discount table with a column for each rate (4%, 6%, 8%, 10% and 20%) and a row for each year (1 to 10). Part of it:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Year} & 8\\% & 10\\% & 20\\% \\\\ \\hline 1 & 0.9259 & 0.9091 & 0.8333 \\\\ 2 & 0.8573 & 0.8264 & 0.6944 \\\\ 3 & 0.7938 & 0.7513 & 0.5787 \\\\ 4 & 0.7350 & 0.6830 & 0.4823 \\\\ 5 & 0.6806 & 0.6209 & 0.4019 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "To read it, find the column for the discount rate and the row for the year the cash arrives. Every factor is below 1, and it falls as you go down a column (later years) or across a row (higher rates)."
+        },
+        {
+          "type": "example",
+          "id": "ex-kestrel-pv",
+          "question": "A school will pay Kestrel Coaches 10,000 dollars at the end of year 3 for a trips contract. Using a discount rate of 10%, calculate the present value of this payment. [2]",
+          "steps": [
+            "Find the factor: 10% column, year 3 row, $0.7513$.",
+            "Present value = cash flow × discount factor $= 10000 \\times 0.7513 = \\$7{,}513$.",
+            "So 10,000 dollars in three years is worth 7,513 dollars today. At 20%, the factor is $0.5787$ and the same payment is worth only $\\$5{,}787$ today."
+          ],
+          "answer": "Present value $= \\$7{,}513$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "10000*0.7513",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The discount rate chosen matters as much as the cash flow. A higher rate, or a later year, gives a smaller present value."
+        },
+        {
+          "type": "check",
+          "id": "check-read-table",
+          "prompt": "Lune Opticians expects a new retinal camera to save it 25,000 dollars in year 4. Its discount rate is 8%. Using the discount table above, what is the present value of this saving?",
+          "hint": "Match the column to the rate and the row to the year, then multiply.",
+          "options": [
+            {
+              "text": "$\\$18{,}375$",
+              "correct": true
+            },
+            {
+              "text": "$\\$19{,}845$",
+              "correct": false
+            },
+            {
+              "text": "$\\$17{,}075$",
+              "correct": false
+            },
+            {
+              "text": "$\\$34{,}014$",
+              "correct": false
+            }
+          ],
+          "explain": "8% column, year 4: $25000 \\times 0.7350 = 18375$ dollars. The year 3 row gives 19,845; the 10% column gives 17,075; dividing by the factor instead of multiplying gives about 34,014, more than the saving itself.",
+          "verify": {
+            "kind": "money",
+            "truth": "25000*0.7350",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pv-change",
+          "prompt": "Kestrel Coaches expects a 10,000 dollar payment in year 3 and uses a 10% discount rate (factor 0.7513). Using the discount table above, which change would lower the payment's present value?",
+          "hint": "Read the factor for each change from the table and compare it with 0.7513.",
+          "options": [
+            {
+              "text": "the payment arriving in year 4, discounted at 8%",
+              "correct": true
+            },
+            {
+              "text": "the payment arriving in year 1, discounted at 20%",
+              "correct": false
+            },
+            {
+              "text": "the payment arriving in year 3, discounted at 8%",
+              "correct": false
+            },
+            {
+              "text": "the payment arriving in year 2, discounted at 10%",
+              "correct": false
+            }
+          ],
+          "explain": "Year 4 at 8% has a factor of 0.7350, below 0.7513, so the present value falls to 7,350 dollars: the later year outweighs the lower rate. Year 1 at 20% (0.8333) raises it, because a higher rate lowers the factor only for the same year. Year 3 at 8% (0.7938) raises it too: a lower rate means a larger factor. Year 2 at 10% (0.8264) raises it as well: an earlier payment is worth more today.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the payment arriving in year 4, discounted at 8%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculating-npv",
+      "heading": "Calculating NPV",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mina runs Corva Print, a printing firm. A digital press would cost 120,000 dollars now and bring extra net cash flows for four years. Is it worth buying?"
+        },
+        {
+          "type": "definition",
+          "term": "net present value (NPV)",
+          "statement": "The total of the present values of an investment's forecast returns minus its original cost, where each year's return is multiplied by the discount factor for that year. A positive NPV means the returns beat the discount rate used.",
+          "plain": "What an investment's future returns are worth today, minus what it costs today."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{NPV} = \\sum \\text{present values of returns} - \\text{original cost} \\\\ \\text{present value} = \\text{net cash flow in a year} \\times \\text{discount factor for that year and rate}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "The NPV formula is on the formulae sheet; the present-value line is the method behind it. The original cost is paid now (year 0, factor 1), so you subtract it in full."
+        },
+        {
+          "type": "text",
+          "text": "1. Find each year's net cash flow (returns minus running costs) if it isn't given."
+        },
+        {
+          "type": "text",
+          "text": "2. Multiply each year's net cash flow by its discount factor to get its present value. A later year with a negative net cash flow (say, a costly first year) is discounted too, giving a negative present value."
+        },
+        {
+          "type": "text",
+          "text": "3. Add the present values to get the total present value."
+        },
+        {
+          "type": "text",
+          "text": "4. Subtract the original cost. The answer is the NPV, in dollars."
+        },
+        {
+          "type": "example",
+          "id": "ex-corva-npv",
+          "question": "Corva Print's forecasts for the digital press are below. The press costs 120,000 dollars. Using a discount rate of 10%, calculate the NPV of the press over four years (show all your working). [4] $\\begin{array}{c|r|r} \\text{Year} & \\text{Extra revenue (\\$)} & \\text{Running costs (\\$)} \\\\ \\hline 1 & 52{,}000 & 18{,}000 \\\\ 2 & 60{,}000 & 20{,}000 \\\\ 3 & 64{,}000 & 21{,}000 \\\\ 4 & 58{,}000 & 22{,}000 \\end{array}$",
+          "steps": [
+            "Net cash flow each year = extra revenue − running costs: $52000 - 18000 = 34000$, then $40000$, $43000$ and $36000$.",
+            "Read the 10% column for years 1 to 4: $0.9091$, $0.8264$, $0.7513$, $0.6830$.",
+            "Multiply each net cash flow by its factor and add: $\\begin{array}{c|r|c|r} \\text{Year} & \\text{Net cash flow (\\$)} & \\text{Factor at 10\\%} & \\text{Present value (\\$)} \\\\ \\hline 1 & 34{,}000 & 0.9091 & 30{,}909.40 \\\\ 2 & 40{,}000 & 0.8264 & 33{,}056.00 \\\\ 3 & 43{,}000 & 0.7513 & 32{,}305.90 \\\\ 4 & 36{,}000 & 0.6830 & 24{,}588.00 \\\\ \\hline \\text{Total} & 153{,}000 & & 120{,}859.30 \\end{array}$",
+            "NPV = total present value − original cost $= 120859.30 - 120000 = \\$859.30$.",
+            "The total of the net cash flows, 153,000 dollars, is not used: once discounted, the four years are worth only 120,859.30 dollars today. The NPV is positive, so the press beats a 10% return, but only just."
+          ],
+          "answer": "NPV $= \\$859.30$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(52000-18000)*0.9091 + (60000-20000)*0.8264 + (64000-21000)*0.7513 + (58000-22000)*0.6830 - 120000",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sora-npv",
+          "prompt": "Sora Bakery is appraising a new oven. Fitting it closes the shop for three weeks, so year 1's net cash flow is negative. The forecasts are below (brackets mean negative; year 0 is the cost paid now). Using a discount rate of 8%, calculate the NPV of the oven, in dollars to 2 decimal places, with a minus sign if it is negative. $\\begin{array}{c|r} \\text{Year} & \\text{Net cash flow (\\$)} \\\\ \\hline 0 & (52{,}000) \\\\ 1 & (6{,}000) \\\\ 2 & 21{,}000 \\\\ 3 & 26{,}000 \\\\ 4 & 22{,}000 \\end{array}$",
+          "hint": "Discount years 1 to 4 with the 8% column, then deal with year 0.",
+          "answer": {
+            "value": -2743.3,
+            "tolerance": 0
+          },
+          "explain": "Present values: $-5555.40 + 18003.30 + 20638.80 + 16170.00 = 49256.70$; NPV $= 49256.70 - 52000 = -2743.30$ dollars. Year 1's outflow is discounted like any other year: counting it as a positive gives $+8{,}367.50$, and adding the undiscounted 6,000 to the cost gives $-3{,}187.90$. The 10% column gives $-5{,}540.40$; adding the cash flows without discounting gives $+11{,}000$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-6000*0.9259 + 21000*0.8573 + 26000*0.7938 + 22000*0.7350 - 52000",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-flow",
+          "prompt": "Part of Wren Cycles' completed NPV table, at a discount rate of 8%, is shown. Calculate the missing net cash flow X for year 3, in dollars. $\\begin{array}{c|r|c|r} \\text{Year} & \\text{Net cash flow (\\$)} & \\text{Factor} & \\text{Present value (\\$)} \\\\ \\hline 2 & 18{,}000 & 0.8573 & 15{,}431.40 \\\\ 3 & X & 0.7938 & 15{,}876.00 \\end{array}$",
+          "hint": "Write the present-value rule for year 3 and rearrange it.",
+          "answer": {
+            "value": 20000,
+            "tolerance": 0
+          },
+          "explain": "Present value = net cash flow × factor, so $X = 15876 \\div 0.7938 = 20000$ dollars. Multiplying instead, $15876 \\times 0.7938$, gives about 12,602, smaller than the present value, which can't be right.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15876/0.7938",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "When options cost the same, choose the higher NPV. Total returns can point the other way, because NPV counts early cash for more."
+        },
+        {
+          "type": "check",
+          "id": "check-peak-compare",
+          "prompt": "Bounceway Trampoline Park can spend 50,000 dollars on one of two options. Their net cash flows are below, and its discount rate is 10% (factors 0.9091, 0.8264, 0.7513 for years 1 to 3). On the NPV method, which option should it choose? $\\begin{array}{c|r|r} \\text{Year} & \\text{A: foam pit (\\$)} & \\text{B: ninja course (\\$)} \\\\ \\hline 1 & 30{,}000 & 5{,}000 \\\\ 2 & 20{,}000 & 25{,}000 \\\\ 3 & 10{,}000 & 34{,}000 \\end{array}$",
+          "hint": "Work out the NPV of each option from the same 50,000 dollar cost.",
+          "options": [
+            {
+              "text": "Option A, with an NPV of 1,314 dollars against 749.70 dollars",
+              "correct": true
+            },
+            {
+              "text": "Option B, with total returns of 64,000 dollars against 60,000 dollars",
+              "correct": false
+            },
+            {
+              "text": "Option B, with an NPV of 5,325.90 dollars against minus 1,842 dollars",
+              "correct": false
+            },
+            {
+              "text": "Option A, with a payback period of 2 years against 2 years 7.1 months",
+              "correct": false
+            }
+          ],
+          "explain": "A: $27273 + 16528 + 7513 - 50000 = 1314$. B: $4545.50 + 20660 + 25544.20 - 50000 = 749.70$ dollars. B's higher total returns come late, so they are worth less today. Using the factors in reverse order (year 3's for year 1) gives 5,325.90 and minus 1,842. The payback figures are true (B: $20{,}000 \\div 34{,}000 \\times 12 \\approx 7.1$ months of year 3) but don't answer an NPV question.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Option A, with an NPV of 1,314 dollars against 749.70 dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "using-npv",
+      "heading": "Using NPV to decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mina's bank wants to know what Corva's 859.30 dollar NPV means before it lends."
+        },
+        {
+          "type": "text",
+          "text": "Positive NPV. The returns, in today's money, more than cover the cost and earn more than the discount rate. On financial grounds the investment is worthwhile."
+        },
+        {
+          "type": "text",
+          "text": "Negative NPV. The returns don't earn the discount rate, so the money would do better elsewhere, for example repaying a loan at that rate."
+        },
+        {
+          "type": "text",
+          "text": "Comparing options. With options of similar cost, the higher NPV adds more value. An NPV is a sum in dollars, not a profit for any one year."
+        },
+        {
+          "type": "check",
+          "id": "check-corva-8",
+          "prompt": "Corva Print's bank offers a cheaper loan, so Mina reruns the appraisal of the press at a discount rate of 8%. Using the same net cash flows (34,000, 40,000, 43,000 and 36,000 dollars) and the 120,000 dollar cost, calculate the NPV, to the nearest dollar.",
+          "hint": "Same method, new column: multiply, add, then subtract the cost.",
+          "answer": {
+            "value": 6366,
+            "tolerance": 0
+          },
+          "explain": "$31480.60 + 34292.00 + 34133.40 + 26460.00 = 126366$, so NPV $= 126366 - 120000 = 6366$ dollars. Keeping the 10% factors gives 859.30; forgetting to subtract the cost gives 126,366.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "34000*0.9259 + 40000*0.8573 + 43000*0.7938 + 36000*0.7350 - 120000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two percentage points changed Corva's NPV from about 860 dollars to 6,366 dollars. At a rate just above 10% it would turn negative. That sensitivity is the method's main weakness."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of NPV. It allows for the time value of money, which payback and the average rate of return ([[average-rate-of-return|ARR]]) ignore. It counts every year's return, not just those up to the [[payback-period|payback period]]. It gives one dollar figure that is easy to compare across options, and a riskier project can be given a higher discount rate."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of NPV. The answer depends on the discount rate, and nobody knows future interest rates. Forecast returns several years ahead are uncertain. It is slower to work out than payback. It gives no percentage return, so it can't show which option earns more per dollar invested. Like the other methods, it ignores whether the business can afford the outlay and non-financial factors such as staff, customers and the environment."
+        },
+        {
+          "type": "example",
+          "id": "ex-corva-disadvantage",
+          "question": "Explain one disadvantage for Corva Print of using the NPV method to decide whether to buy the digital press. [2]",
+          "steps": [
+            "One mark for the limitation, one for applying it to Corva's figures."
+          ],
+          "answer": "The result depends heavily on the discount rate chosen [1]. Corva's NPV is only 859.30 dollars at 10% but 6,366 dollars at 8%, so if the interest on its loan rose a little above 10% the press would show a negative NPV and the decision to buy could be wrong [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NPV depends on the discount rate; Corva's NPV is 859.30 dollars at 10% but 6,366 at 8%, so a slightly higher rate makes it negative",
+            "requires": [
+              [
+                "discount rate"
+              ],
+              [
+                "859.30 dollars"
+              ],
+              [
+                "6,366 dollars"
+              ],
+              [
+                "negative"
+              ],
+              [
+                "above 10%"
+              ]
+            ],
+            "forbids": [
+              "ignores the time value of money",
+              "positive at any rate"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Papers often give NPV with payback and ask which option to choose. Use both methods and quote figures for each."
+        },
+        {
+          "type": "example",
+          "id": "ex-juno-choose",
+          "question": "Juno Kitchens, a catering firm, needs one new delivery van. Its appraisals are below. Using the table, explain whether Juno should choose the electric van or the diesel van. [2] $\\begin{array}{l|r|r} & \\text{Electric van} & \\text{Diesel van} \\\\ \\hline \\text{NPV at 8\\% (\\$)} & 7{,}420 & 4{,}860 \\\\ \\text{Payback period} & \\text{3 years 2 months} & \\text{2 years 5 months} \\end{array}$",
+          "steps": [
+            "One mark for using NPV with figures, one for using payback with figures."
+          ],
+          "answer": "On NPV, Juno should choose the electric van, because its NPV of 7,420 dollars is higher than the diesel van's 4,860 dollars, so it adds more value at an 8% rate [1]. On payback, the diesel van recovers its cost 9 months sooner (2 years 5 months against 3 years 2 months), which matters more if Juno is short of cash [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NPV favours the electric van (7,420 against 4,860 dollars); payback favours the diesel van, 9 months sooner",
+            "requires": [
+              [
+                "electric van"
+              ],
+              [
+                "7,420 dollars"
+              ],
+              [
+                "4,860 dollars"
+              ],
+              [
+                "diesel van recovers its cost",
+                "diesel van pays back"
+              ],
+              [
+                "9 months sooner"
+              ]
+            ],
+            "forbids": [
+              "diesel van has the higher NPV",
+              "electric van recovers its cost sooner",
+              "electric van pays back sooner"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ostra-marks",
+          "prompt": "Lune Opticians will fund its retinal camera with a variable-rate loan; at 8% the camera's NPV is 2,300 dollars. Which answer to \"Explain one disadvantage for Lune of using NPV\" earns both marks?",
+          "hint": "Look for a real limitation of NPV that is linked to the case's own figures.",
+          "options": [
+            {
+              "text": "Lune's 2,300 dollar NPV at 8% would turn negative at a high enough loan rate, so the decision rests on that rate.",
+              "correct": true
+            },
+            {
+              "text": "NPV ignores the time value of money, so the camera's later savings are counted at their full value.",
+              "correct": false
+            },
+            {
+              "text": "NPV depends on the discount rate chosen, and the right rate is hard to predict for any business.",
+              "correct": false
+            },
+            {
+              "text": "NPV counts only the savings up to the point the camera's cost is repaid, so later years are lost.",
+              "correct": false
+            }
+          ],
+          "explain": "The key names the limitation and applies it with Lune's rate and NPV. The generic discount-rate answer is right but unapplied, so it earns 1 mark at most. NPV is the method that does allow for the time value of money, and ignoring later years is payback's weakness.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Lune's 2,300 dollar NPV at 8% would turn negative at a high enough loan rate, so the decision rests on that rate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "NPV questions on Paper 2 end with a judgement: should the business invest, or which option should it choose? These points decide it."
+        },
+        {
+          "type": "text",
+          "text": "1. Size of the NPV against the cost. A small NPV on a large outlay leaves little room for error; compare the NPV with the amount invested."
+        },
+        {
+          "type": "text",
+          "text": "2. The discount rate. Is it the business's real cost of borrowing, and will rates rise? A higher rate shrinks the present value of every future return, the latest returns by the largest share."
+        },
+        {
+          "type": "text",
+          "text": "3. Reliability of the data. Returns five or ten years ahead are estimates. If the returns are uncertain, [[expected-value|expected values]] from a [[decision-tree|decision tree]] ({{lesson:6.5}}) can feed the NPV."
+        },
+        {
+          "type": "text",
+          "text": "4. Cash and finance. A positive NPV doesn't pay this year's bills: check the payback period and how the outlay is funded, for example its effect on [[gearing-ratio|gearing]]."
+        },
+        {
+          "type": "text",
+          "text": "5. Objectives, stakeholders and sustainability. A lower-NPV option may fit the business's aims better, or be the one its customers, staff or community will accept."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. STEEPLE ({{lesson:6.1}}) lists the external changes that could alter the forecasts, and force field analysis ({{lesson:6.8}}) weighs the non-financial arguments."
+        },
+        {
+          "type": "text",
+          "text": "Halden Ferries runs one ageing diesel ferry to an island. Its owners aim to cut emissions, and the island council backs the idea. Halden can buy an electric ferry or refit the old one, which would then last five more years. The electric ferry needs a loan that would raise its gearing to 64%. Its appraisals:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} & \\text{Electric ferry} & \\text{Refit of diesel ferry} \\\\ \\hline \\text{Cost now (\\$m)} & 2.4 & 0.6 \\\\ \\text{Net cash flow a year (\\$m)} & 0.42 \\text{ for 10 years} & 0.19 \\text{ for 5 years} \\\\ \\text{NPV at 10\\% (\\$m)} & 0.18 & 0.12 \\\\ \\text{Payback period} & \\text{about 5 years 9 months} & \\text{about 3 years 2 months} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-halden-flaw",
+          "prompt": "A student writes: \"Halden should buy the electric ferry because its NPV of 0.18 million dollars is higher than the refit's 0.12 million dollars.\" Using the table, which is the strongest criticism of this argument?",
+          "hint": "Look at what each NPV was earned from.",
+          "options": [
+            {
+              "text": "it ignores that the refit earns its NPV from a quarter of the outlay",
+              "correct": true
+            },
+            {
+              "text": "it should compare total returns, since discounting hides the real cash",
+              "correct": false
+            },
+            {
+              "text": "it misses that a positive NPV means a loss at the 10% discount rate",
+              "correct": false
+            },
+            {
+              "text": "it should rely on payback, since NPV ignores when the cash arrives",
+              "correct": false
+            }
+          ],
+          "explain": "NPV is a sum in dollars, not a rate: 0.12 million dollars on 0.6 million is 20% of the outlay, while 0.18 million on 2.4 million is 7.5%. Total returns ignore timing, a positive NPV means the returns beat 10%, and NPV is the method that does allow for timing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it ignores that the refit earns its NPV from a quarter of the outlay"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-halden-recommend",
+          "question": "Recommend whether Halden Ferries should buy the electric ferry or refit its diesel ferry. [10]",
+          "steps": [
+            "Plan. Electric for: higher NPV (0.18 against 0.12 million dollars), ten years of savings, meets the emissions aim and the council's wishes. Electric against: 2.4 million dollar loan, gearing 64%, payback about 5 years 9 months, thin NPV margin (7.5% of the cost). Refit for: 0.6 million dollars, payback about 3 years 2 months, NPV 20% of the cost. Refit against: only five years, then a new ferry is needed; diesel emissions. Limitation: ten-year forecasts and one discount rate.",
+            "Evaluation paragraph. On NPV the electric ferry adds more value: 0.18 million dollars at 10% against 0.12 million dollars, and its savings last ten years instead of five, after which the refit leaves Halden needing a new ferry anyway. But its margin is thin. The NPV is only 7.5% of the 2.4 million dollar cost, while the refit's is 20% of its cost, so a small rise in the discount rate or fewer passengers could make the electric ferry's NPV negative. The loan would also lift gearing to 64%, and the cost takes about 5 years 9 months to pay back, against about 3 years 2 months. Both NPVs rest on forecasts of fuel prices and passenger numbers up to ten years ahead. (9–10 band: both options weighed with the case's figures, plus a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Halden should buy the electric ferry, provided it can fix its loan at an interest rate of no more than 10%, the rate at which the NPV is positive. It has the higher NPV, earns for twice as long and meets the owners' emissions aim, which keeps the island council's support. The refit loses because it only delays the replacement by five years while keeping diesel costs and emissions; its quicker payback matters only if Halden can't raise the loan. (9–10 band: a clear judgement that says why the other option loses and what it depends on.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "buy the electric ferry if the loan rate can be fixed at no more than 10%: higher NPV, ten years, emissions aim; refit loses as it only delays replacement by five years",
+            "requires": [
+              "Conclusion",
+              "electric ferry",
+              [
+                "10%"
+              ],
+              [
+                "higher NPV"
+              ],
+              [
+                "five years"
+              ],
+              [
+                "emissions"
+              ],
+              [
+                "refit loses"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "the refit is the better option",
+              "negative NPV"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{NPV} = \\sum \\text{present values of returns} - \\text{original cost} \\\\ \\text{present value} = \\text{net cash flow in a year} \\times \\text{discount factor for that year and rate} \\\\ \\text{the original cost is paid now (year 0), so it is not discounted}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Positive NPV: the returns beat the discount rate used, so the investment is worthwhile on financial grounds. Negative NPV: they don't. Between options of similar cost, choose the higher NPV."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Discount table: the column is the discount rate, the row is the year the cash arrives. Each factor is what 1 dollar received that year is worth today, so a later year or a higher rate gives a smaller present value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NPV allows for the time value of money and counts every year's return, unlike payback and ARR. But it depends on the discount rate and forecasts, gives no percentage return to compare options of different cost, and ignores non-financial factors."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving the total present value as the answer. Subtract the original cost to reach the NPV.",
+    "Discounting the original cost. It is paid now, in year 0, so it is subtracted in full (factor 1).",
+    "Reading the wrong cell of the discount table. The column is the rate in the question, and year 1's factor goes with the first year's return.",
+    "Dividing the cash flow by the factor. Multiply: a present value is always closer to zero than the future cash flow.",
+    "Adding the undiscounted cash flows. That gives total returns, which treat a dollar in year 4 like a dollar today.",
+    "Calling the NPV a yearly profit. It is the value added in today's money over the whole life of the investment, after allowing for the discount rate."
+  ],
+  "examTips": [
+    "\"Complete the table\" and \"calculate the NPV\" (Paper 2): mark schemes usually give one mark for the correct total present value and one for the NPV. Show the subtraction when the question asks for working, and small rounding differences are accepted.",
+    "\"Explain one disadvantage\" of NPV (2 marks): name the limitation, such as the dependence on the discount rate, then apply it with the case's rate or NPV. A correct but generic point earns 1 mark.",
+    "\"Explain whether\" to choose an option using NPV and payback (2 marks): use both methods, with figures for both options. One method alone, or both without figures, earns 1 mark."
+  ],
+  "readingMinutes": 28
+}

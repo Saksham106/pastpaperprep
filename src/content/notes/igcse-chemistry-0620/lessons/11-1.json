@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "11.1",
+  "slug": "formulae-functional-groups-and-terminology",
+  "title": "Formulae, functional groups and terminology",
+  "level": "Core",
+  "topic": 11,
+  "summary": "Carbon forms millions of [[compound|compounds]], so chemists sort them into families. A [[displayed-formula|displayed formula]] shows every [[atom|atom]] and bond, a [[functional-group|functional group]] decides how a family reacts, and a [[general-formula|general formula]] gives every member's formula. Extended adds structural formulae and [[structural-isomer|structural isomers]].",
+  "goals": [
+    {
+      "text": "Draw the displayed formula of a [[molecule|molecule]], and read one to give its [[molecular-formula|molecular formula]].",
+      "bullets": [
+        "11.1-1"
+      ]
+    },
+    {
+      "text": "Pick out the functional group in a molecule, and explain why members of a [[homologous-series|homologous series]] react in similar ways.",
+      "bullets": [
+        "11.1-3",
+        "11.1-4"
+      ]
+    },
+    {
+      "text": "Use the general formulae of [[alkane|alkanes]], [[alkene|alkenes]], [[alcohol|alcohols]] and [[carboxylic-acid|carboxylic acids]] in both directions.",
+      "bullets": [
+        "11.1-2"
+      ]
+    },
+    {
+      "text": "Decide whether a compound is [[saturated|saturated]] or [[unsaturated|unsaturated]] from its bonds or its formula.",
+      "bullets": [
+        "11.1-5",
+        "11.1-6"
+      ]
+    },
+    {
+      "text": "Describe the five features shared by every homologous series.",
+      "bullets": [
+        "11.1-9"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Write structural formulae, and recognise and write structural isomers.",
+      "bullets": [
+        "11.1-7",
+        "11.1-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.5",
+    "3.1",
+    "3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "displayed formula",
+    "general formula of alkanes",
+    "what is a homologous series",
+    "functional groups",
+    "saturated and unsaturated",
+    "structural isomers"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-carbon-oxygen",
+      "prompt": "A molecule contains one carbon atom and two oxygen atoms, bonded together. What kind of substance is it?",
+      "hint": "Ask how many different [[element|elements]] are in it, and whether they are chemically joined.",
+      "options": [
+        {
+          "text": "a compound",
+          "correct": true
+        },
+        {
+          "text": "a mixture",
+          "correct": false
+        },
+        {
+          "text": "an element",
+          "correct": false
+        }
+      ],
+      "explain": "Two different elements are chemically bonded, so it is a [[compound|compound]]. A mixture has substances that are not joined, and an [[element|element]] has one type of atom only. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a compound"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-co2-bonds",
+      "prompt": "Carbon dioxide is drawn as $\\ce{O=C=O}$. How many [[covalent-bond|covalent bonds]] does the carbon atom make?",
+      "hint": "Count each line as one bond.",
+      "options": [
+        {
+          "text": "$4$",
+          "correct": true
+        },
+        {
+          "text": "$2$",
+          "correct": false
+        },
+        {
+          "text": "$8$",
+          "correct": false
+        }
+      ],
+      "explain": "Each [[double-bond|double bond]] is two bonds, so carbon makes $2 + 2 = 4$. Counting each double bond once gives 2; 8 counts the shared electrons, not the bonds. Revise it in {{lesson:2.5}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2*2"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-model-formula",
+      "prompt": "A model of a molecule shows 2 C atoms, 4 H atoms and 2 O atoms. What is its molecular formula?",
+      "hint": "Write each symbol once, with the number of that atom after it.",
+      "options": [
+        {
+          "text": "$\\ce{C2H4O2}$",
+          "correct": true
+        },
+        {
+          "text": "$\\ce{CH2O}$",
+          "correct": false
+        },
+        {
+          "text": "$\\ce{C2H4O}$",
+          "correct": false
+        }
+      ],
+      "explain": "A molecular formula gives the actual number of each atom: $\\ce{C2H4O2}$. $\\ce{CH2O}$ divides every number by 2, which is not the molecule. $\\ce{C2H4O}$ misses an oxygen atom. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "formula",
+        "truth": "molecular_formula(empirical_formula({\"C\": 2*12, \"H\": 4*1, \"O\": 2*16}), 2*12 + 4*1 + 2*16)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "displayed",
+      "heading": "Displayed formulae",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Organic compounds are built on chains of carbon atoms. A [[displayed-formula|displayed formula]] shows every atom as its symbol and every [[covalent-bond|covalent bond]] as a line."
+        },
+        {
+          "type": "text",
+          "text": "Each atom makes a fixed number of bonds ({{lesson:2.5}}). Carbon makes 4 and oxygen makes 2. Hydrogen, chlorine and bromine make 1. A [[double-bond|double bond]] is drawn as two lines and counts as two bonds."
+        },
+        {
+          "type": "text",
+          "text": "A displayed formula shows which atom is joined to which, not the real shape. Turn part of the drawing round and it is still the same molecule."
+        },
+        {
+          "type": "figure",
+          "id": "11-1-ethanol-two-ways",
+          "alt": "Two displayed formulae of ethanol. Left: H, C, C, O, H in a straight line, with each carbon also bonded to one hydrogen above and one below. Right: the same molecule with the oxygen drawn above the second carbon and its hydrogen to the right of the oxygen. Both show 2 carbon, 6 hydrogen and 1 oxygen atoms joined in the same order.",
+          "caption": "Same atoms, joined in the same order: one molecule, two drawings."
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-propene",
+          "question": "Propene, $\\ce{C3H6}$, has a chain of three carbon atoms. The first two carbon atoms are joined by a double bond. Draw the displayed formula of propene, and describe how you drew it.",
+          "steps": [
+            "Draw the carbon chain first, with the double bond in place.",
+            "Count the bonds each carbon already has, then add hydrogen atoms until it has 4.",
+            "Check the total: $2 + 1 + 3 = 6$ hydrogen atoms, as in $\\ce{C3H6}$."
+          ],
+          "answer": "Draw three C atoms in a row. Join the first and second with a double bond (two lines) and the second and third with a single bond. The first carbon already has 2 bonds, so give it 2 H atoms. The middle carbon has 3 bonds, so give it 1 H atom. The end carbon has 1 bond, so give it 3 H atoms. Every carbon now has 4 bonds and every hydrogen has 1.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "C=C-C chain; first C 2 H, middle C 1 H, end C 3 H; every C has 4 bonds",
+            "requires": [
+              "double bond",
+              [
+                "first carbon already has 2 bonds",
+                "give it 2 H atoms"
+              ],
+              [
+                "middle carbon has 3 bonds",
+                "give it 1 H atom"
+              ],
+              [
+                "end carbon has 1 bond",
+                "give it 3 H atoms"
+              ],
+              "every carbon now has 4 bonds"
+            ],
+            "forbids": [
+              "5 bonds",
+              "only single bonds"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "11-1-propene",
+          "alt": "Displayed formula of propene. Three carbon atoms in a row. The first and second carbons are joined by a double bond, drawn as two lines; the second and third by a single bond. The first carbon has one hydrogen above and one below. The second carbon has one hydrogen above. The third carbon has hydrogens above, below and to the right.",
+          "caption": "The finished drawing: every carbon has four bonds."
+        },
+        {
+          "type": "text",
+          "text": "To read a displayed formula, count each type of atom. That gives the [[molecular-formula|molecular formula]]. In organic formulae, write C first, then H, then any other elements."
+        },
+        {
+          "type": "figure",
+          "id": "11-1-compound-q",
+          "alt": "Displayed formula of compound Q. From left to right: H bonded to O, the O bonded to four carbon atoms in a row, linked by single bonds. The first three carbons each have one hydrogen above and one below. The fourth carbon has an oxygen above it joined by a double bond, and a single bond to an oxygen on its right, which is bonded to a hydrogen."
+        },
+        {
+          "type": "example",
+          "id": "ex-formula-q",
+          "question": "The figure shows the displayed formula of compound Q. Deduce the molecular formula of Q.",
+          "steps": [
+            "Carbon: 4 atoms in the chain.",
+            "Hydrogen: 1 on the left oxygen, 2 on each of the first three carbons, 1 on the right oxygen. That is $1 + 6 + 1 = 8$.",
+            "Oxygen: one on the left, one double-bonded at the top and one on the right, so 3.",
+            "Check the bonds: every C has 4, every O has 2 and every H has 1."
+          ],
+          "answer": "$\\ce{C4H8O3}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 4*12, \"H\": (1 + 3*2 + 1)*1, \"O\": 3*16}), 4*12 + (1 + 3*2 + 1)*1 + 3*16)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-butene-hydrogens",
+          "prompt": "A molecule has a chain of four carbon atoms. The first and second carbon atoms are joined by a double bond, and the other carbon–carbon bonds are single. Every other bond is to a hydrogen atom. How many hydrogen atoms does the molecule have?",
+          "hint": "Work along the chain: count the bonds each carbon already has, then fill it up to 4.",
+          "options": [
+            {
+              "text": "$8$",
+              "correct": true
+            },
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$6$",
+              "correct": false
+            }
+          ],
+          "explain": "The four carbons need $2 + 1 + 2 + 3 = 8$ hydrogen atoms. 10 is the answer for a chain with only single bonds: it ignores the double bond. 6 takes two hydrogen atoms off each carbon of the double bond, but each loses only one.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(4-2) + (4-3) + (4-2) + (4-1)"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "11-1-dichloroethane-drawings",
+          "alt": "Three displayed formulae, W, X and Y, each with two carbon atoms joined by a single bond, four hydrogen atoms and two chlorine atoms. W: Cl, C, C, Cl in a straight line, with each carbon also bonded to one hydrogen above and one below. X: H, C, C, H in a line; the left carbon has a chlorine above and a hydrogen below, and the right carbon has a hydrogen above and a chlorine below. Y: H, C, C, H in a line; the left carbon has a chlorine above and a chlorine below, and the right carbon has a hydrogen above and a hydrogen below.",
+          "caption": "Drawings W, X and Y, used in the next check."
+        },
+        {
+          "type": "check",
+          "id": "check-same-compound",
+          "prompt": "Drawings W, X and Y each show 2 C, 4 H and 2 Cl atoms. Which two drawings show the same compound?",
+          "hint": "For each drawing, list the atoms bonded to each carbon atom.",
+          "options": [
+            {
+              "text": "W and X",
+              "correct": true
+            },
+            {
+              "text": "X and Y",
+              "correct": false
+            },
+            {
+              "text": "all three",
+              "correct": false
+            },
+            {
+              "text": "none of them",
+              "correct": false
+            }
+          ],
+          "explain": "In W and X, each carbon has one Cl and two H atoms: the same atoms joined in the same order, drawn turned round. In Y, one carbon has both Cl atoms, so it is a different compound. X and Y matches where the atoms sit on the page; \"all three\" treats the same atoms as the same compound.",
+          "verify": {
+            "kind": "choice",
+            "truth": "W and X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "families",
+      "heading": "Functional groups and homologous series",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There are millions of carbon compounds, so chemists sort them into families. Compounds in one family react in similar ways because their molecules share a [[functional-group|functional group]]."
+        },
+        {
+          "type": "definition",
+          "term": "functional group",
+          "statement": "A functional group is an atom or group of atoms in a molecule that decides the chemical properties of the compounds in a homologous series.",
+          "plain": "It is the part of the molecule that does the reacting."
+        },
+        {
+          "type": "definition",
+          "term": "homologous series",
+          "statement": "A [[homologous-series|homologous series]] is a group of compounds whose members react in similar ways, because their molecules contain the same functional group.",
+          "plain": "Know how one member reacts, and you can predict how the others react."
+        },
+        {
+          "type": "text",
+          "text": "1. [[alkane|Alkanes]], such as ethane, have only single bonds, C–C and C–H. They have no $\\ce{C=C}$, $\\ce{-OH}$ or $\\ce{-COOH}$ group: their all-single-bond structure is what gives them their shared chemical properties."
+        },
+        {
+          "type": "text",
+          "text": "2. [[alkene|Alkenes]], such as ethene, have a carbon–carbon double bond, $\\ce{C=C}$. Alkanes and alkenes are [[hydrocarbon|hydrocarbons]]."
+        },
+        {
+          "type": "text",
+          "text": "3. [[alcohol|Alcohols]], such as ethanol, have the $\\ce{-OH}$ group."
+        },
+        {
+          "type": "text",
+          "text": "4. [[carboxylic-acid|Carboxylic acids]], such as ethanoic acid, have the $\\ce{-COOH}$ group: one carbon with a $\\ce{C=O}$ and an $\\ce{O-H}$."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling the $\\ce{O-H}$ inside a $\\ce{-COOH}$ group an alcohol group. When the carbon also has a $\\ce{C=O}$, the whole $\\ce{-COOH}$ is one carboxylic acid group."
+        },
+        {
+          "type": "example",
+          "id": "ex-acids-alike",
+          "question": "Ethanoic acid and a carboxylic acid with five carbon atoms both fizz with sodium carbonate in the same way. Explain why these two compounds have similar chemical properties.",
+          "steps": [
+            "Name the family they belong to.",
+            "Say what the members of that family share, and what it does."
+          ],
+          "answer": "Both compounds are carboxylic acids, so they are in the same homologous series. Their molecules contain the same functional group, $\\ce{-COOH}$. The functional group determines the chemical properties, so they react in similar ways.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same homologous series; same functional group -COOH; functional group determines chemical properties",
+            "requires": [
+              "same homologous series",
+              "same functional group",
+              [
+                "$\\ce{-COOH}$",
+                "COOH"
+              ],
+              "determines the chemical properties"
+            ],
+            "forbids": [
+              "same physical properties",
+              "same number of carbon atoms",
+              "same molecular formula"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-groups-q",
+          "question": "Look again at compound Q in the section above. (a) Name the two functional groups in Q. (b) Q has two $\\ce{O-H}$ bonds. Explain why it has only one alcohol group.",
+          "steps": [
+            "(a) Look at each end of the chain.",
+            "(b) Check what else is joined to the carbon next to each $\\ce{O-H}$."
+          ],
+          "answer": "(a) Q has an alcohol group, $\\ce{-OH}$, at the left-hand end and a carboxylic acid group, $\\ce{-COOH}$, at the right-hand end. (b) The right-hand $\\ce{O-H}$ is joined to a carbon that also has a $\\ce{C=O}$. So it is part of the carboxylic acid group, not an alcohol group.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) alcohol -OH and carboxylic acid -COOH; (b) right O-H is on the carbon with C=O, so part of -COOH",
+            "requires": [
+              "alcohol group",
+              "carboxylic acid group",
+              [
+                "$\\ce{C=O}$",
+                "C=O"
+              ],
+              "part of the carboxylic acid group"
+            ],
+            "forbids": [
+              "two alcohol groups",
+              "part of the alcohol group"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "11-1-three-molecules",
+          "alt": "Three displayed formulae. A: a chain of three carbons joined by single bonds. The first carbon has three hydrogens, the second two, and the third carbon has an oxygen above it joined by a double bond and a single bond to an O–H group on its right. B: three carbons; the first two are joined by a double bond and the second and third by a single bond. The first carbon has two hydrogens, the second one, the third two, and the third carbon is bonded to an O–H group. C: a chain of three carbons joined by single bonds, with three, two and three hydrogens.",
+          "caption": "Molecules A, B and C, used in the next checks."
+        },
+        {
+          "type": "check",
+          "id": "check-series-ethanoic",
+          "prompt": "Which of molecules A, B and C are in the same homologous series as ethanoic acid?",
+          "hint": "Find the functional group in each molecule, then compare it with ethanoic acid's.",
+          "options": [
+            {
+              "text": "A only",
+              "correct": true
+            },
+            {
+              "text": "A and B",
+              "correct": false
+            },
+            {
+              "text": "B only",
+              "correct": false
+            }
+          ],
+          "explain": "Only A has the $\\ce{-COOH}$ group. B has an $\\ce{O-H}$ too, but its carbon has no $\\ce{C=O}$, so B is an alcohol. Picking A and B counts any $\\ce{O-H}$ as an acid group.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-series-ethanol",
+          "prompt": "Which compound is in the same homologous series as ethanol, $\\ce{C2H5OH}$?",
+          "hint": "Pick out the functional group in each formula first.",
+          "options": [
+            {
+              "text": "$\\ce{C4H9OH}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C2H5COOH}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C2H4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C2H6}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{C4H9OH}$ has the $\\ce{-OH}$ group, so it is an alcohol like ethanol. $\\ce{C2H5COOH}$ ends in OH, but that is part of a $\\ce{-COOH}$ group. $\\ce{C2H4}$ and $\\ce{C2H6}$ share ethanol's two carbons, but a series is set by the functional group, not the number of carbons.",
+          "verify": {
+            "kind": "formula",
+            "truth": "formula(\"C4H9OH\")",
+            "given": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "general-formulae",
+      "heading": "General formulae",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The members of a homologous series have formulae that follow one pattern. A [[general-formula|general formula]] writes the pattern using $n$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{alkanes: } \\ce{C_{n}H_{2n+2}} \\qquad \\text{alkenes: } \\ce{C_{n}H_{2n}}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{alcohols: } \\ce{C_{n}H_{2n+1}OH} \\qquad \\text{carboxylic acids: } \\ce{C_{n}H_{2n+1}COOH}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For alkanes, alkenes and alcohols, $n$ is the number of carbon atoms in a molecule. For carboxylic acids, $n$ counts only the carbon atoms outside the $\\ce{-COOH}$ group. So ethanoic acid, $\\ce{CH3COOH}$, has $n = 1$."
+        },
+        {
+          "type": "text",
+          "text": "Use a general formula both ways. Put in $n$ to get a formula, or test a formula against each pattern. $\\ce{C9H20}$ has $2 \\times 9 + 2 = 20$ hydrogen atoms, so it is an alkane."
+        },
+        {
+          "type": "example",
+          "id": "ex-acid-four-carbons",
+          "question": "A carboxylic acid has four carbon atoms in each molecule. Use the general formula to write its formula.",
+          "steps": [
+            "One carbon is in the $\\ce{-COOH}$ group, so $n = 4 - 1 = 3$.",
+            "Hydrogen atoms outside the group: $2n + 1 = 2 \\times 3 + 1 = 7$.",
+            "So the formula is $\\ce{C3H7COOH}$. Check: $3 + 1 = 4$ carbon atoms."
+          ],
+          "answer": "$\\ce{C3H7COOH}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 4*12, \"H\": (2*(4-1) + 1 + 1)*1, \"O\": 2*16}), 4*12 + (2*(4-1) + 1 + 1)*1 + 2*16)"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the total number of carbon atoms in for $n$ in $\\ce{C_{n}H_{2n+1}COOH}$. That gives one carbon too many; take away the carbon in $\\ce{-COOH}$ first."
+        },
+        {
+          "type": "example",
+          "id": "ex-alcohol-mr",
+          "question": "An alcohol has a relative molecular mass, $M_\\text{r}$, of 74. Use the general formula to find its molecular formula. ($A_\\text{r}$: C = 12, H = 1, O = 16)",
+          "steps": [
+            "Write $M_\\text{r}$ for $\\ce{C_{n}H_{2n+1}OH}$ ({{lesson:3.2}}): $12n + (2n + 1) + 16 + 1 = 14n + 18$.",
+            "Set it equal to 74: $14n + 18 = 74$, so $14n = 56$ and $n = 4$.",
+            "Formula: $\\ce{C4H9OH}$. Check: $48 + 9 + 16 + 1 = 74$."
+          ],
+          "answer": "$\\ce{C4H9OH}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 12*(74-18)/14, \"H\": (2*(74-18)/14 + 2)*1.008, \"O\": 16}), 74)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-alkene",
+          "prompt": "Which formula belongs to an alkene?",
+          "hint": "Count the carbon and hydrogen atoms in each, and test them against each general formula.",
+          "options": [
+            {
+              "text": "$\\ce{C6H12}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C6H14}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C2H5COOH}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{C6H12}$ fits $\\ce{C_{n}H_{2n}}$ with $n = 6$. $\\ce{C6H14}$ fits the alkane formula. $\\ce{C2H5COOH}$ has 3 carbon and 6 hydrogen atoms, but it contains oxygen: it is a carboxylic acid, not a hydrocarbon.",
+          "verify": {
+            "kind": "formula",
+            "truth": "formula(\"C6H12\")",
+            "given": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alcohol-formula",
+          "prompt": "The alkene with five carbon atoms is $\\ce{C5H10}$. What is the formula of the alcohol with five carbon atoms?",
+          "hint": "Put $n$ into the general formula of the alcohols.",
+          "options": [
+            {
+              "text": "$\\ce{C5H11OH}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C5H10OH}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C5H12OH}$",
+              "correct": false
+            }
+          ],
+          "explain": "With $n = 5$, $\\ce{C_{n}H_{2n+1}OH}$ gives $\\ce{C5H11OH}$. $\\ce{C5H10OH}$ adds $\\ce{-OH}$ to the alkene's formula, and $\\ce{C5H12OH}$ adds it to the alkane's.",
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 5*12, \"H\": (2*5 + 2)*1.008, \"O\": 16}), 5*12 + (2*5 + 2)*1 + 16)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Every homologous series has five features. Its members share a functional group and a general formula. Each member has one more $\\ce{-CH2-}$ unit than the member before it.",
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Physical properties change steadily along the series: boiling point rises as the chain gets longer. Chemical properties stay similar, because the functional group is the same.",
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-acid-boiling",
+          "prompt": "The carboxylic acids with 1, 2, 3 and 4 carbon atoms boil at $101\\ °\\text{C}$, $118\\ °\\text{C}$, $141\\ °\\text{C}$ and $164\\ °\\text{C}$. Predict the boiling point of the acid with 5 carbon atoms.",
+          "hint": "Look at how the boiling point changes each time a carbon atom is added.",
+          "options": [
+            {
+              "text": "above 164 °C",
+              "correct": true
+            },
+            {
+              "text": "between 141 °C and 164 °C",
+              "correct": false
+            },
+            {
+              "text": "about 164 °C, the same as the 4-carbon acid",
+              "correct": false
+            },
+            {
+              "text": "below 101 °C",
+              "correct": false
+            }
+          ],
+          "explain": "Each extra $\\ce{-CH2-}$ unit raises the boiling point by about $20\\ °\\text{C}$, so expect roughly $186\\ °\\text{C}$. Similar chemical properties don't mean the same physical properties: those show a trend.",
+          "verify": {
+            "kind": "choice",
+            "truth": "above 164 °C"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "saturation",
+      "heading": "Saturated and unsaturated compounds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[saturated|saturated]] compound, every carbon–carbon bond in the molecule is a single bond. Alkanes are saturated."
+        },
+        {
+          "type": "text",
+          "text": "An [[unsaturated|unsaturated]] compound has at least one carbon–carbon bond that is not single, such as a $\\ce{C=C}$ double bond. Alkenes are unsaturated."
+        },
+        {
+          "type": "text",
+          "text": "Only bonds between two carbon atoms count. A $\\ce{C=O}$ double bond does not make a compound unsaturated."
+        },
+        {
+          "type": "example",
+          "id": "ex-q-saturated",
+          "question": "Is compound Q (in the first section) saturated or unsaturated? Explain your answer.",
+          "steps": [
+            "Look only at the bonds between two carbon atoms.",
+            "Then decide whether the $\\ce{C=O}$ matters."
+          ],
+          "answer": "Q is saturated. All of its carbon–carbon bonds are single bonds. Q has a $\\ce{C=O}$ double bond, but that bond is between carbon and oxygen, so it does not make Q unsaturated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "saturated: all C-C bonds single; C=O is not a carbon-carbon bond",
+            "requires": [
+              "Q is saturated",
+              "carbon–carbon bonds are single bonds",
+              "between carbon and oxygen"
+            ],
+            "forbids": [
+              "Q is unsaturated",
+              "because it has a double bond"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "When you explain why a compound is unsaturated, say the double bond is between two carbon atoms. \"It has a double bond\" alone does not score."
+        },
+        {
+          "type": "check",
+          "id": "check-unsaturated-abc",
+          "prompt": "Look again at molecules A, B and C in the section above. Which of them are unsaturated?",
+          "hint": "Check each double bond: which two atoms does it join?",
+          "options": [
+            {
+              "text": "B only",
+              "correct": true
+            },
+            {
+              "text": "A and B",
+              "correct": false
+            },
+            {
+              "text": "A only",
+              "correct": false
+            }
+          ],
+          "explain": "Only B has a $\\ce{C=C}$ double bond. A's double bond is $\\ce{C=O}$, so A is saturated, like C. Choosing A and B counts every double bond.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-c7h14",
+          "prompt": "A hydrocarbon has the formula $\\ce{C7H14}$. Its molecules are open chains, not rings. Which statement is correct?",
+          "hint": "Test the formula against the general formulae of the two hydrocarbon series.",
+          "options": [
+            {
+              "text": "it is unsaturated: it has a C=C double bond",
+              "correct": true
+            },
+            {
+              "text": "it is saturated: it has only single bonds",
+              "correct": false
+            },
+            {
+              "text": "it is unsaturated: it has a C=O double bond",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{C7H14}$ fits $\\ce{C_{n}H_{2n}}$, so it is an alkene and has a $\\ce{C=C}$ bond. A saturated chain would be $\\ce{C7H16}$. A hydrocarbon has no oxygen, so it can't contain $\\ce{C=O}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is unsaturated: it has a C=C double bond"
+          }
+        }
+      ]
+    },
+    {
+      "id": "isomers",
+      "heading": "Structural formulae and structural isomers",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A molecular formula such as $\\ce{C2H6O}$ gives the atoms, but not how they are joined. A [[structural-formula|structural formula]] shows the arrangement with no doubt: each carbon is written with the atoms joined to it, in order along the chain."
+        },
+        {
+          "type": "text",
+          "text": "Examples: ethene is $\\ce{CH2=CH2}$, ethanol is $\\ce{CH3CH2OH}$, and the ester methyl ethanoate is $\\ce{CH3COOCH3}$. A $\\ce{C=C}$ bond is always shown. A branch goes in brackets after the carbon it joins: $\\ce{CH3CH(CH3)CH3}$."
+        },
+        {
+          "type": "definition",
+          "term": "structural isomers",
+          "statement": "[[structural-isomer|Structural isomers]] have the same molecular formula, but their atoms are joined in a different way, so their structural formulae differ.",
+          "plain": "Same atoms, different arrangement."
+        },
+        {
+          "type": "figure",
+          "id": "11-1-butane-isomers",
+          "alt": "Displayed formulae of four molecules. Top row, molecular formula C4H10. Left: an unbranched chain of four carbons joined by single bonds, with ten hydrogens, labelled CH3CH2CH2CH3. Right: a chain of three carbons with a fourth carbon bonded below the middle one, labelled CH3CH(CH3)CH3. Bottom row, molecular formula C4H8. Left: four carbons with a double bond between the first and second carbons, labelled CH3CH2CH=CH2. Right: four carbons with a double bond between the second and third carbons, labelled CH3CH=CHCH3.",
+          "caption": "Two pairs of structural isomers: a branch in a new place, or a double bond in a new place."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling two drawings of the same chain isomers. Bending an unbranched chain of four carbons on paper still gives $\\ce{CH3CH2CH2CH3}$; isomers have atoms joined in a different order."
+        },
+        {
+          "type": "example",
+          "id": "ex-butanol-isomers",
+          "question": "Explain why $\\ce{CH3CH2CH2CH2OH}$ and $\\ce{CH3CH2CH(OH)CH3}$ are structural isomers.",
+          "steps": [
+            "Count the atoms in each: C 4, H $3 + 2 + 2 + 2 + 1 = 10$, O 1; and C 4, H $3 + 2 + 1 + 1 + 3 = 10$, O 1.",
+            "Compare where the $\\ce{-OH}$ group is."
+          ],
+          "answer": "Both compounds have the molecular formula $\\ce{C4H10O}$. In the first, the $\\ce{-OH}$ group is on an end carbon; in the second, it is on the second carbon. So the molecular formulae are the same, but the structural formulae differ.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both C4H10O; -OH on different carbons; same molecular formula, different structural formulae",
+            "requires": [
+              [
+                "$\\ce{C4H10O}$",
+                "C4H10O"
+              ],
+              "molecular formulae are the same",
+              "structural formulae differ"
+            ],
+            "forbids": [
+              "different molecular formula",
+              "same structural formula"
+            ]
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-pentene-isomers",
+          "question": "Write the structural formulae of the two alkenes with molecular formula $\\ce{C5H10}$ that have an unbranched chain.",
+          "steps": [
+            "Keep the five carbons in one straight chain.",
+            "Move the double bond along: after the first carbon, then after the second.",
+            "A double bond after the third carbon is the second one written backwards, so there are only two."
+          ],
+          "answer": "$\\ce{CH2=CHCH2CH2CH3}$ and $\\ce{CH3CH=CHCH2CH3}$",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CH2=CHCH2CH2CH3 and CH3CH=CHCH2CH3",
+            "requires": [
+              "$\\ce{CH2=CHCH2CH2CH3}$",
+              "$\\ce{CH3CH=CHCH2CH3}$"
+            ],
+            "forbids": [
+              "$\\ce{CH3CH(CH3)CH=CH2}$"
+            ]
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-pentane-isomer",
+          "prompt": "Which compound is a structural isomer of $\\ce{CH3CH2CH2CH2CH3}$?",
+          "hint": "Write the molecular formula of each compound before you compare structures.",
+          "options": [
+            {
+              "text": "$\\ce{CH3CH(CH3)CH2CH3}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{CH3CH(CH3)CH3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CH3CH2CH2CH2CH2CH3}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{CH3CH(CH3)CH2CH3}$ is $\\ce{C5H12}$, like the given compound, but branched. $\\ce{CH3CH(CH3)CH3}$ is branched but only $\\ce{C4H10}$. $\\ce{CH3CH2CH2CH2CH2CH3}$ is the next alkane in the series, $\\ce{C6H14}$: one $\\ce{-CH2-}$ more, not an isomer.",
+          "verify": {
+            "kind": "formula",
+            "truth": "formula(\"CH3CH2CH2CH2CH3\")",
+            "given": true
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-acid-ester",
+          "prompt": "Ethanoic acid is $\\ce{CH3COOH}$. Methyl methanoate is $\\ce{HCOOCH3}$. Are they structural isomers?",
+          "hint": "Count the atoms of each element in both formulae, then compare how the atoms are arranged.",
+          "options": [
+            {
+              "text": "yes: same molecular formula, different structural formulae",
+              "correct": true
+            },
+            {
+              "text": "no: they are in different homologous series",
+              "correct": false
+            },
+            {
+              "text": "no: they have different structural formulae",
+              "correct": false
+            },
+            {
+              "text": "yes: they are both carboxylic acids",
+              "correct": false
+            }
+          ],
+          "explain": "Both are $\\ce{C2H4O2}$, with the atoms arranged differently, so they are isomers. Isomers can be in different series: a different arrangement can mean a different functional group.",
+          "verify": {
+            "kind": "choice",
+            "truth": "yes: same molecular formula, different structural formulae"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A displayed formula shows every atom and every bond. In an organic molecule each C makes 4 bonds, each O makes 2, and each H, Cl or Br makes 1; a double bond counts as 2.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A functional group is the atom or group of atoms that decides a homologous series' chemical properties. Alkenes: $\\ce{C=C}$. Alcohols: $\\ce{-OH}$. Carboxylic acids: $\\ce{-COOH}$. Alkanes have only C–C and C–H single bonds.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Homologous series: compounds with the same functional group, so they have similar chemical properties.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "General formulae: alkanes $\\ce{C_{n}H_{2n+2}}$, alkenes $\\ce{C_{n}H_{2n}}$, alcohols $\\ce{C_{n}H_{2n+1}OH}$, with $n$ = number of carbon atoms; carboxylic acids $\\ce{C_{n}H_{2n+1}COOH}$, with $n$ = carbon atoms outside the $\\ce{-COOH}$ group.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Saturated: every carbon–carbon bond is single. Unsaturated: at least one carbon–carbon bond is not single, such as $\\ce{C=C}$. A $\\ce{C=O}$ bond doesn't count.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Every homologous series has one functional group and one general formula, $\\ce{-CH2-}$ between neighbouring members, a trend in physical properties (such as boiling point) and similar chemical properties.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "A structural formula shows unambiguously how the atoms are arranged ($\\ce{CH3CH2OH}$). Structural isomers: same molecular formula, different structural formulae; for example, $\\ce{CH3CH2CH2CH3}$ and $\\ce{CH3CH(CH3)CH3}$ are both $\\ce{C4H10}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Counting two drawings of the same molecule as different compounds. If the atoms are joined in the same order, it is the same molecule, however the drawing is turned.",
+    "Calling a compound unsaturated because it has a $\\ce{C=O}$ double bond. Only carbon–carbon bonds decide whether a compound is saturated.",
+    "Writing \"it has a double bond\" to explain why an alkene is unsaturated. Say the double bond is between two carbon atoms.",
+    "Missing the hydrogen atom on an oxygen when counting atoms. Count the hydrogen atoms around every atom, not just around the carbons.",
+    "Extended: thinking structural isomers must be in the same homologous series. They need only the same molecular formula and different structural formulae."
+  ],
+  "examTips": [
+    "\"Draw\" a displayed formula: show every atom and every bond, including the O–H bond. Then check that each C has 4 bonds, each O 2 and each H 1.",
+    "\"State\" why members of a homologous series have similar chemical properties: \"the same functional group\" earns the mark. \"A similar formula\" does not.",
+    "\"Deduce\" a molecular formula from a displayed formula by counting each type of atom; write C, then H, then O.",
+    "Extended: to explain why two compounds are structural isomers, give their shared molecular formula, then say their structural formulae differ."
+  ],
+  "readingMinutes": 29
+}

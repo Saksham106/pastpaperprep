@@ -225,7 +225,7 @@ describe("Blocks", () => {
     expect(figureWidthStyle("<svg></svg>")).toBeUndefined();
     expect(figureWidthStyle(undefined)).toBeUndefined();
     const css = readFileSync(join(process.cwd(), "src/components/course-notes/course-notes.module.css"), "utf8");
-    expect(css).toMatch(/@media \(max-width: 720px\) \{\s*\.figure > div \{ overflow-x: auto;[^}]*\}\s*\.figure > div > svg \{ min-width: calc\(var\(--fig-w, 0\) \* 0\.85px\); \}/);
+    expect(css).toMatch(/@media \(max-width: 720px\) \{\s*\.figureScroll \{ overflow-x: auto;[^}]*\}\s*\.figureImg > svg \{ min-width: calc\(var\(--fig-w, 0\) \* 0\.85px\); \}/);
   });
 
   it("renders formula, figure and interactive blocks", () => {

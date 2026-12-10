@@ -4,8 +4,6 @@ import { setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
 import { COURSES, coursePaths, isCourseVisible, lessonPath, NOTES_LESSONS_INDEXED } from "@/lib/course-notes/course";
 import { cheatSheetMeta, lessonMeta } from "@/lib/course-notes/seo";
 import { notesPaths } from "@/lib/revision-notes";
-import * as chemistryHome from "./[subject]/page";
-import * as chemistryTopic from "./[subject]/[topic]/page";
 import * as subjectPage from "./ib-math-aa/page";
 import * as topicPage from "./ib-math-aa/[topic]/page";
 import * as lessonPageRoute from "./ib-math-aa/[topic]/[lesson]/page";
@@ -44,11 +42,9 @@ const topicRoutes = [topicPage, topicCheatRoute];
 const everyRoute = [...staticRoutes, ...topicRoutes, lessonPageRoute];
 
 describe("course routes (own static tree under ib-math-aa)", () => {
-  it("emits no params unless the course is visible, and leaves the [subject] routes as before", async () => {
+  it("emits no params unless the course is visible", async () => {
     hide();
     for (const route of everyRoute) expect(await route.generateStaticParams(), "hidden").toEqual([]);
-    expect(await chemistryHome.generateStaticParams()).toEqual([{ subject: "igcse-chemistry-0620" }]);
-    expect((await chemistryTopic.generateStaticParams()).every((p) => p.subject === "igcse-chemistry-0620")).toBe(true);
   });
 
   it("emits params for the course, its topics and lessons with NOTES_PREVIEW=1", async () => {
@@ -58,12 +54,10 @@ describe("course routes (own static tree under ib-math-aa)", () => {
     const lessons = await lessonPageRoute.generateStaticParams();
     expect(lessons).toHaveLength(course.lessons.length);
     expect(lessons).toContainEqual(paramsOf(lessonPath(course, lesson)));
-    expect((await chemistryHome.generateStaticParams()).some((p) => p.subject === course.slug)).toBe(false);
-    expect((await chemistryTopic.generateStaticParams()).some((p) => p.subject === course.slug)).toBe(false);
   });
 
   it("is dynamicParams = false on every page", () => {
-    for (const route of [...everyRoute, chemistryHome, chemistryTopic]) expect(route.dynamicParams).toBe(false);
+    for (const route of everyRoute) expect(route.dynamicParams).toBe(false);
   });
 
   it("404s every page while the course is hidden, and 404s unknown topics and lessons when visible", async () => {
@@ -137,10 +131,5 @@ describe("course routes (own static tree under ib-math-aa)", () => {
     expect(lessonMeta(first, first.lessons[0]).robots).toEqual({ index: false, follow: true });
     expect(cheatSheetMeta(first, first.topics[0]).robots).toEqual({ index: false, follow: true });
     expect(cheatSheetMeta(first).robots).toBeUndefined();
-  });
-
-  it("still renders 0620 pages", async () => {
-    const page = await chemistryHome.default({ params: Promise.resolve({ subject: "igcse-chemistry-0620" }) });
-    expect(isValidElement(page)).toBe(true);
   });
 });

@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.3",
+  "slug": "bcg-matrix",
+  "title": "The BCG matrix",
+  "level": "SL",
+  "topic": 6,
+  "summary": "The [[boston-consulting-group-matrix|BCG matrix]] sorts a business's products by [[market-growth|market growth]] and [[relative-market-share|relative market share]], a product's share against its biggest rival's. That gives four groups: [[star|stars]], [[question-mark|question marks]], [[cash-cow|cash cows]] and [[dog|dogs]]. Paper 2 asks you to complete the matrix from a case and to use it to judge whether a [[product-portfolio|product portfolio]] is balanced.",
+  "goals": [
+    {
+      "text": "Calculate relative market share and market growth, and use them as the two axes of the BCG matrix.",
+      "bullets": [
+        "T.BCG.1"
+      ]
+    },
+    {
+      "text": "Place products as stars, question marks, cash cows or dogs, and complete a BCG matrix from case data.",
+      "bullets": [
+        "T.BCG.1"
+      ]
+    },
+    {
+      "text": "Explain the cash each group earns and needs, and how a business uses the matrix to manage its product portfolio.",
+      "bullets": [
+        "T.BCG.1"
+      ]
+    },
+    {
+      "text": "Evaluate a product portfolio with the BCG matrix, including the matrix's limits, in a 10-mark answer.",
+      "bullets": [
+        "T.BCG.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.10",
+    "4.1",
+    "4.2",
+    "4.5",
+    "6.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "BCG matrix",
+    "Boston matrix",
+    "growth-share matrix",
+    "stars cash cows dogs question marks",
+    "relative market share",
+    "product portfolio analysis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-umbrella-share",
+      "prompt": "Selwyn Umbrellas sold $\\$3.6$m of umbrellas in 2025. The whole umbrella market in its country was worth $\\$24$m that year. What was Selwyn's [[market-share|market share]], in %?",
+      "hint": "Compare the firm's sales with the sales of the whole market.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "Market share $= 3.6 \\div 24 \\times 100 = 15\\%$. Dividing the other way, $24 \\div 3.6$, gives about 6.7, which is not a percentage of the market. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Rational(36,10)/24*100",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hand-cream-stage",
+      "prompt": "A hand cream has been on sale for nine years. Its sales stopped rising three years ago and have stayed level since, with little advertising needed. Which stage of the [[product-life-cycle|product life cycle]] is it in, and what is its [[cash-flow|cash flow]] likely to be?",
+      "hint": "Match the sales pattern to a stage first, then think about what that stage spends.",
+      "options": [
+        {
+          "text": "maturity, with strong positive cash flow",
+          "correct": true
+        },
+        {
+          "text": "growth, with strong positive cash flow",
+          "correct": false
+        },
+        {
+          "text": "decline, with negative cash flow",
+          "correct": false
+        },
+        {
+          "text": "maturity, with negative cash flow",
+          "correct": false
+        }
+      ],
+      "explain": "Level sales after years of growth mean maturity. Launch costs are paid and little promotion is needed, so cash flow is at its strongest. In growth, cash still goes on extra capacity and promotion. Revise it in {{lesson:4.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "maturity, with strong positive cash flow"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "axes",
+      "heading": "The two axes: market growth and relative market share",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Orlan Outdoor makes sports equipment in Valdria. It sells four product lines, and has cash to invest in only some of them. Which lines deserve the money?"
+        },
+        {
+          "type": "definition",
+          "term": "Boston Consulting Group (BCG) matrix",
+          "statement": "A tool that places each of a business's products in one of four groups, using the growth rate of the product's market and the product's relative market share, to show where cash is earned and where it is needed across the product portfolio.",
+          "plain": "A map of your products: how big each is against rivals, and how fast its market grows."
+        },
+        {
+          "type": "text",
+          "text": "Market growth goes up the side: the percentage change in the market's total sales from one year to the next ({{lesson:4.1}}). A fast-growing market lifts sales, but needs spending to keep up."
+        },
+        {
+          "type": "definition",
+          "term": "relative market share",
+          "statement": "A product's market share divided by the market share of its largest competitor. A value above 1 means the product has the biggest share in its market.",
+          "plain": "How big you are compared with your biggest rival."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Relative market share} = \\dfrac{\\text{product's market share}}{\\text{market share of its largest competitor}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Relative market share goes along the top. Plain share can mislead: 30% leads a market where no rival has 10%, but trails a rival with 50%."
+        },
+        {
+          "type": "text",
+          "text": "For the market leader, the largest competitor is the second-largest firm, so its relative share is above 1. Every other firm's is below 1 (two firms tied for the lead both have exactly 1)."
+        },
+        {
+          "type": "text",
+          "text": "The dividing lines. A relative share of 1 divides high from low. Market growth has no fixed line: the case says which markets are fast- or slow-growing, or gives a figure."
+        },
+        {
+          "type": "text",
+          "text": "Orlan's figures for 2025, in $\\$$m of sales:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r} \\text{Product line} & \\text{Orlan's sales} & \\text{Largest rival's sales} & \\text{Market sales 2024} & \\text{Market sales 2025} \\\\ \\hline \\text{Padel rackets} & 15.6 & 10.4 & 40.0 & 52.0 \\\\ \\text{Tennis rackets} & 30.6 & 15.3 & 75.0 & 76.5 \\\\ \\text{Yoga mats} & 2.5 & 10.0 & 20.0 & 25.0 \\\\ \\text{Camping stoves} & 1.8 & 6.0 & 15.0 & 14.4 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-orlan-padel-rms",
+          "question": "Orlan is the largest seller of padel rackets in Valdria; Vexa is the second largest. Using the table, calculate the relative market share of Orlan's padel rackets in 2025. [2]",
+          "steps": [
+            "Orlan's market share: $15.6 \\div 52 \\times 100 = 30\\%$.",
+            "Orlan leads, so its largest competitor is the second-largest firm, Vexa: $10.4 \\div 52 \\times 100 = 20\\%$.",
+            "Relative market share $= 30 \\div 20 = 1.5$.",
+            "Check: both shares come from the same $\\$52$m market, so dividing the sales gives the same answer: $15.6 \\div 10.4 = 1.5$. It is above 1, so Orlan outsells every rival in padel rackets."
+          ],
+          "answer": "$\\text{Relative market share} = 1.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(Rational(156,10)/52)/(Rational(104,10)/52)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sennet-compare",
+          "prompt": "Sennet Audio sells headphones and speakers. Its headphones have a 30% share of their market, where the largest rival has 45%. Its speakers have a 20% share of their market, where the next-largest firm has 8%. Which statement is correct?",
+          "hint": "Work out each product's relative market share before comparing.",
+          "options": [
+            {
+              "text": "The speakers have the higher relative market share: 2.5 against 0.67.",
+              "correct": true
+            },
+            {
+              "text": "The headphones have the higher relative market share: 30% is more than 20%.",
+              "correct": false
+            },
+            {
+              "text": "The headphones have the higher relative market share: 1.5 against 0.4.",
+              "correct": false
+            },
+            {
+              "text": "Both relative market shares are low: neither brand has over half its market.",
+              "correct": false
+            }
+          ],
+          "explain": "Speakers: $20 \\div 8 = 2.5$, so they lead their market. Headphones: $30 \\div 45 \\approx 0.67$, behind a bigger rival. Dividing the rival by Sennet ($45 \\div 30 = 1.5$ and $8 \\div 20 = 0.4$) turns the answer upside down, and plain shares ignore the rivals altogether.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The speakers have the higher relative market share: 2.5 against 0.67."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corrin-reverse",
+          "prompt": "Corrin Kayaks has a relative market share of 1.25 and a market share of 35%. What is the market share of its largest competitor, in %?",
+          "hint": "Rearrange the relative market share formula.",
+          "answer": {
+            "value": 28,
+            "tolerance": 0
+          },
+          "explain": "Largest competitor's share $= 35 \\div 1.25 = 28\\%$. Multiplying instead gives $35 \\times 1.25 = 43.75\\%$, a rival bigger than Corrin, which can't be right: a relative share above 1 means Corrin leads.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "35/Rational(125,100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-orlan-stove-growth",
+          "prompt": "Using Orlan's table above, calculate the market growth for camping stoves from 2024 to 2025, in %, to 1 decimal place. Give a fall as a negative number.",
+          "hint": "Find the change in market sales, then compare it with the earlier year.",
+          "answer": {
+            "value": -4,
+            "tolerance": 0
+          },
+          "explain": "Change $= 14.4 - 15.0 = -0.6$, and $-0.6 \\div 15 \\times 100 = -4.0\\%$. Dividing by the 2025 figure gives $-0.6 \\div 14.4 \\times 100 \\approx -4.2\\%$; growth always compares with the earlier year.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(144,10)-15)/15*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "four-groups",
+      "heading": "Stars, question marks, cash cows and dogs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Orlan leads booming padel and settled tennis. Yoga mats sell fast, but mostly for a rival. Camping stoves sell less each year."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-bcg-matrix",
+          "alt": "The BCG matrix, a 2 by 2 grid. Across the top, relative market share, with an arrow pointing left to high: high share in the left column, low share in the right column. Down the left side, market growth, with an arrow pointing up to high: high growth in the top row, low growth in the bottom row. Top left: stars, high share in a fast-growing market, earn a lot and need a lot of investment. Top right: question marks, low share in a fast-growing market, need more cash than they earn. Bottom left: cash cows, high share in a slow-growing market, earn more cash than they need. Bottom right: dogs, low share in a slow-growing market, earn little cash.",
+          "caption": "The BCG matrix: high relative market share on the left, high market growth at the top."
+        },
+        {
+          "type": "definition",
+          "term": "star",
+          "statement": "A product with a high relative market share in a fast-growing market. It earns high revenue, but needs heavy investment in capacity and promotion to keep its share while the market grows.",
+          "plain": "A leader in a market that is taking off."
+        },
+        {
+          "type": "definition",
+          "term": "question mark",
+          "statement": "A product with a low relative market share in a fast-growing market, also called a problem child. It needs more cash than it earns to win share, and may become a star or fail.",
+          "plain": "A small player in a promising market."
+        },
+        {
+          "type": "definition",
+          "term": "cash cow",
+          "statement": "A product with a high relative market share in a slow-growing market. It needs little investment to keep its position, so it generates more cash than it uses.",
+          "plain": "A leader in a settled market that pays the bills."
+        },
+        {
+          "type": "definition",
+          "term": "dog",
+          "statement": "A product with a low relative market share in a slow-growing or shrinking market. It earns little cash and has poor prospects, so it is often harvested or withdrawn.",
+          "plain": "A small player in a market going nowhere."
+        },
+        {
+          "type": "text",
+          "text": "Why cash cows earn cash. Leading a settled market brings high sales and [[economies-of-scale|economies of scale]], with little need for new capacity or heavy advertising."
+        },
+        {
+          "type": "text",
+          "text": "Why stars and question marks use cash. A fast-growing market needs new capacity, stock and promotion just to keep a share; a question mark must spend even more to catch the leader."
+        },
+        {
+          "type": "text",
+          "text": "Why dogs earn little. A small share in a slow market means low sales and few economies of scale. Some still make a small profit."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a product a cash cow because it makes a lot of money. The label comes from its position, a high relative share in a slow-growing market; a fast-growing leader that earns a lot is a star."
+        },
+        {
+          "type": "example",
+          "id": "ex-orlan-complete-matrix",
+          "question": "Orlan counts market growth above 10% as high. Using the table in the section above, complete the BCG matrix for Orlan's four product lines. [2]",
+          "steps": [
+            "Relative market share = Orlan's sales ÷ largest rival's sales (the same market, so sales give the same ratio as shares): padel $15.6 \\div 10.4 = 1.5$; tennis $30.6 \\div 15.3 = 2.0$; yoga mats $2.5 \\div 10.0 = 0.25$; stoves $1.8 \\div 6.0 = 0.3$.",
+            "Market growth: padel $(52 - 40) \\div 40 \\times 100 = 30\\%$; tennis $(76.5 - 75) \\div 75 \\times 100 = 2\\%$; yoga mats $(25 - 20) \\div 20 \\times 100 = 25\\%$; stoves $-4\\%$.",
+            "Sort each line: relative share above 1 is high; growth above 10% is high. Then name the box.",
+            "Marking: in a May 2026 HL Paper 2 scheme, all four placed correctly earned 2 marks; one error dropped to 1, and two or more to 0."
+          ],
+          "answer": "Stars: padel rackets (relative share 1.5, market growth 30%). Question marks: yoga mats (0.25, 25%). Cash cows: tennis rackets (2.0, 2%). Dogs: camping stoves (0.3, −4%). [2]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "padel star; yoga mats question mark; tennis cash cow; camping stoves dog",
+            "requires": [
+              "Stars: padel rackets",
+              "Question marks: yoga mats",
+              "Cash cows: tennis rackets",
+              "Dogs: camping stoves"
+            ],
+            "forbids": [
+              "Stars: tennis rackets",
+              "Cash cows: padel rackets",
+              "Question marks: camping stoves",
+              "Dogs: yoga mats"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "6-3-orlan-matrix",
+          "alt": "BCG matrix for Orlan Outdoor's four product lines in 2025, with bubble areas in proportion to Orlan's sales. Across the top, relative market share, high on the left: the bottom scale reads 10 times on the left edge, 1 times at the dividing line and 0.1 times on the right edge, spaced on a log scale. Down the side, market growth: the right-hand scale reads minus 20% at the bottom, 10% at the dividing line and 40% at the top, evenly spaced. Stars, top left: padel rackets, relative share 1.5, market growth 30%, sales 15.6 million dollars. Question marks, top right: yoga mats, relative share 0.25, market growth 25%, sales 2.5 million dollars. Cash cows, bottom left: tennis rackets, relative share 2.0, market growth 2%, sales 30.6 million dollars, the largest bubble. Dogs, bottom right: camping stoves, relative share 0.3, market growth minus 4%, sales 1.8 million dollars, the smallest bubble.",
+          "caption": "Orlan's completed matrix. Bubble size shows each line's sales."
+        },
+        {
+          "type": "check",
+          "id": "check-brennock-words",
+          "prompt": "Exam cases often describe products in words. Brennock Foods counts market growth above 10% as high. Frozen dumplings have 24% of a market growing 18% a year; the leading brand has 40%. Rye crackers have 55% of a market whose sales have hardly changed in four years. Protein bars have 36% of a market growing 14% a year; the next-largest brand has 21%. Tinned soup has 9% of a market shrinking 3% a year; the leader has 33%. Which completed matrix is correct?",
+          "hint": "For each product, decide first whether it leads its market, then whether its market is fast-growing.",
+          "options": [
+            {
+              "text": "Stars: protein bars. Question marks: frozen dumplings. Cash cows: rye crackers. Dogs: tinned soup.",
+              "correct": true
+            },
+            {
+              "text": "Stars: protein bars and frozen dumplings. Question marks: none. Cash cows: rye crackers. Dogs: tinned soup.",
+              "correct": false
+            },
+            {
+              "text": "Stars: protein bars. Question marks: frozen dumplings. Cash cows: none. Dogs: rye crackers and tinned soup.",
+              "correct": false
+            },
+            {
+              "text": "Stars: protein bars. Question marks: rye crackers. Cash cows: frozen dumplings. Dogs: tinned soup.",
+              "correct": false
+            }
+          ],
+          "explain": "Protein bars lead (36% against 21%) a market growing 14%: a star. Frozen dumplings' 24% trails the leader's 40%, a relative share of 0.6, so they are a question mark, not a star, despite the 18% growth. Rye crackers' 55% must be the biggest share, in a flat market: a cash cow, since slow growth alone doesn't make a dog. Tinned soup trails a 33% leader in a shrinking market: a dog. Putting share up the side instead of across the top swaps the question marks and cash cows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Stars: protein bars. Question marks: frozen dumplings. Cash cows: rye crackers. Dogs: tinned soup."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lumio-misplaced",
+          "prompt": "Lumio Lighting counts market growth above 10% as high. $\\begin{array}{l|c|c} \\text{Product} & \\text{Relative market share} & \\text{Market growth (\\%)} \\\\ \\hline \\text{Desk lamps} & 3.0 & 1 \\\\ \\text{Smart bulbs} & 0.4 & 22 \\\\ \\text{Solar garden lights} & 1.8 & 16 \\\\ \\text{Halogen bulbs} & 0.3 & -9 \\end{array}$ A student's matrix reads: Stars, solar garden lights. Question marks, none. Cash cows, desk lamps. Dogs, smart bulbs and halogen bulbs. A completed matrix earns 2 marks with no errors and 1 with one error. Which judgement is right?",
+          "hint": "Place each product yourself, then compare with the student's matrix.",
+          "options": [
+            {
+              "text": "Smart bulbs belong with the question marks, so the answer earns 1 of 2 marks.",
+              "correct": true
+            },
+            {
+              "text": "Desk lamps belong with the dogs, so the answer earns 1 of 2 marks.",
+              "correct": false
+            },
+            {
+              "text": "Smart bulbs belong with the question marks, so the answer earns 0 of 2 marks.",
+              "correct": false
+            },
+            {
+              "text": "Every product is placed correctly, so the answer earns 2 of 2 marks.",
+              "correct": false
+            }
+          ],
+          "explain": "Smart bulbs have a low share (0.4) in a fast market (22%): a question mark, not a dog. That is the only error, so 1 mark. Desk lamps lead a slow market (3.0, 1%), so they are a cash cow: slow growth alone doesn't make a dog.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Smart bulbs belong with the question marks, so the answer earns 1 of 2 marks."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-cash-cow",
+          "prompt": "\"Define the term cash cow. [2]\" Which answer would earn both marks?",
+          "hint": "A 2-mark definition gives the core meaning and a second element, such as what it means for cash.",
+          "options": [
+            {
+              "text": "A product that leads its rivals in a market growing slowly, bringing in more cash than it needs to stay there.",
+              "correct": true
+            },
+            {
+              "text": "A product that leads its rivals in a market growing quickly, bringing in more cash than any other product.",
+              "correct": false
+            },
+            {
+              "text": "A product that makes the largest profit of all the products a business sells, so it brings in more cash.",
+              "correct": false
+            },
+            {
+              "text": "A long-established product that keeps selling every year, such as a well-known brand of breakfast tea.",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the position (leading a slow-growing market) and the second element (more cash than it needs). A leader in a fast-growing market is a star, and the biggest profit isn't a position on the matrix. Mark schemes don't credit examples, so the tea brand earns nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A product that leads its rivals in a market growing slowly, bringing in more cash than it needs to stay there."
+          }
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "heading": "Managing a product portfolio",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Orlan's tennis rackets bring in about $\\$3.5$m of spare cash a year. Padel needs a new production line, yoga mats need promotion, and camping stoves barely pay their way. The matrix helps Orlan decide where the cash goes."
+        },
+        {
+          "type": "text",
+          "text": "Cash flows across the matrix. Cash cows earn the [[cash-flow|cash]] that pays for question marks and stars, so a business can fund its growth with less borrowing."
+        },
+        {
+          "type": "text",
+          "text": "The hoped-for path runs: question mark, then star as it wins share, then cash cow as its market's growth slows. Products can also slide the wrong way: a question mark that never wins share becomes a dog when its market slows."
+        },
+        {
+          "type": "text",
+          "text": "A balanced [[product-portfolio|product portfolio]] has cash cows to fund the business, stars to become the next cash cows, and question marks for the future. The [[product-life-cycle|product life cycle]] ({{lesson:4.5}}) shows why: today's cash cows will one day decline."
+        },
+        {
+          "type": "text",
+          "text": "Four moves manage each product, often called build, hold, harvest and divest."
+        },
+        {
+          "type": "text",
+          "text": "Build. Spend to raise share, usually on a promising question mark. Drawback: the cash is lost if it never wins share."
+        },
+        {
+          "type": "text",
+          "text": "Hold. Spend enough to keep share, usually for stars and strong cash cows. Drawback: a star's market may slow before the spending pays back."
+        },
+        {
+          "type": "text",
+          "text": "Harvest. Cut spending to the minimum and take the cash, usually from a cash cow in a shrinking market or a profitable dog. Drawback: share falls faster."
+        },
+        {
+          "type": "text",
+          "text": "Divest. Sell or withdraw the product, usually a dog or a hopeless question mark. Drawback: lost revenue and jobs, and lost sales of products bought with it."
+        },
+        {
+          "type": "example",
+          "id": "ex-orlan-build-yoga",
+          "question": "Orlan plans to spend $\\$0.9$m a year promoting its yoga mats, paid from its tennis rackets' cash. The yoga mat market grew 25% last year, but the largest rival sells four times as much as Orlan. Explain one advantage and one disadvantage for Orlan of this plan. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify the advantage and develop it with Orlan's facts; then the same for the disadvantage.",
+            "Use the matrix: tennis rackets are the cash cow, yoga mats the question mark. Use the case's numbers: 25%, four times, 0.9 million dollars."
+          ],
+          "answer": "Advantage. The cash cow's money could turn the question mark into a future star. [1] The yoga mat market grew 25% last year, so winning share now could give Orlan a product to replace tennis rackets, whose market grows only 2%, and paying from its own cash avoids loan interest. [1] Disadvantage. The money may be wasted. [1] The largest rival sells four times as much as Orlan, so it can outspend Orlan's 0.9 million dollars a year, and the yoga mats could become a dog once the market's growth slows. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: cash cow funds question mark that could become a star in a 25% market, no loan interest; disadvantage: rival four times bigger can outspend 0.9 million, yoga mats may become a dog",
+            "requires": [
+              "cash cow",
+              "question mark",
+              "future star",
+              "25%",
+              "four times",
+              "0.9 million dollars",
+              "become a dog"
+            ],
+            "forbids": [
+              "yoga mats are a cash cow",
+              "tennis rackets are a question mark"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delmont-move",
+          "prompt": "Delmont Pens' fountain pens have a relative market share of 1.6, in a market that has shrunk by about 2% a year for five years. Delmont stops all advertising for fountain pens, keeps selling them, and moves the cash into a new range of gel pens. Which move is this for the fountain pens?",
+          "hint": "Ask what happens to the product's spending and whether it stays on sale.",
+          "options": [
+            {
+              "text": "harvest",
+              "correct": true
+            },
+            {
+              "text": "divest",
+              "correct": false
+            },
+            {
+              "text": "hold",
+              "correct": false
+            },
+            {
+              "text": "build",
+              "correct": false
+            }
+          ],
+          "explain": "Cutting spending to the minimum while the product keeps selling, and taking its cash, is harvesting. Divesting would sell or withdraw the pens, holding would keep spending to protect the 1.6 share, and building would raise spending.",
+          "verify": {
+            "kind": "choice",
+            "truth": "harvest"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Tavira Toys' four product lines are plotted below. Tavira counts market growth above 10% as high."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-tavira-matrix",
+          "alt": "BCG matrix for Tavira Toys' four product lines, with bubble areas in proportion to sales. Across the top, relative market share, high on the left: the bottom scale reads 10 times on the left edge, 1 times at the dividing line and 0.1 times on the right edge, spaced on a log scale. Down the side, market growth: the right-hand scale reads minus 10% at the bottom, 10% at the dividing line and 30% at the top. The top two boxes, stars and question marks, are empty. Bottom left, cash cows: board games, relative share 4.0, market growth 4%, the largest bubble; jigsaw puzzles, relative share 1.6, market growth minus 4%. Bottom right, dogs: card games, relative share 0.5, market growth 5%, the smallest bubble; wooden trains, relative share 0.3, market growth minus 3%.",
+          "caption": "Tavira Toys' product portfolio. Bubble size shows each line's sales."
+        },
+        {
+          "type": "check",
+          "id": "check-tavira-balance",
+          "prompt": "Using the BCG matrix for Tavira Toys above, which statement best describes its product portfolio?",
+          "hint": "Look at which boxes are filled, then think about what each box brings in and needs over time.",
+          "options": [
+            {
+              "text": "It earns cash now but is unbalanced, because nothing in the fast-growing half will replace its cash cows.",
+              "correct": true
+            },
+            {
+              "text": "It is balanced, because two products sit on each side of the relative share line.",
+              "correct": false
+            },
+            {
+              "text": "It is short of cash, because its two dogs need heavy spending to keep their share.",
+              "correct": false
+            },
+            {
+              "text": "It should withdraw both dogs, because a dog makes a loss for the business.",
+              "correct": false
+            }
+          ],
+          "explain": "Board games and jigsaw puzzles are cash cows, so cash comes in today, but there are no stars or question marks to take over. Balance means products in different growth positions, not on both sides of the share line. Dogs need little spending, and a dog can still make a profit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It earns cash now but is unbalanced, because nothing in the fast-growing half will replace its cash cows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a 10-mark answer, weigh what the matrix shows against what it leaves out."
+        },
+        {
+          "type": "text",
+          "text": "1. Strengths. It is quick and visual, shows whether the portfolio is balanced, and points to where cash should go."
+        },
+        {
+          "type": "text",
+          "text": "2. Share isn't profit. A cash cow in a price war can make a loss, and a dog can be profitable. Check the case's profit and cash figures."
+        },
+        {
+          "type": "text",
+          "text": "3. The lines are judgements. A narrowly defined market, such as one [[market-segment|market segment]], can make almost any product a leader. The growth line is the business's own choice."
+        },
+        {
+          "type": "text",
+          "text": "4. A snapshot. Growth and shares change, so one year's data can mislead: look for trends."
+        },
+        {
+          "type": "text",
+          "text": "5. Products depend on each other. A dog may bring in customers who buy other products, so withdrawing it can cut sales elsewhere."
+        },
+        {
+          "type": "text",
+          "text": "6. Ethics and sustainability. Withdrawing a dog can cost jobs. A sustainable product may be a question mark worth building despite a small share."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. The [[ansoff-matrix|Ansoff matrix]] ({{lesson:6.2}}) names how to build a question mark or replace a cash cow, a SWOT or STEEPLE analysis ({{lesson:6.1}}) tests whether a market's growth will last, and the life cycle ({{lesson:4.5}}) explains why products move. Key concept: change."
+        },
+        {
+          "type": "check",
+          "id": "check-marlow-market",
+          "prompt": "Corley Creamery says its smoked goat's cheese is a star. $\\begin{array}{l|c|c} \\text{Market} & \\text{Relative market share} & \\text{Market growth (\\%)} \\\\ \\hline \\text{Smoked goat's cheese in Ferrow} & 3.0 & 15 \\\\ \\text{All cheese in Ferrow} & 0.05 & 2 \\end{array}$ Corley counts market growth above 10% as high. Which comment is the best critique of Corley's claim?",
+          "hint": "Place the cheese once for each market, keeping both measures from the same row.",
+          "options": [
+            {
+              "text": "Its share of all cheese makes it a dog: the star label fits the goat's cheese niche alone.",
+              "correct": true
+            },
+            {
+              "text": "The star label is right: a relative market share of 3.0 always makes a product a star.",
+              "correct": false
+            },
+            {
+              "text": "It is a cash cow: its relative market share is 3.0 and all cheese grows by only 2%.",
+              "correct": false
+            },
+            {
+              "text": "It is a question mark: its share is 0.05 and the goat's cheese niche grows by 15%.",
+              "correct": false
+            }
+          ],
+          "explain": "In the narrow market it is a star (3.0, 15%); in all cheese it is a dog (0.05, 2%). The two middle answers mix a share from one market with growth from the other. A high relative share alone doesn't make a star: growth must be high too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Its share of all cheese makes it a dog: the star label fits the goat's cheese niche alone."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-orlan-evaluate-portfolio",
+          "question": "Orlan's BCG positions and results for 2025: $\\begin{array}{l|l|r|r} \\text{Product line} & \\text{BCG position} & \\text{Sales (\\$m)} & \\text{Profit (\\$m)} \\\\ \\hline \\text{Tennis rackets} & \\text{Cash cow} & 30.6 & 4.8 \\\\ \\text{Padel rackets} & \\text{Star} & 15.6 & 1.9 \\\\ \\text{Yoga mats} & \\text{Question mark} & 2.5 & (0.3) \\\\ \\text{Camping stoves} & \\text{Dog} & 1.8 & 0.1 \\end{array}$ Brackets mean a loss. Orlan has $\\$3.5$m to invest next year. Padel needs a $\\$3.0$m production line to keep pace with its market; building yoga mats needs $\\$0.9$m of promotion a year. The market figures are Orlan's estimates for one year. Evaluate Orlan's product portfolio, using the BCG matrix. [10]",
+          "steps": [
+            "Plan. Total profit $4.8 + 1.9 - 0.3 + 0.1 = \\$6.5$m; tennis earns $4.8 \\div 6.5 \\times 100 \\approx 74\\%$ of it. Cash needed $3.0 + 0.9 = \\$3.9$m against $\\$3.5$m available. For: one line in each box; a cash cow funding the rest; padel already leads a market growing 30%. Against: reliance on one cash cow in a 2% market; a $\\$0.4$m shortfall; the yoga rival sells four times as much. Limits: one year of estimates, Orlan's own 10% line, no data on rivals' plans. (9–10: relevant tool used, with the case's figures.)",
+            "Paragraph. The portfolio looks balanced, with one product line in each box, but its cash rests on one cash cow. Tennis rackets earn 4.8 of Orlan's 6.5 million dollars of profit, about 74%, yet their market grew only 2% in 2025. If padel draws players away from tennis, that cash could shrink just as Orlan needs 3.9 million dollars for padel and yoga, against the 3.5 million dollars it has. On the other hand, padel rackets already lead a market growing 30% and earn 1.9 million dollars, so they should become Orlan's next cash cow as that growth slows. (9–10: stimulus integrated; balanced and substantiated arguments.)"
+          ],
+          "answer": "Conclusion: Orlan's portfolio is balanced in shape but fragile in cash, because about 74% of its profit comes from tennis rackets in a market growing 2%. Orlan should fund the 3.0 million dollar padel line first, since a star that already leads its market is the likeliest next cash cow, and build yoga mats only if the remaining 0.5 million dollars can win real share. The camping stoves can be kept while they make a profit. This rests on one year of estimates and Orlan's own 10% line, so Orlan should check next year's market figures before cutting the yoga budget. (9–10: a justified conclusion that answers the question and notes a limitation.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "balanced in shape (one line per box) but 74% of profit from a cash cow in a 2% market; fund padel star first with 3.0 million, yoga only with the remaining 0.5 million; keep stoves while profitable; limitation: one year of estimates and Orlan's own 10% line",
+            "requires": [
+              "Conclusion",
+              "balanced in shape",
+              "74%",
+              "2%",
+              "3.0 million dollar",
+              "star",
+              "next cash cow",
+              "0.5 million dollars",
+              "one year of estimates",
+              "9–10"
+            ],
+            "forbids": [
+              "padel rackets are a cash cow",
+              "tennis rackets are a star",
+              "yoga mats are a star"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: BCG matrix. Across the top, relative market share, high on the left; up the side, market growth, high at the top. Top left stars, top right question marks, bottom left cash cows, bottom right dogs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Relative market share = the product's market share ÷ the market share of its largest competitor (for the market leader, the second-largest firm). Above 1 means the product leads its market."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cash: cash cows earn more than they need; stars earn a lot but need heavy investment while the market grows; question marks need more than they earn; dogs earn little."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Managing the portfolio: cash cows fund question marks and stars; the hoped-for path is question mark, star, cash cow. Moves: build, hold, harvest, divest."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limits: the matrix shows share and growth, not profit; the market definition and dividing lines are judgements; it is a snapshot; it ignores links between products."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing high relative market share on the right. In the BCG matrix high share is on the left and high growth at the top; read the labels on any matrix you are given before placing products.",
+    "Judging share without the largest rival. A 30% share is low if one rival has 50%: divide by the largest competitor's share to find relative market share.",
+    "Treating the BCG matrix as the product life cycle. The life cycle follows one product's sales over time; the matrix compares products by market growth and relative share at one moment.",
+    "Saying every dog must be withdrawn. Check the case first: a dog that makes a profit or supports other products may be kept or harvested.",
+    "Defining a term with an example. Mark schemes don't credit examples in a definition: give the matrix position and what it means for cash."
+  ],
+  "examTips": [
+    "\"Complete the BCG matrix\" [2] on Paper 2: place every product the question names. In a May 2026 HL Paper 2 mark scheme, all four placed correctly earned 2 marks, one error earned 1, and two or more earned 0.",
+    "A 10-mark evaluation using the BCG matrix: a Nov 2023 mark scheme accepted products placed in words instead of a drawn matrix, and wanted the whole portfolio judged. Use the case's figures, weigh strengths against gaps, name a limit of the data, then conclude.",
+    "\"Define\" [2] a BCG term: give the position (relative market share and market growth) and what it means for cash."
+  ],
+  "readingMinutes": 29
+}

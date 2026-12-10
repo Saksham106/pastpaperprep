@@ -58,6 +58,17 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/igcse-physics-0625", label: "62 lessons" });
   });
 
+  it("keeps IGCSE Biology 0610 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-biology-0610"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-biology-0610");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-biology-0610", label: "70 lessons" });
+  });
+
   it("keeps IB Maths AI 'Coming soon' while its course is unpublished, and links it once visible", () => {
     const row = () => notesRows(banks.filter((bank) => bank.slug === "ib-ai-hl" || bank.slug === "ib-ai-sl"))[0];
     const restore = setCoursePublishedForTests(false, "ib-math-ai");
@@ -83,9 +94,15 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/ib-physics", label: "68 lessons" });
   });
 
-  it("links IGCSE Chemistry 0620 to its existing topic summaries", () => {
-    const [row] = notesRows(banks.filter((bank) => bank.slug === "igcse-chemistry-0620"));
-    expect(row.notes?.href).toBe("/revision-notes/igcse-chemistry-0620");
+  it("links IGCSE Chemistry 0620 to its course only while it is visible (no summary fallback)", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-chemistry-0620"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-chemistry-0620");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-chemistry-0620", label: `${getCourse("igcse-chemistry-0620")!.lessons.length} lessons` });
   });
 
   it("renders a link for courses with notes and an unlinked 'Coming soon' row for the rest", () => {

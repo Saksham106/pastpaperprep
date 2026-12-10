@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "2.3",
+  "slug": "isotopes",
+  "title": "Isotopes",
+  "level": "Core",
+  "topic": 2,
+  "summary": "[[atom|Atoms]] of one [[element|element]] always have the same number of [[proton|protons]], but the number of [[neutron|neutrons]] can vary. These different atoms are [[isotope|isotopes]]. You'll read symbols such as $\\ce{^{12}_{6}C}$ to count the protons, neutrons and [[electron|electrons]] in atoms and [[ion|ions]]. Extended adds why isotopes react alike, and how their abundances set the masses printed in the [[periodic-table|Periodic Table]].",
+  "goals": [
+    {
+      "text": "Say what isotopes are, and pick out isotopes from the numbers of protons and neutrons in atoms.",
+      "bullets": [
+        "2.3-1"
+      ]
+    },
+    {
+      "text": "Read a symbol such as $\\ce{^{31}_{15}P}$ or $\\ce{^{52}_{24}Cr^3+}$ to find the numbers of protons, neutrons and electrons, and write the symbol from those numbers.",
+      "bullets": [
+        "2.3-2"
+      ]
+    },
+    {
+      "text": "Explain why the isotopes of an element share the same chemical properties.",
+      "bullets": [
+        "2.3-3"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Calculate an element's $A_\\text{r}$ from the masses and percentage abundances of its isotopes, and work back from $A_\\text{r}$ to an abundance.",
+      "bullets": [
+        "2.3-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what are isotopes",
+    "isotope definition",
+    "protons neutrons and electrons from a symbol",
+    "mass number and proton number symbol",
+    "electrons in an ion",
+    "relative atomic mass from isotope abundance",
+    "chlorine-35 and chlorine-37"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-neutrons",
+      "prompt": "An atom has a [[mass-number|mass number]] of 11 and a [[proton-number|proton number]] of 5. How many neutrons does it have?",
+      "hint": "Recall what the mass number counts.",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "explain": "The mass number is protons + neutrons, so neutrons $= 11 - 5 = 6$. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "11-5",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-same-protons",
+      "prompt": "Atoms X and Y both have 12 protons. Which statement must be true?",
+      "hint": "Think about what the number of protons tells you about an atom.",
+      "options": [
+        {
+          "text": "they are atoms of the same element",
+          "correct": true
+        },
+        {
+          "text": "they are atoms with the same mass number",
+          "correct": false
+        },
+        {
+          "text": "they are atoms with the same number of neutrons",
+          "correct": false
+        }
+      ],
+      "explain": "The number of protons, the proton number, decides the element. The mass number and neutrons can still differ. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they are atoms of the same element"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "isotopes",
+      "heading": "What isotopes are",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every atom of an element has the same number of protons. That number, the proton number, is what makes an atom carbon rather than nitrogen."
+        },
+        {
+          "type": "text",
+          "text": "The number of neutrons in the [[nucleus|nucleus]] can vary. Most carbon atoms have 6 neutrons, but a few have 7 or 8."
+        },
+        {
+          "type": "definition",
+          "term": "isotopes",
+          "statement": "Isotopes are atoms of one element that differ in their number of neutrons. They all have the same number of protons.",
+          "plain": "Same element and same protons, but different neutrons, so a different mass."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-hydrogen-isotopes",
+          "alt": "Atoms of the three isotopes of hydrogen side by side. Hydrogen-1 has a nucleus of 1 proton and no neutrons. Hydrogen-2 has 1 proton and 1 neutron. Hydrogen-3 has 1 proton and 2 neutrons. Each atom has 1 electron in its shell.",
+          "caption": "Three isotopes of hydrogen: one proton each, different numbers of neutrons."
+        },
+        {
+          "type": "text",
+          "text": "An isotope is named by its element and its mass number: hydrogen-1, hydrogen-2, hydrogen-3. Different numbers of neutrons give isotopes different mass numbers."
+        },
+        {
+          "type": "text",
+          "text": "Atoms are neutral: the number of electrons equals the number of protons. So atoms of two isotopes of an element also have the same number of electrons."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling two atoms isotopes because they have the same mass number. Iron-58 and nickel-58 have 26 and 28 protons, so they are different elements. Compare the protons first."
+        },
+        {
+          "type": "example",
+          "id": "ex-which-isotopes",
+          "question": "Atom A has 18 protons and 22 neutrons. Atom B has 20 protons and 20 neutrons. Atom C has 18 protons and 18 neutrons. Which two atoms are isotopes of the same element? Explain your answer.",
+          "steps": [
+            "Isotopes must be the same element, so compare the protons first.",
+            "A and C both have 18 protons, so they are the same element. B has 20 protons, so it is a different element.",
+            "A has 22 neutrons and C has 18, so their numbers of neutrons differ.",
+            "A and B have the same mass number ($18 + 22 = 40$ and $20 + 20 = 40$), but that doesn't make them isotopes."
+          ],
+          "answer": "A and C are isotopes. They have the same number of protons, 18, so they are atoms of the same element. They have different numbers of neutrons, 22 and 18.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A and C: same number of protons (18), different numbers of neutrons (22 and 18)",
+            "requires": [
+              "A and C are isotopes",
+              "same number of protons",
+              "different numbers of neutrons"
+            ],
+            "forbids": [
+              "A and B are isotopes",
+              "B and C are isotopes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-isotope",
+          "prompt": "Atom Q has 8 protons, 9 neutrons and 8 electrons. Which of these is an atom of a different isotope of the same element as Q?",
+          "hint": "Test each option against both parts of the definition of isotopes, and check it is an atom.",
+          "options": [
+            {
+              "text": "8 protons, 10 neutrons, 8 electrons",
+              "correct": true
+            },
+            {
+              "text": "8 protons, 9 neutrons, 10 electrons",
+              "correct": false
+            },
+            {
+              "text": "9 protons, 9 neutrons, 9 electrons",
+              "correct": false
+            },
+            {
+              "text": "7 protons, 10 neutrons, 7 electrons",
+              "correct": false
+            }
+          ],
+          "explain": "Same element needs 8 protons; a different isotope needs a different number of neutrons. The option with 10 electrons is an ion with Q's own nucleus. 7 protons and 10 neutrons gives Q's mass number, 17, but a different element.",
+          "verify": {
+            "kind": "choice",
+            "truth": "8 protons, 10 neutrons, 8 electrons"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-uranium",
+          "prompt": "Uranium-235 and uranium-238 are isotopes. How many more neutrons are there in an atom of uranium-238 than in an atom of uranium-235?",
+          "hint": "Write down what the number after each name counts, then compare the protons in the two atoms.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Both atoms are uranium, so both have 92 protons. The extra 3 in the mass number must all be neutrons: $146 - 143 = 3$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "238-235",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "symbols",
+      "heading": "Symbols for atoms and ions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A symbol such as $\\ce{^{12}_{6}C}$ shows what is in an atom. The number at the bottom left is the proton number. The number at the top left is the mass number."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-symbol-parts",
+          "alt": "The symbol for a fluoride ion: the letter F with 19 at the top left, 9 at the bottom left and a minus sign at the top right. Labels: the top-left number is the mass number, protons plus neutrons. The bottom-left number is the proton number, the number of protons. The top-right sign is the charge, found on ions only: minus means 1 more electron than protons. The letter is the element symbol, fluorine.",
+          "caption": "The parts of the symbol $\\ce{^{19}_{9}F-}$."
+        },
+        {
+          "type": "text",
+          "text": "1. Protons: the bottom number. It also tells you the element, from the Periodic Table."
+        },
+        {
+          "type": "text",
+          "text": "2. Neutrons: the top number minus the bottom number."
+        },
+        {
+          "type": "text",
+          "text": "3. Electrons: in an atom, the same as the protons. In an ion, use the charge at the top right."
+        },
+        {
+          "type": "text",
+          "text": "A positive ion has lost electrons: $\\ce{Ca^2+}$ has 2 fewer electrons than protons. A negative ion has gained electrons: $\\ce{O^2-}$ has 2 more electrons than protons."
+        },
+        {
+          "type": "text",
+          "text": "The charge changes only the electrons. The protons and neutrons in the nucleus stay the same."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-symbols",
+          "question": "Deduce the numbers of protons, neutrons and electrons in (a) an atom of $\\ce{^{31}_{15}P}$ and (b) the ion $\\ce{^{52}_{24}Cr^3+}$.",
+          "steps": [
+            "(a) Protons: the bottom number, 15. Neutrons: $31 - 15 = 16$.",
+            "(a) It is an atom, so electrons = protons = 15.",
+            "(b) Protons: 24. Neutrons: $52 - 24 = 28$.",
+            "(b) A chromium atom would have 24 electrons. The $3+$ charge means 3 have been lost: $24 - 3 = 21$."
+          ],
+          "answer": "(a) 15 protons, 16 neutrons and 15 electrons. (b) 24 protons, 28 neutrons and 21 electrons.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) 15 p, 16 n, 15 e; (b) 24 p, 28 n, 21 e",
+            "requires": [
+              "15 protons",
+              "16 neutrons",
+              "15 electrons",
+              "24 protons",
+              "28 neutrons",
+              "21 electrons"
+            ],
+            "forbids": [
+              "24 electrons",
+              "27 electrons"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Adding the charge instead of taking it away. A $2+$ ion has lost 2 electrons, so it has 2 fewer electrons than protons, not 2 more."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-symbol",
+          "question": "A [[particle|particle]] has 16 protons, 18 neutrons and 18 electrons. Write its symbol, showing the mass number, proton number and charge.",
+          "steps": [
+            "16 protons: the Periodic Table shows that proton number 16 is sulfur, S.",
+            "Mass number = protons + neutrons $= 16 + 18 = 34$.",
+            "Charge: 18 electrons is 2 more than the 16 protons, so the charge is $2-$."
+          ],
+          "answer": "It is sulfur with mass number 34, proton number 16 and a charge of $2-$: $\\ce{^{34}_{16}S^2-}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sulfur, mass number 34, proton number 16, charge 2-",
+            "requires": [
+              "sulfur",
+              "mass number 34",
+              "proton number 16",
+              "charge of 2"
+            ],
+            "forbids": [
+              "mass number 18",
+              "2+"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Don't mix up the mass number with the number printed under each symbol in the Periodic Table. That is the [[relative-atomic-mass|relative atomic mass]], an average over the element's isotopes. Chlorine's is 35.5, but no chlorine atom has a mass number of 35.5. You meet it in {{lesson:3.2}}."
+        },
+        {
+          "type": "check",
+          "id": "check-zinc-ion",
+          "prompt": "How many electrons are there in the ion $\\ce{^{66}_{30}Zn^2+}$?",
+          "hint": "Find the electrons in the neutral atom first, then use the charge.",
+          "options": [
+            {
+              "text": "$28$",
+              "correct": true
+            },
+            {
+              "text": "$30$",
+              "correct": false
+            },
+            {
+              "text": "$32$",
+              "correct": false
+            },
+            {
+              "text": "$36$",
+              "correct": false
+            }
+          ],
+          "explain": "The atom has 30 electrons, one for each proton. The $2+$ charge means 2 were lost: $30 - 2 = 28$. Adding the charge gives 32, and $66 - 30 = 36$ is the number of neutrons.",
+          "verify": {
+            "kind": "exact",
+            "truth": "30-2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bromide-symbol",
+          "prompt": "A particle has 35 protons, 46 neutrons and 36 electrons. Which describes its symbol?",
+          "hint": "Work out the mass number and the charge separately from the numbers given.",
+          "options": [
+            {
+              "text": "mass number 81, proton number 35, charge 1−",
+              "correct": true
+            },
+            {
+              "text": "mass number 81, proton number 35, charge 1+",
+              "correct": false
+            },
+            {
+              "text": "mass number 46, proton number 35, charge 1+",
+              "correct": false
+            },
+            {
+              "text": "mass number 82, proton number 36, charge 0",
+              "correct": false
+            }
+          ],
+          "explain": "Mass number $= 35 + 46 = 81$; 46 is the number of neutrons alone. There is 1 more electron than protons, so the charge is $1-$: it is $\\ce{^{81}_{35}Br-}$. A charge of $1+$ would mean an electron was lost. Counting the 36 electrons as protons gives proton number 36, mass number 82 and no charge.",
+          "verify": {
+            "kind": "choice",
+            "truth": "mass number 81, proton number 35, charge 1−"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-isotopes-from-ions",
+          "prompt": "Four particles are described. W: charge 2+, 36 electrons, mass number 88. X: no charge, 38 electrons, mass number 86. Y: no charge, 36 electrons, mass number 86. Z: charge 2−, 36 electrons, mass number 80. Which two particles come from different isotopes of one element?",
+          "hint": "Find the number of protons in each particle first.",
+          "options": [
+            {
+              "text": "W and X",
+              "correct": true
+            },
+            {
+              "text": "W and Y",
+              "correct": false
+            },
+            {
+              "text": "X and Y",
+              "correct": false
+            },
+            {
+              "text": "X and Z",
+              "correct": false
+            }
+          ],
+          "explain": "W lost 2 electrons, so it has $36 + 2 = 38$ protons, like the atom X: both are strontium, with mass numbers 88 and 86. W and Y share only 36 electrons; Y is an atom with 36 protons. X and Y share only a mass number. Z gained 2 electrons, so it has $36 - 2 = 34$ protons; adding the 2 instead gives 38.",
+          "verify": {
+            "kind": "choice",
+            "truth": "W and X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-chemistry",
+      "heading": "Why isotopes react in the same way",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chemical reactions involve electrons. When atoms react, they lose, gain or share outer-shell electrons; the nucleus takes no part."
+        },
+        {
+          "type": "text",
+          "text": "Isotopes of an element have the same number of protons, so their atoms have the same number of electrons. So they have the same [[electronic-configuration|electronic configuration]], and the same chemical properties."
+        },
+        {
+          "type": "text",
+          "text": "The extra neutrons only add mass. Isotopes can differ slightly in physical properties that depend on mass, such as density, but not in how they react."
+        },
+        {
+          "type": "example",
+          "id": "ex-carbon-14",
+          "question": "Carbon-14 is a rare isotope of carbon. Explain why carbon-14 burns in oxygen to form carbon dioxide, just as carbon-12 does.",
+          "steps": [
+            "Both isotopes are carbon, so both have 6 protons and, as atoms, 6 electrons.",
+            "Same number of electrons means the same arrangement in shells: 2,4.",
+            "Link the electrons to the chemistry: reactions depend on electrons, not neutrons."
+          ],
+          "answer": "Both isotopes have 6 protons, so their atoms have the same number of electrons, 6. So they have the same electronic configuration, 2,4. Reactions depend on the electrons, not the neutrons, so carbon-14 has the same chemical properties as carbon-12.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same number of electrons, same electronic configuration (2,4), so same chemical properties",
+            "requires": [
+              "same number of electrons",
+              "same electronic configuration",
+              "same chemical properties"
+            ],
+            "forbids": [
+              "same number of neutrons",
+              "same mass"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-chemistry",
+          "prompt": "Which pair of particles has the same chemical properties?",
+          "hint": "For each pair, work out the electronic configuration of each particle, then compare.",
+          "options": [
+            {
+              "text": "a ¹⁴N atom and a ¹⁵N atom",
+              "correct": true
+            },
+            {
+              "text": "a ¹⁴N atom and a ¹⁴N³⁻ ion",
+              "correct": false
+            },
+            {
+              "text": "a ¹⁴N atom and a ¹⁴C atom",
+              "correct": false
+            },
+            {
+              "text": "a ¹⁵N atom and a ¹⁶O atom",
+              "correct": false
+            }
+          ],
+          "explain": "Both nitrogen atoms have 7 electrons, arranged 2,5. The nitride ion has 10 electrons, 2,8, so it behaves differently despite the same nucleus. ¹⁴N and ¹⁴C share only a mass number; ¹⁵N and ¹⁶O share only 8 neutrons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a ¹⁴N atom and a ¹⁵N atom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "relative-atomic-mass",
+      "heading": "Relative atomic mass from isotopes",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most elements are a mixture of isotopes. Their relative atomic mass, $A_\\text{r}$, compares the average mass of their atoms with $\\frac{1}{12}$ of the mass of a carbon-12 atom. It has no unit."
+        },
+        {
+          "type": "text",
+          "text": "The abundance of an isotope is the percentage of the element's atoms that are that isotope. The abundances of all the isotopes add up to 100%."
+        },
+        {
+          "type": "text",
+          "text": "$A_\\text{r}$ is a weighted average: a common isotope counts for more than a rare one. Use each isotope's mass number as its relative mass, unless the question gives other values."
+        },
+        {
+          "type": "formula",
+          "tex": "A_\\text{r} = \\frac{(\\text{mass of isotope 1} \\times \\text{\\% abundance of isotope 1}) + (\\text{mass of isotope 2} \\times \\text{\\% abundance of isotope 2}) + \\cdots}{100}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-chlorine-ar",
+          "question": "A sample of chlorine is 75.0% chlorine-35 and 25.0% chlorine-37. Calculate the relative atomic mass of chlorine.",
+          "steps": [
+            "Multiply each mass by its abundance: $35 \\times 75.0 = 2625$ and $37 \\times 25.0 = 925$.",
+            "Add, then divide by 100: $\\frac{2625 + 925}{100} = 35.5$.",
+            "Check: 35.5 lies between 35 and 37, nearer 35, the more common isotope. It matches the value in the Periodic Table."
+          ],
+          "answer": "$A_\\text{r} = 35.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(35*75 + 37*25)/100"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-gallium-abundance",
+          "question": "Gallium has two isotopes, gallium-69 and gallium-71. The relative atomic mass of gallium is 69.8. Calculate the percentage abundance of gallium-69.",
+          "steps": [
+            "Let the abundance of gallium-69 be $x\\%$. The rest is gallium-71, so its abundance is $(100 - x)\\%$.",
+            "Put these into the formula: $\\frac{69x + 71(100 - x)}{100} = 69.8$.",
+            "Multiply both sides by 100: $69x + 7100 - 71x = 6980$.",
+            "So $2x = 120$ and $x = 60.0$.",
+            "Check: $\\frac{69 \\times 60.0 + 71 \\times 40.0}{100} = \\frac{4140 + 2840}{100} = 69.8$. The $A_\\text{r}$ is nearer 69, so gallium-69 should be the more common isotope, and it is."
+          ],
+          "answer": "$\\text{abundance of gallium-69} = 60.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(71*100 - 698*10)/(71 - 69)",
+            "unit": "%"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Taking the plain average of the isotope masses. Bromine-79 and bromine-81 would give 80 only if each made up 50% of the atoms. Always weight each mass by its abundance."
+        },
+        {
+          "type": "check",
+          "id": "check-lithium-ar",
+          "prompt": "Lithium is 7.6% lithium-6 and 92.4% lithium-7. What is its relative atomic mass, to 3 significant figures?",
+          "hint": "Multiply each mass by its own abundance before you add.",
+          "options": [
+            {
+              "text": "$\\approx 6.92$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 6.50$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 6.08$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 692$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{6 \\times 7.6 + 7 \\times 92.4}{100} = \\frac{45.6 + 646.8}{100} = 6.924$. Pairing each mass with the other isotope's abundance gives 6.076, the plain average of 6 and 7 is 6.50, and 692 comes from not dividing by 100.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(6*7.6 + 7*92.4)/100",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-silicon-ar",
+          "prompt": "Silicon is 92.2% silicon-28, 4.7% silicon-29 and 3.1% silicon-30. Calculate its relative atomic mass to 3 significant figures.",
+          "hint": "The formula works for any number of isotopes: add one more bracket.",
+          "answer": {
+            "value": 28.1,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{2581.6 + 136.3 + 93.0}{100} = 28.109$, so $A_\\text{r} \\approx 28.1$. It is close to 28 because almost all the atoms are silicon-28.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(28*92.2 + 29*4.7 + 30*3.1)/100",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-antimony-abundance",
+          "prompt": "Antimony has two isotopes, antimony-121 and antimony-123. The relative atomic mass of antimony is 121.8. What percentage of antimony atoms are antimony-123?",
+          "hint": "Call one abundance $x$, write the other in terms of $x$, then solve.",
+          "options": [
+            {
+              "text": "$40.0\\%$",
+              "correct": true
+            },
+            {
+              "text": "$60.0\\%$",
+              "correct": false
+            },
+            {
+              "text": "$0.400\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "With $y\\%$ antimony-123: $121(100 - y) + 123y = 12\\,180$, so $2y = 80$ and $y = 40.0$. 60.0% is the abundance of antimony-121, and 0.400% comes from forgetting to multiply the fraction 0.400 by 100.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(12180 - 121*100)/(123 - 121)",
+            "unit": "%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Isotopes: atoms of the same element (same number of protons) with different numbers of neutrons, so different mass numbers.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In the symbol $\\ce{^{A}_{Z}X}$, $A$ (top left) is the mass number, protons + neutrons, and $Z$ (bottom left) is the proton number. Number of neutrons $= A - Z$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In an atom, the number of electrons equals the number of protons. An ion with charge $n+$ has lost $n$ electrons; an ion with charge $n-$ has gained $n$ electrons. Its protons and neutrons don't change.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Isotopes of an element react in the same way (same chemical properties): their atoms have the same number of electrons, so the same electronic configuration.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Relative atomic mass from isotopes: multiply each isotope's relative mass by its percentage abundance, add the results and divide by 100. $A_\\text{r}$ has no unit and lies between the lightest and heaviest isotope's mass.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating an atom and an ion with the same nucleus as two isotopes. They are the same isotope; only the electrons differ. Isotopes differ in their neutrons.",
+    "Taking the top number of a symbol as the number of neutrons. It is the mass number, protons + neutrons; subtract the proton number to find the neutrons.",
+    "Using the relative atomic mass from the Periodic Table as a mass number, such as 35.5 for chlorine. A mass number is always a whole number; use the one in the symbol or name.",
+    "Extended: saying isotopes react in the same way because they have the same number of protons. The reason is the same number of electrons, and so the same electronic configuration.",
+    "Extended: forgetting to divide by 100 after multiplying masses by percentage abundances. The answer must lie between the isotope masses."
+  ],
+  "examTips": [
+    "\"Define\" isotopes with all three parts: atoms of the same element, the same number of protons, different numbers of neutrons. \"Same element, different mass\" is not enough.",
+    "\"Deduce\" a table of protons, neutrons and electrons in order: protons from the bottom number of the symbol, neutrons by subtraction, then electrons from the charge.",
+    "Extended: for a \"calculate\" question on relative atomic mass, write the weighted-average expression before the answer, and give the answer with no unit."
+  ],
+  "readingMinutes": 22
+}

@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.7",
+  "slug": "capacity-productivity-and-make-or-buy-hl",
+  "title": "Capacity, productivity and make or buy (HL)",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "[[capacity-utilization-rate|Capacity utilization rate]] shows how much of its possible output a business uses; the [[defect-rate|defect rate]] shows how much output is faulty. Productivity measures output per unit of input, and [[operating-leverage|operating leverage]] shows how strongly profit reacts to sales. Comparing the [[cost-to-buy|cost to buy]] with the [[cost-to-make|cost to make]] decides whether to make a part or buy it in.",
+  "goals": [
+    {
+      "text": "Calculate a capacity utilization rate, work back to output or capacity, and explain the effects of a high or low rate.",
+      "bullets": [
+        "5.6.4"
+      ]
+    },
+    {
+      "text": "Calculate a defect rate and use it to compare periods, targets and suppliers.",
+      "bullets": [
+        "5.6.5"
+      ]
+    },
+    {
+      "text": "Calculate output per worker, output per machine and the [[productivity-rate|productivity rate]], and comment on productivity data.",
+      "bullets": [
+        "5.6.6"
+      ]
+    },
+    {
+      "text": "Calculate the degree of operating leverage and explain why high [[fixed-cost|fixed costs]] make profit more sensitive to sales.",
+      "bullets": [
+        "5.6.6"
+      ]
+    },
+    {
+      "text": "Calculate CTB and CTM, and recommend whether to make or buy using costs and other factors.",
+      "bullets": [
+        "5.6.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3",
+    "3.12",
+    "5.1",
+    "5.2",
+    "5.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "capacity utilization rate formula",
+    "defect rate calculation",
+    "labour productivity and capital productivity",
+    "operating leverage",
+    "cost to buy vs cost to make",
+    "make or buy decision"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-variable-cost",
+      "prompt": "Which of a dog-grooming salon's costs is a [[variable-cost|variable cost]]?",
+      "hint": "A variable cost changes with the number of dogs groomed.",
+      "options": [
+        {
+          "text": "the shampoo used on each dog",
+          "correct": true
+        },
+        {
+          "text": "the monthly rent of the salon",
+          "correct": false
+        },
+        {
+          "text": "the groomers' fixed salaries",
+          "correct": false
+        },
+        {
+          "text": "the yearly insurance on the premises",
+          "correct": false
+        }
+      ],
+      "explain": "Shampoo is used per dog. Rent, fixed salaries and insurance are paid whatever the number of dogs, so they are fixed. Revise it in {{lesson:3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the shampoo used on each dog"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-outsourcing",
+      "prompt": "Which is an example of [[outsourcing|outsourcing]]?",
+      "hint": "Outsourcing hands work to another organization.",
+      "options": [
+        {
+          "text": "a hotel pays a firm to clean its rooms",
+          "correct": true
+        },
+        {
+          "text": "a hotel moves bookings to its own branch abroad",
+          "correct": false
+        },
+        {
+          "text": "a hotel recruits more of its own cleaners",
+          "correct": false
+        },
+        {
+          "text": "a hotel buys the laundry that washes its sheets",
+          "correct": false
+        }
+      ],
+      "explain": "Only the cleaning firm is outside the hotel. The other three keep the work inside the business. Revise it in {{lesson:5.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a hotel pays a firm to clean its rooms"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "capacity",
+      "heading": "Capacity utilization rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Larchfield Tiles has two kilns that can fire 12,000 tiles a week between them. Last week it fired 9,960. How much of its capacity is it using?"
+        },
+        {
+          "type": "definition",
+          "term": "capacity utilization rate",
+          "statement": "Actual output in a period as a percentage of productive capacity, the most that could be produced in that period with current resources.",
+          "plain": "How much of what the business could make it actually makes."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Capacity utilization rate} = \\dfrac{\\text{actual output}}{\\text{productive capacity}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "The formula is on the formulae sheet. Measure output and capacity over the same period and in the same units."
+        },
+        {
+          "type": "example",
+          "id": "ex-cur-larchfield",
+          "question": "Calculate Larchfield's capacity utilization rate for last week, showing your working. [2]",
+          "steps": [
+            "Put the data into the formula: $9{,}960 \\div 12{,}000 \\times 100$.",
+            "$= 0.83 \\times 100 = 83\\%$.",
+            "Spare capacity $= 12{,}000 - 9{,}960 = 2{,}040$ tiles a week, or 17%."
+          ],
+          "answer": "$\\text{Capacity utilization rate} = 83\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "9960/12000*100"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why the rate matters. Larchfield's [[fixed-cost|fixed costs]] are $\\$15{,}000$ a week. At 12,000 tiles each tile carries $\\$1.25$ of them; at 6,000 tiles, $\\$2.50$. A higher rate spreads fixed costs over more units, which lowers [[average-cost|average cost]] if variable cost per unit stays the same."
+        },
+        {
+          "type": "text",
+          "text": "High rate. Lower average cost allows a higher profit margin or lower prices. Close to 100%, though, there is no room for extra orders, staff under pressure may make more mistakes, and machines miss maintenance, so breakdowns, defects and late deliveries become more likely, and overtime and repairs can push average cost back up."
+        },
+        {
+          "type": "text",
+          "text": "Low rate. Few units share the fixed costs, so average cost is high; idle resources are wasted and staff may fear for their jobs."
+        },
+        {
+          "type": "text",
+          "text": "Changing the rate. To raise a low rate, sell more or sell or rent out spare capacity. Near 100%, add shifts, [[outsourcing|outsource]] work or invest in more capacity."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-larchfield",
+          "question": "A building boom pushes Larchfield's output to 11,820 tiles a week. Explain one disadvantage for Larchfield of running so close to full capacity. [2]",
+          "steps": [
+            "Plan: 1 mark for the explained point, 1 for applying it. Rate $= 11{,}820 \\div 12{,}000 \\times 100 = 98.5\\%$, leaving 180 tiles a week spare."
+          ],
+          "answer": "At 98.5% capacity utilization Larchfield cannot fire a large extra order, so it may turn customers away or deliver late. [1] With only 180 tiles a week spare during the boom, builders may go to a rival, so Larchfield would lose sales. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "at 98.5% Larchfield cannot fire large extra orders, so it loses sales or delivers late; only 180 tiles a week spare during the boom",
+            "requires": [
+              [
+                "98.5%"
+              ],
+              [
+                "180 tiles"
+              ],
+              [
+                "turn customers away",
+                "lose sales"
+              ]
+            ],
+            "forbids": [
+              "average cost rises",
+              "fixed costs per tile rise"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing \"the factory is overcrowded\" or \"staff are busy\" as application. Say what it causes in this business, such as slower work, more defects or a higher cost per unit, and use its figures."
+        },
+        {
+          "type": "check",
+          "id": "check-cur-reverse",
+          "prompt": "Quarrybrook Water fills 28,800 bottles a day at a capacity utilization rate of 64%. What is its productive capacity, in bottles a day?",
+          "hint": "Rearrange the formula: actual output is the rate as a decimal times the capacity.",
+          "answer": {
+            "value": 45000,
+            "tolerance": 0
+          },
+          "explain": "Capacity $= 28{,}800 \\div 0.64 = 45{,}000$ bottles a day. Check: $28{,}800 \\div 45{,}000 \\times 100 = 64\\%$. Multiplying instead gives 18,432, less than the output itself.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "28800/(64/100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cur-new-oven",
+          "prompt": "Brannock Bakery adds a third oven. $\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Productive capacity (loaves a day)} & 2{,}400 & 3{,}600 \\\\ \\text{Actual output (loaves a day)} & 2{,}064 & 2{,}700 \\end{array}$ What is the capacity utilization rate after the new oven?",
+          "hint": "Write the capacity utilization formula, then substitute.",
+          "options": [
+            {
+              "text": "$75\\%$",
+              "correct": true
+            },
+            {
+              "text": "$112.5\\%$",
+              "correct": false
+            },
+            {
+              "text": "$25\\%$",
+              "correct": false
+            },
+            {
+              "text": "$86\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "$2{,}700 \\div 3{,}600 \\times 100 = 75\\%$: capacity rose faster than output. Dividing by the old capacity gives 112.5%, 25% is the spare capacity, and 86% is the rate before the oven.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2700/3600*100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cur-output-fall",
+          "prompt": "Velloway Juices can fill 25,000 cartons a day. In 2025 its capacity utilization rate was 84%. In 2026 its daily output fell by 15% and its capacity did not change. What was its capacity utilization rate in 2026, as a percentage to 1 decimal place?",
+          "hint": "Find the 2026 output first, then use the formula.",
+          "answer": {
+            "value": 71.4,
+            "tolerance": 0
+          },
+          "explain": "Output in 2025 $= 0.84 \\times 25{,}000 = 21{,}000$ cartons; in 2026 $21{,}000 \\times 0.85 = 17{,}850$, so the rate is $17{,}850 \\div 25{,}000 \\times 100 = 71.4\\%$. Shortcut: $84 \\times 0.85 = 71.4\\%$. Subtracting 15 from 84 gives 69%, but a 15% fall in output is not a fall of 15 percentage points.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(25000*84/100*(1 - 15/100))/25000*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "defects",
+      "heading": "Defect rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pellow Bikes tests every steel frame it welds and wants one figure to compare with past months and its 1.2% target."
+        },
+        {
+          "type": "definition",
+          "term": "defect rate",
+          "statement": "The number of faulty units as a percentage of total output, or of the units tested, in a period, showing how much output fails the required quality.",
+          "plain": "What share of the output is faulty."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Defect rate} = \\dfrac{\\text{number of defective units}}{\\text{total output}} \\times 100"
+        },
+        {
+          "type": "example",
+          "id": "ex-defect-pellow",
+          "question": "Pellow welded 4,800 frames in March, and 156 failed inspection. Calculate Pellow's defect rate for March, showing your working. [2]",
+          "steps": [
+            "Defective units over total output: $156 \\div 4{,}800 \\times 100$.",
+            "$= 0.0325 \\times 100 = 3.25\\%$.",
+            "Compare: $3.25 \\div 1.2 \\approx 2.7$, so the rate is almost three times Pellow's target."
+          ],
+          "answer": "$\\text{Defect rate} = 3.25\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "156/4800*100"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing by the good units. $156 \\div 4{,}644 \\times 100 \\approx 3.36\\%$ is wrong: divide by all the units made or tested."
+        },
+        {
+          "type": "text",
+          "text": "The defect rate is not on the formulae sheet. Compare it with a target, earlier periods, rivals or another supplier."
+        },
+        {
+          "type": "text",
+          "text": "Each faulty unit wastes materials and labour, must be reworked or scrapped, and can delay orders. Faults that reach customers bring returns and damage the brand."
+        },
+        {
+          "type": "text",
+          "text": "Causes include rushed work at very high utilization, poorly trained or tired staff, worn machines and poor materials. [[lean-production|Lean production]], [[quality-control|quality control]] and quality assurance cut defects ({{lesson:5.2}})."
+        },
+        {
+          "type": "check",
+          "id": "check-defect-reverse",
+          "prompt": "Glenmoor Preserves rejected 63 jars of jam last week, a defect rate of 0.75%. How many jars did it make?",
+          "hint": "Rearrange the formula to find total output.",
+          "answer": {
+            "value": 8400,
+            "tolerance": 0
+          },
+          "explain": "$63 = 0.0075 \\times \\text{output}$, so output $= 63 \\div 0.0075 = 8{,}400$ jars. Check: $63 \\div 8{,}400 \\times 100 = 0.75\\%$. Dividing by 0.75 forgets to turn the percentage into a decimal and gives 84 jars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "63/(0.75/100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-defect-suppliers",
+          "prompt": "Pellow buys wheel rims from two suppliers. Last quarter: $\\begin{array}{l|c|c} & \\text{Corbel Rims} & \\text{Dunmore Rims} \\\\ \\hline \\text{Rims delivered} & 2{,}800 & 1{,}500 \\\\ \\text{Rims rejected} & 42 & 30 \\end{array}$ On quality alone, which should Pellow choose?",
+          "hint": "Compare the suppliers on the same scale before you choose.",
+          "options": [
+            {
+              "text": "Corbel, whose defect rate is lower",
+              "correct": true
+            },
+            {
+              "text": "Dunmore, which sent fewer faulty rims",
+              "correct": false
+            },
+            {
+              "text": "Dunmore, whose defect rate is lower",
+              "correct": false
+            },
+            {
+              "text": "Corbel, which delivered more rims overall",
+              "correct": false
+            }
+          ],
+          "explain": "Corbel: $42 \\div 2{,}800 \\times 100 = 1.5\\%$. Dunmore: $30 \\div 1{,}500 \\times 100 = 2\\%$. Dunmore sent fewer faulty rims only because it sent fewer rims.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Corbel, whose defect rate is lower"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-hesketh",
+          "prompt": "Hesketh Lamps buys glass shades from Varley Glassworks, whose defect rate is 4%; Hesketh's own target is 1%. Which answer earns both marks for \"Explain one disadvantage for Hesketh of Varley's defect rate. [2]\"?",
+          "hint": "A 2-mark explain needs a correct point and the case's own figures.",
+          "options": [
+            {
+              "text": "Varley's rate means one shade in 25 is faulty, four times Hesketh's target, so Hesketh must buy and inspect extra shades.",
+              "correct": true
+            },
+            {
+              "text": "A high defect rate means more faulty units are scrapped or reworked, which wastes materials and raises a business's costs.",
+              "correct": false
+            },
+            {
+              "text": "Varley's rate means only 4 shades in 1,000 are faulty, so the extra cost to Hesketh is too small to matter.",
+              "correct": false
+            },
+            {
+              "text": "Varley's rate shows it uses only 4% of its capacity, so its deliveries to Hesketh will be slow.",
+              "correct": false
+            }
+          ],
+          "explain": "The key applies a true disadvantage to Hesketh's figures; the general answer lacks application, so earns 1 mark. 4% is 4 in 100, and a defect rate measures faulty output, not capacity use.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Varley's rate means one shade in 25 is faulty, four times Hesketh's target, so Hesketh must buy and inspect extra shades."
+          }
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "heading": "Labour productivity, capital productivity and the productivity rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Orrin Print Works has 14 staff, each working 38 hours a week, and four presses. Last week it printed 31,920 leaflets. To judge that, Orrin needs output per unit of input: its [[labour-productivity|labour productivity]] and [[capital-productivity|capital productivity]]."
+        },
+        {
+          "type": "definition",
+          "term": "labour productivity",
+          "statement": "The output produced per unit of labour input in a period, per worker or per hour worked.",
+          "plain": "What each worker, or each hour of work, produces."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Labour productivity} = \\dfrac{\\text{total output}}{\\text{number of workers (or hours worked)}}"
+        },
+        {
+          "type": "definition",
+          "term": "capital productivity",
+          "statement": "The output produced per unit of capital input in a period, such as per machine or per machine hour.",
+          "plain": "What each machine, or machine hour, produces."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Capital productivity} = \\dfrac{\\text{total output}}{\\text{capital input (machines or machine hours)}}"
+        },
+        {
+          "type": "example",
+          "id": "ex-labour-orrin",
+          "question": "Calculate Orrin's labour productivity per hour worked last week, showing your working. [2]",
+          "steps": [
+            "Labour input in hours: $14 \\times 38 = 532$ hours worked.",
+            "Labour productivity $= 31{,}920 \\div 532 = 60$ leaflets per hour worked.",
+            "Per worker it would be $31{,}920 \\div 14 = 2{,}280$ leaflets a week. Always say which measure you used."
+          ],
+          "answer": "$\\text{Labour productivity} = 60\\text{ leaflets per hour worked}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "31920/(14*38)"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "productivity rate",
+          "statement": "Total output as a percentage of total input in a period, showing how efficiently all inputs are turned into output.",
+          "plain": "What comes out for what goes in, as a percentage."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Productivity rate} = \\dfrac{\\text{total output}}{\\text{total input}} \\times 100"
+        },
+        {
+          "type": "text",
+          "text": "This formula is on the formulae sheet. Measure output and input in the same unit, such as dollars."
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-orrin",
+          "question": "In April, Orrin's output was worth $\\$86{,}400$ and its inputs (labour, paper, ink, energy, press running costs) cost $\\$72{,}000$. Calculate Orrin's productivity rate for April. [2]",
+          "steps": [
+            "Both are in dollars, so use the formulae sheet: $86{,}400 \\div 72{,}000 \\times 100$.",
+            "$= 1.2 \\times 100 = 120\\%$: each dollar of input produced $\\$1.20$ of output."
+          ],
+          "answer": "$\\text{Productivity rate} = 120\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "86400/72000*100"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Higher productivity lowers the labour or machine cost of each unit, as long as wages and running costs don't rise as fast."
+        },
+        {
+          "type": "text",
+          "text": "Productivity rises with training and motivation ({{lesson:2.4}}), better technology, good maintenance and less waste. Pushing staff to work faster can raise the defect rate, so watch both."
+        },
+        {
+          "type": "example",
+          "id": "ex-comment-hallin",
+          "question": "Hallin Foods, a ready-meal maker, installed two extra ovens at the start of 2024. $\\begin{array}{c|c|c} \\text{Year} & \\text{Labour productivity (meals per hour worked)} & \\text{Capital productivity (meals per oven hour)} \\\\ \\hline 2022 & 38 & 120 \\\\ 2023 & 41 & 122 \\\\ 2024 & 45 & 101 \\\\ 2025 & 46 & 96 \\end{array}$ Using the table, comment on two aspects of Hallin's productivity from 2022 to 2025. [4]",
+          "steps": [
+            "Plan: 2 + 2. For each aspect, a judgement and the figures that show it. Labour: $(46 - 38) \\div 38 \\times 100 \\approx 21\\%$ higher."
+          ],
+          "answer": "Labour productivity improved every year. [1] It rose from 38 meals per hour worked in 2022 to 46 in 2025, about 21% higher. [1] Capital productivity fell after the extra ovens arrived, because output has not kept up with the extra oven time. [1] It dropped from 122 meals per oven hour in 2023 to 96 in 2025. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "labour productivity improved from 38 to 46 meals per hour worked (about 21%); capital productivity fell from 122 to 96 meals per oven hour after the extra ovens",
+            "requires": [
+              "Labour productivity improved",
+              "Capital productivity fell",
+              [
+                "38 meals"
+              ],
+              [
+                "46 in 2025"
+              ],
+              [
+                "122 meals"
+              ],
+              [
+                "96 in 2025"
+              ]
+            ],
+            "forbids": [
+              "Labour productivity fell",
+              "Capital productivity rose"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-capital-orrin",
+          "prompt": "Orrin leases a fifth press. All five presses now run 64 hours a week, and weekly output is 35,200 leaflets. What is Orrin's capital productivity, in leaflets per machine hour?",
+          "hint": "Find the total capital input in machine hours first.",
+          "answer": {
+            "value": 110,
+            "tolerance": 0
+          },
+          "explain": "Machine hours $= 5 \\times 64 = 320$, so $35{,}200 \\div 320 = 110$ leaflets per machine hour. Dividing by 5 presses gives leaflets per press, a different measure.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "35200/(5*64)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-saffi-kitchen",
+          "prompt": "Saffi's Kitchen cooks school meals. $\\begin{array}{l|c|c} & 2024 & 2025 \\\\ \\hline \\text{Cooks} & 9 & 12 \\\\ \\text{Meals made} & 36{,}000 & 42{,}000 \\end{array}$ Which statement is correct?",
+          "hint": "Work out the meals per cook in each year.",
+          "options": [
+            {
+              "text": "Output rose, but labour productivity fell",
+              "correct": true
+            },
+            {
+              "text": "Output and labour productivity both rose",
+              "correct": false
+            },
+            {
+              "text": "Output fell, but labour productivity rose",
+              "correct": false
+            },
+            {
+              "text": "Output and labour productivity both fell",
+              "correct": false
+            }
+          ],
+          "explain": "Meals per cook fell from $36{,}000 \\div 9 = 4{,}000$ to $42{,}000 \\div 12 = 3{,}500$: cooks rose by a third, output by only a sixth.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Output rose, but labour productivity fell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leverage",
+      "heading": "Operating leverage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kestrel Couriers and Harrow Express each make 10,000 deliveries a month at $\\$20$ each, for the same profit. Kestrel pays freelance drivers per delivery; Harrow owns vans and pays salaries. What if deliveries change by 10%?"
+        },
+        {
+          "type": "definition",
+          "term": "operating leverage",
+          "statement": "The extent to which a business's costs are fixed rather than variable, which decides how strongly its profit before interest and tax responds to a change in sales.",
+          "plain": "How much profit swings when sales swing."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Per month} & \\text{Kestrel} & \\text{Harrow} \\\\ \\hline \\text{Variable cost per delivery } (\\$) & 12 & 4 \\\\ \\text{Fixed costs } (\\$) & 60{,}000 & 140{,}000 \\\\ \\hline \\text{Profit at 9,000 deliveries } (\\$) & 12{,}000 & 4{,}000 \\\\ \\text{Profit at 10,000 deliveries } (\\$) & 20{,}000 & 20{,}000 \\\\ \\text{Profit at 11,000 deliveries } (\\$) & 28{,}000 & 36{,}000 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Profit here is before interest and tax: sales revenue minus variable and fixed costs. At 11,000 deliveries Harrow makes $220{,}000 - 44{,}000 - 140{,}000 = \\$36{,}000$."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Degree of operating leverage} = \\dfrac{\\%\\text{ change in profit before interest and tax}}{\\%\\text{ change in sales revenue}} \\\\ \\text{price per unit unchanged, so sales revenue and units sold change by the same percentage}\\end{gathered}"
+        },
+        {
+          "type": "example",
+          "id": "ex-leverage-harrow",
+          "question": "Using the table, calculate Harrow's degree of operating leverage when deliveries rise from 10,000 to 11,000 a month. [2]",
+          "steps": [
+            "% change in sales revenue: $(220{,}000 - 200{,}000) \\div 200{,}000 \\times 100 = 10\\%$.",
+            "% change in profit: $(36{,}000 - 20{,}000) \\div 20{,}000 \\times 100 = 80\\%$.",
+            "Degree of operating leverage $= 80 \\div 10 = 8$.",
+            "Kestrel's profit rises $(28{,}000 - 20{,}000) \\div 20{,}000 \\times 100 = 40\\%$, a degree of 4. Harrow's profit is twice as sensitive to sales."
+          ],
+          "answer": "$\\text{Degree of operating leverage} = 8$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((11000*(20 - 4) - 140000) - (10000*(20 - 4) - 140000))/(10000*(20 - 4) - 140000)*100/((11000*20 - 10000*20)/(10000*20)*100)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "It works both ways. If deliveries fall 10% to 9,000, Kestrel's profit falls 40%, to $\\$12{,}000$, but Harrow's falls 80%, to $\\$4{,}000$."
+        },
+        {
+          "type": "text",
+          "text": "High operating leverage suits steady, growing sales. When sales are uncertain it is risky: profit falls faster, and high fixed costs raise the break-even quantity ({{lesson:5.4}}). Harrow breaks even at $140{,}000 \\div (20 - 4) = 8{,}750$ deliveries a month, Kestrel at $60{,}000 \\div (20 - 12) = 7{,}500$. Paying per job instead of salaries lowers operating leverage; automation raises it."
+        },
+        {
+          "type": "check",
+          "id": "check-dol-tollan",
+          "prompt": "Tollan Studios' sales revenue rises from $\\$400{,}000$ to $\\$420{,}000$ at unchanged prices, and its profit before interest and tax from $\\$50{,}000$ to $\\$62{,}000$. What is its degree of operating leverage, to 1 decimal place?",
+          "hint": "Turn each change into a percentage of its starting value first.",
+          "answer": {
+            "value": 4.8,
+            "tolerance": 0
+          },
+          "explain": "Sales rise $20{,}000 \\div 400{,}000 \\times 100 = 5\\%$ and profit $12{,}000 \\div 50{,}000 \\times 100 = 24\\%$, so the degree is $24 \\div 5 = 4.8$. Dividing the dollar changes gives 0.6.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((62000 - 50000)/50000*100)/((420000 - 400000)/400000*100)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dol-forecast",
+          "prompt": "A furniture maker's degree of operating leverage is 2.5. It forecasts an 8% fall in sales, with prices and costs per unit unchanged. By what percentage will its profit before interest and tax fall?",
+          "hint": "Rearrange the operating leverage formula for the change in profit.",
+          "options": [
+            {
+              "text": "$20\\%$",
+              "correct": true
+            },
+            {
+              "text": "$3.2\\%$",
+              "correct": false
+            },
+            {
+              "text": "$8\\%$",
+              "correct": false
+            },
+            {
+              "text": "$10.5\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "% change in profit $= 2.5 \\times 8 = 20\\%$. Dividing gives 3.2%, 8% assumes profit moves with sales, and adding gives 10.5%.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2.5*8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-or-buy",
+      "heading": "Cost to buy and cost to make",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fernhill Guitars needs 1,600 guitar necks a year. A supplier sells them at $\\$38$ each, or Fernhill could lease a router and hire a technician to make them. Which costs less?"
+        },
+        {
+          "type": "definition",
+          "term": "cost to buy (CTB)",
+          "statement": "The total cost of buying a quantity of a product or component from a supplier: the supplier's price per unit times the quantity.",
+          "plain": "What it costs to buy the items in."
+        },
+        {
+          "type": "definition",
+          "term": "cost to make (CTM)",
+          "statement": "The total cost of producing a quantity of a product or component in-house: the fixed costs of making it plus the variable cost per unit times the quantity.",
+          "plain": "What it costs to make the items yourself."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{CTB} = P \\times Q \\qquad \\text{CTM} = \\text{FC} + (\\text{VC} \\times Q) \\\\ P = \\text{supplier's price per unit}, \\; Q = \\text{quantity}, \\; \\text{FC} = \\text{fixed costs of making}, \\; \\text{VC} = \\text{variable cost of making one unit}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Neither formula is on the formulae sheet. On cost alone, buy when CTB is lower and make when CTM is lower."
+        },
+        {
+          "type": "example",
+          "id": "ex-ctb-ctm-fernhill",
+          "question": "Making the necks would cost Fernhill $\\$27{,}000$ a year in fixed costs (the router's lease and the technician's salary) plus $\\$19$ per neck for wood and other materials. Calculate how much Fernhill would save each year by making its 1,600 necks rather than buying them. [3]",
+          "steps": [
+            "$\\text{CTB} = 38 \\times 1{,}600 = \\$60{,}800$.",
+            "$\\text{CTM} = 27{,}000 + (19 \\times 1{,}600) = 27{,}000 + 30{,}400 = \\$57{,}400$.",
+            "Saving $= 60{,}800 - 57{,}400 = \\$3{,}400$ a year, so on cost alone Fernhill should make the necks."
+          ],
+          "answer": "$\\text{Saving} = \\text{CTB} - \\text{CTM} = \\$3{,}400$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "38*1600 - (27000 + 19*1600)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "figure",
+          "id": "5-7-fernhill-ctb-ctm",
+          "alt": "Graph of Fernhill Guitars' yearly cost of guitar necks, with necks per year on the horizontal axis, numbered at 500, 1,000 and 1,500, and cost in thousands of dollars on the vertical axis, numbered at 20, 40 and 60, with 27 also marked. Line CTB starts at the origin and rises in a straight line to 76 thousand dollars at 2,000 necks. Line CTM starts at 27 thousand dollars at zero necks and rises less steeply, to 65 thousand dollars at 2,000 necks. The two lines cross at a dot, where dashed lines drop to 1,421 necks on the horizontal axis and 54 thousand dollars on the vertical axis. To the left of the crossing CTB is below CTM; to the right CTM is below CTB.",
+          "caption": "CTM starts at the fixed costs but rises by only $\\$19$ a neck; CTB starts at zero and rises by $\\$38$. Below the crossing buying is cheaper, above it making is."
+        },
+        {
+          "type": "check",
+          "id": "check-fernhill-equal",
+          "prompt": "Fernhill's sales may change. What is the smallest number of necks a year for which making them costs less than buying them?",
+          "hint": "Set CTB equal to CTM, solve, then decide which way to round.",
+          "answer": {
+            "value": 1422,
+            "tolerance": 0
+          },
+          "explain": "$38Q = 27{,}000 + 19Q$ gives $Q = 27{,}000 \\div (38 - 19) = 1{,}421.05\\ldots$, where the lines cross. At 1,421 necks buying is still 1 dollar cheaper, so round up. Dividing 27,000 by 38 gives about 711, ignoring the cost of making each neck.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(27000/(38 - 19))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Reasons to make. Control over quality and delivery, designs kept private, and use of spare capacity that would sit idle."
+        },
+        {
+          "type": "text",
+          "text": "Reasons to buy. A specialist supplier may be cheaper or better, capacity is freed for more profitable products, and orders can follow demand. But the business relies on the supplier's reliability, quality and ethics, and its staff may lose work."
+        },
+        {
+          "type": "text",
+          "text": "Weighing these with CTB and CTM is [[make-or-buy-analysis|make or buy analysis]], taught with contribution in {{lesson:6.13}}. Buying in work the business could do itself is outsourcing ({{lesson:5.3}})."
+        },
+        {
+          "type": "check",
+          "id": "check-ctm-brackley",
+          "prompt": "Brackley Toys needs 40,000 plastic wheels a year. A supplier quotes $\\$2.40$ a wheel. If Brackley makes them, its costs would be: $\\begin{array}{l|r} \\text{Cost} & \\$ \\\\ \\hline \\text{Energy, per wheel} & 0.15 \\\\ \\text{Lease of a moulding machine, per year} & 9{,}600 \\\\ \\text{Packing, per wheel} & 0.25 \\\\ \\text{Plastic, per wheel} & 1.10 \\\\ \\text{Supervisor's salary, per year} & 21{,}000 \\end{array}$ Calculate the cost to make 40,000 wheels a year, in dollars.",
+          "hint": "Sort the costs into fixed and variable before you use the formula.",
+          "answer": {
+            "value": 90600,
+            "tolerance": 0
+          },
+          "explain": "Fixed costs $= 9{,}600 + 21{,}000 = 30{,}600$; variable cost per wheel $= 0.15 + 0.25 + 1.10 = 1.50$. CTM $= 30{,}600 + 1.50 \\times 40{,}000 = 90{,}600$ dollars, below the CTB of 96,000. Leaving out the fixed costs gives 60,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9600 + 21000 + (0.15 + 0.25 + 1.10)*40000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-buy-fernhill",
+          "prompt": "Fernhill's CTM is $\\$3{,}400$ a year below its CTB. Which fact most strengthens the case for buying the necks?",
+          "hint": "Ask what Fernhill gives up by making necks.",
+          "options": [
+            {
+              "text": "The router and technician could make a new guitar with a bigger profit margin",
+              "correct": true
+            },
+            {
+              "text": "Fernhill's own necks fail inspection less often than the supplier's",
+              "correct": false
+            },
+            {
+              "text": "Fernhill wants to keep its neck designs from rivals",
+              "correct": false
+            },
+            {
+              "text": "The supplier needs six weeks' notice of any change to an order",
+              "correct": false
+            }
+          ],
+          "explain": "If the router and technician could earn more elsewhere, the [[opportunity-cost|opportunity cost]] of making necks may exceed the saving. Fewer defects, secret designs and a slow supplier all favour making.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The router and technician could make a new guitar with a bigger profit margin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Weigh these points."
+        },
+        {
+          "type": "text",
+          "text": "1. No single right rate. The right level depends on how steady demand is."
+        },
+        {
+          "type": "text",
+          "text": "2. Reliability of the data. One period may be untypical, and CTB and CTM rest on one quote and a forecast quantity."
+        },
+        {
+          "type": "text",
+          "text": "3. Stakeholders and ethics. Staff bear the pressure of high utilization and lose work when it is bought in; a supplier's labour standards affect the buyer's reputation."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. Make or buy analysis and contribution ({{lesson:6.13}}); a decision tree ({{lesson:6.5}}) when extra capacity depends on uncertain demand."
+        },
+        {
+          "type": "check",
+          "id": "check-flaw-capacity",
+          "prompt": "A laundry owner says: \"Our machines run at 93% capacity, so our staff must be highly productive.\" What is wrong with the argument?",
+          "hint": "Compare what each measure divides by.",
+          "options": [
+            {
+              "text": "capacity utilization shows how much capacity is used, not output per unit of input",
+              "correct": true
+            },
+            {
+              "text": "93% is not 100%, so the laundry still has a lot of idle capacity",
+              "correct": false
+            },
+            {
+              "text": "a rate above 90% always lowers productivity, because staff tire",
+              "correct": false
+            }
+          ],
+          "explain": "A full laundry can still be slow, for example with too many staff on old machines. Productivity divides output by an input. Only 7% is spare, and high utilization does not always tire staff.",
+          "verify": {
+            "kind": "choice",
+            "truth": "capacity utilization shows how much capacity is used, not output per unit of input"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Moraine Bakery bakes fruit tarts and needs 60,000 pastry cases a year. It makes them itself but has a quote from Tidewell Pastry."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Moraine Bakery: pastry cases} & \\$ \\\\ \\hline \\text{Tidewell's price per case} & 0.42 \\\\ \\text{Fixed costs of making, per year (sheeter lease, part-time pastry cook)} & 9{,}000 \\\\ \\text{Variable cost of making one case} & 0.30 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Extra facts. Moraine's kitchen runs at 96% capacity and demand is growing. Buying would free oven time for 2,500 more tarts a year, each with a [[contribution-per-unit|contribution]] of $\\$1.60$. Moraine's defect rate on cases is 0.5%, Tidewell's 3%. Tidewell delivers twice a week from 90 km away. Moraine says everything is made in its own kitchen."
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-moraine",
+          "question": "Recommend whether Moraine should keep making its pastry cases or buy them from Tidewell. [10]",
+          "steps": [
+            "Plan. CTB $= 0.42 \\times 60{,}000 = \\$25{,}200$; CTM $= 9{,}000 + 0.30 \\times 60{,}000 = \\$27{,}000$; extra contribution $= 2{,}500 \\times 1.60 = \\$4{,}000$. Paying for faulty cases: $60{,}000 \\div 0.97 \\approx 61{,}860$ cases, about $\\$25{,}980$. For buying: cost, capacity. Against: 3% defects, deliveries from 90 km, the \"own kitchen\" claim, the cook's job. Limitation: one quote.",
+            "Evaluation paragraph. On cost, buying wins: CTB is 25,200 dollars against a CTM of 27,000 dollars, and even paying for faulty cases Moraine would spend only about 25,980 dollars. The bigger gain is capacity: at 96%, the oven time spent on cases could bake 2,500 more tarts, worth 4,000 dollars of contribution. However, Tidewell's 3% defect rate is six times Moraine's 0.5%, and one late delivery from 90 km away would stop tart production. The figures rest on a single quote. (9–10 band: both options weighed with the case's figures, and a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Moraine should buy the pastry cases from Tidewell. Buying costs 25,200 dollars a year against 27,000 dollars to make, about 1,000 dollars less even after faulty cases, and frees oven time worth about 4,000 dollars of contribution while the kitchen is at 96% capacity. Making loses because it spends scarce oven time on something Tidewell supplies more cheaply. To manage the 3% defect rate and delivery risk, Moraine should agree a contract that replaces faulty cases and fixes the price, hold a buffer of cases, consult the pastry cook early about the change and drop its \"own kitchen\" claim. (9–10 band: a clear recommendation that follows from the analysis and says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "buy from Tidewell: CTB 25,200 dollars against CTM 27,000 dollars, still about 1,000 dollars cheaper with faulty cases; frees oven time at 96% capacity for 4,000 dollars of contribution; manage the 3% defect rate and delivery risk with a contract, a buffer and an honest claim",
+            "requires": [
+              "Conclusion",
+              "buy the pastry cases",
+              [
+                "25,200 dollars"
+              ],
+              [
+                "27,000 dollars"
+              ],
+              [
+                "96%"
+              ],
+              [
+                "3%"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "keep making the cases",
+              "CTM is lower"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Capacity utilization rate} = \\dfrac{\\text{actual output}}{\\text{productive capacity}} \\times 100 \\\\ \\text{Productivity rate} = \\dfrac{\\text{total output}}{\\text{total input}} \\times 100 \\text{ (output and input in the same unit)} \\\\ \\text{both on the formulae sheet}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{CTB} = P \\times Q \\qquad \\text{CTM} = \\text{FC} + (\\text{VC} \\times Q) \\\\ P = \\text{supplier's price per unit}, \\; Q = \\text{quantity}, \\; \\text{FC} = \\text{fixed costs of making}, \\; \\text{VC} = \\text{variable cost of making one unit}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Defect rate} = \\dfrac{\\text{defective units}}{\\text{total output}} \\times 100 \\\\ \\text{Labour productivity} = \\dfrac{\\text{total output}}{\\text{workers or hours worked}} \\qquad \\text{Capital productivity} = \\dfrac{\\text{total output}}{\\text{machines or machine hours}}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{Degree of operating leverage} = \\dfrac{\\%\\text{ change in profit before interest and tax}}{\\%\\text{ change in sales revenue}} \\text{ (price per unit unchanged)}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A high capacity utilization rate spreads fixed costs over more units, lowering the fixed cost per unit; near 100% it leaves no room for extra orders or maintenance, and overtime and breakdowns can raise average cost. A low rate raises the fixed cost each unit carries."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a business in profit with fixed costs, and with price and costs per unit unchanged, profit before interest and tax changes by a bigger percentage than sales, up and down. Of two businesses with the same profit, the one with higher fixed costs has the higher operating leverage."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating more output as higher productivity. If workers or machine hours rise faster than output, productivity falls: divide output by the input each time.",
+    "Multiplying the fixed costs by the quantity in CTM. Add the fixed costs once; only the variable cost per unit is multiplied by the quantity."
+  ],
+  "examTips": [
+    "\"Calculate the capacity utilization rate\" or \"the defect rate\" on Paper 2 is worth 1 or 2 marks: with working asked for, 1 mark for it and 1 for the answer with %.",
+    "\"State two disadvantages\" of a high capacity utilization rate [2] needs no application. \"Explain one challenge\" [2] gives 1 mark for the explained point and 1 for applying it to the case.",
+    "\"Recommend\" make or buy [10]: compare CTB and CTM, weigh the other factors and a limitation of the data, then choose and say why the other option loses."
+  ],
+  "readingMinutes": 32
+}

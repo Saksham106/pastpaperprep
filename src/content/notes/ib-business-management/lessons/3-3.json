@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.3",
+  "slug": "costs-and-revenues",
+  "title": "Costs and revenues",
+  "level": "SL",
+  "topic": 3,
+  "summary": "Every cost answers two questions: does it change with output ([[fixed-cost|fixed]] or [[variable-cost|variable]]), and can it be traced to one product ([[direct-cost|direct]] or [[indirect-cost|indirect]])? Add fixed and variable costs for total cost and divide by output for [[average-cost|average cost]]. Add up a business's [[revenue-stream|revenue streams]] for its [[total-revenue|total revenue]].",
+  "goals": [
+    {
+      "text": "Define [[fixed-cost|fixed costs]] and [[variable-cost|variable costs]], and classify a business's costs by how they change with output.",
+      "bullets": [
+        "3.3.1"
+      ]
+    },
+    {
+      "text": "Distinguish [[direct-cost|direct costs]] from [[indirect-cost|indirect costs]] (overheads), and keep this separate from fixed or variable.",
+      "bullets": [
+        "3.3.1"
+      ]
+    },
+    {
+      "text": "Calculate total cost and [[average-cost|average cost]] from a list of costs, and work back from total cost to the variable cost per unit.",
+      "bullets": [
+        "3.3.1"
+      ]
+    },
+    {
+      "text": "Calculate [[total-revenue|total revenue]] from one or several [[revenue-stream|revenue streams]], and tell a revenue stream from a source of finance.",
+      "bullets": [
+        "3.3.2"
+      ]
+    },
+    {
+      "text": "Evaluate a decision about costs or a new revenue stream, using the case's own figures.",
+      "bullets": [
+        "3.3.1",
+        "3.3.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "fixed and variable costs",
+    "direct and indirect costs",
+    "overheads examples",
+    "average cost per unit",
+    "total revenue formula",
+    "revenue streams examples"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-profit-loss",
+      "prompt": "Ferncliff Pottery's total revenue last month was $\\$18{,}400$ and its total costs were $\\$19{,}150$. What was its [[profit|profit]] or loss for the month?",
+      "hint": "Profit is what is left of revenue once all the costs are paid.",
+      "options": [
+        {
+          "text": "a loss of 750 dollars",
+          "correct": true
+        },
+        {
+          "text": "a profit of 750 dollars",
+          "correct": false
+        },
+        {
+          "text": "a profit of 18,400 dollars",
+          "correct": false
+        },
+        {
+          "text": "a loss of 19,150 dollars",
+          "correct": false
+        }
+      ],
+      "explain": "Profit $= 18{,}400 - 19{,}150 = -750$, so Ferncliff made a loss of 750 dollars. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a loss of 750 dollars"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-revenue-expenditure",
+      "prompt": "A parcel delivery firm spends money on four things this month. Which one is [[revenue-expenditure|revenue expenditure]]?",
+      "hint": "Revenue expenditure pays for the day-to-day running of the business.",
+      "options": [
+        {
+          "text": "diesel for the delivery vans",
+          "correct": true
+        },
+        {
+          "text": "two new delivery vans",
+          "correct": false
+        },
+        {
+          "text": "a new parcel sorting machine",
+          "correct": false
+        },
+        {
+          "text": "a warehouse on the edge of town",
+          "correct": false
+        }
+      ],
+      "explain": "Diesel is used up in this month's deliveries. Vans, a machine and a warehouse last for years, so they are capital expenditure. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "diesel for the delivery vans"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fixed-variable",
+      "heading": "Fixed and variable costs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Brindle Soap Co., a small privately held company, makes handmade soap bars in a rented workshop. It pays the same rent each month whether it makes 500 bars or 5,000. But every extra bar needs more oil and more wrapping paper."
+        },
+        {
+          "type": "definition",
+          "term": "fixed cost",
+          "statement": "A cost that does not change when the level of output (or sales) changes, at least in the short term. The business pays it even when it produces nothing.",
+          "plain": "A cost that stays the same whether you make a little or a lot."
+        },
+        {
+          "type": "definition",
+          "term": "variable cost",
+          "statement": "A cost that changes directly with the level of output or activity. Its total rises as the business makes more, and it is zero when nothing is made.",
+          "plain": "A cost you pay for each unit you make."
+        },
+        {
+          "type": "text",
+          "text": "Fixed costs. Rent, insurance, managers' salaries, interest on loans and a yearly advertising contract are usually fixed. They are paid for a period (a month, a year), not per unit."
+        },
+        {
+          "type": "text",
+          "text": "Variable costs. Raw materials, packaging, wages paid per unit made (piece rates), sales commission and delivery charged per order are usually variable. They are paid per unit made or sold."
+        },
+        {
+          "type": "text",
+          "text": "Fixed does not mean the amount never changes: a landlord can raise next year's rent. It means the cost doesn't change because output changes. Fixed costs can also jump when a business outgrows its space."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-variable-cost",
+          "question": "Define the term variable cost. [2]",
+          "steps": [
+            "A define question needs the core meaning plus a second element. Here the core is the link to output: \"costs that vary\" alone earned nothing in November 2023, and an example is not credited."
+          ],
+          "answer": "A variable cost is a cost that changes directly with the level of output or activity. [1] The more units a business produces, the higher its total variable cost, and when it produces nothing its total variable cost is zero. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a cost that changes directly with the level of output; total rises with more units and is zero at zero output",
+            "requires": [
+              [
+                "output",
+                "activity"
+              ],
+              [
+                "more units",
+                "higher"
+              ],
+              "zero"
+            ],
+            "forbids": [
+              "does not change with output",
+              "stays the same whatever"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-fixed-marks",
+          "prompt": "A Paper 2 question asks: \"Define the term fixed costs. [2]\" Which answer earns both marks?",
+          "hint": "A 2-mark definition needs the core meaning and a second element; examples are not credited.",
+          "options": [
+            {
+              "text": "costs that stay the same whatever the business's level of output",
+              "correct": true
+            },
+            {
+              "text": "costs that a business must pay every month, such as its rent and salaries",
+              "correct": false
+            },
+            {
+              "text": "costs that do not change, so that the business can plan for them in advance",
+              "correct": false
+            },
+            {
+              "text": "costs paid once when a business is set up, such as buying its machinery",
+              "correct": false
+            }
+          ],
+          "explain": "The key ties the cost to output. Rent and salaries are examples, which earn nothing alone. \"Costs that do not change\" misses the link to output, so it earns 1 mark at most. One-off set-up spending is capital expenditure.",
+          "verify": {
+            "kind": "choice",
+            "truth": "costs that stay the same whatever the business's level of output"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Brindle Soap Co., costs at 5,000 bars a month} & \\$ \\\\ \\hline \\text{Workshop rent} & 1{,}450 \\\\ \\text{Oils and wrapping (paid per bar)} & 3{,}850 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-brindle-output-falls",
+          "prompt": "Using the table, Brindle cuts its output from 5,000 to 3,500 bars a month. What happens to these two costs?",
+          "hint": "Ask of each cost whether it is paid per bar or per month.",
+          "options": [
+            {
+              "text": "rent stays at 1,450 dollars and oils and wrapping fall to 2,695 dollars",
+              "correct": true
+            },
+            {
+              "text": "rent falls to 1,015 dollars and oils and wrapping fall to 2,695 dollars",
+              "correct": false
+            },
+            {
+              "text": "rent stays at 1,450 dollars and oils and wrapping stay at 3,850 dollars",
+              "correct": false
+            },
+            {
+              "text": "rent falls to 1,015 dollars and oils and wrapping stay at 3,850 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Rent is fixed, so it stays at 1,450 dollars. Oils and wrapping cost $3{,}850 \\div 5{,}000 = 0.77$ dollars per bar, so 3,500 bars need $0.77 \\times 3{,}500 = 2{,}695$ dollars. Cutting the rent by 30% too treats a fixed cost as variable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rent stays at 1,450 dollars and oils and wrapping fall to 2,695 dollars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "total-average",
+      "heading": "Total cost and average cost",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before setting a price, Brindle's owner wants to know what one bar really costs: every cost of the month, shared across the bars."
+        },
+        {
+          "type": "definition",
+          "term": "average cost",
+          "statement": "Total cost divided by the number of units produced: the cost of one unit on average. It is also called unit cost or cost per unit.",
+          "plain": "What each unit costs once every cost is shared out."
+        },
+        {
+          "type": "text",
+          "text": "Total cost is total fixed costs plus total variable costs. These formulas are not on the formulae sheet, so learn them."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{TC} = \\text{TFC} + \\text{TVC} \\qquad \\text{TVC} = \\text{AVC} \\times Q \\qquad \\text{AC} = \\frac{\\text{TC}}{Q} \\\\ \\text{TC: total cost; TFC: total fixed costs; TVC: total variable costs; AVC: variable cost per unit; } Q\\text{: output (units)}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "The list is in alphabetical order, as Paper 2 tables often are: sort each item into fixed or variable first."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Brindle Soap Co., March} & \\\\ \\hline \\text{Courier label} & \\$0.18 \\text{ per bar} \\\\ \\text{Insurance} & \\$95 \\text{ per month} \\\\ \\text{Manager's salary} & \\$2{,}300 \\text{ per month} \\\\ \\text{Oils and fragrance} & \\$0.64 \\text{ per bar} \\\\ \\text{Paper wrapping} & \\$0.13 \\text{ per bar} \\\\ \\text{Workshop rent} & \\$1{,}450 \\text{ per month} \\\\ \\hline \\text{Output} & 4{,}200 \\text{ bars} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-brindle-total-average",
+          "question": "Using the table, calculate Brindle's total cost and its average cost per bar for March (show all your working). [4]",
+          "steps": [
+            "Sort the list. Paid per month, so fixed: rent, insurance and the manager's salary. Paid per bar, so variable: oils and fragrance, wrapping and the courier label.",
+            "Total fixed costs $= 1{,}450 + 95 + 2{,}300 = \\$3{,}845$.",
+            "Variable cost per bar $= 0.64 + 0.13 + 0.18 = \\$0.95$, so total variable costs $= 0.95 \\times 4{,}200 = \\$3{,}990$.",
+            "Total cost $= 3{,}845 + 3{,}990 = \\$7{,}835$.",
+            "Average cost $= 7{,}835 \\div 4{,}200 = 1.8654\\ldots$, which is $\\$1.87$ per bar to the nearest cent. Write the dollar sign and \"per bar\"."
+          ],
+          "answer": "$\\text{Total cost} = \\$7{,}835, \\; \\text{average cost} \\approx \\$1.87 \\text{ per bar}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(1450 + 95 + 2300 + (Rational(64,100) + Rational(13,100) + Rational(18,100))*4200)/4200",
+            "dp": 2
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-3-brindle-cost-lines",
+          "alt": "Graph of Brindle Soap Co.'s monthly costs, with output in bars per month on the horizontal axis, numbered at 2000, 4000 and 6000, and costs in dollars on the vertical axis, marked at 3,845, 5,700 and 9,545. Line FC is horizontal at 3,845 dollars. Line TVC rises in a straight line from the origin, passing through 5,700 dollars at 6,000 bars. Line TC starts at 3,845 dollars at zero output, runs parallel to TVC and passes through 9,545 dollars at 6,000 bars. Dashed lines mark these values at 6,000 bars. An upward arrow at 3,000 bars runs from TVC to TC, labelled gap = fixed costs.",
+          "caption": "TVC starts at the origin. TC starts at the fixed-cost level and runs parallel to TVC, so the gap between them is always the fixed costs."
+        },
+        {
+          "type": "text",
+          "text": "Average cost falls as output rises while the variable cost per bar stays the same, because the 3,845 dollars of fixed costs are spread over more bars. Fixed cost per bar is about 0.92 dollars at 4,200 bars but 0.64 dollars at 6,000, so average cost falls from 1.87 to 1.59 dollars per bar."
+        },
+        {
+          "type": "check",
+          "id": "check-brindle-quiet-month",
+          "prompt": "In a quiet month Brindle makes only 2,500 bars. Its fixed costs and variable cost per bar are unchanged. What is its average cost per bar?",
+          "hint": "Work out total cost at the new output first, then divide by that output.",
+          "options": [
+            {
+              "text": "$\\$2.49$",
+              "correct": true
+            },
+            {
+              "text": "$\\$1.54$",
+              "correct": false
+            },
+            {
+              "text": "$\\$1.87$",
+              "correct": false
+            },
+            {
+              "text": "$\\$0.95$",
+              "correct": false
+            }
+          ],
+          "explain": "Total cost $= 3{,}845 + 0.95 \\times 2{,}500 = 6{,}220$ dollars, so average cost $= 6{,}220 \\div 2{,}500 = 2.488 \\approx \\$2.49$. Dividing the fixed costs alone gives 1.54; 1.87 is March's average cost, which only holds at 4,200 bars; 0.95 is the variable cost per bar alone.",
+          "verify": {
+            "kind": "money",
+            "truth": "(3845 + Rational(95,100)*2500)/2500",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exams also ask the reverse: from total cost back to the variable cost per unit. Take the fixed costs away to leave total variable costs, then divide by output."
+        },
+        {
+          "type": "example",
+          "id": "ex-pellucid-variable-per-unit",
+          "question": "Pellucid Glassworks made 180,000 drinking glasses last year. Its total costs were $\\$612{,}000$, of which $\\$171{,}000$ were fixed costs. Calculate Pellucid's variable cost per glass (show all your working). [2]",
+          "steps": [
+            "Total variable costs $= \\text{TC} - \\text{TFC} = 612{,}000 - 171{,}000 = \\$441{,}000$.",
+            "Variable cost per glass $= 441{,}000 \\div 180{,}000 = \\$2.45$.",
+            "Check: $171{,}000 + 2.45 \\times 180{,}000 = 171{,}000 + 441{,}000 = 612{,}000$, the total cost given."
+          ],
+          "answer": "$\\text{Variable cost per glass} = \\$2.45$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(612000 - 171000)/180000",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pellucid-forecast-average",
+          "prompt": "Pellucid forecasts 220,000 glasses for next year, with the same fixed costs and variable cost per glass. Calculate its forecast average cost per glass, in dollars, to the nearest cent.",
+          "hint": "Rebuild total cost at the new output from its two parts.",
+          "answer": {
+            "value": 3.23,
+            "tolerance": 0
+          },
+          "explain": "Total cost $= 171{,}000 + 2.45 \\times 220{,}000 = 710{,}000$ dollars, so average cost $= 710{,}000 \\div 220{,}000 = 3.227\\ldots \\approx 3.23$ dollars. Last year's average cost, $612{,}000 \\div 180{,}000 = 3.40$ dollars, no longer holds: the fixed costs are now spread over more glasses.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(171000 + Rational(245,100)*220000)/220000",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "direct-indirect",
+      "heading": "Direct and indirect costs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Halcyon Lamps makes desk lamps and floor lamps in one factory. Steel for floor lamps is clearly a cost of floor lamps, but which lamp should pay for the factory's rent?"
+        },
+        {
+          "type": "definition",
+          "term": "direct cost",
+          "statement": "A cost that can be traced to one particular product or service, because it is incurred only to make or provide that product.",
+          "plain": "A cost you can point to one product and say: that is what it was for."
+        },
+        {
+          "type": "definition",
+          "term": "indirect cost",
+          "statement": "A cost, also called an overhead, that cannot be traced to one product because it is shared across the whole business or several of its products.",
+          "plain": "A cost of running the business as a whole."
+        },
+        {
+          "type": "text",
+          "text": "Direct costs. Raw materials and components, the pay of workers who make one product (or are paid per item they make), and a machine or designer used for one product only."
+        },
+        {
+          "type": "text",
+          "text": "Indirect costs (overheads). Rent of a shared building, office and administration salaries, advertising for the whole brand, insurance, and electricity for the whole site."
+        },
+        {
+          "type": "text",
+          "text": "These are two separate questions. Fixed or variable: does the cost change with output? Direct or indirect: can it be traced to one product? Most direct costs are variable and most overheads fixed, but not all. A designer paid a salary to work only on Halcyon's floor lamps is direct but fixed."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also learn how absorption costing shares indirect costs out between products, and how contribution costing leaves them out of each product's cost.",
+          "lesson": "6.13"
+        },
+        {
+          "type": "example",
+          "id": "ex-distinguish-direct-indirect",
+          "question": "In March, Halcyon spent $\\$14{,}350$ on steel for its floor lamps. It pays $\\$6{,}400$ a month in rent for the factory where both lamp types are made. Distinguish between a direct cost and an indirect cost for Halcyon. [2]",
+          "steps": [
+            "Give each term its meaning and attach a cost from the case to it. Two definitions with no case earn less than full marks."
+          ],
+          "answer": "A direct cost can be traced to one product: Halcyon's 14,350 dollars of steel in March was spent only on floor lamps. [1] An indirect cost is shared across products and cannot be traced to one: the 6,400 dollars of monthly rent pays for the factory where both lamp types are made. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "direct cost traced to one product (14,350 dollars of steel for floor lamps); indirect cost shared, not traceable (6,400 dollars of rent for both lamp types)",
+            "requires": [
+              "traced to one product",
+              [
+                "shared across",
+                "cannot be traced"
+              ],
+              "14,350",
+              "6,400"
+            ],
+            "forbids": [
+              "direct cost is shared",
+              "indirect cost can be traced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halcyon-card-fee",
+          "prompt": "Halcyon's one assembly line makes both lamp types. It buys machine oil and cleaning fluid for the line in bulk, and the more lamps it makes in total, the more of them it uses. No record is kept of which lamp type used them. How should Halcyon classify this cost?",
+          "hint": "Answer the two questions separately: does the total change with sales, and can it be traced to one product?",
+          "options": [
+            {
+              "text": "indirect and variable",
+              "correct": true
+            },
+            {
+              "text": "direct and variable",
+              "correct": false
+            },
+            {
+              "text": "indirect and fixed",
+              "correct": false
+            },
+            {
+              "text": "direct and fixed",
+              "correct": false
+            }
+          ],
+          "explain": "The more lamps the line makes, the more oil and fluid it uses, so the cost is variable. The line makes both lamp types and the use isn't recorded by type, so the cost can't be traced to one product: it is indirect. \"Direct\" because it varies, or \"fixed\" because it is indirect, mixes up the two questions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "indirect and variable"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Halcyon Lamps, costs in March} & \\$ \\\\ \\hline \\text{Assembly wages (paid per lamp made)} & 11{,}200 \\\\ \\text{Designer's salary (floor lamps only)} & 3{,}300 \\\\ \\text{Factory rent} & 6{,}400 \\\\ \\text{Office salaries} & 8{,}750 \\\\ \\text{Steel and glass for desk lamps} & 9{,}180 \\\\ \\text{Steel for floor lamps} & 14{,}350 \\\\ \\text{Website advertising for the whole range} & 1{,}900 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-halcyon-indirect-total",
+          "prompt": "Using the table, what were Halcyon's total indirect costs for March?",
+          "hint": "Sort each line by whether it can be traced to one lamp type, not by whether it is fixed.",
+          "options": [
+            {
+              "text": "$\\$17{,}050$",
+              "correct": true
+            },
+            {
+              "text": "$\\$20{,}350$",
+              "correct": false
+            },
+            {
+              "text": "$\\$28{,}250$",
+              "correct": false
+            },
+            {
+              "text": "$\\$15{,}150$",
+              "correct": false
+            }
+          ],
+          "explain": "Rent, office salaries and brand advertising are shared: $6{,}400 + 8{,}750 + 1{,}900 = 17{,}050$ dollars. Adding the designer's salary (3,300) gives 20,350, which treats a fixed cost as indirect. Adding the assembly wages (11,200) gives 28,250, but wages paid per lamp can be traced to each lamp. Leaving out the advertising gives 15,150.",
+          "verify": {
+            "kind": "money",
+            "truth": "6400 + 8750 + 1900",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "revenue",
+      "heading": "Total revenue and revenue streams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Larchmere Campsite earns most of its money from pitch fees. It also runs a shop, hires out bikes and lets a holiday cabin: four separate ways of earning income."
+        },
+        {
+          "type": "definition",
+          "term": "total revenue",
+          "statement": "The total income a business earns in a period from all its revenue streams; for each good or service sold, it is the price per unit multiplied by the quantity sold.",
+          "plain": "Everything that comes in from sales, before any costs are taken off."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{TR} = P \\times Q \\qquad \\text{TR of a business} = \\text{sum of the revenue from each stream} \\\\ \\text{TR: total revenue; } P\\text{: price per unit; } Q\\text{: quantity sold}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Revenue is not profit: [[profit|profit]] is total revenue minus total costs. In the final accounts, revenue from trading is called [[sales-revenue|sales revenue]] ({{lesson:3.4}})."
+        },
+        {
+          "type": "definition",
+          "term": "revenue stream",
+          "statement": "A distinct source of income: from selling goods or services, from letting others use the business's assets or brand (rent, licensing fees, royalties) or, for a charity, from donations. Together, a business's revenue streams make up its total revenue.",
+          "plain": "One of the different ways a business gets paid."
+        },
+        {
+          "type": "text",
+          "text": "Sales of goods or services. The main stream for most businesses: price times quantity. Drawback: it falls when demand falls."
+        },
+        {
+          "type": "text",
+          "text": "Subscriptions and memberships. Customers pay a regular fee, as for streaming services or gyms. Regular income is easier to forecast. Drawback: customers cancel when they stop using it."
+        },
+        {
+          "type": "text",
+          "text": "Advertising and sponsorship. Other firms pay to reach the business's customers, as on a free app or a team's shirts. Drawback: it needs a large audience."
+        },
+        {
+          "type": "text",
+          "text": "Commission. A percentage of each sale made for someone else, as earned by an estate agent or a booking website. Drawback: no sale, no income."
+        },
+        {
+          "type": "text",
+          "text": "Licensing fees and royalties. Others pay to use the business's brand, designs or recordings. Drawback: the business has less control over how they are used."
+        },
+        {
+          "type": "text",
+          "text": "Rental income. Others pay to use an asset the business owns, such as spare floor space or a holiday cabin. Drawback: the business can't use the asset while it is let."
+        },
+        {
+          "type": "text",
+          "text": "Donations. Charities and other [[non-governmental-organization|NGOs]] receive gifts from the public and from firms. Drawback: they can vary a lot from year to year."
+        },
+        {
+          "type": "text",
+          "text": "Finance is not revenue. Loans, the sale of shares, grants, subsidies and [[crowdfunding|crowdfunding]] raise money to fund the business, so they are sources of finance ({{lesson:3.2}}). The May 2025 mark scheme refused them as revenue streams."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Larchmere Campsite, July} & \\\\ \\hline \\text{Pitch fees} & 1{,}340 \\text{ pitch-nights at } \\$27 \\\\ \\text{Bike hire} & 410 \\text{ hires at } \\$14 \\\\ \\text{Cabin rent} & 31 \\text{ nights at } \\$95 \\\\ \\text{Shop sales} & \\$8{,}615 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-larchmere-total-revenue",
+          "question": "Using the table, calculate Larchmere's total revenue for July (show all your working). [2]",
+          "steps": [
+            "Revenue from each stream is price times quantity. Pitch fees $= 1{,}340 \\times 27 = \\$36{,}180$.",
+            "Bike hire $= 410 \\times 14 = \\$5{,}740$. Cabin rent $= 31 \\times 95 = \\$2{,}945$. Shop sales are given as $\\$8{,}615$.",
+            "Total revenue $= 36{,}180 + 5{,}740 + 2{,}945 + 8{,}615 = \\$53{,}480$."
+          ],
+          "answer": "$\\text{Total revenue} = \\$53{,}480$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "1340*27 + 410*14 + 31*95 + 8615",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tallowmere-games",
+          "prompt": "Tallowmere Bowl's total revenue in May was $\\$24{,}480$. Its arcade machines took $\\$5{,}140$, and 16 birthday parties paid $\\$120$ each. The rest came from games of bowling at $\\$6.50$ a game. How many games did Tallowmere sell in May?",
+          "hint": "Take every other revenue stream away from total revenue, then divide what is left by the price per game.",
+          "answer": {
+            "value": 2680,
+            "tolerance": 0
+          },
+          "explain": "Parties bring in $16 \\times 120 = 1{,}920$ dollars. Revenue from games $= 24{,}480 - 5{,}140 - 1{,}920 = 17{,}420$ dollars, so games sold $= 17{,}420 \\div 6.50 = 2{,}680$. Forgetting the parties gives $19{,}340 \\div 6.50 = 2{,}975.4$, not a whole number of games: a sign that a stream is missing. Dividing all the revenue by 6.50 gives about 3,766.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(24480 - 5140 - 16*120)/Rational(650,100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-state-streams-rovers",
+          "question": "Harbourside Rovers is a professional football club. State two revenue streams the club could earn. [2]",
+          "steps": [
+            "A state question needs a name, not an explanation. Pick two different ways the club earns income, and avoid sources of finance."
+          ],
+          "answer": "Ticket sales for home matches. [1] Sponsorship fees from a company whose name is printed on the players' shirts. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ticket sales; shirt sponsorship",
+            "requires": [
+              "ticket",
+              "sponsorship"
+            ],
+            "forbids": [
+              "loan",
+              "grant",
+              "sale of shares"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-night-walks",
+          "question": "Larchmere plans a new revenue stream next summer: guided night walks at $\\$12$ per person. It expects 600 walkers. Explain how this may affect Larchmere's total revenue. [2]",
+          "steps": [
+            "Say which way total revenue moves and why, then use the case's numbers for the second mark."
+          ],
+          "answer": "Larchmere's total revenue is likely to rise, because the walks add a new source of income to its existing streams. [1] If 600 walkers each pay 12 dollars, total revenue rises by 7,200 dollars over the summer, although 600 is only a forecast. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "total revenue rises (new source of income); by 600 x 12 = 7,200 dollars if the forecast holds",
+            "requires": [
+              "rise",
+              "7,200",
+              "forecast"
+            ],
+            "forbids": [
+              "profit rises by 7,200",
+              "total revenue falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corrin-not-revenue",
+          "prompt": "Corrin Wildlife Trust, a charity that runs a nature reserve, lists its expected income for next year. Which item is not a revenue stream?",
+          "hint": "Ask of each item whether the trust earns it or raises it to fund its work.",
+          "options": [
+            {
+              "text": "a government grant to restore a wetland",
+              "correct": true
+            },
+            {
+              "text": "entry fees paid by visitors",
+              "correct": false
+            },
+            {
+              "text": "donations from members of the public",
+              "correct": false
+            },
+            {
+              "text": "rent from a farmer grazing sheep on its land",
+              "correct": false
+            }
+          ],
+          "explain": "A grant is a source of finance, and the May 2025 mark scheme refused grants as revenue streams. Entry fees are sales of a service, rent comes from letting others use the trust's land, and donations are a revenue stream for a charity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a government grant to restore a wetland"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\text{Morrow Language School revenue } (\\$000) & 2024 & 2025 \\\\ \\hline \\text{Course fees} & 420 & 399 \\\\ \\text{Online subscriptions} & 60 & 126 \\\\ \\text{Textbook licensing} & 20 & 35 \\\\ \\hline \\text{Total revenue} & 500 & 560 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-morrow-comment",
+          "prompt": "A question asks you to comment on the change in Morrow's revenue from 2024 to 2025. Which comment does the table support?",
+          "hint": "Work out each percentage change from the 2024 figure, and check each claim against both columns.",
+          "options": [
+            {
+              "text": "total revenue rose by 12% while course-fee revenue fell by 5%",
+              "correct": true
+            },
+            {
+              "text": "total revenue rose by 12% because every revenue stream grew",
+              "correct": false
+            },
+            {
+              "text": "course fees made up 84% of total revenue in 2025",
+              "correct": false
+            },
+            {
+              "text": "subscription revenue grew by 66% from 2024 to 2025",
+              "correct": false
+            }
+          ],
+          "explain": "Total revenue rose by $(560 - 500) \\div 500 \\times 100 = 12\\%$; course fees fell by $(420 - 399) \\div 420 \\times 100 = 5\\%$. Course fees were 84% of revenue in 2024 but about 71% in 2025. Subscriptions rose by 66 thousand dollars, a rise of $66 \\div 60 \\times 100 = 110\\%$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "total revenue rose by 12% while course-fee revenue fell by 5%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Cost structure and risk. High fixed costs need high sales: when sales fall, fixed costs stay, so average cost rises. Variable costs fall with output, so they are easier to live with in a bad month."
+        },
+        {
+          "type": "text",
+          "text": "2. Cutting costs. Cheaper materials lower variable costs but can hurt quality, the brand and the environment; fewer staff lowers fixed costs but can hurt service. Weigh ethics and sustainability here."
+        },
+        {
+          "type": "text",
+          "text": "3. Revenue streams. More streams spread risk, but each brings new costs and management time, and its revenue is usually a forecast."
+        },
+        {
+          "type": "text",
+          "text": "4. The data. Forecast sales, prices and costs are estimates, and one month or one year may not be typical."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: a decision tree ({{lesson:6.5}}) compares uncertain new revenue streams, and SWOT analysis ({{lesson:6.1}}) can list reliance on one stream as a weakness. Fixed and variable costs also feed break-even analysis ({{lesson:5.4}}) and cost-plus pricing ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Tarnwood Dance Studio, a privately held company, earns almost all its revenue from class fees. It wants a second revenue stream and has two options."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Option 1: run its own online video subscription} & \\text{Option 2: license its class videos to a fitness app} \\\\ \\hline \\text{Price: } \\$9 \\text{ per subscriber per month} & \\text{Fee: } \\$26{,}000 \\text{ a year, agreed for 3 years} \\\\ \\text{Forecast: 900 subscribers} & \\text{No extra costs for Tarnwood} \\\\ \\text{Platform fee: } \\$1.20 \\text{ per subscriber per month} & \\text{The app shows the videos under its own brand} \\\\ \\text{Video editor's salary: } \\$41{,}000 \\text{ a year} & \\\\ \\text{Filming equipment: } \\$18{,}000 \\text{, bought once at the start} & \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-larkspur-option1-profit",
+          "prompt": "Using the table, calculate Tarnwood's forecast profit per year from Option 1, before the cost of the filming equipment, in dollars.",
+          "hint": "Turn the monthly figures into yearly ones, then take total costs from total revenue.",
+          "answer": {
+            "value": 43240,
+            "tolerance": 0
+          },
+          "explain": "Revenue $= 900 \\times 9 \\times 12 = 97{,}200$ dollars. Platform fees $= 900 \\times 1.20 \\times 12 = 12{,}960$ dollars, a variable cost; the salary of 41,000 dollars is fixed. Profit $= 97{,}200 - 12{,}960 - 41{,}000 = 43{,}240$ dollars. Counting the platform fee for one month only gives 55,120 dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "900*9*12 - 900*Rational(120,100)*12 - 41000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-larkspur",
+          "question": "Using the table, recommend which option Tarnwood should choose. [10]",
+          "steps": [
+            "Plan. Terms: revenue stream, fixed and variable costs. Option 1 for: $3 \\times 43{,}240 - 18{,}000 = 111{,}720$ dollars over three years against $3 \\times 26{,}000 = 78{,}000$ from Option 2; Tarnwood keeps its own brand. Option 1 against: the 41,000-dollar salary is fixed; at 500 subscribers yearly profit is $500 \\times 7.80 \\times 12 - 41{,}000 = 5{,}800$ dollars. Option 2: an agreed fee and no new costs, but a lower total, and the videos build the app's brand. Limitations: 900 subscribers is an untested forecast. (9–10 band: accurate terms, both options, limits of the data.)",
+            "Paragraph (the risk in Option 1). Option 1 forecasts 111,720 dollars over three years, against 78,000 dollars from Option 2. But the editor's 41,000-dollar salary is a fixed cost, paid whether 900 people subscribe or 200; only revenue and platform fees fall with subscribers. At 500 subscribers Tarnwood would lose 600 dollars over three years once the 18,000 dollars of equipment is paid for. Option 1 beats Option 2 only if it averages at least 780 subscribers, about 87% of a forecast for a service Tarnwood has never run. (9–10 band: case figures integrated, argument substantiated, a limitation of the forecast explained.)"
+          ],
+          "answer": "Judgement: Tarnwood should choose Option 2. It brings an agreed 78,000 dollars over three years with no new fixed costs. Option 1 loses because its extra return needs at least 780 subscribers, while its 41,000-dollar salary is paid whatever the number. Tarnwood could launch its own subscription later, once the app shows how much demand its videos have. It depends on the licence terms: a contract that bars Tarnwood from selling its own videos would remove that chance. (9–10 band: a justified recommendation that says why the other option loses.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "choose Option 2: agreed 78,000 dollars, no new fixed costs; Option 1 needs at least 780 subscribers while the 41,000-dollar salary is fixed; depends on the licence terms",
+            "requires": [
+              "Judgement",
+              "Option 2",
+              [
+                "fixed cost",
+                "fixed costs"
+              ],
+              "780",
+              "depends"
+            ],
+            "forbids": [
+              "salary is a variable cost",
+              "Option 1 has no fixed costs"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{TC} = \\text{TFC} + \\text{TVC} \\qquad \\text{TVC} = \\text{AVC} \\times Q \\qquad \\text{AC} = \\frac{\\text{TC}}{Q} \\\\ \\text{TC: total cost; TFC: total fixed costs; TVC: total variable costs; AVC: variable cost per unit; } Q\\text{: output (units)}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fixed cost: does not change with output, at least in the short term, and is paid even at zero output. Variable cost: changes directly with output and is zero at zero output. Define each by its link to output: an example earns no marks, and \"costs that vary\" earned none in November 2023."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{TR} = P \\times Q \\qquad \\text{TR of a business} = \\text{sum of the revenue from each stream} \\\\ \\text{TR: total revenue; } P\\text{: price per unit; } Q\\text{: quantity sold}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Direct cost: traceable to one product. Indirect cost (overhead): shared across products. This is a separate question from fixed or variable: a salary for work on one product only is direct but fixed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Revenue streams: sales of goods or services, subscriptions, advertising and sponsorship, commission, licensing fees and royalties, rent, donations. Loans, share sales, grants, subsidies and crowdfunding are sources of finance, not revenue."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: costs (\\$) against output (units), with a constant variable cost per unit. FC is horizontal; TVC is a straight line from the origin; TC starts at the fixed-cost level and runs parallel to TVC, so TC minus TVC equals FC at every output."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a variable cost as \"a cost that varies\". The November 2023 mark scheme gave this no marks: say that it changes with the level of output.",
+    "Calling a loan, a grant or a share sale a revenue stream. These raise money to fund the business, so they are finance. A revenue stream is income from selling goods or services, from letting others use the business's assets or brand, or a charity's donations.",
+    "Treating every direct cost as variable and every overhead as fixed. Ask the two questions separately.",
+    "Using one output's average cost at another output. Rebuild total cost at the new output, then divide.",
+    "Giving a calculated answer with no working or no dollar sign. Mark schemes usually keep one mark for the working and one for the answer with its unit."
+  ],
+  "examTips": [
+    "\"Define\" fixed or variable costs (2 marks): one mark for the core meaning, the second for the link to output. Examples are not credited.",
+    "\"Comment on\" what happens to fixed costs when output changes (2 marks): say they stay the same, at least in the short term, then quote the case's figure.",
+    "\"State\" two revenue streams (2 marks): one mark each, with no description or application needed. Never name a source of finance.",
+    "\"Calculate\" total or average cost in Paper 2: sort the list into fixed and variable, show every step and give the answer with the dollar sign and its unit (\"per bar\")."
+  ],
+  "readingMinutes": 33
+}

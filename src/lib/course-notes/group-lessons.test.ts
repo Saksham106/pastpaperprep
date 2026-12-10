@@ -22,6 +22,9 @@ let restorePhysics0625: (() => void) | undefined;
 let restoreBiology: (() => void) | undefined;
 let restoreEconomics: (() => void) | undefined;
 let restoreComputerScience: (() => void) | undefined;
+let restoreChemistry0620: (() => void) | undefined;
+let restoreBiology0610: (() => void) | undefined;
+let restoreBusinessManagement: (() => void) | undefined;
 afterEach(() => {
   restoreMathsAi?.();
   restoreMathsAi = undefined;
@@ -33,6 +36,12 @@ afterEach(() => {
   restoreEconomics = undefined;
   restoreComputerScience?.();
   restoreComputerScience = undefined;
+  restoreChemistry0620?.();
+  restoreChemistry0620 = undefined;
+  restoreBiology0610?.();
+  restoreBiology0610 = undefined;
+  restoreBusinessManagement?.();
+  restoreBusinessManagement = undefined;
   restorePhysics?.();
   restorePhysics = undefined;
   restoreChem?.();
@@ -101,6 +110,9 @@ describe("surface lookups follow visibility", () => {
     restoreBiology = setCoursePublishedForTests(false, "ib-biology");
     restoreEconomics = setCoursePublishedForTests(false, "ib-economics");
     restoreComputerScience = setCoursePublishedForTests(false, "ib-computer-science");
+    restoreChemistry0620 = setCoursePublishedForTests(false, "igcse-chemistry-0620");
+    restoreBiology0610 = setCoursePublishedForTests(false, "igcse-biology-0610");
+    restoreBusinessManagement = setCoursePublishedForTests(false, "ib-business-management");
     vi.stubEnv("NOTES_PREVIEW", "");
     expect(course.published).toBe(false);
     expect(notesLinksForBank("ib-hl")).toBeUndefined();

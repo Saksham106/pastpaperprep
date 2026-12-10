@@ -77,7 +77,7 @@ Keep `definition.term` plain words, and keep maths out of calculator steps (writ
 
 - for an `example`: the TeX string in `answer`, which must pass;
 - for a multiple-choice check: the correct option's TeX, which must pass, **and every distractor**, each of which must make `verify` raise `AssertionError` (wrong). A distractor that passes (for example an equivalent form of the right answer) or can't be read fails the gate;
-- for a numeric check: `float(answer.value)`, which must pass. Declare its precision in `NUMERIC = {id: {"sf": 3}}` (or `{"dp": 2}`): 3 s.f. unless the question itself states another precision. The gate requires `tolerance` to be at most half a unit at that precision (0.0005 for 0.342 at 3 s.f.).
+- for a numeric check: `float(answer.value)`, which must pass. Declare its precision in `NUMERIC = {id: {"sf": 3}}` (or `{"dp": 2}`): 3 s.f. unless the question itself states another precision. State that precision in the prompt and publish `tolerance: 0` (errata 67: half a unit accepts 0.3425 for 0.342); only a graph or scale reading gets a range. The gate rejects anything above half a unit.
 
 The sidecar defines `CHECKS = {id: assertion}` and `verify`. `verify` raises `KeyError` for an id it doesn't know. Every example and check id needs an entry, and every entry needs a matching id in the lesson: a stale id fails.
 

@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.9",
+  "slug": "gantt-charts",
+  "title": "Gantt charts (HL)",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "A [[gantt-chart|Gantt chart]] turns a project's task list into a timetable: one bar per task, drawn against time from its start to its finish. You read when each task happens and what runs in parallel, build the chart from durations and the tasks each one waits for, and use it to judge delays and progress.",
+  "goals": [
+    {
+      "text": "Read a Gantt chart: each task's start, finish and duration, which tasks overlap, and when the project ends.",
+      "bullets": [
+        "T.GANTT.1"
+      ]
+    },
+    {
+      "text": "Construct a Gantt chart from a list of tasks, their durations and the tasks each must wait for.",
+      "bullets": [
+        "T.GANTT.1"
+      ]
+    },
+    {
+      "text": "Use a Gantt chart to judge whether a delay moves the end date and whether work is on schedule.",
+      "bullets": [
+        "T.GANTT.1"
+      ]
+    },
+    {
+      "text": "Explain the advantages and limits of a Gantt chart for a business's project.",
+      "bullets": [
+        "T.GANTT.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "Gantt chart",
+    "how to draw a Gantt chart",
+    "project schedule bar chart",
+    "Gantt chart advantages and disadvantages",
+    "Gantt chart vs critical path"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-project-based",
+      "prompt": "Which statement describes a [[project-based-organization|project-based organization]]?",
+      "hint": "Ask what the structure is organized around.",
+      "options": [
+        {
+          "text": "teams are formed for each project and reassigned when it ends",
+          "correct": true
+        },
+        {
+          "text": "staff sit in permanent departments such as marketing and finance",
+          "correct": false
+        },
+        {
+          "text": "staff are grouped by the region of the world they serve",
+          "correct": false
+        },
+        {
+          "text": "all decisions are taken by a few managers at head office",
+          "correct": false
+        }
+      ],
+      "explain": "In a project-based organization the structure follows the projects: a team with the skills a project needs is put together and broken up when it ends. Permanent departments are organization by function, regions are organization by region, and decisions at head office describe centralization. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "teams are formed for each project and reassigned when it ends"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-finish-time",
+      "prompt": "Time on a project is counted in weeks from 0, the moment work starts. A task starts at time 4, the end of week 4, and takes 3 weeks. At what time does it finish?",
+      "hint": "The finish is the start plus the duration.",
+      "answer": {
+        "value": 7,
+        "tolerance": 0
+      },
+      "explain": "Finish $= 4 + 3 = 7$, the end of week 7. Answering 6 counts week 4 as the task's first week of work, but the task only starts when week 4 ends.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4 + 3",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "reading",
+      "heading": "Reading a Gantt chart",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Noor Haddad runs Fernhollow Events, a small events business. She is organising the Grovehill Food Festival and has seven tasks to fit into the weeks before it opens. She wants one picture that shows when each task happens."
+        },
+        {
+          "type": "definition",
+          "term": "Gantt chart",
+          "statement": "A chart that schedules a project as horizontal bars against a time axis, one bar per task from its start to its finish. It shows the order, duration and overlap of the tasks, so managers can plan the project and check progress against the plan.",
+          "plain": "A project's timetable drawn as bars."
+        },
+        {
+          "type": "text",
+          "text": "Time runs along the horizontal axis, here in weeks from 0, the project's start. Week 1 runs from 0 to 1, so week 6 runs from 5 to 6."
+        },
+        {
+          "type": "text",
+          "text": "Each row is one task. A bar's left end is the task's start, its right end the finish, and its length the duration."
+        },
+        {
+          "type": "figure",
+          "id": "6-9-festival",
+          "alt": "Gantt chart for the Grovehill Food Festival, time in weeks from 0 to 10 along the top, one row per task. A Book the park: bar from 0 to 2, dashed float line to 4. B Recruit traders: critical bar from 0 to 5. C Licences, insurance: bar from 2 to 5, dashed float line to 7. D Print trader guide: bar from 5 to 6, dashed float line to 7. E Plan site layout: bar from 6 to 8, dashed float line to 9. F Advertise: critical bar from 5 to 9. G Set up the site: critical bar from 9 to 10. Critical bars are drawn in a second colour with a thicker outline; a key below reads Critical activity, Activity, Float.",
+          "caption": "Fernhollow's schedule for the festival. Each bar starts as soon as the tasks it waits for are finished."
+        },
+        {
+          "type": "text",
+          "text": "Bars that overlap in time run in parallel: Noor recruits traders (B) while the licences and insurance (C) are arranged. The project ends where the last bar ends."
+        },
+        {
+          "type": "text",
+          "text": "This chart also marks two results taught in {{lesson:6.10}}. Bars in the critical colour form the [[critical-path|critical path]]: they have no spare time. The dashed line after a bar shows its [[total-float|total float]], how far the task can slip before the festival's date moves."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-festival",
+          "question": "Using Fernhollow's Gantt chart, call the start and finish times of arranging licences and insurance (C) $X$ and $Y$, and the time when the site is ready $T$. State $X$, $Y$ and $T$. [3]",
+          "steps": [
+            "Find row C. Its bar starts at the gridline 2 and ends at 5, so $X = 2$ and $Y = 5$: C lasts $5 - 2 = 3$ weeks.",
+            "The site is ready when the last bar ends. G, setting up the site, ends at 10, so $T = 10$.",
+            "Check against the durations: B, F and G run end to end, $5 + 4 + 1 = 10$ weeks."
+          ],
+          "answer": "$X = 2, \\; Y = 5, \\; T = 10$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'X': 0 + 2, 'Y': 0 + 2 + 3, 'T': Max(0 + 5 + 4, Max(0 + 2 + 3, 0 + 5 + 1) + 2) + 1}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-delay-festival",
+          "question": "Noor's insurer warns that arranging licences and insurance (C) will take 5 weeks, not 3. Planning the site layout (E) can't start until C and the trader guide (D) are done. Using the chart, explain whether the festival site will still be ready by the end of week 10. [2]",
+          "steps": [
+            "Read C's float: its dashed line runs from 5 to 7, so 2 weeks.",
+            "Compare the extra time, $5 - 3 = 2$ weeks, with the float, then follow the knock-on to the tasks after C."
+          ],
+          "answer": "C's dashed line shows 2 weeks of float and the delay is exactly 2 weeks, so C now finishes at week 7 and planning the site layout (E) runs from week 7 to week 9. [1] Setting up the site (G) still starts at week 9, so the site is ready by the end of week 10, but C and E have no spare time left: any further slip pushes the festival back. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "C has 2 weeks of float and slips 2 weeks, so E runs 7 to 9, G still starts at 9 and the site is ready by the end of week 10, with no spare time left on C and E",
+            "requires": [
+              "2 weeks of float",
+              "week 7",
+              "end of week 10",
+              "no spare time"
+            ],
+            "forbids": [
+              "week 12",
+              "2 weeks late"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-festival-week6",
+          "prompt": "Using Fernhollow's Gantt chart, which tasks is Noor's team working on during week 6?",
+          "hint": "Find where week 6 sits on the time axis, then see which bars cover that stretch.",
+          "options": [
+            {
+              "text": "tasks D and F",
+              "correct": true
+            },
+            {
+              "text": "tasks E and F",
+              "correct": false
+            },
+            {
+              "text": "tasks D, E and F",
+              "correct": false
+            },
+            {
+              "text": "tasks B, D and F",
+              "correct": false
+            }
+          ],
+          "explain": "Week 6 runs from 5 to 6. D (5 to 6) and F (5 to 9) cover it. E and F reads week 6 as the stretch after the gridline 6, which is week 7. E only starts at 6, and B ends at 5, so neither runs in week 6.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tasks D and F"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-festival-delay-d",
+          "prompt": "Using Fernhollow's Gantt chart, the printer says the trader guide (D) will take 4 weeks instead of 1. By how many weeks will the site be ready later than planned?",
+          "hint": "Read the task's float from its dashed line and compare it with the extra time.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "D's dashed line shows 1 week of float, and it runs 3 weeks over, so the site is ready $3 - 1 = 2$ weeks late: D ends at 9, E runs from 9 to 11 and G from 11 to 12. Answering 3 ignores the float.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Max(Max(0 + 2 + 3, 0 + 5 + 4) + 2, 0 + 5 + 4) + 1 - 10",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Tracking progress. As work is done, the manager shades each bar and draws a vertical line at today's date. An unfinished task whose shading stops left of the line is behind schedule; shading past the line means it is ahead."
+        },
+        {
+          "type": "check",
+          "id": "check-progress-quillon",
+          "prompt": "Quillon Books is publishing a new title. It is now the end of week 6. $\\begin{array}{l|c|c|c} \\text{Task} & \\text{Planned start (week)} & \\text{Planned finish (week)} & \\text{Work done} \\\\ \\hline \\text{Edit the text} & 0 & 4 & 100\\% \\\\ \\text{Design the cover} & 2 & 6 & 75\\% \\\\ \\text{Plan the marketing} & 3 & 8 & 80\\% \\\\ \\text{Set up the printer} & 6 & 9 & 0\\% \\end{array}$ Which task is behind schedule?",
+          "hint": "For each task, work out how much should be done by week 6 and compare it with the work done.",
+          "options": [
+            {
+              "text": "designing the cover",
+              "correct": true
+            },
+            {
+              "text": "setting up the printer",
+              "correct": false
+            },
+            {
+              "text": "planning the marketing",
+              "correct": false
+            }
+          ],
+          "explain": "The cover should be finished by week 6 but is only 75% done. The printer set-up is planned to start at week 6, so 0% is on time. The marketing should be $\\frac{3}{5} = 60\\%$ done and is 80% done, so it is ahead even though it isn't finished.",
+          "verify": {
+            "kind": "choice",
+            "truth": "designing the cover"
+          }
+        }
+      ]
+    },
+    {
+      "id": "constructing",
+      "heading": "Constructing a Gantt chart",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Corvo Cases, a two-person firm that makes phone cases, is launching a new range online. The owner's notes list each task, how long it takes and what it waits for, in no particular order."
+        },
+        {
+          "type": "text",
+          "text": "1. List every task with its duration and the tasks that must finish before it starts (its predecessors)."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a time axis with its units, and one row per task, in the order the tasks can start."
+        },
+        {
+          "type": "text",
+          "text": "3. A task with no predecessor starts at 0. Any other task starts when the last of its predecessors finishes: the latest of their finish times."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw each bar from its start to start + duration. The project ends at the latest finish."
+        },
+        {
+          "type": "text",
+          "text": "5. If you know the critical path and floats, shade the critical tasks, draw each float as a dashed line and add a key."
+        },
+        {
+          "type": "mistake",
+          "text": "Starting a task when the first of its predecessors finishes. It needs all of them, so it starts at the latest of their finish times."
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-cases",
+          "question": "Corvo's notes: $\\begin{array}{l|c|c} \\text{Task} & \\text{Duration (days)} & \\text{Waits for} \\\\ \\hline \\text{F Launch online} & 1 & \\text{D, E} \\\\ \\text{C Make samples} & 4 & \\text{A, B} \\\\ \\text{D Build web page} & 5 & \\text{A} \\\\ \\text{B Order materials} & 3 & \\text{none} \\\\ \\text{E Photograph samples} & 2 & \\text{C} \\\\ \\text{A Design the cases} & 5 & \\text{none} \\end{array}$ Call the start times of making the samples and launching online $X$ and $Y$, and the length of the project $T$ days. Calculate $X$, $Y$ and $T$, then construct a Gantt chart.",
+          "steps": [
+            "Tasks with no predecessor start at 0: A runs from 0 to 5 and B from 0 to 3.",
+            "C waits for A and B, so it starts at the later finish: $X = \\max(5, 3) = 5$. C runs from 5 to 9.",
+            "D waits for A: it runs from 5 to $5 + 5 = 10$. E waits for C: it runs from 9 to $9 + 2 = 11$.",
+            "F waits for D and E: $Y = \\max(10, 11) = 11$. F runs from 11 to 12, so $T = 12$ days.",
+            "Draw the axis from 0 to 12 days, one row per task, and each bar from its start to its finish, as in the chart below."
+          ],
+          "answer": "$X = 5, \\; Y = 11, \\; T = 12$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'X': Max(0 + 5, 0 + 3), 'Y': Max(0 + 5 + 5, Max(0 + 5, 0 + 3) + 4 + 2), 'T': Max(0 + 5 + 5, Max(0 + 5, 0 + 3) + 4 + 2) + 1}"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "6-9-cases",
+          "alt": "Gantt chart for Corvo Cases' new range, time in days from 0 to 12 along the top, one row per task. A Design the cases: critical bar from 0 to 5. B Order materials: bar from 0 to 3, dashed float line to 5. C Make samples: critical bar from 5 to 9. D Build web page: bar from 5 to 10, dashed float line to 11. E Photograph samples: critical bar from 9 to 11. F Launch online: critical bar from 11 to 12. Critical bars are drawn in a second colour with a thicker outline; a key below reads Critical activity, Activity, Float.",
+          "caption": "Corvo's finished chart. B has 2 days to spare because C also waits for A; D has 1 day because F also waits for E."
+        },
+        {
+          "type": "check",
+          "id": "check-start-banquet",
+          "prompt": "Oyelaran Catering is preparing a wedding banquet. Time is in days from 0. $\\begin{array}{l|c|l} \\text{Task} & \\text{Duration (days)} & \\text{Waits for} \\\\ \\hline \\text{Cook and serve} & 1 & \\text{order ingredients, train staff} \\\\ \\text{Agree the menu} & 2 & \\text{none} \\\\ \\text{Train staff} & 2 & \\text{agree the menu, hire staff} \\\\ \\text{Hire waiting staff} & 6 & \\text{none} \\\\ \\text{Order ingredients} & 3 & \\text{agree the menu} \\end{array}$ At what time does cooking and serving start?",
+          "hint": "Work out each task's finish time, starting from the tasks that wait for nothing.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "Ordering runs from 2 to 5. Training waits for the menu (2) and hiring (6), so it runs from 6 to 8. Cooking waits for both, so it starts at $\\max(5, 8) = 8$. Answering 5 starts training after the menu alone, at 2.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Max(2 + 3, Max(2, 6) + 2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-printing",
+          "prompt": "Tarn Valley Press is producing a walking guide. On its Gantt chart the project ends at day 20. The last task, delivering to shops, takes 3 days and starts as soon as printing ends. The printing bar starts at day 9. How many days does printing take?",
+          "hint": "Work backwards from the end of the last bar.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "Delivery runs from $20 - 3 = 17$ to 20, so printing ends at day 17 and takes $17 - 9 = 8$ days.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20 - 3 - 9",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Gantt chart turns a task list into a timetable. In an answer, weigh what it shows against what it leaves out, using the case's own tasks and dates."
+        },
+        {
+          "type": "text",
+          "text": "1. One clear picture. Everyone on the project sees each task's dates and what runs alongside it."
+        },
+        {
+          "type": "text",
+          "text": "2. Order and deadlines. Drawing it makes the manager list every task, its duration and its order, and shows whether the plan fits the time available."
+        },
+        {
+          "type": "text",
+          "text": "3. Progress. Shaded bars against today's line show which tasks are behind, so the manager can act early."
+        },
+        {
+          "type": "text",
+          "text": "4. Estimates. Every bar rests on an estimated duration, and a task missing from the list is missing from the chart. It has to be updated as plans change."
+        },
+        {
+          "type": "text",
+          "text": "5. Time, not cost. The chart doesn't show what each task costs, and a large project's chart gets hard to read. Drawing it also takes time away from the work."
+        },
+        {
+          "type": "text",
+          "text": "6. Dependencies. A basic chart doesn't show which task waits for which, so a delay's knock-on effect is hard to see. Critical path analysis ({{lesson:6.10}}) finds the critical path and floats; a chart that marks them, like Fernhollow's, shows both."
+        },
+        {
+          "type": "text",
+          "text": "In a [[project-based-organization|project-based organization]], each project team can work from its own chart. Key concept: change, since launches, moves and events are run as projects. On Paper 3, a Gantt chart can set out the order and timing of your plan of action's steps ({{lesson:7.4}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-tidewater",
+          "question": "Saffi Mensah's pottery studio, Tidewater Ceramics, plans to start weekend classes in 8 weeks. Rewiring a storeroom takes 3 weeks; installing six wheels and a kiln takes 2 weeks after that; hiring a tutor takes 4 weeks and advertising 3 weeks. The kiln supplier has not confirmed a delivery date. Explain one advantage and one disadvantage for Tidewater of using a Gantt chart to plan the classes. [4]",
+          "steps": [
+            "This is 2 + 2: identify each point, then develop it with Tidewater's own tasks and dates.",
+            "For the advantage, use the numbers: rewiring then installing ends at $3 + 2 = 5$ weeks, inside the 8.",
+            "For the disadvantage, use the fact the case flags: an unconfirmed delivery date."
+          ],
+          "answer": "Advantage. A Gantt chart shows each task as a bar from its start to its finish, so Saffi can see the order of the tasks and whether they fit before the deadline. [1] Rewiring and then installing end in week 5, while hiring the tutor and advertising run alongside, so Tidewater can see the room will be ready 3 weeks before the classes start in week 8. [1] Disadvantage. The chart is only as accurate as its duration estimates, so it has to be updated whenever one changes. [1] The kiln supplier has not confirmed delivery, so Tidewater's installing bar is a guess; if the kiln arrives late, Saffi must redraw the chart and the classes may not start in week 8. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: shows order and fit before the deadline, room ready in week 5, 3 weeks before week 8; disadvantage: relies on duration estimates and must be updated, the kiln date is unconfirmed",
+            "requires": [
+              "order of the tasks",
+              "week 5",
+              "3 weeks before",
+              "duration estimates",
+              "updated",
+              "kiln"
+            ],
+            "forbids": [
+              "shows the cost",
+              "3 weeks after"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marks-pennock",
+          "prompt": "Pennock Bus Tours will open a new route in 10 weeks. Its Gantt chart for the launch has 40 tasks across four departments. Which answer would earn both marks for \"Explain one disadvantage for Pennock of using a Gantt chart\" [2]?",
+          "hint": "Look for a correct disadvantage that is also developed with Pennock's own facts.",
+          "options": [
+            {
+              "text": "With 40 tasks across four departments, Pennock's chart will be hard to read and keep updated, so a late task could delay the week 10 opening.",
+              "correct": true
+            },
+            {
+              "text": "A Gantt chart can become complicated and hard to read when a project has a large number of different tasks to plan and update.",
+              "correct": false
+            },
+            {
+              "text": "A Gantt chart cannot show tasks that run at the same time, so Pennock's four departments cannot plan their work in parallel.",
+              "correct": false
+            },
+            {
+              "text": "Pennock's chart will show each of the four departments when its tasks start, so all of them can see if the route opens in week 10.",
+              "correct": false
+            }
+          ],
+          "explain": "The key names a real disadvantage and applies it with the 40 tasks, the four departments and the week 10 date. The general answer is right but never mentions Pennock, so it stays at 1 mark. Overlapping bars do show parallel tasks, and the last option is an advantage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "With 40 tasks across four departments, Pennock's chart will be hard to read and keep updated, so a late task could delay the week 10 opening."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-gantt",
+          "prompt": "Which answer would earn both marks for \"Define the term Gantt chart\" [2]?",
+          "hint": "A definition needs the core meaning and a second element, such as what the tool is used for.",
+          "options": [
+            {
+              "text": "a chart that shows each project task as a bar against time, from start to finish, so managers can plan and track the work",
+              "correct": true
+            },
+            {
+              "text": "a chart that shows each task in a project as a bar, so that managers can see how much each task will cost the business",
+              "correct": false
+            },
+            {
+              "text": "a network of nodes and arrows for a project's tasks, used to find the critical path and the float of each task",
+              "correct": false
+            },
+            {
+              "text": "a planning chart used by a business, for example a festival organiser fitting seven tasks into ten weeks",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the meaning (one bar per task against time, from start to finish) and the second element (planning and tracking the work), so it earns 2 marks. A Gantt chart shows time, not cost. Nodes and arrows that find the critical path and floats are critical path analysis ({{lesson:6.10}}). The festival answer replaces the meaning with an example, which earns nothing in a definition.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a chart that shows each project task as a bar against time, from start to finish, so managers can plan and track the work"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: Gantt chart. Time with its units on the horizontal axis and one row per task; each bar runs from the task's start to its finish, so its length is the duration. Overlapping bars run in parallel, and the project ends where the last bar ends."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Constructing: a task with no predecessor starts at time 0; any other task starts when the last of its predecessors finishes, the latest of their finish times. Finish = start + duration."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Delays: on a chart that shows total float as a dashed line, a delay to one task (the others on time) within its float leaves the project's end date unchanged; a longer delay moves the end date by the excess."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Progress: with today's date drawn as a vertical line, an unfinished task whose shading stops left of the line is behind schedule."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limits: a Gantt chart is only as good as its task list and duration estimates, must be updated as plans change, shows time but not cost, and gets hard to read for a large project."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Counting gridlines instead of the gaps between them. A bar from the gridline at 2 to the one at 5 lasts 3 weeks, not 4, because week 1 runs from 0 to 1.",
+    "Starting a task as soon as one of its predecessors finishes. It starts when the last of them finishes.",
+    "Treating every late task as a late project. Compare the delay with the task's total float (the others on time): only the excess moves the end date.",
+    "Defining a Gantt chart through an example, such as a festival's schedule. Examples earn nothing in a definition: give the bars against time and what the chart shows.",
+    "Giving an advantage or disadvantage that would fit any business. Develop it with the case's own tasks, dates or deadline."
+  ],
+  "examTips": [
+    "\"Explain one advantage and one disadvantage\" of a Gantt chart [4] on Paper 2 is 2 + 2: name each point, then develop it with the case's own project. The May 2023 scheme gave an explanation with no application only 1 of the 2 marks.",
+    "\"Define\" a Gantt chart [2]: the bars against time, plus what it shows (each task's start, finish and overlap, or progress against the plan).",
+    "On Paper 3, a Gantt chart earns credit only when it is applied: order your plan's steps with dates taken from the resources, rather than naming the tool. Technique: {{lesson:7.4}}."
+  ],
+  "readingMinutes": 23
+}

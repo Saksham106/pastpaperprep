@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.6",
+  "slug": "descriptive-statistics",
+  "title": "Descriptive statistics",
+  "level": "SL",
+  "topic": 6,
+  "summary": "[[descriptive-statistics|Descriptive statistics]] turn a page of figures into a few numbers and pictures a manager can act on. The [[mean|mean]], [[median|median]] and [[mode|mode]] show the typical value; [[quartiles|quartiles]] and the [[standard-deviation|standard deviation]] show how spread out the values are; bar charts, pie charts and infographics show the pattern at a glance. Paper 2 asks you to calculate them, comment on them and draw the right chart.",
+  "goals": [
+    {
+      "text": "Calculate the mean, median and mode of a set of data, and choose the average that suits it.",
+      "bullets": [
+        "T.STATS.1"
+      ]
+    },
+    {
+      "text": "Find the quartiles and the interquartile range, and explain what a standard deviation shows.",
+      "bullets": [
+        "T.STATS.1"
+      ]
+    },
+    {
+      "text": "Use a standard deviation to comment on a business's figures.",
+      "bullets": [
+        "T.STATS.1"
+      ]
+    },
+    {
+      "text": "Read bar charts, pie charts and infographics, choose the right chart for the data, and calculate pie-chart angles.",
+      "bullets": [
+        "T.STATS.2"
+      ]
+    },
+    {
+      "text": "Judge how far descriptive statistics support a business decision.",
+      "bullets": [
+        "T.STATS.1",
+        "T.STATS.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.4"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "mean median mode",
+    "standard deviation business management",
+    "quartiles and interquartile range",
+    "pie chart angles",
+    "bar chart and infographic",
+    "averages IB business"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-survey-percentage",
+      "prompt": "A juice bar surveyed 160 customers, and 52 of them said they would buy a refill card. What percentage of the customers surveyed is that? Give your answer to 1 decimal place.",
+      "hint": "Divide the part by the whole, then multiply by 100.",
+      "answer": {
+        "value": 32.5,
+        "tolerance": 0
+      },
+      "explain": "$52 \\div 160 \\times 100 = 32.5\\%$. Dividing 160 by 52 gives about 3.1, which is upside down. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Rational(52, 160)*100",
+        "dp": 1
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-quantitative-data",
+      "prompt": "A soap maker is testing new packaging. Which of these results is quantitative data that it could summarize with an average or a chart?",
+      "hint": "Quantitative data are numbers you can count or measure.",
+      "options": [
+        {
+          "text": "the number of shoppers out of 200 who picked the green box",
+          "correct": true
+        },
+        {
+          "text": "the reasons a focus group gave for disliking the green box",
+          "correct": false
+        },
+        {
+          "text": "a shopper's description of how the green box made her feel",
+          "correct": false
+        }
+      ],
+      "explain": "A count out of 200 is numerical, so it can be averaged, compared and charted. Reasons and feelings are qualitative: they explain why, but they aren't numbers. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number of shoppers out of 200 who picked the green box"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "averages",
+      "heading": "Averages: mean, median and mode",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pellow Bikes hires out bikes beside a lake. Its owner has ten days of hire figures and wants one number for a typical day, to plan how many staff to roster."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r|r|r|r|r|r|r} \\text{Day} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\\\ \\hline \\text{Bikes hired} & 34 & 41 & 28 & 36 & 52 & 41 & 30 & 47 & 39 & 44 \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "descriptive statistics",
+          "statement": "Methods that summarize and present a set of data, using averages, measures of spread and charts, so that a business can see the pattern in its figures and compare them.",
+          "plain": "A few numbers and pictures that sum up a lot of data."
+        },
+        {
+          "type": "text",
+          "text": "The data come from the business's records or from [[quantitative-research|quantitative research]]."
+        },
+        {
+          "type": "definition",
+          "term": "mean",
+          "statement": "The arithmetic average of a set of data: the sum of all the values divided by the number of values. It uses every value, so extreme values pull it up or down.",
+          "plain": "Add them all up and share the total out equally."
+        },
+        {
+          "type": "definition",
+          "term": "median",
+          "statement": "The middle value of a set of data once the values are put in order; with an even number of values, it is the mean of the two middle values. How extreme the highest and lowest values are doesn't change it.",
+          "plain": "Line the values up and take the one in the middle."
+        },
+        {
+          "type": "definition",
+          "term": "mode",
+          "statement": "The value that occurs most often in a set of data. A set can have one mode, several or none, and it is the only average that works for categories with no order, such as colours or brands.",
+          "plain": "The most common value."
+        },
+        {
+          "type": "text",
+          "text": "For Pellow, the mode is 41 bikes, the only value that appears twice."
+        },
+        {
+          "type": "example",
+          "id": "ex-pellow-median",
+          "question": "Using the table, calculate the median number of bikes Pellow hired per day (show all your working). [2]",
+          "steps": [
+            "Put the ten values in order: 28, 30, 34, 36, 39, 41, 41, 44, 47, 52.",
+            "There are 10 values, an even number, so there are two middle values: the 5th and 6th, 39 and 41.",
+            "Median $= (39 + 41) \\div 2 = 80 \\div 2 = 40$."
+          ],
+          "answer": "$\\text{Median} = 40 \\text{ bikes}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(39 + 41, 2)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-kestrel-mean",
+          "question": "Kestrel Print, a copy shop, took $\\$420$, $\\$380$, $\\$510$, $\\$460$ and $\\$730$ in sales revenue over five days. Calculate its mean daily sales revenue (show all your working). [2]",
+          "steps": [
+            "Add the five days: $420 + 380 + 510 + 460 + 730 = 2{,}500$.",
+            "Divide by the number of days: $2{,}500 \\div 5 = 500$.",
+            "Three of the five days are below the mean: the busy $\\$730$ day pulls it up. The median, $\\$460$, is closer to a normal day."
+          ],
+          "answer": "$\\text{Mean daily sales revenue} = \\$500$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(420 + 380 + 510 + 460 + 730, 5)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Working back. Since mean $=$ total $\\div$ number of values, the total $=$ mean $\\times$ number of values. To find a missing value, work out the total the mean needs and subtract the values you know."
+        },
+        {
+          "type": "text",
+          "text": "Which average to use. The mean suits data without extreme values."
+        },
+        {
+          "type": "text",
+          "text": "The median suits data with a few extreme values, such as pay; the mode suits the most popular size, such as which shoe size to reorder most."
+        },
+        {
+          "type": "check",
+          "id": "check-florist-median",
+          "prompt": "A florist recorded its online orders for eight weeks. $\\begin{array}{l|r|r|r|r|r|r|r|r} \\text{Week} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\text{Orders} & 63 & 58 & 71 & 66 & 58 & 74 & 69 & 60 \\end{array}$ Calculate the median number of orders per week.",
+          "hint": "Order the values first, then count how many there are.",
+          "answer": {
+            "value": 64.5,
+            "tolerance": 0
+          },
+          "explain": "In order: 58, 58, 60, 63, 66, 69, 71, 74. The two middle values are 63 and 66, so the median is $(63 + 66) \\div 2 = 64.5$ orders. Using weeks 4 and 5 from the unsorted table gives $(66 + 58) \\div 2 = 62$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(63 + 66, 2)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-opal-mean-target",
+          "prompt": "Opal Laundrette's target is a mean of 150 washes a day over its six-day week. $\\begin{array}{l|r|r|r|r|r|r} \\text{Day} & \\text{Mon} & \\text{Tue} & \\text{Wed} & \\text{Thu} & \\text{Fri} & \\text{Sat} \\\\ \\hline \\text{Washes} & 138 & 162 & 145 & 131 & 154 & \\text{?} \\end{array}$ How many washes does it need on Saturday to meet the target exactly?",
+          "hint": "Work back from the target mean to the total the week needs.",
+          "answer": {
+            "value": 170,
+            "tolerance": 0
+          },
+          "explain": "The week needs $150 \\times 6 = 900$ washes. Monday to Friday give $138 + 162 + 145 + 131 + 154 = 730$, so Saturday needs $900 - 730 = 170$. Adding one day's shortfall of 4 to 150 gives 154, but Saturday must make up all five days' shortfall, $5 \\times 4 = 20$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "150*6 - (138 + 162 + 145 + 131 + 154)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cafe-pay-average",
+          "prompt": "The nine people who work at a café earn these weekly amounts, in dollars: 480, 500, 500, 520, 540, 560, 580, 600 and 2,400 (the owner). Which average best describes the typical weekly pay at the café?",
+          "hint": "Look for any value far from the rest, and think about what it does to each average.",
+          "options": [
+            {
+              "text": "the median, 540 dollars, as the owner's pay drags the mean up",
+              "correct": true
+            },
+            {
+              "text": "the mean, about 742 dollars, as it uses the pay of all nine people",
+              "correct": false
+            },
+            {
+              "text": "the mode, 500 dollars, as it is the pay that most of the staff earn",
+              "correct": false
+            },
+            {
+              "text": "the median, 530 dollars, as the owner's pay drags the mean up",
+              "correct": false
+            }
+          ],
+          "explain": "The total is 6,680 dollars, so the mean is about 742 dollars, more than eight of the nine people earn: the owner's 2,400 dollars pulls it up. The median, the 5th of the nine values in order, is 540 dollars; 530 dollars averages the 4th and 5th, which is only for an even number of values. Only two people earn 500 dollars, so the mode describes just them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the median, 540 dollars, as the owner's pay drags the mean up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "heading": "Spread: quartiles and standard deviation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dunmore Gym's two sites each average about 88 visitors a day. Riverside is steady; Hilltop swings from quiet to packed. An average can't show that, so managers also measure spread."
+        },
+        {
+          "type": "definition",
+          "term": "quartiles",
+          "statement": "The three values that split a set of ordered data into four equal parts: the lower quartile ($Q_1$), the median ($Q_2$) and the upper quartile ($Q_3$). The interquartile range, $Q_3 - Q_1$, measures the spread of the middle half of the data.",
+          "plain": "The quarter-way, half-way and three-quarter-way points of the data in order."
+        },
+        {
+          "type": "text",
+          "text": "Method. 1. Put the data in order and find the median. 2. $Q_1$ is the median of the lower half and $Q_3$ the median of the upper half. With an odd number of values, leave the median itself out of both halves."
+        },
+        {
+          "type": "text",
+          "text": "The interquartile range ignores the lowest and highest quarters, so one freak day doesn't change it. Spreadsheets use slightly different rules, so show your method."
+        },
+        {
+          "type": "example",
+          "id": "ex-dunmore-iqr",
+          "question": "Riverside's visitors on 11 days were 82, 95, 74, 88, 101, 69, 90, 77, 85, 93 and 110. Calculate the interquartile range. [2]",
+          "steps": [
+            "In order: 69, 74, 77, 82, 85, 88, 90, 93, 95, 101, 110.",
+            "There are 11 values, so the median is the 6th: 88.",
+            "Lower half (the five values below 88): 69, 74, 77, 82, 85. Its middle value is $Q_1 = 77$.",
+            "Upper half (the five values above 88): 90, 93, 95, 101, 110. Its middle value is $Q_3 = 95$.",
+            "Interquartile range $= Q_3 - Q_1 = 95 - 77$."
+          ],
+          "answer": "$\\text{Interquartile range} = 95 - 77 = 18 \\text{ visitors}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "95 - 77"
+          }
+        },
+        {
+          "type": "text",
+          "text": "On the middle half of days, Riverside's visitors stay within a band 18 wide. A much wider band at Hilltop would make staffing harder to plan."
+        },
+        {
+          "type": "definition",
+          "term": "standard deviation",
+          "statement": "A measure of how far the values in a set of data typically lie from the mean. A small standard deviation means the values are clustered close to the mean; a large one means they are widely spread.",
+          "plain": "The usual distance between a value and the average."
+        },
+        {
+          "type": "text",
+          "text": "How it is built: square each value's distance from the mean (so negatives don't cancel positives), find the mean of the squares, then take the square root."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered} \\sigma = \\sqrt{\\frac{\\Sigma (x - \\bar{x})^{2}}{n}} \\\\ \\sigma\\text{: standard deviation; } x\\text{: each value; } \\bar{x}\\text{: the mean; } n\\text{: the number of values} \\end{gathered}"
+        },
+        {
+          "type": "example",
+          "id": "ex-courier-sd",
+          "question": "A courier's late deliveries over six weeks were 4, 8, 8, 10, 10 and 14. Calculate the standard deviation. [3]",
+          "steps": [
+            "Mean: $(4 + 8 + 8 + 10 + 10 + 14) \\div 6 = 54 \\div 6 = 9$.",
+            "Distances from the mean: $-5, -1, -1, 1, 1, 5$.",
+            "Squares: $25, 1, 1, 1, 1, 25$, which add up to $54$.",
+            "Mean of the squares: $54 \\div 6 = 9$. Square root: $\\sqrt{9} = 3$.",
+            "A spreadsheet's sample standard deviation divides by $n - 1$: $\\sqrt{54 \\div 5} \\approx 3.29$."
+          ],
+          "answer": "$\\sigma = 3 \\text{ late deliveries}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "sqrt(((4 - Rational(54, 6))**2 + 2*(8 - Rational(54, 6))**2 + 2*(10 - Rational(54, 6))**2 + (14 - Rational(54, 6))**2)/6)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 questions have given the standard deviation and asked you to use it. If the data are roughly bell-shaped (a normal distribution), a rule of thumb turns it into ranges."
+        },
+        {
+          "type": "text",
+          "text": "About 68% of values lie within one standard deviation of the mean, about 95% within two, and nearly all within three. Lopsided data break the rule."
+        },
+        {
+          "type": "example",
+          "id": "ex-marlow-comment",
+          "question": "Over the last 300 nights, Marlow Cinema sold a mean of 140 tickets a night, with a standard deviation of 15 tickets. The nightly figures are roughly bell-shaped. Using the standard deviation, comment on Marlow's ticket sales. [2]",
+          "steps": [
+            "One mark for what standard deviation means, with Marlow's figures; one for the ranges and what they mean for the cinema.",
+            "One standard deviation: $140 \\pm 15$, so 125 to 155. Two: $140 \\pm 30$, so 110 to 170."
+          ],
+          "answer": "A standard deviation of 15 tickets is small next to the mean of 140, so Marlow's nightly sales are fairly consistent: a typical night is about 15 tickets away from the mean. [1] On about 68% of nights Marlow sells between 125 and 155 tickets, and on about 95% between 110 and 170, so it can plan staff and stock for that range on most nights. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "standard deviation of 15 is small next to the mean of 140, so sales are consistent; about 68% of nights between 125 and 155, about 95% between 110 and 170",
+            "requires": [
+              "standard deviation of 15",
+              "mean of 140",
+              "68%",
+              "125 and 155",
+              "95%",
+              "110 and 170"
+            ],
+            "forbids": [
+              "every night",
+              "68% of nights Marlow sells between 110 and 170",
+              "95% between 125 and 155"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-salon-iqr",
+          "prompt": "A hair salon timed eight appointments, in minutes: 31, 25, 36, 22, 41, 28, 34 and 30. Calculate the interquartile range, in minutes.",
+          "hint": "Order the data, split it into a lower and an upper half, and find the middle of each half.",
+          "answer": {
+            "value": 8.5,
+            "tolerance": 0
+          },
+          "explain": "In order: 22, 25, 28, 30, 31, 34, 36, 41. Lower half 22, 25, 28, 30, so $Q_1 = (25 + 28) \\div 2 = 26.5$; upper half 31, 34, 36, 41, so $Q_3 = (34 + 36) \\div 2 = 35$. IQR $= 35 - 26.5 = 8.5$ minutes. Taking the 2nd and 6th values gives $34 - 25 = 9$; the range is $41 - 22 = 19$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(34 + 36, 2) - Rational(25 + 28, 2)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-supplier-sd",
+          "prompt": "A restaurant orders on Monday and needs stock by Friday, within 4 days. $\\begin{array}{l|c|c} & \\text{Brackley Foods} & \\text{Corvo Wholesale} \\\\ \\hline \\text{Mean delivery time (days)} & 2.8 & 3.1 \\\\ \\text{Standard deviation (days)} & 1.6 & 0.4 \\end{array}$ Both suppliers' delivery times are roughly bell-shaped. Which supplier should it choose?",
+          "hint": "Work out the range within two standard deviations of each mean.",
+          "options": [
+            {
+              "text": "Corvo, as its delivery times are far more consistent, so nearly all its orders arrive by Friday",
+              "correct": true
+            },
+            {
+              "text": "Brackley, as its mean delivery time is 0.3 days shorter, so all its orders arrive sooner",
+              "correct": false
+            },
+            {
+              "text": "Brackley, as its larger standard deviation means more of its orders arrive early",
+              "correct": false
+            },
+            {
+              "text": "Either, as both mean delivery times are below 4 days, so all orders meet the deadline",
+              "correct": false
+            }
+          ],
+          "explain": "Corvo: $3.1 \\pm 2 \\times 0.4$ gives 2.3 to 3.9 days for about 95% of orders, all inside 4 days. Brackley: $2.8 \\pm 1.6$ gives 1.2 to 4.4 days for only about 68%, so many orders miss Friday. A wide spread means late orders as well as early ones.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Corvo, as its delivery times are far more consistent, so nearly all its orders arrive by Friday"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tolley-comment",
+          "prompt": "Tolley Car Wash washes a mean of 85 cars a day, with a standard deviation of 12 cars; the daily figures are roughly bell-shaped. Which answer to \"Using the standard deviation, comment on Tolley's daily sales\" [2] earns both marks?",
+          "hint": "Check each answer for what standard deviation means, then for correct use of Tolley's figures.",
+          "options": [
+            {
+              "text": "A typical day is about 12 cars from the mean of 85, and on about 95% of days Tolley washes between 61 and 109 cars.",
+              "correct": true
+            },
+            {
+              "text": "The standard deviation shows how spread out daily sales are around the mean, so a small one means sales are consistent.",
+              "correct": false
+            },
+            {
+              "text": "A typical day is about 12 cars from the mean of 85, and on about 68% of days Tolley washes between 61 and 109 cars.",
+              "correct": false
+            },
+            {
+              "text": "A typical day is about 12 cars from the mean of 85, and on every day Tolley washes between 73 and 97 cars.",
+              "correct": false
+            }
+          ],
+          "explain": "Two standard deviations either side of 85 is $85 \\pm 24$, so 61 to 109 cars on about 95% of days. The second answer explains the idea but never uses Tolley's figures (1 mark). The third pairs the two-deviation range with 68%, and the fourth claims every day lies within one deviation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A typical day is about 12 cars from the mean of 85, and on about 95% of days Tolley washes between 61 and 109 cars."
+          }
+        }
+      ]
+    },
+    {
+      "id": "charts",
+      "heading": "Bar charts, pie charts and infographics",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wrenfield Pottery is asking its bank for a loan. Its owner wants two charts: how sales revenue has grown, and which products earn it."
+        },
+        {
+          "type": "text",
+          "text": "Bar chart. Bars of equal width, with gaps, compare a figure across categories or years. Label both axes with units, start the value axis at 0, and add a title."
+        },
+        {
+          "type": "figure",
+          "id": "6-6-wrenfield-bars",
+          "alt": "Bar chart of Wrenfield Pottery's sales revenue for each year from 2021 to 2025. Horizontal axis: year, with one bar for each of 2021, 2022, 2023, 2024 and 2025. Vertical axis: sales revenue in thousands of dollars, numbered 0 to 100 every 20. Each bar has its value written above it: 2021, 38; 2022, 45; 2023, 52; 2024, 64; 2025, 80. Every bar is taller than the one before.",
+          "caption": "Wrenfield's sales revenue, $\\$000$. The value axis starts at 0, so bar heights compare fairly."
+        },
+        {
+          "type": "example",
+          "id": "ex-wrenfield-comment",
+          "question": "Using the bar chart, comment on Wrenfield's sales revenue from 2021 to 2025. [2]",
+          "steps": [
+            "A comment on data describes what the figures show, with numbers from the chart, not why they changed.",
+            "Yearly rises: $45 - 38 = 7$, $52 - 45 = 7$, $64 - 52 = 12$ and $80 - 64 = 16$ (all $\\$000$).",
+            "2025's rise as a percentage: $16 \\div 64 \\times 100 = 25\\%$."
+          ],
+          "answer": "Wrenfield's sales revenue rose every year, from 38,000 dollars in 2021 to 80,000 dollars in 2025, more than doubling. [1] The growth sped up: revenue rose by 7,000 dollars in each of 2022 and 2023, then by 12,000 and 16,000 dollars, a 25% rise in 2025 alone. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "revenue rose every year from 38,000 to 80,000 dollars, more than doubling; growth sped up, 7,000 then 12,000 and 16,000 dollars, 25% in 2025",
+            "requires": [
+              "rose every year",
+              "38,000 dollars",
+              "80,000 dollars",
+              "more than doubling",
+              "16,000",
+              "25%"
+            ],
+            "forbids": [
+              "fell",
+              "because"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Pie chart. A circle split into sectors shows how one whole divides into parts for one period or date, such as one year's revenue by product."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered} \\text{angle of a sector} = \\frac{\\text{value of the part}}{\\text{total of all parts}} \\times 360^{\\circ} \\\\ \\text{the angles add up to } 360^{\\circ} \\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Product (2025)} & \\text{Sales revenue (\\$000)} \\\\ \\hline \\text{Mugs} & 30 \\\\ \\text{Bowls} & 20 \\\\ \\text{Plates} & 18 \\\\ \\text{Vases} & 12 \\\\ \\hline \\text{Total} & 80 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-wrenfield-pie",
+          "question": "Using the table, calculate the angle of each sector, in degrees, for a pie chart of Wrenfield's 2025 sales revenue by product (mugs, bowls, plates, vases). [2]",
+          "steps": [
+            "Total for 2025: $30 + 20 + 18 + 12 = 80$, which matches the 2025 bar.",
+            "Mugs: $30 \\div 80 \\times 360^{\\circ} = 135^{\\circ}$. Bowls: $20 \\div 80 \\times 360^{\\circ} = 90^{\\circ}$.",
+            "Plates: $18 \\div 80 \\times 360^{\\circ} = 81^{\\circ}$. Vases: $12 \\div 80 \\times 360^{\\circ} = 54^{\\circ}$.",
+            "Check: $135 + 90 + 81 + 54 = 360$. Draw the sectors with a protractor and label each with the product and its share (mugs 37.5%)."
+          ],
+          "answer": "$\\text{Angles in degrees} = 135, 90, 81, 54$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[Rational(30, 80)*360, Rational(20, 80)*360, Rational(18, 80)*360, Rational(12, 80)*360]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Draw one pie chart for the year the question names. To compare shares across several years, draw one stacked bar (or one pie chart) per year."
+        },
+        {
+          "type": "text",
+          "text": "Infographic. One visual combining numbers, small charts, icons and short text, to tell stakeholders a story quickly, as in an annual report or on social media. It is easy to read but leaves out detail."
+        },
+        {
+          "type": "text",
+          "text": "Reading any chart critically. Check where the value axis starts, what the percentages are of, and who made the chart. A cut-off axis, or an icon drawn wider as well as taller, makes a change look bigger."
+        },
+        {
+          "type": "check",
+          "id": "check-wrenfield-growth",
+          "prompt": "Using Wrenfield's bar chart, calculate the percentage increase in its sales revenue from 2022 to 2025. Give your answer to 1 decimal place.",
+          "hint": "Find the change, then divide by the earlier year's figure.",
+          "answer": {
+            "value": 77.8,
+            "tolerance": 0
+          },
+          "explain": "Change $= 80 - 45 = 35$ ($\\$000$), and $35 \\div 45 \\times 100 \\approx 77.8\\%$. Dividing by the 2025 figure instead gives $35 \\div 80 \\times 100 \\approx 43.8\\%$; 35 alone is the change in $\\$000$, not a percentage.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(80 - 45, 45)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pinewood-pie",
+          "prompt": "Pinewood Leisure Centre has 1,200 members. In a pie chart of its members by membership type, the off-peak sector has an angle of 72°. How many off-peak members does it have?",
+          "hint": "The angle out of 360° is the same fraction as the part out of the whole.",
+          "answer": {
+            "value": 240,
+            "tolerance": 0
+          },
+          "explain": "$72 \\div 360 = 0.2$, and $0.2 \\times 1{,}200 = 240$ members. Treating 72 as a percentage gives 864; dividing 1,200 by 72 gives about 17.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(72, 360)*1200",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halden-chart",
+          "prompt": "Halden Hotels wants one chart in its annual report showing how its 2026 revenue splits between rooms, food and drink, events, and its spa. A question asks you to draw an appropriate chart for this. What should you draw?",
+          "hint": "Ask what the data show: shares of one whole, or a change over time.",
+          "options": [
+            {
+              "text": "one pie chart of the four sources' shares of 2026 revenue",
+              "correct": true
+            },
+            {
+              "text": "a table of the four sources' 2026 revenue and shares",
+              "correct": false
+            },
+            {
+              "text": "a bar chart of total revenue for the years 2022 to 2026",
+              "correct": false
+            },
+            {
+              "text": "four pie charts of the sources' shares, for 2023 to 2026",
+              "correct": false
+            }
+          ],
+          "explain": "The data are shares of one whole in one year, so one labelled pie chart fits (one stacked bar would also show it). A table isn't a chart, total revenue by year hides the split, and charts for other years weren't asked for.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one pie chart of the four sources' shares of 2026 revenue"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tarrow-axis",
+          "prompt": "An infographic in Tarrow Foods' investor update shows profit as two bars: 45 million dollars in 2025 and 55 million dollars in 2026. Its value axis starts at 40 million dollars, so the 2026 bar looks three times as tall. Which statement is correct?",
+          "hint": "Work out the real percentage change from the two values, using the earlier year as the base.",
+          "options": [
+            {
+              "text": "Profit rose by about 22%, and the cut-off axis makes the bars show the change as a tripling.",
+              "correct": true
+            },
+            {
+              "text": "Profit tripled, and the bar heights show that change accurately.",
+              "correct": false
+            },
+            {
+              "text": "Profit rose by about 18%, and the bar heights show that change accurately.",
+              "correct": false
+            },
+            {
+              "text": "Profit rose by 200%, and the visible bars show the change from 5 to 15.",
+              "correct": false
+            }
+          ],
+          "explain": "$(55 - 45) \\div 45 \\times 100 \\approx 22\\%$. The bars only show the parts above 40 million dollars (5 and 15), which makes a 22% rise look like 200%. Dividing by 55 instead of 45 gives the 18%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Profit rose by about 22%, and the cut-off axis makes the bars show the change as a tripling."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Statistics summarize, so weigh what they show against what they leave out."
+        },
+        {
+          "type": "text",
+          "text": "1. Spread matters too. Two sets of data with the same mean can carry very different risk, such as a steady and an erratic supplier."
+        },
+        {
+          "type": "text",
+          "text": "2. The data. A small sample, an unusual period or biased collection makes any statistic unreliable."
+        },
+        {
+          "type": "text",
+          "text": "3. The presentation. A cut-off axis or a chosen time period can mislead. Key concept: ethics, when a business presents its figures to investors or customers."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. [[market-research|Market research]] ({{lesson:4.4}}) collects the data these tools summarize, and [[decision-tree|decision trees]] ({{lesson:6.5}}) weigh outcomes using probabilities."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, sales forecasting and simple linear regression use the mean and charts of past data to predict future figures.",
+          "lesson": "6.14"
+        },
+        {
+          "type": "example",
+          "id": "ex-calla-mean-bonus",
+          "question": "Calla Coffee runs 12 cafés. It plans to pay a bonus to the manager whose café has the highest mean daily sales revenue over the last 30 days. Explain one advantage and one disadvantage for Calla of using the mean in this way. [4]",
+          "steps": [
+            "2 + 2: identify each side, then develop it with Calla's case."
+          ],
+          "answer": "Advantage. The mean uses every day's sales over the 30 days, so it gives one clear figure for each of Calla's 12 cafés that managers can compare and check. [1] A transparent ranking makes the bonus feel earned, which can motivate managers to raise sales. [1] Disadvantage. The mean is pulled up by one unusual day, such as a street festival outside one café. [1] That manager could win the bonus through luck rather than effort, which may demotivate the other 11 managers. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: the mean uses every day's sales, giving one clear comparable figure for each of 12 cafés, so a transparent bonus motivates; disadvantage: one unusual day pulls the mean up, so the bonus can reward luck and demotivate the other 11 managers",
+            "requires": [
+              "every day's sales",
+              "12 cafés",
+              "motivate",
+              "one unusual day",
+              "luck",
+              "other 11 managers"
+            ],
+            "forbids": [
+              "extreme values don't affect",
+              "the median is pulled"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sales-staff-flaw",
+          "prompt": "Asha has a mean of $\\$24{,}000$ of sales a month over her 12 months at a car dealer. Ben joined two months ago, both in the busy pre-holiday season, and has a mean of $\\$27{,}000$ a month. The manager plans to name Ben the best seller. What is the main flaw?",
+          "hint": "Ask how many values each mean is based on, and when they were recorded.",
+          "options": [
+            {
+              "text": "Ben's mean rests on two busy months, too few to show his typical sales.",
+              "correct": true
+            },
+            {
+              "text": "Nothing: Ben's mean is 3,000 dollars higher, so he sells more in a typical month.",
+              "correct": false
+            },
+            {
+              "text": "The manager should compare totals: Asha's 288,000 dollars beats Ben's 54,000 dollars.",
+              "correct": false
+            },
+            {
+              "text": "The manager should use medians: a mean is always distorted by extreme values.",
+              "correct": false
+            }
+          ],
+          "explain": "Two months, both in the busiest season, are too small and too unusual a sample to compare with a full year. Totals over 12 months and 2 months aren't comparable either, and a mean is only distorted when there are extreme values.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Ben's mean rests on two busy months, too few to show his typical sales."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered} \\text{mean} = \\frac{\\Sigma x}{n} \\quad \\Sigma x\\text{: sum of the values; } n\\text{: number of values} \\\\ \\text{median: the middle value once the data are in order; for an even } n\\text{, the mean of the two middle values} \\\\ \\text{mode: the value that occurs most often} \\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Standard deviation: how far values typically lie from the mean; the smaller it is, the more consistent the data. If the data are roughly bell-shaped (normal), about 68% of values lie within one standard deviation of the mean and about 95% within two."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Quartiles: order the data and find the median; $Q_1$ is the median of the lower half and $Q_3$ of the upper half (leave the median out of both halves when the number of values is odd). Interquartile range $= Q_3 - Q_1$, the spread of the middle half of the data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Which average: the mean uses every value but extreme values pull it; the median isn't pulled by extreme values, so it suits pay and prices; the mode is the most common value and the only average for categories with no order, such as colours."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered} \\text{pie-chart angle} = \\frac{\\text{value of the part}}{\\text{total of all parts}} \\times 360^{\\circ} \\\\ \\text{one pie chart shows the shares of one whole for one period} \\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: bar chart. Categories or years on the horizontal axis; the value, with its units, on the vertical axis starting at 0; bars of equal width with gaps, and a title. It compares a figure across categories or over time."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Finding the median without putting the data in order. Rank the values first, then take the middle one, or the mean of the two middle values when there is an even number.",
+    "Dropping the dollar sign or the scale. A mean of 24 in a table in $\\$000$ is $\\$24{,}000$; many recent mark schemes take a mark off a money answer with no dollar sign.",
+    "Drawing a table, or a chart for every year, when the question asks for a chart of one year's shares. Draw one labelled pie chart for the year named.",
+    "Saying all the values lie within one standard deviation of the mean. Only about 68% do, and only when the data are roughly bell-shaped.",
+    "Explaining why the figures changed when the question asks you to comment on the data. Describe what the figures show, with numbers."
+  ],
+  "examTips": [
+    "\"Calculate the mean\" or \"the median\" [2] on Paper 2: one mark for the working (the sum and division, or the ordered list and middle values), one for the answer, with its dollar sign if it is money.",
+    "\"Using the standard deviation, comment on…\" [2]: one mark shows what standard deviation means; the second uses the case's figures: the mean, the standard deviation and the ranges within one or two of them.",
+    "\"Draw an appropriate chart\" [2]: one mark for the right type of chart for the data, one for drawing it reasonably accurately with labels. A table is not a chart."
+  ],
+  "readingMinutes": 32
+}

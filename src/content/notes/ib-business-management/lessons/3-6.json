@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.6",
+  "slug": "depreciation",
+  "title": "Depreciation",
+  "level": "AHL",
+  "topic": 3,
+  "summary": "[[depreciation|Depreciation]] spreads the cost of a [[non-current-assets|non-current asset]] over the years it is used, as an expense in each year's accounts. The [[straight-line-method|straight line method]] charges the same amount every year; the [[units-of-production-method|units of production method]] charges more in years the asset is used more. Paper 2 asks you to calculate both, find net book value and explain which method suits an asset.",
+  "goals": [
+    {
+      "text": "Explain what [[depreciation|depreciation]] is and how it changes the statement of profit or loss and the statement of financial position, but not cash.",
+      "bullets": [
+        "3.4.5"
+      ]
+    },
+    {
+      "text": "Calculate annual depreciation and net book value with the straight line method, for one asset or several.",
+      "bullets": [
+        "3.4.5"
+      ]
+    },
+    {
+      "text": "Calculate a year's depreciation and net book value with the units of production method, from a table of forecast output.",
+      "bullets": [
+        "3.4.5"
+      ]
+    },
+    {
+      "text": "Work backwards from a depreciation charge or a net book value to a missing figure, such as the years owned.",
+      "bullets": [
+        "3.4.5"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of each method and judge which suits a given asset.",
+      "bullets": [
+        "3.4.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.4",
+    "3.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "depreciation calculation",
+    "net book value",
+    "straight line depreciation formula",
+    "units of production depreciation",
+    "accumulated depreciation",
+    "which depreciation method is best"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-capital-expenditure",
+      "prompt": "A hair salon spends money on four things this month. Which is [[capital-expenditure|capital expenditure]]?",
+      "hint": "Capital expenditure buys something the business keeps and uses for more than a year.",
+      "options": [
+        {
+          "text": "a new styling chair expected to last eight years",
+          "correct": true
+        },
+        {
+          "text": "shampoo and hair dye for this month",
+          "correct": false
+        },
+        {
+          "text": "repairing the salon's broken front window",
+          "correct": false
+        },
+        {
+          "text": "the stylists' wages for the month",
+          "correct": false
+        }
+      ],
+      "explain": "The styling chair is a non-current asset used for years. Shampoo and dye, a repair and wages are day-to-day costs, so they are [[revenue-expenditure|revenue expenditure]]. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a new styling chair expected to last eight years"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-non-current-asset",
+      "prompt": "Which of these is a non-current asset of a taxi firm?",
+      "hint": "Non-current assets are kept and used for more than 12 months.",
+      "options": [
+        {
+          "text": "the cars it uses as taxis",
+          "correct": true
+        },
+        {
+          "text": "fuel held in its storage tank",
+          "correct": false
+        },
+        {
+          "text": "fares that business customers still owe it",
+          "correct": false
+        },
+        {
+          "text": "cash in its bank account",
+          "correct": false
+        }
+      ],
+      "explain": "The cars are used for several years. Fuel is stock, unpaid fares are debtors and cash is cash: all current assets. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the cars it uses as taxis"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "basics",
+      "heading": "What depreciation is and where it goes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Brightmark Print, a poster printing studio, pays $\\$48{,}000$ for a large-format printer it expects to use for six years. Charging all of it as a cost in the first year would make that year look terrible and the next five too good."
+        },
+        {
+          "type": "definition",
+          "term": "depreciation",
+          "statement": "The fall in value of a non-current asset over its useful life, through use, wear and tear or going out of date. The fall is spread over those years and charged as an expense in each year's statement of profit or loss.",
+          "plain": "The share of an asset's cost that is used up each year."
+        },
+        {
+          "type": "text",
+          "text": "Buying the printer, a [[non-current-assets|non-current asset]], is [[capital-expenditure|capital expenditure]]: the cash leaves once, when the printer is paid for. Depreciation then spreads that cost over the years the printer helps earn revenue."
+        },
+        {
+          "type": "text",
+          "text": "Useful life. How long the business expects to use the asset, in years or in units of output."
+        },
+        {
+          "type": "text",
+          "text": "Residual value. What the business expects to sell the asset for at the end of its useful life, often second-hand or as scrap. If a question gives no residual value, take it as zero."
+        },
+        {
+          "type": "text",
+          "text": "Net book value. The asset's value in the accounts: purchase cost minus accumulated depreciation, which is all the depreciation charged since the asset was bought."
+        },
+        {
+          "type": "text",
+          "text": "Each year's charge appears in both [[final-accounts|final accounts]]. In the statement of profit or loss (the [[profit-and-loss-account|profit and loss account]]) it is an expense, so [[profit-before-interest-and-tax|profit before interest and tax]] falls. In the statement of financial position (the [[balance-sheet|balance sheet]]) it adds to accumulated depreciation, so net book value falls."
+        },
+        {
+          "type": "text",
+          "text": "Brightmark charges $\\$7{,}000$ of depreciation a year on the printer (the next section shows how). After two years, its statement of financial position shows this extract."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Brightmark Print: non-current assets, end of year 2} & \\$ \\\\ \\hline \\text{Printer at cost} & 48{,}000 \\\\ \\text{Accumulated depreciation } (2 \\times 7{,}000) & (14{,}000) \\\\ \\hline \\text{Net book value} & 34{,}000 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Brackets mean the amount is taken away. Depreciation is a non-cash expense: no money leaves when it is charged, so it never appears in a [[cash-flow-forecast|cash-flow forecast]] ({{lesson:3.10}}). It lowers profit without lowering cash."
+        },
+        {
+          "type": "example",
+          "id": "ex-effect-accounts",
+          "question": "Brightmark bought the printer on 1 January 2026 and charges $\\$7{,}000$ of depreciation a year. Explain the effect of the 2026 depreciation charge on Brightmark's final accounts. [2]",
+          "steps": [
+            "Give one effect in each statement and use Brightmark's figures. An explain needs the consequence, not only the name of the line that changes."
+          ],
+          "answer": "In the statement of profit or loss, the 7,000-dollar charge is an expense, so Brightmark's profit before interest and tax is 7,000 dollars lower. [1] In the statement of financial position, accumulated depreciation rises to 7,000 dollars, so the printer's net book value falls from 48,000 dollars to 41,000 dollars. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "P&L: expense of 7,000 dollars lowers profit; balance sheet: accumulated depreciation rises to 7,000, net book value falls from 48,000 to 41,000 dollars",
+            "requires": [
+              "expense",
+              [
+                "profit"
+              ],
+              "accumulated depreciation",
+              [
+                "41,000"
+              ],
+              [
+                "net book value"
+              ]
+            ],
+            "forbids": [
+              "cash falls",
+              "cash outflow"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-depreciation",
+          "prompt": "Which statement gives the correct meaning of depreciation?",
+          "hint": "A 2-mark definition gives the core meaning plus a second element, such as how or why.",
+          "options": [
+            {
+              "text": "the fall in a non-current asset's value over its useful life, charged as a yearly expense",
+              "correct": true
+            },
+            {
+              "text": "money a business sets aside in cash each year to buy a replacement asset",
+              "correct": false
+            },
+            {
+              "text": "the fall in value of stock that is damaged or goes out of date during a year",
+              "correct": false
+            },
+            {
+              "text": "the yearly cost of repairing and servicing a non-current asset to keep it working",
+              "correct": false
+            }
+          ],
+          "explain": "Depreciation spreads a non-current asset's cost as an expense. It is not a cash fund; stock is a current asset; repairs are revenue expenditure.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the fall in a non-current asset's value over its useful life, charged as a yearly expense"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Calloway Ferries runs passenger boats. The table is an extract from its statement of financial position."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Calloway Ferries, as at 31 December 2026} & \\$000 \\\\ \\hline \\text{Ferries at cost} & 640 \\\\ \\text{Accumulated depreciation} & (168) \\\\ \\hline \\text{Net book value} & 472 \\\\ \\hline \\text{Depreciation charged in 2026} & 56 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-calloway-last-year",
+          "prompt": "Using the table, what was the net book value of Calloway's ferries at 31 December 2025, in dollars?",
+          "hint": "A year earlier, one fewer year's charge had been taken off the cost.",
+          "answer": {
+            "value": 528000,
+            "tolerance": 0
+          },
+          "explain": "Accumulated depreciation at the end of 2025 $= 168 - 56 = 112$ (\\$000), so net book value $= 640 - 112 = 528$ (\\$000), which is 528,000 dollars. Check: $528 - 56 = 472$. Taking 56 off 472 gives 416,000, which goes the wrong way in time.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(640 - (168 - 56))*1000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "straight-line",
+      "heading": "The straight line method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Brightmark expects to use the printer for six years and then sell it second-hand for about $\\$6{,}000$. It prints about the same number of posters every month."
+        },
+        {
+          "type": "definition",
+          "term": "straight line method",
+          "statement": "A depreciation method that charges the same amount in every year of an asset's useful life: purchase cost minus residual value, divided by the number of years of useful life.",
+          "plain": "Spread the cost evenly over the years."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Annual depreciation} = \\dfrac{\\text{purchase cost} - \\text{residual value}}{\\text{useful life (years)}}"
+        },
+        {
+          "type": "text",
+          "text": "Only purchase cost minus residual value is used up. The business gets the residual value back when it sells the asset, so that part is never charged."
+        },
+        {
+          "type": "example",
+          "id": "ex-sl-annual",
+          "question": "Using the straight line method, calculate the annual depreciation of Brightmark's printer (show all your working). [2]",
+          "steps": [
+            "Amount to spread over the useful life $= 48{,}000 - 6{,}000 = \\$42{,}000$.",
+            "Annual depreciation $= 42{,}000 \\div 6 = \\$7{,}000$ a year."
+          ],
+          "answer": "$\\text{Annual depreciation} = \\$7{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(48000 - 6000)/6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Net book value} = \\text{purchase cost} - \\text{accumulated depreciation} \\\\ \\text{straight line: accumulated depreciation} = \\text{annual depreciation} \\times \\text{years owned}\\end{gathered}"
+        },
+        {
+          "type": "example",
+          "id": "ex-sl-nbv",
+          "question": "Calculate the net book value of Brightmark's printer after three years of use, with working. [2]",
+          "steps": [
+            "Accumulated depreciation after 3 years $= 3 \\times 7{,}000 = \\$21{,}000$.",
+            "Net book value $= 48{,}000 - 21{,}000 = \\$27{,}000$.",
+            "A schedule shows the pattern. Net book value falls by the same 7,000 dollars each year:",
+            "$\\begin{array}{c|r|r|r} \\text{End of year} & \\text{Depreciation } (\\$) & \\text{Accumulated } (\\$) & \\text{Net book value } (\\$) \\\\ \\hline 1 & 7{,}000 & 7{,}000 & 41{,}000 \\\\ 2 & 7{,}000 & 14{,}000 & 34{,}000 \\\\ 3 & 7{,}000 & 21{,}000 & 27{,}000 \\\\ 4 & 7{,}000 & 28{,}000 & 20{,}000 \\\\ 5 & 7{,}000 & 35{,}000 & 13{,}000 \\\\ 6 & 7{,}000 & 42{,}000 & 6{,}000 \\end{array}$",
+            "Check: at the end of year 6 the net book value equals the residual value, \\$6,000."
+          ],
+          "answer": "$\\text{Net book value} = \\$27{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "48000 - 3*(48000 - 6000)/6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sudsworth Laundry is fitting out a new branch. The table shows the machines it has bought."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Sudsworth Laundry: new washing machines} & \\\\ \\hline \\text{Number of machines} & 12 \\\\ \\text{Cost per machine} & \\$5{,}400 \\\\ \\text{Residual value per machine} & \\$360 \\\\ \\text{Useful life} & 8 \\text{ years} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-sl-laundry",
+          "prompt": "Using the straight line method and the table, what is Sudsworth's total annual depreciation for the 12 machines?",
+          "hint": "Work out the charge for one machine first.",
+          "options": [
+            {
+              "text": "$\\$7{,}560$",
+              "correct": true
+            },
+            {
+              "text": "$\\$630$",
+              "correct": false
+            },
+            {
+              "text": "$\\$8{,}100$",
+              "correct": false
+            },
+            {
+              "text": "$\\$8{,}055$",
+              "correct": false
+            }
+          ],
+          "explain": "One machine: $(5{,}400 - 360) \\div 8 = 630$ dollars a year, so 12 machines: $12 \\times 630 = \\$7{,}560$. 630 is one machine only; 8,100 ignores the residual value ($12 \\times 5{,}400 \\div 8$); 8,055 takes off only one machine's residual value ($(64{,}800 - 360) \\div 8$).",
+          "verify": {
+            "kind": "money",
+            "truth": "12*(5400 - 360)/8",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sl-years",
+          "prompt": "Oxley Couriers uses the straight line method for its vans, charging $\\$11{,}200$ a year. Its latest statement of financial position shows the vans at cost $\\$84{,}000$ and their net book value as $\\$50{,}400$. For how many full years have the vans been depreciated?",
+          "hint": "Find how much depreciation has built up so far.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Accumulated depreciation $= 84{,}000 - 50{,}400 = 33{,}600$ dollars, and $33{,}600 \\div 11{,}200 = 3$ years. Dividing the net book value by the charge gives 4.5, which counts what is left rather than what has been used.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(84000 - 50400)/11200",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "units-of-production",
+      "heading": "The units of production method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Granby Quarry buys a stone crusher. How hard it works depends on road-building contracts, so in some years it crushes far more stone than in others."
+        },
+        {
+          "type": "definition",
+          "term": "units of production method",
+          "statement": "A depreciation method that charges each year in proportion to the asset's use: purchase cost minus residual value is divided by the total output expected over the asset's life, then multiplied by the output in that year.",
+          "plain": "The more the asset is used in a year, the bigger that year's charge."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Depreciation per unit} = \\dfrac{\\text{purchase cost} - \\text{residual value}}{\\text{total expected output over the asset's life}} \\\\ \\text{Depreciation for a year} = \\text{depreciation per unit} \\times \\text{output that year}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "Output is whatever measures use: units made, tonnes crushed, kilometres driven or hours run."
+        },
+        {
+          "type": "text",
+          "text": "Granby's data come as an exam table would give them, with more than you need."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Granby Quarry: stone crusher} & \\\\ \\hline \\text{Purchase cost} & \\$260{,}000 \\\\ \\text{Residual value} & \\$20{,}000 \\\\ \\text{Expected useful life} & 4 \\text{ years} \\\\ \\text{Price charged for crushed stone} & \\$14 \\text{ per tonne} \\\\ \\text{Forecast stone crushed, year 1} & 64{,}000 \\text{ tonnes} \\\\ \\text{Forecast stone crushed, year 2} & 110{,}000 \\text{ tonnes} \\\\ \\text{Forecast stone crushed, year 3} & 130{,}000 \\text{ tonnes} \\\\ \\text{Forecast stone crushed, year 4} & 96{,}000 \\text{ tonnes} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-uop-year2",
+          "question": "Calculate the crusher's year 2 depreciation charge with the units of production method (show your working). [2]",
+          "steps": [
+            "Total expected output: add the four years. $64{,}000 + 110{,}000 + 130{,}000 + 96{,}000 = 400{,}000$ tonnes.",
+            "Depreciation per tonne $= (260{,}000 - 20{,}000) \\div 400{,}000 = \\$0.60$ per tonne.",
+            "Year 2 depreciation $= 110{,}000 \\times 0.60 = \\$66{,}000$.",
+            "The stone price and the 4-year life aren't needed: this method uses output, not years."
+          ],
+          "answer": "$\\text{Depreciation in year 2} = \\$66{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(260000 - 20000)/(64000 + 110000 + 130000 + 96000)*110000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-uop-nbv",
+          "question": "Calculate the crusher's net book value after two years (show your working). [2]",
+          "steps": [
+            "Year 1 depreciation $= 64{,}000 \\times 0.60 = \\$38{,}400$.",
+            "Accumulated depreciation after 2 years $= 38{,}400 + 66{,}000 = \\$104{,}400$.",
+            "Net book value $= 260{,}000 - 104{,}400 = \\$155{,}600$.",
+            "If your depreciation per tonne was wrong, the method marks can still be earned here by using your own figure correctly."
+          ],
+          "answer": "$\\text{Net book value} = \\$155{,}600$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "260000 - (260000 - 20000)/(64000 + 110000 + 130000 + 96000)*(64000 + 110000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-uop-lattice",
+          "prompt": "Lattice Models, a 3D printing bureau, buys a printer for $\\$15{,}000$. It expects to run it for 30,000 hours over 5 years and then sell it for $\\$1{,}500$. In year 1 the printer runs for 7,200 hours. Using the units of production method, what is the year 1 depreciation?",
+          "hint": "Find the depreciation per hour first.",
+          "options": [
+            {
+              "text": "$\\$3{,}240$",
+              "correct": true
+            },
+            {
+              "text": "$\\$3{,}600$",
+              "correct": false
+            },
+            {
+              "text": "$\\$2{,}700$",
+              "correct": false
+            },
+            {
+              "text": "$\\$2{,}100$",
+              "correct": false
+            }
+          ],
+          "explain": "Per hour: $(15{,}000 - 1{,}500) \\div 30{,}000 = 0.45$ dollars, so year 1 $= 7{,}200 \\times 0.45 = \\$3{,}240$. 3,600 ignores the residual value; 2,700 is the straight line charge, $(15{,}000 - 1{,}500) \\div 5$; 2,100 takes the whole residual value off one year's charge ($3{,}600 - 1{,}500$).",
+          "verify": {
+            "kind": "money",
+            "truth": "(15000 - 1500)/30000*7200",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Rinaldi Pasta buys a pasta extruder and uses the units of production method. The table shows its data."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Rinaldi Pasta: extruder} & \\\\ \\hline \\text{Purchase cost} & \\$34{,}000 \\\\ \\text{Residual value} & \\$2{,}000 \\\\ \\text{Expected output over its life} & 25{,}000 \\text{ batches} \\\\ \\text{Output, year 1} & 6{,}000 \\text{ batches} \\\\ \\text{Output, year 2} & 8{,}500 \\text{ batches} \\\\ \\text{Output, year 3} & 7{,}500 \\text{ batches} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-uop-rinaldi",
+          "prompt": "Using the table, calculate the extruder's net book value at the end of year 3, in dollars.",
+          "hint": "Net book value takes off every year's charge so far, not just the latest one.",
+          "answer": {
+            "value": 5840,
+            "tolerance": 0
+          },
+          "explain": "Per batch: $(34{,}000 - 2{,}000) \\div 25{,}000 = 1.28$ dollars. Accumulated depreciation $= 1.28 \\times (6{,}000 + 8{,}500 + 7{,}500) = 1.28 \\times 22{,}000 = 28{,}160$, so net book value $= 34{,}000 - 28{,}160 = 5{,}840$ dollars. Taking off only year 3's charge of 9,600 gives 24,400; ignoring the residual value gives 4,080.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "34000 - (34000 - 2000)/25000*(6000 + 8500 + 7500)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exams also run the formula backwards, from a year's charge to the output behind it. Hollins Cider's figures come from its accounts."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Hollins Cider: bottle-labelling machine} & \\\\ \\hline \\text{Purchase cost} & \\$45{,}000 \\\\ \\text{Expected useful life} & 5 \\text{ years} \\\\ \\text{Expected output over its life} & 1{,}500{,}000 \\text{ bottles} \\\\ \\text{Depreciation charged, year 2 (units of production)} & \\$13{,}200 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-uop-reverse-hollins",
+          "prompt": "Using the table, how many bottles did Hollins's machine label in year 2?",
+          "hint": "Find the depreciation per bottle, then ask how many bottles make up the year's charge.",
+          "answer": {
+            "value": 440000,
+            "tolerance": 0
+          },
+          "explain": "No residual value is given, so take it as zero. Per bottle: $45{,}000 \\div 1{,}500{,}000 = 0.03$ dollars. Bottles in year 2 $= 13{,}200 \\div 0.03 = 440{,}000$. Check: $440{,}000 \\times 0.03 = 13{,}200$. Multiplying the charge by 0.03 instead gives 396, far too few for a year's work; the 5-year life isn't needed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "13200/(45000/1500000)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "which-method",
+      "heading": "Which method suits which asset",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Granby could have used the straight line method instead: $(260{,}000 - 20{,}000) \\div 4 = \\$60{,}000$ a year. The table (NBV is net book value) and the graph compare the two methods."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|r|r|r|r|r} & & \\text{Charge } (\\$) & \\text{Charge } (\\$) & \\text{NBV } (\\$) & \\text{NBV } (\\$) \\\\ \\text{Year} & \\text{Tonnes} & \\text{straight line} & \\text{units of prod.} & \\text{straight line} & \\text{units of prod.} \\\\ \\hline 1 & 64{,}000 & 60{,}000 & 38{,}400 & 200{,}000 & 221{,}600 \\\\ 2 & 110{,}000 & 60{,}000 & 66{,}000 & 140{,}000 & 155{,}600 \\\\ 3 & 130{,}000 & 60{,}000 & 78{,}000 & 80{,}000 & 77{,}600 \\\\ 4 & 96{,}000 & 60{,}000 & 57{,}600 & 20{,}000 & 20{,}000 \\\\ \\hline \\text{Total} & 400{,}000 & 240{,}000 & 240{,}000 & & \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "3-6-granby-nbv",
+          "alt": "Line graph of net book value in thousands of dollars, marked 20, 80, 140, 200 and 260, against years since purchase, marked 1 to 4. Both lines start at 260 and end at 20 in year 4, labelled residual value. The straight line falls evenly: 200, 140, 80, 20. The dashed units of production line falls to 221.6, 155.6, 77.6, then 20: above the straight line in years 1 and 2, just below it in year 3.",
+          "caption": "Both methods take the crusher from its cost to its residual value. Units of production moves faster in the busy years 2 and 3."
+        },
+        {
+          "type": "text",
+          "text": "Over the four years both methods charge 240,000 dollars, purchase cost minus residual value. They differ only in which years carry the cost, as long as the crusher crushes the forecast 400,000 tonnes."
+        },
+        {
+          "type": "text",
+          "text": "Straight line method. It suits assets that lose value mainly with time, or that are used about the same amount every year: office furniture, shop fittings, a printer used steadily."
+        },
+        {
+          "type": "text",
+          "text": "Advantages: it is simple to calculate and check, and the same charge every year makes budgets easy to set and profits easy to compare between years."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages: a quiet year carries the same charge as a busy one. Vehicles and technology often lose value fastest when new, so net book value can overstate what the asset is worth."
+        },
+        {
+          "type": "text",
+          "text": "Units of production method. It suits machines and vehicles that wear out with use, and whose use changes from year to year: a crusher (tonnes), a delivery van (kilometres), a printing press (pages)."
+        },
+        {
+          "type": "text",
+          "text": "Advantages: each year's charge matches the output the asset helped to produce, so profit and net book value follow its real wear."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages: it needs a forecast of total lifetime output, which may be wrong, and a record of each asset's use every year. Profit swings with output from year to year."
+        },
+        {
+          "type": "text",
+          "text": "Pre-2024 past papers also set the reducing balance method, which the current guide leaves out."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-uop-granby",
+          "question": "Explain one advantage for Granby of using the units of production method for its crusher. [2]",
+          "steps": [
+            "State the advantage, then apply it with Granby's own figures. Comparing the two methods' charges in the same year is the quickest way to show application."
+          ],
+          "answer": "The units of production method charges depreciation according to the stone the crusher actually crushes, so the charge follows its wear and tear. [1] Granby's output rises from 64,000 tonnes in year 1 to 130,000 tonnes in year 3, so the charge rises from 38,400 dollars to 78,000 dollars instead of a flat 60,000 dollars, matching each year's cost to the stone that earned the revenue. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "charge follows use/wear; output 64,000 to 130,000 tonnes, charge 38,400 to 78,000 dollars instead of a flat 60,000",
+            "requires": [
+              [
+                "wear",
+                "use"
+              ],
+              [
+                "64,000",
+                "130,000"
+              ],
+              [
+                "38,400",
+                "78,000"
+              ],
+              [
+                "60,000"
+              ]
+            ],
+            "forbids": [
+              "ignores how much",
+              "cash"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-sl-brightmark",
+          "question": "Brightmark prints about the same number of posters every month, but faster printer models come out every two years. Explain one advantage and one disadvantage for Brightmark of using the straight line method for its printer. [4]",
+          "steps": [
+            "Plan: 2 + 2. For each side, make the point, then tie it to Brightmark's facts and figures."
+          ],
+          "answer": "Advantage. The straight line method charges the same 7,000 dollars every year, so it is simple to calculate and Brightmark's yearly profits are easy to compare. [1] Brightmark prints about the same number of posters every month, so the printer wears at a steady rate and an even charge matches its real use. [1] Disadvantage. The method ignores how quickly technology goes out of date: with faster models every two years, the printer will lose resale value fastest in its early years. [1] Its net book value of 41,000 dollars after one year probably overstates what it could be sold for, so Brightmark's assets look stronger than they are. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: same 7,000 a year, simple, comparable, steady use matches even charge; disadvantage: faster models, loses value early, NBV 41,000 after one year overstates",
+            "requires": [
+              "Advantage",
+              [
+                "7,000"
+              ],
+              [
+                "steady",
+                "same number of posters"
+              ],
+              "Disadvantage",
+              [
+                "faster models",
+                "out of date"
+              ],
+              [
+                "41,000"
+              ],
+              [
+                "overstates"
+              ]
+            ],
+            "forbids": [
+              "units of production is simpler"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-fernhill",
+          "prompt": "Fernhill Coaches hires out coaches, and the kilometres each coach drives vary a lot from year to year. Which answer earns both marks for \"Explain one disadvantage for Fernhill of using the units of production method. [2]\"?",
+          "hint": "A 2-mark explain needs a correct point and the case's own facts.",
+          "options": [
+            {
+              "text": "Fernhill must forecast each coach's lifetime kilometres, and with such varied bookings a wrong forecast would misstate each year's charge and profit.",
+              "correct": true
+            },
+            {
+              "text": "It needs a forecast of total lifetime output, which is hard for any business to estimate accurately in advance.",
+              "correct": false
+            },
+            {
+              "text": "The charge is high in Fernhill's busy years, which takes cash out of the business when fuel must be paid for.",
+              "correct": false
+            },
+            {
+              "text": "Units of production ignores how far each Fernhill coach is driven, so the charge does not match the real wear.",
+              "correct": false
+            }
+          ],
+          "explain": "The key applies a real drawback to Fernhill's varying use. The general answer has no application, so it earns 1 mark. Depreciation takes no cash out, and ignoring use is the straight line method's drawback.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Fernhill must forecast each coach's lifetime kilometres, and with such varied bookings a wrong forecast would misstate each year's charge and profit."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-asset",
+          "prompt": "For which asset does the units of production method suit best?",
+          "hint": "Ask whether the asset's wear depends on use, and whether that use changes from year to year.",
+          "options": [
+            {
+              "text": "a hire firm's cement mixer, busy in some years and idle in others",
+              "correct": true
+            },
+            {
+              "text": "a dentist's reception chairs, used the same way every working day",
+              "correct": false
+            },
+            {
+              "text": "a law firm's office building, occupied all year round",
+              "correct": false
+            },
+            {
+              "text": "a school's classroom tables, used every term for ten years",
+              "correct": false
+            }
+          ],
+          "explain": "The mixer wears with use, and its use swings between years. The chairs, building and tables are used about the same every year, so the straight line method suits them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a hire firm's cement mixer, busy in some years and idle in others"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a question asks you to judge a depreciation method, weigh these points."
+        },
+        {
+          "type": "text",
+          "text": "1. Estimates. Useful life, residual value and total lifetime output are all forecasts. If they are wrong, every year's charge, profit and net book value are wrong too."
+        },
+        {
+          "type": "text",
+          "text": "2. Profit, not cash. The choice of method changes reported profit and asset values, never the cash balance: the cash left when the asset was bought ({{lesson:3.10}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Timing, not total. If the output forecast is met, both methods charge purchase cost minus residual value over the asset's life, so the choice moves profit between years. That shifts ratios such as profit margin and return on capital employed ({{lesson:3.7}})."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders and ethics. A lower charge raises this year's profit before tax, and with it the room for dividends. Choosing a method or estimates to flatter profit would mislead shareholders and lenders; keeping one method makes years comparable."
+        },
+        {
+          "type": "text",
+          "text": "5. Size and records. Units of production needs a record of each asset's use every year, which costs a small business time."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: a forecast statement of profit or loss in a [[business-plan|business plan]] includes depreciation on the equipment the plan will buy ({{lesson:6.4}})."
+        },
+        {
+          "type": "check",
+          "id": "check-switch-year1",
+          "prompt": "Look back at Granby's table. Suppose Granby uses the units of production method instead of the straight line method. Which statement is correct?",
+          "hint": "Compare the two charges in year 1, then the two totals.",
+          "options": [
+            {
+              "text": "year 1 profit before tax rises by 21,600 dollars; the four-year total is unchanged",
+              "correct": true
+            },
+            {
+              "text": "year 1 profit before tax rises by 21,600 dollars, and so does the four-year total",
+              "correct": false
+            },
+            {
+              "text": "year 1 profit before tax falls by 21,600 dollars; the four-year total is unchanged",
+              "correct": false
+            },
+            {
+              "text": "year 1 profit before tax is unchanged; only the net book values differ",
+              "correct": false
+            }
+          ],
+          "explain": "The year 1 charge falls from 60,000 to 38,400 dollars, so profit rises by 21,600. Both methods charge 240,000 over the four years, so the total is the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "year 1 profit before tax rises by 21,600 dollars; the four-year total is unchanged"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Straight line: annual depreciation} = \\dfrac{\\text{purchase cost} - \\text{residual value}}{\\text{useful life (years)}} \\\\ \\text{residual value: expected selling value at the end of the useful life (zero if none is given)}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Units of production: depreciation for a year} = \\dfrac{\\text{purchase cost} - \\text{residual value}}{\\text{total expected output over the asset's life}} \\times \\text{output that year}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Net book value} = \\text{purchase cost} - \\text{accumulated depreciation} \\\\ \\text{accumulated depreciation: every year's charge since the asset was bought}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Depreciation is a non-cash expense. It lowers profit in the statement of profit or loss and net book value in the statement of financial position, but never cash, so it is never in a cash-flow forecast."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Straight line suits assets used about the same amount every year or losing value with time; units of production suits assets that wear with use when use varies between years. If the output forecast is met, both charge the same total over the asset's life."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the residual value. Take it off the purchase cost first: only cost minus residual value is spread over the asset's life.",
+    "Giving the charge for one asset when the question covers several. Multiply by the number of assets, and take off every asset's residual value, not just one.",
+    "Dividing by the number of years, or by one year's output, in the units of production method. Divide by the total output over the asset's whole life, adding the yearly forecasts if a table lists them.",
+    "Taking only the latest year's charge off the cost to find net book value. Subtract the accumulated depreciation: every year's charge since the asset was bought.",
+    "Treating depreciation as cash leaving the business. It lowers profit and net book value, never the cash balance, and it never appears in a cash-flow forecast."
+  ],
+  "examTips": [
+    "\"Calculate\" a depreciation figure (Paper 2, usually 2 marks): one mark for the working, one for the answer with \\$. A correct step on its own, such as the annual charge or the depreciation per unit, can earn the working mark.",
+    "Net book value after several years builds on your earlier annual figure, and mark schemes apply the own-figure rule. Show the charge × years in full even if you doubt the earlier answer.",
+    "\"Explain one advantage\" (or disadvantage) of a method, 2 marks: state the point, then apply it with the case's numbers, for example the two methods' charges in the same year. A general point with no link to the business earns only 1 mark."
+  ],
+  "readingMinutes": 29
+}

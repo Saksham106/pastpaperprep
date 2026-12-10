@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.1",
+  "slug": "operations-management-and-operations-methods",
+  "title": "Operations management and operations methods",
+  "level": "SL",
+  "topic": 5,
+  "summary": "[[operations-management|Operations management]] turns inputs into goods and [[services|services]] at the right cost, quality and time. Four operations methods trade variety against cost: [[job-production|job production]] makes one-offs, [[batch-production|batch production]] makes groups, [[mass-production|mass/flow production]] runs a non-stop line, and [[mass-customization|mass customization]] tailors each product at line volumes.",
+  "goals": [
+    {
+      "text": "Explain the role of operations management, in service businesses as well as factories.",
+      "bullets": [
+        "5.1.1"
+      ]
+    },
+    {
+      "text": "Describe job and batch production and state their features.",
+      "bullets": [
+        "5.2.1"
+      ]
+    },
+    {
+      "text": "Explain an advantage and a disadvantage of mass/flow production, using a business's figures.",
+      "bullets": [
+        "5.2.1"
+      ]
+    },
+    {
+      "text": "Define mass customization with both of its elements.",
+      "bullets": [
+        "5.2.1"
+      ]
+    },
+    {
+      "text": "Calculate how batch size or output changes [[average-cost|average cost]].",
+      "bullets": [
+        "5.2.1"
+      ]
+    },
+    {
+      "text": "Discuss which operations method a business should use.",
+      "bullets": [
+        "5.1.1",
+        "5.2.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.5",
+    "3.3",
+    "4.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "job batch flow production",
+    "mass customization definition",
+    "features of batch production",
+    "role of operations management",
+    "advantages of mass production",
+    "production methods"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-velo-scale",
+      "prompt": "Velo Plastics doubles its output of garden chairs from 10,000 to 20,000 a month. Its total costs rise from 40,000 dollars to 64,000 dollars a month. Which statement is correct?",
+      "hint": "Work out the cost per chair at each output.",
+      "options": [
+        {
+          "text": "average cost fell, so Velo gained economies of scale",
+          "correct": true
+        },
+        {
+          "text": "total cost rose, so Velo gained no economies of scale",
+          "correct": false
+        },
+        {
+          "text": "average cost increased, so Velo suffered diseconomies of scale",
+          "correct": false
+        }
+      ],
+      "explain": "Average cost fell from $40{,}000 \\div 10{,}000 = \\$4.00$ to $64{,}000 \\div 20{,}000 = \\$3.20$ a chair. [[economies-of-scale|Economies of scale]] are about average cost, not total cost, which usually rises with output. Revise it in {{lesson:1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "average cost fell, so Velo gained economies of scale"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hale-market",
+      "prompt": "Hale Foods sells one standard tomato soup in supermarkets across the country, to almost every kind of household. Which kind of market is it aiming at?",
+      "hint": "Ask how large the group of customers is and how similar their needs are.",
+      "options": [
+        {
+          "text": "a mass market",
+          "correct": true
+        },
+        {
+          "text": "a niche market",
+          "correct": false
+        },
+        {
+          "text": "a luxury market",
+          "correct": false
+        }
+      ],
+      "explain": "Many customers with similar needs and one standardized product: a [[mass-market|mass market]]. A niche market is a small, specific segment, and nothing suggests a high price. Revise it in {{lesson:4.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a mass market"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "role",
+      "heading": "The role of operations management",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Marisol Meals cooks 2,000 lunches a day for office canteens. Each morning it turns vegetables, rice, cooks' time and six ovens into chilled meals, packed and delivered by 11 am."
+        },
+        {
+          "type": "text",
+          "text": "Deciding how the meals are made, how many, how well and at what cost is operations management."
+        },
+        {
+          "type": "definition",
+          "term": "operations management",
+          "statement": "The business function that plans, organizes and controls how inputs such as materials, labour and machinery are turned into goods or services, so that output is made efficiently, to the required quality and in the right quantity at the right time.",
+          "plain": "Making the product, or delivering the service, well, on time and at low cost."
+        },
+        {
+          "type": "text",
+          "text": "Its role is to hit four targets at once. 1. Cost. Make each unit at a low [[average-cost|average cost]], wasting little material, time or energy."
+        },
+        {
+          "type": "text",
+          "text": "2. Quality. Every unit meets the standard customers expect. 3. Quantity and time. Enough output, ready when customers need it. 4. Flexibility. Change products or volumes when demand changes."
+        },
+        {
+          "type": "text",
+          "text": "Operations isn't only factories. Firms in the [[secondary-sector|secondary sector]] make goods, but a hotel's operations clean rooms and a bank's process payments. Any business selling [[services|services]] runs operations too."
+        },
+        {
+          "type": "text",
+          "text": "Links with the other [[business-functions|business functions]] ({{lesson:1.1}}). Marketing's sales forecast tells operations how much to make. HR hires and trains the cooks. Finance pays for ovens and food before customers pay. The cost per meal sets the lowest price marketing can charge without a loss."
+        },
+        {
+          "type": "text",
+          "text": "Sustainability and ethics. Operations decides how much energy, packaging and food is wasted, and the conditions staff work in. Cutting waste usually cuts cost too, so efficiency and sustainability often point the same way."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also study lean production and quality management, which cut waste and defects whichever method a business uses.",
+          "lesson": "5.2"
+        },
+        {
+          "type": "example",
+          "id": "ex-marisol-role",
+          "question": "Outline the role of operations management at Marisol Meals. [2]",
+          "steps": [
+            "Give the role [1], then apply it with Marisol's facts [1]."
+          ],
+          "answer": "Operations management plans and controls how Marisol turns ingredients, cooks' time and its six ovens into finished meals [1]. It must produce 2,000 lunches a day at a low cost per meal, to a safe and consistent standard, and deliver them by 11 am, or the office canteens may switch to a rival [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "plans and controls turning ingredients, cooks' time and six ovens into meals; 2,000 lunches a day at low cost per meal, consistent standard, delivered by 11 am",
+            "requires": [
+              [
+                "turns ingredients"
+              ],
+              [
+                "six ovens"
+              ],
+              [
+                "2,000 lunches"
+              ],
+              [
+                "cost per meal"
+              ],
+              [
+                "by 11 am"
+              ]
+            ],
+            "forbids": [
+              "only in factories",
+              "sets the selling price"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ostra-decision",
+          "prompt": "Four decisions at the Halcombe Bay Hotel: $\\begin{array}{c|l} & \\text{Decision} \\\\ \\hline \\text{A} & \\text{room prices for the summer season} \\\\ \\text{B} & \\text{a bank loan to build a spa} \\\\ \\text{C} & \\text{the order of tasks so 80 rooms are ready by 2 pm} \\\\ \\text{D} & \\text{interviews for a new head chef} \\end{array}$ Which is mainly an operations management decision?",
+          "hint": "Match each decision to the business function that would make it.",
+          "options": [
+            {
+              "text": "Decision C",
+              "correct": true
+            },
+            {
+              "text": "Decision A",
+              "correct": false
+            },
+            {
+              "text": "Decision B",
+              "correct": false
+            },
+            {
+              "text": "Decision D",
+              "correct": false
+            }
+          ],
+          "explain": "Decision C plans how cleaners' time and linen become the hotel's service, a ready room, on time. A is marketing, B finance and D human resources, even though the chef works in a kitchen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Decision C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marisol-average-cost",
+          "prompt": "Marisol rearranges its kitchen so the same cooks and ovens make more meals. $\\begin{array}{l|r|r} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Meals per day} & 2{,}000 & 2{,}400 \\\\ \\text{Total cost per day (\\$)} & 10{,}000 & 10{,}800 \\end{array}$ By how many dollars does the average cost per meal fall? Give your answer to 2 decimal places.",
+          "hint": "Find the average cost before and after separately, then subtract.",
+          "answer": {
+            "value": 0.5,
+            "tolerance": 0
+          },
+          "explain": "Before: $10{,}000 \\div 2{,}000 = \\$5.00$. After: $10{,}800 \\div 2{,}400 = \\$4.50$. The fall is $\\$0.50$ a meal. Dividing the new total cost by the old output gives $\\$5.40$, which wrongly shows a rise.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10000/2000-10800/2400",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "job-batch",
+      "heading": "Job production and batch production",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At Brightloaf Bakery, each wedding cake is designed with one couple and made on its own. Its bread is baked in groups: 300 sourdough loaves, then 200 rye."
+        },
+        {
+          "type": "definition",
+          "term": "job production",
+          "statement": "An operations method in which one unique product, or one single order, is made at a time to the customer's own specification, usually by skilled workers who finish it before starting the next.",
+          "plain": "One-off products, made to order."
+        },
+        {
+          "type": "text",
+          "text": "Features. Each product is different and made to order, usually by skilled staff with general-purpose tools. It suits one-off, high-value work: a wedding cake, a bridge, a tailored suit, a website."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. The product matches exactly what the customer wants, so the business can charge a premium price. Varied, skilled work can motivate staff."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Average cost is high: skilled labour, little use of machines and few [[economies-of-scale|economies of scale]]. Output is slow, and orders can be irregular, so income is hard to plan."
+        },
+        {
+          "type": "definition",
+          "term": "batch production",
+          "statement": "An operations method in which a set quantity of identical products is made as a group, with the whole batch completing each stage of production before it moves on to the next; the next batch can be a different version.",
+          "plain": "Make a group of the same item, then switch to the next group."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-brightloaf-batch",
+          "alt": "Brightloaf Bakery's batch production. A dashed frame labelled Batch 1: 300 sourdough loaves holds four boxes joined left to right by arrows: Mix, Prove, Bake, and Cool and pack, each reading all 300 loaves. Below the frame, a box reads Batch 2: 200 rye loaves, waits while the mixer is cleaned (downtime), with an arrow up to Mix.",
+          "caption": "The next batch waits for the changeover."
+        },
+        {
+          "type": "text",
+          "text": "Features. Products are made in groups of a set size. Within a batch they are identical, but batches can differ, as sourdough and rye do. Machines are cleaned or reset between batches."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Average cost is lower than in job production, because machines and set-up costs are shared across the batch. It still offers some choice of products, and batch sizes can follow demand."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Changing over between batches means downtime and set-up costs. [[stock|Stock]] of materials and part-finished goods waits between stages, taking up space and cash. Repetitive work can bore staff."
+        },
+        {
+          "type": "example",
+          "id": "ex-brightloaf-describe",
+          "question": "Describe the two operations methods Brightloaf uses. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each method [1], then describe it with Brightloaf's facts [1]. A method described without the case's facts can't earn its second mark."
+          ],
+          "answer": "Brightloaf uses job production for its wedding cakes [1]. Each cake is designed with one couple and made on its own to their specification before the next cake is started [1]. It uses batch production for its bread [1]. A batch of 300 identical sourdough loaves goes through mixing, proving and baking together, then the bakery switches to a batch of 200 rye loaves [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "job production for wedding cakes, each designed with one couple and made on its own; batch production for bread, 300 identical sourdough loaves through each stage together, then 200 rye",
+            "requires": [
+              [
+                "job production for its wedding cakes"
+              ],
+              [
+                "one couple"
+              ],
+              [
+                "batch production for its bread"
+              ],
+              [
+                "300 identical sourdough loaves"
+              ],
+              [
+                "together"
+              ]
+            ],
+            "forbids": [
+              "batch production for its wedding cakes",
+              "job production for its bread"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-batch-features",
+          "question": "State two features of batch production. [2]",
+          "steps": [
+            "One mark per feature; no description or application is needed. Each feature must say more than the name: \"it produces in batches\" earns nothing."
+          ],
+          "answer": "All the products within one batch are identical [1]. The whole batch completes one stage of production before it moves on to the next stage [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "products within a batch are identical; the whole batch completes each stage before moving to the next",
+            "requires": [
+              [
+                "identical"
+              ],
+              [
+                "whole batch"
+              ],
+              [
+                "next stage"
+              ]
+            ],
+            "forbids": [
+              "each product is unique",
+              "produces in batches"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corrin-job-marks",
+          "prompt": "Corrin Signs hand-paints shop signs to each client's design. Which answer earns both marks for \"State two features of job production. [2]\"? Answer 1: Examples are shop signs and bridges. Answer 2: Each sign is made to the client's design. Skilled workers usually make it. Answer 3: Each sign is unique. Its average cost is below batch production's. Answer 4: Each sign is unique. No two signs are alike.",
+          "hint": "Mark each sentence on its own: is it a true feature, and is it new?",
+          "options": [
+            {
+              "text": "Answer 2",
+              "correct": true
+            },
+            {
+              "text": "Answer 1",
+              "correct": false
+            },
+            {
+              "text": "Answer 3",
+              "correct": false
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 2 gives two different, true features. Answer 4 says one feature twice and Answer 3's second sentence is backwards: 1 mark each. Answer 1 gives only examples, which earn nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wickline-batch-size",
+          "prompt": "Wickline Candles makes candles in batches. $\\begin{array}{l|r} \\text{Cost} & \\text{\\$} \\\\ \\hline \\text{Cleaning and resetting the line, per batch} & 240.00 \\\\ \\text{Materials and labour, per candle} & 2.10 \\end{array}$ How many dollars lower is the average cost per candle in a batch of 300 than in a batch of 80? Give your answer to 2 decimal places.",
+          "hint": "Share the per-batch cost across the candles in the batch, then add the cost per candle.",
+          "answer": {
+            "value": 2.2,
+            "tolerance": 0
+          },
+          "explain": "Batch of 80: $240 \\div 80 + 2.10 = \\$5.10$. Batch of 300: $240 \\div 300 + 2.10 = \\$2.90$. The difference is $\\$2.20$, because the set-up cost is shared across more candles. Bigger batches also leave more candles in stock waiting to be sold.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(240/80+2.10)-(240/300+2.10)",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mass-flow",
+      "heading": "Mass/flow production",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kelpie Pet Foods makes one recipe of dry dog food. A line of mixers, cookers, dryers and bagging machines runs 24 hours a day and turns out 40,000 kg a day for supermarkets across the country."
+        },
+        {
+          "type": "definition",
+          "term": "mass production",
+          "statement": "An operations method, also called flow production, in which large quantities of identical, standardized products are made continuously, each unit moving without a break from one stage of a production line to the next.",
+          "plain": "One standard product, made non-stop on a line."
+        },
+        {
+          "type": "text",
+          "text": "Features. Continuous output of one standardized product for a [[mass-market|mass market]]. Specialized machines, often automated, so it is capital-intensive. Each worker or machine repeats one task."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. When demand is high, it gives the lowest average cost of the methods: the line's large fixed costs are spread over huge output, a [[technical-economies-of-scale|technical economy of scale]]. Output is fast, and standardized steps give consistent quality."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. The line costs a lot to build. It is inflexible: a new product means stopping and refitting it. A breakdown at one stage stops the whole line. Repetitive tasks can lower motivation. It needs high, steady demand: if sales fall, the fixed costs are spread over fewer units and average cost rises."
+        },
+        {
+          "type": "example",
+          "id": "ex-kelpie-adv-disadv",
+          "question": "Kelpie's average cost is 0.90 dollars per kg, against 1.60 dollars per kg when it used batch production. Each line worker repeats one task all shift, and 18 of its 45 line workers left last year. Explain one advantage and one disadvantage for Kelpie of using mass/flow production. [6]",
+          "steps": [
+            "Mark as 3 + 3: identify the advantage or disadvantage [1], explain it [1], then apply it with Kelpie's facts [1]."
+          ],
+          "answer": "Advantage. Mass/flow production lowers average cost [1]. The line's high fixed costs are spread over 40,000 kg a day, so each kilogram carries only a small share of them [1]. Kelpie's average cost is 0.90 dollars per kg, against 1.60 dollars per kg with batch production, so it can undercut rivals or earn a bigger margin [1]. Disadvantage. Repetitive work can lower motivation [1]. Each worker repeats one narrow task, so the job offers little variety or challenge and bored staff are more likely to leave [1]. 18 of Kelpie's 45 line workers left last year, so Kelpie keeps paying to recruit and train replacements, and a line that runs 24 hours a day can't run short-staffed [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: lower average cost, fixed costs spread over 40,000 kg a day, 0.90 against 1.60 dollars per kg; disadvantage: repetitive work lowers motivation, 18 of 45 line workers left last year, recruiting and training costs on a 24-hour line",
+            "requires": [
+              [
+                "lowers average cost"
+              ],
+              [
+                "40,000 kg"
+              ],
+              [
+                "0.90 dollars"
+              ],
+              [
+                "1.60 dollars"
+              ],
+              [
+                "lower motivation"
+              ],
+              [
+                "18 of Kelpie's 45"
+              ],
+              [
+                "24 hours"
+              ]
+            ],
+            "forbids": [
+              "raises average cost",
+              "lowers total cost"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kelpie-demand-falls",
+          "prompt": "A rival's launch cuts Kelpie's sales, so it runs the line for fewer hours. $\\begin{array}{l|r} \\text{Kelpie's line} & \\\\ \\hline \\text{Fixed costs per day (\\$)} & 18{,}000 \\\\ \\text{Variable cost per kg (\\$)} & 0.45 \\\\ \\text{New output per day (kg)} & 25{,}000 \\end{array}$ What is the new average cost per kg, in dollars? Give your answer to 2 decimal places.",
+          "hint": "Share the fixed costs across the new output, then add the variable cost per kilogram.",
+          "answer": {
+            "value": 1.17,
+            "tolerance": 0
+          },
+          "explain": "Fixed cost per kg: $18{,}000 \\div 25{,}000 = \\$0.72$. Add the variable cost: $0.72 + 0.45 = \\$1.17$ per kg, up from $\\$0.90$ at 40,000 kg. Leaving out the variable cost gives $\\$0.72$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18000/25000+0.45",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fennimore-six-marks",
+          "prompt": "Fennimore Pasta makes only dried spaghetti on an automated line: 32,000 packs a day at an average cost of 0.38 dollars a pack. Its biggest supermarket buyer now wants four new pasta shapes. A student answers \"Explain one advantage and one disadvantage for Fennimore of using mass/flow production. [6]\": Advantage. Fixed costs are spread over a large output, so average cost is low: 0.38 dollars a pack at 32,000 packs a day lets Fennimore undercut rivals. Disadvantage. The line is inflexible: a flow line is set up for one standardized product, so a new product means stopping the line to refit it. How many marks does the answer earn?",
+          "hint": "Mark each side out of 3: identified, explained, then applied to the case.",
+          "options": [
+            {
+              "text": "5 marks",
+              "correct": true
+            },
+            {
+              "text": "6 marks",
+              "correct": false
+            },
+            {
+              "text": "4 marks",
+              "correct": false
+            },
+            {
+              "text": "3 marks",
+              "correct": false
+            }
+          ],
+          "explain": "The advantage is identified, explained and applied with 0.38 dollars and 32,000 packs: 3 marks. The disadvantage is identified and explained but never uses Fennimore's facts; the buyer's request for four new shapes would have earned the application mark: 2 marks. Total 5. Answering 6 misses the unapplied side; 4 marks it 2 + 2, as for a [4] question; 3 gives the unapplied side nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "5 marks"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flow-product",
+          "prompt": "Three new factories are being planned, one for each product below. Which product suits mass/flow production best?",
+          "hint": "Think about volume, how steady demand is, and how much each unit differs.",
+          "options": [
+            {
+              "text": "standard AA batteries sold worldwide",
+              "correct": true
+            },
+            {
+              "text": "six seasonal jam flavours, 2,000 jars each",
+              "correct": false
+            },
+            {
+              "text": "a footbridge across a city's river",
+              "correct": false
+            }
+          ],
+          "explain": "Batteries are one standardized product with high, steady demand, so a continuous line is kept busy. Six jam flavours need a changeover between each run of 2,000 jars: batch production. A footbridge is a one-off: job production.",
+          "verify": {
+            "kind": "choice",
+            "truth": "standard AA batteries sold worldwide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mass-customization",
+      "heading": "Mass customization",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ridgeline Packs sells hiking backpacks online. Each buyer picks the size, colour, pockets and a name to stitch on. Its computer-controlled cutting and sewing line makes 1,500 packs a day, and almost no two are the same."
+        },
+        {
+          "type": "definition",
+          "term": "mass customization",
+          "statement": "An operations method that uses flexible, computer-controlled systems to make products in mass-production volumes while tailoring each one to an individual customer's requirements.",
+          "plain": "Made-for-you products, made at the scale of a production line."
+        },
+        {
+          "type": "text",
+          "text": "Both elements earn marks: it is a form of mass production, and it meets each customer's own requirements. Job production meets the second only; mass/flow production meets the first only."
+        },
+        {
+          "type": "text",
+          "text": "Features. Customers choose from set options, often online, and their choices go straight to flexible machines. Workers are multi-skilled, as the task changes from unit to unit."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Customers pay more for a product made for them, so value added is higher. A wide range reaches several segments at once. Scale keeps average cost far below job production, and making to order means little finished stock."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. The flexible machines, and the IT that sends orders to them, are costly. Average cost stays above pure mass production. Choice is limited to the options offered, and personalized returns are hard to resell."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-mass-customization",
+          "question": "Define the term mass customization. [2]",
+          "steps": [
+            "A partial meaning earns [1]. Both marks need both elements: a form of mass production, and meeting individual customers' requirements. Examples earn nothing."
+          ],
+          "answer": "Mass customization is an operations method that makes products in mass-production volumes, using flexible, computer-controlled systems [1], while tailoring each product to an individual customer's requirements [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "an operations method making products in mass-production volumes with flexible, computer-controlled systems, tailoring each to an individual customer's requirements",
+            "requires": [
+              [
+                "mass-production volumes"
+              ],
+              [
+                "individual customer"
+              ]
+            ],
+            "forbids": [
+              "one at a time",
+              "identical products"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeline-advantage",
+          "question": "Explain one advantage for Ridgeline of using mass customization. [2]",
+          "steps": [
+            "Explain the advantage [1], then apply it to Ridgeline [1]."
+          ],
+          "answer": "Customers will pay more for a pack made to their own choices, so mass customization raises the value added on each sale [1]. A hiker who picks the size, pockets and a stitched name gets a pack no shop stocks, so Ridgeline can charge more than for a standard pack while still making 1,500 a day at line costs [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "customers pay more for a pack made to their choices, raising value added; Ridgeline can charge more for a personalized pack while making 1,500 a day at line costs",
+            "requires": [
+              [
+                "pay more"
+              ],
+              [
+                "value added"
+              ],
+              [
+                "stitched name"
+              ],
+              [
+                "1,500 a day"
+              ]
+            ],
+            "forbids": [
+              "lowest average cost of all",
+              "identical packs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-firm-customizes",
+          "prompt": "$\\begin{array}{l|l} \\text{Firm} & \\text{How it makes its product} \\\\ \\hline \\text{Harlow Tailors} & \\text{one suit at a time, cut to each client's measurements} \\\\ \\text{Pike Paints} & \\text{5{,}000 litres of one colour, then the mixers are cleaned for the next} \\\\ \\text{Duna Shoes} & \\text{4{,}000 pairs a day; each buyer's foot scan and colours go to the machines} \\\\ \\text{Oro Glass} & \\text{one standard bottle, 200{,}000 a day, non-stop} \\end{array}$ Which firm uses mass customization?",
+          "hint": "The method needs both of its elements, not just one.",
+          "options": [
+            {
+              "text": "Duna Shoes",
+              "correct": true
+            },
+            {
+              "text": "Harlow Tailors",
+              "correct": false
+            },
+            {
+              "text": "Pike Paints",
+              "correct": false
+            },
+            {
+              "text": "Oro Glass",
+              "correct": false
+            }
+          ],
+          "explain": "Duna makes 4,000 pairs a day, each to one buyer's scan and choices: mass volumes and individual requirements. Harlow customizes, but one suit at a time: job production. Pike offers variety only batch by batch, and Oro makes one identical product at volume: mass/flow production.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Duna Shoes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tessel-disadvantage-marks",
+          "prompt": "Tessel Watches spent 1.8 million dollars on a computer-controlled system that assembles 900 watches a day, each to its buyer's online choices. Which answer earns both marks for \"Explain one disadvantage for Tessel of using mass customization. [2]\"? Answer 1: The machines are expensive to buy. Answer 2: The 1.8-million-dollar system must be paid for before custom watches sell, straining Tessel's cash. Answer 3: Tessel makes identical watches, so buyers lose choice. Answer 4: Tessel's average cost is higher than in job production.",
+          "hint": "A 2-mark explain needs a true disadvantage, developed with the firm's facts.",
+          "options": [
+            {
+              "text": "Answer 2",
+              "correct": true
+            },
+            {
+              "text": "Answer 1",
+              "correct": false
+            },
+            {
+              "text": "Answer 3",
+              "correct": false
+            },
+            {
+              "text": "Answer 4",
+              "correct": false
+            }
+          ],
+          "explain": "Answer 2 explains a true disadvantage and applies it with Tessel's 1.8 million dollars. Answer 1 is true but not applied: 1 mark. Answer 3 describes mass/flow production, and Answer 4 has the comparison backwards: neither scores.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No method is best everywhere. These points decide which one suits a business."
+        },
+        {
+          "type": "text",
+          "text": "1. Demand. Mass/flow production needs high, steady sales. Job production suits small, irregular orders."
+        },
+        {
+          "type": "text",
+          "text": "2. Variety. One-offs point to job production, a few versions to batch, one standard product to flow, and personal choice at volume to mass customization."
+        },
+        {
+          "type": "text",
+          "text": "3. Finance. A flow line or a flexible computer-controlled system needs large capital, which a small firm may not raise. 4. Workforce. Job production needs skilled staff; repetitive line work can lower motivation."
+        },
+        {
+          "type": "text",
+          "text": "5. Objectives and brand. A firm competing on low price needs low average cost. A firm selling hand-made quality may lose its premium if it automates."
+        },
+        {
+          "type": "text",
+          "text": "6. Change. Switching method affects every function: retraining or redundancies, new capital, a new price and image. The sales forecast behind a switch may be wrong."
+        },
+        {
+          "type": "text",
+          "text": "7. Sustainability and ethics. Making to order avoids unsold stock, while long runs can overproduce. Automation can cut local jobs."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A decision tree ({{lesson:6.5}}) compares methods when demand is uncertain. Descriptive statistics ({{lesson:6.6}}) summarize past sales, and a circular business model ({{lesson:6.7}}) designs waste out of production."
+        },
+        {
+          "type": "text",
+          "text": "Holmwood Boards makes one standard skateboard deck on a flow line: 80,000 a year, sold through sports chains at 30 dollars each. Riders keep asking for their own shapes and graphics. Holmwood could replace the line with 1.5 million dollars of computer-controlled presses and printers, and riders would design their deck online from set shapes, woods and graphics. Sales are forecast from an online survey of 600 riders."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} & \\text{Flow production now} & \\text{Mass customization (forecast)} \\\\ \\hline \\text{Decks per year} & 80{,}000 & 50{,}000 \\\\ \\text{Price per deck (\\$)} & 30 & 55 \\\\ \\text{Fixed costs per year (\\$)} & 600{,}000 & 1{,}100{,}000 \\\\ \\text{Variable cost per deck (\\$)} & 18 & 24 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-fenwick-profit-gain",
+          "prompt": "Using the table, by how many dollars a year would Holmwood's profit rise under mass customization if the forecast is met?",
+          "hint": "Work out total profit for each method: revenue minus fixed costs minus total variable costs.",
+          "answer": {
+            "value": 90000,
+            "tolerance": 0
+          },
+          "explain": "Now: $80{,}000 \\times 30 - (600{,}000 + 80{,}000 \\times 18) = \\$360{,}000$. Forecast: $50{,}000 \\times 55 - (1{,}100{,}000 + 50{,}000 \\times 24) = \\$450{,}000$. The rise is $\\$90{,}000$, only a quarter. Contribution per deck more than doubles, from $\\$12$ to $\\$31$, but fixed costs almost double and 30,000 fewer decks are sold.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(50000*55-(1100000+50000*24))-(80000*30-(600000+80000*18))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The forecast matters. At 45,000 decks, profit would be $45{,}000 \\times 31 - 1{,}100{,}000 = \\$295{,}000$, below today's $\\$360{,}000$. The switch pays only above about 47,100 decks, 6% below the forecast."
+        },
+        {
+          "type": "example",
+          "id": "ex-fenwick-discuss",
+          "question": "Discuss whether Holmwood Boards should replace its flow line with mass customization. [10]",
+          "steps": [
+            "Plan. Objective: grow profit as riders ask for their own designs. For: profit rises from 360,000 to 450,000 dollars a year at the forecast; the price rises from 30 to 55 dollars, as riders pay for a deck no shop stocks. Against: 1.5 million dollars invested; fixed costs almost double, so profit falls below today's under about 47,100 decks; the sports chains that take 80,000 standard decks a year lose their supply. Limitation: the forecast comes from one survey of 600 riders.",
+            "Evaluation paragraph. Mass customization would lift Holmwood's profit from 360,000 to 450,000 dollars a year if 50,000 decks sell, because each deck earns 31 dollars of contribution instead of 12. But fixed costs rise from 600,000 to 1,100,000 dollars, so the margin for error is thin: at 45,000 decks profit falls to 295,000 dollars, below today's, after 1.5 million dollars has been invested. The forecast rests on one online survey of 600 riders, and saying you would pay 55 dollars is not paying it. (9–10 band: the argument is weighed with the case's figures and a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Holmwood should not replace its flow line yet. The forecast gain of 90,000 dollars a year is small next to a 1.5-million-dollar investment, and it disappears if sales fall about 6% short of a forecast drawn from one survey. Keeping the line protects the sports chains' orders; Holmwood could test made-to-order decks online on a small scale and switch only if real orders reach the forecast. (9–10 band: a justified conclusion that answers the question.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "don't replace the flow line yet: forecast gain of 90,000 dollars a year is small against a 1.5-million-dollar investment and disappears about 6% below a forecast from one survey; keep the sports chains, test made-to-order decks first",
+            "requires": [
+              "Conclusion",
+              [
+                "90,000 dollars"
+              ],
+              [
+                "1.5-million-dollar"
+              ],
+              [
+                "one survey"
+              ],
+              [
+                "sports chains"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "profit falls at the forecast",
+              "fixed costs fall"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Job production: one unique product at a time, to the customer's specification; skilled staff, a premium price, usually the highest average cost. Batch production: a set quantity of identical products made as a group, the whole batch finishing each stage before the next; some variety, with downtime between batches.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mass/flow production: continuous output of one standardized product on a line; the lowest average cost only while high, steady demand keeps the line busy; inflexible, and one breakdown stops the line. Mass customization: mass-production volumes, with each product tailored to an individual customer's choices by flexible, computer-controlled systems.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Operations management plans and controls how inputs become goods or services at the right cost, quality, quantity and time, in service businesses as well as factories.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Choosing an operations method: the volume and steadiness of demand, the variety customers want, the capital available, the workforce's skills, and the business's objectives and brand.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"it produces goods in batches\" as a feature of batch production. Restating the name earns nothing: say what happens, such as the whole batch finishing each stage before it moves on.",
+    "Defining a method by an example. Examples earn no marks in a definition: give the meaning and its second element.",
+    "Defining mass customization as \"making customized products\". That also fits job production: add that it is a form of mass production, at high volume.",
+    "Saying mass production always gives the lowest average cost. That holds only while high, steady demand keeps the line busy; at low output its large fixed costs are spread over fewer units.",
+    "Describing a method in general terms when the question names a business. In a 2 + 2 \"Describe\" answer, a method described without the case's facts is capped at 1 mark."
+  ],
+  "examTips": [
+    "\"State two features\" [2], set on both Paper 1 and Paper 2: one mark per feature, no description or application needed. Give two different features, not one feature said twice.",
+    "\"Describe two operations methods used by …\" [4] is 2 + 2: name the method [1], then describe it with the case's facts [1].",
+    "\"Explain one advantage and one disadvantage\" of a method is marked 3 + 3 at [6] (identify, explain, then apply each side to the case) and 2 + 2 at [4]. Check the marks before you write.",
+    "In a 10-mark discuss or recommend question, weigh demand, variety, cost and objectives with the case's figures, then say which method wins and why the other loses."
+  ],
+  "readingMinutes": 32
+}

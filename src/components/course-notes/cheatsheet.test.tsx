@@ -48,15 +48,15 @@ describe("CheatSheet", () => {
     expect(document.body.textContent).not.toContain("hidden=1");
     expect(document.querySelector('[data-block="5.4"]')).toBeNull();
     expect(document.querySelectorAll(".katex").length).toBeGreaterThanOrEqual(3);
-    expect(screen.getAllByText("BOOKLET").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("LEARN").length).toBeGreaterThan(0);
+    // Booklet formulas carry a pill; formulas to learn don't need one (everything on the sheet is to learn).
+    expect(screen.getAllByText("Booklet").length).toBeGreaterThan(0);
   });
 
-  it("marks AHL blocks with a diamond and a data flag; the SL switch hides them by CSS and keeps the HTML complete", async () => {
+  it("marks AHL blocks with a level label and a data flag; the SL switch hides them by CSS and keeps the HTML complete", async () => {
     render(<CheatSheet course={course} topic={calculus} />);
     const ahl = document.querySelector('[data-block="5.16"]') as HTMLElement;
     expect(ahl.hasAttribute("data-ahl")).toBe(true);
-    expect(ahl.textContent).toContain("5.16 ◆");
+    expect(ahl.querySelector("h3")!.textContent).toMatch(/^5\.16.*HL$/);
     expect(document.querySelector('[data-block="5.3"]')!.hasAttribute("data-ahl")).toBe(false);
     const sheet = document.querySelector("[data-sheet]") as HTMLElement;
     expect(sheet.getAttribute("data-level")).toBe("HL");
@@ -141,6 +141,91 @@ describe("CheatSheet", () => {
     expect(css).toMatch(/\.sheet\[data-mode="short"\]\[data-base-view\] \[data-row\]:not\(\[data-keep-base\]\)/);
     expect(css).toMatch(/\.sheet\[data-mode="short"\] \[data-only="full"\]/);
     expect(css).toMatch(/\.sheet\[data-mode="full"\] \[data-only="short"\]/);
+  });
+
+  it("Test me blurs answers, reveals on tap or Enter, counts progress, and Got it ticks the panel", async () => {
+    const rich: Course = {
+      ...course,
+      figures: { ...course.figures, "fig-tangent": '<svg viewBox="0 0 10 10"></svg>' },
+      lessons: [
+        {
+          ...make("5.2", 5, "SL", "Increasing and decreasing", "inc-dec", sheetBlocks(
+            { type: "fact", text: "Stationary point: the gradient is zero. Maximum: the gradient changes from positive to negative.", tag: "learn", cheatSheet: true },
+            { type: "formula", tex: "m=\\frac{\\mathrm{d}y}{\\mathrm{d}x}", tag: "learn", cheatSheet: true },
+            { type: "figure", id: "fig-tangent", alt: "A tangent at a stationary point" },
+            { type: "check", id: "q1", prompt: "Gradient at a maximum?", hint: "Flat.", options: [{ text: "0", correct: true }, { text: "1", correct: false }], explain: "It is flat there." },
+          )),
+          mistakes: ["Forgetting to check the second derivative."],
+          examTips: ["Show $f'(x)=0$ before solving."],
+        },
+      ],
+    };
+    // jsdom has no layout; progress only counts answers on screen, so treat every element as laid out.
+    const rects = vi.spyOn(Element.prototype, "getClientRects").mockReturnValue([{}] as unknown as DOMRectList);
+    render(<CheatSheet course={rich} topic={calculus} />);
+    const sheet = document.querySelector("[data-sheet]") as HTMLElement;
+    const panel = document.querySelector('[data-block="5.2"]') as HTMLElement;
+    // Two "Term:" leads and the right side of the formula are the answers; the figure, watch-out and tip come from the lesson.
+    expect(panel.querySelectorAll("[data-reveal]")).toHaveLength(3);
+    expect(panel.querySelector('[role="img"]')!.getAttribute("aria-label")).toBe("A tangent at a stationary point");
+    expect(panel.textContent).toContain("Forgetting to check the second derivative.");
+    expect(panel.querySelector('p[data-only="full"]')!.textContent).toContain("Exam tip");
+    expect(panel.querySelector("[data-quick]")!.textContent).toContain("Gradient at a maximum?");
+    expect(screen.queryByRole("button", { name: "Hidden answer, press to reveal" })).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Test me" }));
+    expect(sheet.hasAttribute("data-test")).toBe(true);
+    expect(track).toHaveBeenCalledWith("notes_cheatsheet_test", { topic: "calculus", level: "HL", action: "start" });
+    const hidden = screen.getAllByRole("button", { name: "Hidden answer, press to reveal" });
+    expect(hidden.length).toBeGreaterThanOrEqual(3);
+    // The blur hides the answer from everyone: its text and MathML are out of the accessibility tree until revealed.
+    expect(hidden.every((el) => el.querySelector("[data-answer]")!.getAttribute("aria-hidden") === "true")).toBe(true);
+    await userEvent.click(hidden[0]);
+    expect(hidden[0].hasAttribute("data-shown")).toBe(true);
+    expect(hidden[0].getAttribute("role")).toBeNull();
+    expect(hidden[0].querySelector("[data-answer]")!.hasAttribute("aria-hidden")).toBe(false);
+    // Enter and Space reveal without dropping keyboard focus on the page.
+    hidden[1].focus();
+    await userEvent.keyboard("{Enter}");
+    expect(hidden[1].hasAttribute("data-shown")).toBe(true);
+    expect(document.activeElement).toBe(hidden[1]);
+    expect(hidden[1].getAttribute("tabindex")).toBe("-1");
+    hidden[2].focus();
+    await userEvent.keyboard(" ");
+    expect(hidden[2].hasAttribute("data-shown")).toBe(true);
+    expect(document.activeElement).toBe(hidden[2]);
+    expect(screen.getByRole("status").textContent).toMatch(/Recalled 3 of \d+/);
+    // Leaving Test me puts the answers back in plain reading order.
+    await userEvent.click(screen.getByRole("button", { name: "Read" }));
+    expect(document.querySelectorAll('[data-answer][aria-hidden]').length).toBe(0);
+    await userEvent.click(screen.getByRole("button", { name: "Test me" }));
+
+    const got = panel.querySelector("[data-got]") as HTMLButtonElement;
+    await userEvent.click(got);
+    expect(got.getAttribute("aria-pressed")).toBe("true");
+    expect(panel.hasAttribute("data-done")).toBe(true);
+    expect([...panel.querySelectorAll("[data-reveal]")].every((el) => el.hasAttribute("data-shown"))).toBe(true);
+    expect(track).toHaveBeenCalledWith("notes_cheatsheet_test", { topic: "calculus", level: "HL", action: "got_it" });
+
+    // The course-wide sheet stays light: no figures or quick checks.
+    cleanup();
+    render(<CheatSheet course={rich} />);
+    expect(document.querySelector('[data-block="5.2"] [role="img"]')).toBeNull();
+    expect(document.querySelector("[data-quick]")).toBeNull();
+    expect(document.querySelector('[data-block="5.2"]')!.textContent).toContain("Forgetting to check the second derivative.");
+    rects.mockRestore();
+  });
+
+  it("prints Test me like Read, and keeps text on the page in the page's own ink", () => {
+    const css = readFileSync(join(process.cwd(), "src/components/course-notes/cheatsheet.module.css"), "utf8");
+    const print = css.slice(css.indexOf("@media print"));
+    // On screen `.sheet[data-test] .quick` shows the quiz; the print rule must be at least as specific to win.
+    expect(print).toMatch(/\.sheet\[data-test\] \.quick, \.sheet\[data-test\] \.got \{ display: none; \}/);
+    expect(print).toMatch(/\.fx\[data-table\] :global\(\.katex\) \{ font-size:/);
+    // Topic headings and the footer sit on the page (dark in dark mode), not on the paper panels.
+    expect(css).toMatch(/\.page \{[^}]*--page-ink: var\(--ink\)/);
+    expect(css).toMatch(/\.topicH \{[^}]*color: var\(--page-ink/);
+    expect(print).toMatch(/\.topicH \{ color: #191917; \}/);
   });
 
   it("Save as PDF prints and tracks the topic and level", async () => {

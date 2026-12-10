@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "13.4",
+  "slug": "conclusions-and-evaluation",
+  "title": "Conclusions and evaluation",
+  "level": "Core",
+  "topic": 13,
+  "summary": "After an experiment you have to say what the results show and how far you can trust them. This lesson shows you how to write a conclusion backed by data, deal with an [[anomalous-result|anomalous result]], spot sources of error and suggest improvements that earn the marks in Papers 5 and 6.",
+  "goals": [
+    {
+      "text": "Describe the pattern in a table or graph and use it to reach a conclusion, quoting the data and explaining it with chemistry.",
+      "bullets": [
+        "13.4-1",
+        "13.4-2"
+      ]
+    },
+    {
+      "text": "Judge whether results are reliable, spot an anomalous result and decide what to do with it.",
+      "bullets": [
+        "13.4-3"
+      ]
+    },
+    {
+      "text": "Evaluate a method, its apparatus and its technique, including whether every [[control-variable|control variable]] was kept the same.",
+      "bullets": [
+        "13.4-4"
+      ]
+    },
+    {
+      "text": "Identify sources of error, and tell [[random-error|random errors]] from systematic ones.",
+      "bullets": [
+        "13.4-5"
+      ]
+    },
+    {
+      "text": "Suggest an improvement that removes a named error.",
+      "bullets": [
+        "13.4-6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "13.1",
+    "13.2",
+    "13.3"
+  ],
+  "papers": [
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "how to write a conclusion chemistry",
+    "anomalous results",
+    "sources of error in a practical",
+    "how to improve an experiment",
+    "random and systematic error",
+    "evaluate a method IGCSE"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dependent-variable",
+      "prompt": "A student investigates how the mass of magnesium ribbon added to excess dilute hydrochloric acid affects the volume of hydrogen made. Which is the [[dependent-variable|dependent variable]]?",
+      "hint": "Decide which quantity the student chooses and which one is measured as a result.",
+      "options": [
+        {
+          "text": "the volume of hydrogen made",
+          "correct": true
+        },
+        {
+          "text": "the mass of magnesium ribbon",
+          "correct": false
+        },
+        {
+          "text": "the volume of the acid",
+          "correct": false
+        },
+        {
+          "text": "the concentration of the acid",
+          "correct": false
+        }
+      ],
+      "explain": "The student chooses the mass of magnesium and measures the volume of hydrogen, so the volume of hydrogen is the dependent variable. The volume and concentration of the acid should be kept the same. Revise it in {{lesson:13.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the volume of hydrogen made"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stopwatch-time",
+      "prompt": "A student times a reaction with a digital stop-watch. It shows 52.37 s when she stops it. What should she write in the column headed time / s?",
+      "hint": "Ask what sets the smallest step this time can really be measured to.",
+      "options": [
+        {
+          "text": "52, as pressing the button by hand is precise to about a second",
+          "correct": true
+        },
+        {
+          "text": "52.37, as every digit on a digital display must be copied",
+          "correct": false
+        },
+        {
+          "text": "52.4, as times are always given to one decimal place",
+          "correct": false
+        },
+        {
+          "text": "52.0, as every reading needs one decimal place",
+          "correct": false
+        }
+      ],
+      "explain": "The display shows hundredths, but her reaction time is far less precise, so times are recorded to the nearest second: 52. Copying every digit is right for a balance, not a stop-watch; 52.4 and 52.0 still claim tenths of a second she can't measure. Revise it in {{lesson:13.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "52, as pressing the button by hand is precise to about a second"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "conclusions",
+      "heading": "Analysing data and drawing conclusions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers 5 and 6 give you results in a table or on a graph and ask what they show. Work in three steps."
+        },
+        {
+          "type": "text",
+          "text": "1. Describe the pattern: how the [[dependent-variable|dependent variable]] changes as the [[independent-variable|independent variable]] changes, such as \"as the temperature increases, the time decreases\"."
+        },
+        {
+          "type": "text",
+          "text": "2. Back it up with data. Quote values from the table or graph, with their units."
+        },
+        {
+          "type": "text",
+          "text": "3. Explain it with chemistry, and answer the question the experiment set out to test."
+        },
+        {
+          "type": "text",
+          "text": "Claim only what the data show. A rising line shows that one quantity increases with another. It shows that they are proportional only if the line is straight and passes through the origin."
+        },
+        {
+          "type": "text",
+          "text": "A \"no change\" result is evidence too. A metal that gives no temperature rise in a test shows no sign of reacting."
+        },
+        {
+          "type": "example",
+          "id": "ex-metal-order",
+          "question": "A student adds $0.10\\ \\text{g}$ of each of four metal powders, one at a time, to $25\\ \\text{cm}^3$ portions of the same aqueous copper(II) sulfate, an excess, in a polystyrene cup. $\\begin{array}{l|cccc} \\text{metal} & \\text{magnesium} & \\text{zinc} & \\text{iron} & \\text{silver} \\\\ \\hline \\text{starting temperature} /\\ °\\text{C} & 20.0 & 20.5 & 20.0 & 20.5 \\\\ \\text{highest temperature} /\\ °\\text{C} & 41.0 & 24.0 & 22.5 & 20.5 \\end{array}$ Deduce the order of reactivity of the metals, from most to least reactive. Justify your answer using the results.",
+          "steps": [
+            "Work out each temperature rise: magnesium $41.0 - 20.0 = 21.0\\ °\\text{C}$, zinc $24.0 - 20.5 = 3.5\\ °\\text{C}$, iron $22.5 - 20.0 = 2.5\\ °\\text{C}$, silver $20.5 - 20.5 = 0.0\\ °\\text{C}$.",
+            "Rank them: a bigger rise means a more vigorous displacement reaction. Silver's \"no change\" means it did not displace the copper."
+          ],
+          "answer": "From most to least reactive: magnesium, zinc, iron, silver. Magnesium gave the largest temperature rise, 21.0 °C, then zinc 3.5 °C and iron 2.5 °C. A more reactive metal displaces copper more vigorously, so it releases more thermal energy and the temperature rises more. Silver gave no rise, 0.0 °C, so it did not displace copper: silver is less reactive than copper.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Mg > Zn > Fe > Ag, by size of temperature rise; silver no rise so no displacement",
+            "requires": [
+              "magnesium, zinc, iron, silver",
+              "21.0",
+              [
+                "displaces copper more vigorously",
+                "reacts more vigorously"
+              ],
+              [
+                "did not displace",
+                "did not react"
+              ]
+            ],
+            "forbids": [
+              "silver, iron, zinc, magnesium",
+              "silver displaced",
+              "silver is the most reactive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-zinc-temperature",
+          "prompt": "Zinc granules react with dilute sulfuric acid at four temperatures. The time to collect the same volume of hydrogen is recorded. $\\begin{array}{l|cccc} \\text{temperature} /\\ °\\text{C} & 20 & 30 & 40 & 50 \\\\ \\hline \\text{time} / \\text{s} & 96 & 58 & 35 & 21 \\end{array}$ Which conclusion do the results support?",
+          "hint": "Turn each time into \"faster\" or \"slower\" first, then test each claim against the numbers.",
+          "options": [
+            {
+              "text": "the rate increases as the temperature increases",
+              "correct": true
+            },
+            {
+              "text": "the rate decreases as the temperature increases",
+              "correct": false
+            },
+            {
+              "text": "the rate is proportional to the temperature",
+              "correct": false
+            },
+            {
+              "text": "the time halves for every 10 °C rise",
+              "correct": false
+            }
+          ],
+          "explain": "A shorter time means a faster rate, so the rate rises with temperature; reading falling times as a falling rate gives the second option. From 20 °C to 40 °C the time drops from 96 s to 35 s, nearly three times as fast, so the rate is not proportional to temperature. Each 10 °C rise cuts the time to about 0.6 of its value, not half.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the rate increases as the temperature increases"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Reading a shorter time as a slower reaction. If the time to finish goes down, the rate has gone up."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-alkalis",
+          "question": "Two solutions of sodium hydroxide, P and Q, are each titrated with the same dilute hydrochloric acid. $20.0\\ \\text{cm}^3$ of P needs $14.40\\ \\text{cm}^3$ of the acid, and $20.0\\ \\text{cm}^3$ of Q needs $21.60\\ \\text{cm}^3$. Deduce how many times as concentrated as P solution Q is.",
+          "steps": [
+            "The same volume of each alkali was used. So the volume of acid needed is proportional to the amount of alkali in that volume.",
+            "Q needs more acid, so Q is the more concentrated solution.",
+            "Divide the two volumes of acid: $\\frac{21.60}{14.40} = 1.5$."
+          ],
+          "answer": "Q is more concentrated: $\\text{concentration of Q} \\div \\text{concentration of P} = \\frac{21.60}{14.40} = 1.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "21.60/14.40"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-volumes",
+          "prompt": "$20.0\\ \\text{cm}^3$ of potassium hydroxide solution R needs $18.00\\ \\text{cm}^3$ of an acid. Only $10.0\\ \\text{cm}^3$ of another potassium hydroxide solution, S, needs $18.00\\ \\text{cm}^3$ of the same acid. How many times as concentrated as R is S?",
+          "hint": "Work out what is the same and what is different between the two titrations.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Both need the same amount of acid, so both samples hold the same amount of alkali. S holds it in half the volume, so S is $\\frac{20.0}{10.0} = 2$ times as concentrated. Looking only at the equal titres gives 1, and dividing the wrong way round gives 0.5.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(18.00/10.0)/(18.00/20.0)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-double",
+          "prompt": "A student mixes $20.0\\ \\text{cm}^3$ of dilute nitric acid with $20.0\\ \\text{cm}^3$ of aqueous potassium hydroxide, just enough to neutralise it, in a polystyrene cup. The temperature rises by $6.4\\ °\\text{C}$. Predict the temperature rise, in °C, when she repeats it with $40.0\\ \\text{cm}^3$ of each of the same two solutions. Give your answer to 1 decimal place.",
+          "hint": "Decide how the thermal energy released changes, and how the amount of solution it has to warm changes.",
+          "answer": {
+            "value": 6.4,
+            "tolerance": 0
+          },
+          "explain": "Twice as much acid and alkali react, so twice as much thermal energy is released, but it warms twice the volume of solution: the rise stays $6.4\\ °\\text{C}$. Doubling it to $12.8\\ °\\text{C}$ forgets the extra solution to warm; halving it to $3.2\\ °\\text{C}$ forgets the extra reaction.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6.4*(40.0/20.0)/((40.0+40.0)/(20.0+20.0))",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "heading": "Judging the quality of data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before you trust a conclusion, judge the data it rests on."
+        },
+        {
+          "type": "text",
+          "text": "Results show good [[reliability|reliability]] when repeating the experiment gives similar values. So repeat each experiment and compare: repeats close together can be trusted more than repeats spread out."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-students",
+          "question": "Two students each time how long the same mass of calcium carbonate powder takes to stop fizzing in the same acid. Each does it three times. Student A: $52$, $55$ and $54\\ \\text{s}$. Student B: $41$, $66$ and $54\\ \\text{s}$. Both means are $53.7\\ \\text{s}$. Evaluate which student's results are more reliable.",
+          "steps": [
+            "Compare the spread of each set: A's times cover $55 - 52 = 3\\ \\text{s}$; B's cover $66 - 41 = 25\\ \\text{s}$.",
+            "Close repeats mean reliable results. The equal means can't show this on their own."
+          ],
+          "answer": "Student A's results are more reliable. A's three times are close together, within 3 s of each other. B's times are spread out over 25 s. The means are equal, so only the spread shows the difference.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A more reliable: repeats close together (3 s range) vs B spread over 25 s",
+            "requires": [
+              "Student A's results are more reliable",
+              [
+                "close together",
+                "within 3 s"
+              ],
+              [
+                "spread out",
+                "25 s"
+              ]
+            ],
+            "forbids": [
+              "Student B's results are more reliable",
+              "the means are different"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "anomalous result",
+          "statement": "A result that does not fit the pattern of the other results: a repeat far from the others, or a point well away from the line the other points follow.",
+          "plain": "The odd one out in a set of results."
+        },
+        {
+          "type": "text",
+          "text": "What to do with one: look for a reason, such as a misread scale, and repeat that experiment if you can."
+        },
+        {
+          "type": "text",
+          "text": "Then leave it out of any mean, and draw the [[best-fit-line|best-fit line]] through the other points, ignoring it."
+        },
+        {
+          "type": "check",
+          "id": "check-gas-repeats",
+          "prompt": "Four repeats of an experiment give these volumes of gas in $30\\ \\text{s}$: $38.5$, $41.0$, $31.0$ and $40.5\\ \\text{cm}^3$. Calculate the mean volume to use, in cm³, to 1 decimal place.",
+          "hint": "Check every value against the others before you average.",
+          "answer": {
+            "value": 40,
+            "tolerance": 0
+          },
+          "explain": "$31.0\\ \\text{cm}^3$ is about $9\\ \\text{cm}^3$ below the others, so it is anomalous and left out: $\\frac{38.5 + 41.0 + 40.5}{3} = 40.0\\ \\text{cm}^3$. Including it gives $\\frac{151.0}{4} \\approx 37.8\\ \\text{cm}^3$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(38.5 + 41.0 + 40.5)/3",
+            "dp": 1
+          }
+        },
+        {
+          "type": "figure",
+          "id": "13-4-anomalous-point",
+          "alt": "Graph of temperature decrease in degrees Celsius, from 0 to 12, against mass of ammonium nitrate in grams, from 0 to 7. Crosses at 1.0 gram, 1.6 degrees; 2.0 grams, 2.9 degrees; 3.0 grams, 4.5 degrees; 5.0 grams, 7.6 degrees; and 6.0 grams, 8.9 degrees lie close to a straight line of best fit drawn from the origin. The cross at 4.0 grams, 7.9 degrees, lies well above the line, which passes through 6.0 degrees at 4.0 grams.",
+          "caption": "Ammonium nitrate dissolved in $50\\ \\text{cm}^3$ of water in a polystyrene cup."
+        },
+        {
+          "type": "example",
+          "id": "ex-ammonium-nitrate-graph",
+          "question": "A student dissolves different masses of ammonium nitrate in $50\\ \\text{cm}^3$ of water in a polystyrene cup and records how far the temperature falls. The graph shows her results and her line of best fit. Describe the relationship shown. Identify the anomalous result and say what she should do about it.",
+          "steps": [
+            "The line through most of the points is straight and starts at the origin.",
+            "The cross at $4.0\\ \\text{g}$ is far above the line, so apply the rules for an anomalous result."
+          ],
+          "answer": "The temperature decrease is proportional to the mass of ammonium nitrate: the points lie on a straight line through the origin. The anomalous result is the one at 4.0 g, which lies well above the line. The line of best fit should ignore it. She should repeat the experiment with 4.0 g, using 50 cm³ of water as before.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "proportional; straight line through origin; 4.0 g anomalous; ignore it in the line and repeat",
+            "requires": [
+              "proportional",
+              "straight line through the origin",
+              "4.0 g",
+              "ignore it",
+              "repeat the experiment"
+            ],
+            "forbids": [
+              "through every point",
+              "the one at 6.0 g",
+              "the one at 5.0 g"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anomaly-cause",
+          "prompt": "In the ammonium nitrate experiment above, which slip could explain the result at 4.0 g?",
+          "hint": "For each slip, decide whether it would make the temperature fall bigger or smaller.",
+          "options": [
+            {
+              "text": "less water was measured out than in the other runs",
+              "correct": true
+            },
+            {
+              "text": "more water was measured out than in the other runs",
+              "correct": false
+            },
+            {
+              "text": "the lowest temperature was read before all the solid dissolved",
+              "correct": false
+            },
+            {
+              "text": "the solid was dissolved in a glass beaker, not a polystyrene cup",
+              "correct": false
+            }
+          ],
+          "explain": "The point is above the line, so the fall was too big. With less water, the same energy is taken from a smaller mass of water, so its temperature falls further. Each of the other slips would make the fall smaller.",
+          "verify": {
+            "kind": "choice",
+            "truth": "less water was measured out than in the other runs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "heading": "Evaluating the method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To evaluate a method, ask whether it measures what it claims to, fairly and accurately. Check three things."
+        },
+        {
+          "type": "text",
+          "text": "Variables. Only the independent variable should change; every control variable stays the same. If something else changed too, you can't tell which one caused the difference."
+        },
+        {
+          "type": "text",
+          "text": "Apparatus. Is it accurate enough? A burette or volumetric pipette measures a volume more accurately than a measuring cylinder. A polystyrene cup lets less thermal energy in or out than a glass beaker."
+        },
+        {
+          "type": "text",
+          "text": "Technique. Judging by eye, such as counting bubbles, varies from person to person. Measuring a quantity, such as a gas volume in a gas syringe, is more reliable."
+        },
+        {
+          "type": "example",
+          "id": "ex-zinc-iron-method",
+          "question": "A student wants to find whether zinc or iron is more reactive. She adds $2.0\\ \\text{g}$ of zinc granules to $30\\ \\text{cm}^3$ of dilute sulfuric acid at room temperature. Then she adds $2.0\\ \\text{g}$ of iron filings to $30\\ \\text{cm}^3$ of the same acid warmed to $40\\ °\\text{C}$. She counts the bubbles for one minute in each, and the iron gives more. She concludes that iron is more reactive. Evaluate her method.",
+          "steps": [
+            "List what changed besides the metal: the size of the pieces and the temperature of the acid. Both raise the rate, and both favour the iron.",
+            "Comment on the technique: counting bubbles is a judgement by eye.",
+            "Suggest a change for each problem."
+          ],
+          "answer": "It is not a fair test, so the conclusion is not valid. The iron filings have a larger surface area than the zinc granules, and the iron's acid was warmer. Both increase the rate, so the extra bubbles may not be caused by the metal. She should use the same size of pieces and acid at the same temperature, using a water bath. Bubbles vary in size and are hard to count, so she should collect the gas in a gas syringe and measure its volume after one minute.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "unfair: surface area and temperature not controlled; same particle size, same temperature (water bath); gas syringe instead of counting bubbles",
+            "requires": [
+              [
+                "not a fair test",
+                "unfair"
+              ],
+              "surface area",
+              "warmer",
+              [
+                "same size of pieces",
+                "same particle size"
+              ],
+              [
+                "same temperature",
+                "water bath"
+              ],
+              "gas syringe"
+            ],
+            "forbids": [
+              "it is a fair test",
+              "iron is more reactive than zinc"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-catalysts",
+          "prompt": "A student compares two catalysts for the breakdown of hydrogen peroxide. She uses $0.5\\ \\text{g}$ of powdered catalyst A with $20\\ \\text{cm}^3$ of hydrogen peroxide, and $0.5\\ \\text{g}$ of powdered catalyst B with $40\\ \\text{cm}^3$ of the same hydrogen peroxide. She measures the volume of oxygen after 2 minutes. Which change makes the comparison fair?",
+          "hint": "List every quantity in the method, then find the one that differs between A and B apart from the catalyst.",
+          "options": [
+            {
+              "text": "use the same volume of hydrogen peroxide with each",
+              "correct": true
+            },
+            {
+              "text": "use a larger mass of each catalyst",
+              "correct": false
+            },
+            {
+              "text": "repeat each experiment and take a mean",
+              "correct": false
+            },
+            {
+              "text": "measure the volume of oxygen after 4 minutes",
+              "correct": false
+            }
+          ],
+          "explain": "B had twice the volume of hydrogen peroxide to break down, so the volume must be the same for both. A larger mass of catalyst or a longer time changes both runs alike, so the volumes still differ. Repeating improves reliability, but a repeated unfair test is still unfair.",
+          "verify": {
+            "kind": "choice",
+            "truth": "use the same volume of hydrogen peroxide with each"
+          }
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "heading": "Sources of error and improvements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[source-of-error|source of error]] is anything that makes a result differ from the true value. Name it exactly: \"thermal energy is lost through the sides of the beaker\", not \"human error\"."
+        },
+        {
+          "type": "text",
+          "text": "A random error scatters repeat results unpredictably, some too high and some too low. Judging the exact moment a colour changes is an example. Repeating and taking a mean reduces its effect."
+        },
+        {
+          "type": "text",
+          "text": "A [[systematic-error|systematic error]] shifts every result the same way, such as a balance that reads $0.02\\ \\text{g}$ with nothing on it. Repeating gives the same wrong answer, so change the apparatus or the method."
+        },
+        {
+          "type": "text",
+          "text": "Common errors in Paper 5 and 6 experiments, and their fixes:"
+        },
+        {
+          "type": "text",
+          "text": "1. Thermal energy lost to (or gained from) the surroundings: use a polystyrene cup with a lid."
+        },
+        {
+          "type": "text",
+          "text": "2. Gas escaping before the bung is put in: start the reaction only after the flask is sealed."
+        },
+        {
+          "type": "text",
+          "text": "3. Carbon dioxide dissolving in the water it is collected over: collect it in a gas syringe."
+        },
+        {
+          "type": "text",
+          "text": "4. A volume measured with a measuring cylinder: use a burette or volumetric pipette."
+        },
+        {
+          "type": "text",
+          "text": "5. A single result: repeat the experiment and take a mean."
+        },
+        {
+          "type": "example",
+          "id": "ex-carbonate-gas",
+          "question": "A student finds the volume of carbon dioxide made when $0.30\\ \\text{g}$ of calcium carbonate reacts with excess dilute hydrochloric acid. She drops the solid into the acid in a conical flask, then pushes in the bung. She collects the gas over water in an upturned measuring cylinder. Her volume is smaller than expected. Suggest two sources of error and an improvement for each.",
+          "steps": [
+            "Follow the gas from the flask to the cylinder and ask where some could be lost: before the bung goes in, and in the water.",
+            "Match each improvement to its error."
+          ],
+          "answer": "Some carbon dioxide escapes before the bung is pushed in. Put the acid in a small test tube inside the flask, put in the bung, then tip the tube over to start the reaction. Some carbon dioxide dissolves in the water it is collected over. Collect the gas in a gas syringe instead.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gas escapes before bung -> start reaction after sealing; CO2 dissolves in water -> gas syringe",
+            "requires": [
+              "escapes before the bung",
+              [
+                "small test tube inside the flask",
+                "after the flask is sealed"
+              ],
+              "dissolves in the water",
+              "gas syringe"
+            ],
+            "forbids": [
+              "human error",
+              "repeat the experiment and take a mean"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Suggest\" an improvement by naming the change and the error it removes, such as swapping the measuring cylinder for a burette because a burette measures volume more accurately. \"Use better apparatus\" scores nothing."
+        },
+        {
+          "type": "check",
+          "id": "check-glass-beaker",
+          "prompt": "A student mixes an acid and an alkali in a glass beaker and measures the temperature rise. Her rise is much smaller than the value in a data book. Which improvement would most reduce this error?",
+          "hint": "Decide whether this error is random or systematic, then pick the change that removes its cause.",
+          "options": [
+            {
+              "text": "use a polystyrene cup with a lid",
+              "correct": true
+            },
+            {
+              "text": "repeat the experiment and take a mean",
+              "correct": false
+            },
+            {
+              "text": "measure the volumes with a burette",
+              "correct": false
+            },
+            {
+              "text": "use a thermometer that reads to 0.1 °C",
+              "correct": false
+            }
+          ],
+          "explain": "Thermal energy escapes through the glass every time, so the rise is always too small: a systematic error. A polystyrene cup with a lid reduces it. Repeating only reduces random errors, so the mean would still be too small; the burette and thermometer improve other readings.",
+          "verify": {
+            "kind": "choice",
+            "truth": "use a polystyrene cup with a lid"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-thermometer-offset",
+          "prompt": "A thermometer reads 1.5 °C higher than the true temperature at every temperature. A student uses it to read the starting and highest temperatures of a reaction, then works out the temperature rise. How does the error affect the rise?",
+          "hint": "Pick two true temperatures, add the error to each, then subtract.",
+          "options": [
+            {
+              "text": "the rise is correct",
+              "correct": true
+            },
+            {
+              "text": "the rise is 1.5 °C too high",
+              "correct": false
+            },
+            {
+              "text": "the rise is 3.0 °C too high",
+              "correct": false
+            },
+            {
+              "text": "the rise is 1.5 °C too low",
+              "correct": false
+            }
+          ],
+          "explain": "Both readings are 1.5 °C too high, so the error cancels when you subtract: a true 21.0 °C to 29.0 °C reads 22.5 °C to 30.5 °C, still a rise of 8.0 °C. Adding the error twice gives 3.0 °C too high. Each single temperature is still wrong: a systematic error.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the rise is correct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A conclusion describes the pattern, quotes the data that support it (with units) and explains it with chemistry. A line shows proportionality only if it is straight and passes through the origin.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An anomalous result doesn't fit the pattern of the others. Look for a cause, repeat that experiment, leave it out of any mean, and draw the best-fit line through the other points.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Results are reliable when repeats give similar values. Repeating and taking a mean reduces random error, but not systematic error.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A systematic error shifts every result the same way (an unzeroed balance, heat lost through a glass beaker). Fix it by changing the apparatus or method, not by repeating.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A fair comparison changes only the independent variable. If a control variable also changed, the conclusion is not valid.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Common fixes: heat loss → polystyrene cup with a lid; gas lost before the bung is in → start the reaction after sealing the flask; carbon dioxide dissolving in water → gas syringe; measuring cylinder → burette or volumetric pipette.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Joining the points dot to dot, or bending the line towards an anomalous point. Draw one best-fit straight line or smooth curve through the other points.",
+    "Including an anomalous result in a mean. Average only the results that agree.",
+    "Writing \"human error\" as a source of error. Name the actual problem, such as gas escaping before the bung was put in.",
+    "Suggesting \"repeat it\" for every error. Repeating reduces random errors only; heat loss needs a change of apparatus."
+  ],
+  "examTips": [
+    "\"Justify\" or \"explain\" a conclusion by quoting values from the table or graph, with units, then giving the chemical reason.",
+    "\"Evaluate\" results by looking at the repeats: say whether they agree closely, and point out any anomalous result by its value.",
+    "When asked for a source of error and an improvement, make the improvement fix that same error."
+  ],
+  "readingMinutes": 26
+}

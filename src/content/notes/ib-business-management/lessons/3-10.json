@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.10",
+  "slug": "cash-flow-and-cash-flow-forecasts",
+  "title": "Cash flow and cash-flow forecasts",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[profit|Profit]] is what a business earns over a period; [[cash-flow|cash flow]] is the money that actually moves in and out of its bank account. A profitable business can still run out of cash, so firms build a month-by-month [[cash-flow-forecast|cash-flow forecast]] to see when cash runs short.",
+  "goals": [
+    {
+      "text": "Distinguish between profit and cash flow, and explain why a profitable business can run short of cash.",
+      "bullets": [
+        "3.7.1"
+      ]
+    },
+    {
+      "text": "Explain the [[working-capital-cycle|working capital cycle]] and why a longer cycle needs more cash.",
+      "bullets": [
+        "3.7.1"
+      ]
+    },
+    {
+      "text": "Construct a cash-flow forecast from given data, with its opening and closing balances, inflows, outflows and [[net-cash-flow|net cash flow]].",
+      "bullets": [
+        "3.7.2"
+      ]
+    },
+    {
+      "text": "Complete a part-filled forecast, working backwards to a missing figure when needed.",
+      "bullets": [
+        "3.7.2"
+      ]
+    },
+    {
+      "text": "Interpret a forecast to find when cash runs short and by how much, and judge how far to rely on it.",
+      "bullets": [
+        "3.7.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.8"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "cash flow vs profit",
+    "cash flow forecast",
+    "net cash flow",
+    "opening and closing balance",
+    "working capital cycle",
+    "why profitable businesses run out of cash"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-trade-credit",
+      "prompt": "A café receives coffee beans today and pays the supplier 30 days later. What is this arrangement called?",
+      "hint": "Think about who is giving whom time to pay.",
+      "options": [
+        {
+          "text": "trade credit",
+          "correct": true
+        },
+        {
+          "text": "an overdraft",
+          "correct": false
+        },
+        {
+          "text": "a bank loan",
+          "correct": false
+        },
+        {
+          "text": "leasing",
+          "correct": false
+        }
+      ],
+      "explain": "The supplier lets the café pay later: [[trade-credit|trade credit]]. An [[overdraft|overdraft]] and a loan come from a bank, and leasing pays for the use of an asset, not for goods already received. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "trade credit"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-profit",
+      "prompt": "A shop's sales revenue for the year is 86,000 dollars and its total costs are 71,500 dollars. What is its profit, in dollars?",
+      "hint": "Profit compares revenue with costs.",
+      "answer": {
+        "value": 14500,
+        "tolerance": 0
+      },
+      "explain": "Profit = sales revenue − total costs = $86000 - 71500 = 14500$ dollars. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "86000 - 71500",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-debtors",
+      "prompt": "On a balance sheet, how are customers who bought on credit but have not yet paid recorded?",
+      "hint": "Ask whether the money is owed to the business or by it.",
+      "options": [
+        {
+          "text": "as debtors",
+          "correct": true
+        },
+        {
+          "text": "as creditors",
+          "correct": false
+        },
+        {
+          "text": "as stock",
+          "correct": false
+        },
+        {
+          "text": "as current liabilities",
+          "correct": false
+        }
+      ],
+      "explain": "Customers who owe the business money are [[debtors|debtors]], a current asset; [[creditors|creditors]] are suppliers the business owes, a current liability. Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "as debtors"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "profit-and-cash",
+      "heading": "Profit and cash flow",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vela Ceramics makes floor tiles for builders. March is its best month yet, with a healthy profit. Yet at the end of March its bank account is overdrawn. Both can be true, because profit and cash are measured differently."
+        },
+        {
+          "type": "definition",
+          "term": "cash flow",
+          "statement": "The movement of cash into a business (cash inflows) and out of it (cash outflows) over a period of time. It differs from profit because cash is counted only when money is actually received or paid.",
+          "plain": "The money that really comes into and goes out of the business's bank account."
+        },
+        {
+          "type": "text",
+          "text": "[[profit|Profit]] is sales revenue minus costs for a period, as the [[profit-and-loss-account|profit and loss account]] shows. A sale counts towards profit when it is made, even if the customer pays later. Cash flow counts money only when it changes hands."
+        },
+        {
+          "type": "text",
+          "text": "Five things make profit and cash flow differ:"
+        },
+        {
+          "type": "text",
+          "text": "1. Credit sales. Goods sold on credit add to revenue now, but the cash arrives later, when [[debtors|debtors]] pay."
+        },
+        {
+          "type": "text",
+          "text": "2. Credit purchases. Materials bought on [[trade-credit|trade credit]] are a cost when they are used, but the cash leaves only when the supplier is paid."
+        },
+        {
+          "type": "text",
+          "text": "3. Non-current assets. A machine paid for in cash is one large outflow now. Only a share of its cost is charged against each year's profit, spread over its working life."
+        },
+        {
+          "type": "text",
+          "text": "4. Unsold [[stock|stock]]. Stock bought and paid for is a cash outflow, but it becomes a cost only when the goods are sold."
+        },
+        {
+          "type": "text",
+          "text": "5. Finance. A bank loan received, or new capital from the owner, is a cash inflow but not revenue. Repaying the loan is a cash outflow but not a cost; only the interest is a cost."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you calculate depreciation, the yearly share of a non-current asset's cost that is charged against profit.",
+          "lesson": "3.6"
+        },
+        {
+          "type": "text",
+          "text": "So a profitable business can run out of cash when customers pay slowly, and a loss-making one can have plenty of cash just after a large loan."
+        },
+        {
+          "type": "example",
+          "id": "ex-vela-net-cash-flow",
+          "question": "In March, Vela Ceramics sells tiles worth 12,000 dollars: 25% for cash and the rest on 60 days' credit. In March it also receives 5,200 dollars from customers who bought in January, pays wages of 4,000 dollars, buys a kiln for 8,500 dollars in cash and pays 2,600 dollars for February's clay. Clay used in March, costing 3,400 dollars, is bought on 30 days' credit. Calculate Vela's net cash flow for March. [3]",
+          "steps": [
+            "Cash sales: $0.25 \\times 12000 = \\$3000$. The other $\\$9000$ arrives in May, so it is not a March inflow.",
+            "Cash inflows: $3000 + 5200 = \\$8200$.",
+            "Cash outflows: wages, the kiln and February's clay, $4000 + 8500 + 2600 = \\$15{,}100$. March's clay is paid for in April, so leave it out.",
+            "Net cash flow = inflows − outflows $= 8200 - 15100 = -\\$6900$."
+          ],
+          "answer": "Net cash flow for March $= -\\$6{,}900$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(12000*25/100 + 5200) - (4000 + 8500 + 2600)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Profit counts all the sales and the costs of clay used and wages. Ignoring the small share of the kiln's cost charged to March, profit is $12000 - 3400 - 4000 = \\$4600$, while net cash flow is $-\\$6900$."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-vela-gap",
+          "question": "Explain two reasons why Vela's net cash flow for March is lower than its profit for March. [4]",
+          "steps": [
+            "Each reason: the point, Vela's figure, then the effect on cash. One mark for each sentence below."
+          ],
+          "answer": "Reason 1. Vela sells 75% of its tiles on 60 days' credit, so 9,000 dollars of March's sales count towards profit in March but do not arrive as cash until May [1]. This keeps March's cash inflows down to 8,200 dollars, although sales revenue is 12,000 dollars [1]. Reason 2. Vela pays 8,500 dollars in cash for a new kiln in March [1]. The kiln is capital expenditure used for many years, so only a small share of its cost is charged against March's profit, but the whole 8,500 dollars leaves the bank now [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "credit sales of 9,000 dollars count in profit but cash arrives in May; the 8,500 dollar kiln is paid in cash now but only a share of its cost is charged against profit",
+            "requires": [
+              [
+                "60 days' credit",
+                "on credit"
+              ],
+              [
+                "9,000 dollars"
+              ],
+              [
+                "8,500 dollars"
+              ],
+              [
+                "kiln"
+              ],
+              [
+                "many years",
+                "small share"
+              ],
+              [
+                "leaves the bank",
+                "cash outflow"
+              ]
+            ],
+            "forbids": [
+              "cash flow is higher than profit",
+              "kiln reduces profit by 8,500"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cash-not-profit",
+          "prompt": "Which transaction raises a business's cash balance this month but does not change its profit?",
+          "hint": "Ask two questions of each: does cash move now, and is it revenue or a cost?",
+          "options": [
+            {
+              "text": "receiving a five-year bank loan",
+              "correct": true
+            },
+            {
+              "text": "selling stock for cash above its cost",
+              "correct": false
+            },
+            {
+              "text": "selling goods on 30 days' credit",
+              "correct": false
+            },
+            {
+              "text": "paying a supplier for last month's materials",
+              "correct": false
+            }
+          ],
+          "explain": "A loan received is a cash inflow but not revenue. A cash sale above cost raises both; a credit sale raises profit but not cash yet. Paying a supplier lowers cash; its cost was counted when the materials were used.",
+          "verify": {
+            "kind": "choice",
+            "truth": "receiving a five-year bank loan"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Cash is also tied up while a business makes and sells its product: Vela pays for clay and wages first, then waits for builders to pay."
+        },
+        {
+          "type": "definition",
+          "term": "working capital cycle",
+          "statement": "The time between a business paying cash for the inputs to production, such as materials and wages, and receiving cash from customers for the finished goods or services.",
+          "plain": "How long cash is tied up between paying for production and being paid by customers."
+        },
+        {
+          "type": "figure",
+          "id": "3-10-working-capital-cycle",
+          "alt": "The working capital cycle, drawn as a clockwise loop of five boxes joined by arrows. Top row, left to right: Debtors (sold on credit, not yet paid), Cash, Raw materials (stock). An arrow labelled customers pay goes from Debtors to Cash, and an arrow labelled pay suppliers goes from Cash to Raw materials. An arrow goes down from Raw materials to Production (work in progress, wages paid) at the bottom right. An arrow labelled finish goes left to Finished goods (stock) at the bottom left. An arrow goes up from Finished goods to Debtors, closing the loop.",
+          "caption": "Cash leaves the business at the start of the cycle and returns only when customers pay."
+        },
+        {
+          "type": "text",
+          "text": "The longer the cycle, the more [[working-capital|working capital]] a business needs to keep paying its bills. Anything that makes cash leave sooner or come back later lengthens the cycle; holding stock for longer is one example."
+        },
+        {
+          "type": "check",
+          "id": "check-cycle-longer",
+          "prompt": "Using the figure, which change lengthens a business's working capital cycle, so that it needs more cash?",
+          "hint": "Follow the loop and ask whether the change makes cash leave sooner or return later.",
+          "options": [
+            {
+              "text": "giving customers 60 days to pay instead of 30",
+              "correct": true
+            },
+            {
+              "text": "suppliers allowing 60 days to pay instead of 30",
+              "correct": false
+            },
+            {
+              "text": "holding finished goods for fewer days",
+              "correct": false
+            },
+            {
+              "text": "selling more of its goods for cash",
+              "correct": false
+            }
+          ],
+          "explain": "Longer credit for customers keeps cash in the Debtors box for longer, so it comes back later. Longer credit from suppliers delays the cash leaving, so it shortens the cycle, as do fewer days of stock and more cash sales.",
+          "verify": {
+            "kind": "choice",
+            "truth": "giving customers 60 days to pay instead of 30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "constructing",
+      "heading": "Constructing and completing a forecast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kofi is opening Lumo Kayak Hire on a river in April. Before lending, his bank wants to see how much cash he expects at the end of each month."
+        },
+        {
+          "type": "definition",
+          "term": "cash-flow forecast",
+          "statement": "A prediction of a business's cash inflows and cash outflows for future periods, usually month by month, showing each period's opening balance, net cash flow and closing balance.",
+          "plain": "A month-by-month plan of the cash a business expects to receive and to pay out."
+        },
+        {
+          "type": "definition",
+          "term": "net cash flow",
+          "statement": "Total cash inflows minus total cash outflows for a period. It is negative when more cash leaves the business than comes in.",
+          "plain": "How much the bank balance rises or falls during the month."
+        },
+        {
+          "type": "text",
+          "text": "Exam forecasts have one column per month and the rows in this order:"
+        },
+        {
+          "type": "text",
+          "text": "1. Opening balance: the cash at the start of the month."
+        },
+        {
+          "type": "text",
+          "text": "2. Cash inflows, one row per source (cash sales, cash from debtors, a loan received, the sale of an asset), then total cash inflows."
+        },
+        {
+          "type": "text",
+          "text": "3. Cash outflows, one row per item (stock, wages, rent, equipment, loan repayments), then total cash outflows."
+        },
+        {
+          "type": "text",
+          "text": "4. Net cash flow, then the closing balance, which becomes next month's opening balance."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Net cash flow} = \\text{total cash inflows} - \\text{total cash outflows} \\\\ \\text{for one period, such as a month}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Closing balance} = \\text{opening balance} + \\text{net cash flow} \\\\ \\text{this period's closing balance} = \\text{next period's opening balance}\\end{gathered}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Put each item in the month its cash moves, not the month of the sale. Write negative values in brackets: (1,700) means minus 1,700 dollars. Depreciation (the share of an asset's cost charged against profit each year) never appears, because no cash moves."
+        },
+        {
+          "type": "example",
+          "id": "ex-lumo-forecast",
+          "question": "Kofi opens Lumo Kayak Hire on 1 April with 1,500 dollars in the bank. His forecasts are below. Prepare a cash-flow forecast for Lumo for April to July, and state the closing balance at the end of July. [6] $\\begin{array}{l|l} \\text{Item (all figures in \\$)} & \\text{Forecast} \\\\ \\hline \\text{Cash hire revenue} & 2{,}400 \\text{ (Apr)}, \\; 3{,}600 \\text{ (May)}, \\; 5{,}200 \\text{ (Jun)}, \\; 6{,}800 \\text{ (Jul)} \\\\ \\text{School group hires, one month's credit} & 1{,}000 \\text{ sold in May}, \\; 1{,}500 \\text{ sold in June} \\\\ \\text{Bank loan} & 5{,}000 \\text{ received in April; repaid at } 250 \\text{ a month from May} \\\\ \\text{Kayaks and equipment} & 6{,}400 \\text{, paid in April} \\\\ \\text{Wages} & 1{,}200 \\text{ a month} \\\\ \\text{Rent of the riverside site} & 900 \\text{ a month} \\\\ \\text{Insurance for the year} & 1{,}800 \\text{, paid in April} \\\\ \\text{Advertising} & 300 \\text{ a month in April and May} \\end{array}$",
+          "steps": [
+            "Place each item in the month its cash moves. The school hires sold in May on one month's credit are paid in June, and those sold in June are paid in July. Loan repayments start in May.",
+            "Work one column at a time: total the inflows, total the outflows, find net cash flow, then the closing balance. Carry each closing balance across as the next opening balance. For April: net cash flow $7400 - 10600 = -3200$, so the closing balance is $1500 - 3200 = -1700$.",
+            "The finished forecast (brackets mean negative): $\\begin{array}{l|r|r|r|r} \\text{All figures in \\$} & \\text{April} & \\text{May} & \\text{June} & \\text{July} \\\\ \\hline \\text{Opening balance} & 1{,}500 & (1{,}700) & (750) & 3{,}100 \\\\ \\hline \\text{Cash inflows} & & & & \\\\ \\text{Cash hire revenue} & 2{,}400 & 3{,}600 & 5{,}200 & 6{,}800 \\\\ \\text{School groups (credit)} & & & 1{,}000 & 1{,}500 \\\\ \\text{Bank loan} & 5{,}000 & & & \\\\ \\text{Total cash inflows} & 7{,}400 & 3{,}600 & 6{,}200 & 8{,}300 \\\\ \\hline \\text{Cash outflows} & & & & \\\\ \\text{Kayaks and equipment} & 6{,}400 & & & \\\\ \\text{Wages} & 1{,}200 & 1{,}200 & 1{,}200 & 1{,}200 \\\\ \\text{Rent} & 900 & 900 & 900 & 900 \\\\ \\text{Insurance} & 1{,}800 & & & \\\\ \\text{Advertising} & 300 & 300 & & \\\\ \\text{Loan repayments} & & 250 & 250 & 250 \\\\ \\text{Total cash outflows} & 10{,}600 & 2{,}650 & 2{,}350 & 2{,}350 \\\\ \\hline \\text{Net cash flow} & (3{,}200) & 950 & 3{,}850 & 5{,}950 \\\\ \\text{Closing balance} & (1{,}700) & (750) & 3{,}100 & 9{,}050 \\end{array}$"
+          ],
+          "answer": "Closing balance at the end of July $= \\$9{,}050$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "1500 + (2400 + 5000) - (6400 + 1200 + 900 + 1800 + 300) + 3600 - (1200 + 900 + 300 + 250) + (5200 + 1000) - (1200 + 900 + 250) + (6800 + 1500) - (1200 + 900 + 250)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-petal-closing",
+          "prompt": "Petal and Stem, a florist, expects these figures for May. Calculate its closing balance at the end of May, in dollars, with a minus sign if it is negative. $\\begin{array}{l|r} \\text{May (all figures in \\$)} & \\text{Amount} \\\\ \\hline \\text{Opening balance} & 1{,}240 \\\\ \\text{Cash sales} & 3{,}800 \\\\ \\text{Sale of an old delivery van} & 1{,}500 \\\\ \\text{Flowers bought for cash} & 2{,}100 \\\\ \\text{Wages} & 1{,}600 \\\\ \\text{Loan repayment} & 400 \\\\ \\text{New cold-storage fridge, paid in cash} & 2{,}750 \\\\ \\text{Depreciation charged on the fridge} & 150 \\end{array}$",
+          "hint": "Find total inflows and total outflows of cash first, then apply them to the opening balance.",
+          "answer": {
+            "value": -310,
+            "tolerance": 0
+          },
+          "explain": "Inflows $3800 + 1500 = 5300$; outflows $2100 + 1600 + 400 + 2750 = 6850$; closing balance $1240 + 5300 - 6850 = -310$ dollars. Depreciation moves no cash, so including it gives $-460$; forgetting the opening balance gives $-1550$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1240 + (3800 + 1500) - (2100 + 1600 + 400 + 2750)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-orrin-two-months",
+          "prompt": "Orrin Frames, a picture-framing workshop, has 590 dollars in the bank on 1 June. Its forecast figures are below. Calculate its closing balance at the end of July, in dollars. $\\begin{array}{l|r|r} \\text{All figures in \\$} & \\text{June} & \\text{July} \\\\ \\hline \\text{Sales (40\\% paid in the month, 60\\% one month later)} & 4{,}200 & 5{,}600 \\\\ \\text{Cash received for May's credit sales} & 1{,}740 & \\\\ \\text{Materials bought (paid one month later)} & 1{,}480 & 1{,}930 \\\\ \\text{Payment for May's materials} & 1{,}160 & \\\\ \\text{Rent} & 760 & 760 \\\\ \\text{Wages} & 1{,}320 & 1{,}320 \\end{array}$",
+          "hint": "Place each item in the month its cash moves, then work one column at a time.",
+          "answer": {
+            "value": 1970,
+            "tolerance": 0
+          },
+          "explain": "June: inflows $0.4 \\times 4200 + 1740 = 3420$, outflows $1160 + 760 + 1320 = 3240$, closing $590 + 180 = 770$. July: inflows $0.4 \\times 5600 + 0.6 \\times 4200 = 4760$, outflows $1480 + 760 + 1320 = 3560$, closing $770 + 1200 = 1970$ dollars. Paying for materials in the month they are bought gives 1,200; counting each month's full sales as cash, as well as May's 1,740, gives 5,330.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "590 + (0.4*4200 + 1740) - (1160 + 760 + 1320) + (0.4*5600 + 0.6*4200) - (1480 + 760 + 1320)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "Papers also ask you to complete a forecast with blanks. Work backwards with the same two rules: net cash flow = inflows − outflows, and closing = opening + net cash flow."
+        },
+        {
+          "type": "example",
+          "id": "ex-fenwick-complete",
+          "question": "Part of Fenwick Dog Grooming's cash-flow forecast is shown (brackets mean negative). Calculate the missing values X, Y and Z, in dollars. [3] $\\begin{array}{l|r|r|r} \\text{All figures in \\$} & \\text{January} & \\text{February} & \\text{March} \\\\ \\hline \\text{Opening balance} & 800 & Y & \\\\ \\text{Total cash inflows} & 4{,}250 & X & 5{,}100 \\\\ \\text{Total cash outflows} & 4{,}600 & 3{,}950 & Z \\\\ \\text{Net cash flow} & (350) & 1{,}180 & \\\\ \\text{Closing balance} & 450 & & 2{,}250 \\end{array}$",
+          "steps": [
+            "Y is February's opening balance, which equals January's closing balance: $Y = 450$.",
+            "In February, inflows = net cash flow + outflows, so $X = 1180 + 3950 = 5130$.",
+            "February's closing balance is $450 + 1180 = 1630$, which is March's opening balance.",
+            "March's net cash flow = closing − opening $= 2250 - 1630 = 620$, so outflows = inflows − net cash flow: $Z = 5100 - 620 = 4480$.",
+            "Check March: $1630 + 5100 - 4480 = 2250$, the closing balance given."
+          ],
+          "answer": "$X = 5130, \\; Y = 450, \\; Z = 4480$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'X': 3950 + 1180, 'Y': 800 + 4250 - 4600, 'Z': 5100 - (2250 - (800 + 4250 - 4600 + 1180))}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-inflows",
+          "prompt": "Mira's Bookshop forecasts an opening balance of 3,400 dollars for October, a closing balance of 2,150 dollars and total cash outflows of 7,900 dollars. What are its total cash inflows for October?",
+          "hint": "Start from the two balances.",
+          "options": [
+            {
+              "text": "$\\$4{,}500$",
+              "correct": false
+            },
+            {
+              "text": "$\\$6{,}650$",
+              "correct": true
+            },
+            {
+              "text": "$\\$9{,}150$",
+              "correct": false
+            },
+            {
+              "text": "$\\$10{,}050$",
+              "correct": false
+            }
+          ],
+          "explain": "Net cash flow $= 2150 - 3400 = -1250$, so inflows $= 7900 - 1250 = 6650$ dollars. Adding the fall in cash to outflows gives 9,150; using only the closing balance, $7900 + 2150$, gives 10,050; using only the opening balance, $7900 - 3400$, gives 4,500.",
+          "verify": {
+            "kind": "money",
+            "truth": "7900 + (2150 - 3400)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "interpreting",
+      "heading": "Interpreting a forecast",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kofi's bank reads the bottom rows of his forecast first, then asks why they look that way."
+        },
+        {
+          "type": "text",
+          "text": "1. Closing balance row. A negative closing balance means the business needs finance that month, such as an [[overdraft|overdraft]]. The size of the most negative closing balance is the smallest overdraft limit that covers the whole forecast."
+        },
+        {
+          "type": "text",
+          "text": "2. Net cash flow row. Is a negative month a one-off, such as buying equipment, or do outflows beat inflows every month? A repeated gap means the business must change something."
+        },
+        {
+          "type": "text",
+          "text": "3. Timing. A seasonal business earns most of its cash in a few months and must cover the rest of the year from it."
+        },
+        {
+          "type": "text",
+          "text": "4. Assumptions. Every figure is an estimate: which are the most uncertain?"
+        },
+        {
+          "type": "text",
+          "text": "Lumo's closing balance is (1,700) in April and (750) in May, so Kofi needs an overdraft limit of at least 1,700 dollars before he opens. The April dip is mostly one-off: kayaks and a year's insurance. But July is peak season; in winter, hire revenue falls while rent and wages go on."
+        },
+        {
+          "type": "text",
+          "text": "Why forecast. It shows in advance when cash will run short, so finance can be arranged before it is needed. Lenders usually ask for one, and comparing actual cash flows with it each month shows problems early."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. One wrong early estimate changes every later balance. External changes, such as a rise in interest rates, can make it wrong quickly, and the further ahead it looks, the less reliable it is."
+        },
+        {
+          "type": "text",
+          "text": "When a month goes negative, find the cause before choosing a fix: {{lesson:3.11}} sorts the causes of cash-flow problems and the ways to deal with them."
+        },
+        {
+          "type": "example",
+          "id": "ex-forecast-adv-disadv",
+          "question": "Explain one advantage and one disadvantage for Lumo of preparing a cash-flow forecast. [4]",
+          "steps": [
+            "Each side: the point, Lumo's figure, then the consequence. One mark for each sentence below."
+          ],
+          "answer": "Advantage. The forecast shows that Lumo's closing balance is negative in April (minus 1,700 dollars) and in May (minus 750 dollars) [1]. Kofi can arrange an overdraft of at least 1,700 dollars before he opens, so wages and rent are paid on time and the bank sees a business that plans ahead [1]. Disadvantage. The forecast rests on estimates, such as 6,800 dollars of hire revenue in July, which depends on the weather and on tourist numbers [1]. A wet summer would make every later closing balance too high, so Kofi might arrange too little finance and run short of cash [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: shows negative balances in April and May so an overdraft of at least 1,700 dollars can be arranged in advance; disadvantage: estimates such as July hire revenue depend on weather, so balances may be wrong and finance too small",
+            "requires": [
+              [
+                "Advantage"
+              ],
+              [
+                "overdraft"
+              ],
+              [
+                "1,700 dollars"
+              ],
+              [
+                "Disadvantage"
+              ],
+              [
+                "estimates"
+              ],
+              [
+                "weather"
+              ],
+              [
+                "too little finance",
+                "run short of cash"
+              ]
+            ],
+            "forbids": [
+              "guarantees",
+              "closing balance is too low"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overdraft-size",
+          "prompt": "Rivo Tutoring has an opening balance of 400 dollars on 1 September. Its forecast net cash flows are below (brackets mean negative). What is the smallest overdraft limit, in dollars, that covers all four months? $\\begin{array}{l|r|r|r|r} \\text{All figures in \\$} & \\text{Sep} & \\text{Oct} & \\text{Nov} & \\text{Dec} \\\\ \\hline \\text{Net cash flow} & (900) & (650) & 300 & 1{,}100 \\end{array}$",
+          "hint": "Work out each month's closing balance first.",
+          "answer": {
+            "value": 1150,
+            "tolerance": 0
+          },
+          "explain": "Closing balances: $400 - 900 = -500$, $-500 - 650 = -1150$, $-1150 + 300 = -850$, $-850 + 1100 = 250$. The lowest is $-1150$, so the limit must be at least 1,150 dollars. Adding the two negative net cash flows gives 1,550, which ignores the opening balance.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-(400 - 900 - 650)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cash-flow questions ask whether a business can afford a decision, or how serious a shortfall is. These points decide it."
+        },
+        {
+          "type": "text",
+          "text": "1. Short term or long term. A short dip is survivable with finance arranged, but a business that can't pay its debts as they fall due can be forced to close, even when profitable."
+        },
+        {
+          "type": "text",
+          "text": "2. Size and cause of the gap. Compare the lowest closing balance with the overdraft limit. A one-off purchase is easier to finance than a gap that recurs every month."
+        },
+        {
+          "type": "text",
+          "text": "3. Reliability of the data. A forecast is only as good as its estimates: test what happens if sales fall or a customer pays late."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders and ethics. Paying suppliers late protects your cash but hurts small suppliers and their goodwill."
+        },
+        {
+          "type": "text",
+          "text": "5. Objectives. A growth objective may justify a temporary dip. [[liquidity|Liquidity]] ratios ({{lesson:3.8}}) show the same risk on the balance sheet."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A cash-flow forecast is a core part of a business plan ({{lesson:6.4}}), and STEEPLE ({{lesson:6.1}}) helps you list the external changes that could make it wrong."
+        },
+        {
+          "type": "text",
+          "text": "A holiday company offers Lumo a contract: group hires worth 3,000 dollars a month in June and July, paid 60 days after each month, so in August and September. Kofi must buy six more kayaks for 4,800 dollars in cash in May and pay 800 dollars a month of extra wages in June and July. His bank has agreed an overdraft limit of 3,000 dollars."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r} \\text{All figures in \\$} & \\text{April} & \\text{May} & \\text{June} & \\text{July} \\\\ \\hline \\text{Closing balance without the contract} & (1{,}700) & (750) & 3{,}100 & 9{,}050 \\\\ \\text{Contract: extra kayaks} & & (4{,}800) & & \\\\ \\text{Contract: extra wages} & & & (800) & (800) \\\\ \\text{Contract: cash received} & 0 & 0 & 0 & 0 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-contract-june",
+          "prompt": "Using the table, what would Lumo's closing balance be at the end of June if Kofi accepts the contract? Give your answer in dollars, with a minus sign if it is negative.",
+          "hint": "A cash change in one month carries into every later closing balance.",
+          "answer": {
+            "value": -2500,
+            "tolerance": 0
+          },
+          "explain": "May falls to $-750 - 4800 = -5550$; June is $3100 - 4800 - 800 = -2500$ dollars. Leaving out May's kayaks gives 2,300; counting June's 3,000 dollars of contract revenue, which isn't paid until August, gives 500.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3100 - 4800 - 800",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-contract",
+          "question": "Discuss whether Kofi should accept the holiday company's contract. [10]",
+          "steps": [
+            "Plan. For: profit rises by up to 4,400 dollars and the kayaks last. Against: the balance falls to minus 5,550 dollars in May, beyond the overdraft limit, and the contract cash comes late. Limitation: forecasts for a new business. Options: a deposit or a larger overdraft.",
+            "Evaluation paragraph. The contract is profitable but causes a cash-flow problem. It brings 6,000 dollars of revenue for 1,600 dollars of extra wages, so profit rises by 4,400 dollars before a small yearly share of the kayaks' cost, and the kayaks earn in later summers. But the 4,800 dollars for kayaks leaves the bank in May, while the holiday company pays in August and September. Lumo's closing balance would fall to minus 5,550 dollars in May, 2,550 dollars beyond its 3,000 dollar overdraft limit, so Kofi needs more finance before May or risks not paying wages and rent. These are forecasts for a business that has not opened yet, so a wet spring or a late payment would deepen the shortfall. (9–10 band: both sides backed by the case's figures, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion. Kofi should accept the contract only if he can close the May gap first, for example by asking the holiday company for a deposit of at least 2,550 dollars or by agreeing a larger overdraft with the bank. The contract adds up to 4,400 dollars of profit and the kayaks keep earning, so it suits a growing business, but without extra finance the shortfall in May could stop him paying staff and suppliers. (9–10 band: a clear judgement that answers the question and follows from the analysis.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "accept only if the May shortfall is financed first (deposit of at least 2,550 dollars or a larger overdraft); profit rises by 4,400 dollars but cash falls below the overdraft limit in May",
+            "requires": [
+              "Conclusion",
+              "accept",
+              "May",
+              [
+                "deposit"
+              ],
+              [
+                "overdraft"
+              ],
+              [
+                "4,400 dollars"
+              ],
+              [
+                "2,550 dollars"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "reject the contract",
+              "cash rises in May"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Closing balance} = \\text{opening balance} + \\text{net cash flow} \\\\ \\text{this period's closing balance} = \\text{next period's opening balance}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Profit is not cash: credit sales and purchases, cash paid for non-current assets or unsold stock, loans or owner's capital received, and loans repaid change cash and profit at different times or by different amounts.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{gathered}\\text{Net cash flow} = \\text{total cash inflows} - \\text{total cash outflows} \\\\ \\text{for one period, such as a month}\\end{gathered}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Forecast layout: opening balance; cash inflows and their total; cash outflows and their total; net cash flow; closing balance. Each item goes in the month its cash moves, depreciation never appears, and brackets mean negative.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A negative closing balance means extra finance is needed that month; the size of the most negative closing balance in the forecast is the smallest overdraft limit that covers it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Working capital cycle: the longer the time between paying for production and being paid by customers, the more cash a business needs.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Counting the opening balance as a cash inflow. It is its own first row; mark schemes treat adding it to the first month's inflows as an error.",
+    "Putting credit sales in the month of the sale. Enter the cash in the month the customer pays: a March sale on 60 days' credit is a May inflow.",
+    "Including depreciation, or any other cost that moves no cash, in the outflows. A forecast records only cash received and paid.",
+    "Labelling the bottom rows \"profit\". Use \"net cash flow\" and \"closing balance\"; mark schemes count a profit label as an error.",
+    "Leaving out the totals. A forecast with no total cash inflows, total cash outflows or closing balance row loses layout marks.",
+    "Saying a profitable business can't have cash problems. Profit counts credit sales and spreads asset costs over years; cash counts only money received and paid."
+  ],
+  "examTips": [
+    "\"Prepare\" or \"construct\" a forecast (Paper 2, usually 4–6 marks): one column per month, every row labelled, both totals, net cash flow and closing balance, and the units. A mistake carried forward correctly is counted once.",
+    "\"Complete\" a forecast (Paper 2): fill each cell asked for, working backwards with the two rules where needed. When the question says no working is required, the right figure alone earns the mark, so check that each column still adds up.",
+    "\"Explain\" why profit and cash flow differ (Paper 1 or 2): give the reason, the case's figure and the effect on cash."
+  ],
+  "readingMinutes": 29
+}
