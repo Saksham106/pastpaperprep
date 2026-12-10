@@ -280,6 +280,8 @@ describe("web search in the agent", () => {
     const tool = params[0].tools.at(-1)!;
     expect(tool).toEqual(JSON.parse(JSON.stringify(PEPPER_WEB_SEARCH)));
     expect(tool).toMatchObject({ type: "web_search_20260209", name: "web_search" });
+    // Direct calls, so replies carry citations (filtered results come back as uncitable code output).
+    expect(tool).toMatchObject({ allowed_callers: ["direct"] });
     // No search limit of our own (owner decision 2026-12-07): the round backstop bounds a message.
     expect(tool).not.toHaveProperty("max_uses");
     expect(tool.blocked_domains).toContain("savemyexams.com");
@@ -302,6 +304,21 @@ describe("web search in the agent", () => {
     expect(events.filter((event) => event.type === "sources")).toEqual([{ type: "sources", sources: [{ url: "https://www.cambridgeinternational.org/timetable", title: "Timetables" }] }]);
     expect(textOf(events as never)).toBe("Paper 2 is on 4 May.");
     expect(result).toMatchObject({ searches: 2, rounds: 2, stopped: null });
+  });
+
+  it("never shows a short line written before a search, and keeps the answer after it", async () => {
+    const { api } = scripted([{ events: [words("Need official source."), search, words("Results come out on 18 August.\n"), words("Check with your school.")], stop: "end_turn", content: [] }]);
+    const events: Array<Record<string, unknown>> = [];
+    await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "results day" }], send: (event) => events.push(event as never) });
+    expect(textOf(events as never)).toBe("Results come out on 18 August.\nCheck with your school.");
+  });
+
+  it("starts the answer after a search on a new paragraph when words were already on screen", async () => {
+    const intro = "Here's what the exam board says about the June series.\n";
+    const { api } = scripted([{ events: [words(intro), search, words("Results come out on 18 August.")], stop: "end_turn", content: [] }]);
+    const events: Array<Record<string, unknown>> = [];
+    await runSiteAgent({ api, model: "m", data: DATA, messages: [{ role: "user", content: "results day" }], send: (event) => events.push(event as never) });
+    expect(textOf(events as never)).toBe(`${intro}\n\nResults come out on 18 August.`);
   });
 
   it("has no search limit: each paused search goes back exactly as it was, with nothing added after it", async () => {
