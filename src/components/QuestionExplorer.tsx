@@ -83,8 +83,11 @@ import "./worksheet-workspace.css";
 type MultiKey = ExplorerFilterKey;
 
 
-// KaTeX loads only when someone opens an explanation.
-const ExplanationPanel = dynamic(() => import("@/components/ExplanationPanel"), { ssr: false, loading: () => <p className="muted" role="status">Loading explanation…</p> });
+// KaTeX loads only when someone opens an explanation. Opening one waits for this module and the
+// data together, and its fallback is the panel's own loading box, so the box never changes height
+// between "loading" and "content" (a smaller fallback was a second late shift).
+const loadExplanationPanel = () => import("@/components/ExplanationPanel");
+const ExplanationPanel = dynamic(loadExplanationPanel, { ssr: false, loading: () => <AssetPlaceholder size={TYPICAL_EXPLANATION_BOX} label="Loading explanation" /> });
 const SECONDARY_FILTER_KEYS: MultiKey[] = [
   "sessions", "components", "calculator", "subjects", "courseEras", "options", "zones", "granularLabels", "officialCodeRefs", "retrievalFacets",
 ];
@@ -2271,10 +2274,15 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
   const [explanationError, setExplanationError] = useState("");
   const explanationRequestRef = useRef(false);
   const showExplanationButton = unlocked && Boolean(question.hasExplanation) && !localPreview;
-  const toggleExplanation = async () => {
-    // React's disabled state is not synchronous; protect quota before starting the request.
+  const toggleExplanation = () => {
     if (explanationRequestRef.current || !scopeIsCurrent()) return;
     if (explanationOpen) { setExplanationOpen(false); return; }
+    void openExplanation();
+  };
+  // Also the inline "Try again": a failure keeps the panel open at its reserved height.
+  const openExplanation = async () => {
+    // React's disabled state is not synchronous; protect quota before starting the request.
+    if (explanationRequestRef.current || !scopeIsCurrent()) return;
     trackProductEvent("explanation_open", { bank: question.bankSlug, freePreview: isPreviewQuestion(question.bankSlug, question.id) });
     rememberRecentQuestion(question.bankSlug, question.id);
     if (!explanation) {
@@ -2286,7 +2294,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
       // the fetch moved every card below as an unprompted shift (most of the bank page's poor CLS).
       setExplanationOpen(true);
       try {
-        const loaded = await fetchExplanation(question.bankSlug, question.id, { free: freeAnswer, isCurrent: scopeIsCurrent });
+        const [loaded] = await Promise.all([fetchExplanation(question.bankSlug, question.id, { free: freeAnswer, isCurrent: scopeIsCurrent }), loadExplanationPanel()]);
         if (!scopeIsCurrent()) return;
         setExplanation(loaded);
       } catch (error) {
@@ -2294,7 +2302,6 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         // Only surface this known public error, not arbitrary storage/API details.
         setExplanationError(error instanceof Error && error.message === "Daily explanation limit reached. Try again tomorrow."
           ? error.message : "The explanation could not load. Try again.");
-        setExplanationOpen(false);
         return;
       } finally {
         explanationRequestRef.current = false;
@@ -2335,7 +2342,6 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
     onAnswerAssetError();
     if (!isFreePublicAssetUrl(answerAsset?.urls[0])) {
       answerRequestRef.current = null;
-      setAnswerOpen(false);
       setAnswerError("The answer could not load. Try again.");
       return;
     }
@@ -2356,9 +2362,14 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
     }).catch(() => {});
   };
 
-  const toggleAnswer = async () => {
+  const toggleAnswer = () => {
     if (!scopeIsCurrent()) return;
     if (answerOpen) { setAnswerOpen(false); return; }
+    void revealAnswer();
+  };
+  // Also the inline "Try again": a failure keeps the panel open at its reserved height.
+  const revealAnswer = async () => {
+    if (!scopeIsCurrent() || answerLoading) return;
     if (answerError && freeAnswer) {
       resetFreeAssetRecovery(question.bankSlug, [{ questionId: question.id, kind: "answer" }]);
       answerRequestRef.current = null;
@@ -2382,7 +2393,6 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         if (!scopeIsCurrent()) return;
         setAnswerError(assetFailureMessage(error, "The answer could not load. Try again."));
         setAnswerLoading(false);
-        setAnswerOpen(false);
         return;
       }
       setAnswerLoading(false);
@@ -2407,12 +2417,15 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         openZoom("image", Math.max(0, page));
       }}>{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={question.imageSizes?.[index + 1]} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
       <div className="question-actions">
-        <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && <span className="muted" role="alert">{answerError}</span>}{explanationError && <span className="muted" role="alert">{explanationError}</span>}</div>
+        <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && !answerOpen && <span className="muted" role="alert">{answerError}</span>}{explanationError && !explanationOpen && <span className="muted" role="alert">{explanationError}</span>}</div>
         <div className="source-links"><ResultBadge result={result} attempted={attempted} />{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
       </div>
       {answerOpen && answerLoading && <div className="answer-panel answer-panel-loading"><p className="answer-panel-label">Mark scheme</p>{Array.from({ length: Math.min(3, Math.max(1, question.markschemeImageCount)) }, (_, index) => <AssetPlaceholder key={index} size={question.marks === 1 ? ONE_MARK_ANSWER_BOX : TYPICAL_MARK_SCHEME_BOX} label={index === 0 ? "Loading answer" : undefined} />)}</div>}
-      {answerOpen && !answerLoading && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
-      {explanationOpen && !explanation && explanationLoading && <div className="answer-panel explanation-panel answer-panel-loading"><p className="answer-panel-label">Explanation</p><AssetPlaceholder size={TYPICAL_EXPLANATION_BOX} label="Loading explanation" /></div>}
+      {answerOpen && !answerLoading && answerError && <div className="answer-panel answer-panel-loading"><p className="answer-panel-label">Mark scheme</p><AssetPlaceholder size={question.marks === 1 ? ONE_MARK_ANSWER_BOX : TYPICAL_MARK_SCHEME_BOX}><p className="muted" role="alert">{answerError}</p><button type="button" className="answer-toggle" onClick={() => void revealAnswer()}>Try again</button></AssetPlaceholder></div>}
+      {answerOpen && !answerLoading && !answerError && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
+      {explanationOpen && !explanation && <div className="answer-panel explanation-panel answer-panel-loading"><p className="answer-panel-label">Explanation</p>{explanationLoading || !explanationError
+        ? <AssetPlaceholder size={TYPICAL_EXPLANATION_BOX} label="Loading explanation" />
+        : <AssetPlaceholder size={TYPICAL_EXPLANATION_BOX}><p className="muted" role="alert">{explanationError}</p>{explanationError.startsWith("Daily explanation limit") ? null : <button type="button" className="answer-toggle" onClick={() => void openExplanation()}>Try again</button>}</AssetPlaceholder>}</div>}
       {explanationOpen && explanation && <div className="answer-panel explanation-panel"><p className="answer-panel-label">Explanation</p><ExplanationPanel explanation={explanation} revise={notesLink} />{onGrade && !answerOpen && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
       {/* Stays open while a failed or expired link is signed again: blank pages, then the new images at the same zoom. */}
       {zoom ? <QuestionImageZoom bankSlug={question.bankSlug} questionId={question.id} label={`Question ${question.number}, enlarged`} pageWidth={zoom.pageWidth} startPage={zoom.startPage} onClose={() => setZoom(null)}

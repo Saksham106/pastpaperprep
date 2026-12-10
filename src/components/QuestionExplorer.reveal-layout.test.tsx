@@ -71,7 +71,7 @@ describe("QuestionExplorer reveal layout", () => {
     expect(within(card).getByRole("button", { name: "Hide answer" })).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("closes the loading answer panel when the answer cannot load", async () => {
+  it("keeps the answer panel open with an inline retry when the answer cannot load", async () => {
     const question = paidQuestion();
     const release = gatedFetch(question.id, "answer", true);
     render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={access} />);
@@ -80,9 +80,12 @@ describe("QuestionExplorer reveal layout", () => {
     fireEvent.click(within(card).getByRole("button", { name: "Show answer" }));
     expect(card.querySelector(".answer-panel-loading")).not.toBeNull();
     release();
-    expect(await within(card).findByRole("alert")).toBeInTheDocument();
-    expect(card.querySelector(".answer-panel")).toBeNull();
-    expect(within(card).getByRole("button", { name: "Show answer" })).toHaveAttribute("aria-expanded", "false");
+    const alert = await within(card).findByRole("alert");
+    // Same reserved box, now holding the error and its retry: a delayed failure moves nothing.
+    expect(alert.closest(".answer-panel-loading .asset-placeholder")).not.toBeNull();
+    expect(card.querySelectorAll(".answer-panel")).toHaveLength(1);
+    expect(within(card).getByRole("button", { name: "Hide answer" })).toHaveAttribute("aria-expanded", "true");
+    expect(within(card).getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 
   it("opens the explanation panel on the tap with a loading box", async () => {
@@ -100,7 +103,7 @@ describe("QuestionExplorer reveal layout", () => {
     expect(card.querySelector(".answer-panel-loading")).toBeNull();
   });
 
-  it("closes the loading explanation panel when the explanation cannot load", async () => {
+  it("keeps the explanation panel open with an inline retry when the explanation cannot load", async () => {
     const question = paidQuestion();
     const release = gatedFetch(question.id, "explanation", true);
     render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={access} />);
@@ -109,8 +112,9 @@ describe("QuestionExplorer reveal layout", () => {
     fireEvent.click(within(card).getByRole("button", { name: "Explanation" }));
     await waitFor(() => expect(card.querySelector(".explanation-panel")).not.toBeNull());
     release();
-    expect(await screen.findByText("The explanation could not load. Try again.")).toBeInTheDocument();
-    expect(card.querySelector(".explanation-panel")).toBeNull();
-    expect(within(card).getByRole("button", { name: "Explanation" })).toHaveAttribute("aria-expanded", "false");
+    const alert = await within(card).findByText("The explanation could not load. Try again.");
+    expect(alert.closest(".explanation-panel .asset-placeholder")).not.toBeNull();
+    expect(within(card).getByRole("button", { name: "Hide explanation" })).toHaveAttribute("aria-expanded", "true");
+    expect(within(card).getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 });

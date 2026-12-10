@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useState, type ReactEventHandler } from "react";
+import { useEffect, useState, type ReactEventHandler, type ReactNode } from "react";
 import { assetHost } from "@/lib/asset-host";
 import type { BankSlug } from "@/lib/banks";
 import { isImageSize, type ImageSize } from "@/lib/image-sizes";
@@ -19,8 +19,10 @@ export function questionImageBox(size: ImageSize | null | undefined): ImageSize 
 }
 
 /** A loading box exactly the shape of the image that replaces it. */
-export function AssetPlaceholder({ size, label }: { size?: ImageSize | null; label?: string }) {
+export function AssetPlaceholder({ size, label, children }: { size?: ImageSize | null; label?: string; children?: ReactNode }) {
   const [width, height] = questionImageBox(size);
+  // With children (an error and its retry), the box keeps its reserved shape and shows them instead.
+  if (children) return <div className="asset-placeholder" style={{ aspectRatio: `${width} / ${height}` }}>{children}</div>;
   return <div className="asset-placeholder" style={{ aspectRatio: `${width} / ${height}` }} {...(label ? { role: "status" } : { "aria-hidden": true })}>
     {label ? <><span className="placeholder-shimmer" aria-hidden="true" /><span className="placeholder-bars" aria-hidden="true"><i /><i /><i /><i /></span><span className="sr-only">{label}</span></> : null}
   </div>;
