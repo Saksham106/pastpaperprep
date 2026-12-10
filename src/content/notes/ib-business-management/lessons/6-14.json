@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.14",
+  "slug": "simple-linear-regression",
+  "title": "Simple linear regression (HL)",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "A [[scatter-diagram|scatter diagram]] plots pairs of values to show whether two variables are related. [[simple-linear-regression|Simple linear regression]] finds the [[line-of-best-fit|line of best fit]], which shows the [[correlation|correlation]] and lets a business forecast one variable from the other. Forecasts inside the data are safer than [[extrapolation|extrapolation]] beyond it, and correlation never proves cause.",
+  "goals": [
+    {
+      "text": "Choose the independent and dependent variables and read a scatter diagram.",
+      "bullets": [
+        "T.REG.1"
+      ]
+    },
+    {
+      "text": "Draw a line of best fit through the mean point, and use a regression line to forecast.",
+      "bullets": [
+        "T.REG.1"
+      ]
+    },
+    {
+      "text": "Comment on correlation by its direction and strength, and explain why it doesn't prove cause.",
+      "bullets": [
+        "T.REG.2"
+      ]
+    },
+    {
+      "text": "Tell interpolation from extrapolation and judge how reliable a forecast is.",
+      "bullets": [
+        "T.REG.2"
+      ]
+    },
+    {
+      "text": "Weigh the benefits and limits of regression when a business uses it to decide.",
+      "bullets": [
+        "T.REG.1",
+        "T.REG.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.3",
+    "6.6"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "scatter graph",
+    "line of best fit",
+    "correlation business management",
+    "extrapolation forecast",
+    "regression analysis IB business",
+    "independent and dependent variable"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-laundry-trend",
+      "prompt": "A laundry service had 480 customers a week in 2022 and 600 a week in 2025. Using the average change per year, forecast its weekly customers for 2027.",
+      "hint": "Find the average yearly change first, then count the years from 2025 to 2027.",
+      "answer": {
+        "value": 680,
+        "tolerance": 0
+      },
+      "explain": "Average change $= (600 - 480) \\div 3 = 40$ customers a year, so 2027 is $600 + 2 \\times 40 = 680$. Dividing by 4, the number of years listed, gives 30 a year and 660. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "600 + (2027 - 2025)*Rational(600 - 480, 2025 - 2022)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-food-truck-mean",
+      "prompt": "A food truck sold 46, 52, 38, 61 and 43 meals on five days. What is the mean number of meals sold per day?",
+      "hint": "Add the values, then divide by how many there are.",
+      "answer": {
+        "value": 48,
+        "tolerance": 0
+      },
+      "explain": "The total is $46 + 52 + 38 + 61 + 43 = 240$ meals, and $240 \\div 5 = 48$ meals a day. The middle value in order, 46, is the median, not the mean. Revise it in {{lesson:6.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Rational(46 + 52 + 38 + 61 + 43, 5)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "scatter",
+      "heading": "Scatter diagrams and drawing a line of best fit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Torrin Outdoor, a privately held company in Country K, sells camping gear online. Does spending more on adverts bring in more sales revenue, and how much more?"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r|r|r|r|r|r|r} \\text{Month} & \\text{Jan} & \\text{Feb} & \\text{Mar} & \\text{Apr} & \\text{May} & \\text{Jun} & \\text{Jul} & \\text{Aug} \\\\ \\hline \\text{Advertising spend (\\$000)} & 3 & 2 & 4 & 5 & 7 & 9 & 6 & 4 \\\\ \\text{Sales revenue (\\$000)} & 37 & 29 & 42 & 52 & 63 & 70 & 60 & 47 \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "scatter diagram",
+          "statement": "A graph that plots each pair of values for two variables as a dot, to show whether and how the two variables are related.",
+          "plain": "Dots on a graph that show whether two things move together."
+        },
+        {
+          "type": "text",
+          "text": "First decide which variable is which. The independent variable is the one thought to influence the other (Torrin's advertising spend) and goes on the horizontal axis. The dependent variable is the one to predict (sales revenue) and goes on the vertical axis."
+        },
+        {
+          "type": "text",
+          "text": "Label both axes with units and plot one dot per month. Don't join the dots."
+        },
+        {
+          "type": "figure",
+          "id": "6-14-torrin-scatter",
+          "alt": "Scatter diagram of Torrin Outdoor's monthly sales revenue against its monthly advertising spend for eight months. Horizontal axis: advertising spend in thousands of dollars per month, numbered 0 to 10 every 2. Vertical axis: sales revenue in thousands of dollars per month, numbered 0 to 80 every 20. Eight dots: (2, 29), (3, 37), (4, 42), (4, 47), (5, 52), (6, 60), (7, 63) and (9, 70). A straight line labelled line of best fit rises from (2, 32) to (9, 74), with the dots close to it on both sides.",
+          "caption": "Each dot is one month. The dots rise from left to right, so higher spending goes with higher revenue."
+        },
+        {
+          "type": "definition",
+          "term": "line of best fit",
+          "statement": "A single straight line drawn through the points of a scatter diagram so that it follows their general pattern, with the points spread about evenly on either side. It is used to estimate one variable from the other.",
+          "plain": "The one straight line that sums up the dots."
+        },
+        {
+          "type": "text",
+          "text": "To draw one by eye: 1. Calculate the mean point: the [[mean|mean]] of the $x$ values and the mean of the $y$ values. 2. Plot it. 3. Draw a straight ruled line through it, with about as many dots above the line as below, across the range of the data."
+        },
+        {
+          "type": "example",
+          "id": "ex-torrin-mean-point",
+          "question": "Using Torrin's table, calculate the mean point of the data. [2]",
+          "steps": [
+            "Mean advertising spend: $(3 + 2 + 4 + 5 + 7 + 9 + 6 + 4) \\div 8 = 40 \\div 8 = 5$, so $\\$5{,}000$.",
+            "Mean sales revenue: $(37 + 29 + 42 + 52 + 63 + 70 + 60 + 47) \\div 8 = 400 \\div 8 = 50$, so $\\$50{,}000$.",
+            "Write it as (mean spend, mean revenue), in the order of the axes."
+          ],
+          "answer": "$(\\bar{x}, \\bar{y}) = (5, 50)$",
+          "video": null,
+          "verify": {
+            "kind": "point",
+            "truth": "(Rational(3 + 2 + 4 + 5 + 7 + 9 + 6 + 4, 8), Rational(37 + 29 + 42 + 52 + 63 + 70 + 60 + 47, 8))"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "simple linear regression",
+          "statement": "A statistical method that finds the straight line that best fits pairs of data for two variables, so the dependent variable can be estimated or forecast from the independent variable.",
+          "plain": "Using past pairs of figures to find a line that predicts one figure from the other."
+        },
+        {
+          "type": "text",
+          "text": "A spreadsheet calculates the regression line exactly, and it too passes through the mean point. For Torrin it is $y = 20 + 6x$, with $x$ the advertising spend and $y$ the sales revenue, both in $\\$000$ a month."
+        },
+        {
+          "type": "text",
+          "text": "The gradient, 6, means each extra $\\$1{,}000$ of adverts goes with $\\$6{,}000$ more revenue on average. Torrin never spent nothing on adverts, so don't read the 20 as revenue with no advertising."
+        },
+        {
+          "type": "example",
+          "id": "ex-torrin-predict",
+          "question": "Using the line $y = 20 + 6x$, calculate Torrin's forecast sales revenue for a month in which it spends $\\$6{,}500$ on advertising. [2]",
+          "steps": [
+            "Both variables are in $\\$000$, so $x = 6.5$.",
+            "$y = 20 + 6 \\times 6.5 = 20 + 39 = 59$.",
+            "Put the scale back: 59 thousand dollars. On the figure, the line at 6.5 is just under 60."
+          ],
+          "answer": "$\\text{Forecast sales revenue} = \\$59{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(20 + 6*Rational(65, 10))*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-torrin-regression",
+          "question": "Explain how Torrin could use simple linear regression to forecast its sales revenue. [2]",
+          "steps": [
+            "One mark shows what regression does; the other applies it, naming Torrin's independent and dependent variables."
+          ],
+          "answer": "Simple linear regression finds the straight line that best fits past pairs of figures, so one variable can be predicted from the other. [1] Torrin would use its monthly advertising spend as the independent variable and its monthly sales revenue as the dependent variable, then read the line at a planned spend, such as 6,500 dollars, to forecast revenue of 59,000 dollars. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "regression fits a line to past pairs; advertising spend is the independent variable, sales revenue the dependent variable; read the line at a planned spend",
+            "requires": [
+              "best fits",
+              "advertising spend as the independent variable",
+              "sales revenue as the dependent variable",
+              "6,500 dollars",
+              "59,000 dollars"
+            ],
+            "forbids": [
+              "sales revenue as the independent variable",
+              "advertising spend as the dependent variable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-repair-mean-point",
+          "prompt": "A phone-repair chain records staff hours and repairs at five branches. $\\begin{array}{l|r|r|r|r|r} \\text{Branch} & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{E} \\\\ \\hline \\text{Staff hours per week} & 100 & 60 & 120 & 80 & 95 \\\\ \\text{Repairs per week} & 210 & 140 & 260 & 170 & 200 \\end{array}$ Which point must its line of best fit pass through?",
+          "hint": "Work out the average of each row, and keep the axes in order.",
+          "options": [
+            {
+              "text": "$(91, 196)$",
+              "correct": true
+            },
+            {
+              "text": "$(95, 200)$",
+              "correct": false
+            },
+            {
+              "text": "$(196, 91)$",
+              "correct": false
+            },
+            {
+              "text": "$(113.75, 245)$",
+              "correct": false
+            }
+          ],
+          "explain": "Mean hours $= 455 \\div 5 = 91$ and mean repairs $= 980 \\div 5 = 196$, so the mean point is $(91, 196)$. $(95, 200)$ uses the middle values (medians), $(196, 91)$ swaps the axes, and $(113.75, 245)$ divides by 4 instead of 5.",
+          "verify": {
+            "kind": "point",
+            "truth": "(Rational(100 + 60 + 120 + 80 + 95, 5), Rational(210 + 140 + 260 + 170 + 200, 5))"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-taxi-axes",
+          "prompt": "A taxi firm thinks its bookings each night depend on that evening's rainfall. How should it set up the axes of a scatter diagram?",
+          "hint": "Decide which variable is thought to influence the other.",
+          "options": [
+            {
+              "text": "rainfall on the horizontal axis, bookings on the vertical axis",
+              "correct": true
+            },
+            {
+              "text": "bookings on the horizontal axis, rainfall on the vertical axis",
+              "correct": false
+            },
+            {
+              "text": "the date on the horizontal axis, bookings on the vertical axis",
+              "correct": false
+            },
+            {
+              "text": "either variable on either axis, as long as both are labelled",
+              "correct": false
+            }
+          ],
+          "explain": "Rainfall is thought to drive bookings, so it is the independent variable and goes across; bookings, the variable to predict, go up. Plotting against the date gives a time-series graph, which can't show the link with rain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rainfall on the horizontal axis, bookings on the vertical axis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "heading": "Correlation: direction and strength",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Corran Bakeries has eight branches. Before opening a ninth, its owner plots each branch's daily coffee sales against the number of rival coffee shops within 1 km."
+        },
+        {
+          "type": "definition",
+          "term": "correlation",
+          "statement": "The relationship between two variables, described by its direction (positive or negative) and its strength (how closely the points follow a straight line). Correlation alone does not prove that one variable causes the other.",
+          "plain": "How closely two things move together, and which way."
+        },
+        {
+          "type": "text",
+          "text": "Direction. Positive: as one variable rises, the other tends to rise, and the line slopes up. Negative: as one rises, the other tends to fall, and the line slopes down. None: no pattern."
+        },
+        {
+          "type": "text",
+          "text": "Strength. Strong: the dots lie close to the line of best fit. Weak: they are widely spread, so the line predicts less well."
+        },
+        {
+          "type": "figure",
+          "id": "6-14-corran-negative",
+          "alt": "Scatter diagram of daily coffee sales against the number of rival coffee shops within 1 km, for Corran Bakeries' eight branches. Horizontal axis: rival coffee shops within 1 km, numbered 0 to 8 every 2. Vertical axis: coffee sold in cups per day, numbered 0 to 400 every 100. Eight dots: (0, 320), (1, 315), (2, 230), (3, 255), (3, 210), (5, 150), (6, 160) and (8, 80). A straight line labelled line of best fit falls from (0, 320) to (8, 80), with every dot close to it.",
+          "caption": "Branches with more rivals nearby sell fewer cups of coffee."
+        },
+        {
+          "type": "mistake",
+          "text": "Judging strength by the slope. A steep line can have dots scattered far from it, and a gentle one can have every dot on it. Strength is how close the dots lie to the line."
+        },
+        {
+          "type": "example",
+          "id": "ex-comment-corran",
+          "question": "Comment on the correlation shown in Corran's scatter diagram. [2]",
+          "steps": [
+            "First mark: name the direction. The line slopes down, so it is negative.",
+            "Second mark: develop it in context. Judge the strength from how close the dots are to the line, use the figure's values, and say what it means for Corran."
+          ],
+          "answer": "There is a strong negative correlation between the number of rival coffee shops and Corran's coffee sales. [1] Branches with more rivals sell fewer cups: the branch with no rival sells 320 cups a day and the branch with 8 rivals sells 80, and all eight dots lie close to the line of best fit, so a ninth branch in a street full of rivals may sell few cups. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strong negative correlation; more rivals, fewer cups (320 with none, 80 with 8); dots close to the line",
+            "requires": [
+              "strong negative correlation",
+              "fewer cups",
+              "320",
+              "80",
+              "close to the line"
+            ],
+            "forbids": [
+              "positive correlation",
+              "weak negative",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Correlation is not causation. Rivals may take Corran's customers, but if its branches with many rivals are also its newest and smallest, size and age could explain the lower sales instead."
+        },
+        {
+          "type": "text",
+          "text": "The cause can also run the other way, and with few points a pattern can appear by chance. So say the variables are linked, then name what else could explain the link."
+        },
+        {
+          "type": "figure",
+          "id": "6-14-agency-weak",
+          "alt": "Scatter diagram of placements per month against training hours per month for ten consultants at Brightway Recruitment. Horizontal axis: training in hours per month, numbered 0 to 12.5 every 2.5. Vertical axis: placements per month, numbered 0 to 15 every 5. Ten dots: (2, 8), (3, 11), (4, 8), (5, 6), (6, 11), (7, 11), (8, 4), (9, 5), (11, 14) and (12, 13). A straight line labelled line of best fit rises gently from about (2, 7.6) to about (12, 10.8). Many dots lie well above or below the line."
+        },
+        {
+          "type": "check",
+          "id": "check-comment-brightway",
+          "prompt": "Brightway Recruitment plots each consultant's training hours against last month's placements (figure above). Which comment on the correlation shown earns both marks [2]?",
+          "hint": "A 2-mark comment needs the direction and then something that develops it from the figure.",
+          "options": [
+            {
+              "text": "Weak positive correlation: placements tend to rise with training, but many dots lie far from the line, such as 8 hours with 4 placements.",
+              "correct": true
+            },
+            {
+              "text": "Positive correlation: the line of best fit slopes upwards from left to right, so the two variables tend to rise together.",
+              "correct": false
+            },
+            {
+              "text": "Strong positive correlation: the consultant with 11 hours made 14 placements, so extra training causes extra placements.",
+              "correct": false
+            },
+            {
+              "text": "Weak negative correlation: the consultants with 8 and 9 hours made the fewest placements, well below the line.",
+              "correct": false
+            }
+          ],
+          "explain": "The line slopes up but the dots are widely spread: weak positive. The second option gives only the direction (1 mark), the third calls it strong and claims cause from one dot, and the fourth reads the direction from two low dots.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Weak positive correlation: placements tend to rise with training, but many dots lie far from the line, such as 8 hours with 4 placements."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sunglasses-flaw",
+          "prompt": "A seaside sunglasses shop finds a strong positive correlation between its monthly sales and those of the ice-cream kiosk next door. The owner plans to pay the kiosk to open longer, to raise sunglasses sales. What is the main flaw?",
+          "hint": "Ask what else changes from month to month in a seaside town.",
+          "options": [
+            {
+              "text": "The correlation could come from a third factor, summer visitors and sunshine, lifting each shop.",
+              "correct": true
+            },
+            {
+              "text": "Nothing: the correlation is strong, so longer kiosk hours will lift sunglasses sales.",
+              "correct": false
+            },
+            {
+              "text": "The correlation is positive, so it is the shop's sales that lift the kiosk's sales.",
+              "correct": false
+            },
+            {
+              "text": "A positive correlation should have a line of best fit through the origin, so the data are faulty.",
+              "correct": false
+            }
+          ],
+          "explain": "Visitors and sunshine lift both shops, so a longer kiosk day may add no sunglasses sales. The second option treats correlation as proof of cause; the third does too, just reversed. A line of best fit need not pass through the origin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The correlation could come from a third factor, summer visitors and sunshine, lifting each shop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "extrapolation",
+      "heading": "Forecasting: interpolation and extrapolation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For a summer launch, Torrin wants to spend $\\$12{,}000$ a month on adverts. Its data only run from $\\$2{,}000$ to $\\$9{,}000$."
+        },
+        {
+          "type": "text",
+          "text": "Predicting inside the range of the data is interpolation, like the forecast at $\\$6{,}500$. The line was fitted to dots on both sides of that value, so it is the safer kind of forecast."
+        },
+        {
+          "type": "definition",
+          "term": "extrapolation",
+          "statement": "Extending a trend or line of best fit beyond the range of the data collected, to forecast values that have not been observed. It assumes the past relationship carries on, so it becomes less reliable the further it goes.",
+          "plain": "Stretching the line past the last known data to guess what happens there."
+        },
+        {
+          "type": "figure",
+          "id": "6-14-torrin-extrapolate",
+          "alt": "Scatter diagram of Torrin Outdoor's monthly sales revenue against its monthly advertising spend, with the line of best fit extended. Horizontal axis: advertising spend in thousands of dollars per month, numbered 0 to 12.5 every 2.5. Vertical axis: sales revenue in thousands of dollars per month, numbered 0 to 100 every 20. Eight dots: (2, 29), (3, 37), (4, 42), (4, 47), (5, 52), (6, 60), (7, 63) and (9, 70). A solid line labelled line of best fit rises from (2, 32) to (9, 74), then continues as a dashed line to a circled point labelled predicted (12, 92). Dotted lines run from that point down to 12 on the horizontal axis and across to 92 on the vertical axis.",
+          "caption": "The dashed part of the line lies beyond Torrin's data, so the forecast of 92 rests on the pattern carrying on."
+        },
+        {
+          "type": "text",
+          "text": "Using the line at a spend of 12 (in $\\$000$): $y = 20 + 6 \\times 12 = 92$, a forecast of $\\$92{,}000$. But 12 is above the highest spend in the data, 9, so this is extrapolation."
+        },
+        {
+          "type": "text",
+          "text": "Why extrapolation can mislead. 1. The relationship may change: once most likely buyers have seen the adverts, each extra 1,000 dollars may add less. 2. Prices, rivals and the season change too. 3. The further beyond the data, the more room for both."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-torrin-risk",
+          "question": "Explain one reason why Torrin's forecast of $\\$92{,}000$ may be unreliable. [2]",
+          "steps": [
+            "Name the reason, then link it to Torrin's numbers and say what could happen to revenue."
+          ],
+          "answer": "The forecast is an extrapolation: 12,000 dollars is beyond the highest spend in Torrin's data, 9,000 dollars, so the line has never been tested there. [1] Extra adverts may reach people who have already seen Torrin's adverts, so each extra 1,000 dollars may add less than 6,000 dollars of revenue, and actual revenue may fall short of 92,000 dollars. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extrapolation beyond the highest spend of 9,000 dollars; extra adverts may add less than 6,000 dollars each, so revenue may fall short of 92,000 dollars",
+            "requires": [
+              "extrapolation",
+              "beyond",
+              "9,000 dollars",
+              "less than 6,000 dollars",
+              "fall short"
+            ],
+            "forbids": [
+              "within the range",
+              "more reliable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fenwick-fuel",
+          "prompt": "Fenwick Couriers recorded its van fleet's monthly distance and fuel cost. $\\begin{array}{l|r|r|r|r|r} \\text{Distance (km)} & 2{,}000 & 3{,}000 & 3{,}500 & 5{,}000 & 6{,}000 \\\\ \\hline \\text{Fuel cost (\\$)} & 1{,}020 & 1{,}520 & 1{,}780 & 2{,}360 & 2{,}620 \\end{array}$ Its spreadsheet gives the line: fuel cost $= 300 + 0.4 \\times$ distance. Forecast the fuel cost, in dollars, for a month of 4,500 km.",
+          "hint": "Substitute the distance into the line rather than reading between two columns.",
+          "answer": {
+            "value": 2100,
+            "tolerance": 0
+          },
+          "explain": "$300 + 0.4 \\times 4{,}500 = 300 + 1{,}800 = \\$2{,}100$, an interpolation. Forgetting the 300 gives $\\$1{,}800$; averaging the 3,500 and 5,000 km columns gives $\\$2{,}070$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "300 + Rational(4, 10)*4500",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fenwick-reliability",
+          "prompt": "Fenwick also forecasts the fuel cost for a month of 9,000 km, using the same line. The correlation in its data is strong. Which statement about its 4,500 km and 9,000 km forecasts is correct?",
+          "hint": "Compare each distance with the range in the table.",
+          "options": [
+            {
+              "text": "The 9,000 km forecast is less reliable because it lies beyond the recorded data.",
+              "correct": true
+            },
+            {
+              "text": "Both forecasts are equally reliable because they come from the same line.",
+              "correct": false
+            },
+            {
+              "text": "The 4,500 km forecast is less reliable because no month had exactly that distance.",
+              "correct": false
+            },
+            {
+              "text": "The 9,000 km forecast is reliable because the correlation in the data is strong.",
+              "correct": false
+            }
+          ],
+          "explain": "Fenwick recorded 2,000 to 6,000 km, so 4,500 km is interpolation and 9,000 km is extrapolation. A strong correlation inside the range says nothing about whether the pattern continues outside it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The 9,000 km forecast is less reliable because it lies beyond the recorded data."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-torrin-target-spend",
+          "prompt": "Torrin's target for September is sales revenue of $\\$71{,}000$. Using $y = 20 + 6x$ (both in $\\$000$), how much should it spend on advertising? Give your answer in $\\$000$.",
+          "hint": "Put the target in for y and work backwards to x.",
+          "answer": {
+            "value": 8.5,
+            "tolerance": 0.05
+          },
+          "explain": "$71 = 20 + 6x$, so $6x = 51$ and $x = 8.5$: $\\$8{,}500$. Dividing 71 by 6 without taking off the 20 gives about 11.8.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(71 - 20, 6)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Regression turns past data into a forecast. In an answer, weigh what it adds against what it leaves out."
+        },
+        {
+          "type": "text",
+          "text": "1. Evidence, not a guess. The line uses every data point, while an average change uses only the first and last ({{lesson:4.3}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Size of the effect. The gradient puts a number on the link, such as $\\$6{,}000$ of revenue per extra $\\$1{,}000$ of adverts, which helps set a budget."
+        },
+        {
+          "type": "text",
+          "text": "3. Correlation, not cause. One independent variable ignores everything else that moves sales: price, the season, a rival's offer."
+        },
+        {
+          "type": "text",
+          "text": "4. The data. Few points, unusual months and old conditions weaken the line, and extrapolation beyond the data adds risk."
+        },
+        {
+          "type": "text",
+          "text": "5. Shape. Not every relationship is a straight line, and a straight line forced onto a curve misleads, mostly at the ends."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. [[sales-forecasting|Sales forecasting]] ({{lesson:4.3}}) uses the line's forecast; [[market-research|market research]] ({{lesson:4.4}}) collects the data; [[descriptive-statistics|descriptive statistics]] ({{lesson:6.6}}) summarize it. Key concept: change, since the line assumes the past relationship holds."
+        },
+        {
+          "type": "example",
+          "id": "ex-kinloch-adv-disadv",
+          "question": "Kinloch Garden Centre, a privately held company, has data for 60 weekends showing a strong negative correlation between weekend rainfall and plant sales. It plans to use its line of best fit and the weather forecast to decide how many staff to roster each weekend. Explain one advantage and one disadvantage for Kinloch of using simple linear regression in this way. [4]",
+          "steps": [
+            "2 + 2: identify each side, then develop it with Kinloch's case.",
+            "Advantage: evidence-based rosters. Disadvantage: rainfall is only one influence, and the forecast it relies on can be wrong."
+          ],
+          "answer": "Advantage. The line is fitted to 60 weekends of Kinloch's own data with a strong negative correlation, so managers can roster fewer staff when heavy rain is forecast instead of guessing. [1] This cuts wage costs on quiet wet weekends while keeping enough staff on dry, busy ones. [1] Disadvantage. Rainfall is not the only influence on Kinloch's sales: a bank holiday or a rival's plant sale can change sales, and the weather forecast itself can be wrong. [1] A roster built only on the line may leave Kinloch short of staff on a busy weekend, with long queues and lost sales. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: 60 weekends of data with strong negative correlation lets Kinloch roster fewer staff on wet weekends and cut wage costs; disadvantage: rainfall is not the only influence and the weather forecast can be wrong, so understaffing loses sales",
+            "requires": [
+              "60 weekends",
+              "strong negative correlation",
+              "fewer staff",
+              "wage costs",
+              "not the only influence",
+              "weather forecast itself can be wrong",
+              "lost sales"
+            ],
+            "forbids": [
+              "positive correlation",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quillan-explain-regression",
+          "prompt": "Garrick Snack Bars runs 14 snack bars in train stations. To forecast weekly sales at a planned new bar, it used simple linear regression on data from its existing bars: each bar's weekly sales and the number of passengers using its station per day. Which answer to \"Explain how Garrick used simple linear regression\" [2] earns both marks?",
+          "hint": "Check each answer for what regression does, then for how it is applied to Garrick's two variables.",
+          "options": [
+            {
+              "text": "Garrick fitted a line to its bars' data, with daily station passengers as the independent variable and weekly sales as the dependent variable, then read the new bar's sales off the line.",
+              "correct": true
+            },
+            {
+              "text": "Garrick fitted a line to its bars' data, with weekly sales as the independent variable and daily station passengers as the dependent variable, then read the new bar's sales off the line.",
+              "correct": false
+            },
+            {
+              "text": "Garrick plotted each bar's weekly sales against its daily station passengers, drew a line through the points and read the new bar's sales off the line.",
+              "correct": false
+            },
+            {
+              "text": "Garrick used the independent variable to forecast the dependent variable, by reading a line of best fit drawn through its past data.",
+              "correct": false
+            }
+          ],
+          "explain": "Passengers are thought to drive sales, so passengers are the independent variable and sales, the figure to forecast, the dependent one; the first answer says so and applies it. The second swaps them. The third applies the method but never uses the terms independent and dependent variable, which a recent mark scheme required for full marks. The fourth uses the terms without linking them to Garrick's variables, so it earns only the understanding mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Garrick fitted a line to its bars' data, with daily station passengers as the independent variable and weekly sales as the dependent variable, then read the new bar's sales off the line."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-torrin-more-data",
+          "prompt": "Torrin's manager wants a more reliable forecast for a month with $\\$12{,}000$ of advertising (the dashed part of the figure in the previous section). Which extra data would help most?",
+          "hint": "Think about where on the horizontal axis the forecast sits compared with the dots.",
+          "options": [
+            {
+              "text": "months in which Torrin spent more than 9,000 dollars on advertising",
+              "correct": true
+            },
+            {
+              "text": "more months in which Torrin spent between 4,000 and 6,000 dollars",
+              "correct": false
+            },
+            {
+              "text": "the same eight months, plotted again with the axes swapped",
+              "correct": false
+            },
+            {
+              "text": "a line drawn by eye through the mean point, to check the spreadsheet",
+              "correct": false
+            }
+          ],
+          "explain": "No data lie beyond 9,000 dollars, so months with higher spends would test whether the pattern carries on. More months between 4,000 and 6,000 dollars add data where the line is already supported; swapping axes or redrawing by eye reuses the same eight points.",
+          "verify": {
+            "kind": "choice",
+            "truth": "months in which Torrin spent more than 9,000 dollars on advertising"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered} y = a + bx \\\\ x\\text{: independent variable; } y\\text{: dependent variable (forecast)} \\\\ b\\text{: gradient, the change in } y \\text{ per one-unit rise in } x\\text{; } a\\text{: value of } y \\text{ when } x = 0 \\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Correlation: positive (both rise together), negative (one rises as the other falls) or none. It is strong when the dots lie close to the line of best fit and weak when they are widely spread; a steep line is not a sign of strength. Correlation does not prove that one variable causes the other."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interpolation forecasts inside the range of the data. Extrapolation forecasts outside it and is less reliable the further it goes, because it assumes the relationship carries on."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered} \\text{mean point} = (\\bar{x}, \\bar{y}) = \\left(\\frac{\\Sigma x}{n}, \\frac{\\Sigma y}{n}\\right) \\\\ n\\text{: number of pairs; draw the line of best fit through it} \\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: scatter diagram. Independent variable on the horizontal axis and dependent variable on the vertical axis, both labelled with units; one dot per pair of values, never joined; a straight line of best fit through the mean point with about as many dots above it as below."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the variable to predict on the horizontal axis. The independent variable goes across, the dependent variable up.",
+    "Joining the dots or forcing the line through the origin. A line of best fit is one straight line through the mean point, with dots on both sides.",
+    "Writing only \"positive correlation\" for a 2-mark comment. Add the strength, from how close the dots lie to the line, and the case's figures.",
+    "Saying the data prove one variable causes the other. Say they are linked, then name a third factor that could explain both.",
+    "Dropping the scale. If the line is in thousands of dollars, 59 means 59,000 dollars; mark schemes can withhold the answer mark for money without its dollar sign or scale."
+  ],
+  "examTips": [
+    "\"Comment on the correlation\" [2] on Paper 2: one mark for the direction; the second for developing it in context, such as its strength (how far the dots lie from the line) and what it means for the business.",
+    "\"Explain how the business used simple linear regression\" [2]: use the terms independent variable and dependent variable, each linked to the case's variables. A recent mark scheme withheld full marks without both.",
+    "Forecast from a given line: show the line with your value substituted, give the answer with its dollar sign and scale, and say whether it is interpolation or extrapolation. Technique: {{lesson:7.3}}."
+  ],
+  "readingMinutes": 28
+}

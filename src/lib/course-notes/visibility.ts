@@ -1,6 +1,7 @@
 // Light visibility check for site chrome. Reads each course.json only, so the layout never bundles lesson content.
 // Keep this list in step with registry.ts (a test checks it).
 import ibBiologyJson from "@/content/notes/ib-biology/course.json";
+import ibBusinessManagementJson from "@/content/notes/ib-business-management/course.json";
 import ibChemistryJson from "@/content/notes/ib-chemistry/course.json";
 import ibComputerScienceJson from "@/content/notes/ib-computer-science/course.json";
 import ibEconomicsJson from "@/content/notes/ib-economics/course.json";
@@ -13,7 +14,7 @@ import igcseMaths0580Json from "@/content/notes/igcse-maths-0580/course.json";
 import igcsePhysics0625Json from "@/content/notes/igcse-physics-0625/course.json";
 
 /** Every course's slug and publish flag (the JSON objects themselves, so tests can flip `published`). */
-export const COURSE_FLAGS: readonly { slug: string; published: boolean }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json];
+export const COURSE_FLAGS: readonly { slug: string; published: boolean }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json, ibBusinessManagementJson];
 
 /** The IB Maths AA notes, linked from the footer and the IB hub. */
 export const NOTES_INDEX_HREF = `/revision-notes/${ibMathAaJson.slug}`;
@@ -38,6 +39,9 @@ export const IB_ECONOMICS_NOTES_HREF = `/revision-notes/${ibEconomicsJson.slug}`
 
 /** The IB Computer Science notes, linked from the footer and the IB hub. */
 export const IB_COMPUTER_SCIENCE_NOTES_HREF = `/revision-notes/${ibComputerScienceJson.slug}`;
+
+/** The IB Business Management notes, linked from the footer and the IB hub. */
+export const IB_BUSINESS_MANAGEMENT_NOTES_HREF = `/revision-notes/${ibBusinessManagementJson.slug}`;
 
 /** The IGCSE Physics 0625 notes, linked from the footer and the Cambridge IGCSE hub. */
 export const IGCSE_PHYSICS_NOTES_HREF = `/revision-notes/${igcsePhysics0625Json.slug}`;
@@ -80,6 +84,9 @@ export const ibEconomicsNotesVisible = (): boolean => courseNotesVisible(ibEcono
 /** True once the IB Computer Science course is visible (the footer and IB hub link to it). */
 export const ibComputerScienceNotesVisible = (): boolean => courseNotesVisible(ibComputerScienceJson.slug);
 
+/** True once the IB Business Management course is visible (the footer and IB hub link to it). */
+export const ibBusinessManagementNotesVisible = (): boolean => courseNotesVisible(ibBusinessManagementJson.slug);
+
 /** True once the IGCSE Physics 0625 course is visible (the footer and Cambridge IGCSE hub link to it). */
 export const igcsePhysicsNotesVisible = (): boolean => courseNotesVisible(igcsePhysics0625Json.slug);
 
@@ -91,7 +98,7 @@ export const igcseBiologyNotesVisible = (): boolean => courseNotesVisible(igcseB
 /** The header's Notes link: shown once any course is visible. */
 export const notesNavVisible = (): boolean => COURSE_FLAGS.some((course) => isVisibleWhen(course.published));
 
-const COURSE_BANKS: readonly { slug: string; published: boolean; banks: Record<string, string> }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json];
+const COURSE_BANKS: readonly { slug: string; published: boolean; banks: Record<string, string> }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json, ibBusinessManagementJson];
 
 /** The visible notes course for a bank (`/revision-notes/<course>`), or null. Light: reads course.json only. */
 export const notesHrefForBank = (bankSlug: string): string | null => {

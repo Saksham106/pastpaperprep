@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.10",
+  "slug": "critical-path-analysis",
+  "title": "Critical path analysis (HL)",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "A project's activities can be drawn as a network. A forward pass gives each [[earliest-start-time|earliest start time]] and a backward pass each [[latest-finish-time|latest finish time]]. The activities with no spare time form the [[critical-path|critical path]], which sets the project's minimum duration, and [[total-float|total float]] and [[free-float|free float]] show how far the others can slip.",
+  "goals": [
+    {
+      "text": "Read a critical path diagram: what each node, arrow and number shows.",
+      "bullets": [
+        "T.CPA.1"
+      ]
+    },
+    {
+      "text": "Complete a diagram's earliest start times with a forward pass and its latest finish times with a backward pass.",
+      "bullets": [
+        "T.CPA.1"
+      ]
+    },
+    {
+      "text": "Identify the critical path and the project's minimum duration, and avoid the trap of an activity between two critical nodes.",
+      "bullets": [
+        "T.CPA.2"
+      ]
+    },
+    {
+      "text": "Calculate total float and free float, and work out whether a delay to an activity delays the whole project.",
+      "bullets": [
+        "T.CPA.3"
+      ]
+    },
+    {
+      "text": "Use CPA results, with their limits, to discuss a project decision.",
+      "bullets": [
+        "T.CPA.1",
+        "T.CPA.2",
+        "T.CPA.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "6.9"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "CPA network",
+    "critical path diagram",
+    "total float formula",
+    "free float vs total float",
+    "earliest start time latest finish time",
+    "network analysis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gantt-bar",
+      "prompt": "On a [[gantt-chart|Gantt chart]] for a shop refit, what does the length of each horizontal bar show?",
+      "hint": "Think about what the horizontal axis of the chart measures.",
+      "options": [
+        {
+          "text": "how long the task takes",
+          "correct": true
+        },
+        {
+          "text": "how many workers the task needs",
+          "correct": false
+        },
+        {
+          "text": "how much the task costs",
+          "correct": false
+        },
+        {
+          "text": "how important the task is",
+          "correct": false
+        }
+      ],
+      "explain": "The horizontal axis is time, so a bar runs from the task's start to its finish and its length is the task's duration. Revise it in {{lesson:6.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "how long the task takes"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-project-structure",
+      "prompt": "An advertising agency forms a new team of designers, writers and an accountant for each client campaign, and breaks the team up when the campaign ends. Which structure is this?",
+      "hint": "Ask what the teams are built around.",
+      "options": [
+        {
+          "text": "project-based organization",
+          "correct": true
+        },
+        {
+          "text": "organization by function",
+          "correct": false
+        },
+        {
+          "text": "organization by region",
+          "correct": false
+        },
+        {
+          "text": "a tall (vertical) structure",
+          "correct": false
+        }
+      ],
+      "explain": "Teams are formed around each campaign and dissolved when it ends: a [[project-based-organization|project-based organization]]. Organization by function would keep designers and writers in their own departments. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "project-based organization"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "network",
+      "heading": "Reading the diagram: earliest start and latest finish times",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Okafor Print Studio, a partnership that prints posters, is moving to a bigger workshop. The partners list each activity, what must finish before it starts, and its duration. Some activities run at the same time, so the move is shorter than all the durations added up."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|c|c} \\text{Activity} & \\text{Description} & \\text{Preceded by} & \\text{Duration (weeks)} \\\\ \\hline \\text{A} & \\text{Sign the lease} & \\text{none} & 2 \\\\ \\text{B} & \\text{Order the new press and wait for it} & \\text{none} & 7 \\\\ \\text{C} & \\text{Refit the workshop} & \\text{A} & 4 \\\\ \\text{D} & \\text{Recruit two printers} & \\text{A} & 3 \\\\ \\text{E} & \\text{Install the press} & \\text{B, C} & 2 \\\\ \\text{F} & \\text{Train the printers on the press} & \\text{D, E} & 2 \\\\ \\text{G} & \\text{Open to customers} & \\text{F} & 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "In the exam you are given the diagram and asked to complete or analyse it; drawing it is not expected."
+        },
+        {
+          "type": "text",
+          "text": "Arrows are activities, labelled with their letter and duration. Circles are nodes: a node is the moment every arrow into it has finished, so the arrows leaving it can start."
+        },
+        {
+          "type": "text",
+          "text": "In each node the number sits in the left half, the earliest start time (EST) in the top right quarter and the latest finish time (LFT) in the bottom right."
+        },
+        {
+          "type": "figure",
+          "id": "6-10-studio-blank",
+          "alt": "Critical path diagram for Okafor Print Studio's move, durations in weeks, with every earliest start time and latest finish time left blank. Six circular nodes numbered 1 to 6 from left to right; each node has its number in the left half and an empty top right quarter (EST) and empty bottom right quarter (LFT). Arrows are activities, labelled with their letter and duration: A 2 from node 1 to node 2; B 7 from node 1 to node 3, curving over node 2; C 4 from node 2 to node 3; D 3 from node 2 to node 4, curving over node 3; E 2 from node 3 to node 4; F 2 from node 4 to node 5; G 1 from node 5 to node 6.",
+          "caption": "Okafor's network before the passes. B and C both end at node 3, because installing the press (E) needs both."
+        },
+        {
+          "type": "definition",
+          "term": "earliest start time (EST)",
+          "statement": "The earliest time an activity can begin, because every activity before it must be finished first. In a node it is the earliest time the arrows leaving that node can start.",
+          "plain": "The soonest you could start this job."
+        },
+        {
+          "type": "text",
+          "text": "Forward pass, left to right. 1. Give the first node an EST of 0. 2. For each arrow, add its duration to the EST of the node it leaves. 3. Where several arrows end at a node, write the largest result: the next activity must wait for all of them."
+        },
+        {
+          "type": "text",
+          "text": "Okafor: node 2 is $0 + 2 = 2$ weeks. Node 3 receives B and C, so its EST is the larger of $0 + 7 = 7$ and $2 + 4 = 6$, which is 7 weeks. The press only arrives in week 7, so installation can't start earlier."
+        },
+        {
+          "type": "definition",
+          "term": "latest finish time (LFT)",
+          "statement": "The latest time an activity can finish without delaying the completion of the whole project. In a node it is the latest time the arrows ending at that node can finish.",
+          "plain": "The last moment this job can end with the project still on time."
+        },
+        {
+          "type": "text",
+          "text": "Backward pass, right to left. 1. Give the final node an LFT equal to its EST, the project's duration. 2. For each arrow, subtract its duration from the LFT of the node it enters. 3. Where several arrows leave a node, write the smallest result: the earliest deadline of the activities that follow."
+        },
+        {
+          "type": "mistake",
+          "text": "Swapping the rules at a node with two arrows. The forward pass takes the largest value at a node where arrows meet; the backward pass takes the smallest at a node where arrows split."
+        },
+        {
+          "type": "example",
+          "id": "ex-forward-pass-studio",
+          "question": "In Okafor's diagram, call the ESTs at nodes 2, 3 and 4 $X$, $Y$ and $Z$. Calculate $X$, $Y$ and $Z$. [3]",
+          "steps": [
+            "Node 2: only A ends here, so $X = 0 + 2 = 2$ weeks.",
+            "Node 3: B gives $0 + 7 = 7$ and C gives $2 + 4 = 6$. Take the largest: $Y = 7$ weeks.",
+            "Node 4: D gives $2 + 3 = 5$ and E gives $7 + 2 = 9$. Take the largest: $Z = 9$ weeks.",
+            "Carrying on gives node 5 an EST of $9 + 2 = 11$ and node 6 an EST of $11 + 1 = 12$, so the move takes 12 weeks."
+          ],
+          "answer": "$X = 2, \\; Y = 7, \\; Z = 9$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'X': 0 + 2, 'Y': Max(0 + 7, 2 + 4), 'Z': Max(2 + 3, Max(0 + 7, 2 + 4) + 2)}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-backward-pass-studio",
+          "question": "Okafor's final node, node 6, has an EST of 12 weeks. Calculate the LFT at node 2 (show all your working). [2]",
+          "steps": [
+            "Start at the end: node 6 has LFT 12. Then node 5: $12 - 1 = 11$; node 4: $11 - 2 = 9$; node 3: $9 - 2 = 7$.",
+            "Two arrows leave node 2. Through C: $7 - 4 = 3$. Through D: $9 - 3 = 6$.",
+            "Take the smallest, 3 weeks. If A ended in week 6, the refit (C) would end in week 10 and the press could not be installed on time."
+          ],
+          "answer": "$\\text{LFT at node 2} = 3\\text{ weeks}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Min((12 - 1 - 2 - 2) - 4, (12 - 1 - 2) - 3)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Marsh Lane Bakery is fitting out a second shop. Its diagram, in days, with node 4 left blank:"
+        },
+        {
+          "type": "figure",
+          "id": "6-10-bakery-check",
+          "alt": "Critical path diagram for Marsh Lane Bakery's second shop, durations in days, with no path highlighted. Six circular nodes: node 1 on the left; node 2 (upper) and node 3 (lower) in the second column; node 4 in the middle; node 5 and node 6 on the right. In each node the number is on the left, the EST top right and the LFT bottom right. Node 1: EST 0, LFT 0. Node 2: EST 6, LFT 8. Node 3: EST 4, LFT 4. Node 4: EST and LFT both left blank. Node 5: EST 16, LFT 16. Node 6: EST 18, LFT 18. Arrows: A 6 from node 1 to node 2; B 4 from node 1 to node 3; C 5 from node 2 to node 4; D 9 from node 3 to node 4; E 3 from node 4 to node 5; F 8 from node 3 to node 5, curving below node 4; G 2 from node 5 to node 6."
+        },
+        {
+          "type": "check",
+          "id": "check-bakery-node4-est",
+          "prompt": "Using Marsh Lane's diagram, what is the EST at node 4?",
+          "hint": "List what each arrow into node 4 gives, then apply the forward-pass rule.",
+          "options": [
+            {
+              "text": "$13\\text{ days}$",
+              "correct": true
+            },
+            {
+              "text": "$11\\text{ days}$",
+              "correct": false
+            },
+            {
+              "text": "$9\\text{ days}$",
+              "correct": false
+            }
+          ],
+          "explain": "C gives $6 + 5 = 11$ and D gives $4 + 9 = 13$, so the EST is the larger, 13 days. 11 days takes the smaller route, and 9 days forgets that D can only start at node 3's EST of 4.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Max(6 + 5, 4 + 9)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-duration",
+          "prompt": "In another project, activity H is the only arrow leaving node 4, and it ends at node 6. The LFT at node 6 is 21 days and the LFT at node 4 is 14 days. How many days does activity H take?",
+          "hint": "Think about how the backward pass reached node 4.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "With one arrow leaving node 4, the backward pass gives LFT at node 4 $=$ LFT at node 6 $-$ duration of H, so the duration is $21 - 14 = 7$ days.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "21 - 14",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "critical-path",
+      "heading": "Identifying the critical path",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Okafor's durations add up to 21 weeks, but the move takes 12. Which activities set those 12 weeks, so that any delay to them pushes back the opening?"
+        },
+        {
+          "type": "definition",
+          "term": "critical path",
+          "statement": "The sequence of activities that takes the longest time from the start of a project to its end, so it sets the project's minimum duration. Every activity on it has zero [[total-float|total float]]: delaying any of them delays the whole project.",
+          "plain": "The chain of jobs with no spare time."
+        },
+        {
+          "type": "text",
+          "text": "Method 1: list every path from the first node to the last and add its durations. The longest is the critical path, and its length is the project's minimum duration, the EST of the final node."
+        },
+        {
+          "type": "text",
+          "text": "Method 2, on a completed diagram: an activity is critical when its start node has EST = LFT, its end node has EST = LFT, and the start EST plus its duration equals the end EST. All three must hold."
+        },
+        {
+          "type": "figure",
+          "id": "6-10-studio-complete",
+          "alt": "Completed critical path diagram for Okafor Print Studio's move, durations in weeks. Six circular nodes numbered 1 to 6 from left to right; in each node the number is on the left, the EST top right and the LFT bottom right. Node 1: EST 0, LFT 0. Node 2: EST 2, LFT 3. Node 3: EST 7, LFT 7. Node 4: EST 9, LFT 9. Node 5: EST 11, LFT 11. Node 6: EST 12, LFT 12. Arrows are activities labelled with letter and duration: A 2 from node 1 to node 2; B 7 from node 1 to node 3, curving over node 2; C 4 from node 2 to node 3; D 3 from node 2 to node 4, curving over node 3; E 2 from node 3 to node 4; F 2 from node 4 to node 5; G 1 from node 5 to node 6. The critical path B, E, F, G is drawn as thicker coloured arrows with bold labels, and nodes 1, 3, 4, 5 and 6 have coloured outlines; A, C and D are thin black arrows and node 2 has a black outline.",
+          "caption": "Okafor's completed network. The critical path B, E, F, G is highlighted; node 2 has spare time (EST 2, LFT 3)."
+        },
+        {
+          "type": "example",
+          "id": "ex-critical-path-studio",
+          "question": "Using the completed diagram, identify the critical path for Okafor's move and state the minimum time the move will take. [2]",
+          "steps": [
+            "Paths from node 1 to node 6: A, C, E, F, G takes $2 + 4 + 2 + 2 + 1 = 11$ weeks; A, D, F, G takes $2 + 3 + 2 + 1 = 8$ weeks; B, E, F, G takes $7 + 2 + 2 + 1 = 12$ weeks.",
+            "Check B with method 2: node 1 (0, 0) and node 3 (7, 7) both have EST = LFT, and $0 + 7 = 7$. A fails: node 2 has EST 2 but LFT 3."
+          ],
+          "answer": "The critical path is B, E, F and G. [1] The move takes at least 12 weeks, the EST of the final node. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "critical path B, E, F, G; minimum duration 12 weeks",
+            "requires": [
+              "B, E, F and G",
+              "12 weeks"
+            ],
+            "forbids": [
+              "A, C, E, F and G",
+              "11 weeks"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-critical-path-paths",
+          "question": "Kitewood Games, a small app developer, is updating one of its games. $\\begin{array}{c|l|c|c} \\text{Activity} & \\text{Description} & \\text{Preceded by} & \\text{Duration (days)} \\\\ \\hline \\text{A} & \\text{Plan the update} & \\text{none} & 3 \\\\ \\text{B} & \\text{Write the code} & \\text{A} & 8 \\\\ \\text{C} & \\text{Draw new artwork} & \\text{A} & 5 \\\\ \\text{D} & \\text{Compose new music} & \\text{none} & 9 \\\\ \\text{E} & \\text{Build the new levels} & \\text{B, C} & 4 \\\\ \\text{F} & \\text{Test and publish} & \\text{D, E} & 2 \\end{array}$ Determine the critical path and the minimum duration of the update. [2]",
+          "steps": [
+            "List each chain from a start to F: A, B, E, F; A, C, E, F; and D, F.",
+            "A, B, E, F: $3 + 8 + 4 + 2 = 17$ days. A, C, E, F: $3 + 5 + 4 + 2 = 14$ days. D, F: $9 + 2 = 11$ days.",
+            "The longest path is critical. D is the longest single activity, but its path is the shortest."
+          ],
+          "answer": "The critical path is A, B, E and F. [1] The minimum duration of the update is 17 days. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "critical path A, B, E, F; minimum duration 17 days",
+            "requires": [
+              "A, B, E and F",
+              "17 days"
+            ],
+            "forbids": [
+              "D and F",
+              "11 days",
+              "14 days"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Rowan Signs is making and installing a large shop sign. Its completed diagram, in weeks, with no path marked:"
+        },
+        {
+          "type": "figure",
+          "id": "6-10-sign-trap",
+          "alt": "Completed critical path diagram for Rowan Signs' project, durations in weeks, with no path highlighted. Five circular nodes numbered 1 to 5 from left to right; in each node the number is on the left, the EST top right and the LFT bottom right. Node 1: EST 0, LFT 0. Node 2: EST 5, LFT 5. Node 3: EST 11, LFT 11. Node 4: EST 15, LFT 15. Node 5: EST 17, LFT 17. Arrows: A 5 from node 1 to node 2; B 3 from node 1 to node 3, curving over node 2; C 6 from node 2 to node 3; D 9 from node 2 to node 4, curving over node 3; E 4 from node 3 to node 4; F 2 from node 4 to node 5."
+        },
+        {
+          "type": "check",
+          "id": "check-sign-critical-path",
+          "prompt": "Using Rowan Signs' diagram, which activities form the critical path?",
+          "hint": "Test each activity with all three conditions of method 2, or add up every path.",
+          "options": [
+            {
+              "text": "activities A, C, E and F",
+              "correct": true
+            },
+            {
+              "text": "activities A, B, C, E and F",
+              "correct": false
+            },
+            {
+              "text": "activities A, D and F",
+              "correct": false
+            },
+            {
+              "text": "activities B, E and F",
+              "correct": false
+            }
+          ],
+          "explain": "A, C, E, F takes $5 + 6 + 4 + 2 = 17$ weeks, the final EST. B runs between two nodes with EST = LFT, but $0 + 3 = 3$ is not node 3's EST of 11, so B has 8 weeks to spare. A, D, F takes 16 weeks and B, E, F only 9.",
+          "verify": {
+            "kind": "choice",
+            "truth": "activities A, C, E and F"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-critical-duration",
+          "prompt": "A project's critical path is J, K, L and M. J takes 5 days, L 8 days and M 3 days. The project's minimum duration is 26 days. How many days does activity K take?",
+          "hint": "Use what the critical path's length tells you about the project.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "The critical path's durations add up to the minimum duration, so K takes $26 - (5 + 8 + 3) = 10$ days.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "26 - (5 + 8 + 3)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "float",
+      "heading": "Total float and free float",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Okafor's refit (C) is not critical. How late could it start before the opening slips, and would a delay hold up the next job?"
+        },
+        {
+          "type": "definition",
+          "term": "total float",
+          "statement": "The time an activity can be delayed without delaying the whole project: the LFT at its end node minus its duration minus the EST at its start node.",
+          "plain": "Spare time before the project's end date moves."
+        },
+        {
+          "type": "definition",
+          "term": "free float",
+          "statement": "The time an activity can be delayed without delaying the earliest start of the activity that follows it: the EST at its end node minus its duration minus the EST at its start node.",
+          "plain": "Spare time before the next job has to wait."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{total float} = \\text{LFT} - \\text{duration} - \\text{EST} \\\\ \\text{free float} = \\text{EST of next activity} - \\text{duration} - \\text{EST} \\\\ \\text{EST: at the activity's start node; LFT and EST of next activity: at its end node}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "The two formulas differ only in the first term. Total float uses the end node's LFT and free float its EST, so free float is never more than total float. A critical activity has zero of both."
+        },
+        {
+          "type": "example",
+          "id": "ex-total-float-a",
+          "question": "Using Okafor's completed diagram, calculate the total float for activity A, signing the lease (show all your working). [2]",
+          "steps": [
+            "A starts at node 1 (EST 0) and ends at node 2 (LFT 3). Its duration is 2 weeks.",
+            "Total float $= 3 - 2 - 0 = 1$ week."
+          ],
+          "answer": "$\\text{Total float of A} = 1\\text{ week}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Min(7 - 4, 9 - 3) - 2 - 0"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A's free float is $2 - 2 - 0 = 0$ weeks, because C and D can start at node 2's EST of 2. One extra week on the lease makes C and D start a week later, but the opening is safe: C has 1 week of float and D has $9 - 3 - 2 = 4$."
+        },
+        {
+          "type": "text",
+          "text": "A delay longer than an activity's total float delays the project by the difference. A delay within the float uses up spare time, so the project's end date doesn't move."
+        },
+        {
+          "type": "example",
+          "id": "ex-delay-refit",
+          "question": "Okafor's builder now says the refit (activity C) will take 7 weeks instead of 4. Explain whether this will delay the studio's opening. [2]",
+          "steps": [
+            "Find C's total float: node 3's LFT is 7, C takes 4 weeks and node 2's EST is 2.",
+            "Compare the extra time with the float, then find the new end time."
+          ],
+          "answer": "Activity C has a total float of $7 - 4 - 2 = 1$ week, but the refit runs 3 weeks over. [1] The delay is 2 weeks more than C's float: node 3's EST becomes $2 + 7 = 9$, so the opening moves from week 12 to week 14, and Okafor opens 2 weeks late. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "C has 1 week of total float; the 3-week overrun exceeds it by 2 weeks, so the opening moves to week 14",
+            "requires": [
+              "total float",
+              "1 week",
+              "2 weeks",
+              "week 14"
+            ],
+            "forbids": [
+              "will not be delayed",
+              "3 weeks late",
+              "week 15"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Float is also a resource. Staff can move from an activity with float to a critical one, which may shorten the project, if they have the right skills and the first activity stays within its float."
+        },
+        {
+          "type": "text",
+          "text": "Marsh Lane Bakery (the diagram in the first section; node 4 has EST 13 and LFT 13):"
+        },
+        {
+          "type": "check",
+          "id": "check-floats-a-bakery",
+          "prompt": "Using the table, which statement about Marsh Lane's activity A is correct? $\\begin{array}{c|c|c|c|c} \\text{Activity} & \\text{Duration (days)} & \\text{EST at start node} & \\text{EST at end node} & \\text{LFT at end node} \\\\ \\hline \\text{A} & 6 & 0 & 6 & 8 \\\\ \\text{C} & 5 & 6 & 13 & 13 \\end{array}$",
+          "hint": "Apply each float formula; they differ only in which value at the end node they use.",
+          "options": [
+            {
+              "text": "total float 2 days, free float 0 days",
+              "correct": true
+            },
+            {
+              "text": "total float 2 days, free float 2 days",
+              "correct": false
+            },
+            {
+              "text": "total float 0 days, free float 2 days",
+              "correct": false
+            },
+            {
+              "text": "total float 8 days, free float 6 days",
+              "correct": false
+            }
+          ],
+          "explain": "Total float $= 8 - 6 - 0 = 2$ days and free float $= 6 - 6 - 0 = 0$ days. Free float 2 days uses the end node's LFT in both formulas; the swapped option mixes up the formulas; 8 and 6 days forget to subtract A's duration.",
+          "verify": {
+            "kind": "choice",
+            "truth": "total float 2 days, free float 0 days"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-use-float-bakery",
+          "prompt": "Marsh Lane's manager wants the shop to open sooner and can move one worker for a few days. Using the diagram's values (critical path B, D, E, G; F has 4 days of total float), which move helps most?",
+          "hint": "Ask which activity can lose a worker without delaying the shop, and which one sets the opening date.",
+          "options": [
+            {
+              "text": "move a worker from F to D",
+              "correct": true
+            },
+            {
+              "text": "move a worker from D to F",
+              "correct": false
+            },
+            {
+              "text": "move a worker from C to A",
+              "correct": false
+            },
+            {
+              "text": "move a worker from E to F",
+              "correct": false
+            }
+          ],
+          "explain": "F has 4 days of float, so it can run slower without delaying the opening, while D is critical, so finishing it sooner brings the opening forward. D to F slows a critical activity; C to A speeds up an activity with float, which doesn't change the end date; E to F slows a critical activity too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "move a worker from F to D"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delay-days-bakery",
+          "prompt": "At Marsh Lane, activity C (node 2 to node 4) takes 9 days instead of 5. By how many days is the shop's opening delayed?",
+          "hint": "Find C's total float first, then compare it with the extra time.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "C's total float is $13 - 5 - 6 = 2$ days and it runs 4 days over, so the opening is delayed by $4 - 2 = 2$ days: node 4's EST becomes $6 + 9 = 15$ and the project takes 20 days. Answering 4 days ignores the float.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(9 - 5) - (13 - 5 - 6)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "CPA shows how short a project can be and where the spare time is. In a 10-mark answer, weigh that against what it leaves out."
+        },
+        {
+          "type": "text",
+          "text": "1. Deadlines and bids. Before signing, a business sees whether it can meet a client's date."
+        },
+        {
+          "type": "text",
+          "text": "2. Focus. Managers watch critical activities closely and move staff from activities with float."
+        },
+        {
+          "type": "text",
+          "text": "3. Timing of costs. ESTs show when materials are needed, so they can arrive just in time ({{lesson:5.6}}) and cash leaves later."
+        },
+        {
+          "type": "text",
+          "text": "4. Estimates. Every duration is an estimate, and a supplier's lead time or bad weather can make it wrong. A plan with no float has no room for error."
+        },
+        {
+          "type": "text",
+          "text": "5. Paths change. A delay beyond an activity's float, or shortening a critical activity, can make another path critical, so the diagram needs updating."
+        },
+        {
+          "type": "text",
+          "text": "6. Time only. CPA ignores cost and quality, and assumes enough staff for parallel activities. Large projects need software."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A [[gantt-chart|Gantt chart]] ({{lesson:6.9}}) shows the same schedule against a calendar, which teams find easier to follow. A decision tree ({{lesson:6.5}}) can weigh a faster, riskier plan against a safer one. Key concept: change, since projects are how a business delivers it."
+        },
+        {
+          "type": "check",
+          "id": "check-crash-kitewood",
+          "prompt": "Kitewood Games (the table in the second section) hires a freelance coder, which cuts writing the code (B) from 8 days to 3 days. The manager says the update will now take 12 days instead of 17. How many days will the update actually take?",
+          "hint": "Add up each path again with the new duration of B.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "explain": "A, B, E, F now takes $3 + 3 + 4 + 2 = 12$ days, but A, C, E, F takes $3 + 5 + 4 + 2 = 14$ days and D, F takes 11. A, C, E, F is now the critical path, so the update takes 14 days: cutting B by 5 days saves only 3. The manager's 12 days forgets that another path can become critical.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Max(3 + 3 + 4 + 2, 3 + 5 + 4 + 2, 9 + 2)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-advantage-kayaks",
+          "question": "Brightwater Kayaks, a sole trader that rents kayaks on a lake, is building a hire hut before the summer season starts in 30 days. Its critical path diagram gives a minimum duration of 26 days, and painting the hut has 5 days of total float. Explain one advantage to Brightwater of critical path analysis for building the hut. [2]",
+          "steps": [
+            "Pick one advantage and develop it with the case's numbers. The painting float would support a different one (moving help to critical work); a second advantage earns nothing extra.",
+            "Here: CPA gives the minimum duration, so Brightwater can test its deadline. Compare 26 days with the 30 days before the season."
+          ],
+          "answer": "CPA shows the minimum time the project will take, so the owner can check a deadline before committing to it. [1] Brightwater's critical path is 26 days, so the hut can be ready 4 days before the season opens on day 30, and the owner can plan opening-day bookings around that date. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CPA gives the minimum duration of 26 days, so the hut is ready 4 days before the season starts on day 30",
+            "requires": [
+              "minimum time",
+              "26 days",
+              "4 days before",
+              "day 30"
+            ],
+            "forbids": [
+              "shortest path",
+              "4 days after"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-clinic-refit",
+          "question": "Halvorsen Interiors, a privately held company, is refitting a dental clinic. Its activities, in days: A strip out the old fittings, 4; B order the new dental chairs and wait for delivery, 16; C rewire and replumb (after A), 9; D plaster and paint (after C), 6; E install the chairs (after B and D), 3; F clean and hand over (after E), 2. The client, who owns three other clinics, will pay a bonus of 3,000 dollars if the clinic reopens within 21 days. A second electrician would cost 2,400 dollars and cut activity C to 6 days. Discuss whether Halvorsen should hire the second electrician. [10]",
+          "steps": [
+            "Plan. Now: critical path A, C, D, E, F takes $4 + 9 + 6 + 3 + 2 = 24$ days; B, E, F takes $16 + 3 + 2 = 21$ days, so the chairs have 3 days of total float. With the electrician: A, C, D, E, F takes $4 + 6 + 6 + 3 + 2 = 21$ days, the same as B, E, F, so both paths are critical and no activity has float. Gain: 3,000 − 2,400 = 600 dollars. For: bonus, the client's date, repeat work. Against: small gain, zero float, a supplier's delivery estimate. (9–10: relevant tools used accurately.)",
+            "Paragraph. The second electrician cuts the rewiring from 9 to 6 days, so Halvorsen's critical path falls from 24 to 21 days and the clinic can reopen on the client's date. The bonus of 3,000 dollars covers the electrician's 2,400 dollars, a gain of 600 dollars, and finishing on time could win work at the client's three other clinics. However, the chair delivery path B, E, F also takes 21 days, so after the change every activity is critical and there is no float anywhere. One extra day on any activity, including a delivery Halvorsen does not control, loses the bonus and leaves the firm 2,400 dollars worse off than before. The 16-day delivery is also the supplier's estimate, not a promise. (9–10: stimulus integrated, arguments substantiated and balanced, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion: Halvorsen should hire the second electrician only if the chair supplier confirms the 16-day delivery in writing. The gain of 600 dollars is small next to a possible 2,400-dollar loss, and the plan's zero float makes the chair delivery the deciding risk. If the supplier cannot confirm, Halvorsen should keep the 24-day plan and agree a realistic date with the client, protecting a relationship worth three more clinics. (9–10: a justified judgement that answers the question.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hire only if the supplier confirms delivery: shortening C to 6 days gives 21 days on both paths, a 600-dollar gain, but zero float risks losing the bonus and 2,400 dollars",
+            "requires": [
+              "Conclusion",
+              "supplier",
+              "16-day delivery",
+              [
+                "gain of 600 dollars",
+                "600-dollar gain"
+              ],
+              "2,400-dollar loss",
+              "zero float",
+              "24-day plan",
+              "9–10"
+            ],
+            "forbids": [
+              "no risk",
+              "guaranteed to earn the bonus"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{total float} = \\text{LFT} - \\text{duration} - \\text{EST} \\\\ \\text{LFT at the activity's end node; EST at its start node; zero for a critical activity}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{free float} = \\text{EST of next activity} - \\text{duration} - \\text{EST} \\\\ \\text{EST of next activity: at the end node; EST: at the start node; free float} \\le \\text{total float}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Forward pass: the first node's EST is 0; a node's EST is the largest (EST + duration) over the arrows into it. Backward pass: the final node's LFT equals its EST; a node's LFT is the smallest (LFT − duration) over the arrows leaving it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The critical path is the longest path through the network; its activities have zero total float, and its length (the final node's EST) is the project's minimum duration. Both nodes having EST = LFT is not enough: the start EST plus the duration must equal the end EST."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: critical path network. Arrows are activities, labelled with letter and duration; circles are nodes, with the node number on the left, the EST top right and the LFT bottom right."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking the smaller value where two arrows meet in the forward pass. The next activity needs every arrow into the node finished, so the EST is the largest EST + duration.",
+    "Calling an activity critical because both its nodes have EST = LFT. Check its total float: Rowan Signs' activity B runs between two such nodes and has 8 weeks to spare.",
+    "Using the end node's EST in the total float formula, which gives free float. Total float uses the end node's LFT.",
+    "Writing the activity letters inside the nodes. The November 2025 scheme refused that: put them on or beside the arrows; a node holds only its number, EST and LFT.",
+    "Saying a delay to an activity with float never matters. It is safe only up to the total float; beyond that the project is delayed by the excess."
+  ],
+  "examTips": [
+    "\"Calculate the total float\" [2] on Paper 2: write LFT − duration − EST with the figures in, then the answer with days. The May 2026 scheme also accepted LFT − EFT, where the earliest finish time EFT is EST + duration.",
+    "\"Complete\" a critical path diagram [4] (November 2025): marks went to correct ESTs, correct LFTs, activities and durations on the arrows, and the critical path identified, as a list of activities or with a key.",
+    "\"Explain whether the project will be delayed\" [2]: compare the delay with the activity's total float, then give the float left over or the days late, using the case's activity. Name the float in your answer. Technique: {{lesson:7.3}}."
+  ],
+  "readingMinutes": 32
+}

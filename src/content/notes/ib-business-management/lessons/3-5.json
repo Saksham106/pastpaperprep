@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "3.5",
+  "slug": "the-balance-sheet-and-intangible-assets",
+  "title": "The balance sheet and intangible assets",
+  "level": "SL",
+  "topic": 3,
+  "summary": "A [[balance-sheet|balance sheet]], called the statement of financial position in exams, shows what a business owns and owes on one date. Total assets minus total liabilities gives [[net-assets|net assets]], which always equal the owners' [[equity|equity]]. Paper 2 asks you to construct and amend one, and to name [[intangible-assets|intangible assets]].",
+  "goals": [
+    {
+      "text": "Sort items into assets and liabilities, each current or non-current.",
+      "bullets": [
+        "3.4.3"
+      ]
+    },
+    {
+      "text": "Calculate net assets, equity, [[working-capital|working capital]] and a missing figure.",
+      "bullets": [
+        "3.4.3"
+      ]
+    },
+    {
+      "text": "Construct a statement of financial position in the IB layout.",
+      "bullets": [
+        "3.4.3"
+      ]
+    },
+    {
+      "text": "Amend a balance sheet after a transaction and explain which lines change.",
+      "bullets": [
+        "3.4.3"
+      ]
+    },
+    {
+      "text": "Distinguish the types of intangible assets and calculate [[goodwill|goodwill]].",
+      "bullets": [
+        "3.4.4"
+      ]
+    },
+    {
+      "text": "Evaluate what a balance sheet tells stakeholders.",
+      "bullets": [
+        "3.4.3",
+        "3.4.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.6",
+    "3.1",
+    "3.2",
+    "3.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "statement of financial position",
+    "how to construct a balance sheet",
+    "net assets and equity",
+    "current and non-current assets",
+    "examples of intangible assets",
+    "what is goodwill"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-capital-expenditure",
+      "prompt": "A café spends money on four things this month. Which one is [[capital-expenditure|capital expenditure]]?",
+      "hint": "Capital expenditure buys something the business keeps and uses for years.",
+      "options": [
+        {
+          "text": "a new espresso machine",
+          "correct": true
+        },
+        {
+          "text": "coffee beans for the month",
+          "correct": false
+        },
+        {
+          "text": "a repair to the old grinder",
+          "correct": false
+        },
+        {
+          "text": "wages for the weekend staff",
+          "correct": false
+        }
+      ],
+      "explain": "The machine will be used for years. Beans, repairs and wages are day-to-day revenue expenditure. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a new espresso machine"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-overdraft",
+      "prompt": "Which of these is a short-term source of finance?",
+      "hint": "Short-term finance is repaid, or can be called back, within a year.",
+      "options": [
+        {
+          "text": "a bank overdraft",
+          "correct": true
+        },
+        {
+          "text": "a ten-year bank loan",
+          "correct": false
+        },
+        {
+          "text": "issuing new shares",
+          "correct": false
+        },
+        {
+          "text": "a mortgage on the shop",
+          "correct": false
+        }
+      ],
+      "explain": "The bank can ask for an [[overdraft|overdraft]] back at short notice. Loans and mortgages run for years, and [[share-capital|share capital]] is never repaid. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a bank overdraft"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-retained-profit",
+      "prompt": "Ravi Rugs Ltd made a [[profit-for-the-period|profit for the period]] of $\\$84{,}000$ and paid $\\$30{,}000$ in [[dividend|dividends]]. Calculate its [[retained-profit|retained profit]] for the year, in dollars.",
+      "hint": "Retained profit is what is left after the owners are paid.",
+      "answer": {
+        "value": 54000,
+        "tolerance": 0
+      },
+      "explain": "Retained profit $= 84{,}000 - 30{,}000 = 54{,}000$ dollars. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "84000 - 30000",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "assets-liabilities",
+      "heading": "What a business owns and owes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tarn Valley Cheeses Ltd owns a dairy, vats, a van, maturing cheese and some cash, and shops owe it money. It owes its milk farmers, and its bank for an overdraft and a long-term loan."
+        },
+        {
+          "type": "definition",
+          "term": "balance sheet",
+          "statement": "A financial statement showing what a business owns (assets), what it owes (liabilities) and the owners' stake (equity) on one date. Exams call it the statement of financial position.",
+          "plain": "A snapshot of what the business owns and owes."
+        },
+        {
+          "type": "text",
+          "text": "The statement of profit or loss ({{lesson:3.4}}) covers a year. The balance sheet shows the last day of it, so its heading says \"as at\" and the date."
+        },
+        {
+          "type": "text",
+          "text": "One rule splits assets and liabilities: current means within 12 months, non-current means longer."
+        },
+        {
+          "type": "definition",
+          "term": "non-current assets",
+          "statement": "Assets a business keeps and uses for more than 12 months, not to sell, such as property, machinery, vehicles and intangible assets.",
+          "plain": "What the business keeps for years."
+        },
+        {
+          "type": "definition",
+          "term": "current assets",
+          "statement": "Assets a business expects to turn into cash or use up within 12 months: cash, [[debtors|debtors]] and [[stock|stock]].",
+          "plain": "Cash, and what will soon become cash."
+        },
+        {
+          "type": "definition",
+          "term": "stock",
+          "statement": "Goods a business holds to sell or to use in production: raw materials, work in progress and finished goods. A current asset.",
+          "plain": "Goods waiting to be used or sold."
+        },
+        {
+          "type": "definition",
+          "term": "debtors",
+          "statement": "Customers who bought on credit and still owe the business money. The amount owed is a current asset.",
+          "plain": "Customers who owe you money."
+        },
+        {
+          "type": "definition",
+          "term": "current liabilities",
+          "statement": "Debts a business must pay within 12 months: bank overdraft, trade [[creditors|creditors]] and other short-term loans.",
+          "plain": "Debts due this year."
+        },
+        {
+          "type": "definition",
+          "term": "creditors",
+          "statement": "Suppliers the business owes money to for goods or services bought on credit. The amount owed is a current liability.",
+          "plain": "Suppliers you still have to pay."
+        },
+        {
+          "type": "definition",
+          "term": "non-current liabilities",
+          "statement": "Debts a business must repay after more than 12 months, such as long-term bank loans and mortgages.",
+          "plain": "Debts repaid over several years."
+        },
+        {
+          "type": "text",
+          "text": "An overdraft is always a current liability, because the bank can call it back at short notice."
+        },
+        {
+          "type": "text",
+          "text": "Exam tables often list balances in alphabetical order."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Tarn Valley Cheeses Ltd, 31 December 2025} & \\$000 \\\\ \\hline \\text{Bank loan, repayable in 2036} & 260 \\\\ \\text{Bank overdraft} & 12 \\\\ \\text{Cash} & 18 \\\\ \\text{Cheese-making vats} & 140 \\\\ \\text{Dairy building} & 410 \\\\ \\text{Debtors} & 64 \\\\ \\text{Delivery van} & 35 \\\\ \\text{Stock of cheese} & 96 \\\\ \\text{Trade creditors} & 47 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-total-assets-tarn",
+          "question": "Using the table, calculate Tarn Valley's total assets (show all your working). [2]",
+          "steps": [
+            "Ask of each item: does Tarn Valley own it or owe it? The vats, building and van are non-current assets; cash, debtors and stock are current assets. The overdraft, creditors and bank loan are owed, so leave them out.",
+            "Non-current assets $= 410 + 140 + 35 = 585$ (\\$000).",
+            "Current assets $= 18 + 64 + 96 = 178$ (\\$000).",
+            "Total assets $= 585 + 178 = 763$ (\\$000), so \\$763,000."
+          ],
+          "answer": "$\\text{Total assets} = \\$763{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(410 + 140 + 35 + 18 + 64 + 96)*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Aster Florists Ltd, 30 April 2026} & \\$ \\\\ \\hline \\text{Bank overdraft} & 6{,}500 \\\\ \\text{Cash} & 3{,}200 \\\\ \\text{Debtors} & 4{,}100 \\\\ \\text{Delivery van} & 22{,}000 \\\\ \\text{Long-term bank loan} & 15{,}000 \\\\ \\text{Sales revenue} & 96{,}000 \\\\ \\text{Shop fittings} & 9{,}800 \\\\ \\text{Stock of flowers} & 1{,}900 \\\\ \\text{Trade creditors} & 5{,}300 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-total-liabilities-aster",
+          "prompt": "Using the table, calculate Aster Florists' total liabilities.",
+          "hint": "Sort each item into owned or owed, then add everything owed.",
+          "options": [
+            {
+              "text": "$\\$26{,}800$",
+              "correct": true
+            },
+            {
+              "text": "$\\$11{,}800$",
+              "correct": false
+            },
+            {
+              "text": "$\\$30{,}900$",
+              "correct": false
+            },
+            {
+              "text": "$\\$20{,}300$",
+              "correct": false
+            }
+          ],
+          "explain": "Aster owes the overdraft, trade creditors and the loan: $6{,}500 + 5{,}300 + 15{,}000 = \\$26{,}800$. Leaving out the loan gives 11,800; counting debtors as owed gives 30,900; treating the overdraft as cash gives 20,300.",
+          "verify": {
+            "kind": "money",
+            "truth": "6500 + 5300 + 15000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "net-assets-equity",
+      "heading": "Net assets, equity and why it balances",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tarn Valley's [[shareholder|shareholders]] ask: if every debt were paid, what would be left for us?"
+        },
+        {
+          "type": "definition",
+          "term": "net assets",
+          "statement": "Total assets minus total liabilities: what a business owns once all its debts are taken off. Net assets always equal equity.",
+          "plain": "What is left after every debt is paid."
+        },
+        {
+          "type": "definition",
+          "term": "equity",
+          "statement": "The owners' stake in a business: for a company, share capital plus [[retained-earnings|retained earnings]]. It equals net assets, because whatever the business doesn't owe to others belongs to its owners.",
+          "plain": "The part that belongs to the owners."
+        },
+        {
+          "type": "definition",
+          "term": "retained earnings",
+          "statement": "The total profit kept in the business since it started, after tax and dividends. Part of equity; each year's retained profit is added (a loss reduces it).",
+          "plain": "All the profit ever kept."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{Net assets} = \\text{total assets} - \\text{total liabilities} \\\\ \\text{Total equity (company)} = \\text{share capital} + \\text{retained earnings} \\\\ \\text{Net assets} = \\text{total equity}\\end{gathered}"
+        },
+        {
+          "type": "figure",
+          "id": "3-5-balance-ladder",
+          "alt": "Diagram of how a balance sheet balances. Non-current assets and current assets (cash, debtors, stock) add up to total assets. Total assets minus current and non-current liabilities gives net assets. Net assets are always equal to total equity. Share capital and retained earnings add up to total equity.",
+          "caption": "If the two totals differ, there is an error in your working."
+        },
+        {
+          "type": "text",
+          "text": "A non-profit organization has no share capital: its equity is the surpluses it has kept."
+        },
+        {
+          "type": "text",
+          "text": "Tarn Valley's share capital is \\$150,000 and its retained earnings \\$294,000. Its total liabilities are $12 + 47 + 260 = 319$, so net assets $= 763 - 319 = 444$ (\\$000). Equity $= 150 + 294 = 444$ (\\$000): it balances."
+        },
+        {
+          "type": "definition",
+          "term": "working capital",
+          "statement": "Current assets minus current liabilities, also called net current assets: the money available to run the business day to day.",
+          "plain": "Money left for day-to-day running."
+        },
+        {
+          "type": "text",
+          "text": "Tarn Valley's working capital is $178 - 59 = 119$ (\\$000). The IB layout doesn't print it, but [[liquidity|liquidity]] ratios ({{lesson:3.8}}) compare the same two totals."
+        },
+        {
+          "type": "example",
+          "id": "ex-missing-retained",
+          "question": "Corran Boatyard Ltd has total assets of $\\$2{,}460{,}000$, current liabilities of $\\$380{,}000$, non-current liabilities of $\\$950{,}000$ and share capital of $\\$600{,}000$. Calculate its retained earnings (show all your working). [2]",
+          "steps": [
+            "Net assets $= 2{,}460{,}000 - 380{,}000 - 950{,}000 = \\$1{,}130{,}000$.",
+            "Equity equals net assets, so retained earnings $= 1{,}130{,}000 - 600{,}000 = \\$530{,}000$."
+          ],
+          "answer": "$\\text{Retained earnings} = \\$530{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "2460000 - 380000 - 950000 - 600000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Tarn Valley Cheeses Ltd} & \\$000 \\\\ \\hline \\text{Retained earnings, 31 December 2025} & 294 \\\\ \\text{Retained earnings, 31 December 2026} & 340 \\\\ \\text{Profit for the period, 2026} & 71 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-retained-roll",
+          "prompt": "Using the table, calculate the dividends Tarn Valley paid in 2026, in dollars.",
+          "hint": "Retained earnings carry forward from one year to the next: work out how much of the 2026 profit was kept.",
+          "answer": {
+            "value": 25000,
+            "tolerance": 0
+          },
+          "explain": "Closing retained earnings = opening retained earnings + profit for the period − dividends. Of the 71 earned, $340 - 294 = 46$ was kept, so dividends $= 71 - 46 = 25$ (\\$000), which is 25,000 dollars. Giving the 46,000 rise as the dividend mixes up the profit kept with the profit paid out; adding the rise to the profit gives 117,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(294 + 71 - 340)*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-retained-not-cash",
+          "prompt": "Tarn Valley's retained earnings are $\\$294{,}000$, but it holds only $\\$18{,}000$ of cash. Which explanation is correct?",
+          "hint": "Ask what each figure measures: where finance came from, or what the business holds now.",
+          "options": [
+            {
+              "text": "the retained earnings have been spent on assets such as vats and stock",
+              "correct": true
+            },
+            {
+              "text": "retained earnings are a liability, so that money is owed to the bank",
+              "correct": false
+            },
+            {
+              "text": "retained earnings must equal cash, so the balance sheet contains an error",
+              "correct": false
+            },
+            {
+              "text": "the rest is held as debtors, as retained earnings count only credit sales",
+              "correct": false
+            }
+          ],
+          "explain": "Retained earnings show where finance came from, not what it is held as now. They are equity, not a liability, and never have to equal cash.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the retained earnings have been spent on assets such as vats and stock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct",
+      "heading": "Constructing a statement of financial position",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Vetro Glassworks Ltd makes glass bottles. Its finance manager has these balances at its year end. Some belong in the other statement."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Vetro Glassworks Ltd, 31 March 2026} & \\$000 \\\\ \\hline \\text{Accumulated depreciation} & 620 \\\\ \\text{Bank overdraft} & 85 \\\\ \\text{Borrowings (long term)} & 900 \\\\ \\text{Cash} & 140 \\\\ \\text{Cost of sales} & 2{,}310 \\\\ \\text{Debtors} & 365 \\\\ \\text{Dividends} & 120 \\\\ \\text{Other short-term loans} & 60 \\\\ \\text{Property, plant and equipment} & 2{,}750 \\\\ \\text{Retained earnings} & 870 \\\\ \\text{Sales revenue} & 3{,}980 \\\\ \\text{Share capital} & 800 \\\\ \\text{Stock} & 290 \\\\ \\text{Trade creditors} & 210 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "1. Heading. Name, \"statement of financial position as at\", the date and the unit (\\$, \\$000 or \\$m). Never \"for the year ended\"."
+        },
+        {
+          "type": "text",
+          "text": "2. Sort. Leave out the profit and loss lines: sales revenue, cost of sales, expenses, interest, tax, profit and dividends. Retained earnings stay, as part of equity."
+        },
+        {
+          "type": "text",
+          "text": "3. Layout. Assets first: non-current, then current, then their total. Liabilities next: current, then non-current, then their total. Then net assets, and equity with its total. Items go in the left column, subtotals in the right."
+        },
+        {
+          "type": "text",
+          "text": "4. Check. Net assets must equal total equity."
+        },
+        {
+          "type": "text",
+          "text": "Some tables give property, plant and equipment at cost plus accumulated depreciation, the value lost so far. Take it off, in brackets, to get non-current assets."
+        },
+        {
+          "type": "hlNote",
+          "text": "HL: how the yearly fall in value is calculated is taught in the depreciation lesson.",
+          "lesson": "3.6"
+        },
+        {
+          "type": "example",
+          "id": "ex-construct-vetro",
+          "question": "Using the table, construct a statement of financial position for Vetro Glassworks Ltd as at 31 March 2026. [4]",
+          "steps": [
+            "Leave out cost of sales, dividends and sales revenue.",
+            "Assets: $2{,}750 - 620 = 2{,}130$ non-current and $140 + 365 + 290 = 795$ current, so $2{,}925$ in total (\\$000).",
+            "Liabilities: $85 + 210 + 60 = 355$ current and 900 non-current, so $1{,}255$ in total (\\$000).",
+            "Net assets $= 2{,}925 - 1{,}255 = 1{,}670$, and equity $= 800 + 870 = 1{,}670$ (\\$000). Brackets mean a figure is taken away:",
+            "$\\begin{array}{l|r|r} \\textbf{Vetro Glassworks Ltd} & & \\\\ \\text{Statement of financial position as at 31 March 2026} & \\$000 & \\$000 \\\\ \\hline \\textbf{Non-current assets} & & \\\\ \\text{Property, plant and equipment} & 2{,}750 & \\\\ \\text{Accumulated depreciation} & (620) & \\\\ \\text{Non-current assets} & & 2{,}130 \\\\ \\textbf{Current assets} & & \\\\ \\text{Cash} & 140 & \\\\ \\text{Debtors} & 365 & \\\\ \\text{Stock} & 290 & \\\\ \\text{Current assets} & & 795 \\\\ \\textbf{Total assets} & & 2{,}925 \\\\ \\hline \\textbf{Current liabilities} & & \\\\ \\text{Bank overdraft} & 85 & \\\\ \\text{Trade creditors} & 210 & \\\\ \\text{Other short-term loans} & 60 & \\\\ \\text{Current liabilities} & & 355 \\\\ \\textbf{Non-current liabilities} & & \\\\ \\text{Borrowings (long term)} & 900 & \\\\ \\text{Non-current liabilities} & & 900 \\\\ \\textbf{Total liabilities} & & 1{,}255 \\\\ \\hline \\textbf{Net assets} & & 1{,}670 \\\\ \\hline \\textbf{Equity} & & \\\\ \\text{Share capital} & 800 & \\\\ \\text{Retained earnings} & 870 & \\\\ \\textbf{Total equity} & & 1{,}670 \\end{array}$"
+          ],
+          "answer": "$\\text{Net assets} = \\text{total equity} = \\$1{,}670{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(2750 - 620 + 140 + 365 + 290 - 85 - 210 - 60 - 900)*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Paper 2 \"construct\" questions are usually worth 4 marks. Full marks need a statement that balances, in the IB layout, with a heading that names the business and gives the date (\"as at 31 March 2026\")."
+        },
+        {
+          "type": "text",
+          "text": "A student's statement for Pippin Toys Ltd balances, but has one error."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r|r} \\textbf{Pippin Toys Ltd} & & \\\\ \\text{Statement of financial position as at 30 June 2026} & \\$000 & \\$000 \\\\ \\hline \\text{Property, plant and equipment} & & 480 \\\\ \\text{Cash} & 35 & \\\\ \\text{Debtors} & 52 & \\\\ \\text{Stock} & 73 & \\\\ \\text{Current assets} & & 160 \\\\ \\text{Total assets} & & 640 \\\\ \\hline \\text{Trade creditors} & 44 & \\\\ \\text{Current liabilities} & & 44 \\\\ \\text{Bank overdraft} & 30 & \\\\ \\text{Borrowings (long term)} & 150 & \\\\ \\text{Non-current liabilities} & & 180 \\\\ \\text{Total liabilities} & & 224 \\\\ \\hline \\text{Net assets} & & 416 \\\\ \\hline \\text{Share capital} & 250 & \\\\ \\text{Retained earnings} & 166 & \\\\ \\text{Total equity} & & 416 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-spot-error-pippin",
+          "prompt": "Which is the error in Pippin's statement?",
+          "hint": "Check each item's group, then each total, one at a time.",
+          "options": [
+            {
+              "text": "the bank overdraft belongs in current liabilities, not non-current liabilities",
+              "correct": true
+            },
+            {
+              "text": "trade creditors belong with debtors, as money owed to the business",
+              "correct": false
+            },
+            {
+              "text": "retained earnings belong with cash, as money the business holds",
+              "correct": false
+            },
+            {
+              "text": "total equity should equal total assets, not net assets",
+              "correct": false
+            }
+          ],
+          "explain": "An overdraft can be called back at short notice. Corrected, current liabilities are $44 + 30 = 74$ (\\$000) and total liabilities stay 224. Pippin owes its creditors, retained earnings aren't cash, and equity equals net assets.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bank overdraft belongs in current liabilities, not non-current liabilities"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Lark Sails Ltd, 31 August 2026} & \\$000 \\\\ \\hline \\text{Accumulated depreciation} & 95 \\\\ \\text{Bank overdraft} & 18 \\\\ \\text{Borrowings (long term)} & 140 \\\\ \\text{Cash} & 26 \\\\ \\text{Debtors} & 41 \\\\ \\text{Expenses} & 207 \\\\ \\text{Property, plant and equipment} & 430 \\\\ \\text{Sales revenue} & 615 \\\\ \\text{Stock} & 57 \\\\ \\text{Trade creditors} & 33 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-net-assets-lark",
+          "prompt": "Using the table, calculate Lark Sails' net assets, in dollars.",
+          "hint": "Remove the lines that don't belong first, then follow the IB layout.",
+          "answer": {
+            "value": 268000,
+            "tolerance": 0
+          },
+          "explain": "Assets: $430 - 95 = 335$ and $26 + 41 + 57 = 124$, total 459. Liabilities: $18 + 33 + 140 = 191$. Net assets $= 459 - 191 = 268$ (\\$000). Ignoring accumulated depreciation gives 363,000; leaving out the borrowings gives 408,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(430 - 95 + 26 + 41 + 57 - 18 - 33 - 140)*1000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "amend",
+      "heading": "Amending the balance sheet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In April 2026 Vetro buys a furnace, sells new shares and collects money from customers. How does its balance sheet change?"
+        },
+        {
+          "type": "text",
+          "text": "Every transaction changes at least two lines, so the statement still balances. Ask what the business gains and how it pays."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Transaction} & \\text{The two lines that change} \\\\ \\hline \\text{Buy machinery, pay cash} & \\text{non-current assets up, cash down} \\\\ \\text{Buy machinery with a long-term loan} & \\text{non-current assets up, non-current liabilities up} \\\\ \\text{Buy stock on credit} & \\text{stock up, trade creditors up} \\\\ \\text{A customer pays what it owes} & \\text{cash up, debtors down} \\\\ \\text{Pay a supplier} & \\text{cash down, trade creditors down} \\\\ \\text{Issue new shares for cash} & \\text{cash up, share capital up} \\\\ \\text{Repay part of a long-term loan} & \\text{cash down, non-current liabilities down} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Buying an asset with cash or a loan leaves net assets unchanged. Equity changes only with kept profit, a loss or new shares."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-furnace",
+          "question": "Vetro buys a furnace for $\\$450{,}000$: $\\$100{,}000$ from its cash and $\\$350{,}000$ from a five-year bank loan. Explain the changes to Vetro's statement of financial position. [2]",
+          "steps": [
+            "What Vetro gains: a furnace used for years, a non-current asset. How it pays: cash, a current asset, and a loan due after 12 months, a non-current liability.",
+            "Give each change with its figure."
+          ],
+          "answer": "Vetro's non-current assets rise by 450,000 dollars for the furnace. [1] Its cash, a current asset, falls by 100,000 dollars and its non-current liabilities rise by 350,000 dollars for the loan, so net assets don't change. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "non-current assets up 450,000 dollars; cash (current assets) down 100,000 dollars; non-current liabilities up 350,000 dollars; net assets unchanged",
+            "requires": [
+              "non-current assets",
+              "450,000",
+              [
+                "cash",
+                "current asset"
+              ],
+              "100,000",
+              "non-current liabilities",
+              "350,000"
+            ],
+            "forbids": [
+              "non-current assets fall",
+              "the loan is a current liability"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that current liabilities rise when an asset is bought with cash. Cash falls and non-current assets rise; no liability changes."
+        },
+        {
+          "type": "example",
+          "id": "ex-amend-vetro",
+          "question": "In April 2026 Vetro (1) buys the furnace as above, (2) issues new shares for $\\$200{,}000$ in cash and (3) collects $\\$65{,}000$ from debtors. Nothing else changes. Amend its statement of financial position to 30 April 2026. [4]",
+          "steps": [
+            "Property, plant and equipment $= 2{,}750 + 450 = 3{,}200$ (\\$000).",
+            "Cash $= 140 - 100 + 200 + 65 = 305$; debtors $= 365 - 65 = 300$ (\\$000).",
+            "Borrowings $= 900 + 350 = 1{,}250$; share capital $= 800 + 200 = 1{,}000$ (\\$000).",
+            "Rebuild every subtotal below a changed line:",
+            "$\\begin{array}{l|r|r} \\textbf{Vetro Glassworks Ltd} & & \\\\ \\text{Statement of financial position as at 30 April 2026} & \\$000 & \\$000 \\\\ \\hline \\textbf{Non-current assets} & & \\\\ \\text{Property, plant and equipment} & 3{,}200 & \\\\ \\text{Accumulated depreciation} & (620) & \\\\ \\text{Non-current assets} & & 2{,}580 \\\\ \\textbf{Current assets} & & \\\\ \\text{Cash} & 305 & \\\\ \\text{Debtors} & 300 & \\\\ \\text{Stock} & 290 & \\\\ \\text{Current assets} & & 895 \\\\ \\textbf{Total assets} & & 3{,}475 \\\\ \\hline \\textbf{Current liabilities} & & \\\\ \\text{Bank overdraft} & 85 & \\\\ \\text{Trade creditors} & 210 & \\\\ \\text{Other short-term loans} & 60 & \\\\ \\text{Current liabilities} & & 355 \\\\ \\textbf{Non-current liabilities} & & \\\\ \\text{Borrowings (long term)} & 1{,}250 & \\\\ \\text{Non-current liabilities} & & 1{,}250 \\\\ \\textbf{Total liabilities} & & 1{,}605 \\\\ \\hline \\textbf{Net assets} & & 1{,}870 \\\\ \\hline \\textbf{Equity} & & \\\\ \\text{Share capital} & 1{,}000 & \\\\ \\text{Retained earnings} & 870 & \\\\ \\textbf{Total equity} & & 1{,}870 \\end{array}$",
+            "Check: net assets rose by 200, exactly the new share capital."
+          ],
+          "answer": "$\\text{Net assets} = \\text{total equity} = \\$1{,}870{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(2750 + 450 - 620 + (140 - 100 + 200 + 65) + (365 - 65) + 290 - 85 - 210 - 60 - (900 + 350))*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-explain-overdraft-ottley",
+          "prompt": "Ottley Plumbing Ltd's bank account is already overdrawn. It pays $\\$18{,}000$ from that account for a used van. Which answer earns both marks for \"Explain the changes to Ottley's statement of financial position. [2]\"?",
+          "hint": "Ask what Ottley gains, how it pays, and what the second mark of an explain answer needs.",
+          "options": [
+            {
+              "text": "non-current assets rise by 18,000 dollars, and current liabilities rise by 18,000 dollars as the overdraft grows",
+              "correct": true
+            },
+            {
+              "text": "non-current assets rise by 18,000 dollars, and cash, a current asset, falls by 18,000 dollars",
+              "correct": false
+            },
+            {
+              "text": "non-current assets rise by 18,000 dollars, and non-current liabilities rise by 18,000 dollars as the overdraft grows",
+              "correct": false
+            },
+            {
+              "text": "non-current assets rise and current liabilities rise as the overdraft grows, so net assets stay the same",
+              "correct": false
+            }
+          ],
+          "explain": "The van is used for years, so non-current assets rise by 18,000 dollars. The account holds no cash to spend, so the payment adds 18,000 dollars to the overdraft, a current liability. \"Cash falls\" misses that the account is overdrawn; an overdraft is never non-current; and the right lines without figures earn only 1 mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "non-current assets rise by 18,000 dollars, and current liabilities rise by 18,000 dollars as the overdraft grows"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Tamsworth Printing Ltd, Monday} & \\$ \\\\ \\hline \\text{Current assets} & 64{,}000 \\\\ \\text{Current liabilities} & 41{,}000 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-working-capital-larkspur",
+          "prompt": "Tamsworth then buys a van for $\\$15{,}000$ in cash, pays $\\$9{,}000$ it owes suppliers, and receives a $\\$20{,}000$ two-year bank loan into its account. What is its working capital now?",
+          "hint": "Take each event in turn: does it change current assets, current liabilities or both?",
+          "options": [
+            {
+              "text": "$\\$28{,}000$",
+              "correct": true
+            },
+            {
+              "text": "$\\$19{,}000$",
+              "correct": false
+            },
+            {
+              "text": "$\\$8{,}000$",
+              "correct": false
+            },
+            {
+              "text": "$\\$43{,}000$",
+              "correct": false
+            }
+          ],
+          "explain": "Start: $64{,}000 - 41{,}000 = 23{,}000$. The van: 8,000. Paying suppliers cuts both sides: still 8,000. The non-current loan adds cash: $\\$28{,}000$. Cutting only cash for the suppliers gives 19,000; a current loan gives 8,000; ignoring the van gives 43,000.",
+          "verify": {
+            "kind": "money",
+            "truth": "(64000 - 15000 - 9000 + 20000) - (41000 - 9000)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "intangibles",
+      "heading": "Intangible assets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quillon Games Ltd's computers are worth little. Its value lies in its game Saltmarsh, which sold 400,000 copies, and the lighthouse logo players know."
+        },
+        {
+          "type": "definition",
+          "term": "intangible assets",
+          "statement": "Non-current assets with no physical form that give a business value for more than a year, such as [[patent|patents]], [[copyright|copyrights]], [[trademark|trademarks]], goodwill and [[brand|brands]].",
+          "plain": "Valuable things you can't touch."
+        },
+        {
+          "type": "definition",
+          "term": "intellectual property",
+          "statement": "Creations of the mind, such as inventions, designs, creative works and brand names, that a business can own and protect in law with patents, copyrights and trademarks.",
+          "plain": "Ideas the law lets you own."
+        },
+        {
+          "type": "definition",
+          "term": "patent",
+          "statement": "A legal right, granted by a government body, that lets the owner of an invention stop others making, using or selling it for a limited number of years.",
+          "plain": "A time-limited monopoly on an invention."
+        },
+        {
+          "type": "text",
+          "text": "A patent rewards research: rivals must wait or pay a licence fee. Drawback: the design is published, so rivals can copy it when the patent ends."
+        },
+        {
+          "type": "definition",
+          "term": "copyright",
+          "statement": "A legal right that stops others copying an original creative work, such as writing, music, film or software, without permission, for a limited period. In most countries it arises automatically.",
+          "plain": "The creator's right to stop copying."
+        },
+        {
+          "type": "text",
+          "text": "Copyright protects Saltmarsh's code, music and artwork, not the idea of a lighthouse game. Drawback: fighting online piracy is slow and costly."
+        },
+        {
+          "type": "definition",
+          "term": "trademark",
+          "statement": "A sign, such as a name, logo or slogan, registered so that only its owner may use it for its goods or services. Registration can be renewed indefinitely.",
+          "plain": "A registered name or logo only you may use."
+        },
+        {
+          "type": "definition",
+          "term": "brand",
+          "statement": "A name, symbol, design or other feature that identifies a product and sets it apart from rivals' products. A strong brand can be a valuable intangible asset.",
+          "plain": "What makes customers pick your product."
+        },
+        {
+          "type": "text",
+          "text": "A strong brand brings repeat customers and higher prices. Drawback: a scandal or a fall in quality can cut its value fast."
+        },
+        {
+          "type": "definition",
+          "term": "goodwill",
+          "statement": "The value of a business's reputation, customers and relationships beyond its net assets. It is recorded only when a business is bought for more than its net assets.",
+          "plain": "The extra a buyer pays for reputation."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Goodwill} = \\text{price paid for a business} - \\text{net assets of the business bought}"
+        },
+        {
+          "type": "text",
+          "text": "A business can't record its own goodwill: no price has measured it. It appears after an [[acquisition|acquisition]] or [[takeover|takeover]] ({{lesson:1.6}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-state-intangibles",
+          "question": "State two types of intangible assets that Quillon Games owns. [2]",
+          "steps": [
+            "A \"state\" question needs only each type's name; tie it to Quillon."
+          ],
+          "answer": "Copyright on Saltmarsh's code, music and artwork. [1] A trademark on the Saltmarsh name and lighthouse logo. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "copyright on the game's code, music and artwork; trademark on the game's name and logo",
+            "requires": [
+              "copyright",
+              [
+                "trademark",
+                "brand"
+              ]
+            ],
+            "forbids": [
+              "computers are intangible"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-goodwill-brightwater",
+          "question": "Brightwater Pharmacies Ltd buys Dunmore Chemists for $\\$1{,}350{,}000$. Dunmore's assets are worth $\\$1{,}120{,}000$ and its liabilities are $\\$310{,}000$. Calculate the goodwill Brightwater records (show all your working). [2]",
+          "steps": [
+            "Dunmore's net assets $= 1{,}120{,}000 - 310{,}000 = \\$810{,}000$.",
+            "Goodwill $= 1{,}350{,}000 - 810{,}000 = \\$540{,}000$, recorded in Brightwater's non-current assets."
+          ],
+          "answer": "$\\text{Goodwill} = \\$540{,}000$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "1350000 - (1120000 - 310000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-trademark",
+          "prompt": "Which answer earns both marks for \"Define the term trademark. [2]\"?",
+          "hint": "A 2-mark definition gives the meaning plus a second element.",
+          "options": [
+            {
+              "text": "a registered sign, such as a name and logo, reserved for its owner to identify its products",
+              "correct": true
+            },
+            {
+              "text": "a well-known name, such as the logo printed on a pair of running shoes",
+              "correct": false
+            },
+            {
+              "text": "a legal right that stops others copying a new invention for some years",
+              "correct": false
+            },
+            {
+              "text": "the value of a business's reputation when another business buys it",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the meaning and who may use it. An example alone earns nothing; the other two define a patent and goodwill.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a registered sign, such as a name and logo, reserved for its owner to identify its products"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-patent",
+          "prompt": "Kestrel Cells Ltd invents a phone battery that charges in five minutes. Which intangible asset would stop rivals making batteries of the same design?",
+          "hint": "Match what is protected: an invention, a creative work, a name or a reputation.",
+          "options": [
+            {
+              "text": "patent",
+              "correct": true
+            },
+            {
+              "text": "copyright",
+              "correct": false
+            },
+            {
+              "text": "trademark",
+              "correct": false
+            },
+            {
+              "text": "goodwill",
+              "correct": false
+            }
+          ],
+          "explain": "Inventions are protected by patents. Copyright covers creative work, a trademark a name or logo, and goodwill protects nothing in law.",
+          "verify": {
+            "kind": "choice",
+            "truth": "patent"
+          }
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Cove Hotels Ltd buys a rival hotel company} & \\$000 \\\\ \\hline \\text{Price paid} & 2{,}400 \\\\ \\text{Goodwill recorded} & 600 \\\\ \\text{Rival's total liabilities} & 500 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-goodwill-reverse",
+          "prompt": "Using the table, calculate the rival's total assets, in dollars.",
+          "hint": "Work back from goodwill to net assets, then to total assets.",
+          "answer": {
+            "value": 2300000,
+            "tolerance": 0
+          },
+          "explain": "Net assets $= 2{,}400 - 600 = 1{,}800$; total assets $= 1{,}800 + 500 = 2{,}300$ (\\$000). Subtracting the liabilities gives 1,300,000; stopping at net assets gives 1,800,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2400 - 600 + 500)*1000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. One date only. A toy shop's stock is far higher in November than in January, so compare the same date each year."
+        },
+        {
+          "type": "text",
+          "text": "2. Book values, not selling prices. Property shows its cost less value lost so far, not what it would sell for."
+        },
+        {
+          "type": "text",
+          "text": "3. Intangibles are hard to value. Goodwill and brands rest on reputation, and a business's own reputation isn't shown at all."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders read it differently: lenders look at assets and existing debts, suppliers at working capital, shareholders at equity ({{lesson:1.4}})."
+        },
+        {
+          "type": "text",
+          "text": "5. It shows no profit or cash flow. Use it with the statement of profit or loss, the cash-flow forecast ({{lesson:3.10}}) and liquidity ratios ({{lesson:3.8}})."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit: strong patents and brands are SWOT strengths; weak working capital is a weakness ({{lesson:6.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Sunvale Juices Ltd's supermarket juice sales fell 6% in 2025. It plans to buy Pip and Peel, an organic juice brand whose sales grew 18%, for $\\$3.2\\text{m}$. Pip and Peel's net assets are $\\$1.9\\text{m}$, and its founder will leave after the sale. Sunvale would pay with a $\\$2.5\\text{m}$ ten-year loan and $\\$0.7\\text{m}$ of cash."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Sunvale Juices Ltd, as at 31 December 2025} & \\$000 \\\\ \\hline \\text{Non-current assets} & 5{,}400 \\\\ \\text{Cash} & 900 \\\\ \\text{Debtors} & 800 \\\\ \\text{Stock} & 500 \\\\ \\text{Current liabilities} & 1{,}350 \\\\ \\text{Non-current liabilities} & 1{,}200 \\\\ \\text{Share capital} & 2{,}000 \\\\ \\text{Retained earnings} & 3{,}050 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-working-capital-sunvale",
+          "prompt": "Using the table, calculate Sunvale's own working capital straight after it pays for Pip and Peel, in dollars.",
+          "hint": "Find working capital now, then ask which part of the payment leaves current assets.",
+          "answer": {
+            "value": 150000,
+            "tolerance": 0
+          },
+          "explain": "Now: $900 + 800 + 500 - 1{,}350 = 850$ (\\$000). The loan is non-current, so only the 700 of cash leaves: $850 - 700 = 150$ (\\$000). Ignoring the cash payment leaves 850,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(900 + 800 + 500 - 700 - 1350)*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-sunvale",
+          "question": "Evaluate Sunvale's plan to buy Pip and Peel. [10]",
+          "steps": [
+            "Plan. For: an 18% growing brand while Sunvale's sales fall 6%; a trademark and loyal customers at once; equity of 5.05 million dollars to support a loan. Against: 1.3 million dollars of goodwill resting on a founder who leaves; long-term borrowing up from 1.2 to 3.7 million dollars; working capital down from 850,000 to 150,000 dollars. Limits: one date, no interest rate, one year's growth. (9–10 band: accurate terms, both sides, limits of the data.)",
+            "Paragraph (against). About 1.3 million dollars of the 3.2 million dollar price, roughly 41%, is goodwill: Sunvale pays it for reputation, not for anything it could sell. That value is fragile, because the founder who built the brand is leaving. If sales stall, Sunvale still owes the 2.5 million dollar loan, which lifts its long-term borrowing to 3.7 million dollars. Paying 700,000 dollars in cash also cuts working capital to 150,000 dollars, leaving little room to pay suppliers. However, with no interest rate given, the loan's true cost is unknown. (9–10 band: case figures integrated, a limitation of the data explained.)"
+          ],
+          "answer": "Judgement: Sunvale should go ahead, because Pip and Peel answers its falling sales faster than a new brand could, and equity of 5.05 million dollars can carry the loan. The risks to goodwill and working capital are real, so it depends on the terms: keep the founder for a hand-over period and agree an overdraft limit first. If it can't, the price is too high for its cash. (9–10 band: a justified conclusion.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "go ahead: brand answers falling sales and equity can carry the loan; risks to goodwill (founder leaving) and working capital; depends on keeping the founder and an overdraft limit",
+            "requires": [
+              "Judgement",
+              "goodwill",
+              "working capital",
+              "founder",
+              [
+                "loan",
+                "borrowing"
+              ],
+              "depends"
+            ],
+            "forbids": [
+              "goodwill is cash"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Net assets} = \\text{total assets} - \\text{total liabilities} = \\text{total equity} \\\\ \\text{Total equity (company)} = \\text{share capital} + \\text{retained earnings} \\\\ \\text{(non-profit entity: no share capital, so equity is retained earnings)}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Statement of financial position \"as at\" a date. Assets: non-current (less accumulated depreciation), then current (cash, debtors, stock), then their total. Liabilities: current (overdraft, trade creditors, other short-term loans), then non-current, then their total. Then net assets; then equity (share capital, retained earnings) and its total."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Current means within 12 months; non-current means longer. An overdraft is always current. Debtors owe the business (asset); the business owes creditors (liability)."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{Working capital} = \\text{current assets} - \\text{current liabilities} \\\\ \\text{Closing retained earnings} = \\text{opening retained earnings} + \\text{retained profit for the year} \\\\ \\text{(a loss for the year lowers retained earnings)}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Amending: each transaction changes at least two lines. An asset bought with cash or a loan leaves net assets unchanged; kept profit, a loss or new shares change equity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Intangible assets (non-current): patents protect inventions, copyrights creative work, trademarks registered names and logos; brands set products apart; goodwill = price paid − net assets bought, recorded only after a purchase."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Heading a balance sheet \"for the year ended\". It shows one date: write \"as at\" and the date.",
+    "Copying sales revenue, expenses or dividends into the balance sheet. They belong in the statement of profit or loss.",
+    "Swapping debtors and creditors. Debtors owe the business (a current asset); the business owes creditors (a current liability).",
+    "Putting a bank overdraft under non-current liabilities. It can be called back at short notice, so it is current.",
+    "Treating retained earnings as cash. The profit kept is usually already spent on other assets.",
+    "Ignoring accumulated depreciation when a table gives it. Take it off property, plant and equipment before totalling."
+  ],
+  "examTips": [
+    "\"Construct\" a statement of financial position (Paper 2, usually 4 marks): it must balance, follow the IB layout and carry a heading with the business's name and the date (\"as at\" the date). Other layouts are capped below full marks.",
+    "\"Explain\" the changes after a purchase (2 marks): name both lines that change, each with the case's figure.",
+    "\"State\" two types of intangible assets (2 marks): one mark for each; no description is needed.",
+    "\"Calculate\" a missing figure (2 marks): one mark for working, one for the answer. Rearrange net assets = total equity."
+  ],
+  "readingMinutes": 32
+}

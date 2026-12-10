@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.10",
+  "slug": "management-information-systems-the-technologies",
+  "title": "Management information systems: the technologies (HL)",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "[[management-information-system|Management information systems]] are the technologies a business uses to collect, store, protect and analyse data: [[database|databases]] and [[data-analytics|data analytics]], [[cybersecurity|cybersecurity]], [[data-centre|data centres]], [[cloud-computing|cloud computing]], [[artificial-neural-network|neural networks]], [[virtual-reality|VR]], the [[internet-of-things|internet of things]], [[artificial-intelligence|AI]] and [[big-data|big data]]. Exams ask you to explain and weigh them, compare costs and recommend one.",
+  "goals": [
+    {
+      "text": "Define a [[database|database]] and [[data-analytics|data analytics]], and explain how a business uses them to make better decisions.",
+      "bullets": [
+        "5.9.1"
+      ]
+    },
+    {
+      "text": "Identify forms of [[cybercrime|cybercrime]] and explain [[cybersecurity|cybersecurity]] measures that suit a given business.",
+      "bullets": [
+        "5.9.2"
+      ]
+    },
+    {
+      "text": "Explain the roles of data centres, cloud computing and artificial neural networks, and calculate which data option costs less over a period.",
+      "bullets": [
+        "5.9.3"
+      ]
+    },
+    {
+      "text": "Explain business uses of [[virtual-reality|VR]], [[internet-of-things|IoT]], AI and big data, with a drawback of each.",
+      "bullets": [
+        "5.9.4"
+      ]
+    },
+    {
+      "text": "Recommend whether a business should adopt a technology, weighing costs, risks and stakeholders with the case's data.",
+      "bullets": [
+        "5.9.3",
+        "5.9.4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.3",
+    "5.8",
+    "5.9"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "management information systems",
+    "cloud computing vs data centre",
+    "cybercrime and cybersecurity",
+    "internet of things in business",
+    "artificial intelligence big data business",
+    "virtual reality business uses"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-quaternary",
+      "prompt": "Which of these businesses operates in the [[quaternary-sector|quaternary sector]]?",
+      "hint": "Ask which business sells knowledge and information services rather than goods or everyday services.",
+      "options": [
+        {
+          "text": "a firm that writes software and analyses data for clients",
+          "correct": true
+        },
+        {
+          "text": "a factory that assembles laptops from bought-in parts",
+          "correct": false
+        },
+        {
+          "text": "a shop that sells and repairs mobile phones",
+          "correct": false
+        },
+        {
+          "text": "a mine that extracts lithium for phone batteries",
+          "correct": false
+        }
+      ],
+      "explain": "The quaternary sector sells knowledge-based services such as IT and data analysis. Assembly is secondary, retail and repair tertiary, mining primary. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a firm that writes software and analyses data for clients"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-scientific",
+      "prompt": "Which decision at Thornbury Garden Centres is an example of [[scientific-decision-making|scientific decision-making]]?",
+      "hint": "Recall what the scientific approach starts from.",
+      "options": [
+        {
+          "text": "closing the branch with the lowest sales after comparing two years of sales data",
+          "correct": true
+        },
+        {
+          "text": "closing the branch the manager feels is in the least promising town",
+          "correct": false
+        },
+        {
+          "text": "keeping every branch open because the founder has always done so",
+          "correct": false
+        },
+        {
+          "text": "closing the branch a customer complained about loudly on social media",
+          "correct": false
+        }
+      ],
+      "explain": "Scientific decision-making analyses data before choosing. A feeling is intuitive, habit isn't a decision process, and one complaint is an opinion, not data. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "closing the branch with the lowest sales after comparing two years of sales data"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "data",
+      "heading": "Databases and data analytics",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Harlan Cycle Repairs has four workshops. Jobs used to be written on paper cards, so nobody knew when customers' bikes were due a service. Last year staff typed 2,600 customers' details into one shared system. Harlan also spends $\\$7{,}800$ a year on newspaper adverts."
+        },
+        {
+          "type": "definition",
+          "term": "management information system (MIS)",
+          "statement": "The collective name the IB guide gives to the advanced computer technologies a business uses to collect, store, process and present data, so that managers get the information they need to make decisions.",
+          "plain": "The computer systems that turn a business's data into information for managers."
+        },
+        {
+          "type": "definition",
+          "term": "database",
+          "statement": "An organized collection of related data stored electronically in a set structure, usually tables of records with the same fields, so that users can quickly search, sort, update and analyse it.",
+          "plain": "An electronic filing system you can search in seconds."
+        },
+        {
+          "type": "definition",
+          "term": "data analytics",
+          "statement": "Examining data, usually with specialist software, to find patterns, trends and relationships, so that managers can draw conclusions and make better-informed decisions.",
+          "plain": "Studying data to find out what is going on and what to do next."
+        },
+        {
+          "type": "text",
+          "text": "How a database works. Each customer is one record with the same fields (name, phone, bike, last service). All four workshops share one up-to-date copy, and a query gives a list in seconds. Drawbacks: set-up takes time and money, and personal data must be kept secure."
+        },
+        {
+          "type": "text",
+          "text": "What data analytics does. It answers \"what happened?\", \"why?\" and \"what is likely next?\": Harlan could find its busiest months and which customers are due a service. This supports [[scientific-decision-making|scientific decision-making]]: choices based on evidence, not hunches."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Results are only as good as the data, and a pattern doesn't prove a cause. Analytics needs software and skilled staff, and its findings still need a manager's judgement."
+        },
+        {
+          "type": "example",
+          "id": "ex-harlan-analytics",
+          "question": "Explain one advantage and one disadvantage for Harlan Cycle Repairs of using data analytics. [4]",
+          "steps": [
+            "Mark as 2 + 2: identify each side [1], then develop it with Harlan's facts [1]. One mark for each sentence below."
+          ],
+          "answer": "Advantage. Data analytics can show Harlan which customers are due a service, so its marketing can target them [1]. Instead of 7,800 dollars a year on newspaper adverts, Harlan could send reminders to the 2,600 customers in its database, which should cost less and brings repeat business [1]. Disadvantage. Analytics needs accurate data and staff with the skills to use it [1]. Harlan's records were typed in from handwritten cards, so wrong dates could send reminders to the wrong people, and its mechanics may need training first [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: targets customers due a service, reminders to the 2,600 customers instead of 7,800 dollars of newspaper adverts; disadvantage: needs accurate data and skills, records typed from handwritten cards, mechanics need training",
+            "requires": [
+              [
+                "Advantage"
+              ],
+              [
+                "due a service"
+              ],
+              [
+                "7,800 dollars"
+              ],
+              [
+                "2,600 customers"
+              ],
+              [
+                "Disadvantage"
+              ],
+              [
+                "accurate data"
+              ],
+              [
+                "handwritten cards"
+              ],
+              [
+                "skills",
+                "training"
+              ]
+            ],
+            "forbids": [
+              "analytics guarantees",
+              "data analytics proves the cause"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-database",
+          "prompt": "A student is asked to define the term database. [2] Which answer earns both marks?",
+          "hint": "One mark is for what a database is, the other for a second element: its structure or what it lets users do.",
+          "options": [
+            {
+              "text": "an organized electronic collection of records, so data can be searched and updated quickly",
+              "correct": true
+            },
+            {
+              "text": "a customer list on a computer, so a cycle repair shop can send its reminders",
+              "correct": false
+            },
+            {
+              "text": "studying a business's data to find patterns, so managers can decide better",
+              "correct": false
+            },
+            {
+              "text": "all the information a business gathers, so it can be used later on",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the meaning plus a second element. The customer list is an example, which mark schemes don't credit; studying data for patterns is data analytics; \"all the information\" misses the structure: 1 mark at most.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an organized electronic collection of records, so data can be searched and updated quickly"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lowfield Pet Supplies emailed a discount code to some of its customers last month. A query of its database gives: $\\begin{array}{l|r|r} \\text{Group} & \\text{Customers} & \\text{Bought again within 30 days} \\\\ \\hline \\text{Sent the email} & 1{,}200 & 168 \\\\ \\text{Not sent the email} & 4{,}800 & 432 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-lowfield-conclusion",
+          "prompt": "Using the table, which conclusion does Lowfield's data support?",
+          "hint": "Groups of different sizes can't be compared by counts. Work out a rate for each group first.",
+          "options": [
+            {
+              "text": "customers sent the email bought again at a higher rate than customers not sent it",
+              "correct": true
+            },
+            {
+              "text": "customers not sent the email bought again in higher numbers, so the email did not work",
+              "correct": false
+            },
+            {
+              "text": "the email caused 14% of the customers who received it to buy again",
+              "correct": false
+            },
+            {
+              "text": "customers sent the email made up most of the customers who bought again",
+              "correct": false
+            }
+          ],
+          "explain": "Rates: $168 \\div 1{,}200 \\times 100 = 14\\%$ against $432 \\div 4{,}800 \\times 100 = 9\\%$. Counts ignore that the second group is four times bigger, and those sent the email were only 168 of the 600 who bought again. Some of the 14% would have bought anyway: the data show a link, not a cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "customers sent the email bought again at a higher rate than customers not sent it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "heading": "Cybercrime and cybersecurity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Brannock Dental has six clinics. One Monday every patient record was locked, with a demand for $\\$60{,}000$ to unlock it. The attackers got in when a receptionist clicked a link in a fake email. All six clinics closed for three days."
+        },
+        {
+          "type": "definition",
+          "term": "cybercrime",
+          "statement": "Criminal activity carried out using computers, networks or the internet, such as hacking, ransomware or stealing data, usually to make money or to cause disruption.",
+          "plain": "Crime committed through computers and the internet."
+        },
+        {
+          "type": "definition",
+          "term": "cybersecurity",
+          "statement": "The technologies, processes and staff practices an organization uses to protect its computer systems, networks and data from attack, damage or unauthorized access.",
+          "plain": "Everything a business does to keep its systems and data safe from attack."
+        },
+        {
+          "type": "text",
+          "text": "Forms of [[cybercrime|cybercrime]]. Hacking: getting into a system without permission. Phishing: fake emails or websites that trick people into giving away passwords or clicking a harmful link, as at Brannock. Ransomware: software that locks a firm's data and demands payment, with no guarantee the data comes back."
+        },
+        {
+          "type": "text",
+          "text": "Also: data or identity theft (stealing personal or card details), denial-of-service attacks (flooding a website so customers can't use it) and online fraud (such as fake invoices)."
+        },
+        {
+          "type": "text",
+          "text": "What an attack costs: lost sales while systems are down, recovery costs, fines in many countries for failing to protect personal data, and lost trust."
+        },
+        {
+          "type": "text",
+          "text": "Cybersecurity measures. Firewalls, anti-malware, software updates, encryption and multi-factor log-ins. Access rights limit staff to the data their job needs. Separate backups let a business restore data without paying a ransom."
+        },
+        {
+          "type": "text",
+          "text": "Many attacks begin with human error, so staff training matters as much as software. A plan for an attack is [[contingency-planning|contingency planning]] ({{lesson:5.8}}). No measure makes a system completely safe."
+        },
+        {
+          "type": "example",
+          "id": "ex-brannock-measures",
+          "question": "Outline two cybersecurity measures that Brannock Dental could use to reduce the damage from another ransomware attack. [4]",
+          "steps": [
+            "Marked 2 + 2: each measure [1], developed with Brannock's facts [1]."
+          ],
+          "answer": "Staff training. Brannock could train staff to spot phishing emails and test them with practice ones [1]. The attack began when a receptionist clicked a link in a fake email, so trained staff are less likely to let attackers in again [1]. Separate backups. Brannock could keep up-to-date copies of its records apart from the main network [1]. If its data were locked again, it could restore them within hours instead of closing for three days or paying the 60,000-dollar demand [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "staff training against phishing (receptionist clicked a fake-email link); separate backups so the six clinics restore records instead of closing for three days or paying the 60,000-dollar demand",
+            "requires": [
+              [
+                "training",
+                "train staff"
+              ],
+              [
+                "phishing",
+                "fake email"
+              ],
+              [
+                "receptionist"
+              ],
+              [
+                "backup",
+                "backups"
+              ],
+              [
+                "three days"
+              ],
+              [
+                "60,000-dollar",
+                "60,000 dollars"
+              ]
+            ],
+            "forbids": [
+              "paying the ransom guarantees",
+              "makes the system completely safe"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Kilbride Vets' records after a ransomware attack: $\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Fine for failing to protect pet owners' data} & 22{,}000 \\\\ \\text{Ransom demanded (not paid)} & 45{,}000 \\\\ \\text{Profit lost per clinic per day closed} & 3{,}600 \\\\ \\text{IT firm's charge to rebuild the system} & 14{,}500 \\\\ \\text{Cyber insurance from next year (per year)} & 6{,}000 \\end{array}$ Kilbride's 5 clinics were closed for 2 days."
+        },
+        {
+          "type": "check",
+          "id": "check-kilbride-cost",
+          "prompt": "Using the table, calculate the total cost of the attack to Kilbride Vets so far, in dollars.",
+          "hint": "Decide which items were actually paid or lost because of the attack, then count the lost profit for every clinic and every day.",
+          "answer": {
+            "value": 72500,
+            "tolerance": 0
+          },
+          "explain": "Lost profit $5 \\times 2 \\times \\$3{,}600 = \\$36{,}000$, plus the rebuild and the fine: $\\$72{,}500$. The ransom wasn't paid and the insurance is a future cost. Adding the ransom gives $\\$117{,}500$; one clinic only gives $\\$43{,}700$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5*2*3600 + 14500 + 22000",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "heading": "Data centres, cloud computing and neural networks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ellery Language School teaches 9,000 students in live online lessons from servers in a back room at head office. Last winter a power cut there stopped every lesson for a day. The servers are old: replace them, or move to the cloud?"
+        },
+        {
+          "type": "text",
+          "text": "Critical infrastructure is the set of systems an organization can't operate without: if Ellery's servers stop, the business stops. Data centres, cloud computing and neural networks are examples."
+        },
+        {
+          "type": "definition",
+          "term": "data centre",
+          "statement": "A building or dedicated space that houses servers, data storage and network equipment, with the power and cooling they need, used to store and process an organization's data and run its systems.",
+          "plain": "The room or building where a business's computers and data live."
+        },
+        {
+          "type": "definition",
+          "term": "cloud computing",
+          "statement": "Using computing services, such as data storage, software and processing power, delivered over the internet by a provider on demand, so a business pays for what it uses instead of owning the hardware.",
+          "plain": "Renting computer power and storage over the internet."
+        },
+        {
+          "type": "text",
+          "text": "Your own data centre gives control over data, security and changes. But hardware is a large capital cost, power, cooling and staff cost money every year, and a fire or power cut at one site stops everything."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of cloud computing. Little upfront cost, capacity that grows or shrinks with demand, and a provider that handles upgrades and much of the security. Staff can reach systems from anywhere."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Fees never stop and rise with use, so over many years they can cost more than owning. Everything depends on the internet and the provider, whose outage stops you. A third party holds sensitive data."
+        },
+        {
+          "type": "text",
+          "text": "Ellery's estimates for the next four years: $\\begin{array}{l|r} \\text{Item} & \\text{Cost (\\$)} \\\\ \\hline \\text{New servers for its own data centre (now)} & 360{,}000 \\\\ \\text{Own data centre running costs (per year)} & 95{,}000 \\\\ \\text{Moving systems to the cloud (once)} & 40{,}000 \\\\ \\text{Cloud fee (per student per month)} & 1.60 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-ellery-compare",
+          "question": "Using the table, calculate which option is cheaper for Ellery over four years, with 9,000 students, and by how much. [4]",
+          "steps": [
+            "Own data centre: $360{,}000 + 4 \\times 95{,}000 = \\$740{,}000$.",
+            "Cloud fee per year: $9{,}000 \\times 1.60 \\times 12 = \\$172{,}800$. The fee is per month, so multiply by 12.",
+            "Cloud total: $40{,}000 + 4 \\times 172{,}800 = \\$731{,}200$. Include the one-off cost of moving.",
+            "Difference: $740{,}000 - 731{,}200 = \\$8{,}800$, so the cloud is cheaper. The cloud's yearly fee is higher, but the 360,000-dollar server cost tips the total."
+          ],
+          "answer": "Saving from choosing the cloud over four years $= \\$8{,}800$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(360000 + 4*95000) - (40000 + 4*9000*Rational(8,5)*12)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ellery-growth",
+          "prompt": "Ellery expects its students to rise from 9,000 to 10,500 at the start of year 3, and stay there. Using the table, calculate the total cost of the cloud option over the four years, in dollars.",
+          "hint": "Work out the fee year by year: years 1 and 2 at one student number, years 3 and 4 at the other. Don't forget the one-off cost.",
+          "answer": {
+            "value": 788800,
+            "tolerance": 0
+          },
+          "explain": "Years 1–2: $2 \\times 9{,}000 \\times 1.60 \\times 12 = \\$345{,}600$. Years 3–4: $2 \\times 10{,}500 \\times 1.60 \\times 12 = \\$403{,}200$. With the move: $\\$788{,}800$, now more than owning ($\\$740{,}000$, if its costs stay the same). All four years at 10,500 gives $\\$846{,}400$; leaving out the move gives $\\$748{,}800$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40000 + 2*9000*Rational(8,5)*12 + 2*10500*Rational(8,5)*12",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ellery-cloud",
+          "question": "Explain one advantage and one disadvantage for Ellery Language School of moving to a cloud computing service. [4]",
+          "steps": [
+            "Marked 2 + 2, as for Harlan: one mark for each sentence below."
+          ],
+          "answer": "Advantage. Cloud computing avoids a large capital cost, because Ellery pays a fee instead of buying hardware [1]. Ellery would not need to spend 360,000 dollars on new servers now, and with 9,000 students the cloud is 8,800 dollars cheaper over four years [1]. Disadvantage. Ellery would depend on the provider and on internet connections for every lesson [1]. An outage at the provider would stop live lessons for all 9,000 students, and Ellery could not fix the fault itself [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: no capital cost, avoids 360,000 dollars of servers, 8,800 dollars cheaper over four years; disadvantage: depends on the provider and the internet, an outage stops lessons for 9,000 students, fees rise with growth",
+            "requires": [
+              [
+                "Advantage"
+              ],
+              [
+                "capital cost"
+              ],
+              [
+                "360,000 dollars"
+              ],
+              [
+                "Disadvantage"
+              ],
+              [
+                "depend on the provider",
+                "depends on the provider"
+              ],
+              [
+                "outage"
+              ],
+              [
+                "9,000 students"
+              ]
+            ],
+            "forbids": [
+              "the cloud is always cheaper",
+              "8,800 dollars more expensive"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "artificial neural network",
+          "statement": "A computer system made of layers of connected processing units, loosely modelled on the neurons of the brain, that learns to recognize patterns by adjusting its connections as it is trained on many examples.",
+          "plain": "Software that learns to spot patterns by studying lots of examples."
+        },
+        {
+          "type": "text",
+          "text": "It learns from thousands of labelled examples, such as payments marked \"fraud\" or \"genuine\", then judges new cases. Neural networks power many [[artificial-intelligence|AI]] tools: fraud checks, image and speech recognition, demand forecasts. Drawbacks: they need huge amounts of data and computing power, their reasons are hard to see, and they copy any bias in their training examples."
+        },
+        {
+          "type": "check",
+          "id": "check-ann-task",
+          "prompt": "Which of these tasks at Dunholme Bank is best suited to an artificial neural network?",
+          "hint": "Ask which task needs a system to learn a pattern from many past examples.",
+          "options": [
+            {
+              "text": "spotting forged signatures on paper cheques as they are scanned in",
+              "correct": true
+            },
+            {
+              "text": "storing every customer's statements safely on servers in a rented building",
+              "correct": false
+            },
+            {
+              "text": "letting staff at home open the bank's files through an internet connection",
+              "correct": false
+            },
+            {
+              "text": "adding up each branch's running costs for the year on a simple spreadsheet",
+              "correct": false
+            }
+          ],
+          "explain": "Spotting a forgery means recognizing a pattern learned from many genuine and forged signatures: a neural network's job. Storage is a data centre's job, home access a cloud benefit, and adding costs needs no learning.",
+          "verify": {
+            "kind": "choice",
+            "truth": "spotting forged signatures on paper cheques as they are scanned in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emerging",
+      "heading": "Virtual reality, the internet of things, AI and big data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Halvorsen Kitchens, with 14 showrooms and a cabinet factory, is weighing headsets for visitors, machine sensors and a website chatbot."
+        },
+        {
+          "type": "definition",
+          "term": "virtual reality (VR)",
+          "statement": "A computer-generated, three-dimensional environment that a user experiences and interacts with as if they were inside it, usually through a headset and hand controllers.",
+          "plain": "A headset that puts you inside a computer-made world."
+        },
+        {
+          "type": "text",
+          "text": "Uses of VR: customers walk through a design before buying (a Halvorsen customer could stand in their new kitchen), and staff practise risky tasks safely. Drawbacks: headsets and content are costly, and many products gain little."
+        },
+        {
+          "type": "definition",
+          "term": "internet of things (IoT)",
+          "statement": "The network of physical objects, such as machines, vehicles and appliances, fitted with sensors, software and an internet connection, so that they collect data and exchange it with other devices and systems, often without human input.",
+          "plain": "Everyday objects that are online and report data by themselves."
+        },
+        {
+          "type": "text",
+          "text": "Uses of IoT: machines report wear so they are repaired before breaking down, shelves report stock, vehicles report where they are, all in real time. Drawbacks: devices cost money, each is another way in for attackers, and all need a reliable connection."
+        },
+        {
+          "type": "definition",
+          "term": "artificial intelligence (AI)",
+          "statement": "Computer systems that carry out tasks that normally need human intelligence, such as recognizing images or speech, learning from data, making predictions and taking decisions.",
+          "plain": "Computers doing jobs that used to need a person's thinking."
+        },
+        {
+          "type": "text",
+          "text": "Uses of AI: chatbots answer customers at any hour, systems forecast demand, cameras check quality. Benefits: speed, consistency, lower labour costs. Drawbacks: AI can be wrong or biased, its decisions are hard to explain, and staff may fear for their jobs ({{lesson:5.11}} covers the ethics)."
+        },
+        {
+          "type": "definition",
+          "term": "big data",
+          "statement": "Data sets so large, fast-growing and varied (numbers, text, images, sensor readings) that ordinary software can't handle them, so they need advanced tools to store, process and analyse them.",
+          "plain": "More data, arriving faster and in more forms, than normal software can cope with."
+        },
+        {
+          "type": "text",
+          "text": "Sensors, website clicks and card payments produce big data every second."
+        },
+        {
+          "type": "figure",
+          "id": "5-10-data-to-decision",
+          "alt": "A dashed frame labelled Cybersecurity protects every stage holds five boxes in a row, joined left to right by arrows. Box 1, Collect: IoT sensors, websites, apps. Box 2, Big data: huge, fast, varied. Box 3, Store: databases in data centres or the cloud. Box 4, Analyse: data analytics and AI. Box 5, Decide: managers act on the results.",
+          "caption": "How the technologies fit together: each stage needs the one before."
+        },
+        {
+          "type": "text",
+          "text": "Halvorsen's cabinet line loses $\\$900$ of profit for every hour it stands still, and breakdowns stop it for 18 hours a month. A supplier says IoT sensors would cut this to 6 hours. They cost $\\$54{,}000$ to install plus $\\$1{,}500$ a month."
+        },
+        {
+          "type": "example",
+          "id": "ex-halvorsen-iot",
+          "question": "Calculate the expected net saving for Halvorsen Kitchens in the first year of using the IoT sensors. [3]",
+          "steps": [
+            "Hours saved each month: $18 - 6 = 12$ hours, worth $12 \\times 900 = \\$10{,}800$.",
+            "Net monthly saving after the subscription: $10{,}800 - 1{,}500 = \\$9{,}300$.",
+            "First year: $12 \\times 9{,}300 = \\$111{,}600$, minus the installation cost: $111{,}600 - 54{,}000 = \\$57{,}600$."
+          ],
+          "answer": "Net saving in the first year $= \\$57{,}600$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "12*((18-6)*900 - 1500) - 54000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halvorsen-reverse",
+          "prompt": "The 6 hours is only the supplier's forecast. Halvorsen wants the sensors at least to pay for themselves in the first year. Calculate the most hours of breakdowns a month the line could still have with the sensors. Give your answer to 1 decimal place.",
+          "hint": "Work out the monthly saving that covers the installation spread over 12 months plus the monthly fee, turn it into hours, then take those hours from the current breakdowns.",
+          "answer": {
+            "value": 11.3,
+            "tolerance": 0.05
+          },
+          "explain": "The saving must cover $54{,}000 \\div 12 + 1{,}500 = \\$6{,}000$ a month, which is $6{,}000 \\div 900 \\approx 6.7$ hours saved, so breakdowns can rise to $18 - 6.7 \\approx 11.3$ hours a month. Giving $6.7$ answers a different question (hours saved); forgetting the monthly fee gives $13.0$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18 - (Rational(54000,12) + 1500)/900",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halvorsen-chatbot",
+          "prompt": "Halvorsen plans an AI chatbot to answer customers' questions on cabinet sizes and prices, day and night. Its kitchens cost $\\$18{,}000$ on average. Which answer to \"Explain one disadvantage for Halvorsen of using the chatbot. [2]\" earns both marks?",
+          "hint": "One mark is for a relevant disadvantage, the other for applying it to Halvorsen.",
+          "options": [
+            {
+              "text": "The chatbot could give a wrong cabinet size, and an error on an 18,000-dollar kitchen means a costly refit.",
+              "correct": true
+            },
+            {
+              "text": "AI systems can make mistakes and can't explain them, so customers may get worse service than before.",
+              "correct": false
+            },
+            {
+              "text": "Halvorsen would use the chatbot to answer its customers' questions on the website day and night.",
+              "correct": false
+            },
+            {
+              "text": "The chatbot answers at night, so Halvorsen could win orders while its 14 showrooms are closed.",
+              "correct": false
+            }
+          ],
+          "explain": "The key ties a disadvantage to Halvorsen's costly kitchens: [2]. The general answer fits any business: [1]. The description gives no disadvantage; the night-time answer is an advantage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The chatbot could give a wrong cabinet size, and an error on an 18,000-dollar kitchen means a costly refit."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-flaw",
+          "prompt": "Halvorsen's finance director says: \"Once the sensors collect big data, our decisions will improve automatically.\" Using the figure, what is missing from her argument?",
+          "hint": "Follow the figure from left to right and find the stage she skips.",
+          "options": [
+            {
+              "text": "the data must be analysed before it informs any decision",
+              "correct": true
+            },
+            {
+              "text": "the sensors must collect more data before it informs any decision",
+              "correct": false
+            },
+            {
+              "text": "the data must be stored in its own data centre, not in the cloud",
+              "correct": false
+            },
+            {
+              "text": "the decisions must be taken by AI instead of by the managers",
+              "correct": false
+            }
+          ],
+          "explain": "In the figure, data is stored, then analysed, then acted on: more data adds cost but improves nothing until it is analysed. Collecting even more repeats her mistake, the figure allows data centres or the cloud, and managers, not AI, take the decision.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the data must be analysed before it informs any decision"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "1. Cost and size. Subscriptions suit small firms with little capital; owning may suit large firms with steady use."
+        },
+        {
+          "type": "text",
+          "text": "2. Time. Set-up and training disrupt work now; the gains come later, if at all."
+        },
+        {
+          "type": "text",
+          "text": "3. Risk. Each new system is a target for attack and a dependence on providers, and AI can be wrong."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders. Customers, staff and shareholders gain and lose in different ways ({{lesson:5.11}})."
+        },
+        {
+          "type": "text",
+          "text": "5. Ethics and sustainability. Personal data must be protected ({{lesson:5.11}}); data centres use a lot of electricity, while IoT can cut waste."
+        },
+        {
+          "type": "text",
+          "text": "6. Reliability. Savings are often sellers' estimates."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. A decision tree ({{lesson:6.5}}) sets the expected cost of an attack against the cost of protection; force field analysis ({{lesson:6.8}}) weighs support and resistance to a new system; STEEPLE ({{lesson:6.1}}) finds technological and legal factors."
+        },
+        {
+          "type": "text",
+          "text": "Corvane Opticians has 18 stores and made a profit of $\\$1{,}100{,}000$ last year. It is considering an AI system, built on a neural network, that reads eye scans and flags signs of disease for the optometrist to review. A cloud provider would store the scans. $\\begin{array}{l|l} \\text{Item} & \\text{Value} \\\\ \\hline \\text{Set-up (licences, staff training)} & \\$126{,}000 \\text{ once} \\\\ \\text{Service fee (AI and cloud storage)} & \\$48{,}000 \\text{ a year} \\\\ \\text{Scans flagged in a 3-month trial in 2 stores} & 41 \\\\ \\text{Flags the optometrists agreed with} & 36 \\\\ \\text{Average eye test, now and with the AI} & 30 \\text{ and } 24 \\text{ minutes} \\\\ \\text{Surveyed patients happy for scans to be stored by a provider} & 58\\% \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-corvane-agree",
+          "prompt": "Using the table, what percentage of the AI's flags did the optometrists agree with? Give your answer to 1 decimal place.",
+          "hint": "Divide the flags agreed with by all the flags, then multiply by 100.",
+          "answer": {
+            "value": 87.8,
+            "tolerance": 0.05
+          },
+          "explain": "$36 \\div 41 \\times 100 \\approx 87.8\\%$. Dividing the other way round gives $113.9\\%$, which can't be a share. The other 5 flags were false alarms.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "36/41*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-corvane-recommend",
+          "question": "Using the table and the case, recommend whether Corvane Opticians should introduce the AI scan system in all 18 stores. [10]",
+          "steps": [
+            "Plan. For: tests fall from 30 to 24 minutes (25% more patients an hour); earlier warning of disease. Against: 174,000 dollars in year 1 (15.8% of last year's profit); 5 of 41 flags were false alarms; 42% of patients surveyed aren't happy for a provider to store scans, and a leak brings fines. Limitations: a 3-month trial in 2 stores; no data on missed diseases.",
+            "Evaluation paragraph (accuracy and patient safety). The strongest argument for the system is better care. The optometrists agreed with 36 of the AI's 41 flags, 87.8%, so most warnings were real, and an early warning can protect a patient's sight and Corvane's reputation. However, 5 false alarms waste appointment time and worry patients. Worse, the trial doesn't show how many diseases the AI missed. If optometrists then check less carefully, a missed case could harm a patient and bring a legal claim, so the optometrist must keep the final decision. (9–10 band: both sides argued with Corvane's data, and a limitation of the trial named.)"
+          ],
+          "answer": "Conclusion. Corvane should introduce the system, but store by store, not in all 18 at once. 25% more tests an hour and 87.8% agreement point to better, more efficient care, and 174,000 dollars in year 1 is affordable from a profit of 1.1 million dollars. Rejecting it gives up these gains over a trial that mostly went well. A phased roll-out lets Corvane measure missed cases, keep the optometrist's review and ask consent, since 42% were not happy for a provider to store scans. This depends on a larger trial confirming the accuracy. (9–10 band: a justified recommendation that says why the other option loses and what it depends on.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "introduce store by store, not all 18 at once; 25% more tests an hour and 87.8% agreement; 174,000 dollars affordable from 1.1 million dollars profit; rejecting loses gains on a small trial; keep optometrist review, ask consent (42% unhappy); depends on a larger trial",
+            "requires": [
+              "Conclusion",
+              [
+                "store by store",
+                "phased"
+              ],
+              [
+                "87.8%"
+              ],
+              [
+                "174,000 dollars"
+              ],
+              [
+                "42%"
+              ],
+              [
+                "consent"
+              ],
+              [
+                "optometrist"
+              ],
+              "9–10 band"
+            ],
+            "forbids": [
+              "introduce it in all 18 stores at once",
+              "reject the system"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud computing or an own data centre: compare total cost over the same period, adding one-off costs to each year's costs (yearly cost × years only if it stays the same). Cloud: little capital, scales with use; but fees never stop, and it depends on the internet and a provider holding the data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cybercrime: hacking, phishing, ransomware, data or identity theft, denial-of-service attacks, online fraud. Cybersecurity: firewalls and anti-malware, updates, encryption, multi-factor log-ins, access rights, separate backups, staff training and a plan for an attack. No system is completely safe."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A database stores data electronically in a set structure, usually records with the same fields, so it can be searched and updated fast. Data analytics finds patterns in data to inform decisions; its results are only as good as the data, and a pattern doesn't prove a cause."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "VR: a computer-made 3D world, usually entered through a headset. IoT: connected objects whose sensors report data. AI: computers doing tasks that need human intelligence, often using neural networks that learn patterns from examples. Big data: huge, fast, varied data sets that add value only once analysed."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a technology by an example (\"cloud computing is like an online drive\"). Mark schemes don't credit examples: give the meaning and a second element.",
+    "Comparing a cloud fee with one year of running costs. Compare totals over the same period, including one-off costs on both sides.",
+    "Saying big data or AI improves decisions by itself. Data must be accurate and analysed, AI can be wrong, and a manager still judges.",
+    "Leaving out the dollar sign or units in a cost answer: recent mark schemes take a mark off for it, though only once per question, however many parts miss it."
+  ],
+  "examTips": [
+    "\"State two examples\" of cybercrime [2] (HL Paper 2): one mark each for two different named forms, no explanation. Check for any form the question rules out.",
+    "10-mark recommend or discuss on a new technology (HL Paper 2): mark schemes set gains (productivity, real-time data) against staff concerns, data security and internet dependence, then want a justified judgement.",
+    "Paper 3: a hacker's threat or data leak is an operations challenge; explain the duty to protect stakeholders' data and the harm to the brand."
+  ],
+  "readingMinutes": 33
+}

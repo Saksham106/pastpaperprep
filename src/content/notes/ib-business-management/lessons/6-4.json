@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "6.4",
+  "slug": "the-business-plan",
+  "title": "The business plan",
+  "level": "SL",
+  "topic": 6,
+  "summary": "A [[business-plan|business plan]] sets out what a business wants to achieve and how its marketing, operations, people and finance will get it there. You'll learn why businesses write one, what a typical plan contains and who reads it, then judge how far a plan can be trusted.",
+  "goals": [
+    {
+      "text": "Define a business plan and explain why businesses write one: to plan, to raise finance, to set targets and to coordinate.",
+      "bullets": [
+        "T.PLAN.1"
+      ]
+    },
+    {
+      "text": "Outline the typical contents of a business plan and what each section tells its reader.",
+      "bullets": [
+        "T.PLAN.1"
+      ]
+    },
+    {
+      "text": "Calculate the start-up capital and the outside finance a plan asks for, from an unsorted list of costs.",
+      "bullets": [
+        "T.PLAN.1"
+      ]
+    },
+    {
+      "text": "Explain who uses a business plan, inside and outside the business, and which parts each user reads.",
+      "bullets": [
+        "T.PLAN.1"
+      ]
+    },
+    {
+      "text": "Evaluate how useful a business plan is for a given business.",
+      "bullets": [
+        "T.PLAN.1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "2.1",
+    "3.1",
+    "3.2",
+    "3.10",
+    "4.2",
+    "4.4",
+    "6.1"
+  ],
+  "papers": [
+    "P3"
+  ],
+  "synonyms": [
+    "business plan",
+    "purpose of a business plan",
+    "what goes in a business plan",
+    "users of a business plan",
+    "business plan contents"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mission",
+      "prompt": "Which statement describes a [[mission-statement|mission statement]]?",
+      "hint": "Ask whether the statement is about the present or the long-term future, and whether it is measurable.",
+      "options": [
+        {
+          "text": "the organization's core purpose now: what it does, for whom and how",
+          "correct": true
+        },
+        {
+          "text": "a long-term picture of what the organization hopes to become",
+          "correct": false
+        },
+        {
+          "text": "a measurable target the organization must reach by a set date",
+          "correct": false
+        }
+      ],
+      "explain": "A mission statement describes the present purpose. The long-term picture is the [[vision-statement|vision statement]], and a measurable target with a deadline is an [[objective|objective]]. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the organization's core purpose now: what it does, for whom and how"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-closing-balance",
+      "prompt": "A shop's [[cash-flow-forecast|cash-flow forecast]] for March shows an opening balance of $\\$2{,}400$, cash inflows of $\\$5{,}100$ and cash outflows of $\\$6{,}300$. What is the closing balance, in dollars?",
+      "hint": "Find the net cash flow first, then add it to the opening balance.",
+      "answer": {
+        "value": 1200,
+        "tolerance": 0
+      },
+      "explain": "Net cash flow $= 5{,}100 - 6{,}300 = -\\$1{,}200$, so the closing balance $= 2{,}400 - 1{,}200 = \\$1{,}200$. Answering $-1{,}200$ forgets the opening balance. Revise it in {{lesson:3.10}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2400 + (5100 - 6300)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "purpose",
+      "heading": "What a business plan is for",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Imani Mwangi is a mechanic in Calderport who still works full time at a garden-machinery dealer. As an [[entrepreneur|entrepreneur]], she wants to run Ridgeway Mower Works, a van that services and repairs lawnmowers at customers' homes. She has $\\$9{,}000$ of savings and will need a bank loan for the rest."
+        },
+        {
+          "type": "definition",
+          "term": "business plan",
+          "statement": "A written document that sets out what a business aims to achieve and how each function (marketing, operations, human resources and finance) will get it there. It is used to plan and control the business and to persuade lenders and investors to provide finance.",
+          "plain": "The business's aims and its route to them, written down for itself and for anyone who might fund it."
+        },
+        {
+          "type": "text",
+          "text": "A plan sets out in writing where the business is going (its [[objective|objectives]]), how it will get there, and what that will cost and earn. Established businesses write one too, before a big step such as a new product or market."
+        },
+        {
+          "type": "text",
+          "text": "Four purposes. 1. Plan and test the idea. Writing it forces the owner to research the market and cost every activity before money is spent. A weak idea found on paper costs far less than one found after opening."
+        },
+        {
+          "type": "text",
+          "text": "2. Raise finance. Lenders and investors expect to see a plan. It shows how much money is needed, what it is for and how it will be repaid or earn a return."
+        },
+        {
+          "type": "text",
+          "text": "3. Set targets and check progress. The plan's forecasts become targets. Comparing actual results with them each month shows early where the business is falling behind."
+        },
+        {
+          "type": "text",
+          "text": "4. Coordinate the business. Managers, staff and partners see the same objectives and who does what, so each function works towards the same aims."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Every forecast in a plan is an estimate, least reliable for a start-up with no past sales. A plan also takes time to write and goes out of date unless it is reviewed."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that a business plan guarantees a loan or success. It makes both more likely, but its forecasts can be wrong, and lenders judge them before deciding."
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeway-adv-disadv",
+          "question": "Before writing her plan, Imani asked 60 visitors at a weekend garden show whether they would use a mobile mower-repair service; 41 said yes. Explain one advantage and one disadvantage for Imani of writing a business plan before she opens Ridgeway Mower Works. [4]",
+          "steps": [
+            "This is 2 + 2: identify each point, then develop it with Ridgeway's own facts.",
+            "For the advantage, use the money: Imani has only $\\$9{,}000$, so she needs a loan.",
+            "For the disadvantage, use the evidence behind the forecast: one survey of 60 visitors to a garden show."
+          ],
+          "answer": "Advantage. Writing the plan makes Imani cost everything before she spends money, and it shows a lender how much she needs and how it will be repaid. [1] With only 9,000 dollars of savings, Ridgeway cannot open without a bank loan, so a plan that shows the repayments can be met improves her chance of getting the finance. [1] Disadvantage. A business plan rests on forecasts, which may turn out to be wrong. [1] Imani's demand forecast comes from 60 visitors asked at one garden show; if fewer people book repairs than said yes, her cash will fall short of the plan and she may struggle to meet the loan repayments. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: costs everything and shows the bank how the loan will be repaid, needed as she has only 9,000 dollars; disadvantage: rests on forecasts that may be wrong, her demand forecast comes from 60 garden-show visitors, so cash may fall short and repayments be hard",
+            "requires": [
+              "9,000 dollars",
+              "bank loan",
+              "forecasts",
+              "60 visitors",
+              "loan repayments"
+            ],
+            "forbids": [
+              "guarantees",
+              "will definitely"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-define-plan",
+          "prompt": "Which answer would earn both marks for \"Define the term business plan\" [2]?",
+          "hint": "A definition needs the core meaning and a second element, such as what the document is used for.",
+          "options": [
+            {
+              "text": "a written statement of a firm's objectives and how each function will reach them, used to guide it and raise finance",
+              "correct": true
+            },
+            {
+              "text": "a month-by-month forecast of a firm's cash inflows and outflows, used to show a bank it will not run out of cash",
+              "correct": false
+            },
+            {
+              "text": "a legal document every new firm must register before trading, giving its owners, its legal form and its address",
+              "correct": false
+            },
+            {
+              "text": "a plan written by a new firm, for example a mower-repair van asking a bank for a loan to buy its tools",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the meaning (objectives and how each function will reach them) and a second element (guiding the firm and raising finance). A cash-flow forecast is one part of a plan, and no law makes every firm register one. The mower-repair answer gives an example instead of the meaning, which earns nothing in a definition.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a written statement of a firm's objectives and how each function will reach them, used to guide it and raise finance"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-purpose-halden",
+          "prompt": "Brenmoor Kayak Hire opened two years ago. Each month its owner, Bram Visser, puts actual bookings beside the figures in his business plan: $\\begin{array}{l|c|c} \\text{Month} & \\text{Bookings in the plan} & \\text{Actual bookings} \\\\ \\hline \\text{April} & 300 & 312 \\\\ \\text{May} & 450 & 386 \\\\ \\text{June} & 600 & 541 \\end{array}$ After June he cut weekday opening hours. Which purpose of a business plan is Bram using?",
+          "hint": "Ask what Bram is doing with the plan now, two years after opening.",
+          "options": [
+            {
+              "text": "checking performance against its targets",
+              "correct": true
+            },
+            {
+              "text": "raising finance from lenders and investors",
+              "correct": false
+            },
+            {
+              "text": "testing whether the idea is worth starting",
+              "correct": false
+            },
+            {
+              "text": "telling staff the vision of the business",
+              "correct": false
+            }
+          ],
+          "explain": "Bram compares actual bookings with the plan's forecasts, which act as targets, and acts on the May and June shortfalls. Raising finance and testing the idea come before opening, and nothing in the case is about telling staff the aims.",
+          "verify": {
+            "kind": "choice",
+            "truth": "checking performance against its targets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contents",
+      "heading": "What a business plan contains",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Imani's bank sends her a template with eight headings. There is no single required layout, but most plans cover the same ground in roughly this order."
+        },
+        {
+          "type": "text",
+          "text": "1. Executive summary. A one-page overview of the idea, the finance needed and the expected results. It comes first but is written last."
+        },
+        {
+          "type": "text",
+          "text": "2. Business description. The name, location and legal form, such as [[sole-trader|sole trader]] ({{lesson:1.2}}), plus the [[vision-statement|vision statement]], [[mission-statement|mission statement]] and the [[strategic-objective|strategic]] and [[tactical-objective|tactical objectives]] ({{lesson:1.3}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Market analysis. Findings from [[market-research|market research]] ({{lesson:4.4}}): the size and growth of the market, the [[target-market|target market]], and competitors and their prices. A [[swot-analysis|SWOT]] and [[steeple-analysis|STEEPLE analysis]] ({{lesson:6.1}}) often sum it up."
+        },
+        {
+          "type": "text",
+          "text": "4. Marketing plan. How the business will reach its target market: its [[marketing-mix|marketing mix]] of product, price, promotion and place ({{lesson:4.2}})."
+        },
+        {
+          "type": "text",
+          "text": "5. Operations plan. Where and how the product is made or the service delivered: premises, equipment, suppliers and output."
+        },
+        {
+          "type": "text",
+          "text": "6. Human resources plan. The owners' and managers' skills and experience, the staff needed and when ([[workforce-planning|workforce planning]], {{lesson:2.1}}), and who reports to whom."
+        },
+        {
+          "type": "text",
+          "text": "7. Financial plan. The start-up costs, how much finance is needed and where it will come from ({{lesson:3.2}}), and forecasts: sales, a [[cash-flow-forecast|cash-flow forecast]] ({{lesson:3.10}}), a forecast profit and loss account ({{lesson:3.4}}) and the break-even output ({{lesson:5.4}})."
+        },
+        {
+          "type": "text",
+          "text": "8. Risks. What could go wrong, such as sales below forecast or a key supplier failing, and what the business would do about it."
+        },
+        {
+          "type": "text",
+          "text": "Headings 4 to 7 match the four [[business-functions|business functions]], so a plan shows whether they fit together."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a cash-flow forecast or a marketing plan \"the business plan\". Each is one section of it."
+        },
+        {
+          "type": "text",
+          "text": "Start-up capital. The financial plan adds up what must be paid before the business earns: [[capital-expenditure|capital expenditure]], one-off costs such as opening stock and launch promotion, and often a cash reserve for the first months. Monthly running costs enter it only when paid before opening, such as a first month's rent, or through that reserve."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{finance needed from outside} = \\text{start-up capital} - \\text{owner's own funds}"
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeway-loan",
+          "question": "Imani's notes for her financial plan, in no order: $\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Fuel, per month} & 450 \\\\ \\text{Launch leaflets and website (once)} & 1{,}400 \\\\ \\text{Opening stock of parts} & 3{,}100 \\\\ \\text{Phone, per month} & 60 \\\\ \\text{Tools and blade grinder} & 2{,}600 \\\\ \\text{Used van} & 18{,}500 \\\\ \\text{Van insurance, per month} & 180 \\\\ \\text{Workbench and racks fitted in the van} & 4{,}200 \\end{array}$ She wants a cash reserve equal to three months of running costs, and she will put in her savings of $\\$9{,}000$. Calculate the bank loan Ridgeway needs. [3]",
+          "steps": [
+            "Sort the items. One-off: the van, workbench and racks, tools, opening stock and launch. Monthly: fuel, phone and insurance.",
+            "One-off costs $= 18{,}500 + 4{,}200 + 2{,}600 + 3{,}100 + 1{,}400 = \\$29{,}800$.",
+            "Running costs $= 450 + 60 + 180 = \\$690$ a month, so the reserve $= 3 \\times 690 = \\$2{,}070$.",
+            "Start-up capital $= 29{,}800 + 2{,}070 = \\$31{,}870$.",
+            "Bank loan $=$ start-up capital $-$ own funds $= 31{,}870 - 9{,}000 = \\$22{,}870$. Check: about 72% of what Imani needs is borrowed, which the bank will notice."
+          ],
+          "answer": "Bank loan needed $= \\$22{,}870$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "18500 + 4200 + 2600 + 3100 + 1400 + 3*(450 + 60 + 180) - 9000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bramble-capex",
+          "prompt": "Bramble Nails, a new nail salon, lists its spending before opening: $\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Advertising for the opening week} & 900 \\\\ \\text{Manicure tables and pedicure chairs} & 5{,}600 \\\\ \\text{UV lamps and nail drills} & 2{,}300 \\\\ \\text{First month's rent} & 1{,}500 \\\\ \\text{Reception desk and chairs} & 1{,}900 \\\\ \\text{Repair to the back door} & 350 \\\\ \\text{Polishes and supplies} & 700 \\end{array}$ How much capital expenditure, in dollars, does its financial plan show?",
+          "hint": "Keep only the items the salon will own and use for years.",
+          "answer": {
+            "value": 9800,
+            "tolerance": 0
+          },
+          "explain": "Capital expenditure buys non-current assets: $5{,}600 + 2{,}300 + 1{,}900 = \\$9{,}800$. Rent, advertising and polishes are revenue expenditure, and so is a repair: adding the door gives $\\$10{,}150$. Revise it in {{lesson:3.1}}.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5600 + 2300 + 1900",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-section-tessaly",
+          "prompt": "Tessaly Tea Rooms is asking a [[business-angel|business angel]] for finance. She asks the owner: \"How many cream teas a month must you sell before you stop making a loss?\" Which section of the business plan should answer her?",
+          "hint": "Name the calculation that answers her question, then find the section where it sits.",
+          "options": [
+            {
+              "text": "the financial plan",
+              "correct": true
+            },
+            {
+              "text": "the market analysis",
+              "correct": false
+            },
+            {
+              "text": "the marketing plan",
+              "correct": false
+            },
+            {
+              "text": "the operations plan",
+              "correct": false
+            }
+          ],
+          "explain": "Selling enough to stop making a loss is the break-even output, worked out from costs and price in the financial plan. The market analysis estimates how many customers there are, not how many are needed to cover costs. The marketing plan sets the price and promotion, and the operations plan covers how the teas are made.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the financial plan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "heading": "Who uses a business plan",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kelpwise, a privately held company, makes food packaging from seaweed. Its founders, Saanvi Rao and Tomas Berg, want to build a production line. Their plan asks a bank for a $\\$150{,}000$ loan and a business angel for $\\$300{,}000$ in return for 25% of the shares."
+        },
+        {
+          "type": "text",
+          "text": "Different readers open the same plan with different questions, and each reads the sections that answer theirs."
+        },
+        {
+          "type": "text",
+          "text": "Internal users. Owners use the plan to test the idea and later check results against its forecasts. Managers turn it into targets for their department and coordinate with others. Employees see the aims and where their role fits."
+        },
+        {
+          "type": "text",
+          "text": "External users decide whether to support the business."
+        },
+        {
+          "type": "text",
+          "text": "Banks and other lenders. Their question: can the loan and its interest be repaid on time? They read the cash-flow forecast, the owner's own stake and what assets could secure the loan."
+        },
+        {
+          "type": "text",
+          "text": "Investors, such as business angels and [[shareholder|shareholders]]. Their question: how far could the business grow, and what return will my share earn? They read the market analysis, the profit forecasts and the team's experience."
+        },
+        {
+          "type": "text",
+          "text": "Suppliers. Their question: will we be paid? A sound plan can persuade them to offer [[trade-credit|trade credit]]."
+        },
+        {
+          "type": "text",
+          "text": "Government and grant bodies. Their question: does the business meet our aims, such as creating local jobs?"
+        },
+        {
+          "type": "text",
+          "text": "Lender or investor? A bank is repaid with interest whatever the profit, so it cares most about cash and security. An investor shares the risk and the reward through ownership, so it cares most about growth and profit."
+        },
+        {
+          "type": "text",
+          "text": "Lenders also check the owner's own stake: a large one shows commitment, and the owner shares any loss."
+        },
+        {
+          "type": "example",
+          "id": "ex-kelpwise-users",
+          "question": "Explain why the bank and the business angel would read different parts of Kelpwise's business plan. [4]",
+          "steps": [
+            "Two users, so 2 + 2: state each user's question, then the section that answers it, using Kelpwise's figures.",
+            "The bank lends 150,000 dollars to be repaid; the angel buys 25% of the shares."
+          ],
+          "answer": "Bank. The bank's 150,000-dollar loan must be repaid with interest whatever Kelpwise earns, so the bank reads the cash-flow forecast to see whether there will be cash for every repayment. [1] It also checks whether the new production line could secure the loan, since the bank gains nothing extra if Kelpwise does well. [1] Business angel. The angel would own 25% of Kelpwise's shares, so her return comes from the company's growth and profit, not from repayments. [1] She reads the market analysis and the profit forecasts to judge how far the market for seaweed packaging could grow and what her 25% could be worth. [1]",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bank: 150,000 dollars repaid with interest, reads the cash-flow forecast and the security; angel: owns 25%, return from growth and profit, reads the market analysis and profit forecasts",
+            "requires": [
+              "150,000",
+              "repaid with interest",
+              "cash-flow forecast",
+              "25%",
+              "growth",
+              "market analysis"
+            ],
+            "forbids": [
+              "the angel is repaid",
+              "the bank receives a share"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bank-compare",
+          "prompt": "Westgate Bank has two plans on its desk, each asking for a $\\$20{,}000$ loan repaid at $\\$650$ a month from month 1. Both cash-flow forecasts include the loan and its repayments, and brackets mean a negative balance. $\\begin{array}{l|c|c} & \\text{Copperleaf Café} & \\text{Fernbrook Florist} \\\\ \\hline \\text{Forecast profit, year 1 (\\$)} & 26{,}000 & 14{,}000 \\\\ \\text{Lowest forecast closing cash balance (\\$)} & (4{,}800) & 1{,}300 \\\\ \\text{Owner's own money put in (\\$)} & 2{,}000 & 8{,}000 \\end{array}$ From the bank's point of view, which plan gives better evidence that the repayments can be met?",
+          "hint": "Ask which row of the table answers a lender's question.",
+          "options": [
+            {
+              "text": "Fernbrook Florist's plan",
+              "correct": true
+            },
+            {
+              "text": "Copperleaf Café's plan",
+              "correct": false
+            },
+            {
+              "text": "both plans equally, as each forecasts a profit",
+              "correct": false
+            }
+          ],
+          "explain": "A lender asks whether each $\\$650$ repayment can be paid. Fernbrook's forecast cash never falls below $\\$1{,}300$, while Copperleaf's falls to $-\\$4{,}800$, so Copperleaf could miss repayments. Choosing Copperleaf for its higher profit mixes up profit and cash.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Fernbrook Florist's plan"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glenrock-reverse",
+          "prompt": "Glenrock Bank has agreed to lend Tamsin Achebe $\\$23{,}400$ for her printing studio. That is 65% of the start-up capital in her business plan, and she pays the rest from her savings. How much of her own money, in dollars, does her plan put in?",
+          "hint": "Work back from the loan to the plan's whole start-up capital, then subtract.",
+          "answer": {
+            "value": 12600,
+            "tolerance": 0
+          },
+          "explain": "Start-up capital $= 23{,}400 \\div 0.65 = \\$36{,}000$, so her own money $= 36{,}000 - 23{,}400 = \\$12{,}600$. Taking 35% of the loan, $0.35 \\times 23{,}400 = \\$8{,}190$, uses the wrong base: the 65% is a share of the whole start-up capital.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "23400*100/65 - 23400",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Judge a plan by how far its figures can be trusted and how the business uses it."
+        },
+        {
+          "type": "text",
+          "text": "1. Reliability of the data. Forecasts rest on market research and assumptions. A start-up has no past sales to check them against, while an established business adding a product can use its own records. Name the figure in the case you would want checked."
+        },
+        {
+          "type": "text",
+          "text": "2. Size and stage. A sole trader may need only a short plan to win a loan; a large business entering a new country needs a detailed one."
+        },
+        {
+          "type": "text",
+          "text": "3. Change. A new competitor, a recession or a new law can make a plan out of date within months. Its value comes from reviewing it against actual results and updating it, not from following it rigidly. Key concept: change."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders and ethics. A plan written to win finance tends to be optimistic, so lenders read it with care. Overstating forecasts misleads investors and damages trust when results fall short."
+        },
+        {
+          "type": "text",
+          "text": "5. Sustainability. A plan can set environmental and social objectives alongside profit, as a [[social-enterprise|social enterprise]]'s plan does."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. SWOT and STEEPLE ({{lesson:6.1}}) feed the market analysis. Break-even ({{lesson:5.4}}), the cash-flow forecast ({{lesson:3.10}}) and payback and ARR ({{lesson:3.12}}) test the financial plan, and a decision tree ({{lesson:6.5}}) compares options when outcomes are uncertain."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, Paper 3's plan of action can use a business plan as one of its tools: set out what its sections would hold for the social enterprise, using the resources.",
+          "lesson": "7.4"
+        },
+        {
+          "type": "check",
+          "id": "check-emberline-p3",
+          "level": "AHL",
+          "prompt": "Emberline Stoves, a social enterprise, rents clean-burning cookstoves to rural households. The resources show it wants to grow from 2 districts to 5 next year, and a bank has asked how a loan would be repaid from rental income. In a Paper 3 plan of action, which sentence applies a business plan most effectively for criterion B?",
+          "hint": "Test each sentence against the bank's own question and against what a business plan can and cannot do.",
+          "options": [
+            {
+              "text": "Emberline should write a business plan for the five-district expansion, so the bank can read a cash-flow forecast showing rental income covers each repayment.",
+              "correct": true
+            },
+            {
+              "text": "Emberline should write a business plan for the five-district expansion, so the bank can read the market analysis to judge how far its shares could grow.",
+              "correct": false
+            },
+            {
+              "text": "Emberline should write a business plan for the five-district expansion, so the bank can read a cash-flow forecast that guarantees the loan is approved.",
+              "correct": false
+            },
+            {
+              "text": "Emberline should write a business plan, so the bank can see its objectives and how each of its functions will reach them.",
+              "correct": false
+            }
+          ],
+          "explain": "Criterion B rewards a tool applied to the case. The key ties the plan to the expansion and gives the bank what it asked for: rental income covering each repayment in the cash-flow forecast. Reciting what a business plan is, with no Emberline facts, is only superficial application. Share growth answers an investor's question, not a lender's, and no forecast guarantees a loan.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Emberline should write a business plan for the five-district expansion, so the bank can read a cash-flow forecast showing rental income covers each repayment."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ridgeway-evaluate",
+          "question": "Ridgeway Mower Works (see above): Imani has just learned that a national garden-centre chain may start its own home mower-repair service in Calderport next year. Evaluate the usefulness of a business plan for Ridgeway. [10]",
+          "steps": [
+            "Plan. For: the bank judges the 22,870-dollar loan, 72% of the 31,870 dollars she needs, on her plan; costing showed she needs a 2,070-dollar reserve; forecasts become monthly targets. Against: demand rests on 41 of 60 visitors to one garden show; the chain could pull sales below forecast; writing it takes time while she works full time. Limitation: one survey, no trading history.",
+            "Evaluation paragraph. The plan's main use for Ridgeway is winning finance. Imani can put in only 9,000 dollars, so 22,870 dollars, 72% of her start-up capital, must come from the bank, and the bank will lend only if her plan shows the repayments can be met. However, the plan is only as reliable as its demand forecast. That forecast rests on 41 of 60 visitors questioned at one weekend garden show, a small sample of keen gardeners who may be readier to pay for repairs than most households. If the national chain starts home repairs next year, Ridgeway's bookings could fall below forecast while the loan repayments continue. (9–10 band: balanced arguments using the case's figures, with a limitation of the evidence explained.)"
+          ],
+          "answer": "Conclusion. A business plan is very useful for Ridgeway, because Imani cannot open without the 22,870-dollar loan and the plan is what the bank will judge. How useful it stays depends on the demand forecast, so she should survey ordinary households as well as show visitors, add a forecast with fewer bookings in case the chain arrives, and compare actual bookings with the plan each month. (9–10 band: a justified judgement that answers the question and states what it depends on.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "very useful because the 22,870-dollar loan depends on it; usefulness depends on the demand forecast from garden-show visitors, so widen the survey, plan for lower bookings and review monthly",
+            "requires": [
+              "Conclusion",
+              "22,870-dollar loan",
+              "depends on",
+              "show visitors",
+              "9–10 band"
+            ],
+            "forbids": [
+              "guarantees",
+              "not useful at all"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-marks-cliffside",
+          "prompt": "Kartwell is opening an indoor go-kart track in Harrowby. Its plan forecasts 900 visits a month from 25 replies to an online poll. Which answer would earn both marks for \"Explain one limitation of a business plan for Kartwell\" [2]?",
+          "hint": "Look for a real limitation that is also developed with Kartwell's own facts.",
+          "options": [
+            {
+              "text": "Kartwell's 900 visits rest on just 25 poll replies, so if fewer drivers come its cash could fall short of the plan.",
+              "correct": true
+            },
+            {
+              "text": "A plan is based on forecasts that may turn out to be wrong, so a business may not do as well as its plan says.",
+              "correct": false
+            },
+            {
+              "text": "Kartwell's plan will be read by its bank, so it must show the loan can be repaid before the track opens.",
+              "correct": false
+            },
+            {
+              "text": "Kartwell's plan fixes the 900 visits a month, so the forecast cannot be changed once the track has opened.",
+              "correct": false
+            }
+          ],
+          "explain": "The key names a real limitation, unreliable forecasts, and develops it with the 900 visits and the 25 replies. The general answer is right but never mentions Kartwell, so it stays at 1 mark. Showing the bank that a loan can be repaid is a purpose, not a limitation, and a plan can and should be updated after opening.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Kartwell's 900 visits rest on just 25 poll replies, so if fewer drivers come its cash could fall short of the plan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Business plan: a written document of a business's objectives and how its marketing, operations, human resources and finance will reach them, used to plan and check progress and to raise finance. Start-ups write one, and so do established businesses before a big step such as a new product or market."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Typical contents: executive summary; business description (legal form, vision, mission, objectives); market analysis (market research, target market, competitors, SWOT and STEEPLE); marketing plan; operations plan; human resources plan; financial plan (start-up costs, finance needed and its sources, sales, cash-flow and profit forecasts, break-even); risks."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Users: owners, managers and employees use the plan to set targets, coordinate and check progress. External users read the sections that answer their question: a bank, whether repayments can be met (cash-flow forecast, owner's stake, security); an investor, growth and the return on its share; a supplier, whether to give trade credit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Finance needed from outside = start-up capital − owner's own funds, where start-up capital is the capital expenditure plus one-off costs before opening (opening stock, launch) plus any planned cash reserve; monthly running costs enter it only when paid before opening (such as a first month's rent) or through that reserve."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limits: a plan rests on forecasts and assumptions (least reliable for a start-up with no trading history), takes time to write, and goes out of date unless it is reviewed against actual results; a plan written to win finance may be over-optimistic."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a business plan by an example, such as one start-up's loan application. Give the meaning (objectives and how each function will reach them) plus what it is used for.",
+    "Writing that a business plan guarantees a loan or success. It makes both more likely, but its forecasts can be wrong.",
+    "Calling a cash-flow forecast or a marketing plan the business plan. Each is one section of it.",
+    "Adding months of running costs to start-up capital. Only costs paid before opening (including any rent due then) and any planned cash reserve belong in it.",
+    "Treating the plan as finished once written. Compare actual results with its forecasts and update it when the market changes."
+  ],
+  "examTips": [
+    "\"Define\" a business plan [2]: give the core meaning (objectives and how the business will reach them) plus a second element, such as its use in raising finance. Mark schemes don't credit an example in place of the meaning.",
+    "\"Explain one advantage and one disadvantage\" [4] is 2 + 2: identify each point, then develop it with the case's own facts, such as the loan needed or the size of the survey behind a forecast.",
+    "HL: in the Paper 3 plan of action, criterion B rewards how well a tool is applied, not naming it: say what a business plan's sections would set out for the social enterprise, using the resources."
+  ],
+  "readingMinutes": 29
+}

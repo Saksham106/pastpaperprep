@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-business-management-2024",
+  "item": "5.6",
+  "slug": "supply-chains-and-stock-control",
+  "title": "Supply chains and stock control (HL)",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "A [[supply-chain|supply chain]] links every business that turns raw materials into a product a customer buys, and it can be local or stretch across the world. Businesses also choose how much [[stock|stock]] to hold: [[just-in-time|just-in-time (JIT)]] keeps it to a minimum, while [[just-in-case|just-in-case (JIC)]] holds extra in case of delays or a rush of orders. A [[stock-control-chart|stock control chart]] shows when to reorder and how much, and Paper 2 asks you to read, calculate and draw one.",
+  "goals": [
+    {
+      "text": "Describe the stages of a supply chain, and explain the advantages and disadvantages of a local and a global supply chain for a business.",
+      "bullets": [
+        "5.6.1"
+      ]
+    },
+    {
+      "text": "Explain how JIT and JIC stock control differ, and which of them suits a given business.",
+      "bullets": [
+        "5.6.2"
+      ]
+    },
+    {
+      "text": "Read from a stock control chart when to order, how much, how long delivery takes and the safety stock held.",
+      "bullets": [
+        "5.6.3"
+      ]
+    },
+    {
+      "text": "Calculate the values behind a stock control chart, forwards and in reverse, and construct a fully labelled chart.",
+      "bullets": [
+        "5.6.3"
+      ]
+    },
+    {
+      "text": "Discuss whether a business should change its supply chain or its stock control system, using the case's evidence.",
+      "bullets": [
+        "5.6.1",
+        "5.6.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "1.5",
+    "1.7",
+    "3.5",
+    "3.9",
+    "4.9",
+    "5.1",
+    "5.2",
+    "5.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "stock control chart",
+    "buffer stock and reorder level",
+    "JIT vs JIC",
+    "just in case stock control",
+    "global supply chain",
+    "how to calculate lead time"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-jit-risk",
+      "prompt": "A restaurant switches to just-in-time (JIT) for its fresh fish. Which problem is it now most likely to face?",
+      "hint": "Think about what JIT does to the amount of fish held at any moment.",
+      "options": [
+        {
+          "text": "a late delivery leaves it short of fish for that evening's menu",
+          "correct": true
+        },
+        {
+          "text": "more fish goes off in the cold store before it is cooked",
+          "correct": false
+        },
+        {
+          "text": "more of its cash is tied up in stocks of fish",
+          "correct": false
+        },
+        {
+          "text": "it needs a bigger cold store to hold its fish",
+          "correct": false
+        }
+      ],
+      "explain": "JIT holds almost no stock, so one late delivery leaves nothing to cook. Spoiled fish, cash tied up in stock and a bigger cold store are problems of holding a lot of stock. Revise it in {{lesson:5.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a late delivery leaves it short of fish for that evening's menu"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stock-turnover",
+      "prompt": "Last year a hardware shop's cost of sales was $\\$360{,}000$. Its stock was worth $\\$40{,}000$ at the start of the year and $\\$50{,}000$ at the end. What is its [[stock-turnover|stock turnover]], in times per year?",
+      "hint": "Find the average stock first.",
+      "answer": {
+        "value": 8,
+        "tolerance": 0
+      },
+      "explain": "Average stock $= (40{,}000 + 50{,}000) \\div 2 = 45{,}000$ dollars, so stock turnover $= 360{,}000 \\div 45{,}000 = 8$ times. Using the closing stock alone gives 7.2 times. Revise it in {{lesson:3.9}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "360000/((40000 + 50000)/2)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "supply-chain",
+      "heading": "Local and global supply chains",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lantern Roasters roasts and packs coffee in the port town of Merrow Quay. Coffee doesn't grow nearby, so its green (unroasted) beans come by sea from farms overseas. Its printed coffee bags come from a printer in the same town."
+        },
+        {
+          "type": "definition",
+          "term": "supply chain",
+          "statement": "The sequence of businesses and stages that turn raw materials into a finished product and move it to the final consumer, linked by flows of goods one way and of orders, information and payments the other.",
+          "plain": "Every business a product passes through on its way to you, from the first supplier to the shop."
+        },
+        {
+          "type": "text",
+          "text": "A supply chain has stages, and each is often a different business: suppliers of raw materials (the [[primary-sector|primary sector]]), manufacturers, distributors such as wholesalers and transport firms, retailers, and finally the consumer."
+        },
+        {
+          "type": "figure",
+          "id": "5-6-lantern-chain",
+          "alt": "Supply chain of Lantern Roasters, a coffee roaster. Top row, left to right, joined by arrows: Coffee farms, grow and dry beans (overseas); an arrow labelled beans to Exporter and shipper, sea freight (about 5 weeks); an arrow labelled beans to Lantern Roasters, roasts and packs (Merrow Quay); an arrow labelled coffee to Cafés and grocers, sell to the public; an arrow labelled coffee to Coffee drinkers (final consumers). Below Lantern Roasters, Local printer, prints coffee bags (3 days away), with an arrow labelled bags up to Lantern Roasters.",
+          "caption": "A global link (beans) and a local one (bags)."
+        },
+        {
+          "type": "text",
+          "text": "A local supply chain keeps its stages in the business's own area or country. A global supply chain has at least one stage abroad, a result of [[globalization|globalization]] and cheaper shipping."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of a local supply chain. Shorter [[lead-time|lead times]], lower transport costs and emissions, and suppliers close enough to visit, so quality and working conditions are easier to check."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of a local supply chain. Local suppliers may charge more, may be too small for large orders, or may not offer the material at all: no one near Merrow Quay grows coffee."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of a global supply chain. Lower costs from cheaper labour or very large suppliers, and materials and skills not found at home."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of a global supply chain. Long, less predictable lead times, so one delay at sea or at a border can stop production. Exchange rates add risk, and distant suppliers' working conditions are harder to check, a risk for [[corporate-social-responsibility|CSR]]."
+        },
+        {
+          "type": "text",
+          "text": "Most businesses mix both, as Lantern does: beans must cross the sea, but bags can be reprinted locally in days."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-global-chain",
+          "question": "Fenwick Tables makes oak tables to order and promises delivery within 4 weeks. Fenwick buys its table legs from a joinery 15 km away, which delivers in 3 days. A supplier in another country offers the same legs for 30% less, but shipping takes 7 weeks. Explain one advantage and one disadvantage for Fenwick of switching to the overseas supplier. [4]",
+          "steps": [
+            "Mark as 2 + 2: name each point [1], then develop it with Fenwick's facts [1]. Naming Fenwick alone is not application."
+          ],
+          "answer": "Advantage. The overseas supplier lowers Fenwick's costs [1]. The legs are 30% cheaper, so each table costs less to make, which raises Fenwick's profit margin or lets it cut its prices [1]. Disadvantage. The lead time for legs rises from 3 days to 7 weeks [1]. Fenwick promises tables within 4 weeks, so it would have to hold stocks of legs before customers order, or one delay at sea would break its delivery promise [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: legs 30% cheaper so lower costs and a higher profit margin; disadvantage: lead time rises from 3 days to 7 weeks, longer than the 4-week delivery promise, so Fenwick must hold stock or risk late tables",
+            "requires": [
+              "lowers Fenwick's costs",
+              "30%",
+              "profit margin",
+              "3 days",
+              "7 weeks",
+              "4 weeks"
+            ],
+            "forbids": [
+              "lead time falls",
+              "costs rise"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lantern's timeline for one order of green beans:"
+        },
+        {
+          "type": "check",
+          "id": "check-lantern-lead-time",
+          "prompt": "Using the table, what is Lantern's lead time for green beans, in days? $\\begin{array}{l|r} \\text{Stage after Lantern places its order} & \\text{Days} \\\\ \\hline \\text{Supplier processes the order} & 4 \\\\ \\text{Beans trucked to the port} & 5 \\\\ \\text{Sea freight} & 35 \\\\ \\text{Customs clearance} & 3 \\\\ \\text{Truck to the roastery} & 2 \\end{array}$",
+          "hint": "Lead time covers everything from placing the order to receiving the goods.",
+          "answer": {
+            "value": 49,
+            "tolerance": 0
+          },
+          "explain": "Every stage counts: $4 + 5 + 35 + 3 + 2 = 49$ days, or 7 weeks. Counting only the sea freight gives 35 days, which ignores the 14 days spent on land.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 + 5 + 35 + 3 + 2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-global-disadvantage-marks",
+          "prompt": "Sunreach Solar promises to fit solar panels within 14 days of an order. All its panels come from one factory overseas, 9 weeks away by sea. Which answer would earn both marks for 'Explain one disadvantage for Sunreach of its global supply chain' [2]?",
+          "hint": "Two marks need a disadvantage and its effect on this business, using its facts.",
+          "options": [
+            {
+              "text": "With a 9-week journey from one factory, a single delayed ship could leave Sunreach without panels and break its 14-day fitting promise.",
+              "correct": true
+            },
+            {
+              "text": "Global supply chains have long lead times, so a delay at sea could leave a business without stock and lose it sales.",
+              "correct": false
+            },
+            {
+              "text": "Buying from one large factory overseas keeps the cost of each panel low, so Sunreach can charge homeowners lower prices.",
+              "correct": false
+            },
+            {
+              "text": "All of Sunreach's panels come from one factory in another country, and a ship takes 9 weeks to bring them to Sunreach.",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives the disadvantage and applies it with the 9-week journey and the 14-day promise. The generic answer never uses Sunreach's facts, the cost point is an advantage, and the last has no consequence.",
+          "verify": {
+            "kind": "choice",
+            "truth": "With a 9-week journey from one factory, a single delayed ship could leave Sunreach without panels and break its 14-day fitting promise."
+          }
+        }
+      ]
+    },
+    {
+      "id": "jit-jic",
+      "heading": "Just-in-time and just-in-case",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sandwich bar orders bread and fillings every morning for that day's lunches. The clinic next door keeps weeks of medicines and gloves in store, because running out could harm patients."
+        },
+        {
+          "type": "text",
+          "text": "The sandwich bar uses [[just-in-time|just-in-time (JIT)]], which you met in {{lesson:5.2}}: materials arrive as they are needed, so almost no stock is held. The clinic uses the opposite system."
+        },
+        {
+          "type": "definition",
+          "term": "just-in-case (JIC)",
+          "statement": "A stock control system in which a business holds large stocks of materials, parts and finished goods, including a [[buffer-stock|buffer stock]], so that it can keep producing and selling if demand rises unexpectedly or a delivery is late.",
+          "plain": "Keep plenty in store, in case something goes wrong."
+        },
+        {
+          "type": "text",
+          "text": "The two systems side by side:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Just-in-time (JIT)} & \\text{Just-in-case (JIC)} \\\\ \\hline \\text{Stock held} & \\text{as little as possible; small, frequent orders} & \\text{large, with a buffer stock} \\\\ \\text{Storage and holding costs} & \\text{low} & \\text{high} \\\\ \\text{Risk of running out} & \\text{high} & \\text{low} \\\\ \\text{Bulk-buying discounts} & \\text{few} & \\text{more} \\\\ \\text{Stock wasted (spoiled or outdated)} & \\text{little} & \\text{more} \\\\ \\text{Suits} & \\text{reliable, nearby suppliers; steady demand} & \\text{slow or unreliable suppliers; uncertain or seasonal demand} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Advantages of JIC. The business can meet a sudden rise in orders or a seasonal peak from stock and keep producing when a delivery is late. Buying in bulk also wins discounts ([[purchasing-economies-of-scale|purchasing economies of scale]])."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of JIC. Storage space, insurance and security cost money, and cash tied up in stock can't pay other bills. Stock may spoil, go out of date or fashion, or be stolen."
+        },
+        {
+          "type": "text",
+          "text": "Which system suits? Look at four things in the case: the supplier (distance, lead time, reliability), demand (steady, seasonal or unpredictable), the product (does it spoil, date or cost a lot to store?) and the cost of running out."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-jic",
+          "question": "Dunlow Garden Tools makes spades and rakes. Its steel blades come from a single foundry, which delivered late three times last year, once by a month. Dunlow uses just-in-case (JIC) stock control and keeps ten weeks of blades and finished tools in a rented store, which costs $\\$48{,}000$ a year. Dunlow changes the colour of its handles every spring, and last year it sold 1,200 tools in the old colour at half price. Explain one advantage and one disadvantage for Dunlow of using JIC. [4]",
+          "steps": [
+            "Mark as 2 + 2. Both points must be about holding stock (JIC), not about JIT."
+          ],
+          "answer": "Advantage. JIC lets Dunlow keep making and selling tools when its foundry is late [1]. With ten weeks of blades in store, even last year's month-long delay would not have stopped production, so Dunlow could still fill its orders [1]. Disadvantage. JIC adds holding costs and the risk that stock goes out of date [1]. Dunlow pays 48,000 dollars a year for its store, and last year 1,200 tools in the old handle colour had to be sold at half price, cutting its profit [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: ten weeks of blades let Dunlow keep producing through the foundry's late deliveries (once by a month); disadvantage: holding costs of 48,000 dollars a year and outdated stock (1,200 tools in the old colour sold at half price)",
+            "requires": [
+              "foundry",
+              "ten weeks",
+              "month",
+              "holding costs",
+              "48,000 dollars",
+              "1,200 tools",
+              "half price"
+            ],
+            "forbids": [
+              "less cash tied up",
+              "minimal stock"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Four businesses are thinking about their stock control:"
+        },
+        {
+          "type": "check",
+          "id": "check-which-suits-jit",
+          "prompt": "Which business is best suited to just-in-time (JIT) stock control? $\\begin{array}{l|l|l|l} & \\text{Business} & \\text{Supplier} & \\text{Demand} \\\\ \\hline \\text{A} & \\text{juice bar} & \\text{fruit farm 10 km away, delivers every morning} & \\text{steady all year} \\\\ \\text{B} & \\text{ski-hire shop} & \\text{overseas maker, 10-week lead time} & \\text{winter only} \\\\ \\text{C} & \\text{sandbag supplier} & \\text{local maker, 3-day lead time} & \\text{sudden surges when storms hit} \\\\ \\text{D} & \\text{fireworks seller} & \\text{overseas maker, 8-week lead time} & \\text{most sales in two festival weeks} \\end{array}$",
+          "hint": "Compare each business's supplier and demand with what JIT needs.",
+          "options": [
+            {
+              "text": "Business A",
+              "correct": true
+            },
+            {
+              "text": "Business B",
+              "correct": false
+            },
+            {
+              "text": "Business C",
+              "correct": false
+            },
+            {
+              "text": "Business D",
+              "correct": false
+            }
+          ],
+          "explain": "A has a close supplier that delivers daily, steady demand, and fruit that spoils in store. B and D face long lead times and short peaks, so must build stock first. C's 3-day lead time can't meet a sudden storm surge.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Business A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chart-parts",
+      "heading": "Reading a stock control chart",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ashgrove Garden Centre sells about 240 bags of compost a week, at a steady rate. Its supplier delivers 2 weeks after each order. Ashgrove never wants fewer than 300 bags in stock, and its shed holds at most 1,500."
+        },
+        {
+          "type": "definition",
+          "term": "stock control chart",
+          "statement": "A line graph of a business's stock level over time, showing how stock is used up and replaced, with the maximum stock, [[reorder-level|reorder level]] and buffer stock marked, so managers can see when to order and how much.",
+          "plain": "A picture of the store room emptying and filling again."
+        },
+        {
+          "type": "text",
+          "text": "Stock (units) goes up the side and time (weeks) along the bottom. Stock falls in a straight line as it is used, then jumps straight up when a delivery arrives: a sawtooth."
+        },
+        {
+          "type": "definition",
+          "term": "buffer stock",
+          "statement": "The minimum level of stock a business plans to hold at all times, so it can keep operating if demand is higher than expected or a delivery is late.",
+          "plain": "The safety cushion you don't plan to touch."
+        },
+        {
+          "type": "definition",
+          "term": "lead time",
+          "statement": "The time between a business placing an order with a supplier and receiving the goods; the business keeps using stock during it.",
+          "plain": "How long you wait for an order to turn up."
+        },
+        {
+          "type": "definition",
+          "term": "reorder level",
+          "statement": "The stock level at which a business places a new order, set high enough that the stock used during the lead time does not eat into the buffer stock.",
+          "plain": "The point on the gauge where you pick up the phone and order."
+        },
+        {
+          "type": "definition",
+          "term": "reorder quantity",
+          "statement": "The number of units ordered each time stock reaches the reorder level; when deliveries arrive just as stock reaches the buffer, it equals maximum stock minus buffer stock.",
+          "plain": "How much you order each time."
+        },
+        {
+          "type": "text",
+          "text": "The maximum stock level is the most the business plans to hold, set by its storage space and the cost of holding stock."
+        },
+        {
+          "type": "figure",
+          "id": "5-6-ashgrove-chart",
+          "alt": "Stock control chart for Ashgrove Garden Centre's compost over 14 weeks. Stock (units) on the vertical axis, numbered at 300, 780 and 1,500; time (weeks) on the horizontal axis, numbered from 1 to 14. Dashed horizontal lines are labelled Maximum stock at 1,500, Re-order level at 780 and Buffer stock at 300. The stock line starts at 1,500 at week 0 and falls in a straight line by 240 a week. It crosses the re-order level at week 3 and reaches the buffer stock at week 5, where it rises vertically to 1,500 as a delivery of 1,200 arrives. The pattern repeats: it crosses the re-order level at week 8, rises from 300 to 1,500 at week 10, crosses the re-order level again at week 13 and ends at 540 at week 14. A double-headed arrow above the time axis from week 3 to week 5 is labelled Lead time, with dotted lines up to the stock line at those weeks.",
+          "caption": "Ashgrove's compost over 14 weeks."
+        },
+        {
+          "type": "text",
+          "text": "Reading Ashgrove's chart. Stock falls from 1,500 bags by 240 a week and reaches the reorder level, 780 bags, at week 3: Ashgrove orders."
+        },
+        {
+          "type": "text",
+          "text": "Two weeks later, at week 5, stock reaches the 300-bag buffer just as 1,200 bags arrive, lifting it to 1,500."
+        },
+        {
+          "type": "text",
+          "text": "To read any chart: the [[reorder-quantity|reorder quantity]] is the height of each vertical jump (maximum stock − buffer stock). The lead time runs from where stock meets the reorder level to the delivery. Usage per week is a fall in stock divided by the weeks it takes."
+        },
+        {
+          "type": "text",
+          "text": "Millbrook Tyres keeps car tyres in stock. Its stock control chart:"
+        },
+        {
+          "type": "figure",
+          "id": "5-6-millbrook-chart",
+          "alt": "Stock control chart for Millbrook Tyres over 14 weeks. Stock (units) on the vertical axis, numbered at 120, 360 and 600; time (weeks) on the horizontal axis, numbered from 1 to 14. Dashed horizontal lines are labelled Maximum stock at 600, Re-order level at 360 and Buffer stock at 120. The stock line starts at 600 at week 0 and falls in a straight line, crossing the re-order level at week 3 and reaching the buffer stock at week 6, where it rises vertically to 600. The pattern repeats: it crosses the re-order level at week 9, rises from 120 to 600 at week 12 and ends at 440 at week 14. A double-headed arrow above the time axis from week 3 to week 6 is labelled Lead time, with dotted lines up to the stock line at those weeks.",
+          "caption": "Millbrook's stock of tyres over 14 weeks."
+        },
+        {
+          "type": "check",
+          "id": "check-millbrook-lead-time",
+          "prompt": "Using the chart for Millbrook Tyres, what is Millbrook's lead time, in weeks?",
+          "hint": "Find when each order goes in, then when that order arrives.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Stock first meets the reorder level, 360 tyres, at week 3, so the order goes in then. The delivery arrives at the first vertical jump, week 6: lead time $= 6 - 3 = 3$ weeks. Reading from week 0 to the delivery gives 6 weeks, which is the time between deliveries.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6 - 3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-millbrook-roq",
+          "question": "Using the chart for Millbrook Tyres, calculate Millbrook's reorder quantity (show all your working). [2]",
+          "steps": [
+            "Each delivery lifts stock from the buffer stock to the maximum: reorder quantity = maximum stock − buffer stock.",
+            "$600 - 120 = 480$ tyres."
+          ],
+          "answer": "$\\text{Reorder quantity} = 480\\text{ tyres}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "600 - 120"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chart-calc",
+      "heading": "Calculating and drawing a stock control chart",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Stock keeps being used during the lead time. So the order must go in while there is still enough stock to last the lead time on top of the buffer stock."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{reorder level} = \\text{buffer stock} + \\text{usage per period} \\times \\text{lead time} \\\\ \\text{usage and lead time in the same period (days or weeks)}\\end{gathered}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{gathered}\\text{reorder quantity} = \\text{maximum stock} - \\text{buffer stock} \\\\ \\text{when each delivery arrives just as stock reaches the buffer stock}\\end{gathered}"
+        },
+        {
+          "type": "text",
+          "text": "For Ashgrove: reorder level $= 300 + 240 \\times 2 = 780$ bags, and reorder quantity $= 1500 - 300 = 1200$ bags. Each delivery lasts $1200 \\div 240 = 5$ weeks, so Ashgrove orders every 5 weeks."
+        },
+        {
+          "type": "text",
+          "text": "Ollerby Office Supplies lists its stock data for printer paper in no particular order:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Maximum stock (boxes)} & 2{,}600 \\\\ \\text{Lead time (days)} & 10 \\\\ \\text{Buffer stock (boxes)} & 350 \\\\ \\text{Sales per day (boxes)} & 110 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-pellow-reorder-level",
+          "question": "Using the table, calculate Ollerby's reorder level (show all your working). [2]",
+          "steps": [
+            "Pick out what the formula needs; the maximum stock isn't needed.",
+            "Usage during the lead time: $110 \\times 10 = 1100$ boxes.",
+            "Reorder level $= 350 + 1100 = 1450$ boxes."
+          ],
+          "answer": "$\\text{Reorder level} = 1450\\text{ boxes}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "350 + 110*10"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-wrexley-buffer",
+          "question": "Wrexley Pet Supplies sells tins of cat food. It reorders when stock falls to 880 tins, sells 160 tins a week, and its supplier delivers 3 weeks after each order. Calculate Wrexley's buffer stock (show all your working). [2]",
+          "steps": [
+            "Rearrange the formula: buffer stock = reorder level − usage × lead time.",
+            "Usage during the lead time: $160 \\times 3 = 480$ tins.",
+            "Buffer stock $= 880 - 480 = 400$ tins."
+          ],
+          "answer": "$\\text{Buffer stock} = 400\\text{ tins}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "880 - 160*3"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-wrexley-construct",
+          "question": "Wrexley's maximum stock is 1,520 tins. Using your answer above, construct a stock control chart for Wrexley covering 16 weeks from maximum stock, with every value labelled. [4]",
+          "steps": [
+            "Label the axes: stock (tins) and time (weeks, 0 to 16). Draw and label dashed lines at 1,520, 880 and 400 tins.",
+            "Stock falls 160 tins a week, reaching 880 at week $(1520 - 880) \\div 160 = 4$: the order goes in.",
+            "Three weeks later, at week 7, stock is $1520 - 7 \\times 160 = 400$ tins. The delivery of $1520 - 400 = 1120$ tins lifts it straight back to 1,520.",
+            "Repeat: order at week 11, delivery at week 14, then down to 1,200 at week 16."
+          ],
+          "answer": "Axes labelled stock (tins) and time (weeks) [1]. A sawtooth of straight falls of 160 tins a week, with vertical rises of 1,120 tins at weeks 7 and 14 [1]. Buffer stock marked at 400 tins [1]. Maximum stock 1,520 tins, reorder level 880 tins and reorder quantity 1,120 tins labelled [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "labelled axes; sawtooth falling 160 tins a week with vertical rises of 1,120 tins at weeks 7 and 14; buffer 400 tins; maximum 1,520, reorder level 880 and reorder quantity 1,120 labelled",
+            "requires": [
+              "stock (tins)",
+              "time (weeks)",
+              "160 tins a week",
+              "weeks 7 and 14",
+              "400 tins",
+              "1,520 tins",
+              "880 tins",
+              "1,120 tins"
+            ],
+            "forbids": [
+              "weeks 4 and 11",
+              "rises of 1,520 tins"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "5-6-wrexley-chart",
+          "alt": "Stock control chart for Wrexley Pet Supplies' tins of cat food over 16 weeks. Stock (units) on the vertical axis, numbered at 400, 880 and 1,520; time (weeks) on the horizontal axis, numbered from 1 to 16. Dashed horizontal lines are labelled Maximum stock at 1,520, Re-order level at 880 and Buffer stock at 400. The stock line starts at 1,520 at week 0 and falls in a straight line by 160 a week. It crosses the re-order level at week 4 and reaches the buffer stock at week 7, where it rises vertically to 1,520 as a delivery of 1,120 arrives. The pattern repeats: it crosses the re-order level at week 11, rises from 400 to 1,520 at week 14 and ends at 1,200 at week 16. A double-headed arrow above the time axis from week 4 to week 7 is labelled Lead time, with dotted lines up to the stock line at those weeks.",
+          "caption": "The finished chart for Wrexley. In the exam, also label one vertical rise: reorder quantity 1,120 tins."
+        },
+        {
+          "type": "text",
+          "text": "A real chart is rarely this neat. The model assumes stock is used at a constant rate, the lead time never changes and every delivery arrives in full. When usage jumps or a delivery is late, stock falls into the buffer: that is what it is for."
+        },
+        {
+          "type": "check",
+          "id": "check-ashgrove-late",
+          "prompt": "Ashgrove's supplier moves to a depot further away, and its lead time rises from 2 weeks to 3. Ashgrove still sells 240 bags a week and still orders when stock reaches 780 bags. How many bags will it have left when each delivery arrives?",
+          "hint": "Work out how many bags are sold while Ashgrove waits.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "Over 3 weeks Ashgrove sells $240 \\times 3 = 720$ bags, so stock falls from 780 to $780 - 720 = 60$ bags, 240 below its 300-bag buffer. To keep the buffer, it must raise its reorder level to $300 + 720 = 1020$ bags.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "780 - 240*3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-harlow-lead-time",
+          "prompt": "Rushford Print orders paper when its stock falls to 875 reams. It keeps a buffer stock of 250 reams and uses 125 reams a week. What lead time, in weeks, does its supplier give?",
+          "hint": "Find the stock used while Rushford waits, then divide by the weekly usage.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "Stock used during the lead time $= 875 - 250 = 625$ reams, so the lead time $= 625 \\div 125 = 5$ weeks. $875 \\div 125 = 7$ weeks forgets the buffer stock.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(875 - 250)/125",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spokewell-reorder-level",
+          "prompt": "Spokewell Cycles lists its stock data for inner tubes in no particular order. Each delivery arrives just as stock reaches the buffer stock. Using the table, calculate Spokewell's reorder level, in tubes. $\\begin{array}{l|r} \\text{Item} & \\text{Amount} \\\\ \\hline \\text{Reorder quantity (tubes)} & 1{,}800 \\\\ \\text{Lead time (weeks)} & 4 \\\\ \\text{Maximum stock (tubes)} & 2{,}250 \\\\ \\text{Sales per week (tubes)} & 150 \\end{array}$",
+          "hint": "Write the reorder level formula, then check which of its inputs the table gives you.",
+          "answer": {
+            "value": 1050,
+            "tolerance": 0
+          },
+          "explain": "The buffer stock isn't given: buffer stock $= 2250 - 1800 = 450$ tubes. Reorder level $= 450 + 150 \\times 4 = 1050$ tubes. Leaving out the buffer gives 600; $2250 - 600 = 1650$ counts down from the maximum stock instead of up from the buffer.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2250 - 1800) + 150*4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a question asks you to judge a supply chain or a stock control system, weigh these points with the case's evidence."
+        },
+        {
+          "type": "text",
+          "text": "1. Cost against risk. JIT and global suppliers can cut costs, but a stock-out or late shipment loses sales and reputation."
+        },
+        {
+          "type": "text",
+          "text": "2. Suppliers, demand and the product: apply the four tests above to the case."
+        },
+        {
+          "type": "text",
+          "text": "3. Size and finance. A small firm may lack the cash for large stocks, or for the ordering and tracking systems that JIT relies on."
+        },
+        {
+          "type": "text",
+          "text": "4. Stakeholders, ethics and [[sustainability|sustainability]]. Customers want products available, and warehouse staff may lose jobs if stock is cut. Frequent JIT deliveries add journeys, but less stock is wasted."
+        },
+        {
+          "type": "text",
+          "text": "5. The data. Lead times, usage rates and savings are estimates, often from a single year."
+        },
+        {
+          "type": "text",
+          "text": "Toolkit. STEEPLE ({{lesson:6.1}}) tests a global supply chain's risks. A decision tree ({{lesson:6.5}}) weighs the chance of a late delivery against the saving. Force field analysis ({{lesson:6.8}}) sets out the forces for and against a move from JIC to JIT."
+        },
+        {
+          "type": "check",
+          "id": "check-flaw-zero-buffer",
+          "prompt": "A hardware store manager says: 'Our stock control chart shows every delivery arriving just as stock reaches the buffer stock, so we never use the buffer. We can cut it to zero.' What is the main flaw?",
+          "hint": "Think about how a real week can differ from the plan.",
+          "options": [
+            {
+              "text": "the buffer is there for busy weeks and late deliveries, which the neat stock chart leaves out",
+              "correct": true
+            },
+            {
+              "text": "the buffer is the stock above the point where orders go in, so it is used every cycle",
+              "correct": false
+            },
+            {
+              "text": "with no buffer the reorder level would have to rise, so the cost of holding stock would go up",
+              "correct": false
+            }
+          ],
+          "explain": "The chart assumes steady sales and on-time deliveries; the buffer covers the weeks when they aren't. Stock above the reorder level is not the buffer, and with no buffer the reorder level would fall, not rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the buffer is there for busy weeks and late deliveries, which the neat stock chart leaves out"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-calloway",
+          "question": "Calloway Paints, a privately held company, makes house paint. Last year its sales revenue was $\\$9.5$m and its profit before interest and tax $\\$570{,}000$, a profit margin of 6%; the owners want 8%. Under just-in-case (JIC), a rented warehouse holds about ten weeks of pigments, tins and paint, costing $\\$180{,}000$ a year. Last year it wrote off $\\$65{,}000$ of paint in colours that had gone out of fashion. Pigments come from one supplier overseas, with a lead time of 7 weeks; tins come from a local supplier in 2 days. 60% of sales are made in spring and summer. The operations director proposes a change to just-in-time (JIT), which would end the warehouse lease and add $\\$40{,}000$ a year of delivery costs. Six warehouse jobs would go or move. Discuss whether Calloway should change to JIT. [10]",
+          "steps": [
+            "Plan. For: net saving 180,000 − 40,000 = 140,000 dollars a year; fewer write-offs. Margin $(570{,}000 + 140{,}000) \\div 9{,}500{,}000 \\times 100 \\approx 7.5\\%$, or $\\approx 8.2\\%$ with the 65,000 dollars of write-offs avoided too. Against: one overseas pigment supplier, 7-week lead time; 60% of sales in spring and summer; six staff. Limits: estimates, one year's write-off. (9–10: relevant tools used accurately.)",
+            "Paragraph. Changing to JIT would save Calloway 140,000 dollars a year once the 40,000 dollars of extra deliveries are paid. That lifts the profit margin from 6% to about 7.5%, and to about 8.2%, above the owners' target, if smaller batches also avoid last year's 65,000 dollars of unfashionable paint. However, JIT needs short, reliable lead times, and Calloway's pigments come from a single overseas supplier that takes 7 weeks. With 60% of sales in spring and summer, one late shipment in the peak would stop production when customers most want paint. Tins, by contrast, arrive from a local supplier in 2 days, so they suit JIT well. The savings are estimates, and the write-off covers one year. (9–10: arguments balanced and substantiated with the case, with a limitation of the data.)"
+          ],
+          "answer": "Conclusion: Calloway should not change fully to JIT now. Moving tins to JIT is low-risk and cuts storage, but the 7-week, single-supplier pigment chain makes full JIT too risky before the spring and summer peak. Calloway should keep a buffer of pigments in a smaller store, build finished stock before spring, and find a second, closer pigment supplier before cutting stock further. That captures part of the 140,000-dollar saving and protects peak sales. (9–10: a justified judgement that answers the question.)",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "partial change only: JIT for tins from the local supplier; keep a pigment buffer because of the 7-week single overseas supplier and the spring and summer peak (60% of sales); part of the 140,000-dollar saving",
+            "requires": [
+              "Conclusion",
+              "should not change fully",
+              "140,000",
+              "7-week",
+              [
+                "60%",
+                "spring and summer"
+              ],
+              "9–10"
+            ],
+            "forbids": [
+              "should change fully to JIT",
+              "no risk"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\begin{gathered}\\text{reorder level} = \\text{buffer stock} + \\text{usage per period} \\times \\text{lead time}, \\quad \\text{reorder quantity} = \\text{maximum stock} - \\text{buffer stock} \\\\ \\text{usage and lead time in the same period; the reorder quantity rule holds when each delivery arrives as stock reaches the buffer}\\end{gathered}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: stock control chart, stock (units) on the vertical axis against time (weeks) on the horizontal axis. Stock falls in straight lines at the usage rate and jumps up by the reorder quantity when each delivery arrives. Dashed lines mark the maximum stock, reorder level and buffer stock; the lead time runs from the order (stock at the reorder level) to the delivery."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "JIT holds as little stock as possible, with small, frequent deliveries: lower holding costs and waste, but a late delivery or a rush of orders can cause a stock-out. JIC holds large stocks with a buffer: it covers delays and peaks and wins bulk discounts, but costs more to store and ties up cash."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A supply chain runs from raw-material suppliers through manufacturers, distributors and retailers to the consumer. Local chains give shorter lead times, easier checks on suppliers and lower transport emissions; global chains can give lower costs and materials not found at home, but longer and riskier lead times."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving the maximum stock as the reorder quantity. On a standard chart each delivery tops stock up from the buffer, so reorder quantity = maximum stock − buffer stock.",
+    "Explaining JIT's advantages when the question asks about JIC. The November 2023 mark scheme gave 0 for that; give a benefit or cost of holding stock.",
+    "Timing the lead time from the wrong point. It runs from placing the order (stock at the reorder level) to the delivery, not just the time the goods spend in transit.",
+    "Mixing periods in the reorder level. Multiply daily usage by a lead time in days, or weekly usage by a lead time in weeks."
+  ],
+  "examTips": [
+    "'Construct a fully labelled stock control chart' [4] on Paper 2 (May 2026): marks went to labelled axes, a sawtooth drawn with understanding, the buffer stock, and at least three other values such as maximum stock, reorder level and reorder quantity. A title and the lead time were not needed.",
+    "'Calculate the reorder quantity (show all your working)' [2]: one mark for the working (maximum stock − buffer stock), one for the answer with its unit. 'State' or 'determine' a value from a chart [1] needs only the value.",
+    "'Explain one disadvantage of changing to JIT' [2]: one mark for the disadvantage, one for applying it with the case's facts, such as a long lead time or an overseas supplier.",
+    "A 10-mark 'discuss' on stock control needs both sides backed with the case's figures and a judgement. Technique: {{lesson:7.1}}."
+  ],
+  "readingMinutes": 32
+}
