@@ -9,6 +9,8 @@ import { verify0606PdfMetadata } from "@/lib/verified-0606-client";
 import type { BankSlug } from "@/lib/catalog";
 import { pdfCoverSummary, pdfFileName, pdfSourceLabel } from "@/lib/pdf-labels";
 import { formatQuestionTopic } from "@/lib/presentation";
+import { isMcqRow } from "@/lib/mcq-papers";
+import { planBlankTailTrim } from "@/lib/pdf-trim";
 
 export { MAX_PDF_QUESTIONS } from "@/lib/export-limits";
 
@@ -275,6 +277,19 @@ function imageData(image: HTMLImageElement, format: "image/jpeg" | "image/png" =
   return { data: canvas.toDataURL(format, 0.98), width: image.naturalWidth, height: image.naturalHeight };
 }
 
+/** The image's RGBA pixels on a white page, as the worksheet prints it. */
+function imagePixels(image: HTMLImageElement): Uint8ClampedArray {
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("Canvas is unavailable");
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, canvas.width, canvas.height).data;
+}
+
 type PreparedPdfImage = {
   canvas: HTMLCanvasElement;
   width: number;
@@ -467,6 +482,8 @@ export async function downloadQuestionPdf(
     expectedRaster?: readonly [number, number] | null,
     /** True for the first crop actually printed for a question (a shared case's skipped crops do not count); default: image 0. */
     startsQuestion: boolean = imageIndex === 0,
+    /** Multiple-choice question crops only: drop the exam page's blank tail and footer below the question. */
+    trimBlankTail = false,
   ) => {
     const excluded = sourceSegments?.filter((part) => part.include === false) ?? [];
     let loaded: HTMLImageElement;
@@ -508,10 +525,20 @@ export async function downloadQuestionPdf(
     // Hidden pages only at the end can be dropped by shortening the raster; anywhere else needs page placement.
     const firstHidden = segments?.findIndex((part) => part.include === false) ?? -1;
     const hiddenOnlyAtEnd = firstHidden === -1 || segments!.slice(firstHidden).every((part) => part.include === false);
-    const visibleHeight = firstHidden === -1 ? loaded.naturalHeight : segments![firstHidden].sourceY;
-    const wholeSize: readonly [number, number] | null | undefined = segments
+    let visibleHeight = firstHidden === -1 ? loaded.naturalHeight : segments![firstHidden].sourceY;
+    let wholeSize: readonly [number, number] | null | undefined = segments
       ? [physicalSizePt![0], kept.reduce((sum, part) => sum + part.physicalHeightPt, 0)]
       : physicalSizePt;
+    // Multi-page (segmented) crops keep their verified page geometry untouched.
+    if (trimBlankTail && !segments) {
+      const pxPerMm = physicalSizePt ? loaded.naturalWidth / (physicalSizePt[0] * 25.4 / 72) : fallbackDpi / 25.4;
+      const trim = planBlankTailTrim(imagePixels(loaded), loaded.naturalWidth, loaded.naturalHeight, pxPerMm);
+      if (trim) {
+        // Same print scale: the physical height shrinks by exactly the rows removed.
+        if (physicalSizePt) wholeSize = [physicalSizePt[0], physicalSizePt[1] * trim.keepHeightPx / loaded.naturalHeight];
+        visibleHeight = trim.keepHeightPx;
+      }
+    }
     const shortAnswerRow = kind === "answer" && !wholeSize && fallbackDpi === 108 &&
       visibleHeight <= 48 && loaded.naturalWidth >= 890;
     const whole = planWholePdfImage(loaded.naturalWidth, visibleHeight, wholeSize, shortAnswerRow, fallbackDpi);
@@ -704,9 +731,9 @@ export async function downloadQuestionPdf(
       startAnswerPage = true;
     }
     const position = positions.get(question)!;
-    // With answers after each question, every answer and every later question starts its own page, so an
-    // answer never sits in view of its question and never runs into the next one.
-    if (content === "both" && answerPlacement === "after-each-question" && (kind === "answer" || position > 1)) startAnswerPage = true;
+    // With answers after each question, every answer starts a new page, so it never sits in view of its own question.
+    // The next question follows on that page: its own answer is again a page turn away.
+    if (content === "both" && answerPlacement === "after-each-question" && kind === "answer") startAnswerPage = true;
     const label: PdfLabel = { heading: kind === "question" ? `Question ${position}` : `Question ${position} · Mark scheme`, source: pdfSourceLabel(question) };
     if (kind === "question") {
       if (!question.questionImages.length) throw new Error(`Question image is missing for ${question.id}`);
@@ -721,7 +748,8 @@ export async function downloadQuestionPdf(
           await verify0606PdfMetadata(question, "question", index);
         }
         await addImagePage(question.bankSlug, question.id, "question", index, source, label, question.marks, question.calculator ?? null,
-          question.questionPrintSizesPt?.[index], question.questionPrintSegments?.[index], question.questionRasterSizesPx?.[index], startsQuestion);
+          question.questionPrintSizesPt?.[index], question.questionPrintSegments?.[index], question.questionRasterSizesPx?.[index], startsQuestion,
+          isMcqRow(question.bankSlug, question));
       }
     } else if (question.mcqAnswer) {
       placeMcqAnswer(question.mcqAnswer, { ...label, heading: `Q${position}` });

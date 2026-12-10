@@ -1912,7 +1912,10 @@ access: ExplorerAccess;
     if (!scopeIsCurrent() || !resolvedAccess.canExportPdf || !bank || !exportQuestions.length || Boolean(worksheetId && (worksheetLoadFailed || !worksheetReady))) return;
     if (!confirmedLarge && exportQuestions.length >= LARGE_PDF_QUESTIONS) { setLargeExportPlacement(answerPlacement); return; }
     setLargeExportPlacement(null);
-    trackProductEvent("pdf_export_attempt", { bank, questionCount: exportQuestions.length, content: pdfContent, source: worksheetId ? "worksheet" : "save_dialog" });
+    // Where answers go only matters when they are included.
+    const exportEvent = { bank, questionCount: exportQuestions.length, content: pdfContent, source: worksheetId ? "worksheet" : "save_dialog",
+      ...(pdfContent === "both" ? { answerPlacement } : {}) };
+    trackProductEvent("pdf_export_attempt", exportEvent);
     const run = ++pdfRunRef.current;
     exportingRef.current = run;
     const live = () => scopeIsCurrent() && pdfRunRef.current === run;
@@ -1940,7 +1943,7 @@ access: ExplorerAccess;
       );
       if (!live()) return;
       setPdfStatusKind("success");
-      trackProductEvent("pdf_export_success", { bank, questionCount: exportQuestions.length, content: pdfContent, source: worksheetId ? "worksheet" : "save_dialog" });
+      trackProductEvent("pdf_export_success", exportEvent);
       if (result.heldRows.length) {
         setPdfStatus(pdfHeldNotice(result.heldRows));
       } else {
@@ -1956,7 +1959,7 @@ access: ExplorerAccess;
       if (!live()) return;
       const reason = pdfFailureReason(error);
       // Hitting the daily limit is a block, not a failure; it is counted separately.
-      trackProductEvent(reason === "daily_limit" ? "pdf_export_blocked" : "pdf_export_error", { bank, questionCount: exportQuestions.length, content: pdfContent, source: worksheetId ? "worksheet" : "save_dialog", reason, status: error instanceof PdfSignError ? error.status : undefined });
+      trackProductEvent(reason === "daily_limit" ? "pdf_export_blocked" : "pdf_export_error", { ...exportEvent, reason, status: error instanceof PdfSignError ? error.status : undefined });
       setPdfStatusKind("error");
       setPdfStatus(error instanceof Error ? error.message : "The worksheet could not be built. Check your connection and try again.");
       shakeElement(pdfBuildButtonRef.current);

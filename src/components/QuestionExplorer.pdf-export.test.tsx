@@ -76,6 +76,23 @@ describe("QuestionExplorer PDF download", () => {
     expect(JSON.stringify(events("pdf_export_error"))).not.toContain("temporarily unavailable");
   });
 
+  it("records where the answers go, only when answers are included", async () => {
+    download.mockResolvedValue({ heldRows: [] });
+    const { dialog } = setup(() => Response.json({ expiresIn: 600, assets: [] }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Download PDF without saving" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Download 2" }));
+    await waitFor(() => expect(events("pdf_export_success")).toHaveLength(1));
+    expect(events("pdf_export_success")[0]).not.toHaveProperty("answerPlacement");
+
+    fireEvent.click(within(dialog).getByRole("radio", { name: "Questions and answers" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Download PDF without saving" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "After each question" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Download 2" }));
+    await waitFor(() => expect(events("pdf_export_success")).toHaveLength(2));
+    expect(events("pdf_export_attempt")[1]).toEqual(expect.objectContaining({ content: "both", answerPlacement: "after-each-question" }));
+    expect(events("pdf_export_success")[1]).toEqual(expect.objectContaining({ answerPlacement: "after-each-question" }));
+  });
+
   it("keeps Download disabled while an export builds and starts only one export", async () => {
     let finish!: () => void;
     download.mockImplementation(() => new Promise((resolve) => { finish = () => resolve({ heldRows: [] }); }));
