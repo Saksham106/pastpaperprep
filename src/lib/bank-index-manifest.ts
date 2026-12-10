@@ -15,7 +15,7 @@ export const PUBLIC_BANK_INDEX_FILES = {
   "ib-economics-hl": "ib-economics-hl.v1-aa84bc056fc6.json",
   "ib-economics-sl": "ib-economics-sl.v1-05f22066748f.json",
   "igcse-biology-0610": "igcse-biology-0610.v1-536ea06f8912.json",
-  "igcse-economics-0455": "igcse-economics-0455.v1-ff04e9ed49dd.json",
+  "igcse-economics-0455": "igcse-economics-0455.v1-7dd2097b8415.json",
   "igcse-chemistry-0620": "igcse-chemistry-0620.v1-b083d46ce281.json",
   "igcse-physics-0625": "igcse-physics-0625.v1-a8266be3d44b.json",
   "igcse-coordinated-sciences-0654": "igcse-coordinated-sciences-0654.v1-7392f8db1a3d.json",
