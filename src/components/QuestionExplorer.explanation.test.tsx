@@ -133,8 +133,9 @@ describe("QuestionExplorer explanations", () => {
     render(<QuestionExplorer questions={[question]} bankSlug="ib-sl" access={access} />);
     fireEvent.click(screen.getByRole("button", { name: "Explanation" }));
     expect(await screen.findByText("The explanation could not load. Try again.")).toHaveAttribute("role", "alert");
-    expect(screen.getByRole("button", { name: "Explanation" })).toBeEnabled();
-    fireEvent.click(screen.getByRole("button", { name: "Explanation" }));
+    // The panel stays open at its reserved height; the retry is inside it.
+    expect(screen.getByRole("button", { name: "Hide explanation" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("Differentiate term by term.")).toBeInTheDocument();
     expect(screen.queryByText("The explanation could not load. Try again.")).not.toBeInTheDocument();
   });

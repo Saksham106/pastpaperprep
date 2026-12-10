@@ -162,6 +162,8 @@ describe("QuestionExplorer image failure telemetry", () => {
     const buttonName = kind === "answer" ? "Show answer" : "Explanation";
     fireEvent.click(await screen.findByRole("button", { name: buttonName }));
     await screen.findByText(kind === "answer" ? "The answer could not load. Try again." : "The explanation could not load. Try again.");
+    // The failed panel stays open with an inline retry; close it to test intent on the closed button.
+    fireEvent.click(screen.getByRole("button", { name: kind === "answer" ? "Hide answer" : "Hide explanation" }));
     const request = { questionId: question.id, kind };
     await fetchFreeAssets("igcse", [request], fetcher);
     const signerCalls = () => fetcher.mock.calls.filter(([url]) => String(url).startsWith("/api/assets/free?"));

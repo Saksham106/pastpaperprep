@@ -48,7 +48,7 @@ it.each(["question", "answer"])("preserves approved daily-limit guidance for %s 
   expect(await screen.findByText(dailyLimit)).toBeInTheDocument();
 });
 
-it("closes a broken paid answer and signs again only on each explicit Show answer", async () => {
+it("keeps a broken paid answer's panel open and signs again only on each explicit retry", async () => {
   let answers = 0;
   const fetcher = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     if (String(input) === "/api/study-state") return Response.json({});
@@ -64,7 +64,7 @@ it("closes a broken paid answer and signs again only on each explicit Show answe
   const key = signedAssetKey(question.id, "answer");
   const unrelated: SignedAsset = { questionId: "other", kind: "answer", urls: ["https://wrig.supabase.co/other.webp"], expiresAt: Date.now() + 3600_000 };
   for (let attempt = 1; attempt <= 2; attempt++) {
-    fireEvent.click(screen.getByRole("button", { name: "Show answer" }));
+    fireEvent.click(screen.getByRole("button", { name: attempt === 1 ? "Show answer" : "Try again" }));
     const image = await screen.findByRole("img", { name: "Official mark scheme page 1" });
     expect(image).toHaveAttribute("src", `https://wrig.supabase.co/answer-${attempt}.webp`);
     // The per-tab cache can also hold this same link; only this member's exact link is evicted.
@@ -77,7 +77,9 @@ it("closes a broken paid answer and signs again only on each explicit Show answe
     expect(screen.getByText("The answer could not load. Try again.")).toBeInTheDocument();
     expect(readCachedAssets(owner, "igcse").has(key)).toBe(false);
     expect(readCachedAssets(owner, "igcse").get(signedAssetKey("other", "answer"))).toBe(unrelated);
-    const button = screen.getByRole("button", { name: "Show answer" });
+    // The panel stays open at its reserved height with an inline retry.
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+    const button = screen.getByRole("button", { name: "Hide answer" });
     fireEvent.pointerEnter(button); fireEvent.focus(button); fireEvent.touchStart(button);
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 25)); });
     expect(answers).toBe(attempt);
