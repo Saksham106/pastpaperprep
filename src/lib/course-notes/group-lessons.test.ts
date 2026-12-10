@@ -25,6 +25,7 @@ let restoreComputerScience: (() => void) | undefined;
 let restoreChemistry0620: (() => void) | undefined;
 let restoreBiology0610: (() => void) | undefined;
 let restoreBusinessManagement: (() => void) | undefined;
+let restoreCoordinated0654: (() => void) | undefined;
 afterEach(() => {
   restoreMathsAi?.();
   restoreMathsAi = undefined;
@@ -42,6 +43,8 @@ afterEach(() => {
   restoreBiology0610 = undefined;
   restoreBusinessManagement?.();
   restoreBusinessManagement = undefined;
+  restoreCoordinated0654?.();
+  restoreCoordinated0654 = undefined;
   restorePhysics?.();
   restorePhysics = undefined;
   restoreChem?.();
@@ -113,6 +116,7 @@ describe("surface lookups follow visibility", () => {
     restoreChemistry0620 = setCoursePublishedForTests(false, "igcse-chemistry-0620");
     restoreBiology0610 = setCoursePublishedForTests(false, "igcse-biology-0610");
     restoreBusinessManagement = setCoursePublishedForTests(false, "ib-business-management");
+    restoreCoordinated0654 = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
     vi.stubEnv("NOTES_PREVIEW", "");
     expect(course.published).toBe(false);
     expect(notesLinksForBank("ib-hl")).toBeUndefined();

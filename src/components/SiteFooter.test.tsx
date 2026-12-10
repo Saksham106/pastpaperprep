@@ -107,6 +107,20 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "IGCSE Biology notes" })).toHaveAttribute("href", "/revision-notes/igcse-biology-0610");
   });
 
+  it("links the IGCSE Co-ordinated Sciences notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IGCSE Co-ordinated Sciences notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IGCSE Co-ordinated Sciences notes" })).toHaveAttribute("href", "/revision-notes/igcse-coordinated-sciences-0654");
+  });
+
   it("links the IB Maths AI notes only while that course is visible", () => {
     vi.stubEnv("NOTES_PREVIEW", "");
     const restore = setCoursePublishedForTests(false, "ib-math-ai");

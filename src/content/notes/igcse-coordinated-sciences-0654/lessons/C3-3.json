@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C3.3",
+  "slug": "the-mole-and-the-avogadro-constant",
+  "title": "The mole and the Avogadro constant",
+  "level": "Core",
+  "topic": 22,
+  "summary": "A [[solution|solution]]'s [[concentration|concentration]] is the mass of solute packed into each $\\text{dm}^3$, measured in $\\text{g/dm}^3$. Extended students also count [[particle|particles]] in [[mole|moles]], and use moles to link a weighed mass, a gas volume and a balanced equation.",
+  "goals": [
+    {
+      "text": "Know what a solution's concentration tells you, and give its unit, $\\text{g/dm}^3$.",
+      "bullets": [
+        "C3.3-1"
+      ]
+    },
+    {
+      "text": "Recall the Avogadro constant, $6.02 \\times 10^{23}$, as the number of particles in one mole, and use it to count particles of any kind.",
+      "bullets": [
+        "C3.3-2"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Rearrange $n = \\frac{m}{M}$ to work out moles, mass, [[molar-mass|molar mass]], $A_\\text{r}$ or $M_\\text{r}$.",
+      "bullets": [
+        "C3.3-3"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Change between moles and gas volumes at r.t.p. with $24\\ \\text{dm}^3$ per mole, working in $\\text{dm}^3$ or $\\text{cm}^3$.",
+      "bullets": [
+        "C3.3-4",
+        "C3.3-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Work out the mass or gas volume a reaction uses or makes from its equation, including when one reactant runs out first.",
+      "bullets": [
+        "C3.3-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C1.1",
+    "C3.1",
+    "C3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "concentration in g/dm3",
+    "mole calculations",
+    "Avogadro constant 6.02 x 10^23",
+    "n = m/M",
+    "molar gas volume 24 dm3",
+    "limiting reactant"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mr-magnesium-hydroxide",
+      "prompt": "What is the relative formula mass of magnesium hydroxide, $\\ce{Mg(OH)2}$? ($A_\\text{r}$: Mg = 24, O = 16, H = 1)",
+      "hint": "Write out every atom the formula holds, then add their $A_\\text{r}$ values.",
+      "options": [
+        {
+          "text": "$58$",
+          "correct": true
+        },
+        {
+          "text": "$41$",
+          "correct": false
+        },
+        {
+          "text": "$57$",
+          "correct": false
+        },
+        {
+          "text": "$42$",
+          "correct": false
+        }
+      ],
+      "explain": "The 2 doubles both O and H: $24 + 2 \\times (16 + 1) = 58$. $41$ ignores the bracket, $57$ doubles only O and $42$ only H. Revise it in {{lesson:C3.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "24 + 2*(16 + 1)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ethane-oxygen-molecules",
+      "prompt": "Ethane burns in oxygen: $\\ce{2C2H6 + 7O2 -> 4CO2 + 6H2O}$. How many molecules of oxygen react with 10 molecules of ethane?",
+      "hint": "The coefficients in the equation tell you the ratio of molecules.",
+      "answer": {
+        "value": 35,
+        "tolerance": 0
+      },
+      "explain": "10 ethane molecules is five lots of 2, so they need five lots of 7: $35$. Revise it in {{lesson:C3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "10*7/2",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "concentration",
+      "heading": "Concentration in g/dm³",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Stir one spoonful of sugar into a cup of tea and it tastes sweet. Stir the same spoonful into a whole jug and you can hardly taste it. The sugar hasn't changed; the volume it is shared through has."
+        },
+        {
+          "type": "definition",
+          "term": "concentration",
+          "statement": "The [[concentration|concentration]] of a [[solution|solution]] says how much [[solute|solute]] there is in a set volume of it.",
+          "plain": "How crowded the dissolved substance is in the liquid."
+        },
+        {
+          "type": "text",
+          "text": "One unit for it is grams per cubic decimetre, $\\text{g/dm}^3$: the mass of solute, in g, in every $1\\ \\text{dm}^3$ of solution. A $\\text{dm}^3$ is a litre, or $1000\\ \\text{cm}^3$."
+        },
+        {
+          "type": "text",
+          "text": "So a label reading $20\\ \\text{g/dm}^3$ means each litre holds $20\\ \\text{g}$ of solute, and half a litre holds $10\\ \\text{g}$."
+        },
+        {
+          "type": "text",
+          "text": "A solution with a lot of solute per $\\text{dm}^3$ is concentrated; one with very little is dilute. Adding water dilutes a solution. Every gram of solute stays, but it now shares a bigger volume, so each $\\text{dm}^3$ holds less."
+        },
+        {
+          "type": "text",
+          "text": "Biology uses the word for gases too: in {{lesson:B3.1}}, particles diffuse from where their concentration is higher to where it is lower."
+        },
+        {
+          "type": "example",
+          "id": "ex-plant-food-solutions",
+          "question": "Amir dissolves $12\\ \\text{g}$ of plant food in water to make $2.0\\ \\text{dm}^3$ of solution. Bea dissolves $12\\ \\text{g}$ of the same plant food to make $0.40\\ \\text{dm}^3$ of solution. Work out the concentration of each solution in $\\text{g/dm}^3$. State which solution is more concentrated, and explain why.",
+          "steps": [
+            "A concentration in $\\text{g/dm}^3$ is the mass of solute in each $1\\ \\text{dm}^3$, so divide the mass by the volume in $\\text{dm}^3$.",
+            "Amir: $\\frac{12}{2.0} = 6.0\\ \\text{g/dm}^3$.",
+            "Bea: $\\frac{12}{0.40} = 30\\ \\text{g/dm}^3$.",
+            "Both used $12\\ \\text{g}$, so the difference comes only from the volume."
+          ],
+          "answer": "Amir's solution is $6.0\\ \\text{g/dm}^3$ and Bea's is $30\\ \\text{g/dm}^3$. Bea's solution is more concentrated. Both hold the same mass of plant food, but Bea's is dissolved in a smaller volume, so each $\\text{dm}^3$ contains more of it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Amir 6.0 g/dm3, Bea 30 g/dm3; Bea's more concentrated because the same mass is in a smaller volume",
+            "requires": [
+              [
+                "6.0g/dm3"
+              ],
+              [
+                "30g/dm3"
+              ],
+              [
+                "Bea's solution is more concentrated"
+              ],
+              [
+                "same mass"
+              ],
+              [
+                "smaller volume",
+                "less water"
+              ]
+            ],
+            "forbids": [
+              "Amir's solution is more concentrated",
+              "more plant food in Bea"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-salt-solution-evaporates",
+          "prompt": "A beaker of salt solution stands on a warm windowsill for two days. Some water evaporates, but no solid appears. What has happened?",
+          "hint": "Decide what leaves the beaker and what stays behind, then think about the volume.",
+          "options": [
+            {
+              "text": "same mass of salt, more concentrated",
+              "correct": true
+            },
+            {
+              "text": "same mass of salt, more dilute",
+              "correct": false
+            },
+            {
+              "text": "less salt, same concentration",
+              "correct": false
+            },
+            {
+              "text": "more salt, more concentrated",
+              "correct": false
+            }
+          ],
+          "explain": "Only water evaporates, so the same mass of salt now sits in a smaller volume: the solution is more concentrated. \"Less salt\" is the tempting slip, but salt does not evaporate with the water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "same mass of salt, more concentrated"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glucose-mass-in-beaker",
+          "prompt": "A technician pours $250\\ \\text{cm}^3$ of glucose solution, labelled $60\\ \\text{g/dm}^3$, into a beaker. What mass of glucose is dissolved in the beaker?",
+          "hint": "Change the volume into $\\text{dm}^3$ first, then use what $\\text{g/dm}^3$ means.",
+          "options": [
+            {
+              "text": "$15\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$60\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$240\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$15000\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "$250\\ \\text{cm}^3$ is a quarter of a $\\text{dm}^3$, so it holds a quarter of $60\\ \\text{g}$: $15\\ \\text{g}$. $60\\ \\text{g}$ takes the label as the mass present, $240\\ \\text{g}$ divides by $0.250$ and $15000\\ \\text{g}$ multiplies by $250$ without converting to $\\text{dm}^3$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "60*250/1000",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mole",
+      "heading": "Counting particles: the mole",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Atoms, ions and molecules are far too small and too many to count one by one. Paper comes in reams of 500 sheets; chemists count [[particle|particles]] in a far bigger pack, the [[mole|mole]]."
+        },
+        {
+          "type": "definition",
+          "term": "mole",
+          "statement": "The mole (symbol mol) is the unit chemists use for amount of substance. One mole of a substance is $6.02 \\times 10^{23}$ of its particles: atoms, ions or molecules.",
+          "plain": "A mole is a fixed count of particles, just as a ream is a fixed count of sheets."
+        },
+        {
+          "type": "text",
+          "text": "$6.02 \\times 10^{23}$ is called the Avogadro constant. You must recall it: not every question prints it."
+        },
+        {
+          "type": "text",
+          "text": "Always say which particle you are counting. One mole of carbon dioxide molecules, $\\ce{CO2}$, holds one mole of carbon atoms and two moles of oxygen atoms."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{number of particles} = \\text{number of moles} \\times 6.02 \\times 10^{23}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "To link moles to a mass you weigh, you need the [[molar-mass|molar mass]]."
+        },
+        {
+          "type": "definition",
+          "term": "molar mass",
+          "statement": "The molar mass, $M$, is the mass in grams of one mole of a substance. Its unit is g/mol, and its number equals the $A_\\text{r}$ or $M_\\text{r}$.",
+          "plain": "Take the $A_\\text{r}$ or $M_\\text{r}$ and read it as grams per mole."
+        },
+        {
+          "type": "text",
+          "text": "Sodium's [[relative-atomic-mass|relative atomic mass]] is 23, which makes its molar mass $23\\ \\text{g/mol}$. Water's [[relative-molecular-mass|relative molecular mass]] is $2 \\times 1 + 16 = 18$, so one mole of water weighs $18\\ \\text{g}$ ({{lesson:C3.2}} shows how to find these)."
+        },
+        {
+          "type": "formula",
+          "tex": "n = \\dfrac{m}{M}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$n$ stands for the amount (mol), $m$ for the mass (g) and $M$ for the molar mass (g/mol). Rearranged: $m = n \\times M$ and $M = \\dfrac{m}{n}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-group-one-carbonate-mr",
+          "question": "A white powder is the carbonate of a Group I metal. A sample containing $0.0400$ mol of it has a mass of $5.52\\ \\text{g}$. Calculate the relative formula mass of the carbonate.",
+          "steps": [
+            "Rearrange $n = \\frac{m}{M}$ to $M = \\frac{m}{n}$: $M = \\frac{5.52}{0.0400} = 138\\ \\text{g/mol}$.",
+            "The relative formula mass is the same number with no unit: 138.",
+            "Sense check: potassium carbonate, $\\ce{K2CO3}$, has $M_\\text{r} = 2 \\times 39 + 12 + 3 \\times 16 = 138$."
+          ],
+          "answer": "$M_\\text{r} = 138$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "5.52/0.0400"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing g/mol after an $M_\\text{r}$, or leaving it off a molar mass. $M_\\text{r}$ is a pure number; a molar mass always carries g/mol."
+        },
+        {
+          "type": "check",
+          "id": "check-ethanol-hydrogen-atoms",
+          "prompt": "How many hydrogen atoms are there in $0.0200$ mol of ethanol, $\\ce{C2H5OH}$?",
+          "hint": "Find the moles of the atoms you are asked about before you use the Avogadro constant.",
+          "options": [
+            {
+              "text": "$\\approx 7.22 \\times 10^{22}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 6.02 \\times 10^{22}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 1.20 \\times 10^{22}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 1.08 \\times 10^{23}$",
+              "correct": false
+            }
+          ],
+          "explain": "Each $\\ce{C2H5OH}$ has $5 + 1 = 6$ H atoms, so $6 \\times 0.0200 = 0.120$ mol of H: $0.120 \\times 6.02 \\times 10^{23} = 7.22 \\times 10^{22}$. $6.02 \\times 10^{22}$ misses the H in OH, $1.20 \\times 10^{22}$ counts molecules and $1.08 \\times 10^{23}$ counts all nine atoms.",
+          "verify": {
+            "kind": "standard-form",
+            "truth": "6*0.0200*6.02*10**23",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "gas-volume",
+      "heading": "Moles of gas and the molar gas volume",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gas particles are spread so far apart that their own size hardly matters. So, at the same temperature and pressure, a mole of any gas fills the same volume."
+        },
+        {
+          "type": "text",
+          "text": "You met this spacing in {{lesson:C1.1}}; physics uses the same picture of gas particles in {{lesson:P2.1.2}}."
+        },
+        {
+          "type": "definition",
+          "term": "molar gas volume",
+          "statement": "One mole of any gas occupies $24\\ \\text{dm}^3$, which is $24\\,000\\ \\text{cm}^3$, at r.t.p. ([[room-temperature-and-pressure|room temperature and pressure]]).",
+          "plain": "At r.t.p., hydrogen and chlorine fill equal volumes when you have equal numbers of moles."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{gas volume in dm}^3 = 24 \\times \\text{moles of gas} \\quad (\\text{at r.t.p.})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "It holds only for gases at r.t.p.: a mole of liquid water fills only about $18\\ \\text{cm}^3$."
+        },
+        {
+          "type": "figure",
+          "id": "C3-3-mole-routes",
+          "alt": "Amount in moles is in a box at the top, with three boxes below: mass in grams, volume of gas at r.t.p. in cubic decimetres, and number of particles. Arrows down are labelled multiply by molar mass, multiply by 24, and multiply by 6.02 times 10 to the 23; arrows back up are labelled divide by the same. A note says use 24 000 for cubic centimetres.",
+          "caption": "To get from one quantity to another, go up to moles first, then down."
+        },
+        {
+          "type": "example",
+          "id": "ex-syringe-gas-mr",
+          "question": "A student pumps the air out of a sealed $60.0\\ \\text{cm}^3$ glass bulb and weighs it. She fills the bulb with an unknown gas at r.t.p. and weighs it again. The mass goes up by $0.0700\\ \\text{g}$. Calculate the relative molecular mass of the gas.",
+          "steps": [
+            "The volume is in $\\text{cm}^3$, so divide by $24\\,000$: $n = \\frac{60.0}{24\\,000} = 0.00250\\ \\text{mol}$.",
+            "Molar mass: $M = \\frac{m}{n} = \\frac{0.0700}{0.00250} = 28.0\\ \\text{g/mol}$, so $M_\\text{r} = 28.0$ (no unit).",
+            "Sense check: nitrogen, $\\ce{N2}$, has $M_\\text{r} = 2 \\times 14 = 28$."
+          ],
+          "answer": "$M_\\text{r} = 28.0$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "0.0700/(60.0/24000)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-helium-balloon-mass",
+          "prompt": "A party balloon holds $4.80\\ \\text{dm}^3$ of helium, He ($A_\\text{r} = 4$), at r.t.p. What mass of helium is in the balloon? Give your answer in g to 3 significant figures.",
+          "hint": "Turn the volume into moles first.",
+          "answer": {
+            "value": 0.8,
+            "tolerance": 0
+          },
+          "explain": "Moles $= \\frac{4.80}{24} = 0.200$ mol, so the mass is $0.200 \\times 4 = 0.800\\ \\text{g}$. Treating helium as $\\ce{He2}$ doubles this to $1.60\\ \\text{g}$, but helium atoms do not pair up.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4.80/24*4",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "reacting",
+      "heading": "Reacting masses, gas volumes and limiting reactants",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The numbers in front of the formulae in a balanced [[symbol-equation|symbol equation]] count particles, so they count moles too. In $\\ce{2CO(g) + O2(g) -> 2CO2(g)}$, 2 mol of carbon monoxide react with 1 mol of oxygen."
+        },
+        {
+          "type": "text",
+          "text": "The same ratio applies to gas volumes at r.t.p.: $40\\ \\text{cm}^3$ of carbon monoxide needs $20\\ \\text{cm}^3$ of oxygen."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the moles of the substance whose amount you are given: mass ÷ molar mass, or gas volume ÷ 24 (in $\\text{dm}^3$)."
+        },
+        {
+          "type": "text",
+          "text": "2. Multiply by the mole ratio from the equation to get the moles of the substance you want."
+        },
+        {
+          "type": "text",
+          "text": "3. Convert those moles into the quantity asked for: mass $= n \\times M$, or gas volume at r.t.p. $= n \\times 24\\ \\text{dm}^3$."
+        },
+        {
+          "type": "example",
+          "id": "ex-propane-water-mass",
+          "question": "Propane burns completely: $\\ce{C3H8(g) + 5O2(g) -> 3CO2(g) + 4H2O(l)}$. Calculate the mass of water formed when $3.30\\ \\text{g}$ of propane burns.",
+          "steps": [
+            "Moles of propane: $M_\\text{r}(\\ce{C3H8}) = 3 \\times 12 + 8 \\times 1 = 44$, so $n = \\frac{3.30}{44} = 0.0750\\ \\text{mol}$.",
+            "Mole ratio: 1 mol of propane gives 4 mol of water, so moles of water $= 4 \\times 0.0750 = 0.300\\ \\text{mol}$.",
+            "Mass of water: $M_\\text{r}(\\ce{H2O}) = 18$, so $0.300 \\times 18 = 5.40\\ \\text{g}$."
+          ],
+          "answer": "$\\text{mass of water} = 5.40\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3.30/(3*12 + 8*1)*4*(2*1 + 16)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lithium-oxide-mass",
+          "prompt": "Lithium burns in oxygen: $\\ce{4Li(s) + O2(g) -> 2Li2O(s)}$. What mass of lithium oxide forms when $1.40\\ \\text{g}$ of lithium burns completely? ($A_\\text{r}$: Li = 7, O = 16)",
+          "hint": "Moles of lithium first, then the mole ratio from the equation.",
+          "options": [
+            {
+              "text": "$3.00\\ \\text{g}$",
+              "correct": true
+            },
+            {
+              "text": "$6.00\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$12.0\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$1.50\\ \\text{g}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{1.40}{7} = 0.200$ mol of Li, and 4 mol of Li give 2 mol of $\\ce{Li2O}$, so $0.100$ mol forms. $M_\\text{r}(\\ce{Li2O}) = 30$, giving $3.00\\ \\text{g}$. $6.00\\ \\text{g}$ skips the ratio, $12.0\\ \\text{g}$ inverts it and $1.50\\ \\text{g}$ uses the 4 : 1 lithium-to-oxygen ratio.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1.40/7*2/4*(2*7 + 16)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-butane-carbon-dioxide-volume",
+          "prompt": "Butane burns completely: $\\ce{2C4H10(g) + 13O2(g) -> 8CO2(g) + 10H2O(l)}$. What volume of carbon dioxide, in $\\text{dm}^3$ at r.t.p., forms when $1.16\\ \\text{g}$ of butane burns? Give your answer to 3 significant figures.",
+          "hint": "Moles of butane, then the ratio of butane to carbon dioxide, then volume.",
+          "answer": {
+            "value": 1.92,
+            "tolerance": 0
+          },
+          "explain": "$M_\\text{r}(\\ce{C4H10}) = 58$, so $n = \\frac{1.16}{58} = 0.0200$ mol. 2 mol of butane give 8 mol of $\\ce{CO2}$: $4 \\times 0.0200 = 0.0800$ mol, or $0.0800 \\times 24 = 1.92\\ \\text{dm}^3$. Leaving out the ratio gives $0.480\\ \\text{dm}^3$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.16/(4*12 + 10*1)*8/2*24",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-metal-ar-from-hydrogen",
+          "prompt": "A student drops $0.162\\ \\text{g}$ of a metal, M, into excess dilute hydrochloric acid and collects $216\\ \\text{cm}^3$ of hydrogen at r.t.p.: $\\ce{2M(s) + 6HCl(aq) -> 2MCl3(aq) + 3H2(g)}$. Calculate the relative atomic mass of M. Give your answer to 3 significant figures.",
+          "hint": "Work backwards: moles of hydrogen, then the mole ratio, then $M = \\frac{m}{n}$.",
+          "answer": {
+            "value": 27,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{216}{24\\,000} = 0.00900$ mol of $\\ce{H2}$. 2 mol of M give 3 mol of $\\ce{H2}$, so $n(\\text{M}) = 0.00900 \\times \\frac{2}{3} = 0.00600$ mol and $A_\\text{r} = \\frac{0.162}{0.00600} = 27.0$ (aluminium). Skipping the ratio gives $18.0$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.162/(216/24000*2/3)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "text",
+          "text": "Often the reactants are not mixed in the ratio the equation needs. One runs out first: the [[limiting-reactant|limiting reactant]]. The other is in excess, and some is left over."
+        },
+        {
+          "type": "text",
+          "text": "Each bike needs 2 wheels and 1 frame. With 12 wheels and 8 frames you build 6 bikes: the wheels limit you and 2 frames are left, though you had fewer frames."
+        },
+        {
+          "type": "text",
+          "text": "To find it, change each reactant to moles. Work out how many moles of reactant A the equation needs to use up all of reactant B. If you have fewer than that, A is limiting; if more, B is."
+        },
+        {
+          "type": "mistake",
+          "text": "Picking the reactant with the smaller mass, or fewer moles, as limiting. What counts is how the moles present compare with the ratio in the equation."
+        },
+        {
+          "type": "example",
+          "id": "ex-sodium-chlorine-limiting",
+          "question": "$2.30\\ \\text{g}$ of sodium is heated in a jar containing $4.26\\ \\text{g}$ of chlorine: $\\ce{2Na(s) + Cl2(g) -> 2NaCl(s)}$. Calculate the maximum mass of sodium chloride that can form. ($A_\\text{r}$: Na = 23, Cl = 35.5)",
+          "steps": [
+            "Moles of each: sodium, $\\frac{2.30}{23} = 0.100\\ \\text{mol}$; chlorine, $M_\\text{r}(\\ce{Cl2}) = 71$, so $\\frac{4.26}{71} = 0.0600\\ \\text{mol}$.",
+            "Chlorine has fewer moles, but the equation decides. 0.100 mol of sodium needs only $\\frac{0.100}{2} = 0.0500$ mol of chlorine, and there is 0.0600 mol. So chlorine is in excess and sodium is limiting.",
+            "Use the sodium: 2 mol of $\\ce{Na}$ give 2 mol of $\\ce{NaCl}$, so 0.100 mol of $\\ce{NaCl}$ forms.",
+            "$M_\\text{r}(\\ce{NaCl}) = 23 + 35.5 = 58.5$, so the mass is $0.100 \\times 58.5 = 5.85\\ \\text{g}$."
+          ],
+          "answer": "$\\text{mass of sodium chloride} = 5.85\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Min(2.30/23, 2*4.26/(2*35.5))*(23 + 35.5)",
+            "unit": "g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sulfur-dioxide-limiting",
+          "prompt": "$2.40\\ \\text{g}$ of sulfur burns in a flask containing $2.88\\ \\text{dm}^3$ of oxygen at r.t.p.: $\\ce{S(s) + O2(g) -> SO2(g)}$. What is the greatest volume of sulfur dioxide, at r.t.p., that can form? ($A_\\text{r}$: S = 32)",
+          "hint": "Work out the moles of each reactant, then compare them using the equation.",
+          "options": [
+            {
+              "text": "$1.80\\ \\text{dm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$2.88\\ \\text{dm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$1.08\\ \\text{dm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$0.0750\\ \\text{dm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "Sulfur: $\\frac{2.40}{32} = 0.0750$ mol; oxygen: $\\frac{2.88}{24} = 0.120$ mol. They react 1 : 1, so sulfur runs out first: $0.0750 \\times 24 = 1.80\\ \\text{dm}^3$. $2.88$ uses the excess oxygen, $1.08$ is the oxygen left over and $0.0750$ is moles, not a volume.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Min(2.40/32, 2.88/24)*24",
+            "unit": "dm^3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Concentration is how much solute is dissolved in a set volume of solution. One unit for it is $\\text{g/dm}^3$: grams of solute per $1\\ \\text{dm}^3$ ($1000\\ \\text{cm}^3$).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Adding water to a solution leaves the mass of solute the same but spreads it through a bigger volume, so the concentration falls.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "The mole (mol) measures amount of substance. One mole of anything contains $6.02 \\times 10^{23}$ particles, the Avogadro constant; state whether you mean atoms, ions or molecules.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{moles (mol)} = \\dfrac{\\text{mass (g)}}{\\text{molar mass (g/mol)}} \\quad \\text{molar mass has the same number as } A_\\text{r} \\text{ or } M_\\text{r}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "One mole of any gas occupies $24\\ \\text{dm}^3$ ($24\\,000\\ \\text{cm}^3$) at r.t.p., so gas volume at r.t.p. ($\\text{dm}^3$) $=$ moles $\\times 24$. It does not apply to solids, liquids or other conditions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Reacting quantities: moles of what you know, times the equation's mole ratio, then $m = n \\times M$ or gas volume at r.t.p. ($\\text{dm}^3$) $= 24n$. If reactants are mixed in another ratio, work from the limiting reactant, found by comparing moles with the equation's ratio.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking that adding water takes solute out of a solution. The mass of solute is unchanged; it is spread through more liquid, so the concentration in $\\text{g/dm}^3$ falls.",
+    "Extended: using 16 g/mol for oxygen gas. Oxygen gas is $\\ce{O2}$, so its molar mass is $32\\ \\text{g/mol}$; hydrogen, nitrogen and chlorine gases are two-atom molecules too.",
+    "Extended: forgetting the mole ratio. If 2 mol of one substance make 1 mol of another, halve the moles before you work out the mass or volume.",
+    "Extended: dividing a volume in $\\text{cm}^3$ by 24. Divide by $24\\,000$, or change the volume to $\\text{dm}^3$ first."
+  ],
+  "examTips": [
+    "\"State\" the unit of concentration as $\\text{g/dm}^3$. A mass unit (g) or a volume unit ($\\text{dm}^3$) alone is not a concentration.",
+    "Extended: \"Calculate\" questions reward a clear trail: moles of the given substance, the ratio applied, then the answer with a unit. A slip near the end then costs less.",
+    "Extended: use the $A_\\text{r}$ values a question gives, even if they differ from the Periodic Table, and round only your final answer.",
+    "Extended: Paper 2 options can include the answer from the reactant in excess, or from dividing $\\text{cm}^3$ by 24. Find the limiting reactant and convert units before you choose."
+  ],
+  "readingMinutes": 20
+}
