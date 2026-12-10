@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.8",
+  "slug": "graphs-of-functions-and-inverses",
+  "title": "Graphs of functions and inverses",
+  "level": "0606",
+  "topic": 1,
+  "summary": "The graph of an [[inverse-function|inverse function]] is the graph of the [[function|function]] reflected in the line $y = x$, because each point $(a, b)$ on $y = \\mathrm{f}(x)$ becomes $(b, a)$ on $y = \\mathrm{f}^{-1}(x)$. So you can sketch $\\mathrm{f}^{-1}$ straight from f: move each intercept to the other axis, turn each asymptote round, and mirror the curve.",
+  "goals": [
+    {
+      "text": "Explain, using the points $(a, b)$ and $(b, a)$, why reflecting the graph of f in the line $y = x$ gives the graph of $\\mathrm{f}^{-1}$.",
+      "bullets": [
+        "1.8-n1"
+      ]
+    },
+    {
+      "text": "Sketch $y = \\mathrm{f}(x)$ and $y = \\mathrm{f}^{-1}(x)$ on the same axes, with intercepts, asymptotes and end points swapped correctly.",
+      "bullets": [
+        "1.8-s1",
+        "1.8-n1"
+      ]
+    },
+    {
+      "text": "Work backwards from features of the graph of $\\mathrm{f}^{-1}$ to the constants in f.",
+      "bullets": [
+        "1.8-s1"
+      ]
+    },
+    {
+      "text": "Find where the graphs of f and $\\mathrm{f}^{-1}$ meet, by solving $\\mathrm{f}(x) = x$ when f is increasing.",
+      "bullets": [
+        "1.8-s1",
+        "1.8-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "graph of inverse function",
+    "reflect in y = x",
+    "sketch f and f inverse",
+    "inverse function graph reflection",
+    "where f meets f inverse"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-find-inverse",
+      "prompt": "Let $\\mathrm{f}(x) = 5x + 2$, for every real $x$. Which expression is $\\mathrm{f}^{-1}(x)$?",
+      "hint": "Write $y = 5x + 2$, make $x$ the subject, then swap the letters.",
+      "options": [
+        {
+          "text": "$\\frac{x - 2}{5}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{x + 2}{5}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{x}{5} - 2$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{1}{5x + 2}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "solve(Eq(5*y + 2, x), y)[0]"
+      },
+      "explain": "From $y = 5x + 2$, subtract $2$ first, then divide by $5$: $x = \\frac{y - 2}{5}$. $\\frac{x}{5} - 2$ undoes the steps in the wrong order, and $\\frac{1}{5x + 2}$ is the reciprocal, not the inverse. Revise it in {{lesson:1.6}}."
+    },
+    {
+      "type": "check",
+      "id": "before-inverse-domain",
+      "prompt": "The function f is defined by $\\mathrm{f}(x) = x^2 + 3$ for $x \\geqslant 0$. What is the [[domain|domain]] of $\\mathrm{f}^{-1}$?",
+      "hint": "The domain of the inverse is the [[range|range]] of f. Find the smallest value f takes.",
+      "options": [
+        {
+          "text": "$x \\geqslant 0$",
+          "correct": false
+        },
+        {
+          "text": "$x \\geqslant 3$",
+          "correct": true
+        },
+        {
+          "text": "$x > 3$",
+          "correct": false
+        },
+        {
+          "text": "$x \\geqslant -3$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "inequality",
+        "truth": "x >= minimum(x**2 + 3, x, Interval(0, oo))"
+      },
+      "explain": "For $x \\geqslant 0$, f starts at $\\mathrm{f}(0) = 3$ and rises, so its range is $\\mathrm{f}(x) \\geqslant 3$. That is the domain of $\\mathrm{f}^{-1}$. $x > 3$ leaves out $3$, which f does reach; $x \\geqslant 0$ is the domain of f itself. Revise it in {{lesson:1.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "mirror",
+      "heading": "Why the graph of f⁻¹ is a reflection in y = x",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Suppose $\\mathrm{f}(4) = 9$. The inverse undoes f, so $\\mathrm{f}^{-1}(9) = 4$. The point $(4, 9)$ is on $y = \\mathrm{f}(x)$, and the point $(9, 4)$ is on $y = \\mathrm{f}^{-1}(x)$."
+        },
+        {
+          "type": "text",
+          "text": "This works for every point. Whenever $(a, b)$ lies on the graph of f, the swapped point $(b, a)$ lies on the graph of $\\mathrm{f}^{-1}$. Swapping the coordinates of a point reflects it in the line $y = x$."
+        },
+        {
+          "type": "result",
+          "statement": "Reflecting the graph of $y = \\mathrm{f}(x)$ in the line $y = x$ gives the graph of $y = \\mathrm{f}^{-1}(x)$, and reflecting the graph of $\\mathrm{f}^{-1}$ gives f back. This is the [[reflection-in-y-equals-x|reflection in y = x]].",
+          "why": "If $\\mathrm{f}(a) = b$ then $\\mathrm{f}^{-1}(b) = a$. The segment from $(a, b)$ to $(b, a)$ has gradient $-1$ and midpoint $\\left(\\frac{a + b}{2}, \\frac{a + b}{2}\\right)$, so $y = x$ is its perpendicular bisector."
+        },
+        {
+          "type": "text",
+          "text": "The two graphs only look like mirror images when both axes use the same scale. So draw $y = x$ as a dashed line, with equal steps on both axes, to guide your sketch."
+        },
+        {
+          "type": "text",
+          "text": "Reflect the graph of a many-one function, such as $y = x^2$ for all real $x$, and the result fails the vertical line test. That is the picture of why only a [[one-one-function|one-one]] function has an inverse ({{lesson:1.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Every feature of the graph moves with its points:"
+        },
+        {
+          "type": "text",
+          "text": "1. An intercept $(0, c)$ on the $y$-axis becomes $(c, 0)$ on the $x$-axis, and the other way round."
+        },
+        {
+          "type": "text",
+          "text": "2. A horizontal [[asymptote|asymptote]] $y = k$ becomes the vertical asymptote $x = k$, and a vertical one becomes horizontal."
+        },
+        {
+          "type": "text",
+          "text": "3. An end point $(p, q)$ becomes $(q, p)$. So the [[domain|domain]] of f is the [[range|range]] of $\\mathrm{f}^{-1}$, and the range of f is the domain of $\\mathrm{f}^{-1}$."
+        },
+        {
+          "type": "text",
+          "text": "4. A point on the line $y = x$ reflects to itself, so it lies on both graphs."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-pair",
+          "question": "Let $\\mathrm{f}(x) = 3x + 2$, for every real $x$. (a) Find $\\mathrm{f}^{-1}(x)$. (b) Sketch $y = \\mathrm{f}(x)$ and $y = \\mathrm{f}^{-1}(x)$ on the same axes, showing where each graph crosses the axes. (c) Find the point where the graphs meet, and describe how the two graphs are related.",
+          "steps": [
+            "(a) Write $y = 3x + 2$ and make $x$ the subject: $x = \\frac{y - 2}{3}$. Swap the letters: $\\mathrm{f}^{-1}(x) = \\frac{x - 2}{3}$.",
+            "(b) The line $y = 3x + 2$ crosses the $y$-axis at $(0, 2)$. Setting $3x + 2 = 0$ gives $x = -\\frac{2}{3}$, so it crosses the $x$-axis at $\\left(-\\frac{2}{3}, 0\\right)$.",
+            "Swap each pair of coordinates for $\\mathrm{f}^{-1}$: $(2, 0)$ and $\\left(0, -\\frac{2}{3}\\right)$. Check with the formula: $\\mathrm{f}^{-1}(0) = \\frac{0 - 2}{3} = -\\frac{2}{3}$.",
+            "(c) Solve $3x + 2 = \\frac{x - 2}{3}$: multiply by $3$ to get $9x + 6 = x - 2$, so $8x = -8$ and $x = -1$. Then $\\mathrm{f}(-1) = -3 + 2 = -1$, so they meet at $(-1, -1)$.",
+            "This point is on $y = x$, as a point on the mirror line must be. Each graph is the reflection of the other in $y = x$."
+          ],
+          "answer": "(a) $\\mathrm{f}^{-1}(x) = \\frac{x - 2}{3}$ (b) $y = \\mathrm{f}(x)$ crosses the axes at $(0, 2)$ and $\\left(-\\frac{2}{3}, 0\\right)$; $y = \\mathrm{f}^{-1}(x)$ crosses the axes at $(2, 0)$ and $\\left(0, -\\frac{2}{3}\\right)$. (c) The graphs meet at $(-1, -1)$. One graph is a reflection of the other, with $y = x$ as the mirror line.",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-8-line-pair",
+          "alt": "The line y equals 3x plus 2, labelled y equals f of x, crosses the axes at (0, 2) and (minus two thirds, 0). The line y equals x minus 2 over 3, labelled y equals f inverse of x, crosses the axes at (2, 0) and (0, minus two thirds). The dashed line y equals x lies between them, and the two lines meet on it at (minus 1, minus 1).",
+          "caption": "Each intercept of f moves to the other axis for $\\mathrm{f}^{-1}$."
+        },
+        {
+          "type": "check",
+          "id": "check-point-k",
+          "prompt": "The function $\\mathrm{f}(x) = x^3 + 2x + 4$, for all real $x$, is one-one. The point $(-8, k)$ lies on the graph of $y = \\mathrm{f}^{-1}(x)$. Find $k$, as an exact integer.",
+          "hint": "Swap the coordinates to get a point on $y = \\mathrm{f}(x)$, then write an equation for $k$.",
+          "answer": {
+            "value": -2,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(x**3 + 2*x + 4, -8), x)[0]",
+            "dp": 0
+          },
+          "explain": "$(-8, k)$ on $\\mathrm{f}^{-1}$ means $(k, -8)$ is on f, so $k^3 + 2k + 4 = -8$, that is $k^3 + 2k + 12 = 0$. $k = -2$ works: $-8 - 4 + 12 = 0$, and f is one-one, so it is the only value. Working out $\\mathrm{f}(-8) = -524$ uses the point without swapping it."
+        }
+      ]
+    },
+    {
+      "id": "sketch",
+      "heading": "Sketching f and f⁻¹ on the same axes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You don't need the formula for $\\mathrm{f}^{-1}$ to sketch it. Sketch f first, with its intercepts and asymptotes. Then reflect each feature in $y = x$ and draw the mirrored shape through them."
+        },
+        {
+          "type": "text",
+          "text": "Steepness swaps too. Where f climbs steeply, $\\mathrm{f}^{-1}$ climbs gently. Where f levels off along an asymptote, $\\mathrm{f}^{-1}$ runs alongside the reflected asymptote. Full sketches of exponential and log graphs are in {{lesson:6.1}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-exp-log-sketch",
+          "question": "Let $\\mathrm{f}(x) = 3\\mathrm{e}^{x/2} - 1$, for every real $x$. Sketch $y = \\mathrm{f}(x)$ and $y = \\mathrm{f}^{-1}(x)$ together on one set of axes. Give the coordinates of the points where each graph meets the axes and the equation of each asymptote.",
+          "steps": [
+            "Start with f. $\\mathrm{e}^{x/2}$ is always positive, so $\\mathrm{f}(x) > -1$. As $x$ becomes large and negative, $\\mathrm{e}^{x/2}$ gets close to $0$, so the curve gets close to the asymptote $y = -1$ on the left. As $x$ grows, it rises more and more steeply.",
+            "$y$-intercept: $\\mathrm{f}(0) = 3(1) - 1 = 2$, so $(0, 2)$.",
+            "$x$-intercept: $3\\mathrm{e}^{x/2} - 1 = 0$ gives $\\mathrm{e}^{x/2} = \\frac{1}{3}$. Take $\\ln$: $\\frac{x}{2} = \\ln\\frac{1}{3} = -\\ln 3$, so $x = -2\\ln 3$ (about $-2.20$).",
+            "Now reflect in $y = x$. The asymptote $y = -1$ becomes $x = -1$, and the curve $y = \\mathrm{f}^{-1}(x)$ lies to its right, falling steeply beside it.",
+            "Swap the intercepts: $(0, 2)$ becomes $(2, 0)$, and $(-2\\ln 3, 0)$ becomes $(0, -2\\ln 3)$.",
+            "Check with the formula ({{lesson:1.6}}): $\\mathrm{f}^{-1}(x) = 2\\ln\\left(\\frac{x + 1}{3}\\right)$, so $\\mathrm{f}^{-1}(2) = 2\\ln 1 = 0$. f is increasing, so any meeting point would be on $y = x$; the sketch shows f staying above $y = x$ (and $\\mathrm{f}^{-1}$ below it), so the curves do not meet."
+          ],
+          "answer": "$y = \\mathrm{f}(x)$: asymptote $y = -1$, through $(0, 2)$ and $(-2\\ln 3, 0)$. $y = \\mathrm{f}^{-1}(x)$: asymptote $x = -1$, through $(2, 0)$ and $(0, -2\\ln 3)$. The curves do not meet.",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-8-exp-log-pair",
+          "alt": "The curve y equals 3 e to the power x over 2, minus 1, labelled y equals f of x, rises from left to right above the dashed horizontal asymptote y equals minus 1, crossing the x-axis at (minus 2 ln 3, 0) and the y-axis at (0, 2). Its reflection in the dashed line y equals x, labelled y equals f inverse of x, rises to the right of the dashed vertical asymptote x equals minus 1, crossing the y-axis at (0, minus 2 ln 3) and the x-axis at (2, 0). The two curves do not meet.",
+          "caption": "f levels off along $y = -1$ on the left; $\\mathrm{f}^{-1}$ drops down beside $x = -1$."
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving an intercept on the same axis, or giving both curves the same asymptote. The $y$-intercept $(0, 2)$ of f becomes the $x$-intercept $(2, 0)$ of $\\mathrm{f}^{-1}$, and $y = -1$ becomes $x = -1$."
+        },
+        {
+          "type": "check",
+          "id": "check-log-intercept",
+          "prompt": "The function f is defined by $\\mathrm{f}(x) = 3\\ln(x + 6)$ for $x > -6$. Where does the graph of $y = \\mathrm{f}^{-1}(x)$ cross the $y$-axis?",
+          "hint": "Find where $y = \\mathrm{f}(x)$ crosses the $x$-axis first, then reflect that point in $y = x$.",
+          "options": [
+            {
+              "text": "$(-5, 0)$",
+              "correct": false
+            },
+            {
+              "text": "$(0, -6)$",
+              "correct": false
+            },
+            {
+              "text": "$(0, -5)$",
+              "correct": true
+            },
+            {
+              "text": "$(0, 3\\ln 6)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(0, solve(Eq(3*log(x + 6), 0), x)[0])"
+          },
+          "explain": "$3\\ln(x + 6) = 0$ when $x + 6 = 1$, so f crosses the $x$-axis at $(-5, 0)$. Reflecting gives $(0, -5)$. $(-5, 0)$ is f's own crossing, not swapped. $(0, -6)$ uses $x + 6 = 0$, which gives the asymptote, and $(0, 3\\ln 6)$ is where f itself meets the $y$-axis."
+        },
+        {
+          "type": "text",
+          "text": "Exams also run this backwards: they describe the graph of $\\mathrm{f}^{-1}$ and ask for the constants in f. Reflect each feature back to the graph of f first."
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-constants",
+          "question": "Let $\\mathrm{f}(x) = a + k\\mathrm{e}^{3x}$, for every real $x$, where $a$ and $k$ are constants. The graph of $y = \\mathrm{f}^{-1}(x)$ has the asymptote $x = 4$ and crosses the $x$-axis at $(1, 0)$. Find the values of $a$ and $k$.",
+          "steps": [
+            "Reflect each feature of $\\mathrm{f}^{-1}$ in $y = x$. The asymptote $x = 4$ comes from the asymptote $y = 4$ of f, and the point $(1, 0)$ comes from the point $(0, 1)$ on f.",
+            "As $x$ becomes large and negative, $k\\mathrm{e}^{3x}$ gets close to $0$, so f has the asymptote $y = a$. So $a = 4$.",
+            "f passes through $(0, 1)$: $\\mathrm{f}(0) = a + k\\mathrm{e}^{0} = a + k = 1$. So $k = 1 - 4 = -3$.",
+            "Check: $\\mathrm{f}(x) = 4 - 3\\mathrm{e}^{3x}$ has asymptote $y = 4$ and $\\mathrm{f}(0) = 1$, so $\\mathrm{f}^{-1}$ has asymptote $x = 4$ and passes through $(1, 0)$."
+          ],
+          "answer": "$a = 4, \\; k = -3$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(limit(a + k*exp(3*x), x, -oo), 4), Eq((a + k*exp(3*x)).subs(x, 0), 1)], [a, k], dict=True)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-log",
+          "prompt": "The function f is defined by $\\mathrm{f}(x) = 4\\ln(x + b)$ for $x > -b$, where $b$ is a constant. The graph of $y = \\mathrm{f}^{-1}(x)$ has the asymptote $y = -5$. Find $b$, as an exact integer.",
+          "hint": "Reflect the asymptote back to the graph of f, then ask where $\\ln(x + b)$ stops existing.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(limit(solve(Eq(4*log(y + b), x), y)[0], x, -oo), -5), b)[0]",
+            "dp": 0
+          },
+          "explain": "Reflecting $y = -5$ in $y = x$ gives the vertical asymptote $x = -5$ of f. The log needs $x + b > 0$, so the asymptote is $x = -b$, and $-b = -5$ gives $b = 5$. The answer $-5$ reads the asymptote's number as $b$ without the sign change."
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "heading": "Where the graphs of f and f⁻¹ meet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A point on $y = x$ reflects to itself. So wherever the graph of f crosses $y = x$, the graph of $\\mathrm{f}^{-1}$ passes through the same point."
+        },
+        {
+          "type": "result",
+          "statement": "If f is increasing over its whole domain, the graphs of f and $\\mathrm{f}^{-1}$ can meet only on the line $y = x$. So find the meeting points by solving $\\mathrm{f}(x) = x$, and keep only the solutions in the domain of f.",
+          "why": "Suppose they meet at $(a, b)$, so $\\mathrm{f}(a) = b$ and $\\mathrm{f}(b) = a$. If $a < b$, an increasing f gives $\\mathrm{f}(a) < \\mathrm{f}(b)$, that is $b < a$, which is impossible. $a > b$ fails the same way, so $a = b$."
+        },
+        {
+          "type": "text",
+          "text": "Solving $\\mathrm{f}(x) = x$ is usually far easier than solving $\\mathrm{f}(x) = \\mathrm{f}^{-1}(x)$, and you don't need the formula for $\\mathrm{f}^{-1}$ at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-quad-meet",
+          "question": "The function f is defined by $\\mathrm{f}(x) = x^2 - 4x + 6$ for $x \\geqslant 2$. (a) Sketch $y = \\mathrm{f}(x)$ and $y = \\mathrm{f}^{-1}(x)$ on the same axes, giving the coordinates of the end point of each graph. (b) Show that the $x$-coordinates of the points where the graphs meet satisfy $x^2 - 5x + 6 = 0$. (c) Hence find the coordinates of these points.",
+          "steps": [
+            "(a) Complete the square ({{lesson:2.1}}): $\\mathrm{f}(x) = (x - 2)^2 + 2$. The minimum point $(2, 2)$ is the left end of the domain, and f rises for $x \\geqslant 2$.",
+            "Reflect in $y = x$. The end point $(2, 2)$ is on the mirror line, so it stays put: both graphs start at $(2, 2)$. f climbs more and more steeply, so $\\mathrm{f}^{-1}$ climbs more and more gently.",
+            "(b) f is increasing on $x \\geqslant 2$, so the graphs can meet only on $y = x$. Set $\\mathrm{f}(x) = x$: $x^2 - 4x + 6 = x$, so $x^2 - 5x + 6 = 0$, as required.",
+            "(c) “Hence” means use part (b). Factorise: $(x - 2)(x - 3) = 0$, so $x = 2$ or $x = 3$. Both satisfy $x \\geqslant 2$.",
+            "Each point is on $y = x$, so its $y$-coordinate equals its $x$-coordinate. Check: $\\mathrm{f}(3) = 9 - 12 + 6 = 3$."
+          ],
+          "answer": "(a) Both graphs start at $(2, 2)$ and rise; $y = \\mathrm{f}^{-1}(x)$ is the reflection of $y = \\mathrm{f}(x)$ in $y = x$. (b) $x^2 - 5x + 6 = 0$ (c) $(2, 2)$ and $(3, 3)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-8-quad-root",
+          "alt": "The curve y equals x squared minus 4x plus 6 for x at least 2, labelled y equals f of x, starts at the point (2, 2) and rises steeply. The curve y equals 2 plus the square root of x minus 2, labelled y equals f inverse of x, also starts at (2, 2) and rises more and more slowly. They are reflections of each other in the dashed line y equals x, and they meet at (2, 2) and (3, 3), both on that line.",
+          "caption": "Both graphs start at $(2, 2)$, on the mirror line, and cross again at $(3, 3)$."
+        },
+        {
+          "type": "check",
+          "id": "check-meet-reject",
+          "prompt": "The function f is defined by $\\mathrm{f}(x) = x^2 - 20$ for $x \\geqslant 0$. Find the coordinates of the point where the graphs of $y = \\mathrm{f}(x)$ and $y = \\mathrm{f}^{-1}(x)$ meet.",
+          "hint": "f is increasing on its domain. Use the line every meeting point lies on, then check each solution against the domain.",
+          "options": [
+            {
+              "text": "$(-4, -4)$",
+              "correct": false
+            },
+            {
+              "text": "$(5, 5)$",
+              "correct": true
+            },
+            {
+              "text": "$(4, 4)$",
+              "correct": false
+            },
+            {
+              "text": "$(0, -20)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solveset(Eq(x**2 - 20, x), x, Interval(0, oo)).args[0], solveset(Eq(x**2 - 20, x), x, Interval(0, oo)).args[0])"
+          },
+          "explain": "Solve $x^2 - 20 = x$: $(x - 5)(x + 4) = 0$. Reject $x = -4$, which is outside the domain, leaving $(5, 5)$. $(4, 4)$ comes from writing $x^2 + x - 20 = 0$, adding $x$ instead of subtracting it. $(0, -20)$ is the end point of f; it is not on $y = x$, so $\\mathrm{f}^{-1}$ starts at $(-20, 0)$ instead."
+        },
+        {
+          "type": "text",
+          "text": "The rule needs f to be increasing. A decreasing function can also meet its inverse away from $y = x$, at pairs of points that are reflections of each other."
+        },
+        {
+          "type": "check",
+          "id": "check-count-decreasing",
+          "prompt": "The function $\\mathrm{f}(x) = -x^3$ is defined for all real $x$. At how many points do the graphs of $y = \\mathrm{f}(x)$ and $y = \\mathrm{f}^{-1}(x)$ meet? Give an exact integer.",
+          "hint": "A meeting point $(a, b)$ is on both graphs, so $(a, b)$ and $(b, a)$ both lie on $y = \\mathrm{f}(x)$. Try small whole numbers for $a$.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "Poly((-x**3).subs(x, -x**3) - x, x).count_roots()",
+            "dp": 0
+          },
+          "explain": "A meeting point $(a, b)$ needs $b = -a^3$ and $a = -b^3$, so $a = a^9$, giving $a = 0$ or $a = \\pm 1$. The graphs meet at $(0, 0)$, $(1, -1)$ and $(-1, 1)$; the last two are reflections of each other. Solving only $-x^3 = x$ gives $x = 0$, so the answer $1$ misses the two points off the line."
+        },
+        {
+          "type": "text",
+          "text": "Some functions are their own inverse: $\\mathrm{f}^{-1}(x) = \\mathrm{f}(x)$, so $\\mathrm{ff}(x) = x$. The graph of such a function is its own reflection in $y = x$ (it is symmetric about that line), so the graphs of f and $\\mathrm{f}^{-1}$ are the same curve. Papers ask you to explain this from a diagram, or to find a constant that makes it happen."
+        },
+        {
+          "type": "check",
+          "id": "check-self-inverse-k",
+          "prompt": "The function f is defined by $\\mathrm{f}(x) = \\frac{kx + 7}{x - 3}$ for $x \\neq 3$, where $k$ is a constant. The graph of $y = \\mathrm{f}(x)$ is its own reflection in the line $y = x$. Find $k$, as an exact integer.",
+          "hint": "Find both asymptotes of $y = \\mathrm{f}(x)$: where is f undefined, and what value does it approach for large $x$? Then reflect them in $y = x$.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Poly(numer(together(((k*x + 7)/(x - 3)).subs(x, (k*x + 7)/(x - 3)) - x)), x).coeffs(), k)[0][0]",
+            "dp": 0
+          },
+          "explain": "f is undefined at $x = 3$, so the graph has the asymptote $x = 3$. For large $x$, $\\mathrm{f}(x) \\approx \\frac{kx}{x} = k$, so it also has $y = k$. Reflecting $x = 3$ in $y = x$ gives $y = 3$, and the graph is its own reflection, so $k = 3$. Check: $\\mathrm{ff}(x) = \\frac{16x}{16} = x$. The answer $-3$ comes from $k^2 + 7 = 16$ in the $\\mathrm{ff}(x)$ route without testing which sign works."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $(a, b)$ lies on $y = \\mathrm{f}(x)$, then $(b, a)$ lies on $y = \\mathrm{f}^{-1}(x)$. So reflecting the graph of f in the line $y = x$ gives the graph of $\\mathrm{f}^{-1}$; drawn with equal scales on both axes, they look like mirror images."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Reflecting in $y = x$: an intercept $(0, c)$ becomes $(c, 0)$; an asymptote $y = k$ becomes $x = k$, and $x = k$ becomes $y = k$; an end point $(p, q)$ becomes $(q, p)$; the domain of f is the range of $\\mathrm{f}^{-1}$, and the range of f is the domain of $\\mathrm{f}^{-1}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If f is increasing over its whole domain, the graphs of f and $\\mathrm{f}^{-1}$ meet only on $y = x$: solve $\\mathrm{f}(x) = x$ and keep the solutions in the domain of f. A decreasing f can also meet $\\mathrm{f}^{-1}$ off that line."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reflecting in the $x$-axis or the $y$-axis instead of $y = x$. Draw $y = x$ dashed and check that each point $(a, b)$ of f has moved to $(b, a)$.",
+    "Getting the bend of $\\mathrm{f}^{-1}$ wrong. Where f climbs more and more steeply, $\\mathrm{f}^{-1}$ must climb more and more gently; reflect two or three points, not just the intercepts.",
+    "Drawing an exponential curve across its horizontal asymptote, or a log curve across its vertical one. Each curve only gets closer to its asymptote.",
+    "Keeping a solution of $\\mathrm{f}(x) = x$ that is outside the domain of f. Check every root against the domain before you give a meeting point.",
+    "Assuming every meeting point lies on $y = x$ for a decreasing function. That shortcut needs f to be increasing over its whole domain."
+  ],
+  "examTips": [
+    "Sketch means the right shape with the key features marked. Label each curve, give the coordinates of every intercept and end point, and draw each asymptote dashed with its equation.",
+    "To describe how the graphs of f and $\\mathrm{f}^{-1}$ are related, name the transformation and the mirror line: a reflection in $y = x$.",
+    "In a “show that” about where f and $\\mathrm{f}^{-1}$ meet, say first that f is increasing, so the graphs meet on $y = x$. Then set $\\mathrm{f}(x) = x$ and finish on the printed equation."
+  ],
+  "readingMinutes": 20
+}

@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.9",
+  "slug": "first-and-second-derivative-tests",
+  "title": "First and second derivative tests",
+  "level": "0606",
+  "topic": 14,
+  "summary": "Once you have found a [[stationary-point|stationary point]], you need to know whether it is a [[maximum-point|maximum point]] or a [[minimum-point|minimum point]]. The [[second-derivative-test|second derivative test]] uses the sign of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ at the point; the [[first-derivative-test|first derivative test]] uses the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ just either side. Exams say \"determine the nature\" and expect the reason written down, not just the word.",
+  "goals": [
+    {
+      "text": "Use the second derivative test: the sign of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ at a stationary point decides whether it is a maximum point or a minimum point.",
+      "bullets": [
+        "14.9-s1"
+      ]
+    },
+    {
+      "text": "Use the first derivative test: the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ just before and just after a stationary point, including when $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ is $0$ there.",
+      "bullets": [
+        "14.9-s1",
+        "14.9-n3"
+      ]
+    },
+    {
+      "text": "Classify stationary points knowing that 0606 includes only maximum and minimum points, not points of inflexion.",
+      "bullets": [
+        "14.9-s1",
+        "14.9-n1"
+      ]
+    },
+    {
+      "text": "Justify every conclusion in full, explain how each test tells a maximum point from a minimum point, and pick a test unless the question names one.",
+      "bullets": [
+        "14.9-n2",
+        "14.9-n3"
+      ]
+    },
+    {
+      "text": "Work backwards: find unknown constants from a stationary point, then classify the stationary points.",
+      "bullets": [
+        "14.9-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "14.1",
+    "14.2",
+    "14.4",
+    "14.6",
+    "14.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "nature of stationary points",
+    "second derivative test",
+    "first derivative test",
+    "maximum or minimum point",
+    "determine the nature",
+    "d2y/dx2 test"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-second-derivative",
+      "prompt": "Find $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ for $y = 2x^4 - 5x^2 + 3x$.",
+      "hint": "Differentiate once, then differentiate your answer again.",
+      "options": [
+        {
+          "text": "$24x^2 - 10$",
+          "correct": true
+        },
+        {
+          "text": "$8x^3 - 10x + 3$",
+          "correct": false
+        },
+        {
+          "text": "$24x^2 - 10x$",
+          "correct": false
+        },
+        {
+          "text": "$24x^3 - 10$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(2*x**4 - 5*x**2 + 3*x, x, 2)"
+      },
+      "explain": "First $8x^3 - 10x + 3$, then $24x^2 - 10$: the $3$ disappears and $-10x$ becomes $-10$. Stopping after one step gives $8x^3 - 10x + 3$. Revise it in {{lesson:14.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-stationary-x",
+      "prompt": "At which $x$-values does $y = 2x^3 - 3x^2 - 12x$ have stationary points?",
+      "hint": "Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to $0$ and factorise.",
+      "options": [
+        {
+          "text": "$x = -1 \\text{ or } x = 2$",
+          "correct": true
+        },
+        {
+          "text": "$x = 1 \\text{ or } x = -2$",
+          "correct": false
+        },
+        {
+          "text": "$x = 0 \\text{ or } x = 1$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(Eq(diff(2*x**3 - 3*x**2 - 12*x, x), 0), x, S.Reals)"
+      },
+      "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x^2 - 6x - 12 = 6(x - 2)(x + 1)$, so $x = -1$ or $x = 2$. Forgetting that $-12x$ differentiates to $-12$ gives $6x(x - 1)$ and the wrong pair $0$ and $1$. Revise it in {{lesson:14.6}}."
+    },
+    {
+      "type": "check",
+      "id": "before-product-exp",
+      "prompt": "Differentiate $y = x\\mathrm{e}^{-x}$ with respect to $x$.",
+      "hint": "Use the product rule, with the chain rule for $\\mathrm{e}^{-x}$.",
+      "options": [
+        {
+          "text": "$(1 + x)\\mathrm{e}^{-x}$",
+          "correct": false
+        },
+        {
+          "text": "$(1 - x)\\mathrm{e}^{-x}$",
+          "correct": true
+        },
+        {
+          "text": "$-x\\mathrm{e}^{-x}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\mathrm{e}^{-x}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(x*exp(-x), x)"
+      },
+      "explain": "$1 \\times \\mathrm{e}^{-x} + x \\times (-\\mathrm{e}^{-x}) = (1 - x)\\mathrm{e}^{-x}$. Missing the minus from the chain rule gives $(1 + x)\\mathrm{e}^{-x}$; multiplying the two [[derivative|derivatives]] gives $-\\mathrm{e}^{-x}$. Revise it in {{lesson:14.4}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "second-derivative",
+      "heading": "The second derivative test",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{{lesson:14.6}} finds stationary points by solving $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$. This lesson decides what kind each one is: a maximum point, at the top of a hill, or a minimum point, at the bottom of a dip."
+        },
+        {
+          "type": "text",
+          "text": "0606 does not include points of inflexion. Every stationary point in a 0606 question is a maximum point or a minimum point, and your job is to say which, with a reason."
+        },
+        {
+          "type": "text",
+          "text": "Walk through a maximum point from left to right. The gradient is positive, then $0$, then negative: it is going down. The rate of change of the gradient is the [[second-derivative|second derivative]], $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, so $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ is negative there. Through a minimum point the gradient goes up, from negative to positive, so $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ is positive."
+        },
+        {
+          "type": "figure",
+          "id": "14-9-curve-and-gradient",
+          "alt": "Two graphs lined up one above the other. Top: the curve y = 2x cubed + 3x squared minus 36x + 5, with a maximum point at (minus 3, 86) and a minimum point at (2, minus 39). Bottom: its gradient, dy/dx = 6x squared + 6x minus 36, a U-shaped parabola crossing zero at x = minus 3 and x = 2. The gradient is positive left of minus 3, negative between minus 3 and 2, and positive right of 2. At x = minus 3 the gradient falls through zero, so the second derivative is negative and the point is a maximum. At x = 2 it rises through zero, so the second derivative is positive and the point is a minimum.",
+          "caption": "Under each stationary point, $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ crosses $0$. Falling through $0$ means a maximum point; rising through $0$ means a minimum point."
+        },
+        {
+          "type": "result",
+          "statement": "At a stationary point of $y = \\mathrm{f}(x)$ (where $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$): if $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} < 0$ the point is a maximum point; if $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} > 0$ it is a minimum point; if $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$ the test gives no conclusion.",
+          "why": "A negative second derivative means the gradient is decreasing, so it passes through 0 from positive to negative: the curve rises, then falls."
+        },
+        {
+          "type": "text",
+          "text": "1. Find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, and find each $y$ from the curve's equation."
+        },
+        {
+          "type": "text",
+          "text": "2. Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to get $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Substitute each $x$-value into $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ and write down the value, or its sign."
+        },
+        {
+          "type": "text",
+          "text": "4. Conclude for each point: \"$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -30 < 0$, so it is a maximum point.\""
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-second",
+          "question": "Find both stationary points on $y = 2x^3 + 3x^2 - 36x + 5$. Then decide, with the second derivative test, whether each is a maximum point or a minimum point.",
+          "steps": [
+            "Differentiate and factorise: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x^2 + 6x - 36 = 6(x + 3)(x - 2)$.",
+            "Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$: $x = -3$ or $x = 2$.",
+            "Find $y$ from the curve. At $x = -3$: $y = -54 + 27 + 108 + 5 = 86$. At $x = 2$: $y = 16 + 12 - 72 + 5 = -39$.",
+            "Differentiate again: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x + 6$.",
+            "At $x = -3$: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -36 + 6 = -30 < 0$, so $(-3, 86)$ is a maximum point.",
+            "At $x = 2$: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 24 + 6 = 30 > 0$, so $(2, -39)$ is a minimum point. The figure above shows both."
+          ],
+          "answer": "$(-3, 86)$ is a maximum point; $(2, -39)$ is a minimum point",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Mixing up the signs. A negative $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ at a stationary point means a maximum point: think of the curve bending over like $\\cap$. A positive value means a minimum point, bending up like $\\cup$."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 1 the roots can be surds. You need only the sign of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, not its value: substitute, simplify the surd, and see whether what is left is positive or negative."
+        },
+        {
+          "type": "check",
+          "id": "check-surd-cubic",
+          "prompt": "Without a calculator: the curve $y = x^3 + 3x^2 - 3x$ has two stationary points. Find their exact $x$-coordinates, then decide with the second derivative test whether each is a maximum point or a minimum point.",
+          "hint": "Solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ with the quadratic formula, then work out only the sign of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ at each root.",
+          "options": [
+            {
+              "text": "Minimum point at $x = -1 - \\sqrt{2}$; maximum point at $x = -1 + \\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "Maximum point at $x = -1 - 2\\sqrt{2}$; minimum point at $x = -1 + 2\\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "Maximum point at $x = -1 - \\sqrt{2}$; minimum point at $x = -1 + \\sqrt{2}$",
+              "correct": true
+            },
+            {
+              "text": "Minimum point at $x = 1 - \\sqrt{2}$; minimum point at $x = 1 + \\sqrt{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3(x^2 + 2x - 1) = 0$ gives $x = \\frac{-2 \\pm \\sqrt{8}}{2} = -1 \\pm \\sqrt{2}$. $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 6(x + 1)$ is $-6\\sqrt{2} < 0$ at $x = -1 - \\sqrt{2}$ (maximum point) and $6\\sqrt{2} > 0$ at $x = -1 + \\sqrt{2}$ (minimum point). Writing $\\sqrt{8} = 2\\sqrt{2}$ but not halving it gives $-1 \\pm 2\\sqrt{2}$; using $+2$ for $-b$ gives $1 \\pm \\sqrt{2}$."
+        },
+        {
+          "type": "text",
+          "text": "The test works the same way for fractional and negative powers. Write every term as a power of $x$ before you differentiate, and keep fractions exact on Paper 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-root-min",
+          "question": "The curve $y = 2\\sqrt{x} + \\frac{8}{x}$ is defined for $x > 0$. Show that it has a stationary point at $(4, 6)$, and determine its nature.",
+          "steps": [
+            "Write the terms as powers: $y = 2x^{\\frac{1}{2}} + 8x^{-1}$.",
+            "Differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^{-\\frac{1}{2}} - 8x^{-2} = \\frac{1}{\\sqrt{x}} - \\frac{8}{x^2}$.",
+            "At $x = 4$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2} - \\frac{8}{16} = 0$, so the point is stationary. Its $y$-coordinate is $2\\sqrt{4} + \\frac{8}{4} = 4 + 2 = 6$, as required.",
+            "Differentiate again: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{1}{2}x^{-\\frac{3}{2}} + 16x^{-3}$.",
+            "At $x = 4$: $4^{-\\frac{3}{2}} = \\frac{1}{8}$ and $4^{-3} = \\frac{1}{64}$, so $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -\\frac{1}{16} + \\frac{16}{64} = -\\frac{1}{16} + \\frac{4}{16} = \\frac{3}{16}$.",
+            "$\\frac{3}{16} > 0$, so $(4, 6)$ is a minimum point."
+          ],
+          "answer": "$(4, 6)$ is a minimum point",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-pair",
+          "prompt": "The curve $y = 4x + \\frac{25}{x}$, where $x \\neq 0$, has two stationary points. Use the second derivative test to decide which statement is correct.",
+          "hint": "Solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ (a square root has two signs), find each $y$, then substitute each $x$ into $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$.",
+          "options": [
+            {
+              "text": "$\\left(-\\frac{5}{2}, -20\\right)$ is a minimum point; $\\left(\\frac{5}{2}, 20\\right)$ is a maximum point",
+              "correct": false
+            },
+            {
+              "text": "$\\left(-\\frac{5}{2}, -20\\right)$ is a maximum point; $\\left(\\frac{5}{2}, 20\\right)$ is a minimum point",
+              "correct": true
+            },
+            {
+              "text": "$(-5, -25)$ is a maximum point; $(5, 25)$ is a minimum point",
+              "correct": false
+            },
+            {
+              "text": "$\\left(-\\frac{5}{2}, -20\\right)$ is a minimum point; $\\left(\\frac{5}{2}, 20\\right)$ is a minimum point",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4 - \\frac{25}{x^2} = 0$ gives $x^2 = \\frac{25}{4}$, so $x = \\pm\\frac{5}{2}$ and $y = \\pm 20$. $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{50}{x^3}$ is negative at $x = -\\frac{5}{2}$ and positive at $x = \\frac{5}{2}$. The maximum point is lower than the minimum point; guessing that the higher point is the maximum gives the swapped option."
+        }
+      ]
+    },
+    {
+      "id": "first-derivative",
+      "heading": "The first derivative test",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The second derivative can need a long product or quotient rule, or be $0$ at the point, which tells you nothing. The first derivative test only needs $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, which you already have."
+        },
+        {
+          "type": "result",
+          "statement": "Take a value of $x$ a little below a stationary point and one a little above it, with no other stationary point and no gap in the domain in between. If $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ goes from positive to negative, the point is a maximum point; if it goes from negative to positive, the point is a minimum point.",
+          "why": "Positive then negative means the curve rises to the point and then falls, which is the top of a hill."
+        },
+        {
+          "type": "text",
+          "text": "Choose test values close to the point, then work out only the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$: the size doesn't matter."
+        },
+        {
+          "type": "text",
+          "text": "A factor such as $\\mathrm{e}^{-x}$ is positive for every $x$, so it never changes the sign. Factorise $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and look at the other factors only."
+        },
+        {
+          "type": "example",
+          "id": "ex-first-exp",
+          "question": "Find the exact coordinates of the stationary points of $y = x^2\\mathrm{e}^{-x}$, and use the first derivative test to determine their nature.",
+          "steps": [
+            "Product rule with $u = x^2$ and $v = \\mathrm{e}^{-x}$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x\\mathrm{e}^{-x} - x^2\\mathrm{e}^{-x} = x(2 - x)\\mathrm{e}^{-x}$.",
+            "$\\mathrm{e}^{-x} > 0$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ only when $x = 0$ or $x = 2$. Then $y = 0$ and $y = 4\\mathrm{e}^{-2}$.",
+            "The sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is the sign of $x(2 - x)$. Test $x = -1$, $x = 1$ and $x = 3$: one value either side of each point.",
+            "$x = -1$: $(-1)(3) < 0$. $x = 1$: $(1)(1) > 0$. $x = 3$: $(3)(-1) < 0$.",
+            "At $x = 0$ the gradient goes from negative to positive, so $(0, 0)$ is a minimum point. At $x = 2$ it goes from positive to negative, so $\\left(2, 4\\mathrm{e}^{-2}\\right)$ is a maximum point.",
+            "The second derivative, $(x^2 - 4x + 2)\\mathrm{e}^{-x}$, would work too, but it needs another product rule."
+          ],
+          "answer": "$(0, 0)$ is a minimum point; $\\left(2, 4\\mathrm{e}^{-2}\\right)$ is a maximum point",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-exp-square",
+          "prompt": "The curve $y = (2x - 1)\\mathrm{e}^{-x^2}$ has gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -2(2x^2 - x - 1)\\mathrm{e}^{-x^2}$. Use the first derivative test to classify each stationary point.",
+          "hint": "Factorise the quadratic. Then find the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ a little either side of each root.",
+          "options": [
+            {
+              "text": "Maximum point at $x = -\\frac{1}{2}$; minimum point at $x = 1$",
+              "correct": false
+            },
+            {
+              "text": "Minimum point at $x = -1$; maximum point at $x = \\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "Minimum point at $x = -\\frac{1}{2}$; maximum point at $x = 1$",
+              "correct": true
+            },
+            {
+              "text": "Maximum point at $x = -1$; minimum point at $x = \\frac{1}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$2x^2 - x - 1 = (2x + 1)(x - 1)$, so $x = -\\frac{1}{2}$ or $x = 1$. $\\mathrm{e}^{-x^2} > 0$, and at $x = -1$, $0$ and $2$ the factor $-2(2x^2 - x - 1)$ is $-4$, $2$ and $-10$: negative, positive, negative. Dropping the $-2$ flips every sign and swaps the two answers."
+        },
+        {
+          "type": "text",
+          "text": "When $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$ at a stationary point, the second derivative test gives no conclusion. $y = x^4$ has $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$ at its minimum point $(0, 0)$, and $y = -x^4$ has $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$ at its maximum point. Switch to the first derivative test."
+        },
+        {
+          "type": "example",
+          "id": "ex-second-fails",
+          "question": "Find the stationary points of $y = 5x^4 - 2x^5$ and determine their nature.",
+          "steps": [
+            "Differentiate and factorise: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 20x^3 - 10x^4 = 10x^3(2 - x)$, so $x = 0$ or $x = 2$.",
+            "From the curve: at $x = 0$, $y = 0$; at $x = 2$, $y = 80 - 64 = 16$.",
+            "Differentiate again: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 60x^2 - 40x^3$.",
+            "At $x = 2$: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 240 - 320 = -80 < 0$, so $(2, 16)$ is a maximum point.",
+            "At $x = 0$: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$. The test gives no conclusion, so use the first derivative test.",
+            "$x = -1$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 10(-1)(3) = -30 < 0$. $x = 1$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 10(1)(1) = 10 > 0$. Negative to positive, so $(0, 0)$ is a minimum point."
+          ],
+          "answer": "$(0, 0)$ is a minimum point; $(2, 16)$ is a maximum point",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing \"$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$, so it is a point of inflexion\". A zero second derivative only means the test has failed: the point could still be a maximum point or a minimum point, so test the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ either side."
+        },
+        {
+          "type": "check",
+          "id": "check-cubed-factor",
+          "prompt": "A curve has gradient $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = (2 - x)^3(x + 4)$. Determine the nature of each stationary point.",
+          "hint": "Try the second derivative test at each point. Wherever it doesn't decide, test the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ either side.",
+          "options": [
+            {
+              "text": "Minimum point at $x = -4$; no conclusion at $x = 2$",
+              "correct": false
+            },
+            {
+              "text": "Minimum point at $x = -4$; maximum point at $x = 2$",
+              "correct": true
+            },
+            {
+              "text": "Maximum point at $x = -4$; minimum point at $x = 2$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -2(x - 2)^2(2x + 5)$ is $216 > 0$ at $x = -4$: a minimum point. At $x = 2$ it is $0$, so test signs: $x = 1$ gives $1 \\times 5 > 0$ and $x = 3$ gives $(-1)^3 \\times 7 < 0$, a maximum point. Treating $(2 - x)^3$ as $(x - 2)^3$ swaps both answers."
+        }
+      ]
+    },
+    {
+      "id": "justify",
+      "heading": "Justifying your conclusion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Full justification means the evidence and the conclusion, for every point. For the second derivative test, write the value (or the sign) of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ at that $x$, then the word. For the first derivative test, write the test values of $x$ and the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at each."
+        },
+        {
+          "type": "text",
+          "text": "Any valid method earns the marks unless the question names one. If it says \"use the first derivative test\", the second derivative earns no marks for the nature, and the other way round."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-tests",
+          "question": "A curve $y = \\mathrm{f}(x)$ has a stationary point where $x = p$. Explain how to decide whether it is a maximum point or a minimum point (a) using the second derivative, (b) using the first derivative.",
+          "steps": [
+            "(a) $\\mathrm{f}''(p)$ tells you whether the gradient is decreasing or increasing as it passes through $0$. A negative value means a maximum point; a positive value means a minimum point. Zero gives no conclusion, so use (b).",
+            "(b) Work out the sign of $\\mathrm{f}'(x)$ at a value just below $p$ and at a value just above $p$, with no other stationary point in between.",
+            "Positive then negative means a maximum point; negative then positive means a minimum point."
+          ],
+          "answer": "(a) Work out $\\mathrm{f}''(p)$: a negative value means a maximum point, a positive value means a minimum point, and zero gives no conclusion. (b) Find the sign of $\\mathrm{f}'(x)$ just below and just above $p$: positive then negative means a maximum point, negative then positive means a minimum point.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "Second derivative: negative means maximum, positive means minimum, zero inconclusive. First derivative: sign either side, + to - maximum, - to + minimum.",
+            "requires": [
+              "negative value means a maximum point",
+              "positive value means a minimum point",
+              "zero gives no conclusion",
+              "just below",
+              "just above",
+              "positive then negative means a maximum point",
+              "negative then positive means a minimum point"
+            ],
+            "forbids": [
+              "negative value means a minimum point",
+              "positive value means a maximum point",
+              "positive then negative means a minimum point",
+              "negative then positive means a maximum point",
+              "inflexion"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Exams also run the method backwards: you are told where a stationary point is, find the constants in the equation, then classify the point."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-ab-nature",
+          "question": "The curve $y = ax^3 + bx$, where $a$ and $b$ are constants, has a stationary point at $(1, 4)$. Find $a$ and $b$, and determine the nature of this stationary point.",
+          "steps": [
+            "Differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3ax^2 + b$. It is $0$ at $x = 1$, so $3a + b = 0$.",
+            "The curve passes through $(1, 4)$, so $a + b = 4$.",
+            "Subtract the second equation from the first: $2a = -4$, so $a = -2$ and $b = 6$.",
+            "Differentiate again: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 6ax = -12x$. At $x = 1$ it is $-12 < 0$, so $(1, 4)$ is a maximum point.",
+            "Check: $y = -2 + 6 = 4$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -6 + 6 = 0$ at $x = 1$. ✓"
+          ],
+          "answer": "$a = -2, \\; b = 6$; $(1, 4)$ is a maximum point",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "In a practical problem ({{lesson:14.8}}) the justification is the same: show that the second derivative is negative for a [[maximum-value|maximum value]], or positive for a [[minimum-value|minimum value]]. On Paper 2 your calculator can finish the arithmetic."
+        },
+        {
+          "type": "example",
+          "id": "ex-balloon",
+          "question": "The height, $h$ metres, of a hot-air balloon $t$ minutes after take-off is modelled by $h = 40\\ln(t + 1) - 4t$, for $0 \\leqslant t \\leqslant 30$. Find the value of $t$ at which $h$ is stationary, show that it gives a maximum, and find the maximum height to 3 significant figures.",
+          "steps": [
+            "Differentiate: $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{40}{t + 1} - 4$.",
+            "$\\frac{40}{t + 1} = 4$ gives $t + 1 = 10$, so $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 0$ only when $t = 9$.",
+            "Differentiate again: $\\frac{\\mathrm{d}^2h}{\\mathrm{d}t^2} = -\\frac{40}{(t + 1)^2}$.",
+            "At $t = 9$, $\\frac{\\mathrm{d}^2h}{\\mathrm{d}t^2} = -\\frac{40}{100} = -0.4 < 0$: a maximum. (The first derivative test also works: $\\frac{40}{t + 1}$ is more than $4$ before $t = 9$ and less after, so $\\frac{\\mathrm{d}h}{\\mathrm{d}t}$ goes from positive to negative.)",
+            "Maximum value: $h = 40\\ln 10 - 36 = 56.103\\ldots$, so about $56.1$ m."
+          ],
+          "answer": "$t = 9$ gives a maximum; maximum $h \\approx 56.1$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-other",
+          "prompt": "The curve $y = x^3 + kx^2 + 24x$, where $k$ is a constant, has a stationary point where $x = 2$. Find $k$, then find and classify the other stationary point.",
+          "hint": "Put $x = 2$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ to find $k$. Then factorise the new $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+          "options": [
+            {
+              "text": "$k = -9$; $(2, 20)$ is a maximum point",
+              "correct": false
+            },
+            {
+              "text": "$k = -9$; $(4, 16)$ is a minimum point",
+              "correct": true
+            },
+            {
+              "text": "$k = -9$; $(4, 0)$ is a minimum point",
+              "correct": false
+            },
+            {
+              "text": "$k = -9$; $(4, 16)$ is a maximum point",
+              "correct": false
+            }
+          ],
+          "explain": "$3(4) + 4k + 24 = 0$ gives $k = -9$. Then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3(x - 2)(x - 4)$, so the other point has $x = 4$ and $y = 64 - 144 + 96 = 16$, with $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 6(4) - 18 = 6 > 0$: a minimum point. Putting $x = 4$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ instead of $y$ gives $(4, 0)$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Second derivative test, at a stationary point of $y = \\mathrm{f}(x)$ (where $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$): $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} < 0$ means a maximum point; $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} > 0$ means a minimum point.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "If $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 0$ at a stationary point, the second derivative test gives no conclusion: the point may still be a maximum or a minimum, so use the first derivative test.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "First derivative test: find the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ just below and just above a stationary point, with no other stationary point or gap in the domain in between. Positive then negative is a maximum point; negative then positive is a minimum point.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A factor that stays positive, such as $\\mathrm{e}^{kx}$ or $x^2 + 1$, never changes the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$: test the other factors.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Justify each point in full: the value or sign of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ (or the signs of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ either side), then \"so it is a maximum point\" or \"so it is a minimum point\". Use the test the question names; otherwise either test is fine.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the second derivative when the question says \"use the first derivative test\". That earns no marks for the nature: work out the sign of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ either side of each point.",
+    "Writing only \"minimum\". The marks are for the reason: give the value or sign of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, or the signs of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ either side, and then the conclusion.",
+    "Taking test values too far away. A value beyond the next stationary point, or across a value where the curve is undefined, can show the wrong sign. Stay close to the point.",
+    "Losing a stationary point. From $x^2 = \\frac{9}{4}$ take both $x = \\frac{3}{2}$ and $x = -\\frac{3}{2}$, and reject a root only if it lies outside the domain."
+  ],
+  "examTips": [
+    "\"Determine the nature\" needs a conclusion for every stationary point, each with its evidence: \"at $x = 2$, $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 30 > 0$, so minimum point\". A correct word with no reason earns little.",
+    "**Show that** a point is a maximum: first show $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ there and that the point lies on the curve, then give the test. The conclusion is printed, so the marks are all for these steps."
+  ],
+  "readingMinutes": 24
+}

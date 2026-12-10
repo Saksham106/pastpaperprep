@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "8.1",
+  "slug": "equations-of-circles",
+  "title": "Equations of circles",
+  "level": "0606",
+  "topic": 8,
+  "summary": "A circle is every point at the same distance, the radius, from its centre. Pythagoras turns that into the [[equation-of-a-circle|equation of a circle]], $(x - a)^2 + (y - b)^2 = r^2$, so you can read the centre and radius straight off it. When the equation comes expanded, [[completing-the-square|completing the square]] brings them back.",
+  "goals": [
+    {
+      "text": "Write the equation of a circle from its centre and radius, or from its centre and a point on it.",
+      "bullets": [
+        "8.1-s1"
+      ]
+    },
+    {
+      "text": "Find a circle's equation from the ends of a diameter, or from facts such as touching an axis or a centre on a given line.",
+      "bullets": [
+        "8.1-s1"
+      ]
+    },
+    {
+      "text": "Read the centre and radius from $(x - a)^2 + (y - b)^2 = r^2$.",
+      "bullets": [
+        "8.1-n1"
+      ]
+    },
+    {
+      "text": "Find the centre and radius from the expanded form $x^2 + y^2 + 2gx + 2fy + c = 0$.",
+      "bullets": [
+        "8.1-n1"
+      ]
+    },
+    {
+      "text": "Find an unknown constant in a circle's equation from a point on the circle or from its radius.",
+      "bullets": [
+        "8.1-s1",
+        "8.1-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "7.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "equation of a circle centre and radius",
+    "find the centre and radius of a circle",
+    "x^2 + y^2 + 2gx + 2fy + c = 0",
+    "circle equation from a diameter",
+    "complete the square circle"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-complete-square",
+      "prompt": "Write $x^2 + 10x - 4$ in the form $(x + 5)^2 + q$. Give $q$ as an exact integer.",
+      "hint": "Expand $(x + 5)^2$ and compare it with $x^2 + 10x - 4$.",
+      "answer": {
+        "value": -29,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "expand(x**2 + 10*x - 4 - (x + 5)**2)",
+        "dp": 0
+      },
+      "explain": "$(x + 5)^2 = x^2 + 10x + 25$, so $x^2 + 10x - 4 = (x + 5)^2 - 25 - 4 = (x + 5)^2 - 29$. Revise it in {{lesson:2.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-distance",
+      "prompt": "Find the distance between the points $(-1, 2)$ and $(4, 14)$, as an exact integer.",
+      "hint": "Use Pythagoras on the change in $x$ and the change in $y$.",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "sqrt((4 - (-1))**2 + (14 - 2)**2)",
+        "dp": 0
+      },
+      "explain": "The changes are $5$ and $12$, so the distance is $\\sqrt{25 + 144} = \\sqrt{169} = 13$. Revise it in {{lesson:7.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-midpoint",
+      "prompt": "Find the midpoint of the points $(-3, 8)$ and $(5, -2)$.",
+      "hint": "Work on the $x$-coordinates, then the $y$-coordinates.",
+      "options": [
+        {
+          "text": "$(1, 3)$",
+          "correct": true
+        },
+        {
+          "text": "$(4, -5)$",
+          "correct": false
+        },
+        {
+          "text": "$(2, 6)$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "point",
+        "truth": "[(-3 + 5)/2, (8 + (-2))/2]"
+      },
+      "explain": "Add the coordinates and halve: $\\left(\\frac{-3 + 5}{2}, \\frac{8 - 2}{2}\\right) = (1, 3)$. $(4, -5)$ halves the differences instead, and $(2, 6)$ forgets to halve. Revise it in {{lesson:7.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "standard-form",
+      "heading": "The equation of a circle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every point on a circle is the same distance from its centre. That distance is the radius, $r$."
+        },
+        {
+          "type": "text",
+          "text": "Take the centre C$(a, b)$ and any point P$(x, y)$ on the circle. Going from C to P, you move $x - a$ across and $y - b$ up. These are the two shorter sides of a right-angled triangle, and CP $= r$ is its hypotenuse."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-circle-pythagoras",
+          "alt": "A circle with centre C at a, b and a point P at x, y on the circle. A right-angled triangle joins them: the horizontal side is x minus a, the vertical side is y minus b, and the hypotenuse from C to P is the radius r.",
+          "caption": "Pythagoras in this triangle gives $(x - a)^2 + (y - b)^2 = r^2$."
+        },
+        {
+          "type": "text",
+          "text": "So every point on the circle fits $(x - a)^2 + (y - b)^2 = r^2$, and no point off it does. This is the [[equation-of-a-circle|equation of a circle]]."
+        },
+        {
+          "type": "formula",
+          "tex": "(x - a)^2 + (y - b)^2 = r^2",
+          "tag": "booklet",
+          "bookletId": "circle",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "It is on the List of formulas, so you don't need to memorise it. You do need to read it correctly."
+        },
+        {
+          "type": "text",
+          "text": "The centre has the opposite signs to the numbers in the brackets: $(x + 6)^2$ is $(x - (-6))^2$, so $a = -6$. The right-hand side is $r^2$, so the radius is its positive square root."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-centre",
+          "question": "A circle has equation $(x + 6)^2 + (y - 1)^2 = 28$. Write down (a) the coordinates of its centre, (b) its radius, in exact form.",
+          "steps": [
+            "(a) Match each bracket to $(x - a)$ and $(y - b)$: $x + 6 = x - (-6)$, so $a = -6$, and $y - 1$ gives $b = 1$.",
+            "So the centre is $(-6, 1)$.",
+            "(b) The right-hand side is $r^2 = 28$, so $r = \\sqrt{28}$. A radius is a length, so take only the positive root.",
+            "Simplify the surd: $\\sqrt{28} = \\sqrt{4 \\times 7} = 2\\sqrt{7}$."
+          ],
+          "answer": "Centre $(-6, 1)$, radius $2\\sqrt{7}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "To write the equation, you need the centre and $r^2$. If you know a point on the circle, $r^2$ is the squared distance from the centre to that point ({{lesson:7.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-centre-point",
+          "question": "A circle has centre $(3, -2)$ and passes through the point $(-2, 1)$. Find its equation.",
+          "steps": [
+            "The radius is the distance from $(3, -2)$ to $(-2, 1)$. Keep it squared, since the equation needs $r^2$: $r^2 = (-2 - 3)^2 + (1 - (-2))^2$.",
+            "$r^2 = (-5)^2 + 3^2 = 25 + 9 = 34$.",
+            "Put $a = 3$, $b = -2$ and $r^2 = 34$ into $(x - a)^2 + (y - b)^2 = r^2$. Subtracting $-2$ gives $y + 2$.",
+            "Check: the point $(-2, 1)$ gives $(-2 - 3)^2 + (1 + 2)^2 = 25 + 9 = 34$, so it fits."
+          ],
+          "answer": "$(x - 3)^2 + (y + 2)^2 = 34$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq((x - 3)**2 + (y - (-2))**2, (-2 - 3)**2 + (1 - (-2))**2)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the radius on the right, as in $(x - 3)^2 + (y + 2)^2 = \\sqrt{34}$. The right-hand side is $r^2$: a radius of $5$ means $25$ on the right."
+        },
+        {
+          "type": "text",
+          "text": "If you know the two ends of a diameter, the centre is their midpoint. The radius is the distance from the centre to either end. Going the other way, if you know the centre and one end, the other end is the same step again: the change in $x$ and $y$ from that end to the centre, added on once more."
+        },
+        {
+          "type": "example",
+          "id": "ex-diameter",
+          "question": "$AB$ is a diameter of a circle, where $A$ is $(-4, -1)$ and $B$ is $(6, 3)$. Write the circle's equation in the form $x^2 + y^2 + px + qy + k = 0$, where $p$, $q$ and $k$ are integers.",
+          "steps": [
+            "The centre is the midpoint of $AB$: $\\left(\\frac{-4 + 6}{2}, \\frac{-1 + 3}{2}\\right) = (1, 1)$.",
+            "$r^2$ is the squared distance from the centre to $B$: $(6 - 1)^2 + (3 - 1)^2 = 25 + 4 = 29$.",
+            "Check with $A$: $(-4 - 1)^2 + (-1 - 1)^2 = 25 + 4 = 29$. Both ends agree.",
+            "So $(x - 1)^2 + (y - 1)^2 = 29$. Expand: $x^2 - 2x + 1 + y^2 - 2y + 1 = 29$.",
+            "Collect every term on the left: $x^2 + y^2 - 2x - 2y - 27 = 0$."
+          ],
+          "answer": "$x^2 + y^2 - 2x - 2y - 27 = 0$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq((x - (-4 + 6)/2)**2 + (y - (-1 + 3)/2)**2, (6 - (-4 + 6)/2)**2 + (3 - (-1 + 3)/2)**2)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-equation-from-centre",
+          "prompt": "Which is the equation of the circle with centre $(-3, 4)$ and radius $2\\sqrt{3}$?",
+          "hint": "Match the centre to $(a, b)$ and the radius to $r$ in the formula.",
+          "options": [
+            {
+              "text": "$(x - 3)^2 + (y + 4)^2 = 12$",
+              "correct": false
+            },
+            {
+              "text": "$(x + 3)^2 + (y - 4)^2 = 2\\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$(x + 3)^2 + (y - 4)^2 = 12$",
+              "correct": true
+            },
+            {
+              "text": "$(x + 3)^2 + (y - 4)^2 = 6$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq((x - (-3))**2 + (y - 4)**2, (2*sqrt(3))**2)"
+          },
+          "explain": "Centre $(-3, 4)$ gives $(x + 3)$ and $(y - 4)$. The right-hand side is $r^2 = (2\\sqrt{3})^2 = 4 \\times 3 = 12$. The $6$ comes from squaring as $2 \\times 3$, and $(x - 3)^2 + (y + 4)^2$ has centre $(3, -4)$."
+        },
+        {
+          "type": "check",
+          "id": "check-point-on-circle",
+          "prompt": "The point $(k, 1)$ lies on the circle $(x - 4)^2 + (y + 2)^2 = 25$, and $k > 0$. Find $k$, as an exact integer.",
+          "hint": "Substitute the point into the equation, then solve for $k$.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq((k - 4)**2 + (1 + 2)**2, 25), k, Interval.open(0, oo)).args[0]",
+            "dp": 0
+          },
+          "explain": "$(k - 4)^2 + 3^2 = 25$, so $(k - 4)^2 = 16$ and $k - 4 = \\pm 4$. That gives $k = 0$ or $k = 8$, and $k > 0$ rules out $0$. Using $(1 - 2)^2$ instead of $(1 + 2)^2$ gives $(k - 4)^2 = 24$, which has no whole-number answer."
+        }
+      ]
+    },
+    {
+      "id": "general-form",
+      "heading": "Centre and radius from the expanded form",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Expand $(x - 1)^2 + (y + 3)^2 = 7$ and collect terms: $x^2 + y^2 - 2x + 6y + 3 = 0$. It is the same circle, but the centre and radius are hidden."
+        },
+        {
+          "type": "text",
+          "text": "To bring them back, use [[completing-the-square|completing the square]] on the $x$ terms and on the $y$ terms separately ({{lesson:2.1}})."
+        },
+        {
+          "type": "text",
+          "text": "1. Make the coefficients of $x^2$ and $y^2$ both $1$, dividing every term if needed."
+        },
+        {
+          "type": "text",
+          "text": "2. Group the $x$ terms and the $y$ terms, and complete the square for each group."
+        },
+        {
+          "type": "text",
+          "text": "3. Move the numbers to the right-hand side. You now have $(x - a)^2 + (y - b)^2 = r^2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-complete-square",
+          "question": "Find the centre and radius of the circle $x^2 + y^2 + 8x - 6y - 11 = 0$.",
+          "steps": [
+            "Group the terms: $(x^2 + 8x) + (y^2 - 6y) - 11 = 0$.",
+            "Half of $8$ is $4$, so $x^2 + 8x = (x + 4)^2 - 16$. Half of $-6$ is $-3$, so $y^2 - 6y = (y - 3)^2 - 9$.",
+            "Substitute: $(x + 4)^2 - 16 + (y - 3)^2 - 9 - 11 = 0$.",
+            "Move the numbers across: $(x + 4)^2 + (y - 3)^2 = 16 + 9 + 11 = 36$.",
+            "Read it off: the centre is $(-4, 3)$ and $r^2 = 36$, so $r = 6$."
+          ],
+          "answer": "Centre $(-4, 3)$, radius $6$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Doing this with letters gives a shortcut. Completing the square on $x^2 + y^2 + 2gx + 2fy + c = 0$ gives $(x + g)^2 + (y + f)^2 = g^2 + f^2 - c$."
+        },
+        {
+          "type": "result",
+          "statement": "The [[general-form-of-a-circle|general form]] $x^2 + y^2 + 2gx + 2fy + c = 0$, with $x^2$ and $y^2$ both having coefficient $1$ and no $xy$ term, is a circle with centre $(-g, -f)$ and radius $\\sqrt{g^2 + f^2 - c}$, provided $g^2 + f^2 - c > 0$.",
+          "why": "It is the completed square $(x + g)^2 + (y + f)^2 = g^2 + f^2 - c$. A right-hand side of $0$ or less can't be the square of a radius."
+        },
+        {
+          "type": "formula",
+          "tex": "x^2 + y^2 + 2gx + 2fy + c = 0:\\quad \\text{centre } (-g,\\, -f),\\quad r = \\sqrt{g^2 + f^2 - c}",
+          "tag": "learn"
+        },
+        {
+          "type": "examTip",
+          "text": "Either method earns the marks. If you can't trust your memory of the signs, complete the square: it rebuilds the centre and radius every time."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-radius",
+          "question": "A circle has equation $2x^2 + 2y^2 - 6x + 10y - 1 = 0$. Show that its radius is $3$, and state the coordinates of its centre.",
+          "steps": [
+            "The coefficients of $x^2$ and $y^2$ are $2$, so divide every term by $2$: $x^2 + y^2 - 3x + 5y - \\frac{1}{2} = 0$.",
+            "Compare with $x^2 + y^2 + 2gx + 2fy + c = 0$: $2g = -3$, so $g = -\\frac{3}{2}$; $2f = 5$, so $f = \\frac{5}{2}$; and $c = -\\frac{1}{2}$.",
+            "The centre is $(-g, -f) = \\left(\\frac{3}{2}, -\\frac{5}{2}\\right)$.",
+            "$r^2 = g^2 + f^2 - c = \\frac{9}{4} + \\frac{25}{4} + \\frac{1}{2} = \\frac{9 + 25 + 2}{4} = \\frac{36}{4} = 9$.",
+            "So $r = \\sqrt{9} = 3$, as required. The answer was given, so every line of working is where the marks are."
+          ],
+          "answer": "Centre $\\left(\\frac{3}{2}, -\\frac{5}{2}\\right)$, radius $3$, as required",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Reading $g$, $f$ and $c$ before dividing. In $2x^2 + 2y^2 - 6x + \\dots$, make the $x^2$ and $y^2$ coefficients $1$ first, or the centre and radius both come out wrong."
+        },
+        {
+          "type": "check",
+          "id": "check-general-radius",
+          "prompt": "Find the radius of the circle $x^2 + y^2 - 4x + 10y + 13 = 0$.",
+          "hint": "Find $g$, $f$ and $c$ by comparing with the general form, or complete the square.",
+          "options": [
+            {
+              "text": "$\\sqrt{42}$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": true
+            },
+            {
+              "text": "$\\sqrt{103}$",
+              "correct": false
+            },
+            {
+              "text": "$16$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "sqrt((-4/2)**2 + (10/2)**2 - 13)"
+          },
+          "explain": "$g = -2$, $f = 5$ and $c = 13$, so $r^2 = 4 + 25 - 13 = 16$ and $r = 4$. Adding $c$ instead of subtracting it gives $\\sqrt{42}$. Using $-4$ and $10$ without halving gives $\\sqrt{16 + 100 - 13} = \\sqrt{103}$, and $16$ is $r^2$, not $r$."
+        },
+        {
+          "type": "check",
+          "id": "check-k-radius",
+          "prompt": "The circle $x^2 + y^2 + 10x - 4y + k = 0$ has radius $7$. Find $k$, as an exact integer.",
+          "hint": "Write $r^2$ in terms of $k$, then use the radius you are given.",
+          "answer": {
+            "value": -20,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq((10/2)**2 + (-4/2)**2 - k, 7**2), k)[0]",
+            "dp": 0
+          },
+          "explain": "$g = 5$ and $f = -2$, so $r^2 = 25 + 4 - k = 29 - k$. Setting $29 - k = 49$ gives $k = -20$. Setting $29 - k = 7$ forgets to square the radius and gives $22$, and $29 + k = 49$ is a sign slip that gives $20$."
+        },
+        {
+          "type": "check",
+          "id": "check-diameter-end",
+          "prompt": "The circle $x^2 + y^2 - 4x + 6y - 12 = 0$ passes through $A(-1, 1)$, and $AB$ is a diameter. Find the coordinates of $B$.",
+          "hint": "Find the centre first. It is the midpoint of $AB$, so step from $A$ to the centre, then take the same step again.",
+          "options": [
+            {
+              "text": "$(-3, 5)$",
+              "correct": false
+            },
+            {
+              "text": "$(5, -7)$",
+              "correct": true
+            },
+            {
+              "text": "$\\left(\\frac{1}{2}, -1\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$(3, -4)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "[2*(-(-4)/2) - (-1), 2*(-(6)/2) - 1]"
+          },
+          "explain": "Completing the square gives $(x - 2)^2 + (y + 3)^2 = 25$, so the centre is $(2, -3)$. From $A$ to the centre is $+3$ in $x$ and $-4$ in $y$, and the same step again reaches $B(5, -7)$. Copying the signs gives the centre $(-2, 3)$ and leads to $(-3, 5)$. $(3, -4)$ is the step itself, not a point, and $\\left(\\frac{1}{2}, -1\\right)$ is the midpoint of $A$ and the centre."
+        }
+      ]
+    },
+    {
+      "id": "other-facts",
+      "heading": "Finding the equation from other facts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Questions often describe a circle instead of giving its centre. Turn each fact into the centre or the radius, then write the equation."
+        },
+        {
+          "type": "text",
+          "text": "A circle that touches the $x$-axis meets it at one point, directly below or above the centre, because a tangent is perpendicular to the radius ({{lesson:8.3}}). So the radius is the distance from the centre to that axis: $r = |b|$ for the $x$-axis and $r = |a|$ for the $y$-axis."
+        },
+        {
+          "type": "example",
+          "id": "ex-touches-axis",
+          "question": "A circle has centre $(-5, 2)$ and touches the $y$-axis. (a) Find its equation. (b) Find the points where the circle crosses the $x$-axis, leaving surds in your answer.",
+          "steps": [
+            "(a) The centre is $5$ units from the $y$-axis (the line $x = 0$), so $r = 5$ and $r^2 = 25$.",
+            "The equation is $(x + 5)^2 + (y - 2)^2 = 25$.",
+            "(b) On the $x$-axis, $y = 0$: $(x + 5)^2 + (0 - 2)^2 = 25$, so $(x + 5)^2 = 21$.",
+            "Square-root both sides, keeping both signs: $x + 5 = \\pm\\sqrt{21}$, so $x = -5 \\pm \\sqrt{21}$.",
+            "Check the sizes: $\\sqrt{21}$ is between $4$ and $5$, so both points are less than $5$ from the centre's $x = -5$, as they must be."
+          ],
+          "answer": "$(x + 5)^2 + (y - 2)^2 = 25$; $(-5 - \\sqrt{21}, 0)$ and $(-5 + \\sqrt{21}, 0)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "8-1-touches-axis",
+          "alt": "The circle with centre minus 5, 2 and radius 5. It touches the y-axis at the point 0, 2, where a dashed radius of length 5 meets the axis. It crosses the x-axis at minus 5 minus root 21, 0 and at minus 5 plus root 21, 0, the second just left of the origin.",
+          "caption": "$(x + 5)^2 + (y - 2)^2 = 25$ touches the $y$-axis at $(0, 2)$."
+        },
+        {
+          "type": "text",
+          "text": "If the centre lies on a given line, write it with one unknown, such as $(h, h + 2)$ on $y = x + 2$. Then use the fact that every point on the circle is the same distance from the centre."
+        },
+        {
+          "type": "example",
+          "id": "ex-centre-on-line",
+          "question": "A circle passes through $A(-1, 5)$ and $B(5, 1)$. Its centre lies on the line $y = x + 2$. Find the equation of the circle.",
+          "steps": [
+            "Let the centre be $C(h, h + 2)$. $CA$ and $CB$ are both radii, so $CA^2 = CB^2$.",
+            "$CA^2 = (h + 1)^2 + (h + 2 - 5)^2 = (h + 1)^2 + (h - 3)^2$ and $CB^2 = (h - 5)^2 + (h + 2 - 1)^2 = (h - 5)^2 + (h + 1)^2$.",
+            "Set them equal and cancel $(h + 1)^2$: $(h - 3)^2 = (h - 5)^2$, so $h^2 - 6h + 9 = h^2 - 10h + 25$.",
+            "So $4h = 16$, $h = 4$, and the centre is $(4, 6)$.",
+            "$r^2 = CA^2 = (4 + 1)^2 + (6 - 5)^2 = 25 + 1 = 26$. Check with $B$: $(5 - 4)^2 + (1 - 6)^2 = 1 + 25 = 26$.",
+            "Another route: the centre lies on the [[perpendicular-bisector|perpendicular bisector]] of the [[chord|chord]] $AB$, so it is where that line meets $y = x + 2$."
+          ],
+          "answer": "$(x - 4)^2 + (y - 6)^2 = 26$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-both-axes",
+          "prompt": "A circle of radius $4$ touches both the $x$-axis and the $y$-axis. Its centre has a negative $x$-coordinate and a positive $y$-coordinate. Which is its equation?",
+          "hint": "Find the centre first: how far is it from each axis?",
+          "options": [
+            {
+              "text": "$(x + 4)^2 + (y - 4)^2 = 4$",
+              "correct": false
+            },
+            {
+              "text": "$(x + 4)^2 + (y - 4)^2 = 8$",
+              "correct": false
+            },
+            {
+              "text": "$(x - 4)^2 + (y + 4)^2 = 16$",
+              "correct": false
+            },
+            {
+              "text": "$(x + 4)^2 + (y - 4)^2 = 16$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq((x - (-4))**2 + (y - 4)**2, 4**2)"
+          },
+          "explain": "Touching both axes puts the centre $4$ from each, so it is $(-4, 4)$ and the equation is $(x + 4)^2 + (y - 4)^2 = 4^2 = 16$. $(x - 4)^2 + (y + 4)^2$ copies the centre's signs into the brackets, so its centre is $(4, -4)$. A right-hand side of $4$ is $r$, not $r^2$, and $8$ is $2r$."
+        },
+        {
+          "type": "text",
+          "text": "A right angle helps too. If $A$, $B$ and $C$ lie on a circle and angle $ACB = 90^\\circ$, then $AB$ is a diameter (the angle in a semicircle). The centre is the midpoint of $AB$."
+        },
+        {
+          "type": "check",
+          "id": "check-right-angle",
+          "prompt": "The points $A(-3, -5)$, $B(9, 11)$ and $C$ lie on a circle, and angle $ACB = 90^\\circ$. Find the radius of the circle, as an exact integer.",
+          "hint": "Decide which two of the points are the ends of a diameter.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((9 - (-3))**2 + (11 - (-5))**2)/2",
+            "dp": 0
+          },
+          "explain": "Angle $ACB = 90^\\circ$ makes $AB$ a diameter. $AB = \\sqrt{12^2 + 16^2} = \\sqrt{400} = 20$, so the radius is $10$. The answer $20$ forgets to halve the diameter, and $100$ is $r^2$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "From $(x - a)^2 + (y - b)^2 = r^2$: the centre is $(a, b)$, so change the signs of the numbers in the brackets ($(x + 6)^2$ means $a = -6$). The radius $r$ is the positive square root of the right-hand side."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "General form $x^2 + y^2 + 2gx + 2fy + c = 0$ (coefficients of $x^2$ and $y^2$ both $1$, no $xy$ term): centre $(-g, -f)$, radius $\\sqrt{g^2 + f^2 - c}$, and it is a circle only when $g^2 + f^2 - c > 0$. If $x^2$ and $y^2$ share another coefficient, divide every term by it first."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $A$ and $B$ are the ends of a diameter, the centre is the midpoint of $AB$ and the radius is $\\frac{1}{2}AB$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A circle with centre $(a, b)$ and radius $r$ touches the $x$-axis when $r = |b|$, and touches the $y$-axis when $r = |a|$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Centre on a given line: write the centre with one unknown, such as $(h, h + 2)$ on $y = x + 2$, and set its squared distances to two points on the circle equal."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $A$, $B$ and $C$ lie on a circle and angle $ACB = 90^\\circ$, then $AB$ is a diameter."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Copying the signs from the brackets. $(x - 3)^2 + (y + 7)^2 = 10$ has centre $(3, -7)$, not $(-3, 7)$.",
+    "Writing $r$ on the right-hand side instead of $r^2$. A circle of radius $6$ has $36$ on the right, not $6$.",
+    "Giving the radius as $\\pm\\sqrt{\\ldots}$. A radius is a length, so it is the positive root only.",
+    "Forgetting to halve. In $x^2 + y^2 - 8x + \\dots = 0$, $2g = -8$, so $g = -4$ and the centre's $x$-coordinate is $4$, not $8$.",
+    "Taking only the positive root when finding where a circle meets an axis. $(y - 1)^2 = 13$ gives two points, $y = 1 \\pm \\sqrt{13}$."
+  ],
+  "examTips": [
+    "“Write down” the centre and radius means no working is needed: read them straight from $(x - a)^2 + (y - b)^2 = r^2$. Leave the radius as an exact surd, such as $2\\sqrt{7}$, unless a decimal is asked for.",
+    "“Show that” the radius is a given value means every line of the working earns the marks, because the answer is printed. Write the division, the values of $g$, $f$ and $c$ (or the completed squares), and $r^2$ before $r$.",
+    "When a question asks for the form $x^2 + y^2 + px + qy + k = 0$, expand $(x - a)^2 + (y - b)^2 = r^2$ and collect every term on the left. With no form stated, either form is accepted."
+  ],
+  "readingMinutes": 21
+}

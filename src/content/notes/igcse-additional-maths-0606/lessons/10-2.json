@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "10.2",
+  "slug": "amplitude-and-period",
+  "title": "Amplitude and period",
+  "level": "0606",
+  "topic": 10,
+  "summary": "A sine or cosine graph is a wave. Its [[amplitude|amplitude]] is how far it rises above, or falls below, its centre line, and its [[period|period]] is the length of one complete wave. In $y = a\\sin bx + c$, $a$ sets the amplitude, $b$ sets the period and $c$ moves the wave up or down, so you can read all three from the equation or work them out from a graph.",
+  "goals": [
+    {
+      "text": "Write down the amplitude, the greatest and least values and the [[range|range]] of $y = a\\sin bx + c$ and $y = a\\cos bx + c$, and explain why a tan graph has no amplitude.",
+      "bullets": [
+        "10.2-s1"
+      ]
+    },
+    {
+      "text": "Find the period of $\\sin bx$, $\\cos bx$ and $\\tan bx$ in degrees or in [[radian|radians]], and find $b$ from a given period.",
+      "bullets": [
+        "10.2-s1",
+        "10.2-n2"
+      ]
+    },
+    {
+      "text": "Describe how a graph such as $y = 2\\sin 3x$ is related to $y = \\sin x$ by stretches and a translation, and write the equation of a stretched and translated graph.",
+      "bullets": [
+        "10.2-s1",
+        "10.2-n1"
+      ]
+    },
+    {
+      "text": "Find $a$, $b$ and $c$ from a graph, or from its greatest and least values and the position of a maximum, in degrees or radians.",
+      "bullets": [
+        "10.2-s1",
+        "10.2-n1",
+        "10.2-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "9.1",
+    "10.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "amplitude of a sine graph",
+    "period of a trig function",
+    "find a b c from a trig graph",
+    "y = a sin bx + c",
+    "period of tan",
+    "stretch of a sine curve"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sin-210",
+      "prompt": "Find the exact value of $\\sin 210^\\circ$.",
+      "hint": "Find the quadrant of $210^\\circ$ and its basic angle.",
+      "options": [
+        {
+          "text": "$\\frac{1}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{1}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$-\\frac{\\sqrt{3}}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{\\sqrt{3}}{2}$",
+          "correct": false
+        }
+      ],
+      "explain": "$210^\\circ$ is in the third quadrant, where sin is negative, and its basic angle is $30^\\circ$. So $\\sin 210^\\circ = -\\sin 30^\\circ = -\\frac{1}{2}$. $-\\frac{\\sqrt{3}}{2}$ is $\\cos 210^\\circ$. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "sin(210*pi/180)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-240-radians",
+      "prompt": "Write $240^\\circ$ in radians, in terms of $\\pi$.",
+      "hint": "$180^\\circ$ is $\\pi$ radians.",
+      "options": [
+        {
+          "text": "$\\frac{4\\pi}{3}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{3\\pi}{4}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{2\\pi}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{4}{3}$",
+          "correct": false
+        }
+      ],
+      "explain": "Multiply by $\\frac{\\pi}{180^\\circ}$: $240 \\times \\frac{\\pi}{180} = \\frac{4\\pi}{3}$. Dividing by $360$ instead of $180$ gives $\\frac{2\\pi}{3}$, and $\\frac{4}{3}$ has lost the $\\pi$. Revise it in {{lesson:9.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "240*pi/180"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-range-sin",
+      "prompt": "The function f is defined by $\\mathrm{f}(x) = \\sin x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$. Which inequality is its range?",
+      "hint": "The range is the set of output values.",
+      "options": [
+        {
+          "text": "$0^\\circ \\leqslant x \\leqslant 360^\\circ$",
+          "correct": false
+        },
+        {
+          "text": "$-1 \\leqslant x \\leqslant 1$",
+          "correct": false
+        },
+        {
+          "text": "$-1 \\leqslant \\mathrm{f}(x) \\leqslant 1$",
+          "correct": true
+        }
+      ],
+      "explain": "$\\sin x$ takes every value from $-1$ (at $270^\\circ$) to $1$ (at $90^\\circ$), so the range is $-1 \\leqslant \\mathrm{f}(x) \\leqslant 1$. A range describes $\\mathrm{f}(x)$, never $x$; $0^\\circ \\leqslant x \\leqslant 360^\\circ$ is the domain. Revise it in {{lesson:1.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "amplitude",
+      "heading": "Amplitude: how far the wave swings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For every angle, $\\sin x$ and $\\cos x$ lie between $-1$ and $1$. So $y = \\sin x$ is a wave that swings between $y = 1$ and $y = -1$, about the centre line $y = 0$."
+        },
+        {
+          "type": "text",
+          "text": "Multiplying by $a$, with $a > 0$, stretches the wave: $a\\sin x$ swings between $-a$ and $a$. Adding $c$ moves it: $a\\sin x + c$ swings between $c - a$ and $c + a$, about the centre line $y = c$."
+        },
+        {
+          "type": "text",
+          "text": "The same holds for cos, and for $a\\sin bx + c$ and $a\\cos bx + c$: $b$ changes the length of each wave, not its height."
+        },
+        {
+          "type": "definition",
+          "term": "amplitude",
+          "statement": "For $y = a\\sin bx + c$ or $y = a\\cos bx + c$ with $a > 0$, the amplitude is $a$: the distance from the centre line $y = c$ up to a maximum point, or down to a minimum point.",
+          "plain": "How far the wave rises above its middle line."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{greatest value} = c + a, \\qquad \\text{least value} = c - a \\qquad (a > 0)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The amplitude is never negative. In $y = 5 - 2\\cos x$ the coefficient of cos is $-2$: the wave is upside down, with a minimum where $\\cos x$ has a maximum, but its amplitude is $2$. In general the amplitude is $|a|$, and the values run from $c - |a|$ to $c + |a|$."
+        },
+        {
+          "type": "text",
+          "text": "A tan graph has no amplitude. $\\tan x$ takes every value, as large or as small as you like, so over all $x$, $a\\tan bx + c$ (with $a \\neq 0$) has no greatest or least value."
+        },
+        {
+          "type": "example",
+          "id": "ex-amplitude-range",
+          "question": "Let $\\mathrm{f}(x) = 7 - 3\\cos 2x$, where $x$ can be any real number. Write down the amplitude of f, and find the [[range|range]] of f.",
+          "steps": [
+            "Write it as $a\\cos bx + c$: $\\mathrm{f}(x) = -3\\cos 2x + 7$. The coefficient of the cosine is $-3$, and $c = 7$.",
+            "The amplitude is the size of the coefficient: $|-3| = 3$. The minus sign only turns the wave upside down.",
+            "$\\cos 2x$ lies between $-1$ and $1$. When $\\cos 2x = -1$, $\\mathrm{f}(x) = 7 + 3 = 10$, the greatest value. When $\\cos 2x = 1$, $\\mathrm{f}(x) = 7 - 3 = 4$, the least value.",
+            "Check: the centre line is $y = 7$, and $10$ and $4$ are each $3$ away from it.",
+            "A range describes $\\mathrm{f}(x)$, so write $\\mathrm{f}(x)$ in the middle, smaller value first."
+          ],
+          "answer": "$\\text{amplitude} = 3; \\; 4 \\leqslant \\mathrm{f}(x) \\leqslant 10$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Taking the amplitude as the full height of the wave. A curve from $-5$ up to $9$ has amplitude $\\frac{9 - (-5)}{2} = 7$, not $14$."
+        },
+        {
+          "type": "check",
+          "id": "check-range-sin4x",
+          "prompt": "Let $\\mathrm{g}(x) = 2\\sin 4x - 9$, where $x$ can be any real number. Which inequality is the range of g?",
+          "hint": "Decide which number sets the amplitude, then go that far above and below the centre line.",
+          "options": [
+            {
+              "text": "$-13 \\leqslant \\mathrm{g}(x) \\leqslant -5$",
+              "correct": false
+            },
+            {
+              "text": "$-11 \\leqslant \\mathrm{g}(x) \\leqslant -7$",
+              "correct": true
+            },
+            {
+              "text": "$-2 \\leqslant \\mathrm{g}(x) \\leqslant 2$",
+              "correct": false
+            },
+            {
+              "text": "$-10 \\leqslant \\mathrm{g}(x) \\leqslant -8$",
+              "correct": false
+            }
+          ],
+          "explain": "The amplitude is $2$, the number in front of sin, and the centre line is $y = -9$. So g runs from $-9 - 2 = -11$ to $-9 + 2 = -7$. Using the $4$ inside as the amplitude gives $-13$ to $-5$, but it only changes the period. Leaving out the $-9$ gives $-2$ to $2$; halving the $2$ gives $-10$ to $-8$."
+        }
+      ]
+    },
+    {
+      "id": "period",
+      "heading": "Period: the length of one wave",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\sin x$ and $\\cos x$ repeat every $360^\\circ$ ($2\\pi$ [[radian|radians]]), and $\\tan x$ repeats every $180^\\circ$ ($\\pi$ radians)."
+        },
+        {
+          "type": "definition",
+          "term": "period",
+          "statement": "The period of a function whose graph repeats is the length of the shortest interval of $x$ after which the graph repeats exactly.",
+          "plain": "How far along the x-axis one complete wave takes."
+        },
+        {
+          "type": "text",
+          "text": "In $\\sin 3x$ the angle is $3x$. As $x$ goes from $0^\\circ$ to $120^\\circ$, $3x$ goes from $0^\\circ$ to $360^\\circ$: one whole wave. So $\\sin 3x$ has period $120^\\circ$, and three waves fit where $\\sin x$ fits one."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{period of } \\sin bx \\text{ and } \\cos bx = \\frac{360^\\circ}{b} = \\frac{2\\pi}{b}, \\qquad \\text{period of } \\tan bx = \\frac{180^\\circ}{b} = \\frac{\\pi}{b} \\qquad (b > 0)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Only $b$ changes the period. The $a$ in front and the $+\\,c$ at the end change the heights, not the length of a wave, so $a\\sin bx + c$ has the same period as $\\sin bx$."
+        },
+        {
+          "type": "text",
+          "text": "When $b$ is a fraction, dividing by it makes the period longer. $\\sin\\frac{x}{3}$ has $b = \\frac{1}{3}$ and period $360^\\circ \\div \\frac{1}{3} = 1080^\\circ$: one wave takes three full turns."
+        },
+        {
+          "type": "text",
+          "text": "A period can be asked for in degrees or in radians. Use the units of the question: a domain such as $0^\\circ \\leqslant x \\leqslant 360^\\circ$ means degrees, and one with $\\pi$ in it, or no degree sign, means radians. $180^\\circ = \\pi$ converts between them."
+        },
+        {
+          "type": "example",
+          "id": "ex-period-both",
+          "question": "Find the period of $y = 6\\sin\\frac{4x}{3} - 1$, in degrees and in radians.",
+          "steps": [
+            "The angle is $\\frac{4x}{3} = \\frac{4}{3}x$, so $b = \\frac{4}{3}$. The $6$ and the $-1$ don't change the period.",
+            "In degrees: $360^\\circ \\div \\frac{4}{3} = 360^\\circ \\times \\frac{3}{4} = 270^\\circ$.",
+            "In radians: $2\\pi \\div \\frac{4}{3} = 2\\pi \\times \\frac{3}{4} = \\frac{3\\pi}{2}$.",
+            "Check: $270 \\times \\frac{\\pi}{180} = \\frac{3\\pi}{2}$. Over one period the angle $\\frac{4x}{3}$ runs from $0^\\circ$ to $\\frac{4}{3} \\times 270^\\circ = 360^\\circ$, one full turn."
+          ],
+          "answer": "$\\text{period} = 270^{\\circ} = \\frac{3\\pi}{2}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the wrong way round. For $\\cos\\frac{x}{2}$ the period is $360^\\circ \\div \\frac{1}{2} = 720^\\circ$, not $\\frac{1}{2} \\times 360^\\circ = 180^\\circ$: a fraction for $b$ makes the waves longer."
+        },
+        {
+          "type": "text",
+          "text": "A tan graph repeats from one vertical asymptote to the next, so its period is the gap between neighbouring asymptotes: $\\frac{180^\\circ}{b}$ for $\\tan bx$, not $\\frac{360^\\circ}{b}$."
+        },
+        {
+          "type": "check",
+          "id": "check-period-tan",
+          "prompt": "Find the period of $y = 3\\tan\\frac{5x}{2} + 4$, in degrees.",
+          "hint": "Find $b$ first, then use the period rule for tan.",
+          "options": [
+            {
+              "text": "$144^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$36^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$72^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$450^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "Here $b = \\frac{5}{2}$, and tan repeats every $180^\\circ$, so the period is $180^\\circ \\div \\frac{5}{2} = 72^\\circ$. Using $360^\\circ$, as for sin and cos, gives $144^\\circ$. Multiplying by $\\frac{5}{2}$ instead of dividing gives $450^\\circ$, and taking $b = 5$ gives $36^\\circ$.",
+          "verify": {
+            "kind": "angle",
+            "truth": "180/Rational(5, 2)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-b-from-period",
+          "prompt": "The curve $y = 4\\cos bx + 1$, where $b > 0$ and $x$ is in radians, has period $\\frac{6\\pi}{7}$. Find $b$.",
+          "hint": "Write the period rule for cos in radians as an equation in $b$.",
+          "options": [
+            {
+              "text": "$b = \\frac{3}{7}$",
+              "correct": false
+            },
+            {
+              "text": "$b = \\frac{7}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$b = \\frac{7}{6}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{2\\pi}{b} = \\frac{6\\pi}{7}$, so $b = 2\\pi \\times \\frac{7}{6\\pi} = \\frac{7}{3}$. Check: $2\\pi \\div \\frac{7}{3} = \\frac{6\\pi}{7}$. Dividing the period by $2\\pi$ gives $\\frac{3}{7}$, which is upside down; using $\\pi$, the tan rule, gives $\\frac{7}{6}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(2*pi/b, 6*pi/7), b)[0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "heading": "Related graphs: stretches and a translation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every graph $y = a\\sin bx + c$ is the graph of $y = \\sin x$ stretched and moved. Each constant does one job, so you can describe the change one step at a time."
+        },
+        {
+          "type": "result",
+          "statement": "For $a > 0$ and $b > 0$, the graph of $y = a\\sin bx + c$ is the graph of $y = \\sin x$ after a stretch parallel to the $y$-axis with factor $a$, a stretch parallel to the $x$-axis with factor $\\frac{1}{b}$ (which divides the period by $b$), and then a translation of $c$ units up (down if $c < 0$). The same holds with cos or tan in place of sin.",
+          "why": "Multiplying every height by $a$ stretches the graph upwards; $bx$ reaches each angle when $x$ is only $\\frac{1}{b}$ as far along; adding $c$ to every height lifts the whole graph."
+        },
+        {
+          "type": "figure",
+          "id": "10-2-sin-stretches",
+          "alt": "The graphs of y equals sin x, dashed, and y equals 2 sin 3x for x from 0 to 360 degrees. y equals sin x is one wave between minus 1 and 1, with a maximum at 90 degrees and a minimum at 270 degrees. y equals 2 sin 3x is three waves between minus 2 and 2, with maxima at 30, 150 and 270 degrees and minima at 90, 210 and 330 degrees, crossing the x-axis every 60 degrees. The x-axis is marked every 60 degrees and the y-axis at minus 2, minus 1, 1 and 2.",
+          "caption": "$y = 2\\sin 3x$ is $y = \\sin x$ stretched by factor $2$ parallel to the $y$-axis and by factor $\\frac{1}{3}$ parallel to the $x$-axis: amplitude $2$, period $120^\\circ$."
+        },
+        {
+          "type": "text",
+          "text": "In the figure, the stretch by factor $2$ doubles every height, so the maxima rise from $1$ to $2$. The stretch by factor $\\frac{1}{3}$ squeezes each wave to a third of its length, so three waves fit into $360^\\circ$ instead of one."
+        },
+        {
+          "type": "text",
+          "text": "If $a$ is negative there is also a reflection in the $x$-axis: $y = -\\sin x$ is $y = \\sin x$ upside down. The amplitude is then $|a|$."
+        },
+        {
+          "type": "example",
+          "id": "ex-transform-cos",
+          "question": "The graph of $y = \\cos x$, with $x$ in radians, is stretched by factor $3$ parallel to the $y$-axis, then stretched by factor $4$ parallel to the $x$-axis, then translated $5$ units down. Write down the equation of the new graph, its amplitude and its period, and find the range of values of $y$.",
+          "steps": [
+            "The stretch parallel to the $y$-axis multiplies every height by $3$: $y = 3\\cos x$.",
+            "A stretch by factor $4$ parallel to the $x$-axis makes each wave $4$ times as long, so $b = \\frac{1}{4}$: replace $x$ with $\\frac{x}{4}$ to get $y = 3\\cos\\frac{x}{4}$.",
+            "Translating $5$ units down subtracts $5$: $y = 3\\cos\\frac{x}{4} - 5$.",
+            "Amplitude $3$. Period $2\\pi \\div \\frac{1}{4} = 8\\pi$, which is $4$ times $2\\pi$, as the stretch says.",
+            "The centre line is $y = -5$, so $y$ runs from $-5 - 3 = -8$ to $-5 + 3 = -2$."
+          ],
+          "answer": "$y = 3\\cos\\frac{x}{4} - 5; \\; \\text{amplitude} = 3; \\; \\text{period} = 8\\pi; \\; -8 \\leqslant y \\leqslant -2$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $\\cos 4x$ for a stretch by factor $4$ parallel to the $x$-axis. $\\cos 4x$ squeezes each wave to a quarter of its length; to make it $4$ times longer, use $\\cos\\frac{x}{4}$."
+        },
+        {
+          "type": "check",
+          "id": "check-count-crossings",
+          "prompt": "Use the figure above. How many solutions does the equation $\\sin x = 2\\sin 3x$ have for $0^\\circ \\leqslant x \\leqslant 360^\\circ$? Give an exact integer.",
+          "hint": "Each solution is an $x$ where the two graphs meet. Count the meeting points across the whole domain.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "The graphs meet at $x = 0^\\circ$, $180^\\circ$ and $360^\\circ$, where both are $0$. They also cross twice between $0^\\circ$ and $180^\\circ$, and twice between $180^\\circ$ and $360^\\circ$: $7$ in all. Missing the two ends of the domain gives $5$."
+        },
+        {
+          "type": "text",
+          "text": "A modulus changes the period too. $y = |a\\sin bx|$ and $y = |a\\cos bx|$ reflect the parts below the $x$-axis upwards, so each wave becomes two identical arches meeting in sharp points on the axis: the period halves. $y = |\\tan bx|$ keeps the period $\\frac{180^\\circ}{b}$."
+        },
+        {
+          "type": "check",
+          "id": "check-period-modulus",
+          "prompt": "Find the period, in radians, of $y = |5\\cos 4x|$.",
+          "hint": "Find the period of $5\\cos 4x$ first, then think about what the modulus does to each wave.",
+          "options": [
+            {
+              "text": "$\\frac{\\pi}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\pi}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{\\pi}{8}$",
+              "correct": false
+            }
+          ],
+          "explain": "$5\\cos 4x$ has period $\\frac{2\\pi}{4} = \\frac{\\pi}{2}$. The modulus flips each negative half-wave up, so the graph repeats twice as often: $\\frac{\\pi}{4}$. $\\frac{\\pi}{2}$ ignores the modulus, and $\\frac{\\pi}{8}$ halves the tan period $\\frac{\\pi}{4}$ instead of the cos period.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(2*pi/4)/2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "constants",
+      "heading": "Finding a, b and c",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Questions often give a graph, or a few facts about it, and ask for the constants. For $y = a\\sin bx + c$ or $y = a\\cos bx + c$ with $a > 0$ and $b > 0$, work in this order."
+        },
+        {
+          "type": "text",
+          "text": "1. Read the greatest and least values. Then $a = \\frac{\\text{greatest} - \\text{least}}{2}$ and $c = \\frac{\\text{greatest} + \\text{least}}{2}$."
+        },
+        {
+          "type": "text",
+          "text": "2. Read the period: the distance from one maximum to the next. From a maximum to the next minimum is only half a period."
+        },
+        {
+          "type": "text",
+          "text": "3. Find $b$ from the period: $b = \\frac{360^\\circ}{\\text{period}}$, or $b = \\frac{2\\pi}{\\text{period}}$ in radians."
+        },
+        {
+          "type": "text",
+          "text": "4. Check with one more point. With $a > 0$, $y = a\\sin bx + c$ passes through $(0, c)$ going up, and $y = a\\cos bx + c$ starts at a maximum, $(0, c + a)$."
+        },
+        {
+          "type": "figure",
+          "id": "10-2-find-abc",
+          "alt": "A curve y equals a sin b x plus c for x from minus 240 to 240 degrees. It has maximum points at minus 180 degrees, 4 and at 60 degrees, 4, and minimum points at minus 60 degrees, minus 2 and at 180 degrees, minus 2. It crosses the y-axis at 1 and is at height 1 at both ends. The x-axis is marked at minus 240, minus 120, 120 and 240 degrees.",
+          "caption": "Part of the curve $y = a\\sin bx + c$ for $-240^\\circ \\leqslant x \\leqslant 240^\\circ$."
+        },
+        {
+          "type": "example",
+          "id": "ex-abc-graph",
+          "question": "The figure shows the curve $y = a\\sin bx + c$ for $-240^\\circ \\leqslant x \\leqslant 240^\\circ$, where $a$, $b$ and $c$ are positive constants. Find $a$, $b$ and $c$.",
+          "steps": [
+            "Greatest value $4$, least value $-2$. So $a = \\frac{4 - (-2)}{2} = 3$ and $c = \\frac{4 + (-2)}{2} = 1$.",
+            "The maxima at $x = -180^\\circ$ and $x = 60^\\circ$ are neighbours, so the period is $60^\\circ - (-180^\\circ) = 240^\\circ$.",
+            "$\\frac{360^\\circ}{b} = 240^\\circ$, so $b = \\frac{360}{240} = \\frac{3}{2}$.",
+            "Check: $y = 3\\sin\\frac{3x}{2} + 1$ at $x = 60^\\circ$ gives $3\\sin 90^\\circ + 1 = 4$, a maximum, and at $x = 0$ it gives $1$, as the figure shows."
+          ],
+          "answer": "$a = 3, \\; b = \\frac{3}{2}, \\; c = 1$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(c + a, 4), Eq(c - a, -2), Eq(360/b, 60 - (-180))], [a, b, c], dict=True)[0]"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Taking the gap from a maximum to the next minimum as the period. In the figure that gap is $120^\\circ$, which would give $b = 3$: twice as many waves as the graph shows."
+        },
+        {
+          "type": "example",
+          "id": "ex-abc-facts",
+          "question": "The curve $y = a\\sin bx + c$, where $a > 0$, $b > 0$ and $x$ is in radians, has greatest value $8$ and least value $-4$. Its first maximum point with $x > 0$ is at $x = \\frac{\\pi}{10}$. Find $a$, $b$ and $c$, and write down the period.",
+          "steps": [
+            "$a = \\frac{8 - (-4)}{2} = 6$ and $c = \\frac{8 + (-4)}{2} = 2$.",
+            "Sine first reaches its maximum, $1$, when its angle is $\\frac{\\pi}{2}$. Here the angle is $bx$, so $b \\times \\frac{\\pi}{10} = \\frac{\\pi}{2}$.",
+            "So $b = \\frac{\\pi}{2} \\times \\frac{10}{\\pi} = 5$.",
+            "The period is $\\frac{2\\pi}{5}$. Check: at $x = \\frac{\\pi}{10}$, $y = 6\\sin\\frac{\\pi}{2} + 2 = 8$, the greatest value."
+          ],
+          "answer": "$a = 6, \\; b = 5, \\; c = 2; \\; \\text{period} = \\frac{2\\pi}{5}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-abc-max-min",
+          "prompt": "The curve $y = a\\sin bx + c$, where $a > 0$ and $b > 0$, has a maximum point at $(45^\\circ, 9)$, and its next minimum point is at $(135^\\circ, 1)$. Find $a$, $b$ and $c$.",
+          "hint": "Use the two $y$-values for $a$ and $c$. Then decide what part of a wave lies between a maximum and the next minimum.",
+          "options": [
+            {
+              "text": "$a = 8, \\; b = 2, \\; c = 5$",
+              "correct": false
+            },
+            {
+              "text": "$a = 4, \\; b = 4, \\; c = 5$",
+              "correct": false
+            },
+            {
+              "text": "$a = 4, \\; b = 2, \\; c = 5$",
+              "correct": true
+            },
+            {
+              "text": "$a = 4, \\; b = \\frac{1}{2}, \\; c = 5$",
+              "correct": false
+            }
+          ],
+          "explain": "$a = \\frac{9 - 1}{2} = 4$ and $c = \\frac{9 + 1}{2} = 5$. A maximum to the next minimum is half a wave, so the period is $2 \\times 90^\\circ = 180^\\circ$ and $b = \\frac{360}{180} = 2$. Taking $90^\\circ$ as the whole period gives $b = 4$, and $\\frac{180}{360}$ gives $\\frac{1}{2}$; $9 - 1 = 8$ is the full height, not $a$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(c + a, 9), Eq(c - a, 1), Eq(360/b, 2*(135 - 45))], [a, b, c], dict=True)[0]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sometimes the two given points are not a maximum and a minimum. Then find $b$ from the period first, substitute each point to get two equations in $a$ and $c$, and solve them simultaneously. On Paper 1 the angles $bx$ will have exact sines such as $\\pm\\frac{1}{2}$ or $\\pm 1$; only a sine of $1$ or $-1$ marks a maximum or minimum."
+        },
+        {
+          "type": "check",
+          "id": "check-abc-two-points",
+          "prompt": "The curve $y = a\\sin bx + c$, where $b > 0$ and $x$ is in degrees, has period $72^\\circ$ and passes through the points $(30^\\circ, 1)$ and $(66^\\circ, -7)$. Find $a$, $b$ and $c$.",
+          "hint": "Find $b$ from the period, then substitute each point and use exact values of sin.",
+          "options": [
+            {
+              "text": "$a = 4, \\; b = 5, \\; c = -3$",
+              "correct": false
+            },
+            {
+              "text": "$a = 8, \\; b = 5, \\; c = -3$",
+              "correct": true
+            },
+            {
+              "text": "$a = -8, \\; b = 5, \\; c = -3$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{360^\\circ}{b} = 72^\\circ$, so $b = 5$. At $x = 30^\\circ$ the angle is $150^\\circ$ and $\\sin 150^\\circ = \\frac{1}{2}$, so $\\frac{a}{2} + c = 1$. At $x = 66^\\circ$ it is $330^\\circ$ and $\\sin 330^\\circ = -\\frac{1}{2}$, so $-\\frac{a}{2} + c = -7$. Adding gives $c = -3$, then $a = 8$. Treating the points as a maximum and a minimum gives $a = 4$; swapping the signs of the two sines gives $a = -8$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(360/b, 72), Eq(a*sin(b*30*pi/180) + c, 1), Eq(a*sin(b*66*pi/180) + c, -7)], [a, b, c], dict=True)[0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $y = a\\sin bx + c$ or $y = a\\cos bx + c$ with $a > 0$: amplitude $a$ and centre line $y = c$. Over all $x$, or any domain at least one period long with both ends included, the greatest value is $c + a$ and the least $c - a$. If $a < 0$ the wave is upside down, the amplitude is $|a|$, and the values run from $c - |a|$ to $c + |a|$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "From a sin or cos graph $y = a\\sin bx + c$ or $y = a\\cos bx + c$ with $a > 0$: $a = \\frac{\\text{greatest} - \\text{least}}{2}$, $c = \\frac{\\text{greatest} + \\text{least}}{2}$, and the period is the distance from one maximum to the next."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Period, with $b > 0$: $\\frac{360^\\circ}{b}$ or $\\frac{2\\pi}{b}$ for $\\sin bx$ and $\\cos bx$; $\\frac{180^\\circ}{b}$ or $\\frac{\\pi}{b}$ for $\\tan bx$. Multiplying by a non-zero $a$ or adding $c$ does not change it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $a \\neq 0$, $y = a\\tan bx + c$ has no amplitude: next to each asymptote it rises or falls without limit, so over all $x$ it has no greatest or least value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With $a > 0$ and $b > 0$, $y = a\\sin bx + c$ is $y = \\sin x$ stretched by factor $a$ parallel to the $y$-axis and by factor $\\frac{1}{b}$ parallel to the $x$-axis, then translated $c$ units up. The same holds for cos and tan."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $a \\neq 0$ and $b > 0$, $y = |a\\sin bx|$ and $y = |a\\cos bx|$ have half the period of $y = a\\sin bx$ and $y = a\\cos bx$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Forgetting the $+\\,c$ and centring the wave on $y = 0$. In $y = 3\\cos x - 8$ the centre line is $y = -8$, so the values run from $-11$ to $-5$.",
+    "Taking $a$ as the greatest value read from the graph. $a$ is half the distance from the greatest value to the least; the greatest value is $c + a$.",
+    "Writing $b = \\frac{\\text{period}}{360^\\circ}$. It is the other way round, $b = \\frac{360^\\circ}{\\text{period}}$, so a long period means a small $b$.",
+    "Using $360^\\circ$ ($2\\pi$) for tan. $\\tan bx$ repeats every $\\frac{180^\\circ}{b}$, or $\\frac{\\pi}{b}$ in radians.",
+    "Giving a period in the wrong units. Use degrees, with $^\\circ$, when the question is in degrees, and radians in terms of $\\pi$ when it is in radians."
+  ],
+  "examTips": [
+    "\"Write down the amplitude\" or \"Write down the period\": no working is needed, but give the period in the question's units, with $^\\circ$ for degrees or in terms of $\\pi$ for radians.",
+    "Finding $a$, $b$ and $c$ from a graph: write down the greatest and least values and the period you read, then check your equation at one marked point, such as where it meets the $y$-axis. The check catches a $b$ that is double or half the right value.",
+    "\"State\" the range of a sin or cos function: write one inequality in $\\mathrm{f}(x)$ or $y$, smaller value first, with $\\leqslant$ at both ends when the greatest and least values are reached (over all $x$, or a domain that contains a maximum and a minimum point); otherwise check the ends."
+  ],
+  "readingMinutes": 22
+}

@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "11.3",
+  "slug": "arrangement-and-selection-problems",
+  "title": "Arrangement and selection problems",
+  "level": "0606",
+  "topic": 11,
+  "summary": "Exam questions add conditions to a count: the number must be even, two people must stand apart, a panel needs at least two parents. Deal with the most restricted part first, split into cases when one choice changes another, and subtract the banned cases when that is shorter. Some questions put $n$ into the story, so the count becomes an equation to solve.",
+  "goals": [
+    {
+      "text": "Count arrangements with restricted places by filling the most restricted place first, and split into cases when one choice changes another.",
+      "bullets": [
+        "11.3-s1",
+        "11.3-n2"
+      ]
+    },
+    {
+      "text": "Count arrangements in a line where some items must be together or kept apart, using a block, the gaps, or total minus together.",
+      "bullets": [
+        "11.3-s1"
+      ]
+    },
+    {
+      "text": "Count selections with named people in or out, “at least” conditions and teams of different sizes, using cases or the complement.",
+      "bullets": [
+        "11.3-s1",
+        "11.3-n1"
+      ]
+    },
+    {
+      "text": "Turn a counting story with an unknown $n$ into an equation, show it, and solve it, keeping only the values the story allows.",
+      "bullets": [
+        "11.3-n1",
+        "11.3-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "11.1",
+    "11.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "permutations and combinations problems",
+    "arrangements with restrictions",
+    "selections with conditions",
+    "at least one combinations",
+    "items together in a line",
+    "how many numbers can be formed"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-prefect-posts",
+      "prompt": "A school has 12 prefects. One is made head prefect and a different one deputy head prefect. In how many ways can this be done?",
+      "hint": "Fill the two posts one at a time.",
+      "answer": {
+        "value": 132,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "12*11",
+        "dp": 0
+      },
+      "explain": "The two posts are different, so order matters: 12 choices for head prefect, then 11 for deputy, giving $12 \\times 11 = 132$. Revise it in {{lesson:11.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-ncr-by-hand",
+      "prompt": "Without a calculator, work out ${}^{11}\\mathrm{C}_{3}$.",
+      "hint": "Write it as three factors on top over $3!$, and cancel before multiplying.",
+      "answer": {
+        "value": 165,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "binomial(11, 3)",
+        "dp": 0
+      },
+      "explain": "${}^{11}\\mathrm{C}_{3} = \\frac{11 \\times 10 \\times 9}{3 \\times 2 \\times 1} = 11 \\times 5 \\times 3 = 165$. Revise it in {{lesson:11.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "places",
+      "heading": "Arrangements with restricted places",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers rarely ask for a plain count such as ${}^{8}\\mathrm{P}_{3}$. They add a condition: the number must be even, the code must start with a letter. You still count a [[permutation|permutation]] by filling places one at a time. What changes is the order you fill them in."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw a box for each place, and write the condition on any place that has one."
+        },
+        {
+          "type": "text",
+          "text": "2. Fill the most restricted place first, then the others with whatever is left."
+        },
+        {
+          "type": "text",
+          "text": "3. If the choice in one place changes how many options another place has, split into cases. Count each case, then add."
+        },
+        {
+          "type": "result",
+          "statement": "Multiply the numbers of choices for places filled one after another, as long as each place's number of choices doesn't depend on what went into the earlier places. Add the counts of separate cases that can't happen together.",
+          "why": "Each finished arrangement comes from exactly one route through the choices, and lies in exactly one case, so nothing is counted twice or missed."
+        },
+        {
+          "type": "text",
+          "text": "Every question in this course works with items that are all different, each used at most once, and any arrangement is in a line (never round a circle). A question counts arrangements or selections, never a mix of the two."
+        },
+        {
+          "type": "text",
+          "text": "Numbers made from digits have one hidden rule: a 4-digit number can't start with 0, because 0358 is really 358."
+        },
+        {
+          "type": "example",
+          "id": "ex-raffle-digits",
+          "question": "Raffle tickets carry 4-digit numbers made from the digits 0, 2, 3, 5, 8 and 9. No digit appears twice on a ticket. Find how many ticket numbers are (a) less than 6000, (b) less than 6000 and even.",
+          "steps": [
+            "(a) Less than 6000 means the first digit is 2, 3 or 5 (not 0, 8 or 9). That place is the most restricted, so fill it first: 3 choices.",
+            "The other three places take 3 of the 5 digits left, 0 included, in order: $5 \\times 4 \\times 3 = 60$. So there are $3 \\times 60 = 180$ numbers.",
+            "(b) Now the last digit must be 0, 2 or 8 as well. The digit 2 is on both lists, so the choices for the last place depend on the first digit. Split into cases by the first digit.",
+            "First digit 2: the last digit is 0 or 8, so 2 choices. The middle two places take 2 of the 4 digits left: $4 \\times 3 = 12$. That gives $1 \\times 12 \\times 2 = 24$.",
+            "First digit 3 or 5: the last digit can be 0, 2 or 8, so 3 choices, then $4 \\times 3$ for the middle. That gives $2 \\times 12 \\times 3 = 72$.",
+            "The cases can't overlap, so add them: $24 + 72 = 96$."
+          ],
+          "answer": "(a) $180$ (b) $96$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $3 \\times 4 \\times 3 \\times 3 = 108$ for part (b). That lets a number start and end with the same 2. When one digit is on both the first-place list and the last-place list, split into cases."
+        },
+        {
+          "type": "check",
+          "id": "check-even-digits",
+          "prompt": "4-digit numbers are made from the digits 0, 3, 4, 5, 7 and 8, with no digit used twice. How many of these numbers are even?",
+          "hint": "Fill the last place first, and split into cases by which even digit goes there.",
+          "options": [
+            {
+              "text": "$144$",
+              "correct": false
+            },
+            {
+              "text": "$156$",
+              "correct": true
+            },
+            {
+              "text": "$180$",
+              "correct": false
+            },
+            {
+              "text": "$150$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "5*4*3 + 2*4*4*3"
+          },
+          "explain": "Ends in 0: the first place has 5 choices, then $4 \\times 3$, giving $60$. Ends in 4 or 8: 0 and the last digit are both barred from the front, leaving 4 choices, then $4 \\times 3$, giving $2 \\times 48 = 96$. Total $156$. $180$ gives the first place 5 choices in every case, and $144$ gives it 4. $150$ takes half of all $300$ numbers."
+        },
+        {
+          "type": "check",
+          "id": "check-code-contains-k",
+          "prompt": "A locker code is 4 different letters in order, taken from the 11 letters A to K. How many codes contain the letter K?",
+          "hint": "Decide where the K goes first, or count every code and take away those without a K.",
+          "options": [
+            {
+              "text": "$720$",
+              "correct": false
+            },
+            {
+              "text": "$2880$",
+              "correct": true
+            },
+            {
+              "text": "$3960$",
+              "correct": false
+            },
+            {
+              "text": "$5040$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "ff(11, 4) - ff(10, 4)"
+          },
+          "explain": "K can take any of the 4 places, and the other 3 places take 3 of the other 10 letters in order: $4 \\times 10 \\times 9 \\times 8 = 2880$. (Or ${}^{11}\\mathrm{P}_{4} - {}^{10}\\mathrm{P}_{4} = 7920 - 5040$.) $720$ forgets the 4 places K could take. $3960$ fills the other places from all 11 letters, so K could appear twice. $5040$ counts the codes without K."
+        }
+      ]
+    },
+    {
+      "id": "together",
+      "heading": "Together or apart in a line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some conditions are about neighbours: certain items must stay together, or must be kept apart. Two tools handle these."
+        },
+        {
+          "type": "text",
+          "text": "Together: glue the items into one block. Arrange the block with the other items, then multiply by the number of orders inside the block."
+        },
+        {
+          "type": "text",
+          "text": "Apart, so that no two of them are side by side: arrange the other items first. Then put the separated items into the gaps between them, one per gap. The two ends count as gaps, so 5 items in a line leave 6 gaps."
+        },
+        {
+          "type": "example",
+          "id": "ex-playlist",
+          "question": "A playlist has 8 different songs: 5 pop songs and 3 jazz songs. The songs are played one at a time. Find the number of different orders in which (a) the 3 jazz songs are played straight after one another, (b) no two jazz songs are played straight after one another.",
+          "steps": [
+            "(a) Glue the 3 jazz songs into one block. There are now 6 things to order, the block and the 5 pop songs: $6! = 720$ ways.",
+            "Inside the block the jazz songs have $3! = 6$ orders. Multiply: $720 \\times 6 = 4320$.",
+            "(b) Order the 5 pop songs first: $5! = 120$ ways. They leave 6 gaps, ends included: $\\square\\,\\mathrm{P}\\,\\square\\,\\mathrm{P}\\,\\square\\,\\mathrm{P}\\,\\square\\,\\mathrm{P}\\,\\square\\,\\mathrm{P}\\,\\square$.",
+            "Each jazz song goes in a different gap. The first has 6 gaps to choose from, the second 5 and the third 4: $6 \\times 5 \\times 4 = 120$.",
+            "Multiply: $120 \\times 120 = 14\\,400$.",
+            "Check: $4320 + 14\\,400$ is less than $8! = 40\\,320$. The orders left over have exactly two jazz songs side by side."
+          ],
+          "answer": "(a) $4320$ (b) $14\\,400$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Answering “no two together” with $8! - 4320 = 36\\,000$. That counts orders where the jazz songs are not all three together, which still allows two side by side. For “no two together”, use the gaps."
+        },
+        {
+          "type": "text",
+          "text": "When only two items must be kept apart, there is a shortcut: count every order, then subtract the orders with those two together."
+        },
+        {
+          "type": "check",
+          "id": "check-pair-apart",
+          "prompt": "Six friends, including Kofi and Lena, sit in a row of 6 cinema seats. Kofi and Lena won't sit next to each other. In how many orders can the six friends sit? Give your answer as an exact integer.",
+          "hint": "Count every order, then take away the orders that break the rule.",
+          "answer": {
+            "value": 480,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "factorial(6) - 2*factorial(5)",
+            "dp": 0
+          },
+          "explain": "Every order: $6! = 720$. Kofi and Lena together: a block plus 4 others gives $5! = 120$ orders, times 2 orders inside the block, so $240$. Then $720 - 240 = 480$. Forgetting the 2 orders inside the block gives $600$."
+        },
+        {
+          "type": "check",
+          "id": "check-bouquet-blocks",
+          "prompt": "A florist lines up 10 different bouquets in a window: 3 of roses, 5 of lilies and 2 of tulips. The rose bouquets must stand together, and so must the lily bouquets. The tulip bouquets can go anywhere. In how many orders can the bouquets be lined up?",
+          "hint": "Count the separate things being ordered first, then the orders inside each block.",
+          "options": [
+            {
+              "text": "$8640$",
+              "correct": false
+            },
+            {
+              "text": "$17\\,280$",
+              "correct": true
+            },
+            {
+              "text": "$720$",
+              "correct": false
+            },
+            {
+              "text": "$34\\,560$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "factorial(4)*factorial(3)*factorial(5)"
+          },
+          "explain": "The rose block, the lily block and the 2 single tulip bouquets are 4 things to order: $4! = 24$. Inside the blocks: $3! = 6$ and $5! = 120$. So $24 \\times 6 \\times 120 = 17\\,280$. $8640$ glues the tulips into a third block, $3! \\times 3! \\times 5! \\times 2!$. $720$ forgets to order the 4 things. $34\\,560$ also multiplies by $2!$ for the tulips, counting each order twice."
+        }
+      ]
+    },
+    {
+      "id": "selections",
+      "heading": "Selections with conditions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[combination|selection]], order doesn't matter, so each part of the count is a ${}^{n}\\mathrm{C}_{r}$. Conditions usually name people who must be in or out, or ask for “at least” some of a group."
+        },
+        {
+          "type": "text",
+          "text": "1. Must be in: put them in first, then fill the places left from everyone else."
+        },
+        {
+          "type": "text",
+          "text": "2. Must be out: remove them, then choose from the people left."
+        },
+        {
+          "type": "text",
+          "text": "3. Not both: count every selection, then subtract the ones that contain both."
+        },
+        {
+          "type": "example",
+          "id": "ex-choir",
+          "question": "A choir has 12 singers, including Sam and Tia. Five of the singers are chosen to sing at a wedding. Find the number of possible groups of five that (a) include Sam but not Tia, (b) do not include Sam and Tia together.",
+          "steps": [
+            "(a) Sam is in, so 4 places are left. Tia is out, so those 4 come from the other 10 singers: ${}^{10}\\mathrm{C}_{4} = \\frac{10 \\times 9 \\times 8 \\times 7}{4 \\times 3 \\times 2 \\times 1} = 210$.",
+            "(b) Count every group, then subtract the groups with both. Every group: ${}^{12}\\mathrm{C}_{5} = \\frac{12 \\times 11 \\times 10 \\times 9 \\times 8}{5 \\times 4 \\times 3 \\times 2 \\times 1} = 792$.",
+            "Groups with both Sam and Tia: the other 3 places come from the 10 others, ${}^{10}\\mathrm{C}_{3} = 120$.",
+            "Subtract: $792 - 120 = 672$.",
+            "Check by cases: neither of them, ${}^{10}\\mathrm{C}_{5} = 252$; exactly one, $2 \\times 210 = 420$. And $252 + 420 = 672$."
+          ],
+          "answer": "(a) $210$ (b) $672$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "For “at least”, list the allowed cases, count each, and add. If more cases are allowed than banned, count every selection and subtract the banned cases instead. This is called using the complement."
+        },
+        {
+          "type": "example",
+          "id": "ex-panel",
+          "question": "A panel of 6 judges for a school science fair is picked from 8 teachers and 5 parents. Find the number of panels with at least 2 parents.",
+          "steps": [
+            "At least 2 parents allows 2, 3, 4 or 5 parents: four cases. Only 0 or 1 parent is banned: two cases. So count every panel and subtract the banned ones.",
+            "Every panel is 6 of the 13 people: ${}^{13}\\mathrm{C}_{6} = \\frac{13 \\times 12 \\times 11 \\times 10 \\times 9 \\times 8}{6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1}$. Cancel in pairs before multiplying: $\\frac{12}{6 \\times 2} = 1$, $\\frac{10}{5} = 2$, $\\frac{9}{3} = 3$ and $\\frac{8}{4} = 2$, leaving $13 \\times 11 \\times 2 \\times 3 \\times 2 = 1716$.",
+            "No parents: all 6 are teachers, ${}^{8}\\mathrm{C}_{6} = {}^{8}\\mathrm{C}_{2} = 28$.",
+            "Exactly 1 parent: 1 of the 5 parents and 5 of the 8 teachers, ${}^{5}\\mathrm{C}_{1} \\times {}^{8}\\mathrm{C}_{5} = 5 \\times 56 = 280$.",
+            "Subtract the banned cases: $1716 - 28 - 280 = 1408$.",
+            "Check with the four allowed cases: $10 \\times 70 + 10 \\times 56 + 5 \\times 28 + 1 \\times 8 = 700 + 560 + 140 + 8 = 1408$."
+          ],
+          "answer": "$1408$",
+          "verify": {
+            "kind": "exact",
+            "truth": "binomial(13, 6) - binomial(8, 6) - binomial(5, 1)*binomial(8, 5)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Picking the 2 required parents first, then any 4 of the other 11 people: ${}^{5}\\mathrm{C}_{2} \\times {}^{11}\\mathrm{C}_{4} = 3300$. A panel with 3 parents is then counted once for each pair you could have picked first. Split into cases, or use the complement."
+        },
+        {
+          "type": "check",
+          "id": "check-one-of-each",
+          "prompt": "A café's tasting plate has 4 different cakes chosen from 5 fruit cakes and 6 chocolate cakes. How many different plates have at least one cake of each kind?",
+          "hint": "Work out which selections break the rule, and count those.",
+          "options": [
+            {
+              "text": "$310$",
+              "correct": true
+            },
+            {
+              "text": "$315$",
+              "correct": false
+            },
+            {
+              "text": "$325$",
+              "correct": false
+            },
+            {
+              "text": "$1080$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "binomial(11, 4) - binomial(5, 4) - binomial(6, 4)"
+          },
+          "explain": "All plates: ${}^{11}\\mathrm{C}_{4} = 330$. Banned: all fruit, ${}^{5}\\mathrm{C}_{4} = 5$, or all chocolate, ${}^{6}\\mathrm{C}_{4} = 15$. So $330 - 5 - 15 = 310$. $325$ and $315$ each remove only one banned case. $1080$ picks one of each kind first, $5 \\times 6$, then any 2 of the other 9, so plates are counted more than once."
+        },
+        {
+          "type": "text",
+          "text": "Teams of different sizes: choose the first team, then the next team from the people left, and multiply. Whoever remains forms the last team."
+        },
+        {
+          "type": "example",
+          "id": "ex-beach-teams",
+          "question": "Ten volunteers are split into three teams for a beach clean: 2 people collect glass, 3 collect plastic and 5 sort the bags. In how many ways can the teams be formed?",
+          "steps": [
+            "Choose the glass team: ${}^{10}\\mathrm{C}_{2} = 45$.",
+            "Choose the plastic team from the 8 people left: ${}^{8}\\mathrm{C}_{3} = 56$.",
+            "The 5 people left are the sorting team: ${}^{5}\\mathrm{C}_{5} = 1$ way.",
+            "Multiply: $45 \\times 56 \\times 1 = 2520$.",
+            "Check: choosing the teams in another order gives the same count, ${}^{10}\\mathrm{C}_{5} \\times {}^{5}\\mathrm{C}_{3} = 252 \\times 10 = 2520$."
+          ],
+          "answer": "$2520$",
+          "verify": {
+            "kind": "exact",
+            "truth": "binomial(10, 2)*binomial(8, 3)*binomial(5, 5)"
+          },
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "heading": "Problems with n in them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some questions put an unknown into the story, such as “a club has $n$ boys”. Write each count in terms of $n$ with the formulas from {{lesson:11.2}}, form the equation the question describes, and solve it."
+        },
+        {
+          "type": "text",
+          "text": "Small counts are worth knowing in this form: ${}^{n}\\mathrm{C}_{1} = n$, ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$ and ${}^{n}\\mathrm{C}_{3} = \\frac{n(n - 1)(n - 2)}{6}$."
+        },
+        {
+          "type": "text",
+          "text": "At the end, keep only whole numbers that fit every fact in the question. Some questions give the equation directly instead; {{lesson:11.2}} solves those."
+        },
+        {
+          "type": "example",
+          "id": "ex-chess-pairs",
+          "question": "A chess club has $n$ boys and 6 girls. Two members are chosen to play a demonstration game. There are as many possible pairs made of one boy and one girl as pairs made of two boys or two girls. (a) Show that $n^2 - 13n + 30 = 0$. (b) The club has more boys than girls. Find $n$.",
+          "steps": [
+            "(a) One boy and one girl: choose 1 of the $n$ boys and 1 of the 6 girls, giving $n \\times 6 = 6n$ pairs.",
+            "Two boys: ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$. Two girls: ${}^{6}\\mathrm{C}_{2} = 15$. These can't overlap, so add: $\\frac{n(n - 1)}{2} + 15$.",
+            "The counts are equal: $6n = \\frac{n(n - 1)}{2} + 15$.",
+            "Multiply both sides by 2: $12n = n^2 - n + 30$. Take $12n$ from both sides: $n^2 - 13n + 30 = 0$, as required.",
+            "(b) Factorise: $(n - 3)(n - 10) = 0$, so $n = 3$ or $n = 10$.",
+            "Both are whole numbers, but there are more boys than girls, so $n > 6$. That leaves $n = 10$.",
+            "Check: $10 \\times 6 = 60$ mixed pairs, and $45 + 15 = 60$ same-gender pairs."
+          ],
+          "answer": "(a) $n^2 - 13n + 30 = 0$ (b) $n = 10$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “show that”, the equation is printed, so all the marks are for the working. Write each count in terms of $n$, then the equation they make, then every rearranging step, ending on the given equation."
+        },
+        {
+          "type": "check",
+          "id": "check-sundae-n",
+          "prompt": "A café makes sundaes with 2 different sauces chosen from its $n$ sauces and 2 different toppings chosen from its 4 toppings. It can make 168 different sundaes. Find $n$. Give your answer as an exact integer.",
+          "hint": "Write the number of sauce choices in terms of $n$, then combine it with the number of topping choices.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq(expand_func(binomial(n, 2))*binomial(4, 2), 168), n, S.Naturals).args[0]",
+            "dp": 0
+          },
+          "explain": "Sauces: ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$. Toppings: ${}^{4}\\mathrm{C}_{2} = 6$. So $6 \\times \\frac{n(n - 1)}{2} = 168$, giving $n^2 - n - 56 = 0$ and $(n - 8)(n + 7) = 0$. Reject $-7$: $n = 8$. Adding the two counts instead of multiplying gives $n(n - 1) = 324$, which has no whole-number solution."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Arrangements with conditions: fill the most restricted place first and multiply the choices for each place. If one choice changes how many options another place has, split into cases and add them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Items that must be together in a line: treat them as one block, arrange the block with the other items, then multiply by the number of orders inside the block."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "No two of a set of items side by side in a line: arrange the other items, then put the separated items in different gaps, ends included ($k$ other items leave $k + 1$ gaps, and $m$ separated items fill them in ${}^{k+1}\\mathrm{P}_{m}$ ways). For just two items, total minus together also works."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Selections: a person who must be in is taken first and the rest chosen from the others; “not both” is all selections minus those with both; “at least” is the sum of the allowed cases, or all selections minus the banned cases."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Teams of different sizes from one group of people: choose the first team, then the next from the people left, and multiply."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With an unknown $n$ in the story, write each count in terms of $n$, such as ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$, solve the equation, and keep only whole numbers that fit every fact in the question."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Letting a number start with 0. When the last digit is even but not 0, the first place still can't be 0, so split into “ends in 0” and “ends in another even digit”.",
+    "Forgetting orders inside blocks, or the order of the blocks. A line made only of three groups that each stay together has $3!$ orders of the groups, times the orders inside each group.",
+    "Forgetting the places a required item can take. If a code must contain a certain letter, multiply by the number of places that letter could fill.",
+    "Adding where you should multiply. Stages of one selection (choose the girls, then the boys) multiply; separate cases (2 girls, or 3 girls) add.",
+    "Missing a case in an “at least” list. Write out every allowed split, such as 3 girls and 3 boys or 4 girls and 2 boys, before you count.",
+    "Keeping every root of the equation for $n$. Reject negative and fractional values, and any value the story rules out."
+  ],
+  "examTips": [
+    "Write the product for each case, such as $1 \\times 12 \\times 2$, before its value. Recent mark schemes often give a method mark for a correct product even when the arithmetic slips.",
+    "For “at least” or “not both”, say which cases you are counting or removing. A short list of the cases shows your method and stops one being missed.",
+    "On Paper 2, use the calculator's ${}^{n}\\mathrm{C}_{r}$ and ${}^{n}\\mathrm{P}_{r}$ keys, but write the expression, such as ${}^{13}\\mathrm{C}_{6} - {}^{8}\\mathrm{C}_{6}$, first. On Paper 1, cancel before you multiply."
+  ],
+  "readingMinutes": 24
+}

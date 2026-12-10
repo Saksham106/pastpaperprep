@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.7",
+  "slug": "connected-rates-increments-and-approximations",
+  "title": "Connected rates, increments and approximations",
+  "level": "0606",
+  "topic": 14,
+  "summary": "When two quantities are linked by a formula, their rates of change are linked too: the [[chain-rule|chain rule]] turns the rate you know into the rate you want. The same [[derivative|derivative]] also estimates the small change in $y$ caused by a small change in $x$. Exam questions ask for both, often about a shape that fills, grows or melts.",
+  "goals": [
+    {
+      "text": "Link two rates with the chain rule, $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t}$, and find either rate from the other.",
+      "bullets": [
+        "14.7-s1"
+      ]
+    },
+    {
+      "text": "Write a shape's volume or area in one variable, then find how fast it changes, or the instant when a stated condition holds.",
+      "bullets": [
+        "14.7-s1"
+      ]
+    },
+    {
+      "text": "Use $\\delta y \\approx \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x$ to estimate a small change in $y$, in terms of $h$ or as a number.",
+      "bullets": [
+        "14.7-s1"
+      ]
+    },
+    {
+      "text": "Work backwards from a small change in $y$ to the change in $x$, and estimate a value close to one you know.",
+      "bullets": [
+        "14.7-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "14.1",
+    "14.2",
+    "14.3",
+    "14.4",
+    "14.5",
+    "14.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "related rates",
+    "rates of change and the chain rule",
+    "small changes calculus",
+    "approximate change in y",
+    "delta y approx dy/dx delta x",
+    "rate of change of volume"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-chain-power",
+      "prompt": "Differentiate $(3x^2 - 1)^4$ with respect to $x$.",
+      "hint": "Treat the bracket as the inside: bring down the power, lower it by one, then multiply by the inside's derivative.",
+      "options": [
+        {
+          "text": "$4(3x^2 - 1)^3$",
+          "correct": false
+        },
+        {
+          "text": "$24x(3x^2 - 1)^3$",
+          "correct": true
+        },
+        {
+          "text": "$24x(3x^2 - 1)^4$",
+          "correct": false
+        },
+        {
+          "text": "$6x(3x^2 - 1)^3$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff((3*x**2 - 1)**4, x)"
+      },
+      "explain": "$4(3x^2 - 1)^3 \\times 6x = 24x(3x^2 - 1)^3$. Leaving out the inside's derivative $6x$ gives $4(3x^2 - 1)^3$; not lowering the power gives $(3x^2 - 1)^4$; forgetting to bring down the $4$ gives $6x(3x^2 - 1)^3$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-gradient-value",
+      "prompt": "Find the gradient of the curve $y = 2x^3 - 5x$ at the point where $x = -1$.",
+      "hint": "Differentiate first, then substitute.",
+      "options": [
+        {
+          "text": "$-11$",
+          "correct": false
+        },
+        {
+          "text": "$3$",
+          "correct": false
+        },
+        {
+          "text": "$1$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "diff(2*x**3 - 5*x, x).subs(x, -1)"
+      },
+      "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x^2 - 5$, and $6(-1)^2 - 5 = 6 - 5 = 1$. Writing $6(-1)^2$ as $-6$ gives $-11$. The value $3$ is $y$ itself, not the gradient. Revise it in {{lesson:14.5}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "connected",
+      "heading": "Connected rates of change",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[rate-of-change|rate of change]] says how fast one quantity changes as another changes. You met $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in {{lesson:14.1}}. When the other quantity is time $t$, $\\frac{\\mathrm{d}V}{\\mathrm{d}t}$ is how much $V$ changes per second (or per minute)."
+        },
+        {
+          "type": "definition",
+          "term": "rate of change",
+          "statement": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is the rate of change of $y$ as $x$ changes. \"The rate at which $y$ increases\", with no other variable named, means $\\frac{\\mathrm{d}y}{\\mathrm{d}t}$, where $t$ is time.",
+          "plain": "A positive rate means the quantity is increasing; a negative rate means it is decreasing."
+        },
+        {
+          "type": "text",
+          "text": "Now suppose $y$ depends on $x$, and $x$ changes with time. Then $y$ changes with time too. If $y$ grows $3$ times as fast as $x$, and $x$ grows by $2$ units a second, then $y$ grows by $3 \\times 2 = 6$ units a second."
+        },
+        {
+          "type": "result",
+          "statement": "[[connected-rates-of-change|Connected rates of change]]: if $y$ is a function of $x$ and $x$ changes with time $t$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t}$.",
+          "why": "This is the chain rule from {{lesson:14.3}}. Informally, the $\\mathrm{d}x$ on the bottom of one fraction cancels the $\\mathrm{d}x$ on top of the other."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t} \\qquad (y \\text{ a function of } x,\\ t \\text{ time})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "1. Write the rate you know and the rate you want as derivatives. A quantity that is decreasing has a negative rate."
+        },
+        {
+          "type": "text",
+          "text": "2. Differentiate the formula that links the two variables."
+        },
+        {
+          "type": "text",
+          "text": "3. Write the chain and substitute the values at the instant in the question."
+        },
+        {
+          "type": "text",
+          "text": "4. Give the answer with its units. If the question asks, say whether the quantity is increasing or decreasing."
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-forward",
+          "question": "Variables $x$ and $y$ are connected by $y = x^2 + \\frac{8}{x}$, for $x > 0$. The variable $x$ is increasing at a constant rate of $0.3$ units per second. Find the rate of change of $y$ at the instant when $x = 4$.",
+          "steps": [
+            "Write what you know and what you want: $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0.3$, and you want $\\frac{\\mathrm{d}y}{\\mathrm{d}t}$ when $x = 4$.",
+            "Differentiate, with $\\frac{8}{x} = 8x^{-1}$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x - 8x^{-2} = 2x - \\frac{8}{x^2}$.",
+            "At $x = 4$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 8 - \\frac{8}{16} = 7.5$.",
+            "Chain: $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t} = 7.5 \\times 0.3 = 2.25$.",
+            "The rate is positive, so $y$ is increasing at $2.25$ units per second."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}t} = 2.25\\text{ units per second}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(x**2 + 8/x, x).subs(x, 4) * Rational(3, 10)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Exams also ask the reverse question: you know how fast $y$ changes and want the rate for $x$. Rearrange the chain: $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}t} \\div \\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-reverse",
+          "question": "Variables $x$ and $y$ are connected by $y = \\sqrt{x^2 + 9}$, for $x > 0$. At the instant when $y = 5$, $y$ is decreasing at $0.6$ units per second. Find the rate of change of $x$ at that instant.",
+          "steps": [
+            "A decrease gives a negative rate: $\\frac{\\mathrm{d}y}{\\mathrm{d}t} = -0.6$.",
+            "The derivative needs $x$, not $y$. Solve $\\sqrt{x^2 + 9} = 5$: $x^2 + 9 = 25$, so $x^2 = 16$ and $x = 4$ (as $x > 0$).",
+            "Differentiate with the chain rule: $y = (x^2 + 9)^{\\frac{1}{2}}$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(x^2 + 9)^{-\\frac{1}{2}} \\times 2x = \\frac{x}{\\sqrt{x^2 + 9}}$.",
+            "At $x = 4$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4}{5} = 0.8$.",
+            "Rearrange the chain: $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}t} \\div \\frac{\\mathrm{d}y}{\\mathrm{d}x} = -0.6 \\div 0.8 = -0.75$.",
+            "So $x$ is decreasing at $0.75$ units per second."
+          ],
+          "answer": "$\\frac{\\mathrm{d}x}{\\mathrm{d}t} = -0.75\\text{ units per second}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(-6, 10) / diff(sqrt(x**2 + 9), x).subs(x, sqrt(5**2 - 9))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the value of $y$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$. Above, $y = 5$ but $x = 4$; using $x = 5$ gives a gradient of $\\frac{5}{\\sqrt{34}}$ and a wrong rate. Find $x$ first."
+        },
+        {
+          "type": "check",
+          "id": "check-rate-trig",
+          "prompt": "Variables $x$ and $y$ are connected by $y = 4\\cos 2x + x$, where $x$ is in radians. The variable $x$ increases at $0.5$ units per second. Find the rate of change of $y$ when $x = 0.3$, with its sign, to 3 significant figures.",
+          "hint": "Differentiate, remembering the chain rule for $\\cos 2x$, then multiply by the rate of $x$. Check your calculator's angle mode.",
+          "answer": {
+            "value": -1.76,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "diff(4*cos(2*x) + x, x).subs(x, Rational(3, 10)) * Rational(1, 2)",
+            "sf": 3,
+            "signed": true
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -8\\sin 2x + 1 = -8\\sin 0.6 + 1 \\approx -3.517$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}t} \\approx -3.517 \\times 0.5 \\approx -1.76$: $y$ is decreasing. In degree mode you get about $0.458$; forgetting the $2$ from the chain rule gives about $-0.629$."
+        }
+      ]
+    },
+    {
+      "id": "shapes",
+      "heading": "Rates with lengths, areas and volumes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most rate questions are about a shape that grows, shrinks, fills or drains. A formula links its volume or area to one length, and you are told one rate."
+        },
+        {
+          "type": "text",
+          "text": "The List of formulas prints these four. You still need to pick the right one and differentiate it."
+        },
+        {
+          "type": "formula",
+          "tex": "V = \\tfrac{4}{3}\\pi r^3 \\qquad (\\text{volume of a sphere of radius } r)",
+          "tag": "booklet",
+          "bookletId": "sphere-volume"
+        },
+        {
+          "type": "formula",
+          "tex": "A = 4\\pi r^2 \\qquad (\\text{surface area of a sphere of radius } r)",
+          "tag": "booklet",
+          "bookletId": "sphere-area"
+        },
+        {
+          "type": "formula",
+          "tex": "V = \\tfrac{1}{3}Ah \\qquad (\\text{pyramid or cone with base area } A \\text{ and height } h)",
+          "tag": "booklet",
+          "bookletId": "pyramid-volume"
+        },
+        {
+          "type": "formula",
+          "tex": "A = \\pi r l \\qquad (\\text{curved surface of a cone: base radius } r, \\text{ slant height } l)",
+          "tag": "booklet",
+          "bookletId": "cone-curved-area"
+        },
+        {
+          "type": "text",
+          "text": "The IGCSE ones are not printed: circle area $\\pi r^2$, cylinder volume $\\pi r^2 h$, cube volume $x^3$, and prism volume = area of cross-section × length."
+        },
+        {
+          "type": "text",
+          "text": "1. Write the formula in one variable. If the shape keeps the same proportions as it fills, use similar triangles to replace the other length."
+        },
+        {
+          "type": "text",
+          "text": "2. Differentiate with respect to that variable."
+        },
+        {
+          "type": "text",
+          "text": "3. If you are given a volume or area at the instant, solve for the length first. Then substitute it into the derivative."
+        },
+        {
+          "type": "text",
+          "text": "4. Link the rates with the chain rule. Units follow the quantities: $\\text{cm}^3\\text{ s}^{-1}$ for a volume, $\\text{cm s}^{-1}$ for a length."
+        },
+        {
+          "type": "figure",
+          "id": "14-7-pyramid-tank",
+          "alt": "Vertical cross-section through the vertex of an upside-down square-based pyramid container, parallel to one side of its square top. It is a downward-pointing triangle: the top edge is 30 cm wide and the vertex is 20 cm below it. Water is shaded up to a depth h above the vertex, where the water surface is s wide.",
+          "caption": "A vertical cut through the vertex, parallel to one side of the square top."
+        },
+        {
+          "type": "example",
+          "id": "ex-pyramid",
+          "question": "A container is a square-based pyramid turned upside down, with its vertex at the bottom. Its open top is a square of side $30$ cm, and it is $20$ cm deep. When the water is $h$ cm deep, the volume of water is $V\\text{ cm}^3$. (a) Show that $V = \\frac{3}{4}h^3$. (b) Water is poured in at a constant rate of $12\\text{ cm}^3\\text{ s}^{-1}$. Find the rate at which the depth is increasing at the instant when the volume of water is $162\\text{ cm}^3$.",
+          "steps": [
+            "(a) The water forms a smaller upside-down pyramid of the same shape. Its surface is a square of side $s$ cm. By similar triangles, $\\frac{s}{h} = \\frac{30}{20}$, so $s = \\frac{3}{2}h$.",
+            "Volume of a pyramid: $V = \\frac{1}{3} \\times \\text{base area} \\times \\text{height} = \\frac{1}{3}\\left(\\frac{3}{2}h\\right)^2 h = \\frac{1}{3} \\times \\frac{9}{4}h^2 \\times h = \\frac{3}{4}h^3$, as required.",
+            "(b) Differentiate: $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = \\frac{9}{4}h^2$.",
+            "Find $h$ at the instant first: $\\frac{3}{4}h^3 = 162$, so $h^3 = 216$ and $h = 6$.",
+            "Then $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = \\frac{9}{4} \\times 36 = 81$.",
+            "Chain: $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}h} \\times \\frac{\\mathrm{d}h}{\\mathrm{d}t}$, so $12 = 81 \\times \\frac{\\mathrm{d}h}{\\mathrm{d}t}$ and $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{12}{81} = \\frac{4}{27}$. That is about $0.148$ cm each second."
+          ],
+          "answer": "$V = \\frac{3}{4}h^3, \\; \\frac{\\mathrm{d}h}{\\mathrm{d}t} = \\frac{4}{27}\\text{ cm s}^{-1}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying by the given rate when you should divide. Write the chain with every derivative in place, then solve for the one you want: $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 81 \\times 12$ would be far too fast."
+        },
+        {
+          "type": "check",
+          "id": "check-pyramid-instant",
+          "prompt": "For the same container, find the volume of water at the instant when $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 27\\frac{\\mathrm{d}h}{\\mathrm{d}t}$. Give your answer to 3 significant figures.",
+          "hint": "Compare the condition with the chain rule to see which derivative equals $27$.",
+          "answer": {
+            "value": 31.2,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(3, 4)*h**3).subs(h, sqrt(Rational(4, 9)*27))",
+            "sf": 3
+          },
+          "explain": "By the chain rule, $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}h} \\times \\frac{\\mathrm{d}h}{\\mathrm{d}t}$, so $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = 27$. Then $\\frac{9}{4}h^2 = 27$ gives $h^2 = 12$, so $h = 2\\sqrt{3}$, and $V = \\frac{3}{4}(2\\sqrt{3})^3 = 18\\sqrt{3} \\approx 31.2$. Stopping at $h \\approx 3.46$ answers a different question."
+        },
+        {
+          "type": "text",
+          "text": "A fixed part of a shape does not change, so it adds a constant to the formula. That constant disappears when you differentiate."
+        },
+        {
+          "type": "example",
+          "id": "ex-ice-ball",
+          "question": "A metal ball of radius $2$ cm is coated in ice. The ice and the ball together form a sphere of radius $r$ cm. The ice melts so that its volume decreases at a constant $3\\text{ cm}^3$ per minute. Find, in terms of $\\pi$, how fast $r$ is changing at the instant when $r = 3$.",
+          "steps": [
+            "Volume of ice = whole sphere − ball: $V = \\frac{4}{3}\\pi r^3 - \\frac{4}{3}\\pi(2)^3 = \\frac{4}{3}\\pi r^3 - \\frac{32}{3}\\pi$.",
+            "Differentiate. The ball's volume is a constant, so $\\frac{\\mathrm{d}V}{\\mathrm{d}r} = 4\\pi r^2$.",
+            "At $r = 3$: $\\frac{\\mathrm{d}V}{\\mathrm{d}r} = 4\\pi \\times 9 = 36\\pi$.",
+            "The volume is decreasing, so $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -3$.",
+            "Chain: $-3 = 36\\pi \\times \\frac{\\mathrm{d}r}{\\mathrm{d}t}$, so $\\frac{\\mathrm{d}r}{\\mathrm{d}t} = -\\frac{3}{36\\pi} = -\\frac{1}{12\\pi}$.",
+            "\"In terms of $\\pi$\" means leave $\\pi$ in. The radius is decreasing at $\\frac{1}{12\\pi} \\approx 0.0265$ cm per minute."
+          ],
+          "answer": "$\\frac{\\mathrm{d}r}{\\mathrm{d}t} = -\\frac{1}{12\\pi}\\text{ cm per minute}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "-3 / diff(Rational(4, 3)*pi*r**3 - Rational(4, 3)*pi*2**3, r).subs(r, 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-clay",
+          "prompt": "A cylinder of modelling clay always has volume $250\\pi\\text{ cm}^3$. It is rolled out so that its radius, $r$ cm, decreases at $0.1\\text{ cm s}^{-1}$. Find the rate of change of its height, $h$ cm, when $r = 5$.",
+          "hint": "Use the fixed volume to write $h$ in terms of $r$ before you differentiate.",
+          "options": [
+            {
+              "text": "$-0.4\\text{ cm s}^{-1}$",
+              "correct": false
+            },
+            {
+              "text": "$40\\text{ cm s}^{-1}$",
+              "correct": false
+            },
+            {
+              "text": "$0.4\\text{ cm s}^{-1}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(250*pi/(pi*r**2), r).subs(r, 5) * Rational(-1, 10)"
+          },
+          "explain": "$\\pi r^2 h = 250\\pi$ gives $h = 250r^{-2}$, so $\\frac{\\mathrm{d}h}{\\mathrm{d}r} = -500r^{-3} = -4$ at $r = 5$. Then $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = -4 \\times (-0.1) = 0.4$: the clay gets longer as it gets thinner. Taking the decrease as $+0.1$ gives $-0.4$; dividing by $-0.1$ instead of multiplying gives $40$."
+        },
+        {
+          "type": "text",
+          "text": "Some questions chain twice. The volume rate gives the rate of the length, and that rate then gives the rate of the surface area: $\\frac{\\mathrm{d}S}{\\mathrm{d}t} = \\frac{\\mathrm{d}S}{\\mathrm{d}x} \\times \\frac{\\mathrm{d}x}{\\mathrm{d}t}$."
+        },
+        {
+          "type": "check",
+          "id": "check-cuboid-surface",
+          "prompt": "A cuboid has a square base of side $x$ cm and height $3x$ cm. It keeps this shape while its volume increases at a constant $0.9\\text{ cm}^3\\text{ s}^{-1}$. Find the rate of increase of its total surface area at the instant when its volume is $24\\text{ cm}^3$.",
+          "hint": "Find the rate of $x$ first, then use it in a second chain for the surface area.",
+          "options": [
+            {
+              "text": "$0.025\\text{ cm}^2\\text{ s}^{-1}$",
+              "correct": false
+            },
+            {
+              "text": "$1.2\\text{ cm}^2\\text{ s}^{-1}$",
+              "correct": false
+            },
+            {
+              "text": "$1.4\\text{ cm}^2\\text{ s}^{-1}$",
+              "correct": true
+            },
+            {
+              "text": "$50.4\\text{ cm}^2\\text{ s}^{-1}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "(diff(2*x**2 + 4*x*(3*x), x) * Rational(9, 10) / diff(3*x**3, x)).subs(x, Rational(24, 3)**Rational(1, 3))"
+          },
+          "explain": "$3x^3 = 24$ gives $x = 2$. $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 9x^2 = 36$, so $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = 0.9 \\div 36 = 0.025$. Two squares and four rectangles give $S = 2x^2 + 4(x)(3x) = 14x^2$, so $\\frac{\\mathrm{d}S}{\\mathrm{d}x} = 28x = 56$ and $\\frac{\\mathrm{d}S}{\\mathrm{d}t} = 56 \\times 0.025 = 1.4$. Stopping at $0.025$ gives the rate of $x$; $56 \\times 0.9 = 50.4$ skips $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$; leaving out the two square ends gives $S = 12x^2$ and $1.2$."
+        }
+      ]
+    },
+    {
+      "id": "increments",
+      "heading": "Small increments and approximations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Zoom in on a smooth curve and it looks almost straight. Near a point $P$, the curve and its [[tangent|tangent]] are very close. So the tangent's rise is a good estimate of the curve's rise over a short step."
+        },
+        {
+          "type": "figure",
+          "id": "14-7-tangent-increment",
+          "alt": "A curve rising more and more steeply, with a point P on it and the tangent at P drawn dashed. From P a horizontal step of length delta x reaches a point below Q, the point on the curve further along. Going up from there, the height to the tangent is labelled dy by dx times delta x, the tangent estimate. The full height up to Q on the curve is labelled delta y, the true change. The two heights differ by a small gap, which shrinks as delta x gets smaller.",
+          "caption": "The tangent's rise, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x$, is close to the true rise $\\delta y$ when $\\delta x$ is small."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:14.2}} you saw $\\frac{\\delta y}{\\delta x}$ get close to $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ as $\\delta x \\to 0$. Read it the other way round: for a small $\\delta x$, $\\delta y$ is close to $\\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x$."
+        },
+        {
+          "type": "definition",
+          "term": "small increment",
+          "statement": "A [[small-increment|small increment]] $\\delta x$ is a small change in $x$: positive for an increase, negative for a decrease. The change it causes in $y$ is approximately $\\delta y \\approx \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x$, with $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ worked out at the starting value of $x$.",
+          "plain": "The change in y is about the gradient at the start times the change in x."
+        },
+        {
+          "type": "formula",
+          "tex": "\\delta y \\approx \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x \\qquad (\\delta x \\text{ a small change in } x;\\ \\tfrac{\\mathrm{d}y}{\\mathrm{d}x} \\text{ at the starting } x)",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "It is an estimate, so write $\\approx$, not $=$. The smaller $\\delta x$ is, the better the estimate."
+        },
+        {
+          "type": "text",
+          "text": "1. Differentiate, and substitute the starting value of $x$ (not $x + h$)."
+        },
+        {
+          "type": "text",
+          "text": "2. Multiply by $\\delta x$. If $x$ increases from $a$ to $a + h$, then $\\delta x = h$; if it decreases to $a - h$, then $\\delta x = -h$."
+        },
+        {
+          "type": "text",
+          "text": "3. Write the answer as a multiple of $h$. For example, $\\delta y \\approx -5h$ means $y$ decreases by about $5h$."
+        },
+        {
+          "type": "example",
+          "id": "ex-increment-exact",
+          "question": "Variables $x$ and $y$ are connected by $y = (x^2 + 7)^{\\frac{3}{2}}$. When $x$ goes up from $3$ to $3 + h$, where $h$ is small, $y$ changes by $\\delta y$. Use [[differentiation|differentiation]] to estimate $\\delta y$ in terms of $h$.",
+          "steps": [
+            "Chain rule: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{3}{2}(x^2 + 7)^{\\frac{1}{2}} \\times 2x = 3x\\sqrt{x^2 + 7}$.",
+            "At the starting value $x = 3$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 9\\sqrt{16} = 36$.",
+            "The change in $x$ is $\\delta x = h$.",
+            "$\\delta y \\approx \\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x = 36h$, so $y$ increases by about $36h$."
+          ],
+          "answer": "$\\delta y \\approx 36h$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-increment-quotient",
+          "prompt": "Given that $y = \\frac{6x}{x^2 + 2}$, $x$ goes down from $2$ to $2 - h$, with $h$ small. By differentiation, estimate the resulting change in $y$ in terms of $h$.",
+          "hint": "Use the quotient rule and the starting value of $x$. Then decide the sign of $\\delta x$.",
+          "options": [
+            {
+              "text": "$\\delta y \\approx -\\frac{1}{3}h$",
+              "correct": false
+            },
+            {
+              "text": "$\\delta y \\approx 2h$",
+              "correct": false
+            },
+            {
+              "text": "$\\delta y \\approx \\frac{1}{3}h$",
+              "correct": true
+            },
+            {
+              "text": "$\\delta y \\approx -2h$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{6(x^2 + 2) - 6x(2x)}{(x^2 + 2)^2} = \\frac{12 - 6x^2}{(x^2 + 2)^2}$, which is $\\frac{-12}{36} = -\\frac{1}{3}$ at $x = 2$. With $\\delta x = -h$, $\\delta y \\approx -\\frac{1}{3} \\times (-h) = \\frac{1}{3}h$. Using $\\delta x = +h$ gives $-\\frac{1}{3}h$; forgetting to square the denominator gives $2h$; $-2h$ uses $y = 2$ in place of the gradient."
+        },
+        {
+          "type": "example",
+          "id": "ex-increment-trig",
+          "question": "Given that $y = (2 + \\cos x)^3$, with $x$ in radians, $x$ goes up from $1.2$ by a small amount $h$. Estimate $\\delta y$ by differentiation, giving the coefficient of $h$ to 3 significant figures.",
+          "steps": [
+            "Set your calculator to radians.",
+            "Chain rule, with inside $2 + \\cos x$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3(2 + \\cos x)^2 \\times (-\\sin x) = -3\\sin x\\,(2 + \\cos x)^2$.",
+            "At $x = 1.2$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -3\\sin 1.2\\,(2 + \\cos 1.2)^2 = -15.604\\ldots$. Keep the full value.",
+            "$\\delta x = h$, so $\\delta y \\approx -15.604\\ldots \\times h$.",
+            "To 3 s.f. the coefficient is $-15.6$: the gradient is negative, so $y$ decreases by about $15.6h$."
+          ],
+          "answer": "$\\delta y \\approx -15.6h$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives a small change in $y$ and asks for the change in $x$. Rearrange: $\\delta x \\approx \\delta y \\div \\frac{\\mathrm{d}y}{\\mathrm{d}x}$. The gradient is still taken at the starting $x$, so turn a given $y$ into $x$ first."
+        },
+        {
+          "type": "example",
+          "id": "ex-increment-reverse",
+          "question": "Variables $x$ and $y$ are connected by $y = \\sqrt{3x + 7}$. Use differentiation to estimate the change in $x$ that makes $y$ increase from $5$ to $5.06$.",
+          "steps": [
+            "Find the starting $x$: $\\sqrt{3x + 7} = 5$ gives $3x + 7 = 25$, so $x = 6$.",
+            "Differentiate: $y = (3x + 7)^{\\frac{1}{2}}$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(3x + 7)^{-\\frac{1}{2}} \\times 3 = \\frac{3}{2\\sqrt{3x + 7}}$.",
+            "At $x = 6$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{3}{2 \\times 5} = \\frac{3}{10}$.",
+            "Here $\\delta y = 0.06$, so $\\delta x \\approx \\delta y \\div \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0.06 \\times \\frac{10}{3} = 0.2$.",
+            "So $x$ increases by about $0.2$, from $6$ to about $6.2$."
+          ],
+          "answer": "$\\delta x \\approx 0.2$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The same step estimates a value: new $y \\approx$ old $y + \\delta y$. Start from a value you can work out exactly, then add one tangent step."
+        },
+        {
+          "type": "check",
+          "id": "check-estimate",
+          "prompt": "Given that $y = x^3 - 5x$, use differentiation to estimate the value of $y$ when $x = 2.02$.",
+          "hint": "Work out $y$ and the gradient at $x = 2$ first.",
+          "options": [
+            {
+              "text": "$0.14$",
+              "correct": false
+            },
+            {
+              "text": "$-1.86$",
+              "correct": true
+            },
+            {
+              "text": "$-2.14$",
+              "correct": false
+            },
+            {
+              "text": "$-1.76$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "(x**3 - 5*x).subs(x, 2) + diff(x**3 - 5*x, x).subs(x, 2) * Rational(2, 100)"
+          },
+          "explain": "At $x = 2$, $y = 8 - 10 = -2$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 5 = 7$. So $\\delta y \\approx 7 \\times 0.02 = 0.14$ and $y \\approx -2 + 0.14 = -1.86$. The option $0.14$ is only the change; $-2.14$ subtracts it; $-1.76$ comes from differentiating $x^3 - 5x$ as $3x^2$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A rate of change with respect to time is the derivative with respect to $t$: positive when the quantity is increasing, negative when it is decreasing. Give its units, such as $\\text{cm}^3\\text{ s}^{-1}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Reverse rate: $\\frac{\\mathrm{d}x}{\\mathrm{d}t} = \\frac{\\mathrm{d}y}{\\mathrm{d}t} \\div \\frac{\\mathrm{d}y}{\\mathrm{d}x}$, with $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ worked out at the instant (where it is not $0$).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Shapes: write the volume or area in one variable (similar triangles if the shape keeps its proportions), differentiate, and turn any given volume or area into that variable before you substitute.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Small increments: $\\delta x = h$ when $x$ increases by $h$, and $\\delta x = -h$ when it decreases by $h$. Work out $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at the starting $x$, never at $x + h$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Reverse increment: $\\delta x \\approx \\delta y \\div \\frac{\\mathrm{d}y}{\\mathrm{d}x}$, at the starting $x$. To estimate a value near a known point, new $y \\approx$ old $y + \\delta y$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Any rate or increment involving $\\sin$, $\\cos$ or $\\tan$ needs $x$ in radians: set your calculator to radians.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing by the wrong derivative. Write the full chain, such as $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = \\frac{\\mathrm{d}V}{\\mathrm{d}h} \\times \\frac{\\mathrm{d}h}{\\mathrm{d}t}$, put in the two values you know, then solve for the third.",
+    "Substituting a given volume into the derivative as if it were the length. Solve the volume formula for the length first, then put that length into the derivative.",
+    "Losing the sign of a decrease. \"Decreasing at $2$ units per second\" is a rate of $-2$, and \"$x$ decreases from $a$ to $a - h$\" means $\\delta x = -h$.",
+    "Leaving out the chain rule's inner factor: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(x^2 + 5) = \\frac{2x}{x^2 + 5}$, not $\\frac{1}{x^2 + 5}$. Every later number inherits the slip.",
+    "Working out $y$ at $x$ and at $x + h$ and subtracting. When the question says use differentiation, the method is $\\frac{\\mathrm{d}y}{\\mathrm{d}x} \\times \\delta x$.",
+    "Using degrees for a trig function. Calculus with $\\sin$, $\\cos$ and $\\tan$ needs radians."
+  ],
+  "examTips": [
+    "When a question says \"use differentiation\" or \"use calculus\", the marks are for the method: show $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, its value at the starting point, and the multiplication by $h$ or by the rate.",
+    "**Show that** a volume formula holds: start from the shape (similar triangles and the formula for its volume) and write every step until you reach the given expression.",
+    "An approximate change in terms of $h$ is a multiple of $h$, such as $\\delta y \\approx -2.4h$; write $\\approx$, not $=$. On Paper 1 leave the coefficient exact (fractions, surds, $\\ln$); on Paper 2 give it to 3 significant figures unless told otherwise.",
+    "Give units with every rate, such as $\\text{cm s}^{-1}$ for a length. If the question asks whether a quantity is increasing or decreasing, **state** it from the sign."
+  ],
+  "readingMinutes": 23
+}

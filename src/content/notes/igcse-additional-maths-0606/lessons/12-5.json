@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "12.5",
+  "slug": "convergence-and-infinite-geometric-sums",
+  "title": "Convergence and infinite geometric sums",
+  "level": "0606",
+  "topic": 12,
+  "summary": "When the [[common-ratio|common ratio]] $r$ of a [[geometric-progression|geometric progression]] lies between $-1$ and $1$, adding more and more terms brings the total closer and closer to one fixed number: the [[sum-to-infinity|sum to infinity]], $\\frac{a}{1 - r}$. When $r \\leqslant -1$ or $r \\geqslant 1$ there is no sum to infinity. Exam questions ask you to explain which case applies, to work backwards from a sum to infinity, and to find which values of an unknown in $r$ give one.",
+  "goals": [
+    {
+      "text": "Explain why the sums of a geometric progression with $-1 < r < 1$ settle on a fixed number, and find it with $S_\\infty = \\frac{a}{1 - r}$.",
+      "bullets": [
+        "12.5-s1"
+      ]
+    },
+    {
+      "text": "Explain whether a particular geometric progression has a sum to infinity, using the value of its common ratio.",
+      "bullets": [
+        "12.5-n1"
+      ]
+    },
+    {
+      "text": "Work backwards from a sum to infinity to find the common ratio or the first term, including in a context.",
+      "bullets": [
+        "12.5-s1"
+      ]
+    },
+    {
+      "text": "Find the values of an unknown in the common ratio, such as $x$ or $\\theta$, for which the sum to infinity exists.",
+      "bullets": [
+        "12.5-s1",
+        "12.5-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.3",
+    "12.3",
+    "12.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sum to infinity",
+    "infinite geometric series",
+    "when does a geometric series converge",
+    "convergent geometric progression",
+    "condition |r| < 1",
+    "explain why the sum to infinity exists"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ratio",
+      "prompt": "What is the common ratio of the geometric progression $45, -30, 20, \\ldots$?",
+      "hint": "Divide a term by the term before it.",
+      "options": [
+        {
+          "text": "$-\\frac{2}{3}$",
+          "correct": true
+        },
+        {
+          "text": "$-\\frac{3}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{2}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$-15$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "S(-30)/45"
+      },
+      "explain": "$-30 \\div 45 = -\\frac{2}{3}$, and $20 \\div (-30) = -\\frac{2}{3}$ too. $-\\frac{3}{2}$ divides the wrong way round, and $-15$ is the difference $-30 - 45$, which belongs to an arithmetic progression. Revise it in {{lesson:12.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-gp-sum",
+      "prompt": "The sequence $3, 6, 12, \\ldots$ is a geometric progression. Add up its first 6 terms, giving an exact integer.",
+      "hint": "Use $S_n = \\frac{a(1 - r^n)}{1 - r}$ with $a = 3$ and $r = 2$.",
+      "answer": {
+        "value": 189,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*(1 - 2**6)/(1 - 2)",
+        "dp": 0
+      },
+      "explain": "$S_6 = \\frac{3(1 - 2^6)}{1 - 2} = \\frac{3 \\times (-63)}{-1} = 189$. The 6th term alone is $3 \\times 2^5 = 96$. Revise it in {{lesson:12.4}}."
+    },
+    {
+      "type": "check",
+      "id": "before-exp",
+      "prompt": "Solve $\\mathrm{e}^{2x} = 9$, giving the exact value of $x$.",
+      "hint": "Take natural logarithms of both sides first.",
+      "options": [
+        {
+          "text": "$\\ln 3$",
+          "correct": true
+        },
+        {
+          "text": "$\\ln 9$",
+          "correct": false
+        },
+        {
+          "text": "$\\ln 4.5$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "solveset(Eq(exp(2*x), 9), x, S.Reals).args[0]"
+      },
+      "explain": "$2x = \\ln 9$, so $x = \\frac{1}{2}\\ln 9 = \\ln 9^{\\frac{1}{2}} = \\ln 3$. $\\ln 9$ forgets to halve, and $\\ln 4.5$ halves the $9$ before taking logarithms. Revise it in {{lesson:6.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "limit",
+      "heading": "Adding for ever: when the total settles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Add the terms of $6, 3, 1.5, 0.75, \\ldots$ one at a time. The running totals are $6$, $9$, $10.5$, $11.25$, $11.625$, … Each new term fills half of the gap that is left up to $12$."
+        },
+        {
+          "type": "text",
+          "text": "So however many terms you add, the total never passes $12$, but it gets as close to $12$ as you like. We say the progression has a sum to infinity of $12$."
+        },
+        {
+          "type": "figure",
+          "id": "12-5-partial-sums",
+          "alt": "Partial sums S n plotted against n for n from 1 to 8. For 6, 3, 1.5, and so on (r = 1/2) the sums 6, 9, 10.5, 11.25 and so on rise towards the dashed line S = 12. For 6, −3, 1.5, and so on (r = −1/2) the sums 6, 3, 4.5, 3.75 and so on swing above and below the dashed line S = 4, getting closer each time.",
+          "caption": "With $r = \\frac{1}{2}$ the totals climb towards $12$; with $r = -\\frac{1}{2}$ they swing either side of $4$ and close in."
+        },
+        {
+          "type": "text",
+          "text": "Why does this happen? In $S_n = \\frac{a(1 - r^n)}{1 - r}$, only $r^n$ changes as $n$ grows. When $-1 < r < 1$, $r^n$ shrinks towards $0$: $\\left(\\frac{1}{2}\\right)^{10} \\approx 0.001$. So $S_n$ gets closer and closer to $\\frac{a(1 - 0)}{1 - r}$."
+        },
+        {
+          "type": "definition",
+          "term": "sum to infinity",
+          "statement": "For a geometric progression with first term $a$ and common ratio $r$ where $-1 < r < 1$, the sum to infinity $S_\\infty$ is the number that $S_n$ gets closer and closer to as $n$ increases.",
+          "plain": "The total that the running sums get closer and closer to as you add more and more terms."
+        },
+        {
+          "type": "formula",
+          "tag": "booklet",
+          "bookletId": "sum-to-infinity",
+          "cheatSheet": true,
+          "tex": "S_\\infty = \\frac{a}{1 - r} \\qquad (|r| < 1;\\ a \\text{ first term, } r \\text{ common ratio})"
+        },
+        {
+          "type": "text",
+          "text": "This formula is on the List of formulas. The condition $|r| < 1$ beside it means $-1 < r < 1$. A progression whose sums settle like this is [[convergent|convergent]]."
+        },
+        {
+          "type": "text",
+          "text": "Check the formula on the picture: $\\frac{6}{1 - \\frac{1}{2}} = 12$ and $\\frac{6}{1 - \\left(-\\frac{1}{2}\\right)} = \\frac{6}{1.5} = 4$."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-sum",
+          "question": "A geometric progression begins $50, -20, 8, \\ldots$ Give a reason why a sum to infinity exists here, then find its exact value.",
+          "steps": [
+            "Find the common ratio from two pairs of terms: $-20 \\div 50 = -\\frac{2}{5}$ and $8 \\div (-20) = -\\frac{2}{5}$. So $r = -\\frac{2}{5}$.",
+            "Compare its size with $1$: $|r| = \\frac{2}{5}$, and $\\frac{2}{5} < 1$. So the sum to infinity exists.",
+            "Substitute $a = 50$ and $r = -\\frac{2}{5}$, keeping the bracket: $S_\\infty = \\frac{50}{1 - \\left(-\\frac{2}{5}\\right)} = \\frac{50}{\\frac{7}{5}}$.",
+            "Dividing by $\\frac{7}{5}$ is multiplying by $\\frac{5}{7}$: $S_\\infty = \\frac{250}{7}$.",
+            "Sense check: the terms alternate in sign, so the total should sit below the first term, $50$. It does: $\\frac{250}{7} \\approx 35.7$."
+          ],
+          "answer": "$r = -\\frac{2}{5}$, so $\\lvert r \\rvert = \\frac{2}{5} < 1$ and the sum to infinity exists; $S_\\infty = \\frac{250}{7}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Losing the sign of a negative ratio. $1 - \\left(-\\frac{2}{5}\\right) = \\frac{7}{5}$, not $\\frac{3}{5}$; the slip gives $\\frac{250}{3}$, which is bigger than the first term."
+        },
+        {
+          "type": "check",
+          "id": "check-from-two-terms",
+          "prompt": "The 2nd and 3rd terms of a geometric progression are $12$ and $8$. Find its sum to infinity, as an exact integer.",
+          "hint": "Find the common ratio, then go back one term to get the first term before using the formula.",
+          "answer": {
+            "value": 54,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(S(12)/(S(8)/12))/(1 - S(8)/12)",
+            "dp": 0
+          },
+          "explain": "$r = \\frac{8}{12} = \\frac{2}{3}$, so $a = 12 \\div \\frac{2}{3} = 18$ and $S_\\infty = \\frac{18}{1 - \\frac{2}{3}} = 54$. Using the 2nd term, $12$, as $a$ gives $\\frac{12}{\\frac{1}{3}} = 36$, which leaves out the first term, $18$."
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "heading": "Does it have a sum to infinity?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When $r \\geqslant 1$ or $r \\leqslant -1$, $r^n$ does not shrink, so the sums never settle. Such a progression is [[divergent|divergent]] and has no sum to infinity."
+        },
+        {
+          "type": "result",
+          "statement": "A geometric progression has a sum to infinity exactly when its common ratio satisfies $-1 < r < 1$. If $r \\leqslant -1$ or $r \\geqslant 1$, it has none.",
+          "why": "$S_n = \\frac{a(1 - r^n)}{1 - r}$ settles only when $r^n$ approaches a fixed value, which for $r \\neq 1$ needs $r^n \\to 0$, so $|r| < 1$. With $r = 1$, $S_n = na$ keeps growing; with $r = -1$, $S_n$ jumps between $a$ and $0$."
+        },
+        {
+          "type": "text",
+          "text": "So to explain whether a given progression has a sum to infinity, write three things:"
+        },
+        {
+          "type": "text",
+          "text": "1. Find $r$: divide a term by the term before it (check two pairs)."
+        },
+        {
+          "type": "text",
+          "text": "2. State $|r|$ and compare it with $1$."
+        },
+        {
+          "type": "text",
+          "text": "3. Conclude in words: “so the sum to infinity exists” or “so there is no sum to infinity”."
+        },
+        {
+          "type": "example",
+          "id": "ex-no-sum",
+          "question": "A geometric progression begins $9, -12, 16, \\ldots$ Explain whether it has a sum to infinity.",
+          "steps": [
+            "Find $r$ from two pairs: $-12 \\div 9 = -\\frac{4}{3}$ and $16 \\div (-12) = -\\frac{4}{3}$. So $r = -\\frac{4}{3}$.",
+            "Compare its size with $1$: $|r| = \\frac{4}{3}$, and $\\frac{4}{3} > 1$.",
+            "So the terms grow in size: the totals are $9$, $-3$, $13$, $-\\frac{25}{3}$, … and swing further out each time. They never settle.",
+            "Conclude: there is no sum to infinity."
+          ],
+          "answer": "$r = -\\frac{4}{3}$, so $\\lvert r \\rvert = \\frac{4}{3} > 1$ and the progression has no sum to infinity",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting $r = -\\frac{4}{3}$ into $\\frac{a}{1 - r}$ anyway. It gives $\\frac{27}{7}$, a number with no meaning: always test $|r| < 1$ before using the formula."
+        },
+        {
+          "type": "check",
+          "id": "check-which-converges",
+          "prompt": "Which of these geometric progressions has a sum to infinity?",
+          "hint": "Work out the common ratio of each one before deciding.",
+          "options": [
+            {
+              "text": "$\\frac{1}{4}, -\\frac{1}{2}, 1, \\ldots$",
+              "correct": false
+            },
+            {
+              "text": "$6, -6, 6, \\ldots$",
+              "correct": false
+            },
+            {
+              "text": "$5, -4, \\frac{16}{5}, \\ldots$",
+              "correct": true
+            },
+            {
+              "text": "$2, 3, \\frac{9}{2}, \\ldots$",
+              "correct": false
+            }
+          ],
+          "explain": "$r = -\\frac{4}{5}$ and $\\frac{4}{5} < 1$, so it converges. Small first terms don't help $\\frac{1}{4}, -\\frac{1}{2}, 1$: its $r = -2$, so the terms double in size. $6, -6, 6$ has $r = -1$; its totals jump between $6$ and $0$. $2, 3, \\frac{9}{2}$ has $r = \\frac{3}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "backwards",
+      "heading": "Working backwards from a sum to infinity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some questions give $S_\\infty$ and ask for $r$ or $a$. Write each fact as an equation, then solve. Keep every value of $r$ that satisfies $-1 < r < 1$, unless the question rules one out."
+        },
+        {
+          "type": "text",
+          "text": "A useful fact: once $n$ terms are added, the terms that are left add up to $S_\\infty - S_n$. The example shows it in a neat form."
+        },
+        {
+          "type": "example",
+          "id": "ex-remainder",
+          "question": "Let $a$ be the first term and $r$ the common ratio of a geometric progression, with $-1 < r < 1$. (a) Show that $S_\\infty - S_n = r^n S_\\infty$. (b) Another geometric progression has $S_\\infty = 45$, and all its terms after the 4th term add up to $\\frac{5}{9}$. Find the possible values of $r$ and of $a$.",
+          "steps": [
+            "(a) Write both sums with the same denominator: $S_\\infty - S_n = \\frac{a}{1 - r} - \\frac{a(1 - r^n)}{1 - r}$.",
+            "Combine and expand the top: $\\frac{a - a + ar^n}{1 - r} = \\frac{ar^n}{1 - r}$.",
+            "Take out $r^n$: $\\frac{ar^n}{1 - r} = r^n \\times \\frac{a}{1 - r} = r^n S_\\infty$, as required.",
+            "(b) The terms after the 4th add up to $S_\\infty - S_4$, so by part (a), $r^4 \\times 45 = \\frac{5}{9}$.",
+            "Divide by $45$: $r^4 = \\frac{5}{405} = \\frac{1}{81}$, so $r^2 = \\frac{1}{9}$ (as $r^2$ can't be negative) and $r = \\pm\\frac{1}{3}$. Both satisfy $-1 < r < 1$, so keep both.",
+            "Find $a$ from $\\frac{a}{1 - r} = 45$, so $a = 45(1 - r)$. For $r = \\frac{1}{3}$: $a = 45 \\times \\frac{2}{3} = 30$. For $r = -\\frac{1}{3}$: $a = 45 \\times \\frac{4}{3} = 60$."
+          ],
+          "answer": "(a) $S_\\infty - S_n = r^n S_\\infty$ (b) $r = \\frac{1}{3}, a = 30 \\text{ or } r = -\\frac{1}{3}, a = 60$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “show that”, the result is given, so all the marks are for the working. Start from the formulas for $S_\\infty$ and $S_n$ and reach the given line; never start from the result."
+        },
+        {
+          "type": "check",
+          "id": "check-four-times",
+          "prompt": "For a certain geometric progression, $S_\\infty$ equals 4 times the second term. Find the common ratio.",
+          "hint": "Write the second term as $ar$ and set up one equation, then cancel $a$.",
+          "options": [
+            {
+              "text": "$\\frac{3}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{5}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(1/(1 - r), 4*r), r)[0]"
+          },
+          "explain": "$\\frac{a}{1 - r} = 4ar$ gives $1 = 4r(1 - r)$, so $4r^2 - 4r + 1 = 0$, $(2r - 1)^2 = 0$ and $r = \\frac{1}{2}$. Using the first term, $\\frac{a}{1 - r} = 4a$, gives $\\frac{3}{4}$. A sign slip, $4r^2 + 4r + 1 = 0$, gives $-\\frac{1}{2}$. Writing $S_\\infty$ as $a(1 - r)$ gives $1 - r = 4r$, so $\\frac{1}{5}$."
+        },
+        {
+          "type": "text",
+          "text": "Sums to infinity also model things that repeat with a fixed fraction lost each time, such as a ball bouncing."
+        },
+        {
+          "type": "example",
+          "id": "ex-ball",
+          "question": "A ball is dropped from a height of $5$ m onto level ground. After each bounce it rises to $\\frac{2}{3}$ of the height it last fell from. Assume it bounces in this way for ever. Find the total distance it travels.",
+          "steps": [
+            "Sketch the motion: it falls $5$ m, then each bounce is a rise and a fall of the same height.",
+            "The rise heights are $\\frac{2}{3} \\times 5 = \\frac{10}{3}$, then $\\frac{20}{9}$, and so on: a geometric progression with $a = \\frac{10}{3}$ and $r = \\frac{2}{3}$.",
+            "Since $|r| < 1$, the rises add up to $\\frac{\\frac{10}{3}}{1 - \\frac{2}{3}} = \\frac{10}{3} \\times 3 = 10$ m.",
+            "Each rise is matched by a fall, so the bounces add $2 \\times 10 = 20$ m.",
+            "Add the first drop: $5 + 20 = 25$ m."
+          ],
+          "answer": "$\\text{total distance} = 25\\text{ m}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "5 + 2*(5*S(2)/3)/(1 - S(2)/3)",
+            "unit": "m"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Working out $\\frac{5}{1 - \\frac{2}{3}} = 15$ m for the ball. That counts each bounce height once; the ball goes up and down, so double every term after the first drop."
+        },
+        {
+          "type": "check",
+          "id": "check-ball-height",
+          "prompt": "A ball is dropped from a height of $h$ m. After each bounce it rises to $\\frac{3}{5}$ of the height it last fell from, and it bounces in this way for ever. The total distance it travels is $32$ m. Find $h$, as an exact integer.",
+          "hint": "Write the total as the first drop plus twice the sum of the rises, in terms of h.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(h + 2*(h*S(3)/5)/(1 - S(3)/5), 32), h)[0]",
+            "dp": 0
+          },
+          "explain": "The rises add up to $\\frac{\\frac{3}{5}h}{\\frac{2}{5}} = \\frac{3}{2}h$, so the total is $h + 2 \\times \\frac{3}{2}h = 4h = 32$ and $h = 8$. Counting each bounce once, $\\frac{h}{1 - \\frac{3}{5}} = 32$, gives $12.8$."
+        },
+        {
+          "type": "check",
+          "id": "check-least-jumps",
+          "prompt": "A frog jumps forwards along a straight line. Its first jump is $80$ cm, and each jump after that is $\\frac{3}{4}$ of the length of the one before. Find the least number of jumps after which the frog is more than $300$ cm from its start. Give an exact whole number (calculator allowed).",
+          "hint": "Write the distance still to go, $S_\\infty - S_n$, in terms of $n$, then solve the inequality with logarithms.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(log(1 - S(300)/(80/(1 - S(3)/4)))/log(S(3)/4))",
+            "dp": 0
+          },
+          "explain": "$S_\\infty = \\frac{80}{1 - \\frac{3}{4}} = 320$, so the frog needs $S_\\infty - S_n = 320\\left(\\frac{3}{4}\\right)^n < 20$, that is $\\left(\\frac{3}{4}\\right)^n < \\frac{1}{16}$. Then $n\\ln\\frac{3}{4} < \\ln\\frac{1}{16}$, and dividing by the negative $\\ln\\frac{3}{4}$ flips the sign: $n > 9.64$, so $10$ jumps ($S_{10} \\approx 302$). Rounding down to $9$ fails: $S_9 \\approx 296$."
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "heading": "When the ratio contains an unknown",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If $r$ contains $x$ or $\\theta$, a sum to infinity exists only for some values. Solve $-1 < r < 1$ for the unknown. Both inequalities are strict: where $r = 1$ or $r = -1$ there is no sum."
+        },
+        {
+          "type": "text",
+          "text": "Often one half of $-1 < r < 1$ is true for every value, because $r$ can never be negative or never be large. Say so, then solve the other half."
+        },
+        {
+          "type": "example",
+          "id": "ex-exp-ratio",
+          "question": "A geometric progression begins $4, \\mathrm{e}^x, \\frac{1}{4}\\mathrm{e}^{2x}, \\ldots$ (a) Find the values of $x$ for which the progression has a sum to infinity. (b) The sum to infinity is $6$. Find $x$ exactly.",
+          "steps": [
+            "(a) Find $r$: $\\mathrm{e}^x \\div 4 = \\frac{\\mathrm{e}^x}{4}$, and $\\frac{1}{4}\\mathrm{e}^{2x} \\div \\mathrm{e}^x = \\frac{\\mathrm{e}^x}{4}$. So $r = \\frac{\\mathrm{e}^x}{4}$.",
+            "Need $-1 < \\frac{\\mathrm{e}^x}{4} < 1$. Since $\\mathrm{e}^x > 0$ for every $x$, the left half always holds.",
+            "Solve the right half: $\\mathrm{e}^x < 4$. Taking $\\ln$ keeps the direction, because $\\ln$ is increasing: $x < \\ln 4$.",
+            "(b) Set up $\\frac{4}{1 - \\frac{\\mathrm{e}^x}{4}} = 6$, so $1 - \\frac{\\mathrm{e}^x}{4} = \\frac{4}{6} = \\frac{2}{3}$.",
+            "So $\\frac{\\mathrm{e}^x}{4} = \\frac{1}{3}$, $\\mathrm{e}^x = \\frac{4}{3}$ and $x = \\ln\\frac{4}{3}$.",
+            "Check it is allowed: $\\frac{4}{3} < 4$, so $\\ln\\frac{4}{3} < \\ln 4$. On Paper 2 you could be asked for this to 3 s.f.: $x \\approx 0.288$."
+          ],
+          "answer": "(a) $x < \\ln 4$ (b) $x = \\ln\\frac{4}{3}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "With a trigonometric ratio, solve for the trig function first, then use its graph over the stated interval ({{lesson:10.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-cos-ratio",
+          "question": "A geometric progression starts with $4$, then $3 + 2\\cos\\theta$, where $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$. Find the values of $\\theta$ for which the progression has a sum to infinity.",
+          "steps": [
+            "Find $r$: second term $\\div$ first term, so $r = \\frac{3 + 2\\cos\\theta}{4}$.",
+            "Need $-1 < \\frac{3 + 2\\cos\\theta}{4} < 1$. Multiply through by $4$: $-4 < 3 + 2\\cos\\theta < 4$.",
+            "Subtract $3$, then divide by $2$: $-\\frac{7}{2} < \\cos\\theta < \\frac{1}{2}$.",
+            "The left half always holds, because $\\cos\\theta \\geqslant -1$. So the condition is $\\cos\\theta < \\frac{1}{2}$.",
+            "$\\cos\\theta = \\frac{1}{2}$ at $\\theta = 60^\\circ$ and $\\theta = 360^\\circ - 60^\\circ = 300^\\circ$. The graph of $\\cos\\theta$ is below $\\frac{1}{2}$ between them.",
+            "At $60^\\circ$ and $300^\\circ$ themselves $r = 1$, so they are excluded."
+          ],
+          "answer": "$60^{\\circ} < \\theta < 300^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "12-5-cos-below-half",
+          "alt": "The graph of y = cos θ for θ from 0° to 360°, with the dashed horizontal line y = 1/2. The line meets the curve at θ = 60° and θ = 300°. Between these the curve is below the line, so cos θ is less than 1/2 for 60° < θ < 300°; that stretch is drawn thicker.",
+          "caption": "$\\cos\\theta < \\frac{1}{2}$ on the thick part of the curve, $60^\\circ < \\theta < 300^\\circ$."
+        },
+        {
+          "type": "mistake",
+          "text": "Giving the part of the interval where $\\cos\\theta > \\frac{1}{2}$ ($0^\\circ \\leqslant \\theta < 60^\\circ$ and $300^\\circ < \\theta \\leqslant 360^\\circ$). Sketch the graph and pick the part where your inequality holds."
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-ratio",
+          "prompt": "A geometric progression begins $x, 2, \\frac{4}{x}, \\ldots$, where $x \\neq 0$. For which values of $x$ does it have a sum to infinity?",
+          "hint": "Find $r$, write $-1 < r < 1$, and test a value of $x$ in each region.",
+          "options": [
+            {
+              "text": "$-2 < x < 2$",
+              "correct": false
+            },
+            {
+              "text": "$x < -2 \\text{ or } x > 2$",
+              "correct": true
+            },
+            {
+              "text": "$x > 2$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant -2 \\text{ or } x \\geqslant 2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(Abs(2/x) < 1, x, S.Reals)"
+          },
+          "explain": "$r = \\frac{2}{x}$, and $\\left|\\frac{2}{x}\\right| < 1$ means $|x| > 2$: try $x = 4$ ($r = \\frac{1}{2}$) and $x = -4$ ($r = -\\frac{1}{2}$). $-2 < x < 2$ treats it like $|x| < 2$, but $x = 1$ gives $r = 2$. $x > 2$ misses the negative values. Including $x = \\pm 2$ gives $r = \\pm 1$, which has no sum."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A geometric progression with common ratio $r$ has a sum to infinity only when $-1 < r < 1$ (that is, $|r| < 1$). If $r \\leqslant -1$ or $r \\geqslant 1$ it has none, and $\\frac{a}{1 - r}$ gives a meaningless number."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To explain whether a geometric progression has a sum to infinity: find $r$ (a term divided by the term before it), state $|r|$ and compare it with $1$, then conclude in words."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When the common ratio $r$ contains an unknown, solve $-1 < r < 1$ for it. Both inequalities are strict, so values that make $r = 1$ or $r = -1$ are excluded."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a geometric progression with first term $a$ and common ratio $r$, where $-1 < r < 1$, the terms after the $n$th add up to $S_\\infty - S_n = r^n S_\\infty$, with $S_\\infty = \\frac{a}{1 - r}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A ball dropped from height $h$ that always rises to a fraction $r$ ($0 < r < 1$) of the height it last fell from, and bounces for ever, travels $h + \\frac{2hr}{1 - r}$ in total: one drop, then a rise and a fall for each bounce."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using $\\frac{a}{1 - r}$ without checking $r$. With $|r| \\geqslant 1$ it still gives a number, but the progression has no sum to infinity.",
+    "Keeping only the positive root when solving for $r$ from $r^2$ or $r^4$. Keep both signs unless the question rules one out, for example by saying all the terms are positive.",
+    "Including the end values when $r$ contains an unknown. A sum to infinity needs $|r| < 1$, so write $<$, not $\\leqslant$.",
+    "Dropping the sign of a negative ratio: $1 - \\left(-\\frac{1}{2}\\right)$ is $\\frac{3}{2}$, not $\\frac{1}{2}$.",
+    "Taking the 2nd term as the first term $a$ when a question gives later terms. Find $r$ first, then work back to $a$."
+  ],
+  "examTips": [
+    "“Explain” whether a sum to infinity exists: give the value of $r$, compare $|r|$ with $1$, and write the conclusion in words. The value of $r$ is the reason, so “the terms get smaller” on its own doesn't show it.",
+    "“Find the values of $x$ (or $\\theta$)” for a sum to infinity: write the strict double inequality $-1 < r < 1$, say if one half always holds, and give the answer as an inequality or a set of intervals.",
+    "“Exact” means leave $\\ln$, surds and fractions in the answer, such as $x = \\ln\\frac{4}{3}$ or $S_\\infty = \\frac{250}{7}$, not a decimal."
+  ],
+  "readingMinutes": 21
+}

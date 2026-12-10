@@ -1,0 +1,84 @@
+{
+  "lines": [
+    {
+      "text": "'Choose', 'select' or 'in how many ways' → use the swap test, not the verb: if swapping two chosen items gives a new outcome (different roles, prizes or places in a code or number), count permutations of $r$ from $n$ different items, $n \\times (n - 1) \\times \\dots$ with $r$ factors; if it gives the same group, team or committee, count combinations, ${}^{n}\\mathrm{C}_{r}$ ({{lesson:11.1}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Given the number of ways to award a first, second and third prize, find the number of ways to choose 3 people in no order' (or the reverse) → divide the ordered count by $r!$ to get the unordered one, multiply by $r!$ to go back; you don't need $n$ ({{lesson:11.1}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Without a calculator, find ${}^{n}\\mathrm{P}_{r}$ or ${}^{n}\\mathrm{C}_{r}$' or 'simplify $\\frac{(n + 1)!}{(n - 1)!}$' → write the larger factorial as a product ending in the smaller, such as $(n + 1)! = (n + 1)\\,n\\,(n - 1)!$, and cancel; for ${}^{n}\\mathrm{C}_{r}$ with $r$ more than half of $n$, first use ${}^{n}\\mathrm{C}_{r} = {}^{n}\\mathrm{C}_{n - r}$; cancel the fraction before multiplying ({{lesson:11.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find $n$' (or $r$) from an equation in ${}^{n}\\mathrm{P}_{r}$ and ${}^{n}\\mathrm{C}_{r}$, or 'show that $n$ satisfies …, hence find $n$' → write each term with its factorial formula (the ${}^{n}\\mathrm{P}_{r}$ one is not on the List of formulas), cancel to short products such as ${}^{n}\\mathrm{P}_{3} = n(n - 1)(n - 2)$ and ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$, divide both sides by any factor they share, such as $n$ or $(n - 1)$ (never 0 here, as every top number is at least its lower number), and solve; keep only a whole number that makes every top number at least its lower number and fits any stated condition, and say why the other root is rejected ({{lesson:11.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find every $r$ for which ${}^{n}\\mathrm{C}_{a} = {}^{n}\\mathrm{C}_{b}$' (with $a$, $b$ in terms of $r$) → solve $a = b$ and $a + b = n$ separately, then keep each $r$ that makes both lower numbers whole numbers from 0 to $n$; for '${}^{n}\\mathrm{P}_{r}$ equals a given number', multiply $n \\times (n - 1) \\times \\dots$ one factor at a time until you reach it: $r$ is the number of factors ({{lesson:11.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'How many of these numbers are greater than 50 000', 'even', 'odd' or 'divisible by 5' (each digit used at most once) → draw a box for each place and fill the restricted ones first: the first digit for size, the last digit for even (0, 2, 4, 6, 8), odd (1, 3, 5, 7, 9) or divisible by 5 (0 or 5); then fill the other places in order from the digits left and multiply ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Even' or 'divisible by 5' when 0 is one of the digits, or when one digit could fill both the first and the last place → split into cases by the last digit (such as 'ends in 0' and 'ends in 2, 4, 6 or 8'); in each case the first digit can't be 0 or the digit at the end; count each case and add. For 'greater than 750 000', split by the first digit the same way: 7 with a second digit of 5 or more (not 7 again), or a larger first digit ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'How many codes contain the letter K' (all characters different, each used at most once) → choose K's place (one way for each place in the code), fill the other places in order from the remaining characters, and multiply; or take all codes minus those without K, ${}^{n}\\mathrm{P}_{r} - {}^{n - 1}\\mathrm{P}_{r}$, when $r < n$ ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Starts and ends with a symbol' or 'the first and last people are both women' → fill the two end places first (3 symbols give $3 \\times 2$ ways), then the middle places in order from the items left; for 'letters and numbers alternate', count each pattern (starting with a letter, starting with a number) the same way and add ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'These items must stand together' or 'each subject's books stay together' → glue each group into one block, arrange the blocks with any single items ($k$ things in a line give $k!$ orders), then multiply by $m!$ for the orders inside each block of $m$ ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'No two of the $m$ girls stand next to each other' → arrange the other $k$ people ($k!$), then put the $m$ girls in the $k + 1$ gaps, ends included, one per gap: ${}^{k+1}\\mathrm{P}_{m}$ ways (none if $m > k + 1$); multiply. 'Not all together' is a different question: total minus all together. For just two people kept apart, total minus the two together also works ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Must include A', 'must not include B' or 'A and B must not both be chosen' (choosing $r$ from $n$ people) → in: put A in and choose the other $r - 1$ from the other $n - 1$; out: choose all $r$ from the other $n - 1$; not both: ${}^{n}\\mathrm{C}_{r}$ minus the selections with both (put both in, choose $r - 2$ from the other $n - 2$) ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'The $k$ sisters must not be separated' in a selection → two cases, added: all $k$ in (choose $r - k$ from the other $n - k$, possible only when $r \\geqslant k$), or all $k$ out (choose $r$ from the other $n - k$, possible only when $r \\leqslant n - k$) ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Exactly 2 girls and 3 boys', 'at least 2 boys' or 'more women than men' → one split is a product, such as ${}^{g}\\mathrm{C}_{2} \\times {}^{b}\\mathrm{C}_{3}$ from $g$ girls and $b$ boys; for 'at least' or 'more than', list every allowed split and add, or take ${}^{n}\\mathrm{C}_{r}$ minus the banned splits when those are fewer; never put the required people in first and fill the rest freely, which counts some groups more than once ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Split 11 people into groups of 2, 4 and 5' (or into teams with different jobs) → choose the first group from everyone, the next from the people left, and so on, then multiply: ${}^{11}\\mathrm{C}_{2} \\times {}^{9}\\mathrm{C}_{4} \\times {}^{5}\\mathrm{C}_{5}$; this works when the groups differ in size or job ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'A club has $n$ boys and some girls … show that $n$ satisfies …, hence find $n$' → write each count in terms of $n$ (${}^{n}\\mathrm{C}_{1} = n$, ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$, ${}^{n}\\mathrm{C}_{3} = \\frac{n(n - 1)(n - 2)}{6}$), add separate cases and multiply stages, form the stated equation and show every step to the printed one; then keep only the whole-number root that fits every fact in the question ({{lesson:11.3}})",
+      "tag": "learn",
+      "level": "0606"
+    }
+  ]
+}

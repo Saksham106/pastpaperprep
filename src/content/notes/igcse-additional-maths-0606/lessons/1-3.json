@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.3",
+  "slug": "function-notation",
+  "title": "Function notation",
+  "level": "0606",
+  "topic": 1,
+  "summary": "[[function-notation|Function notation]] is the shorthand every [[function|function]] question is written in. $\\mathrm{f}(x)$ and $\\mathrm{f} : x \\mapsto \\ldots$ give the rule, $\\mathrm{f}^{-1}$ undoes it, $\\mathrm{fg}(x)$ applies g and then f, and [[f-squared-of-x|f squared]] applies f twice. Read each symbol correctly and the first line of your working follows.",
+  "goals": [
+    {
+      "text": "Read a function written as $\\mathrm{f}(x) = \\ldots$ or $\\mathrm{f} : x \\mapsto \\ldots$, with its [[domain|domain]], and work out $\\mathrm{f}(a)$ for a number or an expression.",
+      "bullets": [
+        "1.3-s1",
+        "1.3-n1"
+      ]
+    },
+    {
+      "text": "Use a given value such as $\\mathrm{f}(a) = b$ to find an unknown constant in the rule.",
+      "bullets": [
+        "1.3-s1"
+      ]
+    },
+    {
+      "text": "Read $\\mathrm{f}^{-1}(x)$ as the [[inverse-function|inverse function]], not $\\frac{1}{\\mathrm{f}(x)}$, and use $\\mathrm{f}^{-1}(b) = a$ to mean $\\mathrm{f}(a) = b$.",
+      "bullets": [
+        "1.3-s1",
+        "1.3-n1"
+      ]
+    },
+    {
+      "text": "Read $\\mathrm{fg}(x)$ as $\\mathrm{f}(\\mathrm{g}(x))$, with g applied first, and write it as an expression.",
+      "bullets": [
+        "1.3-s1",
+        "1.3-n1"
+      ]
+    },
+    {
+      "text": "Work out $\\mathrm{f}^2(x) = \\mathrm{f}(\\mathrm{f}(x))$, tell it apart from $[\\mathrm{f}(x)]^2$, and read $\\sin^2 x$ as $(\\sin x)^2$.",
+      "bullets": [
+        "1.3-n1",
+        "1.3-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "f(x) notation",
+    "f : x maps to",
+    "what does f squared of x mean",
+    "fg(x) meaning",
+    "f inverse notation",
+    "function notation additional maths"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-range-notation",
+      "prompt": "The function $\\mathrm{f}(x) = 5 - x^2$ is defined for all real $x$. Writing $y = \\mathrm{f}(x)$, which inequality gives its range?",
+      "hint": "Ask what the smallest value of $x^2$ is, and whether the end value is reached.",
+      "options": [
+        {
+          "text": "$y \\leqslant 5$",
+          "correct": true
+        },
+        {
+          "text": "$y \\geqslant 5$",
+          "correct": false
+        },
+        {
+          "text": "$y < 5$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "inequality",
+        "truth": "imageset(Lambda(x, 5 - x**2), S.Reals)",
+        "var": "y"
+      },
+      "explain": "$x^2 \\geqslant 0$, so $5 - x^2 \\leqslant 5$. $\\mathrm{f}(0) = 5$, so the end value is reached and the sign is $\\leqslant$. A range describes the outputs, so write it with $\\mathrm{f}(x)$ or $y$, never $x$. Revise it in {{lesson:1.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-many-one-quadratic",
+      "prompt": "The function $\\mathrm{g}(x) = x^2 - 4x$ is defined for $0 \\leqslant x \\leqslant 5$. Which word describes g?",
+      "hint": "Look for two inputs inside the domain that give the same output.",
+      "options": [
+        {
+          "text": "one-one",
+          "correct": false
+        },
+        {
+          "text": "many-one",
+          "correct": true
+        },
+        {
+          "text": "not a function",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "choice",
+        "truth": "many-one"
+      },
+      "explain": "Each $x$ gives one value of $x^2 - 4x$, so g is a function. But $\\mathrm{g}(0) = 0$ and $\\mathrm{g}(4) = 16 - 16 = 0$, and both inputs are in the domain, so g is many-one. Revise it in {{lesson:1.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "notation",
+      "heading": "Reading and using f(x)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[function|function]] is a rule that turns each input into one output. Cambridge writes the same rule in two ways: $\\mathrm{f}(x) = 2x^2 - 5$, or $\\mathrm{f} : x \\mapsto 2x^2 - 5$. Read the arrow $\\mapsto$ as \"maps to\"."
+        },
+        {
+          "type": "definition",
+          "term": "function notation",
+          "statement": "$\\mathrm{f}(x) = \\ldots$ and $\\mathrm{f} : x \\mapsto \\ldots$ define the same rule, named f. A condition written after the rule, such as \"for $x > 0$\", is its [[domain|domain]]. $\\mathrm{f}(a)$ is the output when the input is $a$.",
+          "plain": "f is the name of the machine, and $\\mathrm{f}(a)$ is what comes out when you put $a$ in."
+        },
+        {
+          "type": "text",
+          "text": "For example, $\\mathrm{f} : x \\mapsto \\lg x$, for $x > 0$, takes the logarithm to base 10. The domain $x > 0$ is there because $\\lg$ of zero or a negative number is not defined ({{lesson:1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "To find $\\mathrm{f}(a)$, replace every $x$ in the rule by $a$. Put brackets round what you put in, especially a negative number or an expression."
+        },
+        {
+          "type": "example",
+          "id": "ex-exact-value-e",
+          "question": "The function f is defined by $\\mathrm{f} : x \\mapsto 4\\mathrm{e}^{2x} - 1$ for all real $x$. Find the exact value of $\\mathrm{f}(\\ln 3)$.",
+          "steps": [
+            "Replace every $x$ by $\\ln 3$: $\\mathrm{f}(\\ln 3) = 4\\mathrm{e}^{2\\ln 3} - 1$.",
+            "Move the $2$ inside the logarithm: $2\\ln 3 = \\ln 3^2 = \\ln 9$.",
+            "$\\mathrm{e}^{x}$ and $\\ln x$ undo each other, so $\\mathrm{e}^{\\ln 9} = 9$.",
+            "So $\\mathrm{f}(\\ln 3) = 4(9) - 1 = 35$. No calculator is needed, so this works on Paper 1."
+          ],
+          "answer": "$\\mathrm{f}(\\ln 3) = 35$",
+          "verify": {
+            "kind": "exact",
+            "truth": "(4*exp(2*x) - 1).subs(x, log(3))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The input can be an expression. $\\mathrm{f}(x + 2)$ means: replace every $x$ in the rule by $(x + 2)$. It is not $\\mathrm{f}(x) + 2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-input-expression",
+          "question": "The function f is defined by $\\mathrm{f}(x) = x^2 - 3x$ for all real $x$. Show that $\\mathrm{f}(x + 2) = x^2 + x - 2$.",
+          "steps": [
+            "Replace every $x$ in the rule by $(x + 2)$, in brackets: $\\mathrm{f}(x + 2) = (x + 2)^2 - 3(x + 2)$.",
+            "Expand each bracket: $(x + 2)^2 = x^2 + 4x + 4$ and $-3(x + 2) = -3x - 6$.",
+            "Collect like terms: $x^2 + 4x + 4 - 3x - 6 = x^2 + x - 2$, as required.",
+            "Compare $\\mathrm{f}(x) + 2 = x^2 - 3x + 2$: a different expression, so the brackets matter."
+          ],
+          "answer": "$\\mathrm{f}(x + 2) = x^2 + x - 2$",
+          "verify": {
+            "kind": "expression",
+            "truth": "(x**2 - 3*x).subs(x, x + 2)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-input-3x",
+          "prompt": "The function g is defined by $\\mathrm{g}(x) = 2x^2 + 1$ for all real $x$. Which expression is $\\mathrm{g}(3x)$?",
+          "hint": "Replace every $x$ in the rule by $(3x)$, with the brackets.",
+          "options": [
+            {
+              "text": "$6x^2 + 1$",
+              "correct": false
+            },
+            {
+              "text": "$18x^2 + 1$",
+              "correct": true
+            },
+            {
+              "text": "$6x^2 + 3$",
+              "correct": false
+            },
+            {
+              "text": "$2x^2 + 4$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "(2*x**2 + 1).subs(x, 3*x)"
+          },
+          "explain": "$\\mathrm{g}(3x) = 2(3x)^2 + 1 = 2(9x^2) + 1 = 18x^2 + 1$. The tempting $6x^2 + 1$ squares the $x$ but not the $3$. $6x^2 + 3$ is $3\\mathrm{g}(x)$, and $2x^2 + 4$ is $\\mathrm{g}(x) + 3$."
+        },
+        {
+          "type": "check",
+          "id": "check-find-constant",
+          "prompt": "The function h is defined by $\\mathrm{h} : x \\mapsto a\\lg x + 3$ for $x > 0$, where $a$ is a constant. Given that $\\mathrm{h}(100) = 11$, find $a$, as an exact integer.",
+          "hint": "Write $\\mathrm{h}(100)$ using the rule, simplify the logarithm, then set it equal to $11$.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(a*log(100, 10) + 3, 11), a)[0]",
+            "dp": 0
+          },
+          "explain": "$\\lg 100 = 2$, because $10^2 = 100$. So $\\mathrm{h}(100) = 2a + 3 = 11$, giving $2a = 8$ and $a = 4$. Using $100$ in place of $\\lg 100$ gives $a = 0.08$."
+        }
+      ]
+    },
+    {
+      "id": "inverse-composite",
+      "heading": "Inverse and composite notation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\mathrm{f}^{-1}$ is the [[inverse-function|inverse function]] of f: it undoes f. It exists only when f is one-one ({{lesson:1.1}}). Finding a formula for it is in {{lesson:1.6}}; here you use the notation."
+        },
+        {
+          "type": "result",
+          "statement": "For a one-one function f, $\\mathrm{f}(a) = b$ means the same as $\\mathrm{f}^{-1}(b) = a$.",
+          "why": "f sends $a$ to $b$, so the function that undoes f sends $b$ back to $a$."
+        },
+        {
+          "type": "text",
+          "text": "The $-1$ is not a power. $\\mathrm{f}^{-1}(x)$ does not mean $\\frac{1}{\\mathrm{f}(x)}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-solve-inverse-equation",
+          "question": "The function f is defined by $\\mathrm{f}(x) = x^3 + x + 1$ for all real $x$. Given that f is one-one, solve the equation $\\mathrm{f}^{-1}(x) = 3$.",
+          "steps": [
+            "A formula for $\\mathrm{f}^{-1}$ would be hard to find here. You don't need one.",
+            "$\\mathrm{f}^{-1}(x) = 3$ means f sends $3$ to $x$, so $x = \\mathrm{f}(3)$.",
+            "Work it out: $\\mathrm{f}(3) = 3^3 + 3 + 1 = 27 + 3 + 1 = 31$.",
+            "Check: $\\mathrm{f}(3) = 31$, so $\\mathrm{f}^{-1}(31) = 3$, as the equation needs."
+          ],
+          "answer": "$x = 31$",
+          "verify": {
+            "kind": "exact",
+            "truth": "(x**3 + x + 1).subs(x, 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-find-constants-inverse",
+          "question": "The function f is defined by $\\mathrm{f}(x) = ax + b$ for all real $x$, where $a$ and $b$ are constants. Given that $\\mathrm{f}(2) = -1$ and $\\mathrm{f}^{-1}(14) = 5$, find the value of $a$ and the value of $b$.",
+          "steps": [
+            "Turn the inverse statement round: $\\mathrm{f}^{-1}(14) = 5$ means $\\mathrm{f}(5) = 14$.",
+            "Write each given value using the rule: $2a + b = -1$ and $5a + b = 14$.",
+            "Subtract the first equation from the second: $3a = 15$, so $a = 5$.",
+            "Substitute back: $2(5) + b = -1$, so $b = -11$.",
+            "Check: $\\mathrm{f}(x) = 5x - 11$ gives $\\mathrm{f}(2) = 10 - 11 = -1$ and $\\mathrm{f}(5) = 25 - 11 = 14$. Reading $\\mathrm{f}^{-1}(14) = 5$ as $\\mathrm{f}(14) = 5$ would give $12a = 6$, so $a = \\frac{1}{2}$: a different function."
+          ],
+          "answer": "$a = 5, \\; b = -11$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(a*2 + b, -1), Eq(a*5 + b, 14)], [a, b])"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-value",
+          "prompt": "The function g is defined by $\\mathrm{g}(x) = 3x + 6$ for all real $x$. What is the value of $\\mathrm{g}^{-1}(18)$?",
+          "hint": "Ask which input g sends to $18$.",
+          "options": [
+            {
+              "text": "$\\frac{1}{60}$",
+              "correct": false
+            },
+            {
+              "text": "$8$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": true
+            },
+            {
+              "text": "$60$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(3*x + 6, 18), x)[0]"
+          },
+          "explain": "$\\mathrm{g}^{-1}(18)$ is the input with $3x + 6 = 18$, so $3x = 12$ and $x = 4$. $\\frac{1}{60}$ reads it as $\\frac{1}{\\mathrm{g}(18)}$, $60$ is $\\mathrm{g}(18)$, and $8$ adds the $6$ instead of subtracting it."
+        },
+        {
+          "type": "text",
+          "text": "A [[composite-function|composite function]] applies one function and then another. $\\mathrm{fg}(x)$ means $\\mathrm{f}(\\mathrm{g}(x))$: work out $\\mathrm{g}(x)$ first, then put that output into f. The letter next to $x$ acts first."
+        },
+        {
+          "type": "figure",
+          "id": "1-3-fg-machine",
+          "alt": "A flow diagram for fg of x. The input x goes into a box labelled g first. Its output, g of x, then goes into a box labelled f. The final output is f of g of x, which is written fg of x. The letter nearest x acts first.",
+          "caption": "In $\\mathrm{fg}(x)$, g acts first."
+        },
+        {
+          "type": "example",
+          "id": "ex-composite-expression",
+          "question": "The functions f and g are defined for all real $x$ by $\\mathrm{f}(x) = 2\\mathrm{e}^{x}$ and $\\mathrm{g}(x) = 3x - 1$. Find $\\mathrm{fg}(x)$.",
+          "steps": [
+            "g acts first: $\\mathrm{g}(x) = 3x - 1$.",
+            "Put this into f: replace every $x$ in $2\\mathrm{e}^{x}$ by $(3x - 1)$.",
+            "So $\\mathrm{fg}(x) = \\mathrm{f}(3x - 1) = 2\\mathrm{e}^{3x - 1}$.",
+            "The other order is different: $\\mathrm{gf}(x) = \\mathrm{g}(2\\mathrm{e}^{x}) = 3(2\\mathrm{e}^{x}) - 1 = 6\\mathrm{e}^{x} - 1$. Solving equations with composites is in {{lesson:1.7}}."
+          ],
+          "answer": "$\\mathrm{fg}(x) = 2\\mathrm{e}^{3x - 1}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "(2*exp(x)).subs(x, 3*x - 1)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-composite-order",
+          "prompt": "The functions f and g are defined for all real $x$ by $\\mathrm{f}(x) = x^2 - 4$ and $\\mathrm{g}(x) = 2x + 5$. Which expression is $\\mathrm{gf}(x)$?",
+          "hint": "Find which function acts first, then substitute its whole output, in brackets, into the other.",
+          "options": [
+            {
+              "text": "$4x^2 + 20x + 21$",
+              "correct": false
+            },
+            {
+              "text": "$2x^2 + 1$",
+              "correct": false
+            },
+            {
+              "text": "$x^2 + 2x + 1$",
+              "correct": false
+            },
+            {
+              "text": "$2x^2 - 3$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "(2*x + 5).subs(x, x**2 - 4)"
+          },
+          "explain": "f acts first, so $\\mathrm{gf}(x) = 2(x^2 - 4) + 5 = 2x^2 - 8 + 5 = 2x^2 - 3$. The tempting $4x^2 + 20x + 21$ is $\\mathrm{fg}(x) = (2x + 5)^2 - 4$, the wrong order. $2x^2 + 1$ drops the bracket, and $x^2 + 2x + 1$ adds the two rules."
+        }
+      ]
+    },
+    {
+      "id": "f-squared",
+      "heading": "f²(x) means f(f(x))",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Apply f, then apply f again to the result. Cambridge writes this $\\mathrm{ff}(x)$ or $\\mathrm{f}^2(x)$. It is the composite $\\mathrm{fg}$ with g replaced by f itself."
+        },
+        {
+          "type": "definition",
+          "term": "f squared",
+          "statement": "$\\mathrm{f}^2(x) = \\mathrm{ff}(x) = \\mathrm{f}(\\mathrm{f}(x))$: f applied twice. It is not $[\\mathrm{f}(x)]^2$.",
+          "plain": "Put the output back into the same machine."
+        },
+        {
+          "type": "example",
+          "id": "ex-solve-f-squared",
+          "question": "The function f is defined by $\\mathrm{f}(x) = 4 - 3x$ for all real $x$. Solve the equation $\\mathrm{f}^2(x) = 19$.",
+          "steps": [
+            "Write $\\mathrm{f}^2(x) = \\mathrm{f}(\\mathrm{f}(x)) = \\mathrm{f}(4 - 3x)$.",
+            "Replace every $x$ in $4 - 3x$ by $(4 - 3x)$: $\\mathrm{f}^2(x) = 4 - 3(4 - 3x) = 4 - 12 + 9x = 9x - 8$.",
+            "Solve $9x - 8 = 19$: $9x = 27$, so $x = 3$.",
+            "Check: $\\mathrm{f}(3) = 4 - 9 = -5$, then $\\mathrm{f}(-5) = 4 + 15 = 19$.",
+            "Squaring instead would give $(4 - 3x)^2 = 19$, a different equation with surd roots."
+          ],
+          "answer": "$x = 3$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq((4 - 3*x).subs(x, 4 - 3*x), 19), x)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-f-squared-lg",
+          "prompt": "The function f is defined by $\\mathrm{f} : x \\mapsto \\lg x$ for $x > 0$. Find $\\mathrm{f}^2(10^{10})$.",
+          "hint": "Work out $\\mathrm{f}(10^{10})$ first, then put that output into f.",
+          "options": [
+            {
+              "text": "$100$",
+              "correct": false
+            },
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$20$",
+              "correct": false
+            },
+            {
+              "text": "$1$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "log(log(10**10, 10), 10)"
+          },
+          "explain": "$\\mathrm{f}(10^{10}) = \\lg 10^{10} = 10$, which is positive, so it is an allowed input. Then $\\mathrm{f}(10) = \\lg 10 = 1$. The tempting $100$ is $[\\mathrm{f}(10^{10})]^2$, $10$ stops after one step, and $20$ is $\\lg (10^{10})^2$."
+        },
+        {
+          "type": "text",
+          "text": "Trigonometric functions use a power differently. $\\sin^2 x$ means $(\\sin x)^2$, not $\\sin(\\sin x)$. So Cambridge never writes $\\mathrm{f}^2$ for a trigonometric function: the two meanings would clash."
+        },
+        {
+          "type": "text",
+          "text": "The $-1$ keeps its function meaning, though: $\\sin^{-1} x$ is the inverse of sine, not $\\frac{1}{\\sin x}$."
+        },
+        {
+          "type": "check",
+          "id": "check-sin-squared",
+          "prompt": "With the angle in radians ($\\frac{\\pi}{6}$ radians is $30^\\circ$), what is the exact value of $\\sin^2 \\frac{\\pi}{6}$?",
+          "hint": "Decide what the power $2$ applies to in trigonometric notation.",
+          "options": [
+            {
+              "text": "$\\sin \\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\sin \\frac{\\pi^2}{36}$",
+              "correct": false
+            },
+            {
+              "text": "$1$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "sin(pi/6)**2"
+          },
+          "explain": "$\\sin \\frac{\\pi}{6} = \\frac{1}{2}$, and $\\sin^2 \\frac{\\pi}{6} = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$. The tempting $\\sin \\frac{1}{2}$ applies sine twice, as $\\mathrm{f}^2$ would. $\\sin \\frac{\\pi^2}{36}$ squares the angle, and $1$ doubles instead of squaring."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\mathrm{f}(x) = \\ldots$ and $\\mathrm{f} : x \\mapsto \\ldots$ define the same rule; a condition after it, such as \"for $x > 0$\", is the domain. To find $\\mathrm{f}(a)$, replace every $x$ in the rule by $a$, in brackets."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a one-one function f, $\\mathrm{f}^{-1}$ is the inverse: $\\mathrm{f}(a) = b$ means $\\mathrm{f}^{-1}(b) = a$. The $-1$ is not a power, so $\\mathrm{f}^{-1}(x)$ does not mean $\\frac{1}{\\mathrm{f}(x)}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\mathrm{fg}(x) = \\mathrm{f}(\\mathrm{g}(x))$: g, the letter next to $x$, acts first. fg exists only when every output of g is an allowed input of f."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\mathrm{f}^2(x) = \\mathrm{ff}(x) = \\mathrm{f}(\\mathrm{f}(x))$, f applied twice (it exists only when the outputs of f are allowed inputs of f); it is not $[\\mathrm{f}(x)]^2$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cambridge never uses $\\mathrm{f}^2$ with trigonometric functions: $\\sin^2 x$ means $(\\sin x)^2$, while $\\sin^{-1} x$ is the inverse of sine."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Working out gf when asked for fg. In $\\mathrm{fg}(x)$ the letter next to $x$, g, acts first, and f is applied to $\\mathrm{g}(x)$.",
+    "Reading $\\mathrm{f}^{-1}(x)$ as $\\frac{1}{\\mathrm{f}(x)}$. It is the inverse function: $\\mathrm{f}^{-1}(b)$ is the input that f sends to $b$.",
+    "Squaring the output for $\\mathrm{f}^2(x)$. It means $\\mathrm{f}(\\mathrm{f}(x))$: put the output back into f.",
+    "Substituting without brackets, such as writing $x + 2^2 - 3x + 2$ for $\\mathrm{f}(x + 2)$ when $\\mathrm{f}(x) = x^2 - 3x$. Put the whole input in brackets: $(x + 2)^2 - 3(x + 2)$.",
+    "Giving the final answer as $y = \\ldots$ when the question asks for $\\mathrm{fg}(x)$ or $\\mathrm{f}^{-1}(x)$. Write the answer in the question's notation."
+  ],
+  "examTips": [
+    "“Show that” means every step to the given result: write the substitution with its brackets, expand, and end on exactly the expression you were given.",
+    "For a value such as $\\mathrm{fg}(2)$, write $\\mathrm{g}(2)$ on its own line first. That line shows the order you used and can earn a method mark even if a later step slips.",
+    "“Exact” means leave $\\ln 3$, $\\frac{1}{4}$ or $\\sqrt{5}$ as they are, on either paper. On Paper 1, simplify with $\\mathrm{e}^{\\ln a} = a$ for $a > 0$ and $\\lg 10^n = n$ instead of using decimals."
+  ],
+  "readingMinutes": 16
+}

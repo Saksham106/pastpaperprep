@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "6.1",
+  "slug": "logarithmic-and-exponential-graphs",
+  "title": "Logarithmic and exponential graphs",
+  "level": "0606",
+  "topic": 6,
+  "summary": "A [[logarithm|logarithm]] is a power: $\\log_a b$ is the power of $a$ that gives $b$. The [[natural-logarithm|natural logarithm]] $\\ln x$ and $\\mathrm{e}^x$ undo each other, so their graphs are reflections in $y = x$. You sketch $y = k\\mathrm{e}^{nx} + a$ and $y = k\\ln(ax + b)$ from their intercepts and their [[asymptote|asymptotes]].",
+  "goals": [
+    {
+      "text": "Switch between $\\log_a b = c$ and $a^c = b$ for any base, and read $\\lg x$ and $\\ln x$.",
+      "bullets": [
+        "6.1-s1",
+        "6.1-n1"
+      ]
+    },
+    {
+      "text": "Solve simple log equations by writing them in index form, then check that every log's argument is positive.",
+      "bullets": [
+        "6.1-s1",
+        "6.1-n1"
+      ]
+    },
+    {
+      "text": "Use $\\ln(\\mathrm{e}^x) = x$ and $\\mathrm{e}^{\\ln x} = x$: $\\mathrm{e}^x$ and $\\ln x$ are [[inverse-function|inverse functions]] (no series expansions are needed).",
+      "bullets": [
+        "6.1-s1",
+        "6.1-n2",
+        "6.1-n5"
+      ]
+    },
+    {
+      "text": "Sketch $y = k\\mathrm{e}^{nx} + a$ and $y = k\\ln(ax + b)$ with their intercepts, and state the equation of each asymptote.",
+      "bullets": [
+        "6.1-s1",
+        "6.1-n3",
+        "6.1-n4"
+      ]
+    },
+    {
+      "text": "Work back from an asymptote and points on a graph to the constants in its equation, and find the inverse of an [[exponential-function|exponential function]].",
+      "bullets": [
+        "6.1-s1",
+        "6.1-n2",
+        "6.1-n3",
+        "6.1-n4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "log and exponential graphs",
+    "asymptote of an exponential graph",
+    "e^x and ln x inverse",
+    "sketch y = ke^nx + a",
+    "sketch y = k ln(ax + b)",
+    "what is a logarithm"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-negative-index",
+      "prompt": "Find the value of $16^{-\\frac{3}{4}}$.",
+      "hint": "Deal with the fraction in the power first (a root, then a power), then the minus sign.",
+      "options": [
+        {
+          "text": "$\\frac{1}{8}$",
+          "correct": true
+        },
+        {
+          "text": "$8$",
+          "correct": false
+        },
+        {
+          "text": "$-8$",
+          "correct": false
+        },
+        {
+          "text": "$-12$",
+          "correct": false
+        }
+      ],
+      "explain": "$16^{\\frac{3}{4}} = (\\sqrt[4]{16})^3 = 2^3 = 8$, and the minus sign in the power means the reciprocal, so the value is $\\frac{1}{8}$. A negative power never makes the number negative, so $-8$ is wrong.",
+      "verify": {
+        "kind": "exact",
+        "truth": "Integer(16)**Rational(-3, 4)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-range",
+      "prompt": "The curve $y = 4 - x^2$ is drawn for every real $x$. Which inequality gives its [[range|range]]?",
+      "hint": "What is the smallest value $x^2$ can take? What does that make $4 - x^2$?",
+      "options": [
+        {
+          "text": "$y \\geqslant 4$",
+          "correct": false
+        },
+        {
+          "text": "$y \\leqslant 4$",
+          "correct": true
+        },
+        {
+          "text": "$y < 4$",
+          "correct": false
+        },
+        {
+          "text": "$y \\geqslant 0$",
+          "correct": false
+        }
+      ],
+      "explain": "$x^2 \\geqslant 0$, so $4 - x^2 \\leqslant 4$, and $y = 4$ is reached at $x = 0$. So the range is $y \\leqslant 4$, with the end included. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "inequality",
+        "var": "y",
+        "truth": "Interval(-oo, maximum(4 - x**2, x, S.Reals))"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-inverse-point",
+      "prompt": "The [[one-one-function|one-one function]] $\\mathrm{f}(x) = 2x + 1$ has $\\mathrm{f}(3) = 7$. Which point lies on the graph of $y = \\mathrm{f}^{-1}(x)$?",
+      "hint": "The inverse sends each output back to its input. Which coordinate becomes which?",
+      "options": [
+        {
+          "text": "$(7, 3)$",
+          "correct": true
+        },
+        {
+          "text": "$(3, 7)$",
+          "correct": false
+        },
+        {
+          "text": "$\\left(3, \\frac{1}{7}\\right)$",
+          "correct": false
+        },
+        {
+          "text": "$(-3, -7)$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\mathrm{f}^{-1}(7) = 3$, so $(7, 3)$ is on the inverse: the coordinates swap, which is a reflection in $y = x$. $\\mathrm{f}^{-1}$ is not $\\frac{1}{\\mathrm{f}}$, so $\\left(3, \\frac{1}{7}\\right)$ is wrong. Revise it in {{lesson:1.8}}.",
+      "verify": {
+        "kind": "point",
+        "truth": "[2*3 + 1, 3]"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "logarithms",
+      "heading": "What a logarithm is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "What power of $2$ gives $8$? The answer is $3$, because $2^3 = 8$. We say the logarithm of $8$ to base $2$ is $3$, and write $\\log_2 8 = 3$."
+        },
+        {
+          "type": "definition",
+          "term": "Logarithm",
+          "statement": "For a base $a > 0$ with $a \\neq 1$, and a number $b > 0$: $\\log_a b = c$ means $a^c = b$.",
+          "plain": "A logarithm is a power: $\\log_a b$ is the power you raise $a$ to in order to get $b$."
+        },
+        {
+          "type": "text",
+          "text": "Read each log as a question about powers. $\\log_3 81 = 4$ because $3^4 = 81$. $\\log_9 3 = \\frac{1}{2}$ because $9^{\\frac{1}{2}} = 3$. $\\log_5 \\frac{1}{25} = -2$ because $5^{-2} = \\frac{1}{25}$."
+        },
+        {
+          "type": "text",
+          "text": "The base can be any positive number except $1$. Two bases have short names. The [[common-logarithm|common logarithm]] is $\\lg x = \\log_{10} x$, so $\\lg 1000 = 3$. The natural logarithm $\\ln x$, to base $\\mathrm{e}$, comes in the next section."
+        },
+        {
+          "type": "result",
+          "statement": "For any base $a > 0$ with $a \\neq 1$: $\\log_a 1 = 0$ and $\\log_a a = 1$. Also $\\log_a (a^x) = x$ for every $x$, and $a^{\\log_a x} = x$ for every $x > 0$.",
+          "why": "$a^0 = 1$ and $a^1 = a$. The last two say that raising $a$ to a power and taking the log to base $a$ undo each other."
+        },
+        {
+          "type": "text",
+          "text": "Why must the number be positive? A positive base raised to any power gives a positive answer. So $\\log_2 0$ and $\\log_2 (-4)$ don't exist, and $\\log_a(px + q)$ exists only where $px + q > 0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-log-value",
+          "question": "Without a calculator, show that $\\log_4 32 = \\frac{5}{2}$.",
+          "steps": [
+            "Call the value $c$: $\\log_4 32 = c$ means $4^c = 32$.",
+            "Write both numbers as powers of $2$: $4^c = (2^2)^c = 2^{2c}$, and $32 = 2^5$.",
+            "So $2^{2c} = 2^5$. The bases match, so the powers are equal: $2c = 5$.",
+            "Divide by $2$: $c = \\frac{5}{2}$.",
+            "Check: $4^{\\frac{5}{2}} = (\\sqrt{4})^5 = 2^5 = 32$."
+          ],
+          "answer": "$\\log_4 32 = \\frac{5}{2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "log(32, 4)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-log-base",
+          "prompt": "Given that $\\log_x 27 = \\frac{3}{2}$, find $x$.",
+          "hint": "Write the statement in index form, then undo the power on $x$.",
+          "options": [
+            {
+              "text": "$x = 3$",
+              "correct": false
+            },
+            {
+              "text": "$x = 9$",
+              "correct": true
+            },
+            {
+              "text": "$x = 18$",
+              "correct": false
+            },
+            {
+              "text": "$x = 81\\sqrt{3}$",
+              "correct": false
+            }
+          ],
+          "explain": "Index form: $x^{\\frac{3}{2}} = 27$. Raise both sides to the power $\\frac{2}{3}$: $x = 27^{\\frac{2}{3}} = (\\sqrt[3]{27})^2 = 9$. Raising to the power $\\frac{3}{2}$ instead gives $27^{\\frac{3}{2}} = 81\\sqrt{3}$, and taking only the cube root gives $3$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(log(27)/log(x), Rational(3, 2)), x)[0]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To solve an equation such as $\\log_a(\\text{expression}) = c$, write it in index form: $\\text{expression} = a^c$. Then check each answer in the original, because every log's argument must be positive."
+        },
+        {
+          "type": "example",
+          "id": "ex-log-quadratic",
+          "question": "Solve $\\log_5 (x^2 - 4x) = 1$.",
+          "steps": [
+            "Write it in index form: $x^2 - 4x = 5^1 = 5$.",
+            "Collect on one side: $x^2 - 4x - 5 = 0$.",
+            "Factorise: $(x - 5)(x + 1) = 0$, so $x = 5$ or $x = -1$.",
+            "Check the argument at $x = 5$: $25 - 20 = 5$, which is positive.",
+            "Check the argument at $x = -1$: $1 + 4 = 5$, which is also positive. So keep both: the log needs a positive argument, not a positive $x$."
+          ],
+          "answer": "$x = -1 \\text{ or } x = 5$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(log(x**2 - 4*x, 5), 1), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Rejecting a solution just because $x$ is negative. Substitute it into the expression inside each log instead. Reject it only if that expression is zero or negative."
+        },
+        {
+          "type": "check",
+          "id": "check-lg-domain",
+          "prompt": "For which values of $x$ does $\\lg(7 - 2x)$ exist?",
+          "hint": "Write down the condition the expression inside the log must meet, then solve that inequality.",
+          "options": [
+            {
+              "text": "$x > \\frac{7}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant \\frac{7}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x < \\frac{7}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x < -\\frac{7}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "You need $7 - 2x > 0$, so $-2x > -7$. Dividing by $-2$ reverses the sign: $x < \\frac{7}{2}$. Forgetting to reverse it gives $x > \\frac{7}{2}$, and moving the $7$ across without changing its sign gives $x < -\\frac{7}{2}$. At $x = \\frac{7}{2}$ the inside is $0$, and $\\lg 0$ does not exist, so $\\leqslant$ is wrong.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(7 - 2*x > 0, x, S.Reals)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e-and-ln",
+      "heading": "The number e, eˣ and ln x",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The number [[e|e]] $\\approx 2.718$ is a constant, like $\\pi$. The [[exponential-function|exponential function]] $y = \\mathrm{e}^x$ is the one your calculator's $\\mathrm{e}^x$ key works out. You never need a series for $\\mathrm{e}^x$ or $\\ln x$ in this course."
+        },
+        {
+          "type": "text",
+          "text": "The [[natural-logarithm|natural logarithm]] is the log to base $\\mathrm{e}$: $\\ln x = \\log_{\\mathrm{e}} x$. So $\\ln x$ is the power of $\\mathrm{e}$ that gives $x$. For example $\\ln 1 = 0$, $\\ln \\mathrm{e} = 1$ and $\\ln \\mathrm{e}^5 = 5$."
+        },
+        {
+          "type": "result",
+          "statement": "$\\ln(\\mathrm{e}^x) = x$ for every real $x$, and $\\mathrm{e}^{\\ln x} = x$ for every $x > 0$. So $\\mathrm{f}(x) = \\mathrm{e}^x$ and $\\mathrm{g}(x) = \\ln x$ are each the [[inverse-function|inverse function]] of the other.",
+          "why": "$\\ln x$ is the power of $\\mathrm{e}$ that gives $x$, so raising $\\mathrm{e}$ to that power gives $x$ back. And the power of $\\mathrm{e}$ that gives $\\mathrm{e}^x$ is $x$."
+        },
+        {
+          "type": "text",
+          "text": "An inverse swaps the [[domain|domain]] and the [[range|range]]. $\\mathrm{e}^x$ accepts every real $x$ and its outputs are all positive: range $\\mathrm{e}^x > 0$. $\\ln x$ accepts only $x > 0$, and its outputs are every real number."
+        },
+        {
+          "type": "interactive",
+          "widget": "exp-log-reflection",
+          "props": {
+            "a": 2.72
+          },
+          "alt": "The curve y equals a to the power x with the base a set to 2.72, close to e, with a draggable point on it. Its mirror image in the dashed line y equals x is the curve y equals log base a of x. A readout gives the reflected point, and a slider changes the base."
+        },
+        {
+          "type": "text",
+          "text": "With the base near $\\mathrm{e}$, the curves are $y = \\mathrm{e}^x$ and $y = \\ln x$. The [[reflection-in-y-equals-x|reflection in y = x]] sends $(0, 1)$ on $y = \\mathrm{e}^x$ to $(1, 0)$ on $y = \\ln x$. It also turns the [[asymptote|asymptote]] $y = 0$ of $\\mathrm{e}^x$ into the asymptote $x = 0$ of $\\ln x$."
+        },
+        {
+          "type": "text",
+          "text": "These two facts solve equations. To undo $\\ln$, raise $\\mathrm{e}$ to both sides. To undo $\\mathrm{e}$ to a power, take $\\ln$ of both sides. On P1 leave answers exact, such as $\\mathrm{e}^2$ or $\\ln 5$. On P2 give a decimal only when the question doesn't ask for an exact answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-ln-equation",
+          "question": "Solve $2\\ln(x - 3) + 1 = 7$, giving your answer in exact form.",
+          "steps": [
+            "Get the log on its own: $2\\ln(x - 3) = 6$, so $\\ln(x - 3) = 3$.",
+            "Raise $\\mathrm{e}$ to both sides. Since $\\mathrm{e}^{\\ln(x - 3)} = x - 3$, this gives $x - 3 = \\mathrm{e}^3$.",
+            "Add $3$: $x = 3 + \\mathrm{e}^3$.",
+            "Check: $x - 3 = \\mathrm{e}^3$ is positive, so the log exists. Exact form means leaving $\\mathrm{e}^3$ as it is."
+          ],
+          "answer": "$x = 3 + \\mathrm{e}^{3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(2*log(x - 3) + 1, 7), x)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-exp-equation",
+          "prompt": "Solve $\\mathrm{e}^{3 - 2x} = 4$, giving your answer in exact form.",
+          "hint": "Take $\\ln$ of both sides to bring the power down, then rearrange for $x$.",
+          "options": [
+            {
+              "text": "$x = \\frac{3 + \\ln 4}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{\\ln 4 - 3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{3 - \\mathrm{e}^{4}}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{3 - \\ln 4}{2}$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\ln(\\mathrm{e}^{3 - 2x}) = 3 - 2x$, so $3 - 2x = \\ln 4$. Then $2x = 3 - \\ln 4$ and $x = \\frac{3 - \\ln 4}{2}$. Writing $-2x = \\ln 4 - 3$ and then dropping the minus sign gives $\\frac{\\ln 4 - 3}{2}$, which is negative.",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(exp(3 - 2*x), 4), x, S.Reals)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp-graphs",
+      "heading": "Graphs of y = keⁿˣ + a",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\mathrm{e}^{nx}$ is always positive. In one direction it gets tiny and in the other it grows fast. For $n > 0$ it is tiny for large negative $x$; for $n < 0$ it is tiny for large positive $x$."
+        },
+        {
+          "type": "text",
+          "text": "So on the tiny side, $y = k\\mathrm{e}^{nx} + a$ gets closer and closer to $a$ without reaching it. The line $y = a$ is its asymptote. The syllabus uses integers for $k$, $n$ and $a$."
+        },
+        {
+          "type": "text",
+          "text": "1. Asymptote: draw the dashed line $y = a$ and label its equation."
+        },
+        {
+          "type": "text",
+          "text": "2. $y$-intercept: put $x = 0$. Since $\\mathrm{e}^0 = 1$, it is $(0, k + a)$."
+        },
+        {
+          "type": "text",
+          "text": "3. Side: for $k > 0$ the curve is above the asymptote (range $y > a$); for $k < 0$ it is below (range $y < a$)."
+        },
+        {
+          "type": "text",
+          "text": "4. $x$-intercept: solve $k\\mathrm{e}^{nx} + a = 0$, so $\\mathrm{e}^{nx} = -\\frac{a}{k}$. Since $\\mathrm{e}^{nx}$ is always positive, there is an $x$-intercept only when $-\\frac{a}{k} > 0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-exp",
+          "question": "Sketch the graph of $y = 9 - 3\\mathrm{e}^{2x}$. Show the intercepts with the axes and state the equation of the asymptote.",
+          "steps": [
+            "Here $k = -3$, $n = 2$ and $a = 9$. As $x$ becomes large and negative, $\\mathrm{e}^{2x}$ gets tiny, so $y$ gets close to $9$. The asymptote is $y = 9$, on the left.",
+            "$y$-intercept: at $x = 0$, $y = 9 - 3(1) = 6$, so $(0, 6)$.",
+            "$k$ is negative, so the curve is below the asymptote. It falls from left to right, slowly at first and then steeply.",
+            "$x$-intercept: $9 - 3\\mathrm{e}^{2x} = 0$ gives $\\mathrm{e}^{2x} = 3$. Take $\\ln$: $2x = \\ln 3$, so $x = \\frac{1}{2}\\ln 3$ (about $0.549$)."
+          ],
+          "answer": "Falling curve below the asymptote $y = 9$, through $(0, 6)$ and $\\left(\\frac{1}{2}\\ln 3, 0\\right)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "6-1-exp-sketch",
+          "alt": "The curve y equals 9 minus 3 e to the power 2x. On the left it runs just below the dashed horizontal asymptote y equals 9. It falls from left to right, crossing the y-axis at (0, 6) and the x-axis at (half of ln 3, 0), about (0.549, 0), then drops steeply.",
+          "caption": "$k < 0$, so the curve is below its asymptote $y = 9$. Its range is $y < 9$."
+        },
+        {
+          "type": "mistake",
+          "text": "Letting $y = k\\mathrm{e}^{nx} + a$ flatten onto the $x$-axis. It flattens towards $y = a$, so draw that dashed line and label its equation before you draw the curve."
+        },
+        {
+          "type": "check",
+          "id": "check-exp-range",
+          "prompt": "What is the range of $y = 5\\mathrm{e}^{-3x} - 2$, for every real $x$?",
+          "hint": "Find the asymptote, then decide which side of it the curve is on.",
+          "options": [
+            {
+              "text": "$y > 3$",
+              "correct": false
+            },
+            {
+              "text": "$y > -2$",
+              "correct": true
+            },
+            {
+              "text": "$y < -2$",
+              "correct": false
+            },
+            {
+              "text": "$y \\geqslant -2$",
+              "correct": false
+            }
+          ],
+          "explain": "$5\\mathrm{e}^{-3x}$ is always positive and gets tiny as $x$ grows, so $y$ stays above $-2$ and never reaches it: $y > -2$. The $y$-intercept $(0, 3)$ is not the lowest point, since the curve keeps falling to the right, so $y > 3$ is wrong.",
+          "verify": {
+            "kind": "inequality",
+            "var": "y",
+            "truth": "Interval.open(limit(5*exp(-3*x) - 2, x, oo), limit(5*exp(-3*x) - 2, x, -oo))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Papers also ask the reverse question: given a graph's asymptote and some points on it, find $k$, $n$ and $a$. The asymptote gives $a$ at once."
+        },
+        {
+          "type": "example",
+          "id": "ex-exp-constants",
+          "question": "The curve $y = k\\mathrm{e}^{nx} + a$ has asymptote $y = 5$ and passes through $(0, 3)$ and $\\left(\\ln 2, \\frac{19}{4}\\right)$. Find $k$, $n$ and $a$.",
+          "steps": [
+            "The asymptote of $y = k\\mathrm{e}^{nx} + a$ is $y = a$, so $a = 5$.",
+            "At $(0, 3)$: $k\\mathrm{e}^0 + 5 = 3$, so $k = -2$.",
+            "At $\\left(\\ln 2, \\frac{19}{4}\\right)$: $-2\\mathrm{e}^{n\\ln 2} + 5 = \\frac{19}{4}$, so $\\mathrm{e}^{n\\ln 2} = \\frac{1}{8}$.",
+            "$\\mathrm{e}^{n\\ln 2} = (\\mathrm{e}^{\\ln 2})^n = 2^n$. So $2^n = \\frac{1}{8} = 2^{-3}$, and $n = -3$.",
+            "Check: $y = 5 - 2\\mathrm{e}^{-3x}$. At $x = \\ln 2$, $\\mathrm{e}^{-3\\ln 2} = 2^{-3} = \\frac{1}{8}$, so $y = 5 - \\frac{1}{4} = \\frac{19}{4}$."
+          ],
+          "answer": "$k = -2, \\; n = -3, \\; a = 5$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(a, 5), Eq(k + a, 3), Eq(k*exp(n*log(2)) + a, Rational(19, 4))], [k, n, a], dict=True)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-exp-model",
+          "prompt": "Tea poured at 80 °C cools in a room at 20 °C. Its temperature $T$ °C after $t$ minutes is modelled by $T = a + k\\mathrm{e}^{-t/5}$, and in the long term $T$ approaches room temperature. Without a calculator, find when the tea reaches 30 °C.",
+          "hint": "Use the long-term value and the value at $t = 0$ to find $a$ and $k$, then solve for $t$.",
+          "options": [
+            {
+              "text": "$t = 5\\ln 8$",
+              "correct": false
+            },
+            {
+              "text": "$t = 5\\ln 6$",
+              "correct": true
+            },
+            {
+              "text": "$t = 5\\ln\\frac{8}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$t = \\frac{1}{5}\\ln 6$",
+              "correct": false
+            }
+          ],
+          "explain": "The long-term value is the asymptote, so $a = 20$. At $t = 0$, $T = k + a = 80$, so $k = 60$. Then $60\\mathrm{e}^{-t/5} = 10$, so $\\mathrm{e}^{-t/5} = \\frac{1}{6}$ and $t = 5\\ln 6$ (about 9 minutes). Taking $k = 80$, as if the start value were $k$, gives $\\mathrm{e}^{-t/5} = \\frac{1}{8}$ and $5\\ln 8$; ignoring $a$ gives $5\\ln\\frac{8}{3}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(20 + (80 - 20)*exp(-t/5), 30), t)[0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "log-graphs",
+      "heading": "Graphs of y = k ln(ax + b)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[logarithmic-function|logarithmic function]] such as $y = k\\ln(ax + b)$ only accepts inputs that make $ax + b$ positive. As $ax + b$ shrinks towards $0$, $\\ln(ax + b)$ heads off to minus infinity. So the graph has a vertical asymptote where $ax + b = 0$."
+        },
+        {
+          "type": "text",
+          "text": "1. Domain and asymptote: solve $ax + b > 0$. The asymptote is $x = -\\frac{b}{a}$; draw it dashed. For $a > 0$ the curve is to its right, for $a < 0$ to its left."
+        },
+        {
+          "type": "text",
+          "text": "2. $x$-intercept: $\\ln(ax + b) = 0$ when $ax + b = 1$, because $\\ln 1 = 0$."
+        },
+        {
+          "type": "text",
+          "text": "3. $y$-intercept: put $x = 0$ to get $(0, k\\ln b)$. It exists only when $b > 0$; otherwise $x = 0$ is outside the domain."
+        },
+        {
+          "type": "text",
+          "text": "4. Shape: $\\ln$ keeps growing, but more and more slowly, with no horizontal asymptote. For $k < 0$ the curve is turned upside down. Either way the range is every real number."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-log",
+          "question": "Sketch the graph of $y = -2\\ln(3x + 6)$. Show the intercepts with the axes and state the equation of the asymptote.",
+          "steps": [
+            "The log needs $3x + 6 > 0$, so $x > -2$. The asymptote is $x = -2$, and the curve lies to its right.",
+            "$x$-intercept: $-2\\ln(3x + 6) = 0$ means $\\ln(3x + 6) = 0$, so $3x + 6 = 1$ and $x = -\\frac{5}{3}$.",
+            "$y$-intercept: at $x = 0$, $y = -2\\ln 6$ (about $-3.58$).",
+            "Shape: $\\ln(3x + 6)$ rises from minus infinity near $x = -2$. Multiplying by $-2$ flips it, so the curve comes down from the top beside the asymptote and keeps falling, more and more slowly."
+          ],
+          "answer": "Falling curve to the right of the asymptote $x = -2$, through $\\left(-\\frac{5}{3}, 0\\right)$ and $(0, -2\\ln 6)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "6-1-log-sketch",
+          "alt": "The curve y equals minus 2 ln of 3x plus 6, drawn only to the right of the dashed vertical asymptote x equals minus 2. It comes down from the top beside the asymptote, crosses the x-axis at (minus five thirds, 0) and the y-axis at (0, minus 2 ln 6), about (0, minus 3.58), and keeps falling slowly to the right.",
+          "caption": "$x = -\\frac{5}{3}$ comes from $3x + 6 = 1$, not $3x + 6 = 0$: that gives the asymptote."
+        },
+        {
+          "type": "check",
+          "id": "check-log-constants",
+          "prompt": "The curve $y = 4\\ln(ax + b)$ has the vertical asymptote $x = -\\frac{3}{2}$ and crosses the $x$-axis at $x = -1$. Find $a$ and $b$.",
+          "hint": "Write one equation from the asymptote and one from the $x$-intercept, then solve them together.",
+          "options": [
+            {
+              "text": "$a = -\\frac{2}{5}, \\; b = \\frac{3}{5}$",
+              "correct": false
+            },
+            {
+              "text": "$a = 2, \\; b = 3$",
+              "correct": true
+            },
+            {
+              "text": "$a = -2, \\; b = -2$",
+              "correct": false
+            },
+            {
+              "text": "$a = -3, \\; b = -2$",
+              "correct": false
+            }
+          ],
+          "explain": "The asymptote is where $ax + b = 0$: $-\\frac{3}{2}a + b = 0$. The $x$-intercept is where $ax + b = 1$: $-a + b = 1$. Subtracting gives $\\frac{1}{2}a = 1$, so $a = 2$ and $b = 3$. Swapping the two conditions ($= 1$ at the asymptote, $= 0$ at the intercept) gives $a = -2$, $b = -2$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(a*Rational(-3, 2) + b, 0), Eq(a*(-1) + b, 1)], [a, b])"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The inverse of an exponential function is a log [[function|function]], so its graph is a log graph. Find it as in {{lesson:1.6}}: make $x$ the subject, using $\\ln$ to undo $\\mathrm{e}$. Its domain is the range of the exponential."
+        },
+        {
+          "type": "example",
+          "id": "ex-inverse-exp",
+          "question": "The function f is given by $\\mathrm{f}(x) = 2\\mathrm{e}^{3x} - 4$ for every real $x$. Find $\\mathrm{f}^{-1}(x)$, and give the domain of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "Write $y = 2\\mathrm{e}^{3x} - 4$ and get the exponential on its own: $\\mathrm{e}^{3x} = \\frac{y + 4}{2}$.",
+            "Take $\\ln$ of both sides: $3x = \\ln\\left(\\frac{y + 4}{2}\\right)$, so $x = \\frac{1}{3}\\ln\\left(\\frac{y + 4}{2}\\right)$.",
+            "Swap $x$ and $y$: $\\mathrm{f}^{-1}(x) = \\frac{1}{3}\\ln\\left(\\frac{x + 4}{2}\\right)$.",
+            "The domain of $\\mathrm{f}^{-1}$ is the range of f. Since $2\\mathrm{e}^{3x} > 0$, $\\mathrm{f}(x) > -4$. So the domain is $x > -4$, exactly where $\\frac{x + 4}{2}$ is positive.",
+            "On a graph, f has asymptote $y = -4$ and $\\mathrm{f}^{-1}$ has asymptote $x = -4$: one is the other reflected in $y = x$."
+          ],
+          "answer": "$\\mathrm{f}^{-1}(x) = \\frac{1}{3}\\ln\\left(\\frac{x + 4}{2}\\right)$ for $x > -4$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-asymptote",
+          "prompt": "The function f is defined by $\\mathrm{f}(x) = 1 - 4\\mathrm{e}^{x}$ for every real $x$. What is the equation of the asymptote of the graph of $y = \\mathrm{f}^{-1}(x)$?",
+          "hint": "Find the asymptote of $y = \\mathrm{f}(x)$ first, then reflect that line in $y = x$.",
+          "options": [
+            {
+              "text": "$y = 1$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0$",
+              "correct": false
+            },
+            {
+              "text": "$x = -3$",
+              "correct": false
+            },
+            {
+              "text": "$x = 1$",
+              "correct": true
+            }
+          ],
+          "explain": "As $x$ becomes large and negative, $4\\mathrm{e}^x$ gets tiny, so f has asymptote $y = 1$. Reflecting in $y = x$ swaps $x$ and $y$, so $\\mathrm{f}^{-1}$ has asymptote $x = 1$. Answering $y = 1$ forgets that the reflection turns a horizontal line into a vertical one.",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(x, limit(1 - 4*exp(x), x, -oo))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Logarithm: for a base $a > 0$ with $a \\neq 1$, and $b > 0$, $\\log_a b = c$ means $a^c = b$. $\\lg x = \\log_{10} x$, and $\\ln x = \\log_{\\mathrm{e}} x$ with $\\mathrm{e} \\approx 2.718$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For any base $a > 0$ with $a \\neq 1$: $\\log_a 1 = 0$ and $\\log_a a = 1$. A log exists only when its argument is positive: $\\log_a(px + q)$ needs $px + q > 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\ln(\\mathrm{e}^x) = x$ for every real $x$, and $\\mathrm{e}^{\\ln x} = x$ for $x > 0$. So $\\mathrm{e}^x$ (domain every real $x$, range $\\mathrm{e}^x > 0$) and $\\ln x$ (domain $x > 0$, range every real number) are inverse functions, and their graphs are reflections in $y = x$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$y = k\\mathrm{e}^{nx} + a$ with $k \\neq 0$, $n \\neq 0$: asymptote $y = a$; $y$-intercept $(0, k + a)$; above the asymptote (range $y > a$) when $k > 0$, below it (range $y < a$) when $k < 0$; an $x$-intercept only when $-\\frac{a}{k} > 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$y = k\\ln(ax + b)$ with $k \\neq 0$, $a \\neq 0$: defined only where $ax + b > 0$; asymptote $x = -\\frac{b}{a}$; $x$-intercept where $ax + b = 1$; $y$-intercept $(0, k\\ln b)$ only when $b > 0$; range every real number."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the asymptote of $y = k\\ln(ax + b)$ at $x = \\frac{b}{a}$ or $x = -b$. Solve $ax + b = 0$: for $y = \\ln(5x + 2)$ the asymptote is $x = -\\frac{2}{5}$.",
+    "Reading $\\lg(\\ldots) = 0$ as \"the inside is $0$\". A log is $0$ when its argument is $1$, because $a^0 = 1$; the log of $0$ does not exist.",
+    "Taking $\\ln$ of each term of $k\\mathrm{e}^{nx} + a = c$ separately. Move $a$ across and divide by $k$ first, so that $\\mathrm{e}^{nx}$ stands alone, and only then take $\\ln$.",
+    "Keeping the inverse's asymptote horizontal. Reflecting in $y = x$ turns the asymptote $y = a$ into $x = a$, and turns the $y$-intercept into an $x$-intercept."
+  ],
+  "examTips": [
+    "“Sketch” a log or exponential graph: give the right shape and label every key feature, that is, where it meets each axis and each asymptote, drawn dashed with its equation (such as $y = 9$ or $x = -2$).",
+    "“State” the equation of an asymptote: write a full equation, $x = -\\frac{3}{2}$ rather than $-\\frac{3}{2}$. No working is needed.",
+    "\"Exact\" means leave $\\ln$ and $\\mathrm{e}$ in the answer: $x = 3 + \\mathrm{e}^3$, not $23.1$. On P1 there is no calculator, so exact forms are what you will write anyway.",
+    "“Write down” the values of $x$ for which a log exists: set its argument greater than $0$ and solve. Use $>$, not $\\geqslant$."
+  ],
+  "readingMinutes": 23
+}

@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "10.5",
+  "slug": "trigonometric-equations",
+  "title": "Trigonometric equations",
+  "level": "0606",
+  "topic": 10,
+  "summary": "A trig equation such as $\\cos\\theta = -\\frac{1}{2}$ has infinitely many solutions, so every question gives a [[domain|domain]] and wants all the solutions inside it. You find one answer, the [[principal-value|principal value]], then use symmetry and the [[period|period]] to find the rest. Identities and factorising turn harder equations into this simple form.",
+  "goals": [
+    {
+      "text": "Find every solution of $\\sin\\theta = k$, $\\cos\\theta = k$ or $\\tan\\theta = k$ in a given domain, in degrees or [[radian|radians]], starting from the principal value.",
+      "bullets": [
+        "10.5-s1"
+      ]
+    },
+    {
+      "text": "Solve equations with $\\sec$, $\\operatorname{cosec}$ and $\\cot$ by turning them into $\\cos$, $\\sin$ and $\\tan$.",
+      "bullets": [
+        "10.5-s1",
+        "10.5-n2"
+      ]
+    },
+    {
+      "text": "Solve equations in a multiple or shift of the angle, such as $\\cos\\left(2x - \\frac{\\pi}{3}\\right) = k$, by changing the interval first.",
+      "bullets": [
+        "10.5-s1",
+        "10.5-n2"
+      ]
+    },
+    {
+      "text": "Use $\\sin^2 A + \\cos^2 A = 1$, $\\sec^2 A = 1 + \\tan^2 A$ and $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$ to get one function, solve the quadratic and reject impossible values.",
+      "bullets": [
+        "10.5-n1",
+        "10.5-n2"
+      ]
+    },
+    {
+      "text": "Factorise instead of dividing by a trig function, and turn $a\\sin\\theta = b\\cos\\theta$ into a tan equation.",
+      "bullets": [
+        "10.5-s1",
+        "10.5-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "4.3",
+    "9.1",
+    "10.1",
+    "10.2",
+    "10.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "solving trig equations",
+    "trig equations in a given range",
+    "principal value",
+    "sec cosec cot equations",
+    "trig equations using identities",
+    "solve sin 2x = k"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sec-value",
+      "prompt": "Find the exact value of $\\sec 300^\\circ$.",
+      "hint": "Use $\\sec\\theta = \\frac{1}{\\cos\\theta}$ and decide whether $\\cos 300^\\circ$ is positive or negative.",
+      "options": [
+        {
+          "text": "$-2$",
+          "correct": false
+        },
+        {
+          "text": "$2$",
+          "correct": true
+        },
+        {
+          "text": "$-\\frac{2}{\\sqrt{3}}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{1}{2}$",
+          "correct": false
+        }
+      ],
+      "explain": "cos is positive between $270^\\circ$ and $360^\\circ$, so $\\cos 300^\\circ = \\cos 60^\\circ = \\frac{1}{2}$ and $\\sec 300^\\circ = 2$. $-\\frac{2}{\\sqrt{3}}$ is $\\operatorname{cosec} 300^\\circ$, one over sin. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "1/cos(300*pi/180)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cot-identity",
+      "prompt": "Which expression is equal to $\\cot^2 x$?",
+      "hint": "Divide every term of $\\sin^2 x + \\cos^2 x = 1$ by $\\sin^2 x$.",
+      "options": [
+        {
+          "text": "$\\sec^2 x - 1$",
+          "correct": false
+        },
+        {
+          "text": "$1 - \\operatorname{cosec}^2 x$",
+          "correct": false
+        },
+        {
+          "text": "$\\operatorname{cosec}^2 x - 1$",
+          "correct": true
+        },
+        {
+          "text": "$\\operatorname{cosec}^2 x + 1$",
+          "correct": false
+        }
+      ],
+      "explain": "Dividing by $\\sin^2 x$ gives $1 + \\cot^2 x = \\operatorname{cosec}^2 x$, so $\\cot^2 x = \\operatorname{cosec}^2 x - 1$. $\\sec^2 x - 1$ is $\\tan^2 x$, from dividing by $\\cos^2 x$. Revise it in {{lesson:10.4}}.",
+      "verify": {
+        "kind": "expression",
+        "truth": "cot(x)**2"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hidden-quadratic",
+      "prompt": "Let $u = x^2$ and solve $2x^4 + x^2 - 1 = 0$.",
+      "hint": "Solve the quadratic in $u$, then decide which values of $u$ can equal $x^2$.",
+      "options": [
+        {
+          "text": "$x = \\pm\\frac{1}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x = \\pm\\frac{1}{\\sqrt{2}}$",
+          "correct": true
+        },
+        {
+          "text": "$x = \\pm\\sqrt{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x = \\pm\\frac{1}{\\sqrt{2}} \\text{ or } x = \\pm 1$",
+          "correct": false
+        }
+      ],
+      "explain": "$2u^2 + u - 1 = (2u - 1)(u + 1) = 0$, so $u = \\frac{1}{2}$ or $u = -1$. $x^2 = -1$ has no real solution (a square is never negative), so $x = \\pm 1$ is wrong, and $x^2 = \\frac{1}{2}$ gives $x = \\pm\\frac{1}{\\sqrt{2}}$. Stopping at $u$ and writing $\\pm\\frac{1}{2}$ forgets the square root. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(2*x**4 + x**2 - 1, x, S.Reals)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "principal",
+      "heading": "One answer, then the rest",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\cos\\theta = -\\frac{1}{2}$ is true at $120^\\circ$, but also at $240^\\circ$, $480^\\circ$, $-120^\\circ$ and infinitely many other angles, because cos repeats. So a question always gives a domain, such as $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$. You must give every solution inside it, and none outside."
+        },
+        {
+          "type": "text",
+          "text": "Your calculator's $\\cos^{-1}$ gives just one answer, the principal value. $\\sin^{-1}$ gives an angle from $-90^\\circ$ to $90^\\circ$, and $\\tan^{-1}$ one strictly between them; $\\cos^{-1}$ gives one from $0^\\circ$ to $180^\\circ$. The graph shows where the others are."
+        },
+        {
+          "type": "figure",
+          "id": "10-5-cos-two-solutions",
+          "alt": "The graph of y equals cos theta for theta from 0 to 360 degrees, with the dashed horizontal line y equals minus one half. The line cuts the curve twice, at theta equals 120 degrees and theta equals 240 degrees, the same distance either side of 180 degrees. The axis is marked at 90, 180, 270 and 360 degrees, and y at 1 and minus 1.",
+          "caption": "The cos curve is symmetric about $\\theta = 180^\\circ$ (and about $\\theta = 0^\\circ$), so the solutions come in pairs $\\alpha$ and $360^\\circ - \\alpha$."
+        },
+        {
+          "type": "text",
+          "text": "Each function's graph has its own symmetry. Call the principal value $\\alpha$. These partner rules give a second solution in the same turn; then add or subtract whole periods."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{aligned} \\sin\\theta = k &: \\quad \\theta = \\alpha \\ \\text{ or } \\ 180^\\circ - \\alpha \\quad (\\pi - \\alpha) \\\\ \\cos\\theta = k &: \\quad \\theta = \\alpha \\ \\text{ or } \\ -\\alpha \\quad (\\text{equivalently } 360^\\circ - \\alpha, \\text{ or } 2\\pi - \\alpha) \\\\ \\tan\\theta = k &: \\quad \\theta = \\alpha, \\text{ then add or subtract } 180^\\circ \\ (\\pi) \\end{aligned}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "1. Rearrange so one trig function is on its own: $\\sin\\theta = k$, $\\cos\\theta = k$ or $\\tan\\theta = k$. Turn $\\sec$, $\\operatorname{cosec}$ and $\\cot$ into $\\frac{1}{\\cos}$, $\\frac{1}{\\sin}$ and $\\frac{1}{\\tan}$ first."
+        },
+        {
+          "type": "text",
+          "text": "2. Find $\\alpha$. On Paper 1 (no calculator) it is an exact angle: know $\\sin$, $\\cos$ and $\\tan$ of $30^\\circ$, $45^\\circ$, $60^\\circ$ and of $\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$, $\\frac{\\pi}{3}$, and read the values at $0^\\circ$, $90^\\circ$, $180^\\circ$ and $270^\\circ$ off the graphs. On Paper 2, use $\\sin^{-1}$, $\\cos^{-1}$ or $\\tan^{-1}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Write down the partner, then add or subtract $360^\\circ$ ($2\\pi$) for sin and cos, or $180^\\circ$ ($\\pi$) for tan, until you have passed both ends of the domain. Keep only the values inside it."
+        },
+        {
+          "type": "example",
+          "id": "ex-sec-degrees",
+          "question": "Solve $3\\sec\\theta + 6 = 0$ for $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$.",
+          "steps": [
+            "Make $\\sec\\theta$ the subject: $3\\sec\\theta = -6$, so $\\sec\\theta = -2$.",
+            "$\\sec\\theta = \\frac{1}{\\cos\\theta}$, so turn both sides upside down: $\\cos\\theta = -\\frac{1}{2}$.",
+            "Principal value: $\\cos 60^\\circ = \\frac{1}{2}$, and cos is negative in the second [[quadrant|quadrant]], so $\\alpha = \\cos^{-1}\\left(-\\frac{1}{2}\\right) = 180^\\circ - 60^\\circ = 120^\\circ$.",
+            "Partner: $360^\\circ - 120^\\circ = 240^\\circ$. Adding $360^\\circ$ to either one goes past $360^\\circ$, so there are no more.",
+            "Check: $\\cos 240^\\circ = -\\cos 60^\\circ = -\\frac{1}{2}$, so $\\sec 240^\\circ = -2$ and $3(-2) + 6 = 0$."
+          ],
+          "answer": "$\\theta = 120^{\\circ} \\text{ or } \\theta = 240^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-cot-negative",
+          "question": "Solve $5\\cot x + 2 = 0$ for $-180^\\circ \\leqslant x \\leqslant 180^\\circ$. Give your answers to 1 decimal place.",
+          "steps": [
+            "Make $\\cot x$ the subject: $\\cot x = -\\frac{2}{5}$.",
+            "$\\cot x = \\frac{1}{\\tan x}$, so $\\tan x = -\\frac{5}{2}$.",
+            "With the calculator in degrees: $\\alpha = \\tan^{-1}(-2.5) = -68.198\\ldots^\\circ$. This is already inside the domain.",
+            "tan repeats every $180^\\circ$: $-68.198\\ldots^\\circ + 180^\\circ = 111.801\\ldots^\\circ$. Subtracting $180^\\circ$ instead gives $-248.2^\\circ$, outside the domain.",
+            "Round only at the end."
+          ],
+          "answer": "$x \\approx -68.2^{\\circ} \\text{ or } x \\approx 111.8^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Typing $\\tan^{-1}\\left(-\\frac{2}{5}\\right)$ for $\\cot x = -\\frac{2}{5}$. Turn the fraction upside down first: $\\cot$ is one over $\\tan$, not $\\tan^{-1}$."
+        },
+        {
+          "type": "check",
+          "id": "check-cosec-degrees",
+          "prompt": "Solve $3\\operatorname{cosec}\\theta + 4 = 0$ for $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$. Give your answers to 1 decimal place.",
+          "hint": "Turn cosec into sin, then use the partner rule for sine.",
+          "options": [
+            {
+              "text": "$\\theta \\approx 48.6^{\\circ} \\text{ or } \\theta \\approx 131.4^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\theta \\approx 131.4^{\\circ} \\text{ or } \\theta \\approx 311.4^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\theta \\approx 228.6^{\\circ} \\text{ or } \\theta \\approx 311.4^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$\\theta \\approx 138.6^{\\circ} \\text{ or } \\theta \\approx 221.4^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\sin\\theta = -\\frac{3}{4}$, so $\\alpha = -48.6^\\circ$, outside the domain. The solutions are $180^\\circ - (-48.6^\\circ) = 228.6^\\circ$ and $-48.6^\\circ + 360^\\circ = 311.4^\\circ$. Adding $180^\\circ$ to $\\alpha$ gives $131.4^\\circ$, where sin is positive: that is the tan rule, not the partner rule for sine."
+        }
+      ]
+    },
+    {
+      "id": "transformed",
+      "heading": "Multiples and shifts of the angle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In $\\cos\\left(2x - \\frac{\\pi}{3}\\right) = k$ the angle is $2x - \\frac{\\pi}{3}$, not $x$. Call it $A$. Solve for $A$ first, then turn each value of $A$ back into $x$."
+        },
+        {
+          "type": "text",
+          "text": "The catch is the interval. Put the two ends of the domain for $x$ into $A$ to get the interval for $A$, and find every $A$ inside it, including negative ones. Only then solve for $x$."
+        },
+        {
+          "type": "text",
+          "text": "A multiple of $x$ stretches the interval, so more solutions fit: $0^\\circ \\leqslant x \\leqslant 180^\\circ$ gives $0^\\circ \\leqslant 4x \\leqslant 720^\\circ$, two full turns. A fraction such as $\\frac{x}{2}$ shrinks it, so fewer fit."
+        },
+        {
+          "type": "text",
+          "text": "A domain written in radians (a $\\pi$ in it, or no degree sign) means the answers are in radians too. Set your calculator to radians, and use periods $2\\pi$ for sin and cos and $\\pi$ for tan."
+        },
+        {
+          "type": "example",
+          "id": "ex-cos-shift-exact",
+          "question": "Solve $\\sqrt{2}\\cos\\left(2x - \\frac{\\pi}{3}\\right) = 1$ for $0 \\leqslant x \\leqslant \\pi$. Leave $\\pi$ in your answers.",
+          "steps": [
+            "Let $A = 2x - \\frac{\\pi}{3}$. Then $\\cos A = \\frac{1}{\\sqrt{2}}$.",
+            "New interval: $x = 0$ gives $A = -\\frac{\\pi}{3}$, and $x = \\pi$ gives $A = 2\\pi - \\frac{\\pi}{3} = \\frac{5\\pi}{3}$. So $-\\frac{\\pi}{3} \\leqslant A \\leqslant \\frac{5\\pi}{3}$.",
+            "Principal value: $\\cos\\frac{\\pi}{4} = \\frac{1}{\\sqrt{2}}$, so $\\alpha = \\frac{\\pi}{4}$. The cos partners are $-\\frac{\\pi}{4}$ and $2\\pi - \\frac{\\pi}{4} = \\frac{7\\pi}{4}$.",
+            "Test each one. $\\frac{\\pi}{4}$ is in. $-\\frac{\\pi}{4}$ is in, because $-\\frac{\\pi}{4} > -\\frac{\\pi}{3}$. $\\frac{7\\pi}{4} = \\frac{21\\pi}{12}$ is out, because it is bigger than $\\frac{5\\pi}{3} = \\frac{20\\pi}{12}$.",
+            "Undo: $2x = A + \\frac{\\pi}{3}$. $A = -\\frac{\\pi}{4}$ gives $2x = \\frac{\\pi}{12}$, so $x = \\frac{\\pi}{24}$. $A = \\frac{\\pi}{4}$ gives $2x = \\frac{7\\pi}{12}$, so $x = \\frac{7\\pi}{24}$."
+          ],
+          "answer": "$x = \\frac{\\pi}{24} \\text{ or } x = \\frac{7\\pi}{24}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Looking for $A$ between $0$ and $2\\pi$ out of habit. In the example above that keeps $A = \\frac{7\\pi}{4}$, which gives $x = \\frac{25\\pi}{24}$, outside the domain, and misses $A = -\\frac{\\pi}{4}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-sec-shift-radians",
+          "question": "Solve $3\\sec(2x + 0.4) + 10 = 0$ for $-\\pi \\leqslant x \\leqslant \\pi$, with $x$ in radians, correct to 3 significant figures.",
+          "steps": [
+            "$\\sec(2x + 0.4) = -\\frac{10}{3}$, so $\\cos(2x + 0.4) = -\\frac{3}{10} = -0.3$.",
+            "Let $A = 2x + 0.4$. The interval for $A$ is $-2\\pi + 0.4 \\leqslant A \\leqslant 2\\pi + 0.4$, which is $-5.883\\ldots \\leqslant A \\leqslant 6.683\\ldots$",
+            "With the calculator in radians: $\\alpha = \\cos^{-1}(-0.3) = 1.8754\\ldots$ The partner is $-1.8754\\ldots$",
+            "Add and subtract $2\\pi$: $1.8754\\ldots - 2\\pi = -4.4078\\ldots$ and $-1.8754\\ldots + 2\\pi = 4.4078\\ldots$ All four values of $A$ are in the interval; one more $2\\pi$ either way is outside it.",
+            "Undo: $x = \\frac{A - 0.4}{2}$. Smallest first, the four values of $A$ give $x = -2.4038\\ldots$, $-1.1377\\ldots$, $0.7377\\ldots$ and $2.0038\\ldots$"
+          ],
+          "answer": "$x \\approx -2.40 \\text{ or } x \\approx -1.14 \\text{ or } x \\approx 0.738 \\text{ or } x \\approx 2.00$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "On Paper 2, keep the unrounded principal value in your calculator's memory and use it for every add, subtract and divide. Round only the final values of $x$; rounding $1.8754\\ldots$ to $1.88$ first can change the last figure."
+        },
+        {
+          "type": "check",
+          "id": "check-half-angle",
+          "prompt": "Solve $3\\tan\\left(\\frac{x}{2}\\right) = 4$ for $-360^\\circ < x < 360^\\circ$. Give your answers to 1 decimal place.",
+          "hint": "Write the interval for $\\frac{x}{2}$ first, and solve for $\\frac{x}{2}$ in it.",
+          "options": [
+            {
+              "text": "$x \\approx -126.9^{\\circ} \\text{ or } x \\approx 53.1^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx -253.7^{\\circ} \\text{ or } x \\approx 106.3^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$x \\approx -286.3^{\\circ} \\text{ or } x \\approx 73.7^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx 106.3^{\\circ} \\text{ or } x \\approx 286.3^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\tan\\frac{x}{2} = \\frac{4}{3}$ with $-180^\\circ < \\frac{x}{2} < 180^\\circ$, so $\\frac{x}{2} = 53.13^\\circ$ or $53.13^\\circ - 180^\\circ = -126.87^\\circ$. Doubling gives $106.3^\\circ$ and $-253.7^\\circ$. Adding $180^\\circ$ to $x$ instead of to $\\frac{x}{2}$ gives $286.3^\\circ$, but $\\tan 143.1^\\circ$ is negative, so it is not a solution."
+        },
+        {
+          "type": "check",
+          "id": "check-count-sin3x",
+          "prompt": "How many solutions does $5\\sin 3x + 1 = 0$ have for $0^\\circ \\leqslant x \\leqslant 180^\\circ$? Give an exact integer.",
+          "hint": "Write the interval for $3x$, then sketch the sine curve over it.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "$\\sin 3x = -\\frac{1}{5}$ and $0^\\circ \\leqslant 3x \\leqslant 540^\\circ$. The first turn gives two solutions, $3x = 191.5^\\circ$ and $348.5^\\circ$. From $360^\\circ$ to $540^\\circ$ sine is positive, so there are no more: 2 in all. Counting \"one and a half turns, two per turn\" gives 3."
+        },
+        {
+          "type": "text",
+          "text": "Papers often square the function, as in $\\tan^2 A = k$ or $\\sec^2 A = k$. Take both square roots: solve $\\tan A = \\sqrt{k}$ and $\\tan A = -\\sqrt{k}$, and keep the solutions of both. Using only the positive root loses about half the answers."
+        },
+        {
+          "type": "check",
+          "id": "check-cos-squared",
+          "prompt": "Without a calculator, solve $4\\cos^2(2x + 30^\\circ) = 1$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$.",
+          "hint": "Make $\\cos^2$ the subject and square-root both sides, then work in the interval for $2x + 30^\\circ$.",
+          "options": [
+            {
+              "text": "$x = 15^{\\circ} \\text{ or } x = 135^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 15^{\\circ} \\text{ or } x = 45^{\\circ} \\text{ or } x = 105^{\\circ} \\text{ or } x = 135^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$x = 0^{\\circ} \\text{ or } x = 30^{\\circ} \\text{ or } x = 90^{\\circ} \\text{ or } x = 120^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0^{\\circ} \\text{ or } x = 60^{\\circ} \\text{ or } x = 90^{\\circ} \\text{ or } x = 150^{\\circ} \\text{ or } x = 180^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\cos(2x + 30^\\circ) = \\pm\\frac{1}{2}$ with $30^\\circ \\leqslant 2x + 30^\\circ \\leqslant 390^\\circ$: $\\frac{1}{2}$ gives $60^\\circ, 300^\\circ$ and $-\\frac{1}{2}$ gives $120^\\circ, 240^\\circ$. Subtract $30^\\circ$, then halve. Keeping only $+\\frac{1}{2}$ gives just $15^\\circ$ and $135^\\circ$; halving before subtracting gives $0^\\circ, 30^\\circ, 90^\\circ, 120^\\circ$; using $\\cos 30^\\circ$ instead of $\\cos 60^\\circ$ gives the five-value option."
+        }
+      ]
+    },
+    {
+      "id": "identities",
+      "heading": "Using identities to get one function",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some equations mix two functions, such as $\\cot^2 x$ and $\\operatorname{cosec} x$. Use an [[identity|identity]] to write everything in terms of one function. You often get a quadratic in that function, which you solve by [[substitution|substitution]]: let $c = \\operatorname{cosec} x$, say."
+        },
+        {
+          "type": "formula",
+          "tex": "\\sin^2 A + \\cos^2 A = 1 \\qquad \\sec^2 A = 1 + \\tan^2 A \\qquad \\operatorname{cosec}^2 A = 1 + \\cot^2 A",
+          "tag": "booklet",
+          "bookletId": "identities"
+        },
+        {
+          "type": "text",
+          "text": "These three identities are on the List of formulas, so you don't need to memorise them; {{lesson:10.4}} shows where they come from. Pick the one that pairs the functions you have: sin with cos, sec with tan, cosec with cot."
+        },
+        {
+          "type": "text",
+          "text": "Check every root of the quadratic. $\\sin x$ and $\\cos x$ always lie from $-1$ to $1$, and $\\sec x$ and $\\operatorname{cosec} x$ are never strictly between $-1$ and $1$. A root outside these ranges gives no solution, so reject it and say why. $\\tan x$ and $\\cot x$ can take any value."
+        },
+        {
+          "type": "example",
+          "id": "ex-cot2-cosec",
+          "question": "Solve $2\\cot^2 x = 5\\operatorname{cosec} x + 1$ for $0 \\leqslant x \\leqslant 2\\pi$. Give your answers to 3 significant figures.",
+          "steps": [
+            "Replace $\\cot^2 x$ with $\\operatorname{cosec}^2 x - 1$: $2\\operatorname{cosec}^2 x - 2 = 5\\operatorname{cosec} x + 1$.",
+            "Collect on one side: $2\\operatorname{cosec}^2 x - 5\\operatorname{cosec} x - 3 = 0$.",
+            "Let $c = \\operatorname{cosec} x$: $2c^2 - 5c - 3 = 0$, so $(2c + 1)(c - 3) = 0$ and $c = -\\frac{1}{2}$ or $c = 3$.",
+            "$\\operatorname{cosec} x = -\\frac{1}{2}$ means $\\sin x = -2$. There is no solution, because $\\sin x$ is never less than $-1$.",
+            "$\\operatorname{cosec} x = 3$ means $\\sin x = \\frac{1}{3}$. With the calculator in radians, $\\alpha = \\sin^{-1}\\frac{1}{3} = 0.3398\\ldots$, and the partner is $\\pi - 0.3398\\ldots = 2.8017\\ldots$"
+          ],
+          "answer": "$x \\approx 0.340 \\text{ or } x \\approx 2.80$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-tan-cot",
+          "question": "Solve $\\tan x + 2\\cot x = 3$ for $0 < x < 2\\pi$. Give exact answers where you can, and otherwise 3 significant figures.",
+          "steps": [
+            "Write $\\cot x = \\frac{1}{\\tan x}$ and let $t = \\tan x$: $t + \\frac{2}{t} = 3$.",
+            "Multiply by $t$. This is safe: $t = 0$ would make $\\cot x$ undefined, so it can't be a solution. You get $t^2 - 3t + 2 = 0$, so $(t - 1)(t - 2) = 0$.",
+            "$\\tan x = 1$: $x = \\frac{\\pi}{4}$, and adding $\\pi$ gives $\\frac{5\\pi}{4}$.",
+            "$\\tan x = 2$: in radians, $x = \\tan^{-1}2 = 1.1071\\ldots$, and adding $\\pi$ gives $4.2487\\ldots$",
+            "List all four in increasing order, exact where possible."
+          ],
+          "answer": "$x = \\frac{\\pi}{4} \\text{ or } x \\approx 1.11 \\text{ or } x = \\frac{5\\pi}{4} \\text{ or } x \\approx 4.25$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-show-tan-sin",
+          "question": "(a) Show that the equation $6\\tan\\theta\\sin\\theta = 5$ can be written as $6\\cos^2\\theta + 5\\cos\\theta - 6 = 0$. (b) Hence solve $6\\tan\\theta\\sin\\theta = 5$ for $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$, giving your answers to 1 decimal place.",
+          "steps": [
+            "(a) Write $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$: $\\frac{6\\sin^2\\theta}{\\cos\\theta} = 5$.",
+            "Multiply both sides by $\\cos\\theta$ (non-zero wherever $\\tan\\theta$ is defined): $6\\sin^2\\theta = 5\\cos\\theta$.",
+            "Use $\\sin^2\\theta = 1 - \\cos^2\\theta$: $6 - 6\\cos^2\\theta = 5\\cos\\theta$. Rearranging gives $6\\cos^2\\theta + 5\\cos\\theta - 6 = 0$, as required.",
+            "(b) \"Hence\" means use part (a). Factorise: $(3\\cos\\theta - 2)(2\\cos\\theta + 3) = 0$.",
+            "$\\cos\\theta = -\\frac{3}{2}$ is impossible. $\\cos\\theta = \\frac{2}{3}$ gives $\\theta \\approx 48.2^\\circ$, and the partner $360^\\circ - 48.2^\\circ = 311.8^\\circ$."
+          ],
+          "answer": "$6\\cos^2\\theta + 5\\cos\\theta - 6 = 0; \\theta \\approx 48.2^{\\circ} \\text{ or } \\theta \\approx 311.8^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-sec2-tan",
+          "prompt": "Solve $2\\sec^2 x = 7\\tan x - 1$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$. Give your answers to 1 decimal place.",
+          "hint": "Use the identity that links sec and tan, then solve a quadratic in $\\tan x$.",
+          "options": [
+            {
+              "text": "$x \\approx 17.4^{\\circ} \\text{ or } x \\approx 72.6^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx 18.4^{\\circ} \\text{ or } x \\approx 63.4^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx 26.6^{\\circ} \\text{ or } x \\approx 71.6^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$x \\approx 74.6^{\\circ} \\text{ or } x \\approx 172.2^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "$2(1 + \\tan^2 x) = 7\\tan x - 1$ gives $2\\tan^2 x - 7\\tan x + 3 = 0$, so $(2\\tan x - 1)(\\tan x - 3) = 0$ and $x = 26.6^\\circ$ or $71.6^\\circ$. Writing $2\\tan^2 x + 1$, without multiplying the 1 by 2, gives $2\\tan^2 x - 7\\tan x + 2 = 0$ and the wrong pair $17.4^\\circ$, $72.6^\\circ$."
+        }
+      ]
+    },
+    {
+      "id": "factorise",
+      "heading": "Factorise, and when dividing is safe",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In $\\cot x = 4\\cos x$, both sides contain $\\cos x$. Don't cancel it: dividing by $\\cos x$ throws away every solution of $\\cos x = 0$. Collect everything on one side, factorise, and solve each factor."
+        },
+        {
+          "type": "example",
+          "id": "ex-cot-cos-factorise",
+          "question": "Solve $\\cot x = 4\\cos x$ for $0^\\circ < x < 360^\\circ$. Give any answers that are not exact to 1 decimal place.",
+          "steps": [
+            "Write $\\cot x = \\frac{\\cos x}{\\sin x}$: $\\frac{\\cos x}{\\sin x} = 4\\cos x$.",
+            "Multiply by $\\sin x$. This is safe: $\\sin x = 0$ makes $\\cot x$ undefined. You get $\\cos x = 4\\sin x\\cos x$.",
+            "Collect on one side and factorise: $\\cos x\\,(1 - 4\\sin x) = 0$.",
+            "$\\cos x = 0$: $x = 90^\\circ$ or $270^\\circ$. Check: there $\\cot x = 0$ and $4\\cos x = 0$, so both work.",
+            "$\\sin x = \\frac{1}{4}$: $\\alpha = 14.477\\ldots^\\circ$, and the partner is $180^\\circ - 14.477\\ldots^\\circ = 165.522\\ldots^\\circ$."
+          ],
+          "answer": "$x \\approx 14.5^{\\circ} \\text{ or } x = 90^{\\circ} \\text{ or } x \\approx 165.5^{\\circ} \\text{ or } x = 270^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Cancelling $\\cos x$ in the example above leaves only $\\sin x = \\frac{1}{4}$, and loses $90^\\circ$ and $270^\\circ$: half the marks."
+        },
+        {
+          "type": "text",
+          "text": "Dividing is safe only when the factor can't be zero at a solution. In $a\\sin\\theta = b\\cos\\theta$ with $a \\neq 0$: if $\\cos\\theta = 0$, then $\\sin\\theta = \\pm 1$, so the left side is $\\pm a$ and the right side is $0$. No solution is lost, so divide by $\\cos\\theta$ to get $\\tan\\theta = \\frac{b}{a}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-sin-cos-tan",
+          "question": "Solve $3\\sin 2x = 7\\cos 2x$ for $0^\\circ \\leqslant x \\leqslant 180^\\circ$. Give your answers to 1 decimal place.",
+          "steps": [
+            "If $\\cos 2x = 0$, the right side is $0$ but $3\\sin 2x = \\pm 3$. So $\\cos 2x \\neq 0$ at any solution, and you may divide by it: $\\tan 2x = \\frac{7}{3}$.",
+            "New interval: $0^\\circ \\leqslant 2x \\leqslant 360^\\circ$.",
+            "$\\tan^{-1}\\frac{7}{3} = 66.801\\ldots^\\circ$. Adding $180^\\circ$ gives $246.801\\ldots^\\circ$; another $180^\\circ$ passes $360^\\circ$.",
+            "Halve each one: $x = 33.400\\ldots^\\circ$ or $123.400\\ldots^\\circ$."
+          ],
+          "answer": "$x \\approx 33.4^{\\circ} \\text{ or } x \\approx 123.4^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-count-factor",
+          "prompt": "How many solutions does $\\tan x\\sin x = 2\\tan x$ have for $0 \\leqslant x \\leqslant 2\\pi$? Give an exact integer.",
+          "hint": "Collect on one side and factorise, then count the solutions of each factor.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "$\\tan x\\,(\\sin x - 2) = 0$. $\\sin x = 2$ is impossible, and $\\tan x = 0$ gives $x = 0, \\pi, 2\\pi$: 3 in all. Dividing by $\\tan x$ leaves only $\\sin x = 2$, so you would answer 0; forgetting the end $x = 2\\pi$ gives 2."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To solve $\\sin\\theta = k$, $\\cos\\theta = k$ (each needs $-1 \\leqslant k \\leqslant 1$) or $\\tan\\theta = k$ in a domain: find the principal value $\\alpha$ ($\\sin^{-1}k$, $\\cos^{-1}k$ or $\\tan^{-1}k$), then the partner, $180^\\circ - \\alpha$ for sin and $360^\\circ - \\alpha$ for cos. Add or subtract $360^\\circ$ (sin, cos) or $180^\\circ$ (tan) and keep every value in the domain."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In radians the partners are $\\pi - \\alpha$ (sin) and $2\\pi - \\alpha$ (cos), and the periods are $2\\pi$ (sin, cos) and $\\pi$ (tan). Set the calculator to match the domain."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For an angle $ax + b$, put the ends of the domain for $x$ into $ax + b$ to get its interval, find every value of $ax + b$ in that interval, then solve each for $x$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\sec x = \\frac{1}{\\cos x}$, $\\operatorname{cosec} x = \\frac{1}{\\sin x}$, $\\cot x = \\frac{1}{\\tan x}$: solve $\\sec x = k$ as $\\cos x = \\frac{1}{k}$, and the same for cosec and cot ($\\cot x = 0$ is solved as $\\cos x = 0$). When an equation mixes two functions, use $\\sec^2 A = 1 + \\tan^2 A$, $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$ or $\\sin^2 A + \\cos^2 A = 1$ to write it in one function, often as a quadratic."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\sin x = k$ and $\\cos x = k$ have no solution when $k > 1$ or $k < -1$: reject that root and say why."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Never divide by a trig factor that can be zero at a solution: collect on one side, factorise and solve each factor."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using degree mode on a radians question, or radians on a degrees question. Check the domain: a $\\pi$ or no degree sign means radians.",
+    "Writing $\\sec x = 2$ as $x = \\cos^{-1} 2$. $\\sec$ is one over $\\cos$, so $\\cos x = \\frac{1}{2}$; $\\cos^{-1}$ is the inverse function, a different thing.",
+    "Solving for $3x$ or $x + 1$ in $0^\\circ$ to $360^\\circ$ without changing the interval, which misses solutions (often the negative ones or the extra turns).",
+    "Dividing both sides by $\\sin x$ or $\\tan 2x$ to cancel it. That loses any solution where $\\sin x = 0$ or $\\tan 2x = 0$; factorise instead.",
+    "Giving only the calculator's answer. Every equation has a partner solution in each turn, and the principal value itself may be outside the domain."
+  ],
+  "examTips": [
+    "\"Solve … for $0^\\circ \\leqslant x \\leqslant 360^\\circ$\": the marks need every solution in the domain and none outside. List them in increasing order, and check whether the ends use $<$ or $\\leqslant$.",
+    "\"Give your answers in terms of $\\pi$\" or \"exact\" tells you the principal value is a special angle such as $\\frac{\\pi}{6}$: leave $\\pi$ and surds in the answer. Otherwise give degrees to 1 decimal place and radians to 3 significant figures.",
+    "\"Show that\": the result is printed, so every step earns the marks. Start from the given equation, write each line, and end with the printed form exactly.",
+    "\"Hence\" means use the previous part. If you couldn't show the result, still solve the printed equation: you can earn those marks."
+  ],
+  "readingMinutes": 24
+}

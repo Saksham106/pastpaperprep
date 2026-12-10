@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "10.3",
+  "slug": "trigonometric-graph-sketches",
+  "title": "Trigonometric graph sketches",
+  "level": "0606",
+  "topic": 10,
+  "summary": "A sketch of $y = a\\sin bx + c$, $y = a\\cos bx + c$ or $y = a\\tan bx + c$ shows the right shape over the given [[domain|domain]], with its key points marked: maximum and minimum points, the ends, where it meets the axes and, for tan, every [[asymptote|asymptote]]. You find those points from $a$, $b$ and $c$, then use the sketch to count solutions and find [[range|ranges]].",
+  "goals": [
+    {
+      "text": "Sketch $y = a\\sin bx + c$ and $y = a\\cos bx + c$ over a given domain in degrees or [[radian|radians]], marking the maximum and minimum points, the ends and where the curve meets the axes.",
+      "bullets": [
+        "10.3-s1",
+        "10.3-n1"
+      ]
+    },
+    {
+      "text": "Work out how far the angle $bx$ runs over the domain, including when $b$ is a fraction such as $\\frac{2}{3}$ or $\\frac{3}{2}$, so the sketch has the right number of waves.",
+      "bullets": [
+        "10.3-s1",
+        "10.3-n1",
+        "10.3-n3"
+      ]
+    },
+    {
+      "text": "Sketch $y = a\\tan bx + c$ with every asymptote drawn and its $x$-coordinate labelled, and find $a$, $b$ and $c$ from a tan graph's asymptotes and points.",
+      "bullets": [
+        "10.3-s1",
+        "10.3-n2"
+      ]
+    },
+    {
+      "text": "Use a sketch to count the solutions of an equation, find the values of $k$ that give a stated number of solutions, and find a range over a domain shorter than one [[period|period]].",
+      "bullets": [
+        "10.3-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "6.1",
+    "9.1",
+    "10.1",
+    "10.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sketch a trig graph",
+    "graph of y = a sin bx + c",
+    "tan graph asymptotes",
+    "trig graph in radians",
+    "number of solutions from a sketch",
+    "values of k trig graph"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-period-fraction",
+      "prompt": "Find the period, in degrees, of $y = 2\\cos\\frac{5x}{6} + 4$.",
+      "hint": "Find $b$, then use the period rule for cos.",
+      "options": [
+        {
+          "text": "$300^{\\circ}$",
+          "correct": false
+        },
+        {
+          "text": "$432^{\\circ}$",
+          "correct": true
+        },
+        {
+          "text": "$216^{\\circ}$",
+          "correct": false
+        }
+      ],
+      "explain": "$b = \\frac{5}{6}$, so the period is $360^\\circ \\div \\frac{5}{6} = 432^\\circ$. Multiplying by $\\frac{5}{6}$ instead gives $300^\\circ$, and $216^\\circ$ uses $180^\\circ$, the tan rule. Revise it in {{lesson:10.2}}.",
+      "verify": {
+        "kind": "angle",
+        "truth": "360/Rational(5, 6)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-tan-exact",
+      "prompt": "Find the exact value of $\\tan\\frac{3\\pi}{4}$.",
+      "hint": "Find the quadrant of $\\frac{3\\pi}{4}$ and its basic angle.",
+      "options": [
+        {
+          "text": "$1$",
+          "correct": false
+        },
+        {
+          "text": "$-1$",
+          "correct": true
+        },
+        {
+          "text": "$-\\frac{\\sqrt{2}}{2}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\frac{3\\pi}{4}$ is in the second quadrant, where tan is negative, and its basic angle is $\\frac{\\pi}{4}$. So $\\tan\\frac{3\\pi}{4} = -\\tan\\frac{\\pi}{4} = -1$. $-\\frac{\\sqrt{2}}{2}$ is $\\cos\\frac{3\\pi}{4}$. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "tan(3*pi/4)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sin-cos",
+      "heading": "Sketching sine and cosine graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sketch is not a plot. You don't need a table of values. You need the right shape, the right number of waves, and the key points in the right places, with their coordinates marked."
+        },
+        {
+          "type": "text",
+          "text": "For $y = a\\sin bx + c$ and $y = a\\cos bx + c$ with $a > 0$, the key points come from three facts in {{lesson:10.2}}: the centre line is $y = c$, the maximum and minimum points are at heights $c + a$ and $c - a$, and the period is $\\frac{360^\\circ}{b}$."
+        },
+        {
+          "type": "text",
+          "text": "Split each period into quarters. A sine wave starts on its centre line going up: maximum after a quarter, centre line at a half, minimum at three quarters, centre line again after a whole period. A cosine wave starts at its maximum instead: maximum, centre line, minimum, centre line, maximum."
+        },
+        {
+          "type": "text",
+          "text": "1. Write down the centre line $y = c$ and the greatest and least values, $c + a$ and $c - a$."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the period and a quarter of it. Work out how many periods fit in the domain."
+        },
+        {
+          "type": "text",
+          "text": "3. Start at $x = 0$ and step a quarter-period at a time, marking maxima, minima and centre-line points. Step backwards too if the domain includes negative $x$: to the left of $x = 0$ a sine wave falls to a minimum first, while a cosine wave mirrors its right-hand side."
+        },
+        {
+          "type": "text",
+          "text": "4. Work out $y$ at each end of the domain. If the question asks, find where the curve meets the axes: the $y$-intercept is $y$ at $x = 0$, and the $x$-intercepts solve $a\\sin bx + c = 0$ (see {{lesson:10.5}}). On Paper 2 a crossing at a non-exact angle is found with a calculator."
+        },
+        {
+          "type": "text",
+          "text": "5. Join the points with one smooth wave, rounded at every maximum and minimum, and stop at the ends of the domain."
+        },
+        {
+          "type": "figure",
+          "id": "10-3-sin-degrees",
+          "alt": "Graph of y = 2 sin(3x/2) + 1 for x from 0 to 360 degrees. It starts at (0, 1), rises to a maximum at (60 degrees, 3), falls through (140 degrees, 0) to a minimum at (180 degrees, minus 1), rises through (220 degrees, 0) to a maximum at (300 degrees, 3), and ends at (360 degrees, 1). The centre line y = 1 is dashed.",
+          "caption": "$y = 2\\sin\\frac{3x}{2} + 1$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$: one and a half waves about the centre line $y = 1$."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-sin-degrees",
+          "question": "Sketch the graph of $y = 2\\sin\\frac{3x}{2} + 1$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$. Give the coordinates of the maximum and minimum points and of the points where the curve meets the axes.",
+          "steps": [
+            "Centre line $y = 1$. Greatest value $1 + 2 = 3$; least value $1 - 2 = -1$.",
+            "$b = \\frac{3}{2}$, so the period is $360^\\circ \\div \\frac{3}{2} = 240^\\circ$ and a quarter-period is $60^\\circ$. The domain is $360^\\circ$ long: one and a half waves.",
+            "Step $60^\\circ$ at a time from $(0, 1)$ on the centre line: maximum $(60^\\circ, 3)$, centre line $(120^\\circ, 1)$, minimum $(180^\\circ, -1)$, centre line $(240^\\circ, 1)$, maximum $(300^\\circ, 3)$, centre line $(360^\\circ, 1)$.",
+            "$x$-axis: $2\\sin\\frac{3x}{2} + 1 = 0$ gives $\\sin\\frac{3x}{2} = -\\frac{1}{2}$. The angle $\\frac{3x}{2}$ runs from $0^\\circ$ to $540^\\circ$, so $\\frac{3x}{2} = 210^\\circ$ or $330^\\circ$, and $x = 140^\\circ$ or $220^\\circ$.",
+            "Check: both crossings lie in the trough between $120^\\circ$ and $240^\\circ$, where the curve is below its centre line. The $y$-axis point is the start, $(0, 1)$. Draw one smooth curve through the points, as in the figure."
+          ],
+          "answer": "maxima $(60^{\\circ}, 3)$ and $(300^{\\circ}, 3)$; minimum $(180^{\\circ}, -1)$; meets the $x$-axis at $(140^{\\circ}, 0)$ and $(220^{\\circ}, 0)$; meets the $y$-axis at $(0, 1)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing the wave about the $x$-axis and forgetting the $+\\,c$. $y = 4\\cos 3x - 5$ swings about $y = -5$, between $-9$ and $-1$, so it never reaches the $x$-axis."
+        },
+        {
+          "type": "check",
+          "id": "check-min-left",
+          "prompt": "The curve $y = 2\\sin 6x + 3$ is sketched for $-60^\\circ \\leqslant x \\leqslant 30^\\circ$. Which point is its minimum point?",
+          "hint": "Find a quarter-period, then step left from where the curve meets the $y$-axis.",
+          "options": [
+            {
+              "text": "$(-45^{\\circ}, 1)$",
+              "correct": false
+            },
+            {
+              "text": "$(-15^{\\circ}, 1)$",
+              "correct": true
+            },
+            {
+              "text": "$(-7.5^{\\circ}, 1)$",
+              "correct": false
+            },
+            {
+              "text": "$(-15^{\\circ}, -2)$",
+              "correct": false
+            }
+          ],
+          "explain": "The period is $\\frac{360^\\circ}{6} = 60^\\circ$, so a quarter is $15^\\circ$. Stepping left from $(0, 3)$, a sine wave falls first: its minimum, $3 - 2 = 1$, is at $-15^\\circ$, and its maximum is at $-45^\\circ$. $-45^\\circ$ assumes the curve rises to the left as it does to the right; $-7.5^\\circ$ uses the tan period $\\frac{180^\\circ}{6}$; $-2$ leaves out the $+3$."
+        }
+      ]
+    },
+    {
+      "id": "radians",
+      "heading": "Radians and how far the angle runs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A domain with $\\pi$ in it, or no degree sign, means $x$ is in radians. The method is the same, with $2\\pi$ in place of $360^\\circ$: the period of $\\sin bx$ and $\\cos bx$ is $\\frac{2\\pi}{b}$. Mark the $x$-axis in multiples of $\\pi$, as the exam axes are."
+        },
+        {
+          "type": "text",
+          "text": "$b$ can be a whole number or a fraction with denominator $2$, $3$, $4$, $6$ or $8$, such as $\\frac{3}{4}$. A fraction less than $1$ stretches each wave, so fewer waves fit in the domain."
+        },
+        {
+          "type": "text",
+          "text": "Before you draw, work out how far the angle $bx$ runs over the domain. For $\\sin\\frac{x}{4}$ with $0 \\leqslant x \\leqslant 2\\pi$, the angle runs only from $0$ to $\\frac{\\pi}{2}$: a quarter of a wave, rising from the centre line to one maximum. This one step tells you how many waves to draw and where the curve stops."
+        },
+        {
+          "type": "figure",
+          "id": "10-3-cos-radians",
+          "alt": "Graph of y = 6 cos(2x/3) + 3 for x from minus 3 pi over 4 to 3 pi. It starts at (minus 3 pi over 4, 3), rises to a maximum at (0, 9), falls through (pi, 0) to a minimum at (3 pi over 2, minus 3), rises through (2 pi, 0) and ends at the maximum (3 pi, 9). The centre line y = 3 is dashed.",
+          "caption": "$y = 6\\cos\\frac{2x}{3} + 3$ for $-\\frac{3\\pi}{4} \\leqslant x \\leqslant 3\\pi$: a quarter of a wave, then one whole wave."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-cos-radians",
+          "question": "Sketch the graph of $y = 6\\cos\\frac{2x}{3} + 3$ for $-\\frac{3\\pi}{4} \\leqslant x \\leqslant 3\\pi$. Give the coordinates of the ends of the curve, its maximum and minimum points, and the points where it meets the axes.",
+          "steps": [
+            "Centre line $y = 3$. Greatest value $3 + 6 = 9$; least value $3 - 6 = -3$.",
+            "$b = \\frac{2}{3}$, so the period is $2\\pi \\div \\frac{2}{3} = 3\\pi$, and a quarter-period is $\\frac{3\\pi}{4}$.",
+            "How far the angle runs: $\\frac{2}{3} \\times \\left(-\\frac{3\\pi}{4}\\right) = -\\frac{\\pi}{2}$ and $\\frac{2}{3} \\times 3\\pi = 2\\pi$. So $\\frac{2x}{3}$ runs from $-\\frac{\\pi}{2}$ to $2\\pi$: a quarter of a wave, then one whole wave.",
+            "Cosine starts at its maximum, $(0, 9)$. Step $\\frac{3\\pi}{4}$ to the right: centre line $\\left(\\frac{3\\pi}{4}, 3\\right)$, minimum $\\left(\\frac{3\\pi}{2}, -3\\right)$, centre line $\\left(\\frac{9\\pi}{4}, 3\\right)$, then the right end, $(3\\pi, 9)$, back at the greatest value. One step to the left reaches the left end, $\\left(-\\frac{3\\pi}{4}, 3\\right)$, on the centre line.",
+            "$x$-axis: $\\cos\\frac{2x}{3} = -\\frac{1}{2}$. From $-\\frac{\\pi}{2}$ to $2\\pi$ the angle is $\\frac{2\\pi}{3}$ or $\\frac{4\\pi}{3}$, so $x = \\pi$ or $x = 2\\pi$. The curve meets the $y$-axis at its maximum, $(0, 9)$."
+          ],
+          "answer": "ends $\\left(-\\frac{3\\pi}{4}, 3\\right)$ and $(3\\pi, 9)$; maximum $(0, 9)$; minimum $\\left(\\frac{3\\pi}{2}, -3\\right)$; meets the $x$-axis at $(\\pi, 0)$ and $(2\\pi, 0)$; meets the $y$-axis at $(0, 9)$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a radians question, give exact positions as multiples of $\\pi$, such as $\\frac{3\\pi}{2}$, with no degree sign. Label them on the sketch the way the printed axes do."
+        },
+        {
+          "type": "check",
+          "id": "check-x-axis-count",
+          "prompt": "How many times does the curve $y = 4\\sin\\frac{3x}{4} + 1$, for $0 \\leqslant x \\leqslant 2\\pi$, meet the $x$-axis? Give an exact integer.",
+          "hint": "Work out how far the angle $\\frac{3x}{4}$ runs over the domain, then sketch.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "The angle runs from $0$ to $\\frac{3}{4} \\times 2\\pi = \\frac{3\\pi}{2}$: three quarters of a wave. The curve rises from $(0, 1)$ to its maximum $5$ at $x = \\frac{2\\pi}{3}$, then falls to its minimum $-3$ exactly at the end, $x = 2\\pi$. It crosses the $x$-axis once, on the way down. Drawing a whole wave gives $2$."
+        }
+      ]
+    },
+    {
+      "id": "tan",
+      "heading": "Tan graphs and their asymptotes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\tan x$ is undefined where $\\cos x = 0$: at $x = \\pm 90^\\circ, \\pm 270^\\circ, \\ldots$ (or $\\pm\\frac{\\pi}{2}, \\pm\\frac{3\\pi}{2}, \\ldots$). Close to each of these the graph climbs without limit on one side and falls without limit on the other, so each is a vertical asymptote."
+        },
+        {
+          "type": "text",
+          "text": "Between two neighbouring asymptotes lies one branch. With $a > 0$ it rises from bottom to top and never touches either asymptote."
+        },
+        {
+          "type": "text",
+          "text": "For $y = a\\tan bx + c$, the asymptotes are where the angle $bx$ is $\\pm 90^\\circ, \\pm 270^\\circ, \\ldots$, so divide each of those by $b$. Neighbouring asymptotes are one period, $\\frac{180^\\circ}{b}$, apart. Halfway between them $\\tan bx = 0$, so the branch passes through its centre point at height $c$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{asymptotes of } y = a\\tan bx + c \\;(b > 0)\\text{:} \\quad x = \\frac{90^\\circ + 180^\\circ n}{b} = \\frac{\\frac{\\pi}{2} + n\\pi}{b}, \\quad n \\text{ an integer}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "To sketch: draw the asymptotes in the domain as dashed lines and label each one's $x$-coordinate. Mark each branch's centre point at height $c$. Find the $x$-intercepts from $\\tan bx = -\\frac{c}{a}$ if asked. Then draw each branch bending towards the asymptotes. An end of the domain may cut a branch short."
+        },
+        {
+          "type": "figure",
+          "id": "10-3-tan-asymptotes",
+          "alt": "Graph of y = 3 tan 2x + 3 for x from minus pi over 2 to pi over 2, with dashed vertical asymptotes x = minus pi over 4 and x = pi over 4. The left piece rises from (minus pi over 2, 3) towards x = minus pi over 4. The middle branch rises from below through (minus pi over 8, 0) and (0, 3) towards x = pi over 4. The right piece rises from below through (3 pi over 8, 0) and ends at (pi over 2, 3).",
+          "caption": "$y = 3\\tan 2x + 3$ for $-\\frac{\\pi}{2} \\leqslant x \\leqslant \\frac{\\pi}{2}$, with each asymptote labelled."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-tan",
+          "question": "Sketch the graph of $y = 3\\tan 2x + 3$ for $-\\frac{\\pi}{2} \\leqslant x \\leqslant \\frac{\\pi}{2}$. Show the asymptotes, and give the coordinates of the ends and of the points where the curve meets the axes.",
+          "steps": [
+            "The angle $2x$ runs from $-\\pi$ to $\\pi$. Tan is undefined at $2x = -\\frac{\\pi}{2}$ and $2x = \\frac{\\pi}{2}$, so the asymptotes are $x = -\\frac{\\pi}{4}$ and $x = \\frac{\\pi}{4}$.",
+            "The period is $\\frac{\\pi}{2}$: one full branch between the asymptotes, and half a branch beyond each.",
+            "Centre points: $\\tan 2x = 0$ at $x = -\\frac{\\pi}{2}$, $0$ and $\\frac{\\pi}{2}$, where $y = 3$. So the ends are $\\left(-\\frac{\\pi}{2}, 3\\right)$ and $\\left(\\frac{\\pi}{2}, 3\\right)$, and the curve meets the $y$-axis at $(0, 3)$.",
+            "$x$-axis: $3\\tan 2x + 3 = 0$ gives $\\tan 2x = -1$. From $-\\pi$ to $\\pi$, $2x = -\\frac{\\pi}{4}$ or $\\frac{3\\pi}{4}$, so $x = -\\frac{\\pi}{8}$ or $\\frac{3\\pi}{8}$.",
+            "Draw each piece rising: the left piece from $\\left(-\\frac{\\pi}{2}, 3\\right)$ up towards $x = -\\frac{\\pi}{4}$; the middle branch through $\\left(-\\frac{\\pi}{8}, 0\\right)$ and $(0, 3)$; the right piece through $\\left(\\frac{3\\pi}{8}, 0\\right)$ up to $\\left(\\frac{\\pi}{2}, 3\\right)$."
+          ],
+          "answer": "asymptotes $x = -\\frac{\\pi}{4}$ and $x = \\frac{\\pi}{4}$; ends $\\left(-\\frac{\\pi}{2}, 3\\right)$ and $\\left(\\frac{\\pi}{2}, 3\\right)$; meets the $x$-axis at $\\left(-\\frac{\\pi}{8}, 0\\right)$ and $\\left(\\frac{3\\pi}{8}, 0\\right)$; meets the $y$-axis at $(0, 3)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the asymptotes where $\\tan x$ has them, whatever $b$ is. For $y = \\tan\\frac{x}{2}$ solve $\\frac{x}{2} = \\pm 90^\\circ$: the asymptotes are $x = \\pm 180^\\circ$, not $\\pm 90^\\circ$."
+        },
+        {
+          "type": "check",
+          "id": "check-tan-asymptotes",
+          "prompt": "The curve $y = 2\\tan\\frac{x}{3} - 1$ is sketched for $-360^\\circ \\leqslant x \\leqslant 360^\\circ$. Where are its asymptotes?",
+          "hint": "Work out how far the angle $\\frac{x}{3}$ runs, then find where tan of that angle is undefined.",
+          "options": [
+            {
+              "text": "$x = -90^{\\circ}$ and $x = 90^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -30^{\\circ}$ and $x = 30^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -540^{\\circ}$ and $x = 540^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -270^{\\circ}$ and $x = 270^{\\circ}$",
+              "correct": true
+            }
+          ],
+          "explain": "The angle $\\frac{x}{3}$ runs from $-120^\\circ$ to $120^\\circ$, and tan is undefined only at $\\pm 90^\\circ$ in that span. So $\\frac{x}{3} = \\pm 90^\\circ$, giving $x = \\pm 270^\\circ$. $\\pm 90^\\circ$ belong to $\\tan x$; $\\pm 30^\\circ$ divide $90^\\circ$ by $3$ instead of multiplying; $540^\\circ$ is the period, the gap between neighbouring asymptotes, not a position."
+        },
+        {
+          "type": "check",
+          "id": "check-tan-crossing-p2",
+          "prompt": "Paper 2: the curve $y = 2\\tan\\frac{2x}{3} - 3$ is sketched for $0^\\circ \\leqslant x \\leqslant 450^\\circ$. Find the largest $x$-coordinate at which it meets the $x$-axis, in degrees to 1 decimal place.",
+          "hint": "Sketch it first: find the asymptotes and how many branches cross the $x$-axis. Then solve for the angle $\\frac{2x}{3}$ with a calculator.",
+          "answer": {
+            "value": 354.5,
+            "tolerance": 0
+          },
+          "explain": "The angle $\\frac{2x}{3}$ runs from $0^\\circ$ to $300^\\circ$, with asymptotes at $x = 135^\\circ$ and $405^\\circ$. $\\tan\\frac{2x}{3} = 1.5$ gives $\\frac{2x}{3} = 56.31^\\circ$ or $236.31^\\circ$, so $x = 84.5^\\circ$ or $354.5^\\circ$. The last piece, after $405^\\circ$, stays below the axis. $84.5^\\circ$ stops at the calculator's value; $264.5^\\circ$ adds $180^\\circ$ to $x$ instead of to the angle."
+        },
+        {
+          "type": "text",
+          "text": "Papers also ask the reverse: find $a$, $b$ and $c$ from a tan graph. The gap between neighbouring asymptotes is the period $\\frac{180^\\circ}{b}$, which gives $b$. Then substitute two points on the curve to get two equations in $a$ and $c$. ({{lesson:10.2}} does this for sin and cos.)"
+        },
+        {
+          "type": "example",
+          "id": "ex-tan-find-abc",
+          "question": "The curve $y = a\\tan bx + c$, where $a > 0$, $b > 0$ and $x$ is in degrees, has neighbouring asymptotes $x = 60^\\circ$ and $x = 180^\\circ$. It meets the $x$-axis at $(30^\\circ, 0)$ and passes through $(-30^\\circ, -6)$. Find $a$, $b$ and $c$.",
+          "steps": [
+            "Neighbouring asymptotes are one period apart: $180^\\circ - 60^\\circ = 120^\\circ$. So $\\frac{180^\\circ}{b} = 120^\\circ$, and $b = \\frac{180}{120} = \\frac{3}{2}$.",
+            "Check: at $x = 60^\\circ$ the angle is $\\frac{3}{2} \\times 60^\\circ = 90^\\circ$, where tan is undefined.",
+            "At $(30^\\circ, 0)$ the angle is $45^\\circ$, and $\\tan 45^\\circ = 1$, so $a + c = 0$.",
+            "At $(-30^\\circ, -6)$ the angle is $-45^\\circ$, and $\\tan(-45^\\circ) = -1$, so $-a + c = -6$.",
+            "Adding the two equations gives $2c = -6$, so $c = -3$ and then $a = 3$. Check: $3\\tan(-45^\\circ) - 3 = -6$."
+          ],
+          "answer": "$a = 3, \\; b = \\frac{3}{2}, \\; c = -3$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(180/b, 180 - 60), Eq(a*tan(b*30*pi/180) + c, 0), Eq(a*tan(b*(-30)*pi/180) + c, -6)], [a, b, c], dict=True)[0]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tan-abc",
+          "prompt": "The curve $y = a\\tan bx + c$, where $a > 0$, $b > 0$ and $x$ is in radians, has neighbouring asymptotes $x = \\frac{\\pi}{6}$ and $x = \\frac{\\pi}{2}$. It passes through $\\left(\\frac{\\pi}{4}, -2\\right)$ and $\\left(\\frac{5\\pi}{12}, 6\\right)$. Find $a$, $b$ and $c$.",
+          "hint": "Get $b$ from the gap between the asymptotes. Then find the angle $bx$ at each point and use exact values of tan.",
+          "options": [
+            {
+              "text": "$a = 4, \\; b = 6, \\; c = 2$",
+              "correct": false
+            },
+            {
+              "text": "$a = 4, \\; b = 3, \\; c = 2$",
+              "correct": true
+            },
+            {
+              "text": "$a = 8, \\; b = 3, \\; c = -2$",
+              "correct": false
+            },
+            {
+              "text": "$a = 4, \\; b = \\frac{1}{3}, \\; c = 2$",
+              "correct": false
+            }
+          ],
+          "explain": "The gap is $\\frac{\\pi}{3}$, so $\\frac{\\pi}{b} = \\frac{\\pi}{3}$ and $b = 3$. The angles are $\\frac{3\\pi}{4}$ (tan $-1$) and $\\frac{5\\pi}{4}$ (tan $1$), so $-a + c = -2$ and $a + c = 6$: $c = 2$, $a = 4$. $b = 6$ uses the sin and cos rule $\\frac{2\\pi}{b}$; $b = \\frac{1}{3}$ divides the wrong way; $a = 8$ takes the whole difference $6 - (-2)$, which is $2a$, and then $c = 6 - 8 = -2$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(pi/b, pi/2 - pi/6), Eq(a*tan(b*pi/4) + c, -2), Eq(a*tan(b*5*pi/12) + c, 6)], [a, b, c], dict=True)[0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "heading": "Using a sketch: solutions and ranges",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sketch answers questions about solutions without solving anything. The solutions of $\\mathrm{f}(x) = k$ in the domain are the $x$-coordinates where the horizontal line $y = k$ meets the curve, so count the meeting points."
+        },
+        {
+          "type": "text",
+          "text": "To find the values of $k$ that give a stated number of solutions, imagine sliding the line $y = k$ up the graph. For a sin or cos curve the count changes only at the critical heights: the greatest and least values and the heights of the two ends. Test one height between each pair, then decide each critical height on its own."
+        },
+        {
+          "type": "figure",
+          "id": "10-3-k-lines",
+          "alt": "The graph of y = 2 sin(3x/2) + 1 for x from 0 to 360 degrees with three dashed horizontal lines. The line k = 3 touches the curve only at the two maxima, at 60 and 300 degrees. The line k = 2 crosses the curve four times, twice in each hump. The line k = 1 meets it four times, at 0, 120, 240 and 360 degrees.",
+          "caption": "The lines $y = 3$, $y = 2$ and $y = 1$ on the curve from the first example."
+        },
+        {
+          "type": "example",
+          "id": "ex-k-four-solutions",
+          "question": "Use the sketch of $y = 2\\sin\\frac{3x}{2} + 1$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$ from the first example. Find the values of $k$ for which the equation $2\\sin\\frac{3x}{2} + 1 = k$ has exactly four solutions in this domain.",
+          "steps": [
+            "Critical heights: the least value $-1$, the greatest value $3$, and both ends at height $1$.",
+            "Between $1$ and $3$, for example at $k = 2$, the line cuts each hump twice: $4$ solutions.",
+            "At $k = 3$ it only touches the two maxima: $2$ solutions. At $k = 1$ it passes through $(0, 1)$, $(120^\\circ, 1)$, $(240^\\circ, 1)$ and $(360^\\circ, 1)$: $4$ solutions, so $k = 1$ is included.",
+            "Below $1$ the line meets only the trough: $2$ solutions for $-1 < k < 1$, and $1$ at $k = -1$.",
+            "So there are exactly four solutions for $k$ from $1$ up to, but not including, $3$."
+          ],
+          "answer": "$1 \\leqslant k < 3$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Joining the two conditions on $k$ with “or”. $1 \\leqslant k < 3$ means $k \\geqslant 1$ and $k < 3$ at the same time; “$k \\geqslant 1$ or $k < 3$” is true for every number."
+        },
+        {
+          "type": "check",
+          "id": "check-k-three",
+          "prompt": "Look back at the sketch of $y = 6\\cos\\frac{2x}{3} + 3$ for $-\\frac{3\\pi}{4} \\leqslant x \\leqslant 3\\pi$. For which values of $k$ does $6\\cos\\frac{2x}{3} + 3 = k$ have exactly three solutions in this domain?",
+          "hint": "List the critical heights, including the height of each end. Then slide a horizontal line up the graph.",
+          "options": [
+            {
+              "text": "$3 < k < 9$",
+              "correct": false
+            },
+            {
+              "text": "$-3 < k < 9$",
+              "correct": false
+            },
+            {
+              "text": "$3 \\leqslant k < 9$",
+              "correct": true
+            },
+            {
+              "text": "$3 \\leqslant k \\leqslant 9$",
+              "correct": false
+            }
+          ],
+          "explain": "For $3 < k < 9$ the line meets the rising start, the falling middle and the rising end: $3$ solutions. At $k = 3$ it passes through the left end and two centre-line points: $3$ again. At $k = 9$ it touches only $(0, 9)$ and $(3\\pi, 9)$: $2$. Below $3$ there are at most $2$. Leaving out $k = 3$ misses the left end."
+        },
+        {
+          "type": "text",
+          "text": "A sketch also gives the range when the domain is shorter than a wave. The greatest value $c + a$ is reached only if the domain contains a maximum point, and the least value $c - a$ only if it contains a minimum point. Otherwise an end of the curve gives the greatest or least value."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-part-wave",
+          "question": "The function f is defined by $\\mathrm{f}(x) = 4\\sin\\frac{2x}{3} - 1$ for $0^\\circ \\leqslant x \\leqslant 315^\\circ$. Sketch $y = \\mathrm{f}(x)$ and find the range of f.",
+          "steps": [
+            "The angle $\\frac{2x}{3}$ runs from $0^\\circ$ to $\\frac{2}{3} \\times 315^\\circ = 210^\\circ$: less than one wave.",
+            "$\\sin$ rises from $0$ to $1$ at $90^\\circ$, then falls to $\\sin 210^\\circ = -\\frac{1}{2}$. So the curve rises from $(0, -1)$ to a maximum where $\\frac{2x}{3} = 90^\\circ$, at $(135^\\circ, 3)$.",
+            "It then falls to the right end: $\\mathrm{f}(315^\\circ) = 4\\left(-\\frac{1}{2}\\right) - 1 = -3$.",
+            "The domain holds no minimum point, so the least value is at an end: $-3$ at $x = 315^\\circ$ is below $-1$ at $x = 0$. The greatest value is the maximum, $3$.",
+            "A range describes $\\mathrm{f}(x)$. It does not reach $c - a = -5$, because the wave stops before its minimum."
+          ],
+          "answer": "$-3 \\leqslant \\mathrm{f}(x) \\leqslant 3$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-range-part",
+          "prompt": "The function g is defined by $\\mathrm{g}(x) = 3\\cos\\frac{x}{2} + 1$ for $0 \\leqslant x \\leqslant \\frac{4\\pi}{3}$. Which inequality is the range of g?",
+          "hint": "Work out how far the angle $\\frac{x}{2}$ runs, sketch, then compare the values at the ends with any maximum or minimum inside.",
+          "options": [
+            {
+              "text": "$-2 \\leqslant \\mathrm{g}(x) \\leqslant 4$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{2} \\leqslant \\mathrm{g}(x) \\leqslant 4$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{5}{2} \\leqslant \\mathrm{g}(x) \\leqslant 4$",
+              "correct": false
+            }
+          ],
+          "explain": "The angle runs from $0$ to $\\frac{2\\pi}{3}$, so cos falls from $1$ to $\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$ with no turning point between. g falls from $4$ to $3\\left(-\\frac{1}{2}\\right) + 1 = -\\frac{1}{2}$. $-2$ to $4$ is the full wave, $c \\pm a$, which this domain never reaches; $\\frac{5}{2}$ uses $\\cos\\frac{2\\pi}{3} = +\\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To sketch $y = a\\sin bx + c$ or $y = a\\cos bx + c$ with $a > 0$ and $b > 0$: centre line $y = c$, values from $c - a$ to $c + a$, period $\\frac{360^\\circ}{b}$ or $\\frac{2\\pi}{b}$. Mark points every quarter-period from $x = 0$: sin starts on the centre line going up, cos starts at a maximum."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Before sketching $y = a\\sin bx + c$, $a\\cos bx + c$ or $a\\tan bx + c$ over a domain, work out how far the angle $bx$ runs: it shows how many waves or branches to draw and where the curve stops."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$y = a\\tan bx + c$ with $b > 0$ has vertical asymptotes at $x = \\frac{90^\\circ + 180^\\circ n}{b}$ (or $\\frac{\\frac{\\pi}{2} + n\\pi}{b}$), $n$ an integer, one period $\\frac{180^\\circ}{b}$ apart. Label each one's $x$-coordinate. Halfway between neighbours the branch passes through height $c$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The number of solutions of $\\mathrm{f}(x) = k$ over a domain is the number of times the line $y = k$ meets $y = \\mathrm{f}(x)$ there. For a sin or cos curve the count changes only at its greatest and least values and the heights of its ends."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Over a domain shorter than one period, the range of $a\\sin bx + c$ or $a\\cos bx + c$ may not reach $c - a$ or $c + a$: compare the values at the ends with any maximum or minimum point inside the domain."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Ignoring $b$ and drawing one wave every $360^\\circ$. $\\cos 3x$ fits three waves into $360^\\circ$; $\\sin\\frac{x}{2}$ needs $720^\\circ$ for one.",
+    "Drawing whole waves when the domain stops partway through one. Work out how far $bx$ runs first: $\\cos\\frac{x}{6}$ for $-360^\\circ \\leqslant x \\leqslant 360^\\circ$ is a single arch, with the angle running from $-60^\\circ$ to $60^\\circ$.",
+    "Not working out $y$ at the ends of the domain. An end can sit anywhere on the wave, so substitute both end values of $x$ before drawing.",
+    "Pointed tops and bottoms. The maxima and minima of sin and cos curves are smooth and rounded.",
+    "Giving $c - a$ to $c + a$ as the range when the domain is shorter than a wave. Check whether the domain contains a maximum and a minimum point; if not, use the value at an end."
+  ],
+  "examTips": [
+    "“Sketch”: draw the right shape and mark the key features: maximum and minimum points, where the curve meets the axes, the ends of the domain and, for tan, every asymptote with its $x$-coordinate. It need not be to scale, but stop the curve at the ends of the domain.",
+    "“State” or “Write down” the values of $k$: no working is needed, so read them from your sketch. Write the set as inequalities in $k$, such as $p \\leqslant k < q$, and decide each end by testing the line at exactly that height.",
+    "On printed axes, plot your key points against the scale first, then join them with one smooth curve that passes through every point."
+  ],
+  "readingMinutes": 26
+}

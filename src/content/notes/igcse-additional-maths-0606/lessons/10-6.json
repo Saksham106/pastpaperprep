@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "10.6",
+  "slug": "proving-trigonometric-relationships",
+  "title": "Proving trigonometric relationships",
+  "level": "0606",
+  "topic": 10,
+  "summary": "Papers often print a trig [[identity|identity]] and ask you to show it is true. You do that by turning one side into the other, one line at a time, using the definitions of $\\tan$, $\\sec$, $\\operatorname{cosec}$ and $\\cot$ and the three [[pythagorean-identities|Pythagorean identities]]. A proved identity then often turns a hard equation into an easy one.",
+  "goals": [
+    {
+      "text": "Prove an identity by changing one side, step by step, into the other, without treating it as an equation.",
+      "bullets": [
+        "10.6-s1"
+      ]
+    },
+    {
+      "text": "Rewrite $\\tan$, $\\sec$, $\\operatorname{cosec}$ and $\\cot$ in terms of $\\sin$ and $\\cos$, and combine fractions over a common denominator.",
+      "bullets": [
+        "10.6-s1",
+        "10.6-n2"
+      ]
+    },
+    {
+      "text": "Use $\\sin^2 A + \\cos^2 A = 1$, $\\sec^2 A = 1 + \\tan^2 A$ and $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$, including as a difference of two squares.",
+      "bullets": [
+        "10.6-n1",
+        "10.6-n2"
+      ]
+    },
+    {
+      "text": "Choose the sign of a square root such as $\\sqrt{\\sec^2 x - 1}$ from the stated range of angles.",
+      "bullets": [
+        "10.6-s1",
+        "10.6-n1"
+      ]
+    },
+    {
+      "text": "Use a proved identity to solve an equation, and reject angles where the original expression is undefined.",
+      "bullets": [
+        "10.6-s1",
+        "10.6-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "10.1",
+    "10.4",
+    "10.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "prove trig identities",
+    "show that trig identity",
+    "trig proofs",
+    "LHS equals RHS trigonometry",
+    "sec tan cosec cot identities",
+    "hence solve trig identity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sec-from-sin",
+      "prompt": "Given that $\\sin\\theta = \\frac{3}{5}$ and $\\theta$ is acute, find the exact value of $\\sec\\theta$.",
+      "hint": "Find $\\cos\\theta$ first, then take one over it.",
+      "options": [
+        {
+          "text": "$\\frac{5}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{5}{4}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{4}{5}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{3}{4}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$, and cos is positive for an acute angle, so $\\cos\\theta = \\frac{4}{5}$ and $\\sec\\theta = \\frac{5}{4}$. $\\frac{5}{3}$ is one over sin, which is $\\operatorname{cosec}\\theta$. Revise it in {{lesson:10.4}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "1/cos(asin(Rational(3, 5)))"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-algebraic-fraction",
+      "prompt": "Write $\\frac{3}{x} - \\frac{x}{x + 2}$ as a single fraction.",
+      "hint": "Use the common denominator $x(x + 2)$ and multiply each top by what its bottom is missing.",
+      "options": [
+        {
+          "text": "$\\frac{3 - x}{x(x + 2)}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{6 + 3x + x^2}{x(x + 2)}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{6 + 3x - x^2}{x(x + 2)}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{3 - x}{2x + 2}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\frac{3(x + 2) - x \\cdot x}{x(x + 2)} = \\frac{6 + 3x - x^2}{x(x + 2)}$. Subtracting the tops before multiplying each one up gives $\\frac{3 - x}{x(x + 2)}$; losing the minus in front of $x^2$ gives $+x^2$. Trig proofs add fractions in exactly this way.",
+      "verify": {
+        "kind": "expression",
+        "truth": "3/x - x/(x + 2)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "heading": "How a proof is set out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An identity is true for every angle where both sides are defined. [[proving-an-identity|Proving an identity]] means showing that with algebra. Trying a few angles is not enough, because a few angles can't cover all of them."
+        },
+        {
+          "type": "text",
+          "text": "Write the proof as a chain. Start with one side, usually the more complicated one, and write \"LHS $=$\". Change it one step at a time, each line equal to the one before, until you reach the other side. Finish with \"$=$ RHS\"."
+        },
+        {
+          "type": "text",
+          "text": "Never treat the identity as an equation. Don't cross-multiply, square both sides or move terms across the $=$: that assumes the very thing you are proving. If both sides look complicated, you may simplify each one separately until they reach the same expression."
+        },
+        {
+          "type": "text",
+          "text": "Your toolkit has two parts. The first is the definitions from {{lesson:10.1}}, which turn every [[trigonometric-function|trigonometric function]] into sines and cosines. You must learn these."
+        },
+        {
+          "type": "formula",
+          "tex": "\\tan x = \\frac{\\sin x}{\\cos x} \\qquad \\cot x = \\frac{\\cos x}{\\sin x} \\qquad \\sec x = \\frac{1}{\\cos x} \\qquad \\operatorname{cosec} x = \\frac{1}{\\sin x} \\qquad (\\text{each where its denominator is not } 0)",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "The second is the three Pythagorean identities, proved in {{lesson:10.4}}. They are on the List of formulas, so you don't need to memorise them, but you do need to spot when to use them."
+        },
+        {
+          "type": "formula",
+          "tex": "\\sin^2 A + \\cos^2 A = 1 \\qquad \\sec^2 A = 1 + \\tan^2 A \\qquad \\operatorname{cosec}^2 A = 1 + \\cot^2 A",
+          "tag": "booklet",
+          "bookletId": "identities"
+        },
+        {
+          "type": "text",
+          "text": "When you can't see a way in, write everything in $\\sin$ and $\\cos$. It is always a safe first move, though not always the shortest route."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-quotients",
+          "question": "Show that $\\frac{1 + \\cot x}{\\operatorname{cosec} x} + \\frac{1 - \\tan x}{\\sec x} = 2\\cos x$.",
+          "steps": [
+            "The left-hand side (LHS) is the complicated one, so start there. Dividing by $\\operatorname{cosec} x = \\frac{1}{\\sin x}$ is the same as multiplying by $\\sin x$, and dividing by $\\sec x$ is multiplying by $\\cos x$: LHS $= \\sin x\\,(1 + \\cot x) + \\cos x\\,(1 - \\tan x)$.",
+            "Expand, writing $\\cot x = \\frac{\\cos x}{\\sin x}$ and $\\tan x = \\frac{\\sin x}{\\cos x}$: $= \\sin x + \\sin x \\cdot \\frac{\\cos x}{\\sin x} + \\cos x - \\cos x \\cdot \\frac{\\sin x}{\\cos x}$.",
+            "Cancel inside each product: $= \\sin x + \\cos x + \\cos x - \\sin x$.",
+            "Collect like terms: $= 2\\cos x =$ RHS, as required."
+          ],
+          "answer": "$\\frac{1 + \\cot x}{\\operatorname{cosec} x} + \\frac{1 - \\tan x}{\\sec x} = 2\\cos x$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Cancelling across a plus sign. In $\\frac{\\sin x + \\cos x}{\\sin x}$ you can't cross out $\\sin x$ to leave $\\cos x$. Split it instead: $\\frac{\\sin x}{\\sin x} + \\frac{\\cos x}{\\sin x} = 1 + \\cot x$."
+        },
+        {
+          "type": "check",
+          "id": "check-simplify-quotient",
+          "prompt": "Simplify $\\frac{\\tan x + \\sin x}{\\sec x + 1}$ fully.",
+          "hint": "Write $\\tan x$ in sines and cosines and look for a common factor in the numerator.",
+          "options": [
+            {
+              "text": "$2\\sin x$",
+              "correct": false
+            },
+            {
+              "text": "$\\tan x$",
+              "correct": false
+            },
+            {
+              "text": "$\\sin x$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\tan x + \\sin x = \\sin x\\left(\\frac{1}{\\cos x} + 1\\right) = \\sin x\\,(\\sec x + 1)$, and $\\sec x + 1$ cancels, leaving $\\sin x$. Splitting it as $\\frac{\\tan x}{\\sec x} + \\frac{\\sin x}{1}$ gives $2\\sin x$, but a fraction can't be split over a sum in its denominator. Reading $\\sec x$ as $\\cos x$ gives $\\tan x$.",
+          "verify": {
+            "kind": "expression",
+            "truth": "(tan(x) + sin(x))/(sec(x) + 1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fractions",
+      "heading": "Fractions and the Pythagorean identities",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Add trig fractions just as you add algebraic ones. Find a common denominator, multiply each top by what its bottom is missing, then add the tops. Keep the denominator factorised: a factor often cancels at the end."
+        },
+        {
+          "type": "text",
+          "text": "After adding, look in the numerator for $\\sin^2 x + \\cos^2 x$, which is $1$. Watch for the rearranged forms too: $1 - \\sin^2 x = \\cos^2 x$, $1 - \\cos^2 x = \\sin^2 x$, $\\sec^2 x - 1 = \\tan^2 x$ and $\\operatorname{cosec}^2 x - 1 = \\cot^2 x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-tan-plus-fraction",
+          "question": "Show that $\\tan x + \\frac{\\cos x}{1 + \\sin x} = \\sec x$.",
+          "steps": [
+            "Start from the LHS and write $\\tan x = \\frac{\\sin x}{\\cos x}$: LHS $= \\frac{\\sin x}{\\cos x} + \\frac{\\cos x}{1 + \\sin x}$.",
+            "The common denominator is $\\cos x\\,(1 + \\sin x)$. Multiply the top of each fraction by the other denominator: $= \\frac{\\sin x\\,(1 + \\sin x) + \\cos^2 x}{\\cos x\\,(1 + \\sin x)}$.",
+            "Expand the numerator to $\\sin x + \\sin^2 x + \\cos^2 x$. Since $\\sin^2 x + \\cos^2 x = 1$, it is $1 + \\sin x$: $= \\frac{1 + \\sin x}{\\cos x\\,(1 + \\sin x)}$.",
+            "Cancel the factor $1 + \\sin x$, which is not zero wherever the LHS is defined: $= \\frac{1}{\\cos x} = \\sec x =$ RHS."
+          ],
+          "answer": "$\\tan x + \\frac{\\cos x}{1 + \\sin x} = \\sec x$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-square-bracket",
+          "prompt": "Simplify $\\frac{(\\sin x + \\cos x)^2 - 1}{\\tan x}$.",
+          "hint": "Expand the bracket in full, use a Pythagorean identity, then divide by $\\tan x$ written in sines and cosines.",
+          "options": [
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$2\\sin^2 x$",
+              "correct": false
+            },
+            {
+              "text": "$\\cos^2 x$",
+              "correct": false
+            },
+            {
+              "text": "$2\\cos^2 x$",
+              "correct": true
+            }
+          ],
+          "explain": "$(\\sin x + \\cos x)^2 = \\sin^2 x + 2\\sin x\\cos x + \\cos^2 x = 1 + 2\\sin x\\cos x$, so the top is $2\\sin x\\cos x$. Dividing by $\\tan x$ multiplies by $\\frac{\\cos x}{\\sin x}$, giving $2\\cos^2 x$. Dropping the middle term $2\\sin x\\cos x$ gives $0$; multiplying by $\\tan x$ instead gives $2\\sin^2 x$.",
+          "verify": {
+            "kind": "expression",
+            "truth": "((sin(x) + cos(x))**2 - 1)/tan(x)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Let the other side guide you. If the target contains $1 + \\cos x$ and your working has $\\sin^2 x$, write $\\sin^2 x = 1 - \\cos^2 x$ and factorise it as a difference of two squares, $(1 - \\cos x)(1 + \\cos x)$. Then a factor can cancel."
+        },
+        {
+          "type": "example",
+          "id": "ex-difference-over-cube",
+          "question": "Show that $\\frac{\\tan x - \\sin x}{\\sin^3 x} = \\frac{\\sec x}{1 + \\cos x}$.",
+          "steps": [
+            "Work on the LHS. Write $\\tan x$ in sines and cosines and take out the common factor $\\sin x$: $\\tan x - \\sin x = \\frac{\\sin x}{\\cos x} - \\sin x = \\frac{\\sin x\\,(1 - \\cos x)}{\\cos x}$.",
+            "Divide by $\\sin^3 x$ and cancel one $\\sin x$: LHS $= \\frac{1 - \\cos x}{\\cos x\\,\\sin^2 x}$.",
+            "The RHS has $1 + \\cos x$, so factorise $\\sin^2 x = 1 - \\cos^2 x = (1 - \\cos x)(1 + \\cos x)$: LHS $= \\frac{1 - \\cos x}{\\cos x\\,(1 - \\cos x)(1 + \\cos x)}$.",
+            "Cancel $1 - \\cos x$, which is not zero where the LHS is defined (there $\\sin x \\neq 0$, so $\\cos x \\neq 1$): $= \\frac{1}{\\cos x\\,(1 + \\cos x)} = \\frac{\\sec x}{1 + \\cos x} =$ RHS."
+          ],
+          "answer": "$\\frac{\\tan x - \\sin x}{\\sin^3 x} = \\frac{\\sec x}{1 + \\cos x}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Jumping from $\\frac{1 - \\cos x}{\\cos x\\,\\sin^2 x}$ straight to the printed answer. Write the factorised line and the cancelled line: in a \"show that\", the skipped line is where the marks are."
+        }
+      ]
+    },
+    {
+      "id": "conjugates",
+      "heading": "Partner brackets and square roots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes one side has a bracket such as $\\sec x - 1$ and the other side has its partner with the opposite sign, $\\sec x + 1$. Multiply the top and bottom by the partner. Their product is a difference of two squares, which an identity simplifies."
+        },
+        {
+          "type": "formula",
+          "tex": "(1 - \\sin x)(1 + \\sin x) = \\cos^2 x \\qquad (1 - \\cos x)(1 + \\cos x) = \\sin^2 x \\qquad (\\sec x - 1)(\\sec x + 1) = \\tan^2 x \\qquad (\\operatorname{cosec} x - 1)(\\operatorname{cosec} x + 1) = \\cot^2 x",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "example",
+          "id": "ex-sec-conjugate",
+          "question": "Show that $\\frac{\\sec x - 1}{\\tan x} = \\frac{\\tan x}{\\sec x + 1}$.",
+          "steps": [
+            "The two sides hold $\\sec x - 1$ and $\\sec x + 1$, and $\\sec^2 x - 1 = \\tan^2 x$ links them. So multiply the top and bottom of the LHS by $\\sec x + 1$. That multiplies by 1, so the value doesn't change.",
+            "LHS $= \\frac{(\\sec x - 1)(\\sec x + 1)}{\\tan x\\,(\\sec x + 1)} = \\frac{\\sec^2 x - 1}{\\tan x\\,(\\sec x + 1)}$.",
+            "Use $\\sec^2 x - 1 = \\tan^2 x$: $= \\frac{\\tan^2 x}{\\tan x\\,(\\sec x + 1)}$.",
+            "Cancel one $\\tan x$: $= \\frac{\\tan x}{\\sec x + 1} =$ RHS."
+          ],
+          "answer": "$\\frac{\\sec x - 1}{\\tan x} = \\frac{\\tan x}{\\sec x + 1}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-conjugate",
+          "prompt": "Which expression is equal to $\\frac{1}{\\sec x - \\tan x}$ wherever both are defined?",
+          "hint": "Multiply the top and bottom by the partner of the denominator.",
+          "options": [
+            {
+              "text": "$-\\sec x - \\tan x$",
+              "correct": false
+            },
+            {
+              "text": "$\\sec x + \\tan x$",
+              "correct": true
+            },
+            {
+              "text": "$\\cos x - \\cot x$",
+              "correct": false
+            }
+          ],
+          "explain": "$(\\sec x - \\tan x)(\\sec x + \\tan x) = \\sec^2 x - \\tan^2 x = 1$, because $\\sec^2 x = 1 + \\tan^2 x$. So the fraction is $\\frac{\\sec x + \\tan x}{1}$. Taking $\\sec^2 x - \\tan^2 x$ as $-1$ gives $-\\sec x - \\tan x$. Turning each term over to get $\\cos x - \\cot x$ is not allowed: $\\frac{1}{a - b}$ is not $\\frac{1}{a} - \\frac{1}{b}$.",
+          "verify": {
+            "kind": "expression",
+            "truth": "1/(sec(x) - tan(x))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Square roots need care. $\\sqrt{\\cos^2 x}$ is $|\\cos x|$: it is $\\cos x$ where $\\cos x \\geqslant 0$, and $-\\cos x$ where $\\cos x < 0$. That is why such questions give a range of angles. Use the quadrant to choose the sign, as in {{lesson:10.4}}."
+        },
+        {
+          "type": "check",
+          "id": "check-root-quadrant",
+          "prompt": "Given that $90^\\circ < x < 180^\\circ$, which expression is equal to $\\sqrt{\\sec^2 x - 1}$?",
+          "hint": "Use an identity to write what is under the root as a square, then decide the sign from the quadrant.",
+          "options": [
+            {
+              "text": "$\\tan x$",
+              "correct": false
+            },
+            {
+              "text": "$\\sec x - 1$",
+              "correct": false
+            },
+            {
+              "text": "$-\\tan x$",
+              "correct": true
+            },
+            {
+              "text": "$1 - \\sec x$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\sec^2 x - 1 = \\tan^2 x$, so the root is $|\\tan x|$. Between $90^\\circ$ and $180^\\circ$, $\\tan x$ is negative, so $|\\tan x| = -\\tan x$. $\\tan x$ is the positive-root slip: here it is negative, and a square root never is. $\\sec x - 1$ and $1 - \\sec x$ take the root of each term separately, which is not allowed."
+        }
+      ]
+    },
+    {
+      "id": "hence",
+      "heading": "Prove it, then use it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers often follow a \"show that\" with \"Hence solve\". \"Hence\" means use the result you have just proved. It turns a messy equation into a simple one, which you solve as in {{lesson:10.5}}."
+        },
+        {
+          "type": "text",
+          "text": "An identity holds only where both sides are defined. So test each solution in the original equation. If the original has no value at that angle (a $\\tan$, a $\\sec$ or a denominator is undefined there), reject the angle, even though the simpler equation allows it."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-then-solve",
+          "question": "(a) Show that $\\frac{\\cot x - \\tan x}{\\cot x + \\tan x} = 1 - 2\\sin^2 x$. (b) Hence solve $\\frac{\\cot x - \\tan x}{\\cot x + \\tan x} = \\sin x$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$.",
+          "steps": [
+            "(a) Write $\\cot x = \\frac{\\cos x}{\\sin x}$ and $\\tan x = \\frac{\\sin x}{\\cos x}$. To clear these small fractions, multiply the top and bottom of the LHS by $\\sin x\\cos x$: LHS $= \\frac{\\cos^2 x - \\sin^2 x}{\\cos^2 x + \\sin^2 x}$.",
+            "The denominator is $1$. In the numerator, replace $\\cos^2 x$ by $1 - \\sin^2 x$: $= 1 - \\sin^2 x - \\sin^2 x = 1 - 2\\sin^2 x =$ RHS.",
+            "(b) By part (a), the equation is $1 - 2\\sin^2 x = \\sin x$. Rearrange: $2\\sin^2 x + \\sin x - 1 = 0$, which factorises as $(2\\sin x - 1)(\\sin x + 1) = 0$.",
+            "$\\sin x = \\frac{1}{2}$ gives $x = 30^\\circ$ or $180^\\circ - 30^\\circ = 150^\\circ$.",
+            "$\\sin x = -1$ gives $x = 270^\\circ$. But $\\tan 270^\\circ$ is undefined, so the original left-hand side has no value there. Reject $270^\\circ$."
+          ],
+          "answer": "$\\frac{\\cot x - \\tan x}{\\cot x + \\tan x} = 1 - 2\\sin^2 x; x = 30^{\\circ} \\text{ or } x = 150^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "When you reject an angle, write the reason, such as \"$\\tan 270^\\circ$ is undefined\", so the examiner sees why it is missing."
+        },
+        {
+          "type": "check",
+          "id": "check-hence-sec",
+          "prompt": "Without a calculator, use the identity $\\tan x + \\frac{\\cos x}{1 + \\sin x} = \\sec x$ to solve $\\tan x + \\frac{\\cos x}{1 + \\sin x} = 2\\cos x$ for $0^\\circ < x < 360^\\circ$.",
+          "hint": "Replace the left side by the simpler expression, write it in $\\cos x$ and clear the fraction.",
+          "options": [
+            {
+              "text": "$x = 45^{\\circ} \\text{ or } x = 315^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 45^{\\circ} \\text{ or } x = 135^{\\circ} \\text{ or } x = 225^{\\circ} \\text{ or } x = 315^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$x = 60^{\\circ} \\text{ or } x = 120^{\\circ} \\text{ or } x = 240^{\\circ} \\text{ or } x = 300^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 45^{\\circ} \\text{ or } x = 225^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\sec x = 2\\cos x$ gives $1 = 2\\cos^2 x$, so $\\cos x = \\pm\\frac{1}{\\sqrt{2}}$. The positive root gives $45^\\circ$ and $315^\\circ$, the negative root $135^\\circ$ and $225^\\circ$; none makes the left side undefined. Keeping only the positive root gives two answers; adding $180^\\circ$ to $45^\\circ$, as for tan, gives $45^\\circ$ and $225^\\circ$; halving instead of square-rooting ($\\cos x = \\pm\\frac{1}{2}$) gives $60^\\circ$, $120^\\circ$, $240^\\circ$, $300^\\circ$."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 the \"hence\" equation often uses a multiple angle such as $2\\theta$. An identity is true for every angle, so you may replace $x$ by $2\\theta$ throughout. Then transform the range before you solve, as in {{lesson:10.5}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-hence-double-angle",
+          "question": "(Paper 2, calculator) Given that $\\tan x + \\frac{\\cos x}{1 + \\sin x} = \\sec x$, solve $\\tan 2\\theta + \\frac{\\cos 2\\theta}{1 + \\sin 2\\theta} = -3$ for $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$.",
+          "steps": [
+            "Replace $x$ by $2\\theta$ in the identity: the left side is $\\sec 2\\theta$. So $\\sec 2\\theta = -3$, which means $\\cos 2\\theta = -\\frac{1}{3}$.",
+            "Transform the range first: $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$ means $0^\\circ \\leqslant 2\\theta \\leqslant 720^\\circ$, two full turns.",
+            "With the calculator in degrees, $\\cos^{-1}\\!\\left(-\\frac{1}{3}\\right) \\approx 109.47^\\circ$. Cosine takes the same value at $360^\\circ - 109.47^\\circ = 250.53^\\circ$. Adding $360^\\circ$ to each gives $469.47^\\circ$ and $610.53^\\circ$.",
+            "Halve all four: $\\theta \\approx 54.7^\\circ$, $125.3^\\circ$, $234.7^\\circ$, $305.3^\\circ$ to 1 d.p. None of them makes $\\cos 2\\theta = 0$ or $\\sin 2\\theta = -1$, so the original left side is defined and all four stand."
+          ],
+          "answer": "$\\theta \\approx 54.7^{\\circ} \\text{ or } \\theta \\approx 125.3^{\\circ} \\text{ or } \\theta \\approx 234.7^{\\circ} \\text{ or } \\theta \\approx 305.3^{\\circ}$",
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To prove an identity, start from one side (usually the more complicated), change it one line at a time and end at the other side; or simplify each side separately to the same expression. Never cross-multiply or move terms across the $=$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If you are stuck, write $\\tan$, $\\sec$, $\\operatorname{cosec}$ and $\\cot$ in $\\sin$ and $\\cos$, add fractions over a common denominator, then look for $\\sin^2 x + \\cos^2 x = 1$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When one side has a bracket such as $1 - \\cos x$ or $\\sec x - 1$ and the other side has its partner ($1 + \\cos x$, $\\sec x + 1$), multiply top and bottom by the partner to make a difference of two squares."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A square root of a square is the modulus: $\\sqrt{\\cos^2 x} = |\\cos x|$ and $\\sqrt{\\tan^2 x} = |\\tan x|$. Choose the sign from the stated range of angles."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In \"Hence solve\", reject any angle at which the original expression is undefined, even if the simplified equation allows it."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Expanding $(1 + 2\\tan x)^2$ as $1 + 4\\tan^2 x$. A squared bracket has a middle term: it is $1 + 4\\tan x + 4\\tan^2 x$.",
+    "Adding $\\frac{\\sin x}{\\cos x} + \\frac{\\cos x}{\\sin x}$ by adding the tops. Multiply each top by the other denominator first, so the numerator becomes $\\sin^2 x + \\cos^2 x$, which is $1$.",
+    "Skipping lines in a \"show that\". Write the step where $\\sin^2 x + \\cos^2 x$ becomes $1$ and the step where a factor cancels: a step you don't write can't earn a mark.",
+    "Working on both sides at once, for example by cross-multiplying, as if solving an equation. That assumes the result; work from one side to the other.",
+    "Taking the positive square root without looking at the range. For $90^\\circ < x < 270^\\circ$, $\\cos x < 0$, so $\\sqrt{1 - \\sin^2 x} = -\\cos x$."
+  ],
+  "examTips": [
+    "\"Show that\": the result is printed, so all the marks are for the working. Start from one side, write every line, name each identity you use, and finish with the printed expression exactly.",
+    "\"Hence\" means use the part you have just proved. If you couldn't prove it, still use its printed result in the next part: those marks are separate.",
+    "Work towards the form the question shows. If the target has only $\\sin x$, use $\\cos^2 x = 1 - \\sin^2 x$ to remove $\\cos x$; if it has $1 + \\cos x$ in a denominator, aim to cancel a factor $1 - \\cos x$."
+  ],
+  "readingMinutes": 18
+}

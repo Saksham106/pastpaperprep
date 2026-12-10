@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "4.1",
+  "slug": "modulus-equations",
+  "title": "Modulus equations",
+  "level": "0606",
+  "topic": 4,
+  "summary": "A [[modulus-equation|modulus equation]] has the unknown inside a [[modulus|modulus]], as in $|x - 4| = 2x + 1$. The modulus hides the sign of what is inside, so you solve once for each sign and then check which answers really work. A graph shows how many solutions to expect.",
+  "goals": [
+    {
+      "text": "Solve $|ax + b| = c$ after getting the modulus on its own, and say when there are two, one or no solutions.",
+      "bullets": [
+        "4.1-s1"
+      ]
+    },
+    {
+      "text": "Solve $|ax + b| = cx + d$ by taking both cases and rejecting any value that fails the original equation.",
+      "bullets": [
+        "4.1-s1"
+      ]
+    },
+    {
+      "text": "Solve $|ax + b| = |cx + d|$ by cases or by squaring both sides.",
+      "bullets": [
+        "4.1-s1"
+      ]
+    },
+    {
+      "text": "Solve $|ax^2 + bx + c| = d$ as two quadratic equations, and find $k$ when $|ax^2 + bx + c| = k$ has a given number of solutions.",
+      "bullets": [
+        "4.1-s1"
+      ]
+    },
+    {
+      "text": "Use an accurate graph to see how many solutions to expect and where they lie.",
+      "bullets": [
+        "4.1-s1",
+        "4.1-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "modulus equation",
+    "absolute value equation",
+    "modulus equals a line",
+    "modulus on both sides",
+    "modulus of a quadratic equals a number",
+    "number of solutions of a modulus equation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-modulus-value",
+      "prompt": "Work out $|2 - 9| - |-4|$.",
+      "hint": "Work out what is inside each modulus first, then take its size.",
+      "options": [
+        {
+          "text": "$3$",
+          "correct": true
+        },
+        {
+          "text": "$11$",
+          "correct": false
+        },
+        {
+          "text": "$-3$",
+          "correct": false
+        },
+        {
+          "text": "$-11$",
+          "correct": false
+        }
+      ],
+      "explain": "$|2 - 9| = |-7| = 7$ and $|-4| = 4$, so the answer is $7 - 4 = 3$. Reading $-|-4|$ as $+4$ gives the wrong $11$. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "Abs(2 - 9) - Abs(-4)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-modulus-quadratic",
+      "prompt": "Find the value of $|x^2 - 5x + 2|$ when $x = 3$.",
+      "hint": "Substitute into the quadratic first, then remove the sign.",
+      "options": [
+        {
+          "text": "$4$",
+          "correct": true
+        },
+        {
+          "text": "$-4$",
+          "correct": false
+        },
+        {
+          "text": "$26$",
+          "correct": false
+        },
+        {
+          "text": "$7$",
+          "correct": false
+        }
+      ],
+      "explain": "$3^2 - 5(3) + 2 = 9 - 15 + 2 = -4$, and $|-4| = 4$. Leaving the answer as $-4$ forgets the modulus, which is never negative. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "Abs(x**2 - 5*x + 2).subs(x, 3)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-complete-square",
+      "prompt": "Find the minimum value of $x^2 - 6x + 2$.",
+      "hint": "Complete the square.",
+      "options": [
+        {
+          "text": "$-7$",
+          "correct": true
+        },
+        {
+          "text": "$7$",
+          "correct": false
+        },
+        {
+          "text": "$3$",
+          "correct": false
+        },
+        {
+          "text": "$-34$",
+          "correct": false
+        }
+      ],
+      "explain": "$x^2 - 6x + 2 = (x - 3)^2 - 9 + 2 = (x - 3)^2 - 7$. A square is never negative, so the least value is $-7$, at $x = 3$. The $3$ is where the minimum happens, not its value. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "(x**2 - 6*x + 2).subs(x, solve(diff(x**2 - 6*x + 2, x), x)[0])"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "modulus-and-number",
+      "heading": "A modulus equal to a number",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[modulus|modulus]] $|A|$ is the size of $A$ with its sign removed: $|5| = 5$ and $|-5| = 5$. So if $|A| = 5$, then $A$ is $5$ or $-5$. Two numbers have size $5$, so you get two equations."
+        },
+        {
+          "type": "result",
+          "statement": "For a number $c > 0$: $|A| = c$ means $A = c$ or $A = -c$. If $c = 0$, the only case is $A = 0$. If $c < 0$, there are no solutions, because a modulus is never negative.",
+          "why": "$|A|$ is the distance of $A$ from $0$ on the number line. Exactly two numbers, $c$ and $-c$, are a distance $c > 0$ from $0$."
+        },
+        {
+          "type": "text",
+          "text": "A [[modulus-equation|modulus equation]] has the unknown inside a modulus. When other terms surround the modulus, get it on its own first, the way you would get $x$ on its own. Only then split into the two cases."
+        },
+        {
+          "type": "example",
+          "id": "ex-isolate-first",
+          "question": "Solve $7 - 2|3x - 1| = 1$.",
+          "steps": [
+            "Get the modulus term alone. Subtract $7$ from both sides: $-2|3x - 1| = -6$.",
+            "Divide both sides by $-2$: $|3x - 1| = 3$. The right side is positive, so there are two cases.",
+            "First case: $3x - 1 = 3$, so $3x = 4$ and $x = \\frac{4}{3}$.",
+            "Second case: $3x - 1 = -3$, so $3x = -2$ and $x = -\\frac{2}{3}$.",
+            "Check $x = -\\frac{2}{3}$: $3x - 1 = -3$, so the left side is $7 - 2 \\times 3 = 1$. It works, and so does $x = \\frac{4}{3}$."
+          ],
+          "answer": "$x = -\\frac{2}{3} \\text{ or } x = \\frac{4}{3}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(7 - 2*Abs(3*x - 1), 1), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Splitting into cases before the modulus is on its own. Writing $7 - 2(3x - 1) = -1$ for the example above gives $x = \\frac{5}{3}$, but then $7 - 2|4| = -1$, not $1$. Get the modulus alone first."
+        },
+        {
+          "type": "text",
+          "text": "Look at the right side before you split. $|2x + 9| = -3$ has no solutions, and $|2x + 9| = 0$ has just one, $x = -\\frac{9}{2}$."
+        },
+        {
+          "type": "check",
+          "id": "check-isolate-fraction",
+          "prompt": "Solve $\\frac{|7 - 2x|}{4} + 3 = 5$.",
+          "hint": "Undo the $+\\,3$ and the division by $4$ to get the modulus alone, then take both cases.",
+          "options": [
+            {
+              "text": "$x = -\\frac{1}{2} \\text{ or } x = \\frac{15}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x = -\\frac{15}{2} \\text{ or } x = \\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -5 \\text{ or } x = 12$",
+              "correct": false
+            },
+            {
+              "text": "$x = -\\frac{13}{2} \\text{ or } x = \\frac{27}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "Subtract $3$, then multiply by $4$: $|7 - 2x| = 8$. Then $7 - 2x = 8$ gives $x = -\\frac{1}{2}$, and $7 - 2x = -8$ gives $x = \\frac{15}{2}$. Multiplying every term by $4$ except the $3$ gives $|7 - 2x| = 17$ and the wrong $-5$ and $12$.",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(7 - 2*x)/4 + 3, 5), x, S.Reals)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Papers also run this backwards: you are given the solutions and must find the constants."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-constants",
+          "prompt": "The equation $|2x + b| = c$, where $b$ and $c$ are constants, has solutions $x = -4$ and $x = 1$. Find $b$ and $c$.",
+          "hint": "Each solution makes the inside equal to $c$ or to $-c$. Write one equation for each solution and solve them together.",
+          "options": [
+            {
+              "text": "$b = 3, \\; c = 5$",
+              "correct": true
+            },
+            {
+              "text": "$b = 3, \\; c = 10$",
+              "correct": false
+            },
+            {
+              "text": "$b = -3, \\; c = 1$",
+              "correct": false
+            },
+            {
+              "text": "$b = \\frac{3}{2}, \\; c = \\frac{7}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$2x + b$ grows with $x$, so it is $c$ at $x = 1$ and $-c$ at $x = -4$: $2 + b = c$ and $-8 + b = -c$. Adding gives $2b - 6 = 0$, so $b = 3$ and $c = 5$. Check: $|2x + 3| = 5$ gives $x = 1$ or $x = -4$. Subtracting gives $10 = 2c$; not halving gives the wrong $c = 10$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(2*1 + b, c), Eq(2*(-4) + b, -c)], [b, c])"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modulus-and-line",
+      "heading": "A modulus equal to a line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now the right side is an expression such as $cx + d$. It is negative for some values of $x$, but a modulus never is. So a solution must make $cx + d \\geqslant 0$."
+        },
+        {
+          "type": "text",
+          "text": "1. Solve the two cases: $ax + b = cx + d$ and $ax + b = -(cx + d)$."
+        },
+        {
+          "type": "text",
+          "text": "2. Check each value in the original equation. Reject any value where $cx + d$ is negative: there the two sides can't be equal."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-both",
+          "question": "Solve $|4x + 3| = 9 - 2x$.",
+          "steps": [
+            "First case: $4x + 3 = 9 - 2x$, so $6x = 6$ and $x = 1$.",
+            "Check: $|4 + 3| = 7$ and $9 - 2 = 7$. They are equal, so keep $x = 1$.",
+            "Second case: $4x + 3 = -(9 - 2x) = -9 + 2x$, so $2x = -12$ and $x = -6$.",
+            "Check: $|-24 + 3| = 21$ and $9 + 12 = 21$. They are equal, so keep $x = -6$."
+          ],
+          "answer": "$x = -6 \\text{ or } x = 1$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(4*x + 3), 9 - 2*x), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Why can a case fail? Each case solves the line against one arm of the V, extended into a full straight line. An extended arm can meet the line below the $x$-axis, where the V never goes."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-reject",
+          "question": "Solve $|x - 4| = 2x + 1$.",
+          "steps": [
+            "First case: $x - 4 = 2x + 1$, so $x = -5$.",
+            "Check: the right side is $2(-5) + 1 = -9$, but the left side is $|-9| = 9$. A modulus can't equal $-9$, so reject $x = -5$.",
+            "Second case: $x - 4 = -(2x + 1) = -2x - 1$, so $3x = 3$ and $x = 1$.",
+            "Check: $|1 - 4| = 3$ and $2 + 1 = 3$. They are equal, so keep $x = 1$."
+          ],
+          "answer": "$x = 1$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(x - 4), 2*x + 1), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-1-v-line",
+          "alt": "Graph of y equals the modulus of x minus 4, a V with vertex (4, 0) and y-intercept 4, and the line y equals 2x plus 1, with y-intercept 1. They meet once, at (1, 3). The right arm of the V, extended as the dashed line y equals x minus 4, meets the line at (minus 5, minus 9), below the x-axis, where the V does not go.",
+          "caption": "The rejected $x = -5$ is where the line meets the extended arm $y = x - 4$, not the V."
+        },
+        {
+          "type": "text",
+          "text": "For an algebraic method, any valid method earns the marks. If a question asks you to solve by drawing graphs, an accurate graph is expected: rule the V through its vertex and $y$-intercept, rule the line through two exact points, and read off where they cross."
+        },
+        {
+          "type": "check",
+          "id": "check-line-reject",
+          "prompt": "Solve $|x + 7| = 2x - 1$.",
+          "hint": "Solve both cases, then substitute each value into both sides of the original.",
+          "options": [
+            {
+              "text": "$x = 8$",
+              "correct": true
+            },
+            {
+              "text": "$x = -2 \\text{ or } x = 8$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2$",
+              "correct": false
+            },
+            {
+              "text": "$x = -\\frac{8}{3} \\text{ or } x = 8$",
+              "correct": false
+            }
+          ],
+          "explain": "$x + 7 = 2x - 1$ gives $x = 8$, and both sides are $15$. $x + 7 = -(2x - 1)$ gives $3x = -6$, so $x = -2$. But then $2x - 1 = -5$, which a modulus can't equal. Keeping $x = -2$ without checking gives the two-value option.",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(x + 7), 2*x - 1), x, S.Reals)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-moduli",
+      "heading": "A modulus on each side",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In $|ax + b| = |cx + d|$, both sides are sizes. Two numbers have the same size when they are equal, or when one is the negative of the other."
+        },
+        {
+          "type": "result",
+          "statement": "$|A| = |B|$ means $A = B$ or $A = -B$. Neither side can be negative, so every value these two equations give is a solution.",
+          "why": "$|A| = |B|$ says $A$ and $B$ are the same distance from $0$, so they are equal or opposite."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-moduli-cases",
+          "question": "Solve $|2x - 9| = |x + 3|$.",
+          "steps": [
+            "First case, the insides are equal: $2x - 9 = x + 3$, so $x = 12$.",
+            "Second case, one inside is minus the other: $2x - 9 = -(x + 3) = -x - 3$, so $3x = 6$ and $x = 2$.",
+            "Check: at $x = 12$ both sides are $15$, and at $x = 2$ both sides are $5$.",
+            "On a graph, these are the two points where the V shapes $y = |2x - 9|$ and $y = |x + 3|$ cross."
+          ],
+          "answer": "$x = 2 \\text{ or } x = 12$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(2*x - 9), Abs(x + 3)), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Another valid method is to square both sides. Since $|A|^2 = A^2$, squaring removes both moduli and leaves a quadratic. It is safe here: for two numbers that are not negative, $A = B$ exactly when $A^2 = B^2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-squared",
+          "question": "(a) Show that the equation $|3x + 1| = 2|x - 2|$ can be written as $5x^2 + 22x - 15 = 0$. (b) Hence solve $|3x + 1| = 2|x - 2|$.",
+          "steps": [
+            "(a) Neither side is negative, so squaring keeps the same solutions: $(3x + 1)^2 = 4(x - 2)^2$. The $2$ is squared too.",
+            "Expand both sides: $9x^2 + 6x + 1 = 4(x^2 - 4x + 4) = 4x^2 - 16x + 16$.",
+            "Collect every term on the left: $5x^2 + 22x - 15 = 0$, as required.",
+            "(b) \"Hence\" means use part (a). Factorise: $(5x - 3)(x + 5) = 0$, so $x = \\frac{3}{5}$ or $x = -5$.",
+            "Check $x = -5$: $|-14| = 14$ and $2|-7| = 14$. Check $x = \\frac{3}{5}$: $\\left|\\frac{14}{5}\\right| = \\frac{14}{5}$ and $2\\left|-\\frac{7}{5}\\right| = \\frac{14}{5}$."
+          ],
+          "answer": "$5x^2 + 22x - 15 = 0; \\; x = -5 \\text{ or } x = \\frac{3}{5}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Squaring when one side is a line. Squaring $|x - 4| = 2x + 1$ gives $x^2 + 4x - 5 = 0$, which brings back the rejected $x = -5$. Squaring keeps the same solutions only when neither side can be negative (a modulus, a positive number times a modulus, or a constant that is not negative); with a line on one side, use the two cases and check each value."
+        },
+        {
+          "type": "check",
+          "id": "check-two-moduli",
+          "prompt": "Solve $|x + 6| = 3|x - 2|$.",
+          "hint": "Take the two cases: the sides equal without the moduli, or one the negative of the other. Expand any bracket in full.",
+          "options": [
+            {
+              "text": "$x = 0 \\text{ or } x = 6$",
+              "correct": true
+            },
+            {
+              "text": "$x = -1 \\text{ or } x = 4$",
+              "correct": false
+            },
+            {
+              "text": "$x = -3 \\text{ or } x = 6$",
+              "correct": false
+            },
+            {
+              "text": "$x = -6 \\text{ or } x = 2$",
+              "correct": false
+            }
+          ],
+          "explain": "$x + 6 = 3(x - 2)$ gives $2x = 12$, so $x = 6$. $x + 6 = -3(x - 2) = -3x + 6$ gives $4x = 0$, so $x = 0$. Writing $3(x - 2)$ as $3x - 2$ in both cases gives the wrong $4$ and $-1$. The values $-6$ and $2$ only make each inside zero.",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(x + 6), 3*Abs(x - 2)), x, S.Reals)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadratic-modulus",
+      "heading": "The modulus of a quadratic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For $|ax^2 + bx + c| = d$ with $d > 0$, use the same two cases: $ax^2 + bx + c = d$ and $ax^2 + bx + c = -d$. Each case is a quadratic equation, so there can be up to four solutions."
+        },
+        {
+          "type": "text",
+          "text": "The right side is a positive number, so no value needs rejecting. Every real root of either quadratic is a solution, negative ones included."
+        },
+        {
+          "type": "example",
+          "id": "ex-quad-four",
+          "question": "Solve $|x^2 - 2x - 5| = 3$, giving exact values.",
+          "steps": [
+            "Write the two cases: $x^2 - 2x - 5 = 3$ or $x^2 - 2x - 5 = -3$.",
+            "First case: $x^2 - 2x - 8 = 0$, which is $(x - 4)(x + 2) = 0$. So $x = 4$ or $x = -2$.",
+            "Second case: $x^2 - 2x - 2 = 0$. It doesn't factorise, so use the quadratic formula: $x = \\frac{2 \\pm \\sqrt{4 + 8}}{2} = \\frac{2 \\pm 2\\sqrt{3}}{2} = 1 \\pm \\sqrt{3}$.",
+            "The right side is a positive number, so all four values are solutions. List them in increasing order."
+          ],
+          "answer": "$x = -2 \\text{ or } x = 1 - \\sqrt{3} \\text{ or } x = 1 + \\sqrt{3} \\text{ or } x = 4$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(x**2 - 2*x - 5), 3), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-1-quad-modulus",
+          "alt": "Graph of y equals the modulus of x squared minus 2x minus 5: a W shape with sharp corners on the x-axis at 1 minus root 6 and 1 plus root 6, y-intercept 5, and a hump between the corners whose top is (1, 6). The horizontal line y equals 3 crosses it four times, at x equals minus 2, 1 minus root 3, 1 plus root 3 and 4.",
+          "caption": "Four crossings, because the line $y = 3$ is below the top of the hump. On P2 you may give $1 - \\sqrt{3} \\approx -0.732$ and $1 + \\sqrt{3} \\approx 2.73$."
+        },
+        {
+          "type": "text",
+          "text": "The graph of $y = |ax^2 + bx + c|$ is the [[quadratic-function|quadratic function]]'s parabola with any part below the $x$-axis reflected upwards, as in {{lesson:1.4}}. Where the parabola crosses the axis, this [[modulus-function|modulus function]] graph has sharp corners."
+        },
+        {
+          "type": "text",
+          "text": "If the parabola crosses the $x$-axis twice, the modulus graph has a hump between the crossings. Its height is the size of the vertex's $y$-coordinate. Above, the vertex of $y = x^2 - 2x - 5$ is $(1, -6)$, so the hump reaches $6$."
+        },
+        {
+          "type": "text",
+          "text": "Slide a horizontal line $y = k$ up the graph. At $k = 0$ it meets the two corners. Below the top of the hump it crosses four times, at the top three times, and above the top only twice."
+        },
+        {
+          "type": "check",
+          "id": "check-quad-two",
+          "prompt": "Solve $|x^2 + 4x + 1| = 5$, giving exact values.",
+          "hint": "Write both cases. Solve each quadratic, using the formula when it doesn't factorise.",
+          "options": [
+            {
+              "text": "$x = -2 \\pm 2\\sqrt{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x = 2 \\pm 2\\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2 \\pm \\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -6 \\text{ or } x = 2$",
+              "correct": false
+            }
+          ],
+          "explain": "$x^2 + 4x + 1 = 5$ gives $x^2 + 4x - 4 = 0$, so $x = \\frac{-4 \\pm \\sqrt{32}}{2} = -2 \\pm 2\\sqrt{2}$. $x^2 + 4x + 1 = -5$ gives $x^2 + 4x + 6 = 0$, whose discriminant $16 - 24$ is negative, so no real roots: the hump reaches only $3$. Halving $\\sqrt{32}$ as $\\sqrt{16} = 4$ gives the wrong $-6$ and $2$.",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(Abs(x**2 + 4*x + 1), 5), x, S.Reals)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Papers also turn this round: you are told how many solutions there are and must find $k$. Find the height of the hump by completing the square ({{lesson:2.1}}), then use the counts above."
+        },
+        {
+          "type": "example",
+          "id": "ex-quad-three-k",
+          "question": "The equation $|2x^2 - 8x + 3| = k$ has exactly three solutions. Find the value of the constant $k$.",
+          "steps": [
+            "Complete the square: $2x^2 - 8x + 3 = 2(x^2 - 4x) + 3 = 2(x - 2)^2 - 8 + 3 = 2(x - 2)^2 - 5$.",
+            "So the parabola's minimum point is $(2, -5)$, below the $x$-axis. The modulus reflects that dip into a hump whose top is $(2, 5)$.",
+            "A line $y = k$ with $0 < k < 5$ crosses the graph four times, and a line above the hump crosses it twice. The line $y = 5$ touches the top of the hump and crosses the two outer branches: three points.",
+            "Check: with $k = 5$, the case $2x^2 - 8x + 3 = -5$ is $2(x - 2)^2 = 0$, one root $x = 2$. The case $2x^2 - 8x + 3 = 5$ has two roots. That makes three."
+          ],
+          "answer": "$k = 5$",
+          "verify": {
+            "kind": "exact",
+            "truth": "-(2*x**2 - 8*x + 3).subs(x, solve(diff(2*x**2 - 8*x + 3, x), x)[0])"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-quad-k-range",
+          "prompt": "The equation $|x^2 - 8x + 7| = k$ has more than two solutions. Which values can the constant $k$ take?",
+          "hint": "Sketch the graph: find where it meets the $x$-axis and how high the hump rises, then slide a horizontal line up it.",
+          "options": [
+            {
+              "text": "$0 < k \\leqslant 9$",
+              "correct": true
+            },
+            {
+              "text": "$0 < k < 9$",
+              "correct": false
+            },
+            {
+              "text": "$0 \\leqslant k \\leqslant 9$",
+              "correct": false
+            },
+            {
+              "text": "$k > 9$",
+              "correct": false
+            }
+          ],
+          "explain": "$x^2 - 8x + 7 = (x - 4)^2 - 9$, so the hump between the roots $1$ and $7$ rises to $9$. Lines with $0 < k < 9$ give four solutions and $k = 9$ gives three, so both count. $k = 0$ gives only the two roots. Leaving out $k = 9$ misses the three-solution case.",
+          "verify": {
+            "kind": "inequality",
+            "var": "k",
+            "truth": "Interval.Lopen(0, -(x**2 - 8*x + 7).subs(x, solve(diff(x**2 - 8*x + 7, x), x)[0]))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$|A| = c$: if $c > 0$, then $A = c$ or $A = -c$; if $c = 0$, then $A = 0$; if $c < 0$, there are no solutions. Get the modulus on its own before you split."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$|ax + b| = cx + d$: solve $ax + b = cx + d$ and $ax + b = -(cx + d)$, then check each value in the original. Reject any value that makes $cx + d$ negative."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$|ax + b| = |cx + d|$: solve $ax + b = cx + d$ and $ax + b = -(cx + d)$, or square both sides. Every value found is a solution."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$|ax^2 + bx + c| = d$ with $d > 0$: solve $ax^2 + bx + c = d$ and $ax^2 + bx + c = -d$. Every real root of either is a solution, so there can be up to four."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $y = ax^2 + bx + c$ crosses the $x$-axis twice, let $h$ be the size of its vertex's $y$-coordinate (the height of the hump of $y = |ax^2 + bx + c|$). Then $|ax^2 + bx + c| = k$ has no solutions for $k < 0$, two for $k = 0$, four for $0 < k < h$, three for $k = h$ and two for $k > h$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Solving only $5 - 2x = 9$ for $|5 - 2x| = 9$. That gives $x = -2$ but loses $x = 7$ from $5 - 2x = -9$. Write both cases before you solve either.",
+    "Keeping every answer to $|ax + b| = cx + d$ without checking. A value that makes $cx + d$ negative fails, so substitute each one into both sides of the original.",
+    "Rejecting negative answers to $|ax^2 + bx + c| = d$. Nothing restricts $x$ there, so a root such as $x = -2$ for $|x^2 - 2x - 5| = 3$ counts.",
+    "Writing $-(x - 2)$ as $-x - 2$ in the second case. Put the bracket in first and expand it: $-(x - 2) = -x + 2$.",
+    "Drawing $y = |ax^2 + bx + c|$ with rounded bottoms on the $x$-axis. The graph has sharp corners where the parabola crosses the axis, and the reflected hump curves downwards."
+  ],
+  "examTips": [
+    "“Show that”: the result is printed, so every mark is for the working. Write each step from the modulus equation to the given quadratic, and make your last line match it exactly.",
+    "“Sketch” $y = |ax^2 + bx + c|$: show sharp corners where $y = ax^2 + bx + c$ crosses the $x$-axis and label where the graph meets both axes. If a later part asks about $k$, mark the top of the hump too.",
+    "“Hence” means use the part you just did. After showing the squared equation, solve that quadratic rather than starting again.",
+    "Leave surds exact on P1, as in $1 \\pm \\sqrt{3}$. On P2 you may give them to 3 significant figures unless the question asks for exact values."
+  ],
+  "readingMinutes": 21
+}

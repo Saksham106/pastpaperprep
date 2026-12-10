@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "6.2",
+  "slug": "laws-of-logarithms-and-change-of-base",
+  "title": "Laws of logarithms and change of base",
+  "level": "0606",
+  "topic": 6,
+  "summary": "Logs are powers, so the [[laws-of-logarithms|laws of logarithms]] turn products into sums, quotients into differences and powers into multipliers. [[change-of-base|Change of base]] rewrites a log in whatever base you need. Together they turn log equations into ones you can solve, provided you check every log's argument and base at the end.",
+  "goals": [
+    {
+      "text": "Use the product, quotient and power laws to simplify and evaluate logs without a calculator.",
+      "bullets": [
+        "6.2-s1"
+      ]
+    },
+    {
+      "text": "Combine logs and plain numbers into a single [[logarithm|logarithm]] in a named base, and turn a log relation into a formula with no logs.",
+      "bullets": [
+        "6.2-s1",
+        "6.2-n1"
+      ]
+    },
+    {
+      "text": "Change the base of a log, including $\\log_a b = \\frac{1}{\\log_b a}$ and turning a reciprocal of $\\log_a \\mathrm{e}$ into a natural log.",
+      "bullets": [
+        "6.2-s1",
+        "6.2-n1"
+      ]
+    },
+    {
+      "text": "Solve equations by combining logs or changing the base, and reject any value that makes a log's argument zero or negative, or its base zero, negative or $1$.",
+      "bullets": [
+        "6.2-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "log laws",
+    "write as a single logarithm",
+    "change of base formula",
+    "log_a b = 1/log_b a",
+    "solve log equations",
+    "combine logarithms"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-log-value",
+      "prompt": "Find the value of $\\log_9 27$.",
+      "hint": "Write $9$ and $27$ as powers of the same number.",
+      "options": [
+        {
+          "text": "$3$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{3}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{2}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{1}{3}$",
+          "correct": false
+        }
+      ],
+      "explain": "$9 = 3^2$ and $27 = 3^3$. If $9^c = 27$, then $3^{2c} = 3^3$, so $2c = 3$ and $c = \\frac{3}{2}$. The $3$ comes from dividing $27$ by $9$, which is not what a log does. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "log(27, 9)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-index-form",
+      "prompt": "Solve $\\lg(4x - 2) = 2$.",
+      "hint": "Write the equation in index form, remembering which base $\\lg$ uses.",
+      "options": [
+        {
+          "text": "$x = 1$",
+          "correct": false
+        },
+        {
+          "text": "$x = \\frac{51}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$x = \\frac{11}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x = \\frac{49}{2}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\lg$ is base $10$, so $4x - 2 = 10^2 = 100$ and $x = \\frac{102}{4} = \\frac{51}{2}$. The argument is then $100$, which is positive. $\\frac{11}{2}$ comes from $10 \\times 2 = 20$ instead of $10^2$, and $\\frac{49}{2}$ from subtracting the $2$ instead of adding it. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(Eq(log(4*x - 2, 10), 2), x, S.Reals)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-index-laws",
+      "prompt": "Write $\\frac{(3^{4})^{2}}{3^{5}}$ as a single power of $3$.",
+      "hint": "A power of a power multiplies the indices; dividing subtracts them.",
+      "options": [
+        {
+          "text": "$3^{3}$",
+          "correct": true
+        },
+        {
+          "text": "$3^{1}$",
+          "correct": false
+        },
+        {
+          "text": "$3^{\\frac{8}{5}}$",
+          "correct": false
+        },
+        {
+          "text": "$3^{11}$",
+          "correct": false
+        }
+      ],
+      "explain": "$(3^4)^2 = 3^{8}$, and $\\frac{3^8}{3^5} = 3^{8 - 5} = 3^3$. Adding $4 + 2$ instead of multiplying gives $3^1$. The log laws in this lesson come straight from these index laws.",
+      "verify": {
+        "kind": "exact",
+        "truth": "(Integer(3)**4)**2 / Integer(3)**5"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "laws",
+      "heading": "The three laws",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[logarithm|logarithm]] is a power, so the rules for powers become rules for logs. $2^3 \\times 2^4 = 2^7$: multiplying the numbers adds the powers. In log form, $\\log_2 8 + \\log_2 16 = \\log_2 128$, because $3 + 4 = 7$."
+        },
+        {
+          "type": "text",
+          "text": "The [[laws-of-logarithms|laws of logarithms]] hold for any base $a > 0$ with $a \\neq 1$, and for positive $x$ and $y$. In the power law, $k$ can be any number."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{aligned} \\log_a(xy) &= \\log_a x + \\log_a y && \\text{(product law)} \\\\ \\log_a \\frac{x}{y} &= \\log_a x - \\log_a y && \\text{(quotient law)} \\\\ \\log_a (x^k) &= k\\log_a x && \\text{(power law)} \\end{aligned}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Why they work: let $\\log_a x = m$ and $\\log_a y = n$, so $x = a^m$ and $y = a^n$. Then $xy = a^{m + n}$, which says $\\log_a(xy) = m + n$. In the same way $\\frac{x}{y} = a^{m - n}$ and $x^k = a^{km}$ give the other two laws."
+        },
+        {
+          "type": "text",
+          "text": "Two useful cases of the power law: $\\log_a \\frac{1}{x} = \\log_a (x^{-1}) = -\\log_a x$, and $\\log_a \\sqrt{x} = \\log_a (x^{\\frac{1}{2}}) = \\frac{1}{2}\\log_a x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-laws",
+          "question": "Without a calculator, find the value of $2\\log_6 3 + \\log_6 24$.",
+          "steps": [
+            "Power law on the first term, so that it has no number in front: $2\\log_6 3 = \\log_6 (3^2) = \\log_6 9$.",
+            "Product law: $\\log_6 9 + \\log_6 24 = \\log_6 (9 \\times 24) = \\log_6 216$.",
+            "Write $216$ as a power of $6$: $6^3 = 216$, so $\\log_6 216 = 3$.",
+            "Check, if you have a calculator: $\\log_6 3 = 0.6131\\ldots$ and $\\log_6 24 = 1.7737\\ldots$, and $2(0.6131\\ldots) + 1.7737\\ldots = 3$. Neither log is a whole number, but together they make one."
+          ],
+          "answer": "$2\\log_6 3 + \\log_6 24 = 3$",
+          "verify": {
+            "kind": "exact",
+            "truth": "2*log(3, 6) + log(24, 6)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Splitting the log of a sum. There is no law for $\\log_a(x + y)$: $\\lg(2 + 8) = \\lg 10 = 1$, but $\\lg 2 + \\lg 8 = \\lg 16 \\approx 1.20$. The laws only split products, quotients and powers."
+        },
+        {
+          "type": "check",
+          "id": "check-laws",
+          "prompt": "Without a calculator, find the value of $\\log_2 40 - \\log_2 5 + \\frac{1}{2}\\log_2 16$.",
+          "hint": "Move the $\\frac{1}{2}$ inside its log as a power first, then combine the three logs into one.",
+          "options": [
+            {
+              "text": "$6$",
+              "correct": false
+            },
+            {
+              "text": "$5$",
+              "correct": true
+            },
+            {
+              "text": "$3$",
+              "correct": false
+            },
+            {
+              "text": "$-1$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{1}{2}\\log_2 16 = \\log_2 16^{\\frac{1}{2}} = \\log_2 4$, so the expression is $\\log_2 \\frac{40 \\times 4}{5} = \\log_2 32 = 5$. Halving $16$ instead of square-rooting it gives $\\log_2 \\frac{40 \\times 8}{5} = \\log_2 64 = 6$. Dropping the last term gives $3$; dividing the wrong way round gives $\\log_2 \\frac{1}{2} = -1$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "log(40, 2) - log(5, 2) + log(16, 2)/2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single-log",
+      "heading": "Writing a single logarithm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers often ask you to write an expression as a single logarithm: one log, with nothing outside it. Use the power law first, so that no log has a number in front. Then use the product and quotient laws: logs with a $+$ go on top, logs with a $-$ go underneath."
+        },
+        {
+          "type": "text",
+          "text": "A plain number must become a log in the same base too. Since $\\log_a (a^k) = k$, the number $k$ is $\\log_a (a^k)$. So $3 = \\log_5 125$ in base $5$, and $2 = \\lg 100$ for the [[common-logarithm|common logarithm]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-single-lg",
+          "question": "Write $\\frac{1}{2}\\lg y - 2\\lg z - 1$ as a single logarithm to base $10$, where $y > 0$ and $z > 0$.",
+          "steps": [
+            "Power law on each log: $\\frac{1}{2}\\lg y = \\lg y^{\\frac{1}{2}} = \\lg\\sqrt{y}$, and $2\\lg z = \\lg z^2$.",
+            "Write the number as a log to base $10$: $1 = \\lg 10$.",
+            "The expression is now $\\lg\\sqrt{y} - \\lg z^2 - \\lg 10$. Both subtracted logs go underneath: $\\lg\\frac{\\sqrt{y}}{z^2 \\times 10}$.",
+            "Tidy the denominator: $\\lg\\frac{\\sqrt{y}}{10z^2}$. There is one log and nothing outside it, so this is a single logarithm."
+          ],
+          "answer": "$\\frac{1}{2}\\lg y - 2\\lg z - 1 = \\lg\\frac{\\sqrt{y}}{10z^{2}}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-single-ln",
+          "prompt": "Write $2 - 3\\ln x + \\ln 5$ as a single [[natural-logarithm|natural logarithm]], where $x > 0$.",
+          "hint": "Write every term, the number included, as a log in the same base as the others before you combine.",
+          "options": [
+            {
+              "text": "$\\ln\\frac{500}{x^{3}}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ln\\frac{10}{x^{3}}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ln\\frac{5\\mathrm{e}^{2}}{3x}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ln\\frac{5\\mathrm{e}^{2}}{x^{3}}$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\ln$ is base $\\mathrm{e}$, so $2 = \\ln \\mathrm{e}^2$, and $3\\ln x = \\ln x^3$. The expression is $\\ln \\mathrm{e}^2 + \\ln 5 - \\ln x^3 = \\ln\\frac{5\\mathrm{e}^2}{x^3}$. Writing $2 = \\ln 100$ gives $\\frac{500}{x^3}$, but $100$ belongs to base $10$; writing $2 = \\ln 2$ gives $\\frac{10}{x^3}$."
+        },
+        {
+          "type": "text",
+          "text": "The laws also run backwards. A relation between logs becomes a formula with no logs: collect the logs into one, then write it in index form."
+        },
+        {
+          "type": "example",
+          "id": "ex-log-to-formula",
+          "question": "Given that $\\lg y = 2 - 3\\lg x$, where $x > 0$, express $y$ in terms of $x$ without logarithms.",
+          "steps": [
+            "Collect the logs on one side: $\\lg y + 3\\lg x = 2$.",
+            "Power law, then product law: $\\lg y + \\lg x^3 = \\lg(x^3 y)$, so $\\lg(x^3 y) = 2$.",
+            "Index form, base $10$: $x^3 y = 10^2 = 100$.",
+            "Divide by $x^3$: $y = \\frac{100}{x^3}$.",
+            "Check at $x = 10$: the formula gives $y = \\frac{100}{1000} = \\frac{1}{10}$, and $\\lg \\frac{1}{10} = -1 = 2 - 3\\lg 10$."
+          ],
+          "answer": "$y = \\frac{100}{x^{3}}$",
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "change-of-base",
+      "heading": "Change of base",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The laws only combine logs that share a base, and your calculator has keys for $\\lg$ and $\\ln$ only. [[change-of-base|Change of base]] rewrites a log in any base you choose."
+        },
+        {
+          "type": "formula",
+          "tex": "\\log_a b = \\frac{\\log_c b}{\\log_c a} \\qquad (a, b, c > 0, \\; a \\neq 1, \\; c \\neq 1)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Why it works: let $\\log_a b = k$, so $a^k = b$. Take $\\log_c$ of both sides and use the power law: $k\\log_c a = \\log_c b$. Then divide by $\\log_c a$, which isn't $0$ because $a \\neq 1$."
+        },
+        {
+          "type": "text",
+          "text": "On P2 this evaluates any log: $\\log_6 50 = \\frac{\\lg 50}{\\lg 6} \\approx 2.18$. On P1 you use it to make the bases match."
+        },
+        {
+          "type": "text",
+          "text": "Two special cases come up again and again. With $c = b$ (and $b \\neq 1$), $\\log_b b = 1$, so $\\log_a b = \\frac{1}{\\log_b a}$: flipping a log swaps its base and its argument. With $a = c^n$, $\\log_{c^n} b = \\frac{\\log_c b}{n}$, so for example $\\log_9 x = \\frac{1}{2}\\log_3 x$."
+        },
+        {
+          "type": "text",
+          "text": "The flip turns a log of $\\mathrm{e}$ into a [[natural-logarithm|natural logarithm]]: $\\frac{1}{\\log_7 \\mathrm{e}} = \\log_{\\mathrm{e}} 7 = \\ln 7$."
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-ln",
+          "prompt": "Write $\\frac{3}{\\log_2 \\mathrm{e}} - \\ln 4$ as a single natural logarithm in its simplest form.",
+          "hint": "Turn the fraction into a natural log first, then use the power and quotient laws.",
+          "options": [
+            {
+              "text": "$\\ln\\frac{3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ln 2$",
+              "correct": true
+            },
+            {
+              "text": "$\\ln 4$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{1}{\\log_2 \\mathrm{e}} = \\ln 2$, so the first term is $3\\ln 2 = \\ln 8$, and $\\ln 8 - \\ln 4 = \\ln \\frac{8}{4} = \\ln 2$. Writing $3\\ln 2$ as $\\ln 6$ gives $\\ln\\frac{6}{4} = \\ln\\frac{3}{2}$. Subtracting the arguments gives $\\ln 4$, and dividing the logs, $\\frac{\\ln 8}{\\ln 4}$, gives $\\frac{3}{2}$, which is not a log at all.",
+          "verify": {
+            "kind": "exact",
+            "truth": "3/log(E, 2) - log(4)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-show-hence",
+          "question": "(a) Show that $\\log_8 x + \\log_{64} x = \\frac{1}{2}\\log_2 x$ for $x > 0$. (b) Hence solve $\\log_8 x + \\log_{64} x = 2$.",
+          "steps": [
+            "(a) Change both logs to base $2$. Since $8 = 2^3$, $\\log_8 x = \\frac{\\log_2 x}{\\log_2 8} = \\frac{1}{3}\\log_2 x$.",
+            "Since $64 = 2^6$, $\\log_{64} x = \\frac{\\log_2 x}{\\log_2 64} = \\frac{1}{6}\\log_2 x$.",
+            "Add: $\\frac{1}{3}\\log_2 x + \\frac{1}{6}\\log_2 x = \\frac{2 + 1}{6}\\log_2 x = \\frac{1}{2}\\log_2 x$, as required. Every line started from the left side, never from the printed result.",
+            "(b) \"Hence\" means use part (a): the equation becomes $\\frac{1}{2}\\log_2 x = 2$, so $\\log_2 x = 4$.",
+            "Index form: $x = 2^4 = 16$. Check: $\\log_8 16 = \\frac{4}{3}$ and $\\log_{64} 16 = \\frac{2}{3}$, which add to $2$."
+          ],
+          "answer": "$\\log_{8} x + \\log_{64} x = \\frac{1}{2}\\log_{2} x, \\; x = 16$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-in-terms-of-p",
+          "prompt": "Given that $\\log_5 x = p$, express $\\log_{25}\\left(\\frac{x^{2}}{125}\\right)$ in terms of $p$.",
+          "hint": "Change the base to $5$ so that you can use $\\log_5 x = p$, then split the log with the laws.",
+          "options": [
+            {
+              "text": "$2p - 3$",
+              "correct": false
+            },
+            {
+              "text": "$p - \\frac{3}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$p - 3$",
+              "correct": false
+            },
+            {
+              "text": "$p + \\frac{3}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\log_{25}\\frac{x^2}{125} = \\frac{\\log_5 x^2 - \\log_5 125}{\\log_5 25} = \\frac{2p - 3}{2} = p - \\frac{3}{2}$. Forgetting to change the base leaves $2p - 3$. Halving only the $x$ term, so that $\\log_{25} 125$ stays $3$ instead of $\\frac{3}{2}$, gives $p - 3$; adding $\\log_5 125$ instead of subtracting it gives $p + \\frac{3}{2}$.",
+          "verify": {
+            "kind": "expression",
+            "truth": "expand_log(log(x**2/125)/log(25), force=True).subs(log(x), p*log(5))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "When the unknown is in the base, as in $\\log_x 2$, flip it to $\\frac{1}{\\log_2 x}$. Let $u$ stand for $\\log_2 x$ and multiply through by $u$: you get a quadratic in $u$."
+        },
+        {
+          "type": "example",
+          "id": "ex-quadratic-in-log",
+          "question": "Solve $\\log_2 x + 12\\log_x 2 = 7$.",
+          "steps": [
+            "A base must be positive and not $1$, so $x > 0$ and $x \\neq 1$. Flip the second log: $\\log_x 2 = \\frac{1}{\\log_2 x}$, so $\\log_2 x + \\frac{12}{\\log_2 x} = 7$.",
+            "Let $u = \\log_2 x$ and multiply through by $u$: $u^2 + 12 = 7u$, so $u^2 - 7u + 12 = 0$.",
+            "Factorise: $(u - 3)(u - 4) = 0$, so $u = 3$ or $u = 4$.",
+            "Go back to $x$: $\\log_2 x = 3$ gives $x = 2^3 = 8$, and $\\log_2 x = 4$ gives $x = 2^4 = 16$. Both are positive and not $1$.",
+            "Check $x = 8$: $\\log_2 8 + 12\\log_8 2 = 3 + 12 \\times \\frac{1}{3} = 7$."
+          ],
+          "answer": "$x = 8 \\text{ or } x = 16$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(log(x, 2) + 12*log(2, x), 7), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-base-nine",
+          "prompt": "Solve $2\\log_9 x + 2 = 3\\log_x 3$, giving exact answers.",
+          "hint": "Write every log in base $3$ first, then let $u = \\log_3 x$.",
+          "options": [
+            {
+              "text": "$x = \\frac{1}{3} \\text{ or } x = 27$",
+              "correct": false
+            },
+            {
+              "text": "$x = -27 \\text{ or } x = 3$",
+              "correct": false
+            },
+            {
+              "text": "$x = -3 \\text{ or } x = 1$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{1}{27} \\text{ or } x = 3$",
+              "correct": true
+            }
+          ],
+          "explain": "$2\\log_9 x = 2 \\times \\frac{1}{2}\\log_3 x = u$ and $3\\log_x 3 = \\frac{3}{u}$, so $u + 2 = \\frac{3}{u}$. That gives $u^2 + 2u - 3 = 0$, so $(u + 3)(u - 1) = 0$ and $u = 1$ or $u = -3$. Then $x = 3^1 = 3$ or $x = 3^{-3} = \\frac{1}{27}$: a negative log gives a fraction, never a negative $x$. Stopping at $u$ gives $1$ and $-3$; a sign slip in the quadratic gives $27$ and $\\frac{1}{3}$.",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq(2*log(x, 9) + 2, 3*log(3, x)), x)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "log-equations",
+      "heading": "Solving equations with several logs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To solve an equation with several logs, use the laws to get one log on each side, or one log equal to a number. Then remove the logs and check:"
+        },
+        {
+          "type": "text",
+          "text": "1. $\\log_a P = \\log_a Q$ gives $P = Q$, because each value of a log comes from exactly one positive number."
+        },
+        {
+          "type": "text",
+          "text": "2. $\\log_a P = k$ gives $P = a^k$, the index form from {{lesson:6.1}}."
+        },
+        {
+          "type": "text",
+          "text": "3. Test every answer in the original equation: each log's argument must be positive, and each base positive and not $1$. The laws hold only for positive arguments, so combining logs can produce a value that doesn't work."
+        },
+        {
+          "type": "example",
+          "id": "ex-ln-quadratic",
+          "question": "Solve $\\ln(2x + 1) - \\ln x = \\ln(x - 1)$, giving your answer in exact form.",
+          "steps": [
+            "Every log needs a positive argument: $2x + 1 > 0$, $x > 0$ and $x - 1 > 0$. All three hold only when $x > 1$.",
+            "Quotient law on the left: $\\ln\\frac{2x + 1}{x} = \\ln(x - 1)$.",
+            "There is one log on each side, so the arguments are equal: $\\frac{2x + 1}{x} = x - 1$.",
+            "Multiply by $x$ and collect terms: $2x + 1 = x^2 - x$, so $x^2 - 3x - 1 = 0$.",
+            "It doesn't factorise, so use the quadratic formula: $x = \\frac{3 \\pm \\sqrt{9 + 4}}{2} = \\frac{3 \\pm \\sqrt{13}}{2}$.",
+            "$\\sqrt{13}$ is between $3$ and $4$. So $\\frac{3 - \\sqrt{13}}{2}$ is negative and fails $x > 1$: reject it. $\\frac{3 + \\sqrt{13}}{2}$ is greater than $3$, so keep it."
+          ],
+          "answer": "$x = \\frac{3 + \\sqrt{13}}{2}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(log(2*x + 1) - log(x), log(x - 1)), x, Interval.open(1, oo))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-keep-negative",
+          "prompt": "Solve $\\log_3(x + 5) + \\log_3(x + 3) = 1$.",
+          "hint": "Combine the two logs into one, write the result in index form, then test each root in every log.",
+          "options": [
+            {
+              "text": "$x = -\\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2$",
+              "correct": true
+            },
+            {
+              "text": "$x = -6 \\text{ or } x = -2$",
+              "correct": false
+            },
+            {
+              "text": "No solution",
+              "correct": false
+            }
+          ],
+          "explain": "$\\log_3\\big((x + 5)(x + 3)\\big) = 1$, so $(x + 5)(x + 3) = 3^1 = 3$. That gives $x^2 + 8x + 12 = 0$, so $x = -2$ or $x = -6$. At $x = -2$ the arguments are $3$ and $1$, both positive, so keep it although $x$ is negative. At $x = -6$ they are $-1$ and $-3$: reject it. Adding the arguments instead gives $2x + 8 = 3$, so $x = -\\frac{5}{2}$. Rejecting both because $x$ is negative gives no solution.",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq(log(x + 5, 3) + log(x + 3, 3), 1), x)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Laws of logarithms, for a base $a > 0$ with $a \\neq 1$ and any $x > 0$, $y > 0$: $\\log_a(xy) = \\log_a x + \\log_a y$; $\\log_a \\frac{x}{y} = \\log_a x - \\log_a y$; $\\log_a (x^k) = k\\log_a x$ for any number $k$. There is no law for $\\log_a(x + y)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Single logarithm: one log with nothing outside it. A number $k$ becomes $\\log_a (a^k)$ in base $a$: $1 = \\lg 10$, $3 = \\lg 1000$, $2 = \\ln \\mathrm{e}^2$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Change of base, for $a, b, c > 0$ with $a \\neq 1$ and $c \\neq 1$: $\\log_a b = \\frac{\\log_c b}{\\log_c a}$. If also $b \\neq 1$: $\\log_a b = \\frac{1}{\\log_b a}$, so $\\frac{1}{\\log_a \\mathrm{e}} = \\ln a$. For a whole number $n \\geqslant 1$: $\\log_{a^n} b = \\frac{1}{n}\\log_a b$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Log equation: get one log on each side in the same base (then equate the arguments) or one log equal to a number $k$ (then the argument is $a^k$, for base $a$). Keep only answers that make every argument positive, and every base positive and not $1$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Equation with $\\log_a x$ and $\\log_x a$, where $x > 0$ and $x \\neq 1$: write $\\log_x a = \\frac{1}{\\log_a x}$, let $u = \\log_a x$, solve the quadratic in $u$, then $x = a^u$ for each $u$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Subtracting the arguments: $\\ln x - \\ln(x + 2)$ is $\\ln\\frac{x}{x + 2}$, not $\\ln\\big(x - (x + 2)\\big)$. A minus between two logs means divide inside one log.",
+    "Writing $\\ln(x^2)$ as $(\\ln x)^2$. The power law brings the power to the front: $\\ln(x^2) = 2\\ln x$ for $x > 0$, while $(\\ln x)^2$ is the whole log squared.",
+    "Leaving a number outside when the question asks for a single logarithm. Turn it into a log in the same base first, such as $3 = \\lg 1000$ or $2 = \\log_5 25$.",
+    "Turning $\\frac{4}{\\log_x 3}$ into $4\\lg 3$. Flipping a log swaps its base and argument, so $\\frac{4}{\\log_x 3} = 4\\log_3 x$.",
+    "Stopping at the values of $u = \\log_a x$. The question asks for $x$, so finish with $x = a^u$; a negative $u$ still gives a positive $x$, such as $2^{-1} = \\frac{1}{2}$.",
+    "Rejecting a negative $x$ out of habit, or keeping a value without testing it. Substitute each answer into every log, and reject it only if an argument is zero or negative, or a base is zero, negative or $1$."
+  ],
+  "examTips": [
+    "“Show that”: the result is printed, so all the marks are for the working. Start from one side, name each law as you use it (power law, change of base), and end exactly at the printed result.",
+    "“Write … as a single logarithm”: the final answer is one log, in the base the question names, with no number or log outside it. Simplify the numbers inside: $\\lg\\frac{20x}{2}$ should be $\\lg 10x$.",
+    "“Exact” means keep fractions, surds and logs, such as $x = \\frac{1}{27}$, $x = \\frac{3 + \\sqrt{13}}{2}$ or $\\ln 2$, not decimals. On P1 there is no calculator, so the laws and change of base are how you reach these.",
+    "“Hence” means use the result you have just shown or found. If you couldn't show it, use the printed result anyway: the later marks are still available."
+  ],
+  "readingMinutes": 19
+}

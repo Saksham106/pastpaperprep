@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.6",
+  "slug": "finding-inverse-functions",
+  "title": "Finding inverse functions",
+  "level": "0606",
+  "topic": 1,
+  "summary": "The [[inverse-function|inverse function]] $\\mathrm{f}^{-1}$ undoes f, sending each output back to its input. To find it, write $y = \\mathrm{f}(x)$, make $x$ the subject, then write the result as $\\mathrm{f}^{-1}(x) = \\ldots$ in terms of $x$. Exponentials, logarithms and square roots each need care with order, signs and notation.",
+  "goals": [
+    {
+      "text": "Find $\\mathrm{f}^{-1}(x)$ for a [[one-one-function|one-one function]] by writing $y = \\mathrm{f}(x)$ and making $x$ the subject, including when $x$ appears twice.",
+      "bullets": [
+        "1.6-s1"
+      ]
+    },
+    {
+      "text": "Undo exponentials and logarithms in the right order, getting the $\\mathrm{e}$ or $\\ln$ on its own first.",
+      "bullets": [
+        "1.6-s1"
+      ]
+    },
+    {
+      "text": "Choose the sign of a square root from the [[domain|domain]] when you invert a quadratic, and work back from an inverse to the original [[function|function]].",
+      "bullets": [
+        "1.6-s1"
+      ]
+    },
+    {
+      "text": "Write an inverse in correct notation: $\\mathrm{f}^{-1}(x) = \\ldots$ in terms of $x$, with $\\ln$ and brackets, never $\\frac{1}{\\mathrm{f}(x)}$.",
+      "bullets": [
+        "1.6-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "how to find an inverse function",
+    "f inverse of x",
+    "swap x and y",
+    "inverse of exponential function",
+    "inverse of ln function",
+    "inverse of quadratic restricted domain"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-inverse-value",
+      "prompt": "The function $\\mathrm{f}(x) = x^3 + 2$ is defined for all real $x$. Find $\\mathrm{f}^{-1}(29)$, as an exact integer.",
+      "hint": "$\\mathrm{f}^{-1}(29)$ is the input that f sends to $29$.",
+      "answer": {
+        "value": 3,
+        "tolerance": 0
+      },
+      "explain": "Solve $x^3 + 2 = 29$: $x^3 = 27$, so $x = 3$. Check: $\\mathrm{f}(3) = 27 + 2 = 29$. Revise it in {{lesson:1.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-exp-range",
+      "prompt": "The function $\\mathrm{g}(x) = 4 - 3\\mathrm{e}^{2x}$ is defined for all real $x$. What is the [[range|range]] of g?",
+      "hint": "What values can $\\mathrm{e}^{2x}$ take?",
+      "options": [
+        {
+          "text": "$\\mathrm{g}(x) < 4$",
+          "correct": true
+        },
+        {
+          "text": "$\\mathrm{g}(x) > 4$",
+          "correct": false
+        },
+        {
+          "text": "$\\mathrm{g}(x) \\leqslant 1$",
+          "correct": false
+        },
+        {
+          "text": "$x < 4$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\mathrm{e}^{2x} > 0$, so $3\\mathrm{e}^{2x} > 0$ and $4 - 3\\mathrm{e}^{2x} < 4$. The value $\\mathrm{g}(0) = 1$ is just one output, not a bound, and a range is written in terms of $\\mathrm{g}(x)$, not $x$. Revise it in {{lesson:1.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-has-inverse",
+      "prompt": "Which of these functions has an inverse?",
+      "hint": "Does any output come from two different inputs in the stated domain?",
+      "options": [
+        {
+          "text": "y = x² for x ≥ −1",
+          "correct": false
+        },
+        {
+          "text": "y = (x − 3)² for x ≥ 3",
+          "correct": true
+        },
+        {
+          "text": "y = |x| for all real x",
+          "correct": false
+        },
+        {
+          "text": "y = x² − 4x for x ≥ 1",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "choice",
+        "truth": "y = (x − 3)² for x ≥ 3"
+      },
+      "explain": "$(x - 3)^2$ only rises for $x \\geqslant 3$, so it is one-one. The others repeat an output: $(-1)^2 = 1^2$, $|-2| = |2|$, and $1^2 - 4 = 3^2 - 12 = -3$. Revise it in {{lesson:1.5}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "heading": "Make x the subject",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The function $\\mathrm{f}(x) = 2x + 3$ multiplies by $2$, then adds $3$. To undo it, subtract $3$ first, then divide by $2$. So $\\mathrm{f}^{-1}(x) = \\frac{x - 3}{2}$."
+        },
+        {
+          "type": "text",
+          "text": "The last step of f is undone first, like taking off your shoes before your socks. Check: $\\mathrm{f}(4) = 11$, and $\\mathrm{f}^{-1}(11) = \\frac{8}{2} = 4$."
+        },
+        {
+          "type": "text",
+          "text": "Only a one-one function has an inverse ({{lesson:1.5}}). Every function in this lesson is one-one on its stated domain."
+        },
+        {
+          "type": "result",
+          "statement": "To find $\\mathrm{f}^{-1}(x)$: write $y = \\mathrm{f}(x)$, rearrange to make $x$ the subject, then write the result with $x$ in place of $y$ as $\\mathrm{f}^{-1}(x) = \\ldots$",
+          "why": "$\\mathrm{f}^{-1}$ sends each output $y$ back to the input $x$ it came from, and making $x$ the subject is exactly that rule."
+        },
+        {
+          "type": "text",
+          "text": "Some books swap $x$ and $y$ first, then make $y$ the subject. Both orders give the same answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic",
+          "question": "The function $\\mathrm{f}(x) = 2(x - 1)^3 + 5$ is defined for all real $x$. Find an expression for $\\mathrm{f}^{-1}(x)$.",
+          "steps": [
+            "f subtracts $1$, cubes, multiplies by $2$, then adds $5$. Undo these in reverse order.",
+            "Write $y = 2(x - 1)^3 + 5$. Subtract $5$: $y - 5 = 2(x - 1)^3$.",
+            "Divide by $2$: $(x - 1)^3 = \\frac{y - 5}{2}$.",
+            "Take the cube root, then add $1$: $x = 1 + \\sqrt[3]{\\frac{y - 5}{2}}$. A real number has only one real cube root, so there is no $\\pm$.",
+            "Write it with $x$ in place of $y$: $\\mathrm{f}^{-1}(x) = 1 + \\sqrt[3]{\\frac{x - 5}{2}}$.",
+            "Check with a number: $\\mathrm{f}(3) = 2(2)^3 + 5 = 21$, and $\\mathrm{f}^{-1}(21) = 1 + \\sqrt[3]{8} = 3$."
+          ],
+          "answer": "$\\mathrm{f}^{-1}(x) = 1 + \\sqrt[3]{\\frac{x - 5}{2}}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "When $x$ appears twice, as on the top and bottom of a fraction, you can't undo it step by step. Clear the fraction, collect the $x$ terms, then factorise out $x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-rational-show",
+          "question": "The function $\\mathrm{g}(x) = \\frac{4x + 1}{x - 3}$ is defined for $x > 3$. Show that $\\mathrm{g}^{-1}(x) = \\frac{3x + 1}{x - 4}$.",
+          "steps": [
+            "Write $y = \\frac{4x + 1}{x - 3}$ and multiply both sides by $x - 3$: $y(x - 3) = 4x + 1$, so $xy - 3y = 4x + 1$.",
+            "Put the $x$ terms on the left and the rest on the right: $xy - 4x = 3y + 1$.",
+            "Factorise out $x$: $x(y - 4) = 3y + 1$, so $x = \\frac{3y + 1}{y - 4}$.",
+            "Write it with $x$ in place of $y$: $\\mathrm{g}^{-1}(x) = \\frac{3x + 1}{x - 4}$, as required.",
+            "Check with a number: $\\mathrm{g}(4) = \\frac{17}{1} = 17$, and $\\mathrm{g}^{-1}(17) = \\frac{52}{13} = 4$."
+          ],
+          "answer": "$\\mathrm{g}^{-1}(x) = \\frac{3x + 1}{x - 4}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-form",
+          "prompt": "The function $\\mathrm{q}(x) = 5 + \\frac{2}{x - 1}$ is defined for $x > 1$. Which expression is $\\mathrm{q}^{-1}(x)$?",
+          "hint": "Here $x$ appears once, so undo the steps of q in reverse order.",
+          "options": [
+            {
+              "text": "$\\mathrm{q}^{-1}(x) = 1 + \\frac{2}{x + 5}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{q}^{-1}(x) = 1 + \\frac{x - 5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{q}^{-1}(x) = 1 + \\frac{2}{x - 5}$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{q}^{-1}(x) = \\frac{x - 1}{5x - 3}$",
+              "correct": false
+            }
+          ],
+          "explain": "$y - 5 = \\frac{2}{x - 1}$, so $x - 1 = \\frac{2}{y - 5}$ and $x = 1 + \\frac{2}{y - 5}$. The option $1 + \\frac{x - 5}{2}$ flips only one side of $y - 5 = \\frac{2}{x - 1}$: it gives $1.5$ for $x = 6$, not $3$. $\\frac{x - 1}{5x - 3}$ is $\\frac{1}{\\mathrm{q}(x)}$, which is not the inverse."
+        }
+      ]
+    },
+    {
+      "id": "exp-log",
+      "heading": "Exponentials, logarithms, domains and notation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\ln$ and $\\mathrm{e}$ undo each other: $\\ln(\\mathrm{e}^{u}) = u$ for every $u$, and $\\mathrm{e}^{\\ln u} = u$ for $u > 0$. So $\\ln$ removes an $\\mathrm{e}$, and raising $\\mathrm{e}$ to a power removes a $\\ln$."
+        },
+        {
+          "type": "text",
+          "text": "Apply them only to a whole side. First get the exponential or the logarithm on its own, then take $\\ln$ or raise $\\mathrm{e}$ to each side."
+        },
+        {
+          "type": "example",
+          "id": "ex-exp",
+          "question": "The function $\\mathrm{f}(x) = \\frac{1}{2}\\mathrm{e}^{4x} - 3$ is defined for all real $x$. Find $\\mathrm{f}^{-1}(x)$, and give the domain of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "Write $y = \\frac{1}{2}\\mathrm{e}^{4x} - 3$. Add $3$, then multiply by $2$, to get the exponential on its own: $\\mathrm{e}^{4x} = 2y + 6$.",
+            "Take $\\ln$ of both sides: $4x = \\ln(2y + 6)$.",
+            "Divide the whole side by $4$: $x = \\frac{1}{4}\\ln(2y + 6)$.",
+            "Write it with $x$ in place of $y$: $\\mathrm{f}^{-1}(x) = \\frac{1}{4}\\ln(2x + 6)$.",
+            "The range of f becomes the domain of $\\mathrm{f}^{-1}$ ({{lesson:1.2}}). As $\\mathrm{e}^{4x} > 0$, $\\mathrm{f}(x) > -3$, so the domain is $x > -3$. That is exactly where $2x + 6 > 0$, so the $\\ln$ is defined."
+          ],
+          "answer": "$\\mathrm{f}^{-1}(x) = \\frac{1}{4}\\ln(2x + 6)$, domain $x > -3$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Exams often add “state the domain and range of $\\mathrm{f}^{-1}$”. The two swap over ({{lesson:1.2}}): $\\mathrm{f}^{-1}$ takes its domain from the range of f, and its range from the domain of f. For a one-one f on $a \\leqslant x \\leqslant b$ with no break in its graph, the range of f runs between $\\mathrm{f}(a)$ and $\\mathrm{f}(b)$: write the smaller value first."
+        },
+        {
+          "type": "check",
+          "id": "check-domain-range",
+          "prompt": "The function $\\mathrm{f}(x) = 5 - x^3$ is defined for $-2 \\leqslant x \\leqslant 1$. Which gives the domain and range of $\\mathrm{f}^{-1}$?",
+          "hint": "Find the range of f from its values at the two ends of its domain.",
+          "options": [
+            {
+              "text": "domain $-2 \\leqslant x \\leqslant 1$, range $4 \\leqslant \\mathrm{f}^{-1}(x) \\leqslant 13$",
+              "correct": false
+            },
+            {
+              "text": "domain $4 \\leqslant x \\leqslant 13$, range $-2 \\leqslant \\mathrm{f}^{-1}(x) \\leqslant 1$",
+              "correct": true
+            },
+            {
+              "text": "domain $-3 \\leqslant x \\leqslant 4$, range $-2 \\leqslant \\mathrm{f}^{-1}(x) \\leqslant 1$",
+              "correct": false
+            },
+            {
+              "text": "domain $-2 \\leqslant x \\leqslant 1$, range $-3 \\leqslant \\mathrm{f}^{-1}(x) \\leqslant 4$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathrm{f}(-2) = 5 - (-8) = 13$ and $\\mathrm{f}(1) = 4$, and f is decreasing, so the range of f is $4 \\leqslant \\mathrm{f}(x) \\leqslant 13$. That is the domain of $\\mathrm{f}^{-1}$; its range is the domain of f. Taking $(-2)^3$ as $8$ gives $\\mathrm{f}(-2) = -3$ and the interval $-3$ to $4$. Domain $-2 \\leqslant x \\leqslant 1$ keeps f's own domain instead of swapping."
+        },
+        {
+          "type": "text",
+          "text": "The syllabus asks for correct [[function-notation|function notation]]. End with $\\mathrm{f}^{-1}(x) = \\ldots$ written in $x$, not with $y = \\ldots$ or $x = \\ldots$. The mapping form $\\mathrm{f}^{-1} : x \\mapsto \\frac{1}{4}\\ln(2x + 6)$ means the same."
+        },
+        {
+          "type": "text",
+          "text": "Write $\\ln$ for a logarithm to base $\\mathrm{e}$, and keep the brackets: $\\frac{1}{4}\\ln(2x + 6)$ is not $\\frac{1}{4}\\ln 2x + 6$. The $-1$ in $\\mathrm{f}^{-1}(x)$ is a label, not a power, so $\\mathrm{f}^{-1}(x)$ is not $\\frac{1}{\\mathrm{f}(x)}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-log",
+          "question": "The function $\\mathrm{g}(x) = 3 - 2\\ln(x + 5)$ is defined for $x > -5$. Find an expression for $\\mathrm{g}^{-1}(x)$.",
+          "steps": [
+            "Write $y = 3 - 2\\ln(x + 5)$. Get the $\\ln$ on its own: $2\\ln(x + 5) = 3 - y$, so $\\ln(x + 5) = \\frac{3 - y}{2}$.",
+            "Raise $\\mathrm{e}$ to each side to remove the $\\ln$: $x + 5 = \\mathrm{e}^{\\frac{3 - y}{2}}$.",
+            "Subtract $5$: $x = \\mathrm{e}^{\\frac{3 - y}{2}} - 5$.",
+            "Write it with $x$ in place of $y$: $\\mathrm{g}^{-1}(x) = \\mathrm{e}^{\\frac{3 - x}{2}} - 5$.",
+            "Check with a number: $\\mathrm{g}(-4) = 3 - 2\\ln 1 = 3$, and $\\mathrm{g}^{-1}(3) = \\mathrm{e}^{0} - 5 = -4$."
+          ],
+          "answer": "$\\mathrm{g}^{-1}(x) = \\mathrm{e}^{\\frac{3 - x}{2}} - 5$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Taking $\\ln$ term by term: $\\ln(\\mathrm{e}^{4x} - 3)$ is not $4x - \\ln 3$. Move the other terms across first, so the exponential is alone, then take $\\ln$."
+        },
+        {
+          "type": "check",
+          "id": "check-exp-neg",
+          "prompt": "The function $\\mathrm{k}(x) = 2\\mathrm{e}^{1 - x} + 7$ is defined for all real $x$. Which expression is $\\mathrm{k}^{-1}(x)$?",
+          "hint": "Get $\\mathrm{e}^{1 - x}$ on its own before you take $\\ln$.",
+          "options": [
+            {
+              "text": "$\\mathrm{k}^{-1}(x) = \\ln\\left(\\frac{x - 7}{2}\\right) - 1$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{k}^{-1}(x) = 1 - \\ln\\left(\\frac{x - 7}{2}\\right)$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{k}^{-1}(x) = 1 - \\frac{1}{2}\\ln(x - 7)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{k}^{-1}(x) = 1 - \\ln\\left(\\frac{x}{2} - 7\\right)$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathrm{e}^{1 - x} = \\frac{y - 7}{2}$, so $1 - x = \\ln\\left(\\frac{y - 7}{2}\\right)$ and $x = 1 - \\ln\\left(\\frac{y - 7}{2}\\right)$. $\\ln\\left(\\frac{x - 7}{2}\\right) - 1$ slips a sign in that last step. $1 - \\frac{1}{2}\\ln(x - 7)$ moves the $2$ outside the $\\ln$, but $\\ln\\frac{u}{2} = \\ln u - \\ln 2$, not $\\frac{1}{2}\\ln u$."
+        },
+        {
+          "type": "check",
+          "id": "check-trig",
+          "prompt": "The function $\\mathrm{f}(x) = 4 - 2\\sin 3x$ is defined for $0 \\leqslant x \\leqslant \\frac{\\pi}{6}$, with $x$ in radians. Which expression is $\\mathrm{f}^{-1}(x)$?",
+          "hint": "Get $\\sin 3x$ on its own, then use $\\sin^{-1}$.",
+          "options": [
+            {
+              "text": "$\\mathrm{f}^{-1}(x) = 3\\sin^{-1}\\left(\\frac{4 - x}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}^{-1}(x) = \\frac{1}{3}\\sin^{-1}\\left(\\frac{x - 4}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}^{-1}(x) = \\sin^{-1}\\left(\\frac{4 - x}{6}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}^{-1}(x) = \\frac{1}{3}\\sin^{-1}\\left(\\frac{4 - x}{2}\\right)$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\sin 3x = \\frac{4 - y}{2}$, so $3x = \\sin^{-1}\\left(\\frac{4 - y}{2}\\right)$; then divide by $3$. Since $0 \\leqslant 3x \\leqslant \\frac{\\pi}{2}$, $\\sin^{-1}$ gives back $3x$ itself. $\\sin^{-1}\\left(\\frac{4 - x}{6}\\right)$ divides by $3$ before the $\\sin$ is removed; $3\\sin^{-1}$ multiplies where it should divide."
+        }
+      ]
+    },
+    {
+      "id": "square-roots",
+      "heading": "Square roots: choosing the sign",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A quadratic on all real $x$ is many-one, so it has no inverse. On a [[restricted-domain|restricted domain]] that stops at its vertex, it is one-one ({{lesson:1.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Complete the square first ({{lesson:2.1}}), so that $x$ appears only once. Rearranging then gives $\\pm$ a square root, and the domain of f decides the sign."
+        },
+        {
+          "type": "example",
+          "id": "ex-quad",
+          "question": "The function $\\mathrm{f}(x) = 3x^2 - 12x + 5$ is defined for $x \\leqslant 2$. Find $\\mathrm{f}^{-1}(x)$, and give the domain of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "Complete the square: $3x^2 - 12x + 5 = 3(x^2 - 4x) + 5 = 3(x - 2)^2 - 12 + 5 = 3(x - 2)^2 - 7$.",
+            "Write $y = 3(x - 2)^2 - 7$. Add $7$, then divide by $3$: $(x - 2)^2 = \\frac{y + 7}{3}$.",
+            "Take the square root of both sides: $x - 2 = \\pm\\sqrt{\\frac{y + 7}{3}}$.",
+            "The domain is $x \\leqslant 2$, so $x - 2 \\leqslant 0$: take the negative root. So $x = 2 - \\sqrt{\\frac{y + 7}{3}}$.",
+            "Write it with $x$ in place of $y$: $\\mathrm{f}^{-1}(x) = 2 - \\sqrt{\\frac{x + 7}{3}}$.",
+            "The minimum point is $(2, -7)$, so the range of f is $\\mathrm{f}(x) \\geqslant -7$. That is the domain of $\\mathrm{f}^{-1}$: $x \\geqslant -7$."
+          ],
+          "answer": "$\\mathrm{f}^{-1}(x) = 2 - \\sqrt{\\frac{x + 7}{3}}$, domain $x \\geqslant -7$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-6-left-branch",
+          "alt": "The curve y equals 3x squared minus 12x plus 5. The part for x less than or equal to 2 is drawn solid and labelled kept; the part for x greater than 2 is dashed and labelled left out. The solid part falls from the top left through the y-intercept at 0, 5 to the minimum point at 2, minus 7.",
+          "caption": "Only the solid part, $x \\leqslant 2$, belongs to f, so every output of $\\mathrm{f}^{-1}$ is at most $2$."
+        },
+        {
+          "type": "text",
+          "text": "So for a vertex at $x = h$: on a domain inside $x \\geqslant h$ take the $+$ root, and on a domain inside $x \\leqslant h$ take the $-$ root. If unsure, test one value: $\\mathrm{f}(0) = 5$, and $2 - \\sqrt{\\frac{5 + 7}{3}} = 2 - 2 = 0$ gives back $0$."
+        },
+        {
+          "type": "check",
+          "id": "check-plus-root",
+          "prompt": "The function $\\mathrm{g}(x) = 2x^2 + 8x + 3$ is defined for $x \\geqslant -1$. Which expression is $\\mathrm{g}^{-1}(x)$?",
+          "hint": "Complete the square, then use the domain to choose the sign of the root.",
+          "options": [
+            {
+              "text": "$\\mathrm{g}^{-1}(x) = -2 - \\sqrt{\\frac{x + 5}{2}}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}^{-1}(x) = -2 + \\sqrt{\\frac{x + 5}{2}}$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{g}^{-1}(x) = 2 + \\sqrt{\\frac{x + 5}{2}}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}^{-1}(x) = -2 + \\sqrt{\\frac{x - 5}{2}}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathrm{g}(x) = 2(x + 2)^2 - 5$, so $(x + 2)^2 = \\frac{y + 5}{2}$. Every $x$ in the domain has $x + 2 \\geqslant 1$, so take the positive root. The negative root only gives values of $-2$ or less, none of them in $x \\geqslant -1$. $2 + \\sqrt{\\ldots}$ puts the vertex at $x = 2$ instead of $x = -2$."
+        },
+        {
+          "type": "text",
+          "text": "The inverse of $\\mathrm{f}^{-1}$ is f itself. So the same method runs backwards: given $\\mathrm{f}^{-1}$, find f, and take its domain from the range of $\\mathrm{f}^{-1}$."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse",
+          "prompt": "A function h has inverse $\\mathrm{h}^{-1}(x) = 3 - \\sqrt{x + 2}$, for $x \\geqslant -2$. Which gives h and its domain?",
+          "hint": "Make $x$ the subject of $y = 3 - \\sqrt{x + 2}$, then think about which values $\\mathrm{h}^{-1}$ can output.",
+          "options": [
+            {
+              "text": "$\\mathrm{h}(x) = (x - 3)^2 - 2$, for $x \\geqslant 3$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{h}(x) = (x - 3)^2 - 2$, for $x \\geqslant -2$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{h}(x) = (x - 3)^2 + 2$, for $x \\leqslant 3$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{h}(x) = (x - 3)^2 - 2$, for $x \\leqslant 3$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\sqrt{x + 2} = 3 - y$, so $x = (3 - y)^2 - 2 = (y - 3)^2 - 2$. The domain of h is the range of $\\mathrm{h}^{-1}$: a square root is never negative, so $\\mathrm{h}^{-1}(x) \\leqslant 3$. $x \\geqslant 3$ is the other branch of the quadratic, $x \\geqslant -2$ copies the domain of $\\mathrm{h}^{-1}$, and $+2$ moves the $2$ across without changing its sign."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find $\\mathrm{f}^{-1}(x)$ for a one-one function f: write $y = \\mathrm{f}(x)$, rearrange to make $x$ the subject, then write the result with $x$ in place of $y$ as $\\mathrm{f}^{-1}(x) = \\ldots$"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Undo the steps of f in reverse order. If $x$ is on the top and bottom of a fraction, clear the fraction, collect the $x$ terms and factorise out $x$; for a quadratic, complete the square first so that $x$ appears once."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Get an exponential or a logarithm on its own before applying $\\ln$ or $\\mathrm{e}$: $\\ln(\\mathrm{e}^{u}) = u$ for every $u$, and $\\mathrm{e}^{\\ln u} = u$ for $u > 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $\\mathrm{f}(x) = a(x - h)^2 + k$ with $a \\neq 0$: on a domain inside $x \\geqslant h$, $\\mathrm{f}^{-1}(x) = h + \\sqrt{\\frac{x - k}{a}}$; on a domain inside $x \\leqslant h$, $\\mathrm{f}^{-1}(x) = h - \\sqrt{\\frac{x - k}{a}}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Notation: $\\mathrm{f}^{-1}(x)$ is the inverse of f, not $\\frac{1}{\\mathrm{f}(x)}$. Write the final answer as $\\mathrm{f}^{-1}(x) = \\ldots$ in terms of $x$, using $\\ln$ for $\\log_{\\mathrm{e}}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a one-one function f, $\\mathrm{f}^{-1}$ takes its domain from the range of f, and its range from the domain of f."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking $\\ln$ of each term separately. $\\ln(a + b)$ is not $\\ln a + \\ln b$, so move the constant across first and take $\\ln$ only when the exponential is alone.",
+    "Dividing only part of a side: from $3x = \\ln y - 2$, writing $x = \\frac{1}{3}\\ln y - 2$ instead of $x = \\frac{1}{3}(\\ln y - 2)$. Put the whole side in a bracket before you divide.",
+    "Taking the $+$ root when the domain is $x \\leqslant h$, or leaving $\\pm$ in the answer. The values of $\\mathrm{f}^{-1}$ must lie in the domain of f, and that decides one sign.",
+    "Giving the domain of $\\mathrm{f}^{-1}$ as the values where its formula works. For $\\mathrm{f}(x) = \\frac{1}{2}\\mathrm{e}^{4x} - 3$ the two agree, but for $\\mathrm{f}(x) = 2 - x^3$ on $0 \\leqslant x \\leqslant 2$ the formula $\\sqrt[3]{2 - x}$ works for every $x$, while the domain of $\\mathrm{f}^{-1}$ is only $-6 \\leqslant x \\leqslant 2$. Take it from the range of f.",
+    "Stopping at $y = \\ldots$ or $x = \\ldots$ in terms of $y$. Finish with $\\mathrm{f}^{-1}(x) = \\ldots$ written in $x$.",
+    "Writing $\\frac{1}{\\mathrm{f}(x)}$ for $\\mathrm{f}^{-1}(x)$. The inverse undoes f; it is not a reciprocal."
+  ],
+  "examTips": [
+    "“Show that $\\mathrm{g}^{-1}(x) = \\ldots$”: the answer is printed, so the marks are for the working. Start from $y = \\mathrm{g}(x)$ and write every line of the rearrangement, ending with exactly the given expression.",
+    "“State the domain of $\\mathrm{f}^{-1}$” needs no working: write the range of f in terms of $x$, such as $x > -3$, or “all real $x$” when f takes every real value.",
+    "Check your inverse with one number before moving on: pick an input $a$, work out $\\mathrm{f}(a)$, and confirm that your $\\mathrm{f}^{-1}$ sends it back to $a$."
+  ],
+  "readingMinutes": 18
+}

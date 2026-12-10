@@ -1,0 +1,84 @@
+{
+  "lines": [
+    {
+      "text": "'Expand $(a + b)^n$' or 'find the first three terms in ascending (descending) powers of $x$', $n$ a positive integer → write $\\binom{n}{r}a^{n-r}b^{r}$ for $r = 0, 1, 2, \\ldots$ with $a$ the bracket's term with the lower (higher) power of $x$; put each whole term, sign and number, in brackets before raising it, then simplify each coefficient to one number ({{lesson:12.1}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find the first three terms of $(p + qx)(a + bx)^n$' or 'hence find the term in $x^k$ (independent of $x$)' of a short bracket times a binomial → expand only as far as you need, pair each term of the short bracket with the term of the expansion that makes up the power wanted (a $\\frac{1}{x}$ term pairs with one power higher), then add every pair ({{lesson:12.1}}, {{lesson:12.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Hence, without a calculator, show that $(p - \\sqrt{q})^n = \\ldots$' or 'use your expansion to estimate $0.98^5$' → surd: keep $(-\\sqrt{q})$ in brackets, use $(\\sqrt{q})^2 = q$, then collect the whole numbers and the surd terms; estimate: choose $x$ so the bracket's second term equals the small change (for $(1 - 2x)^5$, $-2x = -0.02$ gives $x = 0.01$) and substitute into the first few terms ({{lesson:12.1}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'The expansion of $(a + kx)^n$ begins $\\ldots$; find $n$ and $k$' → expand with the letters left in and equate the coefficients of each power of $x$, starting with the term with the fewest unknowns (often the constant term); if $n$ and $k$ are both unknown, eliminate $k$ (square the $x$ equation and divide it into the $x^2$ one) to get an equation in $n$ alone; $k^2 = c$ ($c > 0$) gives $k = \\pm\\sqrt{c}$, each with its own other constants, unless the question fixes the sign ({{lesson:12.1}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find the coefficient of $x^k$', 'the $k$th term' or 'the term independent of $x$' → general term $\\binom{n}{r}a^{n-r}b^{r}$: for the $k$th term $r = k - 1$; otherwise write the power of $x$ in terms of $r$, set it equal to $k$ (or $0$) and solve; raise the whole of $b$, sign included, to the power $r$; a 'term' keeps its power of $x$, a 'coefficient' is the signed number in front ({{lesson:12.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Show that there is no term in $x^k$ (no term independent of $x$)' or 'show that $n$ is a multiple of 3' → write the power of $x$ in terms of $r$, solve for $r$, and state that $r$ must be a whole number with $0 \\leqslant r \\leqslant n$: a fraction or a value outside that range means the term does not exist, and $r = \\frac{n}{3}$ is whole only when $n$ is a multiple of 3 ({{lesson:12.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'The coefficient of $x^4$ is twice the coefficient of $x^3$; find $n$' → write both coefficients from the general term with $n$ left in, write each $\\binom{n}{r}$ as $r$ factors over $r!$, such as $\\binom{n}{3} = \\frac{n(n - 1)(n - 2)}{6}$, cancel the factors they share, then solve for $n$, a positive integer at least as big as the larger $r$ ({{lesson:12.2}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'State whether the sequence is an arithmetic progression, a geometric progression or neither' → work out every difference (later term minus earlier) and every ratio (later term ÷ earlier); all differences equal: AP with that $d$; all ratios equal: GP with that $r$ (signs that alternate mean $r < 0$); neither stays the same: neither ({{lesson:12.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'$\\ldots$, $\\ldots$, $\\ldots$ are consecutive terms of an AP (a GP); find $x$' → AP: $2b = a + c$ for consecutive terms $a$, $b$, $c$; GP: $b^2 = ac$; solve and give each value with its own $d$ or $r$; reject a value only if it makes a GP term $0$, makes a log's argument not positive, or breaks a condition in the question ({{lesson:12.3}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find the $n$th term' or 'find the sum of the first $n$ terms' → decide first: a fixed difference is an AP, a fixed ratio a GP; AP: $u_n = a + (n - 1)d$, $S_n = \\frac{1}{2}n(a + l)$ when you know the last term $l$, else $\\frac{1}{2}n\\{2a + (n - 1)d\\}$; GP: $u_n = ar^{n-1}$, $S_n = \\frac{a(1 - r^n)}{1 - r}$ ($r \\neq 1$), with a negative $r$ in brackets; the $p$th to $q$th terms are $q - p + 1$ terms ({{lesson:12.4}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Given two terms, or a term and a sum, find $a$ and $d$ (or $a$ and $r$)' → write each fact as an equation; AP: solve the two simultaneously; GP: divide the later term's equation by the earlier one so $a$ cancels and $r^k = c$ is left: an odd $k$ gives one real $r$ with the sign of $c$, an even $k$ with $c > 0$ gives $r = \\pm\\sqrt[k]{c}$ unless the question says the terms are all positive ({{lesson:12.4}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Increases by a fixed amount (by $p\\%$) each year: find the amount in year 12, or the total' → fixed amount: AP; $p\\%$ rise or fall: GP with $r = 1 + \\frac{p}{100}$ or $r = 1 - \\frac{p}{100}$; 'in year 12' is one term $u_{12}$, 'altogether' is $S_n$; a starting value $V$ before year 1 is $Vr^n$ after $n$ years ({{lesson:12.4}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find the least number of terms (or the first year) for the total (or a term) to exceed $k$' → AP: solve $S_n = k$, a quadratic in $n$, and keep the smallest positive root (a negative $d$ can give two); GP: solve the power of $r$ with logarithms, reversing the inequality when you divide by $\\ln r$, which is negative when $0 < r < 1$; then take the smallest whole $n$ that makes the inequality true (never round down) and show the sums either side ({{lesson:12.4}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Explain why the progression has a sum to infinity' then 'find it' → find $r$ (a term ÷ the term before), state that $|r| < 1$ with its value, conclude in words, then use $S_\\infty = \\frac{a}{1 - r}$ with a negative $r$ in brackets; if $|r| \\geqslant 1$, write that there is no sum to infinity ({{lesson:12.5}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Given the sum to infinity (and the sum of the first two terms, or a term), find $r$ and $a$' → write $\\frac{a}{1 - r} = S_\\infty$ and the other fact as equations in $a$ and $r$, eliminate $a$, then keep every root with $-1 < r < 1$ (both signs from $r^2$) unless the question rules one out, each with its own $a$ ({{lesson:12.5}})",
+      "tag": "learn",
+      "level": "0606"
+    },
+    {
+      "text": "'Find the values of $x$ (or $\\theta$) for which the progression has a sum to infinity' → write $r$ (2nd term ÷ 1st) in terms of the unknown and solve the strict $-1 < r < 1$, saying if one half always holds; for a trig ratio, solve for $\\cos\\theta$ (or $\\sin\\theta$) first, then read the intervals of $\\theta$ from its graph over the stated range ({{lesson:12.5}})",
+      "tag": "learn",
+      "level": "0606"
+    }
+  ]
+}

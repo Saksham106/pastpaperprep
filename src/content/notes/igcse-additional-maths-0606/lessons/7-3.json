@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "7.3",
+  "slug": "midpoints-distances-and-perpendicular-bisectors",
+  "title": "Midpoints, distances and perpendicular bisectors",
+  "level": "0606",
+  "topic": 7,
+  "summary": "The midpoint of a line segment averages the coordinates of its two ends, and its length comes from Pythagoras. Put the midpoint together with a perpendicular [[gradient|gradient]] and you have the [[perpendicular-bisector|perpendicular bisector]]: the line of every point that is equally far from both ends. Papers use it to find unknown coordinates, to show a point is equidistant, and to find the centre of a circle.",
+  "goals": [
+    {
+      "text": "Find the midpoint and the exact length of a line segment, and work back from either one to an unknown end or coordinate.",
+      "bullets": [
+        "7.3-s1"
+      ]
+    },
+    {
+      "text": "Write the perpendicular bisector of a segment as an equation, in the form the question asks for.",
+      "bullets": [
+        "7.3-s1"
+      ]
+    },
+    {
+      "text": "Use a perpendicular bisector to find a missing coordinate, or show that a point is the same distance from both ends.",
+      "bullets": [
+        "7.3-s1"
+      ]
+    },
+    {
+      "text": "Find the bisector of two points where a line meets a curve, and the point that is equally far from three given points.",
+      "bullets": [
+        "7.3-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "midpoint of a line segment",
+    "distance between two points",
+    "length of a line formula",
+    "perpendicular bisector equation",
+    "point equidistant from two points",
+    "centre of a circle through three points"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gradient-points",
+      "prompt": "What is the gradient of the line through $(-2, -3)$ and $(4, 1)$?",
+      "hint": "Change in $y$ divided by change in $x$, subtracting in the same order on top and bottom.",
+      "options": [
+        {
+          "text": "$\\frac{2}{3}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{3}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{2}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$-1$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "Rational(1 - (-3), 4 - (-2))"
+      },
+      "explain": "$\\frac{1 - (-3)}{4 - (-2)} = \\frac{4}{6} = \\frac{2}{3}$. Change in $x$ over change in $y$ gives $\\frac{3}{2}$; subtracting in opposite orders on top and bottom gives $-\\frac{2}{3}$; dropping both minus signs, $\\frac{1 - 3}{4 - 2}$, gives $-1$. Revise it in {{lesson:7.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-right-angle-gradient",
+      "prompt": "A line has gradient $-\\frac{5}{2}$. What is the gradient of a line at right angles to it?",
+      "hint": "The two gradients multiply to $-1$.",
+      "options": [
+        {
+          "text": "$\\frac{5}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{2}{5}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{2}{5}$",
+          "correct": true
+        },
+        {
+          "text": "$-\\frac{5}{2}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "-1/Rational(-5, 2)"
+      },
+      "explain": "Turn $-\\frac{5}{2}$ upside down and change its sign: $\\frac{2}{5}$. Check: $-\\frac{5}{2} \\times \\frac{2}{5} = -1$. Changing only the sign gives $\\frac{5}{2}$; only turning it over gives $-\\frac{2}{5}$; $-\\frac{5}{2}$ is the gradient of a parallel line. Revise it in {{lesson:7.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-line-point",
+      "prompt": "Which is the equation of the line with gradient $-\\frac{1}{2}$ through the point $(4, -3)$?",
+      "hint": "Use $y - y_1 = m(x - x_1)$, then multiply every term by $2$.",
+      "options": [
+        {
+          "text": "$x + 2y = -10$",
+          "correct": false
+        },
+        {
+          "text": "$x + 2y = -2$",
+          "correct": true
+        },
+        {
+          "text": "$x + 2y = 10$",
+          "correct": false
+        },
+        {
+          "text": "$x + 2y = 1$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "equation",
+        "truth": "Eq(y - (-3), Rational(-1, 2)*(x - 4))"
+      },
+      "explain": "$y + 3 = -\\frac{1}{2}(x - 4)$, so $2y + 6 = -x + 4$ and $x + 2y = -2$. Writing $(x + 4)$ gives $x + 2y = -10$; writing $y - 3$ gives $x + 2y = 10$; forgetting to double the $3$ gives $x + 2y = 1$. Revise it in {{lesson:7.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "midpoint-length",
+      "heading": "Midpoint and length of a segment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk from $A$ to $B$ and stop halfway. You have gone half the change in $x$ and half the change in $y$. So the midpoint's coordinates are the averages of the two ends' coordinates."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Midpoint of } A(x_1, y_1) \\text{ and } B(x_2, y_2):\\quad M = \\left(\\frac{x_1 + x_2}{2},\\ \\frac{y_1 + y_2}{2}\\right)"
+        },
+        {
+          "type": "text",
+          "text": "For the length, draw the right-angled triangle under $AB$. Its two shorter sides are the change in $x$ and the change in $y$, and $AB$ is the hypotenuse. Pythagoras gives the length."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-length-triangle",
+          "alt": "A segment from A(x1, y1) to B(x2, y2) with its midpoint M marked. Dashed lines make a right-angled triangle under AB: the horizontal side is labelled x2 minus x1 and the vertical side y2 minus y1. AB is the hypotenuse.",
+          "caption": "The length of $AB$ is the hypotenuse of a right-angled triangle."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Length of } AB:\\quad AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"
+        },
+        {
+          "type": "text",
+          "text": "Squaring removes the sign of each change, so either order of subtraction works. Take care with negatives: $5 - (-3) = 8$. On P1 leave a length as a simplified surd, such as $\\sqrt{45} = 3\\sqrt{5}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-midpoint-length",
+          "question": "The points $A(-3, 8)$ and $B(5, 4)$ are the ends of a line segment. Find the coordinates of the midpoint $M$ of $AB$, and the length of $AB$ in the form $k\\sqrt{5}$, where $k$ is an integer.",
+          "steps": [
+            "Average the $x$-coordinates and the $y$-coordinates: $M = \\left(\\frac{-3 + 5}{2}, \\frac{8 + 4}{2}\\right) = (1, 6)$.",
+            "Find the changes from $A$ to $B$. In $x$: $5 - (-3) = 8$. In $y$: $4 - 8 = -4$.",
+            "Use Pythagoras: $AB = \\sqrt{8^2 + (-4)^2} = \\sqrt{64 + 16} = \\sqrt{80}$.",
+            "Simplify the surd with its largest square factor: $\\sqrt{80} = \\sqrt{16 \\times 5} = 4\\sqrt{5}$.",
+            "Check: $M$ should be halfway. $MA = \\sqrt{(1 - (-3))^2 + (6 - 8)^2} = \\sqrt{20} = 2\\sqrt{5}$, which is half of $4\\sqrt{5}$."
+          ],
+          "answer": "$M = (1, 6); \\; AB = 4\\sqrt{5}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-length-negatives",
+          "prompt": "Find the length of the line segment joining $(-2, 7)$ and $(4, -1)$. Give an exact integer.",
+          "hint": "Work out the change in $x$ and the change in $y$ first, keeping the minus signs.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((4 - (-2))**2 + (-1 - 7)**2)",
+            "dp": 0
+          },
+          "explain": "The changes are $4 - (-2) = 6$ and $-1 - 7 = -8$, so the length is $\\sqrt{36 + 64} = \\sqrt{100} = 10$. Writing $4 - 2$ for the first change gives $\\sqrt{4 + 64} = \\sqrt{68}$, which is not the length."
+        },
+        {
+          "type": "text",
+          "text": "Questions also run backwards. You may be given the midpoint and one end, or a length with an unknown inside a coordinate."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-k-length",
+          "question": "The distance between the points $P(k, 3)$ and $Q(4, 2k)$ is $5$ units. Find the possible values of the constant $k$.",
+          "steps": [
+            "Write the length in terms of $k$ and square both sides to remove the root: $(4 - k)^2 + (2k - 3)^2 = 25$.",
+            "Expand each bracket: $16 - 8k + k^2 + 4k^2 - 12k + 9 = 25$.",
+            "Collect terms: $5k^2 - 20k = 0$.",
+            "Factorise: $5k(k - 4) = 0$, so $k = 0$ or $k = 4$.",
+            "Check both. $k = 0$ gives $P(0, 3)$ and $Q(4, 0)$: changes $4$ and $-3$, so the length is $5$. $k = 4$ gives $P(4, 3)$ and $Q(4, 8)$: a vertical segment of length $5$."
+          ],
+          "answer": "$k = 0 \\text{ or } k = 4$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq((4 - k)**2 + (2*k - 3)**2, 5**2), k, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing $5k^2 = 20k$ by $k$ loses the answer $k = 0$. Factorise instead, so every solution stays."
+        },
+        {
+          "type": "check",
+          "id": "check-other-end",
+          "prompt": "The midpoint of $AB$ is $M(1, -2)$, and $A$ is the point $(-4, 3)$. Find the coordinates of $B$.",
+          "hint": "Write $B$ as $(p, q)$ and set each midpoint coordinate equal to $M$'s.",
+          "options": [
+            {
+              "text": "$\\left(-\\frac{3}{2}, \\frac{1}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$(6, -7)$",
+              "correct": true
+            },
+            {
+              "text": "$\\left(\\frac{7}{2}, -\\frac{9}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$(-6, 7)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solve(Eq((-4 + x)/2, 1), x)[0], solve(Eq((3 + y)/2, -2), y)[0])"
+          },
+          "explain": "$\\frac{-4 + p}{2} = 1$ gives $p = 6$, and $\\frac{3 + q}{2} = -2$ gives $q = -7$. From $A$ to $M$ is $+5$ in $x$ and $-5$ in $y$; the same step again reaches $(6, -7)$. Averaging $A$ and $M$ gives $\\left(-\\frac{3}{2}, \\frac{1}{2}\\right)$, treating $M$ as an end; going only half a step on from $M$ gives $\\left(\\frac{7}{2}, -\\frac{9}{2}\\right)$; working out $A - 2M$ instead of $2M - A$ gives $(-6, 7)$."
+        }
+      ]
+    },
+    {
+      "id": "bisector",
+      "heading": "The perpendicular bisector",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[perpendicular-bisector|perpendicular bisector]] cuts a segment into two equal halves and crosses it at right angles. To write its equation you need one point on it and its gradient, as for any line."
+        },
+        {
+          "type": "definition",
+          "term": "perpendicular bisector",
+          "statement": "The perpendicular bisector of $AB$ is the straight line through the midpoint of $AB$ that is perpendicular to $AB$.",
+          "plain": "It cuts $AB$ exactly in half, square on."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the midpoint $M$ of $AB$. This is the point the bisector goes through."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the gradient $m$ of $AB$. The gradients of [[perpendicular-lines|perpendicular lines]] multiply to $-1$, so the bisector's gradient is $-\\frac{1}{m}$ ({{lesson:7.2}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Write the line through $M$ with that gradient, using $y - y_1 = m(x - x_1)$. Rearrange it into the form the question asks for."
+        },
+        {
+          "type": "text",
+          "text": "Two special cases have no $-\\frac{1}{m}$. If $AB$ is horizontal, the bisector is the vertical line $x = {}$ the midpoint's $x$-coordinate. If $AB$ is vertical, the bisector is the horizontal line $y = {}$ the midpoint's $y$-coordinate."
+        },
+        {
+          "type": "example",
+          "id": "ex-bisector-equation",
+          "question": "The points $A(-4, 1)$ and $B(2, 5)$ are joined by a line segment. Find an equation for the perpendicular bisector of $AB$. Give your answer in the form $ax + by = c$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "Midpoint: $M = \\left(\\frac{-4 + 2}{2}, \\frac{1 + 5}{2}\\right) = (-1, 3)$.",
+            "Gradient of $AB$: $\\frac{5 - 1}{2 - (-4)} = \\frac{4}{6} = \\frac{2}{3}$.",
+            "Perpendicular gradient: turn it over and change the sign, giving $-\\frac{3}{2}$. Check: $\\frac{2}{3} \\times \\left(-\\frac{3}{2}\\right) = -1$.",
+            "Line through $M(-1, 3)$: $y - 3 = -\\frac{3}{2}(x + 1)$.",
+            "Multiply every term by $2$: $2y - 6 = -3x - 3$, so $3x + 2y = 3$.",
+            "Check that $M$ fits: $3(-1) + 2(3) = -3 + 6 = 3$."
+          ],
+          "answer": "$3x + 2y = 3$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - Rational(1 + 5, 2), -1/Rational(5 - 1, 2 - (-4))*(x - Rational(-4 + 2, 2)))"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "7-3-bisector",
+          "alt": "Points A(-4, 1) and B(2, 5) joined by a segment, with its midpoint M(-1, 3) marked and single marks showing AM equals MB. The perpendicular bisector, 3x + 2y = 3, crosses AB at M at a right angle. The point P(-3, 6) is on the bisector, and dashed lines from P to A and from P to B carry double marks to show they are equal.",
+          "caption": "Every point on the bisector, such as $P(-3, 6)$, is the same distance from $A$ and $B$."
+        },
+        {
+          "type": "result",
+          "statement": "A point lies on the perpendicular bisector of $AB$ exactly when it is the same distance from $A$ as from $B$.",
+          "why": "For a point $(x, y)$, set the squared distances equal. The $x^2$ and $y^2$ terms cancel and leave a straight line: for the points above, $(x + 4)^2 + (y - 1)^2 = (x - 2)^2 + (y - 5)^2$ simplifies to $12x + 8y = 12$, which is $3x + 2y = 3$."
+        },
+        {
+          "type": "text",
+          "text": "Test it on $P(-3, 6)$ from the diagram: $PA^2 = 1^2 + 5^2 = 26$ and $PB^2 = 5^2 + (-1)^2 = 26$. Equal, as the result says."
+        },
+        {
+          "type": "check",
+          "id": "check-bisector-equation",
+          "prompt": "Which line is the perpendicular bisector of the segment joining $A(1, -2)$ and $B(5, 6)$?",
+          "hint": "Find the midpoint and the gradient of $AB$ first.",
+          "options": [
+            {
+              "text": "$2x - y = 4$",
+              "correct": false
+            },
+            {
+              "text": "$x - 2y = -1$",
+              "correct": false
+            },
+            {
+              "text": "$x + 2y = -3$",
+              "correct": false
+            },
+            {
+              "text": "$x + 2y = 7$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - Rational(-2 + 6, 2), -1/Rational(6 - (-2), 5 - 1)*(x - Rational(1 + 5, 2)))"
+          },
+          "explain": "$M = (3, 2)$ and $m_{AB} = \\frac{6 - (-2)}{5 - 1} = 2$, so the bisector has gradient $-\\frac{1}{2}$: $y - 2 = -\\frac{1}{2}(x - 3)$, so $2y - 4 = -x + 3$ and $x + 2y = 7$. Keeping the gradient $2$ gives $2x - y = 4$; using $\\frac{1}{2}$ without the sign change gives $x - 2y = -1$; drawing the line through $A$ instead of $M$ gives $x + 2y = -3$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-on-bisector",
+          "question": "The points $A(-1, -4)$, $B(5, 4)$ and $C(6, -3)$ are given. Show that $C$ lies on the perpendicular bisector of $AB$.",
+          "steps": [
+            "A point on the bisector is equally far from $A$ and $B$, so compare $CA$ and $CB$. Squared lengths are enough, and they avoid surds.",
+            "$CA^2 = (6 - (-1))^2 + (-3 - (-4))^2 = 7^2 + 1^2 = 50$.",
+            "$CB^2 = (6 - 5)^2 + (-3 - 4)^2 = 1^2 + (-7)^2 = 50$.",
+            "$CA^2 = CB^2$, so $CA = CB$. Finish with the sentence: $C$ is the same distance from $A$ and $B$, so it lies on the perpendicular bisector of $AB$.",
+            "Another route is to find the bisector and substitute. $M = (2, 0)$ and $m_{AB} = \\frac{8}{6} = \\frac{4}{3}$, so the bisector is $y = -\\frac{3}{4}(x - 2)$. At $x = 6$, $y = -\\frac{3}{4} \\times 4 = -3$, which is $C$'s $y$-coordinate."
+          ],
+          "answer": "$CA^2 = CB^2 = 50$, so $CA = CB$ and $C$ lies on the perpendicular bisector of $AB$.",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “Show that” question the result is given, so every mark is for the working. Write both squared distances with their numbers, then end with a sentence that names the bisector."
+        },
+        {
+          "type": "text",
+          "text": "Often you are told a point lies on the bisector, with one coordinate missing. Find the bisector's equation, then substitute what you know."
+        },
+        {
+          "type": "example",
+          "id": "ex-bisector-meets-line",
+          "question": "The perpendicular bisector of the segment joining $A(-2, -5)$ and $B(6, 1)$ meets the line $y = 6$ at the point $P$. Find the coordinates of $P$.",
+          "steps": [
+            "Midpoint: $M = \\left(\\frac{-2 + 6}{2}, \\frac{-5 + 1}{2}\\right) = (2, -2)$.",
+            "$m_{AB} = \\frac{1 - (-5)}{6 - (-2)} = \\frac{6}{8} = \\frac{3}{4}$, so the perpendicular gradient is $-\\frac{4}{3}$.",
+            "Bisector: $y + 2 = -\\frac{4}{3}(x - 2)$. Multiply by $3$: $3y + 6 = -4x + 8$, so $4x + 3y = 2$.",
+            "$P$ is on $y = 6$: $4x + 18 = 2$, so $4x = -16$ and $x = -4$.",
+            "Check with distances: $PA^2 = (-4 + 2)^2 + (6 + 5)^2 = 4 + 121 = 125$ and $PB^2 = (-4 - 6)^2 + (6 - 1)^2 = 100 + 25 = 125$."
+          ],
+          "answer": "$P = (-4, 6)$",
+          "verify": {
+            "kind": "point",
+            "truth": "(solve(Eq(6 - Rational(-5 + 1, 2), -1/Rational(1 - (-5), 6 - (-2))*(x - Rational(-2 + 6, 2))), x)[0], 6)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing the line through $A$ or $B$ instead of through the midpoint. A bisector always passes through $M$, so substitute $M$ into your equation to check."
+        },
+        {
+          "type": "check",
+          "id": "check-bisector-point",
+          "prompt": "The perpendicular bisector of the segment joining $A(-5, 2)$ and $B(3, 6)$ goes through the point $(k, 1 - k)$, where $k$ is a constant. Work out $k$.",
+          "hint": "Find the bisector's equation, then substitute both coordinates of the point.",
+          "options": [
+            {
+              "text": "$k = -\\frac{7}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$k = 1$",
+              "correct": true
+            },
+            {
+              "text": "$k = -9$",
+              "correct": false
+            },
+            {
+              "text": "$k = -\\frac{5}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq((1 - k) - Rational(2 + 6, 2), -1/Rational(6 - 2, 3 - (-5))*(k - Rational(-5 + 3, 2))), k)[0]"
+          },
+          "explain": "$M = (-1, 4)$ and $m_{AB} = \\frac{4}{8} = \\frac{1}{2}$, so the bisector is $y - 4 = -2(x + 1)$. Substituting gives $-3 - k = -2k - 2$, so $k = 1$. Check: $(1, 0)$ is $\\sqrt{40}$ from both $A$ and $B$. Using the gradient of $AB$ gives $k = -\\frac{7}{3}$; using $2$ (sign not changed) gives $k = -\\frac{5}{3}$; drawing the line through $A$ gives $k = -9$."
+        }
+      ]
+    },
+    {
+      "id": "bisector-problems",
+      "heading": "Bisectors in longer problems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Longer questions hide the two points. You may have to find $A$ and $B$ first, often where a line meets a curve ({{lesson:5.1}}), before the bisector method starts."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-curve-bisector",
+          "question": "$A$ and $B$ are the two points where the line $y = 5 - 2x$ crosses the curve $y = x^2 - 5x + 1$, and $A$ has the smaller $x$-coordinate. Find the coordinates of $A$ and $B$, and the equation of the perpendicular bisector of $AB$ in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "Set the two expressions for $y$ equal: $x^2 - 5x + 1 = 5 - 2x$, so $x^2 - 3x - 4 = 0$.",
+            "Factorise: $(x + 1)(x - 4) = 0$, so $x = -1$ or $x = 4$.",
+            "Substitute into the line, which is simpler than the curve: $x = -1$ gives $y = 7$, and $x = 4$ gives $y = -3$. So $A = (-1, 7)$ and $B = (4, -3)$.",
+            "Midpoint: $M = \\left(\\frac{-1 + 4}{2}, \\frac{7 + (-3)}{2}\\right) = \\left(\\frac{3}{2}, 2\\right)$.",
+            "$AB$ lies along the line $y = 5 - 2x$, so its gradient is $-2$. The perpendicular gradient is $\\frac{1}{2}$.",
+            "Bisector: $y - 2 = \\frac{1}{2}\\left(x - \\frac{3}{2}\\right)$. Multiply by $4$: $4y - 8 = 2x - 3$, so $2x - 4y + 5 = 0$.",
+            "Check $M$: $2 \\times \\frac{3}{2} - 4 \\times 2 + 5 = 3 - 8 + 5 = 0$."
+          ],
+          "answer": "$A = (-1, 7), \\; B = (4, -3); \\; 2x - 4y + 5 = 0$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "The gradient of $AB$ is the gradient of the line it lies on, so you can read it from that line's equation. Keep the midpoint's fractions exact on P1."
+        },
+        {
+          "type": "check",
+          "id": "check-line-curve-intercept",
+          "prompt": "$A$ and $B$ are the points where the line $y = 3x$ crosses the curve $y = x^2 + 2x - 6$. The perpendicular bisector of $AB$ cuts the $y$-axis at $Q$. Find the $y$-coordinate of $Q$.",
+          "hint": "Find $A$ and $B$, then the midpoint. The gradient of $AB$ is the gradient of the line.",
+          "options": [
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{4}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$3$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(y - (3*solve(Eq(3*x, x**2 + 2*x - 6), x)[0] + 3*solve(Eq(3*x, x**2 + 2*x - 6), x)[1])/2, -1/diff(3*x, x)*(0 - (solve(Eq(3*x, x**2 + 2*x - 6), x)[0] + solve(Eq(3*x, x**2 + 2*x - 6), x)[1])/2)), y)[0]"
+          },
+          "explain": "$x^2 + 2x - 6 = 3x$ gives $x^2 - x - 6 = 0$, so $x = -2$ or $x = 3$: $A(-2, -6)$, $B(3, 9)$ and $M\\left(\\frac{1}{2}, \\frac{3}{2}\\right)$. The bisector has gradient $-\\frac{1}{3}$, so at $x = 0$, $y = \\frac{3}{2} - \\frac{1}{3}\\left(0 - \\frac{1}{2}\\right) = \\frac{5}{3}$. Using the line's own gradient $3$ gives $0$; using $\\frac{1}{3}$ gives $\\frac{4}{3}$; using $-3$ gives $3$."
+        },
+        {
+          "type": "text",
+          "text": "Every point on the bisector of $AB$ is equally far from $A$ and $B$. So a point equally far from three points $A$, $B$ and $C$ (not all on one line) lies on two bisectors at once: it is where they meet. That point is the centre of the circle through $A$, $B$ and $C$."
+        },
+        {
+          "type": "example",
+          "id": "ex-equidistant-three",
+          "question": "The points $A(-3, 3)$, $B(4, 4)$ and $C(6, 0)$ lie on a circle. Find the coordinates of the centre $P$ of the circle, and its radius.",
+          "steps": [
+            "The centre is the same distance from all three points, so it lies on the bisector of $AB$ and on the bisector of $BC$.",
+            "Bisector of $AB$: the midpoint is $\\left(\\frac{1}{2}, \\frac{7}{2}\\right)$ and $m_{AB} = \\frac{4 - 3}{4 - (-3)} = \\frac{1}{7}$, so the gradient is $-7$. The line is $y - \\frac{7}{2} = -7\\left(x - \\frac{1}{2}\\right)$, which is $y = -7x + 7$.",
+            "Bisector of $BC$: the midpoint is $(5, 2)$ and $m_{BC} = \\frac{0 - 4}{6 - 4} = -2$, so the gradient is $\\frac{1}{2}$. The line is $y - 2 = \\frac{1}{2}(x - 5)$, which is $y = \\frac{1}{2}x - \\frac{1}{2}$.",
+            "Solve together: $-7x + 7 = \\frac{1}{2}x - \\frac{1}{2}$, so $\\frac{15}{2}x = \\frac{15}{2}$ and $x = 1$. Then $y = -7 + 7 = 0$, so $P = (1, 0)$.",
+            "Radius: $PA = \\sqrt{(-3 - 1)^2 + (3 - 0)^2} = \\sqrt{16 + 9} = 5$. Check the others: $PB = \\sqrt{3^2 + 4^2} = 5$ and $PC = \\sqrt{5^2 + 0^2} = 5$."
+          ],
+          "answer": "$P = (1, 0); \\; PA = PB = PC = 5$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "7-3-two-bisectors",
+          "alt": "Triangle with vertices A(-3, 3), B(4, 4) and C(6, 0). The perpendicular bisector of AB, y = -7x + 7, and the perpendicular bisector of BC, y = one half x minus one half, meet at P(1, 0). A dashed circle with centre P and radius 5 passes through A, B and C.",
+          "caption": "The two bisectors meet at the centre of the circle through $A$, $B$ and $C$. Its equation is $(x - 1)^2 + y^2 = 25$ (see {{lesson:8.1}})."
+        },
+        {
+          "type": "check",
+          "id": "check-equidistant-axis",
+          "prompt": "The point $P$ lies on the $x$-axis and is the same distance from $A(1, 5)$ as from $B(3, -3)$. Find the coordinates of $P$.",
+          "hint": "Write $P$ as $(p, 0)$ and set $PA^2$ equal to $PB^2$.",
+          "options": [
+            {
+              "text": "$(-1, 0)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(\\frac{9}{4}, 0\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$(6, 0)$",
+              "correct": false
+            },
+            {
+              "text": "$(-2, 0)$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solve(Eq((x - 1)**2 + (0 - 5)**2, (x - 3)**2 + (0 - (-3))**2), x)[0], 0)"
+          },
+          "explain": "$(p - 1)^2 + 25 = (p - 3)^2 + 9$ gives $-2p + 26 = -6p + 18$, so $4p = -8$ and $p = -2$. Check: $PA^2 = 9 + 25 = 34$ and $PB^2 = 25 + 9 = 34$. Expanding $(p - 1)^2$ as $p^2 + 2p + 1$ gives $(-1, 0)$; a line through the midpoint with $AB$'s own gradient $-4$ gives $\\left(\\frac{9}{4}, 0\\right)$; using $-\\frac{1}{4}$ (sign not changed) gives $(6, 0)$."
+        },
+        {
+          "type": "text",
+          "text": "The diagonals of a rhombus (and of a square) cut each other in half at right angles. So if $AC$ is one diagonal, the other two vertices lie on the perpendicular bisector of $AC$, the same distance from its midpoint $M$ on opposite sides."
+        },
+        {
+          "type": "example",
+          "id": "ex-rhombus-vertices",
+          "question": "$ABCD$ is a rhombus. $A$ is the point $(-5, 0)$, $C$ is the point $(1, 2)$, and the vertex $B$ lies on the $y$-axis. Find the coordinates of $B$ and of $D$.",
+          "steps": [
+            "$BD$ is the other diagonal, so it lies along the perpendicular bisector of $AC$.",
+            "Midpoint of $AC$: $M = \\left(\\frac{-5 + 1}{2}, \\frac{0 + 2}{2}\\right) = (-2, 1)$.",
+            "$m_{AC} = \\frac{2 - 0}{1 - (-5)} = \\frac{2}{6} = \\frac{1}{3}$, so the bisector has gradient $-3$: $y - 1 = -3(x + 2)$, which is $y = -3x - 5$.",
+            "$B$ is on the $y$-axis, so put $x = 0$: $y = -5$, and $B = (0, -5)$.",
+            "$M$ is also the midpoint of $BD$. From $B$ to $M$ is $-2$ in $x$ and $+6$ in $y$; the same step again from $M$ gives $D = (-2 - 2, 1 + 6) = (-4, 7)$. In one line, $D = 2M - B$.",
+            "Check that all four sides are equal: $AB^2 = 5^2 + 5^2 = 50$, $BC^2 = 1^2 + 7^2 = 50$, $CD^2 = 5^2 + 5^2 = 50$ and $DA^2 = 1^2 + 7^2 = 50$."
+          ],
+          "answer": "$B = (0, -5); \\; D = (-4, 7)$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Papers ask for the same step as “the reflection of $P$ in the line $AB$”, where $P$ is on the bisector of $AB$: $M$ is the midpoint of $P$ and its image. A point on the bisector that is $k$ times as far from $AB$ as $P$ is lies $k$ steps of $\\overrightarrow{MP}$ from $M$, one position on each side of $AB$."
+        },
+        {
+          "type": "check",
+          "id": "check-twice-as-far",
+          "prompt": "The perpendicular bisector of $AB$ crosses $AB$ at $M(3, -1)$ and passes through $C(5, 2)$. The point $D$ is on the same bisector, on the other side of $AB$ from $C$, and is twice as far from $AB$ as $C$ is. Find the coordinates of $D$.",
+          "hint": "Find the step from $M$ to $C$, then decide which way and how many times to take it from $M$.",
+          "options": [
+            {
+              "text": "$(7, 5)$",
+              "correct": false
+            },
+            {
+              "text": "$(-1, -7)$",
+              "correct": true
+            },
+            {
+              "text": "$(1, -4)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(3 - 2*(5 - 3), -1 - 2*(2 - (-1)))"
+          },
+          "explain": "The step from $M$ to $C$ is $+2$ in $x$ and $+3$ in $y$. Two steps the other way from $M$ give $D = (3 - 4, -1 - 6) = (-1, -7)$. Taking the two steps towards $C$ gives $(7, 5)$, which is on the same side as $C$; taking only one step back, $2M - C$, gives $(1, -4)$, the reflection of $C$, which is only as far from $AB$ as $C$ is."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{Midpoint of } A(x_1, y_1) \\text{ and } B(x_2, y_2):\\quad M = \\left(\\frac{x_1 + x_2}{2},\\ \\frac{y_1 + y_2}{2}\\right)"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{Length of } AB \\text{ for } A(x_1, y_1),\\ B(x_2, y_2):\\quad AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The perpendicular bisector of $AB$ passes through the midpoint of $AB$ with gradient $-\\frac{1}{m}$, where $m \\neq 0$ is the gradient of $AB$. If $AB$ is horizontal the bisector is vertical; if $AB$ is vertical the bisector is horizontal."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A point lies on the perpendicular bisector of $AB$ exactly when it is the same distance from $A$ and $B$. To show it, compare the squared distances."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The point equally far from three points that are not on one line is where two of their perpendicular bisectors meet. It is the centre of the circle through all three."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $P$ lies on the perpendicular bisector of $AB$ and $M$ is the midpoint of $AB$, the reflection of $P$ in the line $AB$ is $2M - P$: $M$ is the midpoint of $P$ and its image."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the gradient of $AB$, or only its negative, or only its reciprocal, for the bisector. The bisector needs the negative reciprocal: for $m_{AB} = -\\frac{2}{5}$ it is $\\frac{5}{2}$.",
+    "Halving the difference of the coordinates for the midpoint. The midpoint adds the coordinates, then halves: $\\frac{x_1 + x_2}{2}$.",
+    "Subtracting in one order on the top of a gradient and the other order on the bottom. Take both changes from the same point.",
+    "Mishandling a negative change: $5 - (-3) = 8$, and $(-6)^2 = 36$. Put each change in brackets before you square it.",
+    "Stopping at the $x$-values where a line meets a curve. Substitute back to get both coordinates of $A$ and $B$ before you find the midpoint."
+  ],
+  "examTips": [
+    "On P1 leave a length exact and simplified, such as $\\sqrt{72} = 6\\sqrt{2}$. On P2 give it to 3 significant figures unless the question asks for an exact value.",
+    "For the form $ax + by + c = 0$ with integers, clear every fraction, then check that the midpoint fits your final equation.",
+    "When a question rules out accurate drawing, every mark comes from the algebra: show the midpoint, both gradients and the equation."
+  ],
+  "readingMinutes": 26
+}

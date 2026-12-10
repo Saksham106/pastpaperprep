@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "2.2",
+  "slug": "quadratic-graphs-and-range",
+  "title": "Quadratic graphs and range",
+  "level": "0606",
+  "topic": 2,
+  "summary": "Once a quadratic is written as $a(x + p)^2 + q$, you can sketch its graph: the sign of $a$ gives the shape, $(-p, q)$ is the turning point, and the axes give the intercepts. The same form gives the [[range|range]]: every output from $q$ upwards (or downwards). When the [[domain|domain]] is restricted, the range comes from the ends of the domain and, if it lies inside, the [[vertex|vertex]].",
+  "goals": [
+    {
+      "text": "Sketch $y = \\mathrm{f}(x)$ for a quadratic, marking its turning point and every point where it meets the axes, with exact coordinates.",
+      "bullets": [
+        "2.2-s1"
+      ]
+    },
+    {
+      "text": "Use the maximum or [[minimum-value|minimum value]] to find the range of a quadratic defined for all real $x$.",
+      "bullets": [
+        "2.2-s1"
+      ]
+    },
+    {
+      "text": "Find the range of a quadratic on a [[restricted-domain|restricted domain]], deciding whether the vertex lies inside it.",
+      "bullets": [
+        "2.2-s1"
+      ]
+    },
+    {
+      "text": "Work back from a given range to an unknown constant in the [[function|function]] or its domain.",
+      "bullets": [
+        "2.2-s1"
+      ]
+    },
+    {
+      "text": "Write a domain as an inequality in $x$ and a range as an inequality in $\\mathrm{f}(x)$, with the right choice of $<$ or $\\leqslant$ at each end.",
+      "bullets": [
+        "2.2-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sketch a quadratic graph",
+    "range of a quadratic function",
+    "range for a restricted domain",
+    "domain and range notation",
+    "sketch a parabola with intercepts"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-vertex",
+      "prompt": "What are the coordinates of the turning point of $y = 3(x + 2)^2 - 5$?",
+      "hint": "Find the $x$ that makes the bracket zero, then the $y$ left over.",
+      "options": [
+        {
+          "text": "$(2, -5)$",
+          "correct": false
+        },
+        {
+          "text": "$(-2, -5)$",
+          "correct": true
+        },
+        {
+          "text": "$(-5, -2)$",
+          "correct": false
+        },
+        {
+          "text": "$(-2, 5)$",
+          "correct": false
+        }
+      ],
+      "explain": "$(x + 2)^2 = 0$ when $x = -2$, leaving $y = -5$. So the turning point is $(-2, -5)$. $(2, -5)$ takes the sign inside the bracket as it stands; $(-5, -2)$ swaps the coordinates. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "point",
+        "truth": "[solve(diff(3*(x + 2)**2 - 5, x), x)[0], minimum(3*(x + 2)**2 - 5, x, S.Reals)]"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-linear-range",
+      "prompt": "The function f is given by $\\mathrm{f}(x) = 4 - 3x$ for $0 \\leqslant x \\leqslant 2$. Which inequality is its range?",
+      "hint": "Work out $\\mathrm{f}$ at both ends of the domain, then write the smaller value first.",
+      "options": [
+        {
+          "text": "$-2 \\leqslant \\mathrm{f}(x) \\leqslant 4$",
+          "correct": true
+        },
+        {
+          "text": "$4 \\leqslant \\mathrm{f}(x) \\leqslant -2$",
+          "correct": false
+        },
+        {
+          "text": "$0 \\leqslant \\mathrm{f}(x) \\leqslant 2$",
+          "correct": false
+        },
+        {
+          "text": "$-2 \\leqslant x \\leqslant 4$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\mathrm{f}(0) = 4$ and $\\mathrm{f}(2) = -2$, and a straight line takes every value between. Smaller first: $-2 \\leqslant \\mathrm{f}(x) \\leqslant 4$. $4 \\leqslant \\mathrm{f}(x) \\leqslant -2$ describes no numbers at all; $0 \\leqslant \\mathrm{f}(x) \\leqslant 2$ copies the domain. Revise it in {{lesson:1.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "sketch",
+      "heading": "Sketching a quadratic from its completed square",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sketch is not an accurate plot. It shows the right shape, in the right place, with the key points labelled. The graph of a quadratic is a [[parabola|parabola]], and the completed square $a(x + p)^2 + q$ from {{lesson:2.1}} gives almost all of them at once."
+        },
+        {
+          "type": "text",
+          "text": "The sign of $a$ gives the shape: $a > 0$ opens upwards (a U), $a < 0$ opens downwards. The vertex is $(-p, q)$: a minimum point for $a > 0$, a maximum point for $a < 0$. The curve is symmetrical about its [[line-of-symmetry|line of symmetry]], the vertical line $x = -p$."
+        },
+        {
+          "type": "text",
+          "text": "1. Shape and vertex: read them from $a(x + p)^2 + q$."
+        },
+        {
+          "type": "text",
+          "text": "2. $y$-intercept: put $x = 0$. The original form $ax^2 + bx + c$ gives it fastest: it is $(0, c)$."
+        },
+        {
+          "type": "text",
+          "text": "3. $x$-intercepts: solve $\\mathrm{f}(x) = 0$. From the completed square, $(x + p)^2 = -\\frac{q}{a}$. If the right side is negative there are none; if it is $0$ the curve touches the axis at the vertex."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw a smooth, symmetrical curve through the points, and label each with its coordinates."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-min",
+          "question": "Show that $2x^2 - 12x + 10 = 2(x - 3)^2 - 8$. Hence sketch $y = 2x^2 - 12x + 10$, marking the coordinates of its turning point and of each point where it crosses an axis.",
+          "steps": [
+            "Take $2$ out of the $x$ terms only: $2x^2 - 12x + 10 = 2(x^2 - 6x) + 10$.",
+            "Complete the square inside: $x^2 - 6x = (x - 3)^2 - 9$. So $2\\left[(x - 3)^2 - 9\\right] + 10 = 2(x - 3)^2 - 18 + 10 = 2(x - 3)^2 - 8$, as required.",
+            "Shape and vertex: $2(x - 3)^2 \\geqslant 0$, so $y \\geqslant -8$, with $y = -8$ at $x = 3$. The $2$ is positive, so the curve is a U and $(3, -8)$ is its minimum point.",
+            "$y$-intercept: $x = 0$ in the original form gives $y = 10$.",
+            "$x$-intercepts: $2(x - 3)^2 - 8 = 0$, so $(x - 3)^2 = 4$ and $x - 3 = \\pm 2$. So $x = 1$ or $x = 5$.",
+            "Check the symmetry: $1$ and $5$ are each $2$ away from $x = 3$. ✓ Draw the U through all four points."
+          ],
+          "answer": "$2x^2 - 12x + 10 = 2(x - 3)^2 - 8$; minimum point $(3, -8)$; $y$-intercept $(0, 10)$; $x$-intercepts $(1, 0)$ and $(5, 0)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "2-2-sketch-min",
+          "alt": "Sketch of the U-shaped curve y equals 2x squared minus 12x plus 10. It crosses the y-axis at 0, 10 and the x-axis at 1, 0 and 5, 0. Its minimum point 3, minus 8 is marked, with a dashed vertical line of symmetry x equals 3 through it.",
+          "caption": "Every labelled point comes from $2(x - 3)^2 - 8$ or from putting $x = 0$. The two $x$-intercepts sit the same distance either side of $x = 3$."
+        },
+        {
+          "type": "text",
+          "text": "When $-\\frac{q}{a}$ is not a perfect square, the $x$-intercepts are surds. On Paper 1 you leave them exact; on Paper 2 a question may accept 3 significant figures."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-max",
+          "question": "Sketch the curve $y = 7 - 3(x - 1)^2$. Give the exact coordinates of its turning point and of every point where it meets the axes.",
+          "steps": [
+            "Shape and vertex: $3(x - 1)^2 \\geqslant 0$ is subtracted from $7$, so $y \\leqslant 7$, with $y = 7$ at $x = 1$. The coefficient of $x^2$ is $-3$, so the curve opens downwards and $(1, 7)$ is its maximum point.",
+            "$y$-intercept: $x = 0$ gives $y = 7 - 3(-1)^2 = 7 - 3 = 4$.",
+            "$x$-intercepts: $7 - 3(x - 1)^2 = 0$, so $(x - 1)^2 = \\frac{7}{3}$.",
+            "Square-root both sides, keeping both signs: $x - 1 = \\pm\\sqrt{\\frac{7}{3}} = \\pm\\frac{\\sqrt{21}}{3}$, after multiplying top and bottom by $\\sqrt{3}$. So $x = 1 \\pm \\frac{\\sqrt{21}}{3}$.",
+            "To place them: $\\sqrt{21}$ is a little under $5$, so $\\frac{\\sqrt{21}}{3}$ is about $1.5$. One crossing is just left of the origin, the other about $2.5$. Label them with the exact values."
+          ],
+          "answer": "maximum point $(1, 7)$; $y$-intercept $(0, 4)$; $x$-intercepts $\\left(1 - \\frac{\\sqrt{21}}{3}, 0\\right)$ and $\\left(1 + \\frac{\\sqrt{21}}{3}, 0\\right)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Taking only the positive square root of $(x - 1)^2 = \\frac{7}{3}$ gives one $x$-intercept, and a sketch that crosses the axis once. A parabola that crosses the axis crosses it twice, once on each side of its line of symmetry."
+        },
+        {
+          "type": "check",
+          "id": "check-sketch-features",
+          "prompt": "Which list gives the key features for a sketch of $y = 3x^2 - 12x + 14$?",
+          "hint": "Take $3$ out of the $x$ terms and complete the square. Then test each axis in turn.",
+          "options": [
+            {
+              "text": "minimum point $(2, 10)$; $y$-intercept $(0, 14)$; no $x$-intercepts",
+              "correct": false
+            },
+            {
+              "text": "minimum point $(6, -94)$; $y$-intercept $(0, 14)$; $x$-intercepts $\\left(6 - \\sqrt{\\frac{94}{3}}, 0\\right)$ and $\\left(6 + \\sqrt{\\frac{94}{3}}, 0\\right)$",
+              "correct": false
+            },
+            {
+              "text": "minimum point $(2, 2)$; $y$-intercept $(0, 14)$; no $x$-intercepts",
+              "correct": true
+            },
+            {
+              "text": "minimum point $(-2, 2)$; $y$-intercept $(0, 14)$; no $x$-intercepts",
+              "correct": false
+            }
+          ],
+          "explain": "$3(x^2 - 4x) + 14 = 3\\left[(x - 2)^2 - 4\\right] + 14 = 3(x - 2)^2 + 2$. The lowest point, $(2, 2)$, is above the $x$-axis, so the U never reaches it. Not multiplying the $4$ by $3$ gives $(2, 10)$; halving $12$ instead of $4$ gives $(6, -94)$; $(-2, 2)$ has the wrong sign."
+        }
+      ]
+    },
+    {
+      "id": "range-all",
+      "heading": "The range when x can be any real number",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The range of a function is the set of every output it gives. For a quadratic defined for all real $x$, the outputs stop at the vertex value in one direction and go on for ever in the other."
+        },
+        {
+          "type": "text",
+          "text": "So if $\\mathrm{f}(x) = a(x + p)^2 + q$ with $a > 0$, the range is $\\mathrm{f}(x) \\geqslant q$. With $a < 0$ it is $\\mathrm{f}(x) \\leqslant q$. The end is included, because the vertex value is reached at $x = -p$."
+        },
+        {
+          "type": "text",
+          "text": "Notation matters here. A domain is about inputs, so write it in $x$: $x \\geqslant 2$. A range is about outputs, so write it in $\\mathrm{f}(x)$ (or $y$): $\\mathrm{f}(x) \\geqslant -3$. Use $\\leqslant$ or $\\geqslant$ when the end value is reached, and $<$ or $>$ when it is not."
+        },
+        {
+          "type": "text",
+          "text": "You need the vertex value, not the completed square itself, so any route to the vertex works. When the roots are easy to see, symmetry is quickest: the vertex lies halfway between them."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-factorised",
+          "question": "Find the range of $\\mathrm{f}(x) = (2x - 3)(x + 1)$, where $x$ can be any real number.",
+          "steps": [
+            "The roots are where a bracket is zero: $x = \\frac{3}{2}$ and $x = -1$.",
+            "A parabola is symmetrical, so the vertex is halfway between the roots: $x = \\frac{1}{2}\\left(\\frac{3}{2} + (-1)\\right) = \\frac{1}{4}$.",
+            "The value there: $\\mathrm{f}\\left(\\frac{1}{4}\\right) = \\left(\\frac{1}{2} - 3\\right)\\left(\\frac{1}{4} + 1\\right) = -\\frac{5}{2} \\times \\frac{5}{4} = -\\frac{25}{8}$.",
+            "Expanding gives $2x^2 - x - 3$. The coefficient of $x^2$ is positive, so the curve is a U and $-\\frac{25}{8}$ is the least value. Every value above it is reached.",
+            "Check by [[completing-the-square|completing the square]]: $2\\left(x - \\frac{1}{4}\\right)^2 - \\frac{1}{8} - 3 = 2\\left(x - \\frac{1}{4}\\right)^2 - \\frac{25}{8}$. ✓"
+          ],
+          "answer": "$\\mathrm{f}(x) \\geqslant -\\frac{25}{8}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing the range as $x \\geqslant -\\frac{25}{8}$, or giving $x \\geqslant \\frac{1}{4}$. The range describes outputs, so it is an inequality in $\\mathrm{f}(x)$, and its end is the vertex's $y$-value, not its $x$-value."
+        },
+        {
+          "type": "check",
+          "id": "check-range-all",
+          "prompt": "The function g is given by $\\mathrm{g}(x) = 5 - 3x - x^2$ for every real $x$. Which is the range of g?",
+          "hint": "Take $-1$ out of the two $x$ terms and complete the square. Then decide which way the parabola opens.",
+          "options": [
+            {
+              "text": "$\\mathrm{g}(x) \\geqslant \\frac{29}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}(x) \\leqslant \\frac{11}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant \\frac{29}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}(x) \\leqslant \\frac{29}{4}$",
+              "correct": true
+            }
+          ],
+          "explain": "$5 - (x^2 + 3x) = 5 - \\left[\\left(x + \\frac{3}{2}\\right)^2 - \\frac{9}{4}\\right] = \\frac{29}{4} - \\left(x + \\frac{3}{2}\\right)^2$. A square is subtracted, so $\\frac{29}{4}$ is the greatest value. Subtracting the $\\frac{9}{4}$ instead of adding it gives $\\frac{11}{4}$; $\\geqslant$ treats the maximum as a minimum; $x \\leqslant \\frac{29}{4}$ describes inputs, not outputs."
+        }
+      ]
+    },
+    {
+      "id": "range-domain",
+      "heading": "The range on a restricted domain",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When the domain is restricted, only part of the parabola is drawn. The range is then the set of heights that part reaches, which can be much less than the whole curve's."
+        },
+        {
+          "type": "text",
+          "text": "The key question is whether the vertex is in the part you keep. If it is, the vertex value is one end of the range. If it is not, the curve only rises (or only falls) across the domain, so both ends of the range come from the ends of the domain."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the vertex, by completing the square or another method from {{lesson:2.1}}."
+        },
+        {
+          "type": "text",
+          "text": "2. Decide whether the vertex's $x$ lies inside the domain."
+        },
+        {
+          "type": "text",
+          "text": "3. Work out f at each end of the domain."
+        },
+        {
+          "type": "text",
+          "text": "4. The least and greatest of these values (the vertex value only if step 2 says yes) are the ends of the range. Use $\\leqslant$ at an end that some $x$ in the domain reaches, and $<$ at one that none does."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-vertex-inside",
+          "question": "The function f is given by $\\mathrm{f}(x) = x^2 - 4x + 1$ for $-1 \\leqslant x \\leqslant 6$. Find the range of f.",
+          "steps": [
+            "Vertex: $x^2 - 4x + 1 = (x - 2)^2 - 4 + 1 = (x - 2)^2 - 3$, a minimum point at $(2, -3)$.",
+            "$x = 2$ lies inside $-1 \\leqslant x \\leqslant 6$, so the least value is $-3$.",
+            "Ends: $\\mathrm{f}(-1) = 1 + 4 + 1 = 6$ and $\\mathrm{f}(6) = 36 - 24 + 1 = 13$.",
+            "The greatest value is the larger end value, $13$. The end $x = 6$ is $4$ units from the vertex and $x = -1$ only $3$, so the right end is higher.",
+            "Both $-3$ and $13$ are reached (at $x = 2$ and $x = 6$, both in the domain), so both ends take $\\leqslant$."
+          ],
+          "answer": "$-3 \\leqslant \\mathrm{f}(x) \\leqslant 13$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "2-2-range-on-domain",
+          "alt": "Graph of y equals x squared minus 4x plus 1, drawn solid only for x from minus 1 to 6 and dashed outside that. The solid part starts at minus 1, 6, falls to the minimum point 2, minus 3, then rises to 6, 13. Dotted lines carry the heights minus 3 and 13 across to a bar beside the graph labelled range, minus 3 less than or equal to f of x less than or equal to 13.",
+          "caption": "The range runs from the lowest point of the solid piece to its highest. The left end, $(-1, 6)$, is neither."
+        },
+        {
+          "type": "mistake",
+          "text": "Using only the two ends, $6 \\leqslant \\mathrm{f}(x) \\leqslant 13$ here. The curve dips to $-3$ on the way from one end to the other, so check the vertex first whenever its $x$ is inside the domain."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-vertex-outside",
+          "question": "The function g is given by $\\mathrm{g}(x) = 2x^2 + 8x + 3$ for $0 < x \\leqslant 2$. Find the range of g.",
+          "steps": [
+            "Vertex: $2(x^2 + 4x) + 3 = 2\\left[(x + 2)^2 - 4\\right] + 3 = 2(x + 2)^2 - 5$, a minimum point at $(-2, -5)$.",
+            "$x = -2$ is not in $0 < x \\leqslant 2$. The whole domain lies to the right of the vertex, where the U rises, so g increases across it.",
+            "Ends: $\\mathrm{g}(0) = 3$ and $\\mathrm{g}(2) = 8 + 16 + 3 = 27$.",
+            "$x = 0$ is excluded, so g never equals $3$, though it gets as close as you like: use $<$. $x = 2$ is included, so $27$ is reached: use $\\leqslant$."
+          ],
+          "answer": "$3 < \\mathrm{g}(x) \\leqslant 27$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Domains with one end, such as $x \\geqslant -p$, often come from making a quadratic one-one so that it has an inverse ({{lesson:1.5}}, {{lesson:1.6}}). The vertex is then the end of the domain, and its value is the end of the range."
+        },
+        {
+          "type": "check",
+          "id": "check-range-half-line",
+          "prompt": "Find the range of $\\mathrm{f}(x) = x^2 - 10x + 30$ for $x \\geqslant 2$.",
+          "hint": "Follow the four steps: vertex, inside the domain or not, the end value, then which way the curve goes.",
+          "options": [
+            {
+              "text": "$\\mathrm{f}(x) \\geqslant 14$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}(x) \\geqslant 5$",
+              "correct": true
+            },
+            {
+              "text": "$5 \\leqslant \\mathrm{f}(x) \\leqslant 14$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}(x) \\geqslant 30$",
+              "correct": false
+            }
+          ],
+          "explain": "$(x - 5)^2 + 5$ has its minimum point $(5, 5)$, and $x = 5$ is inside $x \\geqslant 2$, so the least value is $5$. The domain has no right-hand end, so the outputs rise without limit. Starting from $\\mathrm{f}(2) = 14$ misses the dip to $5$; stopping at $14$ forgets that the curve keeps rising; $30$ is $\\mathrm{f}(0)$, and $0$ is not in the domain."
+        },
+        {
+          "type": "check",
+          "id": "check-range-max-outside",
+          "prompt": "The function h is given by $\\mathrm{h}(x) = 9 + 4x - x^2$ for $-3 \\leqslant x \\leqslant 1$. Which is the range of h?",
+          "hint": "Follow the four steps, and use only values that some $x$ in the domain produces.",
+          "options": [
+            {
+              "text": "$-12 \\leqslant \\mathrm{h}(x) \\leqslant 13$",
+              "correct": false
+            },
+            {
+              "text": "$-12 \\leqslant \\mathrm{h}(x) \\leqslant 12$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{h}(x) \\leqslant 13$",
+              "correct": false
+            }
+          ],
+          "explain": "$9 - (x^2 - 4x) = 13 - (x - 2)^2$: maximum point $(2, 13)$. $x = 2$ is outside the domain, and the curve rises all the way up to $x = 2$, so h increases across the domain: $\\mathrm{h}(-3) = -12$ and $\\mathrm{h}(1) = 12$. Using $13$ takes a value that no $x$ in the domain gives; $\\mathrm{h}(x) \\leqslant 13$ ignores the domain altogether."
+        },
+        {
+          "type": "check",
+          "id": "check-range-open-end",
+          "prompt": "The function f is given by $\\mathrm{f}(x) = x^2 + 6x + 4$ for $-7 < x \\leqslant -1$. Which is the range of f?",
+          "hint": "Find the vertex and both end values first. Then decide, end by end of the range, whether some $x$ in the domain gives that value.",
+          "options": [
+            {
+              "text": "$-5 \\leqslant \\mathrm{f}(x) \\leqslant 11$",
+              "correct": false
+            },
+            {
+              "text": "$-5 < \\mathrm{f}(x) \\leqslant 11$",
+              "correct": false
+            },
+            {
+              "text": "$-5 \\leqslant \\mathrm{f}(x) < 11$",
+              "correct": true
+            },
+            {
+              "text": "$-1 \\leqslant \\mathrm{f}(x) < 11$",
+              "correct": false
+            }
+          ],
+          "explain": "$(x + 3)^2 - 5$: minimum point $(-3, -5)$, inside the domain, so $-5$ is reached. Ends: $\\mathrm{f}(-1) = -1$ and $\\mathrm{f}(-7) = 11$. $x = -7$ is excluded, and the only other $x$ giving $11$ is $x = 1$, outside the domain, so $11$ is never reached: use $<$. Copying the domain's signs in order gives $-5 < \\mathrm{f}(x) \\leqslant 11$; $\\leqslant 11$ forgets the excluded end; starting at $-1$ misses the vertex."
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "heading": "Working back from a given range",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers also give the range and ask for an unknown: a constant in the function, or an end of the domain. Work forwards as usual with the letter in place, then match your values to the given range."
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-domain-end",
+          "question": "The function f is given by $\\mathrm{f}(x) = x^2 - 2x - 3$ for $-2 \\leqslant x \\leqslant k$, where $k$ is a constant. Its range is $-4 \\leqslant \\mathrm{f}(x) \\leqslant 12$. Find $k$.",
+          "steps": [
+            "Vertex: $x^2 - 2x - 3 = (x - 1)^2 - 4$, a minimum point at $(1, -4)$.",
+            "The least value in the range is $-4$, the vertex value, so $x = 1$ must be in the domain: $k \\geqslant 1$.",
+            "The greatest value, $12$, comes from an end of the domain. The left end gives $\\mathrm{f}(-2) = 4 + 4 - 3 = 5$, so it must be the right end: $\\mathrm{f}(k) = 12$.",
+            "$k^2 - 2k - 3 = 12$, so $k^2 - 2k - 15 = 0$, which factorises as $(k - 5)(k + 3) = 0$. So $k = 5$ or $k = -3$.",
+            "$k = -3$ fails $k \\geqslant 1$ (it would leave no $x$ between $-2$ and $-3$), so reject it. Check $k = 5$: the values at the ends are $5$ and $12$, and the vertex gives $-4$. ✓"
+          ],
+          "answer": "$k = 5$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Max(solve(Eq((x**2 - 2*x - 3).subs(x, k), 12), k)[0], solve(Eq((x**2 - 2*x - 3).subs(x, k), 12), k)[1])"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-greatest",
+          "prompt": "The function f is given by $\\mathrm{f}(x) = x^2 - 6x + c$ for $0 \\leqslant x \\leqslant 7$, where $c$ is a constant. The least value of f is $-2$. Find the greatest value of f, as an exact integer.",
+          "hint": "Complete the square with $c$ in place to find $c$. Then compare the values at the two ends of the domain.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "maximum((x**2 - 6*x + c).subs(c, solve(Eq(minimum(x**2 - 6*x + c, x, Interval(0, 7)), -2), c)[0]), x, Interval(0, 7))",
+            "dp": 0
+          },
+          "explain": "$(x - 3)^2 + c - 9$, and $x = 3$ is in the domain, so $c - 9 = -2$ and $c = 7$. Ends: $\\mathrm{f}(0) = 7$ and $\\mathrm{f}(7) = 49 - 42 + 7 = 14$, so the greatest value is $14$. Putting the least value at $x = 0$ gives $c = -2$ and then $5$; stopping at $\\mathrm{f}(0) = 7$ picks the nearer end."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To sketch $y = a(x + p)^2 + q$ ($a \\neq 0$): it opens upwards if $a > 0$ and downwards if $a < 0$; the vertex is $(-p, q)$, on the line of symmetry $x = -p$; the $y$-intercept is the value at $x = 0$; the $x$-intercepts solve $(x + p)^2 = -\\frac{q}{a}$, and there are none when $-\\frac{q}{a} < 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $\\mathrm{f}(x) = a(x + p)^2 + q$ for all real $x$, the range is $\\mathrm{f}(x) \\geqslant q$ when $a > 0$ and $\\mathrm{f}(x) \\leqslant q$ when $a < 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Range of a quadratic on a restricted domain: compare its values at the ends of the domain with the vertex value (only if the vertex's $x$ is in the domain). The least and greatest are the ends of the range: $\\leqslant$ where some $x$ in the domain gives that value, $<$ where none does. If the domain has no end on one side, the range has no end in the direction the curve heads."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Write a domain as an inequality in $x$ (for example $-1 \\leqslant x \\leqslant 6$) and a range as an inequality in $\\mathrm{f}(x)$ or $y$ (for example $-3 \\leqslant \\mathrm{f}(x) \\leqslant 13$), never in $x$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Forgetting to multiply the subtracted square by $a$: in $2\\left[(x - 3)^2 - 9\\right] + 10$ the $9$ becomes $18$. A wrong vertex spoils the sketch and the range, so expand your form to check it.",
+    "Writing a range in terms of $x$, such as $x \\geqslant -8$. A range is a set of outputs: write $\\mathrm{f}(x) \\geqslant -8$ or $y \\geqslant -8$.",
+    "Taking the range on a restricted domain from the two end values only. If the vertex's $x$ is inside the domain, the vertex value is one end of the range.",
+    "Using the vertex value when the vertex is outside the domain. Then the curve only rises or only falls across the domain, and both ends of the range come from the ends of the domain.",
+    "Drawing a rounded, lopsided curve with unlabelled points. Mark the vertex and each intercept with its coordinates, and keep the two sides symmetrical about $x = -p$.",
+    "Keeping both roots when solving for an unknown end of the domain. Reject a value that leaves the domain empty or the vertex outside it when the range says the vertex is reached."
+  ],
+  "examTips": [
+    "“Sketch” means the right shape with the key points marked: the turning point and every axis intercept, with coordinates (exact on Paper 1). It need not be to scale, but a vertex in the wrong quadrant loses marks.",
+    "After “Hence”, “Write down” or “State” the range straight from your completed square, in one line such as $\\mathrm{f}(x) \\geqslant -8$. If your form was wrong but you read it correctly, you can often still earn the follow-through mark.",
+    "For a range on a restricted domain, write down the vertex and both end values before you give the range. Those lines earn method marks even if a sign slips later."
+  ],
+  "readingMinutes": 23
+}

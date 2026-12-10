@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "11.1",
+  "slug": "permutations-versus-combinations",
+  "title": "Permutations versus combinations",
+  "level": "0606",
+  "topic": 11,
+  "summary": "A [[permutation|permutation]] is an arrangement, where order matters. A [[combination|combination]] is a selection, where it doesn't. To decide which a question wants, swap two of the chosen items: if the outcome changes, count permutations; if not, count combinations. Each selection of $r$ items can be put in order in $r \\times (r - 1) \\times \\dots \\times 1$ ways, so you can always get from one count to the other.",
+  "goals": [
+    {
+      "text": "Decide whether a count is of permutations (order matters) or combinations (order doesn't), using the swap test.",
+      "bullets": [
+        "11.1-s1"
+      ]
+    },
+    {
+      "text": "Read a question's wording, including “choose” with different roles or prizes, and pick the right count.",
+      "bullets": [
+        "11.1-s1"
+      ]
+    },
+    {
+      "text": "Count permutations by filling places one at a time, and turn them into combinations by dividing by the number of orders.",
+      "bullets": [
+        "11.1-s1"
+      ]
+    },
+    {
+      "text": "Move between the two counts in either direction, using permutations = combinations × r!.",
+      "bullets": [
+        "11.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "permutation or combination",
+    "does order matter",
+    "nPr or nCr",
+    "arrangements and selections",
+    "when to use combinations"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-product-rule",
+      "prompt": "A café sells 4 hot drinks and 6 cakes. In how many ways can you pick one drink and one cake?",
+      "hint": "For each drink, how many cakes could go with it?",
+      "answer": {
+        "value": 24,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "4*6",
+        "dp": 0
+      },
+      "explain": "Each of the 4 drinks can go with any of the 6 cakes, so there are $4 \\times 6 = 24$ pairs. Two independent choices multiply."
+    },
+    {
+      "type": "check",
+      "id": "before-list-orders",
+      "prompt": "Three friends, Q, R and S, stand in a queue. In how many different orders can they stand?",
+      "hint": "List them systematically: start with every order that has Q at the front.",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "factorial(3)",
+        "dp": 0
+      },
+      "explain": "QRS, QSR, RQS, RSQ, SQR, SRQ: 6 orders. Equivalently, 3 people could be first, then 2 second, then 1 last: $3 \\times 2 \\times 1 = 6$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "order",
+      "heading": "Arrangements and selections",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Four friends, A, B, C and D, have two jobs to fill. In one, two of them run the first and second legs of a relay. In the other, two of them go to the same workshop."
+        },
+        {
+          "type": "text",
+          "text": "For the relay, A then B is a different outcome from B then A: the runners swap legs. For the workshop, A and B is the same pair either way. So the relay has 12 outcomes and the workshop only 6."
+        },
+        {
+          "type": "figure",
+          "id": "11-1-pairs-and-orders",
+          "alt": "Six combinations of two people from A, B, C and D, each with an arrow to its two orders: the pair A, B gives A then B and B then A, and the same for A, C; A, D; B, C; B, D and C, D. Six combinations give twelve permutations.",
+          "caption": "Each pair (order ignored, so written in braces) gives two relay orders: $6 \\times 2 = 12$."
+        },
+        {
+          "type": "definition",
+          "term": "Permutation",
+          "statement": "A [[permutation|permutation]] of $r$ items from $n$ different items is an arrangement of $r$ of them in order. Two permutations differ if they use different items, or the same items in a different order.",
+          "plain": "Order matters: A then B and B then A are two permutations."
+        },
+        {
+          "type": "definition",
+          "term": "Combination",
+          "statement": "A [[combination|combination]] of $r$ items from $n$ different items is a selection of $r$ of them, with order ignored. Two combinations differ only if they contain different items.",
+          "plain": "Order doesn't matter: A and B is one combination, however you list it."
+        },
+        {
+          "type": "text",
+          "text": "The number of permutations is written ${}^n\\mathrm{P}_r$ and the number of combinations ${}^n\\mathrm{C}_r$ or $\\binom{n}{r}$. Here ${}^4\\mathrm{P}_2 = 12$ and ${}^4\\mathrm{C}_2 = 6$. Their formulas are in {{lesson:11.2}}; in this lesson you count by hand."
+        },
+        {
+          "type": "text",
+          "text": "1. To count permutations, fill the places one at a time. The first leg has 4 possible runners. Nobody runs twice, so the second leg has 3. That gives $4 \\times 3 = 12$."
+        },
+        {
+          "type": "text",
+          "text": "2. To count combinations, count the permutations, then divide by the number of orders each selection has. Each pair can be ordered in $2 \\times 1 = 2$ ways, so there are $12 \\div 2 = 6$ pairs."
+        },
+        {
+          "type": "result",
+          "statement": "$r$ chosen items can be put in order in $r \\times (r - 1) \\times \\dots \\times 2 \\times 1$ ways, written $r!$. So the number of permutations of $r$ items from $n$ different items is the number of combinations times $r!$: ${}^n\\mathrm{P}_r = {}^n\\mathrm{C}_r \\times r!$.",
+          "why": "Each combination gives exactly $r!$ permutations, one for each order of its items, and every permutation comes from exactly one combination."
+        },
+        {
+          "type": "example",
+          "id": "ex-talent-show",
+          "question": "Fourteen acts enter a talent show. (a) In how many ways can a first, a second and a third prize go to three different acts? (b) In how many ways can three acts be chosen to appear in the final, with no ranking?",
+          "steps": [
+            "(a) Swap two prize-winners and they swap prizes: a different result. Order matters, so count permutations.",
+            "Fill the prizes in turn: 14 acts could win first, then 13 are left for second and 12 for third. $14 \\times 13 \\times 12 = 2184$.",
+            "(b) Swap two finalists and the final is the same. Order doesn't matter, so count combinations.",
+            "Each group of three acts appears in $3 \\times 2 \\times 1 = 6$ orders in the count from (a), so divide by 6: $2184 \\div 6 = 364$.",
+            "Check: $364 \\times 6 = 2184$, so (a) is 6 times (b), as it must be."
+          ],
+          "answer": "(a) $2184$ (b) $364$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-tournament-trip",
+          "prompt": "A club has 11 members. Four of them are picked to travel to a tournament together. How many different groups of four are possible?",
+          "hint": "Count the ordered ways first, then work out how many times each group appears in that count.",
+          "options": [
+            {
+              "text": "$7920$",
+              "correct": false
+            },
+            {
+              "text": "$1980$",
+              "correct": false
+            },
+            {
+              "text": "$330$",
+              "correct": true
+            },
+            {
+              "text": "$44$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "binomial(11, 4)"
+          },
+          "explain": "In order: $11 \\times 10 \\times 9 \\times 8 = 7920$. Each group of four has $4 \\times 3 \\times 2 \\times 1 = 24$ orders, so $7920 \\div 24 = 330$. $1980$ divides by $4$ instead of $24$; $7920$ treats the group as ordered; $44$ is $11 \\times 4$."
+        }
+      ]
+    },
+    {
+      "id": "deciding",
+      "heading": "Which one does the question want?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Questions rarely say “permutation” or “combination”. You decide from the situation, and one test settles it."
+        },
+        {
+          "type": "result",
+          "statement": "The swap test: take one possible outcome and swap two of the chosen items. If that gives a different outcome, order matters: count [[permutation|permutations]]. If it gives the same outcome, order doesn't matter: count [[combination|combinations]].",
+          "why": "Swapping two items changes their order and nothing else, so it shows whether order is part of the outcome."
+        },
+        {
+          "type": "text",
+          "text": "Wording that usually means order matters: arrange, line, row, queue, code, a number made from digits, first, second and third, different roles or different prizes."
+        },
+        {
+          "type": "text",
+          "text": "Wording that usually means order doesn't matter: choose or select a group, team, committee, set or sample, and identical prizes."
+        },
+        {
+          "type": "mistake",
+          "text": "Treating every “choose” as a combination. Choosing 3 people for 3 different jobs is a permutation, because swapping two people swaps their jobs. Use the swap test, not one word."
+        },
+        {
+          "type": "example",
+          "id": "ex-classify",
+          "question": "For each count, say whether it is of permutations or combinations, and give a reason. (a) Flags with three horizontal stripes, each a different colour, chosen from 7 colours. (b) Bundles of 5 songs chosen from an album of 12 for a free download. (c) Ways to give the jobs of cooking, washing up and sweeping to three of 8 campers.",
+          "steps": [
+            "(a) Swap the colours of the top and bottom stripes: the flag looks different. Order matters.",
+            "(b) Swap two songs in the bundle: it is the same 5 songs. Order doesn't matter.",
+            "(c) Swap two of the chosen campers: they swap jobs, which is a different outcome. Order matters, even though nobody is “in a line”."
+          ],
+          "answer": "(a) permutation: swapping two colours gives a different flag, so order matters. (b) combination: swapping two songs gives the same bundle, so order doesn't matter. (c) permutation: swapping two campers swaps their jobs, so order matters.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) permutation, different flag; (b) combination, same bundle; (c) permutation, campers swap jobs",
+            "requires": [
+              "(a) permutation",
+              "(b) combination",
+              "(c) permutation",
+              "different flag",
+              "same bundle",
+              "swaps their jobs"
+            ],
+            "forbids": [
+              "(a) combination",
+              "(b) permutation",
+              "(c) combination"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-cinema-screens",
+          "question": "A cinema has three screens, numbered 1, 2 and 3. Tonight it will select 3 of its 8 new films, one for each screen. How many different line-ups are possible?",
+          "steps": [
+            "The question says “select”, so test it. Swap two of the chosen films: they move screens, which is a different line-up. Order matters, so count permutations.",
+            "Fill the screens in turn: 8 films for screen 1, then 7 for screen 2 and 6 for screen 3.",
+            "$8 \\times 7 \\times 6 = 336$.",
+            "If the films were not given screens, each set of three would be counted $3 \\times 2 \\times 1 = 6$ times, giving $336 \\div 6 = 56$ sets. The screens are what make order matter."
+          ],
+          "answer": "$336$",
+          "verify": {
+            "kind": "exact",
+            "truth": "factorial(8)/factorial(5)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-league-matches",
+          "prompt": "In a league of 9 teams, every team plays every other team twice: once at home and once away. How many matches are played in total?",
+          "hint": "Apply the swap test to one match, then count.",
+          "options": [
+            {
+              "text": "$36$",
+              "correct": false
+            },
+            {
+              "text": "$72$",
+              "correct": true
+            },
+            {
+              "text": "$81$",
+              "correct": false
+            },
+            {
+              "text": "$144$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "factorial(9)/factorial(7)"
+          },
+          "explain": "A match is a home team then an away team, and swapping them gives the other fixture, so order matters: $9 \\times 8 = 72$. $36$ is $72 \\div 2$, the number of pairings, which counts each pair once instead of twice. $81 = 9 \\times 9$ lets a team play itself, and $144$ doubles $72$ again."
+        },
+        {
+          "type": "check",
+          "id": "check-safe-buttons",
+          "prompt": "A safe has 13 buttons. Its code is a set of 3 different buttons, and the safe opens when those 3 are pressed in any order. How many different codes are possible?",
+          "hint": "Apply the swap test to one code, then count.",
+          "options": [
+            {
+              "text": "$286$",
+              "correct": true
+            },
+            {
+              "text": "$572$",
+              "correct": false
+            },
+            {
+              "text": "$1716$",
+              "correct": false
+            },
+            {
+              "text": "$2197$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "binomial(13, 3)"
+          },
+          "explain": "Pressing the same 3 buttons in another order still opens the safe, so swapping two gives the same code: order doesn't matter, even though it is called a code. In order: $13 \\times 12 \\times 11 = 1716$, and each set of 3 appears $3 \\times 2 \\times 1 = 6$ times, so $1716 \\div 6 = 286$. $1716$ treats the code as ordered, $572$ divides by $3$ instead of $6$, and $2197 = 13^3$ lets a button be used twice."
+        },
+        {
+          "type": "check",
+          "id": "check-which-combination",
+          "prompt": "A class has 20 students. Which of these counts is a count of combinations?",
+          "hint": "Apply the swap test to each: swap two of the chosen students.",
+          "options": [
+            {
+              "text": "Ways for 3 of the students to read the opening, middle and closing verses of a poem",
+              "correct": false
+            },
+            {
+              "text": "Ways to pick 3 of the students to share one hotel room",
+              "correct": true
+            },
+            {
+              "text": "Ways to hand 3 of the students a red, a blue and a green pen, one each",
+              "correct": false
+            },
+            {
+              "text": "Ways to elect 3 of the students as captain, vice-captain and treasurer",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "Ways to pick 3 of the students to share one hotel room"
+          },
+          "explain": "Swap two of the roommates and it is the same three people in the same room, so only the group matters: a combination. Swap two poem readers, two pen holders or two elected students and they swap verses, pens or posts, which is a different outcome, so those are permutations."
+        }
+      ]
+    },
+    {
+      "id": "converting",
+      "heading": "From one count to the other",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Since permutations = combinations × $r!$, either count gives you the other. Divide by $r!$ to go from ordered to unordered; multiply by $r!$ to go back."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 1 you have no calculator, so cancel before you multiply. For example, $\\frac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} = 3 \\times 4 \\times 7 = 84$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-pizza",
+          "question": "A pizza place offers 10 different toppings. Its “Chef's Three” pizza has 3 different toppings. Show that 120 different Chef's Three pizzas are possible.",
+          "steps": [
+            "Decide first. The toppings go on together, so swapping two gives the same pizza. Order doesn't matter: count combinations.",
+            "Count ordered choices of toppings: $10 \\times 9 \\times 8 = 720$.",
+            "Each set of 3 toppings appears in $3 \\times 2 \\times 1 = 6$ orders in that count.",
+            "So the number of pizzas is $\\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = \\frac{720}{6} = 120$, as required."
+          ],
+          "answer": "$\\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 120$",
+          "verify": {
+            "kind": "exact",
+            "truth": "binomial(10, 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-medals",
+          "question": "In a cycling race, there are 210 different ways to award the gold, silver and bronze medals to three of the riders. Find the number of ways to choose three riders to go through to the next race, in no particular order.",
+          "steps": [
+            "The medals are different, so 210 counts permutations of 3 riders.",
+            "Choosing riders for the next race ignores order: it counts combinations of 3 riders.",
+            "Each group of 3 riders can receive the three medals in $3 \\times 2 \\times 1 = 6$ ways, so divide by 6: $210 \\div 6 = 35$.",
+            "Check: $35 \\times 6 = 210$. You never needed the number of riders."
+          ],
+          "answer": "$35$",
+          "verify": {
+            "kind": "exact",
+            "truth": "210/factorial(3)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-florist-row",
+          "prompt": "A florist finds she could make 455 different bunches, each using 3 different kinds of flower from her stock. In how many ways could she place 3 different kinds side by side in a row in her window, from left to right?",
+          "hint": "Which count is the row, and how many orders does each bunch have?",
+          "options": [
+            {
+              "text": "$455$",
+              "correct": false
+            },
+            {
+              "text": "$1365$",
+              "correct": false
+            },
+            {
+              "text": "$2730$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "455*factorial(3)"
+          },
+          "explain": "A bunch ignores order but a row does not, so each bunch gives $3 \\times 2 \\times 1 = 6$ rows: $455 \\times 6 = 2730$. $1365$ multiplies by $3$ instead of $3! = 6$, and $455$ forgets that order now matters."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-members",
+          "prompt": "A chess club has 110 different ways to award a first prize and a second prize to two different members. How many members does the club have? Give your answer as an exact integer.",
+          "hint": "Call the number of members $n$ and fill the two prizes in turn.",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(n*(n - 1), 110), n)[1]",
+            "dp": 0
+          },
+          "explain": "There are $n$ choices for first prize and $n - 1$ for second, so $n(n - 1) = 110$. Since $11 \\times 10 = 110$, $n = 11$ (the other root, $-10$, can't be a count). Dividing 110 by 2 first, as if the prizes were the same, gives $n(n - 1) = 55$, which has no whole-number solution."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A permutation is an arrangement of different items in which order matters; a combination is a selection of different items in which order doesn't matter."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Swap test: swap two chosen items in one outcome. A different outcome means count permutations; the same outcome means count combinations. Different roles, prizes or positions make order matter, even when the question says “choose”."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To count permutations of $r$ items from $n$ different items, each used once, fill the places in turn: $n \\times (n - 1) \\times (n - 2) \\times \\dots$, with $r$ factors."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "${}^n\\mathrm{P}_r = {}^n\\mathrm{C}_r \\times r!$, where ${}^n\\mathrm{P}_r$ and ${}^n\\mathrm{C}_r$ count the permutations and combinations of $r$ items from $n$ different items and $r! = r \\times (r - 1) \\times \\dots \\times 1$ is the number of orders of $r$ items. So combinations = permutations $\\div\\ r!$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Counting a group as if its members were ordered, for example picking a “first” and a “second” member. Each group is then counted several times: for a group of $r$, divide the ordered count by $r!$.",
+    "Treating every “choose” or “select” as a combination. If the chosen items get different roles, prizes or positions, order matters.",
+    "Dividing by $r$ instead of $r!$. A group of 4 has $4 \\times 3 \\times 2 \\times 1 = 24$ orders, not 4.",
+    "Missing that two named people in an arrangement can swap places. If their order matters, count both orders.",
+    "Letting an item be used twice, such as $12 \\times 12$ for a first and a second prize among 12 people. Each place has one fewer choice than the place before."
+  ],
+  "examTips": [
+    "Write the expression before its value, such as $14 \\times 13 \\times 12$ or $2184 \\div 6$. Recent mark schemes often give a method mark for the right expression, even if the arithmetic then slips.",
+    "On Paper 1, cancel before multiplying: $\\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 10 \\times 3 \\times 4$. Smaller numbers mean fewer slips.",
+    "“Show that” gives you the answer, so the marks are all for the working. Say whether order matters and why, show the ordered count and the division, and finish on the given number."
+  ],
+  "readingMinutes": 20
+}

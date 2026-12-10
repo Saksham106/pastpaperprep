@@ -4,6 +4,7 @@
 // - IB Chemistry (`bank-subtopics`): the bank's own subtopic labels, counted ahead of time (subtopic-practice.ts).
 import overlayJson from "@/data/aa-official-subtopics/overlay.json";
 import retrieval0580Json from "@/data/igcse-0580-section-retrieval-v3.json";
+import retrieval0606Json from "@/data/igcse-0606-section-retrieval-v3.json";
 import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import type { PracticeConfig } from "./config";
 import { isExtension, lessonPath, type Course } from "./course";
@@ -103,6 +104,7 @@ type CodedRows = { id: string; sectionCodes: string[] }[];
 /** Each source's rows: question id and its official section codes. Every row is a question in the bank. */
 const CODE_SOURCES: Record<CodesPractice["source"], { bank: string; rows: CodedRows }> = {
   "igcse-0580-section-retrieval-v3": { bank: "igcse", rows: retrieval0580Json.rows as CodedRows },
+  "igcse-0606-section-retrieval-v3": { bank: "igcse-additional", rows: retrieval0606Json.rows as CodedRows },
 };
 
 const codeCounts = new Map<string, Map<string, number>>();
