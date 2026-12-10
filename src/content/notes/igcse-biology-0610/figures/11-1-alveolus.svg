@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 400" role="img" aria-labelledby="t">
+  <title id="t">One alveolus and the capillary next to it, much enlarged and not to scale. A bronchiole brings air into the alveolus and takes it out again. The alveolus wall is one cell thick. A capillary, whose wall is also one cell thick, runs along the bottom of the alveolus. Blood enters the capillary on the left, deoxygenated and coloured blue, and leaves on the right, oxygenated and coloured red. An arrow shows oxygen diffusing from the air in the alveolus into the blood; another shows carbon dioxide diffusing from the blood into the air in the alveolus.</title>
+  <defs>
+    <marker id="m111-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <!-- bronchiole -->
+  <path d="M120 30 L238 112 M150 14 L258 92" fill="none" stroke="currentColor" stroke-width="2"/>
+  <!-- alveolus -->
+  <path d="M238 112 C200 150 196 230 230 262 C270 296 350 296 392 262 C430 228 424 140 386 106 C350 74 290 70 258 92" fill="var(--t3-ink)" fill-opacity="0.12" stroke="currentColor" stroke-width="4"/>
+  <!-- capillary: deoxygenated half (blue) and oxygenated half (red) -->
+  <rect x="60" y="298" width="250" height="28" fill="var(--t1-ink)" fill-opacity="0.45"/>
+  <rect x="310" y="298" width="250" height="28" fill="var(--t5-ink)" fill-opacity="0.45"/>
+  <path d="M60 298 H560 M60 326 H560" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <!-- flow arrows: air, blood, gases -->
+  <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#m111-head)">
+    <path d="M160 40 L225 86" marker-start="url(#m111-head)"/>
+    <path d="M80 312 L130 312"/>
+    <path d="M490 312 L540 312"/>
+    <path d="M262 210 L262 304"/>
+    <path d="M358 304 L358 210"/>
+  </g>
+  <!-- leader lines -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M95 140 L230 100"/>
+    <path d="M520 150 L425 170"/>
+    <path d="M520 92 L330 130"/>
+    <path d="M590 280 L540 300"/>
+  </g>
+  <g font-family="inherit" font-size="15" fill="currentColor">
+    <text x="90" y="145" text-anchor="end">bronchiole</text>
+    <text x="80" y="52" text-anchor="end">air in</text>
+    <text x="80" y="70" text-anchor="end">and out</text>
+    <text x="525" y="145">alveolus wall</text>
+    <text x="525" y="163">(one cell thick)</text>
+    <text x="525" y="90">air in the</text>
+    <text x="525" y="108">alveolus</text>
+    <text x="595" y="276" text-anchor="end">capillary</text>
+    <text x="262" y="200" text-anchor="middle">oxygen</text>
+    <text x="358" y="198" text-anchor="middle">carbon dioxide</text>
+    <text x="60" y="350">deoxygenated blood</text>
+    <text x="60" y="368">from the heart</text>
+    <text x="560" y="350" text-anchor="end">oxygenated blood</text>
+    <text x="560" y="368" text-anchor="end">back to the heart</text>
+  </g>
+</svg>

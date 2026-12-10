@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "1.2",
+  "slug": "classification-systems",
+  "title": "Concept and uses of classification systems",
+  "level": "Core",
+  "topic": 1,
+  "summary": "Biologists sort living things into groups by the features they share. The smallest group is the [[species|species]]: organisms that can breed together and have fertile offspring. Each species has a two-part scientific name, and a [[dichotomous-key|dichotomous key]] lets you identify an organism one feature at a time.",
+  "goals": [
+    {
+      "text": "State that organisms are classified into groups by the features they share, and decide from breeding results whether two organisms are the same species.",
+      "bullets": [
+        "1.2-1",
+        "1.2-2"
+      ]
+    },
+    {
+      "text": "Pick out the genus and species in a scientific name, and say why one agreed naming system is used everywhere.",
+      "bullets": [
+        "1.2-3"
+      ]
+    },
+    {
+      "text": "Use a dichotomous key to identify an organism, and construct your own key from features you can see.",
+      "bullets": [
+        "1.2-4"
+      ]
+    },
+    {
+      "text": "Explain how classification reflects evolutionary relationships, and use DNA base sequences to decide which species are most closely related.",
+      "bullets": [
+        "1.2-5",
+        "1.2-6",
+        "1.2-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is a species",
+    "genus and species names",
+    "how to make a dichotomous key",
+    "classification of living things",
+    "DNA base sequence classification",
+    "evolutionary tree common ancestor"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bat-dog-whale",
+      "prompt": "A bat, a dog and a whale look very different. Which feature do all three share?",
+      "hint": "Test each option against all three animals, not just one.",
+      "options": [
+        {
+          "text": "they feed their young on milk",
+          "correct": true
+        },
+        {
+          "text": "they can fly",
+          "correct": false
+        },
+        {
+          "text": "they have four legs",
+          "correct": false
+        },
+        {
+          "text": "they live in water",
+          "correct": false
+        }
+      ],
+      "explain": "All three are mammals, and mammals feed their young on milk. Only the bat flies, only the whale lives in water, and the whale has no back legs.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they feed their young on milk"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bird-photo",
+      "prompt": "You have only a photograph of a bird. Which of these could you check from the photograph?",
+      "hint": "Ask which option you could actually see in a still picture.",
+      "options": [
+        {
+          "text": "the shape of its beak",
+          "correct": true
+        },
+        {
+          "text": "the number of eggs it lays",
+          "correct": false
+        },
+        {
+          "text": "the food it eats",
+          "correct": false
+        },
+        {
+          "text": "the sound of its call",
+          "correct": false
+        }
+      ],
+      "explain": "Beak shape is visible. Egg numbers, diet and song all need you to watch or hear the living bird, so a photo can't show them.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the shape of its beak"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "groups-species",
+      "heading": "Grouping organisms and species",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There are millions of kinds of living things. To make sense of them, biologists classify organisms: they sort them into groups by the features they share."
+        },
+        {
+          "type": "text",
+          "text": "The groups sit inside bigger groups. The largest are the [[kingdom|kingdoms]], such as animals and plants. Each kingdom is split again and again into smaller groups, down to a genus (plural: genera) and finally a species."
+        },
+        {
+          "type": "text",
+          "text": "The smaller the group, the more features its members share. Two species in the same genus share far more features than two species that are only in the same kingdom."
+        },
+        {
+          "type": "definition",
+          "term": "species",
+          "statement": "A group of organisms that can breed with each other to produce fertile offspring.",
+          "plain": "If two organisms can breed together and their young can grow up and have young too, they are the same species."
+        },
+        {
+          "type": "text",
+          "text": "Fertile means the offspring can reproduce themselves. Some pairs of different species can mate and have young, but those young are infertile: they can never reproduce. So having offspring together is not enough."
+        },
+        {
+          "type": "text",
+          "text": "Looks don't decide it. Dog breeds look very different, but dogs of different breeds can breed together and their puppies grow up fertile, so all pet dogs are one species."
+        },
+        {
+          "type": "example",
+          "id": "ex-frog-colours",
+          "question": "Frogs in two ponds 40 km apart look different: one population is green, the other brown. In a laboratory, green frogs bred with brown frogs. Their offspring grew into adults that produced healthy tadpoles of their own. Explain whether the green and brown frogs belong to the same species.",
+          "steps": [
+            "Ask the two questions in the definition: can they breed together, and are the offspring fertile?",
+            "The offspring had tadpoles of their own, so they are fertile.",
+            "Ignore the colour: looks don't decide a species."
+          ],
+          "answer": "The green and brown frogs can breed with each other. Their offspring grew up and reproduced, so the offspring are fertile. Organisms that breed together to produce fertile offspring belong to one species. So the green and brown frogs are the same species, even though they look different.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "they interbreed; offspring reproduce so are fertile; definition of species; same species despite different colour",
+            "requires": [
+              "breed with each other",
+              "offspring are fertile",
+              "produce fertile offspring",
+              "same species",
+              "look different"
+            ],
+            "forbids": [
+              "different species",
+              "infertile"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gull-offspring",
+          "prompt": "Two kinds of gull nest on the same cliffs and look almost identical. When they mate with each other, the eggs hatch and the chicks grow up, but these adults never produce young. What can you conclude?",
+          "hint": "Apply both parts of the species definition, in order.",
+          "options": [
+            {
+              "text": "they are different species, because the offspring are infertile",
+              "correct": true
+            },
+            {
+              "text": "they are different species, because they cannot breed together",
+              "correct": false
+            },
+            {
+              "text": "they are the same species, because they produce offspring",
+              "correct": false
+            },
+            {
+              "text": "they are the same species, because they look almost identical",
+              "correct": false
+            }
+          ],
+          "explain": "The gulls do mate and have chicks, but the chicks grow up unable to reproduce. Without fertile offspring they are different species. \"They produce offspring\" stops halfway through the definition.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are different species, because the offspring are infertile"
+          }
+        }
+      ]
+    },
+    {
+      "id": "binomial",
+      "heading": "Naming species: the binomial system",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Common names cause confusion. One animal has a different name in every language, and one name can mean different animals: a \"robin\" in Britain and a \"robin\" in North America are different birds. So biologists use the [[binomial-system|binomial system]] instead."
+        },
+        {
+          "type": "definition",
+          "term": "binomial system",
+          "statement": "An internationally agreed way of naming each species with a two-part scientific name: the genus, then the species.",
+          "plain": "Scientists in every country use the same two-word name for the same species."
+        },
+        {
+          "type": "text",
+          "text": "The first word is the genus, and it starts with a capital letter. The second word is the species, and it starts with a small letter."
+        },
+        {
+          "type": "text",
+          "text": "For example, the European hedgehog is Erinaceus europaeus. Its genus is Erinaceus, and its species is europaeus."
+        },
+        {
+          "type": "text",
+          "text": "Species in the same genus share the first word of their names. They share many features, so they are similar to each other."
+        },
+        {
+          "type": "example",
+          "id": "ex-squirrel-names",
+          "question": "The red squirrel is Sciurus vulgaris and the grey squirrel is Sciurus carolinensis. (a) State the genus of the grey squirrel. (b) Describe what the two names tell you about these squirrels.",
+          "steps": [
+            "(a) The genus is the first word, the one with the capital letter.",
+            "(b) Compare the first words, then the second words."
+          ],
+          "answer": "(a) The genus is the first word, so the grey squirrel's genus is Sciurus. (b) Both names start with Sciurus, so the two squirrels are in the same genus. Their second words are different, so they are different species. Being in the same genus means they share many features.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) Sciurus; (b) same genus, different species, share many features",
+            "requires": [
+              "grey squirrel's genus is Sciurus",
+              "same genus",
+              "different species",
+              "share many features"
+            ],
+            "forbids": [
+              "genus is carolinensis",
+              "same species"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wasp-genus",
+          "prompt": "Four animals have these scientific names: common wasp, Vespula vulgaris; German wasp, Vespula germanica; hornet, Vespa crabro; starling, Sturnus vulgaris. Which two belong to the same genus?",
+          "hint": "Find the genus in each name first, then look for a match.",
+          "options": [
+            {
+              "text": "common wasp and German wasp",
+              "correct": true
+            },
+            {
+              "text": "common wasp and starling",
+              "correct": false
+            },
+            {
+              "text": "common wasp and hornet",
+              "correct": false
+            }
+          ],
+          "explain": "Both wasps start with Vespula, the genus. The starling shares only the second word, vulgaris, which isn't the genus. Vespa looks like Vespula, but it is a different genus.",
+          "verify": {
+            "kind": "choice",
+            "truth": "common wasp and German wasp"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-owl-languages",
+          "prompt": "A French bird book calls a bird \"effraie des clochers\" and a German book calls it \"Schleiereule\". Both books give its scientific name as Tyto alba. What does this show?",
+          "hint": "Ask which name is agreed by scientists in every country.",
+          "options": [
+            {
+              "text": "the books describe one species",
+              "correct": true
+            },
+            {
+              "text": "the books describe two different species",
+              "correct": false
+            },
+            {
+              "text": "the books describe two species in one genus",
+              "correct": false
+            }
+          ],
+          "explain": "The scientific name is the same in both books, and it is agreed internationally, so it is one species. Different common names in different languages don't make different species.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the books describe one species"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "heading": "Dichotomous keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[dichotomous-key|dichotomous key]] identifies an organism. \"Dichotomous\" means dividing into two: each step gives two statements about one feature."
+        },
+        {
+          "type": "definition",
+          "term": "dichotomous key",
+          "statement": "A key that identifies an organism through a series of steps, each giving two statements about one identifiable feature.",
+          "plain": "You keep choosing between two descriptions until you reach a name."
+        },
+        {
+          "type": "text",
+          "text": "Start at step 1. Read both statements, choose the one that matches your organism, and go where it sends you. Stop when you reach a name."
+        },
+        {
+          "type": "text",
+          "text": "This key identifies five kinds of tree from their leaves."
+        },
+        {
+          "type": "text",
+          "text": "1. Leaf made of separate leaflets: go to 2. Leaf in one piece: go to 3."
+        },
+        {
+          "type": "text",
+          "text": "2. Leaflets spread from one point, like fingers on a hand: horse chestnut. Leaflets in two rows along a central stalk: ash."
+        },
+        {
+          "type": "text",
+          "text": "3. Leaf edge has deep rounded lobes: oak. Leaf edge has no lobes: go to 4."
+        },
+        {
+          "type": "text",
+          "text": "4. Leaf edge has sharp spines: holly. Leaf edge smooth: bay."
+        },
+        {
+          "type": "example",
+          "id": "ex-leaf-key-bay",
+          "question": "Use the key to identify a leaf that is in one piece, with a smooth edge and no lobes. Show the route you took.",
+          "steps": [
+            "Start at step 1 and test the leaf against both statements.",
+            "Follow each \"go to\" until you reach a name."
+          ],
+          "answer": "Step 1: the leaf is in one piece, so go to 3. Step 3: the edge has no lobes, so go to 4. Step 4: the edge is smooth, so the leaf is bay.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1 → 3 → 4 → bay",
+            "requires": [
+              "in one piece, so go to 3",
+              "no lobes, so go to 4",
+              "the leaf is bay"
+            ],
+            "forbids": [
+              "holly",
+              "oak"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaf-key-seven",
+          "prompt": "A leaf has seven leaflets, all joined at the tip of its stalk. Use the key to identify it.",
+          "hint": "Decide at step 1 whether this is one leaf in one piece or a leaf made of leaflets.",
+          "options": [
+            {
+              "text": "horse chestnut",
+              "correct": true
+            },
+            {
+              "text": "ash",
+              "correct": false
+            },
+            {
+              "text": "oak",
+              "correct": false
+            }
+          ],
+          "explain": "Leaflets send you to step 2, and leaflets joined at one point give horse chestnut. Ash has its leaflets in two rows. Oak comes from treating the leaflets as lobes of a leaf in one piece.",
+          "verify": {
+            "kind": "choice",
+            "truth": "horse chestnut"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaf-key-shared",
+          "prompt": "Use the key backwards: which feature do a holly leaf and an oak leaf both have?",
+          "hint": "Trace each tree's route from step 1 to its name, then keep only the statements that are on both routes.",
+          "options": [
+            {
+              "text": "a leaf in one piece",
+              "correct": true
+            },
+            {
+              "text": "a leaf edge with no lobes",
+              "correct": false
+            },
+            {
+              "text": "a leaf made of leaflets",
+              "correct": false
+            }
+          ],
+          "explain": "Holly's route is 1 → 3 → 4 and oak's is 1 → 3, so both took \"leaf in one piece\" at step 1. \"No lobes\" is true of holly only: oak leaves the key at step 3 because it has lobes. Leaflets come from reading step 1 the wrong way round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a leaf in one piece"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To construct a key: 1. List the features of each organism. 2. Choose one feature that splits the group into two smaller groups. 3. Write two opposite statements about that feature."
+        },
+        {
+          "type": "text",
+          "text": "4. Repeat for each smaller group until every organism stands alone, and end each branch with a name. A dichotomous key to n organisms needs $n - 1$ steps."
+        },
+        {
+          "type": "text",
+          "text": "Use identifiable features: ones you can see or count on the specimen or photograph, such as leaf shape, number of legs, colour or number of spots. Avoid habitat, behaviour, and words like \"large\" and \"small\", which depend on what you compare with."
+        },
+        {
+          "type": "example",
+          "id": "ex-ladybird-key",
+          "question": "Construct a dichotomous key to identify four ladybirds. 2-spot ladybird: red wing cases, 2 black spots. 7-spot ladybird: red wing cases, 7 black spots. 22-spot ladybird: yellow wing cases, 22 black spots. Orange ladybird: orange wing cases, 16 white spots.",
+          "steps": [
+            "Look for one feature that separates some ladybirds from the rest: only the orange ladybird has white spots.",
+            "Split the three with black spots: only the 22-spot ladybird has yellow wing cases.",
+            "Split the last two by the number of spots.",
+            "Four ladybirds need $4 - 1 = 3$ steps. Run each ladybird through to check it reaches its own name. Other orders work too, as long as each step uses one feature."
+          ],
+          "answer": "1. Spots white: orange ladybird. Spots black: go to 2. 2. Wing cases yellow: 22-spot ladybird. Wing cases red: go to 3. 3. Fewer than 5 spots: 2-spot ladybird. More than 5 spots: 7-spot ladybird.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "spot colour, then wing-case colour, then number of spots; 3 steps",
+            "requires": [
+              "spots white",
+              "spots black",
+              "wing cases yellow",
+              "wing cases red",
+              "fewer than 5 spots",
+              "more than 5 spots"
+            ],
+            "forbids": [
+              "large",
+              "small"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-first-step",
+          "prompt": "A student starts a key to a snail, a slug, an earthworm and a centipede, using photographs. Which pair of statements is best for step 1?",
+          "hint": "Test each pair: can every animal be placed in exactly one of the two statements from the photo?",
+          "options": [
+            {
+              "text": "has a shell / has no shell",
+              "correct": true
+            },
+            {
+              "text": "is large / is small",
+              "correct": false
+            },
+            {
+              "text": "has a shell / has no legs",
+              "correct": false
+            },
+            {
+              "text": "lives in soil / lives on plants",
+              "correct": false
+            }
+          ],
+          "explain": "A shell is visible, and every animal either has one or not. \"Has a shell / has no legs\" mixes two features: the snail fits both and the centipede fits neither. Size words depend on comparison, and habitat can't be seen in a photo.",
+          "verify": {
+            "kind": "choice",
+            "truth": "has a shell / has no shell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-steps",
+          "prompt": "A dichotomous key identifies the 9 species of fish in a lake. How many steps does it have?",
+          "hint": "Each step splits one group into two. Count how many splits leave every species on its own.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "Each step adds one more separate group, so 9 species need $9 - 1 = 8$ steps. Answering 9 forgets that the last step names two species at once.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9-1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "evolution-dna",
+      "heading": "Classification, evolution and DNA",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Classification systems aim to reflect evolutionary relationships. Organisms grouped together should share a common ancestor: an earlier species they all evolved from."
+        },
+        {
+          "type": "text",
+          "text": "Looks can mislead. A dolphin and a shark are both streamlined with fins, but the dolphin breathes air and feeds its young on milk: it is a mammal. Its fish-like shape evolved separately, for the same way of life."
+        },
+        {
+          "type": "text",
+          "text": "So biologists also compare [[dna|DNA]]. They find the sequence (order) of [[base|bases]] in the same part of the DNA in different species, and count the places where the sequences differ."
+        },
+        {
+          "type": "text",
+          "text": "After two groups split from a common ancestor, changes build up in each group's DNA separately. So the longer ago they split, the more differences there usually are."
+        },
+        {
+          "type": "text",
+          "text": "Groups that share a more recent common ancestor are more closely related, and their DNA base sequences are more similar. Groups that share only a distant ancestor have less similar sequences."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-evolutionary-tree",
+          "alt": "Evolutionary tree of five animals, with time running upwards from long ago at the bottom to now at the top. Across the top, from left to right, are human, dolphin, hippo, cow and frog. The dolphin and hippo branches join first, highest up, so they share the most recent common ancestor. The cow branch joins them lower down, then the human branch lower still. The frog branch joins all the others at the bottom, at the common ancestor of all five.",
+          "caption": "An evolutionary tree. Each dot where branches join is a common ancestor; time runs upwards to now."
+        },
+        {
+          "type": "text",
+          "text": "To read the tree, follow two branches down until they meet. The higher the meeting point, the more recent their common ancestor and the closer the relationship. Only where branches join matters, not how close the names sit on the page."
+        },
+        {
+          "type": "check",
+          "id": "check-tree-hippo",
+          "prompt": "Use the tree. Which animal's DNA would you expect to be most similar to the hippo's?",
+          "hint": "Follow the hippo's branch down to the first point where it meets another branch.",
+          "options": [
+            {
+              "text": "dolphin",
+              "correct": true
+            },
+            {
+              "text": "cow",
+              "correct": false
+            },
+            {
+              "text": "frog",
+              "correct": false
+            }
+          ],
+          "explain": "The hippo's branch meets the dolphin's first, so these two share the newest common ancestor and the most similar DNA. A cow looks more like a hippo, but its branch joins lower down. Frog comes from reading the tree upside down, with the oldest join as the most recent.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dolphin"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-crab-sequences",
+          "question": "Part of the same gene was sequenced in four species of crab. E: `TACGGATCCATG`. F: `TACGGTTCCATG`. G: `TACCGTTCAATC`. H: `AACCGTACAGTC`. Which of F, G and H is most closely related to E? Explain your answer using the data.",
+          "steps": [
+            "Line up each sequence under E's and compare one base at a time.",
+            "Count the positions that differ: F 1, G 4, H 7.",
+            "Link the fewest differences to the most similar sequence, then to the most recent common ancestor."
+          ],
+          "answer": "F differs from E at 1 position, G at 4 positions and H at 7 positions. F has the fewest differences, so its base sequence is the most similar to E's. Fewer differences mean a more recent common ancestor. So F is the species most closely related to E.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "differences from E: F 1, G 4, H 7; fewest differences, most similar sequence, most recent common ancestor; F",
+            "requires": [
+              "F differs from E at 1 position",
+              "G at 4 positions",
+              "H at 7 positions",
+              "fewest differences",
+              "more recent common ancestor",
+              "F is the species most closely related to E"
+            ],
+            "forbids": [
+              "H is the species most closely related",
+              "most differences"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-difference-table",
+          "prompt": "The number of base differences in part of one gene was found for each pair of four species. J and K: 2. J and L: 12. J and M: 11. K and L: 13. K and M: 10. L and M: 4. Which species is most closely related to L?",
+          "hint": "Use only the pairs that include L, then decide whether a small or a large number means closely related.",
+          "options": [
+            {
+              "text": "M",
+              "correct": true
+            },
+            {
+              "text": "K",
+              "correct": false
+            },
+            {
+              "text": "J",
+              "correct": false
+            }
+          ],
+          "explain": "L differs from M at 4 positions, fewer than from J (12) or K (13), so L and M share the most recent common ancestor. K has the most differences from L. J is in the closest pair overall, J and K, but that pair doesn't include L.",
+          "verify": {
+            "kind": "choice",
+            "truth": "M"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Organisms are classified into groups by the features they share. Groups sit inside larger groups, from kingdoms down to genus and species.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Species: a group of organisms that can breed with each other to produce fertile offspring (offspring that can themselves reproduce).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Binomial system: an internationally agreed two-part scientific name. The genus comes first, with a capital letter; the species second, with a small letter (Erinaceus europaeus).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A dichotomous key gives two opposite statements about one identifiable feature at each step. A dichotomous key to n organisms has n − 1 steps.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Classification systems aim to reflect evolutionary relationships, so biologists compare the sequences of bases in DNA. Groups sharing a more recent common ancestor have more similar base sequences than groups sharing only a distant ancestor.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a species as organisms that can breed together. Add that the offspring are fertile: some different species can mate, but their young can't reproduce.",
+    "Giving the second word when asked for the genus. The genus is the first word, the one with the capital letter.",
+    "Using features that can't be seen in the specimen or photograph, such as diet, habitat or how it feeds its young. A key needs identifiable features.",
+    "Putting two different features in one step of a key. The two statements must be opposite versions of the same feature, so every organism fits exactly one.",
+    "Extended: judging relationships from looks, or from where names sit on a tree diagram. Find where the branches join: the more recent the common ancestor, the closer the relationship."
+  ],
+  "examTips": [
+    "\"State\" the genus: write only the first word of the name, spelled exactly, with its capital letter. An extra wrong answer on the same line can cancel the mark.",
+    "\"Complete\" or construct a key: give each step two opposite statements about one visible feature, and end every branch with one name. Then run each organism through to check it.",
+    "Extended: to \"explain\" which species are most closely related, quote the number of base differences, then link the fewest differences to the most recent common ancestor."
+  ],
+  "readingMinutes": 24
+}

@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "3.2",
+  "slug": "osmosis",
+  "title": "Osmosis",
+  "level": "Core",
+  "topic": 3,
+  "summary": "[[osmosis|Osmosis]] is the [[diffusion|diffusion]] of water through a [[partially-permeable-membrane|partially permeable membrane]], from a dilute solution to a more concentrated one. It moves water into and out of every cell, makes plant tissue gain or lose mass in sugar solutions, and keeps plants firm. Water is also the solvent for digestion, transport and [[excretion|excretion]].",
+  "goals": [
+    {
+      "text": "Describe how water acts as a solvent in digestion, excretion and transport.",
+      "bullets": [
+        "3.2-1"
+      ]
+    },
+    {
+      "text": "State that osmosis is the diffusion of water through a partially permeable membrane, and use it to predict whether water moves into or out of a cell.",
+      "bullets": [
+        "3.2-2",
+        "3.2-3"
+      ]
+    },
+    {
+      "text": "Investigate osmosis with dialysis tubing and with plant tissue in solutions of different concentrations, and describe the results.",
+      "bullets": [
+        "3.2-4",
+        "3.2-5"
+      ]
+    },
+    {
+      "text": "State how the pressure of water inside plant cells supports a plant.",
+      "bullets": [
+        "3.2-6"
+      ]
+    },
+    {
+      "text": "Describe osmosis in terms of [[water-potential|water potential]], and explain what happens to plant cells in different solutions using [[turgid|turgid]], [[turgor-pressure|turgor pressure]], [[flaccid|flaccid]] and [[plasmolysis|plasmolysis]].",
+      "bullets": [
+        "3.2-7",
+        "3.2-8"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain how water potential and osmosis control the uptake and loss of water by plants and animals.",
+      "bullets": [
+        "3.2-9"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "what is osmosis",
+    "osmosis in plant and animal cells",
+    "dialysis tubing osmosis experiment",
+    "plant tissue in sugar solutions percentage change in mass",
+    "turgid flaccid plasmolysis",
+    "water potential"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-tea-bag",
+      "prompt": "A tea bag is put into a cup of hot water. Brown particles spread out from the bag into the water. Which describes the net movement of the brown particles?",
+      "hint": "Compare how many brown particles there are in and near the bag with further away.",
+      "options": [
+        {
+          "text": "from a higher to a lower concentration of brown particles",
+          "correct": true
+        },
+        {
+          "text": "from a lower to a higher concentration of brown particles",
+          "correct": false
+        },
+        {
+          "text": "equally in all directions, so there is no net movement",
+          "correct": false
+        }
+      ],
+      "explain": "The particles move at random, so more leave the crowded region near the bag than come back: a net movement down the concentration gradient. It stops only when the concentration is even. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from a higher to a lower concentration of brown particles"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-dye-layer",
+      "prompt": "A dye soaks through the outer layer of a plant cell but does not get into its cytoplasm. Which layer stopped the dye?",
+      "hint": "Ask which layer lets almost everything through and which one is selective.",
+      "options": [
+        {
+          "text": "the cell membrane",
+          "correct": true
+        },
+        {
+          "text": "the cell wall",
+          "correct": false
+        },
+        {
+          "text": "the vacuole",
+          "correct": false
+        }
+      ],
+      "explain": "The membrane controls what enters the cytoplasm. The wall, the outer layer, lets almost everything through, and the vacuole lies inside the cytoplasm, so the dye never reached it. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the cell membrane"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "solvent",
+      "heading": "Water as a solvent",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Water is a solvent: many substances (solutes) dissolve in it to make solutions. Organisms rely on this in three ways."
+        },
+        {
+          "type": "text",
+          "text": "Digestion: digestive enzymes work in watery digestive juices. The small molecules they make, such as glucose and amino acids, dissolve, so they can be absorbed into the blood."
+        },
+        {
+          "type": "text",
+          "text": "Transport: [[plasma|plasma]], the liquid part of blood, is mostly water and carries dissolved nutrients, ions, carbon dioxide, urea and hormones. In plants, [[xylem|xylem]] carries dissolved mineral ions and [[phloem|phloem]] dissolved sucrose and amino acids."
+        },
+        {
+          "type": "text",
+          "text": "[[excretion|Excretion]]: the kidneys remove urea and excess ions dissolved in water, as urine."
+        },
+        {
+          "type": "example",
+          "id": "ex-urea-solvent",
+          "question": "Urea is a waste product in the blood. Describe how water, acting as a solvent, allows urea to be removed from the body.",
+          "steps": [
+            "Follow the urea: how it travels, where it goes, how it leaves.",
+            "At each stage, say what the water does."
+          ],
+          "answer": "Urea dissolves in water. It is carried dissolved in the plasma, which is mostly water. The blood takes the urea to the kidneys. The kidneys remove the urea from the blood, dissolved in water. It leaves the body in urine.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "urea dissolves in water; carried in plasma to kidneys; removed dissolved in water as urine",
+            "requires": [
+              "urea dissolves in water",
+              "plasma",
+              "kidneys",
+              "urine"
+            ],
+            "forbids": [
+              "urea is egested",
+              "carried in red blood cells",
+              "in the faeces"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dry-soil-ions",
+          "prompt": "A plant grows in very dry soil that contains plenty of nitrate ions. The plant still shows signs of nitrate deficiency. Which explains why it can't take up the nitrate?",
+          "hint": "Follow the ions' route from the soil into the root and up the stem, and check what each step needs.",
+          "options": [
+            {
+              "text": "the soil holds too little water for the ions to dissolve in",
+              "correct": true
+            },
+            {
+              "text": "the ions are too large to enter the root hair cells",
+              "correct": false
+            },
+            {
+              "text": "the xylem carries only sucrose, not mineral ions",
+              "correct": false
+            },
+            {
+              "text": "the ions must be digested before the roots can absorb them",
+              "correct": false
+            }
+          ],
+          "explain": "Roots absorb mineral ions from the soil water, and the ions travel up the xylem dissolved in water. In dry soil the ions aren't dissolved, so the roots can't take them up. Ions are tiny, the xylem does carry mineral ions (sucrose goes in the phloem), and only large food molecules need digesting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the soil holds too little water for the ions to dissolve in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osmosis",
+      "heading": "What osmosis is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A partially permeable membrane lets some molecules through but not others. Small water molecules can pass through it. Larger solute molecules, such as sucrose, can't."
+        },
+        {
+          "type": "text",
+          "text": "Osmosis is the diffusion of water through a partially permeable membrane. The net movement of water is from a dilute solution to a more concentrated solution."
+        },
+        {
+          "type": "text",
+          "text": "Why that way? Water molecules move at random and cross the membrane both ways. The dilute side has more water molecules, so more cross from that side."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-membrane-model",
+          "alt": "Model of osmosis. A box is divided by a partially permeable membrane, drawn as a dashed line with gaps. On the left is a dilute solution: many small water molecules and only three large sucrose molecules. On the right is a concentrated solution: fewer water molecules and nine sucrose molecules. Water molecules are small enough to pass through the gaps; sucrose molecules are too large. An arrow below points from left to right, labelled net movement of water molecules, from the dilute solution to the concentrated solution.",
+          "caption": "Water molecules cross both ways, but more cross from the dilute side."
+        },
+        {
+          "type": "check",
+          "id": "check-u-tube",
+          "prompt": "A U-tube has a partially permeable membrane across its bottom. Arm A holds 2% sucrose solution and arm B holds 12% sucrose solution, filled to the same level. What happens over the next few hours?",
+          "hint": "Decide which arm is more dilute, then which way the net movement of water goes.",
+          "options": [
+            {
+              "text": "water moves into arm B, and the level in B rises",
+              "correct": true
+            },
+            {
+              "text": "water moves into arm A, and the level in A rises",
+              "correct": false
+            },
+            {
+              "text": "sucrose moves into arm A, and the levels stay equal",
+              "correct": false
+            },
+            {
+              "text": "water moves both ways equally, and the levels stay equal",
+              "correct": false
+            }
+          ],
+          "explain": "B is more concentrated, so there is a net movement of water from A into B and B's level rises. Water crosses both ways, but more from the dilute side. Sucrose molecules are too large to cross.",
+          "verify": {
+            "kind": "choice",
+            "truth": "water moves into arm B, and the level in B rises"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Every cell has a [[cell-membrane|cell membrane]], which is partially permeable, so osmosis carries water into and out of cells across their membranes. A plant's [[cell-wall|cell wall]] is fully permeable, so it doesn't control osmosis."
+        },
+        {
+          "type": "text",
+          "text": "If the solution outside a cell is more dilute than the cell's contents, water enters. If it is more concentrated, water leaves. If they match, there is no net movement."
+        },
+        {
+          "type": "text",
+          "text": "Animal cells have no cell wall, so if too much water enters they burst. A plant cell's strong wall stops it bursting."
+        },
+        {
+          "type": "example",
+          "id": "ex-red-cells-water",
+          "question": "Some red blood cells are placed in distilled water. Explain why they swell and burst.",
+          "steps": [
+            "Compare the solution inside the cells with the liquid outside.",
+            "Name the process and the membrane, and give the direction water moves.",
+            "Say why an animal cell can burst."
+          ],
+          "answer": "The cytoplasm of a red blood cell is a more concentrated solution than distilled water. The cell membrane is partially permeable. Water moves into the cells by osmosis, from the dilute solution to the concentrated solution. The cells swell. Red blood cells have no cell wall, so they burst.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cytoplasm more concentrated than water; partially permeable membrane; water enters by osmosis; swell; no cell wall, so burst",
+            "requires": [
+              "more concentrated solution than distilled water",
+              "partially permeable",
+              "water moves into the cells by osmosis",
+              "from the dilute solution to the concentrated solution",
+              "no cell wall"
+            ],
+            "forbids": [
+              "water moves out of the cells",
+              "from the concentrated solution to the dilute",
+              "have a cell wall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cheek-cells-salt",
+          "prompt": "A student puts some cheek cells into a very concentrated salt solution. What happens to the cells?",
+          "hint": "Compare the cytoplasm with the salt solution, then decide which way water moves.",
+          "options": [
+            {
+              "text": "they lose water by osmosis and shrink",
+              "correct": true
+            },
+            {
+              "text": "they gain water by osmosis and burst",
+              "correct": false
+            },
+            {
+              "text": "salt enters them by osmosis and they swell",
+              "correct": false
+            },
+            {
+              "text": "they lose water, but the cell wall keeps their shape",
+              "correct": false
+            }
+          ],
+          "explain": "The salt solution is more concentrated than the cytoplasm, so the cells lose water by osmosis and shrink. Bursting happens in a dilute solution. Osmosis moves water, not salt, and cheek cells are animal cells, with no wall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they lose water by osmosis and shrink"
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "[[water-potential|Water potential]] describes how strongly water tends to move out of a solution. Pure water has the highest; the more concentrated a solution, the lower its water potential."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "So osmosis is a net movement of water molecules through a partially permeable membrane from higher water potential (the dilute solution) to lower water potential (the concentrated solution): down a water potential gradient."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Questions sometimes give water potentials as negative numbers. The less negative value is the higher water potential: $-200\\ \\text{kPa}$ is higher than $-600\\ \\text{kPa}$."
+        },
+        {
+          "type": "check",
+          "id": "check-bag-kpa",
+          "level": "Extended",
+          "prompt": "A bag of dialysis tubing holds a solution with a water potential of $-700\\ \\text{kPa}$. It is put into a beaker of solution with a water potential of $-250\\ \\text{kPa}$. What happens to the mass of the bag?",
+          "hint": "Decide which water potential is higher, then which way water moves.",
+          "options": [
+            {
+              "text": "it increases, as water moves into the bag",
+              "correct": true
+            },
+            {
+              "text": "it decreases, as water moves out of the bag",
+              "correct": false
+            },
+            {
+              "text": "it stays the same, as no water crosses the tubing",
+              "correct": false
+            },
+            {
+              "text": "it increases, as solute moves into the bag",
+              "correct": false
+            }
+          ],
+          "explain": "$-250\\ \\text{kPa}$ is the higher water potential, so water moves from the beaker into the bag and its mass increases. \"Decreases\" comes from reading the bigger number, 700, as the higher water potential.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it increases, as water moves into the bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialysis",
+      "heading": "Investigating osmosis with dialysis tubing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dialysis (Visking) tubing is a partially permeable membrane, so it can stand in for a cell membrane."
+        },
+        {
+          "type": "text",
+          "text": "1. Tie one end of a length of tubing. Fill it with concentrated sucrose solution and tie the open end tightly round a capillary tube."
+        },
+        {
+          "type": "text",
+          "text": "2. Stand the tubing in a beaker of distilled water. Note the level of liquid in the capillary tube against a ruler and start a stopwatch."
+        },
+        {
+          "type": "text",
+          "text": "3. Read the level every few minutes. Keep the temperature, tubing length and volume of solution the same."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-dialysis-apparatus",
+          "alt": "Apparatus for investigating osmosis with dialysis tubing. A bag of dialysis tubing, tied shut at the bottom, holds concentrated sucrose solution. Its open top is tied tightly round a narrow capillary tube that stands upright. The bag hangs in a beaker of distilled water. The sucrose solution fills the bag and part of the capillary tube, up to the level of liquid at the start. A ruler stands beside the capillary tube to measure how far the level moves.",
+          "caption": "The liquid in the capillary tube shows how much water has entered the tubing."
+        },
+        {
+          "type": "text",
+          "text": "For a [[control-experiment|control]], set up the same apparatus with distilled water inside the tubing. Its level should not change, which shows that the sucrose solution causes the change."
+        },
+        {
+          "type": "example",
+          "id": "ex-dialysis-rise",
+          "question": "A student sets up the apparatus shown. After 30 minutes the liquid in the capillary tube has risen. Explain why.",
+          "steps": [
+            "Compare the solutions on the two sides of the tubing.",
+            "Say what the tubing lets through and what it holds back.",
+            "Give the direction water moves, then link it to the level."
+          ],
+          "answer": "The sucrose solution inside the tubing is more concentrated than the distilled water outside. Dialysis tubing is partially permeable. Water molecules can pass through it, but sucrose molecules are too large. So water moves into the tubing by osmosis, from the dilute solution to the concentrated solution. The volume of liquid inside increases, which pushes the liquid up the capillary tube.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inside more concentrated; tubing partially permeable; sucrose too large; water enters by osmosis from dilute to concentrated; volume rises up capillary",
+            "requires": [
+              "more concentrated than the distilled water",
+              "partially permeable",
+              "sucrose molecules are too large",
+              "water moves into the tubing by osmosis",
+              "from the dilute solution to the concentrated solution",
+              "volume"
+            ],
+            "forbids": [
+              "sucrose moves out",
+              "water moves out of the tubing",
+              "from the concentrated solution to the dilute"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-capillary-rate",
+          "prompt": "In a repeat of this experiment, the liquid was at $12\\ \\text{mm}$ on the ruler at the start and at $54\\ \\text{mm}$ after $30$ minutes. Calculate the mean rate at which the level rose, in mm/min.",
+          "hint": "Find how far the level moved first, then divide by the time.",
+          "answer": {
+            "value": 1.4,
+            "tolerance": 0.05
+          },
+          "explain": "The level moved $54 - 12 = 42\\ \\text{mm}$, and $42 \\div 30 = 1.4\\ \\text{mm/min}$. Dividing $54$ by $30$ gives $1.8$, which ignores the starting level.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(54-12)/30",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-beakers",
+          "prompt": "Three bags of dialysis tubing hold the same sucrose solution. Each is put into a different liquid, in beakers X, Y and Z. After an hour, bag X has lost $1.4\\ \\text{g}$, bag Y has gained $2.2\\ \\text{g}$ and bag Z has not changed. Which beaker held a solution more concentrated than the solution in the bags?",
+          "hint": "For each bag, work out which way water moved, then which side must have been more concentrated.",
+          "options": [
+            {
+              "text": "beaker X",
+              "correct": true
+            },
+            {
+              "text": "beaker Y",
+              "correct": false
+            },
+            {
+              "text": "beaker Z",
+              "correct": false
+            }
+          ],
+          "explain": "Bag X lost water by osmosis, so the liquid outside it was more concentrated. Bag Y gained water, so beaker Y was more dilute: picking Y reverses the direction. Beaker Z matched the bags.",
+          "verify": {
+            "kind": "choice",
+            "truth": "beaker X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plant-tissue",
+      "heading": "Plant tissue in different solutions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plant tissue shows osmosis as a change in mass. 1. Cut cylinders of tissue, such as carrot, with a cork borer and trim them to the same length."
+        },
+        {
+          "type": "text",
+          "text": "2. Blot each one dry and find its mass. Put one into each of a range of sucrose solutions, from distilled water to concentrated."
+        },
+        {
+          "type": "text",
+          "text": "3. After the same time, at the same temperature, blot each dry and find its mass again. Blotting removes surface liquid that the cells didn't take in."
+        },
+        {
+          "type": "text",
+          "text": "4. Work out the percentage change in mass, so cylinders with different starting masses can be compared. A loss of mass gives a negative value."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change in mass} = \\frac{\\text{final mass} - \\text{starting mass}}{\\text{starting mass}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "example",
+          "id": "ex-carrot-percent",
+          "question": "A carrot cylinder has a mass of $4.80\\ \\text{g}$. After 30 minutes in a concentrated sucrose solution its mass is $4.31\\ \\text{g}$. Calculate the percentage change in mass. Give your answer to 1 decimal place.",
+          "steps": [
+            "Change in mass: $4.31 - 4.80 = -0.49\\ \\text{g}$. It is negative because the cylinder lost mass.",
+            "Divide by the starting mass and multiply by 100: $\\frac{-0.49}{4.80} \\times 100 = -10.208\\ldots$",
+            "Round to 1 decimal place and keep the minus sign."
+          ],
+          "answer": "$\\text{percentage change} \\approx -10.2\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(4.31-4.80)/4.80*100",
+            "dp": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carrot-gain",
+          "prompt": "Another carrot cylinder goes from $3.65\\ \\text{g}$ to $3.94\\ \\text{g}$ in distilled water. Calculate the percentage change in mass, to 1 decimal place.",
+          "hint": "Find the change in mass first, then decide which mass to divide by.",
+          "answer": {
+            "value": 7.9,
+            "tolerance": 0.05
+          },
+          "explain": "The change is $3.94 - 3.65 = 0.29\\ \\text{g}$, and $\\frac{0.29}{3.65} \\times 100 = 7.94\\ldots \\approx 7.9\\%$. It is positive because the cylinder gained mass. Dividing by the final mass gives $7.4\\%$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3.94-3.65)/3.65*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "In distilled water and solutions more dilute than the cell contents, tissue gains mass as water enters its cells by osmosis. In more concentrated solutions it loses mass. Where a solution matches the cell contents, there is no net movement and no change."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-beetroot-graph",
+          "alt": "Line graph of percentage change in mass of beetroot cylinders against concentration of sucrose solution in mol per dm cubed, from 0 to 1.0. The vertical axis runs from minus 20 to plus 16 per cent, with small squares of 1 per cent; the horizontal axis has small squares of 0.02 mol per dm cubed. A horizontal line marks zero change. Plotted points, joined by ruled straight lines: 0, plus 14; 0.2, plus 6; 0.4, minus 3; 0.6, minus 10; 0.8, minus 15; 1.0, minus 18. The line crosses zero change between 0.2 and 0.4 mol per dm cubed.",
+          "caption": "Percentage change in mass of beetroot cylinders after 30 minutes in sucrose solutions."
+        },
+        {
+          "type": "check",
+          "id": "check-graph-no-change",
+          "prompt": "Use the graph to estimate the concentration of sucrose solution, in mol per dm³, that would cause no change in the mass of the beetroot cylinders.",
+          "hint": "Find where the line crosses the zero-change line, then read down to the concentration axis.",
+          "answer": {
+            "value": 0.33,
+            "tolerance": 0.01
+          },
+          "explain": "The line crosses 0 % at about $0.33$ mol per dm³; $0.32$ to $0.34$ (half a small square either way) is accepted. A solution of this concentration matches the cell contents, so there is no net movement of water.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.2+0.2*6/9",
+            "dp": 2,
+            "reading": true,
+            "maxTolerance": 0.01
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-graph-improve",
+          "prompt": "Paper 6 often asks how to improve a method. Which change would best narrow down the concentration of sucrose solution that causes no change in the mass of the beetroot cylinders?",
+          "hint": "Decide what limits the precision of your estimate, then which change deals with that.",
+          "options": [
+            {
+              "text": "test more concentrations between 0.2 and 0.4 mol per dm³",
+              "correct": true
+            },
+            {
+              "text": "repeat each of the six concentrations three times",
+              "correct": false
+            },
+            {
+              "text": "test more concentrations between 1.0 and 2.0 mol per dm³",
+              "correct": false
+            }
+          ],
+          "explain": "The estimate comes from a straight line drawn between the measured points at 0.2 and 0.4 mol per dm³, where there are no results. Testing, say, 0.25, 0.30 and 0.35 mol per dm³ puts results round the crossing. Repeats make each point more reliable but leave that gap, and results between 1.0 and 2.0 mol per dm³ are far from it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "test more concentrations between 0.2 and 0.4 mol per dm³"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Water also supports plants. When plant cells have taken in water, the pressure of the water inside each cell presses outwards on the cell wall. The firm cells press against each other and hold up stems and leaves."
+        },
+        {
+          "type": "text",
+          "text": "If the cells lose water, this pressure falls, the cells go soft and the plant droops."
+        },
+        {
+          "type": "check",
+          "id": "check-flowers-droop",
+          "prompt": "Some cut flowers are left in a dry vase on a warm day. By evening their stems have drooped. Which explains this?",
+          "hint": "Think about what holds a non-woody stem up, and what has changed.",
+          "options": [
+            {
+              "text": "their cells lost water, so the water pressure on the cell walls fell",
+              "correct": true
+            },
+            {
+              "text": "their cells gained water by osmosis and burst",
+              "correct": false
+            },
+            {
+              "text": "sucrose left their cells by osmosis, so the walls went soft",
+              "correct": false
+            }
+          ],
+          "explain": "With no water to take up, the cells lost water, so less water pressure pushed on the walls and the stems went soft. Plant cells don't burst, and osmosis moves water, not sucrose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "their cells lost water, so the water pressure on the cell walls fell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turgor",
+      "heading": "Turgid, flaccid and plasmolysed cells",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In pure water, or in any solution whose water potential is above that of the cell sap, a plant cell takes in water by osmosis. The vacuole swells and pushes the cytoplasm and cell membrane against the wall. This outward push is [[turgor-pressure|turgor pressure]], and a cell with high turgor pressure is [[turgid|turgid]]."
+        },
+        {
+          "type": "text",
+          "text": "Turgid cells keep stems and leaves firm. The strong wall resists the push, so the cell does not burst."
+        },
+        {
+          "type": "text",
+          "text": "In a solution with a lower water potential than the cell sap, the cell loses water by osmosis. Turgor pressure falls and the cell becomes [[flaccid|flaccid]]: soft, with its membrane still against the wall."
+        },
+        {
+          "type": "text",
+          "text": "If it keeps losing water, the cytoplasm and cell membrane pull away from the cell wall. This is [[plasmolysis|plasmolysis]], and the cell is plasmolysed. Animal cells have no wall, so they just shrink."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-plant-cell-states",
+          "alt": "Three plant cells drawn side by side. Left, turgid, in pure water: the cell membrane is pressed against the cell wall, a thin layer of cytoplasm with the nucleus lines the wall, and a large vacuole fills the middle. Labels: cell wall, cytoplasm, vacuole. Middle, flaccid, having lost some water: the cell membrane is still against the cell wall, but the vacuole is smaller. Right, plasmolysed, in a concentrated solution: the cytoplasm and cell membrane have pulled away from the cell wall, leaving a gap, and the vacuole is small. Label: cell membrane.",
+          "caption": "A plant cell gaining or losing water by osmosis."
+        },
+        {
+          "type": "example",
+          "id": "ex-rhubarb-plasmolysis",
+          "question": "Strips of red epidermis peeled from a rhubarb stalk are put into a concentrated sucrose solution and viewed under a microscope. After 15 minutes the red vacuoles look smaller, and in many cells the cytoplasm has pulled away from the cell wall. Explain these observations, using the terms flaccid and plasmolysis.",
+          "steps": [
+            "Compare the water potentials and give the direction water moves.",
+            "Link the water lost to the vacuole and turgor pressure.",
+            "Name each stage with its term."
+          ],
+          "answer": "The cell sap has a higher water potential than the sucrose solution. So there is a net movement of water out of the cells, by osmosis, through the partially permeable cell membrane. The vacuoles lose water and shrink. Turgor pressure falls and the cells become flaccid. As more water leaves, the cytoplasm and cell membrane pull away from the cell wall: this is plasmolysis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cell sap has higher water potential than sucrose solution; water leaves by osmosis; vacuole shrinks; turgor falls, flaccid; membrane pulls away from wall, plasmolysis",
+            "requires": [
+              "higher water potential than the sucrose solution",
+              "out of the cells",
+              [
+                "by osmosis",
+                "osmosis"
+              ],
+              "partially permeable",
+              "vacuoles lose water",
+              "flaccid",
+              "pull away from the cell wall",
+              "plasmolysis"
+            ],
+            "forbids": [
+              "into the cells",
+              "lower water potential than the sucrose solution",
+              "become turgid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plasmolysis-gap",
+          "prompt": "In the plasmolysed rhubarb cells, what fills the space between the cell wall and the cell membrane?",
+          "hint": "Think about what can pass through each layer: first the wall, then the membrane.",
+          "options": [
+            {
+              "text": "the sucrose solution from outside the cell",
+              "correct": true
+            },
+            {
+              "text": "air that entered through the cell wall",
+              "correct": false
+            },
+            {
+              "text": "pure water that left the vacuole",
+              "correct": false
+            },
+            {
+              "text": "cell sap that leaked out of the vacuole",
+              "correct": false
+            }
+          ],
+          "explain": "The cell wall is fully permeable, so the outside sucrose solution passes through it and fills the gap. The water that left the cell mixes into it, and the membrane holds back the cell sap. No air gets in under liquid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the sucrose solution from outside the cell"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rhubarb-back-to-water",
+          "prompt": "The plasmolysed rhubarb cells are then moved into distilled water. What happens to them?",
+          "hint": "Compare the water potential of distilled water with the cell sap, then picture the cell as it changes.",
+          "options": [
+            {
+              "text": "water enters, and the cells swell until the wall stops them",
+              "correct": true
+            },
+            {
+              "text": "water enters, and the cells swell until they burst",
+              "correct": false
+            },
+            {
+              "text": "water leaves, and the cells stay plasmolysed",
+              "correct": false
+            }
+          ],
+          "explain": "The cell sap has a lower water potential than distilled water, so water enters by osmosis and the cells become turgid again. The wall resists the turgor pressure, so they don't burst; bursting happens to animal cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "water enters, and the cells swell until the wall stops them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "organisms",
+      "heading": "Water uptake and loss in organisms",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plants absorb water through [[root-hair-cell|root hair cells]]. Soil water is usually a dilute solution, so its water potential is above that of their cell sap and water enters them by osmosis."
+        },
+        {
+          "type": "text",
+          "text": "Water then moves from cell to cell across the root, down a water potential gradient, towards the xylem. Leaves keep losing water vapour, so roots must keep taking water up."
+        },
+        {
+          "type": "text",
+          "text": "If water is lost faster than it is taken up, the cells lose turgor pressure and become flaccid, and the plant [[wilting|wilts]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-fertiliser-wilt",
+          "question": "A gardener spreads a large amount of fertiliser round some lettuce plants and doesn't water it in. Within a day the plants wilt. Explain why.",
+          "steps": [
+            "Say how the fertiliser changes the soil water.",
+            "Compare the water potentials and give the direction water moves.",
+            "Link the water lost to turgor pressure and wilting."
+          ],
+          "answer": "The fertiliser dissolves in the soil water, which becomes very concentrated. Its water potential becomes lower than the water potential of the cell sap in the root hair cells. So water moves out of the root hair cells, down the water potential gradient, by osmosis. The plant still loses water vapour from its leaves. Its cells lose turgor pressure and become flaccid, so the plant wilts.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fertiliser dissolves, soil water potential lower than cell sap; water leaves root hair cells by osmosis; water still lost from leaves; cells lose turgor, flaccid, wilt",
+            "requires": [
+              "dissolves in the soil water",
+              "lower than the water potential of the cell sap",
+              "out of the root hair cells",
+              "osmosis",
+              "water potential gradient",
+              "turgor pressure",
+              "flaccid",
+              "wilts"
+            ],
+            "forbids": [
+              "into the root hair cells by osmosis",
+              "higher than the water potential of the cell sap",
+              "fertiliser moves into the cells by osmosis"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Animal cells have no wall, so the water potential of blood plasma must stay close to that of the body's cells."
+        },
+        {
+          "type": "check",
+          "id": "check-drip-solution",
+          "prompt": "A patient's blood plasma has a water potential of $-700\\ \\text{kPa}$. A hospital has three drip solutions, with water potentials of $-100\\ \\text{kPa}$, $-700\\ \\text{kPa}$ and $-1500\\ \\text{kPa}$. Which is safest to drip into the blood?",
+          "hint": "For each solution, decide which way water would move between the plasma and the red blood cells.",
+          "options": [
+            {
+              "text": "the −700 kPa solution",
+              "correct": true
+            },
+            {
+              "text": "the −100 kPa solution",
+              "correct": false
+            },
+            {
+              "text": "the −1500 kPa solution",
+              "correct": false
+            }
+          ],
+          "explain": "At $-700\\ \\text{kPa}$ the cells neither gain nor lose water overall. At $-100\\ \\text{kPa}$ (higher) the cells would take in water and could burst; at $-1500\\ \\text{kPa}$ (lower) they would lose water and shrink.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the −700 kPa solution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Water is a solvent. Digested food is absorbed in solution; plasma carries dissolved substances; xylem carries dissolved mineral ions and phloem dissolved sucrose; urea is excreted dissolved in water, in urine.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Osmosis is the diffusion of water through a partially permeable membrane, with a net movement of water from a dilute solution to a more concentrated one. The membrane lets water through but holds back larger solute molecules such as sucrose.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Water enters and leaves cells by osmosis across the cell membrane. In a solution more dilute than their contents, cells gain water: animal cells can burst, but a plant cell's wall stops it bursting. In a more concentrated solution they lose water.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Plant tissue gains mass in solutions more dilute than its cell contents, loses mass in more concentrated ones, and doesn't change where the concentrations match. Dialysis tubing filled with a concentrated solution gains water when stood in distilled water.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Water pressure inside plant cells, pushing outwards on the cell walls, makes the cells firm and supports the plant.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Osmosis is the net movement of water molecules through a partially permeable membrane, from a higher water potential (dilute solution) to a lower water potential (concentrated solution). Pure water has the highest water potential.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "A plant cell that takes in water becomes turgid, with high turgor pressure on the wall. A plant cell that loses water becomes flaccid, then plasmolysed: its cytoplasm and membrane pull away from the wall.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Root hair cells take in water by osmosis while the soil water has a higher water potential than their cell sap. Plasma's water potential is kept close to that of the cells, so animal cells neither burst nor shrink.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying water moves from a concentrated solution to a dilute one. In osmosis the net movement of water is from the dilute solution into the more concentrated one.",
+    "Saying sugar or salt moves by osmosis. Osmosis is the movement of water only; the membrane holds back the larger solute molecules.",
+    "Dividing by the final mass, or dropping the minus sign, in a percentage change. Divide the change by the starting mass, and give a loss of mass as a negative value.",
+    "Saying plant cells burst in pure water. The cell wall stops them; animal cells, which have no wall, can burst.",
+    "Extended: reading the more negative water potential as the higher one. $-300\\ \\text{kPa}$ is higher than $-900\\ \\text{kPa}$, so water moves from the $-300\\ \\text{kPa}$ solution to the $-900\\ \\text{kPa}$ one."
+  ],
+  "examTips": [
+    "\"Explain\" a change in mass or volume caused by osmosis: say which solution is more concentrated, name osmosis and the partially permeable membrane, and give the direction water moves.",
+    "\"Describe\" results for plant tissue in a range of solutions: say where mass increases and decreases, quote values with units, and give the concentration with no change.",
+    "Extended: on Paper 4, explain with water potential (water moves from higher to lower, down a water potential gradient) and name the cell's state: turgid, flaccid or plasmolysed."
+  ],
+  "readingMinutes": 31
+}

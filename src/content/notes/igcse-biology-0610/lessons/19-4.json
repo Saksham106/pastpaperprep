@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "19.4",
+  "slug": "populations",
+  "title": "Populations",
+  "level": "Core",
+  "topic": 19,
+  "summary": "A [[population|population]] is one [[species|species]] in one place at one time. All the populations in a place make a [[community|community]], and a community with its surroundings is an [[ecosystem|ecosystem]]. Food supply, [[competition|competition]], predation and disease change how fast a population grows, and with limited resources its numbers follow an S-shaped [[sigmoid-growth-curve|sigmoid growth curve]].",
+  "goals": [
+    {
+      "text": "Describe a population, a community and an ecosystem, and pick out each one in a real place.",
+      "bullets": [
+        "19.4-1",
+        "19.4-2",
+        "19.4-3"
+      ]
+    },
+    {
+      "text": "State how food supply, competition, predation and disease affect the rate of population growth.",
+      "bullets": [
+        "19.4-4"
+      ]
+    },
+    {
+      "text": "Name the four phases of a sigmoid growth curve (lag, exponential or log, stationary, death) and find them on a graph.",
+      "bullets": [
+        "19.4-5"
+      ]
+    },
+    {
+      "text": "Interpret population graphs and data: describe the changes, read values and calculate percentage changes.",
+      "bullets": [
+        "19.4-6"
+      ]
+    },
+    {
+      "text": "Explain what causes each phase of the sigmoid curve, including which resources run short.",
+      "bullets": [
+        "19.4-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "6.1.2",
+    "18.3",
+    "19.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "sigmoid curve",
+    "population growth curve",
+    "lag phase and log phase",
+    "population community ecosystem",
+    "factors affecting population growth",
+    "S-shaped growth curve"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mice-species",
+      "prompt": "Two groups of mice from different farms look slightly different. Which result would show that they belong to one species?",
+      "hint": "Recall what the offspring of one species must be able to do.",
+      "options": [
+        {
+          "text": "they mate, and their young can have young of their own",
+          "correct": true
+        },
+        {
+          "text": "they mate, and their young can grow up healthy and strong",
+          "correct": false
+        },
+        {
+          "text": "they can share the same barns and eat the same grain",
+          "correct": false
+        }
+      ],
+      "explain": "Members of one species breed to produce fertile offspring. Healthy young are not enough if they can't reproduce, and sharing a place and food says nothing about breeding. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they mate, and their young can have young of their own"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-seed-birds",
+      "prompt": "Two kinds of bird on an island both eat the same small seeds. In a dry year there are too few seeds for all the birds. What is this an example of?",
+      "hint": "Think about what the birds are struggling for, and whether one kills the other.",
+      "options": [
+        {
+          "text": "competition",
+          "correct": true
+        },
+        {
+          "text": "predation",
+          "correct": false
+        },
+        {
+          "text": "natural selection",
+          "correct": false
+        }
+      ],
+      "explain": "Organisms struggling for the same resource when there isn't enough is competition. Predation means one animal killing and eating another; natural selection is what competition can lead to over generations. Revise it in {{lesson:18.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "competition"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "levels",
+      "heading": "Populations, communities and ecosystems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ecologists group living things into three units, each one inside the next: a population, a community and an ecosystem."
+        },
+        {
+          "type": "definition",
+          "term": "population",
+          "statement": "A [[population|population]] is all the organisms of one [[species|species]] that live in one area at the same time.",
+          "plain": "All the plains zebras in one national park this year form a population."
+        },
+        {
+          "type": "definition",
+          "term": "community",
+          "statement": "A [[community|community]] is all the populations of the different species that live in one ecosystem.",
+          "plain": "The zebras, lions, grasses, termites and every other species in the park together form the community."
+        },
+        {
+          "type": "definition",
+          "term": "ecosystem",
+          "statement": "An [[ecosystem|ecosystem]] is a community of organisms together with their environment, such as the soil, water and air, all interacting as one unit.",
+          "plain": "The park's community plus its soil, water, air and climate, all affecting each other."
+        },
+        {
+          "type": "text",
+          "text": "The quick test: one species is a population; many species together are a community; add the non-living surroundings and you have an ecosystem."
+        },
+        {
+          "type": "example",
+          "id": "ex-mangrove-crabs",
+          "question": "A mangrove swamp holds mangrove trees, three species of fiddler crab, mudskipper fish and bacteria in the mud. A student writes: \"All the crabs in the swamp form a population.\" (a) Explain why the student is wrong. (b) State what all the organisms in the swamp form, and what they form together with the mud, water and air.",
+          "steps": [
+            "(a) Count the species in the group the student chose.",
+            "(b) Ask whether each group includes the non-living surroundings."
+          ],
+          "answer": "(a) A population contains one species only. The crabs belong to three species, so they are three separate populations. The fiddler crabs of one species in the swamp form a population. (b) All the organisms in the swamp, the trees, crabs, fish and bacteria, form a community. The community and its environment of mud, water and air, interacting together, form an ecosystem.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a population is one species; the crabs are three species, so three populations; all the organisms are a community; community plus mud, water and air interacting is an ecosystem",
+            "requires": [
+              "one species",
+              "three species",
+              "three separate populations",
+              "form a community",
+              "form an ecosystem",
+              "interacting"
+            ],
+            "forbids": [
+              "all the crabs form a population",
+              "organisms in the swamp form an ecosystem"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-log-community",
+          "prompt": "A rotting log in a wood holds woodlice of one species, centipedes, beetle larvae and two species of fungus, with damp air in its cracks. Which of these is a community?",
+          "hint": "Count the species in each option, and check whether it adds anything non-living.",
+          "options": [
+            {
+              "text": "the woodlice, centipedes, beetle larvae and fungi in the log",
+              "correct": true
+            },
+            {
+              "text": "the woodlice in the log",
+              "correct": false
+            },
+            {
+              "text": "the woodlice, centipedes and beetle larvae in the log",
+              "correct": false
+            },
+            {
+              "text": "the organisms of the log with its damp air and wood",
+              "correct": false
+            }
+          ],
+          "explain": "A community is every population in the place, fungi as well as animals. Leaving out the fungi misses two populations; the woodlice alone are one population; adding the air and wood makes an ecosystem.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the woodlice, centipedes, beetle larvae and fungi in the log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-factors",
+      "heading": "What speeds up or slows down population growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If no organisms move in or out, a population grows when births outnumber deaths, and shrinks when deaths outnumber births. The bigger the gap, the faster the change."
+        },
+        {
+          "type": "text",
+          "text": "Four factors change the balance of births and deaths:"
+        },
+        {
+          "type": "text",
+          "text": "1. Food supply. More food means more organisms survive and breed, so the population grows faster. A shortage of food slows it down."
+        },
+        {
+          "type": "text",
+          "text": "2. [[competition|Competition]]. Organisms in the same [[habitat|habitat]] may need the same food, water, space or light. The more organisms share a resource, the less each one gets, so growth slows."
+        },
+        {
+          "type": "text",
+          "text": "3. Predation. Predators kill and eat their prey. More predators means more prey die, so the prey population grows more slowly or falls."
+        },
+        {
+          "type": "text",
+          "text": "4. Disease. It kills some organisms and weakens others so they breed less. It spreads faster when a population is crowded."
+        },
+        {
+          "type": "example",
+          "id": "ex-squirrel-factors",
+          "question": "Red squirrels live in a pine wood and feed mainly on pine seeds. Predict and explain how each change would affect the rate of growth of the red squirrel population. (a) The trees produce a very large crop of pine cones. (b) Grey squirrels, which eat the same seeds, move into the wood. (c) Pine martens, which hunt squirrels, return to the wood. (d) A virus that kills red squirrels spreads.",
+          "steps": [
+            "For each change, name the factor first.",
+            "Then say whether it adds births or deaths, and which way the rate of growth changes."
+          ],
+          "answer": "(a) The food supply increases, so more squirrels survive and breed, and the population grows faster. (b) There is more competition for the seeds, so there is less food for each red squirrel, and the population grows more slowly. (c) There is more predation, so more squirrels are killed, and the population grows more slowly or falls. (d) More squirrels die of disease, so the population grows more slowly or falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) more food, more survive and breed, faster; (b) competition, less food each, slower; (c) predation, more killed, slower; (d) disease, more die, slower",
+            "requires": [
+              "food supply increases",
+              "more squirrels survive and breed",
+              "grows faster",
+              "competition",
+              "less food for each red squirrel",
+              "predation",
+              "more squirrels are killed",
+              "die of disease",
+              "grows more slowly"
+            ],
+            "forbids": [
+              "fewer squirrels are killed",
+              "more food for each red squirrel",
+              "food supply decreases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-whitefly-fungus",
+          "prompt": "Whiteflies feed on the sap of tomato plants in a greenhouse. Their numbers stopped rising, although the plants still had plenty of healthy leaves and no other insects were present. Many dead whiteflies were found, each filled with threads of a fungus that grows inside living insects. Which factor most likely stopped the growth?",
+          "hint": "Use each clue in the description to rule a factor in or out.",
+          "options": [
+            {
+              "text": "disease caused by the fungus",
+              "correct": true
+            },
+            {
+              "text": "predation by the fungus",
+              "correct": false
+            },
+            {
+              "text": "a shortage of food",
+              "correct": false
+            },
+            {
+              "text": "competition with the fungus for sap",
+              "correct": false
+            }
+          ],
+          "explain": "A fungus growing inside living insects and killing them causes disease. It isn't predation, which means an animal catching and eating its prey. Food isn't short, as the plants have plenty of healthy leaves, and the fungus feeds on the insects, not on sap, so it isn't competing with them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "disease caused by the fungus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sigmoid",
+      "heading": "The sigmoid curve and population data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Put a few organisms somewhere with food and space, but only a fixed amount of each, such as yeast in a flask of glucose solution. Count them regularly and plot the number against time."
+        },
+        {
+          "type": "text",
+          "text": "The graph is S-shaped: a [[sigmoid-growth-curve|sigmoid growth curve]]. It can have four phases."
+        },
+        {
+          "type": "figure",
+          "id": "19-4-sigmoid-phases",
+          "alt": "Sketch graph of population size against time, with no numbers, divided into four phases by dashed vertical lines. Lag phase: the curve starts low and rises slowly. Exponential (log) phase: the curve rises more and more steeply. Stationary phase: the rise slows and the curve levels off. Death phase: the curve falls.",
+          "caption": "The four phases of a sigmoid growth curve, for a population with limited resources."
+        },
+        {
+          "type": "text",
+          "text": "1. Lag phase: the numbers rise slowly at first."
+        },
+        {
+          "type": "text",
+          "text": "2. Exponential (log) phase: the numbers rise faster and faster, roughly doubling in equal times."
+        },
+        {
+          "type": "text",
+          "text": "3. Stationary phase: the numbers stop rising and stay about the same, usually because a resource such as food or space has run short. Births and deaths balance."
+        },
+        {
+          "type": "text",
+          "text": "4. Death phase: the numbers fall, because more organisms die than are born."
+        },
+        {
+          "type": "text",
+          "text": "A graph may show only some of the phases. Name only the ones it shows."
+        },
+        {
+          "type": "example",
+          "id": "ex-beetle-describe",
+          "question": "A student put 20 adult flour beetles in a jar of flour kept at 30 °C and counted the adults every 4 weeks. $\\begin{array}{c|c} \\text{time / weeks} & \\text{number of beetles} \\\\ \\hline 0 & 20 \\\\ 4 & 24 \\\\ 8 & 60 \\\\ 12 & 180 \\\\ 16 & 410 \\\\ 20 & 520 \\\\ 24 & 530 \\\\ 28 & 525 \\\\ 32 & 440 \\\\ 36 & 300 \\end{array}$ Describe how the number of beetles changed, naming each phase of the sigmoid curve.",
+          "steps": [
+            "Split the data where the pattern changes: slow rise, rapid rise, level, fall.",
+            "For each phase, give the weeks and quote numbers from the table."
+          ],
+          "answer": "From week 0 to week 4 the number rises slowly, from 20 to 24 beetles: the lag phase. From week 4 to week 16 it rises faster and faster, to 410 beetles: the exponential (log) phase. The rise then slows, and from week 20 to week 28 the number stays at about 520 to 530 beetles: the stationary phase. After week 28 it falls, to 300 beetles at week 36: the death phase.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "weeks 0-4 slow rise 20 to 24, lag; weeks 4-16 faster and faster to 410, exponential; weeks 20-28 about 520-530, stationary; after week 28 falls to 300, death",
+            "requires": [
+              "rises slowly",
+              "lag phase",
+              "faster and faster",
+              "exponential",
+              "410 beetles",
+              "520 to 530",
+              "stationary phase",
+              "falls",
+              "300 beetles",
+              "death phase"
+            ],
+            "forbids": [
+              "the beetles stop reproducing",
+              "falls from week 4"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paramecium-phases",
+          "prompt": "A student counted Paramecium, single-celled organisms, in a culture every 2 days. $\\begin{array}{c|c} \\text{time / days} & \\text{number per cm}^3 \\\\ \\hline 0 & 40 \\\\ 2 & 50 \\\\ 4 & 110 \\\\ 6 & 420 \\\\ 8 & 1250 \\\\ 10 & 1640 \\\\ 12 & 1700 \\\\ 14 & 1710 \\end{array}$ Which statement about these results is correct?",
+          "hint": "Work out the change between each pair of counts, then label each stretch of the data.",
+          "options": [
+            {
+              "text": "they show a stationary phase but no death phase",
+              "correct": true
+            },
+            {
+              "text": "they show all four phases, ending in a death phase",
+              "correct": false
+            },
+            {
+              "text": "they show no lag phase, as the numbers rise from day 0",
+              "correct": false
+            },
+            {
+              "text": "they show no stationary phase, as the numbers still rise at day 14",
+              "correct": false
+            }
+          ],
+          "explain": "The counts rise slowly (40 to 50, lag), then faster and faster (to 1250, exponential), then level off at about 1700 (stationary). They never fall, so there is no death phase. The last rises, 60 and then 10, are levelling off, not growth; a slow rise from day 0 is the lag phase.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they show a stationary phase but no death phase"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "19-4-yeast-graph",
+          "alt": "Line graph of the number of yeast cells, in millions per cubic centimetre, against time in hours, for yeast growing in a flask of glucose solution. The horizontal axis runs from 0 to 60 hours with small squares of 2 hours; the vertical axis runs from 0 to 90 million cells per cubic centimetre with small squares of 2 million. Points plotted every 4 hours are joined by ruled straight lines. The number rises slowly for the first 12 hours, then rises steeply, slows, levels off near the top of the graph, and finally falls steadily until 60 hours.",
+          "caption": "Yeast cells in a flask of glucose solution, counted every 4 hours."
+        },
+        {
+          "type": "check",
+          "id": "check-yeast-increase",
+          "prompt": "Read from the graph: by how many million cells per cm³ did the yeast population increase between 12 h and 28 h?",
+          "hint": "Read the number at each time, then work out the change.",
+          "answer": {
+            "value": 54,
+            "tolerance": 2
+          },
+          "explain": "The graph reads 6 at 12 h and 60 at 28 h, so the increase is $60 - 6 = 54$ million cells per cm³; 52 to 56 (half a small square either way on each reading) is accepted. Giving 60 forgets to take away the starting number.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "60-6",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-yeast-56h",
+          "prompt": "Use the graph. Which statement describes the yeast population at 56 h?",
+          "hint": "Decide whether the number is rising, steady or falling at that time.",
+          "options": [
+            {
+              "text": "it is in the death phase: deaths outnumber new cells",
+              "correct": true
+            },
+            {
+              "text": "it is in the stationary phase: deaths balance new cells",
+              "correct": false
+            },
+            {
+              "text": "it is in the lag phase: new cells are made slowly",
+              "correct": false
+            },
+            {
+              "text": "it is in the exponential phase: new cells are made fastest",
+              "correct": false
+            }
+          ],
+          "explain": "At 56 h the line slopes down, so deaths outnumber new cells. The numbers are still high, which tempts the stationary phase, but that phase is the flat top. The line is steep at 56 h, but steeply down: the exponential phase is the steep rise. The lag phase is the slow rise at the start.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is in the death phase: deaths outnumber new cells"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flask-glucose",
+          "prompt": "Two more flasks, P and Q, were set up like the one in the graph, with the same volume of solution at the same temperature. The yeast in P levelled off at about 40 million cells per cm³, and in Q at about 80 million. Which difference between the flasks explains this?",
+          "hint": "Ask what sets the number at which a population stops rising.",
+          "options": [
+            {
+              "text": "Q's solution contained more glucose than P's",
+              "correct": true
+            },
+            {
+              "text": "P's solution contained more glucose than Q's",
+              "correct": false
+            },
+            {
+              "text": "Q started with more yeast cells than P",
+              "correct": false
+            }
+          ],
+          "explain": "The yeast stop increasing when their food runs short, so the flask with more glucose supports more cells. A bigger starting number reaches the top level sooner but doesn't raise it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q's solution contained more glucose than P's"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 3/4 questions often ask how much a population has changed as a percentage of its starting size."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{new value} - \\text{starting value}}{\\text{starting value}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "example",
+          "id": "ex-owl-percentage",
+          "question": "A nature reserve put up nest boxes for barn owls. In 2015, 24 pairs of barn owls nested there; in 2025, 61 pairs did. Calculate the percentage increase in the number of pairs. Give your answer to 1 decimal place.",
+          "steps": [
+            "Find the change: $61 - 24 = 37$ pairs.",
+            "Divide by the starting number, from 2015, and multiply by 100: $\\frac{37}{24} \\times 100 = 154.16\\ldots$",
+            "Round to 1 decimal place. Dividing by 61 instead, $\\frac{37}{61} \\times 100 \\approx 60.7\\%$, uses the wrong starting point."
+          ],
+          "answer": "$\\text{percentage increase} \\approx 154.2\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(61-24)/24*100",
+            "dp": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-toad-decrease",
+          "prompt": "Volunteers counted common toads crossing a road to their breeding pond: 1250 in 2010 and 740 in 2024. Calculate the percentage decrease. Give your answer to 1 decimal place.",
+          "hint": "Find the size of the fall first, then decide which year's count to divide by.",
+          "answer": {
+            "value": 40.8,
+            "tolerance": 0.05
+          },
+          "explain": "The fall is $1250 - 740 = 510$, and $\\frac{510}{1250} \\times 100 = 40.8\\%$. Dividing by the 2024 count, $\\frac{510}{740} \\times 100 \\approx 68.9\\%$, uses the wrong starting point.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1250-740)/1250*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain-phases",
+      "heading": "Explaining each phase",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[limiting-factor|limiting factor]] holds back a population's growth because it is in shortest supply. Food, water, space, oxygen and light can all become limiting."
+        },
+        {
+          "type": "text",
+          "text": "1. Lag phase: there are few organisms, so few are reproducing. They may also need time to adjust to new conditions, for example by making enzymes for a new food, or to grow to breeding age."
+        },
+        {
+          "type": "text",
+          "text": "2. Exponential (log) phase: food, water and space are plentiful, so nothing is limiting and there is little competition. The birth rate is far higher than the death rate, and each new organism soon reproduces too."
+        },
+        {
+          "type": "text",
+          "text": "3. Stationary phase: a resource such as food or space becomes a limiting factor. Competition for it increases, toxic waste may build up (in a culture such as yeast in a flask), and disease spreads more easily in the crowded population. The birth rate falls and the death rate rises until the two are equal."
+        },
+        {
+          "type": "text",
+          "text": "4. Death phase: the food runs out, toxic waste reaches harmful levels or disease spreads, so the death rate is higher than the birth rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-yeast-explain",
+          "question": "Use the yeast graph above. Explain the shape of the curve from 0 to 12 h, from 12 to 28 h, from 36 to 48 h and after 48 h.",
+          "steps": [
+            "For each phase, say whether resources are plentiful or limiting.",
+            "Then compare the birth rate with the death rate, which sets the shape."
+          ],
+          "answer": "From 0 to 12 h (lag phase) there are few yeast cells, and they are adjusting to the glucose solution, for example by making enzymes, so few new cells are made. From 12 to 28 h (exponential phase) glucose and space are plentiful, so there is little competition; the birth rate is much higher than the death rate, and each new cell soon reproduces. From 36 to 48 h (stationary phase) glucose becomes a limiting factor, competition for it increases and alcohol builds up, so the birth rate equals the death rate. After 48 h (death phase) the glucose runs out and the alcohol reaches toxic levels, so the death rate is higher than the birth rate and the number falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lag: few cells, adjusting (enzymes); exponential: glucose and space plentiful, little competition, birth rate much higher than death rate; stationary: glucose limiting, competition, alcohol builds, birth rate equals death rate; death: glucose runs out, alcohol toxic, death rate higher than birth rate",
+            "requires": [
+              "few yeast cells",
+              "adjusting",
+              "plentiful",
+              "little competition",
+              "birth rate is much higher than the death rate",
+              "limiting factor",
+              "competition for it increases",
+              "birth rate equals the death rate",
+              "runs out",
+              "toxic",
+              "death rate is higher than the birth rate"
+            ],
+            "forbids": [
+              "yeast stop reproducing",
+              "birth rate is higher than the death rate and the number falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shaken-flasks",
+          "prompt": "Two flasks of the same nutrient broth, at the same temperature, were given equal numbers of the same bacteria. Flask X was shaken all the time, which dissolves more oxygen into the broth; flask Y was not. The population in Y levelled off at a much lower number than in X. What most likely explains this?",
+          "hint": "Ask which explanation could make two flasks level off at different numbers.",
+          "options": [
+            {
+              "text": "oxygen was a limiting factor in flask Y",
+              "correct": true
+            },
+            {
+              "text": "the nutrients were a limiting factor in flask Y",
+              "correct": false
+            },
+            {
+              "text": "temperature was a limiting factor in flask Y",
+              "correct": false
+            },
+            {
+              "text": "flask Y had a longer lag phase than flask X",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen is the only resource that differed, so it ran short first in Y and held that population lower. The broth and temperature were the same in both flasks, so they can't explain the gap; a longer lag would delay the curve, not lower its level.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen was a limiting factor in flask Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Population: all the organisms of one species living in one area at the same time. Community: all the populations of the different species in an ecosystem. Ecosystem: a community and its environment, interacting together.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "If no organisms move in or out, a population grows when births outnumber deaths. Its rate of growth is affected by food supply, competition, predation and disease.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sigmoid growth curve, for a population with limited resources: lag phase (slow rise), exponential or log phase (rapid rise), stationary phase (numbers level off), death phase (numbers fall).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Lag phase: few organisms breeding, some adjusting to new conditions. Exponential phase: resources plentiful, little competition, birth rate far above death rate.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Stationary phase: a limiting factor such as food or space is short, competition rises and (in a culture) toxic waste may build up, so the birth rate equals the death rate. Death phase: food runs out, waste becomes toxic or disease spreads, so the death rate exceeds the birth rate.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling all the animals, or all the organisms, in a place a population. A population is one species only; all the populations together are the community.",
+    "Describing an ecosystem as just the organisms. An ecosystem is the community and its environment, interacting together.",
+    "Dividing by the later value in a percentage change. Divide the change by the starting value, then multiply by 100.",
+    "Giving \"the population grows\" or \"more organisms\" as the reason a population grew. That restates the data; name a cause, such as more food, less competition, fewer predators or less disease.",
+    "Extended: saying births stop in the stationary phase. Organisms still reproduce, but a limiting factor raises the death rate and lowers the birth rate until the two are equal."
+  ],
+  "examTips": [
+    "To describe a population graph, name each phase with its time span, and quote numbers with units from the graph: the start, the highest value and the end.",
+    "To state a factor that affects the rate of population growth, choose from food supply, competition, predation and disease, and say which way it changes the rate.",
+    "Extended: to explain the stationary phase, name a limiting factor such as food or space, say competition increases, and say the birth rate equals the death rate."
+  ],
+  "readingMinutes": 24
+}

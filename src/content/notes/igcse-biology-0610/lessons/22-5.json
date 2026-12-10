@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "22.5",
+  "slug": "conclusions-evaluation",
+  "title": "Conclusions and evaluation",
+  "level": "Core",
+  "topic": 22,
+  "summary": "Papers 5 and 6 end most practical questions by asking what the results show and how good the method was. Here you learn to describe data and graphs, write a [[conclusion|conclusion]] backed by the results, deal with [[anomalous-result|anomalous results]], and name [[source-of-error|sources of error]] with improvements that fix them.",
+  "goals": [
+    {
+      "text": "Describe the pattern in a results table or graph, quoting data with units.",
+      "bullets": [
+        "22.5-1"
+      ]
+    },
+    {
+      "text": "Write a conclusion that is supported by the data and explained with biology.",
+      "bullets": [
+        "22.5-2"
+      ]
+    },
+    {
+      "text": "Judge how reliable results are, and identify and deal with an anomalous result.",
+      "bullets": [
+        "22.5-3"
+      ]
+    },
+    {
+      "text": "Evaluate a method and its apparatus, including whether its [[control-experiment|control experiment]] does its job.",
+      "bullets": [
+        "22.5-4"
+      ]
+    },
+    {
+      "text": "Identify sources of error and suggest a specific improvement for each one.",
+      "bullets": [
+        "22.5-5",
+        "22.5-6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "22.1",
+    "22.2",
+    "22.3"
+  ],
+  "papers": [
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "how to write a conclusion in biology",
+    "describe the results graph",
+    "anomalous results what to do",
+    "sources of error and improvements",
+    "evaluate the method igcse biology",
+    "reliability of results"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-garlic-control",
+      "prompt": "A student tests whether garlic extract stops bacteria growing. She puts paper discs soaked in garlic extract on an agar plate spread with bacteria. Which is a suitable control experiment?",
+      "hint": "A control experiment is the same set-up with the factor being tested taken away.",
+      "options": [
+        {
+          "text": "a disc soaked in distilled water on a plate of the same bacteria",
+          "correct": true
+        },
+        {
+          "text": "a disc soaked in double-strength garlic extract on the same plate",
+          "correct": false
+        },
+        {
+          "text": "a second plate of the same bacteria with garlic extract discs",
+          "correct": false
+        }
+      ],
+      "explain": "The water disc is the same in every way except that it has no garlic extract, so it shows whether the extract is what stops the bacteria. Double-strength extract is another value of the factor being tested, and a second garlic plate is a repeat. Revise it in {{lesson:22.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a disc soaked in distilled water on a plate of the same bacteria"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mean-times",
+      "prompt": "A student times the same end-point three times: 48 s, 53 s and 52 s. Calculate the [[mean|mean]] time, to the nearest second.",
+      "hint": "Add the times, then divide by how many there are.",
+      "answer": {
+        "value": 51,
+        "tolerance": 0
+      },
+      "explain": "$48 + 53 + 52 = 153$ and $153 \\div 3 = 51$ s. Revise it in {{lesson:22.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "avg([48,53,52])",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "describe",
+      "heading": "Describing data and graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After the results, the paper asks what they show. First you describe them: say what happens, without explaining why."
+        },
+        {
+          "type": "text",
+          "text": "Start with the trend: as the [[independent-variable|independent variable]] increases, does the [[dependent-variable|dependent variable]] increase or decrease? Then quote data, with units, to back it up, such as the first and last values."
+        },
+        {
+          "type": "text",
+          "text": "If the pattern changes, describe each part separately: where it rises, where it peaks or levels off, and where it falls. Give the value of the independent variable where each change happens."
+        },
+        {
+          "type": "text",
+          "text": "Check what the dependent variable measures. If it is the time taken to reach an end-point, such as a colour change, a shorter time means a faster reaction."
+        },
+        {
+          "type": "text",
+          "text": "In the graph below, a student added pectinase to apple pulp at six temperatures. Pectinase is an enzyme that helps release juice from fruit. She measured the volume of juice that dripped through a filter in 10 minutes."
+        },
+        {
+          "type": "figure",
+          "id": "22-5-juice-graph",
+          "alt": "Line graph of volume of juice in cubic centimetres against temperature in degrees Celsius. The horizontal axis runs from 0 to 80 degrees, with small squares of 2 degrees; the vertical axis runs from 0 to 25 cubic centimetres, with small squares of 1 cubic centimetre. Six points are plotted as crosses and joined by ruled straight lines: 9 cubic centimetres at 20 degrees, 14 at 30, 21 at 40, 23 at 50, 12 at 60 and 6 at 70.",
+          "caption": "Volume of apple juice released by pectinase in 10 minutes at different temperatures."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-juice",
+          "question": "Describe the effect of temperature on the volume of juice, using the graph. [3]",
+          "steps": [
+            "Find where the pattern changes: the line rises to a peak at 50 °C, then falls.",
+            "Describe the rise, with the values at each end: $9\\ \\text{cm}^3$ at 20 °C and $23\\ \\text{cm}^3$ at 50 °C.",
+            "Describe the fall, with the last value: $6\\ \\text{cm}^3$ at 70 °C. \"Describe\" doesn't ask why, so no explanation is needed yet."
+          ],
+          "answer": "As the temperature increases from 20 °C to 50 °C, the volume of juice increases, from 9 cm³ to 23 cm³. The volume is greatest at 50 °C. Above 50 °C the volume decreases, falling to 6 cm³ at 70 °C.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "increases from 9 to 23 cm3 between 20 and 50 °C; greatest at 50 °C; decreases to 6 cm3 at 70 °C",
+            "requires": [
+              "increases",
+              [
+                "greatest at 50",
+                "highest at 50",
+                "peak at 50",
+                "maximum at 50"
+              ],
+              "decreases",
+              "9",
+              "23",
+              "6"
+            ],
+            "forbids": [
+              "killed",
+              "keeps increasing"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-juice-steepest",
+          "prompt": "Use the graph. Between which two temperatures did the volume of juice increase the most?",
+          "hint": "Work out the change in volume across each 10 °C step.",
+          "options": [
+            {
+              "text": "30 °C and 40 °C",
+              "correct": true
+            },
+            {
+              "text": "40 °C and 50 °C",
+              "correct": false
+            },
+            {
+              "text": "50 °C and 60 °C",
+              "correct": false
+            }
+          ],
+          "explain": "The rises are $14 - 9 = 5$, $21 - 14 = 7$ and $23 - 21 = 2\\ \\text{cm}^3$, so 30 to 40 °C rises most. 40 to 50 °C has the largest volumes but the smallest rise. 50 to 60 °C is the biggest change, $23 - 12 = 11\\ \\text{cm}^3$, but it is a fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "30 °C and 40 °C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusions",
+      "heading": "Writing a conclusion",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "conclusion",
+          "statement": "A statement of the relationship between the independent and dependent variables that the results show, supported by data from the results.",
+          "plain": "What your results tell you, backed up by your own numbers or observations."
+        },
+        {
+          "type": "text",
+          "text": "A full [[conclusion|conclusion]] has three parts. 1. State the relationship, such as \"the higher the temperature, the more juice\". 2. Support it with data from the results. 3. If the question says \"explain\", give the biology that causes it."
+        },
+        {
+          "type": "text",
+          "text": "For the pectinase graph, the explanation is: pectinase breaks down pectin in plant cell walls, so juice is released. It works faster as the temperature rises towards its optimum, but at higher temperatures it is denatured, so less juice is released."
+        },
+        {
+          "type": "text",
+          "text": "Conclude only what the data show. Stay inside the range you tested: a value beyond it is [[extrapolation|extrapolation]], an estimate that assumes the trend carries on."
+        },
+        {
+          "type": "text",
+          "text": "A peak is only as precise as the gaps between your values. If the highest result is at one value, the true optimum lies somewhere between the values tested either side of it."
+        },
+        {
+          "type": "text",
+          "text": "With colour results, compare each test with its control. A change only in the test shows the factor being tested caused it."
+        },
+        {
+          "type": "example",
+          "id": "ex-mung-indicator",
+          "question": "A student puts hydrogencarbonate indicator in three tubes, with a gauze platform above the liquid in each. Tube A has germinating mung beans on the gauze, tube B mung beans that were boiled and cooled, and tube C glass beads of the same volume. After 2 hours, A is yellow, and B and C are still orange-red. State a conclusion and explain the results. [5]",
+          "steps": [
+            "Read each colour: yellow means more carbon dioxide than in normal air; orange-red means no change ({{lesson:22.1}}).",
+            "Compare the test with the controls. A differs from B only in whether the beans are alive, and from C in having beans at all.",
+            "State the conclusion, then explain each tube with the biology: living cells respire, and respiration releases carbon dioxide."
+          ],
+          "answer": "Germinating mung beans release carbon dioxide. The indicator in A turned from orange-red to yellow, which shows that the carbon dioxide concentration rose. This is because the living beans respire, and respiration releases carbon dioxide. The boiled beans in B are dead, so they don't respire, and the indicator stayed orange-red. Tube C also stayed orange-red, so the change in A was caused by the living beans, not by the tube or the indicator.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "germinating beans release carbon dioxide; A yellow = more carbon dioxide; living beans respire; boiled beans dead, no respiration; C shows the change is caused by the beans",
+            "requires": [
+              [
+                "germinating mung beans release carbon dioxide",
+                "germinating beans release carbon dioxide"
+              ],
+              "yellow",
+              [
+                "carbon dioxide concentration rose",
+                "carbon dioxide concentration increased",
+                "more carbon dioxide"
+              ],
+              "respire",
+              "dead",
+              [
+                "caused by the living beans",
+                "caused by the germinating beans"
+              ]
+            ],
+            "forbids": [
+              "boiled beans respire",
+              "photosynthesis",
+              "energy is produced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-juice-optimum",
+          "prompt": "Use the pectinase graph. The student wants to state the optimum temperature for her pectinase. Which range can she be sure contains it?",
+          "hint": "Find the highest point, then look at which temperatures she actually tested on each side of it.",
+          "options": [
+            {
+              "text": "between 40 °C and 60 °C",
+              "correct": true
+            },
+            {
+              "text": "between 45 °C and 55 °C",
+              "correct": false
+            },
+            {
+              "text": "between 30 °C and 40 °C",
+              "correct": false
+            },
+            {
+              "text": "50 °C exactly",
+              "correct": false
+            }
+          ],
+          "explain": "The most juice was at 50 °C, but she tested nothing between 40 °C and 60 °C, so the optimum could be anywhere in that range. Calling 50 °C the optimum, or 45 to 55 °C, claims more than readings every 10 °C can show. 30 to 40 °C is where the volume rose most, not the peak.",
+          "verify": {
+            "kind": "choice",
+            "truth": "between 40 °C and 60 °C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "heading": "Anomalous results and reliability",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "anomalous result",
+          "statement": "A result that does not fit the pattern of the other results: it is far from its repeats, or off the trend.",
+          "plain": "The odd one out in your results."
+        },
+        {
+          "type": "text",
+          "text": "To find an [[anomalous-result|anomalous result]], compare each repeat with the others for the same value. Then compare each value with the trend: on a graph, an anomalous point lies well off the [[line-of-best-fit|line of best fit]]. It need not be the largest or smallest number."
+        },
+        {
+          "type": "text",
+          "text": "Then deal with it: mark it in the table, repeat that test if you can, and leave it out when you calculate the [[mean|mean]]. Don't change or rub out the value. Suggest a cause if you can, such as a step done differently."
+        },
+        {
+          "type": "example",
+          "id": "ex-celery-anomaly",
+          "question": "A student stands celery stalks with 0, 2, 4 or 6 leaves left on in red dye for 30 minutes, three stalks for each number of leaves. She then measures how far the dye has risen up each stalk, in mm. $\\begin{array}{|c|c|c|c|} \\hline \\text{number of leaves} & \\text{stalk 1 / mm} & \\text{stalk 2 / mm} & \\text{stalk 3 / mm} \\\\ \\hline 0 & 12 & 14 & 13 \\\\ 2 & 31 & 28 & 30 \\\\ 4 & 47 & 19 & 45 \\\\ 6 & 62 & 66 & 64 \\\\ \\hline \\end{array}$ Identify the anomalous result, suggest a cause, and state what she should do about it. [3]",
+          "steps": [
+            "Compare the repeats in each row. In the row for 4 leaves, 19 mm is far below 47 and 45 mm.",
+            "Compare it with the trend too: 19 mm is even lower than every stalk with 2 leaves, though more leaves should mean further.",
+            "Suggest a cause in that one stalk: something that slowed water movement in its xylem.",
+            "Say what to do: repeat with a new stalk, and leave 19 mm out of the mean, so the mean for 4 leaves is $(47 + 45) \\div 2 = 46\\ \\text{mm}$."
+          ],
+          "answer": "The anomalous result is 19 mm, for one stalk with 4 leaves, because it is much lower than its repeats. An air bubble may have blocked the xylem in that stalk when it was cut. She should repeat that test with a new stalk and leave 19 mm out of the mean.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "19 mm (4 leaves) is anomalous; cause such as an air bubble blocking the xylem; repeat it and leave it out of the mean",
+            "requires": [
+              "19",
+              [
+                "much lower than its repeats",
+                "lower than its repeats",
+                "far below"
+              ],
+              [
+                "air bubble",
+                "blocked",
+                "damaged"
+              ],
+              "repeat",
+              [
+                "leave 19 mm out of the mean",
+                "leave it out of the mean",
+                "out of the mean"
+              ]
+            ],
+            "forbids": [
+              "include it in the mean",
+              "change it"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cress-anomaly",
+          "prompt": "A student keeps dishes of 50 cress seeds at five temperatures and records the percentage that germinate in 3 days: 5 °C, 14%; 10 °C, 34%; 15 °C, 22%; 20 °C, 68%; 25 °C, 86%. Which result is anomalous?",
+          "hint": "Describe the overall trend first, then look for the value that breaks it.",
+          "options": [
+            {
+              "text": "the result at 15 °C",
+              "correct": true
+            },
+            {
+              "text": "the result at 5 °C",
+              "correct": false
+            },
+            {
+              "text": "the result at 25 °C",
+              "correct": false
+            },
+            {
+              "text": "the result at 20 °C",
+              "correct": false
+            }
+          ],
+          "explain": "Germination rises with temperature at every step except 15 °C, where 22% is lower than at 10 °C; the trend from 34% to 68% suggests about 50% there. 5 °C and 25 °C are just the lowest and highest values. 20 °C only looks like a big jump because the 15 °C value is too low.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the result at 15 °C"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Results are reliable when repeats or [[replicate|replicates]] give similar values. More repeats make results more [[reliability|reliable]] and make an anomaly easier to spot, but they don't make any one reading more accurate."
+        },
+        {
+          "type": "text",
+          "text": "Compare differences with the spread of the repeats. If two means differ by less than the repeats vary, the data don't show a real difference."
+        },
+        {
+          "type": "check",
+          "id": "check-repeat-spread",
+          "prompt": "Two students each time how long amylase takes to digest a starch suspension, three times. Ana gets 64 s, 66 s and 65 s. Ben gets 52 s, 79 s and 64 s. Both means are 65 s. Whose results are more reliable?",
+          "hint": "Compare how much each student's three readings vary.",
+          "options": [
+            {
+              "text": "Ana's, because her repeats are close together",
+              "correct": true
+            },
+            {
+              "text": "both, because their means are the same",
+              "correct": false
+            },
+            {
+              "text": "Ben's, because his repeats cover a wider range",
+              "correct": false
+            }
+          ],
+          "explain": "Ana's readings are within 2 s of each other, so another repeat would probably agree. Ben's spread over 27 s, so his mean could change a lot with one more reading. Equal means don't show equal reliability.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Ana's, because her repeats are close together"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluating a method: controls, errors and improvements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To evaluate a method, ask four questions. Was every [[control-variable|control variable]] kept the same? Did the control experiment work? Were there enough repeats, and enough values over a wide enough range? Was each measurement easy to make precisely?"
+        },
+        {
+          "type": "text",
+          "text": "A [[control-experiment|control experiment]] is the test with the factor being tested taken away. It must differ from the test in that one way only. If the control changes too, the factor caused only the difference between the test and the control."
+        },
+        {
+          "type": "check",
+          "id": "check-juice-control",
+          "prompt": "The pectinase student also left apple pulp with boiled pectinase at 40 °C. It gave $5\\ \\text{cm}^3$ of juice in 10 minutes. Read from the graph the volume at 40 °C, and use it to find how much juice active pectinase released beyond what the pulp released anyway, in cm³.",
+          "hint": "Read the test result at 40 °C, then decide what the control's volume tells you.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0.5
+          },
+          "explain": "The graph gives $21\\ \\text{cm}^3$ at 40 °C, and the control shows $5\\ \\text{cm}^3$ drips out with no active enzyme, so pectinase released $21 - 5 = 16\\ \\text{cm}^3$; 15.5 to 16.5 (half a small square either way) is accepted. Giving 21 ignores the control.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "21-5",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        },
+        {
+          "type": "definition",
+          "term": "source of error",
+          "statement": "A specific feature of the method or apparatus that makes the results less accurate or less reliable.",
+          "plain": "A particular step or piece of kit that could have made the results wrong."
+        },
+        {
+          "type": "text",
+          "text": "Name a [[source-of-error|source of error]] in this method, then pair it with an improvement that removes it. Common pairs:"
+        },
+        {
+          "type": "text",
+          "text": "1. An end-point that is hard to judge, such as a colour fading slowly: compare with a colour standard, a tube showing the end-point colour."
+        },
+        {
+          "type": "text",
+          "text": "2. Something hard to count or measure, such as bubbles of different sizes: collect the gas in a gas syringe and read its volume."
+        },
+        {
+          "type": "text",
+          "text": "3. A variable that drifted, such as the temperature of a beaker of hot water: use a thermostatically controlled water bath."
+        },
+        {
+          "type": "text",
+          "text": "4. Tubes started together but read one after another: use a staggered start, so every tube runs for the same time."
+        },
+        {
+          "type": "text",
+          "text": "5. Each test done once: do three repeats and calculate a mean. Values too far apart to find a peak: add values in the gap, such as every 2 °C between 40 °C and 60 °C."
+        },
+        {
+          "type": "example",
+          "id": "ex-starch-agar-errors",
+          "question": "A student investigates how amylase concentration affects starch digestion. She cuts a well in a dish of starch agar for each concentration and adds 3 drops of amylase solution to each well from a dropping pipette. She leaves the dishes on a windowsill for a day, then floods them with iodine solution. Each well is surrounded by a clear area where the starch has gone, and she measures one diameter of each with a ruler. Identify three sources of error and suggest an improvement for each. [6]",
+          "steps": [
+            "Go through the method step by step, asking what could differ between wells apart from the amylase concentration.",
+            "Adding: drops from a dropping pipette vary in size, so the volume of amylase varies.",
+            "Leaving: the temperature on a windowsill changes, and temperature affects how fast amylase works.",
+            "Measuring: a clear area may not be a perfect circle, so one diameter may not represent it.",
+            "Pair each error with a change that removes it, naming the apparatus."
+          ],
+          "answer": "The drops from a dropping pipette vary in size, so each well may get a different volume of amylase: use a syringe to add the same volume to each well. The temperature on a windowsill changes during the day: keep the dishes in an incubator at a set temperature. The clear area may not be a perfect circle, so one diameter may not represent it: measure two diameters at right angles and find their mean.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pipette drops vary, use a syringe; windowsill temperature changes, use an incubator; clear area not circular, measure two diameters at right angles and find the mean",
+            "requires": [
+              "dropping pipette",
+              "syringe",
+              [
+                "temperature on a windowsill changes",
+                "windowsill"
+              ],
+              [
+                "incubator",
+                "thermostatically controlled"
+              ],
+              [
+                "not be a perfect circle",
+                "not circular"
+              ],
+              [
+                "two diameters",
+                "diameters at right angles"
+              ]
+            ],
+            "forbids": [
+              "human error",
+              "more careful"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crystal-improvement",
+          "prompt": "A student drops a crystal of purple potassium permanganate into beakers of water at four temperatures and times how long the colour takes to reach the edge. The crystals she picks from the jar are different sizes. Which improvement deals with this source of error?",
+          "hint": "Match each option to the problem it would fix.",
+          "options": [
+            {
+              "text": "add the same volume of permanganate solution with a syringe",
+              "correct": true
+            },
+            {
+              "text": "repeat at each temperature and calculate a mean time",
+              "correct": false
+            },
+            {
+              "text": "test more temperatures between the lowest and highest",
+              "correct": false
+            },
+            {
+              "text": "time with a stop-clock that reads to 0.01 s",
+              "correct": false
+            }
+          ],
+          "explain": "A bigger crystal releases more dye, so the colour can spread faster whatever the temperature. The same volume of solution gives every beaker the same amount of dye. A mean of repeats still uses crystals of different sizes, and more temperatures or a finer stop-clock don't touch the size problem.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add the same volume of permanganate solution with a syringe"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-juice-premix",
+          "prompt": "The pectinase student mixed the enzyme and apple pulp at 20 °C, then put each beaker straight into its water bath and started timing. Use the graph. How would this affect the volume recorded at 70 °C?",
+          "hint": "Think about the temperatures the pulp passes through on its way to 70 °C.",
+          "options": [
+            {
+              "text": "higher, because the pectinase worked faster while the pulp was still cooler",
+              "correct": true
+            },
+            {
+              "text": "lower, because the pectinase worked more slowly while the pulp was still cooler",
+              "correct": false
+            },
+            {
+              "text": "no different, because every beaker was mixed at the same temperature",
+              "correct": false
+            }
+          ],
+          "explain": "On its way from 20 °C to 70 °C, the pulp passes temperatures where the graph shows more juice than the $6\\ \\text{cm}^3$ at 70 °C, so the reading is too high. \"More slowly while cooler\" holds only below the 50 °C peak. Mixing all beakers alike doesn't help: each changes temperature by a different amount. Improvement: warm the enzyme and pulp separately in the bath first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "higher, because the pectinase worked faster while the pulp was still cooler"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Describe results: give the trend (as the independent variable increases, the dependent variable increases or decreases), describe each part separately where the pattern changes, and quote values with units. When the dependent variable is the time to reach an end-point, a shorter time means a faster rate.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Conclusion: the relationship between the independent and dependent variables, supported by data and, if asked, explained with biology. Conclude only within the range tested; a peak lies somewhere between the values tested either side of the highest result.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Anomalous result: one far from its repeats or off the trend, not necessarily the largest or smallest. Mark it, repeat that test if possible, and leave it out of the mean.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Results are reliable when repeats or replicates are close together. Repeats make results more reliable and reveal anomalies; they don't make one reading more accurate. Means that differ by less than the repeats vary don't show a real difference.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A control experiment differs from the test only in lacking the factor being tested. If the control also changes, the factor's effect is the difference between the test and the control.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Source of error: a specific step or piece of apparatus (drops of different sizes, a drifting temperature, an end-point hard to judge). Pair each with a specific improvement that removes it (a syringe, a thermostatically controlled water bath, a colour standard).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Explaining the results when the question only says \"describe\", or describing them with no numbers. Give the trend, then quote values with their units.",
+    "Calling the highest value you tested the optimum. The optimum lies somewhere between the tested values either side of the highest result.",
+    "Picking the largest or smallest value as the anomalous result. Look for the value that breaks the pattern of its repeats or the trend, wherever it lies.",
+    "Saying repeats make results more accurate. Repeats make them more reliable and help you spot anomalous results.",
+    "Giving \"human error\" as a source of error, or \"be more careful\" as an improvement. Name the step that went wrong and a specific change, such as a syringe instead of a dropping pipette."
+  ],
+  "examTips": [
+    "\"Describe\" results: state the trend and quote at least two values with units. Don't explain unless the question also says \"explain\".",
+    "\"State a conclusion\": write the relationship between the two variables in the question, such as \"the more leaves, the further the dye rose\", not a list of results.",
+    "To identify sources of error and suggest improvements, write them as pairs: each improvement fixes the error beside it and names the apparatus or value, such as \"an incubator at 30 °C\"."
+  ],
+  "readingMinutes": 25
+}
