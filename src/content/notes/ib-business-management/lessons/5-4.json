@@ -15,7 +15,7 @@
       ]
     },
     {
-      "text": "Calculate the break-even quantity, rounding up to whole units, and the profit or loss at any output.",
+      "text": "Calculate the break-even quantity, the fewest whole units that avoid a loss, and the profit or loss at any output.",
       "bullets": [
         "5.5.2"
       ]
@@ -336,7 +336,7 @@
         {
           "type": "definition",
           "term": "break-even quantity",
-          "statement": "The level of output and sales at which [[total-revenue|total revenue]] equals total cost, so the business makes neither a profit nor a loss; it equals [[fixed-cost|fixed costs]] divided by [[contribution-per-unit|contribution per unit]].",
+          "statement": "The level of output and sales at which [[total-revenue|total revenue]] equals total cost, so the business makes neither a profit nor a loss; it equals [[fixed-cost|fixed costs]] divided by [[contribution-per-unit|contribution per unit]], which must be positive (price above variable cost per unit), and it can be a fraction of a unit.",
           "plain": "How many units you must sell to cover all your costs."
         },
         {
@@ -346,7 +346,7 @@
         {
           "type": "formula",
           "tag": "learn",
-          "tex": "\\begin{gathered}\\text{break-even quantity} = \\dfrac{\\text{fixed costs}}{\\text{contribution per unit}} = \\dfrac{\\text{FC}}{P - \\text{AVC}} \\\\ \\text{round up to a whole unit when the answer is a number of units to sell} \\\\ \\text{break-even revenue} = \\text{break-even quantity} \\times P\\end{gathered}"
+          "tex": "\\begin{gathered}\\text{break-even quantity} = \\dfrac{\\text{fixed costs}}{\\text{contribution per unit}} = \\dfrac{\\text{FC}}{P - \\text{AVC}} \\\\ \\text{needs } P > \\text{AVC}\\text{; if it is a fraction, round up for the fewest whole units that avoid a loss (they make a small profit)} \\\\ \\text{break-even revenue} = \\text{break-even quantity} \\times P\\end{gathered}"
         },
         {
           "type": "text",
@@ -359,13 +359,13 @@
         {
           "type": "example",
           "id": "ex-beq-round-up",
-          "question": "Harlow Print Studio sells framed posters for $\\$35$ each. Each poster's print, frame and packaging cost $\\$14.50$. Harlow's fixed costs are $\\$4{,}250$ a month. Calculate Harlow's monthly break-even quantity (show all your working). [2]",
+          "question": "Harlow Print Studio sells framed posters for $\\$35$ each. Each poster's print, frame and packaging cost $\\$14.50$. Harlow's fixed costs are $\\$4{,}250$ a month. Calculate the fewest posters Harlow must sell each month to avoid making a loss (show all your working). [2]",
           "steps": [
             "Contribution per unit: $\\$35 - \\$14.50 = \\$20.50$.",
-            "Break-even quantity: $\\dfrac{4250}{20.50} = 207.3\\ldots$ posters.",
-            "Round up: 207 posters contribute $207 \\times 20.50 = 4243.50$ dollars, short of the fixed costs, so Harlow needs 208."
+            "Break-even quantity: $\\dfrac{4250}{20.50} = 207.3\\ldots$ posters, the exact output where profit is zero.",
+            "Harlow sells whole posters. 207 posters contribute $207 \\times 20.50 = 4243.50$ dollars, a loss of 6.50 dollars; 208 contribute $208 \\times 20.50 = 4264$ dollars, a profit of 14 dollars. So round up: Harlow needs 208."
           ],
-          "answer": "$\\text{Break-even quantity} = 208\\text{ posters}$",
+          "answer": "$\\text{Fewest posters to avoid a loss} = 208$",
           "video": null,
           "verify": {
             "kind": "exact",
@@ -420,16 +420,17 @@
         {
           "type": "example",
           "id": "ex-margin-of-safety",
-          "question": "Harlow Print Studio forecasts sales of 260 posters a month. Using the break-even quantity above, calculate Harlow's margin of safety in posters. [2]",
+          "question": "Harlow Print Studio forecasts sales of 260 posters a month. Using the break-even quantity above, calculate Harlow's margin of safety in posters, to 1 decimal place. [2]",
           "steps": [
-            "Margin of safety = forecast output − break-even quantity $= 260 - 208$.",
-            "So Harlow could sell 52 fewer posters than forecast before it makes a loss. In revenue that is $52 \\times 35 = 1820$ dollars."
+            "Margin of safety = forecast output − break-even quantity $= 260 - 207.3\\ldots = 52.7$ posters (to 1 d.p.).",
+            "In whole posters, sales could fall by 52, to 208, before Harlow makes a loss. In revenue the margin is about $52.7 \\times 35 \\approx 1844$ dollars."
           ],
-          "answer": "$\\text{Margin of safety} = 52\\text{ posters}$",
+          "answer": "$\\text{Margin of safety} \\approx 52.7\\text{ posters}$",
           "video": null,
           "verify": {
-            "kind": "exact",
-            "truth": "260 - ceiling(4250/(35 - Rational(1450,100)))"
+            "kind": "rounded",
+            "truth": "260 - 4250/(35 - Rational(1450,100))",
+            "dp": 1
           }
         },
         {
@@ -485,13 +486,13 @@
         {
           "type": "check",
           "id": "check-beq-cost-list",
-          "prompt": "Using the table, calculate Bramble's monthly break-even quantity, in grooms. $\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Price per groom} & 45 \\\\ \\text{Salon rent, per month} & 1{,}150 \\\\ \\text{Shampoo and conditioner, per groom} & 5.50 \\\\ \\text{Insurance, per month} & 210 \\\\ \\text{Towel laundry, per groom} & 3.50 \\\\ \\text{Booking software, per month} & 90 \\end{array}$",
+          "prompt": "Using the table, calculate the fewest grooms Bramble must do each month to avoid a loss. $\\begin{array}{l|r} \\text{Item} & \\text{Amount (\\$)} \\\\ \\hline \\text{Price per groom} & 45 \\\\ \\text{Salon rent, per month} & 1{,}150 \\\\ \\text{Shampoo and conditioner, per groom} & 5.50 \\\\ \\text{Insurance, per month} & 210 \\\\ \\text{Towel laundry, per groom} & 3.50 \\\\ \\text{Booking software, per month} & 90 \\end{array}$",
           "hint": "Sort each cost into fixed or variable by how it is charged, then apply the break-even formula. Think about rounding.",
           "answer": {
             "value": 41,
             "tolerance": 0
           },
-          "explain": "Fixed costs $= 1150 + 210 + 90 = 1450$ dollars a month; variable cost $= 5.50 + 3.50 = 9$ dollars per groom, so contribution $= 45 - 9 = 36$ dollars and $1450 \\div 36 = 40.3$, which rounds up to 41 grooms. 40 grooms would leave a loss of 10 dollars. Leaving out the towel laundry gives 37, and dividing by the price gives 33.",
+          "explain": "Fixed costs $= 1150 + 210 + 90 = 1450$ dollars a month; variable cost $= 5.50 + 3.50 = 9$ dollars per groom, so contribution $= 45 - 9 = 36$ dollars and the break-even quantity is $1450 \\div 36 = 40.3$ grooms. Bramble can only do whole grooms, so it needs 41. 40 grooms would leave a loss of 10 dollars. Leaving out the towel laundry gives 37, and dividing by the price gives 33.",
           "verify": {
             "kind": "numeric",
             "truth": "ceiling((1150 + 210 + 90)/(45 - (Rational(550,100) + Rational(350,100))))",
@@ -567,7 +568,7 @@
         {
           "type": "formula",
           "tag": "learn",
-          "tex": "\\begin{gathered}\\text{target profit output} = \\dfrac{\\text{FC} + \\text{target profit}}{P - \\text{AVC}} \\\\ \\text{round up to a whole unit; with a target profit of zero it is the break-even quantity}\\end{gathered}"
+          "tex": "\\begin{gathered}\\text{target profit output} = \\dfrac{\\text{FC} + \\text{target profit}}{P - \\text{AVC}} \\\\ \\text{if it is a fraction, round up for the fewest whole units that reach the target; with a target profit of zero it is the break-even quantity}\\end{gathered}"
         },
         {
           "type": "text",
@@ -828,7 +829,7 @@
           "type": "formula",
           "tag": "learn",
           "cheatSheet": true,
-          "tex": "\\begin{gathered}\\text{break-even quantity} = \\dfrac{\\text{FC}}{P - \\text{AVC}} \\\\ \\text{FC: fixed costs; } P\\text{: price per unit; AVC: variable cost per unit; round up to a whole unit}\\end{gathered}"
+          "tex": "\\begin{gathered}\\text{break-even quantity} = \\dfrac{\\text{FC}}{P - \\text{AVC}} \\\\ \\text{FC: fixed costs; } P\\text{: price per unit; AVC: variable cost per unit; needs } P > \\text{AVC} \\\\ \\text{a fraction is the exact zero-profit output; round up for the fewest whole units that avoid a loss}\\end{gathered}"
         },
         {
           "type": "formula",
@@ -840,7 +841,7 @@
           "type": "formula",
           "tag": "learn",
           "cheatSheet": true,
-          "tex": "\\begin{gathered}\\text{target profit output} = \\dfrac{\\text{FC} + \\text{target profit}}{P - \\text{AVC}} \\text{ (round up)}, \\quad \\text{target price} = \\dfrac{\\text{FC} + \\text{target profit}}{Q} + \\text{AVC} \\\\ Q\\text{: expected output; FC: fixed costs; } P\\text{: price; AVC: variable cost per unit}\\end{gathered}"
+          "tex": "\\begin{gathered}\\text{target profit output} = \\dfrac{\\text{FC} + \\text{target profit}}{P - \\text{AVC}} \\text{ (round up for whole units)}, \\quad \\text{target price} = \\dfrac{\\text{FC} + \\text{target profit}}{Q} + \\text{AVC} \\\\ Q\\text{: expected output; FC: fixed costs; } P\\text{: price; AVC: variable cost per unit}\\end{gathered}"
         },
         {
           "type": "formula",
@@ -859,7 +860,7 @@
   ],
   "mistakes": [
     "Putting a dollar sign on a break-even quantity, or on a margin of safety given in units. These are numbers of units (posters, meals).",
-    "Rounding the break-even quantity or target profit output down. At 207 posters Harlow still makes a small loss, so round 207.3 up to 208.",
+    "Rounding down when the question asks how many units must be sold. Harlow's break-even quantity is 207.3 posters, but 207 posters still make a small loss, so it must sell 208 (a profit of 14 dollars).",
     "Leaving a per-unit cost out of the variable cost: packaging, a card fee or a donation per item all count.",
     "Giving the forecast as the margin of safety. Subtract the break-even quantity from the forecast output.",
     "Answering \"construct a break-even chart\" with a table of figures. A table alone earns no marks."
@@ -869,5 +870,5 @@
     "\"Construct\" a break-even chart [4] on Paper 2: marks go to both axes labelled (costs and revenue; output in units), accurate, labelled TC and TR lines, and the break-even point labelled where they cross. A chart not drawn to scale or with a ruler is capped at 2 marks.",
     "\"Discuss\" [10] (section B of Paper 1 or 2): give the margin of safety as a share of the forecast, question where the forecast came from, and end with a judgement. Technique: {{lesson:7.1}}."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

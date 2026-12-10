@@ -18,8 +18,9 @@ type Result = { ok: boolean; picked?: number; invalid?: boolean } | null;
 const SUPERSCRIPT: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+" };
 
 /**
- * Plain numbers, a Unicode minus, a simple fraction like 1/2 or −3/4, or standard form: 1.5e24, 1.5E-3, 1.5×10^24,
- * 1.5 x 10^-34, 1.5*10^(−3), 3×10²⁴ or 10^5. Null when it is none of these.
+ * Plain numbers, a Unicode minus, thousands grouped with commas (10,400 or 1,234.5: notes print money that way), a
+ * simple fraction like 1/2 or −3/4, or standard form: 1.5e24, 1.5E-3, 1.5×10^24, 1.5 x 10^-34, 1.5*10^(−3), 3×10²⁴ or
+ * 10^5. Null when it is none of these; a comma that isn't a thousands separator (2,5 or 12,34) is refused, not guessed.
  */
 export function parseNumeric(raw: string): number | null {
   const text = raw
@@ -29,6 +30,7 @@ export function parseNumeric(raw: string): number | null {
     .replace(/\s+/g, "");
   const decimal = "[+-]?(?:\\d+\\.?\\d*|\\.\\d+)";
   if (new RegExp(`^${decimal}$`).test(text)) return Number(text);
+  if (/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(text)) return Number(text.replace(/,/g, ""));
   const eNotation = new RegExp(`^${decimal}[eE][+-]?\\d+$`);
   if (eNotation.test(text)) return finite(Number(text));
   const tenPower = new RegExp(`^(?:(${decimal})[×xX*·])?10\\^\\{?\\(?([+-]?\\d+)\\)?\\}?$`).exec(text);
@@ -138,7 +140,7 @@ export function CheckQuestion({ id, prompt, hint, options, answer, explain }: Pr
       )}
       <div data-testid="check-feedback" aria-live="polite" className={`${styles.fb} ${result ? (result.ok ? styles.fbOk : styles.fbNo) : ""}`}>
         {result?.invalid ? (
-          <b>Enter a number, like 2.5, −3, 1/2 or 3.2e-5.</b>
+          <b>Enter a number, like 2.5, −3, 10,400, 1/2 or 3.2e-5.</b>
         ) : result ? (
           <>
             <b>{result.ok ? "Correct." : "Not quite."}</b> {explain}
