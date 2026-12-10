@@ -88,7 +88,7 @@ export function LessonPage({ course, lesson }: { course: Course; lesson: Lesson 
           <header className={styles.lHead}>
             <div className={styles.crumbs}>
               <Link href={`/revision-notes/${course.slug}`}>{`${course.name} notes`}</Link>
-              {topic ? <> › <Link href={topicPath(course, topic.n)}>{topic.n} {topic.name}</Link></> : null}
+              {topic ? <> › <Link href={topicPath(course, topic.n)}>{topic.label ?? topic.n} {topic.name}</Link></> : null}
             </div>
             <div className={styles.lBadges}>
               {isExtension(course, lesson.level) ? (

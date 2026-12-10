@@ -131,7 +131,7 @@ export function CourseHomeView({ name, base, crumbs, guide, topics, items }: { n
         <span className={styles.lbl}>Cheat sheets</span>
         <Link className={styles.sheetMain} href={`${base}/cheat-sheet`}>Whole course</Link>
         {topics.map((topic) => (
-          <Link key={topic.n} href={topic.cheatSheetHref}>{topic.n} {topic.name}</Link>
+          <Link key={topic.n} href={topic.cheatSheetHref}>{topic.label ?? topic.n} {topic.name}</Link>
         ))}
         <Link href={`${base}/glossary`}>Glossary</Link>
         <Link href={`${base}/command-terms`}>Command terms</Link>

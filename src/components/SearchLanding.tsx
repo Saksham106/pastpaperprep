@@ -77,7 +77,7 @@ function assessmentGroups(papers: AssessmentPaper[]) {
     }));
 }
 
-export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, businessManagementNotesHref, mathsAiNotesHref, igcseChemistryNotesHref, igcseBiologyNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; igcseChemistryNotesHref?: string; igcseBiologyNotesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; businessManagementNotesHref?: string; mathsAiNotesHref?: string }) {
+export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, businessManagementNotesHref, mathsAiNotesHref, igcseChemistryNotesHref, igcseBiologyNotesHref, igcseCoordinatedSciencesNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; igcseChemistryNotesHref?: string; igcseBiologyNotesHref?: string; igcseCoordinatedSciencesNotesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; businessManagementNotesHref?: string; mathsAiNotesHref?: string }) {
   const banks = getCatalogBanksForDisplay().filter((bank) => bank.qualification === qualification);
   const path = qualificationInfo(qualification).hubPath;
   const updated = lastUpdated(banks.flatMap((bank) => [`/banks/${bank.slug}`, `/past-papers/${subjectSlugForBank(bank.slug)}`]));
@@ -133,6 +133,7 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IGCSE Physics 0625 course notes</Link> with worked examples and checks for every topic.</p> : null}
           {igcseChemistryNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseChemistryNotesHref}>Notes: IGCSE Chemistry 0620 course notes</Link> with worked examples, equations and checks for every topic.</p> : null}
           {igcseBiologyNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseBiologyNotesHref}>Notes: IGCSE Biology 0610 course notes</Link> with diagrams, worked examples and checks for every topic.</p> : null}
+          {igcseCoordinatedSciencesNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseCoordinatedSciencesNotesHref}>Notes: IGCSE Co-ordinated Sciences 0654 course notes</Link> covering biology, chemistry and physics for the double award.</p> : null}
           <p>Need complete papers rather than a topic set? Compare the <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-free-igcse-past-paper-websites">best free IGCSE past-paper websites</Link> by exam board, subject and access.</p>
         </section>
       )}
