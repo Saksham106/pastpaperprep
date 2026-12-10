@@ -3,11 +3,12 @@ import aaItems from "@/data/aa-official-subtopics/items.json";
 import official0625 from "@/data/igcse-physics-0625-official-2026.json";
 import type { BankSlug } from "@/lib/banks";
 import { COURSES } from "@/lib/course-notes/course";
-import { itemPracticeLabels, subtopicPracticeFile } from "@/lib/course-notes/subtopic-practice";
+import { itemPracticeLabels } from "@/lib/course-notes/subtopic-practice";
 import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import { earlierOnlyLabels } from "@/lib/earlier-syllabus";
 import { loadBankQuestions } from "@/lib/question-loader";
 import { readCorpusJson } from "@/lib/corpus-json";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 type Raw = { id: string; subject?: string; course?: string; courseEra?: string; primaryTopicId?: string };
@@ -17,6 +18,18 @@ const rawRows = (path: string) => {
 };
 
 const { aa, physics0625, labels } = CURRENT_SYLLABUS_TAG_FILES;
+
+const readJson = (path: string) => JSON.parse(readFileSync(join(process.cwd(), path), "utf8"));
+type Topics = { label?: string; name?: string; era?: string; sections?: { label: string }[]; subtopics?: { name: string }[] }[];
+/** A label's topic in the current guide: the CS 2027 taxonomy, the Physics taxonomy, or the Economics guide unit. Not the bank's majority topic, which can be an earlier-syllabus one. */
+const currentTopicOf: Record<string, (label: string) => string | undefined> = (() => {
+  const cs = new Map((readJson("src/data/ib-computer-science-taxonomy.json").topics as Topics).filter((topic) => topic.era === "2027").flatMap((topic) => topic.sections!.map((section) => [section.label, topic.label!] as const)));
+  const physics = new Map((readJson("src/data/ib-physics-taxonomy.json").normalized_topics as Topics).flatMap((topic) => topic.subtopics!.map((sub) => [sub.name, topic.name!] as const)));
+  const units: Record<number, string> = { 2: "Microeconomics", 3: "Macroeconomics", 4: "Global economy" };
+  const economics = COURSES.find((entry) => entry.slug === "ib-economics")!;
+  const econ = new Map(economics.items.items.flatMap((entry) => itemPracticeLabels(entry).map((label) => [label, units[entry.topic]] as const)));
+  return { "ib-computer-science": (label) => cs.get(label), "ib-physics": (label) => physics.get(label), "ib-economics": (label) => econ.get(label) };
+})();
 
 describe("AA older-syllabus item tags", () => {
   const order = new Map(aaItems.items.map((item, index) => [item.item, index]));
@@ -94,7 +107,7 @@ describe("IB Physics, Economics and Computer Science label tags", () => {
     "ib-computer-science-sl": "ib-computer-science", "ib-computer-science-hl": "ib-computer-science",
   };
 
-  it("adds lesson practice labels (SL banks: SL lessons' labels only) with their bank topics", () => {
+  it("adds lesson practice labels (SL banks: SL lessons' labels only) with their current-guide topics", () => {
     expect(labels.rows.length).toBeGreaterThan(0);
     const seen = new Set<string>();
     for (const row of labels.rows as { bank: string; id: string; labels: string[]; topics: string[] }[]) {
@@ -107,8 +120,9 @@ describe("IB Physics, Economics and Computer Science label tags", () => {
       const allowed = new Set(course!.items.items.filter((entry) => !sl || entry.level === course!.levels.base).flatMap(itemPracticeLabels));
       expect(row.labels.length, key).toBeGreaterThan(0);
       for (const label of row.labels) expect(allowed.has(label), `${key} ${label}`).toBe(true);
-      const parents = subtopicPracticeFile(course!).parents;
-      expect(row.topics, key).toEqual([...new Set(row.labels.map((label) => parents[label]))]);
+      const topics = row.labels.map(currentTopicOf[course!.slug]);
+      for (const [index, topic] of topics.entries()) expect(topic, `${key} ${row.labels[index]}`).toBeTruthy();
+      expect(row.topics, key).toEqual([...new Set(topics)]);
     }
   });
 

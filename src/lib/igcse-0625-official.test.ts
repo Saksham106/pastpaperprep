@@ -112,8 +112,9 @@ describe("0625 official 2026 student map", () => {
       const expected = source.filter((raw) => project0625Sections(raw).visibleTitles.includes(section.title)).map((raw) => raw.id).sort();
       expect(filterQuestions([...questions], { subtopics: [section.title] }).map((question) => question.id).sort()).toEqual(expected);
     }
-    // 1,309 before the 2026-12-09 current-syllabus tags; the rest test dropped content (logic gates, thermometer design).
-    expect(filterQuestions([...questions], { topics: ["Earlier syllabus topics"] })).toHaveLength(85);
+    // 1,309 before the 2026-12-09 current-syllabus tags; the rest test dropped content (logic gates, thermometer design,
+    // and since the 2026-12-10 marks review the micrometer screw gauge).
+    expect(filterQuestions([...questions], { topics: ["Earlier syllabus topics"] })).toHaveLength(104);
     expect(filterQuestions([...questions], { topics: ["Experimental skills and investigations"] })).toHaveLength(424);
     expect(filterQuestions([...questions], { subtopics: ["Current syllabus section not yet mapped"] })).toHaveLength(0);
     const olderId = source.find((raw) => raw.courseEra === "2020_2022" && project0625Sections(raw).historical && official.topics.some((topic) => topic.title === raw.primaryTopic))!.id;
