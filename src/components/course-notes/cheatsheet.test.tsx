@@ -178,13 +178,27 @@ describe("CheatSheet", () => {
     expect(track).toHaveBeenCalledWith("notes_cheatsheet_test", { topic: "calculus", level: "HL", action: "start" });
     const hidden = screen.getAllByRole("button", { name: "Hidden answer, press to reveal" });
     expect(hidden.length).toBeGreaterThanOrEqual(3);
+    // The blur hides the answer from everyone: its text and MathML are out of the accessibility tree until revealed.
+    expect(hidden.every((el) => el.querySelector("[data-answer]")!.getAttribute("aria-hidden") === "true")).toBe(true);
     await userEvent.click(hidden[0]);
     expect(hidden[0].hasAttribute("data-shown")).toBe(true);
     expect(hidden[0].getAttribute("role")).toBeNull();
+    expect(hidden[0].querySelector("[data-answer]")!.hasAttribute("aria-hidden")).toBe(false);
+    // Enter and Space reveal without dropping keyboard focus on the page.
     hidden[1].focus();
     await userEvent.keyboard("{Enter}");
     expect(hidden[1].hasAttribute("data-shown")).toBe(true);
-    expect(screen.getByRole("status").textContent).toMatch(/Recalled 2 of \d+/);
+    expect(document.activeElement).toBe(hidden[1]);
+    expect(hidden[1].getAttribute("tabindex")).toBe("-1");
+    hidden[2].focus();
+    await userEvent.keyboard(" ");
+    expect(hidden[2].hasAttribute("data-shown")).toBe(true);
+    expect(document.activeElement).toBe(hidden[2]);
+    expect(screen.getByRole("status").textContent).toMatch(/Recalled 3 of \d+/);
+    // Leaving Test me puts the answers back in plain reading order.
+    await userEvent.click(screen.getByRole("button", { name: "Read" }));
+    expect(document.querySelectorAll('[data-answer][aria-hidden]').length).toBe(0);
+    await userEvent.click(screen.getByRole("button", { name: "Test me" }));
 
     const got = panel.querySelector("[data-got]") as HTMLButtonElement;
     await userEvent.click(got);
@@ -200,6 +214,18 @@ describe("CheatSheet", () => {
     expect(document.querySelector("[data-quick]")).toBeNull();
     expect(document.querySelector('[data-block="5.2"]')!.textContent).toContain("Forgetting to check the second derivative.");
     rects.mockRestore();
+  });
+
+  it("prints Test me like Read, and keeps text on the page in the page's own ink", () => {
+    const css = readFileSync(join(process.cwd(), "src/components/course-notes/cheatsheet.module.css"), "utf8");
+    const print = css.slice(css.indexOf("@media print"));
+    // On screen `.sheet[data-test] .quick` shows the quiz; the print rule must be at least as specific to win.
+    expect(print).toMatch(/\.sheet\[data-test\] \.quick, \.sheet\[data-test\] \.got \{ display: none; \}/);
+    expect(print).toMatch(/\.fx\[data-table\] :global\(\.katex\) \{ font-size:/);
+    // Topic headings and the footer sit on the page (dark in dark mode), not on the paper panels.
+    expect(css).toMatch(/\.page \{[^}]*--page-ink: var\(--ink\)/);
+    expect(css).toMatch(/\.topicH \{[^}]*color: var\(--page-ink/);
+    expect(print).toMatch(/\.topicH \{ color: #191917; \}/);
   });
 
   it("Save as PDF prints and tracks the topic and level", async () => {

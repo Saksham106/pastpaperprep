@@ -1,5 +1,6 @@
 /* Cheat sheet: one panel per lesson (docs/superpowers/mockups/cheat-sheets, option C). The sheet is paper: fixed light colours. */
-.page { padding: 22px 0 50px; }
+/* The page's own (theme-aware) ink, kept before .sheet fixes paper colours: topic headings and the footer sit on the page, not on paper. */
+.page { padding: 22px 0 50px; --page-ink: var(--ink); --page-muted: var(--muted); }
 .tools { max-width: 1120px; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .crumbs { width: 100%; font-size: 13px; color: var(--muted); }
 .crumbs a { color: var(--muted); text-decoration: none; }
@@ -30,7 +31,7 @@
 .cols { columns: 2 420px; column-gap: 18px; }
 .group { content-visibility: auto; contain-intrinsic-block-size: auto calc(var(--entries, 6) * 96px + 70px); }
 .topic { content-visibility: auto; contain-intrinsic-block-size: auto calc(var(--blocks, 8) * 260px); }
-.topicH { margin: 18px 0 10px; font: 400 24px var(--font-serif); }
+.topicH { margin: 18px 0 10px; font: 400 24px var(--font-serif); color: var(--page-ink, #191917); }
 .topicH a { color: inherit; text-decoration: none; }
 .topicH a:hover { text-decoration: underline; }
 
@@ -47,7 +48,8 @@
 
 .row { padding: 3px 0; }
 .fx { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; padding: 8px 12px; border-radius: 9px; background: color-mix(in srgb, var(--tone, #f1f1ec) 38%, #fff); overflow-x: auto; scrollbar-width: thin; }
-.fxMath { min-width: 0; }
+.fxMath { flex: 1 1 auto; min-width: 0; }
+.fxLine { display: block; }
 .fx :global(.katex) { font-size: 1.08em; }
 .lbl { display: block; font-size: .8em; color: var(--muted); line-height: 1.25; }
 .fact, .line { display: flex; align-items: baseline; gap: 10px; }
@@ -77,7 +79,7 @@
 .got::before { content: "✓ "; }
 .got[aria-pressed="true"] { background: #1d7546; border-color: #1d7546; color: #fff; }
 .blk[data-done] { border-color: #1d7546; }
-.foot { margin-top: 8px; font: 12px var(--font-mono); color: var(--muted); }
+.foot { margin-top: 8px; font: 12px var(--font-mono); color: var(--page-muted, var(--muted)); }
 
 /* Test me: answers blur until tapped; quick checks and Got it appear. */
 .sheet[data-test] [data-reveal]:not([data-shown]) { filter: blur(5px); cursor: pointer; border-radius: 4px; background: color-mix(in srgb, var(--tone, #e6e6df) 30%, #fff); user-select: none; }
@@ -113,7 +115,11 @@
 @media print {
   .page { padding: 0; }
   .tools, .key, .progress, .pfoot, .quick { display: none; }
+  /* Test me shows quick checks and Got it on screen with a stronger selector; on paper the sheet is the same as in Read. */
+  .sheet[data-test] .quick, .sheet[data-test] .got { display: none; }
   .sheet { max-width: none; font-size: 9.5pt; line-height: 1.35; }
+  .topicH { color: #191917; }
+  .foot { color: #66645f; }
   .sheet [data-reveal] { filter: none !important; background: none !important; }
   .head { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #191917; padding-bottom: 6px; margin-bottom: 8px; }
   .cols { columns: 2; column-gap: 6mm; }
@@ -122,6 +128,7 @@
   .blkBody { padding: 5px 8px 6px; }
   .blkH a::after { content: none; }
   .fx { padding: 3px 7px; margin-bottom: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fx[data-table] :global(.katex) { font-size: .9em; }
   .fig svg { max-height: 40mm; }
   .call { padding: 4px 8px; font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* The sheet is printed whole: nothing may be skipped or contained. */

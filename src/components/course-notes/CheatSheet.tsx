@@ -2,7 +2,7 @@ import "katex/dist/katex.min.css";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { isExtension, lessonPath, type Course } from "@/lib/course-notes/course";
-import { factCue, factParts, sheetTex, sheetTopics, splitFormula, type SheetBlock, type SheetRow } from "@/lib/course-notes/cheatsheet";
+import { factCue, factParts, formulaLines, formulaProse, sheetTex, sheetTopics, splitFormula, type SheetBlock, type SheetRow } from "@/lib/course-notes/cheatsheet";
 import { lessonLinks } from "@/lib/course-notes/inline";
 import { lessonPractice } from "@/lib/course-notes/practice";
 import { CheatSheetFrame } from "./CheatSheetFrame";
@@ -24,21 +24,35 @@ export function CheatSheet({ course, topic }: { course: Course; topic?: Course["
     return lesson ? lessonPath(course, lesson) : base;
   };
   const text = (value: string) => <MathHtml text={value} links={lessonLinks(value, lessonHref)} />;
-  const reveal = (children: ReactNode) => <span className={styles.reveal} data-reveal="">{children}</span>;
+  // The inner span holds the answer: CheatSheetFrame hides it from screen readers until it is revealed.
+  const reveal = (children: ReactNode) => (
+    <span className={styles.reveal} data-reveal="">
+      <span data-answer="">{children}</span>
+    </span>
+  );
+  // Formulas that spell out long words read as text with maths, so they wrap instead of running off a column or the page.
+  // A gathered block goes line by line, each line wrapping on its own.
+  const formula = (tex: string): ReactNode => {
+    const lines = formulaLines(tex);
+    if (lines) return lines.map((line, i) => <span key={i} className={styles.fxLine}>{formula(line)}</span>);
+    const prose = formulaProse(tex);
+    return prose ? text(prose) : <MathHtml tex={sheetTex(tex)} />;
+  };
   const row = (entry: SheetRow, i: number) => {
     const attrs = { "data-row": entry.kind, "data-ahl": entry.extension ? "" : undefined, "data-keep": entry.short ? "" : undefined, "data-keep-base": entry.shortBase ? "" : undefined };
     if (entry.kind === "formula") {
       const split = entry.tag === "learn" ? splitFormula(entry.value) : null;
       return (
-        <div key={i} className={`${styles.row} ${styles.fx}`} {...attrs}>
+        // A table or matrix can't wrap: print sets it a little smaller so it fits a column (data-table).
+        <div key={i} className={`${styles.row} ${styles.fx}`} {...attrs} data-table={/\\begin\{/.test(entry.value) ? "" : undefined}>
           <span className={styles.fxMath}>
             {entry.label ? <span className={styles.lbl}>{entry.label}</span> : null}
             {split ? (
               <>
-                <MathHtml tex={sheetTex(`${split.lhs} =`)} /> {reveal(<MathHtml tex={sheetTex(split.rhs)} />)}
+                {formula(`${split.lhs} =`)} {reveal(formula(split.rhs))}
               </>
             ) : (
-              <MathHtml tex={sheetTex(entry.value)} />
+              formula(entry.value)
             )}
           </span>
           {entry.tag === "booklet" ? <span className={styles.bk}>Booklet</span> : null}

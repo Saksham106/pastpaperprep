@@ -44,26 +44,34 @@ export function CheatSheetFrame({ title, slug, crumbs, footer, children }: Props
     setProgress({ shown: answers.filter((el) => el.hasAttribute("data-shown")).length, total: answers.length });
   }, []);
 
-  // Answers are focusable buttons only in Test me; leaving it re-hides nothing (Read shows everything anyway).
+  // In Test me a hidden answer is a button labelled "Hidden answer", and its text (and MathML) is hidden from screen
+  // readers until revealed, so the blur hides it from everyone. Read shows everything.
   useEffect(() => {
     const answers = sheet.current?.querySelectorAll<HTMLElement>("[data-reveal]") ?? [];
     for (const el of answers) {
-      if (test && !el.hasAttribute("data-shown")) {
+      const hidden = test && !el.hasAttribute("data-shown");
+      if (hidden) {
         el.setAttribute("role", "button");
         el.setAttribute("tabindex", "0");
         el.setAttribute("aria-label", "Hidden answer, press to reveal");
       } else {
-        el.removeAttribute("role");
-        el.removeAttribute("tabindex");
-        el.removeAttribute("aria-label");
+        for (const name of ["role", "aria-label"]) el.removeAttribute(name);
+        if (el !== document.activeElement) el.removeAttribute("tabindex");
       }
+      const answer = el.querySelector("[data-answer]");
+      if (hidden) answer?.setAttribute("aria-hidden", "true");
+      else answer?.removeAttribute("aria-hidden");
     }
     if (test) count();
   }, [test, full, level, count]);
 
   const show = (el: HTMLElement) => {
     el.setAttribute("data-shown", "");
-    for (const name of ["role", "tabindex", "aria-label"]) el.removeAttribute(name);
+    for (const name of ["role", "aria-label"]) el.removeAttribute(name);
+    el.querySelector("[data-answer]")?.removeAttribute("aria-hidden");
+    // A revealed answer keeps keyboard focus (tabindex -1: focusable, out of the Tab order), so Enter doesn't drop it on the page.
+    if (el === document.activeElement) el.setAttribute("tabindex", "-1");
+    else el.removeAttribute("tabindex");
     count();
   };
   const onClick = (event: MouseEvent<HTMLDivElement>) => {

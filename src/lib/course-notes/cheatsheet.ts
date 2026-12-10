@@ -125,18 +125,133 @@ const WORDY_TEXT = 24;
 
 /** Display style (full-size fractions) reads better, unless the formula spells out long words: those stay inline-sized to fit a column. */
 export function sheetTex(tex: string): string {
-  const words = [...tex.matchAll(/\\text\{([^}]*)\}/g)].map((match) => match[1]).join(" ");
-  return words.length > WORDY_TEXT ? tex : `\\displaystyle ${tex}`;
+  return isWordy(tex) ? tex : `\\displaystyle ${tex}`;
+}
+function isWordy(tex: string): boolean {
+  return [...tex.matchAll(/\\text\{([^}]*)\}/g)].map((match) => match[1]).join(" ").length > WORDY_TEXT;
+}
+
+/**
+ * A formula that spells out long words, as inline text with maths: "$y = \frac{a}{b}$: cancel common factors, …". KaTeX
+ * can't wrap inside one `\text{}`, so such a formula would be cut off in a narrow column or on paper; prose wraps. Null when
+ * the formula is short on words, or its words sit inside a group (a fraction of words stays maths).
+ */
+export function formulaProse(tex: string): string | null {
+  // Arrays, matrices and line breaks lay maths out in rows: they stay one formula (formulaLines splits gathered lines first).
+  if (/[`$&]|\[\[|\{\{|\\begin|\\\\/.test(tex)) return null;
+  // Wordy, or a note after a \quad ("… \quad \text{(M is a group 1 metal)}"), which would otherwise push the formula wide.
+  if (!isWordy(tex) && !/\\q?quad\s*\\text\{[^}]{8,}\}/.test(tex)) return null;
+  const pieces: string[] = [];
+  let math = "";
+  let hasText = false;
+  let broken = false;
+  const flush = () => {
+    // Top-level \quad and \qquad separate clauses; each clause becomes its own inline maths, punctuation stays text.
+    for (const clause of math.split(/\\q?quad\b/)) {
+      // Spacing commands at either end ("\ ", "\,") mean nothing once the clause stands alone.
+      const bare = clause.replace(/^(?:\s|\\[,;: !])+|(?:\s|\\[,;: !])+$/g, " ");
+      const match = /^([\s,;:.]*)([\s\S]*?)([\s,;:.]*)$/.exec(bare)!;
+      let [, before, body, after] = match;
+      body = body.trim();
+      // A bracket opened in maths and closed in text (or the reverse) belongs to the text.
+      const open = (body.match(/\(/g) ?? []).length - (body.match(/\)/g) ?? []).length;
+      if (open > 0 && body.startsWith("(")) [before, body] = [`${before.trim()} (`, body.slice(1).trim()];
+      if (open < 0 && body.endsWith(")")) [body, after] = [body.slice(0, -1).trim(), `)${after.trim()}`];
+      if (body && !standsAlone(body)) broken = true;
+      if (before.trim()) pieces.push(` ${before.trim()}`);
+      if (body) pieces.push(` $${body}$`);
+      if (after.trim()) pieces.push(after.trim());
+      pieces.push(" ");
+    }
+    math = "";
+  };
+  let depth = 0;
+  for (let i = 0; i < tex.length; i++) {
+    if (depth === 0 && tex.startsWith("\\text{", i)) {
+      let end = i + 6;
+      for (let inner = 1; end < tex.length && inner > 0; end++) inner += tex[end] === "{" ? 1 : tex[end] === "}" ? -1 : 0;
+      // Words in a subscript or superscript (E_\text{k}), or carrying one (\text{PED}_{X}), are part of the maths.
+      if (/[_^]\s*$/.test(math) || /^\s*[_^]/.test(tex.slice(end))) {
+        math += tex.slice(i, end);
+        i = end - 1;
+        continue;
+      }
+      flush();
+      pieces.push(tex.slice(i + 6, end - 1).replace(/\\([%&#_])/g, "$1").replace(/\\[,;: ]/g, " "));
+      hasText = true;
+      i = end - 1;
+      continue;
+    }
+    if (tex[i] === "{") depth++;
+    else if (tex[i] === "}") depth--;
+    math += tex[i];
+  }
+  flush();
+  if (!hasText || broken) return null;
+  // Text pieces carry their own spaces; clause breaks add one. Tidy the joins.
+  return pieces.join("").replace(/\s+/g, " ").replace(/ ([,;:.)])/g, "$1").replace(/\( /g, "(").trim();
+}
+
+/**
+ * The lines of a `gathered` (or `gather`/`multline`) formula, so each can wrap in a narrow column instead of the block running
+ * off it. A line that carries on the sentence before it (it starts in lower case, with a bracket or a minus, after a line
+ * ending in words) joins that line. Null for any other formula, or when the lines align with "&".
+ */
+export function formulaLines(tex: string): string[] | null {
+  const match = /^\s*\\begin\{(gathered|gather\*?|multline\*?)\}([\s\S]*)\\end\{\1\}\s*$/.exec(tex);
+  if (!match || /&|\\begin/.test(match[2])) return null;
+  const lines: string[] = [];
+  let depth = 0;
+  let from = 0;
+  const body = match[2];
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === "{") depth++;
+    else if (body[i] === "}") depth--;
+    else if (depth === 0 && body.startsWith("\\\\", i)) {
+      lines.push(body.slice(from, i));
+      from = i + 2;
+      i++;
+    }
+  }
+  lines.push(body.slice(from));
+  const joined: string[] = [];
+  for (const raw of lines.map((line) => line.replace(/^\[[^\]]*\]/, "").trim()).filter(Boolean)) {
+    const previous = joined.at(-1);
+    // Only a legend sentence wrapped by hand carries on: the line before has no "=" and stops mid-sentence.
+    const carriesOn =
+      previous !== undefined &&
+      /^\\text\{\s*[a-z(]/.test(raw) &&
+      !/(^|[^\\<>!])=/.test(previous) &&
+      /\\text\{[^}]*[^.;:,\s]\s*\}\s*$/.test(previous);
+    if (carriesOn) joined[joined.length - 1] = `${previous} \\ ${raw}`;
+    else joined.push(raw);
+  }
+  return joined.length > 1 ? joined : null;
+}
+
+/** A maths piece that renders on its own: balanced groups, nothing left waiting for an argument. */
+function standsAlone(tex: string): boolean {
+  let depth = 0;
+  for (const ch of tex) {
+    depth += ch === "{" ? 1 : ch === "}" ? -1 : 0;
+    if (depth < 0) return false;
+  }
+  const count = (pattern: RegExp) => (tex.match(pattern) ?? []).length;
+  return depth === 0 && count(/\\left(?![a-zA-Z])/g) === count(/\\right(?![a-zA-Z])/g) && !/[_^\\]$/.test(tex);
 }
 
 /** Test me: a formula splits at its one top-level "=" into a visible left side and a hidden right side; null when it can't. */
 export function splitFormula(tex: string): { lhs: string; rhs: string } | null {
-  if (/\\(ce|pu|begin|text)\b|\\left|\\right|&|\\\\/.test(tex)) return null;
+  // Chemistry markup, aligned environments and line breaks have their own "=" meaning or layout.
+  if (/\\(ce|pu|begin)\b|&|\\\\/.test(tex)) return null;
   let depth = 0;
   let at = -1;
   for (let i = 0; i < tex.length; i++) {
     const ch = tex[i];
-    if (ch === "{") depth++;
+    // Braces and \left…\right pairs both nest; only an "=" outside every group counts.
+    if (/^\\left(?![a-zA-Z])/.test(tex.slice(i, i + 6))) depth++;
+    else if (/^\\right(?![a-zA-Z])/.test(tex.slice(i, i + 7))) depth--;
+    else if (ch === "{") depth++;
     else if (ch === "}") depth--;
     else if (ch === "=" && depth === 0 && tex[i - 1] !== "\\") {
       if (at >= 0) return null;
