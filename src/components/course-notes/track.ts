@@ -43,5 +43,9 @@ export const trackSearch = (ctx: NotesContext, found: boolean, query: string) =>
 export const trackReport = (ctx: NotesContext, issue: ReportIssue) => trackProductEvent("notes_report", { ...ctx, issue });
 
 /** `topic` is a topic slug, or "course" for the whole course. */
+/** Test me on a cheat sheet: "start" when the student switches it on, "got_it" when they tick a lesson panel. */
+export const trackCheatsheetTest = (ctx: NotesContext, topic: string, action: "start" | "got_it") =>
+  trackProductEvent("notes_cheatsheet_test", { topic, action, level: ctx.level, ...(ctx.course ? { course: ctx.course } : {}) });
+
 export const trackCheatsheetPrint = (ctx: NotesContext, topic: string, mode?: "short" | "full") =>
   trackProductEvent("notes_cheatsheet_print", { topic, level: ctx.level, ...(mode ? { mode } : {}), ...(ctx.course ? { course: ctx.course } : {}) });

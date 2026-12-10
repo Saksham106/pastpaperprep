@@ -1,7 +1,7 @@
 // Client-safe: assembles the cheat-sheet data from lessons and sheet-only lines. No katex here.
 import { bookletLabels } from "./booklet-label";
 import { isExtension, lessonPath, lessonsForTopic, topicPath, type Course } from "./course";
-import type { FormulaTag, Level } from "./types";
+import type { CheckBlock, FormulaTag, Level } from "./types";
 
 export type SheetRow = {
   kind: "formula" | "fact" | "line";
@@ -27,6 +27,12 @@ export type SheetBlock = {
   rows: SheetRow[];
   /** "full": only on the full sheet (Which method when). "short": only on the short sheet (the formula-booklet pointer). Absent: both. */
   only?: "full" | "short";
+  /** Lesson blocks only: the lesson's first figure (base-level), its first common mistake and exam tip, and its first
+   * multiple-choice check (Test me). The course-wide sheet leaves out the figure and check to keep the page light. */
+  figure?: { id: string; alt: string };
+  watch?: string;
+  tip?: string;
+  check?: CheckBlock;
 };
 export type SheetTopic = { n: number; name: string; href: string; blocks: SheetBlock[]; /** Every block is extension-level (AA: AHL): the topic heading is hidden in the base view. */ allAhl: boolean };
 
@@ -57,6 +63,90 @@ export function shortRowIndexes(rows: readonly SheetRow[], seen: Set<string> = n
     .slice(0, SHORT_ROWS_PER_LESSON);
   for (const { row } of picked) seen.add(row.value.replace(/\s+/g, ""));
   return new Set(picked.map(({ index }) => index));
+}
+
+/** Quick checks must fit a panel: a short prompt and short options. */
+const CHECK_PROMPT_MAX = 160;
+const CHECK_OPTION_MAX = 60;
+
+/** A lesson's panel extras: first base-level figure, first mistake and exam tip, first short multiple-choice check. */
+function lessonExtras(course: Course, lesson: Course["lessons"][number]): Pick<SheetBlock, "figure" | "watch" | "tip" | "check"> {
+  const base = (level: Level | undefined) => level === undefined || !isExtension(course, level) || isExtension(course, lesson.level);
+  let figure: SheetBlock["figure"];
+  let check: CheckBlock | undefined;
+  for (const section of lesson.sections) {
+    if (!base(section.level)) continue;
+    for (const block of section.blocks) {
+      if (!figure && block.type === "figure" && base(block.level) && course.figures[block.id]) figure = { id: block.id, alt: block.alt };
+      if (!check && block.type === "check" && base(block.level) && block.options?.length && block.prompt.length <= CHECK_PROMPT_MAX && block.options.every((option) => option.text.length <= CHECK_OPTION_MAX)) check = block;
+    }
+  }
+  return {
+    ...(figure ? { figure } : {}),
+    ...(lesson.mistakes[0] ? { watch: lesson.mistakes[0] } : {}),
+    ...(lesson.examTips[0] ? { tip: lesson.examTips[0] } : {}),
+    ...(check ? { check } : {}),
+  };
+}
+
+/** "Element: one kind of atom. Compound: …" → one part per "Term: meaning" sentence; text without a lead is one part. */
+const LEAD = /^([A-Z][A-Za-z0-9 ()'\u2019\-]{0,38}):\s+([\s\S]+)$/;
+const LEAD_SPLIT = /(?<=\.)\s+(?=[A-Z][A-Za-z0-9 ()'\u2019\-]{0,38}:\s)/;
+export type FactPart = { lead?: string; text: string };
+export function factParts(text: string): FactPart[] {
+  // Split on a copy with maths, term links and lesson links blanked out, so a split never lands inside one.
+  const masked = text.replace(/\$[^$]*\$|\[\[[^\]]*\]\]|\{\{[^}]*\}\}|`[^`]*`/g, (span) => "_".repeat(span.length));
+  const parts: FactPart[] = [];
+  let from = 0;
+  for (const match of masked.matchAll(new RegExp(LEAD_SPLIT, "g"))) {
+    parts.push(leadPart(text.slice(from, match.index)));
+    from = match.index + match[0].length;
+  }
+  parts.push(leadPart(text.slice(from)));
+  return parts;
+}
+function leadPart(part: string): FactPart {
+  const match = LEAD.exec(part);
+  return match ? { lead: match[1], text: match[2] } : { text: part };
+}
+
+/** Test me: the first few words of a fact without a lead stay visible as the cue; null when no safe split exists. */
+const CUE_WORDS = 4;
+export function factCue(text: string): { cue: string; rest: string } | null {
+  const words = text.split(" ");
+  if (words.length <= CUE_WORDS + 2) return null;
+  const cue = words.slice(0, CUE_WORDS).join(" ");
+  if (/[$[{`]/.test(cue)) return null;
+  return { cue, rest: words.slice(CUE_WORDS).join(" ") };
+}
+
+/** Words inside `\text{}` beyond this make a display-style fraction wider than a sheet column. */
+const WORDY_TEXT = 24;
+
+/** Display style (full-size fractions) reads better, unless the formula spells out long words: those stay inline-sized to fit a column. */
+export function sheetTex(tex: string): string {
+  const words = [...tex.matchAll(/\\text\{([^}]*)\}/g)].map((match) => match[1]).join(" ");
+  return words.length > WORDY_TEXT ? tex : `\\displaystyle ${tex}`;
+}
+
+/** Test me: a formula splits at its one top-level "=" into a visible left side and a hidden right side; null when it can't. */
+export function splitFormula(tex: string): { lhs: string; rhs: string } | null {
+  if (/\\(ce|pu|begin|text)\b|\\left|\\right|&|\\\\/.test(tex)) return null;
+  let depth = 0;
+  let at = -1;
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i];
+    if (ch === "{") depth++;
+    else if (ch === "}") depth--;
+    else if (ch === "=" && depth === 0 && tex[i - 1] !== "\\") {
+      if (at >= 0) return null;
+      at = i;
+    }
+  }
+  if (at <= 0) return null;
+  const lhs = tex.slice(0, at).trim();
+  const rhs = tex.slice(at + 1).trim();
+  return lhs && rhs ? { lhs, rhs } : null;
 }
 
 /** One topic's blocks in syllabus order: lesson blocks first, then the short sheet's booklet pointer, then the full sheet's method blocks (base, then extension level). */
@@ -107,7 +197,8 @@ export function topicBlocks(course: Course, topic: Course["topics"][number]): Sh
       const name = row.label ?? lesson.title;
       if (!bucket.includes(name)) bucket.push(name);
     }
-    return [{ key: lesson.item, item: lesson.item, title: lesson.title, href: lessonPath(course, lesson), level, rows: blockRows }];
+    const extras = lessonExtras(course, lesson);
+    return [{ key: lesson.item, item: lesson.item, title: lesson.title, href: lessonPath(course, lesson), level, rows: blockRows, ...extras }];
   });
   const bookletBlocks = (["base", "extension"] as const).flatMap((view): SheetBlock[] => {
     const names = bookletNames[view];

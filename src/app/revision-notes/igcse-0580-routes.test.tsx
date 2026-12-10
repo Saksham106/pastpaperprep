@@ -110,7 +110,7 @@ describe("IGCSE Maths 0580 course routes", () => {
     const sheet = renderToStaticMarkup(<>{await cheatRoute.default()}</>);
     expect(sheet).toContain("IGCSE MATHS 0580 · ");
     expect(sheet).toContain("Not affiliated with Cambridge.");
-    expect(renderToStaticMarkup(<>{await topicCheatRoute.default(topic)}</>)).toContain("Number cheat sheet");
+    expect(renderToStaticMarkup(<>{await topicCheatRoute.default(topic)}</>)).toMatch(/Number <span>cheat sheet<\/span>/);
     const taught = course.glossary.map((term) => ({ term, lesson: course.lessons.find((entry) => entry.item === term.lesson) })).find((entry) => entry.lesson)!;
     expect(renderToStaticMarkup(<>{await glossaryRoute.default()}</>)).toContain(`Taught in <a href="${lessonPath(course, taught.lesson!)}">${taught.lesson!.item} ${taught.lesson!.title}</a>`);
     const commands = renderToStaticMarkup(<>{await commandRoute.default()}</>);
