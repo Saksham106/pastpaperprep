@@ -22,6 +22,10 @@ export type SubtopicPracticeFile = {
   topics: Record<string, Record<string, number>>;
   /** The bank topic most of a label's questions sit under (paper reports name questions by bank topic). */
   parents: Record<string, string>;
+  /** Free-year questions (open without a plan) among each label's, per level. 0: the set opens only with a plan. */
+  free: Record<string, Record<string, number>>;
+  /** Free-year questions under each parent bank topic, per level: the free alternative offered beside a plan-only set. */
+  freeTopics: Record<string, Record<string, number>>;
 };
 
 /** Every bank subtopic label an item practises: its own, then any it also teaches. */
@@ -33,6 +37,14 @@ export const itemPracticeLabels = (entry: { practice?: string; alsoPractises?: s
  */
 export function subtopicHref(bank: string, label: string, freeTier: boolean, route?: "core" | "extended"): string {
   return `/banks/${bank}?${new URLSearchParams({ ...(freeTier ? { free: "0" } : {}), subtopic: label, ...(route ? { route } : {}) })}`;
+}
+
+/**
+ * The bank page filtered to one bank topic (main topic only, as `parents` counts it). No free=0: visitors without a plan
+ * open on the topic's free questions, which is what this link offers them.
+ */
+export function bankTopicHref(bank: string, topic: string, route?: "core" | "extended"): string {
+  return `/banks/${bank}?${new URLSearchParams({ topic, ...(route ? { route } : {}) })}`;
 }
 
 /** Each `bank-subtopics` course's generated counts, by course slug. A new course: generate its file, then add it here. */

@@ -7,7 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 
 import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
+import { PractiseBand } from "@/components/course-notes/LessonActions";
+import { CourseNotesProvider } from "@/components/course-notes/notes-context";
+import { clientCourse } from "@/lib/course-notes/client-course";
 import { notesLinksForBank } from "@/lib/course-notes/group-lessons";
+import { notesLinkFor, routedNotesKey } from "@/lib/course-notes/notes-link-key";
 import { lessonPractice } from "@/lib/course-notes/practice";
 import { courseNotesVisible } from "@/lib/course-notes/visibility";
 import { setCourseLessonsForTests, setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
@@ -97,5 +101,33 @@ describe("IGCSE Chemistry 0620 course", () => {
     // Practical questions (papers 5 and 6) are on both routes, so both views count them.
     const practical = lessonPractice(course, "13.1")!;
     expect(practical.counts.base).toBe(practical.counts.extension);
+  });
+  it("a Core question on the shared mole label opens Core 3.3.2, an Extended one the Extended-only 3.3.1", () => {
+    const links = notesLinksForBank(course.slug)!;
+    const path = (item: string) => lessonPath(course, course.lessons.find((lesson) => lesson.item === item)!);
+    const mole = "The mole and the Avogadro constant";
+    expect(links[mole].href).toBe(path("3.3.1"));
+    expect(links[routedNotesKey("core", mole)].href).toBe(path("3.3.2"));
+    // 0620-2026-s-12-q9 (Paper 1, Core) and an Extended control (Paper 2).
+    expect(notesLinkFor(links, { subtopics: [mole], syllabusRoute: "core" })?.href).toBe(path("3.3.2"));
+    expect(notesLinkFor(links, { subtopics: [mole], syllabusRoute: "extended" })?.href).toBe(path("3.3.1"));
+    // Only labels whose first lesson is Extended-only get a Core key.
+    expect(Object.keys(links).filter((key) => key.startsWith("route:"))).toEqual([routedNotesKey("core", mole)]);
+  });
+
+  it("says when a practice set opens only with a plan, and offers its bank topic's free questions", () => {
+    const moles = lessonPractice(course, "3.3.2")!;
+    expect(moles.counts.base).toBeGreaterThan(0);
+    expect(moles.free?.base).toBe(0);
+    expect(moles.freeTopic?.base).toMatchObject({ name: "Stoichiometry", href: "/banks/igcse-chemistry-0620?topic=Stoichiometry&route=core" });
+    // The static render shows the Extended view: 9.6 (50 questions) and 1.2 (one) have no free-year question there.
+    const band = (item: string) => renderToStaticMarkup(<CourseNotesProvider course={clientCourse(course)}><PractiseBand practice={lessonPractice(course, item)!} bankPrefix={course.copy.bankPrefix} /></CourseNotesProvider>);
+    const metals = lessonPractice(course, "9.6")!.freeTopic!.extension!;
+    expect(band("9.6")).toContain(`None are from the free years, so they open with a plan. Free to try: <a href="/banks/igcse-chemistry-0620?topic=Metals&amp;route=extended">Metals</a> (${metals.free} free)`);
+    expect(band("1.2")).toContain("None is from the free years, so it opens with a plan.");
+    // A set with free questions says nothing extra.
+    const equilibrium = lessonPractice(course, "6.3")!;
+    expect(equilibrium.free?.base).toBeGreaterThan(0);
+    expect(renderToStaticMarkup(<CourseNotesProvider course={clientCourse(course)}><PractiseBand practice={equilibrium} bankPrefix={course.copy.bankPrefix} /></CourseNotesProvider>)).not.toContain("with a plan");
   });
 });

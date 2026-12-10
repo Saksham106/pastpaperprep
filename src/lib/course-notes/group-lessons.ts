@@ -5,6 +5,7 @@ import { GROUPS } from "./groups";
 import { compareItems } from "./items";
 import type { PracticeLevel } from "./practice";
 import { itemPracticeLabels, subtopicPracticeFile } from "./subtopic-practice";
+import { routedNotesKey } from "./notes-link-key";
 import type { Lesson, ViewLevel } from "./types";
 
 export type LessonLink = { href: string; label: string };
@@ -69,8 +70,7 @@ const bankView = (course: Course, bankSlug: string): ViewLevel => (course.banks[
  * Bank-subtopics course: each practice label (an item's own, then any it also teaches) with a written lesson, in item order, and the first such lesson (the
  * base level's bank only links base lessons). `shared` when more items than one practise the label.
  */
-function subtopicLessons(course: Course, bankSlug: string): { label: string; lesson: Lesson; shared: boolean }[] {
-  const view = bankView(course, bankSlug);
+function subtopicLessons(course: Course, bankSlug: string, view: ViewLevel = bankView(course, bankSlug)): { label: string; lesson: Lesson; shared: boolean }[] {
   const entries = [...course.items.items].sort((a, b) => a.topic - b.topic || compareItems(a.item, b.item));
   const found = new Map<string, { label: string; lesson: Lesson; shared: boolean }>();
   for (const entry of entries) {
@@ -83,9 +83,21 @@ function subtopicLessons(course: Course, bankSlug: string): { label: string; les
   return [...found.values()];
 }
 
-/** Bank-subtopics bank: keys are the subtopic labels questions carry. A label several lessons share is the link's text. */
+/**
+ * Bank-subtopics bank: keys are the subtopic labels questions carry. A label several lessons share is the link's text.
+ * One bank for both levels (IGCSE sciences): a label whose first lesson is extension-only also gets a base-route key
+ * (`routedNotesKey`) to its first base lesson, so a Core question never opens an Extended-only lesson.
+ */
 function subtopicLinks(course: Course, bankSlug: string): Record<string, LessonLink> {
-  return Object.fromEntries(subtopicLessons(course, bankSlug).map(({ label, lesson, shared }) => [label, { href: lessonPath(course, lesson), label: shared ? label : lesson.title }]));
+  const link = ({ label, lesson, shared }: { label: string; lesson: Lesson; shared: boolean }): LessonLink => ({ href: lessonPath(course, lesson), label: shared ? label : lesson.title });
+  const links: Record<string, LessonLink> = Object.fromEntries(subtopicLessons(course, bankSlug).map((entry) => [entry.label, link(entry)]));
+  const baseRoute = course.practice.kind === "bank-subtopics" ? course.practice.routes?.[course.levels.labels.base] : undefined;
+  if (baseRoute && bankView(course, bankSlug) === "extension") {
+    for (const entry of subtopicLessons(course, bankSlug, "base")) {
+      if (links[entry.label]?.href !== link(entry).href) links[routedNotesKey(baseRoute, entry.label)] = link(entry);
+    }
+  }
+  return links;
 }
 
 /** Visible courses practised in that bank. */
