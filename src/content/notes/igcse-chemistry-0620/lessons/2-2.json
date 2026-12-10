@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "2.2",
+  "slug": "atomic-structure-and-the-periodic-table",
+  "title": "Atomic structure and the Periodic Table",
+  "level": "Core",
+  "topic": 2,
+  "summary": "An [[atom|atom]] has a tiny [[nucleus|nucleus]] of [[proton|protons]] and [[neutron|neutrons]], with [[electron|electrons]] in shells around it. Two numbers describe the nucleus. The way the electrons fill the shells tells you where an [[element|element]] sits in the [[periodic-table|Periodic Table]].",
+  "goals": [
+    {
+      "text": "Describe an atom: a central nucleus of protons and neutrons, with electrons in shells around it.",
+      "bullets": [
+        "2.2-1"
+      ]
+    },
+    {
+      "text": "State the relative mass and relative charge of each [[particle|particle]] in an atom: proton, neutron and electron.",
+      "bullets": [
+        "2.2-2"
+      ]
+    },
+    {
+      "text": "Define [[proton-number|proton number]] and [[mass-number|mass number]], and use them to count the protons, neutrons and electrons in an atom.",
+      "bullets": [
+        "2.2-3",
+        "2.2-4"
+      ]
+    },
+    {
+      "text": "Work out the [[electronic-configuration|electronic configuration]] of any atom or [[ion|ion]] with proton number 1 to 20.",
+      "bullets": [
+        "2.2-5"
+      ]
+    },
+    {
+      "text": "Use an electronic configuration to find an element's [[group|group]] and [[period|period]], and state that [[noble-gas|noble gases]] have a [[full-outer-shell|full outer shell]].",
+      "bullets": [
+        "2.2-6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "structure of an atom",
+    "protons neutrons and electrons",
+    "atomic number and mass number",
+    "electron configuration",
+    "electron shells",
+    "group and period from electron arrangement"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-element",
+      "prompt": "Which of these substances is an element?",
+      "hint": "Decide which substance contains only one type of atom.",
+      "options": [
+        {
+          "text": "copper",
+          "correct": true
+        },
+        {
+          "text": "water",
+          "correct": false
+        },
+        {
+          "text": "carbon dioxide",
+          "correct": false
+        },
+        {
+          "text": "air",
+          "correct": false
+        }
+      ],
+      "explain": "Copper is made of copper atoms only. Water and carbon dioxide are compounds of two elements, and air is a mixture. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "copper"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-breakdown",
+      "prompt": "A pure substance can't be broken down into simpler substances by any chemical reaction. What is it?",
+      "hint": "Think about what heating or electrolysis does to each kind of substance.",
+      "options": [
+        {
+          "text": "an element",
+          "correct": true
+        },
+        {
+          "text": "a compound",
+          "correct": false
+        },
+        {
+          "text": "a mixture",
+          "correct": false
+        }
+      ],
+      "explain": "Only an element can't be split into simpler substances. A compound can be broken down chemically, and a mixture can be separated by physical methods. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an element"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "inside-atom",
+      "heading": "Inside an atom",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every [[element|element]] is made of one type of [[atom|atom]]. An atom is tiny, but it is built from even smaller [[particle|particles]]: protons, neutrons and electrons."
+        },
+        {
+          "type": "text",
+          "text": "At the centre is the [[nucleus|nucleus]]. It holds the [[proton|protons]] and [[neutron|neutrons]], packed tightly together. The nucleus is tiny compared with the whole atom."
+        },
+        {
+          "type": "text",
+          "text": "The [[electron|electrons]] are arranged around the nucleus in layers called [[electron-shell|electron shells]]. Most of an atom is empty space between the nucleus and its electrons."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-atom-structure",
+          "alt": "Diagram of an atom with 8 protons, 8 neutrons and 8 electrons. A small nucleus at the centre is labelled 8 p and 8 n. Around it are two circles for electron shells. The first shell has 2 electrons and the second shell has 6 electrons. Labels point to the nucleus, one electron, the first shell and the second shell.",
+          "caption": "An oxygen atom: protons and neutrons in the nucleus, electrons in shells around it."
+        },
+        {
+          "type": "text",
+          "text": "The particles are compared using relative values. A proton's mass is counted as 1 and its charge as $+1$."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\begin{array}{lccc} \\text{particle} & \\text{where it is} & \\text{relative mass} & \\text{relative charge} \\\\ \\text{proton} & \\text{nucleus} & 1 & +1 \\\\ \\text{neutron} & \\text{nucleus} & 1 & 0 \\\\ \\text{electron} & \\text{shells} & \\frac{1}{1840} & -1 \\end{array}"
+        },
+        {
+          "type": "text",
+          "text": "A proton and a neutron each have a relative mass of 1. An electron is about 1840 times lighter, so almost all of an atom's mass is in its nucleus."
+        },
+        {
+          "type": "text",
+          "text": "An atom has the same number of electrons as protons. Their charges cancel, so an atom has no overall charge."
+        },
+        {
+          "type": "text",
+          "text": "One exception to the picture: most hydrogen atoms have a single proton and no neutrons."
+        },
+        {
+          "type": "example",
+          "id": "ex-beryllium-charge-mass",
+          "question": "An atom of beryllium has 4 protons, 5 neutrons and 4 electrons. (a) Explain why the atom has no overall charge. (b) Explain why nearly all of its mass is in the nucleus.",
+          "steps": [
+            "(a) Give each particle its relative charge and add them up.",
+            "$4 \\times (+1) + 5 \\times 0 + 4 \\times (-1) = 0$",
+            "(b) Compare masses. The 9 particles in the nucleus each have relative mass 1. The 4 electrons together have a relative mass of only $\\frac{4}{1840}$."
+          ],
+          "answer": "(a) The 4 protons give a charge of $+4$ and the 4 electrons give a charge of $-4$. Neutrons have no charge. The positive and negative charges cancel, so the atom has no overall charge. (b) Protons and neutrons each have a relative mass of 1, and they are all in the nucleus. Electrons have a negligible mass, so nearly all the mass of the atom is in the nucleus.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "protons +4 and electrons -4 cancel, neutrons uncharged; protons and neutrons mass 1 in nucleus, electrons negligible",
+            "requires": [
+              [
+                "charges cancel"
+              ],
+              "neutrons have no charge",
+              "relative mass of 1",
+              [
+                "negligible mass",
+                "very small mass"
+              ],
+              "in the nucleus"
+            ],
+            "forbids": [
+              "electrons are in the nucleus",
+              "electrons have no mass"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-particle-charge",
+          "prompt": "A particle is made of 3 protons, 4 neutrons and 2 electrons. What is its overall charge?",
+          "hint": "Give each kind of particle its relative charge, then add them up.",
+          "options": [
+            {
+              "text": "$+1$",
+              "correct": true
+            },
+            {
+              "text": "$-1$",
+              "correct": false
+            },
+            {
+              "text": "$+5$",
+              "correct": false
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            }
+          ],
+          "explain": "$3 \\times (+1) + 4 \\times 0 + 2 \\times (-1) = +1$. Counting each neutron as $+1$ gives $+5$, but neutrons have no charge. There are fewer electrons than protons, so the particle can't be neutral.",
+          "verify": {
+            "kind": "exact",
+            "truth": "3*1 + 4*0 + 2*(-1)",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-smallest-mass",
+          "prompt": "Which change would make the smallest difference to the mass of an atom?",
+          "hint": "Compare the relative masses of the three particles.",
+          "options": [
+            {
+              "text": "gaining one electron",
+              "correct": true
+            },
+            {
+              "text": "gaining one neutron",
+              "correct": false
+            },
+            {
+              "text": "gaining one proton",
+              "correct": false
+            }
+          ],
+          "explain": "An electron's relative mass is only $\\frac{1}{1840}$. A proton and a neutron each add 1. A neutron has no charge, but it still has mass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "gaining one electron"
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "heading": "Proton number and mass number",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two numbers describe the nucleus of an atom: its [[proton-number|proton number]] and its [[mass-number|mass number]]."
+        },
+        {
+          "type": "definition",
+          "term": "proton number",
+          "statement": "The proton number (atomic number) of an atom is the number of protons in its nucleus.",
+          "plain": "Count the protons: that number tells you which element the atom is."
+        },
+        {
+          "type": "text",
+          "text": "Each element has its own proton number. Every carbon atom has 6 protons, and any atom with 6 protons is carbon. The [[periodic-table|Periodic Table]] lists the elements in order of proton number."
+        },
+        {
+          "type": "definition",
+          "term": "mass number",
+          "statement": "The mass number (nucleon number) of an atom is the number of protons plus the number of neutrons in its nucleus.",
+          "plain": "It counts the heavy particles: everything in the nucleus."
+        },
+        {
+          "type": "text",
+          "text": "Protons and neutrons are both called nucleons, which is where the name nucleon number comes from. Electrons are not counted."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{number of neutrons} = \\text{mass number} - \\text{proton number}"
+        },
+        {
+          "type": "example",
+          "id": "ex-potassium-particles",
+          "question": "Potassium has proton number 19. One atom of potassium has mass number 39. Deduce the numbers of protons, neutrons and electrons in this atom.",
+          "steps": [
+            "Write $p$, $n$ and $e$ for the numbers of protons, neutrons and electrons.",
+            "The proton number gives the protons: $p = 19$.",
+            "Neutrons are the rest of the nucleus: $n = 39 - 19 = 20$.",
+            "The atom is neutral, so it has as many electrons as protons: $e = 19$."
+          ],
+          "answer": "$p = 19, \\; n = 20, \\; e = 19$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'p': 19, 'n': 39 - 19, 'e': 19}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-identify-from-neutrons",
+          "question": "An atom has mass number 31. Its nucleus contains 16 neutrons. Identify the element.",
+          "steps": [
+            "Only the proton number identifies an element, so find that first.",
+            "Proton number = mass number − neutrons: $31 - 16 = 15$.",
+            "Find proton number 15 in the Periodic Table. Don't look up 16: that is the number of neutrons."
+          ],
+          "answer": "The proton number is $31 - 16 = 15$, so the element is phosphorus.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "15 protons, phosphorus",
+            "requires": [
+              "proton number is",
+              "15",
+              "phosphorus"
+            ],
+            "forbids": [
+              "sulfur"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mass-number",
+          "prompt": "An atom has 13 protons, 14 neutrons and 13 electrons. What is its mass number?",
+          "hint": "Decide which of the particles the mass number counts.",
+          "options": [
+            {
+              "text": "$27$",
+              "correct": true
+            },
+            {
+              "text": "$13$",
+              "correct": false
+            },
+            {
+              "text": "$14$",
+              "correct": false
+            },
+            {
+              "text": "$40$",
+              "correct": false
+            }
+          ],
+          "explain": "$13 + 14 = 27$: the mass number counts protons and neutrons only. Adding the 13 electrons as well gives 40, but electrons are not in the nucleus. 13 is the proton number.",
+          "verify": {
+            "kind": "exact",
+            "truth": "13 + 14"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-element",
+          "prompt": "Atom X has 14 protons and 14 neutrons. Which of these is an atom of the same element as X?",
+          "hint": "Work out which number decides the element.",
+          "options": [
+            {
+              "text": "an atom with 14 protons and 16 neutrons",
+              "correct": true
+            },
+            {
+              "text": "an atom with 13 protons and 15 neutrons",
+              "correct": false
+            },
+            {
+              "text": "an atom with 15 protons and 14 neutrons",
+              "correct": false
+            }
+          ],
+          "explain": "Only the proton number decides the element, so the match has 14 protons. The atom with 13 protons has the same mass number as X, 28, but it is aluminium. Matching the 14 neutrons doesn't help either. Atoms like X and its match are isotopes: see {{lesson:2.3}}.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an atom with 14 protons and 16 neutrons"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shells",
+      "heading": "Electrons in shells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Electrons fill the shells from the nucleus outwards. Each shell can hold only a limited number of electrons."
+        },
+        {
+          "type": "text",
+          "text": "For proton numbers 1 to 20, fill the shells in this order:"
+        },
+        {
+          "type": "text",
+          "text": "1. The first shell takes up to 2 electrons."
+        },
+        {
+          "type": "text",
+          "text": "2. The second shell takes up to 8."
+        },
+        {
+          "type": "text",
+          "text": "3. The third shell takes 8. Only then does the fourth shell start."
+        },
+        {
+          "type": "text",
+          "text": "The [[electronic-configuration|electronic configuration]] gives the number of electrons in each shell, from the inside out, separated by commas. Magnesium has 12 electrons, so its configuration is 2,8,2."
+        },
+        {
+          "type": "example",
+          "id": "ex-sulfur-configuration",
+          "question": "Sulfur has proton number 16. (a) Determine the electronic configuration of a sulfur atom. (b) State how many electrons are in its outer shell.",
+          "steps": [
+            "A sulfur atom has 16 protons, so it has 16 electrons.",
+            "The first shell takes 2. That leaves 14.",
+            "The second shell takes 8. That leaves 6 for the third shell.",
+            "Check the total: $2 + 8 + 6 = 16$."
+          ],
+          "answer": "(a) The electronic configuration is 2,8,6. (b) There are 6 electrons in the outer shell.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "2,8,6; 6 outer electrons",
+            "requires": [
+              "2,8,6",
+              "6 electrons in the outer shell"
+            ],
+            "forbids": [
+              "2,6,8"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-outer-nineteen",
+          "prompt": "An atom has proton number 19. How many electrons are in its outer shell?",
+          "hint": "Fill the shells in order, then look at the last one.",
+          "options": [
+            {
+              "text": "$1$",
+              "correct": true
+            },
+            {
+              "text": "$9$",
+              "correct": false
+            },
+            {
+              "text": "$8$",
+              "correct": false
+            }
+          ],
+          "explain": "$19 = 2 + 8 + 8 + 1$, so the configuration is 2,8,8,1 and the outer shell holds 1. Putting 9 in the third shell gives 2,8,9, but for proton numbers 1 to 20 the third shell stops at 8. The 8 belongs to the third shell, which is not the outer one.",
+          "verify": {
+            "kind": "exact",
+            "truth": "19 - 2 - 8 - 8"
+          }
+        },
+        {
+          "type": "text",
+          "text": "An [[ion|ion]] is a charged particle that forms when an atom loses or gains electrons. The number of protons doesn't change. You'll see why atoms form ions in {{lesson:2.4}}."
+        },
+        {
+          "type": "text",
+          "text": "A positive ion has lost electrons, so it has fewer electrons than protons. A negative ion has gained electrons, so it has more. Work out the number of electrons first, then fill the shells in the usual order."
+        },
+        {
+          "type": "example",
+          "id": "ex-ion-configurations",
+          "question": "Determine the electronic configuration of (a) a lithium ion, $\\ce{Li+}$ (proton number 3), and (b) a sulfide ion, $\\ce{S^2-}$ (proton number 16).",
+          "steps": [
+            "(a) The $1+$ charge means one electron has been lost: $3 - 1 = 2$ electrons.",
+            "Both fit in the first shell.",
+            "(b) The $2-$ charge means two electrons have been gained: $16 + 2 = 18$ electrons.",
+            "Fill the shells: 2, then 8, then 8. The sulfur atom was 2,8,6; the two extra electrons fill its outer shell."
+          ],
+          "answer": "(a) $\\ce{Li+}$ has 2 electrons, so its configuration is 2. (b) $\\ce{S^2-}$ has 18 electrons, so its configuration is 2,8,8.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Li+ 2 electrons: 2; S2- 18 electrons: 2,8,8",
+            "requires": [
+              "has 2 electrons",
+              "18 electrons",
+              "2,8,8"
+            ],
+            "forbids": [
+              "2,1",
+              "2,8,6",
+              "14 electrons"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ion-to-element",
+          "prompt": "An ion has a charge of 3− and the electronic configuration 2,8. Which element formed this ion?",
+          "hint": "Work out how many electrons the atom had before it became an ion.",
+          "options": [
+            {
+              "text": "nitrogen",
+              "correct": true
+            },
+            {
+              "text": "aluminium",
+              "correct": false
+            },
+            {
+              "text": "neon",
+              "correct": false
+            }
+          ],
+          "explain": "The ion has $2 + 8 = 10$ electrons. A $3-$ charge means 3 were gained, so the atom had $10 - 3 = 7$ electrons and 7 protons: nitrogen. Adding 3 instead gives 13, aluminium, which forms a $3+$ ion. Neon atoms are 2,8 but have no charge.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nitrogen"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-table-positive-ion",
+          "prompt": "The table describes four particles, W to Z. Which particle is a positive ion with the electronic configuration 2,8? $\\begin{array}{c|c|c|c} \\text{particle} & \\text{protons} & \\text{neutrons} & \\text{electrons} \\\\ \\hline \\text{W} & 9 & 10 & 10 \\\\ \\text{X} & 10 & 12 & 10 \\\\ \\text{Y} & 12 & 14 & 10 \\\\ \\text{Z} & 20 & 24 & 18 \\end{array}$",
+          "hint": "For each particle, compare protons with electrons, then fill the shells using the number of electrons.",
+          "options": [
+            {
+              "text": "W",
+              "correct": false
+            },
+            {
+              "text": "X",
+              "correct": false
+            },
+            {
+              "text": "Y",
+              "correct": true
+            },
+            {
+              "text": "Z",
+              "correct": false
+            }
+          ],
+          "explain": "Y has 12 protons but 10 electrons, so it has lost 2: a $2+$ ion, 2,8. Z is also a positive ion, but its 18 electrons give 2,8,8. W is 2,8 but has more electrons than protons, so it is a negative ion. X is 2,8 with equal protons and electrons: a neon atom. The neutrons don't decide either part.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "groups-periods",
+      "heading": "Shells, groups and periods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The columns of the Periodic Table are [[group|groups]], and the rows are [[period|periods]]. An element's electronic configuration tells you where it sits."
+        },
+        {
+          "type": "text",
+          "text": "For Groups I to VII, the number of [[outer-shell-electron|outer shell electrons]] equals the group number. Magnesium, 2,8,2, has 2 outer shell electrons, so it is in Group II."
+        },
+        {
+          "type": "text",
+          "text": "The number of occupied shells equals the period number. Magnesium has electrons in 3 shells, so it is in Period 3."
+        },
+        {
+          "type": "text",
+          "text": "Group VIII is the [[noble-gas|noble gases]]. Their atoms have a [[full-outer-shell|full outer shell]]: 8 electrons for neon and argon, and 2 for helium, whose only shell is the first. You meet their properties in {{lesson:8.5}}."
+        },
+        {
+          "type": "text",
+          "text": "Hydrogen, with 1 electron in 1 shell, is in Period 1. It sits on its own at the top of the table, not in a group."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-first-twenty",
+          "alt": "The first 20 elements arranged as in the Periodic Table, with Groups I to VIII as columns and Periods 1 to 4 as rows. Each box gives the proton number, the symbol and the electronic configuration. Period 1: hydrogen 1 on its own, not in a group, and helium 2 in Group VIII. Period 2: lithium 2,1; beryllium 2,2; boron 2,3; carbon 2,4; nitrogen 2,5; oxygen 2,6; fluorine 2,7; neon 2,8. Period 3: sodium 2,8,1; magnesium 2,8,2; aluminium 2,8,3; silicon 2,8,4; phosphorus 2,8,5; sulfur 2,8,6; chlorine 2,8,7; argon 2,8,8. Period 4: potassium 2,8,8,1 and calcium 2,8,8,2. The Group VIII boxes are highlighted.",
+          "caption": "The first 20 elements. Across a period, each element has one more outer shell electron; down a group, one more shell. Hydrogen is on its own, in no group."
+        },
+        {
+          "type": "example",
+          "id": "ex-group-period-17",
+          "question": "An element has proton number 17. Determine its electronic configuration, then state its group and its period.",
+          "steps": [
+            "17 electrons fill the shells as 2, 8 and 7.",
+            "Group: count the outer shell electrons.",
+            "Period: count the occupied shells."
+          ],
+          "answer": "The electronic configuration is 2,8,7. It has 7 outer shell electrons, so it is in Group VII. It has 3 occupied shells, so it is in Period 3.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "2,8,7; Group VII; Period 3",
+            "requires": [
+              "2,8,7",
+              "Group VII",
+              "Period 3"
+            ],
+            "forbids": [
+              "Period 7",
+              "Group III",
+              "Period 17"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-period-group-reverse",
+          "question": "Element E is in Period 2 and Group IV. Deduce its electronic configuration and its proton number, and name the element.",
+          "steps": [
+            "Period 2: the atom has 2 occupied shells.",
+            "Group IV: there are 4 electrons in the outer shell, which is the second shell.",
+            "The first shell is full with 2, so the configuration is 2,4.",
+            "$2 + 4 = 6$ electrons, so the atom has 6 protons."
+          ],
+          "answer": "The electronic configuration is 2,4. The atom has 6 electrons, so its proton number is 6. The element is carbon.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "2,4; proton number 6; carbon",
+            "requires": [
+              "2,4",
+              "proton number is 6",
+              "carbon"
+            ],
+            "forbids": [
+              "2,8,4",
+              "silicon"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-group-period",
+          "prompt": "An atom has the electronic configuration 2,6. Which group and which period is it in?",
+          "hint": "Use one count for the group and a different count for the period.",
+          "options": [
+            {
+              "text": "Group VI, Period 2",
+              "correct": true
+            },
+            {
+              "text": "Group II, Period 6",
+              "correct": false
+            },
+            {
+              "text": "Group VI, Period 8",
+              "correct": false
+            },
+            {
+              "text": "Group VIII, Period 2",
+              "correct": false
+            }
+          ],
+          "explain": "6 outer shell electrons put it in Group VI, and 2 occupied shells put it in Period 2: it is oxygen. Swapping the two counts gives Group II, Period 6. 8 is the total number of electrons, which is the proton number, not the period or the group.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Group VI, Period 2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-group",
+          "prompt": "Which pair of electronic configurations belongs to two elements in the same group?",
+          "hint": "Find each element's group, taking care with any Group VIII element.",
+          "options": [
+            {
+              "text": "2,1 and 2,8,1",
+              "correct": true
+            },
+            {
+              "text": "2 and 2,2",
+              "correct": false
+            },
+            {
+              "text": "2,8,1 and 2,8,2",
+              "correct": false
+            }
+          ],
+          "explain": "2,1 and 2,8,1 both have 1 outer shell electron, so both are in Group I. Configuration 2 is helium: its first shell is full, so it is in Group VIII, while 2,2 is in Group II. 2,8,1 and 2,8,2 are in the same period, not the same group.",
+          "verify": {
+            "kind": "choice",
+            "truth": "2,1 and 2,8,1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "An atom has a central nucleus containing protons and neutrons (most hydrogen atoms have no neutrons), with electrons in shells around it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Proton: relative mass 1, relative charge $+1$. Neutron: relative mass 1, relative charge 0. Electron: relative mass $\\frac{1}{1840}$, relative charge $-1$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Proton number (atomic number) = number of protons in an atom's nucleus; it identifies the element. In an atom, number of electrons = proton number.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mass number (nucleon number) = number of protons + number of neutrons in an atom's nucleus, so number of neutrons = mass number − proton number.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Electronic configuration for proton numbers 1 to 20: first shell up to 2 electrons, second up to 8, third 8, then the fourth shell. Example: calcium (20) is 2,8,8,2.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "For an ion, find the number of electrons first. A positive ion has lost electrons (electrons = protons − size of the charge); a negative ion has gained them (electrons = protons + size of the charge). Example: $\\ce{Cl-}$ has $17 + 1 = 18$ electrons, so 2,8,8.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In Groups I to VII, the number of outer shell electrons = the group number. The atoms of the noble gases (Group VIII) have a full outer shell (2 electrons for helium, 8 for the others). For every element, the number of occupied shells = the period number.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting electrons in the nucleus. The nucleus holds only protons and neutrons; electrons are in shells around it.",
+    "Writing 1 or 0 for the electron's relative mass. It is $\\frac{1}{1840}$: tiny, but not zero.",
+    "Naming an element from its mass number or its number of neutrons. Only the proton number identifies the element.",
+    "Thinking a positive ion has gained electrons. A positive charge means electrons were lost, so the ion has fewer electrons than protons.",
+    "Writing 2,8,9 for potassium or 2,8,10 for calcium. For proton numbers 1 to 20 the third shell takes 8, then the fourth shell starts.",
+    "Giving the group number or the proton number when asked for the period. The period number is the number of occupied shells."
+  ],
+  "examTips": [
+    "\"Define\" proton number with both key words: protons, and the nucleus of an atom. Adding \"and neutrons\" turns it into the mass number.",
+    "To \"determine\" a configuration, write the shells from the inside out with commas, like 2,8,6, and check they add up to the number of electrons.",
+    "Paper 1/2 often gives a table of protons, neutrons and electrons for several particles. Rows with the same number of protons and electrons are atoms; the others are ions."
+  ],
+  "readingMinutes": 24
+}

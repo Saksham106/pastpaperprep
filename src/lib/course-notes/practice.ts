@@ -9,7 +9,7 @@ import type { PracticeConfig } from "./config";
 import { isExtension, lessonPath, type Course } from "./course";
 import { GROUPS as GROUP_LIST, type Group } from "./groups";
 import { inlineToPlainText } from "./plain-text";
-import { subtopicPracticeFile, subtopicPracticeHref } from "./subtopic-practice";
+import { bankTopicHref, subtopicPracticeFile, subtopicPracticeHref } from "./subtopic-practice";
 import type { PerView, ViewLevel } from "./types";
 
 export type PracticeLevel = "SL" | "HL";
@@ -142,6 +142,8 @@ const AA_LEVEL: Record<ViewLevel, PracticeLevel> = { base: "SL", extension: "HL"
 export const FEW_QUESTIONS = 10;
 const perView = <T,>(make: (view: ViewLevel) => T): PerView<T> => ({ base: make("base"), extension: make("extension") });
 
+export type FreeTopic = { name: string; href: string; free: number };
+
 export type PracticeInfo = {
   /** Sent with practice clicks: the AA taxonomy group, or the section's item for an official-codes course. */
   group: string;
@@ -151,8 +153,12 @@ export type PracticeInfo = {
   name?: string;
   counts: PerView<number>;
   hrefs: PerView<string>;
+  /** `bank-subtopics`: free-year questions among `counts` (0: the set opens only with a plan). */
+  free?: PerView<number>;
+  /** `bank-subtopics`: beside a set that opens only with a plan, the free questions of its bank topic, when there are any. */
+  freeTopic?: PerView<FreeTopic | null>;
   /** Other bank subtopics the lesson also teaches (a `bank-subtopics` item's `alsoPractises`), each with its own counts and links. */
-  more?: { name: string; counts: PerView<number>; hrefs: PerView<string> }[];
+  more?: { name: string; counts: PerView<number>; hrefs: PerView<string>; free?: PerView<number> }[];
   /** The item is stored at the course's extension level (AA: AHL), not merely empty in one view. */
   extensionOnly: boolean;
 };
@@ -185,9 +191,17 @@ export function lessonPractice(course: Course, item: string): PracticeInfo | und
       name,
       counts: perView((view) => (view === "base" && extensionOnly ? 0 : file.subtopics[name]?.[levelOf(view)] ?? 0)),
       hrefs: perView((view) => subtopicPracticeHref(file, name, levelOf(view === "base" && extensionOnly ? "extension" : view))),
+      free: perView((view) => file.free[name]?.[levelOf(view)] ?? 0),
+    });
+    // A set with no free-year question opens only with a plan: its bank topic's free questions are the alternative.
+    const freeTopic = perView((view): FreeTopic | null => {
+      const topic = file.parents[label];
+      const bank = file.banks[levelOf(view)];
+      const free = topic ? file.freeTopics[topic]?.[levelOf(view)] ?? 0 : 0;
+      return topic && free ? { name: topic, href: bankTopicHref(bank.slug, topic, bank.route), free } : null;
     });
     const more = (entry.alsoPractises ?? []).map(band);
-    return { group: item, items: item, extensionOnly, ...band(label), ...(more.length ? { more } : {}) };
+    return { group: item, items: item, extensionOnly, ...band(label), freeTopic, ...(more.length ? { more } : {}) };
   }
   if (!course.items.items.some((entry) => entry.item === item)) return undefined;
   // An Extended-only section has no Core code: its base view points at the Extended questions (the band then says so).

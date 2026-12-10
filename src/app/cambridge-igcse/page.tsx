@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialPreview } from "@/lib/seo";
 import { QualificationHub } from "@/components/SearchLanding";
-import { IGCSE_MATHS_NOTES_HREF, IGCSE_PHYSICS_NOTES_HREF, igcseMathsNotesVisible, igcsePhysicsNotesVisible } from "@/lib/course-notes/visibility";
+import { IGCSE_CHEMISTRY_NOTES_HREF, IGCSE_MATHS_NOTES_HREF, IGCSE_PHYSICS_NOTES_HREF, igcseChemistryNotesVisible, igcseMathsNotesVisible, igcsePhysicsNotesVisible } from "@/lib/course-notes/visibility";
 export const metadata: Metadata = {
   title: "Cambridge IGCSE Past Papers by Topic",
   description:
@@ -16,6 +16,7 @@ export default function CambridgeIgcsePage() {
       title="Cambridge IGCSE past-paper practice"
       notesHref={igcseMathsNotesVisible() ? IGCSE_MATHS_NOTES_HREF : undefined}
       physicsNotesHref={igcsePhysicsNotesVisible() ? IGCSE_PHYSICS_NOTES_HREF : undefined}
+      igcseChemistryNotesHref={igcseChemistryNotesVisible() ? IGCSE_CHEMISTRY_NOTES_HREF : undefined}
       intro="Real Cambridge IGCSE past-paper questions sorted by topic, with mark schemes, for Maths, Additional Maths, the sciences, Economics and Computer Science."
     />
   );

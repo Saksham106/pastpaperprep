@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "11.3",
+  "slug": "fuels",
+  "title": "Fuels",
+  "level": "Core",
+  "topic": 11,
+  "summary": "Coal, [[natural-gas|natural gas]] and [[petroleum|petroleum]] are the [[fossil-fuel|fossil fuels]]. Petroleum is a [[mixture|mixture]] of [[hydrocarbon|hydrocarbons]], so [[fractional-distillation|fractional distillation]] can split it into [[fraction|fractions]] by [[boiling-point|boiling point]]. Each fraction has its own use, from gas for cooking at the top of the column to bitumen for roads at the bottom.",
+  "goals": [
+    {
+      "text": "Name the three fossil fuels, and the gas that makes up most of [[natural-gas|natural gas]].",
+      "bullets": [
+        "11.3-1",
+        "11.3-2"
+      ]
+    },
+    {
+      "text": "Decide from a formula whether a [[compound|compound]] is a hydrocarbon, and explain why petroleum can be separated.",
+      "bullets": [
+        "11.3-3",
+        "11.3-4"
+      ]
+    },
+    {
+      "text": "Describe how fractional distillation separates petroleum into fractions.",
+      "bullets": [
+        "11.3-5"
+      ]
+    },
+    {
+      "text": "Describe how chain length, [[volatility|volatility]], boiling point and [[viscosity|viscosity]] change as you go up the column, and use them to compare fractions.",
+      "bullets": [
+        "11.3-6"
+      ]
+    },
+    {
+      "text": "Name the use of each fraction, from refinery gas to bitumen.",
+      "bullets": [
+        "11.3-7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1",
+    "10.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "fractional distillation of crude oil",
+    "petroleum fractions and their uses",
+    "fractionating column diagram",
+    "what is a hydrocarbon",
+    "main constituent of natural gas",
+    "list of fossil fuels"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cool-vapours",
+      "prompt": "A gas mixture holds the vapours of two liquids: P boils at $64\\ °\\text{C}$ and Q boils at $118\\ °\\text{C}$. The mixture is cooled to $90\\ °\\text{C}$. What happens?",
+      "hint": "Compare $90\\ °\\text{C}$ with each boiling point. A vapour turns to liquid only below its boiling point.",
+      "options": [
+        {
+          "text": "Q condenses but P stays a gas",
+          "correct": true
+        },
+        {
+          "text": "P condenses but Q stays a gas",
+          "correct": false
+        },
+        {
+          "text": "both condense",
+          "correct": false
+        },
+        {
+          "text": "neither condenses",
+          "correct": false
+        }
+      ],
+      "explain": "$90\\ °\\text{C}$ is below Q's boiling point, so Q [[condensation|condenses]]. It is above P's, so P stays a gas. Picking P mixes up the two directions. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Q condenses but P stays a gas"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mixture",
+      "prompt": "Which of these is a mixture?",
+      "hint": "Ask whether the substances in it are chemically joined in a fixed ratio.",
+      "options": [
+        {
+          "text": "sea water",
+          "correct": true
+        },
+        {
+          "text": "pure water",
+          "correct": false
+        },
+        {
+          "text": "sodium chloride",
+          "correct": false
+        },
+        {
+          "text": "carbon dioxide",
+          "correct": false
+        }
+      ],
+      "explain": "Sea water is water with salts dissolved in it, not chemically joined and in varying amounts, so it is a [[mixture|mixture]]. Pure water, sodium chloride and carbon dioxide are each a single [[compound|compound]]. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "sea water"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fossil-fuels",
+      "heading": "Fossil fuels and hydrocarbons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fuel is a substance burned to release [[thermal-energy|thermal energy]]. The three [[fossil-fuel|fossil fuels]] are coal, natural gas and petroleum. They formed underground over millions of years from the remains of ancient plants and animals."
+        },
+        {
+          "type": "text",
+          "text": "[[natural-gas|Natural gas]] is mostly methane, $\\ce{CH4}$. It is the gas piped to many homes for cookers and boilers. [[petroleum|Petroleum]], also called crude oil, is a thick, dark liquid pumped from underground."
+        },
+        {
+          "type": "definition",
+          "term": "hydrocarbon",
+          "statement": "A [[hydrocarbon|hydrocarbon]] is a compound that contains hydrogen and carbon only.",
+          "plain": "Its molecules are made of carbon atoms and hydrogen atoms, and nothing else."
+        },
+        {
+          "type": "text",
+          "text": "The word \"only\" matters. Ethanol, $\\ce{C2H5OH}$, contains carbon and hydrogen, but it also contains oxygen. So it is not a hydrocarbon."
+        },
+        {
+          "type": "text",
+          "text": "Petroleum is a mixture of many different hydrocarbons. Their molecules range from tiny ones with one or two carbon atoms to huge ones with dozens. They are not chemically joined, so they can be separated without a chemical reaction."
+        },
+        {
+          "type": "example",
+          "id": "ex-pick-hydrocarbons",
+          "question": "Four compounds have the formulae $\\ce{C3H8}$ (propane), $\\ce{CH3Cl}$ (chloromethane), $\\ce{C6H14}$ (hexane) and $\\ce{CH3OH}$ (methanol). State which of them are hydrocarbons. Explain your answer.",
+          "steps": [
+            "List the elements in each formula: propane C, H; chloromethane C, H, Cl; hexane C, H; methanol C, H, O.",
+            "Keep only the compounds with no element other than carbon and hydrogen."
+          ],
+          "answer": "Propane and hexane are hydrocarbons, because they contain hydrogen and carbon only. Chloromethane also contains chlorine, and methanol also contains oxygen, so they are not hydrocarbons.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "propane and hexane; C and H only; the others contain chlorine or oxygen",
+            "requires": [
+              "propane and hexane are hydrocarbons",
+              "hydrogen and carbon only",
+              "chlorine",
+              "oxygen"
+            ],
+            "forbids": [
+              "methanol is a hydrocarbon",
+              "chloromethane is a hydrocarbon"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hydrocarbon-list",
+          "prompt": "Which list contains only hydrocarbons?",
+          "hint": "Check every element in every formula.",
+          "options": [
+            {
+              "text": "C₄H₁₀, C₃H₆ and C₈H₁₈",
+              "correct": true
+            },
+            {
+              "text": "C₄H₁₀, C₂H₅Cl and C₈H₁₈",
+              "correct": false
+            },
+            {
+              "text": "C₃H₆, CH₃OH and C₈H₁₈",
+              "correct": false
+            },
+            {
+              "text": "C₄H₁₀, C₃H₆ and CO₂",
+              "correct": false
+            }
+          ],
+          "explain": "Each compound in the first list has carbon and hydrogen only. $\\ce{C2H5Cl}$ also has chlorine and $\\ce{CH3OH}$ has oxygen. $\\ce{CO2}$ contains carbon, but no hydrogen at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "C₄H₁₀, C₃H₆ and C₈H₁₈"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fossil-pair",
+          "prompt": "Which pair of fuels are both fossil fuels?",
+          "hint": "Ask where each fuel comes from, not just whether it burns.",
+          "options": [
+            {
+              "text": "coal and natural gas",
+              "correct": true
+            },
+            {
+              "text": "coal and hydrogen",
+              "correct": false
+            },
+            {
+              "text": "petroleum and ethanol",
+              "correct": false
+            },
+            {
+              "text": "natural gas and wood",
+              "correct": false
+            }
+          ],
+          "explain": "Coal and natural gas formed underground from ancient organisms. Hydrogen, ethanol and wood all burn, but none of them is a fossil fuel: hydrogen and ethanol are manufactured, and wood comes from living trees.",
+          "verify": {
+            "kind": "choice",
+            "truth": "coal and natural gas"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cooker-products",
+          "prompt": "A gas cooker burns natural gas in plenty of air. Think about the main constituent of natural gas. Which products form?",
+          "hint": "Write the formula of the main constituent, then follow each element into a product.",
+          "options": [
+            {
+              "text": "carbon dioxide and water",
+              "correct": true
+            },
+            {
+              "text": "carbon monoxide and water",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide only",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide and hydrogen",
+              "correct": false
+            }
+          ],
+          "explain": "Natural gas is mostly methane, $\\ce{CH4}$. In plenty of oxygen its carbon forms carbon dioxide and its hydrogen forms water. Carbon monoxide forms only when oxygen is short. Revise [[complete-combustion|complete combustion]] in {{lesson:10.3}}.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carbon dioxide and water"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fractional-distillation",
+      "heading": "Separating petroleum by fractional distillation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each hydrocarbon in petroleum has its own [[boiling-point|boiling point]]. Small molecules boil at low temperatures and large molecules at high temperatures. [[fractional-distillation|Fractional distillation]] uses these differences to split petroleum into fractions."
+        },
+        {
+          "type": "definition",
+          "term": "fraction",
+          "statement": "A petroleum [[fraction|fraction]] is a group of hydrocarbons with similar boiling points, collected together by fractional distillation.",
+          "plain": "Each fraction is still a mixture, but of molecules of similar size."
+        },
+        {
+          "type": "text",
+          "text": "1. The petroleum is heated strongly, so that most of it turns into vapour."
+        },
+        {
+          "type": "text",
+          "text": "2. The vapour enters near the bottom of a tall [[fractionating-column|fractionating column]]. The column is hottest at its base and gets cooler towards the top."
+        },
+        {
+          "type": "text",
+          "text": "3. The vapours rise and cool. Each hydrocarbon [[condensation|condenses]] when it reaches a height where the temperature is below its boiling point. The liquid is collected there."
+        },
+        {
+          "type": "text",
+          "text": "4. The smallest molecules don't condense in the column: they leave the top as refinery gas. The largest molecules don't turn to vapour: they are collected as a liquid at the bottom, as bitumen."
+        },
+        {
+          "type": "figure",
+          "id": "11-3-fractionating-column",
+          "alt": "A tall fractionating column, hottest at its base and coolest at the top. Petroleum is heated to vapour, which enters near the base on the left. Outlets on the right, from top to bottom: refinery gas, for heating and cooking; gasoline (petrol), fuel for cars; naphtha, chemical feedstock; kerosene (paraffin), jet fuel; diesel oil (gas oil), fuel for diesel engines; fuel oil, fuel for ships and home heating; lubricating oil, for lubricants, waxes and polishes; bitumen, from the very bottom, for making roads. A note says that towards the top the fractions have shorter chains, lower boiling points, higher volatility and lower viscosity.",
+          "caption": "Hot vapour rises up the column. Each fraction condenses at its own height."
+        },
+        {
+          "type": "text",
+          "text": "So the column sorts the hydrocarbons by boiling point. No new substances are made: it is a physical separation, not a chemical reaction."
+        },
+        {
+          "type": "mistake",
+          "text": "Saying the top of the column is the hottest part. The vapour enters hot at the bottom and cools as it rises, so the top is the coolest."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-separation",
+          "question": "Describe how petroleum is separated into fractions in an oil refinery.",
+          "steps": [
+            "\"Describe\" means give the steps in order: what is done to the petroleum, then what happens in the column.",
+            "Link where each fraction is collected to its boiling point."
+          ],
+          "answer": "The petroleum is heated until it turns to vapour. The vapour goes into a fractionating column, which is hottest at its base and coolest at the top. The vapours rise up the column and cool down. Each fraction condenses at the height where the temperature drops below its boiling point. Fractions with lower boiling points rise higher before they condense, and each fraction is collected from its own outlet.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heat to vapour; column hot at bottom, cool at top; each fraction condenses where the temperature is below its boiling point; lower boiling points higher up",
+            "requires": [
+              [
+                "heated",
+                "heat"
+              ],
+              [
+                "vapour",
+                "evaporates",
+                "boils"
+              ],
+              "fractionating column",
+              "hottest at its base",
+              "condenses",
+              "boiling point",
+              "lower boiling points rise higher"
+            ],
+            "forbids": [
+              "hot at the top",
+              "hottest at the top",
+              "melting point",
+              "cracking"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tray-temperature",
+          "prompt": "Three hydrocarbons are in the vapour entering a column. W boils at $36\\ °\\text{C}$, X at $174\\ °\\text{C}$ and Y at $287\\ °\\text{C}$. A tray higher up the column is at $120\\ °\\text{C}$. Which of them have already condensed before their vapour reaches that tray?",
+          "hint": "A vapour condenses where the temperature falls below its boiling point. Compare each boiling point with the tray.",
+          "options": [
+            {
+              "text": "X and Y only",
+              "correct": true
+            },
+            {
+              "text": "W only",
+              "correct": false
+            },
+            {
+              "text": "Y only",
+              "correct": false
+            },
+            {
+              "text": "W, X and Y",
+              "correct": false
+            }
+          ],
+          "explain": "X and Y boil above $120\\ °\\text{C}$, so both condense lower down, where it is hotter. W boils far below $120\\ °\\text{C}$, so it is still a gas at the tray. Picking W alone swaps \"condensed\" and \"still a gas\"; picking Y alone forgets that X also boils above $120\\ °\\text{C}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "X and Y only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "heading": "How the fractions change up the column",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chain length is the number of carbon atoms joined in a chain in each molecule. Fractions near the bottom have long chains; fractions near the top have short ones."
+        },
+        {
+          "type": "text",
+          "text": "[[volatility|Volatility]] is how easily a liquid evaporates. Petrol is very volatile: a spill dries up and you smell it quickly. Thick lubricating oil hardly evaporates at all."
+        },
+        {
+          "type": "text",
+          "text": "[[viscosity|Viscosity]] is how thick a liquid is, and so how slowly it flows. A viscous liquid, like lubricating oil, pours slowly. Petrol has a low viscosity and runs like water."
+        },
+        {
+          "type": "result",
+          "statement": "Going up the fractionating column, from its base to its top, the fractions have shorter chains, lower boiling points, higher volatility and lower viscosity.",
+          "why": "Molecules with shorter chains boil at lower temperatures, so they rise higher before they condense."
+        },
+        {
+          "type": "text",
+          "text": "Longer molecules have stronger [[intermolecular-force|intermolecular forces]] between them. More energy is needed to separate them, so their boiling points are higher.",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-three-fractions",
+          "question": "Three fractions, J, K and L, are collected from a fractionating column. Their molecules have these numbers of carbon atoms: J 14 to 20, K 1 to 4, L 5 to 10. (a) Which fraction is collected highest up the column? (b) Which is the most viscous? (c) Which is the most volatile?",
+          "steps": [
+            "Order the fractions by chain length: K shortest, then L, then J longest.",
+            "(a) The shortest chains have the lowest boiling point, so they rise highest.",
+            "(b) The longest chains are the most viscous.",
+            "(c) The shortest chains evaporate most easily."
+          ],
+          "answer": "(a) K is collected highest. (b) J is the most viscous. (c) K is the most volatile.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) K, (b) J, (c) K",
+            "requires": [
+              "K is collected highest",
+              "J is the most viscous",
+              "K is the most volatile"
+            ],
+            "forbids": [
+              "J is collected highest",
+              "L is collected highest",
+              "K is the most viscous",
+              "J is the most volatile"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-higher-fraction",
+          "prompt": "Fraction X is collected higher up the column than fraction Y. Which statement about X is correct?",
+          "hint": "Go through how each property changes as you move up the column.",
+          "options": [
+            {
+              "text": "X has a lower boiling point than Y",
+              "correct": true
+            },
+            {
+              "text": "X has longer chains than Y",
+              "correct": false
+            },
+            {
+              "text": "X is more viscous than Y",
+              "correct": false
+            },
+            {
+              "text": "X is less volatile than Y",
+              "correct": false
+            }
+          ],
+          "explain": "Higher up means shorter chains, a lower boiling point, lower viscosity and higher volatility. Each wrong option has one of these directions reversed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "X has a lower boiling point than Y"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flow-times",
+          "prompt": "A student times how long $10\\ \\text{cm}^3$ of each of three petroleum fractions takes to run out of a narrow funnel. E takes $6$ s, F takes $95$ s and G takes $21$ s. Which fraction was collected highest up the column?",
+          "hint": "Decide what a long flow time tells you about viscosity, then use how viscosity changes up the column.",
+          "options": [
+            {
+              "text": "E",
+              "correct": true
+            },
+            {
+              "text": "F",
+              "correct": false
+            },
+            {
+              "text": "G",
+              "correct": false
+            }
+          ],
+          "explain": "E flows fastest, so it has the lowest viscosity. Viscosity falls up the column, so E came from highest up. Choosing F reverses the trend: F is the most viscous, so it came from lowest down, and G from between them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "E"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-clues",
+          "prompt": "Three petroleum fractions, M, N and P, are compared. M is more volatile than N. N is less viscous than P. In which order are they collected, from the top of the column down?",
+          "hint": "Turn each clue into \"above\" or \"below\" in the column, then join the two clues.",
+          "options": [
+            {
+              "text": "M, N, P",
+              "correct": true
+            },
+            {
+              "text": "P, N, M",
+              "correct": false
+            },
+            {
+              "text": "N, M, P",
+              "correct": false
+            },
+            {
+              "text": "M, P, N",
+              "correct": false
+            }
+          ],
+          "explain": "More volatile means higher, so M is above N. Less viscous also means higher, so N is above P. From the top: M, N, P. P, N, M reverses both trends; N, M, P reverses only the volatility clue, and M, P, N only the viscosity clue.",
+          "verify": {
+            "kind": "choice",
+            "truth": "M, N, P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "heading": "Uses of the fractions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Learn the fractions in order, from the top of the column to the bottom, with the use of each:"
+        },
+        {
+          "type": "text",
+          "text": "1. Refinery gas: gas for heating and cooking, such as bottled gas."
+        },
+        {
+          "type": "text",
+          "text": "2. Gasoline (petrol): fuel for cars."
+        },
+        {
+          "type": "text",
+          "text": "3. Naphtha: a chemical [[feedstock|feedstock]]. A feedstock is a raw material that is turned into other chemicals, so naphtha's use is to make chemicals rather than to be burned as a fuel."
+        },
+        {
+          "type": "text",
+          "text": "4. Kerosene (paraffin): jet fuel for aircraft."
+        },
+        {
+          "type": "text",
+          "text": "5. Diesel oil (gas oil): fuel for diesel engines, for example in buses and lorries."
+        },
+        {
+          "type": "text",
+          "text": "6. Fuel oil: fuel for ships and for home heating systems."
+        },
+        {
+          "type": "text",
+          "text": "7. Lubricating oil: lubricants, waxes and polishes."
+        },
+        {
+          "type": "text",
+          "text": "8. Bitumen: making roads."
+        },
+        {
+          "type": "mistake",
+          "text": "Swapping neighbouring fractions. Kerosene is jet fuel, while diesel oil (gas oil) fuels diesel engines. Roads use bitumen, not naphtha."
+        },
+        {
+          "type": "example",
+          "id": "ex-match-uses",
+          "question": "Three fractions, S, T and U, are listed in order of increasing boiling point. One is used for making roads, one for heating and cooking, and one as jet fuel. Name each fraction and give its use.",
+          "steps": [
+            "Increasing boiling point means moving down the column.",
+            "Of the three uses, heating and cooking belongs to the top fraction and making roads to the bottom one. Jet fuel comes in between."
+          ],
+          "answer": "S is refinery gas, used for heating and cooking. T is kerosene, used as jet fuel. U is bitumen, used for making roads.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "S refinery gas (heating and cooking); T kerosene (jet fuel); U bitumen (roads)",
+            "requires": [
+              "S is refinery gas",
+              "heating and cooking",
+              "T is kerosene",
+              "jet fuel",
+              "U is bitumen",
+              "making roads"
+            ],
+            "forbids": [
+              "S is bitumen",
+              "U is refinery gas",
+              "T is diesel"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-between-fractions",
+          "prompt": "A fraction is collected between the kerosene fraction and the fuel oil fraction. What is it used for?",
+          "hint": "Write the fractions in order down the column, then find the gap.",
+          "options": [
+            {
+              "text": "fuel for diesel engines",
+              "correct": true
+            },
+            {
+              "text": "fuel for jet aircraft",
+              "correct": false
+            },
+            {
+              "text": "fuel for ships and home heating",
+              "correct": false
+            },
+            {
+              "text": "fuel for petrol cars",
+              "correct": false
+            }
+          ],
+          "explain": "Below kerosene comes diesel oil (gas oil), then fuel oil. Jet fuel is kerosene itself, and ships use fuel oil. Petrol comes from gasoline, higher up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fuel for diesel engines"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-polish-fraction",
+          "prompt": "A factory needs the fraction used to make waxes and polishes. Compared with the gasoline fraction, this fraction has",
+          "hint": "Find where each fraction is collected, then use the trends up the column.",
+          "options": [
+            {
+              "text": "longer chains and a higher viscosity",
+              "correct": true
+            },
+            {
+              "text": "shorter chains and a higher viscosity",
+              "correct": false
+            },
+            {
+              "text": "longer chains and a lower viscosity",
+              "correct": false
+            },
+            {
+              "text": "shorter chains and a lower viscosity",
+              "correct": false
+            }
+          ],
+          "explain": "Waxes and polishes come from lubricating oil, collected well below gasoline. Lower down means longer chains and higher viscosity. The others each reverse one trend, or both.",
+          "verify": {
+            "kind": "choice",
+            "truth": "longer chains and a higher viscosity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "The fossil fuels are coal, natural gas and petroleum. Natural gas is mostly methane, $\\ce{CH4}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A hydrocarbon is a compound that contains hydrogen and carbon only. Petroleum is a mixture of hydrocarbons.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Fractional distillation of petroleum: the vapour of heated petroleum rises up a column that is hottest at its base and coolest at the top. Each fraction condenses where the temperature falls below its boiling point.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Going up the fractionating column, from its base to its top, the fractions have shorter chains, lower boiling points, higher volatility and lower viscosity.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Uses, top to bottom: refinery gas, heating and cooking; gasoline (petrol), fuel for cars; naphtha, chemical feedstock; kerosene (paraffin), jet fuel; diesel oil (gas oil), diesel engines; fuel oil, ships and home heating; lubricating oil, lubricants, waxes and polishes; bitumen, making roads.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a hydrocarbon as a compound of carbon and hydrogen without the word \"only\". Ethanol contains carbon and hydrogen too, but its oxygen means it is not a hydrocarbon.",
+    "Saying a fraction is a pure substance. Each fraction is still a mixture of hydrocarbons with similar boiling points.",
+    "Writing \"melting point\" when explaining fractional distillation. The fractions separate by boiling point.",
+    "Saying the fractions at the top are the most viscous. Going up the column, chain length, boiling point and viscosity all fall; only volatility rises."
+  ],
+  "examTips": [
+    "Write \"hydrogen and carbon only\" when you define a hydrocarbon: without \"only\" the definition fits many other compounds.",
+    "\"Describe\" fractional distillation in order: heat the petroleum to vapour, a column hottest at its base and coolest at the top, each fraction condensing where the temperature is below its boiling point.",
+    "\"State\" a use precisely, such as \"fuel for jet aircraft\" or \"making roads\". Just \"a fuel\" fits several fractions."
+  ],
+  "readingMinutes": 20
+}

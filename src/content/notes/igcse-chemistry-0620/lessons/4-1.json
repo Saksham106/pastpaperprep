@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "4.1",
+  "slug": "electrolysis",
+  "title": "Electrolysis",
+  "level": "Core",
+  "topic": 4,
+  "summary": "[[electrolysis|Electrolysis]] uses an electric current to break down an [[ionic-compound|ionic compound]] that is [[molten|molten]] or dissolved. Metals or hydrogen form at the negative [[electrode|electrode]], non-metals at the positive one. [[electroplating|Electroplating]] uses it to coat objects with metal. Extended adds how [[electron|electrons]] and [[ion|ions]] carry the charge, [[half-equation|half-equations]] and products from [[solution|solutions]].",
+  "goals": [
+    {
+      "text": "Define electrolysis, and pick out the [[anode|anode]], the [[cathode|cathode]] and the [[electrolyte|electrolyte]] in a cell.",
+      "bullets": [
+        "4.1-1",
+        "4.1-2"
+      ]
+    },
+    {
+      "text": "State where metals, hydrogen and non-metals form, and predict the products from any molten binary ionic [[compound|compound]].",
+      "bullets": [
+        "4.1-4",
+        "4.1-5"
+      ]
+    },
+    {
+      "text": "Name the products and describe what you see for three electrolytes: molten lead(II) bromide, dilute sulfuric acid and concentrated [[aqueous|aqueous]] sodium chloride.",
+      "bullets": [
+        "4.1-3"
+      ]
+    },
+    {
+      "text": "Give the reasons for [[electroplating|electroplating]], and describe how to plate an object.",
+      "bullets": [
+        "4.1-6",
+        "4.1-7"
+      ]
+    },
+    {
+      "text": "Describe how electrons and ions carry the charge, and construct half-equations for [[oxidation|oxidation]] at the anode and [[reduction|reduction]] at the cathode.",
+      "bullets": [
+        "4.1-8",
+        "4.1-11"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Predict the products from aqueous [[halide|halides]], and from aqueous copper(II) sulfate with graphite or copper electrodes.",
+      "bullets": [
+        "4.1-9",
+        "4.1-10"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "2.4",
+    "3.1",
+    "3.3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "electrolysis of lead bromide",
+    "anode and cathode",
+    "electrolysis of brine",
+    "electroplating",
+    "half-equations in electrolysis",
+    "electrolysis of copper sulfate"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-free-ions",
+      "prompt": "Which of these conducts electricity because it contains ions that are free to move?",
+      "hint": "For each substance, ask whether it contains ions, and then whether they can move.",
+      "options": [
+        {
+          "text": "molten potassium iodide",
+          "correct": true
+        },
+        {
+          "text": "solid potassium iodide",
+          "correct": false
+        },
+        {
+          "text": "solid copper",
+          "correct": false
+        },
+        {
+          "text": "molten sulfur",
+          "correct": false
+        }
+      ],
+      "explain": "Melting frees the potassium and iodide ions to move. In the solid they are held in place. Copper conducts by moving electrons, not ions, and molten sulfur is made of molecules, with no ions. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "molten potassium iodide"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-aluminium-ion",
+      "prompt": "An aluminium atom has the electronic configuration 2,8,3. What ion does it form?",
+      "hint": "Decide whether losing or gaining electrons is the shorter way to a full outer shell.",
+      "options": [
+        {
+          "text": "a positive ion with a 3+ charge",
+          "correct": true
+        },
+        {
+          "text": "a negative ion with a 3− charge",
+          "correct": false
+        },
+        {
+          "text": "a negative ion with a 5− charge",
+          "correct": false
+        },
+        {
+          "text": "a positive ion with a 5+ charge",
+          "correct": false
+        }
+      ],
+      "explain": "Losing 3 electrons is easier than gaining 5, and losing negative electrons leaves a positive charge: $\\ce{Al^3+}$. Thinking that losing electrons gives a negative ion is the usual slip; 5+ counts the 5 electrons it would need to gain. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a positive ion with a 3+ charge"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-electrolysis",
+      "heading": "What electrolysis is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An ionic compound is made of positive and negative ions. When it is molten or dissolved in water, the ions can move, so it conducts electricity."
+        },
+        {
+          "type": "text",
+          "text": "Pass a current through it and something more happens: the compound breaks down into simpler substances. This is electrolysis, a kind of [[decomposition|decomposition]] caused by electricity."
+        },
+        {
+          "type": "definition",
+          "term": "electrolysis",
+          "statement": "Electrolysis is the breakdown of an ionic compound, molten or in aqueous solution, into simpler substances by passing an electric current through it.",
+          "plain": "Electricity splits a melted or dissolved ionic compound apart."
+        },
+        {
+          "type": "text",
+          "text": "To do it you need an [[electrolytic-cell|electrolytic cell]]. Two electrodes dip into the liquid. Wires join them to a d.c. power supply."
+        },
+        {
+          "type": "text",
+          "text": "The anode is the electrode joined to the positive terminal. The cathode is joined to the negative terminal. The electrolyte is the molten or aqueous substance that is broken down."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-electrolytic-cell",
+          "alt": "A beaker of electrolyte with two rods dipping into it. A d.c. power supply, drawn as a cell symbol, has its long line marked plus and its short line marked minus. The plus terminal is wired to the left rod, labelled anode, positive electrode. The minus terminal is wired to the right rod, labelled cathode, negative electrode.",
+          "caption": "The anode is joined to the positive terminal and the cathode to the negative terminal."
+        },
+        {
+          "type": "text",
+          "text": "[[inert-electrode|Inert electrodes]], made of platinum or graphite (carbon), carry the current but do not react. This lesson uses inert electrodes unless it says otherwise."
+        },
+        {
+          "type": "example",
+          "id": "ex-heat-lithium-bromide",
+          "question": "Solid lithium bromide is put in a crucible with two graphite electrodes, a power supply and a lamp. The lamp lights only after the crucible is heated strongly. Explain why.",
+          "steps": [
+            "Say what kind of compound it is.",
+            "Compare the ions in the solid with the ions in the liquid."
+          ],
+          "answer": "Lithium bromide is an ionic compound. In the solid, the ions are held in fixed positions and cannot move, so no current flows. When it melts, the ions are free to move to the electrodes. So a current flows and the compound is broken down: this is electrolysis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ionic; ions fixed in the solid; free to move when molten; current breaks it down",
+            "requires": [
+              "ionic compound",
+              [
+                "fixed positions",
+                "cannot move"
+              ],
+              "free to move",
+              [
+                "melts",
+                "molten"
+              ],
+              "broken down"
+            ],
+            "forbids": [
+              "electrons are free to move",
+              "electrons move through",
+              "molecules of lithium bromide"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Defining electrolysis as \"conducting electricity\" or \"splitting up a solution\". Say what is broken down (an ionic compound), when (molten or aqueous) and how (by an electric current)."
+        },
+        {
+          "type": "check",
+          "id": "check-which-is-electrolysis",
+          "prompt": "Which of these changes is electrolysis?",
+          "hint": "Test each change against all three parts of the definition.",
+          "options": [
+            {
+              "text": "passing a current through molten calcium bromide, which forms calcium and bromine",
+              "correct": true
+            },
+            {
+              "text": "passing a current through molten tin, which makes the tin hotter",
+              "correct": false
+            },
+            {
+              "text": "heating calcium carbonate, which forms calcium oxide and carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "dissolving calcium bromide in water, which lets its ions move",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first uses a current to break down an ionic compound. Molten tin carries a current, but it is an [[element|element]], so nothing breaks down. Heating calcium carbonate is a decomposition, but it is caused by heat, not electricity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "passing a current through molten calcium bromide, which forms calcium and bromine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "molten-compounds",
+      "heading": "Molten compounds: what forms where",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Opposite charges attract. So in the electrolyte, positive ions are pulled towards the cathode, which is negative. Negative ions are pulled towards the anode."
+        },
+        {
+          "type": "result",
+          "statement": "In electrolysis, metals or hydrogen form at the cathode. With inert electrodes, non-metals other than hydrogen form at the anode.",
+          "why": "Metal ions and hydrogen ions, $\\ce{H+}$, are positive, so they go to the negative electrode. Other non-metal ions, such as $\\ce{Br-}$, are negative. A metal anode, such as copper in electroplating, can dissolve instead."
+        },
+        {
+          "type": "text",
+          "text": "A binary ionic compound is made of just two [[element|elements]]. When it is molten, it holds only those two kinds of ion. So the products are the two elements: the metal at the cathode and the non-metal at the anode."
+        },
+        {
+          "type": "example",
+          "id": "ex-molten-potassium-iodide",
+          "question": "Predict the product at each electrode when molten potassium iodide, $\\ce{KI}$, is electrolysed with inert electrodes.",
+          "steps": [
+            "It is binary and molten, so the only ions are $\\ce{K+}$ and $\\ce{I-}$.",
+            "The metal goes to the cathode, the non-metal to the anode.",
+            "Name the element formed, not the ion: iodine, not iodide."
+          ],
+          "answer": "Potassium forms at the cathode, and iodine forms at the anode.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "potassium at the cathode; iodine at the anode",
+            "requires": [
+              "potassium forms at the cathode",
+              "iodine forms at the anode"
+            ],
+            "forbids": [
+              "iodide forms",
+              "potassium forms at the anode",
+              "iodine forms at the cathode",
+              "hydrogen"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lead(II) bromide, $\\ce{PbBr2}$, is the classic experiment. The solid does not conduct, so it is heated in a crucible until it melts. It is done in a fume cupboard, because bromine is toxic."
+        },
+        {
+          "type": "example",
+          "id": "ex-lead-bromide",
+          "question": "Molten lead(II) bromide is electrolysed with graphite electrodes. Name the product at each electrode and describe what you would see.",
+          "steps": [
+            "Lead is the metal, so it forms at the cathode. Bromine is the non-metal, so it forms at the anode.",
+            "\"Describe\" what you see: colours and states, not just names."
+          ],
+          "answer": "Lead forms at the cathode. A shiny grey liquid metal collects below the cathode, at the bottom of the crucible. Bromine forms at the anode. You see red-brown fumes of bromine gas rising from the anode.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lead at the cathode, grey/silvery metal; bromine at the anode, red-brown fumes",
+            "requires": [
+              "lead forms at the cathode",
+              "grey",
+              "bromine forms at the anode",
+              [
+                "red-brown",
+                "brown"
+              ],
+              [
+                "fumes",
+                "gas"
+              ]
+            ],
+            "forbids": [
+              "bromide forms",
+              "lead forms at the anode",
+              "bromine forms at the cathode"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-molten-lithium-chloride",
+          "prompt": "Molten lithium chloride is electrolysed with inert electrodes. Which row gives the products?",
+          "hint": "Find the metal and the non-metal in the compound, then use the charges on their ions.",
+          "options": [
+            {
+              "text": "lithium at the cathode, chlorine at the anode",
+              "correct": true
+            },
+            {
+              "text": "lithium at the cathode, chloride at the anode",
+              "correct": false
+            },
+            {
+              "text": "chlorine at the cathode, lithium at the anode",
+              "correct": false
+            },
+            {
+              "text": "hydrogen at the cathode, chlorine at the anode",
+              "correct": false
+            }
+          ],
+          "explain": "Positive lithium ions go to the cathode; negative chloride ions go to the anode and form chlorine. The product is the element, so \"chloride\" is wrong. With no water present, there is no hydrogen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lithium at the cathode, chlorine at the anode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solutions",
+      "heading": "Solutions: brine and dilute sulfuric acid",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A solution contains water as well as the dissolved compound. Water and acids provide hydrogen ions, so a solution can give hydrogen at the cathode instead of a metal."
+        },
+        {
+          "type": "text",
+          "text": "Concentrated aqueous sodium chloride (brine), with inert electrodes: hydrogen forms at the cathode and chlorine at the anode. You see bubbles at both electrodes. The hydrogen is colourless; the chlorine is pale yellow-green. No sodium forms."
+        },
+        {
+          "type": "text",
+          "text": "Dilute sulfuric acid, with inert electrodes: hydrogen forms at the cathode and oxygen at the anode. Both are colourless gases. About twice the volume of hydrogen as of oxygen is given off: the 2 : 1 ratio of hydrogen to oxygen in water, $\\ce{H2O}$."
+        },
+        {
+          "type": "text",
+          "text": "To identify the gases: hydrogen burns with a pop when a lighted splint is held to it, oxygen relights a glowing splint, and chlorine bleaches damp litmus paper. You meet these tests again in {{lesson:12.5}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-brine-observations",
+          "question": "Concentrated aqueous sodium chloride is electrolysed using graphite electrodes. Name the product at each electrode, describe what you would see, and give a test for the gas formed at the anode.",
+          "steps": [
+            "In a solution, hydrogen forms at the cathode, not sodium.",
+            "The non-metal from the compound forms at the anode: chlorine.",
+            "Give a colour for each gas and the result of the test, not just its name."
+          ],
+          "answer": "Hydrogen forms at the cathode: bubbles of a colourless gas. Chlorine forms at the anode: bubbles of a pale yellow-green gas. To test the chlorine, hold damp litmus paper in it: the paper is bleached.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hydrogen at the cathode, colourless bubbles; chlorine at the anode, yellow-green bubbles; bleaches damp litmus",
+            "requires": [
+              "hydrogen forms at the cathode",
+              "colourless",
+              "chlorine forms at the anode",
+              "yellow-green",
+              "damp litmus",
+              "bleached"
+            ],
+            "forbids": [
+              "sodium forms",
+              "chloride forms",
+              "hydrogen forms at the anode",
+              "chlorine forms at the cathode"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-acid-gas-volume",
+          "question": "Dilute sulfuric acid is electrolysed with platinum electrodes, and each gas is collected in an upturned tube. The tube over the cathode collects $31.0\\ \\text{cm}^3$ of hydrogen. Calculate the volume of oxygen expected in the tube over the anode.",
+          "steps": [
+            "Hydrogen and oxygen form in a 2 : 1 ratio by volume.",
+            "So the oxygen volume is half the hydrogen volume: $\\frac{31.0}{2} = 15.5$."
+          ],
+          "answer": "$V = 15.5\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "31.0/2",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-total-gas",
+          "prompt": "Dilute sulfuric acid is electrolysed with inert electrodes. After a few minutes $14.0\\ \\text{cm}^3$ of oxygen has been collected. What is the total volume of gas given off at both electrodes?",
+          "hint": "Work out the hydrogen volume from the ratio first, then combine.",
+          "options": [
+            {
+              "text": "$42.0\\ \\text{cm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$28.0\\ \\text{cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$21.0\\ \\text{cm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "Hydrogen is twice the oxygen, $28.0\\ \\text{cm}^3$, so the total is $14.0 + 28.0 = 42.0\\ \\text{cm}^3$. $28.0$ is the hydrogen alone, and $21.0$ comes from halving instead of doubling ($14.0 + 7.0$).",
+          "verify": {
+            "kind": "exact",
+            "truth": "14.0 + 2*14.0",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-electrolyte",
+          "prompt": "An electrolyte is electrolysed with inert electrodes. The gas from the negative electrode burns with a pop. The gas from the positive electrode relights a glowing splint. What was the electrolyte?",
+          "hint": "Identify each gas from its test, then match the pair to an electrolyte.",
+          "options": [
+            {
+              "text": "dilute sulfuric acid",
+              "correct": true
+            },
+            {
+              "text": "concentrated aqueous sodium chloride",
+              "correct": false
+            },
+            {
+              "text": "molten potassium oxide",
+              "correct": false
+            },
+            {
+              "text": "molten lead(II) bromide",
+              "correct": false
+            }
+          ],
+          "explain": "A pop means hydrogen and a relit splint means oxygen: dilute sulfuric acid. Brine gives chlorine, not oxygen. Molten potassium oxide gives oxygen, but potassium, not hydrogen, at the cathode.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dilute sulfuric acid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electroplating",
+      "heading": "Electroplating",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Electroplating uses electrolysis to coat a metal object with a thin layer of another metal."
+        },
+        {
+          "type": "text",
+          "text": "There are two reasons to plate an object: it looks better, and it resists [[corrosion|corrosion]]. A steel tap plated with chromium is shiny and resists rusting."
+        },
+        {
+          "type": "text",
+          "text": "1. Make the object the cathode by joining it to the negative terminal. The plating metal's ions are positive, so they go to the object and form a coat of metal on it."
+        },
+        {
+          "type": "text",
+          "text": "2. Make the anode from the plating metal, joined to the positive terminal. It slowly dissolves, replacing the metal ions that leave the solution."
+        },
+        {
+          "type": "text",
+          "text": "3. Use an electrolyte that contains ions of the plating metal, such as aqueous copper(II) sulfate for copper or aqueous silver nitrate for silver. Clean the object first, and use a small current for an even coat."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-electroplating",
+          "alt": "Electroplating a key with copper. A beaker holds aqueous copper(II) sulfate. A steel key, joined to the negative terminal of a d.c. power supply, is the cathode. A copper strip, joined to the positive terminal, is the anode. Arrows show copper ions moving through the solution from the copper strip towards the key.",
+          "caption": "The object to be plated is the cathode. The anode and the electrolyte supply the plating metal."
+        },
+        {
+          "type": "example",
+          "id": "ex-plate-key",
+          "question": "Describe how you would electroplate a steel key with copper.",
+          "steps": [
+            "Decide which electrode the key must be: copper ions are positive.",
+            "Choose the anode and an electrolyte that both supply copper."
+          ],
+          "answer": "Join the key to the negative terminal of a d.c. power supply, so the key is the cathode. Use a strip of copper as the anode, joined to the positive terminal. Dip both into aqueous copper(II) sulfate, which contains copper ions. Pass a small current: copper coats the key, and the copper anode slowly dissolves.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "key = cathode (negative); copper anode (positive); copper(II) sulfate electrolyte",
+            "requires": [
+              "negative terminal",
+              "key is the cathode",
+              "copper as the anode",
+              "aqueous copper(II) sulfate",
+              "copper coats the key"
+            ],
+            "forbids": [
+              "key is the anode",
+              "key to the positive terminal"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Joining the object to the positive terminal. It becomes the anode, so no coat forms on it. The object to be plated must be the cathode."
+        },
+        {
+          "type": "check",
+          "id": "check-plate-trophy",
+          "prompt": "A brass trophy is to be plated with silver. Brass is copper mixed with zinc. Which set-up works?",
+          "hint": "Decide which electrode the coat forms on, then which ions the electrolyte must supply.",
+          "options": [
+            {
+              "text": "trophy as cathode, silver anode, aqueous silver nitrate",
+              "correct": true
+            },
+            {
+              "text": "trophy as anode, silver cathode, aqueous silver nitrate",
+              "correct": false
+            },
+            {
+              "text": "trophy as cathode, silver anode, aqueous copper(II) sulfate",
+              "correct": false
+            },
+            {
+              "text": "trophy as cathode, brass anode, aqueous copper(II) sulfate",
+              "correct": false
+            }
+          ],
+          "explain": "The trophy must be the cathode, and the electrolyte must supply silver ions. A copper salt would plate copper instead. With the trophy as the anode, silver would coat the other electrode.",
+          "verify": {
+            "kind": "choice",
+            "truth": "trophy as cathode, silver anode, aqueous silver nitrate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrong-terminals",
+          "prompt": "A student joins a copper strip to the negative terminal and a steel spoon to the positive terminal, in aqueous copper(II) sulfate. What happens?",
+          "hint": "Work out which electrode is the cathode, then where the metal forms.",
+          "options": [
+            {
+              "text": "copper forms on the copper strip, not on the spoon",
+              "correct": true
+            },
+            {
+              "text": "copper forms on the spoon, as the student planned",
+              "correct": false
+            },
+            {
+              "text": "copper forms on the spoon, but more slowly",
+              "correct": false
+            },
+            {
+              "text": "hydrogen forms on the spoon, not copper",
+              "correct": false
+            }
+          ],
+          "explain": "The copper strip is on the negative terminal, so it is the cathode and copper forms on it. The spoon is the anode, so it gets no coat.",
+          "verify": {
+            "kind": "choice",
+            "truth": "copper forms on the copper strip, not on the spoon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "charge-and-half-equations",
+      "heading": "Moving charge and half-equations",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the wires, the external circuit, the current is a flow of electrons. Electrons leave the anode, travel through the power supply, and arrive at the cathode."
+        },
+        {
+          "type": "text",
+          "text": "In the electrolyte, ions carry the charge. [[cation|Cations]] move to the cathode and [[anion|anions]] move to the anode. Electrons never travel through the electrolyte."
+        },
+        {
+          "type": "text",
+          "text": "At the cathode, cations gain electrons: this is reduction. At an inert anode, anions lose electrons: this is oxidation."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-charge-flow",
+          "alt": "Molten lead(II) bromide in a crucible, with a graphite anode on the left joined to the positive terminal of a d.c. power supply, and a graphite cathode on the right joined to the negative terminal. Arrows on the wires show electrons flowing from the anode to the supply, and from the supply to the cathode. In the liquid, lead ions, Pb 2 plus, move towards the cathode and bromide ions, Br minus, move towards the anode.",
+          "caption": "Electrons move in the wires; ions move in the electrolyte."
+        },
+        {
+          "type": "text",
+          "text": "A half-equation shows the change at one electrode, with electrons written as $\\ce{e-}$. Balance the atoms first. Then add electrons so the total charge is the same on both sides."
+        },
+        {
+          "type": "text",
+          "text": "At the cathode in molten lead(II) bromide, each lead ion gains two electrons. This is reduction:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{Pb^2+(l) + 2e- -> Pb(l)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-bromide-anode",
+          "question": "Construct the half-equation, with state symbols, for the reaction at the anode when molten lead(II) bromide is electrolysed.",
+          "steps": [
+            "Bromide ions form bromine molecules, $\\ce{Br2}$, so you need $\\ce{2Br-}$.",
+            "Charge on the left: $2-$. On the right, $\\ce{Br2}$ has no charge, so add $\\ce{2e-}$ there.",
+            "Electrons are lost, so this is oxidation, as it must be at the anode."
+          ],
+          "answer": "$\\ce{2Br-(l) -> Br2(g) + 2e-}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Br-(l) -> Br2(g) + e-"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Hydrogen at a cathode forms the same way, from hydrogen ions in the solution:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{2H+(aq) + 2e- -> H2(g)}",
+          "tag": "learn"
+        },
+        {
+          "type": "check",
+          "id": "check-magnesium-cathode",
+          "prompt": "Molten magnesium chloride is electrolysed. Which is the half-equation at the cathode?",
+          "hint": "Decide whether the ion gains or loses electrons at this electrode, then balance the charge.",
+          "options": [
+            {
+              "text": "$\\ce{Mg^2+(l) + 2e- -> Mg(l)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{Mg^2+(l) + e- -> Mg(l)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Mg^2+(l) -> Mg(l) + 2e-}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Mg(l) -> Mg^2+(l) + 2e-}$",
+              "correct": false
+            }
+          ],
+          "explain": "The cathode reduces: $\\ce{Mg^2+}$ gains two electrons. One electron leaves a charge of $1+$ on the left. Writing the electrons as a product breaks the charge balance, and the last equation is oxidation.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Mg^2+(l) + e- -> Mg(l)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-electrode-p",
+          "prompt": "Electrode P is joined to the negative terminal of the power supply. Which statement is correct?",
+          "hint": "Decide what P is. Then think about the wire and the liquid separately.",
+          "options": [
+            {
+              "text": "electrons flow towards P in the wire, and positive ions move towards P",
+              "correct": true
+            },
+            {
+              "text": "electrons flow away from P in the wire, and positive ions move towards P",
+              "correct": false
+            },
+            {
+              "text": "electrons flow towards P in the wire, and negative ions move towards P",
+              "correct": false
+            },
+            {
+              "text": "electrons flow through the electrolyte towards P, and no ions move",
+              "correct": false
+            }
+          ],
+          "explain": "P is the cathode. Electrons reach it through the wire, and positive ions are attracted to it. Electrons never cross the electrolyte.",
+          "verify": {
+            "kind": "choice",
+            "truth": "electrons flow towards P in the wire, and positive ions move towards P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "predicting-in-solution",
+      "heading": "Predicting the products in solution",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A solution also holds hydrogen ions, $\\ce{H+}$, and hydroxide ions, $\\ce{OH-}$, from water. You predict one product at each electrode, so you have to choose which ion is discharged."
+        },
+        {
+          "type": "text",
+          "text": "1. At the cathode: if the metal is less reactive than hydrogen, such as copper or silver, the metal forms. Otherwise, hydrogen forms. Use the reactivity series from {{lesson:9.4}}."
+        },
+        {
+          "type": "text",
+          "text": "2. At the anode, for a halide, the [[concentration|concentration]] decides. A [[concentrated-solution|concentrated solution]] gives the [[halogen|halogen]] (chlorine, bromine or iodine). A dilute chloride solution gives oxygen, from hydroxide ions, because there are too few chloride ions."
+        },
+        {
+          "type": "text",
+          "text": "3. At the anode, for a sulfate: oxygen, as with dilute sulfuric acid. The half-equation is:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{4OH-(aq) -> O2(g) + 2H2O(l) + 4e-}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-predict-halides",
+          "question": "Predict the products at each electrode when these are electrolysed with inert electrodes, and explain your choices: (a) concentrated aqueous copper(II) chloride, (b) dilute aqueous sodium chloride.",
+          "steps": [
+            "(a) Copper is below hydrogen in the reactivity series, and the halide is concentrated.",
+            "(b) Sodium is above hydrogen, and the chloride is dilute."
+          ],
+          "answer": "(a) Copper is less reactive than hydrogen, so copper forms at the cathode. The solution is a concentrated chloride, so chlorine forms at the anode. (b) Sodium is above hydrogen in the reactivity series, so hydrogen is produced at the cathode. The chloride solution is dilute, so oxygen forms at the anode.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) copper at cathode, chlorine at anode; (b) hydrogen at cathode, oxygen at anode",
+            "requires": [
+              "copper is less reactive than hydrogen",
+              "copper forms at the cathode",
+              "concentrated chloride",
+              "chlorine forms at the anode",
+              "sodium is above hydrogen",
+              "hydrogen is produced at the cathode",
+              "dilute",
+              "oxygen forms at the anode"
+            ],
+            "forbids": [
+              "sodium forms",
+              "chloride forms",
+              "copper is more reactive",
+              "sodium is less reactive",
+              "hydrogen forms at the anode",
+              "oxygen forms at the cathode"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Aqueous copper(II) sulfate is blue, from its copper ions. What you see depends on the electrodes."
+        },
+        {
+          "type": "example",
+          "id": "ex-copper-sulfate-electrodes",
+          "question": "Aqueous copper(II) sulfate is electrolysed first with graphite electrodes, then with copper electrodes. For each, describe what you would see at each electrode and in the solution.",
+          "steps": [
+            "Graphite: copper is below hydrogen, so it forms at the cathode. A sulfate gives oxygen at the anode.",
+            "Copper electrodes: the anode itself is oxidised, $\\ce{Cu(s) -> Cu^2+(aq) + 2e-}$, so it dissolves."
+          ],
+          "answer": "Graphite electrodes: a pink-brown layer of copper forms on the cathode, and bubbles of oxygen form at the anode. The blue colour fades, as copper ions are removed. Copper electrodes: the cathode again gains a layer of copper. The anode dissolves and gets smaller, and no gas forms. The blue colour stays the same, as copper ions enter the solution as fast as they leave.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "graphite: copper on cathode, oxygen bubbles, blue fades; copper electrodes: anode dissolves, no gas, colour unchanged",
+            "requires": [
+              "pink-brown",
+              "copper forms on the cathode",
+              "oxygen",
+              "blue colour fades",
+              "anode dissolves",
+              "no gas forms",
+              "blue colour stays the same"
+            ],
+            "forbids": [
+              "hydrogen forms",
+              "sulfur",
+              "cathode dissolves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-copper-anode-graphite-cathode",
+          "prompt": "Aqueous copper(II) sulfate is electrolysed with a copper anode and a graphite cathode. What do you see?",
+          "hint": "Work out what happens at each electrode, then what that does to the copper ions in the solution.",
+          "options": [
+            {
+              "text": "the anode loses mass and the blue colour stays the same",
+              "correct": true
+            },
+            {
+              "text": "the anode loses mass and the blue colour fades",
+              "correct": false
+            },
+            {
+              "text": "oxygen bubbles at the anode and the blue colour fades",
+              "correct": false
+            },
+            {
+              "text": "the anode gains mass and the blue colour stays the same",
+              "correct": false
+            }
+          ],
+          "explain": "The copper anode dissolves, replacing the copper ions that plate the cathode, so the colour stays the same. Oxygen bubbles and a fading colour need an inert anode, and a gain in mass happens at the cathode, not the anode.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the anode loses mass and the blue colour stays the same"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-potassium-bromide",
+          "prompt": "Concentrated aqueous potassium bromide is electrolysed with inert electrodes. Which row gives the products?",
+          "hint": "Use the reactivity series for the cathode and the concentration for the anode.",
+          "options": [
+            {
+              "text": "hydrogen at the cathode, bromine at the anode",
+              "correct": true
+            },
+            {
+              "text": "potassium at the cathode, bromine at the anode",
+              "correct": false
+            },
+            {
+              "text": "hydrogen at the cathode, oxygen at the anode",
+              "correct": false
+            },
+            {
+              "text": "bromine at the cathode, hydrogen at the anode",
+              "correct": false
+            }
+          ],
+          "explain": "Potassium is above hydrogen in the reactivity series, so the cathode gives hydrogen. The bromide is concentrated, so the anode gives bromine. Oxygen would need a dilute chloride or a sulfate, not a concentrated bromide; potassium needs the molten compound.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrogen at the cathode, bromine at the anode"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-solution",
+          "prompt": "A solution is electrolysed with inert electrodes. A pink-brown solid forms on the cathode, and bubbles of a gas that relights a glowing splint form at the anode. Which solution was it?",
+          "hint": "Identify each product, then use the rules for the cathode and the anode.",
+          "options": [
+            {
+              "text": "aqueous copper(II) sulfate",
+              "correct": true
+            },
+            {
+              "text": "concentrated aqueous copper(II) chloride",
+              "correct": false
+            },
+            {
+              "text": "aqueous sodium sulfate",
+              "correct": false
+            },
+            {
+              "text": "dilute sulfuric acid",
+              "correct": false
+            }
+          ],
+          "explain": "Pink-brown copper needs copper ions; oxygen at the anode rules out a concentrated chloride, which gives chlorine. Sodium sulfate and sulfuric acid give oxygen too, but hydrogen, not copper, at the cathode.",
+          "verify": {
+            "kind": "choice",
+            "truth": "aqueous copper(II) sulfate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Electrolysis is the breakdown of an ionic compound, molten or in aqueous solution, by an electric current. The anode is the positive electrode and the cathode is the negative electrode.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In electrolysis, metals or hydrogen form at the cathode; with inert electrodes, non-metals other than hydrogen form at the anode. A molten binary ionic compound gives its metal at the cathode and its non-metal at the anode.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "With inert electrodes: molten lead(II) bromide gives grey lead (cathode) and red-brown bromine fumes (anode). Concentrated aqueous sodium chloride gives hydrogen (cathode) and pale yellow-green chlorine (anode). Dilute sulfuric acid gives hydrogen (cathode) and oxygen (anode), 2 : 1 by volume.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Electroplating coats an object with a metal to improve its appearance and resistance to corrosion. The object is the cathode, the anode is the plating metal, and the electrolyte contains ions of the plating metal.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In electrolysis, electrons flow in the wires from the anode to the cathode, and ions carry the charge through the electrolyte. Cations gain electrons at the cathode (reduction); at an inert anode, anions lose electrons (oxidation).",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Aqueous solutions with inert electrodes: at the cathode, the metal forms if it is less reactive than hydrogen, otherwise hydrogen. At the anode, a concentrated halide gives the halogen; a dilute chloride or a sulfate gives oxygen.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Aqueous copper(II) sulfate: with inert electrodes, copper forms on the cathode, oxygen at the anode, and the blue colour fades. With copper electrodes, the anode dissolves, the cathode gains copper and the blue colour stays the same.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"chloride\" or \"bromide\" as the product at the anode. The product is the element: chlorine or bromine.",
+    "Thinking sulfur or sulfur dioxide forms when dilute sulfuric acid is electrolysed. Hydrogen and oxygen form; the sulfate ions stay in solution.",
+    "Extended: saying electrons flow through the electrolyte. Electrons move only in the wires; ions carry the charge through the liquid.",
+    "Extended: giving sodium or potassium at the cathode for an aqueous solution. These metals are more reactive than hydrogen, so hydrogen forms."
+  ],
+  "examTips": [
+    "\"Describe the observations\" means what you would see: bubbles, colours, a solid forming or an electrode dissolving. A name alone is not an observation.",
+    "To identify the products, name the element formed at each electrode, and say which electrode.",
+    "Extended: in a half-equation, check that the atoms and the total charge balance. Electrons go on the right at the anode (oxidation) and on the left at the cathode (reduction)."
+  ],
+  "readingMinutes": 32
+}

@@ -83,9 +83,15 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/ib-physics", label: "68 lessons" });
   });
 
-  it("links IGCSE Chemistry 0620 to its existing topic summaries", () => {
-    const [row] = notesRows(banks.filter((bank) => bank.slug === "igcse-chemistry-0620"));
-    expect(row.notes?.href).toBe("/revision-notes/igcse-chemistry-0620");
+  it("links IGCSE Chemistry 0620 to its course only while it is visible (no summary fallback)", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-chemistry-0620"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-chemistry-0620");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-chemistry-0620", label: `${getCourse("igcse-chemistry-0620")!.lessons.length} lessons` });
   });
 
   it("renders a link for courses with notes and an unlinked 'Coming soon' row for the rest", () => {

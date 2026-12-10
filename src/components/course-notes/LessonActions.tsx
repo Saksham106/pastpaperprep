@@ -29,6 +29,9 @@ export function PractiseBand({ practice, bankPrefix }: { practice: PracticeInfo;
   const topic = practice.name ?? practice.items;
   // Other subtopics the lesson teaches, in the same bank as the main button, when they have questions there.
   const more = (practice.more ?? []).filter((extra) => extra.counts[bankLevel] > 0);
+  // No free-year question in the set: say it opens with a plan, and offer the bank topic's free questions when there are any.
+  const planOnly = shown > 0 && practice.free?.[bankLevel] === 0;
+  const freeTopic = planOnly ? practice.freeTopic?.[bankLevel] : null;
   return (
     <section id="practise" className={styles.practise} data-practise>
       <div>
@@ -44,6 +47,12 @@ export function PractiseBand({ practice, bankPrefix }: { practice: PracticeInfo;
         ) : (
           <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]} bank, each with a mark scheme and a worked explanation.</p>
         )}
+        {planOnly ? (
+          <p className={styles.practiseMore}>
+            {`None ${shown === 1 ? "is" : "are"} from the free years, so ${shown === 1 ? "it opens" : "they open"} with a plan.`}
+            {freeTopic ? <> Free to try: <Link href={freeTopic.href} onClick={() => trackPracticeClick(ctx, course.banks[bankLevel], practice.group)}>{freeTopic.name}</Link> ({freeTopic.free} free)</> : null}
+          </p>
+        ) : null}
         {more.length ? (
           <p className={styles.practiseMore}>Also: {more.map((extra, index) => (
             <span key={extra.name}>{index ? " · " : null}<Link href={extra.hrefs[bankLevel]} onClick={() => trackPracticeClick(ctx, course.banks[bankLevel], practice.group)}>{extra.name}</Link> ({extra.counts[bankLevel]})</span>

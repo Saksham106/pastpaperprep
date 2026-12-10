@@ -6,7 +6,7 @@ import { parseExplorerState } from "@/lib/explorer-state";
 import { filterQuestions } from "@/lib/question-filter";
 import type { UnifiedQuestion } from "@/lib/questions";
 import type { CourseConfig } from "./config";
-import { itemPracticeLabels, subtopicHref, type SubtopicPracticeFile } from "./subtopic-practice";
+import { bankTopicHref, itemPracticeLabels, subtopicHref, type SubtopicPracticeFile } from "./subtopic-practice";
 import type { ItemsFile } from "./types";
 
 /** The ids the bank page lists for that link, through the explorer's own URL parsing and filter (with full access). */
@@ -14,8 +14,9 @@ export function idsShown(questions: readonly UnifiedQuestion[], href: string): s
   const url = new URL(href, "https://example.test");
   const state = parseExplorerState(Object.fromEntries(url.searchParams));
   const label = url.searchParams.get("subtopic");
+  const topic = url.searchParams.get("topic");
   // A label the explorer drops (over its length limit) would open the whole bank: count nothing rather than that.
-  if (!label || !state.filters.subtopics?.includes(label)) return [];
+  if (label ? !state.filters.subtopics?.includes(label) : !topic || !state.filters.topics?.includes(topic)) return [];
   // A route link (IGCSE Core / Extended) keeps the questions the explorer keeps for that route, as the bank page does.
   const routed = questions.filter((question) => matchesCourseRoute(question.syllabusRoute, state.courseRoute));
   return filterQuestions(routed, { ...state.filters, mainTopicOnly: !state.partialTopics, sort: "paper" }).map((question) => question.id);
@@ -30,6 +31,7 @@ export function buildSubtopicPractice(
   items: ItemsFile,
   questions: Record<string, readonly UnifiedQuestion[]>,
   freeTier: (bank: string) => boolean,
+  isFree: (bank: string, id: string) => boolean,
 ): SubtopicPracticeFile {
   const { labels, base } = course.levels;
   const levelLabels = [labels.base, labels.extension];
@@ -52,5 +54,8 @@ export function buildSubtopicPractice(
     const top = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
     return top ? [[label, top[0]]] : [];
   }));
-  return { course: course.slug, banks, subtopics, topics, parents };
+  const freeCount = (level: string, ids: string[]) => ids.filter((id) => isFree(banks[level].slug, id)).length;
+  const free = Object.fromEntries([...shown].map(([label, ids]) => [label, Object.fromEntries(levelLabels.map((level) => [level, freeCount(level, ids[level])]))]));
+  const freeTopics = Object.fromEntries([...new Set(Object.values(parents))].sort().map((topic) => [topic, Object.fromEntries(levelLabels.map((level) => [level, freeCount(level, idsShown(questions[level], bankTopicHref(banks[level].slug, topic, banks[level].route)))]))]));
+  return { course: course.slug, banks, subtopics, topics, parents, free, freeTopics };
 }

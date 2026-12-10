@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-chemistry-0620-2026",
+  "item": "9.6",
+  "slug": "extraction-of-metals",
+  "title": "Extraction of metals",
+  "level": "Core",
+  "topic": 9,
+  "summary": "Most metals are found in rocks as compounds, and the more reactive the metal, the harder it is to get out. Metals below carbon in the [[reactivity-series|reactivity series]] are extracted with carbon: iron is made this way in the [[blast-furnace|blast furnace]]. Aluminium is above carbon, so it is extracted by [[electrolysis|electrolysis]].",
+  "goals": [
+    {
+      "text": "Use a metal's place in the reactivity series to say how easy it is to extract, and which method is used.",
+      "bullets": [
+        "9.6-1"
+      ]
+    },
+    {
+      "text": "Describe what happens to coke, hot air, hematite and limestone in the blast furnace, including how [[slag|slag]] forms.",
+      "bullets": [
+        "9.6-2"
+      ]
+    },
+    {
+      "text": "Write the five [[symbol-equation|symbol equations]] for the reactions in the blast furnace.",
+      "bullets": [
+        "9.6-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Name bauxite as the main [[ore|ore]] of aluminium, and say that aluminium is extracted by electrolysis.",
+      "bullets": [
+        "9.6-3"
+      ]
+    },
+    {
+      "text": "Explain the role of cryolite, write the [[half-equation|half-equations]] for the aluminium cell, and explain why its positive carbon blocks wear away.",
+      "bullets": [
+        "9.6-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "4.1",
+    "6.4",
+    "7.2",
+    "9.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "blast furnace",
+    "extraction of iron from hematite",
+    "extraction of aluminium",
+    "role of cryolite",
+    "limestone and slag",
+    "bauxite electrolysis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-below-carbon",
+      "prompt": "Which of these metals is less reactive than carbon?",
+      "hint": "Recall the reactivity series from potassium down to gold, with carbon in its place.",
+      "options": [
+        {
+          "text": "iron",
+          "correct": true
+        },
+        {
+          "text": "magnesium",
+          "correct": false
+        },
+        {
+          "text": "aluminium",
+          "correct": false
+        },
+        {
+          "text": "calcium",
+          "correct": false
+        }
+      ],
+      "explain": "Carbon sits between aluminium and zinc, so iron is below it. Calcium, magnesium and aluminium are all above carbon. Revise it in {{lesson:9.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "iron"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lead-oxide",
+      "prompt": "Hot $\\ce{PbO}$ reacts with carbon to form lead and carbon dioxide. What happens to the $\\ce{PbO}$?",
+      "hint": "Follow the oxygen: which substance loses it, and which gains it?",
+      "options": [
+        {
+          "text": "it is reduced, because it loses oxygen",
+          "correct": true
+        },
+        {
+          "text": "it is oxidised, because it loses oxygen",
+          "correct": false
+        },
+        {
+          "text": "it decomposes, because it is heated",
+          "correct": false
+        }
+      ],
+      "explain": "$\\ce{PbO}$ loses its oxygen to the carbon, so it is reduced. The carbon is the substance that gains oxygen. Carbon has to take the oxygen away, so it is not just breaking down on heating. Revise it in {{lesson:6.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is reduced, because it loses oxygen"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-zinc-chloride",
+      "prompt": "[[molten|Molten]] zinc chloride is electrolysed. Where does zinc form?",
+      "hint": "Metal ions are positive. Think about which charged rod attracts them.",
+      "options": [
+        {
+          "text": "at the cathode, the negative electrode",
+          "correct": true
+        },
+        {
+          "text": "at the anode, the positive electrode",
+          "correct": false
+        },
+        {
+          "text": "at the cathode, the positive electrode",
+          "correct": false
+        }
+      ],
+      "explain": "Zinc ions are positive, so they move to the negatively charged rod and turn into zinc there. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "at the cathode, the negative electrode"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ease",
+      "heading": "Reactivity decides the method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most metals are found in the Earth's crust joined to other [[element|elements]], often as [[oxide|oxides]]. A rock that holds enough of a metal compound to be worth extracting is an ore."
+        },
+        {
+          "type": "text",
+          "text": "Extracting a metal from an oxide means taking the oxygen away. That is [[reduction|reduction]]. A reactive metal holds on to oxygen strongly, so the more reactive the metal, the harder it is to extract."
+        },
+        {
+          "type": "text",
+          "text": "1. Above carbon in the reactivity series (potassium to aluminium): carbon cannot take the oxygen away. These metals are extracted by electrolysis of a molten compound, which uses a lot of electricity."
+        },
+        {
+          "type": "text",
+          "text": "2. Below carbon (zinc, iron, copper): heat the oxide with carbon. Carbon is cheap, and it takes the oxygen, leaving the metal."
+        },
+        {
+          "type": "text",
+          "text": "3. Gold is so unreactive that it is found as the metal itself, uncombined. It only has to be separated from the rock."
+        },
+        {
+          "type": "text",
+          "text": "This is why copper and iron have been used for thousands of years, but aluminium only became common after electrolysis was used to make it, in the late 1800s."
+        },
+        {
+          "type": "example",
+          "id": "ex-three-methods",
+          "question": "Use the reactivity series to suggest how each metal is obtained from its ore: (a) calcium, (b) zinc, (c) gold.",
+          "steps": [
+            "Find carbon in the series. It sits between aluminium and zinc.",
+            "(a) Calcium is above carbon, so carbon can't reduce its compounds.",
+            "(b) Zinc is below carbon, so carbon can take the oxygen from zinc oxide.",
+            "(c) Gold is at the bottom of the series."
+          ],
+          "answer": "(a) Calcium is above carbon, and carbon is not reactive enough to take it out of its compounds. Calcium is extracted by electrolysis of a molten compound. (b) Zinc is below carbon, so zinc oxide is heated with carbon. The carbon takes the oxygen and reduces the oxide to zinc. (c) Gold is so unreactive that it is found as the uncombined metal. It only needs separating from the rock.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "calcium above carbon: electrolysis; zinc below carbon: heat oxide with carbon; gold found uncombined",
+            "requires": [
+              "calcium is above carbon",
+              "electrolysis",
+              "zinc is below carbon",
+              "heated with carbon",
+              "uncombined"
+            ],
+            "forbids": [
+              "calcium is below carbon",
+              "zinc is above carbon"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-order-from-methods",
+          "question": "Three metals are obtained in different ways. Heating X's oxide with carbon gives X. Heating Y's oxide with carbon gives no Y, so Y is extracted by electrolysis of a molten compound. Z is found in the ground as the metal. (a) Put X, Y and Z in order of reactivity, most reactive first. (b) Deduce where carbon fits in your order.",
+          "steps": [
+            "Carbon only reduces the oxides of metals below it in the series.",
+            "Y's oxide is not reduced, so Y is above carbon. X's oxide is reduced, so X is below carbon.",
+            "A metal found uncombined is very unreactive, so Z comes last."
+          ],
+          "answer": "(a) Most reactive first: Y, X, Z. Y is the most reactive and Z is the least reactive. (b) Carbon cannot take the oxygen from Y's oxide, so Y is above carbon. Carbon does reduce X's oxide, so X is below carbon. So carbon fits between Y and X.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "order Y, X, Z; carbon between Y and X",
+            "requires": [
+              "Y is the most reactive",
+              "Z is the least reactive",
+              "Y is above carbon",
+              "X is below carbon",
+              "between Y and X"
+            ],
+            "forbids": [
+              "Y is below carbon",
+              "X is above carbon",
+              "Z is the most reactive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-metal-forms",
+          "prompt": "A student heats a metal oxide strongly with powdered carbon. No metal forms. Which oxide could it be?",
+          "hint": "Find carbon's place in the reactivity series, then compare each metal with it.",
+          "options": [
+            {
+              "text": "magnesium oxide",
+              "correct": true
+            },
+            {
+              "text": "zinc oxide",
+              "correct": false
+            },
+            {
+              "text": "iron(III) oxide",
+              "correct": false
+            },
+            {
+              "text": "copper(II) oxide",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon can only reduce the oxide of a metal below it. Magnesium is above carbon, so nothing happens. Zinc is the tempting slip: it is quite reactive, but it is still below carbon, so zinc oxide does give zinc.",
+          "verify": {
+            "kind": "choice",
+            "truth": "magnesium oxide"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-zinc-oxide-redox",
+          "prompt": "Zinc is made by heating zinc oxide with carbon: zinc oxide + carbon → zinc + carbon monoxide. Which statement is correct?",
+          "hint": "Follow the oxygen atom from the left-hand side to the right-hand side.",
+          "options": [
+            {
+              "text": "zinc oxide is reduced and carbon is oxidised",
+              "correct": true
+            },
+            {
+              "text": "zinc oxide is oxidised and carbon is reduced",
+              "correct": false
+            },
+            {
+              "text": "zinc oxide is reduced and carbon is a catalyst",
+              "correct": false
+            },
+            {
+              "text": "zinc oxide breaks down by thermal decomposition",
+              "correct": false
+            }
+          ],
+          "explain": "Zinc oxide loses oxygen, so it is reduced; carbon gains it, so it is oxidised. Carbon is used up, so it is not a catalyst. The oxide does not break down on its own: carbon has to take the oxygen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "zinc oxide is reduced and carbon is oxidised"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blast-furnace",
+      "heading": "Iron from hematite: the blast furnace",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iron is below carbon, so it is extracted with carbon in a blast furnace. Its ore, hematite, is mainly iron(III) oxide, $\\ce{Fe2O3}$."
+        },
+        {
+          "type": "text",
+          "text": "Three solids go in at the top: hematite, coke and limestone. Coke is almost pure carbon, made from coal. Limestone is calcium carbonate. Hot air is blown in near the bottom."
+        },
+        {
+          "type": "figure",
+          "id": "9-6-blast-furnace",
+          "alt": "A blast furnace: a tall furnace, narrow at the top and widest a little above the bottom. Hematite, coke and limestone go in at the top, and waste gases leave near the top. Hot air is blown in near the bottom on both sides. Labels up the furnace, from the bottom: coke burns in the hot air, giving heat and carbon dioxide; carbon dioxide reacts with more coke to make carbon monoxide; limestone breaks down to calcium oxide; carbon monoxide reduces iron(III) oxide to iron. At the bottom, a layer of molten slag floats on molten iron. The slag is tapped off through a higher hole on the right, and the iron through a lower hole on the left.",
+          "caption": "Solids go in at the top and hot air near the bottom. Molten iron and slag are tapped off at the bottom."
+        },
+        {
+          "type": "text",
+          "text": "1. Coke burns in the hot air: carbon + oxygen → carbon dioxide. This [[combustion|combustion]] gives out a lot of heat, which keeps the furnace hot."
+        },
+        {
+          "type": "text",
+          "text": "2. The carbon dioxide meets more hot coke and is reduced to carbon monoxide: carbon dioxide + carbon → carbon monoxide."
+        },
+        {
+          "type": "text",
+          "text": "3. Carbon monoxide reduces the iron(III) oxide: iron(III) oxide + carbon monoxide → iron + carbon dioxide. Carbon monoxide gains the oxygen, which is [[oxidation|oxidation]], so this is a [[redox-reaction|redox reaction]]. The furnace is so hot that the iron melts and trickles to the bottom."
+        },
+        {
+          "type": "text",
+          "text": "4. The heat breaks limestone down: calcium carbonate → calcium oxide + carbon dioxide. This is a [[thermal-decomposition|thermal decomposition]]: one compound breaking into simpler substances when heated."
+        },
+        {
+          "type": "text",
+          "text": "5. Hematite contains sandy impurities, mainly silicon dioxide. Calcium oxide, a [[basic-oxide|basic oxide]], reacts with this acidic oxide: calcium oxide + silicon dioxide → calcium silicate. The molten calcium silicate is called slag."
+        },
+        {
+          "type": "text",
+          "text": "Slag is less dense than molten iron, so it floats on top. The two liquids are tapped off separately at the bottom of the furnace."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Learn these five symbol equations. Carbon monoxide is the [[reducing-agent|reducing agent]] in equation 3."
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{1 (coke burns): } \\ce{C(s) + O2(g) -> CO2(g)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{2 (carbon monoxide forms): } \\ce{C(s) + CO2(g) -> 2CO(g)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{3 (iron forms): } \\ce{Fe2O3(s) + 3CO(g) -> 2Fe(l) + 3CO2(g)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{4 (limestone decomposes): } \\ce{CaCO3(s) -> CaO(s) + CO2(g)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "\\text{5 (slag forms): } \\ce{CaO(s) + SiO2(s) -> CaSiO3(l)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-coke-jobs",
+          "question": "Describe how coke and hot air turn iron(III) oxide into iron in the blast furnace. Word equations are enough.",
+          "steps": [
+            "Start at the bottom, where the hot air meets the coke.",
+            "Then say how the gas made there changes as it rises through more coke.",
+            "Finish with the reaction that makes iron, and say what is reduced."
+          ],
+          "answer": "Coke burns in the hot air: carbon + oxygen → carbon dioxide. This reaction gives out heat, which keeps the furnace hot. The carbon dioxide reacts with more hot coke: carbon dioxide + carbon → carbon monoxide. Carbon monoxide then reduces the iron(III) oxide: iron(III) oxide + carbon monoxide → iron + carbon dioxide. The carbon monoxide removes the oxygen, so the iron(III) oxide is reduced to iron.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "coke burns in hot air giving heat and CO2; CO2 + coke gives CO; CO reduces iron(III) oxide to iron",
+            "requires": [
+              "coke burns",
+              "heat",
+              "reacts with more hot coke",
+              "carbon monoxide",
+              "reduces the iron(III) oxide",
+              "removes the oxygen"
+            ],
+            "forbids": [
+              "iron(III) oxide is oxidised",
+              "carbon monoxide is reduced",
+              "electrolysis"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-limestone-role",
+          "question": "Explain why limestone is added to the blast furnace.",
+          "steps": [
+            "Say what the heat does to the limestone, and name the type of reaction.",
+            "Then say what the product does to the impurities, and what happens to the slag."
+          ],
+          "answer": "The heat breaks down the limestone (calcium carbonate). In this thermal decomposition it forms calcium oxide and carbon dioxide. The calcium oxide reacts with the sandy impurities, silicon dioxide, to form calcium silicate, called slag. The molten slag floats on the molten iron and is tapped off. So limestone removes the impurities from the iron.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "limestone decomposes to calcium oxide; CaO reacts with silicon dioxide impurities to form slag (calcium silicate), which floats and is removed",
+            "requires": [
+              "calcium oxide",
+              "thermal decomposition",
+              "silicon dioxide",
+              [
+                "calcium silicate",
+                "slag"
+              ],
+              "floats",
+              "removes the impurities"
+            ],
+            "forbids": [
+              "limestone reduces",
+              "calcium carbonate reduces",
+              "limestone is a catalyst"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-copper-two-steps",
+          "prompt": "A green copper ore is mainly copper(II) carbonate. Copper is made from it in two steps. Step 1: copper(II) carbonate → copper(II) oxide + carbon dioxide. Step 2: copper(II) oxide + carbon → copper + carbon dioxide. Which types of reaction are steps 1 and 2?",
+          "hint": "Apply the meaning of each type of reaction to one step at a time.",
+          "options": [
+            {
+              "text": "step 1 is thermal decomposition; step 2 is redox",
+              "correct": true
+            },
+            {
+              "text": "step 1 is redox; step 2 is thermal decomposition",
+              "correct": false
+            },
+            {
+              "text": "both steps are thermal decomposition",
+              "correct": false
+            },
+            {
+              "text": "both steps are redox",
+              "correct": false
+            }
+          ],
+          "explain": "Step 1 has one reactant, broken down by heat, like limestone in the blast furnace. In step 2, carbon takes oxygen from copper(II) oxide: the oxide is reduced and carbon is oxidised, so it is redox. Calling step 1 redox is the tempting slip: carbon dioxide leaves, but no other substance gains oxygen. Both steps need heat, but only step 1 is one compound breaking down.",
+          "verify": {
+            "kind": "choice",
+            "truth": "step 1 is thermal decomposition; step 2 is redox"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-limestone",
+          "prompt": "A blast furnace is run with hematite, coke and hot air, but no limestone. What happens?",
+          "hint": "Work out which steps need limestone and which only need coke and air.",
+          "options": [
+            {
+              "text": "iron still forms, but the sand stays mixed with it",
+              "correct": true
+            },
+            {
+              "text": "no iron forms, because limestone reduces the ore",
+              "correct": false
+            },
+            {
+              "text": "no iron forms, because no carbon monoxide is made",
+              "correct": false
+            },
+            {
+              "text": "the furnace cools down, because limestone is the fuel",
+              "correct": false
+            }
+          ],
+          "explain": "Coke and air still make carbon monoxide, so the ore is still reduced to iron. Limestone's only job is to remove the silicon dioxide as slag. Thinking limestone reduces the ore is the usual slip: carbon monoxide does that.",
+          "verify": {
+            "kind": "choice",
+            "truth": "iron still forms, but the sand stays mixed with it"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-slag-equation",
+          "level": "Extended",
+          "question": "Construct the symbol equation, with [[state-symbol|state symbols]], for the formation of slag from calcium oxide and silicon dioxide.",
+          "steps": [
+            "The product is calcium silicate, $\\ce{CaSiO3}$.",
+            "Count the atoms: 1 Ca, 1 Si and 3 O on each side, so it balances as written.",
+            "Calcium oxide and sand are solids; the slag is molten."
+          ],
+          "answer": "$\\ce{CaO(s) + SiO2(s) -> CaSiO3(l)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "CaO(s) + SiO2(s) -> CaSiO3(l)",
+            "states": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-co-equation",
+          "level": "Extended",
+          "prompt": "Which equation shows how the carbon monoxide that reduces the ore is made?",
+          "hint": "Trace the carbon dioxide from the burning coke as it rises through the furnace.",
+          "options": [
+            {
+              "text": "$\\ce{C(s) + CO2(g) -> 2CO(g)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{C(s) + O2(g) -> CO2(g)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{2CO2(g) -> 2CO(g) + O2(g)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C(s) + CO2(g) -> CO(g)}$",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon dioxide reacts with more hot coke. $\\ce{C(s) + O2(g) -> CO2(g)}$ is the burning step: it makes carbon dioxide, not carbon monoxide. Carbon dioxide does not split up on its own, and the last equation has 2 O atoms on the left but only 1 on the right.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C(s) + CO2(g) -> CO(g)",
+            "states": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "aluminium",
+      "heading": "Aluminium from bauxite",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Bauxite is the main ore of aluminium. It is mostly aluminium oxide, $\\ce{Al2O3}$, mixed with impurities that are removed first."
+        },
+        {
+          "type": "text",
+          "text": "Aluminium sits above carbon in the reactivity series. Heating its oxide with carbon gives no aluminium. Instead, aluminium is extracted by electrolysis of molten aluminium oxide. Aluminium forms at the [[cathode|cathode]] (the negative [[electrode|electrode]]) and oxygen at the [[anode|anode]] (the positive electrode)."
+        },
+        {
+          "type": "example",
+          "id": "ex-aluminium-cost",
+          "question": "There is more aluminium than iron in the Earth's crust, but a tonne of aluminium costs much more than a tonne of iron. Suggest why.",
+          "steps": [
+            "Compare where each metal sits in the reactivity series, relative to carbon.",
+            "Then compare the cost of the two extraction methods."
+          ],
+          "answer": "Aluminium is above carbon, and carbon is too unreactive to take the oxygen from aluminium oxide. Aluminium has to be extracted by electrolysis of molten aluminium oxide. Electrolysis uses a very large amount of electricity, which is expensive. Iron is below carbon, so it is extracted more cheaply by heating its ore with coke in the blast furnace.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Al above carbon so needs electrolysis, which uses lots of expensive electricity; iron below carbon, reduced cheaply by carbon",
+            "requires": [
+              "aluminium is above carbon",
+              "electrolysis",
+              "electricity",
+              "expensive",
+              "iron is below carbon"
+            ],
+            "forbids": [
+              "aluminium is below carbon",
+              "aluminium is rare"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-correct-student",
+          "prompt": "A student writes: \"Aluminium is made by heating bauxite with coke, just like iron.\" Which correction is right?",
+          "hint": "Compare aluminium's place in the reactivity series with carbon's.",
+          "options": [
+            {
+              "text": "aluminium is above carbon, so it is extracted by electrolysis",
+              "correct": true
+            },
+            {
+              "text": "aluminium is below carbon, so it needs a hotter furnace",
+              "correct": false
+            },
+            {
+              "text": "bauxite is an iron ore, so aluminium comes from hematite",
+              "correct": false
+            },
+            {
+              "text": "aluminium is unreactive, so it is found as the metal",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon can't remove oxygen from the oxide of a metal above it, so electrolysis is needed. Bauxite is the aluminium ore and hematite the iron ore. Aluminium is a reactive metal, above carbon, so it is always found combined, never as the metal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "aluminium is above carbon, so it is extracted by electrolysis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aluminium-cell",
+      "heading": "Inside the aluminium cell",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pure aluminium oxide melts at over $2000\\ °\\text{C}$. Keeping that much molten would cost a huge amount of energy."
+        },
+        {
+          "type": "text",
+          "text": "So the aluminium oxide is dissolved in molten cryolite, another aluminium compound. The mixture is liquid at about $950\\ °\\text{C}$. Cryolite lowers the operating temperature, which saves energy and money."
+        },
+        {
+          "type": "figure",
+          "id": "9-6-aluminium-cell",
+          "alt": "The cell for extracting aluminium. A steel tank is lined with carbon, and the carbon lining is the cathode, joined to the negative terminal. Three carbon blocks dip into the liquid from above: these are the anodes, joined to the positive terminal. The liquid electrolyte is aluminium oxide dissolved in molten cryolite. Molten aluminium collects at the bottom of the tank, on the cathode lining. Bubbles of oxygen form on the anodes, and oxygen and carbon dioxide leave from around them.",
+          "caption": "Both electrodes are carbon. Molten aluminium collects on the cathode lining at the bottom."
+        },
+        {
+          "type": "text",
+          "text": "Each electrode reaction is written as a half-equation. At the cathode, aluminium ions gain electrons (reduction):"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{cathode: } \\ce{Al^3+(l) + 3e- -> Al(l)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "At the anode, oxide ions lose electrons (oxidation) and form oxygen gas:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{anode: } \\ce{2O^2-(l) -> O2(g) + 4e-}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Graphite is usually an [[inert-electrode|inert electrode]], but at about $950\\ °\\text{C}$ the oxygen reacts with the carbon anodes: $\\ce{C(s) + O2(g) -> CO2(g)}$. The anodes burn away, so they must be replaced often."
+        },
+        {
+          "type": "example",
+          "id": "ex-anode-half-equation",
+          "question": "Construct the half-equation, with state symbols, for the formation of oxygen at the anode.",
+          "steps": [
+            "Oxide ions, $\\ce{O^2-}$, form oxygen molecules, $\\ce{O2}$, so you need two of them.",
+            "Charge on the left: $2 \\times (2-) = 4-$. $\\ce{O2}$ has no charge, so put $\\ce{4e-}$ on the right.",
+            "Electrons are lost, so this is oxidation, as it must be at the anode."
+          ],
+          "answer": "$\\ce{2O^2-(l) -> O2(g) + 4e-}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "O^2-(l) -> O2(g) + e-"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-anodes-wear",
+          "question": "The carbon anodes in an aluminium cell get smaller and are changed every few weeks. Explain why.",
+          "steps": [
+            "Say what forms at the anode.",
+            "Then say what that product does to hot carbon."
+          ],
+          "answer": "Oxide ions lose electrons at the anode, forming oxygen. The anodes are very hot, so the oxygen reacts with the carbon of the anodes. This forms carbon dioxide: $\\ce{C(s) + O2(g) -> CO2(g)}$. So the anodes burn away and must be replaced.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "oxygen forms at the anode and reacts with the hot carbon to form carbon dioxide, so the anodes burn away",
+            "requires": [
+              "forming oxygen",
+              "reacts with the carbon",
+              "carbon dioxide",
+              "burn away"
+            ],
+            "forbids": [
+              "anodes dissolve",
+              "anodes are reduced",
+              "aluminium reacts with the anodes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-cryolite",
+          "prompt": "An engineer tries to electrolyse pure molten aluminium oxide, with no cryolite. What is the main problem?",
+          "hint": "Recall why cryolite is added to the cell, then work out what changes without it.",
+          "options": [
+            {
+              "text": "the cell must run above 2000 °C, using far more energy",
+              "correct": true
+            },
+            {
+              "text": "aluminium forms far more slowly, because cryolite is the catalyst",
+              "correct": false
+            },
+            {
+              "text": "the molten aluminium oxide would not conduct",
+              "correct": false
+            }
+          ],
+          "explain": "Cryolite lets the oxide dissolve and be electrolysed at about 950 °C. Without it the oxide must be melted above 2000 °C. Molten aluminium oxide does conduct, since its ions can move. Cryolite is not a catalyst: it lowers the operating temperature, and the electrolysis itself makes the aluminium.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the cell must run above 2000 °C, using far more energy"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygen-moles",
+          "prompt": "Use the two half-equations. How many moles of oxygen molecules form at the anode while $4$ moles of aluminium form at the cathode?",
+          "hint": "Work out the moles of electrons the cathode needs first.",
+          "options": [
+            {
+              "text": "$3\\ \\text{mol}$",
+              "correct": true
+            },
+            {
+              "text": "$6\\ \\text{mol}$",
+              "correct": false
+            },
+            {
+              "text": "$4\\ \\text{mol}$",
+              "correct": false
+            },
+            {
+              "text": "$12\\ \\text{mol}$",
+              "correct": false
+            }
+          ],
+          "explain": "4 mol of aluminium needs $4 \\times 3 = 12$ mol of electrons, and every 4 electrons released at the anode make 1 $\\ce{O2}$: $12 \\div 4 = 3$ mol. $6$ mol counts oxide ions (oxygen atoms), not $\\ce{O2}$ molecules; $12$ is the electrons.",
+          "verify": {
+            "kind": "exact",
+            "truth": "4*3/4",
+            "unit": "mol"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "The more reactive a metal, the harder it is to extract. Metals below carbon in the reactivity series (such as zinc and iron) are extracted by heating their oxides with carbon. Metals above carbon (such as aluminium) are extracted by electrolysis of a molten compound. Gold is found uncombined.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Blast furnace (iron from hematite): coke burns in hot air, giving heat and carbon dioxide; carbon dioxide reacts with more coke to form carbon monoxide; carbon monoxide reduces iron(III) oxide to iron.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In the blast furnace, limestone (calcium carbonate) undergoes thermal decomposition to calcium oxide and carbon dioxide. Calcium oxide reacts with silicon dioxide impurities to form slag (calcium silicate), which floats on the molten iron.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The main ore of aluminium is bauxite. Aluminium is extracted by electrolysis.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Blast furnace equations: $\\ce{C(s) + O2(g) -> CO2(g)}$; $\\ce{C(s) + CO2(g) -> 2CO(g)}$; $\\ce{Fe2O3(s) + 3CO(g) -> 2Fe(l) + 3CO2(g)}$; $\\ce{CaCO3(s) -> CaO(s) + CO2(g)}$; $\\ce{CaO(s) + SiO2(s) -> CaSiO3(l)}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Aluminium extraction: aluminium oxide is dissolved in molten cryolite, which lowers the operating temperature and saves energy. Cathode: $\\ce{Al^3+(l) + 3e- -> Al(l)}$. Anode: $\\ce{2O^2-(l) -> O2(g) + 4e-}$. The oxygen reacts with the hot carbon anodes to form carbon dioxide, so the anodes must be replaced regularly.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying coke reduces the iron(III) oxide in the blast furnace. Coke makes carbon monoxide, and carbon monoxide is what reduces the ore.",
+    "Thinking limestone helps to reduce the ore. It removes the sandy impurities: it breaks down to calcium oxide, which reacts with silicon dioxide to form slag.",
+    "Choosing reduction with carbon for aluminium. Carbon can't take the oxygen from aluminium oxide, because aluminium is the more reactive element; electrolysis is used instead.",
+    "Extended: writing the electrons on the wrong side of a half-equation. Aluminium ions gain electrons at the cathode (left-hand side); oxide ions lose them at the anode (right-hand side), forming $\\ce{O2}$, not O.",
+    "Extended: saying the anodes are replaced because they dissolve or are reduced. Oxygen made at the anode reacts with the hot carbon to form carbon dioxide, so the anodes burn away."
+  ],
+  "examTips": [
+    "\"Describe\" the blast furnace by naming each substance and what happens to it, in order: coke burns, carbon dioxide becomes carbon monoxide, carbon monoxide reduces iron(III) oxide, limestone decomposes, and calcium oxide forms slag.",
+    "Extended: for the role of cryolite, say that it lowers the operating temperature, so less energy is needed. Calling it a catalyst is wrong."
+  ],
+  "readingMinutes": 28
+}
