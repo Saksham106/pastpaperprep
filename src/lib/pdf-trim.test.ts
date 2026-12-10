@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planBlankTailTrim, planSideTrim, SIDE_MARGIN_MM, TRIM_MARGIN_MM } from "@/lib/pdf-trim";
+import { planBlankTailTrim, planPageWindow, planSideTrim, SIDE_MARGIN_MM, TRIM_MARGIN_MM } from "@/lib/pdf-trim";
 
 // 5 px per mm (127 dpi), 100 px wide. Bands are [startMm, endMm) with optional grey level and x range.
 const PX_PER_MM = 5;
@@ -108,5 +108,26 @@ describe("blank side columns", () => {
     expect(side(0, 1000, 250)).toBeNull();
     expect(side(0, 0)).toBeNull();
     expect(planSideTrim(new Uint8ClampedArray(4), 10, 10, PX_PER_MM, 194)).toBeNull();
+  });
+
+  // A 210 mm page is 1050 px at 5 px/mm; these canvases are 226 mm (1130 px) wide, like the 2020 November IB papers.
+  const window = (x0: number, x1: number, width = 1130) => {
+    const { pixels, height } = sideRaster(x0, x1, width);
+    return planPageWindow(pixels, width, height, PX_PER_MM, 1050);
+  };
+
+  it("keeps a page-wide window centred on 200 mm of ink on a wider canvas", () => {
+    expect(window(90, 1090)).toEqual({ sourceX: 65, widthPx: 1050 });
+  });
+
+  it("keeps the window inside the image when the ink sits near an edge", () => {
+    expect(window(15, 1000)).toEqual({ sourceX: 0, widthPx: 1050 });
+    expect(window(130, 1125)).toEqual({ sourceX: 80, widthPx: 1050 });
+  });
+
+  it("does nothing when the ink and margins exceed a page, the image is no wider than a page, or there is no ink", () => {
+    expect(window(50, 1080)).toBeNull(); // 206 mm of ink + 6 mm of margin
+    expect(window(20, 1000, 1050)).toBeNull();
+    expect(window(0, 0)).toBeNull();
   });
 });

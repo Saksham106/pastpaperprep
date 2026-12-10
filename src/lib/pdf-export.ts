@@ -9,7 +9,7 @@ import { verify0606PdfMetadata } from "@/lib/verified-0606-client";
 import type { BankSlug } from "@/lib/catalog";
 import { pdfCoverSummary, pdfFileName, pdfSourceLabel } from "@/lib/pdf-labels";
 import { formatQuestionTopic } from "@/lib/presentation";
-import { planBlankTailTrim, planSideTrim } from "@/lib/pdf-trim";
+import { planBlankTailTrim, planPageWindow, planSideTrim } from "@/lib/pdf-trim";
 
 export { MAX_PDF_QUESTIONS } from "@/lib/export-limits";
 
@@ -190,9 +190,11 @@ export function inferredPdfDpiForBank(bank: UnifiedQuestion["bankSlug"]): number
     "ib-computer-science-hl", "ib-computer-science-sl",
     // IB Business Management crops are rendered the same way (527 pt wide = 791 px).
     "ib-business-management-hl", "ib-business-management-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231", "cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"].includes(bank)) return 108;
+  // IB Maths AA HL, AI HL and AI SL crops are rendered at 1.75 px/pt (A4 595 pt wide = 1042 px).
   if (["ib-biology-hl", "ib-biology-sl", "ib-chemistry-hl", "ib-chemistry-sl",
-    "ib-physics-hl", "ib-physics-sl"].includes(bank)) return 126;
-  if (bank === "ib-economics-hl" || bank === "ib-economics-sl") return 144;
+    "ib-physics-hl", "ib-physics-sl", "ib-hl", "ib-ai-hl", "ib-ai-sl"].includes(bank)) return 126;
+  // IB Maths AA SL crops are rendered at 2 px/pt (A4 595 pt wide = 1191 px).
+  if (bank === "ib-economics-hl" || bank === "ib-economics-sl" || bank === "ib-sl") return 144;
   return PDF_FALLBACK_DPI;
 }
 
@@ -624,7 +626,12 @@ export async function downloadQuestionPdf(
       const asIs = planWholePdfImage(loaded.naturalWidth, visibleHeight, wholeSize, shortAnswerRow, fallbackDpi);
       if (asIs.orientation === "landscape" || asIs.scale < 1) {
         pixels ??= imagePixels(loaded);
-        const side = planSideTrim(pixels, loaded.naturalWidth, visibleHeight, pxPerMm, PDF_PAGES[0].width - 2 * PDF_SIDE_MM);
+        // A full page rendered on a wider canvas (2020–21 November IB Maths) keeps an A4-wide window around its ink,
+        // so it prints upright at full size like the rest of the paper.
+        const side = planSideTrim(pixels, loaded.naturalWidth, visibleHeight, pxPerMm, PDF_PAGES[0].width - 2 * PDF_SIDE_MM) ??
+          (!wholeSize && SOURCE_RENDER_DPI.has(fallbackDpi)
+            ? planPageWindow(pixels, loaded.naturalWidth, visibleHeight, pxPerMm, Math.round(PDF_PAGES[0].width * pxPerMm))
+            : null);
         if (side) {
           const narrowSize: typeof wholeSize = wholeSize ? [wholeSize[0] * side.widthPx / loaded.naturalWidth, wholeSize[1]] : wholeSize;
           const narrow = planWholePdfImage(side.widthPx, visibleHeight, narrowSize, false, fallbackDpi);
