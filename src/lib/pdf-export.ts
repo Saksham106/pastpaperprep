@@ -166,6 +166,8 @@ const PDF_COMPACT_TOP_MM = 10;
 // Fitting a full-page scan to A4 with margins lands around 90%; only clearly smaller output needs review.
 const PDF_REVIEW_SCALE = 0.8;
 const PDF_LABEL_SHRINK_LIMIT = 0.97;
+// Largest reduction used to keep a slightly-too-wide crop on an upright page.
+const PDF_UPRIGHT_SHRINK_LIMIT = 0.95;
 // The sheet's own "Question N" row above each image. 13pt bold keeps it the strongest number on
 // the page, ahead of the exam's original number printed inside the image.
 const PDF_LABEL_MM = 7;
@@ -238,6 +240,15 @@ export function planWholePdfImage(
   if (plainTextOnly && !physicalSizePt && fallbackDpi === 108 &&
     width > 210 && width <= 210 / 0.95 && height <= 297 - PDF_TOP_MM - PDF_BOTTOM_MM) {
     return makePlacement(PDF_PAGES[0], 210 / width, null);
+  }
+  // A crop only slightly too wide for an upright page prints upright, a few percent smaller, rather than turning
+  // the paper: in a worksheet of upright pages a lone landscape page is the bigger annoyance.
+  const upright = PDF_PAGES[0];
+  const uprightScale = (upright.width - 2 * PDF_SIDE_MM) / width;
+  if (!fits(upright, 1, PDF_COMPACT_TOP_MM) && uprightScale < 1 && uprightScale >= PDF_UPRIGHT_SHRINK_LIMIT) {
+    const reason = plainTextOnly ? null : "fit-to-page";
+    if (fits(upright, uprightScale)) return makePlacement(upright, uprightScale, reason);
+    if (fits(upright, uprightScale, PDF_COMPACT_TOP_MM)) return makePlacement(upright, uprightScale, reason, "compact");
   }
   for (const page of PDF_PAGES) if (fits(page, 1)) return makePlacement(page, 1, null);
   // A slimmer header is better than shrinking a full exam page by a few percent.

@@ -155,6 +155,16 @@ describe("questionsForPdf", () => {
     expect(plain.scale).toBeLessThanOrEqual(1);
   });
 
+  it("keeps a crop at most 5% too wide on an upright page instead of turning the paper", () => {
+    // 198 mm wide at 108 dpi (842 px): 98% fits the 194 mm upright print area.
+    const slightlyWide = planWholePdfImage(842, 400, null, false, 108);
+    expect(slightlyWide.orientation).toBe("portrait");
+    expect(slightlyWide.scale).toBeCloseTo(194 / (842 * 25.4 / 108), 6);
+    // 230 mm needs more than a 5% reduction, so it still prints full size on a landscape page.
+    const wide = planWholePdfImage(978, 400, null, false, 108);
+    expect(wide).toMatchObject({ orientation: "landscape", scale: 1 });
+  });
+
   it("never enlarges a small raster and rejects invalid dimensions", () => {
     expect(planWholePdfImage(200, 300).scale).toBe(1);
     expect(() => planWholePdfImage(0, 300)).toThrow(/dimensions must be positive/i);
