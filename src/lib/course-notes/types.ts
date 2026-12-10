@@ -20,6 +20,8 @@ export type CourseLevels = {
   base: Level;
   extension: Level;
   labels: { base: string; extension: string; extensionOnly: string };
+  /** One tier only (IGCSE 0606): no level switch, no level bands or per-level counts. Every item is at `base`. */
+  single?: boolean;
 };
 /** "P1", "P2", ...: the exam papers a lesson is assessed on. */
 export type Paper = `P${number}`;

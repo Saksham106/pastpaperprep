@@ -107,11 +107,11 @@ export function CourseHomeView({ name, base, crumbs, guide, topics, items }: { n
                 </button>
               </div>
               <div className={styles.body} id={bodyId}>
-                {level === "extension" ? <div className={`${styles.label} ${styles.labelSl}`}>{`● ${labels.base.toUpperCase()} AND ${labels.extension.toUpperCase()}`}</div> : null}
+                {level === "extension" && !levels.single ? <div className={`${styles.label} ${styles.labelSl}`}>{`● ${labels.base.toUpperCase()} AND ${labels.extension.toUpperCase()}`}</div> : null}
                 <ol className={styles.rows}>
                   {sl.map((entry) => <Row key={entry.item} entry={entry} done={understood.has(entry.item)} next={entry.item === next?.item} />)}
                 </ol>
-                {level === "extension" ? (
+                {level === "extension" && !levels.single ? (
                   <>
                     <div className={`${styles.label} ${styles.labelHl}`}>{`◆ ${labels.extensionOnly.toUpperCase()}`}</div>
                     <ol className={styles.rows}>

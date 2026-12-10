@@ -12,7 +12,8 @@ import * as ibMathAi from "@/content/notes/ib-math-ai";
 import * as ibPhysics from "@/content/notes/ib-physics";
 import * as igcseBiology0610 from "@/content/notes/igcse-biology-0610";
 import * as igcseChemistry0620 from "@/content/notes/igcse-chemistry-0620";
+import * as igcseEconomics0455 from "@/content/notes/igcse-economics-0455";
 import * as igcseMaths0580 from "@/content/notes/igcse-maths-0580";
 import * as igcsePhysics0625 from "@/content/notes/igcse-physics-0625";
 
-export const COURSE_CONTENT = [ibMathAa, igcseMaths0580, ibChemistry, ibPhysics, ibMathAi, igcsePhysics0625, ibBiology, ibEconomics, ibComputerScience, igcseChemistry0620, igcseBiology0610, ibBusinessManagement] as const;
+export const COURSE_CONTENT = [ibMathAa, igcseMaths0580, ibChemistry, ibPhysics, ibMathAi, igcsePhysics0625, ibBiology, ibEconomics, ibComputerScience, igcseChemistry0620, igcseBiology0610, ibBusinessManagement, igcseEconomics0455] as const;
