@@ -18,6 +18,8 @@ type Crop = { width: number; height: number; ink: (y: number, x: number) => bool
 const CROPS: Record<string, Crop> = {
   // A multiple-choice question: 250 px of question, the exam page's white, then "Turn over" on the bottom rows.
   mcq: { width: 1042, height: 1000, ink: (y, x) => (y < 250 && x > 100 && x < 900) || (y >= 985 && y < 995 && x > 870 && x < 960) },
+  // CBSE (108 dpi, 188 mm wide): the same shape of multiple-choice crop.
+  "cbse-mcq": { width: 800, height: 1000, ink: (y, x) => (y < 250 && x > 50 && x < 750) || (y >= 985 && y < 995 && x > 600 && x < 700) },
   // A mark-scheme table, then white.
   "ms-table": { width: 1042, height: 1000, ink: (y, x) => y < 300 && x > 50 && x < 1000 },
   // A mark-scheme table whose closing instruction line sits on the crop's bottom edge.
@@ -33,6 +35,8 @@ const TAIL_MARGIN_PX = Math.round(4 * DPI / 25.4);
 const question = (number: number, component: string, marks: number, crop = "mcq", answer?: string) => ({
   id: `2023-may-tz1-hl-${component.toLowerCase()}-q${number}`, bankSlug: "ib-chemistry-hl", year: 2023, session: "May",
   paper: Number(component.slice(1, 2)), number, component, marks, zone: "TZ1", primaryTopic: "Acids and bases", subtopics: [],
+  // Set at load time from the raw row (see mcq-flag.test.ts); here, IB Paper 1 one-markers.
+  ...(component === "P1" && marks === 1 ? { multipleChoice: true } : {}),
   questionImages: [`https://signed.test/${crop}.webp?q=${number}`],
   markschemeImages: answer ? [`https://signed.test/${answer}.webp?q=${number}`] : [], solution: null,
 }) as unknown as UnifiedQuestion;
@@ -91,6 +95,18 @@ describe("compact worksheets", () => {
     await downloadQuestionPdf([question(1, "P2", 6), question(2, "P2", 6)], "questions");
     for (const image of images()) expect(image[5]).toBeCloseTo(mm(1000), 4);
     expect(addPage).toHaveBeenCalledTimes(1);
+  });
+
+  it("trims a CBSE multiple-choice crop, which only its load-time flag marks as multiple choice", async () => {
+    // A CBSE "component" is a set code, so nothing but the flag can say this one-mark question is multiple choice.
+    const cbse = (flag: boolean) => ({ ...question(1, "P1", 1, "cbse-mcq"), id: "cbse12c-2023-m-111-q1", bankSlug: "cbse-12-chemistry",
+      component: "56/1/1", multipleChoice: flag || undefined }) as unknown as UnifiedQuestion;
+    await downloadQuestionPdf([cbse(true)], "questions");
+    const cbseMm = (px: number) => px * 25.4 / 108;
+    expect(images()[0][5]).toBeCloseTo(cbseMm(250 + Math.round(4 * 108 / 25.4)), 4);
+    addImage.mockClear();
+    await downloadQuestionPdf([cbse(false)], "questions");
+    expect(images()[0][5]).toBeCloseTo(cbseMm(1000), 4);
   });
 
   it("leaves one-mark questions on written papers alone", async () => {

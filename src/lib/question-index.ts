@@ -27,6 +27,8 @@ export type PublicQuestionMetadata = {
   component: string;
   calculator: boolean | null;
   marks: number | null;
+  /** Multiple choice (decided from the raw row when the bank is loaded); worksheet PDFs trim these crops' blank tails. */
+  multipleChoice?: true;
   questionImageCount: number;
   markschemeImageCount: number;
   /** Pixel [width, height] of each question image (null where unknown), so its placeholder has the image's shape. */
@@ -75,6 +77,7 @@ export function toPublicQuestionMetadata(question: UnifiedQuestion): PublicQuest
     component: question.component,
     calculator: question.calculator,
     marks: question.marks,
+    ...(question.multipleChoice ? { multipleChoice: true as const } : {}),
     questionImageCount: question.questionImageCount,
     markschemeImageCount: question.markschemeImageCount,
     ...(Array.isArray(question.imageSizes) && question.imageSizes.length === question.questionImageCount && question.imageSizes.some(Boolean)

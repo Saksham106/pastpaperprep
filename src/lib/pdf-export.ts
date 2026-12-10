@@ -9,7 +9,6 @@ import { verify0606PdfMetadata } from "@/lib/verified-0606-client";
 import type { BankSlug } from "@/lib/catalog";
 import { pdfCoverSummary, pdfFileName, pdfSourceLabel } from "@/lib/pdf-labels";
 import { formatQuestionTopic } from "@/lib/presentation";
-import { isMcqRow } from "@/lib/mcq-papers";
 import { planBlankTailTrim, planSideTrim } from "@/lib/pdf-trim";
 
 export { MAX_PDF_QUESTIONS } from "@/lib/export-limits";
@@ -846,7 +845,7 @@ export async function downloadQuestionPdf(
         }
         await addImagePage(question.bankSlug, question.id, "question", index, source, label, question.marks, question.calculator ?? null,
           question.questionPrintSizesPt?.[index], question.questionPrintSegments?.[index], question.questionRasterSizesPx?.[index], startsQuestion,
-          isMcqRow(question.bankSlug, question) ? "blank-and-footer" : "off");
+          question.multipleChoice ? "blank-and-footer" : "off");
       }
     } else if (question.mcqAnswer) {
       if (content === "both" && answerPlacement === "after-each-question") placeMcqAnswer(question.mcqAnswer, { ...label, heading: `Q${position}` });

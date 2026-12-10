@@ -17,6 +17,7 @@ import { applyIbChemistryLabels } from "../src/lib/ib-chemistry-labels.mjs";
 import { calculatorAllowed } from "../src/lib/calculator-policy.mjs";
 import { publishedIndexBanks } from "../src/lib/held-banks.mjs";
 import { cbseAlsoIn } from "../src/lib/cbse-sets.mjs";
+import { isMcqRow } from "../src/lib/mcq-papers.mjs";
 
 const root = join(import.meta.dirname, "..");
 const outputDirectory = join(root, "public", "bank-index");
@@ -363,6 +364,8 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
     component: typeof raw.component === "string" ? raw.component : "",
     calculator: calculatorAllowed(bank, { paper: integer(raw.paper), year: integer(raw.year) }),
     marks: historicalMarks(bank, raw),
+    // Same rule and inputs as src/lib/questions.ts; worksheet PDFs trim these crops' blank tails.
+    ...(isMcqRow(bank, { marks: historicalMarks(bank, raw), component: typeof raw.component === "string" ? raw.component : "", format: raw.format }) ? { multipleChoice: true } : {}),
     questionImageCount: activeQuestionImageCount(bank, raw),
     markschemeImageCount: activeMarkschemeImageCount(bank, raw) ?? (normalizedProduction
       ? (strings(officialMarkscheme.images).length || strings(raw.markschemeImages).length)
