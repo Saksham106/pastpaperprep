@@ -1,7 +1,7 @@
 // Client-safe: assembles the cheat-sheet data from lessons and sheet-only lines. No katex here.
 import { bookletLabels } from "./booklet-label";
 import { isExtension, lessonPath, lessonsForTopic, topicPath, type Course } from "./course";
-import type { FormulaTag, Level } from "./types";
+import type { CheckBlock, FormulaTag, Level } from "./types";
 
 export type SheetRow = {
   kind: "formula" | "fact" | "line";
@@ -27,6 +27,12 @@ export type SheetBlock = {
   rows: SheetRow[];
   /** "full": only on the full sheet (Which method when). "short": only on the short sheet (the formula-booklet pointer). Absent: both. */
   only?: "full" | "short";
+  /** Lesson blocks only: the lesson's first figure (base-level), its first common mistake and exam tip, and its first
+   * multiple-choice check (Test me). The course-wide sheet leaves out the figure and check to keep the page light. */
+  figure?: { id: string; alt: string };
+  watch?: string;
+  tip?: string;
+  check?: CheckBlock;
 };
 export type SheetTopic = { n: number; name: string; href: string; blocks: SheetBlock[]; /** Every block is extension-level (AA: AHL): the topic heading is hidden in the base view. */ allAhl: boolean };
 
@@ -57,6 +63,205 @@ export function shortRowIndexes(rows: readonly SheetRow[], seen: Set<string> = n
     .slice(0, SHORT_ROWS_PER_LESSON);
   for (const { row } of picked) seen.add(row.value.replace(/\s+/g, ""));
   return new Set(picked.map(({ index }) => index));
+}
+
+/** Quick checks must fit a panel: a short prompt and short options. */
+const CHECK_PROMPT_MAX = 160;
+const CHECK_OPTION_MAX = 60;
+
+/** A lesson's panel extras: first base-level figure, first mistake and exam tip, first short multiple-choice check. */
+function lessonExtras(course: Course, lesson: Course["lessons"][number]): Pick<SheetBlock, "figure" | "watch" | "tip" | "check"> {
+  const base = (level: Level | undefined) => level === undefined || !isExtension(course, level) || isExtension(course, lesson.level);
+  let figure: SheetBlock["figure"];
+  let check: CheckBlock | undefined;
+  for (const section of lesson.sections) {
+    if (!base(section.level)) continue;
+    for (const block of section.blocks) {
+      if (!figure && block.type === "figure" && base(block.level) && course.figures[block.id]) figure = { id: block.id, alt: block.alt };
+      if (!check && block.type === "check" && base(block.level) && block.options?.length && block.prompt.length <= CHECK_PROMPT_MAX && block.options.every((option) => option.text.length <= CHECK_OPTION_MAX)) check = block;
+    }
+  }
+  return {
+    ...(figure ? { figure } : {}),
+    ...(lesson.mistakes[0] ? { watch: lesson.mistakes[0] } : {}),
+    ...(lesson.examTips[0] ? { tip: lesson.examTips[0] } : {}),
+    ...(check ? { check } : {}),
+  };
+}
+
+/** "Element: one kind of atom. Compound: …" → one part per "Term: meaning" sentence; text without a lead is one part. */
+const LEAD = /^([A-Z][A-Za-z0-9 ()'\u2019\-]{0,38}):\s+([\s\S]+)$/;
+const LEAD_SPLIT = /(?<=\.)\s+(?=[A-Z][A-Za-z0-9 ()'\u2019\-]{0,38}:\s)/;
+export type FactPart = { lead?: string; text: string };
+export function factParts(text: string): FactPart[] {
+  // Split on a copy with maths, term links and lesson links blanked out, so a split never lands inside one.
+  const masked = text.replace(/\$[^$]*\$|\[\[[^\]]*\]\]|\{\{[^}]*\}\}|`[^`]*`/g, (span) => "_".repeat(span.length));
+  const parts: FactPart[] = [];
+  let from = 0;
+  for (const match of masked.matchAll(new RegExp(LEAD_SPLIT, "g"))) {
+    parts.push(leadPart(text.slice(from, match.index)));
+    from = match.index + match[0].length;
+  }
+  parts.push(leadPart(text.slice(from)));
+  return parts;
+}
+function leadPart(part: string): FactPart {
+  const match = LEAD.exec(part);
+  return match ? { lead: match[1], text: match[2] } : { text: part };
+}
+
+/** Test me: the first few words of a fact without a lead stay visible as the cue; null when no safe split exists. */
+const CUE_WORDS = 4;
+export function factCue(text: string): { cue: string; rest: string } | null {
+  const words = text.split(" ");
+  if (words.length <= CUE_WORDS + 2) return null;
+  const cue = words.slice(0, CUE_WORDS).join(" ");
+  if (/[$[{`]/.test(cue)) return null;
+  return { cue, rest: words.slice(CUE_WORDS).join(" ") };
+}
+
+/** Words inside `\text{}` beyond this make a display-style fraction wider than a sheet column. */
+const WORDY_TEXT = 24;
+
+/** Display style (full-size fractions) reads better, unless the formula spells out long words: those stay inline-sized to fit a column. */
+export function sheetTex(tex: string): string {
+  return isWordy(tex) ? tex : `\\displaystyle ${tex}`;
+}
+function isWordy(tex: string): boolean {
+  return [...tex.matchAll(/\\text\{([^}]*)\}/g)].map((match) => match[1]).join(" ").length > WORDY_TEXT;
+}
+
+/**
+ * A formula that spells out long words, as inline text with maths: "$y = \frac{a}{b}$: cancel common factors, …". KaTeX
+ * can't wrap inside one `\text{}`, so such a formula would be cut off in a narrow column or on paper; prose wraps. Null when
+ * the formula is short on words, or its words sit inside a group (a fraction of words stays maths).
+ */
+export function formulaProse(tex: string): string | null {
+  // Arrays, matrices and line breaks lay maths out in rows: they stay one formula (formulaLines splits gathered lines first).
+  if (/[`$&]|\[\[|\{\{|\\begin|\\\\/.test(tex)) return null;
+  // Wordy, or a note after a \quad ("… \quad \text{(M is a group 1 metal)}"), which would otherwise push the formula wide.
+  if (!isWordy(tex) && !/\\q?quad\s*\\text\{[^}]{8,}\}/.test(tex)) return null;
+  const pieces: string[] = [];
+  let math = "";
+  let hasText = false;
+  let broken = false;
+  const flush = () => {
+    // Top-level \quad and \qquad separate clauses; each clause becomes its own inline maths, punctuation stays text.
+    for (const clause of math.split(/\\q?quad\b/)) {
+      // Spacing commands at either end ("\ ", "\,") mean nothing once the clause stands alone.
+      const bare = clause.replace(/^(?:\s|\\[,;: !])+|(?:\s|\\[,;: !])+$/g, " ");
+      const match = /^([\s,;:.]*)([\s\S]*?)([\s,;:.]*)$/.exec(bare)!;
+      let [, before, body, after] = match;
+      body = body.trim();
+      // A bracket opened in maths and closed in text (or the reverse) belongs to the text.
+      const open = (body.match(/\(/g) ?? []).length - (body.match(/\)/g) ?? []).length;
+      if (open > 0 && body.startsWith("(")) [before, body] = [`${before.trim()} (`, body.slice(1).trim()];
+      if (open < 0 && body.endsWith(")")) [body, after] = [body.slice(0, -1).trim(), `)${after.trim()}`];
+      if (body && !standsAlone(body)) broken = true;
+      if (before.trim()) pieces.push(` ${before.trim()}`);
+      if (body) pieces.push(` $${body}$`);
+      if (after.trim()) pieces.push(after.trim());
+      pieces.push(" ");
+    }
+    math = "";
+  };
+  let depth = 0;
+  for (let i = 0; i < tex.length; i++) {
+    if (depth === 0 && tex.startsWith("\\text{", i)) {
+      let end = i + 6;
+      for (let inner = 1; end < tex.length && inner > 0; end++) inner += tex[end] === "{" ? 1 : tex[end] === "}" ? -1 : 0;
+      // Words in a subscript or superscript (E_\text{k}), or carrying one (\text{PED}_{X}), are part of the maths.
+      if (/[_^]\s*$/.test(math) || /^\s*[_^]/.test(tex.slice(end))) {
+        math += tex.slice(i, end);
+        i = end - 1;
+        continue;
+      }
+      flush();
+      pieces.push(tex.slice(i + 6, end - 1).replace(/\\([%&#_])/g, "$1").replace(/\\[,;: ]/g, " "));
+      hasText = true;
+      i = end - 1;
+      continue;
+    }
+    if (tex[i] === "{") depth++;
+    else if (tex[i] === "}") depth--;
+    math += tex[i];
+  }
+  flush();
+  if (!hasText || broken) return null;
+  // Text pieces carry their own spaces; clause breaks add one. Tidy the joins.
+  return pieces.join("").replace(/\s+/g, " ").replace(/ ([,;:.)])/g, "$1").replace(/\( /g, "(").trim();
+}
+
+/**
+ * The lines of a `gathered` (or `gather`/`multline`) formula, so each can wrap in a narrow column instead of the block running
+ * off it. A line that carries on the sentence before it (it starts in lower case, with a bracket or a minus, after a line
+ * ending in words) joins that line. Null for any other formula, or when the lines align with "&".
+ */
+export function formulaLines(tex: string): string[] | null {
+  const match = /^\s*\\begin\{(gathered|gather\*?|multline\*?)\}([\s\S]*)\\end\{\1\}\s*$/.exec(tex);
+  if (!match || /&|\\begin/.test(match[2])) return null;
+  const lines: string[] = [];
+  let depth = 0;
+  let from = 0;
+  const body = match[2];
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === "{") depth++;
+    else if (body[i] === "}") depth--;
+    else if (depth === 0 && body.startsWith("\\\\", i)) {
+      lines.push(body.slice(from, i));
+      from = i + 2;
+      i++;
+    }
+  }
+  lines.push(body.slice(from));
+  const joined: string[] = [];
+  for (const raw of lines.map((line) => line.replace(/^\[[^\]]*\]/, "").trim()).filter(Boolean)) {
+    const previous = joined.at(-1);
+    // Only a legend sentence wrapped by hand carries on: the line before has no "=" and stops mid-sentence.
+    const carriesOn =
+      previous !== undefined &&
+      /^\\text\{\s*[a-z(]/.test(raw) &&
+      !/(^|[^\\<>!])=/.test(previous) &&
+      /\\text\{[^}]*[^.;:,\s]\s*\}\s*$/.test(previous);
+    if (carriesOn) joined[joined.length - 1] = `${previous} \\ ${raw}`;
+    else joined.push(raw);
+  }
+  return joined.length > 1 ? joined : null;
+}
+
+/** A maths piece that renders on its own: balanced groups, nothing left waiting for an argument. */
+function standsAlone(tex: string): boolean {
+  let depth = 0;
+  for (const ch of tex) {
+    depth += ch === "{" ? 1 : ch === "}" ? -1 : 0;
+    if (depth < 0) return false;
+  }
+  const count = (pattern: RegExp) => (tex.match(pattern) ?? []).length;
+  return depth === 0 && count(/\\left(?![a-zA-Z])/g) === count(/\\right(?![a-zA-Z])/g) && !/[_^\\]$/.test(tex);
+}
+
+/** Test me: a formula splits at its one top-level "=" into a visible left side and a hidden right side; null when it can't. */
+export function splitFormula(tex: string): { lhs: string; rhs: string } | null {
+  // Chemistry markup, aligned environments and line breaks have their own "=" meaning or layout.
+  if (/\\(ce|pu|begin)\b|&|\\\\/.test(tex)) return null;
+  let depth = 0;
+  let at = -1;
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i];
+    // Braces and \left…\right pairs both nest; only an "=" outside every group counts.
+    if (/^\\left(?![a-zA-Z])/.test(tex.slice(i, i + 6))) depth++;
+    else if (/^\\right(?![a-zA-Z])/.test(tex.slice(i, i + 7))) depth--;
+    else if (ch === "{") depth++;
+    else if (ch === "}") depth--;
+    else if (ch === "=" && depth === 0 && tex[i - 1] !== "\\") {
+      if (at >= 0) return null;
+      at = i;
+    }
+  }
+  if (at <= 0) return null;
+  const lhs = tex.slice(0, at).trim();
+  const rhs = tex.slice(at + 1).trim();
+  return lhs && rhs ? { lhs, rhs } : null;
 }
 
 /** One topic's blocks in syllabus order: lesson blocks first, then the short sheet's booklet pointer, then the full sheet's method blocks (base, then extension level). */
@@ -107,7 +312,8 @@ export function topicBlocks(course: Course, topic: Course["topics"][number]): Sh
       const name = row.label ?? lesson.title;
       if (!bucket.includes(name)) bucket.push(name);
     }
-    return [{ key: lesson.item, item: lesson.item, title: lesson.title, href: lessonPath(course, lesson), level, rows: blockRows }];
+    const extras = lessonExtras(course, lesson);
+    return [{ key: lesson.item, item: lesson.item, title: lesson.title, href: lessonPath(course, lesson), level, rows: blockRows, ...extras }];
   });
   const bookletBlocks = (["base", "extension"] as const).flatMap((view): SheetBlock[] => {
     const names = bookletNames[view];
