@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planBlankTailTrim, TRIM_MARGIN_MM } from "@/lib/pdf-trim";
+import { planBlankTailTrim, planSideTrim, SIDE_MARGIN_MM, TRIM_MARGIN_MM } from "@/lib/pdf-trim";
 
 // 5 px per mm (127 dpi), 100 px wide. Bands are [startMm, endMm) with optional grey level and x range.
 const PX_PER_MM = 5;
@@ -70,5 +70,43 @@ describe("blank tail of a multiple-choice crop", () => {
     expect(planBlankTailTrim(new Uint8ClampedArray(4), 10, 10, PX_PER_MM)).toBeNull();
     const { pixels, width, height } = raster(50, [{ from: 0, to: 5 }]);
     expect(planBlankTailTrim(pixels, width, height, 0)).toBeNull();
+  });
+
+  it("keeps every line when footers are not to be dropped (mark schemes)", () => {
+    const { pixels, width, height } = raster(200, [{ from: 0, to: 40 }, { from: 194, to: 198, x0: 10, x1: 60 }]);
+    expect(planBlankTailTrim(pixels, width, height, PX_PER_MM, { dropFooter: false })).toBeNull();
+    const blank = raster(200, [{ from: 0, to: 40 }]);
+    expect(planBlankTailTrim(blank.pixels, blank.width, blank.height, PX_PER_MM, { dropFooter: false }))
+      .toEqual({ keepHeightPx: (40 + TRIM_MARGIN_MM) * PX_PER_MM, droppedFooter: false });
+  });
+});
+
+describe("blank side columns", () => {
+  // 5 px per mm, 200 mm wide.
+  const sideRaster = (x0: number, x1: number, width = 1000) => {
+    const height = 20;
+    const pixels = new Uint8ClampedArray(width * height * 4).fill(255);
+    for (let y = 5; y < 15; y += 1) for (let x = x0; x < x1; x += 1) pixels.fill(0, (y * width + x) * 4, (y * width + x) * 4 + 3);
+    return { pixels, width, height };
+  };
+  const side = (x0: number, x1: number, maxMm = 194) => {
+    const { pixels, width, height } = sideRaster(x0, x1);
+    return planSideTrim(pixels, width, height, PX_PER_MM, maxMm);
+  };
+
+  it("cuts to the ink plus a small margin when that makes the image fit", () => {
+    // Ink from 20 mm to 190 mm of a 200 mm crop.
+    expect(side(100, 950)).toEqual({ sourceX: 100 - SIDE_MARGIN_MM * PX_PER_MM, widthPx: 850 + 2 * SIDE_MARGIN_MM * PX_PER_MM });
+  });
+
+  it("never cuts past the image edge", () => {
+    expect(side(5, 900)).toEqual({ sourceX: 0, widthPx: 900 + SIDE_MARGIN_MM * PX_PER_MM });
+  });
+
+  it("does nothing when the ink alone is still too wide, when nothing would be cut, or when there is no ink", () => {
+    expect(side(10, 990)).toBeNull(); // 196 mm of ink
+    expect(side(0, 1000, 250)).toBeNull();
+    expect(side(0, 0)).toBeNull();
+    expect(planSideTrim(new Uint8ClampedArray(4), 10, 10, PX_PER_MM, 194)).toBeNull();
   });
 });

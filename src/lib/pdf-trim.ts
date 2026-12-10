@@ -2,6 +2,7 @@
  * Blank tail of a multiple-choice crop. Crops run down to the bottom of their exam page, so the last question on a
  * page carries the page's leftover whitespace, often with the "Turn over" / "© UCLES …" footer at the very bottom.
  * Only that tail is removed: nothing above the last line of the question, and the print scale never changes.
+ * Mark-scheme crops get the same cut without the footer rule. Side trim (below) lets a slightly-too-wide crop print upright.
  */
 
 /** A pixel darker than this in any channel is ink, so faint grid lines and light diagram strokes count as content. */
@@ -22,8 +23,11 @@ export type TailTrim = { keepHeightPx: number; droppedFooter: boolean };
 /**
  * Plans the trim for an RGBA raster drawn on white. Returns null when nothing should change: no ink at all, or a
  * saving under 3 mm. `pxPerMm` is the crop's print resolution, so every threshold is a physical distance.
+ * With `dropFooter: false` every line is kept and only the white below the last one goes.
  */
-export function planBlankTailTrim(pixels: Uint8ClampedArray, widthPx: number, heightPx: number, pxPerMm: number): TailTrim | null {
+export function planBlankTailTrim(
+  pixels: Uint8ClampedArray, widthPx: number, heightPx: number, pxPerMm: number, { dropFooter = true }: { dropFooter?: boolean } = {},
+): TailTrim | null {
   if (!Number.isSafeInteger(widthPx) || widthPx < 1 || !Number.isSafeInteger(heightPx) || heightPx < 1 ||
     pixels.length < widthPx * heightPx * 4 || !Number.isFinite(pxPerMm) || pxPerMm <= 0) return null;
   const px = (mm: number) => Math.round(mm * pxPerMm);
@@ -45,7 +49,7 @@ export function planBlankTailTrim(pixels: Uint8ClampedArray, widthPx: number, he
   if (lastEnd < 0) return null;
   const lastStart = bandStart(lastEnd);
   const previousEnd = lastInkAtOrAbove(lastStart - 1);
-  const isFooter = previousEnd >= 0 &&
+  const isFooter = dropFooter && previousEnd >= 0 &&
     lastEnd - lastStart <= px(FOOTER_MAX_MM) &&
     lastStart - previousEnd >= px(FOOTER_MIN_GAP_MM) &&
     heightPx - 1 - lastEnd <= px(FOOTER_EDGE_MM);
@@ -53,4 +57,38 @@ export function planBlankTailTrim(pixels: Uint8ClampedArray, widthPx: number, he
   const keepHeightPx = Math.min(heightPx, contentEnd + 1 + px(TRIM_MARGIN_MM));
   if (heightPx - keepHeightPx < px(MIN_SAVING_MM)) return null;
   return { keepHeightPx, droppedFooter: isFooter };
+}
+
+/** White kept beside the outermost ink when blank side columns are cut. */
+export const SIDE_MARGIN_MM = 3;
+
+export type SideTrim = { sourceX: number; widthPx: number };
+
+/**
+ * Blank side columns, cut only so an image that is slightly too wide can print upright at its own size
+ * (e.g. a 197 mm crop whose ink spans 180 mm). Returns null when there is no ink, when nothing would be cut,
+ * or when even the ink alone is wider than `maxWidthMm`.
+ */
+export function planSideTrim(pixels: Uint8ClampedArray, widthPx: number, heightPx: number, pxPerMm: number, maxWidthMm: number): SideTrim | null {
+  if (!Number.isSafeInteger(widthPx) || widthPx < 1 || !Number.isSafeInteger(heightPx) || heightPx < 1 ||
+    pixels.length < widthPx * heightPx * 4 || !Number.isFinite(pxPerMm) || pxPerMm <= 0) return null;
+  let left = widthPx, right = -1;
+  for (let y = 0; y < heightPx; y += 1) {
+    const row = y * widthPx * 4;
+    for (let x = 0; x < left; x += 1) {
+      const offset = row + x * 4;
+      if (pixels[offset] < TRIM_INK_LEVEL || pixels[offset + 1] < TRIM_INK_LEVEL || pixels[offset + 2] < TRIM_INK_LEVEL) { left = x; break; }
+    }
+    for (let x = widthPx - 1; x > right; x -= 1) {
+      const offset = row + x * 4;
+      if (pixels[offset] < TRIM_INK_LEVEL || pixels[offset + 1] < TRIM_INK_LEVEL || pixels[offset + 2] < TRIM_INK_LEVEL) { right = x; break; }
+    }
+  }
+  if (right < left) return null;
+  const margin = Math.round(SIDE_MARGIN_MM * pxPerMm);
+  const sourceX = Math.max(0, left - margin);
+  const end = Math.min(widthPx, right + 1 + margin);
+  const width = end - sourceX;
+  if (width >= widthPx || width / pxPerMm > maxWidthMm) return null;
+  return { sourceX, widthPx: width };
 }

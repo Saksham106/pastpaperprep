@@ -10,7 +10,7 @@ import type { BankSlug } from "@/lib/catalog";
 import { pdfCoverSummary, pdfFileName, pdfSourceLabel } from "@/lib/pdf-labels";
 import { formatQuestionTopic } from "@/lib/presentation";
 import { isMcqRow } from "@/lib/mcq-papers";
-import { planBlankTailTrim } from "@/lib/pdf-trim";
+import { planBlankTailTrim, planSideTrim } from "@/lib/pdf-trim";
 
 export { MAX_PDF_QUESTIONS } from "@/lib/export-limits";
 
@@ -175,6 +175,9 @@ const PDF_BOTTOM_MM = 13;
 const PDF_SIDE_MM = 8;
 const PDF_MCQ_ROW_MM = 8;
 const PDF_MCQ_ANSWER_X = 80;
+// Answers-last MCQ key: a grid of "Q12  B" cells, five to a row on an upright page.
+const PDF_MCQ_GRID_COLUMNS = 5;
+const PDF_MCQ_GRID_ROW_MM = 7;
 const PDF_FALLBACK_DPI = 150;
 const SOURCE_RENDER_DPI = new Set([108, 126, 144]);
 
@@ -296,20 +299,26 @@ type PreparedPdfImage = {
   height: number;
 };
 
-/** Draws rows [sourceY, sourceY + height) of the raster; verified source-page bounds decide the rows. */
-function preparePdfImage(image: HTMLImageElement, height = image.naturalHeight, sourceY = 0): PreparedPdfImage {
+/**
+ * Draws rows [sourceY, sourceY + height) and columns [sourceX, sourceX + width) of the raster; verified
+ * source-page bounds decide the rows, and only blank side columns are ever left out.
+ */
+function preparePdfImage(image: HTMLImageElement, height = image.naturalHeight, sourceY = 0, sourceX = 0, width = image.naturalWidth): PreparedPdfImage {
   if (!Number.isSafeInteger(sourceY) || sourceY < 0 || !Number.isSafeInteger(height) || height < 1 ||
     sourceY + height > image.naturalHeight) {
     throw new Error("Reviewed image height is invalid");
   }
+  if (!Number.isSafeInteger(sourceX) || sourceX < 0 || !Number.isSafeInteger(width) || width < 1 || sourceX + width > image.naturalWidth) {
+    throw new Error("Image width is invalid");
+  }
   const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
+  canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Canvas is unavailable");
   context.fillStyle = "#ffffff";
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(image, 0, -sourceY);
+  context.drawImage(image, -sourceX, -sourceY);
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
   for (let offset = 0; offset < pixels.data.length; offset += 4) {
     pixels.data[offset] = darkenPdfPixel(pixels.data[offset]);
@@ -410,9 +419,17 @@ export async function downloadQuestionPdf(
       placement = { ...placement, headerMode: "compact", yMm: PDF_COMPACT_TOP_MM, scale: placement.scale * labelScale,
         widthMm, heightMm: placement.heightMm * labelScale, xMm: (placement.pageWidthMm - widthMm) / 2 };
     }
+    const current = pageSpecs[pages - 1];
+    // An upright image continues a landscape page when it fits there at the same size: turning the paper for it
+    // would only start a new page.
+    if (current && !startAnswerPage && current.orientation === "landscape" && placement.orientation === "portrait" &&
+      current.format === placement.format && placement.widthMm <= current.width - 2 * PDF_SIDE_MM + 0.001 &&
+      nextImageY + PDF_LABEL_MM + placement.heightMm <= current.height - PDF_BOTTOM_MM + 0.001) {
+      placement = { ...placement, orientation: "landscape", pageWidthMm: current.width, pageHeightMm: current.height,
+        xMm: (current.width - placement.widthMm) / 2 };
+    }
     // Omit the extra crop label only when it would prevent source-size placement.
     const labelSpace = labelFits(placement.yMm) ? PDF_LABEL_MM : 0;
-    const current = pageSpecs[pages - 1];
     if (startAnswerPage || !current || current.format !== placement.format || current.orientation !== placement.orientation ||
       nextImageY + labelSpace + placement.heightMm > current.height - PDF_BOTTOM_MM + 0.001) {
       addPage(placement.format, placement.orientation, placement.headerMode);
@@ -474,6 +491,51 @@ export async function downloadQuestionPdf(
     nextImageY += height;
   };
 
+  // Answers at the end: consecutive MCQ letters print as one compact grid, with any official notes listed under it.
+  const pendingKey: Array<{ position: number; answer: McqAnswer }> = [];
+  const flushMcqKey = () => {
+    if (!pendingKey.length) return;
+    const rows: Array<typeof pendingKey> = [];
+    for (let index = 0; index < pendingKey.length; index += PDF_MCQ_GRID_COLUMNS) rows.push(pendingKey.slice(index, index + PDF_MCQ_GRID_COLUMNS));
+    const notes = pendingKey.filter((entry) => entry.answer.note);
+    pendingKey.length = 0;
+    const roomFor = (height: number) => {
+      const current = pageSpecs[pages - 1];
+      if (startAnswerPage || !current || nextImageY + height > current.height - PDF_BOTTOM_MM + 0.001) addPage();
+      if (pages === 1) firstPageUsed = true;
+      drewContent = true;
+      return pageSpecs[pages - 1];
+    };
+    for (const row of rows) {
+      const page = roomFor(PDF_MCQ_GRID_ROW_MM);
+      const cell = (page.width - 2 * PDF_SIDE_MM) / PDF_MCQ_GRID_COLUMNS;
+      const baseline = nextImageY + 5;
+      for (const [column, { position, answer }] of row.entries()) {
+        const x = PDF_SIDE_MM + column * cell;
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(10);
+        pdf.setTextColor(29, 36, 48);
+        pdf.text(`Q${position}`, x, baseline);
+        pdf.setFontSize(11);
+        pdf.setTextColor(21, 52, 48);
+        pdf.text(formatMcqAnswer(answer.answers), x + 11, baseline + 0.3);
+      }
+      pdf.setFont("helvetica", "normal");
+      nextImageY += PDF_MCQ_GRID_ROW_MM;
+    }
+    if (notes.length) nextImageY += 2;
+    for (const { position, answer } of notes) {
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(7);
+      const width = (pageSpecs[pages - 1]?.width ?? 210) - 2 * PDF_SIDE_MM;
+      const lines: string[] = pdf.splitTextToSize(`Q${position}: ${answer.note}`, width);
+      roomFor(lines.length * 3.2 + 1.5);
+      pdf.setTextColor(76, 88, 85);
+      pdf.text(lines, PDF_SIDE_MM, nextImageY + 3, { lineHeightFactor: 1.3 });
+      nextImageY += lines.length * 3.2 + 1.5;
+    }
+  };
+
   const addImagePage = async (
     bankSlug: UnifiedQuestion["bankSlug"], questionId: string, kind: "question" | "answer", imageIndex: number, source: string,
     label: PdfLabel, marks: number | null, calculator: boolean | null,
@@ -482,8 +544,9 @@ export async function downloadQuestionPdf(
     expectedRaster?: readonly [number, number] | null,
     /** True for the first crop actually printed for a question (a shared case's skipped crops do not count); default: image 0. */
     startsQuestion: boolean = imageIndex === 0,
-    /** Multiple-choice question crops only: drop the exam page's blank tail and footer below the question. */
-    trimBlankTail = false,
+    /** Blank tail below the content: multiple-choice question crops also lose the exam page's footer line; mark schemes
+     * keep every line (a closing line there can be an instruction) and lose only the white. */
+    tailTrim: "off" | "blank" | "blank-and-footer" = "off",
   ) => {
     const excluded = sourceSegments?.filter((part) => part.include === false) ?? [];
     let loaded: HTMLImageElement;
@@ -529,21 +592,43 @@ export async function downloadQuestionPdf(
     let wholeSize: readonly [number, number] | null | undefined = segments
       ? [physicalSizePt![0], kept.reduce((sum, part) => sum + part.physicalHeightPt, 0)]
       : physicalSizePt;
-    // Multi-page (segmented) crops keep their verified page geometry untouched.
-    if (trimBlankTail && !segments) {
-      const pxPerMm = physicalSizePt ? loaded.naturalWidth / (physicalSizePt[0] * 25.4 / 72) : fallbackDpi / 25.4;
-      const trim = planBlankTailTrim(imagePixels(loaded), loaded.naturalWidth, loaded.naturalHeight, pxPerMm);
-      if (trim) {
-        // Same print scale: the physical height shrinks by exactly the rows removed.
-        if (physicalSizePt) wholeSize = [physicalSizePt[0], physicalSizePt[1] * trim.keepHeightPx / loaded.naturalHeight];
-        visibleHeight = trim.keepHeightPx;
-      }
-    }
+    // Multi-page (segmented) crops keep their verified page geometry untouched. Both trims keep the print scale:
+    // the physical size shrinks by exactly the rows or columns removed.
+    let sourceX = 0;
+    let visibleWidth = loaded.naturalWidth;
     const shortAnswerRow = kind === "answer" && !wholeSize && fallbackDpi === 108 &&
       visibleHeight <= 48 && loaded.naturalWidth >= 890;
-    const whole = planWholePdfImage(loaded.naturalWidth, visibleHeight, wholeSize, shortAnswerRow, fallbackDpi);
+    if (!segments) {
+      const pxPerMm = physicalSizePt ? loaded.naturalWidth / (physicalSizePt[0] * 25.4 / 72) : fallbackDpi / 25.4;
+      let pixels: Uint8ClampedArray | null = null;
+      if (tailTrim !== "off") {
+        pixels = imagePixels(loaded);
+        const trim = planBlankTailTrim(pixels, loaded.naturalWidth, loaded.naturalHeight, pxPerMm, { dropFooter: tailTrim === "blank-and-footer" });
+        if (trim) {
+          if (physicalSizePt) wholeSize = [physicalSizePt[0], physicalSizePt[1] * trim.keepHeightPx / loaded.naturalHeight];
+          visibleHeight = trim.keepHeightPx;
+        }
+      }
+      // A crop a little wider than an upright page, but with blank side columns, prints upright at full size
+      // instead of turning the page or shrinking.
+      const asIs = planWholePdfImage(loaded.naturalWidth, visibleHeight, wholeSize, shortAnswerRow, fallbackDpi);
+      if (asIs.orientation === "landscape" || asIs.scale < 1) {
+        pixels ??= imagePixels(loaded);
+        const side = planSideTrim(pixels, loaded.naturalWidth, visibleHeight, pxPerMm, PDF_PAGES[0].width - 2 * PDF_SIDE_MM);
+        if (side) {
+          const narrowSize: typeof wholeSize = wholeSize ? [wholeSize[0] * side.widthPx / loaded.naturalWidth, wholeSize[1]] : wholeSize;
+          const narrow = planWholePdfImage(side.widthPx, visibleHeight, narrowSize, false, fallbackDpi);
+          if (narrow.orientation === "portrait" && narrow.scale >= asIs.scale && !narrow.heldReason) {
+            sourceX = side.sourceX;
+            visibleWidth = side.widthPx;
+            wholeSize = narrowSize;
+          }
+        }
+      }
+    }
+    const whole = planWholePdfImage(visibleWidth, visibleHeight, wholeSize, shortAnswerRow, fallbackDpi);
     if (hiddenOnlyAtEnd && (!segments || kept.length === 1 || (whole.scale === 1 && !whole.heldReason))) {
-      placeImage(preparePdfImage(loaded, visibleHeight), wholeSize, shortAnswerRow, fallbackDpi,
+      placeImage(preparePdfImage(loaded, visibleHeight, 0, sourceX, visibleWidth), wholeSize, shortAnswerRow, fallbackDpi,
         questionId, kind, imageIndex, label, marks, calculator, !startsQuestion);
       return;
     }
@@ -726,6 +811,7 @@ export async function downloadQuestionPdf(
   const jobs = orderPdfJobs(questions, content, answerPlacement);
   const stimulusSkips = sharedStimulusSkips(jobs);
   for (const { question, kind } of jobs) {
+    if (!(kind === "answer" && question.mcqAnswer)) flushMcqKey();
     if (content === "both" && answerPlacement === "all-answers-last" && kind === "answer" && currentSection !== "Answers") {
       currentSection = "Answers";
       startAnswerPage = true;
@@ -749,10 +835,11 @@ export async function downloadQuestionPdf(
         }
         await addImagePage(question.bankSlug, question.id, "question", index, source, label, question.marks, question.calculator ?? null,
           question.questionPrintSizesPt?.[index], question.questionPrintSegments?.[index], question.questionRasterSizesPx?.[index], startsQuestion,
-          isMcqRow(question.bankSlug, question));
+          isMcqRow(question.bankSlug, question) ? "blank-and-footer" : "off");
       }
     } else if (question.mcqAnswer) {
-      placeMcqAnswer(question.mcqAnswer, { ...label, heading: `Q${position}` });
+      if (content === "both" && answerPlacement === "after-each-question") placeMcqAnswer(question.mcqAnswer, { ...label, heading: `Q${position}` });
+      else pendingKey.push({ position, answer: question.mcqAnswer });
     } else {
       if (question.markschemeImages.length) {
         for (const [index, source] of question.markschemeImages.entries()) {
@@ -761,7 +848,8 @@ export async function downloadQuestionPdf(
             await verify0606PdfMetadata(question, "answer", index);
           }
           await addImagePage(question.bankSlug, question.id, "answer", index, source, label, question.marks, null,
-            question.markschemePrintSizesPt?.[index], question.markschemePrintSegments?.[index], question.markschemeRasterSizesPx?.[index]);
+            question.markschemePrintSizesPt?.[index], question.markschemePrintSegments?.[index], question.markschemeRasterSizesPx?.[index],
+            index === 0, "blank");
         }
       } else if (question.solution) {
         if (question.bankSlug === "igcse-additional") {
@@ -788,6 +876,7 @@ export async function downloadQuestionPdf(
     if (kind === "answer" || content === "questions") onProgress?.(++completed, total);
   }
 
+  flushMcqKey();
   if (pages === 0 || !drewContent) throw new Error("There is nothing to export");
   if (cover && !firstPageUsed) {
     pdf.setPage(1);
