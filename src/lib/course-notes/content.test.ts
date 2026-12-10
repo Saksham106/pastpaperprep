@@ -204,3 +204,25 @@ describe("figure SVG safety", () => {
   });
 
 });
+
+describe("numeric checks mark exactly (errata 67)", () => {
+  it("only graph and scale readings accept a range: a calculated answer is the rounded value with tolerance 0", () => {
+    for (const course of COURSES) {
+      const loose: string[] = [];
+      let numeric = 0;
+      const visit = (node: unknown): void => {
+        if (Array.isArray(node)) return node.forEach(visit);
+        if (!node || typeof node !== "object") return;
+        const record = node as { id?: string; answer?: { tolerance?: unknown }; verify?: { reading?: boolean } };
+        if (record.answer && typeof record.answer.tolerance === "number") {
+          numeric += 1;
+          if (record.answer.tolerance > 0 && !record.verify?.reading) loose.push(record.id ?? "?");
+        }
+        Object.values(record).forEach(visit);
+      };
+      visit(course.lessons);
+      // A half-unit tolerance accepts a typed value that rounds the other way (64.35 for 64.3).
+      expect(loose, `${course.slug}: ${numeric} numeric checks`).toEqual([]);
+    }
+  });
+});

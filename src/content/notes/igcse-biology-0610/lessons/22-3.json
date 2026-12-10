@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "22.3",
+  "slug": "measurements-tables-graphs",
+  "title": "Measurements, tables and graphs",
+  "level": "Core",
+  "topic": 22,
+  "summary": "Papers 5 and 6 give marks for reading scales, drawing results tables, calculating and plotting graphs. Here you learn to take readings to the right [[precision|precision]], record them in a table, work out [[mean|means]], percentages and rates, and draw and read graphs.",
+  "goals": [
+    {
+      "text": "Read analogue and digital apparatus to the right precision.",
+      "bullets": [
+        "22.3-1"
+      ]
+    },
+    {
+      "text": "Take enough readings, using repeats and [[replicate|replicates]].",
+      "bullets": [
+        "22.3-2"
+      ]
+    },
+    {
+      "text": "Record observations and measurements in a clear results table with headings and units.",
+      "bullets": [
+        "22.3-3",
+        "22.3-4"
+      ]
+    },
+    {
+      "text": "Calculate means, percentages, percentage changes and rates.",
+      "bullets": [
+        "22.3-5"
+      ]
+    },
+    {
+      "text": "Choose and draw a line graph, bar chart or histogram, and use [[interpolation|interpolation]] and [[extrapolation|extrapolation]] to find a gradient or an intercept.",
+      "bullets": [
+        "22.3-6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "22.1",
+    "22.2"
+  ],
+  "papers": [
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "how to read a measuring cylinder",
+    "results table headings and units",
+    "percentage change in biology",
+    "mean and anomalous results",
+    "line of best fit and gradient",
+    "bar chart or histogram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dependent-variable",
+      "prompt": "A student puts woodlice in dishes at five different temperatures and measures how far each one walks in 2 minutes. Which is the [[dependent-variable|dependent variable]]?",
+      "hint": "Ask which factor she chose the values of, and which one she finds out.",
+      "options": [
+        {
+          "text": "distance walked",
+          "correct": true
+        },
+        {
+          "text": "temperature",
+          "correct": false
+        },
+        {
+          "text": "the 2 minutes",
+          "correct": false
+        }
+      ],
+      "explain": "She finds out the distance by measuring it, so distance walked is the dependent variable. Temperature is the factor she changes, and the 2 minutes is kept the same. Revise it in {{lesson:22.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "distance walked"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-accuracy",
+      "prompt": "A thermometer with 0.5 °C divisions reads 2 °C too high at every temperature. How would you describe its readings?",
+      "hint": "Ask how fine the scale is, then how close the readings are to the true value.",
+      "options": [
+        {
+          "text": "precise but not accurate",
+          "correct": true
+        },
+        {
+          "text": "accurate but not precise",
+          "correct": false
+        },
+        {
+          "text": "both accurate and precise",
+          "correct": false
+        }
+      ],
+      "explain": "The fine scale gives precise readings, but every one is 2 °C away from the true value, so none is accurate. Revise it in {{lesson:22.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "precise but not accurate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "readings",
+      "heading": "Taking readings with the right precision",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Apparatus with a scale is analogue: a measuring cylinder, a syringe, a thermometer, a ruler. Apparatus with a number display is digital: a balance, a stop-clock, a digital thermometer."
+        },
+        {
+          "type": "text",
+          "text": "To read an analogue scale, first work out what one small division is worth. Divide the gap between two numbered marks by the number of divisions between them."
+        },
+        {
+          "type": "text",
+          "text": "Read with your eye level with the mark. For a liquid in a measuring cylinder, read the bottom of its curved surface, the meniscus. Record the reading to the nearest small division."
+        },
+        {
+          "type": "text",
+          "text": "[[precision|Precision]] is how fine your readings are. Record every reading of one quantity to the same number of decimal places, to match the scale. A cylinder with $0.5\\ \\text{cm}^3$ divisions gives readings such as $12.0$ and $12.5\\ \\text{cm}^3$."
+        },
+        {
+          "type": "text",
+          "text": "For a digital display, write down every digit shown, including a final zero: 2.40 g, not 2.4 g. A stop-clock shows hundredths of a second, but your reactions are much slower than that, so times are usually recorded to the nearest second."
+        },
+        {
+          "type": "figure",
+          "id": "22-3-scales",
+          "alt": "Two scales drawn side by side. A is part of a measuring cylinder holding a liquid. Its scale is numbered 10, 15 and 20 cubic centimetres, with ten small divisions between numbered marks. The liquid surface curves down in the middle, forming a meniscus, and the bottom of the meniscus lies seven small divisions above the 10 mark. B is a thermometer with its bulb at the bottom. Its scale is numbered 10, 20, 30 and 40 degrees Celsius, with five small divisions between numbered marks. The liquid in its stem reaches three small divisions above the 20 mark.",
+          "caption": "A: part of a measuring cylinder. B: a thermometer."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-cylinder",
+          "question": "Read the volume of liquid in measuring cylinder A.",
+          "steps": [
+            "Value of one small division: there are 10 divisions between the 10 and 15 marks, so each is worth $5 \\div 10 = 0.5\\ \\text{cm}^3$.",
+            "Read the bottom of the meniscus, with your eye level with it. It sits 7 divisions above the 10 mark.",
+            "Volume $= 10 + 7 \\times 0.5 = 13.5\\ \\text{cm}^3$. Reading the edges of the meniscus, where the liquid climbs the glass, gives about $14\\ \\text{cm}^3$, which is too high."
+          ],
+          "answer": "$\\text{volume} = 13.5\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "10+7*5/10",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-thermometer",
+          "prompt": "Read the temperature shown on thermometer B, in °C.",
+          "hint": "Work out what one small division is worth before you count up from a numbered mark.",
+          "answer": {
+            "value": 26,
+            "tolerance": 1
+          },
+          "explain": "There are 5 divisions between 20 and 30, so each is worth $10 \\div 5 = 2\\ ^\\circ\\text{C}$. The liquid is 3 divisions above 20: $20 + 3 \\times 2 = 26\\ ^\\circ\\text{C}$; 25 to 27 (half a division either way) is accepted. Counting each division as 1 °C gives 23 °C.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20+3*10/5",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "A single reading can be wrong without you noticing. Repeat each measurement, usually at least three times, or set up [[replicate|replicates]]: extra, identical set-ups run at the same time."
+        },
+        {
+          "type": "text",
+          "text": "Replicates use different organisms or samples, so they also show how much individuals vary. With repeats or replicates you can calculate a [[mean|mean]] and spot an [[anomalous-result|anomalous result]]."
+        },
+        {
+          "type": "text",
+          "text": "When something changes over time, take readings at regular intervals, such as every minute, until the change stops."
+        },
+        {
+          "type": "check",
+          "id": "check-seedling-replicates",
+          "prompt": "A student grows one bean seedling in light and one in the dark, then measures each one's height once. How could she make her comparison more reliable?",
+          "hint": "Think about where the variation comes from: the measuring, or the plants themselves.",
+          "options": [
+            {
+              "text": "grow five seedlings in each condition and find the mean height",
+              "correct": true
+            },
+            {
+              "text": "measure each seedling three times and find the mean height",
+              "correct": false
+            },
+            {
+              "text": "measure each seedling with a ruler marked in 0.5 mm",
+              "correct": false
+            },
+            {
+              "text": "grow one seedling in each condition for twice as long",
+              "correct": false
+            }
+          ],
+          "explain": "One seedling may grow unusually well or badly, so she needs replicates: several seedlings in each condition. Measuring the same seedling three times only checks her reading of that one plant, and a finer ruler or a longer time still leaves one plant per condition.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grow five seedlings in each condition and find the mean height"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "heading": "Recording results in a table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A qualitative observation is a description, not a number: a colour, cloudiness, or whether bubbles appear. Measurements, such as a mass or a time, are quantitative and have units."
+        },
+        {
+          "type": "text",
+          "text": "For a food test or an indicator, record the colour at the start and at the end, with full colour names such as blue-black or brick-red. If nothing changes, write the colour and \"no change\"; never leave a cell empty."
+        },
+        {
+          "type": "text",
+          "text": "Keep observations and conclusions apart. \"Orange-brown to blue-black\" is what you saw. \"Starch present\" is what it means, and it goes in a separate column or sentence."
+        },
+        {
+          "type": "text",
+          "text": "Draw your results table before you start. Rule lines round it and between the columns. Put the [[independent-variable|independent variable]] in the first column and the [[dependent-variable|dependent variable]] in the next, with a column for each repeat and one for the mean."
+        },
+        {
+          "type": "text",
+          "text": "Head each column with the quantity and its unit after a solidus, such as time / min. Put no units in the cells, and give every value in a column to the same number of decimal places."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{|c|c|} \\hline \\text{time / min} & \\text{volume of gas / cm}^3 \\\\ \\hline 0 & 0.0 \\\\ 2 & 3.5 \\\\ 4 & 7.5 \\\\ 6 & 11.0 \\\\ \\hline \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-table-faults",
+          "question": "A student times how long a suspension of milk powder takes to turn clear after protease is added, at three temperatures. She records her results like this. $\\begin{array}{|c|c|} \\hline \\text{temperature} & \\text{time} \\\\ \\hline 20\\,^\\circ\\text{C} & 312 \\\\ 30\\,^\\circ\\text{C} & 164.6 \\\\ 40\\,^\\circ\\text{C} & 85 \\\\ \\hline \\end{array}$ Identify three faults in the table and say how to correct each one.",
+          "steps": [
+            "Check each heading for a quantity and a unit.",
+            "Check the cells for units, which belong only in the headings.",
+            "Check that every value in a column has the same number of decimal places."
+          ],
+          "answer": "The temperature cells contain the unit: head the column temperature / °C and write only numbers in the cells. The time heading has no unit: write time / s. The times are not recorded to the same precision, because 164.6 has one decimal place and the others are whole seconds: record all the times to the nearest second, so 164.6 becomes 165.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temperature / °C with numbers only in cells; time / s; same precision, nearest second, 165",
+            "requires": [
+              "temperature / °C",
+              "only numbers",
+              "time / s",
+              [
+                "same precision",
+                "same number of decimal places"
+              ],
+              [
+                "nearest second",
+                "165"
+              ]
+            ],
+            "forbids": [
+              "unit in every cell",
+              "unit in each cell"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-table-columns",
+          "prompt": "A student weighs potted plants before and after 24 hours at four different temperatures, with three replicate plants at each temperature. Her table shows only the mass lost by each plant and a mean for each temperature. How many columns does it need?",
+          "hint": "List what each column holds, starting with the independent variable.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "One column for temperature, three for the mass lost by each replicate plant, and one for the mean: $1 + 3 + 1 = 5$. The four temperatures are rows, not columns, and forgetting the mean column gives 4.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1+3+1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lentil-observation",
+          "prompt": "A student adds biuret reagent to crushed lentils mixed with water, and the mixture changes colour. Which entry in the observation column of her table earns the mark?",
+          "hint": "Decide whether an observation column holds what you see or what it means.",
+          "options": [
+            {
+              "text": "blue to purple",
+              "correct": true
+            },
+            {
+              "text": "protein present",
+              "correct": false
+            },
+            {
+              "text": "positive result",
+              "correct": false
+            },
+            {
+              "text": "blue to blue-black",
+              "correct": false
+            }
+          ],
+          "explain": "An observation is the colour change you see: biuret reagent goes from blue to purple with protein. \"Protein present\" and \"positive result\" are conclusions, which belong in a separate column. Blue-black is the colour of the iodine test for starch.",
+          "verify": {
+            "kind": "choice",
+            "truth": "blue to purple"
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Means, percentages and rates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To find a [[mean|mean]], add the values and divide by how many there are. Leave out any anomalous result first, and give the mean to the same number of decimal places as the readings, or one more when it falls between them (10.5 from whole-number counts)."
+        },
+        {
+          "type": "example",
+          "id": "ex-mean-anomaly",
+          "question": "Four replicate leafy shoots of similar size are left in the same conditions for 2 hours. The masses of water they lose are 1.86 g, 1.79 g, 1.12 g and 1.88 g. Calculate the mean mass of water lost.",
+          "steps": [
+            "Look for an anomalous result: 1.12 g is far lower than the other three, so leave it out.",
+            "Add the other three: $1.86 + 1.79 + 1.88 = 5.53\\ \\text{g}$.",
+            "Divide by 3, the number of values you kept: $5.53 \\div 3 = 1.843\\ldots$",
+            "Round to 2 decimal places, like the readings: $1.84\\ \\text{g}$. Including the anomaly gives $6.65 \\div 4 \\approx 1.66\\ \\text{g}$, which is too low."
+          ],
+          "answer": "$\\text{mean mass of water lost} \\approx 1.84\\ \\text{g}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "avg([1.86,1.79,1.88])",
+            "dp": 2,
+            "unit": "g"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A percentage of a total is part ÷ total × 100. For example, if 18 of 24 seeds germinate, $18 \\div 24 \\times 100 = 75\\%$ germinated."
+        },
+        {
+          "type": "text",
+          "text": "A percentage change compares a change with the starting value:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\frac{\\text{final value} - \\text{starting value}}{\\text{starting value}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A positive answer is an increase, and a negative answer a decrease. Always divide by the starting value."
+        },
+        {
+          "type": "example",
+          "id": "ex-bean-percent",
+          "question": "A dry bean seed has a mass of 0.86 g. After soaking in water for a day, its mass is 1.47 g. Calculate the percentage increase in mass. Give your answer to 1 decimal place.",
+          "steps": [
+            "Change in mass: $1.47 - 0.86 = 0.61\\ \\text{g}$.",
+            "Divide by the starting mass and multiply by 100: $\\frac{0.61}{0.86} \\times 100 = 70.93\\ldots$",
+            "To 1 decimal place: $70.9\\%$. Dividing by the final mass instead gives $41.5\\%$, which is wrong."
+          ],
+          "answer": "$\\text{percentage increase} \\approx 70.9\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(1.47-0.86)/0.86*100",
+            "dp": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carrot-decrease",
+          "prompt": "A slice of carrot is left in a strong salt solution. Its mass falls from 12.50 g to 9.75 g. Calculate the percentage decrease in its mass, to 1 decimal place.",
+          "hint": "Find the change in mass first, then decide which mass to divide by.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "The change is $12.50 - 9.75 = 2.75$ g, and $\\frac{2.75}{12.50} \\times 100 = 22.0\\%$. Dividing by the final mass gives $\\frac{2.75}{9.75} \\times 100 \\approx 28.2\\%$, which uses the wrong starting point.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(12.50-9.75)/12.50*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "A rate is a change divided by the time it took, with units such as cm³/min or mm/day. If you timed how long a reaction took to reach an end-point, such as a colour change, the rate is $1 \\div \\text{time}$. A longer time means a slower rate."
+        },
+        {
+          "type": "check",
+          "id": "check-yeast-rate",
+          "prompt": "A gas syringe collects carbon dioxide from yeast in sugar solution. It reads $4.5\\ \\text{cm}^3$ at 2 minutes and $15.3\\ \\text{cm}^3$ at 8 minutes. Calculate the mean rate of gas production between 2 and 8 minutes, in cm³ per minute, to 1 decimal place.",
+          "hint": "Work out the change in volume and the time that change took.",
+          "answer": {
+            "value": 1.8,
+            "tolerance": 0
+          },
+          "explain": "The volume rose by $15.3 - 4.5 = 10.8\\ \\text{cm}^3$ in $8 - 2 = 6$ minutes, so the rate is $10.8 \\div 6 = 1.8\\ \\text{cm}^3$ per minute. Dividing the final reading by 8 minutes gives about 1.9, which counts gas collected before 2 minutes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(15.3-4.5)/(8-2)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "heading": "Drawing and reading graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Choose the graph from the type of data. Use a line graph when the independent variable is a number on a continuous scale, such as temperature or time."
+        },
+        {
+          "type": "text",
+          "text": "Use a bar chart when the independent variable is in categories, such as types of food or species, or is discrete, such as the number of seeds in a pod: separate bars of equal width with gaps. Use a histogram to show how often a continuous measurement falls in each class, such as heights of 150–160 cm: the bars touch."
+        },
+        {
+          "type": "figure",
+          "id": "22-3-chart-types",
+          "alt": "Two graphs side by side. Left, a bar chart of number of students against blood group: four separate bars of equal width with gaps between them, for groups A, B, AB and O, with heights 11, 6, 2 and 13. Right, a histogram of number of students against height in centimetres: the horizontal axis is a continuous scale from 140 to 190, and five bars touch each other, one for each 10 centimetre class, with heights 3, 9, 14, 7 and 2.",
+          "caption": "Blood group is a category, so its bars have gaps. Height is continuous, so its classes touch."
+        },
+        {
+          "type": "check",
+          "id": "check-pod-graph",
+          "prompt": "A student measures the lengths of 60 bean pods to the nearest millimetre and counts how many fall in each class: 60–69 mm, 70–79 mm, 80–89 mm and so on. Which type of graph should she draw?",
+          "hint": "Decide what goes on the x-axis: categories, or classes on a continuous scale.",
+          "options": [
+            {
+              "text": "histogram",
+              "correct": true
+            },
+            {
+              "text": "bar chart",
+              "correct": false
+            },
+            {
+              "text": "line graph",
+              "correct": false
+            }
+          ],
+          "explain": "Pod length is continuous and she has grouped it into classes, so the bars must touch on a continuous scale: a histogram. A bar chart, with gaps, is for categories such as species. A line graph plots one measured value against another, not counts in classes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "histogram"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To draw a line graph, put the independent variable on the x-axis. Label both axes with the quantity and unit, such as root length / mm. Choose even scales with a sensible step: each large square stands for 1, 2 or 5 units (or ten times or a tenth of these, such as 20 or 0.5). Make the points spread over more than half of each axis."
+        },
+        {
+          "type": "text",
+          "text": "Plot each point as a small cross or a dot in a circle. Then draw a [[line-of-best-fit|line of best fit]], a smooth curve or straight line through the trend of the points, or join the points with ruled straight lines if the question asks."
+        },
+        {
+          "type": "check",
+          "id": "check-colony-scale",
+          "prompt": "A student plots the diameter of a mould colony each day. Her largest value is 34 mm, and her y-axis has 8 large squares, each split into 10 small squares. Which y-axis scale should she use?",
+          "hint": "For each scale, work out how many large squares her largest value needs, then think about plotting points between the lines.",
+          "options": [
+            {
+              "text": "1 large square represents 5 mm",
+              "correct": true
+            },
+            {
+              "text": "1 large square represents 10 mm",
+              "correct": false
+            },
+            {
+              "text": "1 large square represents 2 mm",
+              "correct": false
+            },
+            {
+              "text": "1 large square represents 4.25 mm",
+              "correct": false
+            }
+          ],
+          "explain": "At 5 mm per square, 34 mm needs $34 \\div 5 = 6.8$ of the 8 squares: more than half, and each small square is an easy 0.5 mm. At 10 mm it fills only $3.4$ squares, under half. At 2 mm it needs 17 squares, more than the grid has. 4.25 mm ($34 \\div 8$) fills the grid exactly, but its awkward step makes points hard to plot.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1 large square represents 5 mm"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[interpolation|Interpolation]] is reading a value between plotted points. Draw a line from one axis to the graph line, then across to the other axis, and show these lines on the graph."
+        },
+        {
+          "type": "text",
+          "text": "[[extrapolation|Extrapolation]] is extending the line beyond the plotted [[range|range]] to estimate a value. It assumes the trend carries on, so it is less certain than interpolation."
+        },
+        {
+          "type": "figure",
+          "id": "22-3-root-graph",
+          "alt": "Line graph of root length in millimetres against time after soaking in days. The horizontal axis runs from 0 to 7 days, with small squares of 0.2 days; the vertical axis runs from 0 to 40 millimetres, with small squares of 2 millimetres. Five points are plotted as crosses: 4 millimetres at 2 days, 13 at 3 days, 19 at 4 days, 28 at 5 days and 36 at 6 days. A straight line of best fit is ruled from 4 millimetres at 2 days to 36 millimetres at 6 days; the points at 3 and 4 days lie just off it. The line stops at 2 days, above the time axis.",
+          "caption": "The length of a bean root, measured each day after the seed was soaked."
+        },
+        {
+          "type": "text",
+          "text": "For example, interpolating at 3.5 days: go up from 3.5 to the line, then across, and read 16 mm."
+        },
+        {
+          "type": "text",
+          "text": "The gradient of a straight line is the change on the y-axis divided by the change on the x-axis. Use two points on the line that are far apart, and draw the triangle on the graph. When time is on the x-axis, the gradient is a rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-root-gradient",
+          "question": "Use the graph to calculate the rate of growth of the bean root, in mm per day.",
+          "steps": [
+            "The line is straight, so the rate is its gradient, the same all along it.",
+            "Choose two points on the line, far apart: 4 mm at 2 days and 36 mm at 6 days. Use the line, not the crosses: the cross at 3 days is just off it.",
+            "Change in length $= 36 - 4 = 32\\ \\text{mm}$; change in time $= 6 - 2 = 4$ days.",
+            "Gradient $= 32 \\div 4 = 8\\ \\text{mm/day}$."
+          ],
+          "answer": "$\\text{rate of growth} = 8\\ \\text{mm/day}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(36-4)/(6-2)",
+            "unit": "mm/day"
+          }
+        },
+        {
+          "type": "text",
+          "text": "An intercept is where the line crosses an axis. If the data stop before the axis, extrapolate: extend the line with the same slope until it meets the axis, and read the value there."
+        },
+        {
+          "type": "check",
+          "id": "check-root-intercept",
+          "prompt": "Use the graph to estimate how many days after soaking the root first appeared, when its length was 0 mm.",
+          "hint": "Extend the line with the same slope until it reaches the time axis.",
+          "answer": {
+            "value": 1.5,
+            "tolerance": 0.1
+          },
+          "explain": "The root grows 8 mm a day and was 4 mm long at 2 days, so it was 0 mm half a day earlier, at 1.5 days; 1.4 to 1.6 (half a small square either way) is accepted. Reading where the line starts gives 2 days, but the root was already 4 mm long then.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2-4/((36-4)/(6-2))",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Analogue scale: work out what one small division is worth, read with your eye level with the mark (a liquid at the bottom of its meniscus) and record to the nearest division. Digital display: record every digit shown, including final zeros, except stop-clock times, usually recorded to the nearest second.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Repeats measure again; replicates are extra identical set-ups run at the same time. Both let you calculate a mean and spot anomalous results.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Results table: ruled, independent variable in the first column, each heading a quantity with its unit after a solidus (time / s), no units in the cells, and each column to the same number of decimal places.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Qualitative observations: record the colour at the start and at the end with full colour names, write \"no change\" rather than leave a gap, and keep observations apart from conclusions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mean: leave out anomalous results, add the rest and divide by how many you kept. Percentage change = (final value − starting value) ÷ starting value × 100. Rate = change ÷ time taken, or 1 ÷ time to reach an end-point.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Line graph for a continuous independent variable; bar chart (bars with gaps) for categories or discrete data; histogram (touching bars) for how often a continuous measurement falls in each class.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Line graph: independent variable on the x-axis, axes labelled with units, even scales (each large square 1, 2 or 5 units, or ten times or a tenth of these) spreading the points over more than half of each axis, points as small crosses or dots in circles. Gradient of a straight line = change in y ÷ change in x, from two points on the line far apart.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a heading with no unit, such as \"mass\", or putting the unit in every cell. Write the unit once, in the heading: mass / g.",
+    "Recording one quantity to different numbers of decimal places, such as 3, 2.5 and 4.25. Record every value to the same precision, set by the apparatus.",
+    "Including an anomalous result in a mean. Leave it out, and divide by the number of values you kept.",
+    "Dividing by the final value when calculating a percentage change. Always divide the change by the starting value.",
+    "Using a scale with uneven steps, or one so large that the points crowd into one corner of the grid. Choose even steps that spread the points over more than half of each axis.",
+    "Giving a value read from a graph without showing how you read it. Draw ruled lines from the axis to the graph line and across to the other axis."
+  ],
+  "examTips": [
+    "To complete a results table, put the quantity and unit in every heading and fill every cell, writing \"no change\" where nothing happened rather than leaving it blank.",
+    "\"Calculate\": write the numbers you use, give the unit, and round only the final answer, to the precision the question asks for.",
+    "To plot a graph, put the independent variable on the x-axis, label both axes with units, plot small crosses, then draw the kind of line the question asks for."
+  ],
+  "readingMinutes": 25
+}

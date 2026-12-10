@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "2.2",
+  "slug": "size-of-specimens",
+  "title": "Size of specimens",
+  "level": "Core",
+  "topic": 2,
+  "summary": "[[magnification|Magnification]] tells you how many times bigger, or smaller, an image is than the real specimen. One formula, magnification = image size ÷ actual size, lets you find the magnification, the actual size or the image size. Exam papers use it with photographs, microscope images and your own drawings.",
+  "goals": [
+    {
+      "text": "Use magnification = image size ÷ actual size, and rearrange it to find the actual size or the image size.",
+      "bullets": [
+        "2.2-1"
+      ]
+    },
+    {
+      "text": "Measure a specimen's image in millimetres and calculate its actual size, or the magnification of a photograph or of your own drawing.",
+      "bullets": [
+        "2.2-2"
+      ]
+    },
+    {
+      "text": "Convert lengths between millimetres and micrometres, and use micrometres in magnification calculations.",
+      "bullets": [
+        "2.2-3"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "magnification formula",
+    "how to calculate actual size",
+    "image size and actual size",
+    "magnification of a drawing",
+    "convert mm to micrometres",
+    "magnification triangle"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pencil-mm",
+      "prompt": "A pencil is $13.6\\ \\text{cm}$ long. How long is it in millimetres?",
+      "hint": "Think about how many millimetres are in one centimetre.",
+      "options": [
+        {
+          "text": "$136\\ \\text{mm}$",
+          "correct": true
+        },
+        {
+          "text": "$1.36\\ \\text{mm}$",
+          "correct": false
+        },
+        {
+          "text": "$1360\\ \\text{mm}$",
+          "correct": false
+        }
+      ],
+      "explain": "There are 10 mm in 1 cm, so multiply by 10: $13.6 \\times 10 = 136$ mm. Dividing by 10 gives 1.36 mm, far too short for a pencil.",
+      "verify": {
+        "kind": "exact",
+        "truth": "13.6*10",
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-apples-mass",
+      "prompt": "Price per kilogram = total cost ÷ mass. Apples cost 3 dollars per kilogram, and you pay 12 dollars. What mass of apples do you buy?",
+      "hint": "Rearrange the formula so that mass is on its own.",
+      "options": [
+        {
+          "text": "$4\\ \\text{kg}$",
+          "correct": true
+        },
+        {
+          "text": "$0.25\\ \\text{kg}$",
+          "correct": false
+        },
+        {
+          "text": "$36\\ \\text{kg}$",
+          "correct": false
+        }
+      ],
+      "explain": "Mass = total cost ÷ price per kilogram, so $12 \\div 3 = 4$ kg. Dividing the other way round gives 0.25 kg, and multiplying gives 36 kg.",
+      "verify": {
+        "kind": "exact",
+        "truth": "12/3",
+        "unit": "kg"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "formula",
+      "heading": "Magnification, image size and actual size",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A microscope, a camera or your own pencil can make an image of a specimen. The image might be a drawing, a photograph or what you see down a microscope."
+        },
+        {
+          "type": "text",
+          "text": "The [[magnification|magnification]] tells you how many times bigger the image is than the real specimen. The real specimen's size is its actual size."
+        },
+        {
+          "type": "formula",
+          "tex": "\\mathrm{magnification} = \\frac{\\text{image size}}{\\text{actual size}} \\quad \\text{(both sizes in the same unit)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Measure both sizes in the same unit, usually millimetres (mm). The units cancel, so magnification has no unit. Write it with a times sign: ×40 means the image is 40 times bigger than the specimen."
+        },
+        {
+          "type": "text",
+          "text": "Rearrange the formula to find either size: $\\text{actual size} = \\text{image size} \\div \\text{magnification}$ and $\\text{image size} = \\text{magnification} \\times \\text{actual size}$."
+        },
+        {
+          "type": "text",
+          "text": "Sense-check every answer. When the image is bigger than the specimen, the magnification is more than 1. Your actual size must then come out smaller than the image size."
+        },
+        {
+          "type": "text",
+          "text": "A photograph of something large, such as a tree, is smaller than the real thing. Its magnification is less than 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-woodlouse-drawing",
+          "question": "A student draws a woodlouse. Her drawing is $84\\ \\text{mm}$ long. The woodlouse is actually $12\\ \\text{mm}$ long. Calculate the magnification of her drawing.",
+          "steps": [
+            "Both lengths are in mm, so you can use them as they are.",
+            "$\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}} = \\frac{84}{12} = 7$",
+            "Sense check: the drawing is bigger than the woodlouse, so the magnification must be more than 1. Write it as ×7, with no unit."
+          ],
+          "answer": "$\\text{magnification} = 7$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "84/12"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seahorse-actual",
+          "prompt": "A photograph of a seahorse is labelled ×2.5. The seahorse is $115\\ \\text{mm}$ tall in the photograph. Calculate its actual height in mm.",
+          "hint": "Rearrange the formula so that actual size is on its own.",
+          "answer": {
+            "value": 46,
+            "tolerance": 0
+          },
+          "explain": "$115 \\div 2.5 = 46$ mm. Multiplying instead gives 287.5 mm, bigger than the 115 mm image, which can't be right for an enlarged photograph.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "115/2.5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flea-drawing",
+          "prompt": "A flea is $2.8\\ \\text{mm}$ long. A student draws it at a magnification of ×25. How long is the flea in her drawing?",
+          "hint": "Decide which quantity you are finding, then rearrange the formula for it.",
+          "options": [
+            {
+              "text": "$70\\ \\text{mm}$",
+              "correct": true
+            },
+            {
+              "text": "$0.112\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$8.9\\ \\text{mm}$",
+              "correct": false
+            }
+          ],
+          "explain": "Image size = magnification × actual size $= 25 \\times 2.8 = 70$ mm. Dividing 2.8 by 25 gives 0.112 mm, smaller than the flea, though the drawing is enlarged. 8.9 mm comes from $25 \\div 2.8$, dividing instead of multiplying.",
+          "verify": {
+            "kind": "exact",
+            "truth": "25*2.8",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swan-photo",
+          "prompt": "In a bird guide, a photograph of a swan is $60\\ \\text{mm}$ long. The real swan is $1500\\ \\text{mm}$ long. Calculate the magnification of the photograph.",
+          "hint": "Decide which length is the image size and which is the actual size.",
+          "answer": {
+            "value": 0.04,
+            "tolerance": 0
+          },
+          "explain": "$60 \\div 1500 = 0.04$, so the magnification is ×0.04. The photograph is smaller than the swan, so the magnification is less than 1. Dividing the other way round gives 25.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "60/1500",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-litter-table",
+          "prompt": "Four students each drew a different animal from a leaf-litter sample. Which drawing has the greatest magnification? $\\begin{array}{l|c|c} \\text{animal} & \\text{drawing / mm} & \\text{actual / mm} \\\\ \\hline \\text{millipede} & 90 & 30 \\\\ \\text{springtail} & 48 & 4.0 \\\\ \\text{mite} & 15 & 1.5 \\\\ \\text{slug} & 60 & 40 \\end{array}$",
+          "hint": "Work out a magnification for every row before you compare them.",
+          "options": [
+            {
+              "text": "millipede",
+              "correct": false
+            },
+            {
+              "text": "springtail",
+              "correct": true
+            },
+            {
+              "text": "mite",
+              "correct": false
+            },
+            {
+              "text": "slug",
+              "correct": false
+            }
+          ],
+          "explain": "Magnification = drawing ÷ actual: millipede $90 \\div 30 = 3$, springtail $48 \\div 4.0 = 12$, mite $15 \\div 1.5 = 10$, slug $60 \\div 40 = 1.5$. The springtail's ×12 is greatest. The millipede has the longest drawing and the mite is the smallest animal, but neither is magnified most. Dividing actual by drawing, upside down, makes the slug look most magnified.",
+          "verify": {
+            "kind": "choice",
+            "truth": "springtail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring",
+      "heading": "Measuring specimens in millimetres",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 5 and Paper 6 often print a photograph with a line drawn across the specimen, and its magnification. You measure the line, then calculate the specimen's actual size."
+        },
+        {
+          "type": "text",
+          "text": "1. Lay the ruler along the printed line, with the 0 mark (not the end of the ruler) at one end. Read the other end to the nearest millimetre."
+        },
+        {
+          "type": "text",
+          "text": "2. Rulers are numbered in centimetres, and each centimetre has 10 small divisions of 1 mm. So 2.7 cm is 27 mm. Write the length in mm, with the unit."
+        },
+        {
+          "type": "text",
+          "text": "3. Divide your measurement by the magnification printed with the photograph. Give the actual size in mm."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-ladybird-ruler",
+          "alt": "Photograph-style drawing of a ladybird seen from above, at magnification ×5, with a ruler. The ladybird lies across the picture with its head on the right; its red wing cases have black spots, and its head end is black. Dashed lines drop from the back end of the ladybird and from the front of its head to line AB, drawn just below the ladybird. A ruler marked in centimetres and millimetres lies under line AB, with its 0 mark lined up with A; the ruler's end sticks out a little to the left of the 0 mark. B lines up with the eighth small division after the 3 centimetre mark, so AB is 38 mm.",
+          "caption": "A ladybird photographed at ×5. Line AB is its body length."
+        },
+        {
+          "type": "example",
+          "id": "ex-ladybird-length",
+          "question": "Use the ruler in the figure to measure line AB. Then calculate the actual length of the ladybird. Show your working.",
+          "steps": [
+            "The ruler's 0 mark is at A. B lines up with the eighth small division after the 3 cm mark, so AB = 3.8 cm = 38 mm.",
+            "$\\text{actual size} = \\text{image size} \\div \\text{magnification} = 38 \\div 5 = 7.6$ mm",
+            "Sense check: 7.6 mm is smaller than the 38 mm image, as it must be for an enlarged photograph."
+          ],
+          "answer": "$\\text{actual length} = 7.6\\ \\text{mm}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "38/5",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "text",
+          "text": "For the magnification of your own drawing, measure the same feature on your drawing. Divide that length by the specimen's actual length, not by its length in the photograph."
+        },
+        {
+          "type": "check",
+          "id": "check-ladybird-drawing",
+          "prompt": "A student draws the ladybird from the figure. On her drawing, the same length AB is $95\\ \\text{mm}$. Use the actual length from the example to calculate the magnification of her drawing.",
+          "hint": "Decide which length is the image size and which is the actual size.",
+          "answer": {
+            "value": 12.5,
+            "tolerance": 0
+          },
+          "explain": "$95 \\div 7.6 = 12.5$, so ×12.5. Dividing by the photograph's 38 mm gives 2.5, which only compares the drawing with the photograph.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "95/(38/5)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-bee-slip",
+          "question": "A photograph of a honeybee is labelled ×4. The bee is $52\\ \\text{mm}$ long in the photograph. A student writes: actual length = 52 × 4 = 208 mm. Explain the mistake and give the correct actual length.",
+          "steps": [
+            "Compare the student's answer with the length in the photograph.",
+            "Use the rearranged formula for actual size."
+          ],
+          "answer": "The student multiplied by the magnification instead of dividing. The photograph is enlarged, so the real bee must be smaller than its 52 mm image, but 208 mm is larger. Actual size = image size ÷ magnification, so the actual length is 52 ÷ 4 = 13 mm.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "multiplied instead of dividing; real bee smaller than image; 52 / 4 = 13 mm",
+            "requires": [
+              [
+                "multiplied by the magnification",
+                "multiplied"
+              ],
+              [
+                "instead of dividing",
+                "should have divided"
+              ],
+              [
+                "smaller than its 52 mm image",
+                "smaller than the image"
+              ],
+              "13 mm"
+            ],
+            "forbids": [
+              "should have multiplied",
+              "actual length is 208 mm",
+              "bigger than its 52 mm image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "micrometres",
+      "heading": "Millimetres and micrometres",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells and the structures inside them are tiny, so their sizes are often given in micrometres (μm). There are 1000 μm in 1 mm."
+        },
+        {
+          "type": "text",
+          "text": "To change mm into μm, multiply by 1000. To change μm into mm, divide by 1000. The same length is always a bigger number in μm than in mm."
+        },
+        {
+          "type": "text",
+          "text": "The magnification formula needs both sizes in the same unit. Images are measured in mm, so when the actual size is in μm, convert one of the sizes before you use the formula."
+        },
+        {
+          "type": "example",
+          "id": "ex-moss-cell",
+          "question": "A photomicrograph of a moss leaf cell is labelled ×400. The cell is $48\\ \\text{mm}$ long in the photomicrograph. Calculate its actual length in μm.",
+          "steps": [
+            "$\\text{actual size} = \\text{image size} \\div \\text{magnification} = 48 \\div 400 = 0.12$ mm",
+            "Convert to μm by multiplying by 1000: $0.12 \\times 1000 = 120$ μm.",
+            "Sense check: the length is a bigger number in μm (120) than in mm (0.12)."
+          ],
+          "answer": "$\\text{actual length} = 120\\ \\mu\\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "48/400*1000",
+            "unit": "μm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-white-cell-mag",
+          "prompt": "A white blood cell is $12\\ \\mu\\text{m}$ across. In a photomicrograph, its image is $36\\ \\text{mm}$ across. Calculate the magnification of the photomicrograph.",
+          "hint": "Put both sizes into the same unit before you divide.",
+          "answer": {
+            "value": 3000,
+            "tolerance": 0
+          },
+          "explain": "36 mm = 36 000 μm, and $36\\,000 \\div 12 = 3000$, so ×3000. Dividing 36 by 12 without converting gives 3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "36*1000/12",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drawing-length",
+          "prompt": "You want to draw a cell that is $25\\ \\mu\\text{m}$ long at a magnification of ×2000. How long should your drawing be, in mm?",
+          "hint": "Find the image size in μm first, then change the unit.",
+          "options": [
+            {
+              "text": "$50\\ \\text{mm}$",
+              "correct": true
+            },
+            {
+              "text": "$50\\,000\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$80\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$0.0125\\ \\text{mm}$",
+              "correct": false
+            }
+          ],
+          "explain": "$25 \\times 2000 = 50\\,000$ μm, and dividing by 1000 gives 50 mm. 50 000 mm forgets to convert μm to mm, 80 mm comes from $2000 \\div 25$, and 0.0125 mm from $25 \\div 2000$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "25*2000/1000",
+            "unit": "mm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Rearranged: actual size = image size ÷ magnification, and image size = magnification × actual size. Both sizes must be in the same unit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Magnification has no unit and is written with ×. It is more than 1 when the image is bigger than the specimen, and less than 1 when the image is smaller.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "From a photograph: measure the printed line in mm from the ruler's 0 mark, then divide by the printed magnification to get the actual size. Magnification of your drawing = length on your drawing ÷ the specimen's actual length.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "1 mm = 1000 μm: multiply by 1000 to change mm into μm, and divide by 1000 to change μm into mm. Convert before using the magnification formula.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Multiplying by the magnification to find the actual size. An enlarged image is bigger than the specimen, so divide, and check the answer is smaller than the image.",
+    "Writing the formula upside down, as actual size ÷ image size. For an enlarged drawing this gives a number below 1, a sign the fraction is the wrong way up.",
+    "Writing a unit after a magnification, such as ×7 mm. Magnification has no unit; if the answer line already prints ×, write only the number.",
+    "Measuring from the end of the ruler instead of its 0 mark, or writing a length in cm when the answer line asks for mm.",
+    "Dividing the length on your drawing by the length in the photograph. For your drawing's magnification, divide by the specimen's actual length.",
+    "Extended: dividing a size in mm by a size in μm. Convert one first so both are in the same unit, using 1 mm = 1000 μm."
+  ],
+  "examTips": [
+    "\"Calculate\" a size: write the formula, put in your values and give the answer with its unit. Paper 5 and 6 questions often say \"Show your working\", so show each step.",
+    "On Paper 5/6, write your measured length with its unit, then use that same value in the calculation.",
+    "Extended: check which unit the answer line asks for. If it is μm, multiply your answer in mm by 1000 before you write it."
+  ],
+  "readingMinutes": 15
+}

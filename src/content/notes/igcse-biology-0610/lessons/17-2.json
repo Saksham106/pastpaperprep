@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "17.2",
+  "slug": "mitosis",
+  "title": "Mitosis",
+  "level": "Extended",
+  "topic": 17,
+  "summary": "[[mitosis|Mitosis]] is the division of a nucleus that gives genetically identical cells. Every [[chromosome|chromosome]] is copied exactly first, then the copies separate, so each new cell keeps the same chromosome number. Organisms use it to grow, to reproduce asexually, to repair damaged [[tissue|tissues]] and to replace cells, and [[stem-cell|stem cells]] use it to make cells that can specialise.",
+  "goals": [
+    {
+      "text": "Describe mitosis as a division of the nucleus that gives genetically identical cells.",
+      "bullets": [
+        "17.2-1"
+      ]
+    },
+    {
+      "text": "State that chromosomes are copied exactly before mitosis and that the copies separate during it, so each daughter cell keeps the chromosome number.",
+      "bullets": [
+        "17.2-3",
+        "17.2-4"
+      ]
+    },
+    {
+      "text": "Read a graph of the mass of [[dna|DNA]] per cell to find when chromosomes are copied and when two cells form.",
+      "bullets": [
+        "17.2-3",
+        "17.2-4"
+      ]
+    },
+    {
+      "text": "State the four roles of mitosis and recognise each one in a new example.",
+      "bullets": [
+        "17.2-2"
+      ]
+    },
+    {
+      "text": "Describe stem cells and explain how they supply new [[specialised-cell|specialised cells]].",
+      "bullets": [
+        "17.2-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1",
+    "16.1",
+    "16.2",
+    "17.1"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "what is mitosis",
+    "mitosis genetically identical cells",
+    "roles of mitosis",
+    "what are stem cells",
+    "mass of DNA graph mitosis",
+    "chromosome number in mitosis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-horse-pairs",
+      "prompt": "The nucleus of a horse's skin cell is [[diploid|diploid]] and contains 64 chromosomes. How many pairs of chromosomes does it contain?",
+      "hint": "Remember how the chromosomes in a diploid nucleus are arranged.",
+      "answer": {
+        "value": 32,
+        "tolerance": 0
+      },
+      "explain": "A diploid nucleus has two sets of chromosomes, arranged in pairs, so $64 \\div 2 = 32$ pairs. Revise it in {{lesson:16.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "64/2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-frog-ciliated",
+      "prompt": "A cell lining a frog's windpipe has tiny hairs that sweep mucus away. Many similar cells work together in the lining. Which term describes one of these cells on its own?",
+      "hint": "Decide whether the question is about one cell or a group of cells.",
+      "options": [
+        {
+          "text": "a specialised cell",
+          "correct": true
+        },
+        {
+          "text": "a tissue",
+          "correct": false
+        },
+        {
+          "text": "an organ",
+          "correct": false
+        },
+        {
+          "text": "an organ system",
+          "correct": false
+        }
+      ],
+      "explain": "One cell whose structure suits one job is a specialised cell. The group of similar cells working together is a tissue, and several tissues make an organ. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a specialised cell"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-beetroot-genes",
+      "prompt": "Where are the genes in a cell from a beetroot?",
+      "hint": "Think about what genes are made of, and where that molecule is kept.",
+      "options": [
+        {
+          "text": "in the chromosomes in the nucleus",
+          "correct": true
+        },
+        {
+          "text": "in the ribosomes in the cytoplasm",
+          "correct": false
+        },
+        {
+          "text": "in the cell sap in the vacuole",
+          "correct": false
+        },
+        {
+          "text": "in the cell wall",
+          "correct": false
+        }
+      ],
+      "explain": "Genes are lengths of DNA, and the DNA forms the chromosomes in the nucleus. Ribosomes make proteins but don't store genes. Revise it in {{lesson:17.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "in the chromosomes in the nucleus"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "copy-then-split",
+      "heading": "Copy first, then separate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[growth|Growth]] and repair need new cells, and each new cell needs the full set of genetic instructions. So a cell can't just split in half: it would share out its [[chromosome|chromosomes]] unevenly."
+        },
+        {
+          "type": "definition",
+          "term": "mitosis",
+          "statement": "Division of the nucleus that gives genetically identical cells, each keeping the parent cell's chromosome number.",
+          "plain": "Copy every chromosome, then share the copies out so both new cells get a full, identical set."
+        },
+        {
+          "type": "text",
+          "text": "1. Before mitosis: each chromosome is copied exactly (replicated), so the [[dna|DNA]] in the nucleus doubles. Each chromosome is now two identical copies, joined together."
+        },
+        {
+          "type": "text",
+          "text": "2. During mitosis: the two copies of each chromosome separate and move apart. A new nucleus forms around each group, so each new nucleus has one copy of every chromosome."
+        },
+        {
+          "type": "text",
+          "text": "3. Then the rest of the cell divides, giving two daughter cells. Each has the same chromosome number as the parent cell and the same genes, so they are genetically identical. In a [[diploid|diploid]] cell every pair is kept: a human body cell's daughters still have 23 pairs."
+        },
+        {
+          "type": "figure",
+          "id": "17-2-copy-and-split",
+          "alt": "Three stages of a cell dividing by mitosis. Stage 1, the parent cell, with its cell membrane, cytoplasm and nucleus labelled; the nucleus holds 4 chromosomes, a long pair and a short pair, and one chromosome is labelled. In each pair one chromosome is blue, from the mother, and the other orange, from the father. An arrow labelled replication leads to stage 2, before mitosis: each of the 4 chromosomes is now two identical copies joined at the middle. Two arrows labelled mitosis lead to stage 3: two daughter cells, each with a nucleus holding 4 single chromosomes, a long pair and a short pair, the same as the parent cell.",
+          "caption": "Replication doubles each chromosome before mitosis; in mitosis the copies separate, one into each daughter cell. In each pair, the blue chromosome came from the mother and the orange one from the father."
+        },
+        {
+          "type": "text",
+          "text": "You don't need the names or details of the stages of mitosis: copy, separate, divide is enough."
+        },
+        {
+          "type": "check",
+          "id": "check-pea-before",
+          "prompt": "A cell in a pea root tip has 14 chromosomes. Which describes its nucleus just before mitosis starts?",
+          "hint": "Decide what has happened to the chromosomes by this point, then whether that changes how many there are.",
+          "options": [
+            {
+              "text": "14 chromosomes, each made of two copies",
+              "correct": true
+            },
+            {
+              "text": "28 chromosomes, each a single copy",
+              "correct": false
+            },
+            {
+              "text": "7 chromosomes, each made of two copies",
+              "correct": false
+            },
+            {
+              "text": "14 chromosomes, each a single copy",
+              "correct": false
+            }
+          ],
+          "explain": "The chromosomes are replicated before mitosis, so all 14 are now double, each two identical copies. The copies don't separate until mitosis, so there are still 14 chromosomes. \"Each a single copy\" puts the copying after mitosis has started; 7 halves the number, as meiosis would.",
+          "verify": {
+            "kind": "choice",
+            "truth": "14 chromosomes, each made of two copies"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tomato-root",
+          "question": "A cell in the growing tip of a tomato root has 24 chromosomes in its nucleus. It divides by mitosis. Explain why each of the two daughter cells has 24 chromosomes and the same genetic information as the parent cell. [4]",
+          "steps": [
+            "Start before the division: say what happens to each chromosome.",
+            "Then say what separates during mitosis, and where each copy goes.",
+            "Finish with the number of chromosomes and the genes in each daughter cell."
+          ],
+          "answer": "Before mitosis, each of the 24 chromosomes is replicated exactly, so there are two identical copies of every chromosome. During mitosis, the two copies of each chromosome separate, and one copy goes into each new nucleus. So each daughter cell gets one copy of all 24 chromosomes, and the chromosome number stays the same. The copies are exact, so the daughter cells are genetically identical to the parent cell.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "replicated exactly before mitosis; copies separate in mitosis, one to each nucleus; 24 chromosomes kept; genetically identical",
+            "requires": [
+              "replicated exactly",
+              "before mitosis",
+              "copies of each chromosome separate",
+              "one copy goes into each",
+              "24 chromosomes",
+              "genetically identical"
+            ],
+            "forbids": [
+              "meiosis",
+              "12 chromosomes",
+              "48 chromosomes",
+              "copied during mitosis",
+              "genetically different"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Papers also ask the reverse: name the division from the chromosome numbers. Compare the number in the dividing cell with the number in each new cell. Kept the same means mitosis; halved means meiosis ({{lesson:17.3}})."
+        },
+        {
+          "type": "check",
+          "id": "check-bee-divisions",
+          "prompt": "A queen honeybee's body cells have 32 chromosomes and her eggs have 16. An unfertilised egg develops into a male bee with 16 chromosomes in each body cell. Which divisions make the queen's eggs, and then the male's body from the egg?",
+          "hint": "For each step, compare the chromosome number before and after.",
+          "options": [
+            {
+              "text": "meiosis for the eggs, mitosis for the male's body",
+              "correct": true
+            },
+            {
+              "text": "meiosis for the eggs, meiosis for the male's body",
+              "correct": false
+            },
+            {
+              "text": "mitosis for the eggs, mitosis for the male's body",
+              "correct": false
+            },
+            {
+              "text": "mitosis for the eggs, meiosis for the male's body",
+              "correct": false
+            }
+          ],
+          "explain": "32 to 16 halves the number, so the eggs come from meiosis. 16 to 16 keeps it, so the male grows by mitosis, even though each of his cells has a single set: mitosis copies whatever set the dividing cell has. \"Meiosis for both\" assumes a cell with one set must come from meiosis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "meiosis for the eggs, mitosis for the male's body"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dna-graph",
+      "heading": "Mitosis on a graph",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers often show a graph of the mass of DNA in a cell as it divides. Read it with the three steps: the mass doubles when the chromosomes are copied, stays high, then falls back to where it started when the cell divides into two."
+        },
+        {
+          "type": "figure",
+          "id": "17-2-dna-graph",
+          "alt": "Line graph of the mass of DNA per cell, in arbitrary units, against time in hours, from 0 to 36 hours, for a cell in a growing shoot tip and then its daughter cells. The vertical axis runs from 0 to 10 arbitrary units, with small squares of 0.5 units; the horizontal axis has small squares of 1 hour. The line is level at 4 units from 0 to 6 hours, rises steadily to 8 units at 10 hours, stays level at 8 units until 14 hours, then drops straight down to 4 units at 14 hours. The pattern then repeats: the line stays at 4 units until 24 hours, rises steadily to 8 units at 28 hours, stays level until 32 hours, then drops straight down to 4 units at 32 hours, and is level at 4 units at 36 hours.",
+          "caption": "Mass of DNA per cell for a cell in a growing shoot tip, then for one of its daughter cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-dna-graph",
+          "question": "Use the graph to explain the changes in the mass of DNA per cell between 0 and 16 hours. [4]",
+          "steps": [
+            "Describe each part of the line with its values: level, rising, level, falling.",
+            "Link the rise to what happens to the chromosomes before mitosis.",
+            "Link the fall to what happens during mitosis, and compare the final mass with the start."
+          ],
+          "answer": "From 0 to 6 hours the mass of DNA stays at 4 arbitrary units. Between 6 and 10 hours it doubles to 8 units, because the chromosomes are replicated before mitosis. At 14 hours it falls suddenly back to 4 units, because the copies of the chromosomes separate in mitosis and the cell divides into two cells. Each daughter cell has one copy of every chromosome, so it has the same mass of DNA as the parent cell had at the start.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "level at 4; doubles to 8 at 6-10 h as chromosomes replicated before mitosis; falls to 4 at 14 h as copies separate and cell divides into two; daughter has same mass as parent at start",
+            "requires": [
+              "stays at 4",
+              [
+                "doubles",
+                "rises to 8"
+              ],
+              "replicated",
+              "before mitosis",
+              "copies of the chromosomes separate",
+              "divides into two",
+              "same mass of DNA"
+            ],
+            "forbids": [
+              "meiosis",
+              "halves the chromosome number",
+              "DNA is destroyed",
+              "divides at 10 hours"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-graph-cycle",
+          "prompt": "Read from the graph the times of the first and second cell divisions, and find the time between them in hours.",
+          "hint": "Find where on the line each division happens, then work out the time between them.",
+          "answer": {
+            "value": 18,
+            "tolerance": 1
+          },
+          "explain": "A division is where the mass falls straight back to 4 units: at 14 hours and at 32 hours, so $32 - 14 = 18$ hours. Allowing half a small square either way on each reading, 17 to 19 hours is accepted. Measuring from the end of the first rise (10 hours) to the second division gives 22 hours: the end of copying is not a division.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "32-14",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "heading": "What mitosis is for",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mitosis makes new cells that are genetically identical to the cells they came from. Organisms use it in four ways."
+        },
+        {
+          "type": "text",
+          "text": "Growth: a [[zygote|zygote]] divides again and again to form an embryo, and roots and shoots get longer as cells near their tips divide."
+        },
+        {
+          "type": "text",
+          "text": "Repair of damaged tissues: new skin cells close a cut, and new bone cells mend a broken bone. Replacement of cells: cells worn away from the surface of the skin or the lining of the gut are replaced, and so are old red blood cells."
+        },
+        {
+          "type": "text",
+          "text": "[[asexual-reproduction|Asexual reproduction]]: all the offspring's cells come from the parent's cells by mitosis, so the offspring are genetically identical to the parent, as in the tubers of a potato plant ({{lesson:16.1}})."
+        },
+        {
+          "type": "mistake",
+          "text": "Don't give \"making gametes\" as a role of mitosis. In humans, gametes are made by meiosis, which halves the chromosome number ({{lesson:17.3}})."
+        },
+        {
+          "type": "check",
+          "id": "check-not-mitosis",
+          "prompt": "Which of these does NOT happen by cells dividing by mitosis?",
+          "hint": "Match each option to one of the four roles of mitosis; one of them won't fit any role.",
+          "options": [
+            {
+              "text": "cells just behind a shoot tip getting longer",
+              "correct": true
+            },
+            {
+              "text": "new skin covering a scraped knee",
+              "correct": false
+            },
+            {
+              "text": "a strawberry plant forming new plants on its runners",
+              "correct": false
+            },
+            {
+              "text": "worn-out cells in the lining of the gut being replaced",
+              "correct": false
+            }
+          ],
+          "explain": "Cells getting longer makes the shoot grow, but each cell just gets bigger: no nucleus divides. Mitosis makes the new cells at the very tip, which then get longer. The other three are repair, asexual reproduction and replacement of cells, which all need new cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cells just behind a shoot tip getting longer"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Where a root or shoot is growing, many cells are dividing at once. Counting them is a common practical."
+        },
+        {
+          "type": "example",
+          "id": "ex-bean-percent",
+          "question": "A student squashes and stains the tip of a broad bean root and looks at it under a microscope. She counts 340 cells, and 52 of them are dividing by mitosis. Calculate the percentage of the cells that are dividing. Give your answer to 1 decimal place.",
+          "steps": [
+            "Divide the number of dividing cells by the total number counted: $\\frac{52}{340} = 0.15294\\ldots$",
+            "Multiply by 100: $15.294\\ldots$",
+            "Round to 1 decimal place. (Dividing by the $288$ cells that are not dividing gives $18.1\\%$: the wrong total.)"
+          ],
+          "answer": "$\\text{percentage dividing} \\approx 15.3\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "52/340*100",
+            "dp": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-garlic-count",
+          "prompt": "In a garlic root tip, $12.5\\%$ of the $360$ cells a student counted were dividing by mitosis. How many of the cells were dividing?",
+          "hint": "Turn the percentage into a fraction of the total number of cells counted.",
+          "answer": {
+            "value": 45,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{12.5}{100} \\times 360 = 45$ cells. Dividing $360$ by $12.5$ instead gives $28.8$, which can't be a number of cells.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12.5/100*360",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "stem-cells",
+      "heading": "Stem cells",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every [[specialised-cell|specialised cell]] in your body came from cells that were not yet specialised. These are stem cells."
+        },
+        {
+          "type": "definition",
+          "term": "stem cell",
+          "statement": "An unspecialised cell that divides by mitosis; its daughter cells can go on to specialise for different functions.",
+          "plain": "A cell with no job yet, whose daughter cells can each take one on."
+        },
+        {
+          "type": "text",
+          "text": "An early embryo is a ball of [[stem-cell|stem cells]], made by mitosis from the zygote; they can become any type of cell. Adults keep some stem cells, for example in bone marrow, where they make new red and white blood cells. In plants, cells near the tips of roots and shoots work in the same way."
+        },
+        {
+          "type": "text",
+          "text": "The daughter cells of a stem cell have the same genes, because mitosis copies them exactly. They become different because each cell uses only the genes for the proteins its job needs ({{lesson:17.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-bone-marrow",
+          "question": "A human red blood cell has no nucleus, so it cannot divide. Red blood cells wear out after a few months, yet the number in a healthy adult's blood stays steady. Explain how stem cells in the bone marrow keep up the supply. [4]",
+          "steps": [
+            "Say what kind of cell a stem cell is.",
+            "Say how it divides and what that means for its daughter cells.",
+            "Say what some daughter cells become, and why that keeps the number steady."
+          ],
+          "answer": "The bone marrow contains stem cells, which are unspecialised. They divide by mitosis, so their daughter cells are genetically identical to them. Some daughter cells become specialised as red blood cells: they fill with haemoglobin and lose their nucleus. These new cells replace the red blood cells that wear out, so the number stays steady.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stem cells unspecialised; divide by mitosis; daughter cells specialise as red blood cells; replace worn-out cells",
+            "requires": [
+              "unspecialised",
+              "divide by mitosis",
+              [
+                "become specialised",
+                "specialise"
+              ],
+              "red blood cells",
+              [
+                "replace",
+                "replacement"
+              ]
+            ],
+            "forbids": [
+              "meiosis",
+              "red blood cells divide",
+              "genetically different"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mouse-marrow",
+          "prompt": "A stem cell in a mouse's bone marrow has 40 chromosomes. It divides by mitosis three times, and one of the cells it makes becomes a white blood cell. How many chromosomes does the white blood cell have?",
+          "hint": "Decide what one mitosis does to the chromosome number, then whether doing it again, or specialising, changes it.",
+          "options": [
+            {
+              "text": "40",
+              "correct": true
+            },
+            {
+              "text": "20",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "80",
+              "correct": false
+            }
+          ],
+          "explain": "Each mitosis keeps the chromosome number, so after three divisions every cell still has 40. Specialising changes which genes a cell uses, not its chromosomes. 20 halves the number once, as meiosis would; 5 halves it at every division; 80 counts the two copies of each chromosome as separate chromosomes, but the copies separate during mitosis.",
+          "verify": {
+            "kind": "exact",
+            "truth": "40*(2/2)**3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Mitosis is a division of the nucleus that gives genetically identical daughter cells. The names and details of its stages are not needed.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Before mitosis, every chromosome is copied exactly, so the DNA in the nucleus doubles. During mitosis the copies separate, so each daughter cell has the same chromosome number as the parent cell.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mitosis is used for growth, for asexual reproduction, to repair damaged tissues and to replace cells. In humans, gametes are made by meiosis, not mitosis.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A stem cell is an unspecialised cell that divides by mitosis; its daughter cells can go on to specialise for different functions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "On a graph of the mass of DNA per cell through mitosis, the rise to double is the copying of the chromosomes, and the sudden fall back to the starting mass is where two daughter cells form.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying mitosis halves the chromosome number or gives genetically different cells. That is meiosis; mitosis keeps the number the same and gives identical cells.",
+    "Saying the chromosomes are copied during mitosis. The exact copying happens before mitosis; during mitosis the copies separate.",
+    "Giving \"cell elongation\" as a role of mitosis. Cells getting longer don't divide; mitosis makes new cells.",
+    "Describing stem cells as specialised. They are unspecialised, and it is their daughter cells that can specialise.",
+    "Reading the top of the rise on a DNA-mass graph as the moment the cell divides. Two cells form where the mass falls back to its starting value."
+  ],
+  "examTips": [
+    "\"Describe\" mitosis in three parts: the chromosomes are copied exactly before it, the copies separate during it, and each daughter cell has the same chromosome number and is genetically identical.",
+    "\"State\" a role of mitosis with the syllabus words: growth, asexual reproduction, repair of damaged tissues or replacement of cells. \"Making gametes\" and \"cell elongation\" earn no marks.",
+    "For a stem cell question, give all three ideas: unspecialised, divides by mitosis, daughter cells can become specialised."
+  ],
+  "readingMinutes": 20
+}

@@ -1,0 +1,749 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "17.4.1",
+  "slug": "genetic-terms-crosses-and-pedigrees",
+  "title": "Genetic terms, crosses and pedigrees",
+  "level": "Core",
+  "topic": 17,
+  "summary": "You inherit one [[allele|allele]] of each [[gene|gene]] from each parent. Which two you get is your [[genotype|genotype]]; what you look like is your [[phenotype|phenotype]]. [[genetic-diagram|Genetic diagrams]], [[punnett-square|Punnett squares]] and family trees let you predict and explain what offspring will be like. Extended adds the [[test-cross|test cross]].",
+  "goals": [
+    {
+      "text": "Describe [[inheritance|inheritance]], genotype and phenotype, and use [[dominant|dominant]] and [[recessive|recessive]] alleles to work out what an organism looks like.",
+      "bullets": [
+        "17.4-1",
+        "17.4-2",
+        "17.4-3",
+        "17.4-8",
+        "17.4-9"
+      ]
+    },
+    {
+      "text": "Describe [[homozygous|homozygous]] and [[heterozygous|heterozygous]] organisms, and say which parents are [[pure-breeding|pure-breeding]].",
+      "bullets": [
+        "17.4-4",
+        "17.4-5",
+        "17.4-6",
+        "17.4-7"
+      ]
+    },
+    {
+      "text": "Use [[genetic-diagram|genetic diagrams]] and [[punnett-square|Punnett squares]] to predict the genotypes of offspring and 3 : 1 or 1 : 1 phenotypic ratios.",
+      "bullets": [
+        "17.4-11",
+        "17.4-12"
+      ]
+    },
+    {
+      "text": "Read a [[pedigree-diagram|pedigree diagram]] to decide whether an allele is dominant or recessive, and work out who carries it.",
+      "bullets": [
+        "17.4-10"
+      ]
+    },
+    {
+      "text": "Explain how a test cross shows whether an organism with the dominant phenotype is homozygous or heterozygous.",
+      "bullets": [
+        "17.4-13"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "17.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "genotype and phenotype",
+    "homozygous and heterozygous meaning",
+    "Punnett square",
+    "3 : 1 ratio genetics",
+    "pedigree diagram",
+    "test cross"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-versions-of-gene",
+      "prompt": "One gene controls ear shape in a breed of rabbit. Some rabbits have upright ears and some have ears that hang down. What are the different versions of this gene called?",
+      "hint": "Think about the word for one form of a gene, as opposed to the gene itself.",
+      "options": [
+        {
+          "text": "alleles",
+          "correct": true
+        },
+        {
+          "text": "chromosomes",
+          "correct": false
+        },
+        {
+          "text": "genes",
+          "correct": false
+        }
+      ],
+      "explain": "Different versions of the same gene are [[allele|alleles]]. The [[gene|gene]] is the length of DNA for ear shape; chromosomes carry many genes. Revise it in {{lesson:17.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "alleles"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-size-order",
+      "prompt": "Which list puts these in order of size, smallest first?",
+      "hint": "Ask which of the three is part of which.",
+      "options": [
+        {
+          "text": "gene, chromosome, nucleus",
+          "correct": true
+        },
+        {
+          "text": "chromosome, gene, nucleus",
+          "correct": false
+        },
+        {
+          "text": "nucleus, chromosome, gene",
+          "correct": false
+        },
+        {
+          "text": "gene, nucleus, chromosome",
+          "correct": false
+        }
+      ],
+      "explain": "A gene is a length of DNA within a [[chromosome|chromosome]], and chromosomes are inside the nucleus. Revise it in {{lesson:17.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "gene, chromosome, nucleus"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "genotype-phenotype",
+      "heading": "Inheritance, genotype and phenotype",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[inheritance|Inheritance]] is the passing on of genetic information from parents to their offspring, one generation after another. The information is carried as [[gene|genes]], lengths of DNA that each code for a protein."
+        },
+        {
+          "type": "text",
+          "text": "Most genes come in more than one version, called [[allele|alleles]]. Your body cells have two copies of almost every gene: one from your mother's egg cell and one from your father's sperm. The two alleles can be the same or different."
+        },
+        {
+          "type": "definition",
+          "term": "genotype",
+          "statement": "The genetic make-up of an organism: the alleles it has for a gene, such as $Bb$.",
+          "plain": "What the organism carries."
+        },
+        {
+          "type": "definition",
+          "term": "phenotype",
+          "statement": "The observable features of an organism, such as its height or the colour of its fur.",
+          "plain": "What the organism looks like."
+        },
+        {
+          "type": "text",
+          "text": "Each allele is written as a letter: a capital for one allele and the small form of the same letter for the other. Pick a letter whose capital and small forms look different, such as $B$ and $b$."
+        },
+        {
+          "type": "definition",
+          "term": "dominant allele",
+          "statement": "An allele that is expressed whenever it is present in the genotype. It is written as a capital letter.",
+          "plain": "If it is there, it shows."
+        },
+        {
+          "type": "definition",
+          "term": "recessive allele",
+          "statement": "An allele that is expressed only when the genotype has no dominant allele of that gene. It is written as a small letter.",
+          "plain": "It shows only when nothing hides it."
+        },
+        {
+          "type": "example",
+          "id": "ex-mouse-coat",
+          "question": "In mice, the allele for black fur, $B$, is dominant to the allele for brown fur, $b$. Three mice have the genotypes $BB$, $Bb$ and $bb$. State the colour of each mouse and explain your answers. [3]",
+          "steps": [
+            "Look for the capital letter first: if $B$ is present, it is expressed.",
+            "Only a genotype with no $B$ at all shows the recessive colour."
+          ],
+          "answer": "The $BB$ mouse is black, because it has the dominant allele. The $Bb$ mouse is also black: the dominant allele is present, so it is expressed and the recessive allele does not show. The $bb$ mouse is brown, because it has no dominant allele, so the recessive allele is expressed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "BB black; Bb black as the dominant allele is expressed; bb brown as there is no dominant allele",
+            "requires": [
+              "black",
+              "brown",
+              [
+                "dominant allele is present",
+                "has the dominant allele"
+              ],
+              [
+                "no dominant allele",
+                "no B"
+              ],
+              [
+                "recessive allele is expressed",
+                "recessive allele does not show"
+              ]
+            ],
+            "forbids": [
+              "blend",
+              "mixture of black and brown",
+              "dark brown"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking dominant means common. A dominant allele can be rare in a population; dominant only means it is expressed whenever it is present."
+        },
+        {
+          "type": "check",
+          "id": "check-yellow-tomato",
+          "prompt": "In tomato plants, the allele for red fruit, $R$, is dominant to the allele for yellow fruit, $r$. A tomato plant has yellow fruit. What is its genotype?",
+          "hint": "Decide whether yellow is the dominant or the recessive phenotype, then remember how many alleles a genotype has.",
+          "options": [
+            {
+              "text": "rr",
+              "correct": true
+            },
+            {
+              "text": "Rr",
+              "correct": false
+            },
+            {
+              "text": "RR",
+              "correct": false
+            },
+            {
+              "text": "r",
+              "correct": false
+            }
+          ],
+          "explain": "Yellow is recessive, so it shows only when no $R$ is present: the plant is $rr$. A plant with $Rr$ has red fruit, because $R$ is expressed whenever it is there. A genotype has two alleles, so $r$ on its own is a gamete, not a genotype.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pure-breeding",
+      "heading": "Homozygous, heterozygous and pure-breeding",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "homozygous",
+          "statement": "Having two identical alleles of one gene, such as $BB$ or $bb$.",
+          "plain": "Both copies are the same."
+        },
+        {
+          "type": "definition",
+          "term": "heterozygous",
+          "statement": "Having two different alleles of one gene, such as $Bb$.",
+          "plain": "The two copies are different."
+        },
+        {
+          "type": "text",
+          "text": "A homozygous organism makes only one kind of [[gamete|gamete]]: every gamete of a $BB$ mouse carries $B$. A heterozygous organism makes two kinds: half its gametes carry $B$ and half carry $b$."
+        },
+        {
+          "type": "definition",
+          "term": "pure-breeding",
+          "statement": "When two identical homozygous organisms breed together, every offspring has the same genotype and phenotype as its parents, generation after generation. They are pure-breeding.",
+          "plain": "They breed true."
+        },
+        {
+          "type": "text",
+          "text": "A heterozygous organism is not pure-breeding. Its offspring can have different genotypes from it, and if it breeds with another heterozygous organism, some offspring receive the recessive allele from both parents and look different from the parents."
+        },
+        {
+          "type": "example",
+          "id": "ex-pure-mice",
+          "question": "A breeder has two pairs of black mice ($B$ black is dominant to $b$ brown). Both mice in pair X are $BB$. Both mice in pair Y are $Bb$. Explain which pair is pure-breeding. [4]",
+          "steps": [
+            "Work out the gametes each parent can make.",
+            "Then ask whether any offspring could have a different genotype from the parents."
+          ],
+          "answer": "Pair X is pure-breeding. Both parents are homozygous, so every gamete carries $B$. Every offspring is $BB$ and black, like its parents. Pair Y is not pure-breeding, because each parent is heterozygous and makes some gametes with $b$. An offspring that receives $b$ from both parents is $bb$ and brown.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "X pure-breeding: homozygous, all gametes B, all offspring BB black; Y heterozygous, b from both parents gives brown bb",
+            "requires": [
+              "pair X is pure-breeding",
+              "homozygous",
+              [
+                "every gamete carries B",
+                "all gametes carry B"
+              ],
+              "heterozygous",
+              [
+                "b from both parents",
+                "two recessive alleles"
+              ],
+              "brown"
+            ],
+            "forbids": [
+              "pair Y is pure-breeding",
+              "pair X is not pure-breeding"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pure-line",
+          "prompt": "A grower wants a pure-breeding line of tomato plants with red fruit ($R$ red is dominant to $r$ yellow). Which pair of plants should she breed together?",
+          "hint": "For each pair, list every genotype the offspring could have, not just their colour.",
+          "options": [
+            {
+              "text": "RR × RR",
+              "correct": true
+            },
+            {
+              "text": "RR × rr",
+              "correct": false
+            },
+            {
+              "text": "RR × Rr",
+              "correct": false
+            },
+            {
+              "text": "Rr × Rr",
+              "correct": false
+            }
+          ],
+          "explain": "Only two identical homozygous parents breed true: $RR \\times RR$ gives only $RR$. $RR \\times rr$ gives all red fruit too, but every offspring is $Rr$, so the next generation can include yellow. $RR \\times Rr$ gives a mix of $RR$ and $Rr$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "RR × RR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crosses",
+      "heading": "Genetic diagrams and Punnett squares",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[monohybrid-cross|monohybrid cross]] follows one gene from the parents to their offspring. Each gamete carries one allele of the gene. At [[fertilisation|fertilisation]] two gametes fuse, so each offspring gets one allele from each parent."
+        },
+        {
+          "type": "text",
+          "text": "A [[genetic-diagram|genetic diagram]] sets out a cross in fixed rows: parental phenotypes, parental genotypes, gametes, offspring genotypes, offspring phenotypes and the ratio."
+        },
+        {
+          "type": "text",
+          "text": "The offspring rows come from a [[punnett-square|Punnett square]]. Write one parent's gametes along the top and the other's down the side. Each box gets one allele from its column and one from its row."
+        },
+        {
+          "type": "example",
+          "id": "ex-tomato-tall",
+          "question": "In tomato plants, the allele for a tall stem, $T$, is dominant to the allele for a dwarf stem, $t$. Two heterozygous tall plants are crossed. Use a genetic diagram to predict the ratio of tall to dwarf plants among the offspring.",
+          "steps": [
+            "Parental phenotypes: tall $\\times$ tall. Parental genotypes: $Tt \\times Tt$.",
+            "Gametes: each parent makes $T$ and $t$ gametes in equal numbers.",
+            "Punnett square: $\\begin{array}{c|cc} & T & t \\\\ \\hline T & TT & Tt \\\\ t & Tt & tt \\end{array}$",
+            "Offspring genotypes: $1\\ TT : 2\\ Tt : 1\\ tt$.",
+            "Offspring phenotypes: $TT$ and $Tt$ have the dominant allele, so they are tall. Only $tt$ is dwarf. That is 3 boxes tall to 1 box dwarf."
+          ],
+          "answer": "$\\text{tall} : \\text{dwarf} = 3 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1 + 2, 1]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Each box of the square is equally likely. So a 3 : 1 ratio also means each offspring has a $\\frac{1}{4}$ chance (25 %) of being dwarf."
+        },
+        {
+          "type": "mistake",
+          "text": "Treating a ratio as an exact count. Each fertilisation is a separate chance event, so four offspring from this cross need not include exactly one dwarf plant. The ratio shows up only in large numbers of offspring."
+        },
+        {
+          "type": "example",
+          "id": "ex-mouse-1-1",
+          "question": "A heterozygous black mouse is crossed with a brown mouse ($B$ black is dominant to $b$ brown). Use a genetic diagram to predict the ratio of black to brown offspring.",
+          "steps": [
+            "Parental phenotypes: black $\\times$ brown.",
+            "Parental genotypes: brown is recessive, so the brown mouse must be $bb$. The black mouse is heterozygous, $Bb$.",
+            "Gametes: $B$ and $b$ from the black mouse; only $b$ from the brown mouse.",
+            "Punnett square: $\\begin{array}{c|cc} & B & b \\\\ \\hline b & Bb & bb \\\\ b & Bb & bb \\end{array}$",
+            "Offspring: 2 boxes $Bb$, which are black, and 2 boxes $bb$, which are brown."
+          ],
+          "answer": "$\\text{black} : \\text{brown} = 1 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1 + 1, 1 + 1]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "With one allele dominant, these are the two ratios to know. Two heterozygous parents give 3 : 1. A heterozygous parent crossed with a homozygous recessive one gives 1 : 1."
+        },
+        {
+          "type": "check",
+          "id": "check-seedling-counts",
+          "prompt": "In maize, the allele for green seedlings, $G$, is dominant to the allele for white seedlings, $g$. A student grows the seeds from one cross and counts 296 green and 103 white seedlings. What were the genotypes of the two parent plants?",
+          "hint": "Divide the larger count by the smaller one, then ask which cross predicts that ratio.",
+          "options": [
+            {
+              "text": "Gg × Gg",
+              "correct": true
+            },
+            {
+              "text": "Gg × gg",
+              "correct": false
+            },
+            {
+              "text": "GG × gg",
+              "correct": false
+            },
+            {
+              "text": "GG × Gg",
+              "correct": false
+            }
+          ],
+          "explain": "$296 \\div 103 \\approx 2.9$, close to 3 : 1, which comes from two heterozygous parents. $Gg \\times gg$ would give about equal numbers (1 : 1). $GG \\times gg$ and $GG \\times Gg$ give no white seedlings at all, because every seedling gets a $G$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Gg × Gg"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fly-homozygous",
+          "prompt": "In fruit flies, the allele for normal wings, $N$, is dominant to the allele for short, crumpled wings, $n$. Two $Nn$ flies are crossed. What fraction of their offspring is expected to be homozygous?",
+          "hint": "Draw the Punnett square, then check each box against the meaning of homozygous.",
+          "options": [
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{4}$",
+              "correct": false
+            }
+          ],
+          "explain": "The square holds $NN$, $Nn$, $Nn$ and $nn$. Homozygous means two identical alleles, so $NN$ and $nn$ both count: 2 boxes in 4. Counting only $nn$ gives $\\frac{1}{4}$; $\\frac{3}{4}$ is the fraction with normal wings, a phenotype rather than a genotype.",
+          "verify": {
+            "kind": "fraction",
+            "truth": "1/4 + 1/4"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "Extended adds crosses where both alleles show in the heterozygote (codominance), the ABO blood groups and genes on the X chromosome.",
+          "lesson": "17.4.2"
+        }
+      ]
+    },
+    {
+      "id": "pedigrees",
+      "heading": "Pedigree diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[pedigree-diagram|pedigree diagram]] is a family tree for one characteristic. Circles are females and squares are males. Shaded symbols have the characteristic. A horizontal line joins two parents, and a vertical line leads down to their children."
+        },
+        {
+          "type": "figure",
+          "id": "17-4-1-pedigree",
+          "alt": "Pedigree diagram of one form of deafness over three generations. Generation I: male 1 and female 2, both with normal hearing, are parents. Generation II, their children: male 3 with normal hearing, female 4 who is deaf, and male 5 with normal hearing. Male 5 is joined to female 6, with normal hearing, from outside the family. Generation III, the children of 5 and 6: female 7 with normal hearing, male 8 who is deaf, and female 9 with normal hearing. Key: squares are males, circles are females, shaded symbols are deaf.",
+          "caption": "One form of inherited deafness in a family."
+        },
+        {
+          "type": "text",
+          "text": "Two parents without the characteristic have a child with it: the allele is recessive. The child has two recessive alleles, so for a gene not on a sex chromosome each parent carries one, hidden by a dominant allele."
+        },
+        {
+          "type": "text",
+          "text": "Two parents with the characteristic have a child without it: the allele is dominant. The child has two recessive alleles, so for a gene not on a sex chromosome each parent must be heterozygous."
+        },
+        {
+          "type": "example",
+          "id": "ex-pedigree-deafness",
+          "question": "The diagram shows one form of deafness, controlled by a single gene. (a) Explain how the diagram shows that the allele for deafness is recessive. (b) Using $D$ and $d$, state the genotypes of individuals 1 and 2. [4]",
+          "steps": [
+            "Find a shaded child whose parents are both unshaded.",
+            "Work out which alleles that child must have, and where each one came from."
+          ],
+          "answer": "(a) Individuals 1 and 2 both have normal hearing, but their daughter, 4, is deaf. She must have received an allele for deafness from each parent. Her parents carry this allele but do not show it, so it is recessive. (b) Individuals 1 and 2 are both $Dd$: heterozygous.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1 and 2 have normal hearing but daughter 4 is deaf; she got an allele from each parent; carried but not shown, so recessive; 1 and 2 heterozygous Dd",
+            "requires": [
+              [
+                "individuals 1 and 2",
+                "1 and 2"
+              ],
+              "normal hearing",
+              "4",
+              [
+                "from each parent",
+                "one from each parent"
+              ],
+              [
+                "do not show it",
+                "not expressed"
+              ],
+              "recessive",
+              "heterozygous"
+            ],
+            "forbids": [
+              "deafness is dominant",
+              "homozygous dominant"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-must-be-heterozygous",
+          "prompt": "Use the same diagram. Apart from 1 and 2, which two people must be heterozygous?",
+          "hint": "For each person with normal hearing, look at whether any of their children are shaded.",
+          "options": [
+            {
+              "text": "5 and 6",
+              "correct": true
+            },
+            {
+              "text": "3 and 5",
+              "correct": false
+            },
+            {
+              "text": "4 and 8",
+              "correct": false
+            },
+            {
+              "text": "7 and 9",
+              "correct": false
+            }
+          ],
+          "explain": "Son 8 is $dd$, so he received $d$ from both 5 and 6, who have normal hearing: both are $Dd$. Person 3 could be $DD$ or $Dd$, because no children of his are shown. People 4 and 8 are $dd$, and 7 and 9 could be $DD$ or $Dd$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "5 and 6"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-next-child",
+          "prompt": "Individuals 5 and 6 have another child. What is the probability that this child is deaf?",
+          "hint": "Use the genotypes of 5 and 6, then draw their Punnett square.",
+          "options": [
+            {
+              "text": "$\\frac{1}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            }
+          ],
+          "explain": "$Dd \\times Dd$ gives $DD$, $Dd$, $Dd$ and $dd$: 1 box in 4 is deaf. Each child comes from a new fertilisation, so having deaf son 8 already doesn't lower the chance to 0. $\\frac{3}{4}$ is the chance of normal hearing, and $\\frac{1}{2}$ is the chance from a $Dd \\times dd$ cross.",
+          "verify": {
+            "kind": "fraction",
+            "truth": "1/2 * 1/2"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "17-4-1-pedigree-fingers",
+          "alt": "Pedigree diagram of one form of inherited short fingers over three generations. Generation I: male 1 and female 2, who both have short fingers, are parents. Generation II, their children: male 3 with normal fingers and female 4 with short fingers. Female 4 is joined to male 5, with normal fingers, from outside the family. Generation III, the children of 4 and 5: female 6 with normal fingers, male 7 with short fingers and male 8 with normal fingers. Key: squares are males, circles are females, shaded symbols have short fingers.",
+          "caption": "One form of inherited short fingers in another family."
+        },
+        {
+          "type": "check",
+          "id": "check-dominant-pedigree",
+          "prompt": "The diagram shows one form of inherited short fingers, controlled by a single gene that is not on a sex chromosome. What does it show about the allele for short fingers and about individuals 1 and 2?",
+          "hint": "Find a pair of parents who are alike but have a child unlike them, then work out that child's alleles.",
+          "options": [
+            {
+              "text": "dominant; 1 and 2 are both heterozygous",
+              "correct": true
+            },
+            {
+              "text": "recessive; 1 and 2 are both heterozygous",
+              "correct": false
+            },
+            {
+              "text": "dominant; 1 and 2 are both homozygous",
+              "correct": false
+            },
+            {
+              "text": "recessive; 1 and 2 are both homozygous",
+              "correct": false
+            }
+          ],
+          "explain": "1 and 2 both have short fingers, but son 3 does not. If short fingers were recessive, 1 and 2 would be $ff$ and every child would have short fingers, so the allele is dominant. Son 3 is $ff$, with an $f$ from each parent, so 1 and 2 are $Ff$, not $FF$. Parents 4 and 5 differ from each other, so their family alone can't decide it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dominant; 1 and 2 are both heterozygous"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-cross",
+      "heading": "The test cross",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A brown mouse must be $bb$. A black mouse could be $BB$ or $Bb$, and the two look the same. A [[test-cross|test cross]] finds out which."
+        },
+        {
+          "type": "text",
+          "text": "Breed the unknown organism with one showing the recessive phenotype, which must be homozygous recessive. That parent can pass on only recessive alleles, so each offspring's phenotype shows which allele it received from the unknown parent."
+        },
+        {
+          "type": "example",
+          "id": "ex-test-cross-mouse",
+          "question": "Explain how a breeder could use a test cross to find out whether a black mouse is $BB$ or $Bb$. Include the results expected for each genotype. [4]",
+          "steps": [
+            "Choose a partner whose genotype is certain from its phenotype.",
+            "Draw the cross for each possible genotype: $BB \\times bb$ gives only $Bb$; $Bb \\times bb$ gives $Bb$ and $bb$, as in the 1 : 1 cross above."
+          ],
+          "answer": "Breed the black mouse with a brown mouse, which must be homozygous recessive, $bb$. The brown mouse can pass on only $b$. If the black mouse is $BB$, every offspring is $Bb$, so all the offspring are black. If the black mouse is $Bb$, about half the offspring are $bb$, so black and brown offspring appear in a 1 : 1 ratio.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cross with brown bb (homozygous recessive); BB gives all black; Bb gives black and brown 1 : 1",
+            "requires": [
+              "brown mouse",
+              "homozygous recessive",
+              [
+                "all the offspring are black",
+                "all offspring are black"
+              ],
+              [
+                "1 : 1",
+                "about half"
+              ],
+              [
+                "can pass on only b",
+                "only passes on b"
+              ]
+            ],
+            "forbids": [
+              "with another black mouse",
+              "all the offspring are brown"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-test-cross-flies",
+          "level": "Extended",
+          "prompt": "In fruit flies, a grey body ($G$) is dominant to an ebony body ($g$). A grey fly is crossed with an ebony fly, and they have 9 offspring: 7 grey and 2 ebony. What is the genotype of the grey parent?",
+          "hint": "Work out which allele each ebony offspring must have received from each parent.",
+          "options": [
+            {
+              "text": "Gg",
+              "correct": true
+            },
+            {
+              "text": "GG",
+              "correct": false
+            },
+            {
+              "text": "gg",
+              "correct": false
+            }
+          ],
+          "explain": "Each ebony offspring is $gg$, so the grey parent passed on a $g$: it is $Gg$. 7 : 2 isn't 1 : 1, but with so few offspring the ratio is only a rough guide. A $GG$ parent could not have any ebony offspring, and a $gg$ fly would be ebony, not grey.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Gg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Inheritance is the transmission of genetic information from one generation to the next.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Genotype: the alleles an organism has for a gene, such as $Bb$. Phenotype: its observable features, such as black fur.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A dominant allele (capital letter) is expressed whenever it is present in the genotype. A recessive allele (small letter) is expressed only when no dominant allele of that gene is present.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Homozygous: two identical alleles of a gene ($BB$ or $bb$). Heterozygous: two different alleles ($Bb$). Two identical homozygous organisms that breed together are pure-breeding; a heterozygous organism is not.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "For a gene not on a sex chromosome, with one allele dominant: heterozygous $\\times$ heterozygous gives a 3 : 1 phenotypic ratio, and heterozygous $\\times$ homozygous recessive gives 1 : 1. Ratios are chances, not exact counts.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Pedigree: two parents without a characteristic who have a child with it show the allele is recessive; two parents with it who have a child without it show it is dominant.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Test cross: breed an organism with the dominant phenotype with a homozygous recessive one. Any offspring with the recessive phenotype show it is heterozygous; if many offspring are all dominant, it is almost certainly homozygous.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that inheritance is \"passing on characteristics\". Say it is the passing on of genetic information from one generation to the next.",
+    "Describing homozygous as \"having two alleles\". Every organism has two; homozygous means the two alleles are identical.",
+    "For a gene not on a sex chromosome, giving a dominant-phenotype parent the genotype $BB$ when it has a recessive-phenotype child. That child received a recessive allele from each parent, so the parent must be heterozygous.",
+    "Writing a gamete as two letters, such as $Bb$. A gamete carries one allele of each gene: $B$ or $b$.",
+    "For a gene not on a sex chromosome, giving 3 : 1 for a heterozygous $\\times$ homozygous recessive cross. Draw the square: half the boxes are homozygous recessive, so the ratio is 1 : 1.",
+    "Extended: test-crossing with an organism that shows the dominant phenotype. Only a homozygous recessive partner passes on recessive alleles alone, so only it lets the offspring reveal the unknown genotype."
+  ],
+  "examTips": [
+    "\"Complete\" a genetic diagram row by row: parental phenotypes, parental genotypes, gametes, offspring genotypes, offspring phenotypes, ratio. Each row can earn a mark, so do not jump to the ratio.",
+    "\"Explain\" a genotype in a pedigree by naming the individuals by number and saying which allele each parent must have passed on.",
+    "For a gene not on a sex chromosome, a genotype is two letters, such as $Bb$; one letter on its own is a gamete. Use the letters the question gives."
+  ],
+  "readingMinutes": 25
+}

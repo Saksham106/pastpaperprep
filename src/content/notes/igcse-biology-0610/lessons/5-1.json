@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "5.1",
+  "slug": "enzymes",
+  "title": "Enzymes",
+  "level": "Core",
+  "topic": 5,
+  "summary": "[[enzyme|Enzymes]] are [[protein|proteins]] that speed up the chemical reactions in living things without being used up. Each one has an [[active-site|active site]] whose shape fits its [[substrate|substrate]]. Each enzyme works fastest at its own [[optimum|optimum]] temperature and [[ph|pH]]. Too high a temperature, or a pH far from the optimum, changes the active site's shape so the substrate no longer fits.",
+  "goals": [
+    {
+      "text": "Describe a [[catalyst|catalyst]] and enzymes as biological catalysts, and say why living things need them.",
+      "bullets": [
+        "5.1-1",
+        "5.1-2",
+        "5.1-3"
+      ]
+    },
+    {
+      "text": "Describe how an enzyme's active site fits its substrate and turns it into products.",
+      "bullets": [
+        "5.1-4"
+      ]
+    },
+    {
+      "text": "Describe and investigate how temperature and [[ph|pH]] affect enzyme activity, using the words optimum and [[denaturation|denatured]].",
+      "bullets": [
+        "5.1-5"
+      ]
+    },
+    {
+      "text": "Explain enzyme action with the [[enzyme-substrate-complex|enzyme-substrate complex]], and why each enzyme is specific.",
+      "bullets": [
+        "5.1-6",
+        "5.1-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain the effects of temperature and pH using kinetic energy, effective collisions, shape and fit.",
+      "bullets": [
+        "5.1-8",
+        "5.1-9"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "enzymes as biological catalysts",
+    "active site and substrate",
+    "lock and key model",
+    "optimum temperature of an enzyme",
+    "denatured enzyme",
+    "effect of pH on enzymes",
+    "amylase starch iodine experiment"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-protein-units",
+      "prompt": "Enzymes are proteins. Which smaller molecules is every protein built from?",
+      "hint": "Think about which elements proteins contain that carbohydrates and fats don't.",
+      "options": [
+        {
+          "text": "amino acids",
+          "correct": true
+        },
+        {
+          "text": "glucose molecules",
+          "correct": false
+        },
+        {
+          "text": "fatty acids and glycerol",
+          "correct": false
+        }
+      ],
+      "explain": "Proteins are long chains of amino acids. Glucose builds starch, and fatty acids and glycerol build fats. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "amino acids"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-iodine",
+      "prompt": "A drop of a solution is added to iodine solution on a white tile. The iodine solution stays orange-brown. What does this show about the solution?",
+      "hint": "Recall which substance the iodine test detects, and what each of its two colours means.",
+      "options": [
+        {
+          "text": "it contains no starch",
+          "correct": true
+        },
+        {
+          "text": "it contains starch",
+          "correct": false
+        },
+        {
+          "text": "it contains no reducing sugar",
+          "correct": false
+        },
+        {
+          "text": "it contains reducing sugar",
+          "correct": false
+        }
+      ],
+      "explain": "Iodine solution turns blue-black with starch and stays orange-brown without it. It can't show reducing sugars either way: they need Benedict's solution. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it contains no starch"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "catalysts",
+      "heading": "Enzymes are biological catalysts",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "catalyst",
+          "statement": "A [[catalyst|catalyst]] is a substance that speeds up a chemical reaction without itself being changed by it.",
+          "plain": "It makes a reaction go faster and is not used up."
+        },
+        {
+          "type": "text",
+          "text": "Every cell carries out thousands of chemical reactions, together called its [[metabolism|metabolism]]. Each one is catalysed by an [[enzyme|enzyme]]."
+        },
+        {
+          "type": "definition",
+          "term": "enzyme",
+          "statement": "A [[protein|protein]] that acts as a biological catalyst. Enzymes catalyse all the metabolic reactions in living organisms.",
+          "plain": "A catalyst made by living cells."
+        },
+        {
+          "type": "text",
+          "text": "Enzymes are made by living cells, which is why they are called biological catalysts. An enzyme molecule is not used up, so it can work again and again."
+        },
+        {
+          "type": "text",
+          "text": "Why do organisms need them? At the temperature inside an organism, most metabolic reactions would be far too slow without enzymes. Respiration, for example, could not release energy as fast as the cells need it."
+        },
+        {
+          "type": "text",
+          "text": "Heating the cells would speed the reactions up, but would also damage them. Enzymes make each reaction fast enough to keep the organism alive."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-enzymes",
+          "question": "A student says: \"Cells don't need enzymes. Their reactions would happen anyway, just more slowly.\" Explain why enzymes are needed to keep an organism alive.",
+          "steps": [
+            "Say what enzymes are and what they do to the rate.",
+            "Say what would happen without them, with an example, then link the rate to staying alive."
+          ],
+          "answer": "Enzymes are biological catalysts: they increase the rate of metabolic reactions. Without enzymes, these reactions would be far too slow at the temperature inside the organism. For example, respiration could not release energy as fast as the cells need it. So enzymes make the reactions fast enough to sustain life.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "biological catalysts increase the rate; without them reactions too slow; enzymes give a rate fast enough to sustain life",
+            "requires": [
+              "biological catalysts",
+              [
+                "increase the rate",
+                "speed up"
+              ],
+              "too slow",
+              [
+                "sustain life",
+                "keep the organism alive"
+              ]
+            ],
+            "forbids": [
+              "energy is produced",
+              "produce energy",
+              "enzymes are used up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-enzyme-reused",
+          "prompt": "An enzyme is mixed with its substrate until no substrate is left. More substrate is then added, but no more enzyme, and it is also changed into products. What does this show about the enzyme?",
+          "hint": "Compare what was added the second time with what then reacted.",
+          "options": [
+            {
+              "text": "it was left unchanged by the first reaction",
+              "correct": true
+            },
+            {
+              "text": "it was turned into products in the first reaction",
+              "correct": false
+            },
+            {
+              "text": "it was used up along with the first substrate",
+              "correct": false
+            },
+            {
+              "text": "the new substrate acted as the catalyst",
+              "correct": false
+            }
+          ],
+          "explain": "The second lot reacted with no new enzyme added, so the enzyme was still there and still working. Had it been used up or turned into products, nothing would have happened.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it was left unchanged by the first reaction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "active-site",
+      "heading": "How an enzyme works: the active site",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each enzyme molecule has a small pocket on its surface, the [[active-site|active site]]. The molecule the enzyme acts on is its [[substrate|substrate]]."
+        },
+        {
+          "type": "text",
+          "text": "The active site's shape is [[complementary-shape|complementary]] to the substrate: they fit together like a key in a lock. So the substrate can fit into the active site."
+        },
+        {
+          "type": "text",
+          "text": "In the active site the substrate reacts. It is changed into new molecules, the products, which then leave. The enzyme is unchanged, so its active site is free for the next substrate molecule."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-active-site",
+          "alt": "Three stages of enzyme action. Stage 1: a substrate molecule moves towards an enzyme, which has a pocket labelled active site whose shape matches the substrate. Stage 2: the substrate fits into the active site. Stage 3: the substrate has become two products, which move away; the enzyme is unchanged and its active site is empty again.",
+          "caption": "The substrate fits the active site, reacts, and leaves as products. The enzyme can be used again."
+        },
+        {
+          "type": "text",
+          "text": "Some enzymes break large molecules into smaller ones: [[amylase|amylase]] breaks [[starch|starch]] into simple reducing sugars. Other enzymes join small molecules to build larger ones."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that the active site has the same shape as the substrate. It has a complementary shape: it fits around the substrate, as a lock fits a key."
+        },
+        {
+          "type": "example",
+          "id": "ex-lipase-action",
+          "question": "[[lipase|Lipase]] digests fat molecules into fatty acids and glycerol. Describe how a lipase molecule acts on a fat molecule. Use the terms active site, substrate and products.",
+          "steps": [
+            "Name the substrate, then describe the fit between its shape and the active site.",
+            "Say what the substrate becomes, and what happens to the products and the enzyme."
+          ],
+          "answer": "The fat molecule is the substrate. The active site of lipase has a shape that is complementary to the fat molecule, so the fat fits into the active site. The fat is broken down into the products, fatty acids and glycerol. The products leave the active site. The lipase is not changed, so it can act on another fat molecule.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fat is the substrate; complementary active site; fat fits; broken into fatty acids and glycerol; products leave; enzyme unchanged",
+            "requires": [
+              "fat molecule is the substrate",
+              "complementary",
+              "fits into the active site",
+              "fatty acids and glycerol",
+              "leave the active site",
+              [
+                "not changed",
+                "unchanged"
+              ]
+            ],
+            "forbids": [
+              "same shape as",
+              "lipase is used up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-substrate-glucose",
+          "prompt": "In potato cells, an enzyme joins many glucose molecules together to make starch. What is the substrate of this enzyme?",
+          "hint": "The substrate is whatever goes into the active site at the start of the reaction.",
+          "options": [
+            {
+              "text": "glucose",
+              "correct": true
+            },
+            {
+              "text": "starch",
+              "correct": false
+            },
+            {
+              "text": "the enzyme",
+              "correct": false
+            }
+          ],
+          "explain": "Glucose fits the active site and is changed, so it is the substrate; starch is the product. Picking starch comes from assuming the big molecule is always the substrate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "glucose"
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "While the substrate is held in the active site, enzyme and substrate form an [[enzyme-substrate-complex|enzyme-substrate complex]]. The reaction happens in the complex. Then the products are released, and the unchanged enzyme can form another complex."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Only a molecule with the complementary shape fits the active site and forms a complex. So each enzyme is specific: it catalyses the reaction of one substrate, or of one type of substrate. Amylase digests starch but not protein, because protein molecules don't fit its active site."
+        },
+        {
+          "type": "check",
+          "id": "check-lactose-specific",
+          "level": "Extended",
+          "prompt": "An enzyme breaks down maltose. A student adds lactose to a tube of this enzyme: nothing happens to the lactose. She then adds maltose to the same tube, and it is broken down quickly. What explains the result with lactose?",
+          "hint": "Use the last step of the experiment to rule options out.",
+          "options": [
+            {
+              "text": "lactose does not fit the enzyme's active site",
+              "correct": true
+            },
+            {
+              "text": "lactose changed the shape of the active site",
+              "correct": false
+            },
+            {
+              "text": "the enzyme cannot be used again once it has reacted",
+              "correct": false
+            }
+          ],
+          "explain": "The later maltose is still broken down, so the enzyme still works and its active site is unchanged. Lactose's shape is not complementary to the active site, so no enzyme-substrate complex forms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lactose does not fit the enzyme's active site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "temperature-ph",
+      "heading": "Temperature, pH and denaturation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Enzyme activity is how fast an enzyme turns substrate into products: the rate of the reaction it catalyses. Temperature and [[ph|pH]] both change it."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-temperature-ph",
+          "alt": "Two sketch graphs of rate of reaction for an enzyme. Left, rate against temperature: at low temperature the rate is low but not zero, labelled slow but not denatured. The rate rises gradually to a peak at the optimum temperature, then falls steeply to zero, where the line is labelled denatured. Right, rate against pH: the rate is highest at the optimum pH and falls on both sides, giving a peak.",
+          "caption": "Rate of reaction against temperature (left) and pH (right)."
+        },
+        {
+          "type": "text",
+          "text": "Temperature. At low temperatures enzymes work slowly. As the temperature rises, the rate increases up to the [[optimum|optimum]] temperature, where the enzyme works fastest. For many human enzymes this is close to body temperature, about $37\\ °\\text{C}$."
+        },
+        {
+          "type": "text",
+          "text": "Above the optimum, the rate falls quickly. The heat changes the shape of more and more enzyme molecules, including their active sites, so the substrate no longer fits them and fewer products are made. Once the enzyme is fully [[denaturation|denatured]], no products are made at all."
+        },
+        {
+          "type": "definition",
+          "term": "denatured",
+          "statement": "An enzyme is denatured when its shape, including its active site, has changed permanently, so the substrate no longer fits.",
+          "plain": "Bent out of shape for good, so it can't work."
+        },
+        {
+          "type": "text",
+          "text": "Cooling a denatured enzyme does not bring its shape back. A cold enzyme is only slowed down: warm it to its optimum and it works normally."
+        },
+        {
+          "type": "text",
+          "text": "pH. pH measures how acidic or alkaline a solution is: below 7 is acidic, 7 is neutral and above 7 is alkaline. Each enzyme has its own optimum pH. Many work best near pH 7, but a protease in the stomach works best in acidic conditions."
+        },
+        {
+          "type": "text",
+          "text": "On either side of the optimum pH the rate falls. Far from the optimum, the enzyme is denatured: its active site is bent out of shape and the substrate can't fit."
+        },
+        {
+          "type": "example",
+          "id": "ex-cold-fish",
+          "question": "An enzyme was taken from a fish that lives in cold seas. Its activity rose from $0\\ °\\text{C}$ to a peak at $20\\ °\\text{C}$, then fell to zero at $40\\ °\\text{C}$. Describe how this enzyme's activity changed with temperature, and explain why it was zero at $40\\ °\\text{C}$.",
+          "steps": [
+            "Describe: the trend up to the peak, the optimum with its value, then the trend after it.",
+            "Explain the zero: name what happened to the enzyme, then link shape to fit."
+          ],
+          "answer": "As the temperature increased from $0\\ °\\text{C}$ to $20\\ °\\text{C}$, the activity increased. The optimum temperature was $20\\ °\\text{C}$, where the activity was highest. Above $20\\ °\\text{C}$ the activity decreased, and it was zero at $40\\ °\\text{C}$. At $40\\ °\\text{C}$ the enzyme was denatured. The shape of its active site had changed, so the substrate no longer fitted and no products were made.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "activity rises to an optimum at 20 °C, then falls to zero at 40 °C; denatured, active site shape changed, substrate no longer fits",
+            "requires": [
+              "the activity increased",
+              "optimum temperature",
+              "the activity decreased",
+              "denatured",
+              "shape of its active site had changed",
+              [
+                "no longer fitted",
+                "no longer fits"
+              ]
+            ],
+            "forbids": [
+              "killed",
+              "used up"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-amylase-stomach",
+          "question": "Amylase in saliva works best close to pH 7. When food is swallowed, the amylase goes with it into the stomach, where it soon stops digesting starch. Suggest why.",
+          "steps": [
+            "Say what the pH is like in the stomach, and compare it with amylase's optimum.",
+            "Link the pH to the shape of the active site and the fit of starch."
+          ],
+          "answer": "The stomach contents are acidic, because the stomach makes hydrochloric acid. This pH is far from amylase's optimum pH. The shape of amylase's active site changes, so starch no longer fits into it. The amylase is denatured, so it stops digesting starch.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stomach is acidic, far from amylase's optimum; active site changes shape, starch no longer fits; denatured",
+            "requires": [
+              "acidic",
+              "far from",
+              "active site changes",
+              [
+                "no longer fits",
+                "does not fit"
+              ],
+              "denatured"
+            ],
+            "forbids": [
+              "alkaline",
+              "killed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cold-and-hot-samples",
+          "prompt": "An enzyme's optimum is 40 °C. Sample A is kept at 5 °C for an hour, sample B at 80 °C. Both are then brought to 40 °C and given substrate. What happens?",
+          "hint": "For each sample, decide whether its active site's shape was changed for good.",
+          "options": [
+            {
+              "text": "A works well, B does not work",
+              "correct": true
+            },
+            {
+              "text": "A does not work, B works well",
+              "correct": false
+            },
+            {
+              "text": "neither A nor B works",
+              "correct": false
+            },
+            {
+              "text": "both A and B work well",
+              "correct": false
+            }
+          ],
+          "explain": "Cold only slowed A down, so at 40 °C it works normally. At 80 °C B was denatured, and cooling does not bring its shape back. \"Neither works\" comes from thinking cold damages enzymes too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A works well, B does not work"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stomach-protease-alkali",
+          "prompt": "A stomach protease digests protein quickly at pH 2. Alkali raises the pH to 10 for ten minutes, then acid brings it back to pH 2. The protease no longer digests protein. Which explains this?",
+          "hint": "Use the fact that going back to pH 2 did not bring the activity back.",
+          "options": [
+            {
+              "text": "the alkali changed the shape of its active site",
+              "correct": true
+            },
+            {
+              "text": "the alkali killed the protease molecules",
+              "correct": false
+            },
+            {
+              "text": "the alkali changed its optimum pH to 10",
+              "correct": false
+            },
+            {
+              "text": "the alkali used up the protease molecules",
+              "correct": false
+            }
+          ],
+          "explain": "pH 10 denatured the protease: its active site changed shape for good, so protein no longer fits. Enzymes are molecules, so they can't be killed, and each enzyme's optimum pH is fixed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the alkali changed the shape of its active site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "explaining",
+      "heading": "Explaining the effects: collisions, shape and fit",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Below the optimum, raising the temperature gives the enzyme and substrate molecules more kinetic energy. They move faster and collide more often."
+        },
+        {
+          "type": "text",
+          "text": "So there are more effective collisions each second: collisions in which the substrate enters the active site and an enzyme-substrate complex forms. More complexes form each second, so the rate rises."
+        },
+        {
+          "type": "text",
+          "text": "Above the optimum, the molecules have even more kinetic energy, but the enzyme vibrates so much that its shape changes. The substrate fits the altered active site less well, so fewer effective collisions happen and fewer complexes form. Once the shape has changed for good, the enzyme is denatured."
+        },
+        {
+          "type": "text",
+          "text": "pH works on shape alone. Moving away from the optimum pH alters the active site's shape. The substrate then fits less well, so fewer enzyme-substrate complexes form. A small change can be reversed; a pH far from the optimum denatures the enzyme."
+        },
+        {
+          "type": "example",
+          "id": "ex-bacterial-enzyme",
+          "question": "An enzyme from a soil bacterium has its optimum at $45\\ °\\text{C}$. Explain why its rate of reaction is higher at $30\\ °\\text{C}$ than at $15\\ °\\text{C}$, and why the rate is zero at $65\\ °\\text{C}$.",
+          "steps": [
+            "Below the optimum: kinetic energy, then collisions, then effective collisions and complexes.",
+            "Far above the optimum: shape, then fit, then denaturation."
+          ],
+          "answer": "At $30\\ °\\text{C}$ the enzyme and substrate molecules have more kinetic energy than at $15\\ °\\text{C}$. They move faster and collide more often. So there are more effective collisions, and more enzyme-substrate complexes form each second, so the rate is higher. At $65\\ °\\text{C}$, far above the optimum, the shape of the enzyme changes, including the shape of its active site. The substrate no longer fits, so no enzyme-substrate complexes can form. The enzyme is denatured, so the rate is zero.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "30 °C: more kinetic energy, more frequent and more effective collisions, more complexes; 65 °C: active site shape changed, no fit, denatured",
+            "requires": [
+              "more kinetic energy",
+              [
+                "collide more often",
+                "more frequent collisions"
+              ],
+              "more effective collisions",
+              "enzyme-substrate complexes",
+              "shape of its active site",
+              [
+                "no longer fits",
+                "does not fit"
+              ],
+              "denatured"
+            ],
+            "forbids": [
+              "less kinetic energy",
+              "fewer collisions",
+              "killed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-effective-collisions",
+          "prompt": "An enzyme's optimum is 40 °C. Which change gives more effective collisions each second, so more enzyme-substrate complexes form?",
+          "hint": "For each change, ask two things: do the molecules collide more often, and does the active site keep its shape?",
+          "options": [
+            {
+              "text": "warming it from 20 °C to 30 °C",
+              "correct": true
+            },
+            {
+              "text": "warming it from 40 °C to 50 °C",
+              "correct": false
+            },
+            {
+              "text": "cooling it from 30 °C to 20 °C",
+              "correct": false
+            },
+            {
+              "text": "moving the pH away from its optimum",
+              "correct": false
+            }
+          ],
+          "explain": "From 20 °C to 30 °C the molecules gain kinetic energy and collide more often, and the active sites keep their shape, so more collisions are effective. From 40 °C to 50 °C they collide even more often, but the active sites change shape, so fewer collisions are effective. Cooling lowers kinetic energy; a pH change alters the active site.",
+          "verify": {
+            "kind": "choice",
+            "truth": "warming it from 20 °C to 30 °C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ph-small-change",
+          "prompt": "An enzyme's optimum pH is 8. At pH 6.5 its rate is lower, but when the pH is put back to 8 the rate returns to its maximum. Which explains the lower rate at pH 6.5?",
+          "hint": "Use what happened when the pH was put back to 8 to judge whether the change lasted.",
+          "options": [
+            {
+              "text": "the active site changed shape reversibly, so the substrate fitted less well",
+              "correct": true
+            },
+            {
+              "text": "the active site changed shape permanently, so the substrate could no longer fit",
+              "correct": false
+            },
+            {
+              "text": "the molecules had less kinetic energy, so they collided less often",
+              "correct": false
+            }
+          ],
+          "explain": "The rate came back, so the change was reversible and the enzyme was not denatured: its active site's shape altered slightly and fewer complexes formed. A permanent change would have kept the rate low at pH 8. Kinetic energy depends on temperature, which did not change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the active site changed shape reversibly, so the substrate fitted less well"
+          }
+        }
+      ]
+    },
+    {
+      "id": "investigating",
+      "heading": "Investigating temperature and pH",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A common method uses [[amylase|amylase]] and starch. 1. Stand a tube of starch solution and a tube of amylase solution in a water bath at the test temperature for a few minutes."
+        },
+        {
+          "type": "text",
+          "text": "2. Put drops of iodine solution in the dips of a spotting tile. Mix the amylase and starch, and start a stopwatch."
+        },
+        {
+          "type": "text",
+          "text": "3. Every 30 seconds, add a drop of the mixture to fresh iodine. While starch is left, the iodine turns blue-black (the [[iodine-test|iodine test]]). When it stays orange-brown, all the starch has been digested: record the time."
+        },
+        {
+          "type": "text",
+          "text": "Repeat at other temperatures, such as $20$, $30$, $40$, $50$ and $60\\ °\\text{C}$. The shorter the time, the faster the rate. Expect the shortest time near the optimum, and no digestion once the amylase is denatured."
+        },
+        {
+          "type": "text",
+          "text": "The [[independent-variable|independent variable]] is temperature. The [[dependent-variable|dependent variable]] is the time for the starch to disappear. [[control-variable|Control variables]], kept the same, include the volumes and concentrations of starch and amylase, and the pH (add a buffer solution)."
+        },
+        {
+          "type": "text",
+          "text": "A [[control-experiment|control]] uses amylase that has been boiled and cooled. Do each temperature three times and find the [[mean|mean]], leaving out any [[anomalous-result|anomalous result]]."
+        },
+        {
+          "type": "text",
+          "text": "For pH, keep the temperature the same with a water bath and use buffer solutions of different pH. Some enzyme reactions release a gas: catalase breaks down hydrogen peroxide, releasing oxygen. Then rate = volume of gas ÷ time, in cm³/min."
+        },
+        {
+          "type": "example",
+          "id": "ex-yeast-oxygen-rate",
+          "question": "Yeast contains catalase. A student adds yeast suspension to hydrogen peroxide solution at pH 6 and collects the oxygen in a gas syringe. In three repeats, the volumes collected in 2.5 minutes are $24.5$, $26.0$ and $15.5\\ \\text{cm}^3$. Calculate the mean rate of oxygen production in cm³/min, leaving out the anomalous result.",
+          "steps": [
+            "$15.5\\ \\text{cm}^3$ is far below the other two, so it is the anomalous result. Leave it out.",
+            "Mean volume $= \\dfrac{24.5 + 26.0}{2} = 25.25\\ \\text{cm}^3$.",
+            "Rate $=$ volume ÷ time $= \\dfrac{25.25}{2.5} = 10.1\\ \\text{cm}^3\\text{/min}$.",
+            "Check: keeping $15.5$ in would give a mean of $22.0\\ \\text{cm}^3$ and a rate of $8.8\\ \\text{cm}^3\\text{/min}$, dragged down by one faulty repeat."
+          ],
+          "answer": "$\\text{mean rate} = 10.1\\ \\text{cm}^3\\text{/min}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "avg([24.5,26.0])/2.5",
+            "unit": "cm^3 /min"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-water-bath-control",
+          "question": "In the amylase and iodine method, explain why (a) the starch and amylase are kept in the water bath separately before mixing, and (b) a tube with boiled amylase is also set up.",
+          "steps": [
+            "(a) Think about the temperature of each solution at the moment the reaction starts.",
+            "(b) Say what boiling does to amylase, what the iodine shows in that tube, and what that proves."
+          ],
+          "answer": "(a) Both solutions reach the temperature of the water bath, so the reaction happens at the temperature being tested from the start. (b) Boiling denatures the amylase. This tube is a control: its iodine stays blue-black. It shows that the starch is broken down by the active amylase, not by anything else.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) solutions reach the bath temperature so the reaction runs at the tested temperature; (b) boiled amylase is denatured, control, iodine stays blue-black, shows active amylase digests starch",
+            "requires": [
+              "reach the temperature of the water bath",
+              "temperature being tested",
+              "denatures",
+              "control",
+              "stays blue-black",
+              "active amylase"
+            ],
+            "forbids": [
+              "kills the amylase",
+              "turns orange-brown in the boiled"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fungal-amylase-table",
+          "prompt": "A student times how long a fungal amylase takes to digest all the starch at five temperatures: 15 °C, 11.5 min; 30 °C, 5.0 min; 45 °C, 3.5 min; 60 °C, 9.0 min; 75 °C, starch still present after 20 min. Which conclusion is correct?",
+          "hint": "Turn each time into how fast the starch was digested before you compare temperatures.",
+          "options": [
+            {
+              "text": "rate highest at 45 °C; amylase denatured at 75 °C",
+              "correct": true
+            },
+            {
+              "text": "rate highest at 45 °C; amylase killed at 75 °C",
+              "correct": false
+            },
+            {
+              "text": "rate highest at 15 °C; amylase denatured at 75 °C",
+              "correct": false
+            },
+            {
+              "text": "rate highest at 15 °C; amylase killed at 75 °C",
+              "correct": false
+            }
+          ],
+          "explain": "The shortest time, 3.5 min at 45 °C, means the fastest rate. Picking 15 °C reads the longest time as the most activity. At 75 °C starch was still there after 20 min, far longer than any other time, so the amylase was denatured: it is a molecule, so it cannot be killed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rate highest at 45 °C; amylase denatured at 75 °C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-syringe-rate",
+          "prompt": "A gas syringe collecting oxygen from catalase in blended celery reads $4.0\\ \\text{cm}^3$ when the stopwatch starts, and $31.0\\ \\text{cm}^3$ after 3 minutes. Calculate the rate of oxygen production in cm³/min, to 1 decimal place.",
+          "hint": "Use rate = volume of gas collected ÷ time taken.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "Volume collected $= 31.0 - 4.0 = 27.0\\ \\text{cm}^3$, so rate $= 27.0 \\div 3 = 9.0\\ \\text{cm}^3\\text{/min}$. Dividing the final reading by 3 gives $10.3$, which counts gas that was in the syringe before timing began.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(31.0-4.0)/3",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-optimum-precision",
+          "prompt": "Amylase digests starch fastest at 40 °C out of 20, 30, 40, 50 and 60 °C. How should the student find the optimum temperature more precisely?",
+          "hint": "Work out the range the optimum must lie in, then look at how far apart the tested temperatures are.",
+          "options": [
+            {
+              "text": "test temperatures every 2 °C from 30 °C to 50 °C",
+              "correct": true
+            },
+            {
+              "text": "repeat each temperature three times and find the means",
+              "correct": false
+            },
+            {
+              "text": "test temperatures every 10 °C from 60 °C to 100 °C",
+              "correct": false
+            },
+            {
+              "text": "use twice the volume of amylase at each temperature",
+              "correct": false
+            }
+          ],
+          "explain": "The optimum lies between 30 °C and 50 °C, so smaller steps there pin it down. Repeats make results more reliable, but the steps stay 10 °C apart.",
+          "verify": {
+            "kind": "choice",
+            "truth": "test temperatures every 2 °C from 30 °C to 50 °C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A catalyst speeds up a chemical reaction and is left unchanged at the end. Enzymes are biological catalysts, made of protein, that catalyse all metabolic reactions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Without enzymes, metabolic reactions at the temperatures inside organisms would be too slow to keep them alive.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An enzyme's active site has a shape complementary to its substrate. The substrate fits, is changed into products, and the products leave; the enzyme is unchanged and can be used again.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Each enzyme works fastest at its optimum temperature and its own optimum pH. Below the optimum temperature it works more slowly but is not denatured.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A temperature well above the optimum, or a pH far from the optimum, denatures an enzyme: its active site changes shape permanently, so the substrate no longer fits. Enzymes are denatured, not killed.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The substrate binds to the active site to form an enzyme-substrate complex. Each enzyme is specific: only a substrate with the complementary shape fits its active site.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "As temperature rises towards the optimum, molecules gain kinetic energy and collide more often, so more effective collisions form enzyme-substrate complexes. Above the optimum, or away from the optimum pH, the active site's shape changes, the substrate fits less well, and the enzyme can be denatured.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a high temperature \"kills\" an enzyme. Enzymes are molecules, not living things: they are denatured, meaning the active site's shape is changed permanently and the substrate can't fit.",
+    "Thinking a cold enzyme is damaged. A low temperature only slows an enzyme down; warmed back to its optimum, it works normally.",
+    "Defining a catalyst as something that \"speeds up a reaction\" and stopping there. Add that it is not changed or used up by the reaction.",
+    "In a temperature investigation, naming temperature when asked for a variable kept the same. Give one you control, such as the volume of enzyme or the pH.",
+    "Extended: saying that above the optimum the molecules slow down or collide less. They have even more kinetic energy; the rate falls because the active site changes shape, so fewer enzyme-substrate complexes form."
+  ],
+  "examTips": [
+    "\"Describe\" a rate graph: how the rate changes as temperature rises, the optimum read from the graph, then the change above it, quoting figures with units.",
+    "\"Explain\" a fall in activity above the optimum temperature, or far from the optimum pH, as a chain of links: the active site changes shape, the substrate no longer fits, the enzyme is denatured. Each link usually earns a mark, so \"the enzyme is denatured\" alone scores little.",
+    "Extended: below the optimum, write about kinetic energy, effective collisions and enzyme-substrate complexes; above it, about the shape of the active site, fit and denaturation.",
+    "In a Paper 5 or 6 method, state what you change, what you measure and how, and two variables you keep the same and how (a buffer for pH in a temperature investigation, a water bath for temperature in a pH investigation)."
+  ],
+  "readingMinutes": 32
+}

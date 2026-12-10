@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-biology-0610-2026",
+  "item": "3.3",
+  "slug": "active-transport",
+  "title": "Active transport",
+  "level": "Core",
+  "topic": 3,
+  "summary": "[[active-transport|Active transport]] moves particles across a [[cell-membrane|cell membrane]] the opposite way to diffusion: from where there are fewer of them to where there are more. That takes energy, which the cell releases by [[respiration|respiration]]. It lets cells collect substances they need even when those substances are scarce outside.",
+  "goals": [
+    {
+      "text": "Describe active transport as particles moving across a cell membrane against a [[concentration-gradient|concentration gradient]], powered by energy that respiration releases, and tell it apart from diffusion.",
+      "bullets": [
+        "3.3-1"
+      ]
+    },
+    {
+      "text": "Use results, such as uptake with and without oxygen, to decide whether a substance enters cells by active transport.",
+      "bullets": [
+        "3.3-1"
+      ]
+    },
+    {
+      "text": "State that protein carriers in the membrane move the molecules or ions during active transport.",
+      "bullets": [
+        "3.3-3"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain why active transport matters to organisms, including how roots take in mineral ions from soil water.",
+      "bullets": [
+        "3.3-2"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.1",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is active transport",
+    "active transport vs diffusion",
+    "active transport definition biology",
+    "how do root hairs absorb mineral ions",
+    "carrier proteins in active transport",
+    "why does active transport need respiration"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-diffusion-direction",
+      "prompt": "A cell sits in fluid that has a higher glucose concentration than its cytoplasm. Which way is the net movement of glucose by diffusion?",
+      "hint": "Find where the glucose is more concentrated, then follow the gradient.",
+      "options": [
+        {
+          "text": "into the cell",
+          "correct": true
+        },
+        {
+          "text": "out of the cell",
+          "correct": false
+        },
+        {
+          "text": "no net movement either way",
+          "correct": false
+        }
+      ],
+      "explain": "Diffusion is a net movement down the concentration gradient, from the fluid (higher) into the cell (lower). Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "into the cell"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-respiration-meaning",
+      "prompt": "Which description of respiration is correct?",
+      "hint": "Think about where respiration happens and what it does.",
+      "options": [
+        {
+          "text": "reactions in cells that release energy from nutrient molecules",
+          "correct": true
+        },
+        {
+          "text": "reactions in cells that make energy out of glucose",
+          "correct": false
+        },
+        {
+          "text": "the movement of air into and out of the lungs",
+          "correct": false
+        }
+      ],
+      "explain": "Respiration is a set of chemical reactions in cells that releases energy; energy is never made. Moving air in and out of the lungs is breathing. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "reactions in cells that release energy from nutrient molecules"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "against-gradient",
+      "heading": "Moving particles against the gradient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:3.1}} you saw that [[diffusion|diffusion]] carries particles down a [[concentration-gradient|concentration gradient]], from where they are more concentrated to where they are less concentrated. It needs no energy from the cell."
+        },
+        {
+          "type": "text",
+          "text": "But a cell often needs a substance that is already more concentrated inside it than outside. Diffusion can't bring that substance in: its net movement would be outwards. The cell has to move the particles the other way."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-diffusion-vs-active",
+          "alt": "Two panels side by side, each showing particles on either side of a cell membrane, with the outside of the cell on the left and the inside on the right. Left panel, diffusion: many particles outside and few inside; an arrow crosses the membrane into the cell, down the concentration gradient, with no energy from respiration needed. Right panel, active transport: few particles outside and many inside; an arrow crosses the membrane into the cell, against the concentration gradient; the cell uses energy from respiration.",
+          "caption": "Both arrows point into the cell. What differs is the gradient: diffusion goes down it, active transport goes against it."
+        },
+        {
+          "type": "definition",
+          "term": "active transport",
+          "statement": "The movement of particles from where they are at a lower concentration to where they are at a higher concentration (against a concentration gradient), across a cell membrane, with the energy released by respiration.",
+          "plain": "The cell spends energy to move particles from where there are few of them to where there are many."
+        },
+        {
+          "type": "text",
+          "text": "Moving particles against a gradient takes energy. The cell releases it by [[respiration|respiration]], mostly aerobic respiration in its mitochondria, and uses it to move particles across the [[cell-membrane|cell membrane]]."
+        },
+        {
+          "type": "text",
+          "text": "So active transport happens only in living cells that are respiring. Anything that cuts respiration cuts active transport too: a shortage of oxygen, a poison that stops respiration, or killing the cells."
+        },
+        {
+          "type": "text",
+          "text": "1. Direction: diffusion goes down a concentration gradient; active transport goes against it."
+        },
+        {
+          "type": "text",
+          "text": "2. Energy: diffusion uses the kinetic energy of the moving particles; active transport uses energy released by respiration."
+        },
+        {
+          "type": "text",
+          "text": "3. Cells: diffusion still happens if the cells are dead; active transport needs living, respiring cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-alga-potassium",
+          "question": "The cell sap of a freshwater alga holds potassium ions at about 1000 times their concentration in the pond water around it. The cells go on taking in potassium ions. Name the process and explain why it can't be diffusion.",
+          "steps": [
+            "Compare the concentrations: the potassium ions are more concentrated inside the cells than outside.",
+            "So moving them in means going against their concentration gradient, which diffusion can't do.",
+            "Moving particles against a gradient needs energy, so say where the cells get it."
+          ],
+          "answer": "The process is active transport. The potassium ions are at a lower concentration in the pond water and a higher concentration in the cell. So they move into the cell against their concentration gradient. Diffusion only gives a net movement down a gradient, so by diffusion the ions would move out of the cell. Active transport uses energy released by respiration in the alga's cells to move the ions in across the cell membrane.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "active transport; lower concentration outside, higher inside; against the gradient; diffusion is only down a gradient so would move ions out; energy from respiration; across the cell membrane",
+            "requires": [
+              "active transport",
+              "lower concentration in the pond water",
+              "higher concentration in the cell",
+              "against their concentration gradient",
+              "down a gradient",
+              "move out of the cell",
+              "energy released by respiration",
+              "cell membrane"
+            ],
+            "forbids": [
+              "energy is produced",
+              "by osmosis",
+              "energy from photosynthesis",
+              "down their concentration gradient into the cell"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gill-chloride",
+          "prompt": "Sea water has a higher concentration of chloride ions than a sea fish's blood. Special cells in the fish's gills move chloride ions out of the blood into the sea water. Which process moves them, and what does it use?",
+          "hint": "Decide first whether the ions move down or against their concentration gradient.",
+          "options": [
+            {
+              "text": "active transport, using energy from respiration",
+              "correct": true
+            },
+            {
+              "text": "diffusion, using the ions' own kinetic energy",
+              "correct": false
+            },
+            {
+              "text": "diffusion, using energy from respiration",
+              "correct": false
+            },
+            {
+              "text": "osmosis, through a partially permeable membrane",
+              "correct": false
+            }
+          ],
+          "explain": "The ions go from the blood, where they are less concentrated, into sea water, where they are more concentrated: against the gradient. Only active transport can do that, using energy from respiration. Diffusion would carry chloride into the blood, and osmosis moves water, not ions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "active transport, using energy from respiration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "heading": "Spotting active transport in results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 3/4 questions often give results for a substance taken up by cells and ask how it got in. Look for two clues."
+        },
+        {
+          "type": "text",
+          "text": "1. Direction: the substance keeps entering after its concentration inside is higher than outside. Net diffusion stops once the two concentrations are equal; active transport doesn't."
+        },
+        {
+          "type": "text",
+          "text": "2. Energy: uptake falls sharply when the cells can't respire normally, for example when they have been killed by boiling."
+        },
+        {
+          "type": "check",
+          "id": "check-two-ions-table",
+          "prompt": "Cells were put in a solution holding ions X and Y, each at 5 units. The outside concentrations stayed at 5 units. Inside the cells, at 0, 1, 2 and 3 hours, X was 0, 4, 8 and 12 units, and Y was 0, 3, 5 and 5 units. Which ion entered by active transport, and why?",
+          "hint": "At each hour, compare each ion's inside value with the outside value.",
+          "options": [
+            {
+              "text": "X, as it kept entering after passing the outside level",
+              "correct": true
+            },
+            {
+              "text": "Y, as it stopped entering once inside and outside were equal",
+              "correct": false
+            },
+            {
+              "text": "X, as it entered the cells faster than Y did",
+              "correct": false
+            },
+            {
+              "text": "both, as both moved into the cells from the solution",
+              "correct": false
+            }
+          ],
+          "explain": "X rose to 8 and then 12 units inside while the outside stayed at 5, so it kept entering against its gradient: active transport. Y levelled off at 5, equal to the outside, as diffusion does. X was faster too, but speed isn't the evidence; direction is.",
+          "verify": {
+            "kind": "choice",
+            "truth": "X, as it kept entering after passing the outside level"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Discs of carrot were kept in two flasks of a solution of phosphate ions at 25 °C. Air was bubbled through one flask and nitrogen through the other. After 3 hours, the discs with air had taken up 46 units of phosphate ions and the discs with nitrogen 9 units."
+        },
+        {
+          "type": "example",
+          "id": "ex-carrot-percent",
+          "question": "Calculate the percentage decrease in phosphate uptake when nitrogen replaced air. Give your answer to 1 decimal place.",
+          "steps": [
+            "Change in uptake $= 46 - 9 = 37$ units.",
+            "Divide by the starting value, the uptake with air: $\\frac{37}{46} \\times 100 = 80.43\\ldots$",
+            "To 1 decimal place: $80.4\\%$. (Working out $\\frac{9}{46} \\times 100 = 19.6\\%$ gives the uptake that is left, not the decrease.)"
+          ],
+          "answer": "$\\text{percentage decrease} \\approx 80.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(46-9)/46*100",
+            "dp": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carrot-nitrogen",
+          "prompt": "In the carrot experiment, why did the discs take up so much less phosphate with nitrogen than with air?",
+          "hint": "Work out what bubbling air supplies that bubbling nitrogen doesn't, then what the cells use it for.",
+          "options": [
+            {
+              "text": "less aerobic respiration, so less energy for active transport",
+              "correct": true
+            },
+            {
+              "text": "less photosynthesis, so less energy for active transport",
+              "correct": false
+            },
+            {
+              "text": "less oxygen, so slower diffusion of the ions into the discs",
+              "correct": false
+            },
+            {
+              "text": "less kinetic energy, so slower diffusion of the ions into the discs",
+              "correct": false
+            }
+          ],
+          "explain": "Bubbling nitrogen leaves almost no oxygen, so the cells carry out much less aerobic respiration and release less energy for active transport. Carrot is a root with no chloroplasts, so photosynthesis was never the energy source. Diffusion doesn't use oxygen, and the temperature was the same in both flasks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "less aerobic respiration, so less energy for active transport"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-3-uptake-graph",
+          "alt": "Line graph of the concentration of ions inside root cells, in arbitrary units from 0 to 16, against time from 0 to 80 minutes. Small squares are 2 minutes across and 0.5 units up. A dashed horizontal line at 4 units shows the concentration outside the cells, which stays the same. A dotted vertical line at 40 minutes is labelled chemical added. Plotted points for inside the cells, joined by ruled straight lines: 0 min, 0; 10, 4.5; 20, 8; 30, 11; 40, 14; 50, 12.5; 60, 11.5; 70, 10.5; 80, 10. The inside line crosses the outside line at about 9 minutes, rises to 14 units at 40 minutes, then falls.",
+          "caption": "Ions inside root cells kept in a solution of the ions; a chemical that stops respiration was added at 40 minutes."
+        },
+        {
+          "type": "check",
+          "id": "check-uptake-graph",
+          "prompt": "Use the graph. Which describes how the ions moved between 20 and 40 minutes, and after 40 minutes?",
+          "hint": "In each time period, compare the inside line with the outside line, then see whether the inside value rises or falls.",
+          "options": [
+            {
+              "text": "20–40 min: in, against the gradient; after 40 min: out, down the gradient",
+              "correct": true
+            },
+            {
+              "text": "20–40 min: in, down the gradient; after 40 min: out, against the gradient",
+              "correct": false
+            },
+            {
+              "text": "20–40 min: in, against the gradient; after 40 min: out, against the gradient",
+              "correct": false
+            },
+            {
+              "text": "20–40 min: in, down the gradient; after 40 min: out, down the gradient",
+              "correct": false
+            }
+          ],
+          "explain": "From 20 to 40 min the inside value (8 to 14 units) is above the outside 4 units and still rising: active transport. The chemical stops respiration, so no energy is released for it, and the ions diffuse out, down their gradient. \"In, down the gradient\" fits only the first 9 or so minutes, while the inside was below 4 units.",
+          "verify": {
+            "kind": "choice",
+            "truth": "20–40 min: in, against the gradient; after 40 min: out, down the gradient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carriers-importance",
+      "heading": "Protein carriers and why active transport matters",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Protein carriers in the cell membrane do the moving. A carrier picks up a molecule or ion on one side of the membrane and, using energy from respiration, moves it across to the other side."
+        },
+        {
+          "type": "text",
+          "text": "Both are needed. Without its carrier, a particle can't be moved across, however much energy the cell has. Without energy, the carriers stop."
+        },
+        {
+          "type": "text",
+          "text": "Active transport lets a cell take in a substance it needs even when the substance is scarce outside, and keep it at a high concentration inside. Diffusion alone would carry the substance back out, down its gradient."
+        },
+        {
+          "type": "text",
+          "text": "[[root-hair-cell|Root hair cells]] are the key example. Mineral ions such as nitrate and magnesium are usually at a lower concentration in the soil water than in the cell. Protein carriers in the root hair's membrane move them in by active transport."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-root-hair-ions",
+          "alt": "A root hair cell with its long hair reaching left into the soil between soil particles. The soil water holds a few mineral ions; the cell holds many. The cell has a cell wall with the cell membrane just inside it, a nucleus, a large vacuole and mitochondria. Protein carriers sit in the cell membrane of the hair, and arrows show mineral ions passing through the carriers from the soil water into the cell.",
+          "caption": "Carriers in the membrane move mineral ions into the root hair cell against their gradient, using energy released by respiration in the mitochondria."
+        },
+        {
+          "type": "text",
+          "text": "Root hair cells contain many mitochondria, which release the energy for this by aerobic respiration. The long hair gives a large surface area of membrane, with room for many carriers."
+        },
+        {
+          "type": "text",
+          "text": "The ions taken in make the cell sap more concentrated. This lowers its [[water-potential|water potential]], so water follows from the soil by [[osmosis|osmosis]] (see {{lesson:3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Cells lining the small intestine use active transport in the same way to absorb glucose, so glucose is still absorbed when less of it is left in the gut than in the cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-root-hair-magnesium",
+          "question": "Soil water around a root hair cell contains magnesium ions at a lower concentration than in the cell. Explain how the root hair cell absorbs magnesium ions, and suggest why it contains many mitochondria.",
+          "steps": [
+            "Name the process from the direction: lower concentration outside, higher inside.",
+            "Say what in the membrane moves the ions and what it needs.",
+            "Link the mitochondria to the energy."
+          ],
+          "answer": "The root hair cell takes in magnesium ions by active transport. The ions move from a lower concentration in the soil water to a higher concentration in the cell, against their concentration gradient. Protein carriers in the cell membrane move the ions across. This needs energy released by respiration. Aerobic respiration happens in mitochondria, so many mitochondria release enough energy for the carriers to keep taking ions in.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "active transport; from lower concentration in soil water to higher in cell, against the gradient; protein carriers in the cell membrane; energy from respiration; mitochondria are the site of aerobic respiration, releasing the energy",
+            "requires": [
+              "active transport",
+              "lower concentration in the soil water",
+              "higher concentration in the cell",
+              "against their concentration gradient",
+              "protein carriers",
+              "cell membrane",
+              "energy released by respiration",
+              "aerobic respiration",
+              "mitochondria"
+            ],
+            "forbids": [
+              "by osmosis",
+              "by diffusion",
+              "energy is produced",
+              "down their concentration gradient"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-blocked-carrier",
+          "prompt": "A chemical binds to the protein carriers for nitrate ions in a root hair cell's membrane, so they stop working. The cell keeps respiring normally, and the soil water has less nitrate than the cell. What happens to nitrate uptake?",
+          "hint": "List what active transport needs, then check which of these the chemical removes.",
+          "options": [
+            {
+              "text": "it stops, as the carriers are what move the ions",
+              "correct": true
+            },
+            {
+              "text": "it goes on, as respiration still releases energy",
+              "correct": false
+            },
+            {
+              "text": "the ions now enter the cell by diffusion instead",
+              "correct": false
+            },
+            {
+              "text": "the ions now enter with water by osmosis instead",
+              "correct": false
+            }
+          ],
+          "explain": "Active transport needs the carriers and energy from respiration. With the carriers blocked, energy alone can't move the ions, so uptake stops. Diffusion would carry nitrate out of the cell, because the soil water is more dilute, and osmosis moves only water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stops, as the carriers are what move the ions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Active transport: particles moving across a cell membrane against a concentration gradient (from lower to higher concentration), using energy released by respiration.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diffusion goes down a concentration gradient using the particles' own kinetic energy; active transport goes against it using energy from respiration, so it happens only in living, respiring cells.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Evidence for active transport: a substance keeps entering cells after its concentration inside is higher than outside, and uptake falls when respiration is reduced (less oxygen, a poison, or dead cells).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Protein carriers in the cell membrane move molecules or ions across it during active transport; both the carriers and energy from respiration are needed.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Root hair cells take in mineral ions such as nitrate and magnesium by active transport when the soil water holds them at a lower concentration than the cell; their many mitochondria release the energy by aerobic respiration.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying active transport moves particles down a concentration gradient. It moves them against it, from a lower to a higher concentration; down the gradient is diffusion.",
+    "Leaving out the particles or the membrane in a description. Say that particles move across a cell membrane, not just that substances go into cells.",
+    "Writing that respiration makes or produces energy, or calling it breathing. Respiration is a set of reactions in cells that releases energy; breathing only moves air.",
+    "Saying the energy comes from photosynthesis or light. It comes from respiration, which root cells and animal cells carry out in the dark too.",
+    "Extended: describing the direction and the energy but forgetting the protein carriers. A full answer says that carriers in the membrane move the particles.",
+    "Extended: saying root hair cells take in mineral ions by osmosis. Osmosis moves only water; when the soil water is more dilute than the cell, the ions enter by active transport and water follows by osmosis."
+  ],
+  "examTips": [
+    "\"Describe\" active transport: give all four parts: particles, moving across a cell membrane, against the concentration gradient (lower to higher concentration), using energy from respiration.",
+    "\"Explain\" uptake results by linking each step: less oxygen, so less aerobic respiration, so less energy released, so less active transport. Quote the values you are comparing.",
+    "Extended: for \"explain the importance\" of active transport in roots, say what would happen without it: the ions are scarcer in the soil water, so diffusion would move them out of the root hair cell, not in."
+  ],
+  "readingMinutes": 19
+}
