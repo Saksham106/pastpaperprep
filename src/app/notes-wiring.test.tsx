@@ -222,7 +222,8 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     expect(find(PastPaperPaperPage({ view: view("ib-hl") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Calculus");
     expect(find(PastPaperPaperPage({ view: view("igcse") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Number.href", "/revision-notes/igcse-maths-0580/number");
     expect(find(PastPaperPaperPage({ view: view("igcse-additional") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Calculus.href", "/revision-notes/igcse-additional-maths-0606/calculus");
-    expect(find(PastPaperPaperPage({ view: view("igcse-economics-0455") }), PaperWorkspace)[0].props.notesLinks).toBeUndefined();
+    // A bank with no notes course (A Level) gets none, even under the preview flag.
+    expect(find(PastPaperPaperPage({ view: view("a-level-maths-9709") }), PaperWorkspace)[0].props.notesLinks).toBeUndefined();
   });
 
   it("the 0580 bank links its questions to 0580 lessons by official code, gated by the 0580 course alone", async () => {

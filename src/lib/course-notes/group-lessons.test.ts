@@ -148,8 +148,8 @@ describe("surface lookups follow visibility", () => {
     // The preview flag shows every course: igcse links go to 0580 lessons only.
     expect(Object.values(notesLinksForBank("igcse") ?? {}).every((link) => link.href.startsWith("/revision-notes/igcse-maths-0580/"))).toBe(true);
     expect(Object.values(notesLinksForBank("igcse-additional") ?? {}).every((link) => link.href.startsWith("/revision-notes/igcse-additional-maths-0606/"))).toBe(true);
-    expect(notesLinksForBank("igcse-economics-0455")).toBeUndefined();
-    expect(notesTopicLinksForBank("igcse-economics-0455")).toBeUndefined();
+    expect(notesLinksForBank("a-level-maths-9709")).toBeUndefined();
+    expect(notesTopicLinksForBank("a-level-maths-9709")).toBeUndefined();
   });
   it("0580 links follow the 0580 course's visibility alone: keyed by official code, Core and Extended", () => {
     vi.stubEnv("NOTES_PREVIEW", "");
