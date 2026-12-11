@@ -5,7 +5,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import katex from "katex";
 
-const MARK_CODE = /^(\(?(M|A|R|B|N|SC|AG|E|C|P|S|G|L)\d*\)?( ?\(?dep\)?)?|✓)$/;
+// CBSE schemes award value points: "½", "1", "1½", "2" … (SPEC 11g). Only CBSE banks may use them.
+const MARK_CODE = /^(\(?(M|A|R|B|N|SC|AG|E|C|P|S|G|L)\d*\)?( ?\(?dep\)?)?|✓|[1-9]\d?½?|½)$/;
+const VALUE_CODE = /^([1-9]\d?)?(½)?$/;
+const CBSE = /^cbse-/;
 const SCIENCE = /^(igcse-(biology|chemistry|physics|coordinated-sciences)-|ib-(biology|chemistry|physics)-)/;
 // Cambridge papers number some sub-subparts, "(c)(ii) 1." and "2.", each with its own printed marks: label "c(ii)1";
 // others letter them, "(b)(ii)(a)" and "(b)": label "b(ii)(a)". Older papers number parts with bare numerals, "(i)" and "(ii)", sometimes lettered below, "(ii)(a)": labels "ii", "ii(a)".
@@ -22,6 +25,8 @@ export function codeTotals(codes, { science = false } = {}) {
   let ticks = 0;
   for (const code of codes) {
     if (code === "✓") { ticks += 1; continue; }
+    const value = code ? VALUE_CODE.exec(code) : null;
+    if (value) { coded += Number(value[1] ?? 0) + (value[2] ? 0.5 : 0); continue; }
     const m = /^\(?(AG|SC|M|A|R|B|N|E|C|P|S|G|L)(\d*)/.exec(code);
     if (!m || m[1] === "AG" || m[1] === "SC") continue;
     coded += m[1] === "M" && points ? 1 : m[2] === "" ? 1 : Number(m[2]);
@@ -58,14 +63,22 @@ export function validateExplanation(doc, expected = {}) {
   if (!Array.isArray(doc.parts) || doc.parts.length === 0) return [...errors, "parts must be a non-empty array"];
 
   let sum = 0;
-  const labels = new Set();
+  const labels = new Map();
   doc.parts.forEach((part, i) => {
     const at = `parts[${i}]${part?.label ? ` (${part.label})` : ""}`;
     if (typeof part.label !== "string" || !LABEL.test(part.label)) errors.push(`${at}: bad label "${part.label}"`);
-    if (labels.has(part.label)) errors.push(`${at}: duplicate label`);
-    labels.add(part.label);
+    if (part.or !== undefined && part.or !== true) errors.push(`${at}: or may only be true`);
+    if (part.or === true) {
+      // An internal choice (SPEC 11g): an alternative to the latest earlier part with this label, worth the same marks.
+      if (!labels.has(part.label)) errors.push(`${at}: an OR alternative must follow the part it replaces`);
+      else if (labels.get(part.label) !== part.marks) errors.push(`${at}: an OR alternative must carry the same marks as the part it replaces`);
+      if (part.withdrawn !== undefined) errors.push(`${at}: an OR alternative cannot be withdrawn`);
+    } else {
+      if (labels.has(part.label)) errors.push(`${at}: duplicate label`);
+      labels.set(part.label, part.marks);
+    }
     if (!Number.isInteger(part.marks) || part.marks < 0) errors.push(`${at}: marks must be a non-negative integer`);
-    else sum += part.marks;
+    else if (part.or !== true) sum += part.marks;
     for (const key of ["approach", "answer"]) {
       if (typeof part[key] !== "string" || !part[key].trim()) errors.push(`${at}: ${key} required`);
       else errors.push(...renderErrors(part[key], `${at}.${key}`));
@@ -94,7 +107,10 @@ export function validateExplanation(doc, expected = {}) {
       }
       for (const key of Object.keys(step)) if (!["text", "math", "code", "marks"].includes(key)) errors.push(`${sat}: unknown key "${key}"`);
       if (!Array.isArray(step.marks)) errors.push(`${sat}: marks must be an array`);
-      else for (const code of step.marks) if (typeof code !== "string" || !MARK_CODE.test(code)) errors.push(`${sat}: bad mark code "${code}"`);
+      else for (const code of step.marks) {
+        if (typeof code !== "string" || !MARK_CODE.test(code)) errors.push(`${sat}: bad mark code "${code}"`);
+        else if (VALUE_CODE.test(code) && !CBSE.test(doc.bank ?? "")) errors.push(`${sat}: value-point code "${code}" is for CBSE banks only`);
+      }
     });
     const codes = part.steps.flatMap((step) => (Array.isArray(step.marks) ? step.marks.filter((c) => typeof c === "string") : []));
     // Level-marked parts carry one level code for the whole part (SPEC 11b).

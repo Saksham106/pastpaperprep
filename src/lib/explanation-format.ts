@@ -10,6 +10,11 @@ export type ExplanationPart = {
   mistake?: string;
   /** The exam board withdrew this part from the paper and awards it no marks; it keeps its printed marks and carries no codes. */
   withdrawn?: true;
+  /**
+   * An internal choice ("(c) … OR (c) …", CBSE): an alternative to the latest earlier part with the same label, worth
+   * the same marks. Students answer one of them, so its marks are not added to the total.
+   */
+  or?: true;
 };
 export type Explanation = {
   schemaVersion: 1;
@@ -19,7 +24,8 @@ export type Explanation = {
   parts: ExplanationPart[];
 };
 
-const MARK_CODE = /^(\(?(M|A|R|B|N|SC|AG|E|C|P|S|G|L)\d*\)?( ?\(?dep\)?)?|✓)$/;
+// CBSE schemes award value points: "½", "1", "1½", "2" … (SPEC 11g).
+const MARK_CODE = /^(\(?(M|A|R|B|N|SC|AG|E|C|P|S|G|L)\d*\)?( ?\(?dep\)?)?|✓|[1-9]\d?½?|½)$/;
 // Cambridge papers number some sub-subparts, "(c)(ii) 1." and "2.", each with its own printed marks: label "c(ii)1";
 // others letter them, "(b)(ii)(a)" and "(b)": label "b(ii)(a)". Older papers number parts with bare numerals, "(i)" and "(ii)", sometimes lettered below, "(ii)(a)": labels "ii", "ii(a)".
 const LABEL = /^([a-z](\([ivx]+\)([1-9]|\([a-z]\))?)?|[ivx]+(\([a-z]\))?)?$/;
@@ -33,17 +39,24 @@ export function parseExplanation(value: unknown, bank: string, questionId: strin
   if (!record(value) || !onlyKeys(value, ["schemaVersion", "bank", "questionId", "totalMarks", "parts"])) return null;
   if (value.schemaVersion !== 1 || value.bank !== bank || value.questionId !== questionId
     || !marks(value.totalMarks) || !Array.isArray(value.parts) || value.parts.length === 0) return null;
-  const labels = new Set<string>();
+  const labels = new Map<string, number>();
   let total = 0;
   for (const part of value.parts) {
-    if (!record(part) || !onlyKeys(part, ["label", "marks", "approach", "steps", "answer", "mistake", "withdrawn"])
+    if (!record(part) || !onlyKeys(part, ["label", "marks", "approach", "steps", "answer", "mistake", "withdrawn", "or"])
       || (part.withdrawn !== undefined && part.withdrawn !== true)
-      || typeof part.label !== "string" || !LABEL.test(part.label) || labels.has(part.label)
+      || (part.or !== undefined && (part.or !== true || part.withdrawn !== undefined))
+      || typeof part.label !== "string" || !LABEL.test(part.label)
       || !marks(part.marks) || !text(part.approach) || !text(part.answer)
       || (part.mistake !== undefined && !text(part.mistake))
       || !Array.isArray(part.steps) || part.steps.length < 1 || part.steps.length > 10) return null;
-    labels.add(part.label);
-    total += part.marks;
+    if (part.or) {
+      // An alternative must follow the part it replaces and carry the same marks; it adds nothing to the total.
+      if (labels.get(part.label) !== part.marks) return null;
+    } else {
+      if (labels.has(part.label)) return null;
+      labels.set(part.label, part.marks);
+      total += part.marks;
+    }
     for (const step of part.steps) {
       if (!record(step) || !onlyKeys(step, ["text", "math", "code", "marks"]) || !text(step.text)
         || (step.math !== undefined && !text(step.math))

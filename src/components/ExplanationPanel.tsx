@@ -35,9 +35,9 @@ export default function ExplanationPanel({ explanation, revise, texPayload = fal
   const multiPart = explanation.parts.length > 1 || explanation.parts[0]?.label !== "";
   return (
     <div className={styles.parts}>
-      {explanation.parts.map((part) => (
-        <section key={part.label || "whole"} className={styles.part} aria-label={multiPart ? `Part ${formatPartLabel(part.label)}` : "Worked solution"}>
-          {multiPart && <header className={styles.partHeader}><strong>{formatPartLabel(part.label)}</strong><span>{part.marks} {part.marks === 1 ? "mark" : "marks"}{part.withdrawn && " · withdrawn, not marked"}</span></header>}
+      {explanation.parts.map((part, index) => (
+        <section key={`${part.label || "whole"}-${index}`} className={styles.part} aria-label={multiPart ? `Part ${formatPartLabel(part.label)}${part.or ? ", alternative" : ""}` : "Worked solution"}>
+          {multiPart && <header className={styles.partHeader}><strong>{part.or ? `OR ${formatPartLabel(part.label)}`.trim() : formatPartLabel(part.label)}</strong><span>{part.marks} {part.marks === 1 ? "mark" : "marks"}{part.withdrawn && " · withdrawn, not marked"}</span></header>}
           <p className={styles.approach}><Inline text={part.approach} texPayload={texPayload} /></p>
           <ol className={styles.steps}>
             {part.steps.map((step, index) => (

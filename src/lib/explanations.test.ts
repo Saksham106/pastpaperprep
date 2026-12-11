@@ -243,6 +243,20 @@ describe("explanation rendering", () => {
     expect(parseExplanation({ ...withdrawn, parts: [{ ...withdrawn.parts[0], withdrawn: false }] }, doc.bank, doc.questionId)).toBeNull();
   });
 
+  it("accepts CBSE value-point codes and an internal-choice OR part that adds nothing to the total", () => {
+    const cbse = { schemaVersion: 1, bank: "cbse-12-physics", questionId: "q", totalMarks: 3, parts: [
+      { label: "a", marks: 1, approach: "x", steps: [{ text: "x", marks: ["½"] }, { text: "y", marks: ["½"] }], answer: "x" },
+      { label: "c", marks: 2, approach: "x", steps: [{ text: "x", marks: ["1½"] }, { text: "y", marks: ["½"] }], answer: "x" },
+      { label: "c", marks: 2, or: true, approach: "x", steps: [{ text: "x", marks: ["2"] }], answer: "x" },
+    ] };
+    expect(parseExplanation(cbse, "cbse-12-physics", "q")).not.toBeNull();
+    // The alternative must follow its part, carry the same marks, and cannot stand alone.
+    expect(parseExplanation({ ...cbse, parts: [cbse.parts[0], cbse.parts[2]] }, "cbse-12-physics", "q")).toBeNull();
+    expect(parseExplanation({ ...cbse, parts: [...cbse.parts.slice(0, 2), { ...cbse.parts[2], marks: 1 }] }, "cbse-12-physics", "q")).toBeNull();
+    // Without the OR flag a repeated label is still a duplicate, and its marks would break the total.
+    expect(parseExplanation({ ...cbse, parts: [...cbse.parts.slice(0, 2), { ...cbse.parts[2], or: undefined }] }, "cbse-12-physics", "q")).toBeNull();
+  });
+
   it("formats part labels like the paper", () => {
     expect(formatPartLabel("a")).toBe("(a)");
     expect(formatPartLabel("b(iii)")).toBe("(b)(iii)");

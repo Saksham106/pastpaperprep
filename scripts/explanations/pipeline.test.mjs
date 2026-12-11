@@ -346,6 +346,18 @@ test('mark codes must account for each part exactly, with science point labels c
   moved.parts[0].marks = 0;
   moved.totalMarks = 2;
   assert.deepEqual(validateExplanation(moved), []);
+  // CBSE value points (SPEC 11g): ½ codes add up to the part's marks, and only CBSE banks may use them.
+  const cbse = (parts, totalMarks) => ({ schemaVersion: 1, bank: 'cbse-12-physics', questionId: 'q', totalMarks, parts });
+  const part = (label, marks, codes, extra = {}) => ({ label, marks, approach: 'x', answer: 'y', steps: codes.map((c) => ({ text: 't', marks: c })), ...extra });
+  assert.deepEqual(validateExplanation(cbse([part('a', 2, [['½'], ['½'], ['1']])], 2)), []);
+  assert.equal(validateExplanation(cbse([part('a', 2, [['½'], ['½']])], 2)).filter((e) => /account for 1 of/.test(e)).length, 1);
+  assert.equal(validateExplanation(cbse([part('a', 1, [['1½']])], 1)).filter((e) => /add up to 1.5/.test(e)).length, 1);
+  assert.equal(validateExplanation({ ...cbse([part('a', 1, [['1']])], 1), bank: 'igcse-physics-0625' }).filter((e) => /CBSE banks only/.test(e)).length, 1);
+  // Internal choice: the OR alternative repeats the label and marks and is not added to the total.
+  assert.deepEqual(validateExplanation(cbse([part('a', 1, [['1']]), part('c', 2, [['2']]), part('c', 2, [['1'], ['1']], { or: true })], 3)), []);
+  assert.equal(validateExplanation(cbse([part('c', 2, [['2']], { or: true })], 0)).filter((e) => /must follow/.test(e)).length, 1);
+  assert.equal(validateExplanation(cbse([part('c', 2, [['2']]), part('c', 1, [['1']], { or: true })], 2)).filter((e) => /same marks/.test(e)).length, 1);
+  assert.equal(validateExplanation(cbse([part('c', 2, [['2']]), part('c', 2, [['2']])], 4)).filter((e) => /duplicate label/.test(e)).length, 1);
 });
 
 test('validator accepts a code block and rejects empty, tab-indented or unknown step fields', async () => {
