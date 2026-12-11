@@ -2,7 +2,7 @@ import "katex/dist/katex.min.css";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { isExtension, lessonPath, type Course } from "@/lib/course-notes/course";
-import { factCue, factParts, formulaLines, formulaProse, sheetTex, sheetTopics, splitFormula, type SheetBlock, type SheetRow } from "@/lib/course-notes/cheatsheet";
+import { factCue, factParts, formulaLines, formulaProse, practiseLabel, sheetTex, sheetTopics, splitFormula, type SheetBlock, type SheetRow } from "@/lib/course-notes/cheatsheet";
 import { lessonLinks } from "@/lib/course-notes/inline";
 import { lessonPractice } from "@/lib/course-notes/practice";
 import { CheatSheetFrame } from "./CheatSheetFrame";
@@ -90,7 +90,7 @@ export function CheatSheet({ course, topic }: { course: Course; topic?: Course["
     return (["base", "extension"] as const).map((view) =>
       info.counts[view] > 0 ? (
         <Link key={view} className={styles.practise} href={info.hrefs[view]} data-practice={view} data-practice-group={info.group}>
-          Practise {info.items} · {info.counts[view]} questions →
+          {practiseLabel(info.items, info.counts[view])}
         </Link>
       ) : null,
     );

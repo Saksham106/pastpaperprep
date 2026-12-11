@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { factCue, factParts, formulaLines, formulaProse, sheetTex, splitFormula } from "./cheatsheet";
+import { factCue, factParts, formulaLines, formulaProse, practiseLabel, sheetTex, splitFormula } from "./cheatsheet";
 
 describe("cheat-sheet row helpers", () => {
+  it("says question for one and questions otherwise on the Practise link", () => {
+    expect(practiseLabel("5.3", 1)).toBe("Practise 5.3 · 1 question →");
+    expect(practiseLabel("5.3", 12)).toBe("Practise 5.3 · 12 questions →");
+  });
+
   it("splits a fact into one part per 'Term: meaning' sentence", () => {
     expect(factParts("Element: one kind of atom. Compound: elements bonded in a fixed ratio.")).toEqual([
       { lead: "Element", text: "one kind of atom." },

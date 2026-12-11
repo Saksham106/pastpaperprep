@@ -112,6 +112,11 @@ function leadPart(part: string): FactPart {
 
 /** Test me: the first few words of a fact without a lead stay visible as the cue; null when no safe split exists. */
 const CUE_WORDS = 4;
+/** Practise link text on a sheet panel, e.g. "Practise 5.3 · 1 question →". */
+export function practiseLabel(items: string, count: number): string {
+  return `Practise ${items} · ${count} question${count === 1 ? "" : "s"} →`;
+}
+
 export function factCue(text: string): { cue: string; rest: string } | null {
   const words = text.split(" ");
   if (words.length <= CUE_WORDS + 2) return null;
