@@ -608,6 +608,11 @@
   .siteLauncher { padding: 7px; }
   .siteLauncher span { display: none; }
 }
+/* Phones: a past-paper page floats its own dock (Paper / Scheme / Mark it) at the bottom; Pepper stands above it
+   instead of covering its last button. */
+@media (max-width: 760px) {
+  :global(body):has(nav[aria-label="Paper shortcuts"]) .siteLauncher { bottom: calc(var(--app-tabbar, 0px) + max(20px, env(safe-area-inset-bottom)) + 64px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .siteLauncher, .siteLauncher:hover .face { animation: none; transition: none; }
