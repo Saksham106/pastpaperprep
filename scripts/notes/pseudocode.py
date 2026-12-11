@@ -22,7 +22,8 @@ INPUT value and an unknown routine all stop the run with an error naming the pse
 
 Values: INPUT converts to the variable's declared type (an undeclared one reads as an INTEGER, then a REAL, else a
 STRING). OUTPUT prints TRUE/FALSE for Booleans and a REAL as Python prints a float (7.5, 8.0). `/` always gives a REAL;
-DIV and MOD work on whole numbers (DIV(7, 2) = 3, MOD(7, 2) = 1). ROUND rounds halves up (ROUND(2.5, 0) = 3) and
+DIV and MOD work on whole numbers (DIV(7, 2) = 3, MOD(7, 2) = 1); DIV discards the fractional part, so it rounds
+towards zero (DIV(-7, 3) = -2, MOD(-7, 3) = -1), unlike Python's // and %. ROUND rounds halves up (ROUND(2.5, 0) = 3) and
 gives a whole number when places is 0. RANDOM() is seeded, so a run is repeatable; never ask what it prints.
 
 Usage
@@ -36,6 +37,7 @@ Usage
 API: run(code, setup="", extra="", stdin="") -> printed text (raises ValueError on any error);
      trace(code, setup="", extra="", stdin="") -> list of rows, each a dict {column: value} (OUTPUT column "OUTPUT").
 """
+import ast
 import json
 import os
 import re
@@ -217,12 +219,17 @@ def _RANDOM():
     return random.random()
 
 
-def _MOD(a, b):
-    return _need(a) % _need(b)
-
-
 def _DIV(a, b):
-    return _need(a) // _need(b)
+    """The quotient with the fractional part discarded (towards zero): DIV(-7, 3) = -2, not Python's -3."""
+    a, b = _need(a), _need(b)
+    quotient = abs(a) // abs(b)
+    return quotient if (a < 0) == (b < 0) else -quotient
+
+
+def _MOD(a, b):
+    """The remainder that goes with DIV: a = b * DIV(a, b) + MOD(a, b), so MOD(-7, 3) = -1."""
+    a, b = _need(a), _need(b)
+    return a - b * _DIV(a, b)
 
 
 _FILES = {}
@@ -382,10 +389,22 @@ def expression(tokens, line):
     if not python:
         raise PseudoError(f"line {line}: missing expression")
     try:
-        compile(python, "<expr>", "eval")
+        tree = ast.parse(python, mode="eval")
     except SyntaxError:
         raise PseudoError(f"line {line}: can't read the expression {' '.join(t for _, t in tokens)!r}")
+    if " // " in python or " % " in python:
+        # Infix DIV and MOD keep Python's precedence for * and /, but run Cambridge's truncating routines.
+        python = ast.unparse(_InfixDivMod().visit(tree))
     return python
+
+
+class _InfixDivMod(ast.NodeTransformer):
+    def visit_BinOp(self, node):
+        self.generic_visit(node)
+        routine = {ast.FloorDiv: "_DIV", ast.Mod: "_MOD"}.get(type(node.op))
+        if routine is None:
+            return node
+        return ast.Call(func=ast.Name(id=routine, ctx=ast.Load()), args=[node.left, node.right], keywords=[])
 
 
 def _split_top(tokens, separator):
@@ -469,10 +488,17 @@ class Translator:
             raise PseudoError(f"line {line}: can't assign to {' '.join(t for _, t in tokens)!r}")
         index = expression(tokens[2:-1], line)
         element = declared[1] if isinstance(declared, tuple) else None
-        return f"{_name(name)}[{index}]", element, f"_label({name!r}, {index})"
+        return f"{_name(name)}[{index}]", element, (_name(name), name, index)
 
     def assign(self, target_python, value_python, label, line):
-        if self.tracing:
+        if self.tracing and isinstance(label, tuple):
+            # An array element: work out the value, then the index once (as the plain run does), so an index with a
+            # side effect (a function call) runs once and the trace labels the element that was really assigned.
+            python_name, name, index = label
+            self.emit(f"_value = {value_python}", line)
+            self.emit(f"_index = ({index})", line)
+            self.emit(f"{python_name}[_index] = _note(_label({name!r}, *(_index if isinstance(_index, tuple) else (_index,))), _value)", line)
+        elif self.tracing:
             self.emit(f"{target_python} = _note({label}, {value_python})", line)
         else:
             self.emit(f"{target_python} = {value_python}", line)
@@ -908,6 +934,9 @@ def _selftest():
         ("DECLARE Count : INTEGER\nPROCEDURE AddOne\n    Count <- Count + 1\nENDPROCEDURE\nCount <- 5\nCALL AddOne\nCALL AddOne\nOUTPUT Count", "", "7\n"),
         ("OUTPUT LENGTH(\"Happy Days\"), \" \", UCASE(\"Happy\"), \" \", LCASE('W'), \" \", SUBSTRING(\"Happy Days\", 1, 5)", "", "10 HAPPY w Happy\n"),
         ("OUTPUT DIV(10, 3), \" \", MOD(10, 3), \" \", 17 DIV 5, \" \", 17 MOD 5, \" \", 2 ^ 3, \" \", 7 / 2", "", "3 1 3 2 8 3.5\n"),
+        # DIV discards the fractional part (towards zero) and MOD matches it, for every sign, as a routine or infix.
+        ("OUTPUT DIV(-7, 3), \" \", MOD(-7, 3), \" \", DIV(7, -3), \" \", MOD(7, -3), \" \", DIV(-7, -3), \" \", MOD(-7, -3)", "", "-2 -1 -2 1 2 -1\n"),
+        ("DECLARE N : INTEGER\nN <- -7\nOUTPUT N DIV 3, \" \", N MOD 3, \" \", 2 + N DIV 2 * 3, \" \", 20 DIV 6", "", "-2 -1 -7 3\n"),
         ("OUTPUT ROUND(2.5, 0), \" \", ROUND(3.14159, 2), \" \", ROUND(7.25, 1)", "", "3 3.14 7.3\n"),
         ("DECLARE Ok : BOOLEAN\nOk <- NOT (3 < 2)\nOUTPUT Ok, \" \", 5 <> 5", "", "TRUE FALSE\n"),
         ("DECLARE A : ARRAY[1:3] OF INTEGER\nFOR I <- 1 TO 3\n    A[I] <- I * I\nNEXT I\nOUTPUT A[1] + A[2] + A[3]", "", "14\n"),
@@ -957,6 +986,14 @@ def _selftest():
     if rows != [{"X": 0}, {"OUTPUT": "Number?", "X": -1}, {"OUTPUT": "Number?", "X": 4}, {"OUTPUT": "4"}]:
         failures += 1
         print("FAIL repeat trace", columns, rows)
+    # An index with a side effect is evaluated once in a trace, as in the plain run.
+    code = ("DECLARE Count : INTEGER\nDECLARE A : ARRAY[1:3] OF INTEGER\nFUNCTION Next() RETURNS INTEGER\n    Count <- Count + 1\n"
+            "    RETURN Count\nENDFUNCTION\nCount <- 0\nA[Next()] <- 5\nOUTPUT Count")
+    plain = run(code)
+    columns, rows = trace(code)
+    if plain != "1\n" or rows[-1].get("OUTPUT") != "1" or "A[1]" not in columns or "A[2]" in columns:
+        failures += 1
+        print("FAIL index evaluated once", plain, columns, rows)
     print("pseudocode selftest:", "PASS" if not failures else f"{failures} FAIL")
     return failures
 

@@ -233,6 +233,7 @@ PSEUDO = {"sections": [{"blocks": [
     {"type": "code", "id": "p-arr", "pseudocode": "Sum <- 0\nFOR I <- 1 TO 4\n    Sum <- Sum + Scores[I]\nNEXT I\nOUTPUT Sum"},
     {"type": "code", "id": "p-flag", "pseudocode": "OUTPUT 3 > 2", "python": "print(3 > 2)"},
     {"type": "code", "id": "p-differ", "pseudocode": "OUTPUT 7 / 2", "python": "print(7 // 2)"},
+    {"type": "code", "id": "p-negdiv", "pseudocode": "OUTPUT DIV(-7, 2), \" \", MOD(-7, 2)", "python": "print(-7 // 2, -7 % 2)"},
 ]}]}
 
 
@@ -256,6 +257,30 @@ def test_pseudocode_extra_lines_setup_and_uses():
 def test_pseudocode_and_python_must_agree():
     vk.check({"kind": "output", "truth": "p-flag"}, "TRUE", outputs=pout("p-flag"), mode="choice")
     fails(lambda: vk.check({"kind": "output", "truth": "p-differ"}, "3.5", outputs=pout("p-differ"), mode="choice"), ValueError)
+
+
+def test_negative_div_mod_truncate_and_python_floor_is_caught():
+    # Cambridge DIV discards the fractional part (towards zero); Python's // floors, so a tab using it on a negative fails.
+    assert pout("p-negdiv")["pseudocode"] == "-3 -1\n"
+    fails(lambda: vk.check({"kind": "output", "truth": "p-negdiv"}, "-3 -1", outputs=pout("p-negdiv"), mode="choice"), ValueError)
+
+
+def test_0478_rounding_tabs_agree_on_exact_halves():
+    # ROUND rounds a half up; Python's round() rounds it to even, so the lessons' Python tabs must not use round().
+    import json
+    lessons = Path(__file__).resolve().parents[2] / "src/content/notes/igcse-computer-science-0478/lessons"
+    if not lessons.is_dir():
+        raise Skip("0478 lessons not in this checkout")
+    unit = json.loads((lessons / "8-1-4.json").read_text())
+    for price, grams, want in [("1.25", 1000, "0.13"), ("2.39", 180, "1.33"), ("0.57", 200, None)]:
+        got = cs_run.output(unit, {"kind": "output", "truth": "code-unit-price",
+                                   "setup": f"DECLARE Price : REAL\nDECLARE Grams : INTEGER\nPrice <- {price}\nGrams <- {grams}",
+                                   "pythonSetup": f"price = {price}\ngrams = {grams}"})
+        assert got["pseudocode"] == got["python"], (price, got)
+        assert want is None or got["pseudocode"].strip() == want, (price, got)
+    serves = json.loads((lessons / "7-5.json").read_text())
+    got = cs_run.output(serves, {"kind": "output", "truth": "code-serves", "input": "50\n51\n52\n52\n-1"})  # mean 51.25
+    assert got["pseudocode"] == got["python"] and "51.3" in got["pseudocode"], got
 
 
 def test_pseudocode_selftest():

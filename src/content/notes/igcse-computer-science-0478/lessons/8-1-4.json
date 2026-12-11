@@ -390,13 +390,13 @@
         },
         {
           "type": "text",
-          "text": "Python's `round()` does the same job, but it rounds an exact half to the even number: `round(2.5)` gives 2, whereas `ROUND(2.5, 0)` gives 3."
+          "text": "Python's `round()` does the same job, but it rounds an exact half to the even number: `round(2.5)` gives 2, whereas `ROUND(2.5, 0)` gives 3. So the Python tab below rounds halves up with a short function, and both versions give the same answer for every price."
         },
         {
           "type": "code",
           "id": "code-unit-price",
           "pseudocode": "// Price (in pounds) and Grams already hold a pack's price and mass\nDECLARE PricePer100 : REAL\nPricePer100 ← ROUND(Price / Grams * 100, 2)\nOUTPUT PricePer100",
-          "python": "# price (in pounds) and grams already hold a pack's price and mass\nprice_per_100 = round(price / grams * 100, 2)\nprint(price_per_100)",
+          "python": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef round_half_up(value, places):\n    # round() sends an exact half to the even digit; Cambridge's ROUND rounds it up\n    step = Decimal(10) ** -places\n    return float(Decimal(str(value)).quantize(step, rounding=ROUND_HALF_UP))\n\n\n# price (in pounds) and grams already hold a pack's price and mass\nprice_per_100 = round_half_up(price / grams * 100, 2)\nprint(price_per_100)",
           "caption": "Works out a shelf label's price per 100 g."
         },
         {
@@ -414,6 +414,23 @@
             "truth": "code-unit-price",
             "setup": "DECLARE Price : REAL\nDECLARE Grams : INTEGER\nPrice ← 2.39\nGrams ← 180",
             "pythonSetup": "price = 2.39\ngrams = 180"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-round-half",
+          "prompt": "A 1000 g bag of oats costs 1.25 pounds. `Price` holds 1.25 and `Grams` holds 1000. What number does the algorithm above output?",
+          "hint": "Work out the value before rounding, then look at the digit after the second decimal place.",
+          "answer": {
+            "value": 0.13,
+            "tolerance": 0
+          },
+          "explain": "$1.25 \\div 1000 \\times 100 = 0.125$. The digit after the second decimal place is exactly 5, and ROUND rounds a 5 up, so the output is 0.13. Rounding the half to the even digit, as Python's `round()` would, gives 0.12.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-unit-price",
+            "setup": "DECLARE Price : REAL\nDECLARE Grams : INTEGER\nPrice ← 1.25\nGrams ← 1000",
+            "pythonSetup": "price = 1.25\ngrams = 1000"
           }
         },
         {
