@@ -386,26 +386,26 @@
           "hint": "For each change, ask whether the country now has more or better factors of production.",
           "options": [
             {
-              "text": "a rise in spending by consumers",
+              "text": "idle factories reopening as orders from shoppers rise",
               "correct": true
             },
             {
-              "text": "the discovery of a large new copper deposit",
+              "text": "more parents taking jobs once childcare becomes cheaper",
               "correct": false
             },
             {
-              "text": "a training scheme that raises workers' skills",
+              "text": "faster broadband that lets each office worker do more",
               "correct": false
             },
             {
-              "text": "firms buying more machinery and equipment",
+              "text": "scrubland cleared and drained to make new farmland",
               "correct": false
             }
           ],
-          "explain": "Extra consumer spending can put idle resources to work, moving the economy from inside the curve towards it; the curve itself stays put. Copper is more land, training is better labour, and new machinery is more capital, so each raises productive capacity.",
+          "explain": "Reopening idle factories puts existing resources back to work: the economy moves from inside the curve towards it, and the curve stays put. More parents in work is more labour, faster broadband makes labour and capital more productive, and new farmland is more land, so each raises productive capacity.",
           "verify": {
             "kind": "choice",
-            "truth": "a rise in spending by consumers"
+            "truth": "idle factories reopening as orders from shoppers rise"
           }
         }
       ]
@@ -428,7 +428,7 @@
         },
         {
           "type": "text",
-          "text": "Disadvantages. If total demand grows faster than productive capacity, firms raise prices, so inflation rises. More output usually means more energy, raw materials and transport, so pollution rises and [[finite-resource|finite resources]] run down faster. These [[external-costs|external costs]] work against [[environmental-sustainability|environmental sustainability]], as {{lesson:4.1}} shows."
+          "text": "Disadvantages. If total demand grows faster than productive capacity, firms raise prices, so inflation rises. More output usually means more energy, raw materials and transport, so pollution rises unless production gets cleaner and [[finite-resource|finite resources]] run down faster. These [[external-costs|external costs]] work against [[environmental-sustainability|environmental sustainability]], as {{lesson:4.1}} shows."
         },
         {
           "type": "text",
@@ -535,18 +535,18 @@
         },
         {
           "type": "check",
-          "id": "check-budget",
-          "prompt": "Kestovia's economy grew, so tax revenue rose and spending on unemployment benefits fell. Use the data to calculate the change in the government's budget balance (revenue − spending) from Year 1 to Year 2, in billion dollars, as a whole number. Use a minus sign if the balance worsened.\n\n$\\begin{array}{l|c|c} \\text{Billion dollars} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Tax revenue} & 140 & 151 \\\\ \\text{Government spending} & 163 & 158 \\end{array}$",
-          "hint": "Work out the balance in each year, keeping the sign, then subtract Year 1 from Year 2.",
+          "id": "check-emissions-growth",
+          "prompt": "Some people argue that growth always raises pollution. Tolvia's data are below. Calculate the percentage change in Tolvia's total carbon emissions from Year 1 to Year 2, to 1 decimal place. Use a minus sign for a fall.\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Real GDP (billion dollars)} & 300 & 330 \\\\ \\text{Emissions per billion dollars of real GDP (thousand tonnes)} & 500 & 420 \\end{array}$",
+          "hint": "Work out total emissions in each year first (real GDP × emissions per billion dollars), then the percentage change.",
           "answer": {
-            "value": 16,
+            "value": -7.6,
             "tolerance": 0
           },
-          "explain": "Year 1: 140 − 163 = −23, a deficit of 23. Year 2: 151 − 158 = −7, a deficit of 7. Change = −7 − (−23) = +16 billion dollars: the deficit is smaller, so the balance improved. Answering −16 reads a shrinking deficit as a worsening.",
+          "explain": "Year 1: 300 × 500 = 150,000 thousand tonnes. Year 2: 330 × 420 = 138,600 thousand tonnes. Change = −11,400 ÷ 150,000 × 100 = −7.6%. Real GDP grew by 10%, but each unit of output caused 16% less pollution, so total emissions fell. Growth raises pollution only when production doesn't get cleaner fast enough. Taking 16 from 10 gives −6.0, close but not exact; +10% assumes emissions grow with output.",
           "verify": {
             "kind": "numeric",
-            "truth": "(151-158)-(140-163)",
-            "dp": 0,
+            "truth": "(330*420-300*500)/(300*500)*100",
+            "dp": 1,
             "signed": true
           }
         },
@@ -612,7 +612,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Advantages: higher living standards if output grows faster than the population, more jobs, more tax revenue, less poverty. Disadvantages: inflation if demand outruns capacity, pollution and finite resources used up, unequal gains."
+          "text": "Advantages: higher living standards if output grows faster than the population, more jobs, more tax revenue, less poverty. Disadvantages: inflation if demand outruns capacity, more pollution and faster use of finite resources unless production gets cleaner, unequal gains."
         },
         {
           "type": "fact",

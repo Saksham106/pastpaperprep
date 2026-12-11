@@ -350,7 +350,7 @@
               "correct": true
             },
             {
-              "text": "a shift from PPC₂ to PPC₁",
+              "text": "the shift from PPC₂ to PPC₁",
               "correct": false
             }
           ],
@@ -401,7 +401,7 @@
         },
         {
           "type": "text",
-          "text": "Consumers. Many households have lower incomes, so they buy less and their living standards fall. Shops close, so there is less choice. Worried households save more and put off big purchases. Prices tend to rise more slowly, which helps consumers who keep their jobs."
+          "text": "Consumers. Many households have lower incomes, so they buy less and their living standards fall. Shops close, so there is less choice. Worried households save more and put off big purchases."
         },
         {
           "type": "text",
@@ -413,44 +413,44 @@
         },
         {
           "type": "text",
-          "text": "The government. Incomes, spending and profits fall, so tax revenue falls. More people claim [[state-benefits|state benefits]], so spending on them rises. The [[government-budget-deficit|budget deficit]] grows, so the government may borrow more or cut other spending, such as on schools. It also misses its aims for growth and employment."
+          "text": "The government. Incomes, spending and profits fall, so tax revenue falls. More people claim [[state-benefits|state benefits]], so spending on them rises. The budget balance worsens (a [[government-budget-deficit|budget deficit]] grows or a surplus shrinks), so the government may borrow more or cut other spending, such as on schools. It also misses its aims for growth and employment."
         },
         {
           "type": "text",
-          "text": "Two side effects can help: prices rise more slowly, and households buy fewer imports."
+          "text": "Two side effects can help: prices rise more slowly, which helps consumers who keep their jobs, and households buy fewer imports."
         },
         {
           "type": "example",
           "id": "ex-budget-recession",
-          "question": "Before a recession, Taldor's government had tax revenue of 96 billion dollars and total spending of 104 billion dollars. In the recession year, tax revenue falls by 7.5% and spending on state benefits rises by 9.4 billion dollars. Other spending is unchanged. Calculate the budget balance in the recession year, in billion dollars. [2]",
+          "question": "Before a recession, Taldor's government had tax revenue of 96 billion dollars and total spending of 104 billion dollars. In the recession year, tax revenue falls by 7.5% and spending on state benefits rises by 9.4 billion dollars. Other spending is unchanged. Calculate the percentage increase in the budget deficit, to 1 decimal place. [3]",
           "steps": [
-            "Budget balance = government revenue − government spending; a negative balance is a deficit.",
-            "New tax revenue: $96 \\times (1 - 0.075) = 88.8$ billion dollars.",
-            "New spending: $104 + 9.4 = 113.4$ billion dollars.",
-            "Balance: $88.8 - 113.4 = -24.6$ billion dollars. The deficit has grown from 8 to 24.6 billion dollars."
+            "Budget balance = government revenue − government spending; a negative balance is a deficit. Before the recession: $96 - 104 = -8$, a deficit of 8 billion dollars.",
+            "New tax revenue: $96 \\times (1 - 0.075) = 88.8$ billion dollars. New spending: $104 + 9.4 = 113.4$ billion dollars.",
+            "New balance: $88.8 - 113.4 = -24.6$, a deficit of 24.6 billion dollars.",
+            "Percentage increase in the deficit: $\\frac{24.6 - 8}{8} \\times 100 = 207.5\\%$. The deficit roughly triples, though tax rates and benefit rules did not change."
           ],
-          "answer": "$\\text{Budget balance} = -24.6 \\text{ billion dollars}$",
+          "answer": "$\\text{Increase in the budget deficit} = 207.5\\%$",
           "video": null,
           "verify": {
-            "kind": "exact",
-            "truth": "96*(1-0.075) - (104+9.4)",
-            "unit": "billion dollars"
+            "kind": "rounded",
+            "truth": "((104+9.4) - 96*(1-0.075) - (104-96))/(104-96)*100",
+            "dp": 1
           }
         },
         {
           "type": "check",
-          "id": "check-deficit-target",
-          "prompt": "The table shows Corvia's government budget. The government wants the deficit in the recession year to be no more than 25 billion dollars. By how much must it cut its other spending, in billion dollars? Give a whole number.\n\n$\\begin{array}{l|c} \\text{Item} & \\text{Billion dollars} \\\\ \\hline \\text{Budget deficit before the recession} & 18 \\\\ \\text{Fall in tax revenue in the recession} & 11 \\\\ \\text{Rise in spending on state benefits in the recession} & 6 \\end{array}$",
-          "hint": "First find the deficit the recession would cause if nothing else changed.",
+          "id": "check-revenue-reverse",
+          "prompt": "The table shows Corvia's government budget. Other government spending did not change in the recession. By what percentage did tax revenue fall in the recession? Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c} \\text{Item} & \\text{Billion dollars} \\\\ \\hline \\text{Tax revenue before the recession} & 140 \\\\ \\text{Budget deficit before the recession} & 18 \\\\ \\text{Budget deficit in the recession} & 31 \\\\ \\text{Rise in spending on state benefits in the recession} & 6 \\end{array}$",
+          "hint": "Find how much the deficit grew, then take out the part caused by extra spending.",
           "answer": {
-            "value": 10,
+            "value": 5,
             "tolerance": 0
           },
-          "explain": "Both changes widen the deficit: $18 + 11 + 6 = 35$ billion dollars. Bringing it down to 25 needs $35 - 25 = 10$ billion dollars of cuts. Treating the extra benefit spending as revenue gives $18 + 11 - 6 = 23$, so no cut would seem needed.",
+          "explain": "The deficit grew by 31 − 18 = 13 billion dollars. Extra benefit spending explains 6 billion of that, so tax revenue fell by 13 − 6 = 7 billion: 7 ÷ 140 × 100 = 5.0%. Putting the whole 13 billion down to lower tax revenue gives 9.3%, which forgets the extra benefit spending.",
           "verify": {
             "kind": "numeric",
-            "truth": "(18+11+6)-25",
-            "dp": 0
+            "truth": "((31-18)-6)/140*100",
+            "dp": 1
           }
         },
         {
@@ -460,15 +460,15 @@
           "hint": "Run the recession chain backwards: what happens to incomes and jobs when output grows?",
           "options": [
             {
+              "text": "tax revenue is unchanged and benefit spending falls, so the deficit shrinks",
+              "correct": false
+            },
+            {
+              "text": "tax revenue falls and benefit spending rises, so the deficit grows",
+              "correct": false
+            },
+            {
               "text": "tax revenue rises and benefit spending rises, so the deficit is unchanged",
-              "correct": false
-            },
-            {
-              "text": "tax revenue falls and benefit spending falls, so the deficit shrinks",
-              "correct": false
-            },
-            {
-              "text": "tax revenue rises and benefit spending falls, so the deficit grows",
               "correct": false
             },
             {
@@ -476,7 +476,7 @@
               "correct": true
             }
           ],
-          "explain": "Growth raises incomes, spending and jobs, so more tax is paid and fewer people claim benefits: both shrink the deficit. More revenue and less spending can't make it grow. Benefit spending falls, not rises, as people find work.",
+          "explain": "Growth raises incomes, spending and jobs, so more tax is paid at the same rates and fewer people claim benefits: both shrink the deficit. Unchanged tax rates don't mean unchanged revenue, because incomes and spending grow. Revenue falling and benefits rising is the recession chain run forwards. Benefit spending falls, not rises, as people find work.",
           "verify": {
             "kind": "choice",
             "truth": "tax revenue rises and benefit spending falls, so the deficit shrinks"
@@ -612,7 +612,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Paper 2 (d) can ask how a recession affects one group, or whether a growth policy will work. Give the case for, the case against, then a judgement."
+          "text": "Paper 2 (d) can ask how a recession affects one group, or whether a growth policy will work. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
         },
         {
           "type": "text",
@@ -627,7 +627,7 @@
           "id": "ex-discuss-firms",
           "question": "Discuss whether or not a recession will harm every firm in an economy. [8]",
           "steps": [
-            "Plan: for (lower incomes, less spending on goods that can be put off, lower profit); against (cheaper goods, easier recruitment, rivals close); judgement (what the firm sells, how deep the recession is). Level 3 needs both sides developed and a reasoned judgement."
+            "Plan: for (lower incomes, less spending on goods that can be put off, lower profit); against (cheaper goods, easier recruitment, rivals close); judgement (what the firm sells, how deep the recession is). Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
           ],
           "answer": "Case for (analysis). In a recession, many workers lose their jobs or overtime, so household incomes fall. Worried households save more and spend less, especially on goods they can put off, such as cars, furniture and holidays. Firms selling these goods face lower demand, so their revenue and profit fall. They cut output and jobs, and some close. Banks also become wary of lending, so firms find it harder to borrow to invest, which holds back their growth.\n\nCase against (analysis). However, not every firm loses. Households switch to cheaper goods, so discount stores, own-brand food makers and repair shops may sell more. With many people looking for work, all firms can recruit more easily and pay rises are smaller, so wage costs grow more slowly. Weaker rivals may close, so firms that survive win a bigger share of the market. If the central bank cuts the interest rate, firms with loans pay less interest, which helps their profit.\n\nJudgement (evaluation). It depends on what the firm sells and how deep the recession is. Firms selling luxuries or goods that can be put off are most likely to be harmed, while firms selling cheap substitutes may gain. In a short, mild recession most firms survive and some do well, but a long, deep one cuts spending on almost everything. So a recession harms most firms, but not every firm.",
           "video": null,
@@ -739,7 +739,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Consequences: consumers lose income and choice; workers face cyclical unemployment, fewer hours and smaller pay rises; firms lose sales and profit, though sellers of cheap substitutes may gain; the government collects less tax and pays more in benefits, so its budget balance worsens (a bigger deficit or a smaller surplus)."
+          "text": "Consequences: consumers lose income and choice; workers face cyclical unemployment, fewer hours and smaller pay rises; firms lose sales and profit, though sellers of cheap substitutes may gain; the government collects less tax and pays more in benefits, so, unless it cuts other spending or raises tax rates, its budget balance worsens (a bigger deficit or a smaller surplus)."
         },
         {
           "type": "fact",
@@ -759,7 +759,7 @@
   "mistakes": [
     "Calling slower growth a recession. Real GDP must actually fall, two quarters in a row; growth that drops from 3% to 1% is still growth.",
     "Showing a fall in total demand as an inward shift of the PPC. The workers and machines still exist, so draw a movement to a point inside the curve; shift it inwards only when resources are lost or get worse.",
-    "Writing that a recession raises tax revenue or cuts benefit spending. It does the reverse, so the budget balance worsens: a deficit grows or a surplus shrinks.",
+    "Writing that a recession raises tax revenue or cuts benefit spending. It does the reverse, so unless the government cuts other spending or raises tax rates, the budget balance worsens: a deficit grows or a surplus shrinks.",
     "Offering training or new universities as a quick way to end a recession caused by falling total demand. They raise capacity over years; a quick recovery needs more spending while resources are idle.",
     "Stopping an Analyse chain at \"output falls\". Finish it: if real GDP falls for two consecutive quarters, the economy is in a recession."
   ],
@@ -767,7 +767,7 @@
     "Define recession (2 marks): give both parts, a fall in real GDP and for two consecutive quarters (six months). Missing either part leaves the definition incomplete.",
     "Explain two causes or consequences (4 marks): 1 mark for each point and 1 for each explanation (June 2024 scheme). The June 2023 scheme read only the first three causes given, so write two clear ones.",
     "Analyse how something causes a recession (6 marks): the June 2021 scheme gave a mark for each link, right up to falling output over two quarters. Write one link per sentence and end with the definition.",
-    "Discuss a growth policy (8 marks): Level 3 needs both sides developed and a judgement. Short run versus long run, and how much spare capacity there is, make strong \"it depends on\" points."
+    "Discuss a growth policy (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards. Short run versus long run, and how much spare capacity there is, make strong \"it depends on\" points."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

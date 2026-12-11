@@ -102,31 +102,31 @@
     },
     {
       "type": "check",
-      "id": "before-ppc-inside",
-      "prompt": "An economy is producing at a point inside its PPC. What does this tell you?",
-      "hint": "Think about what the PPC itself shows: the most the economy can make with all its resources.",
+      "id": "before-ppc-along",
+      "prompt": "An economy on its PPC moves some workers from making consumer goods to making capital goods. What does this show?",
+      "hint": "Ask whether all the economy's resources are still in use, and what it gives up.",
       "options": [
         {
-          "text": "the economy is leaving some of its resources unused",
+          "text": "a movement along the PPC, giving up some consumer goods",
           "correct": true
         },
         {
-          "text": "the economy cannot reach this point with its present resources",
+          "text": "a movement to a point inside the PPC",
           "correct": false
         },
         {
-          "text": "the economy has fewer resources than it had last year",
+          "text": "an outward shift of the PPC",
           "correct": false
         },
         {
-          "text": "the economy is making the most it can with its resources",
+          "text": "a movement along the PPC, with nothing given up",
           "correct": false
         }
       ],
-      "explain": "The PPC shows full use of all resources, so a point inside it means some are idle or wasted. Points outside the curve are the ones the economy can't reach yet. Revise it in {{lesson:1.4}}.",
+      "explain": "All resources are still employed, so the economy stays on its curve, but to make more capital goods it must make fewer consumer goods: that is the opportunity cost. A point inside the curve needs idle resources, and only more or better resources shift it. Revise it in {{lesson:1.4}}.",
       "verify": {
         "kind": "choice",
-        "truth": "the economy is leaving some of its resources unused"
+        "truth": "a movement along the PPC, giving up some consumer goods"
       }
     }
   ],
@@ -178,7 +178,7 @@
         {
           "type": "figure",
           "id": "4-6-2-ppc-unemployment",
-          "alt": "Production possibility curve diagram. Capital goods on the horizontal axis and consumer goods on the vertical axis. A curved PPC₁ bows outwards from the consumer goods axis to the capital goods axis. A second curve, PPC₂, drawn dashed, lies further out from the origin along its whole length. Point A lies inside PPC₁. Point B lies on PPC₁, above and to the right of A. Point C also lies on PPC₁, further along the curve than B, with more capital goods and fewer consumer goods.",
+          "alt": "Production possibility curve diagram. Capital goods on the horizontal axis and consumer goods on the vertical axis. A curved PPC₁ bows outwards from the consumer goods axis to the capital goods axis. A second curve, PPC₂, drawn dashed, lies further out from the origin along its whole length. An arrow points outwards from PPC₁ to PPC₂. Point A lies inside PPC₁. Point B lies on PPC₁, above and to the right of A. Point C also lies on PPC₁, further along the curve than B, with more capital goods and fewer consumer goods.",
           "caption": "Unemployment puts the economy at a point inside its PPC, such as A. Points B and C on PPC₁ use every resource; PPC₂ shows more capacity once resources grow or improve."
         },
         {
@@ -195,7 +195,7 @@
             "For all 24,000 people: $10\\,140 \\times 24\\,000 = 243\\,360\\,000$ dollars.",
             "Check by parts: benefits $24\\,000 \\times 110 \\times 52 = 137\\,280\\,000$, lost tax $24\\,000 \\times 85 \\times 52 = 106\\,080\\,000$, and these add to 243,360,000."
           ],
-          "answer": "$\\text{Cost to the budget} = \\$243{,}360{,}000 \\text{ a year}$",
+          "answer": "$\\text{Cost to the budget} = 243{,}360{,}000 \\text{ dollars a year}$",
           "video": null,
           "verify": {
             "kind": "money",
@@ -205,41 +205,28 @@
         },
         {
           "type": "check",
-          "id": "check-budget-table",
-          "prompt": "The table shows data for Corvania. Which conclusion does the data support?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Unemployment rate (\\%)} & 4.5 & 8.0 \\\\ \\text{Income tax revenue (billion dollars)} & 42 & 38 \\\\ \\text{Spending on state benefits (billion dollars)} & 9 & 15 \\end{array}$",
-          "hint": "Work out the change in each row, then decide which way each change pushes the budget balance.",
-          "options": [
-            {
-              "text": "these two items worsened the budget balance by 10 billion dollars",
-              "correct": true
-            },
-            {
-              "text": "these two items worsened the budget balance by 6 billion dollars",
-              "correct": false
-            },
-            {
-              "text": "these two items improved the budget balance by 2 billion dollars",
-              "correct": false
-            },
-            {
-              "text": "the unemployment rate rose by 3.5%",
-              "correct": false
-            }
-          ],
-          "explain": "Revenue fell by 4 billion and spending rose by 6 billion: both worsen the balance, by $4 + 6 = 10$ billion dollars. Adding $-4 + 6 = 2$ treats extra spending as income. The rate rose by 3.5 percentage points, a rise of about 78%, not 3.5%.",
+          "id": "check-lost-output",
+          "prompt": "Corvania's labour force stays at 6.0 million while its unemployment rate rises from 4.5% to 8.0%. On average, each worker produces output worth 35,000 dollars a year. Calculate the output lost each year because of the rise in unemployment, in billion dollars, to 2 decimal places.",
+          "hint": "Find how many more people are unemployed first, then value what they could have made.",
+          "answer": {
+            "value": 7.35,
+            "tolerance": 0
+          },
+          "explain": "Extra unemployed = 6,000,000 × (8.0 − 4.5) ÷ 100 = 210,000 people. Lost output = 210,000 × 35,000 = 7,350,000,000 dollars, or 7.35 billion. Using the full 8.0% gives 16.80 billion, which counts people who were already unemployed before the rise. Output not made this year is lost for good.",
           "verify": {
-            "kind": "choice",
-            "truth": "these two items worsened the budget balance by 10 billion dollars"
+            "kind": "numeric",
+            "truth": "6000000*(8.0-4.5)/100*35000/1000000000",
+            "dp": 2
           }
         },
         {
           "type": "check",
-          "id": "check-ppc-recession",
-          "prompt": "Corvania starts at point B in the PPC figure. A recession then makes many workers unemployed. Which change in the figure shows this?",
-          "hint": "Ask whether the workers and machines still exist, or have been destroyed.",
+          "id": "check-ppc-skills",
+          "prompt": "Corvania is at point A in the PPC figure, with high unemployment. After years out of work, many of the jobless have lost skills firms need, so even once hired each of them makes less than before. Which change shows the effect on what Corvania can produce?",
+          "hint": "Ask whether the change affects how many resources are in use, or how much the resources can make when used.",
           "options": [
             {
-              "text": "a movement from B to A",
+              "text": "an inward shift of PPC₁",
               "correct": true
             },
             {
@@ -247,18 +234,18 @@
               "correct": false
             },
             {
-              "text": "a movement from B to C",
+              "text": "a movement from B to A",
               "correct": false
             },
             {
-              "text": "an inward shift of PPC₁",
+              "text": "no shift, as the number of workers is unchanged",
               "correct": false
             }
           ],
-          "explain": "The unemployed workers still exist, so the PPC doesn't move: output falls to a point inside it, A. An inward shift would mean resources have been lost. B to C is an economy with every worker employed switching what it makes.",
+          "explain": "Lost skills lower the quality of labour, so the most Corvania can make falls and the PPC shifts inwards: long-term unemployment does lasting harm. A to B is idle workers being hired, and B to A is the unemployment itself while workers keep their skills. The number of workers is unchanged, but each can make less, so capacity still falls.",
           "verify": {
             "kind": "choice",
-            "truth": "a movement from B to A"
+            "truth": "an inward shift of PPC₁"
           }
         },
         {
@@ -268,7 +255,7 @@
           "hint": "Think about which spending households can put off when their income falls.",
           "options": [
             {
-              "text": "a dealer selling new cars",
+              "text": "a firm that fits new kitchens",
               "correct": true
             },
             {
@@ -284,10 +271,10 @@
               "correct": false
             }
           ],
-          "explain": "Households that lose income cut first the expensive purchases they can delay, such as a new car. Food, medicines and water are necessities, so spending on them falls least.",
+          "explain": "Households that lose income cut first the expensive purchases they can delay, such as a new kitchen. Food, medicines and water are necessities, so spending on them falls least.",
           "verify": {
             "kind": "choice",
-            "truth": "a dealer selling new cars"
+            "truth": "a firm that fits new kitchens"
           }
         },
         {
@@ -368,7 +355,7 @@
         },
         {
           "type": "text",
-          "text": "Supply-side policy. These measures improve how the labour market works. Training and education give workers the skills firms want. Help with moving, better transport links and better information on vacancies raise [[occupational-mobility-of-labour|occupational]] and [[geographical-mobility-of-labour|geographical mobility of labour]]. Lower income tax, and [[labour-market-reforms|labour market reforms]] such as changing state benefits to reward work, give people a stronger incentive to take a job."
+          "text": "Supply-side policy. These measures improve how the labour market works. Training and education give workers the skills firms want. Help with moving, [[infrastructure|infrastructure]] such as better transport links, and better information on vacancies raise [[occupational-mobility-of-labour|occupational]] and [[geographical-mobility-of-labour|geographical mobility of labour]]. Lower income tax, and [[labour-market-reforms|labour market reforms]] such as changing state benefits to reward work, give people a stronger incentive to take a job. [[deregulation|Deregulation]] and [[privatisation|privatisation]] ({{lesson:2.10.1}}) aim to make firms more efficient and competitive, which can create jobs over time, though a newly privatised firm often cuts staff first."
         },
         {
           "type": "text",
@@ -495,7 +482,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Paper 2 (d) can ask whether a policy will reduce unemployment. A full answer gives the case for, the case against, then a judgement that says what the answer depends on."
+          "text": "Paper 2 (d) can ask whether a policy will reduce unemployment. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
         },
         {
           "type": "text",
@@ -515,9 +502,9 @@
           "question": "Discuss whether or not a cut in the rate of interest will reduce unemployment. [8]",
           "steps": [
             "Plan: for (cheaper borrowing, more spending and investment, more total demand, firms hire); against (low confidence, wrong type of unemployment, time lags, imports, inflation near full capacity); judgement (depends on the type of unemployment and confidence).",
-            "Table A Level 3 needs both sides developed with clear, logical analysis, then a reasoned judgement."
+            "Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards. Start each block with its label."
           ],
-          "answer": "Case for (analysis, one side developed). A cut in the rate of interest makes borrowing cheaper. Households take out more loans to buy cars, furniture and homes, and saving earns less, so they spend more. Firms find it cheaper to borrow to buy machinery, so they invest more. Total demand rises, so firms sell more and need more workers to raise output. This reduces cyclical unemployment, which is caused by too little total demand.\n\nCase against (analysis, the other side developed). However, if confidence is low in a deep recession, households and firms may not borrow even at a low rate, so spending hardly rises. If the unemployment is structural, the jobless lack the skills firms want, so new vacancies stay unfilled. There are time lags: new loans and projects take months, so jobs come slowly. Some extra spending goes on imports, creating jobs abroad. If firms are already near full capacity, the extra demand mainly raises prices.\n\nJudgement (reasoned, says what it depends on). A cut in the rate of interest is likely to reduce unemployment when most of it is cyclical, firms have spare capacity and confidence is not too low. It does little for structural or frictional unemployment, which needs training and better information on vacancies. So the answer depends mainly on the type of unemployment, and a rate cut works best alongside supply-side measures.",
+          "answer": "Case for (analysis). A cut in the rate of interest makes borrowing cheaper. Households take out more loans to buy cars, furniture and homes, and saving earns less, so they spend more. Firms find it cheaper to borrow to buy machinery, so they invest more. Total demand rises, so firms sell more and need more workers to raise output. This reduces cyclical unemployment, which is caused by too little total demand.\n\nCase against (analysis). However, if confidence is low in a deep recession, households and firms may not borrow even at a low rate, so spending hardly rises. If the unemployment is structural, the jobless lack the skills firms want, so new vacancies stay unfilled. There are time lags: new loans and projects take months, so jobs come slowly. Some extra spending goes on imports, creating jobs abroad. If firms are already near full capacity, the extra demand mainly raises prices.\n\nJudgement (evaluation). It depends mainly on the type of unemployment. A cut in the rate of interest is likely to reduce unemployment when most of it is cyclical, firms have spare capacity and confidence is not too low. It does little for structural or frictional unemployment, which needs training and better information on vacancies. So a rate cut works best alongside supply-side measures.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -575,30 +562,30 @@
         {
           "type": "check",
           "id": "check-judgement-line",
-          "prompt": "A student is answering: Discuss whether or not a rise in unemployment will harm firms. Which closing judgement fits Level 3 best?",
-          "hint": "A Level 3 judgement weighs both sides and says when each one holds.",
+          "prompt": "A student is answering: Discuss whether or not being unemployed always harms a worker. Which closing judgement best weighs both sides and says what the answer depends on?",
+          "hint": "Check each judgement against the chains for the individual: who loses most, and can anyone gain?",
           "options": [
             {
-              "text": "Firms selling goods that households delay buying in hard times lose most, while some firms that are hiring gain.",
+              "text": "Workers out of work for many months lose most, while some who quit to search for a better-paid job end up gaining.",
               "correct": true
             },
             {
-              "text": "All firms lose equally, as unemployed households cut their spending on every good by the same amount.",
+              "text": "All unemployed workers lose equally, as each loses the whole of their wage for as long as they are out of work.",
               "correct": false
             },
             {
-              "text": "All firms gain overall, as lower wage costs always outweigh the fall in their sales.",
+              "text": "All unemployed workers gain overall, as time out of work can always be used to retrain for a better job.",
               "correct": false
             },
             {
-              "text": "Firms selling necessities such as basic food lose most, while firms that are hiring lose too.",
+              "text": "Workers out of work for a few weeks lose most, while workers out of work for years lose least.",
               "correct": false
             }
           ],
-          "explain": "It weighs lost sales against easier recruitment and says which firms each applies to. Losing equally is one-sided, and lower wage costs don't always outweigh lost sales. Spending on necessities falls least, not most.",
+          "explain": "Long spells cost income and skills, so they do most harm, while a short search can lead to a better job: the key weighs both and says when each holds. Losing equally ignores how long the spell lasts. Retraining doesn't always pay off. The longer the spell, the more skills go out of date, so short spells harm least, not most.",
           "verify": {
             "kind": "choice",
-            "truth": "Firms selling goods that households delay buying in hard times lose most, while some firms that are hiring gain."
+            "truth": "Workers out of work for many months lose most, while some who quit to search for a better-paid job end up gaining."
           }
         }
       ]
@@ -635,7 +622,7 @@
     }
   ],
   "mistakes": [
-    "Writing that rising unemployment raises income tax revenue or cuts spending on state benefits. It does the reverse: fewer people earn and more people claim, so the budget balance worsens.",
+    "Writing that rising unemployment raises income tax revenue or cuts spending on state benefits. It does the reverse: fewer people earn and more people claim, so unless other spending is cut or tax rates rise, the budget balance worsens.",
     "Offering a cut in interest rates for structural unemployment. Extra total demand doesn't give workers the skills firms want; that needs training or help to move.",
     "Drawing an inward shift of the PPC for a rise in unemployment. The workers still exist, so the economy moves to a point inside the curve and the curve stays put.",
     "Saying rising unemployment causes higher inflation. Weaker spending usually eases pressure on prices; the inflation risk comes when unemployment falls and firms are near full capacity.",
@@ -644,7 +631,7 @@
   "examTips": [
     "Identify two costs of unemployment (2 marks): a short phrase each, such as lost output, lost tax revenue or loss of skills. Recent mark schemes (March 2025) look at only the first three answers, so give two clear ones.",
     "Explain two … (4 marks): recent mark schemes (June 2025) give 1 mark for each point identified and 1 for each explanation. State the point, then add the \"so\" that develops it.",
-    "Discuss whether or not a policy will reduce unemployment (8 marks): Level 3 needs both sides developed and a judgement. Naming the type of unemployment is usually the strongest \"it depends on\"."
+    "Discuss whether or not a policy will reduce unemployment (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards. Naming the type of unemployment is usually the strongest \"it depends on\"."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

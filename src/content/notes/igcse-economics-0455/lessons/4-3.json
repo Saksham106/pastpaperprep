@@ -184,31 +184,19 @@
         },
         {
           "type": "check",
-          "id": "check-money-supply-change",
-          "prompt": "Which of these increases a country's money supply?",
-          "hint": "For each one, ask whether the total of cash plus bank deposits changes, or money just moves from one form or owner to another.",
-          "options": [
-            {
-              "text": "a bank lends 8,000 dollars to a firm, paying it into the firm's account",
-              "correct": true
-            },
-            {
-              "text": "a family takes 300 dollars in cash out of its bank account",
-              "correct": false
-            },
-            {
-              "text": "a shopper pays a café 15 dollars by card",
-              "correct": false
-            },
-            {
-              "text": "a firm repays 5,000 dollars of its bank loan",
-              "correct": false
-            }
-          ],
-          "explain": "The loan creates a new deposit and no one else's falls, so the total rises. Taking out cash is tempting, but the family's deposit falls by exactly the 300 dollars of notes it gains. A card payment moves a deposit to the café. Repaying a loan removes a deposit.",
+          "id": "check-money-supply-week",
+          "prompt": "The table shows what happens in Lunaria's banks in one week, in million dollars. Calculate the change in Lunaria's money supply over the week, in million dollars. Give a whole number, with a minus sign for a fall.\n\n$\\begin{array}{l|r} \\text{New bank loans, paid into borrowers' accounts} & 40 \\\\ \\text{Cash taken out of bank accounts} & 6 \\\\ \\text{Bank loans repaid} & 15 \\\\ \\text{Card payments from shoppers to shops} & 9 \\end{array}$",
+          "hint": "For each row, ask whether the total of cash plus bank deposits changes, or money only changes form or owner.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0
+          },
+          "explain": "New loans create 40 million of deposits and repayments remove 15 million, so the change is $40 - 15 = 25$ million dollars. A cash withdrawal swaps a deposit for notes, and a card payment moves a deposit to a shop: neither changes the total. Taking off the cash as well gives 19.",
           "verify": {
-            "kind": "choice",
-            "truth": "a bank lends 8,000 dollars to a firm, paying it into the firm's account"
+            "kind": "numeric",
+            "truth": "40-15",
+            "dp": 0,
+            "signed": true
           }
         },
         {
@@ -434,19 +422,18 @@
         },
         {
           "type": "check",
-          "id": "check-net-interest",
-          "prompt": "Rina has 12,000 dollars in a savings account and owes 30,000 dollars on a variable-rate car loan. After a central bank rise, her bank raises both rates by 1.5 percentage points. Calculate the change in her yearly net interest income (interest received minus interest paid), in dollars. Give a whole number, with a minus sign for a fall.",
-          "hint": "Work out the extra interest on each amount for one year, then decide which way each one moves her income.",
+          "id": "check-variable-share",
+          "prompt": "In Lovania, households owe 360 billion dollars on mortgages. 35% of this debt is on variable rates; the rest is fixed for the next three years. After a central bank rise, variable mortgage rates go up by 0.75 percentage points. By how much does households' yearly mortgage interest rise over the next year, in million dollars? Give a whole number.",
+          "hint": "Decide which part of the debt feels the rise this year, then find one year's extra interest on it.",
           "answer": {
-            "value": -270,
+            "value": 945,
             "tolerance": 0
           },
-          "explain": "She receives $12000 \\times 0.015 = 180$ dollars more and pays $30000 \\times 0.015 = 450$ dollars more, so her net income changes by $180 - 450 = -270$ dollars. Adding the two gives −630, which counts her extra savings interest as a cost.",
+          "explain": "Only the variable-rate part feels the rise now: $0.35 \\times 360\\,000 = 126\\,000$ million dollars, and $126\\,000 \\times 0.0075 = 945$ million dollars. Applying the rise to all the debt gives 2,700 million: the fixed-rate loans are the time lag at work.",
           "verify": {
             "kind": "numeric",
-            "truth": "12000*0.015-30000*0.015",
-            "dp": 0,
-            "signed": true
+            "truth": "360000*0.35*0.75/100",
+            "dp": 0
           }
         },
         {
@@ -460,19 +447,19 @@
         {
           "type": "check",
           "id": "check-which-cut",
-          "prompt": "Four central banks are each thinking of cutting their interest rate. In which country is a cut most likely to help its aims without working against low inflation?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Inflation (\\%)} & \\text{Unemployment (\\%)} & \\text{Real GDP growth (\\%)} \\\\ \\hline \\text{Ardel} & 1.2 & 11.5 & -0.8 \\\\ \\text{Bexa} & 7.9 & 11.0 & -0.6 \\\\ \\text{Corin} & 1.1 & 3.8 & 4.6 \\\\ \\text{Dunmar} & 8.3 & 4.2 & 5.1 \\end{array}$",
-          "hint": "Ask, for each country, whether more total demand would mainly raise output and jobs or mainly raise prices.",
+          "prompt": "Four central banks are each thinking of cutting their interest rate to reduce unemployment. In which country is a cut most likely to raise spending and jobs without working against low inflation?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Inflation (\\%)} & \\text{Unemployment (\\%)} & \\text{Households expecting to lose their job (\\%)} \\\\ \\hline \\text{Esmor} & 1.2 & 10.5 & 12 \\\\ \\text{Brivo} & 7.9 & 10.8 & 14 \\\\ \\text{Calden} & 1.0 & 11.2 & 48 \\\\ \\text{Dunmar} & 1.4 & 3.2 & 6 \\end{array}$",
+          "hint": "For each country, ask whether households would borrow and spend more, and whether that extra spending would mainly raise output or prices.",
           "options": [
             {
-              "text": "Ardel",
+              "text": "Esmor",
               "correct": true
             },
             {
-              "text": "Bexa",
+              "text": "Calden",
               "correct": false
             },
             {
-              "text": "Corin",
+              "text": "Brivo",
               "correct": false
             },
             {
@@ -480,10 +467,10 @@
               "correct": false
             }
           ],
-          "explain": "Ardel has low inflation, high unemployment and shrinking output, so a cut can lift demand and jobs with little risk to prices. Bexa is tempting because it is also in a downturn, but with 7.9% inflation a cut could push prices up faster: a conflict. Corin is already growing fast with low unemployment.",
+          "explain": "Esmor has low inflation, many idle workers and fairly confident households, so a cut can raise spending and jobs. Calden is tempting, with the same slack, but nearly half its households fear losing their jobs, so they may not borrow however cheap loans are. Brivo's 7.9% inflation would rise faster, and Dunmar has few idle workers, so extra demand would mainly raise prices.",
           "verify": {
             "kind": "choice",
-            "truth": "Ardel"
+            "truth": "Esmor"
           }
         },
         {
@@ -523,7 +510,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Paper 2 part (d) can ask whether a change in interest rates, the money supply or the exchange rate will meet an aim, or who gains from it. A Level 3 answer develops both sides, then gives a judgement that says what the answer depends on."
+          "text": "Paper 2 part (d) can ask whether a change in interest rates, the money supply or the exchange rate will meet an aim, or who gains from it. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
         },
         {
           "type": "text",
@@ -543,7 +530,7 @@
           "question": "Discuss whether or not a rise in interest rates will reduce a deficit on the current account of the balance of payments. [8]",
           "steps": [
             "Plan: for (borrowing and spending fall, fewer imports, slower price rises help exports); against (savings from abroad raise the currency, exports dearer, imports cheaper, less investment); judgement (how far the currency rises, the share of imports in spending, how strongly buyers react).",
-            "Table A Level 3 needs both sides developed with clear, logical analysis, then a reasoned judgement."
+            "Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
           ],
           "answer": "Case for (analysis). A rise in interest rates makes loans and credit cards more expensive, so households borrow and spend less. Part of that spending was on imports such as phones, cars and holidays abroad, so imports fall. Firms also cut investment, so they buy fewer imported machines. With imports falling and exports unchanged, the deficit narrows. Over time, slower price rises at home make the country's goods more competitive, which can raise exports.\n\nCase against (analysis). However, higher interest rates attract savings from abroad, so foreigners buy more of the currency and its value rises. Exports become dearer in foreign currency, so foreign buyers purchase fewer of them. Imports become cheaper at home, so households switch from home-made goods to imports. Both effects widen the deficit. Lower investment can also leave firms less able to compete abroad in the long run.\n\nJudgement (evaluation). It depends on how far the currency rises and on how much of household spending goes on imports. If the currency barely moves and imports are a large share of spending, the rise is likely to reduce the deficit, at the cost of slower growth and fewer jobs. If savings flow in quickly and foreign demand for the exports is price elastic, the deficit may grow instead, so other measures may work better.",
           "video": null,
@@ -655,7 +642,7 @@
   "examTips": [
     "Define monetary policy (2 marks): the June 2022 scheme credited the money supply, interest or exchange rates, and the purpose of affecting total demand or inflation, a mark each up to 2. Name the measures and the purpose.",
     "Identify two monetary policy measures (2 marks): the November 2023 scheme credited changes in interest rates, the money supply and the exchange rate, and accepted quantitative easing for the money supply. Give two and stop; extra answers can't earn more.",
-    "Discuss a monetary change (8 marks): Level 3 needs both sides developed and a judgement. The state of the economy, confidence and the exchange-rate effect are usually the strongest \"it depends on\"."
+    "Discuss a monetary change (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards. The state of the economy, confidence and the exchange-rate effect are usually the strongest \"it depends on\"."
   ],
   "readingMinutes": 29
 }

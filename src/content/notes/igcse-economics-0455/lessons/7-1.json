@@ -399,15 +399,15 @@
         },
         {
           "type": "example",
-          "id": "ex-ped-museum",
-          "question": "A museum raises its ticket price from 16 dollars to 20 dollars, and the number of tickets it sells each week falls from 2,500 to 2,200. What is the price elasticity of demand for its tickets?\n\nA $-0.48$\nB $-2.08$\nC $-0.68$\nD $-75$",
+          "id": "ex-ped-ski-hire",
+          "question": "A ski-hire shop raises its price for a day's ski hire from 16 dollars to 20 dollars, and the number of hires it makes each week falls from 2,500 to 2,200. What is the price elasticity of demand for its ski hire?\n\nA $-0.48$\nB $-2.08$\nC $-0.68$\nD $-75$",
           "steps": [
             "Weak answer: B. The student divides 25 by $-12$: the ratio upside down.",
             "Write the formula: PED = % change in quantity demanded ÷ % change in price.",
             "% change in quantity demanded: $(2{,}200 - 2{,}500) \\div 2{,}500 \\times 100 = -12\\%$.",
             "% change in price: $(20 - 16) \\div 16 \\times 100 = 25\\%$.",
             "PED $= -12 \\div 25 = -0.48$, option A.",
-            "Name the other slips: C uses the new values as the base ($-300 \\div 2{,}200$ and $4 \\div 20$ give $-13.6\\% \\div 20\\% \\approx -0.68$), and D divides the change in tickets by the change in price in dollars ($-300 \\div 4 = -75$)."
+            "Name the other slips: C uses the new values as the base ($-300 \\div 2{,}200$ and $4 \\div 20$ give $-13.6\\% \\div 20\\% \\approx -0.68$), and D divides the change in hires by the change in price in dollars ($-300 \\div 4 = -75$)."
           ],
           "answer": "$\\text{PED} = -0.48$",
           "video": null,
@@ -448,18 +448,31 @@
         },
         {
           "type": "check",
-          "id": "check-gym-reverse",
-          "prompt": "The PED for monthly memberships at a gym is $-0.6$. The gym raises its price by 15%. It had 1,400 members before the rise. How many members does it have after, ceteris paribus? Give a whole number.",
-          "hint": "Rearrange the PED formula to find the % change in quantity demanded first.",
-          "answer": {
-            "value": 1274,
-            "tolerance": 0
-          },
-          "explain": "The % change in quantity demanded is $-0.6 \\times 15 = -9\\%$, so membership is $1{,}400 \\times 0.91 = 1{,}274$. Dividing instead, $15 \\div 0.6 = 25\\%$, would give 1,050 members.",
+          "id": "check-slip-sunglasses",
+          "prompt": "A Paper 1 question says: a stall raises the price of its sunglasses from 8 dollars to 10 dollars, and its sales fall from 500 to 450 pairs a week. What is the PED for its sunglasses? The options are A $-0.4$, B $-2.5$, C $-0.5$ and D $-25$. A student shades C. Which slip gives C?",
+          "hint": "Work out the right answer first, then rework the calculation with each slip until one gives the student's answer.",
+          "options": [
+            {
+              "text": "the price change measured from the new price, 10 dollars",
+              "correct": true
+            },
+            {
+              "text": "the PED ratio turned upside down",
+              "correct": false
+            },
+            {
+              "text": "both changes measured from the new values",
+              "correct": false
+            },
+            {
+              "text": "the changes in pairs and dollars used instead of percentages",
+              "correct": false
+            }
+          ],
+          "explain": "The right answer is $-10\\% \\div 25\\% = -0.4$, option A. Measuring the price change from 10 dollars gives $2 \\div 10 = 20\\%$, and $-10\\% \\div 20\\% = -0.5$: option C. Measuring both changes from the new values gives $-50 \\div 450 \\approx -11.1\\%$ and $-11.1 \\div 20 \\approx -0.56$, which is not an option. The upside-down ratio gives $-2.5$ (B), and $-50 \\div 2 = -25$ uses units, not percentages (D).",
           "verify": {
-            "kind": "numeric",
-            "truth": "1400*(1+(-0.6)*15/100)",
-            "dp": 0
+            "kind": "choice",
+            "truth": "the price change measured from the new price, 10 dollars"
           }
         }
       ]
@@ -612,7 +625,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Paper 1 calculations: write the formula on the question paper first. Wrong options come from slips: the PED ratio upside down, dividing a percentage change by the new value, an unemployment rate divided by the population."
+          "text": "Paper 1 calculations: write the formula on the question paper first. Wrong options come from slips: the PED ratio upside down, measuring a percentage change from the new value, an unemployment rate divided by the population."
         },
         {
           "type": "fact",
@@ -648,5 +661,5 @@
     "Do rough working on the question paper: writing the formula first catches most calculation slips.",
     "Every ten questions, check that the line you shade on the answer sheet has the same number as the question."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

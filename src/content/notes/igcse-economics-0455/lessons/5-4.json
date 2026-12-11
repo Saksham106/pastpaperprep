@@ -101,20 +101,20 @@
     },
     {
       "type": "check",
-      "id": "before-chairs",
-      "prompt": "In March, 6 workers in a furniture workshop made 84 chairs. In April, 8 workers made 104 chairs. What happened to output per worker?",
+      "id": "before-repairs",
+      "prompt": "In March, 6 mechanics in a bicycle repair shop repaired 84 bicycles. In April, 8 mechanics repaired 104 bicycles. What happened to output per worker?",
       "hint": "Divide each month's output by that month's number of workers.",
       "options": [
         {
-          "text": "it fell from 14 to 13 chairs per worker",
+          "text": "it fell from 14 to 13 bicycles per worker",
           "correct": true
         },
         {
-          "text": "it rose from 13 to 14 chairs per worker",
+          "text": "it rose from 13 to 14 bicycles per worker",
           "correct": false
         },
         {
-          "text": "it rose by about 24%, as 20 more chairs were made",
+          "text": "it rose by about 24%, as 20 more bicycles were repaired",
           "correct": false
         },
         {
@@ -122,10 +122,10 @@
           "correct": false
         }
       ],
-      "explain": "March: 84 ÷ 6 = 14 chairs per worker. April: 104 ÷ 8 = 13. The 20 extra chairs (about 24% more) are a rise in production, not productivity. Revise it in {{lesson:3.5}}.",
+      "explain": "March: 84 ÷ 6 = 14 bicycles per worker. April: 104 ÷ 8 = 13. The 20 extra repairs (about 24% more) are a rise in production, not productivity. Revise it in {{lesson:3.5}}.",
       "verify": {
         "kind": "choice",
-        "truth": "it fell from 14 to 13 chairs per worker"
+        "truth": "it fell from 14 to 13 bicycles per worker"
       }
     }
   ],
@@ -238,7 +238,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Two neighbouring countries each produce 3% more output this year. In one the population grows by 1%; in the other, by 4%. Only the first is better off per person."
+          "text": "Two neighbouring countries each produce 4% more output this year. In one the population grows by 1%; in the other, by 6%. Only the first is better off per person."
         },
         {
           "type": "text",
@@ -255,18 +255,18 @@
         {
           "type": "example",
           "id": "ex-per-head-change",
-          "question": "Real GDP in Sorrel, an invented country, rises from 60.0 billion dollars to 61.2 billion dollars in a year. Its population grows from 12.0 million to 12.6 million. Calculate the percentage change in real GDP per head. Give your answer to 1 decimal place. [3]",
+          "question": "Lessa and Morra, two invented countries, each raise real GDP by 4% in a year. Lessa's population grows by 1% and Morra's by 6%. Calculate the percentage change in real GDP per head in Morra. Give your answer to 1 decimal place. [3]",
           "steps": [
-            "Before: $60{,}000{,}000{,}000 \\div 12{,}000{,}000 = 5{,}000$ dollars per head.",
-            "After: $61{,}200{,}000{,}000 \\div 12{,}600{,}000 = 4{,}857.14\\ldots$ dollars per head.",
-            "Percentage change $= (4{,}857.14 - 5{,}000) \\div 5{,}000 \\times 100 = -2.857\\ldots$, a fall.",
-            "Real GDP grew by 2% and the population by 5%. Subtracting the rates (−3%) is only an estimate."
+            "Real GDP per head is real GDP ÷ population, so divide the growth factors: Morra's real GDP becomes 1.04 times as large and its population 1.06 times.",
+            "Morra: $1.04 \\div 1.06 = 0.98113\\ldots$, so real GDP per head changes by $(0.98113 - 1) \\times 100 = -1.886\\ldots$, a fall.",
+            "Lessa, for comparison: $1.04 \\div 1.01 = 1.0297\\ldots$, a rise of about 3.0%.",
+            "Subtracting the rates (4 − 6 = −2%) is only an estimate; dividing the factors gives the exact change."
           ],
-          "answer": "$\\text{Change in real GDP per head} \\approx -2.9\\%$",
+          "answer": "$\\text{Change in real GDP per head in Morra} \\approx -1.9\\%$",
           "video": null,
           "verify": {
             "kind": "rounded",
-            "truth": "((61200000000/12600000)-(60000000000/12000000))/(60000000000/12000000)*100",
+            "truth": "(1.04/1.06-1)*100",
             "dp": 1,
             "signed": true
           }
@@ -513,7 +513,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Paper 2 part (d) can ask you to weigh up a cause of development. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+          "text": "Paper 2 part (d) can ask you to weigh up a cause of development. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
         },
         {
           "type": "text",
@@ -527,7 +527,7 @@
           "type": "check",
           "id": "check-vaccine-or-machines",
           "prompt": "Rovia's government can afford one programme this year. Data per worker:\n\n$\\begin{array}{l|c} \\text{Working days in a year} & 250 \\\\ \\text{Days off sick now} & 20 \\\\ \\text{Days off sick after vaccinations} & 8 \\\\ \\text{Rise in output per day worked, new machinery} & 5\\% \\end{array}$\n\nIf nothing else changes, which programme raises total output by the larger percentage?",
-          "hint": "Work out the percentage rise in days actually worked, using the days worked now as the base.",
+          "hint": "For each programme, work out the percentage rise in each worker's output over a year.",
           "options": [
             {
               "text": "the vaccination programme",
@@ -626,7 +626,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Real GDP per head falls when the population grows by a larger percentage than real GDP. For an exact change, compare real GDP per head before and after."
+          "text": "Real GDP per head falls when the population grows by a larger percentage than real GDP. For the exact change, divide real GDP's growth factor by the population's (for +4% and +6%, 1.04 ÷ 1.06) or compare real GDP per head before and after; subtracting the rates is only an estimate."
         },
         {
           "type": "fact",

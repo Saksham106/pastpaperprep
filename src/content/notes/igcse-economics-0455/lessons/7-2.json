@@ -53,33 +53,33 @@
     {
       "type": "check",
       "id": "before-cafe-change",
-      "prompt": "A café served 150 customers a day last year and serves 180 a day now. What is the [[percentage-change|percentage change]] in daily customers? Give a whole number.",
+      "prompt": "A café served 160 customers a day last year and serves 200 a day now. What is the [[percentage-change|percentage change]] in daily customers? Give a whole number.",
       "hint": "Divide the change by the original figure, then multiply by 100.",
       "answer": {
-        "value": 20,
+        "value": 25,
         "tolerance": 0
       },
-      "explain": "The change is 180 − 150 = 30, and 30 ÷ 150 × 100 = 20%. Dividing by the new figure, 180, gives 16.7%, which uses the wrong base. Revise it in {{lesson:2.6.1}}.",
+      "explain": "The change is 200 − 160 = 40, and 40 ÷ 160 × 100 = 25%. Dividing by the new figure, 200, gives 20%, which uses the wrong base. Revise it in {{lesson:2.6.1}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "(180-150)/150*100",
+        "truth": "(200-160)/160*100",
         "dp": 0
       }
     },
     {
       "type": "check",
       "id": "before-rate",
-      "prompt": "A country's [[labour-force|labour force]] is 2,400,000 people, and 156,000 of them are unemployed. Calculate the [[unemployment-rate|unemployment rate]] as a percentage, to 1 decimal place.",
-      "hint": "Divide the number unemployed by the group they belong to, then multiply by 100.",
+      "prompt": "A country's [[labour-force|labour force]] is 2,400,000 people, and its [[unemployment-rate|unemployment rate]] is 6.5%. How many people are unemployed? Give a whole number.",
+      "hint": "Use the rate formula the other way round: the rate is a percentage of which group?",
       "answer": {
-        "value": 6.5,
+        "value": 156000,
         "tolerance": 0
       },
-      "explain": "156,000 ÷ 2,400,000 × 100 = 6.5%. Dividing by the whole population instead of the labour force gives too small a rate. Revise it in {{lesson:4.6.1}}.",
+      "explain": "The rate is the number unemployed as a percentage of the labour force, so 2,400,000 × 6.5 ÷ 100 = 156,000 people. Forgetting to divide by 100 gives 15,600,000, more people than the whole labour force. Revise it in {{lesson:4.6.1}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "156000/2400000*100",
-        "dp": 1
+        "truth": "2400000*6.5/100",
+        "dp": 0
       }
     }
   ],
@@ -466,7 +466,7 @@
         },
         {
           "type": "text",
-          "text": "Each mark is a link: a reason [1], then what follows from it [1], then what follows from that [1]. A point is credited only once, on either side, and the same point turned round for the other side earns nothing."
+          "text": "Each mark is a link: a reason [1], then what follows from it [1], then what follows from that [1]. A point is credited only once, on either side: the same point turned round for the other side earns nothing unless it adds new development of how or why the outcome differs."
         },
         {
           "type": "text",
