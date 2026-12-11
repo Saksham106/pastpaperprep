@@ -32,7 +32,7 @@
 .points { margin: 0; color: var(--muted); font-size: 1rem; }
 .points strong { color: var(--ink); font: 400 2.6rem/1 var(--font-serif); margin-right: 2px; }
 .toNext { margin: 0; font-size: 1rem; }
-.toNext span { color: var(--muted); }
+.toNext b { font-size: 1.15rem; }
 .month { margin: 0 0 0 auto; color: var(--muted); font-size: .84rem; }
 .month b { color: var(--ink); }
 .month[data-short] b { color: var(--bronze); }
@@ -68,7 +68,10 @@
 .reward > svg { flex: 0 0 auto; width: 26px; height: 26px; color: var(--bronze); }
 .reward p { margin: 0; }
 .rewardForm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.rewardForm select { min-height: 38px; padding: 0 10px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 9px; font: inherit; }
+.select { position: relative; display: inline-flex; align-items: center; }
+.select select { appearance: none; -webkit-appearance: none; min-height: 40px; min-width: 200px; padding: 0 40px 0 14px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: .95rem; cursor: pointer; }
+.select select:hover { border-color: var(--ink); }
+.select svg { position: absolute; right: 14px; width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
 
 /* ---------- layout ---------- */
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; margin-top: 20px; align-items: start; }
@@ -122,6 +125,12 @@
 }
 .ghost svg { width: 13px; height: 13px; }
 .ghost:hover { border-color: var(--line-strong); }
+.pepper {
+  display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 32px; padding: 0 11px 0 5px; color: var(--ink);
+  background: color-mix(in srgb, var(--cobalt) 9%, var(--surface-raised)); border: 1px solid color-mix(in srgb, var(--cobalt) 22%, transparent);
+  border-radius: 99px; font: 600 .8rem/1 var(--font-body); cursor: pointer; white-space: nowrap;
+}
+.pepper:hover { border-color: var(--cobalt); }
 .done {
   display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px 0 8px; color: var(--muted); background: transparent;
   border: 1px dashed var(--line-strong); border-radius: 99px; font: 600 .8rem/1 var(--font-body); cursor: pointer;
@@ -138,7 +147,7 @@
 
 .inline { display: flex; align-items: center; gap: 8px; min-width: 0; grid-column: 1 / -1; }
 .inline input { flex: 1; min-width: 0; min-height: 38px; padding: 0 12px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 9px; font: inherit; font-size: .9rem; }
-.inline input:focus-visible, .feedback textarea:focus-visible, .rewardForm select:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.inline input:focus-visible, .feedback textarea:focus-visible, .select select:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
 .inline :global(.button) { min-height: 38px; }
 .logOther { display: grid; gap: 6px; padding-top: 4px; }
 .logOther label { color: var(--ink-soft); font-size: .86rem; font-weight: 600; }
@@ -170,20 +179,29 @@
 .cardSummary svg { width: 16px; height: 16px; color: var(--muted); transition: transform 160ms ease; }
 .card[open] .cardSummary svg { transform: rotate(180deg); }
 .link { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 5px 5px 5px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; }
-.linkText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .86rem/1.2 var(--font-mono); }
+.linkText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-block: 3px; }
+.linkBase { color: var(--muted); font: 500 .72rem/1.2 var(--font-mono); white-space: nowrap; }
+.linkCode { overflow-wrap: anywhere; font: 700 1.02rem/1.2 var(--font-mono); color: var(--ink); }
 .link :global(.button) { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding-inline: 12px; }
 .textButton { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 0; color: var(--muted); background: none; border: 0; font: 600 .8rem/1.3 var(--font-body); cursor: pointer; }
 .textButton:hover { color: var(--ink); }
 .textButton svg { width: 13px; height: 13px; }
-.codeForm { display: grid; gap: 6px; margin-top: 10px; }
-.codeForm label { font-size: .82rem; font-weight: 600; }
-.prefix { color: var(--muted); font: 500 .82rem/1 var(--font-mono); }
+.codeForm { display: grid; gap: 8px; margin-top: 12px; }
+.codeField { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; padding: 7px 12px; background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 11px; }
+.codeField:focus-within { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.codeField input { flex: 1 0 90px; min-width: 0; padding: 2px 0; color: var(--ink); background: none; border: 0; outline: none; font: 700 1.02rem/1.2 var(--font-mono); }
+.codeActions { display: flex; align-items: center; gap: 8px; }
+.codeActions :global(.button) { min-height: 36px; }
 .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; }
 .counts div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 12px; background: var(--paper); border-radius: 12px; }
 .counts dt { color: var(--muted); font-size: .76rem; }
 .counts dd { margin: 0; font: 400 1.7rem/1 var(--font-serif); }
-.gift { display: flex; align-items: center; gap: 9px; margin: 12px 0 0; padding: 10px 12px; color: var(--burgundy); background: color-mix(in srgb, var(--burgundy) 9%, var(--surface-raised)); border-radius: 10px; font-size: .82rem; font-weight: 650; }
-.gift svg { flex: 0 0 auto; width: 16px; height: 16px; }
+.gift { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 0; padding: 12px 14px; background: color-mix(in srgb, var(--burgundy) 8%, var(--surface-raised)); border-radius: 12px; font-size: .86rem; }
+.gift svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; color: var(--burgundy); }
+.gift p { display: grid; gap: 3px; margin: 0; }
+.gift p > b { color: var(--burgundy); }
+.gift p span b { color: var(--burgundy); }
+.gift small { color: var(--muted); font-size: .76rem; }
 .ledger { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
 .ledger li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: .86rem; }
 .ledger li + li { border-top: 1px solid var(--line); }

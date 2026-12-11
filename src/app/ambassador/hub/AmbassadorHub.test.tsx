@@ -27,7 +27,7 @@ describe("AmbassadorHub", () => {
   it("shows the level, points, distance to the next level and the ladder", () => {
     render(<AmbassadorHub hub={base} subjects={["Mathematics 9709"]} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sam, you’re Bronze");
-    expect(screen.getByText("11 more")).toBeInTheDocument();
+    expect(screen.getByText("11").closest("p")).toHaveTextContent("11 to Silver");
     const steps = screen.getAllByRole("listitem").filter((item) => item.getAttribute("data-level"));
     expect(steps.map((step) => step.getAttribute("data-state"))).toEqual(["done", "now", "ahead", "ahead"]);
     expect(within(steps[2]).getByText("11 to go")).toBeInTheDocument();
@@ -37,12 +37,14 @@ describe("AmbassadorHub", () => {
 
   it("shows referral counts only, the link and the friend discount", () => {
     render(<AmbassadorHub hub={base} subjects={[]} />);
-    expect(screen.getByText("pastpaperprep.com/invite/c_0123456789abcdef01234567")).toBeInTheDocument();
+    expect(screen.getByText("c_0123456789abcdef01234567").closest("[title]")).toHaveAttribute("title", "https://pastpaperprep.com/invite/c_0123456789abcdef01234567");
     const counts = screen.getByText("Signed up").closest("dl")!;
     expect(counts).toHaveTextContent("Signed up9");
     expect(counts).toHaveTextContent("Practising4");
     expect(counts).toHaveTextContent("Bought1");
-    expect(screen.getByText("Friends get 50% off their first month")).toBeInTheDocument();
+    const gift = screen.getByText("Your friends save").closest("p")!;
+    expect(gift).toHaveTextContent("50% off a first month");
+    expect(gift).toHaveTextContent("20% off a first year");
   });
 
   it("missions are compact rows that expand; social media has Reddit and TikTok & Instagram", async () => {
@@ -55,7 +57,7 @@ describe("AmbassadorHub", () => {
     expect(within(social).getByRole("tab", { name: "Reddit" })).toHaveAttribute("aria-selected", "true");
     expect(within(social).getByText("How do you revise stats?")).toBeInTheDocument();
     await user.click(within(social).getByRole("tab", { name: "TikTok & Instagram" }));
-    expect(within(social).getByText(/Slideshows are the easiest/)).toBeInTheDocument();
+    expect(within(social).getByText(/Slideshows are easiest/)).toBeInTheDocument();
     expect(screen.getByText("Partner with your school")).toBeInTheDocument();
   });
 
@@ -82,7 +84,7 @@ describe("AmbassadorHub", () => {
     const user = userEvent.setup();
     sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
     render(<AmbassadorHub hub={base} subjects={["Mathematics 9709", "Physics 9702"]} />);
-    const pick = screen.getByLabelText(/Which one/);
+    const pick = screen.getByLabelText(/Pick one/);
     await user.selectOptions(pick, "Physics 9702");
     await user.click(within(pick.closest("form")!).getByRole("button", { name: "Send" }));
     expect(sendAmbassadorClaim).toHaveBeenCalledWith({ activity: "subject_pick", note: "Physics 9702" });
@@ -90,10 +92,22 @@ describe("AmbassadorHub", () => {
 
   it("no subject prompt at Starter, and a pending pick reads as on its way", () => {
     const { unmount } = render(<AmbassadorHub hub={{ ...base, pointsTotal: 3 }} subjects={["Mathematics 9709"]} />);
-    expect(screen.queryByLabelText(/Which one/)).toBeNull();
+    expect(screen.queryByLabelText(/Pick one/)).toBeNull();
     unmount();
     render(<AmbassadorHub hub={{ ...base, claims: [{ id: 9, activity: "subject_pick", itemId: null, note: "Physics 9702", status: "pending", createdAt: "" }] }} subjects={[]} />);
-    expect(screen.getByText("We’re adding Physics 9702.")).toBeInTheDocument();
+    expect(screen.getByText("Adding Physics 9702.")).toBeInTheDocument();
+  });
+
+  it("Draft with Pepper opens Pepper with the thread", async () => {
+    const user = userEvent.setup();
+    const opened = vi.fn();
+    window.addEventListener("pastpaperprep:pepper-open", opened);
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    await user.click(screen.getByText("Social media"));
+    const first = screen.getByText("How do you revise stats?").closest("li")!;
+    await user.click(within(first).getByRole("button", { name: /Draft/ }));
+    expect((opened.mock.calls[0][0] as CustomEvent).detail.ask).toContain("How do you revise stats?");
+    window.removeEventListener("pastpaperprep:pepper-open", opened);
   });
 
   it("claims a short code", async () => {
