@@ -56,9 +56,20 @@ describe("IGCSE Additional Maths 0606 course", () => {
   it("renders a lesson with its official-code practice link and no level switch", async () => {
     const lesson = course.lessons.find((entry) => entry.item === "5.1")!;
     const html = renderToStaticMarkup(<>{await lessonRoute.default({ params: Promise.resolve(lessonParams(lessonPath(course, lesson))) })}</>);
-    expect(html).toContain("/banks/igcse-additional?officialCode=current_2025%3A5.1");
+    expect(html).toContain("/banks/igcse-additional?officialCode=current_2025%3A5.1&amp;free=0");
     expect(html).not.toMatch(/IB Diploma|katex-error|Extended only|Core only/);
     expect((await homeRoute.generateMetadata()).alternates?.canonical).toBe("/revision-notes/igcse-additional-maths-0606");
+  });
+
+  it("says when a lesson's questions all open with a plan (12.3: one question, none from the free years)", async () => {
+    const lesson = course.lessons.find((entry) => entry.item === "12.3")!;
+    expect(lessonPractice(course, "12.3")).toMatchObject({ counts: { base: 1 }, free: { base: 0 } });
+    const html = renderToStaticMarkup(<>{await lessonRoute.default({ params: Promise.resolve(lessonParams(lessonPath(course, lesson))) })}</>);
+    expect(html).toMatch(/None is from the free years, so it opens with a plan\./);
+    expect(html).toContain("/banks/igcse-additional?officialCode=current_2025%3A12.3&amp;free=0");
+    // A lesson with free questions says nothing about plans.
+    const free = renderToStaticMarkup(<>{await lessonRoute.default({ params: Promise.resolve(lessonParams(lessonPath(course, course.lessons.find((entry) => entry.item === "5.1")!))) })}</>);
+    expect(free).not.toMatch(/open(s)? with a plan/);
   });
 
   it("links every lesson to its bank questions by official code", () => {
@@ -66,7 +77,7 @@ describe("IGCSE Additional Maths 0606 course", () => {
       const practice = lessonPractice(course, entry.item);
       expect(practice, entry.item).toBeDefined();
       expect(practice!.counts.base, entry.item).toBeGreaterThan(0);
-      expect(practice!.hrefs.base, entry.item).toBe(`/banks/igcse-additional?officialCode=current_2025%3A${entry.item}`);
+      expect(practice!.hrefs.base, entry.item).toBe(`/banks/igcse-additional?officialCode=current_2025%3A${entry.item}&free=0`);
       expect(practice!.hrefs.extension, entry.item).toBe(practice!.hrefs.base);
     }
   });

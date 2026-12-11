@@ -104,7 +104,7 @@ describe("IGCSE Maths 0580 course routes", () => {
     expect(lessonHtml).toContain("1.1 · Core");
     expect(lessonHtml).toContain('"educationalLevel":"Cambridge IGCSE"');
     expect(lessonHtml).toMatch(/in the 0580 (<!-- -->)?Extended(<!-- -->)? bank/);
-    expect(lessonHtml).toContain('href="/banks/igcse?officialCode=current_2025%3AE1.1"');
+    expect(lessonHtml).toContain('href="/banks/igcse?officialCode=current_2025%3AE1.1&amp;free=0"');
     expect(lessonHtml).not.toMatch(/\bHL\b|\bSL\b|\bAHL\b/);
 
     const sheet = renderToStaticMarkup(<>{await cheatRoute.default()}</>);

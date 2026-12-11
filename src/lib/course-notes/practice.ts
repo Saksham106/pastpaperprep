@@ -5,6 +5,8 @@
 import overlayJson from "@/data/aa-official-subtopics/overlay.json";
 import retrieval0580Json from "@/data/igcse-0580-section-retrieval-v3.json";
 import retrieval0606Json from "@/data/igcse-0606-section-retrieval-v3.json";
+import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
+import type { BankSlug } from "@/lib/banks";
 import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import type { PracticeConfig } from "./config";
 import { isExtension, lessonPath, type Course } from "./course";
@@ -102,7 +104,7 @@ type CodesPractice = Extract<PracticeConfig, { kind: "official-codes" }>;
 type CodedRows = { id: string; sectionCodes: string[] }[];
 
 /** Each source's rows: question id and its official section codes. Every row is a question in the bank. */
-const CODE_SOURCES: Record<CodesPractice["source"], { bank: string; rows: CodedRows }> = {
+const CODE_SOURCES: Record<CodesPractice["source"], { bank: BankSlug; rows: CodedRows }> = {
   "igcse-0580-section-retrieval-v3": { bank: "igcse", rows: retrieval0580Json.rows as CodedRows },
   "igcse-0606-section-retrieval-v3": { bank: "igcse-additional", rows: retrieval0606Json.rows as CodedRows },
 };
@@ -132,9 +134,20 @@ export function officialCodeCount(practice: CodesPractice, code: string): number
   return countsForSource(practice.source).get(code) ?? 0;
 }
 
-/** Bank page filtered to one official code (the explorer's `officialCode` param), opening exactly `officialCodeCount()`. */
+/** Free-year questions (open without a plan) among `officialCodeCount()`. */
+export function officialCodeFreeCount(practice: CodesPractice, code: string): number {
+  const { bank, rows } = CODE_SOURCES[practice.source];
+  return rows.filter((row) => row.sectionCodes.includes(code) && isPreviewQuestion(bank, row.id)).length;
+}
+
+/**
+ * Bank page filtered to one official code (the explorer's `officialCode` param), opening exactly `officialCodeCount()`.
+ * A bank with free years opens free-only for visitors without a plan, so the link says free=0: locked questions stay
+ * locked, but the page lists every question the count names.
+ */
 export function officialCodeHref(practice: CodesPractice, code: string): string {
-  return `/banks/${CODE_SOURCES[practice.source].bank}?officialCode=${encodeURIComponent(`${practice.refPrefix}${code}`)}`;
+  const bank = CODE_SOURCES[practice.source].bank;
+  return `/banks/${bank}?officialCode=${encodeURIComponent(`${practice.refPrefix}${code}`)}${hasFreeTier(bank) ? "&free=0" : ""}`;
 }
 
 // --- Per course: what the lesson and topic pages show --------------------------------------------------------------
@@ -155,7 +168,7 @@ export type PracticeInfo = {
   name?: string;
   counts: PerView<number>;
   hrefs: PerView<string>;
-  /** `bank-subtopics`: free-year questions among `counts` (0: the set opens only with a plan). */
+  /** `bank-subtopics`, `official-codes`: free-year questions among `counts` (0: the set opens only with a plan). */
   free?: PerView<number>;
   /** `bank-subtopics`: beside a set that opens only with a plan, the free questions of its bank topic, when there are any. */
   freeTopic?: PerView<FreeTopic | null>;
@@ -214,6 +227,8 @@ export function lessonPractice(course: Course, item: string): PracticeInfo | und
     extensionOnly: isExtension(course, course.items.items.find((entry) => entry.item === item)!.level),
     counts: perView((view) => (officialCode(course, item, view) ? officialCodeCount(practice, code(view)) : 0)),
     hrefs: perView((view) => officialCodeHref(practice, code(view))),
+    // A section with no free-year question opens only with a plan (the band says so).
+    free: perView((view) => officialCodeFreeCount(practice, code(view))),
   };
 }
 
