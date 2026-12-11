@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "2.6.2",
+  "slug": "price-elasticity-of-demand-spending-revenue-and-decisions",
+  "title": "Price elasticity of demand: spending, revenue and decisions",
+  "level": "0455",
+  "topic": 2,
+  "summary": "When a price changes, buyers' [[consumer-expenditure|spending]] and firms' [[total-revenue|total revenue]] change too, and [[price-elasticity-of-demand|price elasticity of demand (PED)]] tells you which way. You'll calculate revenue before and after a price change, show it as a rectangle on a demand diagram, and use PED to explain choices made by consumers, workers, firms and governments.",
+  "goals": [
+    {
+      "text": "Calculate total revenue and consumer spending before and after a price change, and show each as a rectangle on a demand diagram.",
+      "bullets": [
+        "2.6.4-1"
+      ]
+    },
+    {
+      "text": "Use PED to predict whether revenue rises, falls or stays the same when price changes, including unitary and perfect cases.",
+      "bullets": [
+        "2.6.4-1",
+        "2.6.4-2"
+      ]
+    },
+    {
+      "text": "Explain how PED shapes the choices of consumers, workers, firms and the government.",
+      "bullets": [
+        "2.6.5-1"
+      ]
+    },
+    {
+      "text": "Discuss whether a price change will raise a firm's revenue, and say what the answer depends on.",
+      "bullets": [
+        "2.6.4-2",
+        "2.6.5-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "PED and total revenue",
+    "total revenue test",
+    "PED and consumer spending",
+    "significance of PED",
+    "uses of price elasticity of demand",
+    "revenue rectangle diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-new-point",
+      "prompt": "A firm raises the price of its product and nothing else changes. On a demand diagram, where is the new combination of price and quantity?",
+      "hint": "Ask whether a change in the product's own price moves along the curve or shifts it.",
+      "options": [
+        {
+          "text": "further up the same demand curve",
+          "correct": true
+        },
+        {
+          "text": "on a new demand curve to the left",
+          "correct": false
+        },
+        {
+          "text": "on a new demand curve to the right",
+          "correct": false
+        },
+        {
+          "text": "further down the same demand curve",
+          "correct": false
+        }
+      ],
+      "explain": "A change in the product's own price is a movement along the curve: a higher price means a point further up, with a smaller quantity demanded. Only other influences, such as income, shift the curve. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "further up the same demand curve"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-qd-change",
+      "prompt": "The PED for a product is −0.25. Its price rises by 8%. By what percentage does quantity demanded change, ceteris paribus? Give a whole number, negative for a fall.",
+      "hint": "Rearrange the PED formula so the quantity side stands on its own.",
+      "answer": {
+        "value": -2,
+        "tolerance": 0
+      },
+      "explain": "% change in quantity demanded = PED × % change in price = −0.25 × 8 = −2%. Dividing 8 by 0.25 instead gives 32%, the formula turned upside down. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "-0.25*8",
+        "dp": 0,
+        "signed": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rectangle",
+      "heading": "Total revenue and spending as a rectangle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A candle maker sells 30 candles a week at 14 dollars each. She takes 420 dollars a week, and her customers spend exactly the same 420 dollars."
+        },
+        {
+          "type": "definition",
+          "term": "total revenue (TR)",
+          "statement": "The total amount of money a firm receives from selling its output in a period: price × quantity sold.",
+          "plain": "A firm's takings, before any costs are paid."
+        },
+        {
+          "type": "definition",
+          "term": "consumer expenditure",
+          "statement": "The total amount consumers spend on a product in a period: price paid × quantity bought.",
+          "plain": "What buyers pay out altogether for the product."
+        },
+        {
+          "type": "text",
+          "text": "When there is no tax or subsidy on the product, the two are the same number, seen from either side of the till. So each rule in the first two sections works for both."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{TR} = \\text{P} \\times \\text{Q} \\quad (\\text{TR: total revenue; P: price; Q: quantity sold})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Total revenue is not [[profit|profit]]. Profit is what is left after costs are taken away, so higher revenue can come with lower profit."
+        },
+        {
+          "type": "text",
+          "text": "On a demand diagram, price is a height and quantity is a width. So total revenue at any point on the [[demand-curve|demand curve]] is the area of the rectangle from the origin to that point."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-2-candles",
+          "alt": "Revenue rectangles on a straight-line demand curve for candles. Price in dollars on the vertical axis, marked at 10 and 14. Quantity of candles per week on the horizontal axis, marked at 30 and 50. D slopes down from 20 dollars at zero quantity to zero price at 100 candles. Point A, at 14 dollars and 30 candles, and point B, at 10 dollars and 50 candles, have dotted lines to both axes. Area a is the rectangle between the prices of 10 and 14 dollars, from zero to 30 candles. Area c is the rectangle below 10 dollars, from zero to 30 candles. Area b is the rectangle below 10 dollars, from 30 to 50 candles.",
+          "caption": "A price cut from A to B on the candle maker's demand curve, with the rectangles under both points split into areas a, b and c."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes: Price (dollars) on the vertical axis, Quantity on the horizontal axis, each labelled."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a downward-sloping demand curve and label it D."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the starting point A. Draw dotted lines from A to both axes and label the old price and quantity."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark the new point B at the new price. Draw dotted lines from B to both axes."
+        },
+        {
+          "type": "text",
+          "text": "5. Shade the rectangles under A and B and letter the parts, so you can compare the revenue before and after."
+        },
+        {
+          "type": "example",
+          "id": "ex-candle-revenue",
+          "question": "Use the candle figure. The candle maker cuts her price from 14 dollars (point A) to 10 dollars (point B). Calculate the change in her weekly revenue. [2]",
+          "steps": [
+            "Revenue before, at A: price × quantity $= 14 \\times 30 = 420$ dollars.",
+            "Revenue after, at B: $10 \\times 50 = 500$ dollars.",
+            "Change in revenue $= 500 - 420$. It is positive, so revenue rises."
+          ],
+          "answer": "$\\text{Change in revenue} = 80 \\text{ dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "10*50 - 14*30",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-candle-areas",
+          "prompt": "In the candle figure, the price falls from A to B. Which areas together show the candle maker's total revenue at the new price?",
+          "hint": "Revenue is price × quantity: find the rectangle whose height is the new price and whose width is the new quantity.",
+          "options": [
+            {
+              "text": "areas b and c",
+              "correct": true
+            },
+            {
+              "text": "areas a and c",
+              "correct": false
+            },
+            {
+              "text": "area b only",
+              "correct": false
+            },
+            {
+              "text": "areas a, b and c",
+              "correct": false
+            }
+          ],
+          "explain": "At B the price is 10 dollars and the quantity 50 candles, so revenue is the rectangle from the origin up to 10 and across to 50: c + b. Areas a and c are the revenue at A, before the cut. Area b alone is only the revenue from the 20 extra candles.",
+          "verify": {
+            "kind": "choice",
+            "truth": "areas b and c"
+          }
+        },
+        {
+          "type": "text",
+          "text": "You can also give a change in revenue as a [[percentage-change|percentage change]]: divide the change by the original revenue and multiply by 100."
+        },
+        {
+          "type": "check",
+          "id": "check-museum-revenue",
+          "prompt": "A museum cuts its entry price from 18 dollars to 15 dollars, and its visitors per day rise from 1,200 to 1,480. Calculate the percentage change in its daily revenue, to 1 decimal place. Use a minus sign for a fall.",
+          "hint": "Work out revenue before and after as price × visitors, then the percentage change from the original revenue.",
+          "answer": {
+            "value": 2.8,
+            "tolerance": 0
+          },
+          "explain": "Before: 18 × 1,200 = 21,600 dollars. After: 15 × 1,480 = 22,200 dollars. Change: (22,200 − 21,600) ÷ 21,600 × 100 = 2.8%. Dividing by the new revenue gives 2.7%, the wrong base.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(15*1480 - 18*1200)/(18*1200)*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ped-revenue",
+      "heading": "How PED decides what happens to revenue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A water company and one pizza restaurant among dozens both raise their prices by 10%. The water company's takings rise. The restaurant's takings fall."
+        },
+        {
+          "type": "text",
+          "text": "A price rise pulls revenue two ways. Each unit sold now brings in more, but quantity demanded contracts, so fewer units are sold. A price cut does the opposite."
+        },
+        {
+          "type": "text",
+          "text": "Which pull wins depends on PED. If quantity demanded changes by a smaller percentage than price ([[inelastic-demand|inelastic demand]]), the price change wins. If it changes by a larger percentage ([[elastic-demand|elastic demand]]), the quantity change wins."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{PED (ignoring the sign)} & \\text{Price rises} & \\text{Price falls} \\\\ \\hline 0 \\text{ (perfectly inelastic)} & \\text{revenue rises by the same \\% as price} & \\text{revenue falls by the same \\% as price} \\\\ \\text{between 0 and 1 (inelastic)} & \\text{revenue rises} & \\text{revenue falls} \\\\ 1 \\text{ (unitary)} & \\text{revenue unchanged} & \\text{revenue unchanged} \\\\ \\text{greater than 1 (elastic)} & \\text{revenue falls} & \\text{revenue rises} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "In short: with inelastic demand, price and revenue change in the same direction. With elastic demand, they change in opposite directions. With unitary demand, revenue stays the same."
+        },
+        {
+          "type": "text",
+          "text": "These rules hold exactly for small price changes. For a large change with a PED close to 1, work out the revenue before and after instead."
+        },
+        {
+          "type": "text",
+          "text": "With [[perfectly-inelastic-demand|perfectly inelastic demand]], quantity doesn't change at all, so revenue changes by the same percentage as price. With [[perfectly-elastic-demand|perfectly elastic demand]], a firm that charges even slightly more than the going price sells nothing, so its revenue falls to zero."
+        },
+        {
+          "type": "text",
+          "text": "The rectangles show why. In the candle figure, cutting the price loses area a, 4 dollars on each of the 30 candles already sold (120 dollars). It gains area b, 10 dollars on each of the 20 extra candles (200 dollars). The gain is bigger, so revenue rises: demand there is elastic."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-2-unitary",
+          "alt": "Unitary elastic demand curve with revenue rectangles. Price in dollars on the vertical axis, marked at 8 and 12. Quantity in units per week on the horizontal axis, marked at 20 and 30. The curve D, labelled unitary, falls steeply at high prices and flattens at low prices, and price times quantity is 240 at every point on it. The points at 12 dollars and 20 units, and at 8 dollars and 30 units, have dotted lines to both axes. Area a is the rectangle between the prices of 8 and 12 dollars, from zero to 20 units. Area c is the rectangle below 8 dollars, from zero to 20 units. Area b is the rectangle below 8 dollars, from 20 to 30 units.",
+          "caption": "[[unitary-elastic-demand|Unitary elastic demand]]: the revenue lost (a) equals the revenue gained (b)."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes and a smooth curve that is steep at high prices and flat at low prices. Label it D (unitary)."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark two points with dotted lines to both axes: 12 dollars and 20 units, then 8 dollars and 30 units."
+        },
+        {
+          "type": "text",
+          "text": "3. Shade area a, the revenue lost: (12 − 8) × 20 = 80 dollars. Shade area b, the revenue gained: 8 × (30 − 20) = 80 dollars."
+        },
+        {
+          "type": "text",
+          "text": "4. Area a equals area b, so revenue is 240 dollars at both points (a + c before, c + b after). That is what unitary means on a diagram."
+        },
+        {
+          "type": "example",
+          "id": "ex-gym-revenue",
+          "question": "A gym charges 40 dollars a month and has 2,500 members. The PED for its membership is −0.6. It raises its fee by 10%. Calculate its new monthly revenue, ceteris paribus. [3]",
+          "steps": [
+            "New fee: $40 \\times 1.10 = 44$ dollars.",
+            "% change in quantity demanded = PED × % change in price $= -0.6 \\times 10 = -6\\%$.",
+            "New number of members: $2500 \\times 0.94 = 2350$.",
+            "New revenue $= 44 \\times 2350$. Old revenue was $40 \\times 2500 = 100{,}000$ dollars, so revenue rises by 3,400 dollars, as expected when demand is inelastic and price rises."
+          ],
+          "answer": "$\\text{New revenue} = 103{,}400 \\text{ dollars per month}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "40*(1+10/100)*2500*(1+(-0.6)*10/100)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-6-2-parking",
+          "alt": "Steep straight-line demand curve D for monthly parking permits. Price in dollars on the vertical axis, marked at 20 and 25. Quantity of permits per month on the horizontal axis, marked at 720 and 800. Point X, at 20 dollars and 800 permits, and point Y, at 25 dollars and 720 permits, lie on D and have dotted lines to both axes.",
+          "caption": "Demand for monthly parking permits in a city centre."
+        },
+        {
+          "type": "check",
+          "id": "check-parking-figure",
+          "prompt": "Use the parking figure. A city raises the price of a monthly parking permit from 20 dollars (point X) to 25 dollars (point Y). What is the change in its monthly revenue from permits? A minus sign shows a fall.",
+          "hint": "Work out price × quantity at X and at Y, then subtract.",
+          "options": [
+            {
+              "text": "$2{,}000$ dollars",
+              "correct": true
+            },
+            {
+              "text": "$4{,}000$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$3{,}600$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$-1{,}600$ dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Before: 20 × 800 = 16,000 dollars. After: 25 × 720 = 18,000 dollars, a rise of 2,000. 4,000 forgets that quantity demanded contracts (25 × 800 − 16,000). 3,600 counts only the extra 5 dollars on the 720 permits still sold; −1,600 counts only the 80 permits lost.",
+          "verify": {
+            "kind": "money",
+            "truth": "25*720 - 20*800",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-theatre-ped",
+          "prompt": "A theatre raises its ticket price from 30 dollars to 36 dollars. Its revenue per show changes from 18,000 dollars to 19,800 dollars. Calculate the PED for its tickets, to 2 decimal places, with its sign.",
+          "hint": "Use revenue ÷ price to find the number of tickets sold before and after.",
+          "answer": {
+            "value": -0.42,
+            "tolerance": 0
+          },
+          "explain": "Tickets before: 18,000 ÷ 30 = 600. After: 19,800 ÷ 36 = 550. Quantity: (550 − 600) ÷ 600 × 100 = −8.33%. Price: +20%. PED = −8.33 ÷ 20 = −0.42, inelastic, which fits revenue rising with price. Using the 10% rise in revenue in place of quantity gives 0.50.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((19800/36 - 18000/30)/(18000/30)*100)/((36-30)/30*100)",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-toll-cut",
+          "prompt": "A toll bridge is the only quick way across a river. It cuts its toll from 5 dollars to 4 dollars. It had 12,000 crossings a day, and the PED for crossings is −0.3. Calculate the change in its daily revenue from tolls, ceteris paribus. Give a whole number of dollars, with a minus sign for a fall.",
+          "hint": "Find the new number of crossings from the PED first, then compare price × quantity before and after.",
+          "answer": {
+            "value": -9120,
+            "tolerance": 0
+          },
+          "explain": "Price changes by −20%, so crossings change by −0.3 × −20 = +6%: 12,720 a day. Revenue falls from 5 × 12,000 = 60,000 to 4 × 12,720 = 50,880 dollars, a change of −9,120. Demand is inelastic, so the cut loses 1 dollar on 12,000 crossings but gains 4 dollars on only 720 extra ones. Keeping 12,000 crossings at the new toll gives −12,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*12000*(1+(-0.3)*((4-5)/5*100)/100) - 5*12000",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "heading": "How PED shapes decisions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A rail company sets its fares, a union asks for a pay rise, a family plans its budget, a finance minister picks a tax. Each needs to know how buyers react when a price changes."
+        },
+        {
+          "type": "text",
+          "text": "Firms. A firm that wants more revenue raises its price where demand is inelastic and cuts it where demand is elastic. PED also predicts how many units it will sell, so it can plan output, stock and staff."
+        },
+        {
+          "type": "text",
+          "text": "A firm still checks its costs. Selling more units costs more to produce, so a price cut that raises revenue can still lower profit. Firms also try to make demand less elastic, for example by advertising a brand ({{lesson:2.6.1}})."
+        },
+        {
+          "type": "check",
+          "id": "check-rail-fares",
+          "prompt": "A rail company estimates the PED for two groups of passengers. It wants to raise its total revenue from fares. Which plan should it choose?\n\n$\\begin{array}{l|c} \\text{Passengers} & \\text{PED} \\\\ \\hline \\text{Commuters at peak times} & -0.3 \\\\ \\text{Leisure travellers off-peak} & -1.8 \\end{array}$",
+          "hint": "Treat each group as a separate market and apply the PED rule to each.",
+          "options": [
+            {
+              "text": "raise peak fares and cut off-peak fares",
+              "correct": true
+            },
+            {
+              "text": "cut peak fares and raise off-peak fares",
+              "correct": false
+            },
+            {
+              "text": "raise both fares by the same percentage",
+              "correct": false
+            },
+            {
+              "text": "cut both fares by the same percentage",
+              "correct": false
+            }
+          ],
+          "explain": "Commuters' demand is inelastic, so a higher peak fare cuts journeys by a smaller percentage and revenue rises. Leisure demand is elastic, so a lower off-peak fare adds journeys by a larger percentage and revenue rises. Raising both fares loses revenue off-peak, where travellers switch to cars or coaches.",
+          "verify": {
+            "kind": "choice",
+            "truth": "raise peak fares and cut off-peak fares"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Consumers. When demand for a product is inelastic, buyers keep buying after a price rise, so they spend more on it and have less left for everything else. When demand is elastic, they switch to substitutes and protect their budget."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-bus-pass",
+          "question": "Analyse how the price elasticity of demand for a monthly bus pass affects workers who use it to get to their jobs when its price rises. [6]",
+          "steps": [
+            "Plan two or three chains: the inelastic case and its effect on the budget, who is hit hardest, then the contrast with elastic demand.",
+            "Write one link per sentence: cause, then mechanism, then effect."
+          ],
+          "answer": "Demand for the bus pass is likely to be price inelastic, because workers need it to get to their jobs and have few substitutes in the short run. When its price rises, quantity demanded contracts by a smaller percentage than the price rises. So workers' spending on bus passes rises. With the same income, they have less to spend on other products, such as clothes or school trips, so their living standards fall. The effect is biggest for low-income workers, because the pass takes a larger share of their income. If demand were price elastic, for example because workers could switch to cycling or car-sharing, quantity demanded would contract by a larger percentage than the price rise. Their spending on bus passes would fall, so the price rise would hurt them less.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inelastic: few substitutes, quantity contracts by a smaller percentage, spending on bus passes rises, less for other products, low-income hit hardest; elastic contrast: switch to cycling or car-sharing, spending on bus passes falls",
+            "requires": [
+              "price inelastic",
+              "few substitutes",
+              "smaller percentage",
+              "spending on bus passes rises",
+              "less to spend on other",
+              "low-income",
+              "price elastic",
+              "larger percentage",
+              "spending on bus passes would fall"
+            ],
+            "forbids": [
+              "demand falls",
+              "demand decreases",
+              "decrease in demand"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Workers. Demand for workers is a [[derived-demand|derived demand]]: it comes from demand for what they make. If a pay rise is passed on in a higher price and demand for the product is inelastic, sales fall only a little and few jobs are lost, so workers can push harder for pay rises. If demand is elastic, sales and jobs fall sharply."
+        },
+        {
+          "type": "check",
+          "id": "check-bike-frames",
+          "prompt": "A union wins a pay rise at a firm that makes bike frames. To pay for it, the firm raises its price by 5%. It sold 20,000 frames a month, each worker makes 400 frames a month, and the PED for its frames is −1.6. How many fewer workers does it need, ceteris paribus? Give a whole number.",
+          "hint": "Find the percentage fall in frames sold first, then the number of frames, then the workers.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Frames sold fall by 1.6 × 5% = 8%, so 0.08 × 20,000 = 1,600 fewer frames a month. 1,600 ÷ 400 = 4 workers. With a PED of −0.4 the same price rise would cost only 1 job. Ignoring PED and taking a 5% fall gives 2.5 workers.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20000*(1.6*5/100)/400",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Government. An [[indirect-tax|indirect tax]] raises a product's price ({{lesson:2.10.3}}). For the same tax per unit, a tax on a product with inelastic demand raises more tax revenue, because sales fall little. But it does little to cut consumption of a harmful product: a tax cuts consumption most where demand is elastic. The same logic tells a government how far a subsidy will raise consumption."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-tax",
+          "question": "Explain two ways the PED for a product affects the result of an indirect tax on it. [4]",
+          "steps": [
+            "Identify the first effect (1 mark), then develop it with a short chain (1 mark).",
+            "Do the same for a second, different effect."
+          ],
+          "answer": "First, PED affects how much tax the government collects. When demand is price inelastic, the tax raises the price but quantity demanded contracts by only a small percentage, so tax is paid on most of the original sales and tax revenue is high. Second, PED affects how far consumption falls. When demand is price elastic, quantity demanded contracts by a larger percentage than the price rises, so the tax cuts consumption a lot, which suits a tax on a harmful product but brings in less revenue.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tax revenue: inelastic, quantity contracts a little, tax on most sales, revenue high; consumption: elastic, quantity contracts by a larger percentage, cuts consumption a lot",
+            "requires": [
+              "tax revenue",
+              "price inelastic",
+              "small percentage",
+              "revenue is high",
+              "price elastic",
+              "larger percentage",
+              "cuts consumption"
+            ],
+            "forbids": [
+              "demand decreases",
+              "decrease in demand",
+              "shifts demand",
+              "demand curve shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sugary-drinks",
+          "prompt": "A government wants people to buy 12% fewer sugary drinks. The PED for sugary drinks is −0.8, and a tax pushes up their price by just enough. Calculate the percentage change in consumers' spending on sugary drinks, including the tax, to 1 decimal place. Use a minus sign for a fall.",
+          "hint": "Find the price rise needed first, then compare spending before and after as price × quantity.",
+          "answer": {
+            "value": 1.2,
+            "tolerance": 0
+          },
+          "explain": "The price must rise by −12 ÷ −0.8 = 15%. Spending becomes 1.15 × 0.88 = 1.012 times its old level, a rise of 1.2%: demand is inelastic, so buyers spend more even though they drink less. Subtracting the percentages (15 − 12 = 3.0%) skips the multiplication.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((1+(-12)/(-0.8)/100)*(1-12/100)-1)*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether a price change will raise a firm's revenue, or who gains when demand is elastic or inelastic. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "A price cut raising revenue. For: one firm's product has close substitutes, so its demand is elastic and new buyers arrive. Against: rivals may match the cut, loyal buyers would have bought anyway, and revenue is lost on every existing sale."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The PED for this firm's own product, not the whole market; whether rivals follow; how big the change is; and costs, because revenue is not profit."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-streaming",
+          "question": "Discuss whether or not cutting the price of its monthly subscription will raise a music-streaming firm's revenue. [6]",
+          "steps": [
+            "Plan. For: close substitutes, elastic demand, extra subscribers. Against: rivals match the cut, locked-in users, less from existing subscribers. Judgement: the conditions.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Several streaming services offer similar music, so they are close substitutes and demand for one firm's subscription is likely to be price elastic. If the firm cuts its price, quantity demanded extends by a larger percentage than the price falls. The revenue from new subscribers is then greater than the revenue lost on existing ones, so total revenue rises.\n\nCase against (analysis). Rivals may match the cut. Then few listeners switch, quantity demanded extends only a little, and every existing subscriber pays less, so revenue falls. Many users keep their playlists on one service and don't want to rebuild them, which makes their demand price inelastic.\n\nJudgement (evaluation). It depends on how elastic demand for this firm's subscription is, and on whether rivals follow the cut. A cut is most likely to raise revenue when demand is elastic and rivals keep their prices. Even then, profit rises only if the extra revenue covers any extra costs, such as fees paid to musicians.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: close substitutes, elastic, quantity extends by larger percentage, revenue rises; against: rivals match the cut, revenue falls, playlists make demand inelastic; judgement: depends on PED for this firm and whether rivals follow, profit needs costs covered",
+            "requires": [
+              "Case for",
+              "close substitutes",
+              "price elastic",
+              "extends by a larger percentage",
+              "Case against",
+              "match the cut",
+              "revenue falls",
+              "price inelastic",
+              "Judgement",
+              "depends on",
+              "whether rivals"
+            ],
+            "forbids": [
+              "demand increases",
+              "increase in demand",
+              "demand curve shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hotel-analysis",
+          "prompt": "A student answers \"Discuss whether or not a hotel should raise its room prices.\" Which sentence is accurate analysis?",
+          "hint": "Check each sentence for the right term for a movement along the curve and the right link to revenue or profit.",
+          "options": [
+            {
+              "text": "If demand is price inelastic, rooms demanded contract by a smaller percentage than the price rise, so revenue rises",
+              "correct": true
+            },
+            {
+              "text": "If demand is price inelastic, demand for rooms decreases by a smaller percentage than the price rise, so revenue rises",
+              "correct": false
+            },
+            {
+              "text": "If demand is price elastic, rooms demanded contract by a larger percentage than the price rise, so revenue rises",
+              "correct": false
+            },
+            {
+              "text": "If demand is price inelastic, rooms demanded contract by a smaller percentage than the price rise, so profit must rise",
+              "correct": false
+            }
+          ],
+          "explain": "A price rise is a movement along the curve, so the quantity of rooms demanded contracts; \"demand decreases\" describes a shift. With elastic demand the quantity effect wins, so revenue falls, not rises. Revenue can rise while profit falls, because profit also depends on costs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "If demand is price inelastic, rooms demanded contract by a smaller percentage than the price rise, so revenue rises"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ride-time",
+          "prompt": "A ride-hailing app raises its fares by 10%. Estimates of the PED for its trips are shown. What happens to its revenue from trips?\n\n$\\begin{array}{l|c} \\text{Time after the rise} & \\text{PED} \\\\ \\hline \\text{First week} & -0.4 \\\\ \\text{After a year} & -1.3 \\end{array}$",
+          "hint": "Compare the percentage change in quantity demanded with the 10% price rise at each time.",
+          "options": [
+            {
+              "text": "it rises at first, then falls below its old level",
+              "correct": true
+            },
+            {
+              "text": "it falls at first, then rises above its old level",
+              "correct": false
+            },
+            {
+              "text": "it rises at first and stays above its old level",
+              "correct": false
+            },
+            {
+              "text": "it falls at first and stays below its old level",
+              "correct": false
+            }
+          ],
+          "explain": "In the first week trips fall by 0.4 × 10% = 4%, less than the price rise, so revenue rises to 1.10 × 0.96 = 1.056 times its old level. After a year riders have found buses, bikes or rival apps, so trips fall by 13%: 1.10 × 0.87 = 0.957, below the old level. \"Stays above\" ignores how demand grows more elastic over time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises at first, then falls below its old level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{TR} = \\text{P} \\times \\text{Q} \\quad (\\text{TR: total revenue; P: price; Q: quantity sold; equals consumer spending when there is no tax or subsidy on the product})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "PED and revenue, for small price changes: with inelastic demand, price and revenue change in the same direction; with elastic demand, in opposite directions; with unitary demand, revenue is unchanged."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: Price on the vertical axis, Quantity on the horizontal, demand curve D. Revenue at a point on D is the rectangle price × quantity under it. A price cut loses revenue on the units already sold and gains it on the extra units: the bigger area decides the change."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Revenue is not profit: profit is revenue minus costs, so a price change that raises revenue can still lower profit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Uses of PED: firms that want more revenue raise prices where demand is inelastic and cut them where it is elastic; for the same tax per unit, taxing a product with inelastic demand raises more tax revenue but cuts consumption less; workers making such a product lose fewer jobs when a pay rise pushes up its price."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a price rise always raises revenue. It does only when demand is price inelastic; with elastic demand, revenue falls.",
+    "Reversing the rule. For small price changes, inelastic demand makes price and revenue change in the same direction; elastic demand makes them change in opposite directions.",
+    "Working out new revenue with the old quantity. A price change also changes quantity demanded, so multiply the new price by the new quantity.",
+    "Treating revenue as profit. Revenue is price × quantity sold; profit is revenue minus costs.",
+    "Writing \"demand falls\" after a price rise. The curve doesn't shift: quantity demanded contracts along it."
+  ],
+  "examTips": [
+    "\"Calculate\" a change in revenue: write price × quantity before and after, then the difference with its unit and its direction (rise or fall).",
+    "\"Explain one way PED may influence a firm's decisions\": the November 2023 mark scheme rewarded the effect on revenue, and did not reward effects on demand or on profits.",
+    "\"Analyse\" with a diagram: the June 2021 mark scheme for a 6-mark question on a product with price-inelastic demand gave up to 2 marks for a diagram showing price rising and total revenue rising.",
+    "\"Discuss\" (part (d)): develop both sides, then judge what the outcome depends on, such as the PED for this firm's own product, rivals' reactions and costs."
+  ],
+  "readingMinutes": 29
+}

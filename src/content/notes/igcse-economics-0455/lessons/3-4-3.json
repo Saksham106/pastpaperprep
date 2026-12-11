@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "3.4.3",
+  "slug": "economies-and-diseconomies-of-scale",
+  "title": "Economies and diseconomies of scale",
+  "level": "0455",
+  "topic": 3,
+  "summary": "[[economies-of-scale|Economies of scale]] are falls in [[average-total-cost|average total cost (ATC)]] as a firm produces on a bigger scale; [[diseconomies-of-scale|diseconomies of scale]] are rises. Some come from the firm's own growth, others from the growth of its whole industry. You'll calculate ATC, draw and read the ATC diagram, and judge when growing bigger really cuts costs.",
+  "goals": [
+    {
+      "text": "Calculate average total cost from total cost and output, and tell whether a change in scale brings economies or diseconomies of scale.",
+      "bullets": [
+        "3.4.3-1",
+        "3.4.3-2"
+      ]
+    },
+    {
+      "text": "Draw an ATC diagram and read from it where economies of scale end and diseconomies begin.",
+      "bullets": [
+        "3.4.3-2"
+      ]
+    },
+    {
+      "text": "Explain the [[internal-economies-of-scale|internal economies of scale]] a growing firm gains, and the diseconomies that set in when it grows too large.",
+      "bullets": [
+        "3.4.3-1"
+      ]
+    },
+    {
+      "text": "Explain [[external-economies-of-scale|external economies of scale]] and diseconomies from an industry's growth, and show them as a shift of the ATC curve.",
+      "bullets": [
+        "3.4.3-1",
+        "3.4.3-2"
+      ]
+    },
+    {
+      "text": "Discuss which firms gain most when an industry grows, and what the answer depends on.",
+      "bullets": [
+        "3.4.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.6.1",
+    "3.3.4",
+    "3.4.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "economies of scale",
+    "diseconomies of scale",
+    "average cost curve",
+    "ATC diagram",
+    "internal and external economies",
+    "bulk buying"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-tasks-output",
+      "prompt": "A shoe workshop stops having each worker make whole pairs of shoes. Now one worker cuts the leather, one stitches and one fixes the soles. Why does output per worker usually rise?",
+      "hint": "Think about what happens when someone does the same job over and over.",
+      "options": [
+        {
+          "text": "each worker repeats one task and becomes quicker at it",
+          "correct": true
+        },
+        {
+          "text": "the workshop has hired more workers for the extra tasks",
+          "correct": false
+        },
+        {
+          "text": "each worker now learns every task, so anyone can cover",
+          "correct": false
+        },
+        {
+          "text": "workers find a single repeated task more interesting",
+          "correct": false
+        }
+      ],
+      "explain": "Splitting work into tasks lets each worker practise one job until they are fast at it, with no time lost switching tools. Hiring more workers raises total output, not output per worker, and repetition tends to bore workers rather than interest them. Revise it in {{lesson:3.3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "each worker repeats one task and becomes quicker at it"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-percentage-cost",
+      "prompt": "A café's cost of making each sandwich falls from 2.40 dollars to 2.04 dollars. Calculate the percentage change, to 1 decimal place. Use a minus sign for a fall.",
+      "hint": "Divide the change by the original value, then multiply by 100.",
+      "answer": {
+        "value": -15,
+        "tolerance": 0
+      },
+      "explain": "(2.04 − 2.40) ÷ 2.40 × 100 = −15.0%. Dividing by the new value, 2.04, gives −17.6%, the wrong base. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(2.04-2.40)/2.40*100",
+        "dp": 1,
+        "signed": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "atc",
+      "heading": "Average total cost and the scale of production",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bicycle maker moves from a small workshop to a big factory. Its monthly bill for wages, materials and machines rises, but each bike now costs less to make."
+        },
+        {
+          "type": "definition",
+          "term": "average total cost (ATC)",
+          "statement": "Total cost divided by output: the cost of producing one unit, on average.",
+          "plain": "What each unit costs to make, on average."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ATC} = \\text{TC} \\div \\text{output} \\text{ (ATC: average total cost; TC: total cost of all the inputs used; output: number of units produced)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Scale means the size of the whole operation: workers, machines and premises together. Changing it takes time, so economies and diseconomies of scale happen in the long run, when a firm can change all its factors of production."
+        },
+        {
+          "type": "definition",
+          "term": "economies of scale",
+          "statement": "A fall in average total cost as the scale of production increases.",
+          "plain": "Growing bigger makes each unit cheaper to produce."
+        },
+        {
+          "type": "definition",
+          "term": "diseconomies of scale",
+          "statement": "A rise in average total cost as the scale of production increases.",
+          "plain": "Growing too big makes each unit dearer to produce."
+        },
+        {
+          "type": "text",
+          "text": "Watch the word average. Total cost almost always rises when a firm produces more. Economies of scale mean the cost of each unit falls, because output rises faster than total cost."
+        },
+        {
+          "type": "text",
+          "text": "A bicycle maker's total cost at five scales of production:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{Output (bikes per month)} & \\text{Total cost (dollars)} \\\\ \\hline 200 & 52{,}000 \\\\ 500 & 95{,}000 \\\\ 1{,}000 & 150{,}000 \\\\ 1{,}600 & 216{,}000 \\\\ 2{,}400 & 372{,}000 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-atc-bikes",
+          "question": "Using the table, calculate the average total cost of a bike when the firm makes 1,600 bikes per month. [2]",
+          "steps": [
+            "ATC is total cost divided by output.",
+            "At 1,600 bikes, total cost is 216,000 dollars, so $\\text{ATC} = 216{,}000 \\div 1{,}600$.",
+            "Check it backwards: your answer × 1,600 should give 216,000 dollars."
+          ],
+          "answer": "$\\text{ATC} = 135 \\text{ dollars per bike}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "216000/1600"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-first-diseconomies",
+          "prompt": "Use the bicycle table. Between which two outputs does the firm first have diseconomies of scale?",
+          "hint": "Work out the ATC at every output, then look for the first rise.",
+          "options": [
+            {
+              "text": "between 1,600 and 2,400 bikes",
+              "correct": true
+            },
+            {
+              "text": "between 1,000 and 1,600 bikes",
+              "correct": false
+            },
+            {
+              "text": "between 200 and 500 bikes",
+              "correct": false
+            },
+            {
+              "text": "between 500 and 1,000 bikes",
+              "correct": false
+            }
+          ],
+          "explain": "ATC is 260, 190, 150, 135, then 155 dollars, so it first rises after 1,600 bikes. Total cost rises by more from 1,000 to 1,600 than before, yet ATC still falls there. From 500 to 1,000 the fall just gets smaller. Output ÷ total cost (bikes per dollar) first rises from 200 to 500: that is the upside-down ratio.",
+          "verify": {
+            "kind": "choice",
+            "truth": "between 1,600 and 2,400 bikes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paint-average",
+          "prompt": "A paint factory grows. Its weekly output rises from 3,000 to 7,500 tins, and its total cost from 45,600 to 102,000 dollars. What does the factory experience?",
+          "hint": "Work out the cost of one tin at each output.",
+          "options": [
+            {
+              "text": "economies of scale: average total cost falls",
+              "correct": true
+            },
+            {
+              "text": "diseconomies of scale: total cost rises",
+              "correct": false
+            },
+            {
+              "text": "diseconomies of scale: average total cost rises",
+              "correct": false
+            },
+            {
+              "text": "no economies of scale: total cost has not fallen",
+              "correct": false
+            }
+          ],
+          "explain": "ATC falls from 45,600 ÷ 3,000 = 15.20 dollars to 102,000 ÷ 7,500 = 13.60 dollars a tin. Rising total cost is normal as output grows. Output ÷ cost (0.066, then 0.074) is tins per dollar; misread as cost per tin, it looks like a rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "economies of scale: average total cost falls"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Inputs instead of costs. A Paper 1 table may list the inputs a firm uses rather than its costs. If every input grows in the same proportion and input prices don't change, total cost grows in that proportion too. Output growing by a larger proportion than the inputs means ATC falls (economies of scale); by a smaller proportion, ATC rises (diseconomies of scale)."
+        },
+        {
+          "type": "check",
+          "id": "check-tent-inputs",
+          "prompt": "A tent maker expands. Its total cost before was 72,000 dollars a month, and input prices don't change.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Machines} & 6 & 15 \\\\ \\text{Workers} & 14 & 35 \\\\ \\text{Floor space (m}^2\\text{)} & 300 & 750 \\\\ \\text{Output (tents per month)} & 900 & 1{,}980 \\end{array}$\n\nCalculate the percentage change in its average total cost, to 1 decimal place. Use a minus sign for a fall.",
+          "hint": "Find how many times larger the inputs are, use that to get the new total cost, then compare ATC before and after.",
+          "answer": {
+            "value": 13.6,
+            "tolerance": 0
+          },
+          "explain": "Every input is 2.5 times as large, so total cost becomes 72,000 × 2.5 = 180,000 dollars. ATC rises from 72,000 ÷ 900 = 80 to 180,000 ÷ 1,980 = 90.91 dollars: +13.6%, diseconomies of scale, since output grew only 2.2 times. Keeping total cost at 72,000 gives 36.36 dollars, −54.5%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(72000*(15/6)/1980-72000/900)/(72000/900)*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "figure",
+          "id": "3-4-3-atc",
+          "alt": "Average total cost (ATC) diagram for a firm changing its scale of production. Average total cost in dollars on the vertical axis, output in units per day on the horizontal axis. A U-shaped curve labelled ATC falls steeply, passes 26 dollars at an output of 20, reaches its lowest point of 14 dollars at an output of 50, then rises again. Dotted lines join the points at outputs 20 and 50 to both axes. The falling part, to the left of 50, is labelled economies of scale above the curve; the rising part, to the right of 50, is labelled diseconomies of scale below the curve.",
+          "caption": "ATC falls up to 50 units a day (economies of scale), then rises (diseconomies of scale)."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Average total cost up the side and Output along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a U-shaped curve that falls, flattens, then rises. Label it ATC."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the lowest point and draw dotted lines from it to both axes."
+        },
+        {
+          "type": "text",
+          "text": "4. Label the falling part economies of scale and the rising part diseconomies of scale."
+        },
+        {
+          "type": "text",
+          "text": "Read the curve from left to right: further right means a larger scale. Up to 50 units a day, ATC falls: economies of scale. At 50, cost per unit is at its lowest. Beyond 50, diseconomies outweigh the economies and ATC rises."
+        },
+        {
+          "type": "text",
+          "text": "A firm that changes its own scale moves along its ATC curve. Anything that changes cost per unit at every output shifts the whole curve, as external economies do."
+        },
+        {
+          "type": "check",
+          "id": "check-atc-percentage",
+          "prompt": "Use the ATC figure. The firm grows from 20 to 50 units per day. Calculate the percentage change in its average total cost, to 1 decimal place. Use a minus sign for a fall.",
+          "hint": "Read ATC at both outputs, then divide the change by the original ATC.",
+          "answer": {
+            "value": -46.2,
+            "tolerance": 0
+          },
+          "explain": "ATC falls from 26 to 14 dollars: (14 − 26) ÷ 26 × 100 = −46.2%. Both values are marked on the axis, so no estimate is needed. Dividing by the new value, 14, gives −85.7%, the wrong base.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(14-26)/26*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why it matters. A lower ATC lets a firm cut its price to win customers, or earn more profit on each unit. Diseconomies do the opposite: profit per unit is squeezed or prices rise."
+        }
+      ]
+    },
+    {
+      "id": "internal",
+      "heading": "Internal economies and diseconomies of scale",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A juice company opens a second, much larger bottling plant. It now orders fruit by the shipload and runs a line that fills bottles far faster than before."
+        },
+        {
+          "type": "definition",
+          "term": "internal economies of scale",
+          "statement": "Falls in a firm's average total cost that come from the growth of the firm itself.",
+          "plain": "Savings a firm makes by becoming bigger."
+        },
+        {
+          "type": "text",
+          "text": "A firm can grow by building more capacity or through a [[merger|merger]] ({{lesson:3.4.2}}). Either way its scale rises. The main internal economies:"
+        },
+        {
+          "type": "text",
+          "text": "Purchasing (bulk buying). Ordering raw materials in huge quantities earns discounts from suppliers, so material cost per unit falls."
+        },
+        {
+          "type": "text",
+          "text": "Technical. A big firm can afford large, advanced machines. Their cost is spread over a large output, so cost per unit falls."
+        },
+        {
+          "type": "text",
+          "text": "Labour. A big workforce allows the [[division-of-labour|division of labour]]: each worker does one task. Through [[specialisation|specialisation]] they get quicker, so output per worker rises and labour cost per unit falls."
+        },
+        {
+          "type": "text",
+          "text": "Managerial. Specialist managers for finance, marketing and staff make better decisions and cut waste."
+        },
+        {
+          "type": "text",
+          "text": "Financial. Banks see a big firm as less risky, so it borrows more easily and at a lower rate of interest."
+        },
+        {
+          "type": "text",
+          "text": "Marketing. An advertising campaign costs much the same whether it sells ten thousand units or a million, so advertising cost per unit falls as sales grow."
+        },
+        {
+          "type": "text",
+          "text": "Risk-bearing. Selling several products in several markets means a fall in one doesn't sink the firm. A big firm can also afford research into cheaper methods."
+        },
+        {
+          "type": "check",
+          "id": "check-pizza-costs",
+          "prompt": "A frozen-pizza maker grows to four times its old output. The table shows its cost per pizza for four inputs, in dollars. Which internal economy of scale gives the largest saving per pizza?\n\n$\\begin{array}{l|c|c} \\text{Input} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Raw materials} & 1.84 & 1.52 \\\\ \\text{Interest on loans} & 0.25 & 0.05 \\\\ \\text{Advertising} & 0.60 & 0.18 \\\\ \\text{Labour} & 1.10 & 1.02 \\end{array}$",
+          "hint": "Work out the saving in each row, then match the row to a type of internal economy.",
+          "options": [
+            {
+              "text": "marketing economies",
+              "correct": true
+            },
+            {
+              "text": "purchasing economies",
+              "correct": false
+            },
+            {
+              "text": "financial economies",
+              "correct": false
+            }
+          ],
+          "explain": "Savings per pizza: raw materials 0.32, interest 0.20, advertising 0.42, labour 0.08 dollars. Advertising spread over more pizzas is a marketing economy. Interest falls by the biggest percentage (80%) but saves only 0.20; raw materials are the biggest cost but save 0.32.",
+          "verify": {
+            "kind": "choice",
+            "truth": "marketing economies"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kayak-total-cost",
+          "prompt": "A kayak maker makes 750 kayaks a month at a total cost of 138,000 dollars. It expands to 1,200 kayaks a month, and economies of scale cut its ATC by 10%. Calculate its new total cost, in dollars, as a whole number.",
+          "hint": "Find the old ATC first, apply the 10% fall to it, then multiply by the new output.",
+          "answer": {
+            "value": 198720,
+            "tolerance": 0
+          },
+          "explain": "Old ATC = 138,000 ÷ 750 = 184 dollars; new ATC = 184 × 0.9 = 165.60; new total cost = 165.60 × 1,200 = 198,720 dollars. Cutting total cost itself by 10% gives 124,200; 184 × 1,200 = 220,800 forgets the fall.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "138000/750*0.9*1200",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Internal diseconomies of scale are rises in a firm's ATC caused by the firm itself growing too large: the rising part of the ATC curve."
+        },
+        {
+          "type": "text",
+          "text": "Communication. With more layers of managers, messages travel slowly and get changed on the way. Mistakes rise and decisions take longer."
+        },
+        {
+          "type": "text",
+          "text": "Co-ordination and control. Many departments and sites are hard to co-ordinate, so work is duplicated and waste grows."
+        },
+        {
+          "type": "text",
+          "text": "Motivation. In a huge firm workers may feel unimportant and rarely meet senior managers. Motivation falls, so productivity falls, and disputes may become more common."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-delivery",
+          "question": "Explain two internal diseconomies of scale a parcel delivery firm may face as it grows to thousands of drivers. [4]",
+          "steps": [
+            "Identify the first diseconomy (1 mark), then develop it into a higher cost per parcel (1 mark).",
+            "Do the same for a second, different diseconomy."
+          ],
+          "answer": "One is poor communication. Instructions pass through many layers of managers, so they reach drivers late or changed, so parcels go to the wrong address and the cost per parcel rises. A second is low motivation. Each driver feels an unimportant part of a huge firm and rarely meets a manager, so productivity falls, so the firm needs more drivers for the same parcels and its ATC rises.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "poor communication through layers of managers, mistakes, cost per parcel rises; low motivation, productivity falls, more drivers per parcel, ATC rises",
+            "requires": [
+              "poor communication",
+              "layers of managers",
+              [
+                "cost per parcel rises",
+                "ATC rises"
+              ],
+              "low motivation",
+              "productivity falls"
+            ],
+            "forbids": [
+              "external",
+              "total cost falls"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "external",
+      "heading": "External economies and diseconomies of scale",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Boat builders cluster along one stretch of coast. A local college starts courses in boat welding, and a firm opens nearby that makes only boat engines."
+        },
+        {
+          "type": "definition",
+          "term": "external economies of scale",
+          "statement": "Falls in a firm's average total cost that come from the growth of the whole industry, not of the firm itself.",
+          "plain": "Savings a firm gets because its industry has grown around it."
+        },
+        {
+          "type": "text",
+          "text": "Skilled workers. A growing industry attracts workers with the right skills, and local colleges train more. Firms can hire trained staff, so they spend less on training."
+        },
+        {
+          "type": "text",
+          "text": "Specialist suppliers. Firms that make parts or offer repairs for the industry set up nearby. Parts arrive faster and cheaper, so cost per unit falls."
+        },
+        {
+          "type": "text",
+          "text": "Infrastructure. Roads, ports and internet links are improved to serve the industry, so transport and communication costs fall."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-3-external",
+          "alt": "External economies of scale diagram. Average total cost in dollars on the vertical axis, output on the horizontal axis. Two U-shaped average total cost curves of the same shape: ATC1, and ATC2 lying below it. An arrow points down from ATC1 to ATC2. At output Q1, a dotted line rises from the output axis to ATC2 and on to ATC1. Dotted lines from these two points to the vertical axis mark C1, the cost per unit on ATC1, and the lower cost C2 on ATC2. The label external economies of scale sits below the curves.",
+          "caption": "External economies of scale shift the ATC curve down: at $Q_1$, cost per unit falls from $C_1$ to $C_2$."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Average total cost up the side and Output along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a U-shaped curve and label it $\\text{ATC}_1$. Pick the firm's output $Q_1$ and mark its cost per unit $C_1$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw a second U-shaped curve below the first and label it $\\text{ATC}_2$. Add an arrow pointing down."
+        },
+        {
+          "type": "text",
+          "text": "4. Carry the dotted line from $Q_1$ up to $\\text{ATC}_2$ and across to the axis. Label the lower cost $C_2$."
+        },
+        {
+          "type": "text",
+          "text": "The firm still makes $Q_1$, yet its cost per unit falls from $C_1$ to $C_2$. The saving comes from outside the firm and applies at every output, so the whole curve shifts down. Internal economies move a firm along its curve; external ones shift the curve."
+        },
+        {
+          "type": "text",
+          "text": "External diseconomies of scale are rises in firms' ATC caused by the whole industry growing too large in one area. Crowded roads delay deliveries. Firms compete for the same skilled workers and land, so wages and rents rise."
+        },
+        {
+          "type": "check",
+          "id": "check-industry-net-effect",
+          "prompt": "The firm in the external economies figure makes $Q_1$ at a cost per unit ($C_1$) of 30 dollars. Its industry keeps growing: a new local training college saves the firm 2 dollars per unit, but higher local wages and rents add 5 dollars per unit. The firm's own output stays at $Q_1$. What happens?",
+          "hint": "Add up the changes that come from outside the firm, then decide between a movement and a shift.",
+          "options": [
+            {
+              "text": "its ATC curve shifts up, and cost per unit at Q₁ rises to 33 dollars",
+              "correct": true
+            },
+            {
+              "text": "its ATC curve shifts down, and cost per unit at Q₁ falls to 28 dollars",
+              "correct": false
+            },
+            {
+              "text": "it stays at C₁, 30 dollars, because its own output has not changed",
+              "correct": false
+            },
+            {
+              "text": "it moves along ATC₁ to a larger output, where cost per unit is 33 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Both changes come from the industry's growth, not the firm's: 30 − 2 + 5 = 33 dollars. The net effect is an external diseconomy, so the whole curve shifts up. Counting only the college gives 28 dollars. A movement along ATC₁ needs the firm's own output to change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its ATC curve shifts up, and cost per unit at Q₁ rises to 33 dollars"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-external",
+          "question": "Analyse, using an average total cost (ATC) diagram, how a firm can gain from the growth of the industry it belongs to. [6]",
+          "steps": [
+            "Draw the external economies figure: label the axes, $\\text{ATC}_1$, $\\text{ATC}_2$, $Q_1$, $C_1$ and $C_2$, with a downward arrow.",
+            "Write two or three chains, each from a change in the industry to a lower cost per unit. Finish with what the lower cost lets the firm do."
+          ],
+          "answer": "As the industry grows, more workers learn its skills and local colleges start training courses. The firm can hire trained workers, so it spends less on training, so its cost per unit falls. Specialist suppliers set up nearby to serve the many firms, so parts arrive faster and cost less. The government may improve the roads to the area, so transport costs fall. These are external economies of scale: they lower the firm's cost at every output, even though its own output has not changed. On the diagram, the ATC curve shifts down from ATC₁ to ATC₂, so at output Q₁ the cost per unit falls from C₁ to C₂. With lower costs per unit, the firm can cut its price to win sales or earn more profit on each unit.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "trained workers cut training costs; specialist suppliers; better roads cut transport costs; external economies of scale shift ATC down from ATC1 to ATC2, cost per unit at Q1 falls from C1 to C2; lower price or more profit",
+            "requires": [
+              "trained workers",
+              "specialist suppliers",
+              "transport costs fall",
+              "external economies of scale",
+              "shifts down",
+              [
+                "from C₁ to C₂",
+                "from C1 to C2"
+              ],
+              [
+                "cut its price",
+                "more profit"
+              ]
+            ],
+            "forbids": [
+              "movement along",
+              "internal economies"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bakery-towns",
+          "prompt": "Bakeries in three towns, in a year when the baking industry grew in every town (output in loaves per day, ATC in dollars per loaf). Nothing else changed their costs. Which shows an external diseconomy of scale?\n\n$\\begin{array}{l|c|c|c|c} \\text{Bakery} & \\text{Output before} & \\text{ATC before} & \\text{Output after} & \\text{ATC after} \\\\ \\hline \\text{Arlo} & 2{,}000 & 0.84 & 2{,}000 & 0.78 \\\\ \\text{Brin} & 3{,}500 & 0.80 & 5{,}200 & 0.86 \\\\ \\text{Cova} & 1{,}200 & 0.95 & 1{,}200 & 1.01 \\end{array}$",
+          "hint": "For each bakery, ask whether its own output changed, then which way its ATC moved.",
+          "options": [
+            {
+              "text": "Cova only",
+              "correct": true
+            },
+            {
+              "text": "Brin only",
+              "correct": false
+            },
+            {
+              "text": "Brin and Cova",
+              "correct": false
+            },
+            {
+              "text": "Arlo and Cova",
+              "correct": false
+            }
+          ],
+          "explain": "Cova's output did not change, yet its ATC rose from 0.95 to 1.01 dollars: the cause came from outside the firm. Brin's ATC also rose, but its own output grew, so internal diseconomies can explain it. Arlo's ATC fell at unchanged output: an external economy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Cova only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether growing bigger lowers costs, and who gains. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "Lower costs. Internal economies (bulk buying, better machines, cheaper loans, spreading advertising) and external economies (trained workers, specialist suppliers, better infrastructure)."
+        },
+        {
+          "type": "text",
+          "text": "Higher costs. Internal diseconomies once a firm is very large (slow communication, weak control, low motivation) and external diseconomies when an industry crowds one area (congestion, higher wages and rents)."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. Where the firm is on its ATC curve now: growth lowers ATC only up to the lowest point. The product: costly machines give more scope for economies than a personal service such as hairdressing. How the firm grows: a merger of two very different firms can bring communication problems at once."
+        },
+        {
+          "type": "text",
+          "text": "Who else gains. Consumers gain only if lower costs are passed on as lower prices, which is likelier when firms compete. Large economies of scale also keep new firms out: a small newcomer can't match the big firms' cost per unit."
+        },
+        {
+          "type": "check",
+          "id": "check-expansion-plans",
+          "prompt": "Three firms plan to expand. Each knows roughly the output at which its ATC would be lowest (all in units per week). Whose plan is most likely to lower its ATC?\n\n$\\begin{array}{l|c|c|c} \\text{Firm} & \\text{Output now} & \\text{Planned output} & \\text{Output at lowest ATC} \\\\ \\hline \\text{Torra} & 3{,}800 & 7{,}000 & 9{,}500 \\\\ \\text{Velo} & 11{,}000 & 15{,}000 & 8{,}500 \\\\ \\text{Wren} & 5{,}500 & 14{,}500 & 6{,}000 \\end{array}$",
+          "hint": "Place each firm's current and planned output relative to the bottom of its ATC curve.",
+          "options": [
+            {
+              "text": "Torra's plan",
+              "correct": true
+            },
+            {
+              "text": "Velo's plan",
+              "correct": false
+            },
+            {
+              "text": "Wren's plan",
+              "correct": false
+            },
+            {
+              "text": "all three plans",
+              "correct": false
+            }
+          ],
+          "explain": "Torra stays left of its lowest point (7,000 is below 9,500), so it moves down its ATC curve all the way. Velo is already past its lowest point, so growing raises ATC. Wren grows far beyond 6,000, into diseconomies. The biggest firm or the biggest growth isn't the biggest saving.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Torra's plan"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-analysis-sentence",
+          "prompt": "A student writes about the cost savings a furniture maker gains as it grows. Which sentence is analysis rather than assertion?",
+          "hint": "Look for the sentence that links a cause, step by step, to a change in cost per unit.",
+          "options": [
+            {
+              "text": "It buys timber in larger loads, so suppliers give a discount, so the cost of timber per chair falls.",
+              "correct": true
+            },
+            {
+              "text": "It gains economies of scale as it grows, and economies of scale are always good for a firm.",
+              "correct": false
+            },
+            {
+              "text": "It sells many more chairs each week, so its total revenue and its market share both rise.",
+              "correct": false
+            },
+            {
+              "text": "It pays more for its inputs in total each week, so it suffers diseconomies of scale.",
+              "correct": false
+            }
+          ],
+          "explain": "Analysis is a chain from a cause to the effect on cost per unit. \"Economies of scale are good\" is a bare assertion. Revenue and market share don't answer a question about costs. Higher total cost is normal as output grows; only a rise in ATC is a diseconomy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It buys timber in larger loads, so suppliers give a discount, so the cost of timber per chair falls."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-small-firms",
+          "question": "Discuss whether or not small firms gain more than large firms when their industry grows in one area. [8]",
+          "steps": [
+            "Plan. For: small firms lack internal economies, so shared training and specialist suppliers help them most. Against: large firms use more of the shared benefits and cope better with external diseconomies. Judgement: the stage the industry's growth has reached.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). A small firm is too small to gain many internal economies of scale: it can't run its own training scheme or buy in bulk. When the industry grows, a local college trains workers in its skills, so the small firm can hire trained workers without paying for training. Specialist suppliers open nearby and deliver small orders quickly, so it pays less for parts. Its ATC can fall by a larger percentage than a large firm's, which already had such savings, so it can compete more closely on price.\n\nCase against (analysis). A large firm uses more of the shared benefits: better roads and ports save it more because it ships far more goods. As the industry keeps growing, external diseconomies appear. Firms compete for the same skilled workers and land, so wages and rents rise. A large firm can pay more to keep its best staff, while a small firm loses workers to it, so the small firm's ATC may rise most.\n\nJudgement (evaluation). It depends on how far the industry has grown. Early on, small firms probably gain more, because external economies give them savings they could never make alone. Once the area is crowded, external diseconomies may hurt them most. It also depends on whether gains are measured as a percentage of costs or in total dollars.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: small firms lack internal economies, trained workers and specialist suppliers cut their ATC most; against: large firms use more shared infrastructure, external diseconomies raise wages and rents and small firms lose workers; judgement: depends on how far the industry has grown and how gains are measured",
+            "requires": [
+              "Case for",
+              "internal economies",
+              "trained workers",
+              "specialist suppliers",
+              "Case against",
+              "external diseconomies",
+              "wages and rents rise",
+              "Judgement",
+              "depends on",
+              "ATC"
+            ],
+            "forbids": [
+              "fall in total cost",
+              "movement along"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{ATC} = \\text{TC} \\div \\text{output} \\text{ (ATC: average total cost; TC: total cost; output: number of units produced)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Economies of scale: ATC falls as the scale of production increases. Diseconomies of scale: ATC rises as the scale increases. Total cost usually rises in both cases, so judge by ATC."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Internal economies and diseconomies come from the firm's own growth and move it along its ATC curve. External ones come from the whole industry's growth and shift the curve: down for economies, up for diseconomies."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: ATC. Axes Average total cost (vertical) and Output (horizontal); a U-shaped curve labelled ATC. Economies of scale where it falls, diseconomies where it rises, lowest cost per unit at the bottom."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Internal economies: purchasing, technical, labour, managerial, financial, marketing, risk-bearing. Internal diseconomies: poor communication, weak co-ordination, low motivation. External economies: skilled workers, specialist suppliers, infrastructure. External diseconomies: congestion, higher wages and rents."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that economies of scale are a fall in total cost. Total cost usually rises as output rises; economies of scale are a fall in average total cost.",
+    "Calling any cost saving an economy of scale. It must come from a larger scale of production: cheaper fuel for every firm, whatever its size, is not one.",
+    "Mixing up internal and external. Ask whose growth caused the change: the firm's own (internal) or the whole industry's (external).",
+    "Showing external economies as a movement down the ATC curve. The saving comes from the industry's growth and lowers cost per unit at every output, so the whole curve shifts down.",
+    "Listing types of economy without developing them. Name each one, then show how it lowers cost per unit."
+  ],
+  "examTips": [
+    "Define (2 marks): the November 2025 mark scheme gave 2 marks for \"total cost divided by output\" as the meaning of average total cost, but only 1 for \"cost per unit\". The March 2022 scheme for diseconomies of scale wanted higher average costs (1) caused by a larger scale of production (1).",
+    "Analyse (6 marks): the November 2025 mark scheme for internal economies of scale allowed at most 3 marks for a list of types. Give each type its link: purchasing economies (1), buying in bulk at a discount (1), so material cost per unit falls.",
+    "Diagram questions: label the axes Average total cost and Output, and the curve ATC. Show economies of scale where it falls and diseconomies where it rises; for external economies, draw a second curve below the first."
+  ],
+  "readingMinutes": 29
+}

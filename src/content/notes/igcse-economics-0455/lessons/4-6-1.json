@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.6.1",
+  "slug": "unemployment-measurement-and-types",
+  "title": "Unemployment: measurement and types",
+  "level": "0455",
+  "topic": 4,
+  "summary": "[[unemployment|Unemployment]] means wanting a job, looking for one and not having one. Governments find out how many people that is with a [[labour-force-survey|labour force survey]], then report the [[unemployment-rate|unemployment rate]]: the unemployed as a percentage of the [[labour-force|labour force]]. You'll calculate the rate, sort unemployment into its four types and judge which type matters most.",
+  "goals": [
+    {
+      "text": "Define [[employment|employment]], unemployment and the labour force, and say why [[full-employment|full employment]] is not zero unemployment.",
+      "bullets": [
+        "4.6.1-1"
+      ]
+    },
+    {
+      "text": "Explain who a labour force survey counts as unemployed, and calculate the unemployment rate forwards and backwards.",
+      "bullets": [
+        "4.6.2-1"
+      ]
+    },
+    {
+      "text": "Tell the four types of unemployment apart (frictional, structural, cyclical, seasonal) from their causes and from data.",
+      "bullets": [
+        "4.6.3-1"
+      ]
+    },
+    {
+      "text": "Discuss which type of unemployment is the more serious problem, and what that depends on.",
+      "bullets": [
+        "4.6.3-1",
+        "4.6.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "3.3.4",
+    "4.1",
+    "4.5.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "unemployment rate formula",
+    "how to calculate the unemployment rate",
+    "labour force survey",
+    "types of unemployment",
+    "frictional structural cyclical seasonal",
+    "what is full employment"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shrinking-quarters",
+      "prompt": "Real GDP in Corland changes each quarter by +0.6%, −0.2%, +0.3%, −0.4% and −0.5% (quarters 1 to 5). Which description fits quarters 4 and 5?",
+      "hint": "Look for falls in real GDP in quarters that follow one another.",
+      "options": [
+        {
+          "text": "a recession",
+          "correct": true
+        },
+        {
+          "text": "slower growth, but not a recession",
+          "correct": false
+        },
+        {
+          "text": "a boom",
+          "correct": false
+        },
+        {
+          "text": "inflation",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP fell in two quarters in a row, which is the usual test. Quarter 2 was a single fall, so it does not count on its own. A change in real GDP says nothing directly about prices. Revise it in {{lesson:4.5.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a recession"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mobility",
+      "prompt": "A machine operator from a closed textile mill can't get a job as a hospital lab technician because he lacks the training. What does this show?",
+      "hint": "Ask whether the barrier is moving to a new place or moving to a new kind of work.",
+      "options": [
+        {
+          "text": "low occupational mobility of labour",
+          "correct": true
+        },
+        {
+          "text": "low geographical mobility of labour",
+          "correct": false
+        },
+        {
+          "text": "high productivity of hospital workers",
+          "correct": false
+        },
+        {
+          "text": "a shortage of hospital vacancies",
+          "correct": false
+        }
+      ],
+      "explain": "He can't switch to a different occupation without new skills. Geographical mobility is about moving between areas, and the job exists, so vacancies are not the problem. Revise it in {{lesson:3.3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "low occupational mobility of labour"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-counts",
+      "heading": "Employment, unemployment and full employment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three people wait at a bus stop. Maya works at a bank. Leon lost his job last month and is applying for others. Rosa is 70 and retired. Economists sort them into three groups."
+        },
+        {
+          "type": "definition",
+          "term": "employment",
+          "statement": "Employment is the number of people who have a paid job, either working for an employer or self-employed.",
+          "plain": "Everyone who works for pay, full-time or part-time."
+        },
+        {
+          "type": "definition",
+          "term": "unemployment",
+          "statement": "Unemployment is the number of people who are willing and able to work and are actively seeking work, but do not have a job.",
+          "plain": "Wanting a job, looking for one, and not having one."
+        },
+        {
+          "type": "text",
+          "text": "So Maya is employed and Leon is unemployed. Rosa is neither: she has no job, but she isn't looking for one. Children, most retired people, full-time students who aren't seeking work and people caring for family full-time are in the same position."
+        },
+        {
+          "type": "definition",
+          "term": "labour force",
+          "statement": "The labour force is everyone who is economically active: the people in paid work plus the people who are unemployed.",
+          "plain": "Everyone who has a job or is looking for one."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Labour force} = \\text{number employed} + \\text{number unemployed}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The labour force is the supply of [[labour|labour]] an economy can draw on, and it is not the whole population. Rosa is outside it. If she started looking for work and found none, she would join the labour force as an unemployed person."
+        },
+        {
+          "type": "example",
+          "id": "ex-both-rise",
+          "question": "Explain why the number employed and the number unemployed can both rise in the same year. [2]",
+          "steps": [
+            "Identify the cause (1 mark): the labour force can grow.",
+            "Develop it (1 mark): compare the new jobs with the number of people joining."
+          ],
+          "answer": "The labour force can grow, for example when many school leavers or migrants start looking for work. If firms create fewer new jobs than the number of people joining, employment rises but some newcomers can't find a job, so unemployment rises too.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the labour force grows; fewer new jobs than people joining, so employment and unemployment both rise",
+            "requires": [
+              "labour force",
+              [
+                "grow",
+                "grows"
+              ],
+              "fewer new jobs",
+              "unemployment rises"
+            ],
+            "forbids": [
+              "population falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-event-unemployed",
+          "prompt": "Which event raises the number unemployed but leaves the labour force the same size?",
+          "hint": "For each person, decide which group they were in before and which group they are in after.",
+          "options": [
+            {
+              "text": "a nurse is made redundant and starts applying for other jobs",
+              "correct": true
+            },
+            {
+              "text": "a college graduate starts looking for her first job without success",
+              "correct": false
+            },
+            {
+              "text": "an unemployed driver stops looking for work",
+              "correct": false
+            },
+            {
+              "text": "a retired teacher takes a part-time job",
+              "correct": false
+            }
+          ],
+          "explain": "The nurse moves from employed to unemployed, so the labour force doesn't change. The graduate joins the labour force as an unemployed person, so both rise. The driver who stops looking leaves it, so both fall. The teacher joins it as employed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a nurse is made redundant and starts applying for other jobs"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A government can never get unemployment down to zero. On any day, some people have just left a job and are looking for a better one, and school leavers are hunting for their first."
+        },
+        {
+          "type": "definition",
+          "term": "full employment",
+          "statement": "Full employment is the lowest level of unemployment an economy can reach, when the number of job vacancies is about the same as the number of people out of work.",
+          "plain": "There is a job for almost everyone who wants one, though some people are still between jobs."
+        },
+        {
+          "type": "text",
+          "text": "At full employment there is no unemployment caused by too little spending in the economy ([[cyclical-unemployment|cyclical unemployment]], below). Some unemployment always remains, such as people between jobs, so full employment is not zero unemployment."
+        },
+        {
+          "type": "text",
+          "text": "Low unemployment is one of the government's macroeconomic aims ({{lesson:4.1}}). Full employment is the target, not 0%."
+        },
+        {
+          "type": "check",
+          "id": "check-full-employment-year",
+          "prompt": "The table shows unemployment and unfilled job vacancies in Lindora (an invented country). In which year is Lindora closest to full employment?\n\n$\\begin{array}{c|c|c} \\text{Year} & \\text{Unemployed (thousands)} & \\text{Unfilled vacancies (thousands)} \\\\ \\hline 1 & 610 & 140 \\\\ 2 & 330 & 310 \\\\ 3 & 480 & 220 \\end{array}$",
+          "hint": "Compare the number out of work with the number of jobs waiting to be filled in each year.",
+          "options": [
+            {
+              "text": "year 2",
+              "correct": true
+            },
+            {
+              "text": "year 1",
+              "correct": false
+            },
+            {
+              "text": "year 3",
+              "correct": false
+            },
+            {
+              "text": "none, as unemployment is above zero every year",
+              "correct": false
+            }
+          ],
+          "explain": "In year 2 there are 310,000 vacancies for 330,000 people out of work, so almost everyone could find a job and those left are mostly between jobs. In year 1 there are about 4.4 people out of work per vacancy (610 ÷ 140), a sign of too little demand. Full employment never means zero unemployment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "year 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring",
+      "heading": "Measuring unemployment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government can't ask every adult each month whether they have a job. Instead it asks a sample of households and scales the answers up to the whole country."
+        },
+        {
+          "type": "definition",
+          "term": "labour force survey",
+          "statement": "A labour force survey asks a sample of households about their work, and counts a person as unemployed if they have no job, are actively looking for work and are available to start.",
+          "plain": "A regular questionnaire that finds out who is working, who is looking and who is neither."
+        },
+        {
+          "type": "text",
+          "text": "The usual international rule, set by the ILO (a United Nations agency), counts as unemployed anyone without a job who has looked for work in the last four weeks and could start within the next two weeks. Anyone who did at least one hour of paid work in the survey week counts as employed."
+        },
+        {
+          "type": "text",
+          "text": "Strengths. Many countries use the same rule, so their figures can be compared, and it counts job seekers whether or not they claim benefits."
+        },
+        {
+          "type": "text",
+          "text": "Weaknesses. A sample has some error, and surveys are costly. It leaves out people who want a job but have given up looking, and counts part-time workers who want full-time work as employed."
+        },
+        {
+          "type": "definition",
+          "term": "unemployment rate",
+          "statement": "The unemployment rate is the number of people unemployed as a percentage of the labour force.",
+          "plain": "Out of every 100 people who have a job or are looking for one, how many are looking."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Unemployment rate (\\%)} = \\frac{\\text{number unemployed}}{\\text{labour force}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Divide by the labour force, never by the whole population. People outside the labour force are neither employed nor unemployed, so they belong in neither part of the fraction."
+        },
+        {
+          "type": "text",
+          "text": "Survey results for Talvoria (an invented country), people of working age:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|r} \\text{Group} & \\text{Number of people} \\\\ \\hline \\text{Employees in paid work} & 3{,}720{,}000 \\\\ \\text{Self-employed} & 480{,}000 \\\\ \\text{No job, looking for work and available} & 350{,}000 \\\\ \\text{No job, not looking for work} & 1{,}870{,}000 \\\\ \\hline \\text{Total of working age} & 6{,}420{,}000 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-talvoria",
+          "question": "Using the Talvoria table, calculate Talvoria's unemployment rate, to 1 decimal place. [2]",
+          "steps": [
+            "Find the labour force: everyone employed (employees and the self-employed) plus everyone unemployed. $3{,}720{,}000 + 480{,}000 + 350{,}000 = 4{,}550{,}000$.",
+            "Leave out the 1,870,000 people who are not looking for work: they are outside the labour force.",
+            "Divide the number unemployed by the labour force and multiply by 100: $\\frac{350{,}000}{4{,}550{,}000} \\times 100 = 7.69\\ldots$ Round to 1 decimal place."
+          ],
+          "answer": "$\\text{Unemployment rate} \\approx 7.7\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "350000/(3720000 + 480000 + 350000)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing by all 6,420,000 people of working age gives 5.5%, and forgetting the self-employed gives 8.6%. The bottom of the fraction is the labour force: employed plus unemployed."
+        },
+        {
+          "type": "check",
+          "id": "check-survey-count",
+          "prompt": "A labour force survey interviews six adults. Using the international rule above, how many of them are in the labour force? Give a whole number.\n\n$\\begin{array}{l|c|c|c} \\text{Person} & \\text{Paid work this week?} & \\text{Looked for work in last 4 weeks?} & \\text{Could start within 2 weeks?} \\\\ \\hline \\text{Amira} & \\text{no} & \\text{yes} & \\text{yes} \\\\ \\text{Ben} & \\text{yes, 6 hours} & \\text{yes} & \\text{yes} \\\\ \\text{Chen} & \\text{no} & \\text{no} & \\text{yes} \\\\ \\text{Dara} & \\text{no} & \\text{yes} & \\text{no} \\\\ \\text{Eli} & \\text{no} & \\text{yes} & \\text{yes} \\\\ \\text{Femi} & \\text{yes, 40 hours} & \\text{yes} & \\text{yes} \\end{array}$",
+          "hint": "Sort each person into employed, unemployed or neither, then add the first two groups.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Ben and Femi did paid work, so both are employed, even though Ben works only 6 hours. Amira and Eli have no job, looked and could start, so both are unemployed: 2 + 2 = 4. Counting everyone who looked for work gives 5, but Dara can't start yet, and Chen isn't looking.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + 2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-employed",
+          "prompt": "In Ostravia (an invented country), 270,000 people are unemployed and the unemployment rate is 4.5%. How many people are employed? Give a whole number.",
+          "hint": "Rearrange the unemployment rate formula to find the labour force first.",
+          "answer": {
+            "value": 5730000,
+            "tolerance": 0
+          },
+          "explain": "Labour force = 270,000 ÷ 0.045 = 6,000,000. Employed = 6,000,000 − 270,000 = 5,730,000. Stopping at 6,000,000 gives the labour force, not the number employed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "270000/(4.5/100) - 270000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rate-unchanged",
+          "prompt": "In Merivale (an invented country), the number unemployed rises from 240,000 to 264,000 in a year. Over the same year the labour force grows from 4.8 million to 5.28 million. What happens to the unemployment rate?",
+          "hint": "Work out the rate in each year, each with that year's labour force.",
+          "options": [
+            {
+              "text": "it stays at 5%",
+              "correct": true
+            },
+            {
+              "text": "it rises to 5.5%",
+              "correct": false
+            },
+            {
+              "text": "it falls to 4.5%",
+              "correct": false
+            },
+            {
+              "text": "it rises by 10%",
+              "correct": false
+            }
+          ],
+          "explain": "Before: 240,000 ÷ 4,800,000 × 100 = 5%. After: 264,000 ÷ 5,280,000 × 100 = 5%. Both grew by 10%, so the rate is unchanged. 5.5% divides the new number unemployed by the old labour force, 4.5% the old number by the new one; 10% is the rise in the number unemployed, not in the rate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stays at 5%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hidden-jobless",
+          "prompt": "A labour force survey in Brenvik (an invented country) finds 208,000 people unemployed in a labour force of 3,200,000, a rate of 6.5%. Another 96,000 people want a job but have stopped looking, so the survey leaves them out. What would the unemployment rate be if they were counted as unemployed? Give your answer to 1 decimal place.",
+          "hint": "Decide where in the formula these people would appear, then recalculate.",
+          "answer": {
+            "value": 9.2,
+            "tolerance": 0
+          },
+          "explain": "Counted as unemployed, they also join the labour force, so they go on the top and the bottom: (208,000 + 96,000) ÷ (3,200,000 + 96,000) × 100 = 9.2%. Adding them only to the top gives 9.5%. So the survey's 6.5% understates how many people want work.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(208000 + 96000)/(3200000 + 96000)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "Four types of unemployment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two people are out of work in the same town. One graduate turned down a job offer to wait for a better one. Another worker spent 25 years in a steel mill that has closed for good. They need different help, so economists sort unemployment by its cause."
+        },
+        {
+          "type": "definition",
+          "term": "frictional unemployment",
+          "statement": "Frictional unemployment is temporary unemployment while people search for, or wait to start, a job, such as workers moving between jobs and school leavers looking for their first job.",
+          "plain": "Short gaps between jobs."
+        },
+        {
+          "type": "text",
+          "text": "It exists even at full employment, because finding the right job takes time. Better information about vacancies, from job centres or online listings, can shorten it."
+        },
+        {
+          "type": "definition",
+          "term": "structural unemployment",
+          "statement": "Structural unemployment is long-term unemployment caused by lasting changes in what an economy produces or how it produces it, such as the permanent decline of an industry or machines replacing workers.",
+          "plain": "Jobs disappear for good, and the workers' skills or location don't match the new jobs."
+        },
+        {
+          "type": "text",
+          "text": "The jobs lost don't come back when the economy grows again. The workers often lack the skills the growing industries want (low [[occupational-mobility-of-labour|occupational mobility]]), or live far from the new jobs (low [[geographical-mobility-of-labour|geographical mobility]]). A switch to [[capital-intensive-production|capital-intensive production]], where machines do work people used to do, can cause it too."
+        },
+        {
+          "type": "definition",
+          "term": "cyclical unemployment",
+          "statement": "Cyclical unemployment is unemployment caused by a lack of, or fall in, [[total-demand|total demand]] in the economy, as in a [[recession|recession]].",
+          "plain": "Not enough spending across the whole economy, so firms everywhere need fewer workers."
+        },
+        {
+          "type": "text",
+          "text": "Households and firms spend less, so firms in many industries sell less. They cut output, so they need fewer workers and lay some off. It rises in a downturn and falls as total demand recovers ({{lesson:4.5.2}})."
+        },
+        {
+          "type": "definition",
+          "term": "seasonal unemployment",
+          "statement": "Seasonal unemployment is unemployment at certain times of the year, when demand for a type of work falls, as in tourism, farming or outdoor building.",
+          "plain": "Out of work in the off-season."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Type} & \\text{Cause} & \\text{How long} & \\text{Example} \\\\ \\hline \\text{Frictional} & \\text{searching for a job} & \\text{weeks} & \\text{a chef who quits to find a better kitchen} \\\\ \\text{Structural} & \\text{an industry declines for good} & \\text{often years} & \\text{film-camera factory workers} \\\\ \\text{Cyclical} & \\text{a fall in total demand} & \\text{as long as the downturn} & \\text{car workers laid off in a recession} \\\\ \\text{Seasonal} & \\text{the time of year} & \\text{months, every year} & \\text{ski instructors in summer} \\end{array}$"
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a fall in demand for one product cyclical. If demand for one industry's product falls for good, the unemployment is structural; cyclical needs a fall in total demand across the economy."
+        },
+        {
+          "type": "check",
+          "id": "check-calvara-pair",
+          "prompt": "The table shows the unemployment rate (%) in Calvara, a seaside town. The country's real GDP grew in every quarter of year 1 and fell in every quarter of year 2. Which pair best explains (i) the pattern within each year and (ii) the rise from year 1 to year 2?\n\n$\\begin{array}{l|c|c|c|c} & \\text{Jan–Mar} & \\text{Apr–Jun} & \\text{Jul–Sep} & \\text{Oct–Dec} \\\\ \\hline \\text{Year 1} & 8.2 & 5.6 & 3.4 & 7.9 \\\\ \\text{Year 2} & 10.1 & 7.5 & 5.2 & 9.6 \\end{array}$",
+          "hint": "Look at the shape within a year first, then compare the same quarter across the two years.",
+          "options": [
+            {
+              "text": "seasonal within each year, cyclical between the years",
+              "correct": true
+            },
+            {
+              "text": "cyclical within each year, seasonal between the years",
+              "correct": false
+            },
+            {
+              "text": "seasonal within each year, structural between the years",
+              "correct": false
+            },
+            {
+              "text": "frictional within each year, cyclical between the years",
+              "correct": false
+            }
+          ],
+          "explain": "Each year unemployment peaks in January–March and is lowest in July–September: the same pattern every year, so seasonal. Every quarter of year 2 is 1.7 to 1.9 percentage points higher, while real GDP fell all year: a lack of total demand, so cyclical. Structural would need an industry closing for good, which the data doesn't show.",
+          "verify": {
+            "kind": "choice",
+            "truth": "seasonal within each year, cyclical between the years"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ski-seasonal",
+          "prompt": "Mont Arlen is a ski resort with a labour force of 18,400 all year. Its unemployment rate is 11.0% in summer and 2.5% in winter. Treat the winter rate as the unemployment that is not seasonal. How many people are seasonally unemployed in summer? Give a whole number.",
+          "hint": "Find the extra unemployment rate in summer, then turn it into a number of people.",
+          "answer": {
+            "value": 1564,
+            "tolerance": 0
+          },
+          "explain": "The seasonal part is the extra rate in summer: 11.0% − 2.5% = 8.5 percentage points. 8.5% of 18,400 is 1,564 people. Using the full 11.0% gives 2,024, which includes people who are out of work all year.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18400*(11.0 - 2.5)/100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-remain",
+          "question": "Explain two types of unemployment that can still exist when an economy is at full employment. [4]",
+          "steps": [
+            "Identify the first type (1 mark), then explain why it doesn't disappear (1 mark).",
+            "Do the same for a second, different type. Cyclical can't be one of them: full employment means there is none."
+          ],
+          "answer": "Frictional unemployment is one type. Workers who leave a job, and school leavers looking for their first, take time to find a suitable vacancy, so some people are always between jobs. Seasonal unemployment is a second type. Some work, such as fruit picking or beach tourism, is needed only at certain times of year, so these workers are out of work in the off-season even when there are enough jobs overall.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "frictional: searching takes time, always some between jobs; seasonal: work needed only at certain times of year, off-season unemployment",
+            "requires": [
+              "frictional",
+              "take time",
+              "between jobs",
+              "seasonal",
+              "certain times of year",
+              "off-season"
+            ],
+            "forbids": [
+              "cyclical",
+              "zero unemployment"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-structural",
+          "question": "Analyse why structural unemployment can last for a long time. [6]",
+          "steps": [
+            "Plan two or three chains: the jobs don't return, skills don't match, and the new jobs are elsewhere.",
+            "Write one link per sentence; each developed link can earn a mark."
+          ],
+          "answer": "Structural unemployment starts when an industry declines for good, for example when demand for its product falls permanently or machines replace workers. The jobs lost do not come back when the economy recovers, so the workers must find work in a different industry. Their skills are often specific to the old industry, so they lack the skills new employers want: their occupational mobility is low. Retraining takes months or years and costs money, so many stay unemployed while they retrain, or give up. The new jobs may also be in another region, and moving is costly because of housing costs and family ties, so geographical mobility is low too. The longer people are out of work, the more out of date their skills become and the less willing employers are to hire them, so the unemployment becomes long-term.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "industry declines for good; jobs don't return; specific skills, low occupational mobility; retraining takes time; new jobs elsewhere, low geographical mobility; skills go out of date, long-term",
+            "requires": [
+              "declines for good",
+              "do not come back",
+              "occupational mobility",
+              "retraining",
+              "geographical mobility",
+              "out of date",
+              "long-term"
+            ],
+            "forbids": [
+              "time of year",
+              "fall in total demand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask you to weigh up unemployment. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "Signs a type of unemployment is serious. It lasts a long time, hits many people or a whole region, and lets skills go out of date. Output is lost, and the government loses tax and pays more in benefits."
+        },
+        {
+          "type": "text",
+          "text": "Signs it is less serious. Spells are short, as with frictional unemployment. It ends by itself when total demand recovers or the season turns."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. How many people are affected and for how long. The state of the economy: a short dip or a long recession. How mobile workers are. And whether the rate tells the whole story: check the number employed too."
+        },
+        {
+          "type": "check",
+          "id": "check-rate-fell-data",
+          "prompt": "Dovaria's government says: \"Our unemployment rate fell from 8% to 7%, so more people are in work.\" Which conclusion does its survey data support?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Labour force (thousands)} & 5{,}000 & 4{,}800 \\\\ \\text{Unemployed (thousands)} & 400 & 336 \\end{array}$",
+          "hint": "Work out the number employed in each year from the labour force and the number unemployed.",
+          "options": [
+            {
+              "text": "fewer people were employed in year 2",
+              "correct": true
+            },
+            {
+              "text": "more people were employed in year 2",
+              "correct": false
+            },
+            {
+              "text": "the number unemployed fell by 1%",
+              "correct": false
+            },
+            {
+              "text": "the rate fell because the labour force grew",
+              "correct": false
+            }
+          ],
+          "explain": "Employed = labour force − unemployed: 5,000 − 400 = 4,600 thousand in year 1 and 4,800 − 336 = 4,464 thousand in year 2, so 136,000 fewer people had jobs. The rate fell because the labour force shrank, perhaps as people gave up looking. The number unemployed fell by 64,000, which is 16%, not 1%.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fewer people were employed in year 2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-structural-cyclical",
+          "question": "Discuss whether or not structural unemployment is a more serious problem for an economy than cyclical unemployment. [8]",
+          "steps": [
+            "Plan. For: permanent job losses, skills mismatch, long spells, one region hit hard. Against: cyclical hits every industry, can spread, damages the budget, can turn long-term. Judgement: size and length of each, and how mobile workers are.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Structural unemployment comes from the permanent decline of an industry, so the lost jobs don't return when the economy grows again. Workers lack the skills new firms want, or live far from the new jobs, so they can stay out of work for years. Their skills go out of date, so the economy loses their output for a long time. It is often concentrated in one region, so local shops lose customers too and the whole area falls behind. Fixing it needs retraining and help to move, which costs the government money and takes years.\n\nCase against (analysis). Cyclical unemployment comes from a fall in total demand, so it hits workers in almost every industry at once. In a deep recession it can affect far more people than the decline of one industry. Unemployed households spend less, so firms sell less and cut more jobs, and the unemployment spreads. Tax revenue falls and spending on benefits rises across the whole country, so the government's budget worsens. If the downturn lasts, cyclically unemployed workers also lose skills and can become long-term unemployed.\n\nJudgement (evaluation). It depends on how large and how long each type is. A short, mild recession leaves cyclical unemployment that disappears as total demand recovers, so a large structural problem in one region is then more serious. A long, deep recession can make cyclical unemployment the bigger problem. It also depends on how mobile workers are: where retraining is easy and people can move, structural unemployment ends sooner.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: permanent decline, skills mismatch, long spells, regional, costly to fix; against: fall in total demand hits all industries, spreads, budget worsens, can become long-term; judgement: depends on size and length, recession depth, mobility",
+            "requires": [
+              "Case for",
+              "permanent",
+              "skills",
+              "region",
+              "Case against",
+              "total demand",
+              "recession",
+              "budget",
+              "Judgement",
+              "depends on",
+              [
+                "mobile",
+                "mobility"
+              ]
+            ],
+            "forbids": [
+              "aggregate demand",
+              "multiplier",
+              "time of year"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Unemployment rate (\\%)} = \\frac{\\text{number unemployed}}{\\text{labour force}} \\times 100 \\text{, where labour force} = \\text{employed} + \\text{unemployed (not the whole population)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A labour force survey counts a person as unemployed only if they have no job, are actively looking for work and are available to start. People not looking for work are outside the labour force."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Four types of unemployment: frictional (searching between jobs, short), structural (an industry declines for good; skills or location don't match), cyclical (a lack of total demand, as in a recession), seasonal (the time of year)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Full employment is the lowest level of unemployment an economy can reach: vacancies about equal the number out of work, and there is no cyclical unemployment. It is not zero, as people between jobs remain."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing the number unemployed by the whole population. Divide by the labour force: the employed plus the unemployed.",
+    "Counting everyone without a job as unemployed. Students, retired people and others who aren't looking for work are outside the labour force.",
+    "Writing \"a fall in demand\" for cyclical unemployment. It needs a fall in total demand across the economy; a permanent fall in demand for one industry causes structural unemployment.",
+    "Saying full employment means nobody is unemployed. Some people are always between jobs, so frictional unemployment remains.",
+    "Calling a rise in the unemployment rate from 4% to 5% a 1% rise. It is a rise of 1 percentage point, which is a 25% rise in the rate."
+  ],
+  "examTips": [
+    "Define the unemployment rate (2 marks): the March 2024 mark scheme gave both marks for the number unemployed divided by the labour force (× 100). Describing unemployed people without the fraction earned only 1.",
+    "Identify two types (2 marks): the June 2025 mark scheme accepted frictional, structural and cyclical (or demand-deficient), and also seasonal, regional and technological. Give two clear types.",
+    "Explain cyclical unemployment: write \"a fall in total demand\". The November 2024 mark scheme said that \"a fall in demand\" alone was not enough."
+  ],
+  "readingMinutes": 28
+}

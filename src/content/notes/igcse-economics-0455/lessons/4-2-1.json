@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.2.1",
+  "slug": "government-budget-and-spending",
+  "title": "The government budget and government spending",
+  "level": "0455",
+  "topic": 4,
+  "summary": "A [[government-budget|government budget]] sets out what a government plans to spend and expects to collect, usually for a year. Spend more than you collect and there is a deficit; collect more and there is a surplus. You'll calculate both, read budget tables, and explain why governments pay for healthcare, defence, roads and pensions, and what that spending does.",
+  "goals": [
+    {
+      "text": "Define a government budget, a budget deficit and a budget surplus well enough to earn both marks.",
+      "bullets": [
+        "4.2.1-1"
+      ]
+    },
+    {
+      "text": "Calculate a deficit or surplus from budget data, and say whether the balance has improved or worsened.",
+      "bullets": [
+        "4.2.1-2"
+      ]
+    },
+    {
+      "text": "Explain why a government pays for healthcare, education, defence, [[infrastructure|infrastructure]] and [[state-benefits|state benefits]].",
+      "bullets": [
+        "4.2.2-1"
+      ]
+    },
+    {
+      "text": "Analyse who gains from that spending and what it costs, including its [[opportunity-cost|opportunity cost]], then discuss whether a change is worth it.",
+      "bullets": [
+        "4.2.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "2.9.2",
+    "2.10.1",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "budget deficit calculation",
+    "what is a budget surplus",
+    "balanced budget meaning",
+    "why do governments spend money",
+    "areas of government spending",
+    "deficit and national debt"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-hospitals-schools",
+      "prompt": "A government has 600 million dollars for new buildings. Its two best choices are 3 hospitals or 12 schools, and it builds the hospitals. What is the opportunity cost of this choice?",
+      "hint": "Ask what the government could have had instead with the same money.",
+      "options": [
+        {
+          "text": "the 12 schools",
+          "correct": true
+        },
+        {
+          "text": "the 600 million dollars",
+          "correct": false
+        },
+        {
+          "text": "nothing, as taxes paid for them",
+          "correct": false
+        },
+        {
+          "text": "the 3 hospitals",
+          "correct": false
+        }
+      ],
+      "explain": "It is the next best alternative given up: the 12 schools. The 600 million dollars is what was spent, not what was forgone, and a choice the government pays for still has a cost. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the 12 schools"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-flood-defences",
+      "prompt": "Which of these is a [[public-good|public good]]?",
+      "hint": "Ask of each one: can people who don't pay be kept out, and does one person's use leave less for others?",
+      "options": [
+        {
+          "text": "flood defences along a river",
+          "correct": true
+        },
+        {
+          "text": "a state hospital",
+          "correct": false
+        },
+        {
+          "text": "a toll bridge",
+          "correct": false
+        },
+        {
+          "text": "a council-run bus service",
+          "correct": false
+        }
+      ],
+      "explain": "No home behind the flood defences can be left out, and protecting one home leaves no less protection for the next. A state hospital is run by the government, but a bed one patient uses can't be used by another, so who provides a good doesn't decide its type. Revise it in {{lesson:2.9.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "flood defences along a river"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-aim-gap",
+      "prompt": "A government takes more from high earners and uses the money to pay low-income families. Which of its aims for the economy is it working towards?",
+      "hint": "Ask which households end up better off and which end up worse off.",
+      "options": [
+        {
+          "text": "redistribution of income",
+          "correct": true
+        },
+        {
+          "text": "economic growth",
+          "correct": false
+        },
+        {
+          "text": "low inflation",
+          "correct": false
+        },
+        {
+          "text": "balance of payments stability",
+          "correct": false
+        }
+      ],
+      "explain": "Income moves from richer to poorer households, so the gap between them narrows. The country's total output, its prices and its trade need not change. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "redistribution of income"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "budget",
+      "heading": "The budget, deficits and surpluses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A household plans its year: the pay it expects, and what it will spend on rent, food and bus fares. A government makes the same kind of plan, on a far larger scale."
+        },
+        {
+          "type": "definition",
+          "term": "government budget",
+          "statement": "A government budget is a plan, or forecast, of a government's spending and its revenue for a period, usually the coming year.",
+          "plain": "The government's money plan: what it expects to collect and what it plans to spend."
+        },
+        {
+          "type": "text",
+          "text": "Revenue comes mainly from [[tax|taxes]] on incomes, on profits and on spending ({{lesson:4.2.2}}). Fees, charges and the profits of state-owned firms add a little more. Spending goes on public services, payments to people and interest on past borrowing."
+        },
+        {
+          "type": "definition",
+          "term": "government budget deficit",
+          "statement": "A government budget deficit is when [[government-spending|government spending]] is greater than government revenue over a period, usually a year.",
+          "plain": "The government spends more than it collects."
+        },
+        {
+          "type": "definition",
+          "term": "government budget surplus",
+          "statement": "A government budget surplus is when government revenue is greater than government spending over a period, usually a year.",
+          "plain": "The government collects more than it spends."
+        },
+        {
+          "type": "text",
+          "text": "When revenue and spending are equal, the budget is balanced."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Budget balance} = \\text{government revenue} - \\text{government spending (negative: a deficit; positive: a surplus)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The size of a deficit is spending minus revenue. You can write it as a positive amount (\"a deficit of 3 billion dollars\") or as a negative balance (−3 billion dollars). A recent mark scheme (June 2025) accepted both."
+        },
+        {
+          "type": "example",
+          "id": "ex-budget-balance",
+          "question": "The table shows the planned budget of Kestavia (an invented country) for next year. Calculate the planned budget balance, using a minus sign for a deficit. [2]\n\n$\\begin{array}{l|r} \\text{Item} & \\text{billion dollars} \\\\ \\hline \\text{Revenue: income tax} & 46.8 \\\\ \\text{Revenue: sales tax} & 31.5 \\\\ \\text{Revenue: tax on company profits} & 12.4 \\\\ \\text{Revenue: other} & 5.3 \\\\ \\hline \\text{Spending: healthcare} & 24.6 \\\\ \\text{Spending: education} & 21.3 \\\\ \\text{Spending: state benefits} & 29.8 \\\\ \\text{Spending: defence} & 8.7 \\\\ \\text{Spending: infrastructure} & 11.2 \\\\ \\text{Spending: interest on debt} & 7.9 \\end{array}$",
+          "steps": [
+            "Add up revenue: $46.8 + 31.5 + 12.4 + 5.3 = 96.0$ billion dollars.",
+            "Add up spending: $24.6 + 21.3 + 29.8 + 8.7 + 11.2 + 7.9 = 103.5$ billion dollars.",
+            "Balance is revenue minus spending: $96.0 - 103.5 = -7.5$ billion dollars.",
+            "The balance is negative, so Kestavia plans a deficit of 7.5 billion dollars. Check: spending is the larger total, so a deficit is right."
+          ],
+          "answer": "$\\text{Budget balance} = -7.5 \\text{ billion dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(46.8+31.5+12.4+5.3)-(24.6+21.3+29.8+8.7+11.2+7.9)",
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "Better or worse? Compare the balances, not the size of the numbers. A deficit that shrinks from 9 to 6 billion dollars is an improvement of 3 billion. A deficit that grows from 2 to 5 billion dollars is a worsening of 3 billion."
+        },
+        {
+          "type": "text",
+          "text": "Comparing countries. A deficit of 10 billion dollars is huge for a small country and tiny for a large one. So deficits are often given as a percentage of GDP, the value of the country's output in that year: deficit ÷ GDP × 100."
+        },
+        {
+          "type": "text",
+          "text": "Paying for a deficit. The government borrows the gap, mostly by selling bonds (loans that pay interest). Each year's borrowing adds to the national debt: the total the government owes from all past years. Interest on that debt is extra spending in every later budget."
+        },
+        {
+          "type": "text",
+          "text": "So a deficit is one year's gap; the debt is the running total. With a surplus, the government can repay some of its debt."
+        },
+        {
+          "type": "text",
+          "text": "A budget is a forecast, so the outcome can differ: if the economy grows faster than expected, tax revenue beats the plan and the deficit comes out smaller."
+        },
+        {
+          "type": "examTip",
+          "text": "Define a government budget (2 marks): a recent mark scheme (June 2023) wanted \"plan\" or \"forecast\", plus both government spending and government revenue. For a deficit or surplus, say which is greater, and add \"over a year\"."
+        },
+        {
+          "type": "check",
+          "id": "check-budget-items",
+          "prompt": "The table shows figures for Marenta for one year, in billion dollars. Not every row belongs in the government budget. Calculate Marenta's budget balance, in billion dollars, to 1 decimal place. Use a minus sign for a deficit.\n\n$\\begin{array}{l|r} \\text{Income tax revenue} & 38.6 \\\\ \\text{Sales tax revenue} & 27.9 \\\\ \\text{Export earnings of firms} & 54.2 \\\\ \\text{Government spending on schools and hospitals} & 41.7 \\\\ \\text{State benefits paid} & 19.3 \\\\ \\text{Saving by households} & 12.8 \\\\ \\text{Interest paid on government debt} & 6.4 \\end{array}$",
+          "hint": "Keep only what the government collects and what it pays out, then use the budget balance formula.",
+          "answer": {
+            "value": -0.9,
+            "tolerance": 0
+          },
+          "explain": "Revenue is $38.6 + 27.9 = 66.5$ and spending is $41.7 + 19.3 + 6.4 = 67.4$, so the balance is $66.5 - 67.4 = -0.9$. Exports and household saving are not the government's money. Leaving out the interest gives +5.5, a surplus that isn't there; counting exports as revenue gives 53.3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(38.6+27.9)-(41.7+19.3+6.4)",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-balance-years",
+          "prompt": "The table shows Velsa's government budget, in billion dollars. Which statement does the data support?\n\n$\\begin{array}{l|c|c|c|c} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} & \\text{Year 4} \\\\ \\hline \\text{Revenue} & 64 & 69 & 72 & 70 \\\\ \\text{Spending} & 71 & 73 & 70 & 75 \\end{array}$",
+          "hint": "Work out revenue minus spending for every year, with its sign, before comparing.",
+          "options": [
+            {
+              "text": "the budget balance worsened by 7 billion dollars from Year 3 to Year 4",
+              "correct": true
+            },
+            {
+              "text": "the budget balance worsened by 3 billion dollars from Year 3 to Year 4",
+              "correct": false
+            },
+            {
+              "text": "the budget balance worsened by 5 billion dollars from Year 3 to Year 4",
+              "correct": false
+            },
+            {
+              "text": "the budget balance worsened by 2 billion dollars from Year 1 to Year 2",
+              "correct": false
+            }
+          ],
+          "explain": "The balances are −7, −4, +2 and −5. From Year 3 to Year 4 a surplus of 2 becomes a deficit of 5, a worsening of 7. Taking $5 - 2 = 3$ ignores that the balance crossed zero. From Year 1 to Year 2 spending rose by 2, but revenue rose by 5, so the balance improved by 3.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the budget balance worsened by 7 billion dollars from Year 3 to Year 4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-debt-running-total",
+          "prompt": "Ossaria's national debt is 85 billion dollars at the start of Year 1. The table shows its budget balance in the next three years, in billion dollars. Assuming every deficit is borrowed and every surplus repays debt, calculate the national debt at the end of Year 3, in billion dollars. Give a whole number.\n\n$\\begin{array}{l|c|c|c} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} \\\\ \\hline \\text{Budget balance} & -6.5 & -4.0 & +2.5 \\end{array}$",
+          "hint": "Decide whether each year's balance adds to the debt or takes away from it.",
+          "answer": {
+            "value": 93,
+            "tolerance": 0
+          },
+          "explain": "Deficits add to the debt and the surplus repays some: $85 + 6.5 + 4.0 - 2.5 = 93$. Adding the surplus too gives 98, and treating deficits as repayments gives 77. The debt still rose in Year 2, even though the deficit was smaller.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "85-(-6.5)-(-4.0)-2.5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-target-surplus",
+          "prompt": "Orvania's government expects revenue of 58.4 billion dollars next year and wants a budget surplus of 2.6 billion dollars. What is the most it can plan to spend, in billion dollars? Give your answer to 1 decimal place.",
+          "hint": "Write the budget balance formula with the numbers you know, then find the missing one.",
+          "answer": {
+            "value": 55.8,
+            "tolerance": 0
+          },
+          "explain": "Revenue minus spending must be 2.6, so spending is $58.4 - 2.6 = 55.8$ billion dollars. Adding the surplus to revenue (61.0) would plan a deficit of 2.6 instead.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "58.4-2.6",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deficit-gdp",
+          "prompt": "Last year Lirania's government spent 88.4 billion dollars and collected 79.9 billion dollars in revenue. Its GDP was 365 billion dollars. Calculate the size of the budget deficit as a percentage of GDP. Give your answer to 1 decimal place.",
+          "hint": "Find the deficit first, then compare it with GDP.",
+          "answer": {
+            "value": 2.3,
+            "tolerance": 0
+          },
+          "explain": "The deficit is $88.4 - 79.9 = 8.5$ billion dollars, and $8.5 \\div 365 \\times 100 \\approx 2.3\\%$. Dividing total spending by GDP gives 24.2%, which is the size of spending, not of the deficit.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(88.4-79.9)/365*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "areas",
+      "heading": "Where the money goes and why",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government's shopping list is long: nurses' wages, textbooks, warships, motorways and pension payments. Each item is there for a reason."
+        },
+        {
+          "type": "definition",
+          "term": "government spending",
+          "statement": "Government spending is the money a government spends on goods and services such as healthcare, education and defence, on investment such as roads, and on payments such as state benefits, subsidies and interest on its debt.",
+          "plain": "Everything the government pays for, from teachers' wages to pensions."
+        },
+        {
+          "type": "definition",
+          "term": "infrastructure",
+          "statement": "Infrastructure is the basic facilities an economy needs to function, such as roads, railways, ports, power supplies, water systems and communication networks.",
+          "plain": "The networks that let people and goods move and firms run."
+        },
+        {
+          "type": "definition",
+          "term": "state benefits",
+          "statement": "State benefits are payments from the government to people, such as unemployment benefit, state pensions and child benefit, for which nothing is produced in return.",
+          "plain": "Money paid to people who qualify, not in exchange for work or goods."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Area} & \\text{Examples} & \\text{Main reason the government pays} \\\\ \\hline \\text{Healthcare} & \\text{hospitals, doctors, vaccinations} & \\text{merit good with external benefits} \\\\ \\text{Education} & \\text{schools, teachers, universities} & \\text{merit good; a skilled labour force} \\\\ \\text{Defence} & \\text{armed forces, equipment} & \\text{public good: firms can't charge users} \\\\ \\text{Infrastructure} & \\text{roads, ports, power, broadband} & \\text{costly, slow to pay back; cuts firms' costs} \\\\ \\text{Environment} & \\text{flood defences, clean rivers} & \\text{external benefits; sustainability} \\\\ \\text{State benefits} & \\text{pensions, unemployment benefit} & \\text{reduces poverty; redistributes income} \\\\ \\text{Interest on debt} & \\text{payments to lenders} & \\text{owed on past borrowing} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Behind the table are four groups of reasons."
+        },
+        {
+          "type": "text",
+          "text": "1. Goods the market won't supply. A [[public-good|public good]] such as defence or street lighting is [[non-excludable|non-excludable]] and [[non-rival|non-rival]]. Firms can't charge everyone who benefits, so [[free-rider|free riders]] leave them too little revenue. The government pays from taxes instead ({{lesson:2.9.2}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Goods people would use too little of. Healthcare and education are [[merit-good|merit goods]]: people underestimate their benefit. They also bring [[external-benefits|external benefits]]: a vaccinated child protects others, and a skilled worker passes know-how on to colleagues. So the government offers them free or cheaply, often by [[direct-provision|direct provision]] through the [[public-sector|public sector]]."
+        },
+        {
+          "type": "text",
+          "text": "3. Fairness. State benefits give income to people who are old, ill, unemployed or caring for children. They reduce poverty and narrow the gap between rich and poor, a [[redistribution-of-income|redistribution of income]]."
+        },
+        {
+          "type": "text",
+          "text": "4. The government's aims for the economy ({{lesson:4.1}}). Infrastructure, education and training raise the economy's productive capacity, so it can grow. Flood defences and clean energy support environmental sustainability. In a recession, extra spending raises total demand and protects jobs. A [[subsidy|subsidy]], such as one that keeps a rural bus route running, is spending too ({{lesson:2.10.3}})."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling healthcare or education a public good because the government provides it free. A school can turn away pupils and a hospital bed used by one patient can't be used by another, so these are merit goods."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-benefits",
+          "question": "Explain two reasons why a government spends money on state benefits. [4]",
+          "steps": [
+            "Each reason earns 1 mark for the point and 1 for the \"so\" that develops it.",
+            "Pick two different reasons: one about poverty, one about the gap between rich and poor."
+          ],
+          "answer": "First, state benefits reduce poverty. People who are old, ill or unemployed may have little or no income, so a benefit lets them afford basics such as food and housing.\n\nSecond, state benefits redistribute income. They go to households with low incomes, and the taxes that fund them take more from people on higher incomes, so the gap between rich and poor households narrows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reduce poverty: people with little income can afford basics such as food and housing; redistribute income: paid to low-income households and funded by taxes taking more from higher incomes, so the gap between rich and poor narrows",
+            "requires": [
+              "reduce poverty",
+              "little or no income",
+              [
+                "basics",
+                "food"
+              ],
+              "redistribute income",
+              "higher incomes",
+              "gap between rich and poor"
+            ],
+            "forbids": [
+              "public good"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrong-reason",
+          "prompt": "A student lists four areas of spending in Nuvia, with a reason for each. Which row gives the wrong reason?\n\n$\\begin{array}{l|l} \\text{Area} & \\text{Reason given} \\\\ \\hline \\text{street lighting} & \\text{no one can be kept from using it, so firms can't charge} \\\\ \\text{state hospitals} & \\text{people underestimate the benefit of treatment} \\\\ \\text{a new container port} & \\text{it cuts firms' transport costs but pays back slowly} \\\\ \\text{state pensions} & \\text{everyone benefits, so it is a public good} \\end{array}$",
+          "hint": "Test each reason against the area: could people be excluded, and who actually receives the money?",
+          "options": [
+            {
+              "text": "state pensions",
+              "correct": true
+            },
+            {
+              "text": "state hospitals",
+              "correct": false
+            },
+            {
+              "text": "street lighting",
+              "correct": false
+            },
+            {
+              "text": "a new container port",
+              "correct": false
+            }
+          ],
+          "explain": "A pension is paid only to people who qualify, so it is excludable and not a public good. Its reason is to reduce poverty in old age and redistribute income. State hospitals are tempting, but healthcare really is a merit good: people underestimate its benefit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "state pensions"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-benefit-share",
+          "prompt": "In Year 1, Halvia's government spends 240 billion dollars in total, and 30% of it goes on state benefits. In Year 2, spending on state benefits rises by 10 billion dollars and all other spending stays the same. What percentage of total government spending goes on state benefits in Year 2? Give your answer to 1 decimal place.",
+          "hint": "Find the Year 1 amount in dollars first. Remember that total spending changes too.",
+          "answer": {
+            "value": 32.8,
+            "tolerance": 0
+          },
+          "explain": "Benefits were $0.30 \\times 240 = 72$ billion and rise to 82 billion, while total spending rises to 250 billion: $82 \\div 250 \\times 100 = 32.8\\%$. Keeping the old total gives 34.2%, and adding 10 to 30% gives 40%, mixing dollars with percentages.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(240*0.30+10)/(240+10)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "heading": "Effects of government spending",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new motorway links a port to an inland city. Lorry firms save fuel, builders gain work, and taxpayers pay the bill. Every area of spending has effects like these, good and bad."
+        },
+        {
+          "type": "text",
+          "text": "Households and consumers. Free or cheap healthcare and education raise living standards. State benefits raise the incomes of poorer households, so they can afford basics."
+        },
+        {
+          "type": "text",
+          "text": "Workers. Spending creates jobs directly: teachers, nurses, soldiers, builders. Education and training raise workers' skills and productivity, so they can earn higher wages."
+        },
+        {
+          "type": "text",
+          "text": "Producers/firms. Firms win contracts to build and supply. Better [[infrastructure|infrastructure]] cuts transport and energy costs. A healthier, better-educated workforce produces more each hour."
+        },
+        {
+          "type": "text",
+          "text": "The government budget. The money comes from taxes or borrowing. More spending with no extra revenue widens a deficit, adds to the national debt and brings interest payments later. It also has an opportunity cost: money spent on one area can't go on another."
+        },
+        {
+          "type": "text",
+          "text": "The whole economy, short run. More spending raises total demand, so firms produce more and employ more people. This helps most in a recession, when workers and machines are idle. If the economy is already near full capacity, the extra demand mainly pushes up the price level."
+        },
+        {
+          "type": "text",
+          "text": "The whole economy, long run. Spending on infrastructure, education and healthcare raises the quantity and quality of resources, so the economy can produce more. Some effects take years: today's new pupils join the labour force in about 15 years."
+        },
+        {
+          "type": "text",
+          "text": "The environment. Flood defences and cleaner energy protect it. A new road or airport may add pollution and congestion."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-infrastructure",
+          "question": "Analyse how government spending on infrastructure can affect firms. [6]",
+          "steps": [
+            "Plan three chains: building contracts, lower transport costs, higher productivity. Each runs cause, then mechanism, then effect on firms.",
+            "Paper 2 awards the links, so write one link per sentence. A short \"however\" at the end shows the effect isn't one-way."
+          ],
+          "answer": "Construction firms win contracts to build the roads, rail lines and power stations. Their revenue rises, so they hire more workers and buy more materials from other firms.\n\nOnce the infrastructure is built, journeys are faster and cheaper. Firms' transport costs fall, so their average costs fall. They can earn more profit, or cut prices and sell more, including abroad.\n\nReliable power and fast broadband mean fewer breakdowns, so workers produce more each hour. This higher productivity lowers costs further and lets firms grow.\n\nHowever, if the spending is paid for by higher taxes on company profits, firms keep less profit to invest, which works against these gains.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "construction contracts raise revenue and hiring; lower transport costs cut average costs, raising profit or allowing price cuts; reliable power and broadband raise productivity; but higher taxes on profits may offset",
+            "requires": [
+              "contracts",
+              "revenue rises",
+              "hire more workers",
+              "transport costs fall",
+              "average costs fall",
+              [
+                "more profit",
+                "cut prices"
+              ],
+              "fewer breakdowns",
+              "productivity",
+              "higher taxes"
+            ],
+            "forbids": [
+              "transport costs rise",
+              "average costs rise"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-schools-timing",
+          "prompt": "During a recession, Ordia's government spends an extra 2 billion dollars building new secondary schools. Which pair of effects is most likely, first over the next year and then over the next 15 years?",
+          "hint": "Ask which effect needs the schools to be built, and which needs pupils to finish their education.",
+          "options": [
+            {
+              "text": "more construction jobs, then a more skilled labour force",
+              "correct": true
+            },
+            {
+              "text": "a more skilled labour force, then more construction jobs",
+              "correct": false
+            },
+            {
+              "text": "more construction jobs, then a less skilled labour force",
+              "correct": false
+            },
+            {
+              "text": "fewer construction jobs, then a more skilled labour force",
+              "correct": false
+            }
+          ],
+          "explain": "Building starts at once, so idle builders are hired and total demand rises. Pupils need years of schooling before they join the labour force with better skills. Swapping the order forgets that education works with a long time lag.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more construction jobs, then a more skilled labour force"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dam-interest",
+          "prompt": "The table shows Tarnia's budget and a loan the government takes out to build a dam. Once the dam is finished, revenue and all other spending stay the same; the only new item is the yearly interest on the loan. Calculate Tarnia's new budget balance, in billion dollars, to 1 decimal place. Use a minus sign for a deficit.\n\n$\\begin{array}{l|r} \\text{Revenue} & 139.4 \\text{ billion dollars} \\\\ \\text{Spending} & 141.1 \\text{ billion dollars} \\\\ \\text{Loan for the dam} & 25 \\text{ billion dollars} \\\\ \\text{Interest rate on the loan} & 4\\% \\text{ a year} \\end{array}$",
+          "hint": "Work out one year's interest on the loan, then add it to spending.",
+          "answer": {
+            "value": -2.7,
+            "tolerance": 0
+          },
+          "explain": "Interest is $25 \\times 0.04 = 1.0$ billion dollars a year, so the balance is $139.4 - (141.1 + 1.0) = -2.7$. Subtracting the whole loan gives −26.7, but the loan paid for building; only the interest comes back every year. Taking the interest as 4 billion gives −5.7.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "139.4-(141.1+25*0.04)",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether a government should raise or cut spending in one area, or who gains from it. A Level 3 answer develops both sides, then gives a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "The case for more spending starts from its reason (public good, merit good, fairness, an aim) and traces who gains."
+        },
+        {
+          "type": "text",
+          "text": "The case against comes from the cost: the opportunity cost, higher taxes or borrowing and interest, waste, time lags, and higher prices near full capacity. For a cut, turn each argument round: it frees money but loses the benefits, and may cost jobs."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The size of the change. How it is funded. Whether the economy is in recession or boom. Who gains and who loses. How long you wait. Name the one or two that matter most."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-defence",
+          "question": "Discuss whether or not a government should cut its defence spending to reduce a budget deficit. [8]",
+          "steps": [
+            "Plan: for (lower spending, smaller deficit, less borrowing and interest, money for other areas); against (public good nobody else supplies, lost jobs, lost tax and extra benefits, lower total demand); judgement (size of the cut, threats, the state of the economy).",
+            "Table A Level 3 needs both sides developed with clear, logical analysis, then a reasoned judgement."
+          ],
+          "answer": "Case for (analysis). Cutting defence spending lowers government spending while revenue stays the same, so the budget deficit shrinks. The government then borrows less, so the national debt grows more slowly. Smaller debt means lower interest payments in future budgets. That frees money for hospitals or schools, which are the opportunity cost of keeping a large army. If the country faces no serious threat, little safety is lost.\n\nCase against (analysis). However, defence is a public good. No one can be excluded from its protection, so free riders mean private firms will not supply it, and nobody fills the gap after a cut. The country may become less safe. A cut also costs jobs: soldiers and workers in firms that make equipment may become unemployed. They pay less income tax and some claim state benefits, so the deficit falls by less than the cut. They also spend less, so total demand falls, which hurts other firms.\n\nJudgement (evaluation). It depends on the size of the cut and the threats the country faces. A small cut in a peaceful country, where defence workers can find other jobs, is likely to reduce the deficit at little cost. A large cut during a recession or a time of tension may save less than planned and weaken security, so higher taxes or cuts elsewhere may be better.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: spending falls, deficit shrinks, less borrowing and interest, money freed for other areas; against: public good with free riders so no one replaces it, job losses cut tax and raise benefits so deficit falls by less, total demand falls; judgement: depends on size of cut, threats and the state of the economy",
+            "requires": [
+              "lowers government spending",
+              "deficit shrinks",
+              "borrows less",
+              "interest",
+              "opportunity cost",
+              "However",
+              "public good",
+              "free riders",
+              "unemployed",
+              "income tax",
+              "state benefits",
+              "falls by less",
+              "total demand falls",
+              "Judgement",
+              "depends",
+              "size of the cut"
+            ],
+            "forbids": [
+              "deficit grows",
+              "defence is a merit good"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-railway-country",
+          "prompt": "Four countries each plan to borrow an extra 5 billion dollars to build railways. In which country is the plan most likely to raise output and employment soon, without pushing up the price level?\n\n$\\begin{array}{l|c|l|l|l} \\text{Country} & \\text{Unemployment} & \\text{Building firms} & \\text{Materials} & \\text{Work can start} \\\\ \\hline \\text{Arlen} & 2\\% & \\text{at full capacity} & \\text{made at home} & \\text{next year} \\\\ \\text{Bressa} & 11\\% & \\text{many idle workers} & \\text{made at home} & \\text{next year} \\\\ \\text{Cova} & 11\\% & \\text{many idle workers} & \\text{nearly all imported} & \\text{next year} \\\\ \\text{Dorne} & 11\\% & \\text{many idle workers} & \\text{made at home} & \\text{in 6 years} \\end{array}$",
+          "hint": "Go column by column and ask what could stop the spending turning into extra output at home soon.",
+          "options": [
+            {
+              "text": "Bressa",
+              "correct": true
+            },
+            {
+              "text": "Arlen",
+              "correct": false
+            },
+            {
+              "text": "Cova",
+              "correct": false
+            },
+            {
+              "text": "Dorne",
+              "correct": false
+            }
+          ],
+          "explain": "Bressa has idle workers, home-made materials and no delay, so the spending puts unused resources to work. Arlen is at full capacity, so extra demand mainly raises prices. In Cova much of the money goes abroad on imports. Dorne's 6-year time lag means no jobs soon.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Bressa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Budget balance} = \\text{government revenue} - \\text{government spending (negative: a deficit; positive: a surplus)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Deficit as a \\% of GDP} = \\text{deficit} \\div \\text{GDP} \\times 100 \\text{ (GDP: the value of the country's output in the same year)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Government budget: a plan or forecast of government spending and revenue, usually for a year. Deficit: spending greater than revenue over that period. Surplus: revenue greater than spending."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A deficit is one year's gap, borrowed; the national debt is the total owed from all past borrowing. A smaller deficit is an improvement in the balance, but it still adds to the debt."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Main areas and reasons: healthcare and education (merit goods with external benefits), defence (public good: free riders), infrastructure (cuts firms' costs, raises capacity), state benefits (reduce poverty, redistribute income)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The effects of more government spending depend on how it is funded (taxes, or borrowing plus interest), spare capacity (near full capacity it mainly raises prices), time lags and its opportunity cost."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up the deficit and the national debt. The deficit is the gap in one year; the debt is the total owed from all past deficits, so a shrinking deficit still adds to the debt.",
+    "Subtracting the wrong way round. Balance = revenue − spending, so when spending is larger the balance is negative: a deficit.",
+    "Putting exports, imports or household saving into the government budget. Only government revenue and government spending belong in it.",
+    "Naming an area of spending without its reason or effect. Name the area, then add the \"so\" that shows who gains and how."
+  ],
+  "examTips": [
+    "Calculate a deficit (1 or 2 marks): show revenue minus spending and the unit (billion dollars). A recent mark scheme (June 2025) accepted the deficit with or without a minus sign, but say \"deficit\" if you leave the sign off.",
+    "Explain two reasons for spending in an area (4 marks): 1 mark for each reason, 1 for each development. Reasons like \"public good\" or \"merit good\" need the \"so\" that says why the market fails.",
+    "Discuss a change in spending (8 marks): Level 3 needs both sides developed and a judgement. How it is funded, and whether the economy is in recession, are usually the strongest \"it depends on\"."
+  ],
+  "readingMinutes": 28
+}

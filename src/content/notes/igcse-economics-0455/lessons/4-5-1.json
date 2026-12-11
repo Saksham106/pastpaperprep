@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.5.1",
+  "slug": "economic-growth-measurement-causes-and-consequences",
+  "title": "Economic growth: measurement, causes and consequences",
+  "level": "0455",
+  "topic": 4,
+  "summary": "[[economic-growth|Economic growth]] is a rise in [[real-gdp|real GDP]]: a country making more goods and services, not just charging higher prices. You'll strip inflation out of [[nominal-gdp|nominal GDP]], see how more spending, more resources and better resources each raise output, and weigh up what growth brings and what it costs.",
+  "goals": [
+    {
+      "text": "Define growth and explain why it is measured with real rather than nominal figures.",
+      "bullets": [
+        "4.5.1-1",
+        "4.5.2-1"
+      ]
+    },
+    {
+      "text": "Turn nominal GDP into real GDP with a price index, and calculate a growth rate.",
+      "bullets": [
+        "4.5.2-1"
+      ]
+    },
+    {
+      "text": "Explain how more spending, more resources and better resources each raise output, and show the difference on a PPC.",
+      "bullets": [
+        "4.5.3-1"
+      ]
+    },
+    {
+      "text": "Explain the benefits and costs of growth, and discuss whether growth will last.",
+      "bullets": [
+        "4.5.3-2",
+        "4.5.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.4",
+    "3.5",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is economic growth",
+    "real GDP vs nominal GDP",
+    "measuring economic growth",
+    "causes of economic growth",
+    "advantages and disadvantages of economic growth",
+    "GDP growth rate"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-inside-ppc",
+      "prompt": "A country is producing at a point inside its PPC. What does this tell you?",
+      "hint": "Think about what the curve itself shows: the most that can be made when resources are used fully.",
+      "options": [
+        {
+          "text": "some of its resources are not fully employed",
+          "correct": true
+        },
+        {
+          "text": "the country cannot reach that point with its resources",
+          "correct": false
+        },
+        {
+          "text": "every resource in the country is fully employed",
+          "correct": false
+        },
+        {
+          "text": "the country's ability to produce has just risen",
+          "correct": false
+        }
+      ],
+      "explain": "Points on the curve use every resource fully. A point inside means some workers or machines are idle or badly used, so more could be made. A point outside, not inside, is the one that can't be reached. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "some of its resources are not fully employed"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-productivity",
+      "prompt": "A furniture workshop makes 1,260 chairs a week with 35 workers. Calculate its labour [[productivity|productivity]], in chairs per worker per week, as a whole number.",
+      "hint": "Productivity is output divided by the number of workers.",
+      "answer": {
+        "value": 36,
+        "tolerance": 0
+      },
+      "explain": "1,260 ÷ 35 = 36 chairs per worker per week. Productivity is output per worker, not total output (1,260). Revise it in {{lesson:3.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1260/35",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measure",
+      "heading": "Growth and real GDP",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Last year, people in Corvia spent more dollars than ever before. Did the country produce more, or did prices just rise? Economists need a measure that tells the two apart."
+        },
+        {
+          "type": "definition",
+          "term": "gross domestic product (GDP)",
+          "statement": "The total value of all the goods and services produced within a country in a year.",
+          "plain": "Everything a country makes in a year, added up in money."
+        },
+        {
+          "type": "text",
+          "text": "GDP values a year's [[production|production]] by adding up quantities times prices. So it can rise for two reasons: more is produced, or the same output sells at higher prices."
+        },
+        {
+          "type": "definition",
+          "term": "nominal GDP",
+          "statement": "GDP measured at current prices, the prices of the year in which the output is produced, with no adjustment for inflation.",
+          "plain": "GDP in this year's money."
+        },
+        {
+          "type": "definition",
+          "term": "real GDP",
+          "statement": "GDP adjusted for inflation, measured at the constant prices of one base year.",
+          "plain": "GDP that changes only when the amount of output changes."
+        },
+        {
+          "type": "text",
+          "text": "A tiny example. A village makes 500 bowls at 4 dollars: GDP is 2,000 dollars. Next year it makes the same 500 bowls, but they sell at 5 dollars. Nominal GDP rises to 2,500 dollars, a 25% rise. Real GDP doesn't change, because no extra bowl was made."
+        },
+        {
+          "type": "definition",
+          "term": "economic growth",
+          "statement": "An increase in a country's real GDP over time.",
+          "plain": "The economy produces more goods and services than before."
+        },
+        {
+          "type": "text",
+          "text": "Growth is measured as the [[percentage-change|percentage change]] in real GDP, usually each year or each quarter (three months). A price index, such as the Consumer Prices Index taught in {{lesson:4.7.1}}, shows how much prices have risen since a base year, when it equals 100."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Real GDP} = \\frac{\\text{nominal GDP}}{\\text{price index}} \\times 100 \\text{ (price index: 100 in the base year; real GDP is then at base-year prices)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Economic growth rate (\\%)} = \\frac{\\text{real GDP this year} - \\text{real GDP last year}}{\\text{real GDP last year}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A quick estimate. Real growth ≈ nominal GDP growth − inflation. It is close when both rates are small, and Paper 1 questions often only need this comparison. Use the price index when a question asks for an exact figure."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-growth",
+          "question": "Define economic growth. [2]",
+          "steps": [
+            "Name what rises: real GDP, the value of output with inflation removed (1 mark).",
+            "Add the time element: over time, such as from one year to the next (1 mark).",
+            "\"More money in the economy\" earns nothing: growth is about output, not money."
+          ],
+          "answer": "Economic growth is an increase in a country's real GDP over time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "increase in real GDP over time",
+            "requires": [
+              "increase in",
+              "real GDP",
+              "over time"
+            ],
+            "forbids": [
+              "nominal GDP",
+              "more money"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-real-gdp",
+          "question": "Velmora's nominal GDP was 420 billion dollars in Year 1, the base year (price index 100). In Year 2 its nominal GDP was 462 billion dollars and the price index was 107. Calculate Velmora's rate of economic growth, to 1 decimal place. [3]",
+          "steps": [
+            "Year 1 is the base year, so its real GDP equals its nominal GDP: 420 billion dollars.",
+            "Real GDP in Year 2 $= 462 \\div 107 \\times 100 = 431.78$ billion dollars, at Year 1 prices.",
+            "Growth rate $= (431.78 - 420) \\div 420 \\times 100 = 2.80\\ldots$",
+            "Round to 1 decimal place: 2.8%. Nominal GDP rose by 10%, but most of that rise was higher prices.",
+            "Check with the quick estimate: 10% − 7% = 3%, close to 2.8%."
+          ],
+          "answer": "$\\text{Economic growth rate} \\approx 2.8\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(462/107*100-420)/420*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-real-fell",
+          "prompt": "In Selvo, nominal GDP rises by 3% in a year, while the general price level rises by 5%. What happened to real GDP?",
+          "hint": "Use the quick estimate: take the inflation rate away from nominal growth.",
+          "options": [
+            {
+              "text": "it fell by about 2%",
+              "correct": true
+            },
+            {
+              "text": "it rose by about 2%",
+              "correct": false
+            },
+            {
+              "text": "it rose by 3%",
+              "correct": false
+            },
+            {
+              "text": "it fell by about 5%",
+              "correct": false
+            }
+          ],
+          "explain": "Real growth ≈ 3% − 5% = −2%: prices rose faster than spending, so output fell (exactly, 1.03 ÷ 1.05 = 0.981, a fall of 1.9%). \"Rose by about 2%\" subtracts the wrong way round; 3% treats nominal GDP as real; a 5% fall takes the price rise as the change in output and forgets that spending rose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it fell by about 2%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-price-index-reverse",
+          "prompt": "Ostrel's price index is 100 in Year 1, the base year. Its nominal GDP rose from 600 billion dollars in Year 1 to 648 billion dollars in Year 2, and its real GDP grew by 2.0%. Calculate Ostrel's price index for Year 2, to 1 decimal place.",
+          "hint": "Find real GDP in Year 2 first, then rearrange the real GDP formula.",
+          "answer": {
+            "value": 105.9,
+            "tolerance": 0
+          },
+          "explain": "Real GDP in Year 2 = 600 × 1.02 = 612 billion dollars at Year 1 prices. Price index = 648 ÷ 612 × 100 = 105.88…, so 105.9. The quick estimate (8% − 2%) gives 106.0, close but not exact; 108.0 forgets that part of the rise was real growth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "648/(600*(1+2/100))*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Read growth rates with care. A growth rate that falls from 5% to 1% still means real GDP rose: it just rose more slowly. Real GDP falls only when the growth rate is negative."
+        },
+        {
+          "type": "check",
+          "id": "check-growth-chain",
+          "prompt": "Pemberia's real GDP was 250 billion dollars in Year 0. Its growth rates since then are below. Calculate its real GDP in Year 3, in billion dollars, to 1 decimal place.\n\n$\\begin{array}{l|c|c|c} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} \\\\ \\hline \\text{Real GDP growth rate (\\%)} & 4.5 & 2.0 & 0.5 \\end{array}$",
+          "hint": "Multiply by 1 plus each year's growth rate as a decimal, one year at a time.",
+          "answer": {
+            "value": 267.8,
+            "tolerance": 0
+          },
+          "explain": "250 × 1.045 = 261.25; × 1.020 = 266.475; × 1.005 = 267.807, so 267.8. The rate fell each year, yet real GDP rose every year. Adding the rates (7%) gives 267.5, which forgets that each year grows from a bigger base.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "250*(1+4.5/100)*(1+2.0/100)*(1+0.5/100)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "heading": "What causes growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery chain has ovens standing idle and staff on short hours. Then customers start buying more bread, the ovens fill up, and the chain bakes more. That is one way an economy grows, but not the only one."
+        },
+        {
+          "type": "text",
+          "text": "Real GDP can rise for three reasons: more spending on the country's output, more resources, or better resources."
+        },
+        {
+          "type": "text",
+          "text": "1. More spending. [[total-demand|Total demand]] is the total spending on a country's goods and services by households, firms, the government and buyers abroad. When it rises and there are unemployed workers and idle machines, firms sell more, so they hire workers and use [[spare-capacity|spare capacity]], so output rises."
+        },
+        {
+          "type": "text",
+          "text": "This works only while resources are unemployed. Once every worker and machine is in use, firms can't make much more, so extra spending mainly pushes prices up."
+        },
+        {
+          "type": "text",
+          "text": "2. More resources. The quantity of [[factors-of-production|factors of production]] rises: more workers (net immigration of working-age people, a later retirement age), more [[capital|capital]] (firms' [[investment|investment]] in machines, factories and roads), or more [[land|land]] (a newly found mineral deposit)."
+        },
+        {
+          "type": "text",
+          "text": "3. Better resources. The quality of factors of production rises: education and training give workers more skills, better healthcare keeps them fit, and newer technology makes capital more productive. Each worker and machine then makes more output."
+        },
+        {
+          "type": "text",
+          "text": "Causes 2 and 3 raise [[productive-capacity|productive capacity]], the most an economy can make. That is what lets growth carry on year after year."
+        },
+        {
+          "type": "text",
+          "text": "Past Paper 2 questions have asked for a [[production-possibility-curve|production possibility curve]] (PPC) to show growth. The 2027 syllabus doesn't require one here, but it shows the difference clearly."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-1-growth-ppc",
+          "alt": "Production possibility curve diagram showing two ways an economy's output can grow. Capital goods on the horizontal axis and consumer goods on the vertical axis. PPC₁ is a curve bowed outwards from the consumer goods axis to the capital goods axis. Point A lies inside PPC₁. An arrow runs from A, up and to the right, to point B on PPC₁. A second curve, PPC₂, drawn dashed, lies further from the origin than PPC₁ along its whole length, and a second arrow points outwards from PPC₁ to PPC₂. Point C lies on PPC₂, above and to the right of B.",
+          "caption": "A to B: higher spending puts idle resources to work. PPC₁ to PPC₂: more or better resources raise capacity."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes with two kinds of product, such as [[capital-good|Capital goods]] along the bottom and [[consumer-goods|Consumer goods]] up the side."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw PPC₁, bowed outwards, from one axis to the other."
+        },
+        {
+          "type": "text",
+          "text": "3. For growth from higher total demand: mark point A inside PPC₁ and draw an arrow to point B on it."
+        },
+        {
+          "type": "text",
+          "text": "4. For growth from more or better resources: draw PPC₂ outside PPC₁ along its whole length, with an arrow pointing outwards. Label C on PPC₂."
+        },
+        {
+          "type": "text",
+          "text": "Reading the figure. A to B uses resources that were idle, so real GDP rises but productive capacity doesn't change. PPC₁ to PPC₂ means capacity has grown, so combinations such as C, out of reach before, can now be produced."
+        },
+        {
+          "type": "check",
+          "id": "check-demand-limit",
+          "prompt": "Halvia's real GDP is 340 billion dollars a year, which is 85% of its productive capacity. Output can't go above productive capacity. Calculate the largest percentage rise in real GDP that higher total demand alone could bring, to 1 decimal place.",
+          "hint": "Find productive capacity first, then work out the percentage change from today's real GDP.",
+          "answer": {
+            "value": 17.6,
+            "tolerance": 0
+          },
+          "explain": "Productive capacity = 340 ÷ 0.85 = 400 billion dollars, so spare capacity is 60 billion dollars. Largest rise = 60 ÷ 340 × 100 = 17.647%, so 17.6%. 15% comes from taking 100 − 85, or from dividing the 60 billion by 400 instead of today's 340. 400 is the level of capacity, not the rise. Past that point, extra spending mainly raises prices.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(340/0.85-340)/340*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-labour",
+          "question": "Analyse how a larger labour force can lead to economic growth. [6]",
+          "steps": [
+            "Plan two chains: one through productive capacity (more workers available), one through spending (new workers' wages).",
+            "Write one link per sentence, and end each chain on real GDP.",
+            "Add the condition that decides it: there must be jobs for the extra workers."
+          ],
+          "answer": "A larger labour force means more workers are available to firms. This is an increase in the quantity of labour, a factor of production. With more workers, firms can produce more goods and services, so the country's productive capacity rises. If firms hire the extra workers, output actually increases, so real GDP rises. The new workers also earn wages, which they spend in shops. This raises total demand, so firms sell more and expand, which adds further to real GDP. Growth happens only if there are jobs for the extra workers; otherwise they join the unemployed and output does not rise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more workers = more quantity of labour, productive capacity rises, firms hire them so real GDP rises; wages spent raise total demand, firms expand; only if there are jobs",
+            "requires": [
+              "quantity of labour",
+              "productive capacity",
+              "real GDP",
+              "wages",
+              "total demand",
+              [
+                "jobs for",
+                "unemployed"
+              ]
+            ],
+            "forbids": [
+              "quality of labour falls",
+              "more money"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-not-shift",
+          "prompt": "Which change would NOT shift a country's PPC outwards?",
+          "hint": "For each change, ask whether the country now has more or better factors of production.",
+          "options": [
+            {
+              "text": "a rise in spending by consumers",
+              "correct": true
+            },
+            {
+              "text": "the discovery of a large new copper deposit",
+              "correct": false
+            },
+            {
+              "text": "a training scheme that raises workers' skills",
+              "correct": false
+            },
+            {
+              "text": "firms buying more machinery and equipment",
+              "correct": false
+            }
+          ],
+          "explain": "Extra consumer spending can put idle resources to work, moving the economy from inside the curve towards it; the curve itself stays put. Copper is more land, training is better labour, and new machinery is more capital, so each raises productive capacity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rise in spending by consumers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "heading": "Advantages and disadvantages of growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Varenia's real GDP has grown by 5% a year for a decade. Its shops are fuller and more people have jobs, but its rivers are dirtier and rents in the capital have soared."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. More goods and services are produced, so if output grows faster than the population, the average person can consume more and living standards rise. Firms need more workers to make the extra output, so unemployment falls."
+        },
+        {
+          "type": "text",
+          "text": "Higher incomes and spending raise tax revenue without higher tax rates, so the government can spend more on schools and hospitals. Fewer people are in poverty. Rising sales give firms the profits and confidence to invest, which can raise growth further."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. If total demand grows faster than productive capacity, firms raise prices, so inflation rises. More output usually means more energy, raw materials and transport, so pollution rises and [[finite-resource|finite resources]] run down faster. These [[external-costs|external costs]] work against [[environmental-sustainability|environmental sustainability]], as {{lesson:4.1}} shows."
+        },
+        {
+          "type": "text",
+          "text": "The gains may be unequal: owners of firms and skilled workers may gain much more than others, so the income gap widens. As the economy changes, workers in shrinking industries can lose their jobs. Higher incomes also buy more imports, which can worsen the current account."
+        },
+        {
+          "type": "text",
+          "text": "Growth can also have an [[opportunity-cost|opportunity cost]]. To grow faster later, a country may move resources into capital goods now, so it makes fewer consumer goods today."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-disadvantages",
+          "question": "Explain two disadvantages of rapid economic growth. [4]",
+          "steps": [
+            "Identify the first disadvantage (1 mark), then develop it with a reason or result (1 mark).",
+            "Do the same for a second disadvantage that is a different idea, not the first one reworded."
+          ],
+          "answer": "One disadvantage is inflation. If total demand grows faster than the economy's productive capacity, firms cannot raise output enough, so they raise their prices and the general price level rises. A second disadvantage is harm to the environment. Producing more uses more energy and raw materials, so pollution increases and finite resources such as forests are used up faster, leaving less for the future.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inflation: demand grows faster than capacity, firms raise prices; environment: more energy and raw materials, pollution, finite resources used up",
+            "requires": [
+              "inflation",
+              "faster than",
+              "raise their prices",
+              "environment",
+              "pollution",
+              "finite resources"
+            ],
+            "forbids": [
+              "deflation",
+              "unemployment rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-per-head",
+          "prompt": "Use Lindor's data below. Calculate the percentage change in real GDP per head (real GDP ÷ population) from Year 1 to Year 2, to 1 decimal place. Use a minus sign for a fall.\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Real GDP (billion dollars)} & 400 & 410 \\\\ \\text{Population (millions)} & 20.0 & 20.8 \\end{array}$",
+          "hint": "Work out real GDP per head in each year first, then the percentage change.",
+          "answer": {
+            "value": -1.4,
+            "tolerance": 0
+          },
+          "explain": "Year 1: 400 ÷ 20.0 = 20,000 dollars per head. Year 2: 410 ÷ 20.8 = 19,712 dollars. Change = −288 ÷ 20,000 × 100 = −1.4%. Real GDP grew by 2.5%, but the population grew by 4%, so output per person fell. Subtracting 2.5 − 4 gives −1.5, close but not exact.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((410/20.8)-(400/20.0))/(400/20.0)*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-who-gains-data",
+          "prompt": "Over five years, Tamberlo's real GDP grew by 18%. Which line of its data best supports the view that this growth did NOT raise living standards for most people?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 5} \\\\ \\hline \\text{Population (millions)} & 15.0 & 15.9 \\\\ \\text{Income share of the richest 10\\% (\\%)} & 30 & 41 \\\\ \\text{Tax revenue (billion dollars)} & 24 & 29 \\\\ \\text{Price index} & 100 & 116 \\end{array}$",
+          "hint": "For each line, ask what it shows about a typical person, rather than about the country as a whole.",
+          "options": [
+            {
+              "text": "the income share of the richest 10%",
+              "correct": true
+            },
+            {
+              "text": "the growth in population",
+              "correct": false
+            },
+            {
+              "text": "the increase in tax revenue",
+              "correct": false
+            },
+            {
+              "text": "the rise in the price index",
+              "correct": false
+            }
+          ],
+          "explain": "Everyone outside the richest 10% got 70% of income in Year 1 but 59% in Year 5. Their total real income went from 70 to 59 × 1.18 = 69.6, a slight fall shared among more people. Population grew 6%, less than real GDP, so real GDP per head still rose about 11%. Real GDP already removes price rises, and extra tax revenue can pay for schools and hospitals.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the income share of the richest 10%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether growth is good for a group, or whether a cause of growth will work. Level 3 needs both sides developed with clear analysis. Ending with what the answer depends on shows the uncertainties Level 3 rewards."
+        },
+        {
+          "type": "text",
+          "text": "For growth. Higher incomes and living standards, more jobs, more tax revenue for public services, less poverty, and more investment by firms."
+        },
+        {
+          "type": "text",
+          "text": "Against growth. Inflation, pollution and finite resources used up, unequal gains, job losses in shrinking industries, more imports."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The cause of the growth: higher spending with idle resources, or more and better resources. How fast it is: rapid growth is more likely to bring inflation and pollution. Who gets the extra income, and how the government uses the extra tax. And the time period: some costs and gains take years to appear."
+        },
+        {
+          "type": "check",
+          "id": "check-budget",
+          "prompt": "Kestovia's economy grew, so tax revenue rose and spending on unemployment benefits fell. Use the data to calculate the change in the government's budget balance (revenue − spending) from Year 1 to Year 2, in billion dollars, as a whole number. Use a minus sign if the balance worsened.\n\n$\\begin{array}{l|c|c} \\text{Billion dollars} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Tax revenue} & 140 & 151 \\\\ \\text{Government spending} & 163 & 158 \\end{array}$",
+          "hint": "Work out the balance in each year, keeping the sign, then subtract Year 1 from Year 2.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "Year 1: 140 − 163 = −23, a deficit of 23. Year 2: 151 − 158 = −7, a deficit of 7. Change = −7 − (−23) = +16 billion dollars: the deficit is smaller, so the balance improved. Answering −16 reads a shrinking deficit as a worsening.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(151-158)-(140-163)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-demand-led",
+          "question": "Discuss whether or not economic growth caused by an increase in total demand will continue in the long run. [8]",
+          "steps": [
+            "Plan. For: idle resources put to work, profits fund investment, capacity grows. Against: full capacity, inflation instead of growth, borrowed spending falls back. Judgement: the conditions.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). When an economy has unemployed workers and idle machines, higher total demand means firms sell more. They hire unemployed workers and use spare capacity, so real GDP rises without any new resources. Rising sales and profits give firms the confidence and the funds to invest in new machinery. This investment adds to the quantity and quality of capital, so productive capacity grows and the PPC shifts outwards. So growth that starts with spending can carry on, because it creates new resources.\n\nCase against (analysis). However, once all resources are employed, the economy is on its PPC and output cannot rise much further. Firms compete for scarce workers and materials, so their costs rise and they raise prices. Extra spending then causes inflation rather than growth: nominal GDP rises but real GDP hardly changes. If the extra spending was paid for by borrowing, households must later repay their debts, so their spending, and the growth, may fall back.\n\nJudgement (evaluation). It depends on how much spare capacity the economy has at the start, and whether firms use their higher profits to invest. With high unemployment, growth led by spending can last several years and may build new capacity. In an economy already near full capacity, it soon turns into inflation. In the long run, growth continues only if the quantity or quality of resources rises.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: idle resources used, real GDP rises, profits fund investment, capacity grows, PPC shifts out; against: at full capacity firms raise prices, inflation not growth, borrowed spending falls back; judgement: depends on spare capacity and investment, long run needs more or better resources",
+            "requires": [
+              "Case for",
+              "unemployed",
+              "spare capacity",
+              "invest",
+              "productive capacity",
+              "Case against",
+              "all resources are employed",
+              "inflation",
+              "nominal GDP",
+              "borrowing",
+              "Judgement",
+              "depends on",
+              "long run"
+            ],
+            "forbids": [
+              "always continues",
+              "total demand shifts the PPC"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Real GDP} = \\frac{\\text{nominal GDP}}{\\text{price index}} \\times 100 \\text{ (price index: 100 in the base year; real GDP is then at base-year prices)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Economic growth is an increase in real GDP over time. A rise in nominal GDP caused only by higher prices is not growth. A falling growth rate that stays above zero still means real GDP rose."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Causes: higher total demand raises real GDP directly only while resources are unemployed. More resources (workers, capital, land) or better ones (skills, health, technology) raise productive capacity, so growth can last."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Advantages: higher living standards if output grows faster than the population, more jobs, more tax revenue, less poverty. Disadvantages: inflation if demand outruns capacity, pollution and finite resources used up, unequal gains."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: growth on a PPC. Axes Capital goods and Consumer goods. A move from point A inside PPC₁ to point B on it shows higher total demand using idle resources; an outward shift from PPC₁ to PPC₂ shows more or better resources."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a rise in nominal GDP growth. If prices rose, part or all of the rise is inflation: remove it and judge by real GDP.",
+    "Reading a fall in the growth rate as a fall in output. Real GDP still rises while the rate is above zero; output falls only when the rate is negative.",
+    "Saying higher total demand shifts the PPC outwards. It moves the economy from inside the curve towards it; only more or better resources shift the curve.",
+    "Giving \"more money\" as a cause of growth. Growth needs more goods and services; more money with no extra output just raises prices."
+  ],
+  "examTips": [
+    "Define economic growth (2 marks): name both parts, an increase in real GDP and over time. Leaving out \"real\" lets the rise be just higher prices.",
+    "Explain two causes (4 marks): the November 2025 mark scheme for a question on causes of rising GDP gave 1 mark per cause and 1 per explanation, and credited a rise in total demand only once. Pick two different causes, such as total demand and better-trained workers.",
+    "Discuss (8 marks): Level 3 needs both sides developed with clear analysis. Then end with what the outcome depends on: spare capacity, the cause of the growth, and who receives the extra income."
+  ],
+  "readingMinutes": 27
+}

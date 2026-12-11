@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "6.1",
+  "slug": "specialisation-and-free-trade",
+  "title": "Specialisation and free trade",
+  "level": "0455",
+  "topic": 6,
+  "summary": "Countries, like workers, gain by specialising: each concentrates on what its resources do best or most cheaply, and trades for the rest. You'll learn why countries specialise, what they gain and what they risk, and how [[free-trade|free trade]], with no tariffs or quotas in the way, spreads both the gains and the losses.",
+  "goals": [
+    {
+      "text": "Define [[specialisation-by-country|specialisation by country]] and [[international-trade|international trade]].",
+      "bullets": [
+        "6.1.1-1"
+      ]
+    },
+    {
+      "text": "Explain why a country specialises, from its resources and its cost per unit, and calculate the extra output specialising brings.",
+      "bullets": [
+        "6.1.1-2"
+      ]
+    },
+    {
+      "text": "Weigh the advantages and disadvantages of [[specialisation|specialisation]] for consumers, firms, workers and the whole economy.",
+      "bullets": [
+        "6.1.1-3"
+      ]
+    },
+    {
+      "text": "Define free trade, explain who gains and who loses from it, and work out how much prices fall when a tariff goes.",
+      "bullets": [
+        "6.1.2-1"
+      ]
+    },
+    {
+      "text": "Discuss whether a move to free trade benefits a country's workers, and say what the answer depends on.",
+      "bullets": [
+        "6.1.1-3",
+        "6.1.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "3.3.4",
+    "3.4.3",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "international specialisation",
+    "specialisation at a national level",
+    "why do countries specialise",
+    "benefits of free trade",
+    "is free trade good",
+    "comparative advantage"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-council-choice",
+      "prompt": "A town council has one empty plot. It could build a library, a sports hall or a car park. It ranks the library first, the sports hall second and the car park third, and builds the library. What does the council give up by this choice?",
+      "hint": "Economists count only one alternative: the best of the ones not chosen.",
+      "options": [
+        {
+          "text": "the sports hall",
+          "correct": true
+        },
+        {
+          "text": "the car park",
+          "correct": false
+        },
+        {
+          "text": "the sports hall and the car park",
+          "correct": false
+        },
+        {
+          "text": "the money spent on the library",
+          "correct": false
+        }
+      ],
+      "explain": "The cost of a choice is the next best alternative given up: the sports hall, ranked second. It is one alternative, not both, and not the money itself. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the sports hall"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bike-factory-cost",
+      "prompt": "A bicycle factory raises its output from 2,000 to 5,000 bicycles a month. Its total cost rises from 300,000 dollars to 550,000 dollars a month. What is its cost per bicycle at the higher output?",
+      "hint": "Divide total cost by the number of bicycles made at that output.",
+      "options": [
+        {
+          "text": "$110.00$ dollars",
+          "correct": true
+        },
+        {
+          "text": "$150.00$ dollars",
+          "correct": false
+        },
+        {
+          "text": "$275.00$ dollars",
+          "correct": false
+        },
+        {
+          "text": "$83.33$ dollars",
+          "correct": false
+        }
+      ],
+      "explain": "$550{,}000 \\div 5{,}000 = 110$ dollars, down from $300{,}000 \\div 2{,}000 = 150$ dollars, so average cost fell as the factory grew. Dividing the new cost by the old output gives 275. Revise it in {{lesson:3.4.3}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "550000/5000",
+        "dp": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "basis",
+      "heading": "Why countries specialise",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tarvos has strong sunshine all year and a workforce full of engineers. It makes solar panels and sells them all over the world, and it buys most of its rice and cars from other countries."
+        },
+        {
+          "type": "definition",
+          "term": "specialisation by country",
+          "statement": "Specialisation by country is when a country concentrates on producing the goods and services it is best at, or can make at the lowest cost, and trades with other countries for the rest.",
+          "plain": "Each country makes what it is good at and swaps for everything else."
+        },
+        {
+          "type": "definition",
+          "term": "international trade",
+          "statement": "International trade is the exchange of goods and services between countries: a country sells its [[exports|exports]] to other countries and buys its [[imports|imports]] from them.",
+          "plain": "Buying from and selling to other countries."
+        },
+        {
+          "type": "text",
+          "text": "Specialising only works with trade, just as it does for workers in {{lesson:3.3.4}}. Tarvos makes far more solar panels than its people need and no rice. So it sells the extra panels as [[exports|exports]] and buys rice as [[imports|imports]]."
+        },
+        {
+          "type": "text",
+          "text": "There are two bases for choosing. 1. Best [[resource-allocation|resource allocation]]. Countries have different [[land|land]] (climate, soil, minerals), workers with different skills, and different amounts of capital. A country gets the most output from its scarce resources by using them where they are best suited: tropical land for bananas, trained engineers for medical equipment."
+        },
+        {
+          "type": "text",
+          "text": "2. Low-cost production. A country specialises in products it can make at a lower cost per unit than other countries, so its firms can sell abroad at lower prices and still make a profit. Low costs come from plentiful resources, high [[productivity|productivity]] or [[economies-of-scale|economies of scale]]."
+        },
+        {
+          "type": "text",
+          "text": "Low cost per unit is not the same as low wages. Labour cost per unit $= \\text{wage per worker} \\div \\text{output per worker}$. A worker paid twice as much who makes three times as much costs less per unit."
+        },
+        {
+          "type": "example",
+          "id": "ex-output-gain",
+          "question": "Arvenia and Belmora each have 1,000 workers. The table shows what one worker can make in a year. At first, each country puts half its workers on each good.\n\n$\\begin{array}{l|r|r} \\text{Country} & \\text{Wheat (tonnes per worker)} & \\text{Bicycles (per worker)} \\\\ \\hline \\text{Arvenia} & 40 & 10 \\\\ \\text{Belmora} & 15 & 30 \\end{array}$\n\nCalculate the increase in the two countries' total output of bicycles per year if each country specialises fully in the good its workers make more of than the other country's workers. [3]",
+          "steps": [
+            "Output before, with 500 workers on each good. Bicycles: Arvenia $500 \\times 10 = 5{,}000$ and Belmora $500 \\times 30 = 15{,}000$, so $20{,}000$ in total. Wheat: $500 \\times 40 + 500 \\times 15 = 27{,}500$ tonnes.",
+            "Who specialises in what. Arvenia makes more wheat per worker (40 tonnes against 15), so it makes wheat. Belmora makes more bicycles per worker (30 against 10), so it makes bicycles.",
+            "Output after. Belmora: $1{,}000 \\times 30 = 30{,}000$ bicycles. Arvenia: $1{,}000 \\times 40 = 40{,}000$ tonnes of wheat.",
+            "Increase in bicycles: $30{,}000 - 20{,}000 = 10{,}000$. Wheat output rises too, by $40{,}000 - 27{,}500 = 12{,}500$ tonnes.",
+            "The same 2,000 workers now make more of both goods, because each country uses its workers where they produce most. The two countries then trade wheat for bicycles."
+          ],
+          "answer": "$\\text{Increase in bicycle output} = 10\\,000 \\text{ bicycles per year}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1000*30 - (500*10 + 500*30)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "What if one country makes more of both goods per worker? Both still gain if each specialises in the good with the lower [[opportunity-cost|opportunity cost]] ({{lesson:1.3}}), called comparative advantage. The term isn't required, but the May/June 2024 mark scheme rewarded it."
+        },
+        {
+          "type": "check",
+          "id": "check-tile-cost",
+          "prompt": "The table shows the daily wage of a worker in a tile factory and the boxes of tiles that worker makes in a day, in four countries. Other costs are the same in each. Which country has the lowest labour cost per box of tiles?\n\n$\\begin{array}{l|r|r} \\text{Country} & \\text{Daily wage (dollars)} & \\text{Boxes per worker per day} \\\\ \\hline \\text{Corvia} & 120 & 48 \\\\ \\text{Dunmar} & 12 & 3 \\\\ \\text{Estrel} & 70 & 35 \\\\ \\text{Fanto} & 24 & 10 \\end{array}$",
+          "hint": "Work out the wage divided by the output for each country.",
+          "options": [
+            {
+              "text": "Estrel",
+              "correct": true
+            },
+            {
+              "text": "Dunmar",
+              "correct": false
+            },
+            {
+              "text": "Corvia",
+              "correct": false
+            },
+            {
+              "text": "Fanto",
+              "correct": false
+            }
+          ],
+          "explain": "Estrel: $70 \\div 35 = 2.00$ dollars per box, the lowest. Dunmar pays the lowest wage, but $12 \\div 3 = 4.00$ dollars, the highest. Corvia's workers make the most boxes, but $120 \\div 48 = 2.50$ dollars, and Fanto's cost $2.40$ dollars.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Estrel"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-haldor-product",
+          "prompt": "Haldor is a small, mountainous country with little farmland. Most of its workers have university degrees and earn high wages, and its firms own modern factories. Which product is Haldor best placed to specialise in?",
+          "hint": "Match each product to the resource it uses most, then ask which resources Haldor has plenty of.",
+          "options": [
+            {
+              "text": "medical scanners",
+              "correct": true
+            },
+            {
+              "text": "long-grain rice",
+              "correct": false
+            },
+            {
+              "text": "hand-stitched footballs",
+              "correct": false
+            },
+            {
+              "text": "softwood timber",
+              "correct": false
+            }
+          ],
+          "explain": "Scanners need skilled workers and capital, which Haldor has. Rice and timber need large areas of land. Hand-stitched footballs need many workers but little skill or capital, so with Haldor's high wages they would cost a lot per unit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "medical scanners"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-resources",
+          "question": "Analyse how a country's resources can influence which products it specialises in. [6]",
+          "steps": [
+            "Plan three chains, one per resource: resource → lower cost per unit → lower prices or more exports → specialisation. Recent mark schemes give a mark for each logical link, so write one link per sentence."
+          ],
+          "answer": "Land. A country with a warm climate and fertile soil grows crops such as pineapples with a high output per hectare. So its cost per unit is lower than in countries that would need heated greenhouses. Its farmers can sell abroad at competitive prices, so it specialises in these crops and exports them.\n\nLabour. A country with a large workforce and low wages has low labour costs. Products that need many workers, such as toys assembled by hand, are cheap to make there, so it specialises in labour-intensive goods.\n\nSkills and capital. A country with many trained engineers and modern factories has high productivity in complex goods such as aircraft parts. High output per worker keeps its cost per unit low even though wages are high, so it specialises in these goods.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "land: suitable climate and soil give high output and a lower cost per unit, so exports and specialisation; labour: a large low-wage workforce gives low labour costs, so labour-intensive goods; skills and capital: high productivity keeps cost per unit low despite high wages, so complex goods",
+            "requires": [
+              "climate",
+              "cost per unit is lower",
+              "exports",
+              "low labour costs",
+              "labour-intensive",
+              "productivity",
+              "even though wages are high"
+            ],
+            "forbids": [
+              "cost per unit is higher",
+              "low wages always"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A cost advantage counts only if it survives the journey: transport costs and tariffs are added to an import's price. So countries specialise and trade more when their resources and costs differ a lot, when transport gets cheaper and when barriers to trade come down."
+        },
+        {
+          "type": "check",
+          "id": "check-gravel-shipping",
+          "prompt": "Building gravel costs 52 dollars per tonne to produce in Lorra and 38 dollars per tonne in Mirth. Shipping it from Mirth to Lorra costs 20 dollars per tonne, so Lorra's builders buy only Lorra's gravel. A new railway will cut the shipping cost. Below what shipping cost per tonne would Mirth's gravel be cheaper in Lorra than Lorra's own? Give a whole number of dollars.",
+          "hint": "Write the cost in Lorra of each country's gravel, with shipping added to Mirth's, and set them equal.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "explain": "Mirth's gravel is cheaper when $38 + \\text{shipping} < 52$, so shipping must be below $52 - 38 = 14$ dollars per tonne. Today it costs $38 + 20 = 58$ dollars, 6 more than Lorra's own; giving 6 stops at that gap. Below 14, Lorra imports gravel and moves its own resources to other work: cheaper transport encourages specialisation.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "52-38",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Advantages and disadvantages of specialisation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Quenland earns six dollars in every ten of its export revenue from tin. When the world wants tin, Quenland booms; when it doesn't, the whole country feels it."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. More output: each country uses its resources where they are best suited, so the world makes more from the same resources. That can bring [[economic-growth|economic growth]] and higher incomes."
+        },
+        {
+          "type": "text",
+          "text": "Lower costs and prices: selling to the whole world lets firms grow and gain economies of scale. Consumers pay lower prices, and exporters compete better abroad."
+        },
+        {
+          "type": "text",
+          "text": "Higher productivity and quality: workers and firms focused on one industry build up skills and specialist machines."
+        },
+        {
+          "type": "text",
+          "text": "More choice through trade: export earnings pay for imports of goods the country doesn't make. Specialising on its own narrows what a country produces."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Over-dependence: a country relying on a few exports is hit hard when world demand or the world price for them falls, or a harvest fails. Export revenue, incomes and jobs fall together."
+        },
+        {
+          "type": "text",
+          "text": "Lasting job losses: if world demand moves away from the industry for good, workers whose skills suit only that industry struggle to find other work: [[structural-unemployment|structural unemployment]] ({{lesson:4.6.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Running down resources: specialising in mining or logging can use up [[finite-resource|finite resources]] and damage the environment, leaving less for the future."
+        },
+        {
+          "type": "text",
+          "text": "Reliance on imports: a country that no longer grows enough food or produces its own fuel depends on others. A war, a ban or a price rise abroad can cut its supplies."
+        },
+        {
+          "type": "example",
+          "id": "ex-export-dependence",
+          "question": "The table shows Quenland's export revenue last year.\n\n$\\begin{array}{l|r} \\text{Export} & \\text{Revenue (billion dollars)} \\\\ \\hline \\text{tin} & 3.6 \\\\ \\text{tea} & 1.0 \\\\ \\text{textiles} & 0.6 \\\\ \\text{tourism} & 0.8 \\end{array}$\n\nThis year the world price of tin falls by 25%. Quenland sells the same quantity of tin, and its other exports don't change. Calculate the percentage fall in Quenland's total export revenue. [2]",
+          "steps": [
+            "Total export revenue last year: $3.6 + 1.0 + 0.6 + 0.8 = 6.0$ billion dollars.",
+            "The same quantity at a price 25% lower brings in 25% less: tin revenue falls by $0.25 \\times 3.6 = 0.9$ billion dollars.",
+            "Percentage fall in the total: $0.9 \\div 6.0 \\times 100 = 15\\%$.",
+            "One product's price fell by a quarter, and the whole country's export earnings fell by 15%, because tin is 60% of its exports. That is over-dependence in numbers."
+          ],
+          "answer": "$\\text{Fall in total export revenue} = 15\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(3.6*0.25)/(3.6+1.0+0.6+0.8)*100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nickel-revenue",
+          "prompt": "Ravella exports nickel and other goods. The world price of nickel fell this year, shown as an index with last year = 100. Ravella's other exports did not change.\n\n$\\begin{array}{l|r|r} \\text{Item} & \\text{Last year} & \\text{This year} \\\\ \\hline \\text{Total export revenue (billion dollars)} & 8.0 & 6.8 \\\\ \\text{World price of nickel (index)} & 100 & 60 \\\\ \\text{Nickel exported (thousand tonnes)} & 210 & 210 \\end{array}$\n\nCalculate Ravella's revenue from nickel exports last year, in billion dollars, to 1 decimal place.",
+          "hint": "Find the fall in total revenue first, then ask what percentage of the nickel revenue that fall must be.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Total revenue fell by $8.0 - 6.8 = 1.2$ billion dollars, all from nickel. The same quantity at a 40% lower price means 1.2 is 40% of last year's nickel revenue: $1.2 \\div 0.40 = 3.0$ billion dollars. Giving 1.2 stops at the fall, not the revenue.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(8.0-6.8)/((100-60)/100)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-disadvantages",
+          "question": "Explain two disadvantages for a country of specialising in a narrow range of exports. [4]",
+          "steps": [
+            "Each disadvantage earns 1 mark for naming it and 1 for developing it. Pick two that work differently: one about revenue, one about workers."
+          ],
+          "answer": "First, the country becomes over-dependent on a few products. If world demand for its main export falls, or a new producer pushes the world price down, its export revenue falls sharply. Incomes, output and tax revenue across the economy then fall too.\n\nSecond, workers may suffer structural unemployment. Their skills and experience suit the one industry, so if world demand moves away from it for good, they find it hard to move into other jobs. Unemployment may then last a long time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "over-dependence: a fall in world demand or price cuts export revenue, incomes and output; structural unemployment: workers' skills suit one industry, so if it declines they struggle to find other jobs for a long time",
+            "requires": [
+              "over-dependent",
+              [
+                "world demand",
+                "world price"
+              ],
+              "export revenue falls",
+              "structural unemployment",
+              "skills",
+              "long time"
+            ],
+            "forbids": [
+              "more variety",
+              "export revenue rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-banana-unemployment",
+          "prompt": "Palmera specialises in growing bananas for export. Which event is most likely to cause structural unemployment among its banana workers?",
+          "hint": "Recall what makes unemployment structural, then test each event against it.",
+          "options": [
+            {
+              "text": "buyers abroad switch for good to cheaper bananas from another country",
+              "correct": true
+            },
+            {
+              "text": "a storm destroys one season's banana harvest",
+              "correct": false
+            },
+            {
+              "text": "fewer pickers are needed between harvests each year",
+              "correct": false
+            },
+            {
+              "text": "pickers leave one farm and spend a week finding work on another",
+              "correct": false
+            }
+          ],
+          "explain": "A lasting loss of foreign buyers shrinks the industry for good, so workers with banana-farming skills need new kinds of work. Fewer pickers between harvests is seasonal unemployment, the week between farms is frictional, and one lost harvest is a temporary shock.",
+          "verify": {
+            "kind": "choice",
+            "truth": "buyers abroad switch for good to cheaper bananas from another country"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-trade",
+      "heading": "Free trade",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kelvia and its neighbour Dornland agree to scrap every tariff and limit on the goods they sell each other. Kelvian shoppers expect cheaper goods; a Kelvian furniture maker is worried."
+        },
+        {
+          "type": "definition",
+          "term": "free trade",
+          "statement": "Free trade is international trade between countries without government restrictions, such as [[tariff|tariffs]], [[import-quota|import quotas]] or [[embargo|embargoes]].",
+          "plain": "Goods and services cross borders with no taxes or limits put on them."
+        },
+        {
+          "type": "text",
+          "text": "Free trade doesn't mean goods are free: prices and transport costs remain. It means the government puts no barriers in the way. The barriers, and why governments use them, are in {{lesson:6.2.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Advantages for consumers. Without tariffs, and with the cheapest supplier anywhere to choose from, prices fall. Choice widens, and quality rises as firms compete."
+        },
+        {
+          "type": "text",
+          "text": "Advantages for firms. Exporters reach a bigger market and gain economies of scale. Firms can buy cheaper raw materials, parts and machines from abroad."
+        },
+        {
+          "type": "text",
+          "text": "Advantages for the economy. Competition from imports pushes domestic firms to be more efficient. More output and exports can raise economic growth, jobs in exporting industries and [[living-standards|living standards]]."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages for import-competing firms. Domestic firms that cannot match cheaper imports lose sales, cut output and may close, and their workers lose jobs."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages for new and vital industries. An [[infant-industry|infant industry]], too small yet to gain economies of scale, may not survive. A country may come to rely on imported food or energy, and foreign firms may sell below cost ([[dumping|dumping]]) to drive local firms out."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages for the government and the environment. The government loses its tariff revenue. If imports grow faster than exports, the current account balance worsens. Shipping goods long distances adds pollution."
+        },
+        {
+          "type": "example",
+          "id": "ex-tariff-price-fall",
+          "question": "An electric scooter costs 400 dollars to import into Kelvia. Kelvia charges a tariff of 15% of that cost, and the whole tariff is added to the price consumers pay. Under free trade the tariff is removed. Calculate the percentage fall in the price consumers pay, to 1 decimal place. [2]",
+          "steps": [
+            "Price with the tariff: $400 \\times 1.15 = 460$ dollars. Without it: 400 dollars.",
+            "The fall is $460 - 400 = 60$ dollars. Divide by the old price, the one with the tariff: $60 \\div 460 \\times 100 = 13.04\\ldots\\%$.",
+            "To 1 decimal place the price falls by 13.0%, less than the 15% tariff, because the fall is measured against the higher old price."
+          ],
+          "answer": "$\\text{Fall in price} \\approx 13.0\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(400*0.15)/(400*1.15)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-highest-tariff",
+          "prompt": "Kelvia has removed its tariffs. Each tariff had been added in full to the price. Which product carried the highest tariff rate, measured as a percentage of the price without the tariff?\n\n$\\begin{array}{l|r|r} \\text{Product} & \\text{Price with tariff (dollars)} & \\text{Price without tariff (dollars)} \\\\ \\hline \\text{rice (one bag)} & 54 & 45 \\\\ \\text{running shoes (pair)} & 88 & 80 \\\\ \\text{phone} & 336 & 300 \\\\ \\text{car tyre} & 117 & 90 \\end{array}$",
+          "hint": "For each product, divide the tariff in dollars by the price without the tariff.",
+          "options": [
+            {
+              "text": "car tyres",
+              "correct": true
+            },
+            {
+              "text": "phones",
+              "correct": false
+            },
+            {
+              "text": "rice",
+              "correct": false
+            },
+            {
+              "text": "running shoes",
+              "correct": false
+            }
+          ],
+          "explain": "Car tyres: $27 \\div 90 = 30\\%$. Phones fell by the most dollars, 36, but $36 \\div 300 = 12\\%$. Rice is $9 \\div 45 = 20\\%$ and shoes $8 \\div 80 = 10\\%$; dividing the wrong way round ($80 \\div 8 = 10$) makes shoes look largest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "car tyres"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glass-factory",
+          "prompt": "Kelvia removes its tariff on glass bottles from Dornland. Kelvia's only bottle factory makes bottles at a higher cost per unit than Dornland's producers. What is the most likely result in Kelvia?",
+          "hint": "Ask what happens to the price buyers pay first, then whom they buy from.",
+          "options": [
+            {
+              "text": "the bottle price falls and the factory sells fewer",
+              "correct": true
+            },
+            {
+              "text": "the bottle price falls and the factory sells more",
+              "correct": false
+            },
+            {
+              "text": "the bottle price rises and the factory sells more",
+              "correct": false
+            },
+            {
+              "text": "the bottle price stays the same and the factory sells fewer",
+              "correct": false
+            }
+          ],
+          "explain": "Without the tariff, cheaper bottles from Dornland come in, so the price falls and buyers switch to them: the factory sells fewer. Lower prices raise the quantity bought in total, but the extra sales go to the lower-cost producer, not to Kelvia's factory.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bottle price falls and the factory sells fewer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pellara is about to sign a free trade agreement. Its trade unions are split: some members expect new jobs, others fear for theirs. Paper 2 (d) can ask you to weigh a change like this for one group."
+        },
+        {
+          "type": "text",
+          "text": "Exporting firms win a larger market and hire, while firms facing cheaper imports cut jobs. Who gains depends on which industry a worker is in, how easily workers can retrain or move (see {{lesson:3.3.4}}), the time period, and whether the government helps with training."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-workers",
+          "question": "Discuss whether or not workers in a country will benefit from a move to free trade. [8]",
+          "steps": [
+            "Plan one developed side for, one against, then a judgement. Table A Level 3 needs both sides developed with clear, logical analysis and a judgement that says what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Free trade gives exporting firms a larger market abroad. As their sales rise, they need more workers, so new jobs are created, and firms may offer higher wages to attract staff. Firms can also buy cheaper machines from abroad, which can raise productivity and so the wages firms can afford. Workers are consumers too: without tariffs, imported goods are cheaper and there is more choice, so each worker's wage buys more.\n\nCase against (analysis). However, firms that compete with cheaper imports lose sales. They cut output and some close, so their workers lose their jobs. These workers' skills may suit only that industry, so they may stay unemployed for a long time: structural unemployment. Firms that survive may hold down wages to cut costs and match foreign prices. For a worker who loses a job, cheaper imports are little comfort.\n\nJudgement (evaluation). It depends on which industry a worker is in. Workers in exporting industries are likely to gain, while those in industries facing cheaper imports are likely to lose, at least in the short run. In the long run, more workers may gain if they can retrain and move into the growing industries, for example with government training schemes. So workers as a group benefit only if new jobs appear and workers are able to move into them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: exporters gain a larger market and hire more workers, cheaper machines raise productivity and wages, cheaper imports stretch wages; against: import-competing firms lose sales and close, structural unemployment, wages held down; judgement: depends on the industry, short run versus long run, and retraining",
+            "requires": [
+              "larger market",
+              "more workers",
+              "imported goods are cheaper",
+              "However",
+              "lose sales",
+              "structural unemployment",
+              "hold down wages",
+              "Judgement",
+              "depends",
+              "short run",
+              "long run",
+              "retrain"
+            ],
+            "forbids": [
+              "tariffs rise",
+              "imports become dearer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-jobs-table",
+          "prompt": "Three years after Pellara joined the free trade agreement, its statistics office published the jobs in three industries. What was the overall change in jobs across the three industries?\n\n$\\begin{array}{l|r|r} \\text{Industry} & \\text{Jobs before} & \\text{Jobs three years later} \\\\ \\hline \\text{machine parts (mostly exported)} & 42{,}000 & 51{,}000 \\\\ \\text{textiles (competing with imports)} & 30{,}000 & 18{,}000 \\\\ \\text{food processing} & 25{,}000 & 27{,}000 \\end{array}$",
+          "hint": "Add each column, then take the total before away from the total later.",
+          "options": [
+            {
+              "text": "$-1\\,000 \\text{ jobs}$",
+              "correct": true
+            },
+            {
+              "text": "$+11\\,000 \\text{ jobs}$",
+              "correct": false
+            },
+            {
+              "text": "$-12\\,000 \\text{ jobs}$",
+              "correct": false
+            },
+            {
+              "text": "$+1\\,000 \\text{ jobs}$",
+              "correct": false
+            }
+          ],
+          "explain": "Later total $96{,}000$ minus earlier total $97{,}000$ is $-1{,}000$: the 11,000 new jobs in machine parts and food don't quite replace the 12,000 lost in textiles. Counting only gains gives +11,000; taking later from earlier gives +1,000.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(51000+18000+27000)-(42000+30000+25000)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-budget-effect",
+          "prompt": "Pellara's government also estimated what the agreement did to its budget in the first year.\n\n$\\begin{array}{l|r} \\text{Item} & \\text{million dollars} \\\\ \\hline \\text{tariff revenue no longer collected} & 640 \\\\ \\text{extra tax revenue from higher incomes and profits} & 410 \\\\ \\text{extra spending on retraining workers} & 90 \\end{array}$\n\nCalculate the overall change in the government's budget balance, in million dollars. Give a whole number, negative if the balance worsens.",
+          "hint": "Decide for each row whether it adds to or subtracts from the budget balance.",
+          "answer": {
+            "value": -320,
+            "tolerance": 0
+          },
+          "explain": "Lost tariff revenue and extra spending worsen the balance; extra tax revenue improves it: $-640 + 410 - 90 = -320$ million dollars. Leaving out the retraining spending gives −230.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-640+410-90",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Labour cost per unit = wage per worker ÷ output per worker. The lowest-wage country is not always the lowest-cost producer: high productivity can make well-paid labour cheaper per unit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When a tariff added in full to the price is removed, the price falls by (tariff ÷ price with the tariff) × 100%, which is less than the tariff rate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Specialisation by country: concentrating on what a country is best at or makes at the lowest cost, and trading for the rest. Bases: best resource allocation and low-cost production."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Specialisation: gains are more output, economies of scale, lower prices, higher productivity and export earnings for imports. Risks are over-dependence on a few exports, structural unemployment, using up finite resources and reliance on imports."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Free trade: international trade with no government restrictions such as tariffs, import quotas or embargoes. Consumers and exporters gain; import-competing firms and their workers, infant industries and tariff revenue can lose."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying specialisation itself gives consumers more variety. A specialised country makes fewer kinds of goods; the extra choice comes from the imports that trade pays for.",
+    "Assuming the country with the lowest wages makes a product most cheaply. Divide the wage by output per worker: high productivity can make well-paid workers the cheapest per unit.",
+    "Defining free trade as trade at no cost, or goods that are free. It means trade between countries with no government restrictions such as tariffs or quotas; prices and transport costs remain.",
+    "Treating free trade as good for everyone. Firms and workers in industries that compete with cheaper imports can lose, so a Discuss answer needs both sides."
+  ],
+  "examTips": [
+    "Define free trade (2 marks): the May/June 2022 mark scheme gave a mark each for countries exchanging goods and services, for no restrictions, and for an example such as tariffs or quotas, up to 2.",
+    "Identify two benefits of free trade (2 marks): a few words each, such as lower prices, more choice or economies of scale, all listed in the October/November 2021 mark scheme.",
+    "Discuss (8 marks): name who gains and who loses (consumers, exporters, import-competing firms, workers, the government), then say what the answer depends on."
+  ],
+  "readingMinutes": 29
+}

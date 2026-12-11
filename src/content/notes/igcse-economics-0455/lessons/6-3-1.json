@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "6.3.1",
+  "slug": "foreign-exchange-rates-how-they-are-determined",
+  "title": "Foreign exchange rates: how they are determined",
+  "level": "0455",
+  "topic": 6,
+  "summary": "A [[foreign-exchange-rate|foreign exchange rate]] tells you what one currency costs in another. Under a [[floating-exchange-rate|floating exchange rate]], buyers and sellers of the currency set that price, just as they set the price of mangoes. You'll convert prices, draw the [[market|market]] for a currency, and trace why a currency gets stronger or weaker.",
+  "goals": [
+    {
+      "text": "Define a foreign exchange rate and use one to convert a price from one currency to another.",
+      "bullets": [
+        "6.3.1-1"
+      ]
+    },
+    {
+      "text": "Explain why households, firms, traders and governments buy and sell currencies, and which side of the market each deal is on.",
+      "bullets": [
+        "6.3.2-1"
+      ]
+    },
+    {
+      "text": "Define a floating exchange rate, [[appreciation|appreciation]] and [[depreciation|depreciation]], and calculate the percentage change in a currency's value.",
+      "bullets": [
+        "6.3.3-1"
+      ]
+    },
+    {
+      "text": "Draw the market for a currency and show how the equilibrium exchange rate is set.",
+      "bullets": [
+        "6.3.3-2"
+      ]
+    },
+    {
+      "text": "Analyse how trade, [[interest-rate|interest rates]] and traders' expectations make a currency rise or fall, and discuss when they might not.",
+      "bullets": [
+        "6.3.3-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2",
+    "2.3",
+    "2.4",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "exchange rate determination",
+    "currency demand and supply diagram",
+    "appreciation and depreciation",
+    "why exchange rates change",
+    "floating exchange rate",
+    "foreign currency market"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-price-mechanism",
+      "prompt": "In a market for mangoes, quantity supplied is greater than quantity demanded at the current price. With no government involvement, what happens next?",
+      "hint": "Think about what sellers do when they are left with stock they can't sell.",
+      "options": [
+        {
+          "text": "the price falls until quantity demanded equals quantity supplied",
+          "correct": true
+        },
+        {
+          "text": "the price rises until quantity demanded equals quantity supplied",
+          "correct": false
+        },
+        {
+          "text": "the demand curve shifts to the right until the stock is sold",
+          "correct": false
+        },
+        {
+          "text": "the price stays the same and the unsold stock keeps growing",
+          "correct": false
+        }
+      ],
+      "explain": "There is a surplus, so sellers cut the price. Quantity demanded extends and quantity supplied contracts until they are equal; no curve shifts. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the price falls until quantity demanded equals quantity supplied"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-shift",
+      "prompt": "Incomes in a town rise, and people buy more takeaway pizzas at every price. What has happened in the pizza market?",
+      "hint": "Ask whether the change is in the pizzas' own price or in another influence on buyers.",
+      "options": [
+        {
+          "text": "an increase in demand, a shift of the demand curve to the right",
+          "correct": true
+        },
+        {
+          "text": "an extension in demand, a movement along the demand curve",
+          "correct": false
+        },
+        {
+          "text": "an increase in supply, a shift of the supply curve to the right",
+          "correct": false
+        },
+        {
+          "text": "a decrease in demand, a shift of the demand curve to the left",
+          "correct": false
+        }
+      ],
+      "explain": "Income is not the pizzas' own price, so the whole curve shifts right. Only a change in the pizzas' own price causes a movement along it. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an increase in demand, a shift of the demand curve to the right"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rate",
+      "heading": "The exchange rate and why currencies are traded",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school in Marendia (an invented country whose currency is the maren) wants science kits from a US firm. The firm wants dollars, not marens, so the school must swap one currency for the other."
+        },
+        {
+          "type": "definition",
+          "term": "foreign exchange rate",
+          "statement": "The price of one currency measured in another currency.",
+          "plain": "How much of one country's [[money|money]] you need to get one unit of another country's money."
+        },
+        {
+          "type": "text",
+          "text": "A rate can be quoted either way round. \"1 dollar = 4 marens\" and \"1 maren = 0.25 dollars\" are the same rate: one is 1 divided by the other."
+        },
+        {
+          "type": "definition",
+          "term": "foreign exchange market",
+          "statement": "The market in which currencies are bought (demanded) and sold (supplied) in exchange for other currencies.",
+          "plain": "Where banks, firms, traders and governments swap one money for another."
+        },
+        {
+          "type": "example",
+          "id": "ex-convert-kits",
+          "question": "The science kits cost 2,450 dollars. The exchange rate is 1 dollar = 3.6 marens. Calculate the cost of the kits in marens. [1]",
+          "steps": [
+            "Each dollar costs 3.6 marens, so multiply the number of dollars by 3.6.",
+            "Cost in marens $= 2450 \\times 3.6$. A dollar is worth more than a maren, so the answer should be the bigger number."
+          ],
+          "answer": "$\\text{Cost} = 8{,}820 \\text{ marens}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "2450 * 3.6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-convert-rug",
+          "prompt": "A Marendian bank's board shows the price of two currencies in marens. A tourist from Pelosia wants to buy a rug priced at 1,390 marens. How many pelos does the rug cost? Give your answer to 2 decimal places.\n\n$\\begin{array}{l|c} \\text{Currency} & \\text{Marens for 1 unit} \\\\ \\hline \\text{1 dollar} & 3.4 \\\\ \\text{1 pelo} & 0.85 \\end{array}$",
+          "hint": "Decide which row you need, then ask whether a pelo is worth more or less than a maren.",
+          "answer": {
+            "value": 1635.29,
+            "tolerance": 0
+          },
+          "explain": "One pelo buys 0.85 marens, so the tourist needs 1,390 ÷ 0.85 = 1,635.29 pelos. Multiplying instead gives 1,181.50 pelos, but a pelo is worth less than a maren, so the rug must cost more pelos than marens. Using the dollar row gives 408.82, the price in dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1390/0.85",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "Every deal in the market has two sides. When a Marendian importer pays a US firm, it sells marens and buys dollars. That one deal adds to the [[supply|supply]] of marens and to the [[demand|demand]] for dollars."
+        },
+        {
+          "type": "text",
+          "text": "So for each reason to trade currencies, ask: is someone swapping into marens (demand for marens) or out of marens (supply of marens)?\n\n$\\begin{array}{l|l|l} \\text{Reason} & \\text{Adds to demand for marens} & \\text{Adds to supply of marens} \\\\ \\hline \\text{Trade in goods and services} & \\text{foreigners buy Marendian exports} & \\text{Marendians buy imports} \\\\ \\text{Investment in capital goods} & \\text{foreign firms build factories in Marendia} & \\text{Marendian firms build factories abroad} \\\\ \\text{Profit, interest, dividends} & \\text{income paid to Marendian owners and lenders} & \\text{income paid to foreign owners and lenders} \\\\ \\text{Remittances} & \\text{Marendians working abroad send money home} & \\text{foreign workers in Marendia send money home} \\\\ \\text{Speculation} & \\text{traders expect the maren to rise} & \\text{traders expect the maren to fall} \\\\ \\text{Government intervention} & \\text{the central bank buys marens} & \\text{the central bank sells marens} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Trade. Foreign tourists paying Marendian hotels are buying [[exports|exports]] of services, so they buy marens. Marendian firms paying for [[imports|imports]] of fuel sell marens to get foreign currency."
+        },
+        {
+          "type": "text",
+          "text": "[[investment|Investment]] and income. A foreign multinational company building a factory in Marendia pays for buildings and [[capital-good|capital goods]], such as machines, in marens. Later it sends its [[profit|profit]] home, selling marens. Dividends (shares of a firm's profit paid to its owners) and [[interest|interest]] on loans flow the same way."
+        },
+        {
+          "type": "definition",
+          "term": "remittances",
+          "statement": "Money that people working in another country send back to their home country, usually to their families.",
+          "plain": "Wages sent home by workers living abroad."
+        },
+        {
+          "type": "definition",
+          "term": "speculation",
+          "statement": "Buying or selling a currency in order to make a profit from a change in its value that the trader expects.",
+          "plain": "Betting on a currency going up or down."
+        },
+        {
+          "type": "text",
+          "text": "Government intervention. A [[central-bank|central bank]] keeps reserves of foreign currency. It can use them to buy its own currency, or it can sell its own currency, to influence the exchange rate ({{lesson:4.3}})."
+        },
+        {
+          "type": "check",
+          "id": "check-day-demand",
+          "prompt": "The table shows some of one day's deals involving marens, in million marens. Calculate the quantity of marens demanded on the foreign exchange market from these deals. Give a whole number.\n\n$\\begin{array}{l|c} \\text{Deal} & \\text{Million marens} \\\\ \\hline \\text{foreign tourists pay Marendian hotels} & 46 \\\\ \\text{Marendian firms pay for imported fuel} & 95 \\\\ \\text{a foreign-owned mine in Marendia sends profit to its owners} & 18 \\\\ \\text{Marendians working abroad send wages home} & 27 \\\\ \\text{a foreign firm builds a factory in Marendia} & 60 \\\\ \\text{Marendia's central bank uses dollar reserves to buy marens} & 25 \\end{array}$",
+          "hint": "For each deal, ask whether someone is swapping foreign currency into marens or marens into foreign currency.",
+          "answer": {
+            "value": 158,
+            "tolerance": 0
+          },
+          "explain": "Swaps into marens: 46 + 27 + 60 + 25 = 158 million (tourists, wages sent home, the new factory, the central bank). The fuel imports and the profit sent abroad are sales of marens: supply. Counting the profit as demand gives 176.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "46 + 27 + 60 + 25",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-speculator",
+          "prompt": "Currency traders expect the maren to gain value against the pelo over the next month. What do they do now, and which side of a market does it add to?",
+          "hint": "Which currency do the traders want to hold before it gains, and what do they give up to get it?",
+          "options": [
+            {
+              "text": "they buy marens with pelos, which adds to the supply of pelos",
+              "correct": true
+            },
+            {
+              "text": "they buy marens with pelos, which adds to the demand for pelos",
+              "correct": false
+            },
+            {
+              "text": "they buy pelos with marens, which adds to the demand for pelos",
+              "correct": false
+            },
+            {
+              "text": "they buy marens with pelos, which adds to the supply of marens",
+              "correct": false
+            }
+          ],
+          "explain": "Traders buy marens now, before they gain value, and pay with pelos. Swapping out of pelos adds to the supply of pelos; the same deal adds to the demand for marens. Buying is demand only for the currency bought, so it is not demand for pelos. Buying pelos would pay only if traders expected the pelo to rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they buy marens with pelos, which adds to the supply of pelos"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-mnc",
+          "question": "Explain how a foreign multinational company can both buy and sell the currency of the country it invests in. [4]",
+          "steps": [
+            "Each way earns 1 mark for naming the deal and 1 for saying why it is a purchase or a sale of the host currency.",
+            "Follow the company's money: first into the host country, then back out."
+          ],
+          "answer": "First, the company buys the host currency when it sets up. It must pay for land, buildings and capital goods such as machines in the host country's currency, so it sells its own currency and buys the host currency. This adds to the demand for the host currency. Second, the company sells the host currency when it sends its profit home. Its owners want the profit in their own currency, so it sells the host currency to buy it. This adds to the supply of the host currency.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "buys the host currency to pay for land, buildings and capital goods, adding to demand; sells it when sending profit home, adding to supply",
+            "requires": [
+              "buys the host currency",
+              "capital goods",
+              "demand for the host currency",
+              "sends its profit home",
+              "sells the host currency",
+              "supply of the host currency"
+            ],
+            "forbids": [
+              "demand for its own currency",
+              "supply of the host currency when it sets up"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "heading": "The market for a currency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Banks and traders swap marens for dollars all day, and the price of the maren changes from minute to minute. Nobody announces it: buyers and sellers set it."
+        },
+        {
+          "type": "definition",
+          "term": "floating exchange rate",
+          "statement": "An exchange rate that is determined by the demand for and supply of the currency on the foreign exchange market, without the government fixing its value.",
+          "plain": "A currency price set by market forces, free to move up and down."
+        },
+        {
+          "type": "text",
+          "text": "Why the [[demand-curve|demand curve]] slopes down. A cheaper maren makes Marendian goods, holidays and factories cheaper for foreigners. They buy more, so they want more marens: an extension in demand."
+        },
+        {
+          "type": "text",
+          "text": "Why the [[supply-curve|supply curve]] slopes up. A dearer maren buys more dollars, so foreign goods look cheaper to Marendians. They buy more imports and sell more marens: an extension in supply."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-1-market",
+          "alt": "The foreign exchange market for the maren. Price of the maren in dollars on the vertical axis, quantity of marens on the horizontal axis. The demand curve for marens D slopes down and the supply curve of marens S slopes up. They cross at the equilibrium exchange rate P1 and the equilibrium quantity Q1, with dotted lines to both axes.",
+          "caption": "The equilibrium exchange rate $P_1$ is where the demand for marens equals the supply of marens."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the vertical axis with the price of the currency in the other currency (Price of maren in dollars) and the horizontal axis Quantity of marens."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw a downward-sloping demand curve D and an upward-sloping supply curve S for the currency."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark where they cross. Draw dotted lines to both axes and label the equilibrium exchange rate $P_1$ and quantity $Q_1$."
+        },
+        {
+          "type": "text",
+          "text": "The [[price-mechanism|price mechanism]] keeps the rate at $P_1$, the [[equilibrium-price|equilibrium price]] of the maren. Above it, more marens are offered than wanted: a surplus, so the price falls. Below it, there is a shortage, so the price rises."
+        },
+        {
+          "type": "check",
+          "id": "check-pelo-surplus",
+          "prompt": "The table shows the daily market for pelos, in million pelos. Traders are quoting 0.35 dollars per pelo. What is the position, and what happens next?\n\n$\\begin{array}{c|c|c} \\text{Price of pelo (dollars)} & \\text{Quantity demanded} & \\text{Quantity supplied} \\\\ \\hline 0.25 & 440 & 330 \\\\ 0.30 & 380 & 380 \\\\ 0.35 & 320 & 430 \\\\ 0.40 & 260 & 480 \\end{array}$",
+          "hint": "Compare the two quantities in the row for the price being quoted, then ask which way sellers will move the price.",
+          "options": [
+            {
+              "text": "a surplus of 110 million pelos, so the price of the pelo falls",
+              "correct": true
+            },
+            {
+              "text": "a shortage of 110 million pelos, so the price of the pelo rises",
+              "correct": false
+            },
+            {
+              "text": "a surplus of 50 million pelos, so the price of the pelo falls",
+              "correct": false
+            },
+            {
+              "text": "a surplus of 110 million pelos, so the price of the pelo rises",
+              "correct": false
+            }
+          ],
+          "explain": "At 0.35 dollars, 430 million pelos are offered but only 320 million wanted: a surplus of 110 million, so sellers cut the price towards 0.30 dollars. 50 million measures only from the equilibrium quantity, 380 million.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a surplus of 110 million pelos, so the price of the pelo falls"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "appreciation",
+          "statement": "A rise in the value of a currency against another currency under a floating exchange rate, so one unit of it buys more of the other currency.",
+          "plain": "The currency gets stronger."
+        },
+        {
+          "type": "definition",
+          "term": "depreciation",
+          "statement": "A fall in the value of a currency against another currency under a floating exchange rate, so one unit of it buys less of the other currency.",
+          "plain": "The currency gets weaker."
+        },
+        {
+          "type": "text",
+          "text": "Other things equal, an appreciation makes a country's exports dearer in foreign currency and its imports cheaper at home; a depreciation does the reverse ({{lesson:6.3.2}}). If the maren appreciates against the dollar, the dollar has depreciated against the maren."
+        },
+        {
+          "type": "example",
+          "id": "ex-appreciation-percent",
+          "question": "In March, 1 maren = 0.32 dollars. In April, 1 maren = 0.35 dollars. Calculate the percentage appreciation of the maren against the dollar. Give your answer to 1 decimal place. [2]",
+          "steps": [
+            "Use the price of the maren in dollars, because you want the change in the maren's value.",
+            "Percentage change = (new − old) ÷ old × 100.",
+            "$\\text{Change} = \\frac{0.35 - 0.32}{0.32} \\times 100 = 9.375$, which is 9.4 to 1 decimal place."
+          ],
+          "answer": "$\\text{Appreciation} \\approx 9.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(0.35-0.32)/0.32*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quote-flip",
+          "prompt": "A newspaper quotes the pelo against the dollar in two different ways. What happened to the pelo between January and June?\n\n$\\begin{array}{l|l} \\text{Month} & \\text{Rate quoted} \\\\ \\hline \\text{January} & \\text{1 pelo = 0.50 dollars} \\\\ \\text{June} & \\text{1 dollar = 2.5 pelos} \\end{array}$",
+          "hint": "Rewrite both rates the same way round, as the price of one pelo in dollars, before comparing.",
+          "options": [
+            {
+              "text": "it depreciated by 20% against the dollar",
+              "correct": true
+            },
+            {
+              "text": "it appreciated by 25% against the dollar",
+              "correct": false
+            },
+            {
+              "text": "it depreciated by 25% against the dollar",
+              "correct": false
+            },
+            {
+              "text": "it appreciated by 20% against the dollar",
+              "correct": false
+            }
+          ],
+          "explain": "In June, 1 pelo = 1 ÷ 2.5 = 0.40 dollars, down from 0.50: a fall of 0.10 ÷ 0.50 × 100 = 20%. The 25% is the dollar's rise from 2 to 2.5 pelos, so it measures the dollar's appreciation, not the pelo's change. Reading 2.5 as bigger than 0.50 gives \"appreciated\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "it depreciated by 20% against the dollar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "heading": "Why floating exchange rates change",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A health trend abroad makes Marendian green tea fashionable. Foreign importers need many more marens to pay Marendian growers."
+        },
+        {
+          "type": "text",
+          "text": "A change in the maren's own price is a movement along D and S. Any other change in how many marens people want to buy or sell shifts a curve. The syllabus names three main causes."
+        },
+        {
+          "type": "text",
+          "text": "Demand for exports. Foreigners buy more Marendian tea, so they buy more marens. This is an [[increase-in-demand|increase in demand]] for marens: D shifts right and the maren appreciates. If foreign demand for Marendian exports falls, there is a [[decrease-in-demand|decrease in demand]] for marens and the maren depreciates."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-1-demand-rise",
+          "alt": "Increase in demand for the maren. Price of the maren in dollars on the vertical axis, quantity of marens on the horizontal axis. The supply curve S slopes up. The original demand curve D1 slopes down and meets S at a price of 0.40 dollars and quantity Q1, with dotted lines to both axes. The new demand curve D2 is parallel to D1 and to its right, with an arrow from D1 to D2. D2 meets S at a price of 0.46 dollars and the larger quantity Q2, with dotted lines to both axes.",
+          "caption": "More exports: demand for marens increases from $D_1$ to $D_2$, and the maren appreciates."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes, S and the original demand curve $D_1$, and mark $P_1$ and $Q_1$ where they cross."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw $D_2$ to the right of $D_1$, with an arrow showing the shift."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark the new equilibrium where $D_2$ meets S, with dotted lines to $P_2$ and $Q_2$. $P_2$ is above $P_1$: the maren has appreciated."
+        },
+        {
+          "type": "check",
+          "id": "check-figure-percent",
+          "prompt": "In the figure for the increase in demand for marens, by what percentage does the maren appreciate against the dollar? Give a whole number.",
+          "hint": "Read the old and new prices off the vertical axis, then find the percentage change from the old one.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "The price rises from 0.40 to 0.46 dollars: (0.46 − 0.40) ÷ 0.40 × 100 = 15%. Dividing by the new price, 0.46, gives about 13%, which is a slip. The 6 is the rise in cents, not a percentage.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.46-0.40)/0.40*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Demand for imports. Marendians buy more imported phones, so they sell more marens to get foreign currency. This is an [[increase-in-supply|increase in supply]] of marens: S shifts right and the maren depreciates. Fewer imports shift S left, and the maren appreciates."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-1-supply-rise",
+          "alt": "Increase in the supply of marens. Price of the maren in dollars on the vertical axis, quantity of marens on the horizontal axis. The demand curve D slopes down. The original supply curve S1 slopes up and meets D at price P1 and quantity Q1, with dotted lines to both axes. The new supply curve S2 is parallel to S1 and to its right, with an arrow from S1 to S2. S2 meets D at the lower price P2 and the larger quantity Q2, with dotted lines to both axes.",
+          "caption": "More imports, or speculators selling: the supply of marens increases from $S_1$ to $S_2$, and the maren depreciates."
+        },
+        {
+          "type": "text",
+          "text": "The interest rate. Suppose Marendia's central bank raises its interest rate while rates abroad stay the same. Saving in Marendia now pays more, so savers abroad move money in, buying marens. This \"hot money\" (money moved between countries to earn the best return) increases the demand for marens, so the maren appreciates."
+        },
+        {
+          "type": "text",
+          "text": "Marendian savers also have less reason to move money abroad, so there is a [[decrease-in-supply|decrease in supply]] of marens, which pushes the maren up too. A cut in the interest rate works the other way, and the maren depreciates."
+        },
+        {
+          "type": "text",
+          "text": "Speculation. Traders who expect the maren to fall sell marens now. The supply of marens increases and the maren depreciates, so the expectation can come true. Traders who expect a rise buy marens, and the maren appreciates."
+        },
+        {
+          "type": "check",
+          "id": "check-which-shift",
+          "prompt": "The table shows the market for pelos in two months. Which event could explain the change?\n\n$\\begin{array}{l|c|c} \\text{Month} & \\text{Price of pelo (dollars)} & \\text{Pelos traded (million per day)} \\\\ \\hline \\text{March} & 0.62 & 240 \\\\ \\text{April} & 0.57 & 270 \\end{array}$",
+          "hint": "Use both columns to decide which curve shifted and which way, then find the event that shifts it that way.",
+          "options": [
+            {
+              "text": "foreign workers in Pelosia send more of their wages home",
+              "correct": true
+            },
+            {
+              "text": "foreign buyers order less Pelosian cocoa",
+              "correct": false
+            },
+            {
+              "text": "Pelosia's central bank raises its interest rate",
+              "correct": false
+            },
+            {
+              "text": "Pelosian savers keep more of their money at home",
+              "correct": false
+            }
+          ],
+          "explain": "The price fell and the quantity rose, so the supply of pelos increased: S shifted right along an unchanged D. Foreign workers sell pelos to send wages home, which adds to supply. Less cocoa sold abroad also lowers the price, but it decreases demand, so fewer pelos would be traded. A higher interest rate and savers keeping money at home both push the price up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "foreign workers in Pelosia send more of their wages home"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rate-cut",
+          "prompt": "Pelosia's central bank cuts its interest rate, while rates in other countries stay the same. What is most likely to happen in the market for pelos?",
+          "hint": "Think about savers choosing which country's banks to keep their money in.",
+          "options": [
+            {
+              "text": "savers move money out of Pelosia, so the pelo depreciates",
+              "correct": true
+            },
+            {
+              "text": "savers move money into Pelosia, so the pelo depreciates",
+              "correct": false
+            },
+            {
+              "text": "borrowing in Pelosia is cheaper, so the pelo appreciates",
+              "correct": false
+            },
+            {
+              "text": "savers abroad buy more pelos, so the pelo appreciates",
+              "correct": false
+            }
+          ],
+          "explain": "Pelosian deposits now pay less than deposits abroad. Savers sell pelos to save elsewhere and fewer foreigners buy pelos, so the pelo depreciates. Money flowing into Pelosia would mean buying pelos, which raises the pelo. Cheaper borrowing is true, but it doesn't make anyone buy pelos.",
+          "verify": {
+            "kind": "choice",
+            "truth": "savers move money out of Pelosia, so the pelo depreciates"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-speculation",
+          "question": "Analyse how speculation can cause a change in the value of a currency. [6]",
+          "steps": [
+            "Plan two chains: traders who expect a fall, and traders who expect a rise.",
+            "Write one link per sentence: what traders expect, what they do, which curve shifts, what happens at the old price, and the new rate.",
+            "If a diagram helps, draw the supply figure and point to $S_1$, $S_2$, $P_1$ and $P_2$."
+          ],
+          "answer": "Speculation is buying or selling a currency to make a profit from a change in its value that traders expect. Suppose traders expect the maren to fall in value. They sell marens now, planning to buy them back later at a lower price. This increases the supply of marens on the foreign exchange market, so the supply curve shifts to the right. At the old exchange rate there is now a surplus of marens, so the price of the maren falls and the maren depreciates. Other traders see the fall and sell too, so the expectation can make itself come true. If instead traders expect the maren to rise in value, they buy marens now to sell later at a higher price. The demand for marens increases, the demand curve shifts to the right, and the maren appreciates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "expect a fall: sell now, supply increases, S right, surplus at old rate, price falls, depreciates, self-fulfilling; expect a rise: buy, demand increases, D right, appreciates",
+            "requires": [
+              "expect the maren to fall",
+              "sell marens now",
+              "increases the supply of marens",
+              "supply curve shifts to the right",
+              "surplus",
+              "depreciates",
+              "make itself come true",
+              "buy marens now",
+              "demand for marens increases",
+              "appreciates"
+            ],
+            "forbids": [
+              "supply curve shifts to the left",
+              "shortage of marens",
+              "demand for marens decreases"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether a change will make a currency rise or fall. Several forces often act at once, so it depends on the size of each change and which forces push the other way. Interest rates abroad matter, not just at home, and so does confidence. Time matters too: hot money and speculators move within days, trade more slowly."
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-unclear",
+          "prompt": "The table shows three changes in each of four countries this year, other things equal. For which currency can you NOT predict the direction of change without knowing the size of each change?\n\n$\\begin{array}{l|l|l|l} \\text{Currency} & \\text{Interest rate} & \\text{Foreign demand for exports} & \\text{Traders expect the currency to} \\\\ \\hline \\text{aldo} & \\text{raised} & \\text{rises} & \\text{rise} \\\\ \\text{bel} & \\text{cut} & \\text{rises} & \\text{rise} \\\\ \\text{crest} & \\text{cut} & \\text{falls} & \\text{fall} \\\\ \\text{dun} & \\text{unchanged} & \\text{falls} & \\text{fall} \\end{array}$",
+          "hint": "For each row, mark each change as pushing the currency up or down.",
+          "options": [
+            {
+              "text": "the bel",
+              "correct": true
+            },
+            {
+              "text": "the crest",
+              "correct": false
+            },
+            {
+              "text": "the dun",
+              "correct": false
+            },
+            {
+              "text": "the aldo",
+              "correct": false
+            }
+          ],
+          "explain": "For the bel, the rate cut pushes it down while rising exports and hopeful traders push it up, so the result depends on sizes. Every change for the aldo pushes up; for the crest and the dun, every change pushes down. Thinking a rate cut raises a currency makes the crest look mixed instead.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bel"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-develop",
+          "prompt": "A student writes: \"Higher incomes abroad will help the pelo.\" What should they add to turn this into analysis that earns marks?",
+          "hint": "Analysis marks are for the links between the cause and the change in the exchange rate.",
+          "options": [
+            {
+              "text": "foreigners buy more Pelosian exports, so demand for pelos rises and the pelo appreciates",
+              "correct": true
+            },
+            {
+              "text": "Pelosia's interest rate may change too, so the outcome depends on its size",
+              "correct": false
+            },
+            {
+              "text": "incomes abroad have risen, so people abroad have more to spend than before",
+              "correct": false
+            },
+            {
+              "text": "the pelo floats, so its value is set by the demand for and supply of pelos",
+              "correct": false
+            }
+          ],
+          "explain": "The key adds each link: more exports, so more pelos bought, so the pelo appreciates. The interest-rate point is evaluation for the judgement, not a development of this chain. The other two are true but don't connect incomes abroad to the pelo's value.",
+          "verify": {
+            "kind": "choice",
+            "truth": "foreigners buy more Pelosian exports, so demand for pelos rises and the pelo appreciates"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-interest",
+          "question": "Discuss whether or not a rise in a country's interest rate will cause its currency to appreciate. [8]",
+          "steps": [
+            "Plan. For: hot money flows in, fewer savings leave. Against: rates abroad, confidence, other forces, money that leaves quickly. Judgement: the conditions.",
+            "Write each side as linked chains, then finish with a judgement that says what the answer depends on."
+          ],
+          "answer": "Case for (analysis). A higher interest rate means savings in the country's banks earn more than before. Savers abroad move money into the country to earn this return, and to do so they must buy its currency. The demand for the currency increases, so the demand curve shifts to the right. Savers at home have less reason to move money abroad, so the supply of the currency decreases. Both changes raise the equilibrium exchange rate, so the currency appreciates.\n\nCase against (analysis). Savers compare returns between countries. If interest rates abroad rise by as much or more, there is no extra reason to move money in. Savers also want their money to be safe, so if they fear a weak economy or high inflation, they may stay away even at a higher rate. Other forces act at the same time: if foreign demand for the country's exports is falling, the demand for its currency falls too, and this may outweigh the inflow of savings. Hot money can also leave quickly, so any rise may not last.\n\nJudgement (evaluation). It depends on how large the rise is compared with interest rates abroad, and on confidence in the economy. A large rise in a stable economy, with rates abroad unchanged, is likely to cause an appreciation, at least in the short run. A small rise that is matched abroad, or outweighed by falling exports, may leave the currency unchanged or falling.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: savers abroad buy the currency, demand increases, supply decreases, appreciates; against: rates abroad, confidence and inflation, falling exports, hot money leaves; judgement: depends on size relative to rates abroad and confidence, short run",
+            "requires": [
+              "Case for (analysis)",
+              "buy its currency",
+              "demand for the currency increases",
+              "supply of the currency decreases",
+              "appreciates",
+              "Case against (analysis)",
+              "interest rates abroad",
+              [
+                "safe",
+                "confidence"
+              ],
+              "exports",
+              "Judgement (evaluation)",
+              "depends on",
+              "short run"
+            ],
+            "forbids": [
+              "demand for the currency decreases",
+              "the currency depreciates because loans cost more"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Amount in currency B} = \\text{amount in currency A} \\times \\text{units of B for one unit of A (to go from B to A, divide by this rate)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Percentage change in a currency's value} = \\frac{\\text{new price} - \\text{old price}}{\\text{old price}} \\times 100 \\text{ (price of one unit of that currency in the other currency)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Foreign exchange rate: the price of one currency measured in another. Floating exchange rate: set by the demand for and supply of the currency, not fixed by the government. Appreciation is a rise in its value; depreciation is a fall."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Swapping into a currency is demand for it; swapping out of it is supply. Reasons: trade in goods and services, investment in capital goods, profit, interest and dividends, remittances, speculation and central bank buying or selling."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Other things equal, a currency appreciates when demand for its exports rises, its interest rate rises relative to rates abroad, or traders expect a rise. It depreciates when its imports rise, its interest rate falls relative to rates abroad, or traders expect a fall."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: market for a currency. Axes Price of the currency in another currency and Quantity of the currency; D slopes down, S slopes up, and they cross at the equilibrium rate. With the other curve unchanged, D shifting right means appreciation and S shifting right means depreciation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying more imports increase the demand for the home currency. Importers sell their own currency to buy foreign currency, so imports add to its supply.",
+    "Reading a quote upside down. If 1 dollar buys more pelos than before, the dollar has appreciated and the pelo has depreciated.",
+    "Saying a higher interest rate makes a currency fall because loans cost more. Savers abroad buy the currency to earn the higher return, so demand for it increases.",
+    "Shifting a curve when only the exchange rate itself changes. That is a movement along D and S. A curve shifts when something else changes how many units are bought or sold at every rate: demand for exports or imports, interest rates or speculation."
+  ],
+  "examTips": [
+    "Define (2 marks): the June 2022 mark scheme gave 1 mark for the price or value of a currency and 1 for saying it is measured in another currency. For a floating exchange rate, the June 2019 scheme gave 1 mark for the price of a currency and 1 for saying market forces set it.",
+    "Explain two causes of a rise in a floating exchange rate (4 marks): the June 2023 mark scheme credited \"higher demand for the currency\" only once, and \"lower supply\" only once. Give two different causes, such as more exports and a higher interest rate, each with its own chain.",
+    "Diagrams: label the axes Price of the currency (in another currency) and Quantity of the currency, and show the shift with an arrow."
+  ],
+  "readingMinutes": 31
+}

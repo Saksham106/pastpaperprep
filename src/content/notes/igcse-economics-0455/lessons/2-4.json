@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "2.4",
+  "slug": "price-determination-equilibrium-and-disequilibrium",
+  "title": "Price determination: equilibrium and disequilibrium",
+  "level": "0455",
+  "topic": 2,
+  "summary": "The [[price-mechanism|price mechanism]] lets prices decide what is made, how it is made and who gets it. A [[market|market]] is in [[market-equilibrium|equilibrium]] when the quantity buyers want equals the quantity sellers offer. At any other price there is a [[shortage|shortage]] or a [[surplus|surplus]], and a price that is free to move changes until the gap is gone.",
+  "goals": [
+    {
+      "text": "Explain how prices answer what to make, how to make it and who gets it.",
+      "bullets": [
+        "2.4.1-1"
+      ]
+    },
+    {
+      "text": "Define market equilibrium and find it in a schedule or on a diagram you have drawn.",
+      "bullets": [
+        "2.4.2-1",
+        "2.4.2-2"
+      ]
+    },
+    {
+      "text": "Define [[market-disequilibrium|market disequilibrium]] and draw a diagram showing a shortage or a surplus.",
+      "bullets": [
+        "2.4.3-1",
+        "2.4.3-2",
+        "2.4.3-3"
+      ]
+    },
+    {
+      "text": "Calculate a shortage, a surplus and the quantity actually sold from a schedule.",
+      "bullets": [
+        "2.4.3-2",
+        "2.4.3-3"
+      ]
+    },
+    {
+      "text": "Discuss whether consumers gain when a rising price clears a shortage.",
+      "bullets": [
+        "2.4.1-1",
+        "2.4.3-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.2",
+    "2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "equilibrium price",
+    "excess demand",
+    "excess supply",
+    "market clearing price",
+    "shortage and surplus diagram",
+    "what how and for whom"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-timber-price",
+      "prompt": "The market price of cut timber rises, and nothing else changes. What happens in the market for timber?",
+      "hint": "Ask whether the change is in timber's own price or in another influence on sellers.",
+      "options": [
+        {
+          "text": "an extension in supply, a movement along the supply curve",
+          "correct": true
+        },
+        {
+          "text": "an increase in supply, a shift of the supply curve to the right",
+          "correct": false
+        },
+        {
+          "text": "a contraction in supply, a movement along the supply curve",
+          "correct": false
+        },
+        {
+          "text": "an increase in demand, a shift of the demand curve to the right",
+          "correct": false
+        }
+      ],
+      "explain": "A change in timber's own price moves sellers along their curve: at a higher price they offer more. Only another influence, such as a change in costs, shifts the curve. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an extension in supply, a movement along the supply curve"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-shirt-method",
+      "prompt": "A clothing firm chooses between sewing its shirts by hand or with machines. Which basic question is it answering?",
+      "hint": "Is the choice about the product, the method or the buyers?",
+      "options": [
+        {
+          "text": "how to produce",
+          "correct": true
+        },
+        {
+          "text": "what to produce",
+          "correct": false
+        },
+        {
+          "text": "for whom to produce",
+          "correct": false
+        },
+        {
+          "text": "what price to charge",
+          "correct": false
+        }
+      ],
+      "explain": "The firm has already chosen the product (shirts); it is choosing the method, hand or machine. Price is not one of the three questions: in a market, prices are the tool that answers them. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "how to produce"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "price-mechanism",
+      "heading": "How prices allocate resources",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thousands of people decide to ride e-bikes to work. Nobody orders factories to build more, yet a year later the shops are full of them. Prices did the job."
+        },
+        {
+          "type": "definition",
+          "term": "price mechanism",
+          "statement": "The system in which the market forces of [[demand|demand]] and [[supply|supply]] set prices, and those prices allocate resources.",
+          "plain": "Prices send messages to buyers and sellers, and their choices decide what gets made."
+        },
+        {
+          "type": "text",
+          "text": "Prices do three jobs. They signal: a rising price tells producers that buyers want more. They give an incentive: a higher price makes producing more profitable. They ration: when a product is scarce, its price rises until only the buyers willing and able to pay are left."
+        },
+        {
+          "type": "text",
+          "text": "What to produce. Consumers spend more on the products they want more. At the old price, [[quantity-demanded|quantity demanded]] is now greater than [[quantity-supplied|quantity supplied]], so the price rises. Making the product becomes more profitable, so firms extend output along their [[supply-curve|supply curve]] and move land, labour and capital into it, away from products whose prices are falling."
+        },
+        {
+          "type": "text",
+          "text": "How to produce. Firms want the lowest cost for their output, so they compare the prices of factors. If wages rise compared with the cost of machines, firms switch towards using more machines; if machines get dearer, towards using more workers."
+        },
+        {
+          "type": "text",
+          "text": "For whom to produce. Products go to the buyers willing and able to pay the price. What people can pay depends on their incomes, and incomes come from the prices of the factors they sell: workers whose skills are in high demand earn more, so they can buy more."
+        },
+        {
+          "type": "check",
+          "id": "check-chair-method",
+          "prompt": "A furniture maker can make the same 500 chairs a week in three ways. A worker costs 450 dollars a week and a machine 700 dollars a week. Which method will a profit-seeking firm choose?\n\n$\\begin{array}{c|c|c} \\text{Method} & \\text{Workers} & \\text{Machines} \\\\ \\hline \\text{A} & 12 & 1 \\\\ \\text{B} & 7 & 3 \\\\ \\text{C} & 3 & 6 \\end{array}$",
+          "hint": "Work out the weekly cost of each method from the factor prices.",
+          "options": [
+            {
+              "text": "method B",
+              "correct": true
+            },
+            {
+              "text": "method C",
+              "correct": false
+            },
+            {
+              "text": "method A",
+              "correct": false
+            },
+            {
+              "text": "any method, as each makes 500 chairs",
+              "correct": false
+            }
+          ],
+          "explain": "A costs 12 × 450 + 700 = 6,100 dollars; B costs 7 × 450 + 3 × 700 = 5,250; C costs 3 × 450 + 6 × 700 = 5,550. B is cheapest. C uses the fewest inputs (9), but its extra machines cost more than the workers they replace.",
+          "verify": {
+            "kind": "choice",
+            "truth": "method B"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ebike-analyse",
+          "question": "Analyse how the price mechanism moves resources into making e-bikes when more consumers want them. [6]",
+          "steps": [
+            "Plan three short chains: consumers to the price, the price to profit, and profit to the factors firms hire.",
+            "Write one link per sentence. The November 2021 mark scheme for an Analyse question on the price mechanism gave a mark for each link, such as \"price will rise\" and \"encouraging more to be made\"."
+          ],
+          "answer": "Consumers now want more e-bikes at each price, so at the old price quantity demanded is greater than quantity supplied. Shops run short, so the price of e-bikes rises. The higher price is a signal to producers that buyers want more e-bikes. It is also an incentive, because each e-bike now earns more profit. Firms extend their output along the supply curve. To do this they hire more workers, buy more machines and use more materials, bidding them away from products whose prices are not rising. So land, labour and capital move into making e-bikes, which answers the question of what to produce.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more wanted at each price, shortage at old price, price rises, signal, incentive via profit, firms extend output, hire more workers and machines, factors move into e-bikes: what to produce",
+            "requires": [
+              "quantity demanded is greater than quantity supplied",
+              "price of e-bikes rises",
+              "signal",
+              "incentive",
+              "profit",
+              "extend",
+              "hire more workers",
+              "what to produce"
+            ],
+            "forbids": [
+              "supply curve shifts",
+              "decrease in demand",
+              "price falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-boat-tickets",
+          "prompt": "Five people would like a ticket for a sunset boat trip. The market price is 45 dollars. The table shows the most each is willing and able to pay. Who buys a ticket?\n\n$\\begin{array}{l|c} \\text{Person} & \\text{Highest price (dollars)} \\\\ \\hline \\text{Mira} & 70 \\\\ \\text{Tomas} & 38 \\\\ \\text{Lena} & 52 \\\\ \\text{Omar} & 45 \\\\ \\text{Priya} & 29 \\end{array}$",
+          "hint": "Compare each person's highest price with the market price.",
+          "options": [
+            {
+              "text": "Mira, Lena and Omar",
+              "correct": true
+            },
+            {
+              "text": "Mira and Lena",
+              "correct": false
+            },
+            {
+              "text": "Mira only",
+              "correct": false
+            },
+            {
+              "text": "all five people",
+              "correct": false
+            }
+          ],
+          "explain": "A person buys when the price is no more than the most they will pay: Mira (70), Lena (52) and Omar (45). Leaving Omar out forgets that a price equal to your top price still gets a sale. Tomas and Priya would like a ticket, but wanting is not enough without the willingness and ability to pay.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Mira, Lena and Omar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equilibrium",
+      "heading": "Market equilibrium",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sports shops in Kerrow, an invented city, sell yoga mats. At a high price, mats pile up unsold; at a low price, the shelves empty. Somewhere in between, buyers want exactly what sellers offer."
+        },
+        {
+          "type": "definition",
+          "term": "market equilibrium",
+          "statement": "The situation in which quantity demanded equals quantity supplied, so there is no pressure on the price to change.",
+          "plain": "The plans of buyers and sellers match: nothing is left over and nobody goes without at that price."
+        },
+        {
+          "type": "text",
+          "text": "The price where this happens is the [[equilibrium-price|equilibrium price]], also called the market-clearing price. The amount bought and sold at it is the [[equilibrium-quantity|equilibrium quantity]]. Every buyer willing and able to pay that price gets the product, and every seller willing to sell at it finds a buyer."
+        },
+        {
+          "type": "text",
+          "text": "Monthly schedules for yoga mats in Kerrow:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Price (dollars per mat)} & \\text{Quantity demanded (mats per month)} & \\text{Quantity supplied (mats per month)} \\\\ \\hline 8 & 400 & 160 \\\\ 10 & 350 & 230 \\\\ 12 & 300 & 300 \\\\ 14 & 250 & 370 \\\\ 16 & 200 & 440 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Reading a schedule. Find the row where the two quantities are equal: 12 dollars, where 300 mats are demanded and 300 supplied. Above 12 dollars, quantity supplied is the larger; below it, quantity demanded is."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-yoga-mats",
+          "alt": "Demand and supply for yoga mats, drawn from the monthly schedule. Price in dollars on the vertical axis, marked at 8, 10, 12, 14 and 16. Quantity of mats per month on the horizontal axis, marked at 100, 200, 300, 400 and 500. Demand D is a straight line sloping down through five plotted points: 400 mats at 8 dollars, 350 at 10, 300 at 12, 250 at 14 and 200 at 16. Supply S is a straight line sloping up through five plotted points: 160 mats at 8 dollars, 230 at 10, 300 at 12, 370 at 14 and 440 at 16. D and S cross at point E, at 12 dollars and 300 mats, with dotted lines to both axes.",
+          "caption": "The schedule plotted: D and S cross at E, the equilibrium."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Price (dollars) up the side and Quantity (mats per month) along the bottom. Choose scales that fit the biggest numbers in the table."
+        },
+        {
+          "type": "text",
+          "text": "2. Plot each price against its quantity demanded and join the points: that is the [[demand-curve|demand curve]] D."
+        },
+        {
+          "type": "text",
+          "text": "3. Plot each price against its quantity supplied and join those points: the supply curve S."
+        },
+        {
+          "type": "text",
+          "text": "4. Where D and S cross, draw dotted lines to both axes. Label the price $P_1$ (here 12 dollars) and the quantity $Q_1$ (300 mats), or mark the point E."
+        },
+        {
+          "type": "example",
+          "id": "ex-mats-spending",
+          "question": "Using the yoga-mat schedule, calculate how much buyers spend on yoga mats per month at the equilibrium. [2]",
+          "steps": [
+            "Find the row where quantity demanded equals quantity supplied: 12 dollars and 300 mats.",
+            "Spending = price × quantity bought $= 12 \\times 300$."
+          ],
+          "answer": "$\\text{Spending} = 3{,}600 \\text{ dollars per month}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "12 * 300",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compost-between",
+          "prompt": "Weekly schedules for bags of compost at a garden centre are below. Which statement about the equilibrium price is correct?\n\n$\\begin{array}{c|c|c} \\text{Price (dollars per bag)} & \\text{Quantity demanded (bags)} & \\text{Quantity supplied (bags)} \\\\ \\hline 3 & 70 & 40 \\\\ 4 & 62 & 55 \\\\ 5 & 54 & 68 \\\\ 6 & 46 & 80 \\end{array}$",
+          "hint": "Decide whether each row shows a shortage or a surplus.",
+          "options": [
+            {
+              "text": "it lies between 4 and 5 dollars a bag",
+              "correct": true
+            },
+            {
+              "text": "it is 4 dollars a bag, the smallest gap",
+              "correct": false
+            },
+            {
+              "text": "it is 5 dollars a bag, the first price with enough supply",
+              "correct": false
+            },
+            {
+              "text": "it lies between 5 and 6 dollars a bag",
+              "correct": false
+            }
+          ],
+          "explain": "At 4 dollars, 62 bags are demanded but only 55 supplied: still a shortage of 7. At 5 dollars, 68 are supplied but only 54 demanded: a surplus of 14. The quantities cross between those rows. A small gap is still a gap, so 4 dollars is not the equilibrium.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it lies between 4 and 5 dollars a bag"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dog-groomers",
+          "prompt": "Two firms are the only dog groomers in a small town. Their daily schedules are below. Calculate the equilibrium number of dogs groomed per day, as a whole number.\n\n$\\begin{array}{c|c|c|c} \\text{Price (dollars)} & \\text{Quantity demanded} & \\text{Firm A supplies} & \\text{Firm B supplies} \\\\ \\hline 6 & 150 & 30 & 45 \\\\ 8 & 132 & 44 & 57 \\\\ 10 & 115 & 52 & 63 \\\\ 12 & 100 & 59 & 71 \\end{array}$",
+          "hint": "Add the two firms' quantities at each price first, then compare the totals with quantity demanded.",
+          "answer": {
+            "value": 115,
+            "tolerance": 0
+          },
+          "explain": "Adding the firms' quantities gives 75, 101, 115 and 130 groomings. Only at 10 dollars does the total equal quantity demanded, so 115 dogs a day are groomed. Comparing demand with one firm's column alone finds no match at all.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "52 + 63",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "disequilibrium",
+      "heading": "Disequilibrium: shortages and surpluses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new trainer launches at a price so low that it sells out in an hour. Last year's model sits on the shelves at its old price. Both markets are out of balance."
+        },
+        {
+          "type": "definition",
+          "term": "market disequilibrium",
+          "statement": "The situation in which quantity demanded does not equal quantity supplied at the current price.",
+          "plain": "Buyers and sellers want different amounts, so there is either a shortage or a surplus."
+        },
+        {
+          "type": "definition",
+          "term": "shortage",
+          "statement": "A situation in which quantity demanded is greater than quantity supplied at the current price, also called excess demand.",
+          "plain": "Buyers want more than is for sale."
+        },
+        {
+          "type": "definition",
+          "term": "surplus",
+          "statement": "A situation in which quantity supplied is greater than quantity demanded at the current price, also called excess supply.",
+          "plain": "Sellers offer more than buyers want."
+        },
+        {
+          "type": "text",
+          "text": "A shortage appears when the price is below the equilibrium price, and a surplus when it is above. A shortage is not [[scarcity|scarcity]]: scarcity is the basic problem of limited resources, and it exists even in a market that clears. A market surplus is also not a budget surplus or a trade surplus."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-surplus",
+          "alt": "Surplus diagram. Price in dollars on the vertical axis, quantity on the horizontal axis. Demand D slopes down and supply S slopes up; they cross at the equilibrium price P1 and quantity Q1, with dotted lines to both axes. A dotted line at the price P2, above P1, runs across to D and to S. From where it meets D, a dotted line drops to Qd, to the left of Q1. From where it meets S, a dotted line drops to Qs, to the right of Q1. A two-headed arrow above the P2 line, from Qd to Qs, is labelled surplus. A downward arrow beside the price axis, from P2 towards P1, is labelled price falls.",
+          "caption": "A price $P_2$ above $P_1$: sellers offer Qs, but buyers want only Qd."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw and label the axes, D and S, and mark $P_1$ and $Q_1$ with dotted lines."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark the current price $P_2$ above $P_1$ and draw a dotted line across to both curves."
+        },
+        {
+          "type": "text",
+          "text": "3. Where that line meets D, drop a dotted line to the quantity axis and label it Qd. Where it meets S, drop one and label it Qs."
+        },
+        {
+          "type": "text",
+          "text": "4. Label the gap from Qd to Qs as the surplus. For a shortage, put $P_2$ below $P_1$: the line now meets S first, and the gap from Qs to Qd is the shortage."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-shortage",
+          "alt": "Shortage diagram. Price in dollars on the vertical axis, quantity on the horizontal axis. Demand D slopes down and supply S slopes up; they cross at the equilibrium price P1 and quantity Q1, with dotted lines to both axes. A dotted line at the price P2, below P1, runs across to S and to D. From where it meets S, a dotted line drops to Qs, to the left of Q1. From where it meets D, a dotted line drops to Qd, to the right of Q1. A two-headed arrow below the P2 line, from Qs to Qd, is labelled shortage. An upward arrow beside the price axis, from P2 towards P1, is labelled price rises.",
+          "caption": "A price $P_2$ below $P_1$: buyers want Qd, but sellers offer only Qs."
+        },
+        {
+          "type": "text",
+          "text": "Removing a surplus. Sellers can't sell all they offer, so they cut the price to clear their stock. As the price falls, [[quantity-demanded|quantity demanded]] extends along D and [[quantity-supplied|quantity supplied]] contracts along S. The price keeps falling until the two are equal at $P_1$. Neither curve shifts."
+        },
+        {
+          "type": "text",
+          "text": "Removing a shortage. Buyers can't get all they want, so some offer more, and sellers see they can charge more. As the price rises, quantity supplied extends and quantity demanded contracts until they meet at $P_1$."
+        },
+        {
+          "type": "text",
+          "text": "How much is sold. Away from equilibrium, the quantity bought and sold is the smaller of the two. Buyers can't buy what isn't offered, and sellers can't sell what nobody wants."
+        },
+        {
+          "type": "example",
+          "id": "ex-mats-surplus",
+          "question": "Using the yoga-mat schedule, the shops charge 16 dollars a mat. Calculate the surplus per month. [2]",
+          "steps": [
+            "16 dollars is above the equilibrium price of 12 dollars, so expect a surplus.",
+            "Read both quantities in the 16-dollar row: 440 mats supplied and 200 demanded.",
+            "Surplus = quantity supplied − quantity demanded $= 440 - 200$."
+          ],
+          "answer": "$\\text{Surplus} = 240 \\text{ mats per month}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "440 - 200"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mats-sold",
+          "prompt": "Using the yoga-mat schedule, the shops charge 14 dollars a mat. How many mats are actually sold per month? Give a whole number.",
+          "hint": "Ask which side of the market can't get what it wants at this price.",
+          "answer": {
+            "value": 250,
+            "tolerance": 0
+          },
+          "explain": "At 14 dollars, 370 mats are supplied but only 250 demanded. Shops can't make buyers take more than they want, so 250 are sold and 120 are left over. Answering 370 counts the mats offered, not the mats sold.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Min(250, 370)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mats-extend",
+          "prompt": "Using the yoga-mat schedule, the price starts at 10 dollars and is free to change. By how many mats per month does quantity supplied extend as the market reaches equilibrium? Give a whole number.",
+          "hint": "Find the price the market moves to, then compare quantity supplied before and after.",
+          "answer": {
+            "value": 70,
+            "tolerance": 0
+          },
+          "explain": "At 10 dollars there is a shortage of 350 − 230 = 120 mats, so the price rises to 12 dollars. Quantity supplied extends from 230 to 300, by 70. Quantity demanded contracts from 350 to 300, by 50. Together, 70 + 50 closes the shortage of 120.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "300 - 230",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 often gives a drawn diagram instead of a schedule. The method is the same: read both quantities at the current price."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-skateboards",
+          "alt": "Weekly demand and supply for skateboards. Price in dollars on the vertical axis, marked at 20, 30, 40, 50, 60, 70 and 80. Quantity of skateboards per week on the horizontal axis, marked every 100 from 100 to 1,000. Demand D is a straight line sloping down through 200 skateboards at 60 dollars and 500 skateboards at 40 dollars. Supply S is a straight line sloping up from 15 dollars at zero skateboards, through 500 skateboards at 40 dollars and 900 skateboards at 60 dollars. D and S cross at point E, at 40 dollars and 500 skateboards, with dotted lines to both axes. A dashed line at 60 dollars runs from the price axis across D, where a dotted line drops to 200 skateboards, to S, where a dotted line drops to 900 skateboards.",
+          "caption": "Skateboards: D and S cross at E; the dashed line marks a price of 60 dollars."
+        },
+        {
+          "type": "check",
+          "id": "check-skateboards-diagram",
+          "prompt": "Skateboard shops in a city all charge 60 dollars, shown by the dashed line in the skateboard diagram. Using the diagram, how large is the surplus per week?",
+          "hint": "Read the quantity where the dashed line meets each curve.",
+          "options": [
+            {
+              "text": "$700 \\text{ skateboards}$",
+              "correct": true
+            },
+            {
+              "text": "$400 \\text{ skateboards}$",
+              "correct": false
+            },
+            {
+              "text": "$200 \\text{ skateboards}$",
+              "correct": false
+            },
+            {
+              "text": "$900 \\text{ skateboards}$",
+              "correct": false
+            }
+          ],
+          "explain": "At 60 dollars, buyers want 200 skateboards a week (on D) but sellers offer 900 (on S), so the surplus is 900 − 200 = 700. Answering 400 measures from the equilibrium quantity, 500, instead of from Qd. 200 is the number actually sold, and 900 is everything offered, not the gap.",
+          "verify": {
+            "kind": "exact",
+            "truth": "900 - 200"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-water-park",
+          "prompt": "A water park charges a price at which 9,000 people a day want to visit, but it only has room for 6,500. Every ticket is sold. Which describes this market?",
+          "hint": "Compare quantity demanded with quantity supplied at the price charged.",
+          "options": [
+            {
+              "text": "a shortage of 2,500 tickets a day",
+              "correct": true
+            },
+            {
+              "text": "a surplus of 2,500 tickets a day",
+              "correct": false
+            },
+            {
+              "text": "equilibrium, as every ticket is sold",
+              "correct": false
+            },
+            {
+              "text": "a shortage of 6,500 tickets a day",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity demanded (9,000) is greater than quantity supplied (6,500): a shortage of 9,000 − 6,500 = 2,500 tickets. Selling out is not equilibrium, because 2,500 people a day still want tickets at that price. 6,500 is the number sold, not the gap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a shortage of 2,500 tickets a day"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-coats-explain-two",
+          "question": "Explain two ways a surplus of winter coats can affect the shops that sell them. [4]",
+          "steps": [
+            "Identify an effect (1 mark), then develop it with a reason or a result (1 mark).",
+            "Make the second effect a different idea, not the first one reworded."
+          ],
+          "answer": "One effect is that the shops are left with unsold stock. They have already paid for the coats, so their money is tied up, and they must pay for storage until next winter, when the coats may be out of fashion. A second effect is that the shops cut the price to clear the stock. Each coat then brings in less revenue, so the profit on each coat falls, and they are likely to order fewer coats next season.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "unsold stock: money tied up, storage costs, may go out of fashion; price cut to clear stock: less revenue per coat, lower profit per coat, order fewer next season",
+            "requires": [
+              "unsold stock",
+              "storage",
+              "out of fashion",
+              "cut the price",
+              "less revenue",
+              "profit",
+              "order fewer"
+            ],
+            "forbids": [
+              "shortage",
+              "demand increases",
+              "increase in demand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask you to weigh up what happens when a market moves to equilibrium, or how well the price mechanism works. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "Letting a rising price clear a shortage. For consumers: more is supplied, so more buyers get the product, with no queues or waiting lists. Against: buyers who would have got it at the low price now pay more, and buyers on low incomes may be priced out."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. How far and how fast quantity supplied can extend: if firms can't make more soon, the price rises a lot and few extra units appear. Whether the product is a necessity or a luxury. And which consumers you mean: richer buyers, poorer buyers, or those who missed out before."
+        },
+        {
+          "type": "check",
+          "id": "check-umbrella-revenue",
+          "prompt": "Seaside shops kept the price of beach umbrellas at 15 dollars, leaving a surplus. The price then falls to its equilibrium. Using the weekly table, calculate the change in the shops' total revenue per week, in dollars, as a whole number. Use a minus sign for a fall.\n\n$\\begin{array}{c|c|c} \\text{Price (dollars)} & \\text{Quantity demanded} & \\text{Quantity supplied} \\\\ \\hline 15 & 400 & 700 \\\\ 12 & 550 & 550 \\end{array}$",
+          "hint": "Work out revenue before and after as price × the quantity actually sold.",
+          "answer": {
+            "value": 600,
+            "tolerance": 0
+          },
+          "explain": "Before, only the 400 umbrellas demanded were sold: 15 × 400 = 6,000 dollars. After, 12 × 550 = 6,600 dollars, so revenue rises by 600 even though the price fell. Treating the 700 supplied as sales gives 6,600 − 10,500 = −3,900, but unsold umbrellas earn nothing.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12 * 550 - 15 * 400",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-analysis-sentence",
+          "prompt": "A student is discussing whether consumers gain when a rising price clears a shortage. Which sentence is developed analysis rather than a bare statement?",
+          "hint": "Look for a sentence that links a cause to an effect, step by step.",
+          "options": [
+            {
+              "text": "The price rises, which makes firms extend supply, so extra buyers get one.",
+              "correct": true
+            },
+            {
+              "text": "Prices are unfair, so poorer consumers will always lose when prices rise.",
+              "correct": false
+            },
+            {
+              "text": "Market equilibrium is where quantity demanded equals quantity supplied.",
+              "correct": false
+            },
+            {
+              "text": "Some consumers will gain from the higher price and some will lose.",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first links a cause to effects: the price rises, supply extends, more buyers are served. The definition is relevant but undeveloped (Level 1). \"Some gain, some lose\" names two sides but explains neither. The \"unfair\" sentence is an opinion with an unsupported \"always\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "The price rises, which makes firms extend supply, so extra buyers get one."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-console",
+          "question": "Discuss whether or not consumers benefit when a shortage of a product is removed by a rise in its price. [8]",
+          "steps": [
+            "Plan. For: more supplied, no queues, a signal for more output. Against: a higher price for those who would have bought anyway, poorer buyers priced out, little extra supply in the short run. Judgement: the conditions.",
+            "Use one product as your example all the way through; a new games console works well."
+          ],
+          "answer": "Case for (analysis). When a new games console is in short supply, buyers face empty shelves and long waiting lists. If the price is free to rise, quantity supplied extends because making consoles becomes more profitable. Quantity demanded contracts until it equals quantity supplied, so the shortage disappears. More consoles are bought and sold than before, and buyers no longer waste time queuing or pay high prices to resellers. The higher price also signals firms to move more resources into consoles, so more may be made later.\n\nCase against (analysis). Consumers who would have bought at the old price now pay more, so they have less income left for other goods. Buyers on low incomes may be priced out, because the price mechanism gives the product to those willing and able to pay, not to those who want it most. If factories cannot make more consoles quickly, quantity supplied barely extends, so the price rises a lot while few extra consoles appear.\n\nJudgement (evaluation). It depends on how quickly supply can extend: if firms can make more soon, many more buyers are served for a small price rise, and consumers as a group gain. It also depends on the product and on which consumers we mean. For a luxury such as a console, clearing the shortage mostly helps; for a necessity, poorer households may lose more than richer ones gain.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: price rises, supply extends, demand contracts, shortage gone, more bought, no queues, signal for more output; against: existing buyers pay more, low incomes priced out, little extra supply if firms can't make more quickly; judgement: depends on speed of supply response, luxury or necessity, which consumers",
+            "requires": [
+              "Case for (analysis)",
+              "quantity supplied extends",
+              "quantity demanded contracts",
+              "shortage disappears",
+              "Case against (analysis)",
+              "pay more",
+              "priced out",
+              "willing and able",
+              "Judgement (evaluation)",
+              "depends on",
+              [
+                "luxury",
+                "necessity"
+              ]
+            ],
+            "forbids": [
+              "demand increases",
+              "increase in demand",
+              "surplus"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Shortage} = \\text{Qd} - \\text{Qs (price below equilibrium); surplus} = \\text{Qs} - \\text{Qd (price above equilibrium); Qd, Qs: quantities demanded and supplied at the current price}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Market equilibrium: quantity demanded equals quantity supplied at the equilibrium price, so there is no shortage, no surplus and no pressure on the price to change."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The price mechanism: prices signal, give incentives and ration. What: firms move resources towards products whose prices and profits rise. How: firms choose the cheapest mix of factors at their prices. For whom: buyers willing and able to pay, with incomes set by the prices of the factors they sell."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When the price is free to change, a surplus pushes it down and a shortage pushes it up. Quantity demanded and quantity supplied move along their curves until they are equal; neither curve shifts."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Away from equilibrium, the quantity actually sold is the smaller of quantity demanded and quantity supplied."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: disequilibrium. Axes Price and Quantity; D and S cross at $P_1$ and $Q_1$. A price above $P_1$ meets D at Qd and S at Qs: a surplus of Qs − Qd. A price below $P_1$ gives a shortage of Qd − Qs."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing \"demand increases\" when a falling price clears a surplus. A price change moves along the curves: quantity demanded extends and quantity supplied contracts.",
+    "Measuring a shortage or surplus from $Q_1$. Read both quantities at the current price; the gap is between Qd and Qs.",
+    "Defining a shortage as \"high demand\". Say quantity demanded is greater than quantity supplied at the current price: the March 2024 mark scheme gave \"too much demand\" only 1 of 2 marks.",
+    "Calling a shortage scarcity. Scarcity affects every product, even in a market that clears; a shortage is a gap at one particular price.",
+    "Counting the quantity supplied as sales when there is a surplus. Only the quantity demanded is sold; the rest is unsold stock."
+  ],
+  "examTips": [
+    "Define (2 marks): for market disequilibrium, the November 2021 and November 2022 mark schemes gave 2 marks for demand and supply not being equal; naming only a shortage or only a surplus earns 1.",
+    "Explain how a market reaches equilibrium (4 marks): the November 2023 mark scheme gave a mark for naming the shortage or surplus and a mark for the direction the price moves, in each case. State both, then say how quantities extend and contract.",
+    "Diagram questions: label both axes (Price, Quantity), D and S, $P_1$ and $Q_1$, the current price, Qd, Qs and the gap. Recent mark schemes give a mark for the axes and a mark for correctly labelled curves.",
+    "Analyse the price mechanism: the November 2021 mark scheme rewarded naming each question (what, how, for whom) and then the link that answers it, such as cheaper labour leading to more labour-intensive methods."
+  ],
+  "readingMinutes": 29
+}

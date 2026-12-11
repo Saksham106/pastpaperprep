@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.5.2",
+  "slug": "recession-and-policies-to-promote-growth",
+  "title": "Recession and policies to promote growth",
+  "level": "0455",
+  "topic": 4,
+  "summary": "A [[recession|recession]] is a fall in [[real-gdp|real GDP]] for two quarters in a row. You'll learn what causes one, who it hurts, and which policies can restart growth.",
+  "goals": [
+    {
+      "text": "Define a recession and spot one in quarterly real GDP data.",
+      "bullets": [
+        "4.5.4-1"
+      ]
+    },
+    {
+      "text": "Explain how falling [[total-demand|total demand]], or fewer or poorer-quality resources, can cause a recession, and show each on a PPC.",
+      "bullets": [
+        "4.5.4-2"
+      ]
+    },
+    {
+      "text": "Explain how a recession affects the government, firms, workers and consumers.",
+      "bullets": [
+        "4.5.4-3"
+      ]
+    },
+    {
+      "text": "Compare the fiscal, monetary and supply-side policies that promote growth, and judge how well each works.",
+      "bullets": [
+        "4.5.5-1"
+      ]
+    },
+    {
+      "text": "Discuss whether a recession harms every firm, saying what the answer depends on.",
+      "bullets": [
+        "4.5.4-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "4.1",
+    "4.4",
+    "4.5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is a recession",
+    "causes of a recession",
+    "effects of a recession",
+    "two quarters of negative growth",
+    "policies to promote economic growth",
+    "how to end a recession"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-real-output",
+      "prompt": "A country's GDP, measured at each year's own prices, rises by 2% in a year. Over the same year the general price level rises by 6%. What has most likely happened to the quantity of goods and services the country produced?",
+      "hint": "Ask how much of the rise in GDP is just higher prices.",
+      "options": [
+        {
+          "text": "it rose by about 2%",
+          "correct": false
+        },
+        {
+          "text": "it fell by about 4%",
+          "correct": true
+        },
+        {
+          "text": "it fell by about 8%",
+          "correct": false
+        },
+        {
+          "text": "it rose by about 4%",
+          "correct": false
+        }
+      ],
+      "explain": "Prices rose by more than the value of output, so the quantity produced fell, by roughly $2 - 6 = -4\\%$. A rise of 2% ignores the price rise; a fall of 8% adds the two figures; a rise of 4% subtracts the wrong way round. Revise it in {{lesson:4.5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it fell by about 4%"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-spending-fall",
+      "prompt": "Which change, on its own, lowers total spending on a country's goods and services?",
+      "hint": "List the groups whose spending is counted, then ask which change takes spending away.",
+      "options": [
+        {
+          "text": "the government spends more on hospitals",
+          "correct": false
+        },
+        {
+          "text": "foreign buyers purchase more of its exports",
+          "correct": false
+        },
+        {
+          "text": "households save a bigger share of their income",
+          "correct": true
+        },
+        {
+          "text": "firms buy more new machinery",
+          "correct": false
+        }
+      ],
+      "explain": "Income that is saved is not spent, so consumer spending falls. Government spending, exports and firms' spending on machinery are all parts of total spending, so each of those raises it. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "households save a bigger share of their income"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-capacity-policy",
+      "prompt": "Which policy aims to raise how much an economy is able to produce, rather than how much people spend?",
+      "hint": "Ask which policy changes the workers or machines themselves.",
+      "options": [
+        {
+          "text": "cutting the rate of interest",
+          "correct": false
+        },
+        {
+          "text": "increasing the money supply",
+          "correct": false
+        },
+        {
+          "text": "giving every household a one-off cash payment",
+          "correct": false
+        },
+        {
+          "text": "subsidising training in engineering skills",
+          "correct": true
+        }
+      ],
+      "explain": "Training makes workers more skilled, so the economy can produce more. A lower interest rate, more money and cash payments all raise spending, not the ability to produce. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "subsidising training in engineering skills"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "definition",
+      "heading": "What a recession is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Taldor's farms, shops and factories produced a little less this spring than last winter. Then they produced less again in the summer. Economists have a name for this."
+        },
+        {
+          "type": "definition",
+          "term": "recession",
+          "statement": "A recession is a fall in real GDP for two or more consecutive quarters (six months or longer).",
+          "plain": "The economy's output shrinks this quarter and shrinks again the next."
+        },
+        {
+          "type": "text",
+          "text": "A quarter is three months. Real GDP measures output at constant prices, so a rise in prices can't hide a fall in output ({{lesson:4.5.1}})."
+        },
+        {
+          "type": "text",
+          "text": "A recession is two quarters in a row of negative [[economic-growth|economic growth]]. Slower growth is not a recession: real GDP rising by 0.1% after rising by 0.8% is still growth."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Quarterly change in real GDP (\\%)} = \\frac{\\text{real GDP this quarter} - \\text{real GDP last quarter}}{\\text{real GDP last quarter}} \\times 100"
+        },
+        {
+          "type": "example",
+          "id": "ex-quarter-change",
+          "question": "The table shows Taldor's real GDP. Calculate the percentage change in real GDP in quarter 4. Give your answer to 1 decimal place. [2]\n\n$\\begin{array}{l|c|c|c|c|c} \\text{Quarter} & 1 & 2 & 3 & 4 & 5 \\\\ \\hline \\text{Real GDP (billion dollars)} & 412.0 & 415.3 & 413.6 & 409.8 & 411.2 \\end{array}$",
+          "steps": [
+            "Quarter 4's change compares quarter 4 with the quarter before it, quarter 3.",
+            "$\\frac{409.8 - 413.6}{413.6} \\times 100 = \\frac{-3.8}{413.6} \\times 100 \\approx -0.9\\%$",
+            "Quarter 3 fell too: $\\frac{413.6 - 415.3}{415.3} \\times 100 \\approx -0.4\\%$. Two quarters in a row of falling real GDP, so Taldor was in a recession by the end of quarter 4.",
+            "In quarter 5 real GDP rises again, so output is growing."
+          ],
+          "answer": "$\\text{Change in real GDP in quarter 4} \\approx -0.9\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(409.8-413.6)/413.6*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-recession-table",
+          "prompt": "The table shows the percentage change in real GDP in each quarter for four countries. Which country is in a recession at the end of quarter 3?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Quarter 1} & \\text{Quarter 2} & \\text{Quarter 3} \\\\ \\hline \\text{Arvel} & +0.8 & +0.3 & +0.1 \\\\ \\text{Brisa} & -0.4 & +0.2 & -0.3 \\\\ \\text{Colm} & +0.5 & -0.2 & -0.6 \\\\ \\text{Dovra} & +1.1 & -1.5 & +0.4 \\end{array}$",
+          "hint": "A minus sign means real GDP fell in that quarter. Test each row against both parts of the definition.",
+          "options": [
+            {
+              "text": "Arvel",
+              "correct": false
+            },
+            {
+              "text": "Brisa",
+              "correct": false
+            },
+            {
+              "text": "Colm",
+              "correct": true
+            },
+            {
+              "text": "Dovra",
+              "correct": false
+            }
+          ],
+          "explain": "Colm's real GDP fell in quarters 2 and 3, two in a row. Dovra had the biggest single fall, but only for one quarter. Brisa fell twice, but not in consecutive quarters. Arvel's growth slowed but stayed positive.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Colm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-falls",
+          "prompt": "Real GDP in Fenmark is 640 billion dollars. It falls by 2.5% in the next quarter and by a further 1.5% in the quarter after. Calculate real GDP after the second fall, in billion dollars, to 1 decimal place.",
+          "hint": "Apply each percentage fall to the quarter just before it.",
+          "answer": {
+            "value": 614.6,
+            "tolerance": 0
+          },
+          "explain": "$640 \\times 0.975 = 624$, then $624 \\times 0.985 = 614.64$, so 614.6 billion dollars. Taking 4% off 640 in one go gives 614.4, but the second fall applies to the smaller figure.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "640*(1-0.025)*(1-0.015)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-quarter",
+          "prompt": "Nardova's real GDP fell by 4% in quarter 3, to 336 billion dollars. Calculate its real GDP in quarter 2, in billion dollars, to 1 decimal place.",
+          "hint": "Ask what percentage of the quarter 2 figure is left after the fall, then work back from it.",
+          "answer": {
+            "value": 350,
+            "tolerance": 0
+          },
+          "explain": "After a 4% fall, 336 is 96% of the quarter 2 figure: $336 \\div 0.96 = 350.0$ billion dollars. Adding 4% back on gives $336 \\times 1.04 = 349.44$, about 349.4, but the 4% was a share of the larger quarter 2 figure, not of 336.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "336/(1-0.04)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes",
+      "heading": "What causes a recession",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In one year, Taldor's households stop spending, a storm floods its ports, and its best engineers move abroad. Each can push real GDP down, in different ways."
+        },
+        {
+          "type": "text",
+          "text": "1. A decrease in total demand. Total demand is total spending on the country's output. If it falls, firms sell less, so they cut output and jobs. Workers and machines sit idle: they become [[unemployed-resources|unemployed resources]]."
+        },
+        {
+          "type": "text",
+          "text": "Total demand can fall because [[consumer-confidence|consumer confidence]] drops, interest rates rise, the government spends less or raises taxes, or a recession abroad cuts exports."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-2-ppc-demand",
+          "alt": "Production possibility curve diagram. Capital goods on the horizontal axis and consumer goods on the vertical axis. One curved PPC bows outwards from the consumer goods axis to the capital goods axis. Point A lies on the PPC. Point B lies inside the PPC, below and to the left of A. An arrow points from A to B.",
+          "caption": "A fall in total demand leaves resources idle: output moves from A on the PPC to B inside it."
+        },
+        {
+          "type": "text",
+          "text": "2. A decrease in the quantity of resources. The economy has fewer [[factors-of-production|factors of production]]: war or a natural disaster destroys buildings and machines, workers emigrate or retire without replacement, or farmland is lost to flooding."
+        },
+        {
+          "type": "text",
+          "text": "3. A decrease in the quality of resources. The resources still exist but produce less: workers' skills fall behind after cuts to training, illness spreads, or machines wear out and are not replaced. [[productivity|Productivity]] falls, so output falls."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-2-ppc-resources",
+          "alt": "Production possibility curve diagram. Capital goods on the horizontal axis and consumer goods on the vertical axis. A curved PPC₁ bows outwards from the consumer goods axis to the capital goods axis. A second curve, PPC₂, drawn dashed, lies closer to the origin along its whole length. An arrow points inwards from PPC₁ to PPC₂.",
+          "caption": "Losing resources, or resources getting worse, shifts the PPC inwards from PPC₁ to PPC₂."
+        },
+        {
+          "type": "text",
+          "text": "To draw them: 1. Label the axes with two goods, such as Capital goods and Consumer goods. 2. Draw a curved PPC and label it. 3. Falling total demand: A on the curve, B inside it, an arrow from A to B. 4. Fewer or worse resources: a second curve, PPC₂, closer to the origin, with an arrow inwards."
+        },
+        {
+          "type": "text",
+          "text": "The difference matters. After a fall in total demand the resources are still there, so output can recover quickly once spending picks up. Lost or damaged resources cut [[productive-capacity|productive capacity]], so they must be replaced first."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-confidence",
+          "question": "Analyse how a fall in consumer confidence can lead to a recession. [6]",
+          "steps": [
+            "Build one chain from households to firms and back, one link per sentence, and end with the definition."
+          ],
+          "answer": "Consumer confidence falls when households expect their incomes or jobs to be at risk. Worried households save more and borrow less, so consumer spending falls. In most countries consumer spending is the largest part of total demand, so total demand falls. Firms sell fewer goods and build up unsold stocks, so they cut output. They need fewer workers, so they cut jobs and hours. Workers who lose income spend even less, so total demand falls again. Firms expect weak sales ahead, so they postpone investment in new machines, which cuts total demand further. If real GDP falls for two consecutive quarters, the economy is in a recession.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "save more, borrow less; consumer spending and total demand fall; firms cut output and jobs; lost income cuts spending again; investment postponed; real GDP falls for two consecutive quarters = recession",
+            "requires": [
+              "save more",
+              "borrow less",
+              "consumer spending falls",
+              "total demand falls",
+              "cut output",
+              [
+                "cut jobs",
+                "fewer workers"
+              ],
+              "investment",
+              "two consecutive quarters"
+            ],
+            "forbids": [
+              "total demand rises",
+              "PPC shifts outwards"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ppc-disaster",
+          "prompt": "Corvia's only large oil field runs dry, and no new oil is found. Which change in the two PPC figures above shows its effect on what Corvia can produce?",
+          "hint": "Ask whether resources have been left idle or have gone.",
+          "options": [
+            {
+              "text": "the movement from A to B",
+              "correct": false
+            },
+            {
+              "text": "the movement from B to A",
+              "correct": false
+            },
+            {
+              "text": "the shift from PPC₁ to PPC₂",
+              "correct": true
+            },
+            {
+              "text": "a shift from PPC₂ to PPC₁",
+              "correct": false
+            }
+          ],
+          "explain": "Oil is a natural resource (land), and it has run out, so productive capacity falls and the PPC shifts inwards. A to B shows a fall in total demand that leaves resources idle but intact. PPC₂ to PPC₁ is the outward direction, which needs more or better resources.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the shift from PPC₁ to PPC₂"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quality-event",
+          "prompt": "Which event would cause a recession by lowering the quality, rather than the quantity, of a country's resources?",
+          "hint": "For each event, ask whether resources are lost, made worse, or left unused.",
+          "options": [
+            {
+              "text": "a dam bursts and destroys two of the country's power stations",
+              "correct": false
+            },
+            {
+              "text": "years of overfarming strip the nutrients from the soil across the farm belt",
+              "correct": true
+            },
+            {
+              "text": "a ban on foreign workers removes a third of the building workforce",
+              "correct": false
+            },
+            {
+              "text": "shoppers cut their spending after house prices fall",
+              "correct": false
+            }
+          ],
+          "explain": "The farmland is still there but each field yields smaller harvests: the quality of land has fallen. The burst dam and the ban remove capital and workers, a fall in quantity. Lower spending by shoppers cuts total demand and leaves resources idle.",
+          "verify": {
+            "kind": "choice",
+            "truth": "years of overfarming strip the nutrients from the soil across the farm belt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "heading": "Who a recession hits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Taldor's recession lasts a year. A family cancels its holiday, a factory worker loses her overtime, a furniture maker shuts a branch, and tax receipts drop."
+        },
+        {
+          "type": "text",
+          "text": "Consumers. Many households have lower incomes, so they buy less and their living standards fall. Shops close, so there is less choice. Worried households save more and put off big purchases. Prices tend to rise more slowly, which helps consumers who keep their jobs."
+        },
+        {
+          "type": "text",
+          "text": "Workers. Firms need fewer workers, so [[cyclical-unemployment|cyclical unemployment]] rises. Others lose overtime or hours. With many people chasing each vacancy, pay rises are smaller. Long spells out of work cost workers their skills."
+        },
+        {
+          "type": "text",
+          "text": "Producers/firms. Lower spending means lower sales, revenue and profit, so firms cut output, postpone investment and may close. Sellers of luxuries and goods that can be put off, such as cars, lose most. Sellers of cheaper substitutes may gain, and all firms find it easier to recruit."
+        },
+        {
+          "type": "text",
+          "text": "The government. Incomes, spending and profits fall, so tax revenue falls. More people claim [[state-benefits|state benefits]], so spending on them rises. The [[government-budget-deficit|budget deficit]] grows, so the government may borrow more or cut other spending, such as on schools. It also misses its aims for growth and employment."
+        },
+        {
+          "type": "text",
+          "text": "Two side effects can help: prices rise more slowly, and households buy fewer imports."
+        },
+        {
+          "type": "example",
+          "id": "ex-budget-recession",
+          "question": "Before a recession, Taldor's government had tax revenue of 96 billion dollars and total spending of 104 billion dollars. In the recession year, tax revenue falls by 7.5% and spending on state benefits rises by 9.4 billion dollars. Other spending is unchanged. Calculate the budget balance in the recession year, in billion dollars. [2]",
+          "steps": [
+            "Budget balance = government revenue − government spending; a negative balance is a deficit.",
+            "New tax revenue: $96 \\times (1 - 0.075) = 88.8$ billion dollars.",
+            "New spending: $104 + 9.4 = 113.4$ billion dollars.",
+            "Balance: $88.8 - 113.4 = -24.6$ billion dollars. The deficit has grown from 8 to 24.6 billion dollars."
+          ],
+          "answer": "$\\text{Budget balance} = -24.6 \\text{ billion dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "96*(1-0.075) - (104+9.4)",
+            "unit": "billion dollars"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deficit-target",
+          "prompt": "The table shows Corvia's government budget. The government wants the deficit in the recession year to be no more than 25 billion dollars. By how much must it cut its other spending, in billion dollars? Give a whole number.\n\n$\\begin{array}{l|c} \\text{Item} & \\text{Billion dollars} \\\\ \\hline \\text{Budget deficit before the recession} & 18 \\\\ \\text{Fall in tax revenue in the recession} & 11 \\\\ \\text{Rise in spending on state benefits in the recession} & 6 \\end{array}$",
+          "hint": "First find the deficit the recession would cause if nothing else changed.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "Both changes widen the deficit: $18 + 11 + 6 = 35$ billion dollars. Bringing it down to 25 needs $35 - 25 = 10$ billion dollars of cuts. Treating the extra benefit spending as revenue gives $18 + 11 - 6 = 23$, so no cut would seem needed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(18+11+6)-25",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-recovery-budget",
+          "prompt": "Corvia's recession ends, and real GDP then grows for four quarters in a row. Tax rates and benefit rules stay the same. What is most likely to happen to its budget?",
+          "hint": "Run the recession chain backwards: what happens to incomes and jobs when output grows?",
+          "options": [
+            {
+              "text": "tax revenue rises and benefit spending rises, so the deficit is unchanged",
+              "correct": false
+            },
+            {
+              "text": "tax revenue falls and benefit spending falls, so the deficit shrinks",
+              "correct": false
+            },
+            {
+              "text": "tax revenue rises and benefit spending falls, so the deficit grows",
+              "correct": false
+            },
+            {
+              "text": "tax revenue rises and benefit spending falls, so the deficit shrinks",
+              "correct": true
+            }
+          ],
+          "explain": "Growth raises incomes, spending and jobs, so more tax is paid and fewer people claim benefits: both shrink the deficit. More revenue and less spending can't make it grow. Benefit spending falls, not rises, as people find work.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tax revenue rises and benefit spending falls, so the deficit shrinks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "policies",
+      "heading": "Policies to promote growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Taldor's recession is over, but growth is slow. Its government wants faster growth for the next ten years. Which tools can it use, and which will work?"
+        },
+        {
+          "type": "text",
+          "text": "[[fiscal-policy|Fiscal policy]] ({{lesson:4.2.3}}). Lower taxes or more government spending. A cut in income tax leaves households more to spend. Spending on hospitals or roads buys output directly. Total demand rises, so firms produce more."
+        },
+        {
+          "type": "text",
+          "text": "[[monetary-policy|Monetary policy]] ({{lesson:4.3}}). A lower [[interest-rate|interest rate]] or a bigger [[money-supply|money supply]] makes borrowing cheaper, so households spend more and firms invest more. A lower exchange rate makes exports cheaper abroad, so foreign buyers purchase more."
+        },
+        {
+          "type": "text",
+          "text": "[[supply-side-policy|Supply-side policy]] ({{lesson:4.4}}). Education and training raise workers' skills. Spending on [[infrastructure|infrastructure]], such as roads, ports and broadband, cuts firms' costs. [[deregulation|Deregulation]] and [[privatisation|privatisation]] ({{lesson:2.10.1}}) bring more competition and efficiency. [[labour-market-reforms|Labour market reforms]] and lower taxes on income and profits give people more reason to work and firms more reason to invest. Each raises productive capacity."
+        },
+        {
+          "type": "text",
+          "text": "Fiscal and monetary policy act on total demand. They help most in a recession: idle resources go back to work, moving the economy from inside its PPC towards the curve. Supply-side policy shifts the PPC outwards, so growth can continue once every resource is in use."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Policy} & \\text{How it raises real GDP} & \\text{Why it may not work} \\\\ \\hline \\text{Lower taxes, more government spending} & \\text{more total demand, quickly} & \\text{bigger budget deficit; extra spending on imports} \\\\ \\text{Lower interest rate, more money supply} & \\text{cheaper borrowing: more spending and investment} & \\text{low confidence; banks unwilling to lend} \\\\ \\text{Lower exchange rate} & \\text{cheaper exports, so more sold abroad} & \\text{dearer imported materials raise firms' costs} \\\\ \\text{Education and training} & \\text{more productive workers} & \\text{takes years; costly} \\\\ \\text{Infrastructure} & \\text{lower transport costs; more capacity} & \\text{slow to build; opportunity cost} \\\\ \\text{Deregulation, privatisation} & \\text{more competition and efficiency} & \\text{safety or service may suffer} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "How effective? Demand-side policies work only while there is [[spare-capacity|spare capacity]]: once firms are near full capacity, extra spending mainly raises prices. They also face time lags."
+        },
+        {
+          "type": "text",
+          "text": "Supply-side policies are slow and cost money now, so they have an opportunity cost. Most governments combine the two: demand-side policy to end a recession, supply-side policy for growth that lasts."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-rate-cut",
+          "question": "Explain two reasons why a cut in the interest rate may not end a recession. [4]",
+          "steps": [
+            "Each reason earns 1 mark for the point and 1 for explaining how it stops total demand rising. Use two different weak links in the chain."
+          ],
+          "answer": "First, consumer confidence may be very low. Households worried about losing their jobs may save rather than borrow, even at a lower rate, so spending and total demand hardly rise.\n\nSecond, there are time lags. Firms take months to plan new investment and arrange loans, so output and jobs may keep falling for a while before the cut has any effect.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low confidence: households save rather than borrow, total demand hardly rises; time lags: investment takes months to plan, output keeps falling meanwhile",
+            "requires": [
+              "confidence",
+              "save rather than borrow",
+              "total demand",
+              "time lags",
+              "months",
+              "investment"
+            ],
+            "forbids": [
+              "borrowing more expensive",
+              "borrowing dearer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quick-policy",
+          "prompt": "Velor is in a recession and its factories have much spare capacity. Which policy is most likely to raise its real GDP within a year?",
+          "hint": "Ask which policy acts on total demand, and in which direction.",
+          "options": [
+            {
+              "text": "a ten-year scheme to train more engineers",
+              "correct": false
+            },
+            {
+              "text": "a rise in income tax to fund future schools",
+              "correct": false
+            },
+            {
+              "text": "a cut in the rate of interest",
+              "correct": true
+            },
+            {
+              "text": "a cut in government spending on new roads",
+              "correct": false
+            }
+          ],
+          "explain": "With spare capacity, spending is what is missing, and cheaper borrowing raises it within months. The training scheme raises capacity, but only over years. A tax rise and a spending cut both lower total demand.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a cut in the rate of interest"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rate-cut-data",
+          "prompt": "Morvia's central bank cut the interest rate a year ago, but real GDP is still falling. Which explanation does the data support best?\n\n$\\begin{array}{l|c|c} & \\text{Year before the cut} & \\text{Year after the cut} \\\\ \\hline \\text{Interest rate (\\%)} & 5.0 & 3.0 \\\\ \\text{Consumer confidence index} & 96 & 103 \\\\ \\text{Bank lending to firms (\\% change)} & -4.0 & -6.5 \\\\ \\text{Investment by firms (\\% change)} & -2.5 & -4.5 \\\\ \\text{Inflation rate (\\%)} & 1.2 & 1.1 \\\\ \\text{Real GDP (\\% change)} & -0.5 & -0.4 \\end{array}$",
+          "hint": "Test each explanation against the row of data it depends on.",
+          "options": [
+            {
+              "text": "households lost confidence, so they saved instead of spending",
+              "correct": false
+            },
+            {
+              "text": "banks lent less to firms, so investment kept falling",
+              "correct": true
+            },
+            {
+              "text": "the cut made borrowing dearer, so firms borrowed less",
+              "correct": false
+            },
+            {
+              "text": "firms had no spare capacity, so prices rose instead of output",
+              "correct": false
+            }
+          ],
+          "explain": "Bank lending to firms fell faster after the cut, and investment fell with it: cheaper loans help only if banks will lend. Confidence rose from 96 to 103, so households did not lose it. A cut makes borrowing cheaper, and inflation fell, so prices did not rise in place of output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "banks lent less to firms, so investment kept falling"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 (d) can ask how a recession affects one group, or whether a growth policy will work. Give the case for, the case against, then a judgement."
+        },
+        {
+          "type": "text",
+          "text": "Arguments that a recession harms a group follow the main chain: less spending, lower sales, lost jobs. Arguments the other way look for who gains: sellers of cheaper goods, firms hiring staff, borrowers if the interest rate is cut."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. How deep and long the recession is. What a firm sells. Whether a person keeps their job. How the government responds. Whether other countries are in recession too."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-firms",
+          "question": "Discuss whether or not a recession will harm every firm in an economy. [8]",
+          "steps": [
+            "Plan: for (lower incomes, less spending on goods that can be put off, lower profit); against (cheaper goods, easier recruitment, rivals close); judgement (what the firm sells, how deep the recession is). Level 3 needs both sides developed and a reasoned judgement."
+          ],
+          "answer": "Case for (analysis). In a recession, many workers lose their jobs or overtime, so household incomes fall. Worried households save more and spend less, especially on goods they can put off, such as cars, furniture and holidays. Firms selling these goods face lower demand, so their revenue and profit fall. They cut output and jobs, and some close. Banks also become wary of lending, so firms find it harder to borrow to invest, which holds back their growth.\n\nCase against (analysis). However, not every firm loses. Households switch to cheaper goods, so discount stores, own-brand food makers and repair shops may sell more. With many people looking for work, all firms can recruit more easily and pay rises are smaller, so wage costs grow more slowly. Weaker rivals may close, so firms that survive win a bigger share of the market. If the central bank cuts the interest rate, firms with loans pay less interest, which helps their profit.\n\nJudgement (evaluation). It depends on what the firm sells and how deep the recession is. Firms selling luxuries or goods that can be put off are most likely to be harmed, while firms selling cheap substitutes may gain. In a short, mild recession most firms survive and some do well, but a long, deep one cuts spending on almost everything. So a recession harms most firms, but not every firm.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: lower incomes, less spending on postponable goods, revenue and profit fall, harder to borrow; against: switch to cheaper goods, easier recruitment, rivals close, lower interest; judgement: depends on what the firm sells and depth of recession",
+            "requires": [
+              "Case for",
+              "lose their jobs",
+              "spend less",
+              "revenue",
+              "profit",
+              "Case against",
+              "cheaper goods",
+              "recruit",
+              "rivals",
+              "Judgement",
+              "depends",
+              "luxuries"
+            ],
+            "forbids": [
+              "every firm gains"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sentence-side",
+          "prompt": "A student is answering: Discuss whether or not a recession will always worsen a government's budget balance. Which sentence from their plan develops the case against?\n\n$\\begin{array}{l|l} \\text{Sentence} & \\text{What it says} \\\\ \\hline \\text{P} & \\text{A recession is very bad news for any government.} \\\\ \\text{Q} & \\text{Fewer people work, so income tax revenue falls while benefit spending rises.} \\\\ \\text{R} & \\text{If the government cuts its total spending by more than tax revenue falls, the balance can improve.} \\\\ \\text{S} & \\text{Every government runs a deficit in every recession.} \\end{array}$",
+          "hint": "Decide which side each sentence supports, then whether it gives a reason.",
+          "options": [
+            {
+              "text": "sentence P",
+              "correct": false
+            },
+            {
+              "text": "sentence Q",
+              "correct": false
+            },
+            {
+              "text": "sentence R",
+              "correct": true
+            },
+            {
+              "text": "sentence S",
+              "correct": false
+            }
+          ],
+          "explain": "R gives a reason the balance need not worsen, so it is the case against. Q is analysis too, but for the case for. P and S are assertions with no chain of reasoning, and S is false.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sentence R"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-privatisation-fact",
+          "prompt": "A student is planning: Discuss whether or not privatising the state railway will promote economic growth. Which fact from the table supports the case against?\n\n$\\begin{array}{l|l} \\text{Fact} & \\text{After privatisation} \\\\ \\hline \\text{W} & \\text{the new owners buy faster trains} \\\\ \\text{X} & \\text{quiet rural lines close, cutting off firms in those towns} \\\\ \\text{Y} & \\text{more trains run on time, so workers lose less time travelling} \\\\ \\text{Z} & \\text{the government spends the sale money on new ports} \\end{array}$",
+          "hint": "For each fact, ask whether it adds to or takes away from what the economy can produce.",
+          "options": [
+            {
+              "text": "fact W",
+              "correct": false
+            },
+            {
+              "text": "fact X",
+              "correct": true
+            },
+            {
+              "text": "fact Y",
+              "correct": false
+            },
+            {
+              "text": "fact Z",
+              "correct": false
+            }
+          ],
+          "explain": "Closing rural lines raises costs for firms in those towns and makes workers less mobile, so capacity can fall. Faster trains, better punctuality and new ports all raise productive capacity, so they support the case for.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fact X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{Quarterly change in real GDP (\\%)} = \\frac{\\text{real GDP this quarter} - \\text{real GDP last quarter}}{\\text{real GDP last quarter}} \\times 100"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recession: real GDP falls for two or more consecutive quarters (six months). Slower but still positive growth is not a recession."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Causes of a recession: a fall in total demand leaves resources idle; a fall in the quantity or quality of resources cuts productive capacity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Consequences: consumers lose income and choice; workers face cyclical unemployment, fewer hours and smaller pay rises; firms lose sales and profit, though sellers of cheap substitutes may gain; the government collects less tax and pays more in benefits, so its budget balance worsens (a bigger deficit or a smaller surplus)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: PPC with two goods on the axes, such as capital goods and consumer goods. A fall in total demand moves the economy from a point on the PPC to a point inside it; lost or worse resources shift the PPC inwards."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Growth policies: fiscal and monetary policy raise total demand and work best when there is spare capacity; supply-side policy raises productive capacity but takes years. Each can fall short through time lags, low confidence, spending on imports or its cost."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling slower growth a recession. Real GDP must actually fall, two quarters in a row; growth that drops from 3% to 1% is still growth.",
+    "Showing a fall in total demand as an inward shift of the PPC. The workers and machines still exist, so draw a movement to a point inside the curve; shift it inwards only when resources are lost or get worse.",
+    "Writing that a recession raises tax revenue or cuts benefit spending. It does the reverse, so the budget balance worsens: a deficit grows or a surplus shrinks.",
+    "Offering training or new universities as a quick way to end a recession caused by falling total demand. They raise capacity over years; a quick recovery needs more spending while resources are idle.",
+    "Stopping an Analyse chain at \"output falls\". Finish it: if real GDP falls for two consecutive quarters, the economy is in a recession."
+  ],
+  "examTips": [
+    "Define recession (2 marks): give both parts, a fall in real GDP and for two consecutive quarters (six months). Missing either part leaves the definition incomplete.",
+    "Explain two causes or consequences (4 marks): 1 mark for each point and 1 for each explanation (June 2024 scheme). The June 2023 scheme read only the first three causes given, so write two clear ones.",
+    "Analyse how something causes a recession (6 marks): the June 2021 scheme gave a mark for each link, right up to falling output over two quarters. Write one link per sentence and end with the definition.",
+    "Discuss a growth policy (8 marks): Level 3 needs both sides developed and a judgement. Short run versus long run, and how much spare capacity there is, make strong \"it depends on\" points."
+  ],
+  "readingMinutes": 29
+}

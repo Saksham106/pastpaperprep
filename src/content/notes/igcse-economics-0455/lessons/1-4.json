@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "1.4",
+  "slug": "production-possibility-curves",
+  "title": "Production possibility curves",
+  "level": "0455",
+  "topic": 1,
+  "summary": "A [[production-possibility-curve|production possibility curve (PPC)]] shows the most an economy can make of two products with the resources and technology it has. Where an economy sits on the diagram tells you whether resources are idle, moving along it shows [[opportunity-cost|opportunity cost]], and a shift shows a change in what the economy can make. You'll draw it, read it, calculate from it and use it in Paper 2 answers.",
+  "goals": [
+    {
+      "text": "Define a PPC, and draw one from a table of output combinations with both axes labelled.",
+      "bullets": [
+        "1.4.1-1",
+        "1.4.1-2"
+      ]
+    },
+    {
+      "text": "Say what a point inside, on or beyond the curve tells you about an economy's resources.",
+      "bullets": [
+        "1.4.2-1"
+      ]
+    },
+    {
+      "text": "Calculate the opportunity cost of a movement along a PPC, and explain why it usually rises.",
+      "bullets": [
+        "1.4.3-1"
+      ]
+    },
+    {
+      "text": "Explain what shifts a PPC outwards or inwards, and analyse what a shift means for economic growth.",
+      "bullets": [
+        "1.4.4-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "production possibility frontier",
+    "PPF",
+    "PPC diagram",
+    "opportunity cost on a PPC",
+    "shift of the PPC",
+    "point inside the PPC"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-oc-field",
+      "prompt": "A town council turns an empty field into a car park. Its next best choice was a children's playground, and its third choice was a weekly market. What is the opportunity cost of the car park?",
+      "hint": "Opportunity cost is one item: find the choice ranked just below the one taken.",
+      "options": [
+        {
+          "text": "the playground",
+          "correct": true
+        },
+        {
+          "text": "the weekly market",
+          "correct": false
+        },
+        {
+          "text": "the playground and the market",
+          "correct": false
+        },
+        {
+          "text": "the money spent on the car park",
+          "correct": false
+        }
+      ],
+      "explain": "Opportunity cost is the next best alternative given up, so it is the playground only. Adding the market counts every alternative, and the money spent is the cost in money, not what was given up. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the playground"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-capital-good",
+      "prompt": "Which of these is [[capital|capital]], as a factor of production?",
+      "hint": "Capital is something made by people and used to make other goods.",
+      "options": [
+        {
+          "text": "a sewing machine in a clothing factory",
+          "correct": true
+        },
+        {
+          "text": "the money a clothing firm keeps in its bank",
+          "correct": false
+        },
+        {
+          "text": "a jacket bought by a shopper to wear",
+          "correct": false
+        },
+        {
+          "text": "the cotton field the cloth comes from",
+          "correct": false
+        }
+      ],
+      "explain": "A sewing machine is man-made and is used to make jackets, so it is capital. Money is not capital in economics: it buys capital. A cotton field is a natural resource, and a jacket bought to wear is used up by the shopper, not used to make anything. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a sewing machine in a clothing factory"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ppc",
+      "heading": "What a PPC shows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A small country has a fixed number of workers, factories and farms. It can make more sewing machines or more jackets, but each worker moved to sewing machines is one fewer making jackets."
+        },
+        {
+          "type": "definition",
+          "term": "production possibility curve (PPC)",
+          "statement": "A curve that shows the maximum combinations of two products an economy can produce with its existing resources and technology.",
+          "plain": "The edge of what a country can make when it uses all its resources."
+        },
+        {
+          "type": "text",
+          "text": "The PPC is a picture of [[scarcity|scarcity]]. Resources are finite, so once they are all in use, making more of one product means making less of the other."
+        },
+        {
+          "type": "text",
+          "text": "Each axis measures the output of one product, or one group of products such as [[capital-good|capital goods]] and [[consumer-goods|consumer goods]]. A PPC does not show prices or what people want to buy."
+        },
+        {
+          "type": "text",
+          "text": "Lumora (an invented country) uses all its resources to make sewing machines and jackets. The table shows six combinations it can make in a year."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Combination} & \\text{Sewing machines (thousands per year)} & \\text{Jackets (millions per year)} \\\\ \\hline \\text{A} & 0 & 50 \\\\ \\text{B} & 10 & 48 \\\\ \\text{C} & 20 & 43 \\\\ \\text{D} & 30 & 35 \\\\ \\text{E} & 40 & 21 \\\\ \\text{F} & 50 & 0 \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "1-4-lumora-ppc",
+          "alt": "Production possibility curve for Lumora. Sewing machines in thousands per year on the horizontal axis, numbered 10 to 50, and jackets in millions per year on the vertical axis, numbered 10 to 50. A curve labelled PPC bows outwards from 50 million jackets on the vertical axis to 50 thousand sewing machines on the horizontal axis, passing through points A at 0 and 50, B at 10 and 48, C at 20 and 43, D at 30 and 35, E at 40 and 21, and F at 50 and 0. Point W, at 20 thousand sewing machines and 28 million jackets, lies inside the curve. Point Z, at 35 thousand sewing machines and 40 million jackets, lies beyond the curve.",
+          "caption": "Lumora's PPC, drawn from the table. Points W and Z are used in the next section."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes with the two products: Sewing machines (thousands per year) along the bottom and Jackets (millions per year) up the side. Never Price and Quantity."
+        },
+        {
+          "type": "text",
+          "text": "2. Plot each combination from the table, A to F."
+        },
+        {
+          "type": "text",
+          "text": "3. Join them with a smooth curve that touches both axes, and label it PPC."
+        },
+        {
+          "type": "text",
+          "text": "4. Mark and label any other points the question names, such as W and Z."
+        },
+        {
+          "type": "text",
+          "text": "Why the curve bows outwards. Resources are not equally good at making both products. The first workers moved to sewing machines are the ones best suited to it, such as mechanics, so few jackets are lost."
+        },
+        {
+          "type": "text",
+          "text": "Later, skilled tailors must move too, and they are much better at jackets than machines. So each extra 10,000 sewing machines costs more jackets than the last, and the curve gets steeper."
+        },
+        {
+          "type": "text",
+          "text": "If every resource were equally good at both products, each extra unit would cost the same amount of the other, and the PPC would be a straight line. Recent mark schemes accept a curve or a straight line, as long as it slopes down and touches both axes."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-ppc",
+          "question": "Define a production possibility curve. [2]",
+          "steps": [
+            "A 2-mark definition needs two parts: what the curve shows (the most that can be made of two products) and the condition (the resources and technology the economy already has).",
+            "Don't describe the diagram instead: a definition is in words."
+          ],
+          "answer": "A production possibility curve shows the maximum combinations of two products that an economy can produce. It assumes the economy uses its existing resources and technology fully.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "maximum combinations of two products; with existing resources and technology",
+            "requires": [
+              "maximum",
+              "combinations",
+              [
+                "two products",
+                "two goods"
+              ],
+              [
+                "existing resources",
+                "resources and technology"
+              ]
+            ],
+            "forbids": [
+              "price",
+              "demand"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-straight-line",
+          "prompt": "Ostera (an invented country) can make these combinations of buses and wheat with all its resources. Ostera's PPC slopes down. How steep is it?\n\n$\\begin{array}{c|c} \\text{Buses (per year)} & \\text{Wheat (thousand tonnes per year)} \\\\ \\hline 0 & 900 \\\\ 100 & 720 \\\\ 200 & 540 \\\\ 300 & 360 \\\\ 400 & 180 \\\\ 500 & 0 \\end{array}$",
+          "hint": "Work out how much wheat each extra 100 buses costs at every step.",
+          "options": [
+            {
+              "text": "equally steep at each output of buses",
+              "correct": true
+            },
+            {
+              "text": "steeper at a higher output of buses",
+              "correct": false
+            },
+            {
+              "text": "flatter at a higher output of buses",
+              "correct": false
+            }
+          ],
+          "explain": "Each extra 100 buses costs 180 thousand tonnes of wheat at every step (900 − 720, 720 − 540, and so on). A constant opportunity cost gives a straight line. A PPC that is steeper at higher outputs, bowed outwards, needs the cost to rise at each step, as it does in Lumora's table.",
+          "verify": {
+            "kind": "choice",
+            "truth": "equally steep at each output of buses"
+          }
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "heading": "Points inside, on and beyond the curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a Lumoran clothing factory, half the staff have been laid off and sewing machines stand idle. Lumora is making fewer jackets than it could."
+        },
+        {
+          "type": "definition",
+          "term": "unemployed resources",
+          "statement": "[[factors-of-production|Factors of production]] that are available for use but are not being used to produce goods and services.",
+          "plain": "Workers without jobs, empty factories and unused [[land|land]]."
+        },
+        {
+          "type": "text",
+          "text": "Inside the curve (point W). The economy has unemployed resources, or it uses some resources inefficiently, for example with out-of-date methods. Output is below what it could make."
+        },
+        {
+          "type": "text",
+          "text": "On the curve (points A to F). All resources are employed and used efficiently. Output is at its maximum, so making more of one product means making less of the other."
+        },
+        {
+          "type": "text",
+          "text": "Beyond the curve (point Z). The combination is unattainable now: there are not enough resources, or good enough technology, to make it. It may become possible later if the PPC shifts outwards."
+        },
+        {
+          "type": "text",
+          "text": "Moving up from W towards the curve is special. Lumora makes more jackets without giving up any sewing machines, because the extra jackets come from idle resources. That move has no opportunity cost."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-inside",
+          "question": "Explain two reasons why a country's output may lie inside its PPC. [4]",
+          "steps": [
+            "Identify a reason (1 mark), then develop it: say what happens to the resource and so to output (1 mark).",
+            "Give a second reason that is a different idea, and develop it the same way."
+          ],
+          "answer": "One reason is unemployment of workers. In a recession, total demand falls, so firms need fewer workers and lay some off; their work is not used, so output is below the maximum. A second reason is inefficient use of resources. Firms may use out-of-date machines or poor methods, so the same workers and capital make less than they could, and the economy produces below its PPC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "unemployment: recession, lower total demand, workers laid off, output below maximum; inefficiency: out-of-date machines or poor methods, less output from same resources",
+            "requires": [
+              "unemployment",
+              [
+                "total demand falls",
+                "lay some off"
+              ],
+              "below the maximum",
+              "inefficient",
+              [
+                "out-of-date",
+                "poor methods"
+              ],
+              "below its PPC"
+            ],
+            "forbids": [
+              "shifts inwards",
+              "shifts to the left",
+              "lack of resources"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plans-unattainable",
+          "prompt": "Lumora's planners suggest four output plans for next year. Use Lumora's PPC table from the first section. Which plan can't be produced with its current resources and technology?\n\n$\\begin{array}{c|c|c} \\text{Plan} & \\text{Sewing machines (thousands)} & \\text{Jackets (millions)} \\\\ \\hline \\text{P} & 10 & 45 \\\\ \\text{Q} & 0 & 50 \\\\ \\text{R} & 40 & 30 \\\\ \\text{S} & 30 & 34 \\end{array}$",
+          "hint": "For each plan, find the most jackets Lumora can make at that number of sewing machines.",
+          "options": [
+            {
+              "text": "plan R",
+              "correct": true
+            },
+            {
+              "text": "plan P",
+              "correct": false
+            },
+            {
+              "text": "plan Q",
+              "correct": false
+            },
+            {
+              "text": "plan S",
+              "correct": false
+            }
+          ],
+          "explain": "At 40,000 sewing machines Lumora can make at most 21 million jackets, so plan R is beyond the PPC. Plan P (45 against 48) and plan S (34 against 35) lie inside it. Plan Q is point A, on the curve. Comparing plan P with row C (43) instead of row B is the slip that makes P look unattainable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plan R"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-w-to-curve",
+          "prompt": "Lumora is at point W in the figure: 20,000 sewing machines and 28 million jackets. Idle clothing factories reopen, and Lumora reaches its PPC while still making 20,000 sewing machines. By how many million jackets does output rise? Give a whole number.",
+          "hint": "Find the combination on the curve with the same number of sewing machines.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "At 20,000 sewing machines the curve is at C, 43 million jackets: 43 − 28 = 15 million more jackets, with no sewing machines given up.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "43 - 28",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "movements",
+      "heading": "Moving along the curve: opportunity cost",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lumora's clothing firms want more sewing machines. Every resource is already in use, so the only way to make more is to move workers and factories out of jacket making."
+        },
+        {
+          "type": "definition",
+          "term": "consumer goods",
+          "statement": "Goods bought by households for their own use, such as food, clothes and phones, rather than to make other goods.",
+          "plain": "Things people buy to use or enjoy themselves."
+        },
+        {
+          "type": "text",
+          "text": "A movement along the PPC means resources move from one product to the other. On the curve, more of one product always has an opportunity cost: the amount of the other product given up."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Opportunity cost of one more unit of X} = \\dfrac{\\text{units of Y given up}}{\\text{extra units of X made}} \\text{ (moving along a PPC; X and Y are the products on the axes)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-oc-machines",
+          "question": "Use Lumora's table. Lumora moves from combination C to combination D. Calculate the opportunity cost of one extra sewing machine, in jackets. [2]",
+          "steps": [
+            "Find the change in each product. Sewing machines rise from 20,000 to 30,000: 10,000 more. Jackets fall from 43 million to 35 million: 8 million fewer.",
+            "Write both in single units, since the axes are in thousands and millions: 8,000,000 jackets and 10,000 sewing machines.",
+            "Opportunity cost of one sewing machine = jackets given up ÷ extra sewing machines $= 8{,}000{,}000 \\div 10{,}000$."
+          ],
+          "answer": "$\\text{Opportunity cost of one sewing machine} = 800 \\text{ jackets}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(43-35)*1000000/((30-20)*1000)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Do the same sum for each step in the table and the cost rises every time. That rising opportunity cost is why the curve gets steeper as Lumora makes more sewing machines."
+        },
+        {
+          "type": "check",
+          "id": "check-oc-tractors",
+          "prompt": "Kestra (an invented country) can make these combinations of tractors and laptops with all its resources. It moves from combination J to combination G. Calculate the opportunity cost of one extra tractor, in laptops. Give a whole number.\n\n$\\begin{array}{c|c|c} \\text{Combination} & \\text{Tractors (per year)} & \\text{Laptops (per year)} \\\\ \\hline \\text{G} & 8{,}000 & 20{,}000 \\\\ \\text{H} & 7{,}000 & 36{,}000 \\\\ \\text{J} & 5{,}000 & 50{,}000 \\end{array}$",
+          "hint": "Find the change in each product between J and G, then divide the amount given up by the extra amount made.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "From J to G, laptops fall from 50,000 to 20,000 (30,000 given up) and tractors rise from 5,000 to 8,000 (3,000 more): 30,000 ÷ 3,000 = 10 laptops. Dividing the other way, 3,000 ÷ 30,000 = 0.1, is the cost of one laptop in tractors. Stopping at H (14,000 ÷ 2,000 = 7) covers only part of the move.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(50000-20000)/(8000-5000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-panels-reverse",
+          "prompt": "In Peloria (an invented country), one stretch of the PPC is a straight line: there, every 1,000 extra solar panels cost 250 tonnes of maize. Peloria moves along this stretch, and its maize output falls by 1,750 tonnes. How many extra solar panels does it make? Give a whole number.",
+          "hint": "Work out how many lots of maize, each the cost of 1,000 panels, have been given up.",
+          "answer": {
+            "value": 7000,
+            "tolerance": 0
+          },
+          "explain": "1,750 ÷ 250 = 7 lots of maize, and each lot pays for 1,000 panels: 7 × 1,000 = 7,000 panels. Stopping at 1,750 ÷ 250 = 7 counts the lots, not the panels.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1750/250*1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sewing machines are capital goods: firms use them to make other goods. Jackets are consumer goods. Choosing more capital goods means fewer consumer goods now, but the extra capital can raise output in later years."
+        },
+        {
+          "type": "check",
+          "id": "check-capital-move",
+          "prompt": "Use Lumora's table. The government moves Lumora from combination B to combination D, so that clothing firms get more sewing machines. Which statement is correct?",
+          "hint": "Find the change in jackets between the two rows, then ask when extra machines can add to output.",
+          "options": [
+            {
+              "text": "it gives up 13 million jackets now, and its PPC may shift outwards later",
+              "correct": true
+            },
+            {
+              "text": "it gives up 13 million jackets now, and its PPC shifts outwards at once",
+              "correct": false
+            },
+            {
+              "text": "it gives up 35 million jackets now, and its PPC may shift outwards later",
+              "correct": false
+            },
+            {
+              "text": "it gives up 8 million jackets now, and its PPC may shift outwards later",
+              "correct": false
+            }
+          ],
+          "explain": "From B to D, jackets fall from 48 to 35 million: 13 million given up. The PPC doesn't move at once, because Lumora is moving along its existing curve. The extra machines can make more in later years. 35 million is D's output, not the change, and 8 million is only the step from C to D.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it gives up 13 million jackets now, and its PPC may shift outwards later"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shifts",
+      "heading": "Shifts of the curve and economic growth",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new college trains thousands of engineers, and young workers arrive from abroad to fill jobs. The country can now make more of everything."
+        },
+        {
+          "type": "definition",
+          "term": "productive capacity",
+          "statement": "The maximum output an economy can produce when it uses all its existing resources and technology.",
+          "plain": "How much a country could make, shown by where its PPC lies."
+        },
+        {
+          "type": "text",
+          "text": "An outward shift (to the right) means productive capacity has risen. It happens when the quantity or quality of factors of production rises, or technology improves."
+        },
+        {
+          "type": "text",
+          "text": "More resources. New farmland or mineral finds add land; immigration or people retiring later add [[labour|labour]]; firms' investment in machines and buildings adds capital; more people starting firms adds enterprise."
+        },
+        {
+          "type": "text",
+          "text": "Better resources. Education and training raise workers' skills, and better healthcare means fewer days lost to illness. New technology lets the same resources make more."
+        },
+        {
+          "type": "text",
+          "text": "An inward shift (to the left) means productive capacity has fallen. A natural disaster or war destroys factories and roads, workers emigrate, the labour force shrinks, or natural resources are used up."
+        },
+        {
+          "type": "figure",
+          "id": "1-4-shift-out",
+          "alt": "Outward shift of a production possibility curve. Capital goods on the horizontal axis and consumer goods on the vertical axis. PPC1 is a curve bowed outwards that touches both axes. PPC2, drawn dashed, lies outside PPC1 along its whole length and also touches both axes. An arrow points outwards from PPC1 to PPC2. Point X lies on PPC1. Point Y lies on PPC2, above and to the right of X, with more capital goods and more consumer goods.",
+          "caption": "An outward shift: more of both products can be made, so Y is now attainable."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes with two products, for example Capital goods and Consumer goods."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw $\\text{PPC}_1$ sloping down and touching both axes."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw $\\text{PPC}_2$ outside $\\text{PPC}_1$ along its whole length, also touching both axes."
+        },
+        {
+          "type": "text",
+          "text": "4. Add an arrow from $\\text{PPC}_1$ to $\\text{PPC}_2$ to show the direction of the shift."
+        },
+        {
+          "type": "text",
+          "text": "Consequences. After an outward shift the economy can make more of both products: Y has more capital goods and more consumer goods than X. Combinations that were unattainable become possible, so scarcity is eased."
+        },
+        {
+          "type": "text",
+          "text": "If the extra resources are used, output rises, so real GDP rises: economic growth. But the shift shows only what the economy could make. If the new resources stay idle, the economy ends up inside its new curve."
+        },
+        {
+          "type": "text",
+          "text": "A fall in unemployment does not shift the PPC. It moves the economy from a point inside towards the curve it already has."
+        },
+        {
+          "type": "text",
+          "text": "A change that helps only one product pivots the PPC. Faster fishing boats move only the fish end of a fish-and-cloth PPC outwards; the most cloth the economy can make stays the same."
+        },
+        {
+          "type": "figure",
+          "id": "1-4-pivot",
+          "alt": "Production possibility curves for Ardena. Computers on the horizontal axis and wheat on the vertical axis. PPC1 is a curve bowed outwards from the wheat axis to the computers axis. PPC2, drawn dashed, starts at the same point on the wheat axis as PPC1 but lies further out everywhere else and meets the computers axis further from the origin. An arrow just above the computers axis points from PPC1 towards PPC2.",
+          "caption": "Ardena (an invented country): the PPC moves from $\\text{PPC}_1$ to $\\text{PPC}_2$."
+        },
+        {
+          "type": "check",
+          "id": "check-pivot-cause",
+          "prompt": "Ardena's PPC moves from PPC₁ to PPC₂, as in the figure above. Which change most likely caused this?",
+          "hint": "Look at which ends of the curve have moved, and which have stayed put.",
+          "options": [
+            {
+              "text": "a new robot designed for computer assembly",
+              "correct": true
+            },
+            {
+              "text": "a larger labour force able to make both goods",
+              "correct": false
+            },
+            {
+              "text": "computer factories hiring unemployed workers",
+              "correct": false
+            },
+            {
+              "text": "a rise in the world price of computers",
+              "correct": false
+            }
+          ],
+          "explain": "Only the computers end has moved out; the most wheat Ardena can grow is unchanged. So the change helps computer making alone, like a robot built for computer assembly. A larger labour force could make more of both, moving both ends. Hiring unemployed workers moves the economy towards its curve, and a price change doesn't change what can be made.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a new robot designed for computer assembly"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-4-shift-in",
+          "alt": "Inward shift of a production possibility curve. Manufactured goods on the horizontal axis and farm products on the vertical axis. PPC1 is a curve bowed outwards that touches both axes. PPC2, drawn dashed, lies inside PPC1 along its whole length and also touches both axes; the gap between them is widest near the farm products axis. Point X lies on PPC1. An arrow points inwards from PPC1 to PPC2.",
+          "caption": "An inward shift, drawn for the example below."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-soil",
+          "question": "Analyse, with the help of a PPC diagram, how soil erosion that lowers the quality of farmland affects an economy. [6]",
+          "steps": [
+            "Draw the diagram first: it carries several of the marks. Label the axes with two products, draw $\\text{PPC}_1$ and $\\text{PPC}_2$ touching both axes, and add an arrow.",
+            "Then write the chain: cause, then what happens to resources, then productive capacity, then output.",
+            "Say what happens to a point on the old curve, and finish with the effect on people."
+          ],
+          "answer": "Diagram: axes labelled Manufactured goods and Farm products; PPC₁ sloping down to both axes; PPC₂ inside PPC₁, also touching both axes; an arrow pointing inwards from PPC₁ to PPC₂. Soil erosion washes away the fertile top layer of the soil, so each hectare of farmland grows fewer crops. Land is a factor of production, so the quality of the economy's resources falls. Productive capacity falls, so the PPC shifts inwards from PPC₁ to PPC₂. The fall is largest at the farm-products end, but factories that use crops such as cotton can make less too. If the economy was producing at point X on PPC₁, that combination is now unattainable, so output and real GDP fall. With fewer goods to meet people's wants, scarcity becomes greater.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "diagram with inward shift; land quality falls, productive capacity falls, PPC shifts inwards; point X unattainable, output and real GDP fall, scarcity greater",
+            "requires": [
+              "Manufactured goods",
+              "Farm products",
+              "arrow",
+              "quality",
+              "Land is a factor of production",
+              "Productive capacity falls",
+              "shifts inwards",
+              "unattainable",
+              "real GDP fall"
+            ],
+            "forbids": [
+              "shifts outwards",
+              "demand"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-grew-no-shift",
+          "prompt": "The table shows four invented countries in 2026 and 2027. Maximum outputs are the most each country could make of one good if all its resources made that good. In which country did output most likely rise without its PPC shifting?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Max food (thousand tonnes)} & \\text{Max cloth (million metres)} & \\text{Unemployment rate (\\%)} \\\\ \\hline \\text{Arvin} & 400 \\to 440 & 900 \\to 990 & 6 \\to 6 \\\\ \\text{Belto} & 520 \\to 520 & 750 \\to 750 & 9 \\to 5 \\\\ \\text{Corra} & 610 \\to 670 & 830 \\to 830 & 7 \\to 7 \\\\ \\text{Dunmo} & 380 \\to 350 & 960 \\to 880 & 4 \\to 3 \\end{array}$",
+          "hint": "First decide whose PPC stayed put, then check whether that country used more of its resources.",
+          "options": [
+            {
+              "text": "Belto",
+              "correct": true
+            },
+            {
+              "text": "Arvin",
+              "correct": false
+            },
+            {
+              "text": "Corra",
+              "correct": false
+            },
+            {
+              "text": "Dunmo",
+              "correct": false
+            }
+          ],
+          "explain": "Belto's maximum outputs didn't change, so its PPC stayed put, but unemployment fell from 9% to 5%: it moved from inside towards its curve. Arvin's PPC shifted outwards and Corra's pivoted out at the food end. Dunmo's shifted inwards.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Belto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 can ask you to discuss what a change will do to a country's PPC, or what a shift means for its economy. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "Arguments that an outward shift raises output. More of both products can be made, and new workers and machines are usually put to use, so real GDP rises."
+        },
+        {
+          "type": "text",
+          "text": "Arguments that it may not. A PPC shows potential, not actual, output: with weak total demand the extra resources stay idle. New skills or machines may take years to use, and a shift may help only one product."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The state of the economy (boom or recession), the time period, whether the new resources fit the jobs firms offer, and which products the change helps."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-shift-output",
+          "question": "Discuss whether or not a country whose PPC shifts outwards will always produce more goods and services. [8]",
+          "steps": [
+            "Plan. For: capacity rises, extra resources are employed, real GDP rises. Against: a PPC shows potential not actual output, weak total demand leaves resources idle, time lags. Judgement: the state of the economy and the time period.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). An outward shift means productive capacity has risen, for example because more workers have joined the labour force or firms have installed new machines. The economy can now make more of both consumer goods and capital goods. If firms employ the extra resources, production moves from a point on PPC₁ to a point on PPC₂. More goods and services are produced, so real GDP rises and households can consume more.\n\nCase against (analysis). A PPC shows what an economy could produce, not what it does produce. If total demand is low, for example in a recession, firms do not need the extra workers or machines. The new resources stay unemployed, so the economy produces at a point inside PPC₂, and output may not rise at all. Some new resources also take time to use: newly trained workers may not find jobs that match their skills, so output rises only after a time lag.\n\nJudgement (evaluation). An outward shift does not always lead to more output. It depends on whether the extra resources are employed, and that depends on the state of the economy: in a boom firms use them quickly, while in a recession they may stay idle. Over a longer period output usually rises, but the shift itself raises only potential output.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: capacity rises, more of both, resources employed, real GDP rises; against: PPC shows potential not actual output, low total demand leaves resources idle inside PPC2, time lag; judgement: depends on employment of resources and state of the economy",
+            "requires": [
+              "Case for (analysis)",
+              "productive capacity",
+              "more of both",
+              "real GDP rises",
+              "Case against (analysis)",
+              "total demand is low",
+              "inside PPC₂",
+              "time lag",
+              "Judgement (evaluation)",
+              "depends on",
+              "state of the economy"
+            ],
+            "forbids": [
+              "always leads to more output"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-against-sentence",
+          "prompt": "A student is answering: Discuss whether or not moving resources from consumer goods to capital goods will benefit a country's households. Which sentence is developed analysis for the case against?",
+          "hint": "Look for a sentence that argues against and links a cause to an effect.",
+          "options": [
+            {
+              "text": "fewer consumer goods are made now, so households can buy fewer clothes and phones this year",
+              "correct": true
+            },
+            {
+              "text": "households will be worse off because consumer goods matter a great deal to them",
+              "correct": false
+            },
+            {
+              "text": "more capital goods are made, so the PPC can shift outwards and households can buy more later",
+              "correct": false
+            },
+            {
+              "text": "capital goods are goods such as machines and tools that firms use to make other goods",
+              "correct": false
+            }
+          ],
+          "explain": "The key links the move along the PPC to a cost for households now. Being worse off because consumer goods matter is a bare claim, with no mechanism. The outward-shift sentence is analysis for the case for, and the last option is a definition only.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fewer consumer goods are made now, so households can buy fewer clothes and phones this year"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-output-growth",
+          "prompt": "Tarvia's data for two years is below. Calculate the percentage rise in its real GDP, to 1 decimal place.\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Productive capacity (index)} & 100 & 104 \\\\ \\text{Real GDP (billion dollars)} & 240 & 246 \\\\ \\text{Unemployment rate (\\%)} & 5.1 & 6.3 \\end{array}$",
+          "hint": "Percentage change = change ÷ original value × 100.",
+          "answer": {
+            "value": 2.5,
+            "tolerance": 0
+          },
+          "explain": "(246 − 240) ÷ 240 × 100 = 2.5%. Capacity grew by 4% but output by only 2.5%, and unemployment rose, so Tarvia moved further inside its new PPC. Dividing by 246 instead of 240 gives 2.4%, the wrong base.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(246-240)/240*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Opportunity cost of one more unit of X} = \\dfrac{\\text{units of Y given up}}{\\text{extra units of X made}} \\text{ (moving along a PPC; X and Y are the products on the axes)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Points. Inside the PPC: unemployed or inefficiently used resources, output below the maximum. On it: all resources employed and used efficiently. Beyond it: unattainable with current resources and technology."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Movement along the PPC: resources move from one product to the other, so more of one has an opportunity cost in the other. Using idle resources to make more of one product, without making less of the other, has no opportunity cost."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Shifts. Outward: more or better land, labour, capital or enterprise, or better technology, raise productive capacity. Inward: fewer or poorer-quality resources, for example after a disaster, war, emigration or soil erosion. A fall in unemployment moves the economy towards its curve; it is not a shift."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: PPC. Axes: the output of two products (for example capital goods and consumer goods), never price. A curve sloping down and touching both axes; for a shift, label PPC₁ and PPC₂ and add an arrow."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a fall in unemployment shifts the PPC outwards. Putting idle resources to work moves the economy from inside towards its existing curve; only more or better resources, or better technology, shift it.",
+    "Labelling the axes Price and Quantity. A PPC's axes show the output of two different products, such as capital goods and consumer goods.",
+    "Saying a point inside the PPC means the economy lacks resources. It has the resources but isn't using them all, or uses them inefficiently.",
+    "Drawing a new curve that stops short of the axes, or with no labels or arrow. Both curves must touch both axes, labelled PPC₁ and PPC₂, with an arrow for the shift.",
+    "Taking the level of the other product as the opportunity cost. It is the amount given up: the change between two points, not the output at the new point."
+  ],
+  "examTips": [
+    "Analyse, using a PPC diagram (6 marks): November 2023 mark schemes gave up to 4 marks for the diagram (labelled axes, original curve, new curve, a shift shown by an arrow or labels) and up to 2 for the written analysis. Curves had to touch both axes, and axes labelled only A and B were not enough.",
+    "Explain what a point shows (4 marks): the June 2023 scheme gave a mark for each point identified and a mark for each explanation, for example a point inside means output is below its potential (1) because resources are unemployed or used inefficiently (1).",
+    "After an outward shift, write that productive capacity rises. The November 2021 scheme gave nothing for \"higher output\" or \"higher GDP\" alone, because that is uncertain."
+  ],
+  "readingMinutes": 31
+}

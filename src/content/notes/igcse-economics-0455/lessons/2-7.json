@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "2.7",
+  "slug": "price-elasticity-of-supply",
+  "title": "Price elasticity of supply",
+  "level": "0455",
+  "topic": 2,
+  "summary": "[[price-elasticity-of-supply|Price elasticity of supply (PES)]] measures how strongly producers change the amount they offer when a product's price changes. You'll calculate it, say what each value means, draw the five kinds of [[supply-curve|supply curve]], and explain why some producers can respond to a price rise within days while others need years.",
+  "goals": [
+    {
+      "text": "Define PES and calculate it from two [[percentage-change|percentage changes]], including working back to a change in [[quantity-supplied|quantity supplied]] or in price.",
+      "bullets": [
+        "2.7.1-1",
+        "2.7.2-1"
+      ]
+    },
+    {
+      "text": "Say what a PES value tells you, from perfectly inelastic to perfectly elastic.",
+      "bullets": [
+        "2.7.2-2"
+      ]
+    },
+    {
+      "text": "Draw and read supply curves with different PES: vertical, horizontal, and straight lines from the origin or from either axis.",
+      "bullets": [
+        "2.7.2-3"
+      ]
+    },
+    {
+      "text": "Explain what makes [[supply|supply]] respond strongly or weakly to price, and discuss when a producer gains from more [[elastic-supply|elastic supply]].",
+      "bullets": [
+        "2.7.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "2.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "PES",
+    "PES formula",
+    "elastic and inelastic supply",
+    "determinants of PES",
+    "perfectly inelastic supply curve",
+    "supply elasticity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pct-change",
+      "prompt": "The price of a kilogram of cashew nuts goes up from 40 dollars to 46 dollars. By what percentage has the price risen?",
+      "hint": "Divide the change by the starting value, then multiply by 100.",
+      "options": [
+        {
+          "text": "a rise of 15%",
+          "correct": true
+        },
+        {
+          "text": "a rise of 6%",
+          "correct": false
+        },
+        {
+          "text": "a rise of 13%",
+          "correct": false
+        },
+        {
+          "text": "a rise of 115%",
+          "correct": false
+        }
+      ],
+      "explain": "The rise is 6 dollars, and 6 ÷ 40 × 100 = 15%. Dividing by the new price, 46, gives about 13%; 6% is the rise in dollars, and 115% is the new price as a share of the old. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a rise of 15%"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-extension-supply",
+      "prompt": "The market price of bicycle helmets rises, and nothing else changes. How do helmet makers respond?",
+      "hint": "Ask whether the change is in the helmets' own price or in another influence on producers.",
+      "options": [
+        {
+          "text": "an extension in supply, a movement up the supply curve",
+          "correct": true
+        },
+        {
+          "text": "an increase in supply, a shift of the supply curve to the right",
+          "correct": false
+        },
+        {
+          "text": "a contraction in supply, a movement down the supply curve",
+          "correct": false
+        },
+        {
+          "text": "an increase in demand, a shift of the demand curve to the right",
+          "correct": false
+        }
+      ],
+      "explain": "A change in the helmets' own price moves makers along the curve: at a higher price they offer more. Only another influence, such as lower costs, shifts the curve. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an extension in supply, a movement up the supply curve"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "What PES measures and how to calculate it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The prices of strawberries and of paper cups both rise by 10%. A cup factory can run an extra shift next week. A strawberry grower can't pick fruit that hasn't grown yet."
+        },
+        {
+          "type": "text",
+          "text": "Both offer more at the higher price, as an upward-sloping supply curve shows. What differs is how much more. That is what PES measures."
+        },
+        {
+          "type": "definition",
+          "term": "price elasticity of supply (PES)",
+          "statement": "A measure of how responsive the quantity supplied of a product is to a change in its own price, found by dividing the percentage change in quantity supplied by the percentage change in price.",
+          "plain": "How strongly producers change the amount they offer when the price changes."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{PES} = \\dfrac{\\%\\text{ change in quantity supplied}}{\\%\\text{ change in price}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Each percentage change is (new value − original value) ÷ original value × 100, as for PED in {{lesson:2.6.1}}. Quantity supplied goes on top and price underneath."
+        },
+        {
+          "type": "text",
+          "text": "A higher price brings an [[extension-in-supply|extension in supply]], and a lower price a contraction. Price and quantity supplied move the same way, so PES is positive (or 0 when quantity supplied can't change). Paper 1 options sometimes write it with a plus sign, such as +1.5."
+        },
+        {
+          "type": "example",
+          "id": "ex-pes-mugs",
+          "question": "A pottery raises the price of its mugs from 16 dollars to 20 dollars. The number of mugs it supplies each week rises from 300 to 396. Calculate the PES for its mugs. [2]",
+          "steps": [
+            "Quantity supplied: $\\dfrac{396 - 300}{300} \\times 100 = +32\\%$.",
+            "Price: $\\dfrac{20 - 16}{16} \\times 100 = +25\\%$.",
+            "Divide quantity by price: $\\text{PES} = \\dfrac{32}{25} = 1.28$.",
+            "Write the formula and both percentages: correct working can earn a mark even if the final value slips."
+          ],
+          "answer": "$\\text{PES} = 1.28$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((396 - 300)/300)/((20 - 16)/16)"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-pes-juice",
+          "question": "The PES for a factory's bottled orange juice is 0.6. It supplies 8,000 bottles a day. The price of the juice rises by 15%. Calculate the new quantity supplied per day, ceteris paribus (other things unchanged). [2]",
+          "steps": [
+            "Rearrange the formula: % change in quantity supplied = PES × % change in price.",
+            "$0.6 \\times 15 = 9\\%$, a rise, because the price rose.",
+            "New quantity: $8000 \\times 1.09 = 8720$ bottles."
+          ],
+          "answer": "$\\text{Quantity supplied} = 8720 \\text{ bottles per day}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "8000*(1 + 0.6*15/100)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pes-pallets-fall",
+          "prompt": "A sawmill cuts the price of its wooden pallets, and it supplies fewer of them. Calculate the PES for its pallets to 2 decimal places.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Price (dollars per pallet)} & 12.50 & 10.00 \\\\ \\text{Pallets supplied per week} & 3{,}000 & 2{,}760 \\end{array}$",
+          "hint": "Find each percentage change from the Before value, keeping its sign, then divide quantity by price.",
+          "options": [
+            {
+              "text": "$0.40$",
+              "correct": true
+            },
+            {
+              "text": "$-0.40$",
+              "correct": false
+            },
+            {
+              "text": "$2.50$",
+              "correct": false
+            },
+            {
+              "text": "$0.35$",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity supplied changes by $\\dfrac{2760 - 3000}{3000} \\times 100 = -8\\%$ and price by $\\dfrac{10.00 - 12.50}{12.50} \\times 100 = -20\\%$. Two falls divide to a positive number: PES $= -8 \\div -20 = 0.40$, inelastic. Writing a minus because both fell gives −0.40; 20 ÷ 8 gives 2.50; using the After values as bases gives 0.35.",
+          "verify": {
+            "kind": "exact",
+            "truth": "((2760 - 3000)/3000)/((10.00 - 12.50)/12.50)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pes-tiles",
+          "prompt": "The price of floor tiles rises from 25 dollars to 30 dollars a box. The quantity supplied rises from 400 to 536 boxes a week. What is the PES for floor tiles?",
+          "hint": "Turn each change into a percentage of its starting value before you divide.",
+          "options": [
+            {
+              "text": "$1.7$",
+              "correct": true
+            },
+            {
+              "text": "$0.59$",
+              "correct": false
+            },
+            {
+              "text": "$27.2$",
+              "correct": false
+            },
+            {
+              "text": "$1.52$",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity supplied rises by 136 ÷ 400 × 100 = 34% and price by 5 ÷ 25 × 100 = 20%, so PES = 34 ÷ 20 = 1.7. 0.59 divides price by quantity; 27.2 divides 136 boxes by 5 dollars; 1.52 uses the new values, 536 and 30, as the bases.",
+          "verify": {
+            "kind": "exact",
+            "truth": "((536 - 400)/400)/((30 - 25)/25)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pes-rolls-target",
+          "prompt": "The PES for bread rolls in a town is 1.5. By what percentage must the price of rolls rise for bakers to supply 12% more rolls, ceteris paribus? Give a whole number.",
+          "hint": "Rearrange the PES formula so that the change in price is on its own.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "% change in price = % change in quantity supplied ÷ PES = 12 ÷ 1.5 = 8%. Multiplying instead, 12 × 1.5, gives 18%, which would bring far more than 12% extra rolls.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12/1.5",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "heading": "What the PES value tells you, and how to draw it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A concert hall can't sell a 901st seat for tonight's show, however high the price. A pen wholesaler can send out as many boxes as shops order."
+        },
+        {
+          "type": "text",
+          "text": "The table shows what happens to quantity supplied after a 10% price rise for each type of supply."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l} \\text{PES} & \\text{Name} & \\text{Quantity supplied after a 10\\% price rise} \\\\ \\hline 0 & \\text{perfectly inelastic} & \\text{no change} \\\\ \\text{between 0 and 1} & \\text{inelastic} & \\text{rises by less than 10\\%} \\\\ 1 & \\text{unitary} & \\text{rises by exactly 10\\%} \\\\ \\text{greater than 1} & \\text{elastic} & \\text{rises by more than 10\\%} \\\\ \\text{infinite} & \\text{perfectly elastic} & \\text{no limit: any amount at the one price} \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "elastic supply",
+          "statement": "Supply where quantity supplied changes by a larger percentage than the price does, so PES is greater than 1.",
+          "plain": "Producers can respond strongly to a price change."
+        },
+        {
+          "type": "definition",
+          "term": "inelastic supply",
+          "statement": "Supply where quantity supplied changes by a smaller percentage than the price does, so PES is between 0 and 1.",
+          "plain": "Producers respond to a price change, but only a little."
+        },
+        {
+          "type": "definition",
+          "term": "unitary elastic supply",
+          "statement": "Supply where quantity supplied changes by the same percentage as price, so PES = 1.",
+          "plain": "A 10% price rise brings exactly 10% more on offer."
+        },
+        {
+          "type": "check",
+          "id": "check-pes-which-elastic",
+          "prompt": "The table shows how four products responded to a price rise. Which product has elastic supply?\n\n$\\begin{array}{l|c|c} \\text{Product} & \\text{Change in price} & \\text{Change in quantity supplied} \\\\ \\hline \\text{Bricks} & +10\\% & +7\\% \\\\ \\text{Notebooks} & +4\\% & +6\\% \\\\ \\text{Rice} & +20\\% & +20\\% \\\\ \\text{Paint brushes} & +30\\% & +12\\% \\end{array}$",
+          "hint": "Work out PES for each product before comparing them.",
+          "options": [
+            {
+              "text": "notebooks",
+              "correct": true
+            },
+            {
+              "text": "rice",
+              "correct": false
+            },
+            {
+              "text": "bricks",
+              "correct": false
+            },
+            {
+              "text": "paint brushes",
+              "correct": false
+            }
+          ],
+          "explain": "Notebooks: 6 ÷ 4 = 1.5, greater than 1, so elastic. Rice has the biggest rise in quantity, but 20 ÷ 20 = 1 is unitary. Bricks (0.7) and paint brushes (0.4) are inelastic: elasticity compares percentages, not the size of one change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "notebooks"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-7-straight-lines",
+          "alt": "Three straight upward-sloping supply curves through one shared point. Price on the vertical axis, quantity on the horizontal axis. All three pass through price P1 and quantity Q1, marked with dotted lines to both axes. S unitary starts at the origin. S elastic starts on the price axis above the origin and is the flattest of the three at the shared point. S inelastic starts on the quantity axis to the right of the origin and is the steepest at the shared point.",
+          "caption": "Where a straight supply line starts tells you its PES: the origin gives 1, the price axis more than 1, the quantity axis less than 1."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Price up the side and Quantity along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. Unitary: draw a straight line up from the origin, at any slope, and label it S."
+        },
+        {
+          "type": "text",
+          "text": "3. Elastic: draw a straight line that starts on the price axis, above the origin."
+        },
+        {
+          "type": "text",
+          "text": "4. Inelastic: draw a straight line that starts on the quantity axis, to the right of the origin."
+        },
+        {
+          "type": "text",
+          "text": "5. Label each line, and mark any price and quantity you use with dotted lines to both axes."
+        },
+        {
+          "type": "text",
+          "text": "A desk-lamp maker's weekly supply schedule is below. Plotted, it is a straight line that meets the price axis at 20 dollars: below that price, the maker supplies none."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} \\text{Price (dollars)} & 35 & 40 & 45 & 50 \\\\ \\hline \\text{Lamps supplied per week} & 90 & 120 & 150 & 180 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-pes-lamps",
+          "question": "Using the desk-lamp schedule, calculate the PES when the price rises from 40 dollars to 45 dollars. [2]",
+          "steps": [
+            "Quantity supplied: $\\dfrac{150 - 120}{120} \\times 100 = +25\\%$.",
+            "Price: $\\dfrac{45 - 40}{40} \\times 100 = +12.5\\%$.",
+            "$\\text{PES} = \\dfrac{25}{12.5} = 2$, greater than 1, so supply is elastic, as a line from the price axis should be."
+          ],
+          "answer": "$\\text{PES} = 2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((150 - 120)/120)/((45 - 40)/40)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Higher up, from 45 to 50 dollars, PES is about 1.8 (20% ÷ 11.1%): it falls towards 1 but stays above it."
+        },
+        {
+          "type": "text",
+          "text": "The rule for straight, upward-sloping supply lines. From the origin, PES = 1 at every point, whatever the slope. From the price axis, PES is greater than 1 everywhere. From the quantity axis, PES is less than 1 everywhere."
+        },
+        {
+          "type": "text",
+          "text": "Why the origin gives exactly 1. On a line through the origin, quantity is always the same multiple of price. At 12 units per dollar, 5 dollars brings 60 units and 7 dollars brings 84: both rise by 40%."
+        },
+        {
+          "type": "mistake",
+          "text": "Judging PES by steepness alone. A steep line through the origin and a shallow one both have PES = 1. Compare slopes only where lines share a point, as in the figure."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-jam-supply",
+          "alt": "Straight-line supply curve S for jars of jam. Price in dollars per jar on the vertical axis, marked at 4 and 6. Quantity of jars per week on the horizontal axis, marked at 80, 200 and 260. S starts on the quantity axis at 80 jars and slopes upwards to the right. Two points are marked on S with dotted lines to both axes: A at 4 dollars and 200 jars, and B at 6 dollars and 260 jars.",
+          "caption": "A jam maker's supply curve."
+        },
+        {
+          "type": "check",
+          "id": "check-pes-jam-figure",
+          "prompt": "Using the jam figure, calculate the PES when the price rises from A to B. Give it to 2 decimal places.",
+          "hint": "Read the price and quantity at A and at B, then find both percentage changes from A.",
+          "answer": {
+            "value": 0.6,
+            "tolerance": 0
+          },
+          "explain": "Quantity supplied rises by (260 − 200) ÷ 200 × 100 = 30% and price by (6 − 4) ÷ 4 × 100 = 50%, so PES = 30 ÷ 50 = 0.60: inelastic, as a line from the quantity axis should be. Dividing price by quantity gives 1.67.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((260 - 200)/200)/((6 - 4)/4)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pes-fans-origin",
+          "prompt": "A fan maker's supply curve is a straight line through the origin. At 8 dollars a fan it supplies 240 fans a week. The price rises to 10 dollars. How many fans a week will it supply? Give a whole number.",
+          "hint": "Decide the PES of this line first, then find the percentage change in price.",
+          "answer": {
+            "value": 300,
+            "tolerance": 0
+          },
+          "explain": "A straight line through the origin has PES = 1, so quantity supplied rises by the same percentage as price. Price rises by 2 ÷ 8 × 100 = 25%, so 240 × 1.25 = 300 fans. Taking the rise as 2 ÷ 10, or 20%, gives 288.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "240*(1 + (10 - 8)/8)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "definition",
+          "term": "perfectly inelastic supply",
+          "statement": "Supply where quantity supplied does not change at all when price changes, so PES = 0.",
+          "plain": "The amount on offer is fixed, like the seats in the hall for one concert."
+        },
+        {
+          "type": "definition",
+          "term": "perfectly elastic supply",
+          "statement": "Supply where producers will offer any quantity at one price but none at a lower price, so PES is infinite.",
+          "plain": "Producers will sell as much as buyers want at the going price."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-perfect",
+          "alt": "Two supply curves for two different products on one set of axes. Price on the vertical axis, quantity on the horizontal axis. A vertical line at quantity Q1 is labelled S perfectly inelastic: quantity supplied stays at Q1 whatever the price. A horizontal line at price P1 is labelled S perfectly elastic: producers offer any quantity at P1 and none at a lower price.",
+          "caption": "Vertical: PES = 0. Horizontal: PES is infinite."
+        },
+        {
+          "type": "text",
+          "text": "Draw perfectly inelastic supply as a vertical line at the fixed quantity, $Q_1$. Draw perfectly elastic supply as a horizontal line at the one price, $P_1$. Label each S and name its type."
+        }
+      ]
+    },
+    {
+      "id": "influences",
+      "heading": "What makes supply elastic or inelastic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone-case factory with machines standing idle can double its output within a week. A mango grower can't pick more mangoes until the next harvest."
+        },
+        {
+          "type": "definition",
+          "term": "spare capacity",
+          "statement": "Resources such as machines, buildings or workers that a firm has but is not fully using, so it could raise output without buying new ones.",
+          "plain": "Room to make more with what you already have."
+        },
+        {
+          "type": "text",
+          "text": "Supply is elastic when producers can raise output quickly and cheaply. Each influence below is about how easy that is."
+        },
+        {
+          "type": "text",
+          "text": "Spare capacity. A firm with idle machines, or workers who could do overtime, can raise output fast, so its supply is elastic. A firm already producing as much as it can must first buy machines or hire workers, so its supply is inelastic."
+        },
+        {
+          "type": "text",
+          "text": "Stocks. Unsold finished goods in a warehouse can go on sale as soon as the price rises, so large stocks make supply elastic. With no stocks, the firm has to make more first."
+        },
+        {
+          "type": "text",
+          "text": "Storage. Goods that keep, such as tinned food or dried rice, can be held back when the price is low and sold when it rises. Perishable goods, such as fresh milk or bread, must be sold within days at whatever price is offered, so their supply is inelastic."
+        },
+        {
+          "type": "text",
+          "text": "Production time. Products made in minutes or hours can respond quickly. Crops that take months to grow, or aircraft that take years to build, can't, so their supply is inelastic in the short run. Crops also depend on the weather."
+        },
+        {
+          "type": "text",
+          "text": "Cost of changing output. If extra output needs costly overtime pay or new machines, firms raise it only a little when the price rises, so supply is less elastic."
+        },
+        {
+          "type": "text",
+          "text": "Mobility of factors. If workers and machines can switch easily from making one product to another, a firm can move them to the product whose price has risen, so its supply is more elastic."
+        },
+        {
+          "type": "text",
+          "text": "Time period. Given longer, firms can buy machines, train workers and build factories, and new firms can join the market. So supply is usually more elastic in the long run than in the short run."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-cases-flowers",
+          "question": "Explain two reasons why a phone-case factory's supply is likely to be more price-elastic than a cut-flower grower's. [4]",
+          "steps": [
+            "Plan: two different influences, each named (1 mark) and then developed into what it does to quantity supplied (1 mark).",
+            "Keep buyers out of it: PES is about how producers respond."
+          ],
+          "answer": "Production time. A phone case can be made in minutes on machines the factory already has, so after a price rise it can raise output within days. Flowers take months to grow, so the grower can't offer many more until the next crop. The factory's quantity supplied therefore rises by a larger percentage than the grower's.\n\nStorage. Phone cases don't go off, so the factory can keep a stock of finished cases and release them as soon as the price rises. Cut flowers wilt within days, so the grower can't build up stocks and must sell each day's flowers at whatever price is offered. This makes the grower's supply more price-inelastic.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "production time: cases made in minutes, flowers take months to grow, factory's quantity supplied rises by a larger percentage; storage: cases don't go off so stocks can be released, flowers wilt so no stocks",
+            "requires": [
+              "minutes",
+              "months to grow",
+              "larger percentage",
+              "stock",
+              "release",
+              [
+                "wilt",
+                "perishable"
+              ]
+            ],
+            "forbids": [
+              "substitutes",
+              "necessity",
+              "demand"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-less-elastic-tables",
+          "prompt": "Which change would make a furniture maker's supply of tables less price-elastic?",
+          "hint": "For each change, ask whether the maker could now offer more tables quickly after a price rise.",
+          "options": [
+            {
+              "text": "it has sold off its store of finished tables",
+              "correct": true
+            },
+            {
+              "text": "it has two machines standing idle most days",
+              "correct": false
+            },
+            {
+              "text": "it trains its workers to make both chairs and tables",
+              "correct": false
+            },
+            {
+              "text": "it buys machines that make a table in half the time",
+              "correct": false
+            }
+          ],
+          "explain": "With no finished tables in store, the maker must build every extra table first, so supply responds less. Idle machines are spare capacity, which makes supply more elastic, not less. Workers who can switch to tables (mobile factors) and faster machines also let output rise sooner.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it has sold off its store of finished tables"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A lakeside campsite has a fixed number of pitches. In a national holiday week, far more families want to camp."
+        },
+        {
+          "type": "figure",
+          "id": "2-7-pitches",
+          "alt": "Campsite pitches in a holiday week. Price of a pitch in dollars per night on the vertical axis, number of pitches per night on the horizontal axis. Supply S is a vertical line at Q1, the campsite's fixed number of pitches. Demand D1 slopes down and crosses S at price P1. Demand D2 lies to the right of D1, with an arrow from D1 to D2, and crosses S at the higher price P2. Dotted lines run from both crossing points to the price axis and from S down to Q1 on the quantity axis.",
+          "caption": "With perfectly inelastic supply, a rise in demand changes only the price."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Price (dollars per night) up the side and Pitches per night along the bottom. Draw S as a vertical line at the number of pitches, $Q_1$."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw $D_1$ sloping down through S, and mark $P_1$ with a dotted line to the price axis."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw $D_2$ to the right of $D_1$, with an arrow for the shift, and mark the new price $P_2$. Quantity stays at $Q_1$."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-pitches",
+          "question": "Analyse, with the help of a diagram, why the price of a pitch at a lakeside campsite rises sharply during a national holiday week. [6]",
+          "steps": [
+            "Draw the campsite figure, then write one link per sentence: why supply is fixed, the shift in demand, the shortage, and the price rise.",
+            "End with the contrast: what would happen if supply were elastic."
+          ],
+          "answer": "The campsite has a fixed number of pitches and can't create more for one week, because it would need more land. So its supply is perfectly inelastic: PES is 0 and the supply curve S is vertical at Q₁. In the holiday week many more families want to camp, so demand increases and the demand curve shifts to the right, from D₁ to D₂. At the old price P₁ more pitches are now wanted than exist, so there is a shortage. Families compete for the pitches, so the price rises from P₁ to P₂ until the shortage is gone. Because quantity supplied can't extend, the number of pitches let stays at Q₁ and the whole change falls on price. If the campsite could add pitches easily, supply would be elastic and the price would rise by much less.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fixed pitches: perfectly inelastic, vertical S; demand increases D1 to D2; shortage at P1; price rises to P2; quantity stays at Q1; elastic supply would mean a smaller price rise",
+            "requires": [
+              "perfectly inelastic",
+              "vertical",
+              "demand increases",
+              "shortage",
+              "price rises",
+              "stays at",
+              "rise by much less"
+            ],
+            "forbids": [
+              "supply increases",
+              "extension in supply",
+              "decrease in demand"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paint-months",
+          "prompt": "A paint factory's figures for four months are below. In which month is its supply of paint likely to be least price-elastic?\n\n$\\begin{array}{l|c|c|c} \\text{Month} & \\text{Output (tins)} & \\text{Most it can make (tins)} & \\text{Unsold tins in store} \\\\ \\hline \\text{January} & 8{,}000 & 10{,}000 & 3{,}000 \\\\ \\text{April} & 9{,}500 & 10{,}000 & 4{,}000 \\\\ \\text{July} & 10{,}000 & 10{,}000 & 500 \\\\ \\text{October} & 10{,}000 & 10{,}000 & 6{,}000 \\end{array}$",
+          "hint": "Check two things for each month: room to make more, and tins ready to sell.",
+          "options": [
+            {
+              "text": "July",
+              "correct": true
+            },
+            {
+              "text": "October",
+              "correct": false
+            },
+            {
+              "text": "January",
+              "correct": false
+            },
+            {
+              "text": "April",
+              "correct": false
+            }
+          ],
+          "explain": "In July the factory has no spare capacity and only 500 tins in store, so it can hardly raise sales after a price rise. October is also at full capacity, but its 6,000 stored tins can go on sale at once. January has 2,000 tins of spare capacity and 3,000 in store.",
+          "verify": {
+            "kind": "choice",
+            "truth": "July"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask you to weigh up PES: for example, whether a producer gains from making its supply more elastic. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "For. With more elastic supply, a producer can sell more when the price is high, so revenue rises and less output is wasted. Buyers gain too: when demand rises, the price rises less and more is sold."
+        },
+        {
+          "type": "text",
+          "text": "Against. Spare machines, extra staff and storage all cost money, and that money has an opportunity cost. Stored goods can lose quality. If the price rarely changes, the extra flexibility earns little."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. How large and how frequent the price changes are. The extra cost compared with the extra revenue. How long the product keeps. Whether rivals do the same, which makes price rises smaller for everyone."
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-plumbers",
+          "prompt": "A student discusses whether a government should pay for more training places for plumbers, to make the supply of plumbing more elastic. Which sentence is developed analysis for the case against?",
+          "hint": "Find the sentence that argues against the policy and links a cause to an effect.",
+          "options": [
+            {
+              "text": "Training takes about two years, so plumbers' fees stay high until the new plumbers qualify.",
+              "correct": true
+            },
+            {
+              "text": "More trained plumbers make supply more elastic, so fees rise less when demand for plumbing rises.",
+              "correct": false
+            },
+            {
+              "text": "Paying for training places for plumbers would be a waste of the government's money.",
+              "correct": false
+            },
+            {
+              "text": "Higher fees shift the supply curve of plumbing to the right, so more plumbers start work.",
+              "correct": false
+            }
+          ],
+          "explain": "The training delay is a reason against, and it is linked to its effect on fees. The elastic-supply sentence is analysis for the policy. The waste sentence is an assertion with no reason. A higher fee causes an extension in supply along the curve, not a shift.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Training takes about two years, so plumbers' fees stay high until the new plumbers qualify."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-bike-hire",
+          "prompt": "A bike-hire shop, whose own bikes are all hired every day, could rent extra bikes for a 4-day sports event. It expects every extra bike to be hired every day. Calculate the change in its earnings (extra revenue minus extra costs) from renting them, in dollars, as a whole number. Use a minus sign for a fall.\n\n$\\begin{array}{l|r} \\text{Usual hire price per bike per day} & 20 \\text{ dollars} \\\\ \\text{Hire price per bike per day during the event} & 26 \\text{ dollars} \\\\ \\text{Extra bikes it can rent for the 4 days} & 30 \\\\ \\text{Rent for the 30 extra bikes} & 3{,}000 \\text{ dollars} \\\\ \\text{Cleaning and repairs per extra hire} & 3 \\text{ dollars} \\end{array}$",
+          "hint": "Count the extra hires over the 4 days, then work out the extra revenue and every extra cost.",
+          "answer": {
+            "value": -240,
+            "tolerance": 0
+          },
+          "explain": "Extra hires: 30 × 4 = 120. Extra revenue: 120 × 26 = 3,120 dollars. Extra costs: 3,000 + 120 × 3 = 3,360 dollars. Change: 3,120 − 3,360 = −240 dollars, so renting loses money. Leaving out the cleaning cost gives +120; using the usual price, 20 dollars, gives −960.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30*4*26 - (3000 + 30*4*3)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-cold-store",
+          "question": "Discuss whether or not an apple grower should build a cold store so that she can make her supply of apples more price-elastic. [8]",
+          "steps": [
+            "Plan. For: sell when prices are high, more revenue, less waste. Against: building and running costs, opportunity cost, loss of quality, rivals doing the same. Judgement: the conditions.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Without a store, the grower must sell her apples within a few weeks of picking, whatever the price, so her supply is price-inelastic. With a cold store she can keep apples for months. When the price rises later in the year, she can take apples out of store, so her quantity supplied rises by a larger percentage than the price. She sells more of her crop at high prices and less at low ones, so her revenue rises. Less fruit rots, so less of her output is wasted.\n\nCase against (analysis). A cold store is expensive to build, and it uses electricity all year. The money has an opportunity cost: it could have bought new trees or machinery instead. Stored apples slowly lose quality, so they may sell for less than fresh ones. If many growers build stores, more apples reach the market when prices are high, so prices rise less and each grower gains less.\n\nJudgement (evaluation). It depends on how much apple prices rise between harvest and later in the year. If the rise is large and regular, the extra revenue is likely to cover the store's costs, so she should build it. If prices are fairly steady, or her farm is small, renting space in a shared store may be better. It also depends on how long her apple varieties keep.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: store lets her sell later when prices are high, quantity supplied rises by a larger percentage, revenue rises, less waste; against: cost and opportunity cost, quality loss, rivals' stores shrink price rises; judgement: depends on size and regularity of price rises, farm size, how long apples keep",
+            "requires": [
+              "Case for (analysis)",
+              "price-inelastic",
+              "larger percentage",
+              "revenue rises",
+              "Case against (analysis)",
+              "opportunity cost",
+              "lose quality",
+              "prices rise less",
+              "Judgement (evaluation)",
+              "depends on"
+            ],
+            "forbids": [
+              "supply curve shifts",
+              "increase in supply",
+              "demand increases"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{PES (price elasticity of supply)} = \\dfrac{\\%\\text{ change in quantity supplied}}{\\%\\text{ change in the product's price}} \\quad (\\text{positive when the supply curve slopes upwards})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "PES: 0 is perfectly inelastic; between 0 and 1 inelastic; exactly 1 unitary; greater than 1 elastic; infinite perfectly elastic."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: price on the vertical axis, quantity on the horizontal. Perfectly inelastic supply is a vertical line, perfectly elastic a horizontal line. A straight upward-sloping supply line from the origin has PES = 1 at any slope; one from the price axis is elastic; one from the quantity axis is inelastic."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Supply is more elastic with spare capacity, large stocks, goods that store well, short production times, low costs of raising output, mobile factors of production, and a longer time period."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting price on top. PES is the % change in quantity supplied ÷ the % change in price.",
+    "Dividing a change in units by a change in dollars. Turn both changes into percentages of their starting values first.",
+    "Giving PED influences in a PES answer. Substitutes and share of income are about buyers; PES depends on producers: spare capacity, stocks, storage, production time and the time period.",
+    "Naming an influence without the link. \"It has stocks\" needs its effect: the firm can sell them as soon as the price rises, so quantity supplied rises by a larger percentage than price."
+  ],
+  "examTips": [
+    "Define PES (2 marks): the responsiveness of quantity supplied (1) to a change in price (1). For \"Define elastic supply\", the November 2023 mark scheme gave one mark for just \"PES > 1\" and two for the percentage comparison.",
+    "Calculate PES: write the formula and both percentage changes. A November 2019 mark scheme gave a working mark for the two percentages alone.",
+    "Identify two influences (2 marks): a short phrase each, such as \"level of stocks\" or \"production time\", as in the November 2021 mark scheme.",
+    "Explain or Analyse influences: name the influence, say what it lets producers do, then which way it pushes PES. The March 2024 mark scheme on ships said to ignore comments on PED."
+  ],
+  "readingMinutes": 31
+}

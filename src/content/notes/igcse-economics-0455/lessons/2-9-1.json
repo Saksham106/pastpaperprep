@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "2.9.1",
+  "slug": "market-failure-externalities",
+  "title": "Market failure: private, external and social costs and benefits",
+  "level": "0455",
+  "topic": 2,
+  "summary": "[[market-failure|Market failure]] happens when the [[price-mechanism|price mechanism]] gets the quantity of a product wrong for society. Buyers and sellers count only their own costs and benefits, so harm or gains that spill onto other people are left out. Goods with [[external-costs|external costs]] end up over-consumed, and goods with [[external-benefits|external benefits]] under-consumed.",
+  "goals": [
+    {
+      "text": "Define market failure and tell it apart from the price mechanism working normally.",
+      "bullets": [
+        "2.9.1-1"
+      ]
+    },
+    {
+      "text": "Define private, external and [[social-costs|social costs]] and benefits, and calculate a social cost or an external benefit from data.",
+      "bullets": [
+        "2.9.2-1"
+      ]
+    },
+    {
+      "text": "Explain how costs and benefits that fall on third parties cause market failure.",
+      "bullets": [
+        "2.9.3-1"
+      ]
+    },
+    {
+      "text": "Show why too much of a good with external costs is consumed, and too little of one with external benefits, so resources are misallocated.",
+      "bullets": [
+        "2.9.4-1"
+      ]
+    },
+    {
+      "text": "Discuss whether people affected by an activity gain or lose, and judge what the answer depends on.",
+      "bullets": [
+        "2.9.3-1",
+        "2.9.4-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.4",
+    "2.8"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "externalities",
+    "negative externality",
+    "positive externality",
+    "spillover costs and benefits",
+    "social cost and private cost",
+    "third party effects"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-price-signal",
+      "prompt": "More people switch from cow's milk to oat milk, and nothing else changes. In a market economy, what happens to oat milk?",
+      "hint": "Think about what a change in demand does to the price, then how producers respond to that price.",
+      "options": [
+        {
+          "text": "its price rises, and firms move more resources into making it",
+          "correct": true
+        },
+        {
+          "text": "its price falls, and firms move resources out of making it",
+          "correct": false
+        },
+        {
+          "text": "its price rises, but firms keep making the same amount",
+          "correct": false
+        },
+        {
+          "text": "the government tells farms to grow more oats for it",
+          "correct": false
+        }
+      ],
+      "explain": "Higher demand pushes the price up. The higher price signals that buyers want more, and the chance of more profit draws land, labour and capital into oat milk. No government order is needed. Revise it in {{lesson:2.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its price rises, and firms move more resources into making it"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-market-economy",
+      "prompt": "In Corvana (an invented country), most land and firms are privately owned. Prices set by buyers and sellers decide what is produced, and the government hardly takes part. Which type of economy is this?",
+      "hint": "Ask who owns the resources and who decides what is made.",
+      "options": [
+        {
+          "text": "a market economy",
+          "correct": true
+        },
+        {
+          "text": "a mixed economy",
+          "correct": false
+        },
+        {
+          "text": "a planned economy",
+          "correct": false
+        }
+      ],
+      "explain": "Private ownership with prices deciding what is made is a market economy. A mixed economy also has a large public sector, and in a planned economy the government decides. Revise it in {{lesson:2.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a market economy"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what",
+      "heading": "What market failure is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pig farm sells pork at a price that covers its feed, wages and vet bills. The smell drifts over the nearby village, and nobody pays the villagers anything for it."
+        },
+        {
+          "type": "definition",
+          "term": "market failure",
+          "statement": "When the price mechanism does not allocate resources efficiently, so too much or too little of a product is made or consumed compared with the amount that is best for society.",
+          "plain": "Left to itself, the market gets the quantity wrong."
+        },
+        {
+          "type": "text",
+          "text": "In a [[market-economic-system|market economic system]], the price mechanism decides the [[resource-allocation|allocation of resources]]. Prices signal what buyers want, and firms move resources towards what earns a profit. Often this works well, as {{lesson:2.8}} shows."
+        },
+        {
+          "type": "text",
+          "text": "An efficient allocation uses resources to make the mix of products that gives society the most benefit for their cost. The market can miss it, because buyers and sellers count only their own costs and benefits. The smell from the pig farm is a cost to the village that never enters the price of pork."
+        },
+        {
+          "type": "text",
+          "text": "Market failure has several causes. This lesson covers effects on other people: external costs and external benefits. Public goods, merit and demerit goods, and the abuse of monopoly power are in {{lesson:2.9.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Market failure is about the quantity for society, not about who earns what. A price that rises after a poor harvest, or a firm that makes a loss, is the price mechanism working. A market fails when the quantity it settles on is wrong for society as a whole."
+        },
+        {
+          "type": "check",
+          "id": "check-fertiliser-quantity",
+          "prompt": "Fertiliser in Tarvon (an invented country), per year. Every tonne made is sold at the market price. Run-off from the fields harms fish farms downstream.\n\n$\\begin{array}{l|c} & \\text{Tonnes per year} \\\\ \\hline \\text{Quantity made in the free market} & 9{,}000 \\\\ \\text{Quantity best for society} & 6{,}500 \\end{array}$\n\nWhat does the table show?",
+          "hint": "Compare the two quantities, and ask whether any fertiliser is left unsold.",
+          "options": [
+            {
+              "text": "market failure, as 2,500 tonnes too many are made",
+              "correct": true
+            },
+            {
+              "text": "market failure, as 2,500 tonnes too few are made",
+              "correct": false
+            },
+            {
+              "text": "a surplus, as 2,500 tonnes are left unsold",
+              "correct": false
+            },
+            {
+              "text": "no market failure, as the market is in equilibrium",
+              "correct": false
+            }
+          ],
+          "explain": "The market makes 9,000 − 6,500 = 2,500 tonnes more than is best for society, so too many resources go into fertiliser. It is not a surplus, because every tonne is sold. A market in equilibrium can still get the quantity wrong for society.",
+          "verify": {
+            "kind": "choice",
+            "truth": "market failure, as 2,500 tonnes too many are made"
+          }
+        }
+      ]
+    },
+    {
+      "id": "costs-benefits",
+      "heading": "Private, external and social costs and benefits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family drives to the beach for the day. They pay for the fuel and the parking, and they enjoy the trip. Their exhaust fumes and the queue they add to affect other people, who had no say."
+        },
+        {
+          "type": "text",
+          "text": "Economists sort the effects of a decision by who receives them. The buyer and the seller make the decision. Anyone else affected is a [[third-party|third party]]: neighbours, other road users, people downstream, even people not yet born."
+        },
+        {
+          "type": "definition",
+          "term": "private costs",
+          "statement": "The costs paid by the consumer or producer who decides to consume or produce a product.",
+          "plain": "What the choice costs the people making it, such as a factory's wages or a driver's fuel."
+        },
+        {
+          "type": "definition",
+          "term": "external costs",
+          "statement": "Costs of producing or consuming a product that fall on third parties, who are not paid for them by the producer or consumer causing them.",
+          "plain": "Harm that spills over onto bystanders, such as pollution or noise."
+        },
+        {
+          "type": "definition",
+          "term": "social costs",
+          "statement": "The total cost of an activity to society: private costs plus external costs.",
+          "plain": "Everything the activity costs anyone."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Social cost} = \\text{private costs} + \\text{external costs}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For the beach trip, the fuel and parking are private costs. The fumes breathed by people along the road and the delay to other drivers are external costs. Together they make the social cost of the trip."
+        },
+        {
+          "type": "text",
+          "text": "The yearly costs of a paper mill in Lindor (an invented country):"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Item, per year} & \\text{Million dollars} \\\\ \\hline \\text{Wages of mill workers} & 1.8 \\\\ \\text{Wood pulp} & 2.6 \\\\ \\text{Electricity} & 0.9 \\\\ \\text{Lost output of fish farms downstream} & 0.7 \\\\ \\text{Hospital treatment for residents breathing fumes} & 0.35 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-mill-social-cost",
+          "question": "Using the table, calculate the social cost of the paper mill's output per year. [2]",
+          "steps": [
+            "Sort each item by who bears it. The mill pays its wages, wood pulp and electricity, so these are private costs: $1.8 + 2.6 + 0.9 = 5.3$ million dollars.",
+            "The fish farms and the residents are third parties, and the mill pays them nothing. These are external costs: $0.7 + 0.35 = 1.05$ million dollars.",
+            "Social cost = private costs + external costs $= 5.3 + 1.05$."
+          ],
+          "answer": "$\\text{Social cost} = 6.35 \\text{ million dollars per year}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(1.8 + 2.6 + 0.9) + (0.7 + 0.35)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-largest-external-cost",
+          "prompt": "Three factories in one town, per year:\n\n$\\begin{array}{l|c|c} \\text{Factory} & \\text{Private cost (million dollars)} & \\text{Social cost (million dollars)} \\\\ \\hline \\text{Ashby} & 40 & 52 \\\\ \\text{Brenn} & 15 & 26 \\\\ \\text{Corlan} & 90 & 99 \\end{array}$\n\nWhich factory creates the largest external cost?",
+          "hint": "Work out each factory's external cost from its private cost and social cost.",
+          "options": [
+            {
+              "text": "Ashby",
+              "correct": true
+            },
+            {
+              "text": "Brenn",
+              "correct": false
+            },
+            {
+              "text": "Corlan",
+              "correct": false
+            }
+          ],
+          "explain": "External cost = social cost − private cost: Ashby 52 − 40 = 12, Brenn 26 − 15 = 11, Corlan 99 − 90 = 9 million dollars. Corlan has the largest social cost, but most of it is private. Brenn's social cost is the largest multiple of its private cost, but its external cost is smaller than Ashby's.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Ashby"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-venue-explain-two",
+          "question": "Explain two external costs that a late-night music venue in a city centre may create. [4]",
+          "steps": [
+            "Identify the first external cost (1 mark), then develop it: who bears it and why the venue doesn't pay (1 mark).",
+            "Do the same for a second cost that is a different idea, not the first one reworded."
+          ],
+          "answer": "One external cost is noise. Music and crowds leaving late at night keep nearby residents awake, so they sleep badly and may work less well the next day, and the venue does not pay them for this. A second external cost is litter in the streets outside. The city council pays to clean the streets, so taxpayers who never visit the venue bear part of its cost.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "noise keeps residents awake, sleep badly, venue does not pay them; litter, council cleans it, taxpayers who never visit bear the cost",
+            "requires": [
+              "noise",
+              "residents",
+              [
+                "awake",
+                "sleep badly"
+              ],
+              "does not pay",
+              "litter",
+              "clean",
+              "taxpayers"
+            ],
+            "forbids": [
+              "private cost",
+              "external benefit"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kiosk-effects",
+          "prompt": "A drive-through coffee kiosk opens beside a busy road. Five effects in its first month:\n\n$\\begin{array}{c|l} \\text{Effect} & \\text{What happens} \\\\ \\hline 1 & \\text{The kiosk pays its baristas' wages} \\\\ 2 & \\text{Queuing cars delay the buses on the road} \\\\ 3 & \\text{Drivers pay for their coffee} \\\\ 4 & \\text{Fumes from idling engines drift into a school playground} \\\\ 5 & \\text{The kiosk pays the garage next door to let cars queue on its forecourt} \\end{array}$\n\nWhich effects are external costs?",
+          "hint": "For each effect, ask who bears the cost, then test it against the definition of an external cost.",
+          "options": [
+            {
+              "text": "effects 2 and 4 only",
+              "correct": true
+            },
+            {
+              "text": "effects 2, 4 and 5",
+              "correct": false
+            },
+            {
+              "text": "effects 2, 3 and 4",
+              "correct": false
+            },
+            {
+              "text": "effects 1 and 3 only",
+              "correct": false
+            }
+          ],
+          "explain": "Effects 2 and 4 fall on bus passengers and schoolchildren, third parties who are not paid. Effects 1 and 3 are private costs of the kiosk and its customers, who make the deal. Effect 5 involves a neighbour, but the kiosk pays the garage, so it is a private cost; counting it gives 2, 4 and 5. Treating drivers as third parties gives 2, 3 and 4.",
+          "verify": {
+            "kind": "choice",
+            "truth": "effects 2 and 4 only"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Benefits split the same way. The family's day at the beach is a private benefit to them, and the parking fees are a private benefit to the car park's owner."
+        },
+        {
+          "type": "definition",
+          "term": "private benefits",
+          "statement": "The benefits received by the consumer or producer who decides to consume or produce a product.",
+          "plain": "What the people making the choice get out of it, such as a buyer's enjoyment or a seller's revenue."
+        },
+        {
+          "type": "definition",
+          "term": "external benefits",
+          "statement": "Benefits of producing or consuming a product that go to third parties, who do not pay for them.",
+          "plain": "Gains that spill over onto bystanders for free."
+        },
+        {
+          "type": "definition",
+          "term": "social benefits",
+          "statement": "The total benefit of an activity to society: private benefits plus external benefits.",
+          "plain": "Everything the activity gives anyone."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Social benefit} = \\text{private benefits} + \\text{external benefits}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "An external cost or external benefit is called an [[externality|externality]]: an effect that spills over onto third parties and is left out of the price. Externalities come from production, like a factory's smoke, and from consumption, like a neighbour's loud music or a well-kept front garden that the whole street enjoys."
+        },
+        {
+          "type": "check",
+          "id": "check-tram-external-benefit",
+          "prompt": "The Belmora tram line, per year:\n\n$\\begin{array}{l|c} \\text{Item} & \\text{Million dollars} \\\\ \\hline \\text{Private benefits to passengers} & 23 \\\\ \\text{Private benefits to the tram company} & 8 \\\\ \\text{Social benefit} & 48 \\end{array}$\n\nCalculate the external benefit of the tram line per year, in million dollars, as a whole number.",
+          "hint": "Start from the formula for social benefit and rearrange it.",
+          "answer": {
+            "value": 17,
+            "tolerance": 0
+          },
+          "explain": "Private benefits total 23 + 8 = 31 million dollars. External benefit = social benefit − private benefits = 48 − 31 = 17 million dollars, for example quieter, less crowded roads for people who never ride the tram. Leaving out the company's 8 gives 25; adding instead of subtracting gives 79.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "48 - (23 + 8)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "misallocation",
+      "heading": "Why external effects lead to too much or too little",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dye works pays for its dyes, its workers and its power. The waste it pours into the river kills fish that anglers and a fish farm downstream rely on."
+        },
+        {
+          "type": "definition",
+          "term": "misallocation of resources",
+          "statement": "When resources are not used in the way that best meets society's wants, so too much or too little of a product is made or consumed.",
+          "plain": "Resources end up in the wrong places for society."
+        },
+        {
+          "type": "text",
+          "text": "Here is the cause. A buyer decides whether to buy by comparing the private benefit with the price. A firm decides whether to make something by comparing the price with its private costs. External costs and benefits fall on third parties, so neither side counts them."
+        },
+        {
+          "type": "text",
+          "text": "Society's best quantity counts everything. An extra unit is worth making for society only when its social benefit is at least as large as its social cost."
+        },
+        {
+          "type": "text",
+          "text": "Goods with external costs. The price covers only the private costs, so the good is cheaper than its full cost to society. So buyers buy more than they would if the price included the harm. So the good is over-consumed and over-produced, and too many resources go into making it."
+        },
+        {
+          "type": "text",
+          "text": "The dye works, per week. The private benefit is the most a buyer will pay for that batch of cloth. Each batch also does 140 dollars of damage to the river, an external cost."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|c} \\text{Batch} & 1\\text{st} & 2\\text{nd} & 3\\text{rd} & 4\\text{th} & 5\\text{th} \\\\ \\hline \\text{Private benefit to buyers (dollars)} & 900 & 800 & 700 & 600 & 500 \\\\ \\text{Private cost to the dye works (dollars)} & 410 & 450 & 490 & 530 & 570 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-dye-overproduction",
+          "question": "Using the table, the dye works makes a batch whenever a buyer will pay at least its private cost. By how many batches per week does the free market over-produce? [3]",
+          "steps": [
+            "Market quantity: compare each private benefit with the private cost. The 4th batch passes ($600 \\ge 530$) and the 5th fails ($500 < 570$), so the market makes 4 batches.",
+            "Social cost of each batch = private cost + 140 dollars: 550, 590, 630, 670 and 710 dollars.",
+            "Best for society: there is no external benefit, so the social benefit is the private benefit. The 3rd batch passes ($700 \\ge 630$) and the 4th fails ($600 < 670$), so 3 batches are best.",
+            "Over-production = market quantity − best quantity for society."
+          ],
+          "answer": "$\\text{Over-production} = 4 - 3 = 1 \\text{ batch per week}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4 - 3"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The 4th batch is the misallocation. Buyers value it at 600 dollars, but it uses up 670 dollars of resources and river. Those resources would give society more in another use."
+        },
+        {
+          "type": "check",
+          "id": "check-kiln-compensation",
+          "prompt": "A brick kiln's smoke damages crops on nearby farms. A court rules that the kiln must pay the farmers for the damage each year. Other things equal, what happens to the number of bricks the kiln makes?",
+          "hint": "Ask who now pays for the damage, and what the kiln weighs up when it decides how much to make.",
+          "options": [
+            {
+              "text": "it falls, as the damage is now one of the kiln's private costs",
+              "correct": true
+            },
+            {
+              "text": "it stays the same, as the smoke still does the same damage",
+              "correct": false
+            },
+            {
+              "text": "it falls, as the damage is now an external benefit to farmers",
+              "correct": false
+            },
+            {
+              "text": "it rises, as the kiln no longer harms any third party",
+              "correct": false
+            }
+          ],
+          "explain": "Paying for the damage turns an external cost into a private cost, so each brick costs the kiln more and the last few no longer pay. Output falls towards the quantity best for society. The smoke may be the same, but now the kiln counts its cost. A payment for harm is not an external benefit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it falls, as the damage is now one of the kiln's private costs"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Goods with external benefits. Buyers and sellers count only their private benefits, so they ignore the gains to third parties. So some units are not bought or made, even though they would add more to society than they cost. So the good is under-consumed and under-produced, and too few resources go into making it."
+        },
+        {
+          "type": "example",
+          "id": "ex-first-aid-analyse",
+          "question": "Analyse why a free market may lead to too few people taking first-aid courses. [6]",
+          "steps": [
+            "Plan the chain: private benefit, external benefit, the decision, the result, then what it does to resources.",
+            "Write one link per sentence. Each link can earn a mark, so don't jump from the cause to the end point."
+          ],
+          "answer": "A first-aid course gives private benefits to the person who takes it, such as the skill to help their own family. It also gives external benefits, because a trained person may save the life of a stranger, a third party who pays nothing for the course. When deciding whether to take a course, a person compares the private benefit with the private cost, the fee and the time it takes. They ignore the external benefit, because nobody pays them for it. So some people for whom the fee is more than the private benefit don't take a course, even though the social benefit is greater than the social cost. Fewer people are trained than is best for society, so first-aid courses are under-consumed. Too few resources, such as trainers and training rooms, are allocated to them: a misallocation of resources and a market failure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "private benefit to the trainee; external benefit to strangers who are helped; decision compares private benefit with fee and time; external benefit ignored; social benefit greater than social cost but no course taken; under-consumed; too few resources, market failure",
+            "requires": [
+              "private benefits",
+              "external benefits",
+              "third party",
+              "private cost",
+              "ignore the external benefit",
+              "social benefit is greater than the social cost",
+              "under-consumed",
+              "too few resources",
+              "market failure"
+            ],
+            "forbids": [
+              "over-consumed",
+              "external cost",
+              "surplus",
+              "shortage"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-beehives",
+          "prompt": "A beekeeper can keep up to five hives. Each hive costs her 45 dollars a year. Her bees also pollinate the orchard next door, adding 22 dollars of fruit per hive per year, which the orchard owner does not pay for.\n\n$\\begin{array}{l|c|c|c|c|c} \\text{Hive} & 1\\text{st} & 2\\text{nd} & 3\\text{rd} & 4\\text{th} & 5\\text{th} \\\\ \\hline \\text{Private benefit from honey (dollars per year)} & 70 & 60 & 50 & 40 & 30 \\end{array}$\n\nShe keeps a hive only when its private benefit covers its cost. How many more hives than she keeps would be best for society? Give a whole number.",
+          "hint": "Count her hives using private benefits, then count again using social benefits.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Honey covers 45 dollars for the 1st to 3rd hives, so she keeps 3. Social benefits are 92, 82, 72, 62 and 52 dollars, all at least 45, so 5 hives are best: 5 − 3 = 2 more. Answering 5 forgets to subtract the 3 she keeps. Treating the 22 dollars as a cost leaves 48 for the 1st hive and 38 for the 2nd, so only 1 hive.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 - 3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask you to discuss who gains and who loses from an activity with external effects. Level 3 needs both sides developed and a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "Third parties lose. Pollution, noise, congestion and litter fall on people who had no say and get no payment. Their health, sleep, time and surroundings suffer, and the market makes too much of the product."
+        },
+        {
+          "type": "text",
+          "text": "Third parties may not lose. The same activity can bring them external benefits, or gains through their own trade, such as extra customers for local shops. The harm may be small or short-lived, and a firm that pays for the damage turns an external cost into a private cost."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The size of the harm compared with the gains; which third parties you mean, since some gain while others lose; how long the effect lasts; and whether the person causing it pays for it."
+        },
+        {
+          "type": "check",
+          "id": "check-scooter-net",
+          "prompt": "A city lets firms rent out e-scooters. Estimated yearly effects on third parties:\n\n$\\begin{array}{l|c} \\text{Effect} & \\text{Thousand dollars} \\\\ \\hline \\text{Less congestion for car and bus users} & 340 \\\\ \\text{Cleaner air for residents} & 125 \\\\ \\text{Injuries to pedestrians} & 210 \\\\ \\text{Council's cost of clearing scooters from pavements} & 85 \\end{array}$\n\nCalculate the external benefits minus the external costs, in thousand dollars, as a whole number. Use a minus sign if it is negative.",
+          "hint": "Sort each effect into a benefit or a cost to third parties, then total each group.",
+          "answer": {
+            "value": 170,
+            "tolerance": 0
+          },
+          "explain": "External benefits 340 + 125 = 465; external costs 210 + 85 = 295; 465 − 295 = 170 thousand dollars. Third parties gain overall, yet pedestrians still lose 210, so a judgement should say who loses. Adding all four gives 760, which counts the costs as gains.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(340 + 125) - (210 + 85)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wind-analysis",
+          "prompt": "A student is answering \"Discuss whether or not a new wind farm harms families living nearby\". Which sentence is analysis rather than a bare statement?",
+          "hint": "Look for the sentence that links a cause to its effect on someone, step by step.",
+          "options": [
+            {
+              "text": "Turbine noise at night keeps nearby families awake, so they lose sleep and their work suffers.",
+              "correct": true
+            },
+            {
+              "text": "The wind farm is bad for nearby families, so the government should not allow it.",
+              "correct": false
+            },
+            {
+              "text": "Noise, spoilt views and lower house prices are three external costs of the farm.",
+              "correct": false
+            },
+            {
+              "text": "Wind farms create both external costs and external benefits for third parties.",
+              "correct": false
+            }
+          ],
+          "explain": "Analysis develops a point through links: noise, then lost sleep, then poorer work. The \"should not allow it\" sentence has a \"so\" but jumps to a conclusion with no mechanism. The list names three costs without developing any, and the last is true but undeveloped.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Turbine noise at night keeps nearby families awake, so they lose sleep and their work suffers."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-festival",
+          "question": "Discuss whether or not a large music festival harms the people who live in the village where it is held. [8]",
+          "steps": [
+            "Plan. For: noise, traffic and litter fall on villagers who are not paid. Against: gains through villagers' own trade, the organiser paying for the clean-up, only a few days a year. Judgement: which villagers, how close, how long, who pays.",
+            "Write each side as linked chains, one link per sentence, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). The festival's organiser and its ticket buyers weigh only their own private costs and benefits, so the effects on villagers are left out. Music late at night keeps villagers awake, so they sleep badly and work less well. Thousands of cars jam the narrow lanes, so villagers' journeys to work and school take longer. Litter is left in fields and hedges, and the village council pays to clear it from local taxes. These are external costs: villagers bear them but are not paid for them, so they are worse off.\n\nCase against (analysis). Some villagers gain through their own trade. Festival-goers spend in the village shop, cafés and pub, so their owners earn more revenue and may hire local teenagers for the weekend. If the organiser pays for litter pickers and extra buses, part of the external cost becomes a private cost that the organiser pays. The festival lasts only a few days a year, so the harm is short-lived.\n\nJudgement (evaluation). It depends on which villagers we mean: a shop owner may gain while a family beside the access road loses. It also depends on how close the stage is to homes, how many days the festival runs, and whether the organiser pays to clean up and limit noise. A three-day festival that pays for its clean-up may leave most villagers no worse off; a week-long one beside homes is likely to harm them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: organiser and buyers weigh only private costs and benefits; noise, traffic, litter are external costs villagers bear unpaid; against: villagers gain through trade, organiser paying makes external cost private, few days a year; judgement: depends on which villagers, distance, length, who pays",
+            "requires": [
+              "Case for (analysis)",
+              "private costs and benefits",
+              "awake",
+              "external costs",
+              "not paid",
+              "Case against (analysis)",
+              "revenue",
+              "becomes a private cost",
+              "few days",
+              "Judgement (evaluation)",
+              "depends on",
+              "which villagers"
+            ],
+            "forbids": [
+              "external benefit",
+              "social benefit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Social cost} = \\text{private costs (paid by the buyer or seller who decides)} + \\text{external costs (borne by third parties, unpaid)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Social benefit} = \\text{private benefits (to the buyer or seller who decides)} + \\text{external benefits (to third parties, who do not pay)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Market failure: the price mechanism does not allocate resources efficiently, so too much or too little of a product is made or consumed for society."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a free market, buyers and sellers ignore external costs, which are left out of the price. So goods with external costs are over-consumed and over-produced: too many resources go into them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a free market, buyers and sellers ignore external benefits to third parties. So goods with external benefits are under-consumed and under-produced: too few resources go into them."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a firm's own costs, such as wages, materials or fuel, external costs. They are private costs; an external cost falls on a third party outside the deal.",
+    "Writing that social cost is the external cost. Social cost is the total: private costs plus external costs, and the same for benefits.",
+    "Saying a good with external costs is under-produced. Its price leaves out the harm, so too much is made and consumed.",
+    "Calling over-production a surplus. The market still clears; the problem is that too many resources go into the product.",
+    "Treating a price rise after a change in demand or supply, or a firm's loss, as market failure. That is the price mechanism working; market failure means the quantity is wrong for society."
+  ],
+  "examTips": [
+    "Define social cost (2 marks): the June 2019 mark scheme gave 1 mark for private costs and 1 for external costs, and only 1 for \"the cost to the entire society\". Do the same for social benefit.",
+    "A 4-mark question on how a private benefit differs from an external benefit: the June 2024 mark scheme gave a mark for each meaning and a mark for an example of each. Say who receives each one: the buyer or seller, or a third party.",
+    "Explain why external costs cause market failure: the March 2020 mark scheme credited decisions based only on private costs and benefits, harm to third parties, over-production and a misallocation of resources. Write that chain, one link per sentence."
+  ],
+  "readingMinutes": 29
+}
