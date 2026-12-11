@@ -71,6 +71,17 @@ describe('PaperFinder on the hub', () => {
     expect(screen.getByRole('option', { name: /IGCSE Chemistry 0620/ })).toHaveAttribute('href', '/past-papers/igcse-chemistry-0620');
   });
 
+  it('finds a subject from words in any order and a code with a trailing underscore', async () => {
+    const hub = [...subjects, { name: 'IB Math AI SL', code: '', href: '/past-papers/ib-math-ai-sl' }, { name: 'A Level Biology 9700', code: '9700', href: '/past-papers/a-level-biology-9700' }];
+    const view = render(<PaperFinder mode="subjects" subjects={hub} />);
+    await userEvent.type(screen.getByRole('combobox'), 'ai sl');
+    expect(screen.getByRole('option', { name: /IB Math AI SL/ })).toHaveAttribute('href', '/past-papers/ib-math-ai-sl');
+    view.unmount();
+    render(<PaperFinder mode="subjects" subjects={hub} />);
+    await userEvent.type(screen.getByRole('combobox'), '9700_');
+    expect(screen.getByRole('option', { name: /A Level Biology 9700/ })).toHaveAttribute('href', '/past-papers/a-level-biology-9700');
+  });
+
   it('hands a full paper code to the subject page', async () => {
     render(<PaperFinder mode="subjects" subjects={subjects} />);
     await userEvent.type(screen.getByRole('combobox'), '0580/42/M/J/24');
