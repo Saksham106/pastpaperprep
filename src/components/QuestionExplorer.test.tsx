@@ -1238,6 +1238,20 @@ describe("QuestionExplorer", () => {
     expect(screen.getByRole("button", { name: /more filters/i })).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("tags the free years for students without the bank, and never for members", () => {
+    const all = loadBankQuestions("ib-sl");
+    const preview = all.find((question) => question.id === PREVIEW_QUESTION_IDS["ib-sl"][0])!;
+    const locked = all.find((question) => question.year !== preview.year && !PREVIEW_QUESTION_IDS["ib-sl"].includes(question.id))!;
+    const guestView = render(<QuestionExplorer questions={prepareQuestionsForDelivery([preview, locked], [])} bankSlug="ib-sl" access={{ authenticated: false, bankAccess: false, canExportPdf: false }} />);
+    const years = within(screen.getByRole("group", { name: "Years" }));
+    expect(years.getByRole("checkbox", { name: `Years: ${preview.year}` }).closest("label")).toHaveTextContent("Free");
+    expect(years.getByRole("checkbox", { name: `Years: ${locked.year}` }).closest("label")).not.toHaveTextContent("Free");
+    guestView.unmount();
+
+    render(<QuestionExplorer questions={prepareQuestionsForDelivery([preview, locked], [{ productId: "bank_ib_sl", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null }])} bankSlug="ib-sl" access={fullAccess} />);
+    expect(within(screen.getByRole("group", { name: "Years" })).queryByText("Free")).not.toBeInTheDocument();
+  });
+
   it("collapses subtopics until a topic is chosen but keeps selected ones visible", () => {
     const questions = prepareQuestionsForDelivery(loadBankQuestions("igcse").slice(0, 200), [{ productId: "bank_igcse", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null }]);
     render(<QuestionExplorer questions={questions} bankSlug="igcse" access={fullAccess} />);
