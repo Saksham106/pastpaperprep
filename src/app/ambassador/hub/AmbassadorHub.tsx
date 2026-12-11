@@ -278,8 +278,8 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
             <>
               <h3 className={s.subhead}>Where to post</h3>
               <p className={s.chips}>{communities.map((item) => item.url
-                ? <a key={item.id} className={s.chip} href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
-                : <span key={item.id} className={s.chip}>{item.title}</span>)}</p>
+                ? <a key={item.id} className={s.chip} href={item.url} target="_blank" rel="noopener noreferrer" title={item.body ?? undefined}>{item.title}</a>
+                : <span key={item.id} className={s.chip} title={item.body ?? undefined}>{item.title}</span>)}</p>
             </>
           ) : null}
           <Tips tips={redditTips} />
