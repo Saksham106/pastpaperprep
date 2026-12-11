@@ -330,31 +330,18 @@
         },
         {
           "type": "check",
-          "id": "check-cause-depreciation",
-          "prompt": "Over one year the mero lost value against the dollar. Interest rates in Merovia and abroad did not change, and traders expected no change in the rate. Which change in Merovia's current account could explain the fall?",
-          "hint": "For each change, decide whether people are buying meros or selling them.",
-          "options": [
-            {
-              "text": "Merovians bought more imported cars",
-              "correct": true
-            },
-            {
-              "text": "foreign tourists spent more in Merovia",
-              "correct": false
-            },
-            {
-              "text": "Merovian firms sold more coffee abroad",
-              "correct": false
-            },
-            {
-              "text": "Merovians took fewer holidays abroad",
-              "correct": false
-            }
-          ],
-          "explain": "To pay for imported cars, Merovians sell meros, so the supply of meros rises and their price falls. Tourists and coffee buyers must buy meros, and fewer holidays abroad means fewer meros sold: each would make the mero appreciate.",
+          "id": "check-old-rate-surplus",
+          "prompt": "Merovia's current account changed this year. The table shows the change in the meros bought or sold on the foreign exchange market for each flow, in billion meros. The market for meros started in equilibrium, and interest rates and traders' expectations did not change.\n\n$\\begin{array}{l|r} \\text{Flow} & \\text{Change (billion meros)} \\\\ \\hline \\text{foreign buyers paying for Merovian goods} & -3.0 \\\\ \\text{foreign tourists paying Merovian hotels} & +1.2 \\\\ \\text{Merovians paying for imported goods} & +2.5 \\\\ \\text{profit paid to foreign owners of Merovian firms} & -0.4 \\end{array}$\n\nAt the old exchange rate, by how much does the quantity of meros supplied now exceed the quantity demanded? Give your answer in billion meros, to 1 decimal place.",
+          "hint": "Sort each flow into demand for meros or supply of meros, find the change on each side, then compare the two at the old rate.",
+          "answer": {
+            "value": 3.9,
+            "tolerance": 0
+          },
+          "explain": "Demand for meros changes by $-3.0 + 1.2 = -1.8$ and supply by $+2.5 - 0.4 = +2.1$. At the old rate, supply exceeds demand by $2.1 - (-1.8) = 3.9$ billion meros: a surplus, so the mero depreciates. Taking 1.8 from 2.1 gives 0.3, which treats the fall in demand as a rise. Leaving out the profit row gives 4.3.",
           "verify": {
-            "kind": "choice",
-            "truth": "Merovians bought more imported cars"
+            "kind": "numeric",
+            "truth": "(2.5-0.4)-(-3.0+1.2)",
+            "dp": 1
           }
         },
         {
@@ -617,15 +604,15 @@
         {
           "type": "check",
           "id": "check-discuss-judgement",
-          "prompt": "A student answers: Discuss whether or not more government spending on ports and railways will reduce a current account deficit. Which closing judgement is best reasoned?",
+          "prompt": "A student answers: Discuss whether or not a higher interest rate will reduce a current account deficit. Which closing judgement is best reasoned?",
           "hint": "Look for the line that weighs both sides and names a condition that decides between them.",
           "options": [
             {
-              "text": "It depends on time: imported materials will widen the deficit during building, but cheaper transport may lift exports later.",
+              "text": "It depends on the currency: households buy fewer imports, but if savers abroad push the currency up, dearer exports will keep the deficit high.",
               "correct": true
             },
             {
-              "text": "It will reduce the deficit, because better ports cut delivery costs, so exports may become cheaper abroad.",
+              "text": "It will reduce the deficit, because borrowing costs more, so households buy fewer imported cars and phones.",
               "correct": false
             },
             {
@@ -633,14 +620,14 @@
               "correct": false
             },
             {
-              "text": "It will not reduce the deficit, because the government may have to raise taxes on households to pay.",
+              "text": "It will not reduce the deficit, because savers earn more interest, so they have more to spend on imports.",
               "correct": false
             }
           ],
-          "explain": "The first line weighs both sides and names the deciding condition: time. \"Many different factors\" names none, so it is not reasoned. The second line is one-sided. The last is wrong: higher taxes cut household spending, including on imports.",
+          "explain": "The first line weighs both sides and names the deciding condition: how far the currency rises. \"Many different factors\" names none, so it is not reasoned. The second line is one-sided. The last runs the wrong way: a higher rate rewards saving instead of spending, so spending on imports usually falls.",
           "verify": {
             "kind": "choice",
-            "truth": "It depends on time: imported materials will widen the deficit during building, but cheaper transport may lift exports later."
+            "truth": "It depends on the currency: households buy fewer imports, but if savers abroad push the currency up, dearer exports will keep the deficit high."
           }
         }
       ]
@@ -698,5 +685,5 @@
     "Explain two (4 marks): one mark for each reason identified, one for each developed. The November 2025 scheme on a current account surplus considered only the first three reasons given, so write two, each with its own \"so\" link.",
     "Discuss (8 marks): the 2027 specimen mark scheme for a current account surplus question listed jobs and wages on one side, inflation on the other, and the exchange rate on both. Use this lesson's four effects as chains, then judge what the answer depends on."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

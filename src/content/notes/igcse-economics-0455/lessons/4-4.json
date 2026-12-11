@@ -452,31 +452,18 @@
         },
         {
           "type": "check",
-          "id": "check-broadband-inflation",
-          "prompt": "Marovia (an invented country) is at full employment when its government starts a six-year programme to lay a national broadband network and train technicians to run it. Which statement does the data support?\n\n$\\begin{array}{l|c|c|c} & \\text{Year 0} & \\text{Year 2} & \\text{Year 6} \\\\ \\hline \\text{Inflation rate (\\%)} & 2.2 & 4.1 & 1.7 \\\\ \\text{Productive capacity (index, Year 0 = 100)} & 100 & 101 & 113 \\end{array}$",
-          "hint": "Compare when the inflation rate changes with when productive capacity changes.",
-          "options": [
-            {
-              "text": "inflation peaked before most of the extra capacity arrived",
-              "correct": true
-            },
-            {
-              "text": "inflation peaked after most of the extra capacity arrived",
-              "correct": false
-            },
-            {
-              "text": "the price level fell between Year 2 and Year 6",
-              "correct": false
-            },
-            {
-              "text": "productive capacity rose by 13% between Year 2 and Year 6",
-              "correct": false
-            }
-          ],
-          "explain": "Inflation peaked at 4.1% in Year 2, when capacity was only 1% higher; most of the rise came later. That is the time lag: the programme's spending added to total demand before the network was ready. Inflation of 1.7% still means rising prices, and capacity rose from 101 to 113, about 11.9%, not 13%.",
+          "id": "check-tax-cut-machinery",
+          "prompt": "Marovia (an invented country) cuts corporation tax from 25% to 20% of firms' profits. Firms' profit before tax stays at 80 billion dollars a year. A survey finds that firms will spend 30% of their extra profit after tax on new machinery and pay the rest to their owners. Calculate the extra yearly spending on new machinery, in billion dollars. Give your answer to 1 decimal place.",
+          "hint": "Work out firms' profit after tax at each rate first, then take the share that goes on machinery.",
+          "answer": {
+            "value": 1.2,
+            "tolerance": 0
+          },
+          "explain": "Profit after tax rises from $80 \\times 0.75 = 60$ to $80 \\times 0.80 = 64$ billion dollars, so firms keep 4 billion more, and $0.30 \\times 4 = 1.2$ billion dollars goes on machinery. Answering 4.0 assumes all of the tax cut is invested; 19.2 takes 30% of all profit after tax. The other 2.8 billion goes to owners, so capacity grows by less than the tax cut suggests.",
           "verify": {
-            "kind": "choice",
-            "truth": "inflation peaked before most of the extra capacity arrived"
+            "kind": "numeric",
+            "truth": "(80*(1-0.20)-80*(1-0.25))*0.30",
+            "dp": 1
           }
         },
         {

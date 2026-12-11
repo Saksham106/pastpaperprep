@@ -512,31 +512,31 @@
         },
         {
           "type": "check",
-          "id": "check-culture-table",
-          "prompt": "Data for two invented countries are below. What is the most likely reason why households in Arvel save a much larger share of their income than households in Bessan?\n\n$\\begin{array}{l|c|c} & \\text{Arvel} & \\text{Bessan} \\\\ \\hline \\text{Income per head (dollars a year)} & 31{,}200 & 30{,}800 \\\\ \\text{Interest rate on savings} & 3.0\\% & 3.0\\% \\\\ \\text{Unemployment rate} & 4.8\\% & 5.1\\% \\\\ \\text{Saving (\\% of disposable income)} & 22 & 6 \\end{array}$",
-          "hint": "Rule out each reason the data contradict, then check the direction of the rest.",
+          "id": "check-culture-rate-cut",
+          "prompt": "In Tolmar (an invented country), most households avoid any loan that charges interest, for religious reasons. In Velta, buying on credit is normal. Both central banks cut interest rates by 2 percentage points, and nothing else changes. What is most likely to happen to household borrowing?",
+          "hint": "Decide which way a cut moves borrowing first, then how attitudes to debt change the size of the response.",
           "options": [
             {
-              "text": "in Arvel, borrowing is frowned on and saving is a family habit",
+              "text": "it rises in both, but by less in Tolmar",
               "correct": true
             },
             {
-              "text": "Arvel's banks pay savers a higher rate of interest",
+              "text": "it rises in both, but by less in Velta",
               "correct": false
             },
             {
-              "text": "Arvel's households earn much higher incomes",
+              "text": "it rises by the same amount in both",
               "correct": false
             },
             {
-              "text": "Bessan's households worry more about losing their jobs",
+              "text": "it falls in both",
               "correct": false
             }
           ],
-          "explain": "Incomes, interest rates and unemployment are almost the same, so none of them explains 22% against 6%. A stronger fear of job loss in Bessan would raise its saving, not lower it. That leaves culture: attitudes to saving and debt.",
+          "explain": "A cut makes loans cheaper, so borrowing rises where people are willing to borrow. In Velta, credit is normal, so many households take the cheaper loans. In Tolmar, most households avoid interest-charging loans whatever the rate, so few respond and borrowing rises by less. 'The same in both' assumes the interest rate is the only influence; 'falls' mixes up borrowing with the smaller reward for saving.",
           "verify": {
             "kind": "choice",
-            "truth": "in Arvel, borrowing is frowned on and saving is a family habit"
+            "truth": "it rises in both, but by less in Tolmar"
           }
         }
       ]

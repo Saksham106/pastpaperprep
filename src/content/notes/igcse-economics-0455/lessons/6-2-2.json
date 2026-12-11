@@ -210,45 +210,45 @@
         {
           "type": "check",
           "id": "check-tyre-quota",
-          "prompt": "Velland has a tariff on imported tyres. It replaces the tariff with an import quota set at exactly the number of tyres imported under the tariff. Demand for tyres doesn't change. What is the most likely result?",
+          "prompt": "Velland has a tariff on imported solar panels. It replaces the tariff with an import quota set at exactly the number of panels imported under the tariff. Demand for panels doesn't change. What is the most likely result?",
           "hint": "Work out what happens to the quantity available first, then to the price.",
           "options": [
             {
-              "text": "the government loses its revenue from imported tyres",
+              "text": "the government loses its revenue from imported panels",
               "correct": true
             },
             {
-              "text": "the price consumers pay for tyres falls",
+              "text": "the price consumers pay for panels falls",
               "correct": false
             },
             {
-              "text": "fewer tyres are imported than before",
+              "text": "fewer panels are imported than before",
               "correct": false
             },
             {
-              "text": "home tyre makers sell fewer tyres",
+              "text": "home panel makers sell fewer panels",
               "correct": false
             }
           ],
-          "explain": "The same number of tyres comes in, so the price and home makers' sales stay the same. Only the revenue changes: a quota is not a tax. A lower price would need more tyres to be allowed in.",
+          "explain": "The same number of panels comes in, so the price and home makers' sales stay the same. Only the revenue changes: a quota is not a tax. A lower price would need more panels to be allowed in.",
           "verify": {
             "kind": "choice",
-            "truth": "the government loses its revenue from imported tyres"
+            "truth": "the government loses its revenue from imported panels"
           }
         },
         {
           "type": "check",
           "id": "check-machine-price",
-          "prompt": "Karvia charges a percentage tariff on imported washing machines, based on the import price before the tariff.\n\n$\\begin{array}{l|r} \\text{Item} & \\text{Value} \\\\ \\hline \\text{tariff rate} & 15\\% \\\\ \\text{machines imported last year} & 60{,}000 \\\\ \\text{tariff revenue last year (dollars)} & 2{,}700{,}000 \\end{array}$\n\nCalculate the import price of one machine before the tariff, as a whole number of dollars.",
+          "prompt": "Karvia charges a percentage tariff on imported washing machines, based on the import price before the tariff.\n\n$\\begin{array}{l|r} \\text{Item} & \\text{Value} \\\\ \\hline \\text{tariff rate} & 12\\% \\\\ \\text{machines imported last year} & 60{,}000 \\\\ \\text{tariff revenue last year (dollars)} & 2{,}700{,}000 \\end{array}$\n\nCalculate the import price of one machine before the tariff, as a whole number of dollars.",
           "hint": "First find the tariff paid on one machine.",
           "answer": {
-            "value": 300,
+            "value": 375,
             "tolerance": 0
           },
-          "explain": "Tariff per machine = 2,700,000 ÷ 60,000 = 45 dollars. That is 15% of the import price, so the price is 45 ÷ 0.15 = 300 dollars. Stopping at 45 gives the tariff, not the price; 45 ÷ 1.15 ≈ 39 treats 45 as the price including the tariff.",
+          "explain": "Tariff per machine = 2,700,000 ÷ 60,000 = 45 dollars. That is 12% of the import price, so the price is 45 ÷ 0.12 = 375 dollars. Stopping at 45 gives the tariff, not the price; 45 ÷ 1.12 ≈ 40 treats 45 as the price including the tariff.",
           "verify": {
             "kind": "numeric",
-            "truth": "2700000 / 60000 / 0.15",
+            "truth": "2700000 / 60000 / 0.12",
             "dp": 0
           }
         },

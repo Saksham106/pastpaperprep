@@ -193,17 +193,17 @@
         },
         {
           "type": "check",
-          "id": "check-pay-after-rent",
-          "prompt": "Omar, a pharmacist, is offered the same post in two cities. Ignoring other features of the jobs, how much more does the Tarvel job leave him each month after income tax and rent? Give a whole number of dollars.\n\n$\\begin{array}{l|c|c} & \\text{Dunmore} & \\text{Tarvel} \\\\ \\hline \\text{Gross pay (dollars a month)} & 4{,}200 & 3{,}600 \\\\ \\text{Income tax (\\% of gross pay)} & 25 & 15 \\\\ \\text{Rent for a similar flat (dollars a month)} & 1{,}400 & 900 \\end{array}$",
-          "hint": "Find each city's take-home pay first, then take off the rent.",
+          "id": "check-pay-after-travel",
+          "prompt": "Omar, a pharmacist, is offered posts at two pharmacies in the same city. Ignoring other features of the jobs, how much more does the Market Street job leave him each month after income tax and the cost of travelling to work? Give a whole number of dollars.\n\n$\\begin{array}{l|c|c} & \\text{Hillside} & \\text{Market Street} \\\\ \\hline \\text{Gross pay (dollars a month)} & 3{,}900 & 3{,}500 \\\\ \\text{Income tax (\\% of gross pay)} & 22 & 20 \\\\ \\text{Travel to work (dollars a month)} & 480 & 60 \\end{array}$",
+          "hint": "Find each job's take-home pay first, then take off the travel cost.",
           "answer": {
-            "value": 410,
+            "value": 178,
             "tolerance": 0
           },
-          "explain": "Dunmore: 4,200 × 0.75 = 3,150, minus 1,400 leaves 1,750 dollars. Tarvel: 3,600 × 0.85 = 3,060, minus 900 leaves 2,160 dollars. Tarvel leaves 410 dollars more. On gross pay Dunmore looks 600 dollars better, and on take-home pay 90 dollars better: only the cost of living reverses the choice.",
+          "explain": "Hillside: 3,900 × 0.78 = 3,042, minus 480 leaves 2,562 dollars. Market Street: 3,500 × 0.80 = 2,800, minus 60 leaves 2,740 dollars. Market Street leaves 178 dollars more. On gross pay Hillside looks 400 dollars better, and on take-home pay 242 dollars better: only the cost of travel reverses the choice.",
           "verify": {
             "kind": "numeric",
-            "truth": "(3600*(1-15/100)-900) - (4200*(1-25/100)-1400)",
+            "truth": "(3500*(1-20/100)-60) - (3900*(1-22/100)-480)",
             "dp": 0
           }
         },

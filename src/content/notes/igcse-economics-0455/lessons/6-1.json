@@ -291,7 +291,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Quenland earns six dollars in every ten of its export revenue from tin. When the world wants tin, Quenland booms; when it doesn't, the whole country feels it."
+          "text": "Quenland earns six dollars in every ten of its export revenue from cocoa. When the world wants cocoa, Quenland booms; when it doesn't, the whole country feels it."
         },
         {
           "type": "text",
@@ -328,18 +328,20 @@
         {
           "type": "example",
           "id": "ex-export-dependence",
-          "question": "The table shows Quenland's export revenue last year.\n\n$\\begin{array}{l|r} \\text{Export} & \\text{Revenue (billion dollars)} \\\\ \\hline \\text{tin} & 3.6 \\\\ \\text{tea} & 1.0 \\\\ \\text{textiles} & 0.6 \\\\ \\text{tourism} & 0.8 \\end{array}$\n\nThis year the world price of tin falls by 25%. Quenland sells the same quantity of tin, and its other exports don't change. Calculate the percentage fall in Quenland's total export revenue. [2]",
+          "question": "The table shows Quenland's export revenue last year.\n\n$\\begin{array}{l|r} \\text{Export} & \\text{Revenue (billion dollars)} \\\\ \\hline \\text{cocoa} & 3.6 \\\\ \\text{timber} & 1.0 \\\\ \\text{textiles} & 0.6 \\\\ \\text{tourism} & 0.8 \\end{array}$\n\nThis year the world price of cocoa falls by 25%, and Quenland sells 10% less cocoa. Its other exports don't change. Calculate the percentage fall in Quenland's total export revenue. [3]",
           "steps": [
             "Total export revenue last year: $3.6 + 1.0 + 0.6 + 0.8 = 6.0$ billion dollars.",
-            "The same quantity at a price 25% lower brings in 25% less: tin revenue falls by $0.25 \\times 3.6 = 0.9$ billion dollars.",
-            "Percentage fall in the total: $0.9 \\div 6.0 \\times 100 = 15\\%$.",
-            "One product's price fell by a quarter, and the whole country's export earnings fell by 15%, because tin is 60% of its exports. That is over-dependence in numbers."
+            "Cocoa revenue this year: the price is 0.75 times as high and the quantity 0.9 times, so $3.6 \\times 0.75 \\times 0.9 = 2.43$ billion dollars, a fall of $3.6 - 2.43 = 1.17$ billion dollars.",
+            "Percentage fall in the total: $1.17 \\div 6.0 \\times 100$.",
+            "Adding the falls (35% of 3.6) overstates it: the quantity fall applies to the already lower price.",
+            "Cocoa is 60% of exports, so one product cut total earnings by almost a fifth: over-dependence in numbers."
           ],
-          "answer": "$\\text{Fall in total export revenue} = 15\\%$",
+          "answer": "$\\text{Fall in total export revenue} = 19.5\\%$",
           "video": null,
           "verify": {
-            "kind": "exact",
-            "truth": "(3.6*0.25)/(3.6+1.0+0.6+0.8)*100"
+            "kind": "rounded",
+            "truth": "(3.6-3.6*0.75*0.9)/(3.6+1.0+0.6+0.8)*100",
+            "dp": 1
           }
         },
         {

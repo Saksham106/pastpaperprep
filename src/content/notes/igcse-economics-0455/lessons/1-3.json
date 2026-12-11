@@ -421,31 +421,18 @@
         },
         {
           "type": "check",
-          "id": "check-oc-sofa-interest",
-          "prompt": "A household plans to spend 900 dollars of its savings on a new sofa. Its next best use of the money is to leave it in the bank. Which change raises the opportunity cost of buying the sofa, ceteris paribus?",
-          "hint": "Ask what the 900 dollars would give the household if it stayed in the bank.",
-          "options": [
-            {
-              "text": "a rise in the interest rate paid on savings",
-              "correct": true
-            },
-            {
-              "text": "a fall in the interest rate paid on savings",
-              "correct": false
-            },
-            {
-              "text": "a fall in the interest rate charged on loans",
-              "correct": false
-            },
-            {
-              "text": "a rise in the household's monthly income",
-              "correct": false
-            }
-          ],
-          "explain": "Money left in the bank earns interest, so a higher savings rate means the household gives up more by spending it. A lower savings rate cuts that cost. Cheaper loans and a higher income change other choices, but not what this 900 dollars would earn.",
+          "id": "check-oc-back-room",
+          "prompt": "A gift shop uses its back room to frame pictures: 14 frames a week, each sold for 18 dollars more than its materials cost. A part-time framer, paid 70 dollars a week, does only this work and would not be needed without it. A dance teacher offers to rent the room instead; renting adds no other costs. Above what weekly rent, in dollars, is renting the room out the better choice on profit alone? Give a whole number.",
+          "hint": "Work out how much weekly profit the shop would give up by renting the room out.",
+          "answer": {
+            "value": 182,
+            "tolerance": 0
+          },
+          "explain": "Renting gives up the framing: 14 × 18 = 252 dollars a week, less the 70 dollars of pay the shop would save, so 182 dollars. That is the opportunity cost of renting, so a rent above 182 dollars beats framing. Answering 252 forgets the framer's pay, which the shop no longer spends.",
           "verify": {
-            "kind": "choice",
-            "truth": "a rise in the interest rate paid on savings"
+            "kind": "numeric",
+            "truth": "14*18 - 70",
+            "dp": 0
           }
         },
         {

@@ -207,7 +207,7 @@
               "correct": false
             },
             {
-              "text": "it rises, as more is spent on health care",
+              "text": "it rises, as the beds will lengthen lives later",
               "correct": false
             },
             {
@@ -215,7 +215,7 @@
               "correct": false
             }
           ],
-          "explain": "The HDI is calculated from results (how long people live, years in school, income), not from spending or beds. None of those changed, so neither does the HDI. If more beds raise life expectancy later, the HDI rises then.",
+          "explain": "The HDI is calculated from results (how long people live, years in school, income), not from spending or beds. None of those changed this year, so neither does the HDI. If more beds raise life expectancy later, the HDI rises then, not now.",
           "verify": {
             "kind": "choice",
             "truth": "it stays the same, as its components are unchanged"
@@ -584,11 +584,11 @@
         {
           "type": "check",
           "id": "check-discuss-evidence",
-          "prompt": "A student says Ferro has higher living standards than Gala because its real GDP per head is higher. Which line is the strongest evidence against this?\n\n$\\begin{array}{l|c|c} & \\text{Ferro} & \\text{Gala} \\\\ \\hline \\text{Real GDP per head (dollars)} & 18{,}300 & 14{,}600 \\\\ \\text{Life expectancy at birth (years)} & 68 & 77 \\\\ \\text{Population (millions)} & 4.1 & 29.5 \\\\ \\text{Inflation rate (\\%)} & 2.1 & 2.6 \\end{array}$",
-          "hint": "For each line, ask whether real GDP per head already allows for it.",
+          "prompt": "A student says Ferro's living standards rose last year because its HDI rose. Which line is the strongest evidence against this?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{HDI} & 0.70 & 0.72 \\\\ \\text{Life expectancy at birth (years)} & 71 & 72 \\\\ \\text{Population (millions)} & 4.1 & 4.3 \\\\ \\text{Days of unsafe air in the capital} & 18 & 64 \\end{array}$",
+          "hint": "For each line, ask whether the HDI already allows for it, and which way it points.",
           "options": [
             {
-              "text": "the life expectancy line",
+              "text": "the unsafe air line",
               "correct": true
             },
             {
@@ -596,18 +596,18 @@
               "correct": false
             },
             {
-              "text": "the inflation rate line",
+              "text": "the life expectancy line",
               "correct": false
             },
             {
-              "text": "the real GDP per head line",
+              "text": "the HDI line",
               "correct": false
             }
           ],
-          "explain": "Gala's people live 9 years longer, which real GDP per head leaves out. Population is already divided out and \"real\" removes inflation. The real GDP per head line supports the student.",
+          "explain": "Days of unsafe air rose from 18 to 64, and the HDI leaves out the environment, so it can rise while life gets worse in this way. Population is already divided out: income is measured per head. The HDI and life expectancy lines support the student.",
           "verify": {
             "kind": "choice",
-            "truth": "the life expectancy line"
+            "truth": "the unsafe air line"
           }
         },
         {
