@@ -1,5 +1,6 @@
 import { canonicalBiology0610Topic } from "@/lib/biology-0610-topic-aliases";
 import type { QuestionFilters, QuestionSet, UnifiedQuestion } from "@/lib/questions";
+import { matchesAllWords, matchesPaper, normalizeSearchText, parseSearchQuery } from "@/lib/search-match";
 import { isLocalEconomicsBank } from "@/lib/banks";
 import { routeConfigFor, routePapers, type CourseRouteSelection } from "@/lib/course-route";
 import { AA_BANK_SLUGS } from "@/lib/aa-item-ids";
@@ -91,8 +92,17 @@ function matchesPrinting(question: UnifiedQuestion, filters: QuestionFilters): b
     && includesAny(filters.sessions, [printing.session]) && includesAny(filters.zones, [printing.zone]));
 }
 
+/** Each question's search text, normalized once (the local search runs on every keystroke). */
+const normalizedSearchText = new WeakMap<UnifiedQuestion, string>();
+function searchWords(question: UnifiedQuestion): string {
+  let words = normalizedSearchText.get(question);
+  if (words === undefined) { words = normalizeSearchText(question.searchText); normalizedSearchText.set(question, words); }
+  return words;
+}
+
 export function filterQuestions(questions: UnifiedQuestion[], filters: QuestionFilters): UnifiedQuestion[] {
   const search = filters.search?.trim().toLocaleLowerCase();
+  const parsedSearch = search ? parseSearchQuery(search) : null;
   // `topic` is the legacy singular spelling. Treat it as a one-value `topics`
   // filter so old callers cannot silently lose secondary-topic matches.
   const selectedTopics = filters.topics?.length
@@ -146,7 +156,7 @@ export function filterQuestions(questions: UnifiedQuestion[], filters: QuestionF
       const mode = question.calculator ? "calculator" : "non-calculator";
       if (!filters.calculator.includes(mode)) return false;
     }
-    if (search && !question.searchText.includes(search)) return false;
+    if (search && !(parsedSearch ? matchesPaper(question, parsedSearch) && matchesAllWords(searchWords(question), parsedSearch) : question.searchText.includes(search))) return false;
     return true;
   });
 

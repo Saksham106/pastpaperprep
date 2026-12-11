@@ -3,6 +3,7 @@ import { searchQuestionIds } from "@/lib/question-search";
 import { prepareQuestionsForDelivery } from "@/lib/question-delivery";
 import type { UnifiedQuestion } from "@/lib/questions";
 import type { AccessEntitlement } from "@/lib/access";
+import { matchesAllWords, matchesPaper, normalizeSearchText, parseSearchQuery } from "@/lib/search-match";
 
 function row(overrides: Partial<UnifiedQuestion> = {}): UnifiedQuestion {
   return {
@@ -18,10 +19,12 @@ function row(overrides: Partial<UnifiedQuestion> = {}): UnifiedQuestion {
 }
 const now = new Date("2026-10-24T12:00:00Z");
 const paid: AccessEntitlement = { productId: "bank_igcse", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: "2026-10-25T00:00:00Z" };
+// The access oracle: what delivery would show this reader, matched with the shared word rules (search-match).
 function legacy(rows: readonly UnifiedQuestion[], query: string, grants: readonly AccessEntitlement[], at = now, local = false) {
-  if (!query.trim()) return [];
+  const parsed = parseSearchQuery(query);
+  if (!parsed) return [];
   return prepareQuestionsForDelivery(rows, grants, at, local)
-    .filter(q => q.searchText.includes(query.trim().toLocaleLowerCase())).map(q => q.id);
+    .filter(q => matchesPaper(q, parsed) && matchesAllWords(normalizeSearchText(q.searchText), parsed)).map(q => q.id);
 }
 
 describe("ID-only search preparation", () => {
@@ -74,7 +77,7 @@ describe("ID-only search preparation", () => {
     const times = [new Date("2025-12-31T23:59:59.999Z"), new Date(paid.startsAt!), now,
       new Date("2026-10-24T23:59:59.999Z"), new Date(paid.expiresAt!), new Date("2026-10-25T00:00:00.001Z")];
     for (const access of grants) for (const at of times) for (const local of [false, true]) {
-      for (const query of ["private", " PRIVATE phrase ", "AlGeBrA", "2024", "TZ1", "graphs solve", "private  phrase", "", " \t ", "missing"]) {
+      for (const query of ["private", " PRIVATE phrase ", "AlGeBrA", "2024", "TZ1", "graphs solve", "private  phrase", "", " \t ", "missing", "paper 2 algebra", "p22", "paper 4"]) {
         expect(searchQuestionIds(rows, query, access, at, local)).toEqual(legacy(rows, query, access, at, local));
       }
     }
@@ -102,7 +105,7 @@ describe("prebuilt search corpus", () => {
     const times = [new Date("2025-12-31T23:59:59.999Z"), new Date(paid.startsAt!), now,
       new Date("2026-10-24T23:59:59.999Z"), new Date(paid.expiresAt!), new Date("2026-10-25T00:00:00.001Z")];
     for (const access of grants) for (const at of times) {
-      for (const query of ["private", " PRIVATE phrase ", "AlGeBrA", "2024", "2016", "TZ1", "graphs solve", "private  phrase", "", " \t ", "missing"]) {
+      for (const query of ["private", " PRIVATE phrase ", "AlGeBrA", "2024", "2016", "TZ1", "graphs solve", "private  phrase", "", " \t ", "missing", "paper 2 algebra", "p22", "paper 4"]) {
         expect(searchCorpusIds(corpus, query, access, at)).toEqual(legacy(rows, query, access, at));
       }
     }

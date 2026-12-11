@@ -14,12 +14,14 @@ function publicSearchText(question: UnifiedQuestion): string {
 }
 
 /** One bank's search text, prebuilt by `npm run generate:asset-manifest`. */
-export type SearchCorpusRow = { id: string; bankSlug: BankSlug; fullText: string; publicText: string };
+export type SearchCorpusRow = { id: string; bankSlug: BankSlug; fullText: string; publicText: string; /** For "paper 2" / "p1b" searches. */ paper?: number; component?: string };
 
 /** The build-time projection, so the search route never loads or normalizes a bank. */
 export function buildSearchCorpus(questions: readonly UnifiedQuestion[]): SearchCorpusRow[] {
   return questions.map(question => ({
     id: question.id, bankSlug: question.bankSlug, fullText: question.searchText,
     publicText: publicSearchText(question),
+    paper: question.paper,
+    ...(question.component ? { component: question.component } : {}),
   }));
 }
