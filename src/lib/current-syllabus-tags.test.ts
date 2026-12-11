@@ -138,6 +138,13 @@ describe("IB Physics, Economics, Computer Science and IGCSE Economics label tags
     }
   });
 
+  it("0455: picks the lesson's label for the skill assessed, not its first label (PR #670 review)", () => {
+    const of = (id: string) => (labels.rows as { bank: string; id: string; labels: string[] }[]).find((row) => row.bank === "igcse-economics-0455" && row.id === id)?.labels;
+    expect(of("0455-2019-m-12-q19")).toEqual(["policies to reduce unemployment"]);
+    expect(of("0455-2019-m-12-q24")).toEqual(["consequences of economic growth"]);
+    expect(of("0455-2019-w-12-q12")).toEqual(["classification of firms"]);
+  });
+
   it("the loader serves the added labels", async () => {
     const banks = [...new Set((labels.rows as { bank: string }[]).map((row) => row.bank))];
     for (const bank of banks) {
