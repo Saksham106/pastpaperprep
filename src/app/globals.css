@@ -742,6 +742,9 @@ main { min-height: 72vh; }
 .question-images img { width: 100%; max-width: 900px; height: auto; margin: 0 auto; background: #fefefe; border: 0; border-radius: 0; }
 /* Natural size, never enlarged: a one-line crop stays small, a full-page crop still fills the card. */
 .answer-panel img { width: auto; max-width: min(100%, 900px); height: auto; margin: 0 auto; background: #fefefe; border: 1px solid var(--line); border-radius: 6px; }
+/* A multiple-choice crop shown without its blank tail and page footer (src/lib/question-trims.ts). */
+.source-trimmed { width: 100%; max-width: 900px; overflow: hidden; margin: 0 auto; background: #fefefe; }
+.question-images .source-trimmed img, .paper-preview-images .source-trimmed img, .question-zoom-sheet .source-trimmed img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border: 0; border-radius: 0; }
 .source-tail-clipped { width: 100%; max-width: 900px; overflow: hidden; margin: 0 auto; background: #fefefe; border: 1px solid var(--line); border-radius: 6px; }
 .question-images .source-tail-clipped img, .paper-preview-images .source-tail-clipped img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border: 0; border-radius: 0; }
 .asset-placeholder { position: relative; min-height: 200px; display: grid; align-content: center; justify-items: center; gap: 12px; overflow: hidden; color: var(--muted); background: var(--paper); border-radius: 10px; }

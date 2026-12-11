@@ -68,8 +68,8 @@ const nextConfig: NextConfig = {
     "/api/study-state": ["./generated/asset-manifest/**", "./public/bank-index/*.json"],
     "/api/questions/search": ["./generated/question-search/**"],
     // Question-image shapes for the first page of cards (src/lib/question-image-shapes.ts).
-    "/banks/**": ["./src/data/image-shapes/*.json"],
-    "/api/private-bank-index/[bank]": ["./src/data/image-shapes/*.json"],
+    "/banks/**": ["./src/data/image-shapes/*.json", "./src/data/question-trims/*.json"],
+    "/api/private-bank-index/[bank]": ["./src/data/image-shapes/*.json", "./src/data/question-trims/*.json"],
     // The paper-archive manifests: a named question outside the student's plan links its free full past paper.
     "/api/helper": ["./public/search/*.json", "./public/bank-index/*.json", "./src/data/paper-archives/*.json", "./src/data/paper-archive-readback.json"],
     // Practice progress reads topic totals from the same public index the bank page loads (src/lib/practice-progress-server.ts).

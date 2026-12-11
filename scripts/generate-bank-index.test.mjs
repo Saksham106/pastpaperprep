@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PUBLIC_BANK_INDEX_FILES } from "../src/lib/bank-index-manifest.ts";
-import { assertSafe, metadataFromRaw, readQuestionShapes, withImageSizes } from "./generate-bank-index.mjs";
+import { assertSafe, metadataFromRaw, readQuestionShapes, readQuestionTrims, withImageSizes, withImageTrims } from "./generate-bank-index.mjs";
 import { calculatorAllowed } from "../src/lib/calculator-policy.mjs";
 
 describe("public bank index generator", () => {
@@ -43,9 +43,10 @@ describe("public bank index generator", () => {
   it("matches the 0610 public index exactly to the source runtime through the official-era projector", async () => {
     const slug = "igcse-biology-0610";
     const shapes = await readQuestionShapes(slug);
+    const trims = await readQuestionTrims(slug);
     const source = JSON.parse(readFileSync(join(process.cwd(), "src/data/production", `${slug}.json`), "utf8"));
     const published = JSON.parse(readFileSync(join(process.cwd(), "public/bank-index", PUBLIC_BANK_INDEX_FILES[slug]), "utf8"));
-    const expected = new Map(source.questions.map((raw) => [raw.id, withImageSizes(metadataFromRaw(raw, { bank: slug, normalizedProduction: true }), shapes)]));
+    const expected = new Map(source.questions.map((raw) => [raw.id, withImageTrims(withImageSizes(metadataFromRaw(raw, { bank: slug, normalizedProduction: true }), shapes), trims)]));
     expect(published.questions).toHaveLength(source.questions.length);
     expect(expected.size).toBe(source.questions.length);
     const namedYears = source.questions.filter((row) => row.year >= 2021 && row.year <= 2025);
@@ -147,5 +148,16 @@ describe("public bank index protected-value check", () => {
       });
       expect(leakOf(serialized, raw)).toBe(firstLeakByScan(serialized, raw));
     }
+  });
+});
+
+describe("withImageTrims", () => {
+  it("adds the visible height only when the pinned size matches the question's image", async () => {
+    const { withImageTrims } = await import("./generate-bank-index.mjs");
+    const trims = { questions: { q: [0, 893, 900, 520, "0123456789abcdef"] } };
+    expect(withImageTrims({ id: "q", imageSizes: [[893, 900]] }, trims).imageTrims).toEqual([520]);
+    expect(withImageTrims({ id: "q", imageSizes: [[893, 950]] }, trims).imageTrims).toBeUndefined();
+    expect(withImageTrims({ id: "other", imageSizes: [[893, 900]] }, trims).imageTrims).toBeUndefined();
+    expect(withImageTrims({ id: "q" }, null).imageTrims).toBeUndefined();
   });
 });

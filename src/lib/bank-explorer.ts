@@ -6,6 +6,7 @@ import { filterQuestions } from "@/lib/question-filter";
 import { getQuestionRichDetails } from "@/lib/question-delivery";
 import { mergeQuestionRichDetails, publicMetadataToQuestion, toPublicQuestionMetadata } from "@/lib/question-index";
 import { loadQuestionImageShapes } from "@/lib/question-image-shapes";
+import { loadQuestionTrims } from "@/lib/question-trims-server";
 import { loadBankQuestions } from "@/lib/question-loader";
 import { FEED_TEASER_LIMIT, feedTeaserPool, type FeedTeaser } from "@/lib/upgrade-copy";
 import { freeQuestionAssetsForFirstScreen } from "@/lib/free-public-assets";
@@ -42,10 +43,12 @@ export async function loadBankExplorer(slug: BankSlug, routePreset: ExplorerSear
   const sourceById = new Map(allQuestions.map((question) => [question.id, question]));
   // The same image sizes the public bank index carries, so first-page placeholders hold each image's shape.
   const shapesOf = await loadQuestionImageShapes(slug);
+  const trimsOf = await loadQuestionTrims(slug);
   const initialQuestions = initialMatches.slice(0, EXPLORER_PAGE_SIZE).map((question) => {
     const sourceQuestion = sourceById.get(question.id);
     const imageSizes = shapesOf(question.id);
-    const sized = imageSizes?.length === question.questionImageCount ? { ...question, imageSizes } : question;
+    const imageTrims = imageSizes?.length === question.questionImageCount ? trimsOf(question.id, imageSizes) : undefined;
+    const sized = imageSizes?.length === question.questionImageCount ? { ...question, imageSizes, ...(imageTrims ? { imageTrims } : {}) } : question;
     return sourceQuestion
       ? mergeQuestionRichDetails(sized, getQuestionRichDetails(sourceQuestion, [], new Date(), localPreview))
       : sized;
