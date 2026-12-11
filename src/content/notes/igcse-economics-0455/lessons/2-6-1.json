@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "2.6.1",
+  "slug": "price-elasticity-of-demand-calculation-and-determinants",
+  "title": "Price elasticity of demand: calculation and determinants",
+  "level": "0455",
+  "topic": 2,
+  "summary": "[[price-elasticity-of-demand|Price elasticity of demand (PED)]] tells you how strongly buyers react when a product's price changes. You'll calculate it from two [[percentage-change|percentage changes]], name its five types and draw each one, and explain why [[demand|demand]] for some products is elastic and for others inelastic.",
+  "goals": [
+    {
+      "text": "Define PED and calculate it from percentage changes, including working backwards to a change in [[quantity-demanded|quantity demanded]].",
+      "bullets": [
+        "2.6.1-1",
+        "2.6.2-1"
+      ]
+    },
+    {
+      "text": "Say what a PED value means: perfectly inelastic, inelastic, unitary, elastic or perfectly elastic.",
+      "bullets": [
+        "2.6.2-2"
+      ]
+    },
+    {
+      "text": "Draw and read [[demand-curve|demand curves]] with different PED, including vertical, horizontal and unitary curves.",
+      "bullets": [
+        "2.6.2-3"
+      ]
+    },
+    {
+      "text": "Explain what makes demand elastic or inelastic, and discuss when those influences hold.",
+      "bullets": [
+        "2.6.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "PED",
+    "price elasticity",
+    "elastic and inelastic demand",
+    "PED formula",
+    "determinants of PED",
+    "perfectly inelastic demand curve"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-own-price",
+      "prompt": "A city raises its bus fare, and people make fewer bus journeys. How is this shown on the demand curve for bus journeys?",
+      "hint": "Is the fare the product's own price, or another influence on demand?",
+      "options": [
+        {
+          "text": "a contraction in demand along the curve",
+          "correct": true
+        },
+        {
+          "text": "a decrease in demand: the curve shifts left",
+          "correct": false
+        },
+        {
+          "text": "an extension in demand along the curve",
+          "correct": false
+        },
+        {
+          "text": "an increase in demand: the curve shifts right",
+          "correct": false
+        }
+      ],
+      "explain": "A change in the product's own price is a movement along its demand curve. A higher fare cuts quantity demanded: a contraction. Other influences, such as income, shift the curve. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a contraction in demand along the curve"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-percent",
+      "prompt": "A school canteen raises the price of a lunch from 2.50 dollars to 2.80 dollars. Calculate the percentage change in price, to 1 decimal place.",
+      "hint": "Divide the change by the starting price, then multiply by 100.",
+      "answer": {
+        "value": 12,
+        "tolerance": 0
+      },
+      "explain": "$\\dfrac{2.80 - 2.50}{2.50} \\times 100 = 12.0\\%$. Dividing by the new price instead gives about 10.7%, which is wrong. The first section below uses this in every PED calculation.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(2.80 - 2.50)/2.50*100",
+        "dp": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "What PED measures and how to calculate it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery raises the price of its bread by 10% and sells almost as many loaves. A juice bar raises its prices by 10% and loses a quarter of its customers. Price elasticity of demand puts a number on that difference."
+        },
+        {
+          "type": "definition",
+          "term": "price elasticity of demand (PED)",
+          "statement": "How responsive the quantity demanded of a good is when its own price changes, found by dividing the percentage change in quantity demanded by the percentage change in price.",
+          "plain": "How strongly buyers react when a product's price changes."
+        },
+        {
+          "type": "text",
+          "text": "Both parts earn marks in a definition: the response of quantity demanded, and the cause, a change in the product's own price. A change in income or in another product's price is a different measure."
+        },
+        {
+          "type": "definition",
+          "term": "percentage change",
+          "statement": "A change in a value expressed as a percentage of its original value: (new value − original value) ÷ original value × 100.",
+          "plain": "How big a change is compared with where you started."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{PED} = \\dfrac{\\%\\text{ change in quantity demanded}}{\\%\\text{ change in the product's own price}} \\quad (\\text{other influences on demand unchanged})",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\%\\text{ change} = \\dfrac{\\text{new value} - \\text{original value}}{\\text{original value}} \\times 100 \\quad (\\text{divide by the original value, not the new one})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The sign. Price and quantity demanded move in opposite directions, so PED is negative for a normal downward-sloping demand curve."
+        },
+        {
+          "type": "text",
+          "text": "Many textbooks quote PED without the minus sign, and recent mark schemes usually accept either. These notes keep the sign. To compare sizes, ignore it: −2 is more elastic than −0.5."
+        },
+        {
+          "type": "example",
+          "id": "ex-ped-water-park",
+          "question": "A water park cuts its day ticket from 25 dollars to 22 dollars. Tickets sold per day rise from 1,500 to 1,770. Calculate the PED for day tickets. [2]",
+          "steps": [
+            "Quantity demanded: $\\dfrac{1770 - 1500}{1500} \\times 100 = +18\\%$.",
+            "Price: $\\dfrac{22 - 25}{25} \\times 100 = -12\\%$.",
+            "Divide quantity by price: $\\text{PED} = \\dfrac{+18}{-12} = -1.5$.",
+            "Show the formula and both percentages: correct working can earn a mark even if the final value slips."
+          ],
+          "answer": "$\\text{PED} = -1.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((1770 - 1500)/1500)/((22 - 25)/25)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Using it backwards. Rearranged, the formula predicts the change in quantity demanded: % change in quantity demanded = PED × % change in price. To find the price change needed for a target change in quantity, divide instead: % change in price = % change in quantity demanded ÷ PED."
+        },
+        {
+          "type": "example",
+          "id": "ex-ped-ferry",
+          "question": "A ferry company sells 4,800 tickets a week. The PED for its tickets is −0.75. It cuts its fares by 8%. Calculate the new number of tickets sold per week, ceteris paribus (other things unchanged). [2]",
+          "steps": [
+            "Change in quantity demanded: $-0.75 \\times (-8) = +6\\%$. Two negatives give a positive: a price cut raises quantity demanded.",
+            "New quantity: $4800 \\times 1.06 = 5088$ tickets per week."
+          ],
+          "answer": "$\\text{new quantity} = 5088 \\text{ tickets per week}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "4800*(1 + (-0.75)*(-8)/100)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ped-cinema",
+          "prompt": "A cinema raises its ticket price. Calculate the PED for its tickets to 2 decimal places, with its sign.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Price (dollars)} & 6.40 & 7.20 \\\\ \\text{Tickets sold per week} & 2\\,400 & 2\\,040 \\end{array}$",
+          "hint": "Work out both percentage changes from the Before column first.",
+          "answer": {
+            "value": -1.2,
+            "tolerance": 0
+          },
+          "explain": "Quantity demanded changes by $\\dfrac{2040 - 2400}{2400} \\times 100 = -15\\%$ and price by $\\dfrac{7.20 - 6.40}{6.40} \\times 100 = 12.5\\%$, so PED $= -15 \\div 12.5 = -1.20$. Dividing the other way gives −0.83.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((2040 - 2400)/2400)/((7.20 - 6.40)/6.40)",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ped-charger",
+          "prompt": "The price of a phone charger rises from 4 dollars to 5 dollars. Sales fall from 300 to 270 a week. What is the PED for the charger?",
+          "hint": "Turn both changes into percentages of their starting values before you divide.",
+          "options": [
+            {
+              "text": "$-0.40$",
+              "correct": true
+            },
+            {
+              "text": "$-2.50$",
+              "correct": false
+            },
+            {
+              "text": "$-30$",
+              "correct": false
+            },
+            {
+              "text": "$-0.56$",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity falls by $30 \\div 300 = 10\\%$ and price rises by $1 \\div 4 = 25\\%$, so PED $= -10 \\div 25 = -0.40$. −2.50 is the formula upside down; −30 uses the changes in units and dollars; −0.56 divides by the new values.",
+          "verify": {
+            "kind": "exact",
+            "truth": "((270 - 300)/300)/((5 - 4)/4)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ped-scooter",
+          "prompt": "The PED for e-scooter hire in a city is −1.6. The hire firm cuts its price per ride from 3.20 dollars to 2.80 dollars. Calculate the percentage change in the number of rides demanded, ceteris paribus. Give a whole number, negative for a fall.",
+          "hint": "Find the percentage change in price first, then use the rearranged formula.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Price changes by $\\dfrac{2.80 - 3.20}{3.20} \\times 100 = -12.5\\%$, so rides change by $-1.6 \\times (-12.5) = +20\\%$. Dividing $-12.5$ by $-1.6$ instead gives about 7.8%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(-1.6)*((2.80 - 3.20)/3.20*100)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ped-carwash-target",
+          "prompt": "A car-wash firm wants to sell 10% more washes a week. The PED for its washes is −2.5. What change in its price would achieve this, ceteris paribus?",
+          "hint": "Rearrange the PED formula so that the change in price is on its own.",
+          "options": [
+            {
+              "text": "a cut of 4%",
+              "correct": true
+            },
+            {
+              "text": "a cut of 25%",
+              "correct": false
+            },
+            {
+              "text": "a rise of 4%",
+              "correct": false
+            },
+            {
+              "text": "a cut of 0.25%",
+              "correct": false
+            }
+          ],
+          "explain": "Price must change by $+10 \\div (-2.5) = -4\\%$: a cut of 4%. Multiplying instead, $10 \\times 2.5$, gives 25%. Dropping the minus sign gives a rise, but a higher price would cut sales. Dividing the other way, $2.5 \\div 10$, gives 0.25.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a cut of 4%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "heading": "What the PED value tells you, and how to draw it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A person who needs insulin buys the same dose whatever its price. A stall selling the same phone cases as ten stalls around it loses every customer if it charges more than they do. Their PED values sit at opposite ends of the scale."
+        },
+        {
+          "type": "definition",
+          "term": "inelastic demand",
+          "statement": "Demand where the percentage change in quantity demanded is smaller than the percentage change in price, so PED is between 0 and 1, ignoring the minus sign.",
+          "plain": "Buyers react, but only a little."
+        },
+        {
+          "type": "definition",
+          "term": "elastic demand",
+          "statement": "Demand where the percentage change in quantity demanded is greater than the percentage change in price, so PED is greater than 1, ignoring the minus sign.",
+          "plain": "Buyers react strongly to a price change."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{PED (ignoring the sign)} & \\text{Demand is} & \\text{When price changes, quantity demanded} \\\\ \\hline 0 & \\text{perfectly inelastic} & \\text{does not change at all} \\\\ \\text{between 0 and 1} & \\text{inelastic} & \\text{changes by a smaller percentage} \\\\ 1 & \\text{unitary} & \\text{changes by the same percentage} \\\\ \\text{greater than 1} & \\text{elastic} & \\text{changes by a larger percentage} \\\\ \\text{infinite} & \\text{perfectly elastic} & \\text{falls to zero after any rise} \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "2-6-1-steep-flat",
+          "alt": "Two straight demand curves through the same starting point. Price on the vertical axis, quantity on the horizontal axis. Both curves pass through price P1 and quantity Q1. The steeper curve is labelled D inelastic; the flatter curve is labelled D elastic. When price rises from P1 to P2, quantity demanded on the steep curve falls a little, from Q1 to Q2, and on the flat curve falls a lot, from Q1 to Q3, which is further left. Dotted lines join each point to the axes.",
+          "caption": "The same price rise from P₁ to P₂: a small [[contraction-in-demand|contraction in demand]] on the steep curve (to Q₂), a large one on the flat curve (to Q₃)."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the axes: Price on the vertical axis, Quantity on the horizontal axis."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark a starting point at P₁ and Q₁. Through it, draw a steep line labelled D (inelastic) and a flatter line labelled D (elastic)."
+        },
+        {
+          "type": "text",
+          "text": "3. Mark a higher price P₂ and draw a dotted line across to both curves."
+        },
+        {
+          "type": "text",
+          "text": "4. Drop dotted lines to the quantity axis: Q₂ on the steep curve, just left of Q₁, and Q₃ on the flat curve, far left of Q₁."
+        },
+        {
+          "type": "text",
+          "text": "Both curves start from Q₁, so the bigger fall is also the bigger percentage fall. Compare steepness like this only where two curves share a point."
+        },
+        {
+          "type": "text",
+          "text": "Slope is not elasticity. Along one downward-sloping straight demand curve the slope stays the same, but the percentage changes do not, so PED changes as you move along it. The figure below shows this with numbers."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-1-demand-data",
+          "alt": "Straight-line demand curve D for fruit boxes. Price in dollars on the vertical axis, marked at 6, 8, 12 and 16. Quantity of boxes per week on the horizontal axis, marked at 40, 60, 80 and 90. D slopes down from a price of 24 dollars at zero quantity to zero price at 120 boxes. Four points are marked on D with dotted lines to both axes: W at 16 dollars and 40 boxes, X at 12 dollars and 60 boxes, Y at 8 dollars and 80 boxes, and Z at 6 dollars and 90 boxes.",
+          "caption": "Weekly demand for a firm's fruit boxes."
+        },
+        {
+          "type": "example",
+          "id": "ex-ped-figure-wx",
+          "question": "Using the fruit-box figure, calculate the PED when the price falls from W to X. [2]",
+          "steps": [
+            "Read the points: W is 16 dollars and 40 boxes; X is 12 dollars and 60 boxes.",
+            "Quantity: $\\dfrac{60 - 40}{40} \\times 100 = +50\\%$. Price: $\\dfrac{12 - 16}{16} \\times 100 = -25\\%$.",
+            "$\\text{PED} = \\dfrac{+50}{-25} = -2$: greater than 1 ignoring the sign, so demand is elastic between W and X."
+          ],
+          "answer": "$\\text{PED} = -2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "((60 - 40)/40)/((12 - 16)/16)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ped-figure-yz",
+          "prompt": "Using the fruit-box figure, calculate the PED when the price falls from Y to Z. Give it to 2 decimal places, with its sign.",
+          "hint": "Read both points first, then use the values at Y as the starting values.",
+          "answer": {
+            "value": -0.5,
+            "tolerance": 0
+          },
+          "explain": "Quantity rises by $\\dfrac{90 - 80}{80} \\times 100 = 12.5\\%$ and price falls by $\\dfrac{6 - 8}{8} \\times 100 = -25\\%$, so PED $= 12.5 \\div (-25) = -0.50$: inelastic, on the same straight line that was elastic between W and X. Using Z as the base gives −0.33.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((90 - 80)/80)/((6 - 8)/8)",
+            "dp": 2,
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "High up a straight demand curve, quantities are small, so a change of a few units is a big percentage. Low down, the opposite holds, so PED moves towards zero as you go down the line."
+        },
+        {
+          "type": "definition",
+          "term": "perfectly inelastic demand",
+          "statement": "Demand where quantity demanded does not change at all when price changes, so PED = 0.",
+          "plain": "Buyers take the same amount whatever the price."
+        },
+        {
+          "type": "definition",
+          "term": "perfectly elastic demand",
+          "statement": "Demand where any rise in price above the current level makes quantity demanded fall to zero, so PED is infinite.",
+          "plain": "Charge a little more and nobody buys."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-1-perfect",
+          "alt": "Two demand curves for two different products on one set of axes. Price on the vertical axis, quantity on the horizontal axis. A vertical line at quantity Q1 is labelled D perfectly inelastic: quantity demanded stays at Q1 whatever the price. A horizontal line at price P1 is labelled D perfectly elastic: buyers take any quantity at P1 and none at a higher price.",
+          "caption": "Two different products: perfectly inelastic demand is vertical, perfectly elastic demand is horizontal."
+        },
+        {
+          "type": "text",
+          "text": "1. Perfectly inelastic: label the axes, then draw a vertical line at Q₁ and label it D. Whatever the price, quantity demanded stays at Q₁."
+        },
+        {
+          "type": "text",
+          "text": "2. Perfectly elastic: draw a horizontal line at P₁ and label it D. Buyers take any quantity at P₁; above P₁ they buy none."
+        },
+        {
+          "type": "definition",
+          "term": "unitary elastic demand",
+          "statement": "Demand where quantity demanded changes by the same percentage as price, so PED = 1, ignoring the minus sign, and total spending stays the same.",
+          "plain": "Buyers' spending on the product doesn't change when its price does."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-1-unitary",
+          "alt": "Unitary elastic demand curve, a rectangular hyperbola. Price on the vertical axis, quantity on the horizontal axis. The curve D, labelled unitary, falls steeply at first and then flattens out, never touching either axis. Two points are marked with dotted lines to both axes: price P1 with quantity Q1, and the lower price P2 with the larger quantity Q2. Price times quantity is the same at every point on the curve.",
+          "caption": "Unitary elastic demand: P₁ × Q₁ equals P₂ × Q₂, so spending is the same at both points."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw a smooth curve that is steep at high prices and flat at low prices, and never touches either axis. It is a curve, not a straight line."
+        },
+        {
+          "type": "text",
+          "text": "2. Mark two points with dotted lines to both axes. Price × quantity is the same at both, and at every other point. {{lesson:2.6.2}} uses this to show that spending doesn't change."
+        },
+        {
+          "type": "text",
+          "text": "Don’t test this curve with the percentage formula over a big price jump: each percentage uses a different starting value, so the answer drifts away from −1."
+        },
+        {
+          "type": "check",
+          "id": "check-antivenom-curve",
+          "prompt": "A hospital buys exactly 500 doses of a snakebite antivenom each year, whether the price is 40 dollars or 90 dollars a dose. Which demand curve shows this over that price range?",
+          "hint": "Ask what happens to the quantity when only the price changes.",
+          "options": [
+            {
+              "text": "a vertical line at 500 doses",
+              "correct": true
+            },
+            {
+              "text": "a horizontal line at 40 dollars",
+              "correct": false
+            },
+            {
+              "text": "a curve where price times quantity is constant",
+              "correct": false
+            },
+            {
+              "text": "a steep line that slopes down to the right",
+              "correct": false
+            }
+          ],
+          "explain": "Quantity demanded doesn't change at all, so PED is 0: perfectly inelastic, a vertical line. A horizontal line is perfectly elastic. A steep sloping line is inelastic but still shows some fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a vertical line at 500 doses"
+          }
+        }
+      ]
+    },
+    {
+      "id": "influences",
+      "heading": "What makes demand elastic or inelastic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When petrol prices rise, a delivery firm still fills its vans. When one brand of crisps costs more, shoppers take the next packet on the shelf. It comes down to how easily buyers can buy less or buy something else."
+        },
+        {
+          "type": "text",
+          "text": "[[substitute|Substitutes]]. The more substitutes a product has, and the closer they are, the more elastic its demand. If the price rises, buyers switch. Brand loyalty, often built by advertising, makes buyers see fewer close substitutes, so it makes demand less elastic."
+        },
+        {
+          "type": "text",
+          "text": "Necessity or luxury. A necessity such as basic food or electricity is needed whatever the price, so demand tends to be inelastic. A luxury can be done without, so demand tends to be elastic."
+        },
+        {
+          "type": "text",
+          "text": "Habit or addiction. Buyers of habit-forming products, such as cigarettes or coffee, keep buying when the price rises, so demand tends to be inelastic."
+        },
+        {
+          "type": "text",
+          "text": "Proportion of income. A product that takes a large share of income, such as a car or a holiday, has more elastic demand: a price rise dents the budget. A tiny share, such as matches, gives inelastic demand: buyers barely notice."
+        },
+        {
+          "type": "text",
+          "text": "Time. Straight after a price rise, buyers have little chance to change their habits, so demand is more inelastic. Given time, or when a purchase can be put off, they find substitutes or wait, so demand becomes more elastic."
+        },
+        {
+          "type": "text",
+          "text": "How the market is defined. One brand has more elastic demand than the product as a whole, because other brands are close substitutes. Demand for one café's coffee is more elastic than demand for coffee."
+        },
+        {
+          "type": "examTip",
+          "text": "\"Explain two …\" (Paper 2 (b), 4 marks): each influence earns a mark when you name it and a second when you develop it into its effect on how far quantity demanded responds."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-airline",
+          "question": "Explain two reasons why demand for one airline's flights between two cities is likely to be price-elastic. [4]",
+          "steps": [
+            "Plan: two influences, each named, then developed into what happens to the airline's quantity demanded."
+          ],
+          "answer": "Close substitutes. Other airlines fly the same route, and trains or coaches may also link the two cities. If this airline raises its fare, many passengers switch to a rival, so its quantity demanded falls by a larger percentage than the fare.\n\nA large share of income. A return flight takes a large share of most households' budgets, so a higher fare is noticed. Many people postpone or cancel the trip, so quantity demanded again falls by a larger percentage than the price.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "close substitutes (rival airlines, trains): passengers switch, quantity falls by a larger percentage; large share of income: fare rise noticed, trips postponed",
+            "requires": [
+              "substitutes",
+              "switch",
+              "larger percentage",
+              [
+                "share of income",
+                "proportion of income"
+              ],
+              [
+                "postpone",
+                "cancel"
+              ]
+            ],
+            "forbids": [
+              "demand curve shifts",
+              "inelastic"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-network",
+          "question": "Analyse why demand for one mobile network's monthly plans is likely to be more price-elastic than demand for mobile phone services as a whole. [6]",
+          "steps": [
+            "Plan: one network (close substitutes) against the whole market (few substitutes, a necessity), linked by how the market is defined. One link per sentence: Paper 2 awards the links."
+          ],
+          "answer": "Other networks sell similar plans, so one network's plans have close substitutes. If one network raises its monthly price, many customers switch to a rival when their contract ends. So its quantity demanded falls by a larger percentage than its price: demand is price-elastic.\n\nMobile services as a whole have few substitutes: a landline or public Wi-Fi doesn't do the same job. Many people see a phone as a necessity for work, school and banking. So if every network raises its prices, most people keep a plan, and quantity demanded falls by a smaller percentage than the price: demand is price-inelastic.\n\nThe narrower the market is defined, the more substitutes it has, so one network's PED is further from zero than the whole market's.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one network: close substitutes, customers switch, larger percentage fall, elastic; whole market: few substitutes, necessity, smaller percentage fall, inelastic; narrower definition gives more substitutes",
+            "requires": [
+              "close substitutes",
+              "switch",
+              "larger percentage",
+              "few substitutes",
+              "necessity",
+              "smaller percentage",
+              [
+                "narrower",
+                "narrowly"
+              ]
+            ],
+            "forbids": [
+              "demand curve shifts",
+              "supply"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-most-inelastic",
+          "prompt": "Which of these is likely to have the most price-inelastic demand?",
+          "hint": "For each one, ask whether a buyer could switch, go without or wait.",
+          "options": [
+            {
+              "text": "a two-week cruise holiday for a family",
+              "correct": false
+            },
+            {
+              "text": "an emergency boiler repair in midwinter",
+              "correct": true
+            },
+            {
+              "text": "one brand of tinned tomatoes in a shop",
+              "correct": false
+            },
+            {
+              "text": "a new sofa to replace a worn-out one",
+              "correct": false
+            }
+          ],
+          "explain": "A broken boiler in winter has to be fixed now: there is no real substitute and the repair can't be put off, so quantity demanded hardly falls when the price rises. A cruise is a luxury, other brands of tomatoes sit on the same shelf, and an old sofa can last a while longer: all three tend to be elastic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an emergency boiler repair in midwinter"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heating-time",
+          "prompt": "Estimates of the PED for heating oil after a price rise are shown below. Which reason best explains the pattern?\n\n$\\begin{array}{l|c} \\text{Time after the price rise} & \\text{PED} \\\\ \\hline \\text{1 month} & -0.1 \\\\ \\text{1 year} & -0.3 \\\\ \\text{5 years} & -0.7 \\end{array}$",
+          "hint": "Ask what buyers can change given more time.",
+          "options": [
+            {
+              "text": "households have time to insulate homes and find other heating",
+              "correct": true
+            },
+            {
+              "text": "heating oil becomes a luxury as incomes rise",
+              "correct": false
+            },
+            {
+              "text": "suppliers build more oil storage over time",
+              "correct": false
+            },
+            {
+              "text": "households form a stronger habit of using heating oil",
+              "correct": false
+            }
+          ],
+          "explain": "Ignoring the sign, PED rises from 0.1 to 0.7: demand becomes more elastic as buyers find substitutes and ways to use less. Storage affects supply, not demand; a stronger habit would make demand less elastic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "households have time to insulate homes and find other heating"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 (d) can ask whether demand for a product is elastic, or whether a rule about PED always holds. Two developed sides and a judgement reach the top level."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. How narrowly the market is defined (one brand or the whole product), whose income (poor or rich households), how long buyers have to react, and how big the price change is."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-rice",
+          "question": "Discuss whether or not demand for a necessity, such as rice, is always price-inelastic. [8]",
+          "steps": [
+            "Plan: the case for (necessity, few substitutes, small share of income); the case against (one brand, poor households, time); a judgement that says what it depends on. Level 3 needs both sides developed."
+          ],
+          "answer": "Case for (analysis, Level 3: one side developed). Rice is a necessity: in many countries it is the main food of most meals. There are few substitutes that families are used to, so when the price of rice rises, households still need to eat it. Rice also takes a small share of income for most households, so a price rise is hardly noticed. So quantity demanded falls by a smaller percentage than the price, and demand is price-inelastic.\n\nCase against (analysis, Level 3: the other side developed too). Demand for one brand of rice is likely to be price-elastic. Other brands are close substitutes, so if one brand raises its price, shoppers switch, and its quantity demanded falls by a larger percentage than its price. For very poor households, rice can take a large share of income. A price rise then forces them to buy less rice or switch to cheaper maize. Over a longer period, more households may change their diet, which makes demand more elastic.\n\nJudgement (Level 3: a reasoned conclusion). Demand for rice as a whole is likely to be price-inelastic in the short run, because it is a necessity with few substitutes. It is not always inelastic: it depends on how narrowly the market is defined, on the share of income rice takes and on how long buyers have to react.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: necessity, few substitutes, small share of income, smaller percentage fall; against: one brand has close substitutes, switch, larger percentage fall; poor households, large share of income; longer period; judgement: depends on market definition, income share, time",
+            "requires": [
+              "necessity",
+              "few substitutes",
+              "smaller percentage",
+              "one brand",
+              "close substitutes",
+              "switch",
+              "larger percentage",
+              "share of income",
+              "longer period",
+              "depends on"
+            ],
+            "forbids": [
+              "perfectly inelastic",
+              "demand curve shifts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rice-households",
+          "prompt": "Two households buy the same brand of rice. Which is likely to have the more price-elastic demand for it?\n\n$\\begin{array}{l|c|c} & \\text{Weekly income (dollars)} & \\text{Weekly spending on rice (dollars)} \\\\ \\hline \\text{A} & 60 & 9.00 \\\\ \\text{B} & 450 & 13.50 \\end{array}$",
+          "hint": "Divide each household’s rice spending by what it earns in a week.",
+          "options": [
+            {
+              "text": "household A, because rice takes a larger share of its income",
+              "correct": true
+            },
+            {
+              "text": "household B, because it spends more dollars on rice each week",
+              "correct": false
+            },
+            {
+              "text": "household A, because rice is more of a necessity for it",
+              "correct": false
+            },
+            {
+              "text": "neither, because rice is a necessity for both households",
+              "correct": false
+            }
+          ],
+          "explain": "Rice takes $9 \\div 60 = 15\\%$ of A's income but $13.50 \\div 450 = 3\\%$ of B's, so a price rise hurts A's budget far more. B spends more in dollars, but the share of income is what matters. Being a necessity points to inelastic demand.",
+          "verify": {
+            "kind": "choice",
+            "truth": "household A, because rice takes a larger share of its income"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{PED} = \\dfrac{\\%\\text{ change in quantity demanded}}{\\%\\text{ change in the product's own price}} \\quad (\\text{usually negative; the sign is often left out})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\%\\text{ change} = \\dfrac{\\text{new value} - \\text{original value}}{\\text{original value}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "PED, ignoring the minus sign: 0 is perfectly inelastic; between 0 and 1 inelastic; exactly 1 unitary; greater than 1 elastic; infinite perfectly elastic.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: price on the vertical axis, quantity on the horizontal. Perfectly inelastic demand is a vertical line, perfectly elastic a horizontal line, unitary a curve along which price × quantity stays constant. Through a shared point, the flatter curve is the more elastic.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Slope is not elasticity: PED changes along a downward-sloping straight-line demand curve, elastic at high prices and inelastic at low prices.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Demand is more elastic with more and closer substitutes, for a luxury, when it takes a large share of income, over a longer time, and for one brand rather than the whole product; necessities and habit-forming products tend to be inelastic.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing by the new value. Each percentage change uses the original value as its base.",
+    "Turning the formula upside down. Quantity demanded goes on top: % change in quantity demanded ÷ % change in price.",
+    "Using changes in units or dollars. Convert both changes to percentages before you divide.",
+    "Mixing up inelastic and perfectly inelastic. With inelastic demand, quantity demanded still falls when price rises, by a smaller percentage; only with perfectly inelastic demand does it not change at all.",
+    "Naming an influence without the link. \"It is a luxury\" needs its effect: buyers can go without it, so quantity demanded falls by a larger percentage than the price."
+  ],
+  "examTips": [
+    "\"Define\" PED (2 marks): one element is the responsiveness of quantity demanded, the other is that it responds to a change in the product's own price.",
+    "\"Calculate\" PED: write the formula and both percentage changes, then the answer to 2 decimal places unless told otherwise. Recent mark schemes usually accept it with or without the minus sign.",
+    "\"Identify two determinants\": a short phrase each, such as \"closeness of substitutes\". Write just two; extra answers earn nothing more.",
+    "\"Discuss\" on PED: argue both sides, then say what the answer depends on: which market, whose income, and how long buyers have to react."
+  ],
+  "readingMinutes": 28
+}
