@@ -17,8 +17,13 @@ export const AMBASSADOR_LEVELS: readonly AmbassadorLevel[] = [
 /** Points a month that keep an ambassador's subjects. */
 export const AMBASSADOR_MONTHLY_MINIMUM = 3;
 
-/** The friend discount, in US cents, off a referred friend's first payment (the Stripe coupon must match). */
-export const AMBASSADOR_FRIEND_DISCOUNT_CENTS = 300;
+/**
+ * The friend discount, percent off a referred friend's first payment, by billing interval (each Stripe coupon must
+ * match). A percentage scales with the plan, so a bigger plan never earns a smaller discount; annual is lower because
+ * it comes off a whole year, and is still the bigger saving in dollars.
+ */
+export const AMBASSADOR_FRIEND_DISCOUNT = { monthly: 50, annual: 20 } as const;
+export const AMBASSADOR_FRIEND_DISCOUNT_TEXT = `${AMBASSADOR_FRIEND_DISCOUNT.monthly}% off their first month, or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% off a year`;
 
 export type AmbassadorProgress = {
   level: AmbassadorLevel;

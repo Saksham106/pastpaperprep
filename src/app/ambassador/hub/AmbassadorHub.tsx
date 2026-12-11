@@ -7,7 +7,7 @@ import {
   InstagramLogo, Medal, PencilSimple, RedditLogo, TiktokLogo, UsersThree,
 } from "@phosphor-icons/react/dist/ssr";
 import {
-  AMBASSADOR_FRIEND_DISCOUNT_CENTS, AMBASSADOR_LEVELS, AMBASSADOR_LIMITS, AMBASSADOR_MONTHLY_MINIMUM, AMBASSADOR_POINTS, EVENT_LABELS,
+  AMBASSADOR_FRIEND_DISCOUNT, AMBASSADOR_FRIEND_DISCOUNT_TEXT, AMBASSADOR_LEVELS, AMBASSADOR_LIMITS, AMBASSADOR_MONTHLY_MINIMUM, AMBASSADOR_POINTS, EVENT_LABELS,
   ambassadorProgress, inviteUrl, subjectPicksEarned,
   type AmbassadorActivity, type AmbassadorHub as Hub, type AmbassadorLevelId, type HubClaim, type HubItem,
 } from "@/lib/ambassador-hub";
@@ -15,7 +15,6 @@ import { saveAmbassadorCode, sendAmbassadorClaim, withdrawAmbassadorClaim, type 
 import s from "./hub.module.css";
 
 const SITE = "https://pastpaperprep.com";
-const DISCOUNT = `$${AMBASSADOR_FRIEND_DISCOUNT_CENTS / 100}`;
 const P = AMBASSADOR_POINTS;
 
 function useCopy() {
@@ -197,11 +196,11 @@ function Tips({ tips }: { tips: HubItem[] }) {
 function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
   const code = hub.vanityCode ?? hub.linkCode;
   const url = code ? inviteUrl(SITE, code) : null;
-  const message = `I use PastPaperPrep for past-paper practice by topic, with answers for every question. Use my link for ${DISCOUNT} off your first payment: ${url ?? SITE}`;
+  const message = `I use PastPaperPrep for past-paper practice by topic, with answers for every question. Use my link for ${AMBASSADOR_FRIEND_DISCOUNT.monthly}% off your first month (or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% off a year): ${url ?? SITE}`;
   const { copied, copy } = useCopy();
   return (
     <>
-      <p className={s.lead}>You get <b>{P.friendPractised} point</b> when a friend who joins with your link practises 10 questions, and <b>{P.friendBought}</b> when they buy a plan. They get {DISCOUNT} off their first payment.</p>
+      <p className={s.lead}>You get <b>{P.friendPractised} point</b> when a friend who joins with your link practises 10 questions, and <b>{P.friendBought}</b> when they buy a plan. They get {AMBASSADOR_FRIEND_DISCOUNT_TEXT}.</p>
       <div className={s.quote}>
         <p>{message}</p>
         <button type="button" className="button secondary" onClick={() => copy("message", message)} disabled={!url}>
@@ -456,7 +455,7 @@ function LinkCard({ hub }: { hub: Hub }) {
         <div><dt>Practising</dt><dd>{hub.practising}</dd></div>
         <div><dt>Bought</dt><dd>{hub.bought}</dd></div>
       </dl>
-      <p className={s.gift}><Gift weight="bold" aria-hidden="true" />Friends get {DISCOUNT} off their first payment</p>
+      <p className={s.gift}><Gift weight="bold" aria-hidden="true" />Friends get {AMBASSADOR_FRIEND_DISCOUNT.monthly}% off their first month</p>
     </section>
   );
 }

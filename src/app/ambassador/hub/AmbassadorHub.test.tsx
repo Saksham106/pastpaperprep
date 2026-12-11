@@ -42,7 +42,7 @@ describe("AmbassadorHub", () => {
     expect(counts).toHaveTextContent("Signed up9");
     expect(counts).toHaveTextContent("Practising4");
     expect(counts).toHaveTextContent("Bought1");
-    expect(screen.getByText("Friends get $3 off their first payment")).toBeInTheDocument();
+    expect(screen.getByText("Friends get 50% off their first month")).toBeInTheDocument();
   });
 
   it("missions are compact rows that expand; social media has Reddit and TikTok & Instagram", async () => {

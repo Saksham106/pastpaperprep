@@ -10,7 +10,7 @@ Behaviour tests run against the real migration: `npm run test:sql` (`supabase/te
 
 ## Launch (owner-approved steps)
 
-1. Apply the migration to production (needs owner approval), then read back the table's privileges and both function grants.
+1. Apply the migration to production (needs owner approval; the hub migration `20261211000000` was applied 2026-12-11), then read back the table's privileges and both function grants.
 2. Merge and deploy. Check that `/ambassador` shows the sign-in card when signed out and the form when signed in.
 3. Build the free-accounts list (below), import it into a new Resend segment, then send the invite broadcast.
 
@@ -140,7 +140,7 @@ Referral counts are **counts only** (signed up, practising, bought). Nothing in 
 
 ### Mission content
 
-Thread links, post ideas, communities and tips are rows in `public.ambassador_hub_items` (section `friends` / `reddit` / `social` / `school` / `feedback`; kind `thread` / `post_idea` / `community` / `tip`; optional `board` to show a row to one course only). They are not in the repo because the repo is public. Keep the private source list outside Git, in the main checkout's `.email-campaign/ambassador-2026-12/`. Each refresh is a production write, so get the owner's OK first. Retire a row with `active = false` rather than deleting it, so past claims keep their link.
+Thread links, post ideas, communities and tips are rows in `public.ambassador_hub_items` (section `friends` / `reddit` / `social` / `school` / `feedback`; kind `thread` / `post_idea` / `community` / `tip`; optional `board` to show a row to one course only). They are not in the repo because the repo is public. Keep the private source list outside Git, in the main checkout's `.email-campaign/ambassador-2026-12/`. Only accepted ambassadors can see these rows, so refreshing them needs no separate owner OK (owner, 2026-12-11). Retire a row with `active = false` rather than deleting it, so past claims keep their link.
 
 ```sql
 insert into public.ambassador_hub_items (section, kind, title, body, url, board, sort)
@@ -174,4 +174,4 @@ values ('<user id>', 'school_partnership', 100, '<school>');
 
 Ambassadors can pick a short code (`/invite/maya`). It resolves to their normal customer referral code, so attribution and rewards work as before. The code stops working if their application is no longer `accepted`. Codes can't clash with tutor partner codes or reserved words.
 
-A friend referred by an accepted ambassador gets **$3 off their first payment**. This applies to any plan, monthly or annual, and is never stacked with a sale. It's on only when `STRIPE_AMBASSADOR_FRIEND_COUPON_ID` is set to a live coupon with `amount_off=300`, `currency=usd` and `duration=once`. Creating the coupon and setting the variable need the owner's approval. If the coupon doesn't match, checkout carries on at full price with the promotion-code box.
+A friend referred by an accepted ambassador gets **50% off their first month** on a monthly plan, or **20% off their first year** on an annual plan. It's a percentage so a bigger plan never gets a smaller discount. It is never stacked with a sale and covers subscription checkout only (not the exam pass or parent pay). Each interval is on only when its variable is set to a live coupon with `duration=once`: `STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID` (`percent_off=50`) and `STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID` (`percent_off=20`). Creating the coupons and setting the variables need the owner's approval. If the coupon doesn't match, checkout carries on at full price with the promotion-code box.

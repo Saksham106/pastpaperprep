@@ -128,7 +128,7 @@ async function handlePOST(request: Request) {
     const saleNow = Date.now();
     const saleCouponId = await resolveAnnualSaleCoupon(stripe, plan.interval, plan.productId, "quantity" in plan ? plan.quantity : undefined, saleNow, process.env);
     // A friend an ambassador referred: a fixed amount off their first payment. Never stacked with the sale.
-    const friendCouponId = saleCouponId ? null : await resolveAmbassadorFriendCoupon(stripe, admin, user.id, process.env);
+    const friendCouponId = saleCouponId ? null : await resolveAmbassadorFriendCoupon(stripe, admin, user.id, plan.interval, process.env);
     const claimCustomerId = async (customerId: string) => {
       const { data: canonicalCustomerId, error } = await admin.rpc("claim_stripe_customer", {
         p_user_id: user.id,

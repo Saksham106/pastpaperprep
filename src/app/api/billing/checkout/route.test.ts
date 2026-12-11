@@ -1257,27 +1257,28 @@ describe("POST /api/billing/checkout", () => {
 
   describe("ambassador friend discount", () => {
     const user = { id: "150a3d0e-4c34-45cc-9748-68252f0fb8f1", email: "student@example.com" };
-    const friendCoupon = { id: "amb-3", valid: true, amount_off: 300, currency: "usd", duration: "once", percent_off: null };
+    const friendCoupons = { monthly: { id: "amb-m", valid: true, percent_off: 50, amount_off: null, duration: "once" }, annual: { id: "amb-y", valid: true, percent_off: 20, amount_off: null, duration: "once" } };
     const checkout = (body: Record<string, unknown>) => POST(new Request("https://pastpaperprep.com/api/billing/checkout", { method: "POST", body: JSON.stringify(body) }));
     const createdSession = () => sessionsCreate.mock.calls[0]?.[0] as Record<string, unknown>;
 
     beforeEach(() => {
-      vi.stubEnv("STRIPE_AMBASSADOR_FRIEND_COUPON_ID", "amb-3");
+      vi.stubEnv("STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID", "amb-m");
+      vi.stubEnv("STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID", "amb-y");
       friendEligible = true;
       getUser.mockResolvedValue({ data: { user } });
       mockAdminRpc("cus_existing");
       sessionsCreate.mockResolvedValue({ url: "https://checkout.stripe.com/session" });
-      couponsRetrieve.mockResolvedValue(friendCoupon);
+      couponsRetrieve.mockImplementation(async (id: string) => (id === "amb-y" ? friendCoupons.annual : friendCoupons.monthly));
     });
     afterEach(() => { friendEligible = false; });
 
-    it.each(["monthly", "annual"])("takes the fixed amount off a referred friend's first %s payment", async (interval) => {
+    it.each([["monthly", "amb-m"], ["annual", "amb-y"]])("takes the %s percentage off a referred friend's first payment", async (interval, coupon) => {
       const response = await checkout({ interval, productId: "bank_ib_hl" });
 
       expect(response.status).toBe(200);
       expect(adminRpc).toHaveBeenCalledWith("ambassador_friend_discount_eligible", { p_user_id: user.id });
       const session = createdSession();
-      expect(session.discounts).toEqual([{ coupon: "amb-3" }]);
+      expect(session.discounts).toEqual([{ coupon }]);
       expect(session).not.toHaveProperty("allow_promotion_codes");
       expect(session.metadata).toMatchObject({ ambassador_friend: "1" });
     });
@@ -1295,7 +1296,7 @@ describe("POST /api/billing/checkout", () => {
 
     it("never blocks a purchase when the coupon is wrong or missing", async () => {
       vi.spyOn(console, "error").mockImplementation(() => undefined);
-      couponsRetrieve.mockResolvedValue({ ...friendCoupon, amount_off: 1000 });
+      couponsRetrieve.mockResolvedValue({ ...friendCoupons.monthly, percent_off: 100 });
       const response = await checkout({ interval: "monthly", productId: "bank_ib_hl" });
 
       expect(response.status).toBe(200);
