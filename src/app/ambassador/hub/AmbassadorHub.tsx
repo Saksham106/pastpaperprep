@@ -265,21 +265,11 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
           <p className={s.lead}>Help first, mention us second, and say you’re a PastPaperPrep ambassador. <b>+{P.redditReply}</b> a reply, <b>+{P.redditPost}</b> a post.</p>
           <PepperButton label="Write anything with Pepper" ask="Help me write a Reddit post or reply as a PastPaperPrep ambassador." />
           <h3 className={s.subhead}>Threads to reply in</h3>
-          {threads.length ? (
-            <ul className={s.items}>{threads.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="reddit_reply" askLink />)}</ul>
-          ) : <p className={s.empty}>New threads every week. Check back soon.</p>}
+          {threads.length ? <Threads threads={threads} communities={communities} live={live} /> : <p className={s.empty}>New threads every week. Check back soon.</p>}
           {redditIdeas.length ? (
             <>
               <h3 className={s.subhead}>Post ideas</h3>
               <ul className={s.items}>{redditIdeas.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="reddit_post" askLink />)}</ul>
-            </>
-          ) : null}
-          {communities.length ? (
-            <>
-              <h3 className={s.subhead}>Where to post</h3>
-              <p className={s.chips}>{communities.map((item) => item.url
-                ? <a key={item.id} className={s.chip} href={item.url} target="_blank" rel="noopener noreferrer" title={item.body ?? undefined}>{item.title}</a>
-                : <span key={item.id} className={s.chip} title={item.body ?? undefined}>{item.title}</span>)}</p>
             </>
           ) : null}
           <Tips tips={redditTips} />
@@ -300,6 +290,40 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
           <LogOther activity="social_post" label="Posted on TikTok or Instagram?" />
         </div>
       )}
+    </>
+  );
+}
+
+const THREADS_PAGE = 6;
+
+/** Threads by community: a chip row filters them, a few at a time, with the community's link and posting note. */
+function Threads({ threads, communities, live }: { threads: HubItem[]; communities: HubItem[]; live: Map<string, HubClaim> }) {
+  const [community, setCommunity] = useState<string | null>(null);
+  const [shown, setShown] = useState(THREADS_PAGE);
+  const withThreads = communities.filter((item) => threads.some((thread) => thread.body === item.title));
+  const picked = withThreads.find((item) => item.title === community) ?? null;
+  const list = picked ? threads.filter((thread) => thread.body === picked.title) : threads;
+  const pick = (title: string | null) => { setCommunity(title); setShown(THREADS_PAGE); };
+  return (
+    <>
+      {withThreads.length > 1 ? (
+        <div className={s.chips} role="group" aria-label="Filter by community">
+          <button type="button" className={s.chip} aria-pressed={!picked} onClick={() => pick(null)}>All</button>
+          {withThreads.map((item) => (
+            <button key={item.id} type="button" className={s.chip} aria-pressed={picked?.id === item.id} onClick={() => pick(item.title)}>{item.title}</button>
+          ))}
+        </div>
+      ) : null}
+      {picked ? (
+        <p className={s.communityNote}>
+          {picked.url ? <a className="text-link" href={picked.url} target="_blank" rel="noopener noreferrer">Open {picked.title}<ArrowSquareOut weight="bold" aria-hidden="true" /></a> : null}
+          {picked.body ? <span>{picked.body}</span> : null}
+        </p>
+      ) : null}
+      <ul className={s.items}>{list.slice(0, shown).map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="reddit_reply" askLink />)}</ul>
+      {list.length > shown ? (
+        <button type="button" className={s.more} onClick={() => setShown((count) => count + THREADS_PAGE * 2)}>Show more ({list.length - shown})</button>
+      ) : null}
     </>
   );
 }

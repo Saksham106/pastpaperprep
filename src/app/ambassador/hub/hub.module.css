@@ -164,7 +164,14 @@
 .tips b { font-weight: 600; font-size: .9rem; }
 .tips span { color: var(--muted); font-size: .84rem; line-height: 1.45; white-space: pre-line; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.chip { padding: 6px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font: 600 .82rem/1 var(--font-body); text-decoration: none; }
+.chip { padding: 6px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font: 600 .82rem/1 var(--font-body); text-decoration: none; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.chip:hover { border-color: var(--line-strong); }
+.communityNote { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--muted); font-size: .84rem; }
+.communityNote a { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }
+.communityNote svg { width: 12px; height: 12px; }
+.more { justify-self: start; padding: 6px 0; color: var(--cobalt); background: none; border: 0; font: 650 .86rem/1.2 var(--font-body); cursor: pointer; }
+.more:hover { text-decoration: underline; }
 .chip:hover { border-color: var(--line-strong); }
 
 .feedback { display: grid; gap: 10px; }

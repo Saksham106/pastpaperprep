@@ -110,6 +110,28 @@ describe("AmbassadorHub", () => {
     window.removeEventListener("pastpaperprep:pepper-open", opened);
   });
 
+  it("filters threads by community and pages long lists", async () => {
+    const user = userEvent.setup();
+    const thread = (n: number, sub: string) => ({ id: `${sub}${n}`, section: "reddit" as const, kind: "thread" as const, title: `${sub} thread ${n}`, body: `r/${sub}`, url: `https://www.reddit.com/r/${sub}/${n}` });
+    const items = [
+      { id: "c1", section: "reddit" as const, kind: "community" as const, title: "r/alpha", body: "Help first.", url: "https://www.reddit.com/r/alpha/" },
+      { id: "c2", section: "reddit" as const, kind: "community" as const, title: "r/beta", body: "Strict on promotion.", url: "https://www.reddit.com/r/beta/" },
+      ...Array.from({ length: 5 }, (_, n) => thread(n, "alpha")),
+      ...Array.from({ length: 3 }, (_, n) => thread(n, "beta")),
+    ];
+    render(<AmbassadorHub hub={{ ...base, items, claims: [] }} subjects={[]} />);
+    await user.click(screen.getByText("Social media"));
+    const social = screen.getByText("Social media").closest("details")!;
+    expect(within(social).getAllByText(/ thread \d$/)).toHaveLength(6);
+    await user.click(within(social).getByRole("button", { name: "Show more (2)" }));
+    expect(within(social).getAllByText(/ thread \d$/)).toHaveLength(8);
+    await user.click(within(social).getByRole("button", { name: "r/beta" }));
+    expect(within(social).getByRole("button", { name: "r/beta" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(social).getAllByText(/ thread \d$/).map((el) => el.textContent)).toEqual(["beta thread 0", "beta thread 1", "beta thread 2"]);
+    expect(within(social).getByText("Strict on promotion.")).toBeInTheDocument();
+    expect(within(social).queryByRole("button", { name: /Show more/ })).toBeNull();
+  });
+
   it("claims a short code", async () => {
     const user = userEvent.setup();
     saveAmbassadorCode.mockResolvedValue({ ok: true, message: "Saved.", code: "samx" });
