@@ -222,30 +222,30 @@
         {
           "type": "check",
           "id": "check-virus-labels",
-          "prompt": "A student labels a drawing of a virus with four labels: nucleus, protein coat, genetic material and cytoplasm. Which two labels are wrong?",
-          "hint": "Compare each label with the features of a virus, not those of a cell.",
+          "prompt": "A student compares a virus with a bacterial cell. Which structure do both of them have?",
+          "hint": "List the two features of a virus, then ask which of them a bacterial cell also has.",
           "options": [
             {
-              "text": "nucleus and cytoplasm",
+              "text": "genetic material",
               "correct": true
             },
             {
-              "text": "protein coat and cytoplasm",
+              "text": "a protein coat",
               "correct": false
             },
             {
-              "text": "nucleus and genetic material",
+              "text": "cytoplasm",
               "correct": false
             },
             {
-              "text": "protein coat and genetic material",
+              "text": "a cell wall",
               "correct": false
             }
           ],
-          "explain": "A virus is genetic material inside a protein coat, so those two labels are right. It is not a cell, so it has no nucleus or cytoplasm. Picking \"nucleus and genetic material\" treats the genetic material as if it needed a nucleus to hold it.",
+          "explain": "A virus is just genetic material inside a protein coat, and a bacterial cell also has genetic material, a loop of DNA in its cytoplasm. A virus is not a cell, so it has no cytoplasm or cell wall; the bacterial cell's outer layer is a cell wall, not a protein coat.",
           "verify": {
             "kind": "choice",
-            "truth": "nucleus and cytoplasm"
+            "truth": "genetic material"
           },
           "level": "Extended"
         }

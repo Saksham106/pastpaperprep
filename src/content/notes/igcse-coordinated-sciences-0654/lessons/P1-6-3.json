@@ -352,56 +352,60 @@
         {
           "type": "check",
           "id": "check-tides-not-sun",
-          "prompt": "Tidal and wave power both use the sea, but only wave power gets its energy from the Sun. Why not tidal power?",
-          "hint": "Ask what makes each kind of water movement happen.",
+          "prompt": "A coastal town gets electricity from four schemes: a barrage across its estuary, wave machines offshore, a wind farm on the cliffs and a hydroelectric dam in the hills. Which scheme's energy does not trace back to the Sun's radiation?",
+          "hint": "For each scheme, ask what makes the water or air move.",
           "options": [
             {
-              "text": "the Moon's gravity mostly raises and lowers the sea",
+              "text": "the barrage",
               "correct": true
             },
             {
-              "text": "heat from inside the Earth mostly raises and lowers the sea",
+              "text": "the wave machines",
               "correct": false
             },
             {
-              "text": "winds over the ocean mostly raise and lower the sea",
+              "text": "the wind farm",
+              "correct": false
+            },
+            {
+              "text": "the hydroelectric dam",
               "correct": false
             }
           ],
-          "explain": "The Moon's pull makes the sea level rise and fall, without help from sunlight. Winds raise waves, and the Sun drives the winds. Heat from inside the Earth powers geothermal stations, not tides.",
+          "explain": "The barrage uses the tides, which the Moon's gravity mainly raises and lowers. The Sun's uneven heating drives the winds, winds raise the waves, and the Sun evaporates the water that falls as rain to fill the reservoir.",
           "verify": {
             "kind": "choice",
-            "truth": "the Moon's gravity mostly raises and lowers the sea"
+            "truth": "the barrage"
           },
           "level": "Extended"
         },
         {
           "type": "check",
           "id": "check-leaflet-claim",
-          "prompt": "A leaflet says: \"Our nuclear power station releases energy in the same way as the Sun.\" Which correction is right?",
-          "hint": "Match each place to its process, and recall what each process does to nuclei.",
+          "prompt": "Engineers are testing a reactor that would release energy by forcing hydrogen nuclei together to make helium. A newspaper says it works \"just like today's nuclear power stations\". Which correction is right?",
+          "hint": "Name the process the new reactor uses, then the process in today's stations.",
           "options": [
             {
-              "text": "the station splits large nuclei; the Sun joins small ones",
+              "text": "it uses fusion, like the Sun; today's stations split large nuclei by fission",
               "correct": true
             },
             {
-              "text": "the station joins small nuclei; the Sun splits large ones",
+              "text": "it uses fission, like the Sun; today's stations join small nuclei by fusion",
               "correct": false
             },
             {
-              "text": "the station burns uranium; the Sun burns hydrogen",
+              "text": "it burns hydrogen, like the furnace of a gas-fired station",
               "correct": false
             },
             {
-              "text": "both split large nuclei, so the leaflet is right",
+              "text": "none: today's stations also join small nuclei together",
               "correct": false
             }
           ],
-          "explain": "Reactors use fission, splitting large nuclei such as uranium. The Sun uses fusion, joining small nuclei such as hydrogen. The second option swaps them.",
+          "explain": "Joining small nuclei such as hydrogen is fusion, the process in the Sun. Today's reactors use fission, splitting large nuclei such as uranium. The second option swaps the two, and nothing is burned in either.",
           "verify": {
             "kind": "choice",
-            "truth": "the station splits large nuclei; the Sun joins small ones"
+            "truth": "it uses fusion, like the Sun; today's stations split large nuclei by fission"
           },
           "level": "Extended"
         }

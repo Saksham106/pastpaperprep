@@ -421,31 +421,31 @@
         },
         {
           "type": "check",
-          "id": "check-cell-without-x",
-          "prompt": "Which of these cells from a man contain no X chromosome?",
-          "hint": "Write the sex chromosomes in his body cells, then in each kind of gamete he makes.",
+          "id": "check-cells-with-y",
+          "prompt": "Which of these cells could contain a Y chromosome? 1: an egg cell. 2: a sperm cell. 3: a newly formed zygote. 4: a man's muscle cell.",
+          "hint": "Go cell by cell: write the sex chromosomes each one could hold.",
           "options": [
             {
-              "text": "half of his sperm cells",
+              "text": "2, 3 and 4",
               "correct": true
             },
             {
-              "text": "all of his sperm cells",
+              "text": "2 only",
               "correct": false
             },
             {
-              "text": "his skin cells and muscle cells",
+              "text": "2 and 4 only",
               "correct": false
             },
             {
-              "text": "none, as every male cell has an X",
+              "text": "1, 2, 3 and 4",
               "correct": false
             }
           ],
-          "explain": "A man's body cells, such as skin and muscle, are XY, so they contain an X. Each sperm gets one of the two: half carry X and half carry Y, so the Y-carrying half have no X. \"All of his sperm\" forgets that half of them get his X.",
+          "explain": "Eggs come from an XX mother, so none has a Y. A sperm carries X or Y. A zygote made by a Y sperm is XY, and so is every body cell of a man, muscle included. \"2 only\" forgets that body cells keep both sex chromosomes; \"2 and 4 only\" forgets the zygote gets its Y from the sperm; ticking 1 gives the mother a Y.",
           "verify": {
             "kind": "choice",
-            "truth": "half of his sperm cells"
+            "truth": "2, 3 and 4"
           }
         }
       ]
@@ -462,13 +462,13 @@
         {
           "type": "definition",
           "term": "haploid nucleus",
-          "statement": "A nucleus holding one set of chromosomes: just one chromosome of every type.",
+          "statement": "A nucleus holding one set of chromosomes: just one chromosome from each pair.",
           "plain": "A gamete's nucleus is haploid."
         },
         {
           "type": "definition",
           "term": "diploid nucleus",
-          "statement": "A nucleus holding two sets of chromosomes, so every type of chromosome is present twice, as a pair.",
+          "statement": "A nucleus holding two sets of chromosomes, so its chromosomes are in pairs; in a male the sex pair is X and Y.",
           "plain": "The nucleus of a zygote, and of the body cells that grow from it, is diploid."
         },
         {
@@ -477,7 +477,7 @@
         },
         {
           "type": "text",
-          "text": "In a male, the X and Y are a pair even though they differ in size and carry mostly different genes: they are his pair of sex chromosomes."
+          "text": "In a male, the X and Y count as a pair even though they differ in size and carry mostly different genes. Every other type is present twice."
         },
         {
           "type": "text",
@@ -498,13 +498,13 @@
             "Count how many of each type each nucleus holds, and compare with the definitions.",
             "For (b), add the egg's sex chromosome to the one in Q."
           ],
-          "answer": "(a) Every type appears twice in P, a pair of each type, which means two sets: P is diploid. Its X and Y count as its pair of sex chromosomes. Q has one chromosome of each type, a single set, so Q is haploid. (b) The offspring is male. The egg carries an X and Q carries a Y, so the zygote is XY.",
+          "answer": "(a) P's chromosomes are in pairs: two of each of the four other types, plus X and Y as its sex pair. That means two sets: P is diploid. Q has one chromosome from each pair, a single set, so Q is haploid. (b) The offspring is male. The egg carries an X and Q carries a Y, so the zygote is XY.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) P: two of every type, pair of each type, two sets, diploid; Q: one of each type, single set, haploid; (b) male, egg X plus Q's Y gives XY",
+            "truth": "(a) P: chromosomes in pairs, X and Y as the sex pair, two sets, diploid; Q: one from each pair, single set, haploid; (b) male, egg X plus Q's Y gives XY",
             "requires": [
-              "pair of each type",
+              "in pairs",
               "two sets",
               "p is diploid",
               "single set",
@@ -543,7 +543,7 @@
               "correct": false
             }
           ],
-          "explain": "In a diploid nucleus every chromosome type is paired, and both members of the pair carry the fruit-colour gene, so there are two alleles, one on each. They may be the same (both R) or different (R and r). \"One\" is the count for a haploid nucleus, such as a pollen nucleus.",
+          "explain": "A diploid tomato nucleus has its chromosomes in pairs, and both members of the pair carry the fruit-colour gene, so there are two alleles, one on each. They may be the same (both R) or different (R and r). \"One\" is the count for a haploid nucleus, such as a pollen nucleus.",
           "verify": {
             "kind": "choice",
             "truth": "two, one on each chromosome of the pair"
@@ -568,6 +568,23 @@
         },
         {
           "type": "check",
+          "id": "check-horse-egg",
+          "level": "Extended",
+          "prompt": "A horse's body cells hold 32 pairs of chromosomes. State the number of chromosomes in the nucleus of a horse egg cell.",
+          "hint": "Decide whether an egg nucleus is haploid or diploid, then what that means for each pair.",
+          "answer": {
+            "value": 32,
+            "tolerance": 0
+          },
+          "explain": "An egg nucleus is haploid: one set, so one chromosome from each of the 32 pairs, 32 in all. Answering 64 gives the body-cell total; 16 halves the number of pairs, though each pair gives one chromosome.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "32*2/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
           "id": "check-onion-types",
           "level": "Extended",
           "prompt": "An onion has 8 different types of chromosome. State the number of chromosomes in the diploid nucleus of an onion root cell.",
@@ -576,7 +593,7 @@
             "value": 16,
             "tolerance": 0
           },
-          "explain": "In a diploid nucleus every type is present twice, as a pair, so $8 \\times 2 = 16$. Answering 8 counts each type once, which is the haploid number in an onion gamete; 4 halves the types instead of doubling them.",
+          "explain": "In the onion's diploid nucleus each type is present twice, as a pair, so $8 \\times 2 = 16$. Answering 8 counts each type once, which is the haploid number in an onion gamete; 4 halves the types instead of doubling them.",
           "verify": {
             "kind": "numeric",
             "truth": "8*2",
@@ -609,7 +626,7 @@
         },
         {
           "type": "fact",
-          "text": "A haploid nucleus holds a single set of chromosomes, and a diploid nucleus two sets, with every type of chromosome paired. Human diploid cells hold 23 pairs (46 chromosomes).",
+          "text": "A haploid nucleus holds a single set of chromosomes, and a diploid nucleus two sets, with its chromosomes in pairs (in a male the sex pair is X and Y). Human diploid cells hold 23 pairs (46 chromosomes).",
           "tag": "learn",
           "cheatSheet": true,
           "level": "Extended"
@@ -627,7 +644,7 @@
   "examTips": [
     "To \"Define\" a gene, you need two points: it is a length of DNA, and it codes for a protein. For an allele, \"an alternative form of a gene\" is enough.",
     "To \"Describe\" how sex is inherited, give each parent's sex chromosomes, the gametes (every egg X; sperm X or Y, half each), and say an X sperm gives a girl (XX) and a Y sperm a boy (XY).",
-    "Extended: to \"Describe\" a haploid or diploid nucleus, use the word \"set\": one set for haploid, two sets (a pair of each type) for diploid."
+    "Extended: to \"Describe\" a haploid or diploid nucleus, use the word \"set\": one set for haploid, two sets (chromosomes in pairs) for diploid."
   ],
   "readingMinutes": 24
 }

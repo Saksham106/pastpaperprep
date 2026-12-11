@@ -464,7 +464,7 @@
           "type": "check",
           "id": "check-two-flasks",
           "level": "Extended",
-          "prompt": "A scientist splits one culture of bacteria between two flasks of nutrient broth. Flask X also contains an antibiotic; flask Y does not. After three days, she finds the percentage of resistant bacteria in each. Predict the result.",
+          "prompt": "A scientist splits one culture of bacteria, a few of them resistant to an antibiotic, between two flasks of broth. Flask X also contains the antibiotic; flask Y does not. After three days, she finds the percentage of resistant bacteria in each. Predict the result.",
           "hint": "Mutations and selection are separate steps: decide which of them differs between the flasks.",
           "options": [
             {
@@ -484,7 +484,7 @@
               "correct": false
             }
           ],
-          "explain": "Resistant bacteria arise by chance in both flasks, but only in X does the antibiotic kill the rest, so their share rises there. \"About the same\" is the tempting slip: the mutation rate really is similar, yet selection only acts in X. Resistance in Y is not zero, because mutations don't need the antibiotic.",
+          "explain": "Both flasks start with a few resistant bacteria, but only in X does the antibiotic kill the rest, so their share rises there. \"About the same\" is the tempting slip: the mutation rate really is similar, yet selection only acts in X. Resistance in Y is not zero, because mutations don't need the antibiotic.",
           "verify": {
             "kind": "choice",
             "truth": "much higher in X, since only there are the non-resistant bacteria killed"

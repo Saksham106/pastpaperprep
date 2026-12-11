@@ -514,30 +514,30 @@
         {
           "type": "check",
           "id": "check-oven-cleaner-colour",
-          "prompt": "A label says an oven cleaner has pH 13. What colour would universal indicator turn in it?",
-          "hint": "Place pH 13 on the scale: which side of 7 is it, and how far?",
+          "prompt": "Universal indicator is added to an oven cleaner of pH 13. Dilute hydrochloric acid is then added a little at a time until a large excess of it is present. Which colours does the mixture show, in order?",
+          "hint": "Place pH 13 on the chart, then decide which way adding acid moves the pH.",
           "options": [
             {
-              "text": "purple",
+              "text": "purple, blue, green, yellow, orange, red",
               "correct": true
             },
             {
-              "text": "red",
+              "text": "red, orange, yellow, green, blue, purple",
               "correct": false
             },
             {
-              "text": "green",
+              "text": "purple, blue, green",
               "correct": false
             },
             {
-              "text": "yellow",
+              "text": "yellow, orange, red",
               "correct": false
             }
           ],
-          "explain": "pH 13 is far above 7, so the cleaner is strongly alkaline and the chart shows purple. Red sits at the other end of the scale, for strong acids. Yellow is methyl orange's alkali colour, not universal indicator's.",
+          "explain": "pH 13 is strongly alkaline, so the mixture starts purple. The acid uses up the alkali, so the pH falls through 7 (green), then on below 7 to red once the acid is in excess. The reverse order has the pH rising as acid goes in; stopping at green forgets the excess acid; starting at yellow uses methyl orange's alkali colour.",
           "verify": {
             "kind": "choice",
-            "truth": "purple"
+            "truth": "purple, blue, green, yellow, orange, red"
           }
         },
         {

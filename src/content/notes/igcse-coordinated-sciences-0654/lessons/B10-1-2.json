@@ -43,8 +43,8 @@
     }
   ],
   "prerequisites": [
-    "B4.1",
     "B5.1",
+    "B7.3",
     "B9.4",
     "B10.1.1"
   ],
@@ -63,27 +63,27 @@
   "before": [
     {
       "type": "check",
-      "id": "before-biuret-antibodies",
-      "prompt": "A technician adds biuret solution to a pure sample of antibodies, and the mixture turns purple. Which group of biological molecules are antibodies?",
-      "hint": "Recall which food test uses biuret solution and what it detects.",
+      "id": "before-protease-antibodies",
+      "prompt": "Antibodies are proteins. A technician adds one digestive enzyme to a sample of antibodies at 37 °C, and an hour later the antibodies have been broken down. Which enzyme did she add?",
+      "hint": "Match each enzyme to the kind of molecule it digests.",
       "options": [
         {
-          "text": "proteins",
+          "text": "protease",
           "correct": true
         },
         {
-          "text": "carbohydrates",
+          "text": "amylase",
           "correct": false
         },
         {
-          "text": "fats",
+          "text": "lipase",
           "correct": false
         }
       ],
-      "explain": "Biuret solution turns from blue to purple with protein. Carbohydrates are tested with Benedict's solution or iodine, and fats with the ethanol emulsion test. Revise it in {{lesson:B4.1}}.",
+      "explain": "Proteases break proteins down into amino acids. Amylase digests starch, and lipase digests fats and oils, so neither would break down the antibodies. Revise it in {{lesson:B7.3}}.",
       "verify": {
         "kind": "choice",
-        "truth": "proteins"
+        "truth": "protease"
       }
     },
     {
@@ -209,31 +209,31 @@
         },
         {
           "type": "check",
-          "id": "check-pig-virus-shape",
-          "prompt": "A virus that infects pigs changes a little each year, so the shape of its surface antigen changes. In a laboratory, antibodies taken from a pig that recovered from last year's form of the virus are mixed with this year's form. They do not bind to it. Which explains this?",
-          "hint": "Ask how the two shapes must be related for an antibody to bind.",
+          "id": "check-few-phagocytes",
+          "prompt": "After a drug treatment, a patient has normal numbers of lymphocytes but very few phagocytes. Bacteria enter her blood, and her lymphocytes make antibodies against them. Which outcome is most likely?",
+          "hint": "List the two ways antibodies lead to a pathogen's destruction, then ask which one needs phagocytes.",
           "options": [
             {
-              "text": "the changed antigen no longer fits last year's antibodies",
+              "text": "the antibodies still destroy bacteria directly, but marked ones survive longer",
               "correct": true
             },
             {
-              "text": "the new antigen denatures last year's antibodies when they meet",
+              "text": "no bacteria are destroyed, because antibodies can only mark pathogens",
               "correct": false
             },
             {
-              "text": "last year's antibodies are the same shape as last year's antigen",
+              "text": "all the bacteria are destroyed as fast as usual, by the antibodies alone",
               "correct": false
             },
             {
-              "text": "antibodies bind only to bacteria, not to viruses",
+              "text": "the antibodies engulf the marked bacteria in place of the phagocytes",
               "correct": false
             }
           ],
-          "explain": "An antibody binds only to an antigen whose shape is complementary to its own, not the same as it. Once the antigen's shape changes, last year's antibodies can't bind, so they can't destroy or mark the virus. Binding to an antigen doesn't denature an antibody, and antibodies bind to viruses as well as bacteria.",
+          "explain": "Some antibodies destroy bacteria directly, and that still works. Others only mark bacteria for phagocytes to engulf and digest, so with few phagocytes the marked bacteria are cleared slowly. Antibodies never engulf anything.",
           "verify": {
             "kind": "choice",
-            "truth": "the changed antigen no longer fits last year's antibodies"
+            "truth": "the antibodies still destroy bacteria directly, but marked ones survive longer"
           }
         }
       ]
@@ -250,7 +250,7 @@
         },
         {
           "type": "text",
-          "text": "The first time a pathogen enters, only a few lymphocytes fit its antigens. They need several days to make enough antibodies, and all the while the pathogen multiplies. That is why you often fall ill."
+          "text": "The first time a pathogen enters, only a few lymphocytes fit its antigens. They need several days to make enough antibodies, while the pathogen multiplies, so you often fall ill."
         },
         {
           "type": "text",
@@ -304,7 +304,7 @@
             "value": 6.8,
             "tolerance": 0
           },
-          "explain": "The highest values are 150 (day 10) and 22 (day 15), so $150 \\div 22 = 6.8$. Dividing the day-20 values ($70 \\div 9 = 7.8$) compares two readings that are not the peaks. Memory cells cause the faster, larger second response.",
+          "explain": "The highest values are 150 (day 10) and 22 (day 15), so $150 \\div 22 = 6.8$. Dividing the day-20 values ($70 \\div 9 = 7.8$) misses the peaks. Memory cells cause the faster, larger second response.",
           "verify": {
             "kind": "numeric",
             "truth": "150/22",
@@ -334,7 +334,7 @@
               "correct": false
             }
           ],
-          "explain": "The nurse's lymphocytes met typhoid antigens and made antibodies and memory cells. The porter's antibodies were made outside his body, so this is not active immunity and no memory cells form. Antibiotics kill bacteria but make no antibodies, and engulfing other bacteria gives no defence against typhoid's antigens.",
+          "explain": "The nurse's lymphocytes met typhoid antigens and made antibodies and memory cells. The porter's antibodies were made outside his body, so no memory cells form. Antibiotics kill bacteria but make no antibodies, and engulfing other bacteria gives no defence against typhoid.",
           "verify": {
             "kind": "choice",
             "truth": "a nurse who recovered from typhoid two years ago"
@@ -360,11 +360,11 @@
         },
         {
           "type": "text",
-          "text": "3. Memory cells are produced, and they give long-term immunity. Should the real pathogen get in at some later date, they make antibodies fast enough to destroy it before you become ill."
+          "text": "3. Memory cells are produced, giving long-term immunity. Should the real pathogen get in later, they make antibodies fast enough to destroy it before you fall ill."
         },
         {
           "type": "text",
-          "text": "A vaccine holds antigens, never antibodies. The person's own lymphocytes make the antibodies, so a vaccine gives active immunity, just as an infection does."
+          "text": "A vaccine holds antigens, never antibodies; the person's own lymphocytes make those, so a vaccine gives active immunity, as an infection does."
         },
         {
           "type": "example",
@@ -418,10 +418,39 @@
               "correct": false
             }
           ],
-          "explain": "A vaccine must carry X's own antigens, so that lymphocytes make antibodies and memory cells that fit X. Killed X still carries them and can't cause the disease. Ready-made antibodies form no memory cells, so their protection fades. Y's antigens have different shapes, so antibodies made against Y don't fit X. An antibiotic is a drug that triggers no immune response.",
+          "explain": "Killed X still carries X's own antigens, so lymphocytes make antibodies and memory cells that fit X, without the disease. Ready-made antibodies form no memory cells, so their protection fades. Y's antigens have different shapes, so antibodies made against Y don't fit X. An antibiotic triggers no immune response.",
           "verify": {
             "kind": "choice",
             "truth": "X bacteria killed by a chemical that leaves their antigens unchanged"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-strains",
+          "prompt": "A bird-flu vaccine is made from strain A of the virus. The table shows the percentage of hens on farms that fell ill during outbreaks of two strains. $\\begin{array}{l|c|c} \\text{outbreak} & \\text{strain A} & \\text{strain B} \\\\ \\hline \\text{vaccinated hens ill / \\%} & 2 & 41 \\\\ \\text{unvaccinated hens ill / \\%} & 46 & 44 \\end{array}$ Which explains why the vaccine protected the hens against strain A but not strain B?",
+          "hint": "Use the unvaccinated hens to rule out one idea, then ask what the vaccine's response has to fit.",
+          "options": [
+            {
+              "text": "strain B's antigens have a different shape, so the hens' antibodies can't bind",
+              "correct": true
+            },
+            {
+              "text": "strain B spreads more easily, so it infects hens before antibodies are made",
+              "correct": false
+            },
+            {
+              "text": "the vaccine's ready-made antibodies had faded by the time strain B arrived",
+              "correct": false
+            },
+            {
+              "text": "the hens' antibodies are the same shape as strain A's antigens, not B's",
+              "correct": false
+            }
+          ],
+          "explain": "Unvaccinated hens caught either strain about equally, so B spreads no more easily. The antibodies and memory cells the vaccine produced are complementary to strain A's antigens; B's antigens have a different shape, so they can't bind. A vaccine holds antigens, not antibodies, and an antibody is complementary to its antigen, not the same shape.",
+          "verify": {
+            "kind": "choice",
+            "truth": "strain B's antigens have a different shape, so the hens' antibodies can't bind"
           }
         },
         {
@@ -443,11 +472,11 @@
               "correct": false
             },
             {
-              "text": "her memory cells destroy the vaccine before it can act",
+              "text": "antibodies are made only once the real pathogen enters her body",
               "correct": false
             }
           ],
-          "explain": "On first meeting an antigen, lymphocytes need several days before they produce much antibody. The vaccine contains no antibodies, phagocytes don't make antibodies, and she has no memory cells against a pathogen her lymphocytes have never met.",
+          "explain": "On first meeting an antigen, lymphocytes need several days before they produce much antibody. The vaccine contains no antibodies, phagocytes don't make antibodies, and the vaccine's antigens trigger the response themselves.",
           "verify": {
             "kind": "choice",
             "truth": "her lymphocytes take several days to start producing antibodies"
@@ -476,7 +505,7 @@
               "correct": false
             }
           ],
-          "explain": "Camper B's antibodies appear by day 3 and climb high: memory cells from the vaccine responding fast. Both start at 0 on day 0, so no vaccine antibodies were left in B's blood. A's slow, small rise is a first response, not a better one.",
+          "explain": "Camper B's antibodies appear by day 3 and climb high: the vaccine's memory cells responding. Both start at 0 on day 0, so no vaccine antibodies were left in B's blood. A's slow, small rise is a first response, not a better one.",
           "verify": {
             "kind": "choice",
             "truth": "B, because their memory cells made antibodies quickly"
@@ -490,7 +519,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In a vaccinated person, memory cells deal with an invading pathogen before many new pathogens are made. That person rarely falls ill, and rarely becomes a source of infection for anyone else."
+          "text": "In a vaccinated person, memory cells destroy an invading pathogen before it multiplies much, so that person rarely falls ill or infects anyone else."
         },
         {
           "type": "text",
@@ -498,7 +527,7 @@
         },
         {
           "type": "text",
-          "text": "This also shields people who are too young or too unwell to have the vaccine themselves. If the percentage vaccinated falls, the pathogen finds more people it can infect, and outbreaks return."
+          "text": "This also shields people too young or too unwell to be vaccinated. If the percentage vaccinated falls, the pathogen finds more people it can infect, and outbreaks return."
         },
         {
           "type": "example",
@@ -551,11 +580,11 @@
               "correct": false
             },
             {
-              "text": "his lymphocytes make memory cells whenever a neighbour is vaccinated",
+              "text": "his phagocytes destroy the pathogen, so he never needs antibodies",
               "correct": false
             }
           ],
-          "explain": "Vaccinated people don't fall ill or pass the pathogen on, so with nearly everyone immune there is no chain of infection to reach him. Antibodies don't pass between neighbours, and his lymphocytes only respond to antigens that enter his own body.",
+          "explain": "Vaccinated people don't fall ill or pass the pathogen on, so with nearly everyone immune no chain of infection reaches him. Antibodies don't pass between people, resistance wouldn't make the pathogen harmless, and phagocytes alone don't prevent illness.",
           "verify": {
             "kind": "choice",
             "truth": "almost everyone near him is immune, so the pathogen rarely reaches him"
@@ -605,11 +634,11 @@
     "Describing an antibody as the same shape as its antigen. Write that its shape is complementary to the antigen, so the two fit together.",
     "Mixing up antibodies and antibiotics. Antibodies are proteins your lymphocytes make; antibiotics are drugs that kill bacteria and do nothing to viruses.",
     "Saying the antibodies from an illness stay and protect you for years. Those antibodies fade; the memory cells last, and they make new antibodies quickly if the pathogen returns.",
-    "Calling it passive immunity when the person's own lymphocytes made the antibodies, after an infection or a vaccine. That is active immunity; passive would mean ready-made antibodies from outside."
+    "Calling immunity from an infection or a vaccine passive. The person's own lymphocytes made the antibodies, so it is active; passive means ready-made antibodies from outside."
   ],
   "examTips": [
     "\"Outline\" vaccination as three linked stages: weakened pathogens or their antigens go in; the antigens stimulate lymphocytes to produce antibodies; memory cells form and give long-term immunity.",
-    "When you \"Explain\" why an antibody acts on only one pathogen, use the word complementary: its shape fits one antigen, and other pathogens carry antigens of different shapes.",
+    "When you \"Explain\" why an antibody acts on only one pathogen, use the word complementary: its shape fits one antigen, and other pathogens' antigens differ in shape.",
     "To \"Explain the role of vaccination\" in controlling spread, make two links: vaccinated people don't fall ill or pass the pathogen on, so with most people vaccinated it has few people left to infect."
   ],
   "readingMinutes": 23

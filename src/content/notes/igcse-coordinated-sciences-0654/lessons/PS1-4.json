@@ -94,13 +94,9 @@
         {
           "text": "the three weeks the plants grow for",
           "correct": false
-        },
-        {
-          "text": "the number of plants in each group",
-          "correct": false
         }
       ],
-      "explain": "The x-axis takes the quantity she chooses and changes, the volume of water. Height is what she measures, so it goes up the y-axis; the time and the number of plants stay the same. Revise it in {{lesson:PS1.2}}.",
+      "explain": "The x-axis takes the quantity she chooses and changes, the volume of water. Height is what she measures, so it goes up the y-axis; the three weeks is a fixed time, the same for every plant. Revise it in {{lesson:PS1.2}}.",
       "verify": {
         "kind": "choice",
         "truth": "the volume of water given each day"
@@ -148,7 +144,7 @@
         },
         {
           "type": "text",
-          "text": "Carry the unrounded value in your calculator into the next step. Round only the final answer, to suit the [[precision|precision]] of the data (usually the significant figures of the least precise reading), and give its unit."
+          "text": "Carry the unrounded value in your calculator into the next step. Round only the final answer, to suit the [[precision|precision]] of the data, and give its unit. After × or ÷, that usually means the significant figures of the least precise reading; a sum or difference keeps the readings' decimal places."
         },
         {
           "type": "example",
@@ -336,49 +332,66 @@
         },
         {
           "type": "figure",
-          "id": "PS1-4-candle-graph",
-          "alt": "Graph of length of candle in centimetres, from 6 to 16, against time in minutes, from 0 to 40. Each small square is 1 minute across and 0.2 centimetres up. Six crosses, at 5-minute steps from 5 to 30 minutes, show lengths of 12.9, 11.9, 10.6, 9.6, 8.6 and 7.3 centimetres. A ruled line of best fit runs from 5 to 30 minutes, falling from 12.9 to 7.4 centimetres. Dashed extensions of the same line run back to the length axis at 0 minutes, and forward until the line reaches the time axis, which is drawn at 6 centimetres.",
-          "caption": "A burning candle measured every 5 minutes, starting 5 minutes after it was lit."
+          "id": "PS1-4-cooling-graph",
+          "alt": "Graph of temperature in degrees Celsius, from 13 to 23, against total mass of ammonium nitrate added in grams, from 0 to 40. Each small square is 1 gram across and 0.2 degrees Celsius up. Six crosses, at 5-gram steps from 5 to 30 grams, show temperatures of 19.9, 18.9, 17.6, 16.6, 15.6 and 14.3 degrees Celsius. A ruled line of best fit runs from 5 to 30 grams, falling from 19.9 to 14.4 degrees Celsius. Dashed extensions of the same line run back to the temperature axis at 0 grams, and forward until the line reaches the mass axis, which is drawn at 13 degrees Celsius.",
+          "caption": "Water cooled by dissolving ammonium nitrate in it, 5 g at a time. The starting temperature was not recorded."
         },
         {
           "type": "example",
-          "id": "ex-candle-gradient",
-          "question": "Use the graph. Determine the gradient of the line, with its unit, and say what it tells you about the candle.",
+          "id": "ex-cooling-gradient",
+          "question": "A student dissolves ammonium nitrate in $350\\ \\text{cm}^3$ of water, 5 g at a time, and records the temperature once each portion has dissolved; the graph shows her results. Determine the gradient of the line, with its unit. Then use it to find what mass of ammonium nitrate lowers the temperature by 3.3 °C.",
           "steps": [
-            "Choose two widely separated points that lie on the line: $(5\\ \\text{min},\\ 12.9\\ \\text{cm})$ and $(30\\ \\text{min},\\ 7.4\\ \\text{cm})$.",
-            "Change in length $= 7.4 - 12.9 = -5.5\\ \\text{cm}$; change in time $= 30 - 5 = 25\\ \\text{min}$.",
-            "Gradient $= -5.5 \\div 25 = -0.22\\ \\text{cm/min}$. It is negative because the length falls as time passes."
+            "Choose two widely separated points that lie on the line: (5 g, 19.9 °C) and (30 g, 14.4 °C).",
+            "Change in temperature = 14.4 − 19.9 = −5.5 °C; change in mass = 30 − 5 = 25 g. Gradient = −5.5 ÷ 25 = −0.22 °C/g, negative because the temperature falls as more dissolves.",
+            "The gradient says each gram lowers the temperature by 0.22 °C, so a fall of 3.3 °C needs 3.3 ÷ 0.22 = 15 g."
           ],
-          "answer": "The gradient is $-0.22\\ \\text{cm/min}$, negative because the length falls. It shows that the candle gets 0.22 cm shorter every minute, at a steady rate, because the line is straight.",
+          "answer": "The gradient is −0.22 °C/g, negative because the temperature falls: each gram that dissolves lowers the temperature by 0.22 °C. A fall of 3.3 °C needs 3.3 ÷ 0.22 = 15 g.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "gradient (7.4 - 12.9)/(30 - 5) = -0.22 cm/min; candle shortens by 0.22 cm each minute, steadily",
+            "truth": "gradient (14.4 - 19.9)/(30 - 5) = -0.22 °C/g; each gram lowers the temperature by 0.22 °C; 3.3/0.22 = 15 g",
             "requires": [
-              "-0.22cm/min",
+              "-0.22 °C/g",
               "negative",
-              "shorter",
-              "every minute",
-              "steady"
+              "each gram",
+              "15 g"
             ],
             "forbids": [
-              "longer every minute"
+              "rises by 0.22"
             ]
           }
         },
         {
           "type": "check",
-          "id": "check-candle-12",
-          "prompt": "Read from the graph the length of the candle 12 minutes after it was lit, in cm.",
-          "hint": "Go up from the time axis to the line, then across.",
+          "id": "check-cooling-17",
+          "prompt": "Read from the graph the total mass of ammonium nitrate that had dissolved when the temperature was 17.0 °C. Give your answer to the nearest gram.",
+          "hint": "Start on the temperature axis this time: across to the line, then down.",
           "answer": {
-            "value": 11.4,
-            "tolerance": 0.1
+            "value": 18,
+            "tolerance": 0.5
           },
-          "explain": "No reading was taken at 12 min, so read the line between points (interpolation): about 11.4 cm. Anything from 11.3 to 11.5 cm, within half a small square, counts as correct.",
+          "explain": "No reading was taken at 17.0 °C, so read the line between the points (interpolation): across to the line and down to about 18 g. Anything from 17.5 to 18.5 g, within half a small square, counts as correct. Reading up from 17 g instead answers a different question.",
           "verify": {
             "kind": "numeric",
-            "truth": "12.9 + (7.4 - 12.9)/25*(12 - 5)",
+            "truth": "5 + (17.0 - 19.9)/((14.4 - 19.9)/25)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cooling-start",
+          "prompt": "She forgot to record the temperature of the water before adding any ammonium nitrate. Read it from the graph, in °C to 1 decimal place.",
+          "hint": "Decide which mass goes with \"before adding any\", then follow the line there.",
+          "answer": {
+            "value": 21.0,
+            "tolerance": 0.1
+          },
+          "explain": "Before any solid was added the mass was 0 g, so follow the dashed line back to the temperature axis: 21.0 °C, the y-intercept; 20.9 to 21.1 °C is accepted. Her first reading, 19.9 °C, was taken after 5 g had already dissolved.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "19.9 - (14.4 - 19.9)/25*5",
             "dp": 1,
             "reading": true,
             "maxTolerance": 0.1
@@ -386,35 +399,17 @@
         },
         {
           "type": "check",
-          "id": "check-candle-lit",
-          "prompt": "The candle was lit at 0 min. A student says it was 12.9 cm long then, as that is the first length in her table. Read from the graph its length when it was lit, in cm.",
-          "hint": "Follow the line back to the time you need.",
-          "answer": {
-            "value": 14,
-            "tolerance": 0.1
-          },
-          "explain": "Her first reading, 12.9 cm, was taken after 5 minutes of burning. Extrapolate instead: the dashed line meets the length axis at 14.0 cm, the y-intercept; 13.9 to 14.1 cm is accepted.",
-          "verify": {
-            "kind": "numeric",
-            "truth": "12.9 - (7.4 - 12.9)/25*5",
-            "dp": 1,
-            "reading": true,
-            "maxTolerance": 0.1
-          }
-        },
-        {
-          "type": "check",
-          "id": "check-candle-6cm",
-          "prompt": "The student will blow the candle out when it is 6.0 cm long. Use the graph to estimate when that will be, in minutes after lighting.",
-          "hint": "Extend the line until it reaches 6.0 cm, then read the time below.",
+          "id": "check-cooling-13",
+          "prompt": "She wants to cool the water to 13.0 °C. Use the graph to estimate the total mass of ammonium nitrate she must dissolve, to the nearest gram.",
+          "hint": "Extend the line until it reaches 13.0 °C, then read the mass below.",
           "answer": {
             "value": 36,
             "tolerance": 0.5
           },
-          "explain": "The dashed line reaches 6.0 cm at about 36 min; 35.5 to 36.5 is accepted. It meets the time axis there only because that axis is drawn at 6 cm, so 36 min is not when the candle would burn away. Extrapolating assumes it keeps burning at the same rate.",
+          "explain": "The dashed line reaches 13.0 °C at about 36 g; 35.5 to 36.5 g is accepted. It meets the mass axis there only because that axis is drawn at 13 °C. Extrapolating assumes the temperature keeps falling by the same amount for each gram.",
           "verify": {
             "kind": "numeric",
-            "truth": "5 + (6.0 - 12.9)/((7.4 - 12.9)/25)",
+            "truth": "5 + (13.0 - 19.9)/((14.4 - 19.9)/25)",
             "dp": 0,
             "reading": true,
             "maxTolerance": 0.5
@@ -507,7 +502,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Mean: exclude any anomalous result, then total the remaining values and divide by their number; give it the readings' decimal places (a mean of whole-number counts may take one more). In a calculation, round only the final answer, usually to the significant figures of the least precise reading."
+          "text": "Mean: exclude any anomalous result, then total the remaining values and divide by their number; give it the readings' decimal places (a mean of whole-number counts may take one more). In a calculation, round only the final answer: after × or ÷, usually to the significant figures of the least precise reading; a sum or difference keeps the readings' decimal places."
         },
         {
           "type": "fact",
@@ -544,7 +539,7 @@
   ],
   "mistakes": [
     "Rounding a mean before using it in the next step. Carry every digit forward, and round just once, at the end.",
-    "Giving more significant figures than the data allow, such as 0.166 g/min from a time of 5.0 min. Match the least precise reading.",
+    "Giving more significant figures than the data allow, such as 0.166 g/min from a time of 5.0 min. After multiplying or dividing, match the least precise reading.",
     "Joining the points dot to dot, or bending the line through every point. Draw one smooth line through the trend.",
     "Reading an intercept where the line crosses an axis that starts above zero. The y-intercept is at x = 0.",
     "Calling any rising line proportional. Only a straight line through the origin shows proportion; otherwise just describe the pattern."

@@ -94,31 +94,27 @@
     },
     {
       "type": "check",
-      "id": "before-squeezed-syringe",
-      "prompt": "A sealed syringe holds $60\\ \\text{cm}^3$ of air. The plunger is pushed in until the air fills $30\\ \\text{cm}^3$, at the same temperature. What has happened to the air particles?",
-      "hint": "Nothing gets in or out, and the temperature is fixed. Think about the space the particles share.",
+      "id": "before-diluted-sugar",
+      "prompt": "Water is stirred into $50\\ \\text{cm}^3$ of a sugar solution until the total volume is $100\\ \\text{cm}^3$. How have the dissolved sugar particles changed?",
+      "hint": "Ask whether any sugar was added or removed, then how much space it now shares.",
       "options": [
         {
-          "text": "they are closer together",
+          "text": "the same number, spread further apart",
           "correct": true
         },
         {
-          "text": "they have become smaller",
+          "text": "the same number, just as close together",
           "correct": false
         },
         {
-          "text": "they move more slowly",
-          "correct": false
-        },
-        {
-          "text": "there are fewer of them",
+          "text": "fewer of them, the same distance apart",
           "correct": false
         }
       ],
-      "explain": "The same particles now share half the space, so they are closer together. Particles never shrink, none escape a sealed syringe, and at a fixed temperature their speed is unchanged. Revise it in {{lesson:C1.1}}.",
+      "explain": "No sugar was added or removed, so the number of particles is the same, but they now share twice the volume: further apart, with fewer in each cm³. Staying just as close ignores the extra water; losing particles mixes up a lower concentration with less sugar. Revise it in {{lesson:C3.3}}.",
       "verify": {
         "kind": "choice",
-        "truth": "they are closer together"
+        "truth": "the same number, spread further apart"
       }
     }
   ],
@@ -419,26 +415,30 @@
         {
           "type": "check",
           "id": "check-third-run",
-          "prompt": "A third run repeats the $20\\ °\\text{C}$ run with one change: the same volume of more concentrated sulfuric acid, still in excess. How does its curve compare with the $20\\ °\\text{C}$ curve?",
-          "hint": "Decide what sets the steepness at the start, then what sets the final volume.",
+          "prompt": "A third run repeats the $20\\ °\\text{C}$ run with one change: half the volume of the same sulfuric acid, which is now used up before the magnesium. How does its curve compare with the $20\\ °\\text{C}$ curve?",
+          "hint": "Decide what sets the steepness at the start, then which reactant now sets the final volume.",
           "options": [
             {
-              "text": "steeper at the start, and levels off at 80 cm³",
+              "text": "just as steep at the start, and levels off below 80 cm³",
               "correct": true
             },
             {
-              "text": "steeper at the start, and levels off above 80 cm³",
+              "text": "less steep at the start, and levels off below 80 cm³",
               "correct": false
             },
             {
-              "text": "just as steep at the start, and levels off above 80 cm³",
+              "text": "just as steep at the start, and levels off at 80 cm³",
+              "correct": false
+            },
+            {
+              "text": "less steep at the start, and levels off at 80 cm³",
               "correct": false
             }
           ],
-          "explain": "A more concentrated acid reacts faster, so the curve is steeper. The magnesium is still the reactant that runs out, and its mass is unchanged, so the hydrogen still stops at $80\\ \\text{cm}^3$. Levelling off higher treats the extra acid as extra gas, but the acid was already in excess.",
+          "explain": "The acid has the same concentration, and the magnesium and temperature are unchanged, so the curve starts just as steep: less of the same solution is not a slower one. But the acid now runs out first, so some magnesium is left unreacted and the hydrogen stops below $80\\ \\text{cm}^3$. Levelling off at $80\\ \\text{cm}^3$ assumes the magnesium still runs out first.",
           "verify": {
             "kind": "choice",
-            "truth": "steeper at the start, and levels off at 80 cm³"
+            "truth": "just as steep at the start, and levels off below 80 cm³"
           }
         },
         {
@@ -447,18 +447,18 @@
           "question": "A student adds $0.50\\ \\text{g}$ of sodium hydrogencarbonate to $50\\ \\text{cm}^3$ of citric acid solution, in excess, at a fixed temperature, and times how long the fizzing lasts. Concentration of citric acid in g/dm³: 10, 20, 30, 40. Time for the fizzing to stop in s: 148, 75, 51, 38. (a) Describe what the results show about the effect of concentration on the rate. (b) Predict the time for citric acid of concentration $50\\ \\text{g/dm}^3$, with a reason.",
           "steps": [
             "(a) As the concentration goes up, the time goes down. The same mass of solid reacts each time, so a shorter time means a faster reaction.",
-            "(b) $50\\ \\text{g/dm}^3$ is above every concentration tested, so expect a time below the shortest one."
+            "(b) Doubling the concentration roughly halves the time: 148 s at 10 g/dm³ to 75 s at 20 g/dm³, and 75 s to 38 s from 20 to 40 g/dm³. So concentration × time stays near 1500, and $1500 \\div 50 = 30\\ \\text{s}$."
           ],
-          "answer": "(a) As the concentration of citric acid increases, the fizzing stops sooner, so the rate of reaction increases. (b) Less than $38\\ \\text{s}$, because this acid is more concentrated than any in the table, so it reacts faster still.",
+          "answer": "(a) As the concentration of citric acid increases, the fizzing stops sooner, so the rate of reaction increases. (b) About 30 s, because doubling the concentration roughly halves the time, so concentration × time stays near 1500, and 1500 ÷ 50 = 30.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) higher concentration, shorter time, faster rate; (b) under 38 s because more concentrated",
+            "truth": "(a) higher concentration, shorter time, faster rate; (b) about 30 s, as doubling concentration roughly halves the time (concentration x time about 1500)",
             "requires": [
               "fizzing stops sooner",
               "rate of reaction increases",
-              "less than 38s",
-              "more concentrated"
+              "about 30 s",
+              "halves the time"
             ],
             "forbids": [
               "rate of reaction decreases",

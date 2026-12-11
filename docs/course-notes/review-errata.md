@@ -92,6 +92,7 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 76. **A key never sits on a boundary the mark schemes word both ways.** 0654 papers say both "within 10%" and "less than 10%", and accept 10% of either value; a reading exactly 10% off made the key depend on the session (0654 PS1.5). Keep checked values clearly inside or outside the band.
 77. **A before-check carries its prerequisite's tier.** A Core lesson's warm-up asked for 9.0 − 5.5 = 3.5 V across a series pair, which relies on voltages adding exactly — Supplement in 0654, taught only in an Extended block of the cited lesson (0654 P4.2.4). Check the cited statement's tier before writing a before-check or a `{{lesson:x}}` citation in Core text.
 78. **A row of a source's data table is a set-up.** A worked example used the source lesson's own planet-table row (Uranus: 2870 million km, 84 years) with the source's orbital-speed device (0654 P6.2.1). Data a reviewed lesson already tabulates are off-limits for examples and checks; invent the body or the values.
+79. **A recording or rounding convention names the data it fits.** "Record a metal that does nothing as 0" is right for gas volume or temperature rise but wrong for time, where 0 s means fastest. "Round to the significant figures of the least precise reading" is right for × and ÷ but wrong for a titre difference, which keeps the readings' decimal places. In both cases the lesson's own check broke the line (0654 C9.4, PS1.4). Put the measurement type or operation in the rule.
 
 ## Rules for the answer gate
 

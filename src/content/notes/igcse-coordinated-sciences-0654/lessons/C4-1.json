@@ -226,35 +226,6 @@
             "kind": "choice",
             "truth": "Q"
           }
-        },
-        {
-          "type": "check",
-          "id": "check-deduce-ionic",
-          "prompt": "A current is passed through molten substance Z using carbon electrodes. A metal forms at one electrode and a gas at the other, and Z is slowly used up. What can you deduce about Z?",
-          "hint": "Use the definition: what kind of substance does electrolysis break down?",
-          "options": [
-            {
-              "text": "it is an ionic compound",
-              "correct": true
-            },
-            {
-              "text": "it is a metal",
-              "correct": false
-            },
-            {
-              "text": "it is a mixture of two elements",
-              "correct": false
-            },
-            {
-              "text": "it is a simple molecular compound",
-              "correct": false
-            }
-          ],
-          "explain": "Only ionic compounds are decomposed by electrolysis. Two elements coming out does not make Z a mixture: they were chemically combined, so a current was needed to split them. A metal carries a current without changing; a simple molecular compound does not conduct.",
-          "verify": {
-            "kind": "choice",
-            "truth": "it is an ionic compound"
-          }
         }
       ]
     },
@@ -326,31 +297,31 @@
         },
         {
           "type": "check",
-          "id": "check-swap-leads",
-          "prompt": "Molten lead(II) bromide is electrolysed between two graphite rods, and lead collects under the right-hand rod. Which change would make the lead collect under the left-hand rod instead?",
-          "hint": "Decide what fixes which rod the lead forms at, then find the change that alters it.",
+          "id": "check-warming-lead-bromide",
+          "prompt": "A current is switched on while solid lead(II) bromide is warmed in a crucible between graphite rods. Heating continues until the solid melts. What is observed?",
+          "hint": "Decide when a current can flow, then which element forms at each rod and what it looks like.",
           "options": [
             {
-              "text": "swapping the two wires at the power supply",
+              "text": "nothing until it melts; then grey metal at the cathode and red-brown fumes at the anode",
               "correct": true
             },
             {
-              "text": "using platinum rods instead of graphite",
+              "text": "red-brown fumes at the anode straight away; grey metal only once it melts",
               "correct": false
             },
             {
-              "text": "turning up the voltage of the supply",
+              "text": "nothing until it melts; then red-brown fumes at the cathode and grey metal at the anode",
               "correct": false
             },
             {
-              "text": "heating the lead(II) bromide more strongly",
+              "text": "nothing until it melts; then colourless bubbles at both rods",
               "correct": false
             }
           ],
-          "explain": "Lead always forms at the cathode, the rod joined to the negative terminal. Swapping the wires makes the left-hand rod the cathode. Another inert rod, a higher voltage or more heat may change how fast lead forms, but not which rod is negative.",
+          "explain": "The solid's ions can't move, so no current flows and nothing forms. Once molten, lead ions reach the cathode and collect as grey liquid lead, and bromide ions give red-brown bromine at the anode. Swapping the rods puts each element at the wrong electrode; colourless bubbles belong to the aqueous cells.",
           "verify": {
             "kind": "choice",
-            "truth": "swapping the two wires at the power supply"
+            "truth": "nothing until it melts; then grey metal at the cathode and red-brown fumes at the anode"
           }
         },
         {
@@ -376,7 +347,7 @@
               "correct": false
             }
           ],
-          "explain": "A's gas relights a glowing splint, so it is oxygen; B's pops, so it is hydrogen. Hydrogen forms at the negative cathode, so B is joined to the negative terminal. Choosing A either puts oxygen at the cathode or swaps the two splint tests. Both gases are colourless, but the tests still tell them apart.",
+          "explain": "A's gas relights a glowing splint, so it is oxygen; B's pops, so it is hydrogen, which forms at the negative cathode. Choosing A either puts oxygen at the cathode or swaps the two tests. Both gases are colourless, but the tests still tell them apart.",
           "verify": {
             "kind": "choice",
             "truth": "B, because hydrogen forms at the cathode"
@@ -405,7 +376,7 @@
               "correct": false
             }
           ],
-          "explain": "A higher voltage gives more hydrogen in 3 minutes whatever the concentration, so the voltage must stay the same. The concentration is the factor she changes, and the hydrogen volume is what she measures. The oxygen volume is another result of each run, so she cannot set it.",
+          "explain": "A higher voltage gives more hydrogen in 3 minutes at any concentration, so it must stay the same. She changes the concentration and measures the hydrogen volume. The oxygen volume is another result of each run, which she cannot set.",
           "verify": {
             "kind": "choice",
             "truth": "the voltage of the power supply"
@@ -430,28 +401,32 @@
         {
           "type": "example",
           "id": "ex-predict-molten",
-          "question": "A student predicts the products when two binary compounds are electrolysed molten, with inert electrodes. (a) Zinc iodide, $\\ce{ZnI2}$: \"iodide at the cathode, zinc at the anode\". (b) Lithium oxide, $\\ce{Li2O}$: \"lithium at the cathode, oxide at the anode\". Correct each prediction and explain what went wrong.",
+          "question": "A student predicts the products when two binary compounds are electrolysed molten, with inert electrodes. (a) Zinc iodide, $\\ce{ZnI2}$: \"iodide at the cathode, zinc at the anode\". (b) Magnesium oxide, $\\ce{MgO}$: \"the melt gives off hydrogen at the cathode and oxygen at the other electrode\". Correct each prediction and explain what went wrong.",
           "steps": [
-            "Both are binary and molten, so each holds only its own two ions: $\\ce{Zn^2+}$ and $\\ce{I-}$; $\\ce{Li+}$ and $\\ce{O^2-}$.",
+            "Both are binary and molten, so each holds only its own two ions: $\\ce{Zn^2+}$ and $\\ce{I-}$; $\\ce{Mg^2+}$ and $\\ce{O^2-}$.",
             "Positive metal ions go to the negative cathode and negative non-metal ions to the positive anode, so in (a) the student swapped the electrodes.",
-            "Products are elements: the negative ions become iodine and oxygen, never iodide or oxide."
+            "Products are elements, so iodide ions give iodine. Hydrogen needs water or an acid, and a melt has neither."
           ],
-          "answer": "(a) The cathode gives zinc and the anode gives iodine. The student swapped the electrodes, and named the ion instead of the element it forms. (b) Lithium at the cathode is right, but the anode gives oxygen, the element, not the oxide ion.",
+          "answer": "(a) The cathode gives zinc and the anode gives iodine. The student swapped the electrodes, and named the ion instead of the element it forms. (b) Oxygen at the anode is right, but the cathode gives magnesium. There is no water in the melt to supply hydrogen, so the only positive ions are magnesium ions.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) Zn cathode, I2 anode (electrodes swapped, ion named); (b) Li cathode correct, O2 anode not oxide",
+            "truth": "(a) Zn cathode, I2 anode (electrodes swapped, ion named); (b) O2 anode correct, Mg cathode, no water so no hydrogen",
             "requires": [
               "cathode gives zinc",
               "anode gives iodine",
               "swapped",
-              "lithium at the cathode is right",
-              "anode gives oxygen"
+              "oxygen at the anode is right",
+              "cathode gives magnesium",
+              [
+                "no water",
+                "not water"
+              ]
             ],
             "forbids": [
               "gives iodide",
-              "gives oxide",
-              "hydrogen"
+              "hydrogen forms at the cathode",
+              "hydrogen at the cathode is right"
             ]
           }
         },
@@ -612,7 +587,7 @@
         {
           "type": "example",
           "id": "ex-copper-electrode-masses",
-          "question": "A student electrolyses aqueous copper(II) sulfate using two copper electrodes for 30 minutes. She washes, dries and weighs each electrode before and after. Anode: $12.46\\ \\text{g}$ before, $12.08\\ \\text{g}$ after. Cathode: $11.90\\ \\text{g}$ before, $12.28\\ \\text{g}$ after. (a) Calculate the change in mass of each electrode. (b) Explain these changes, and state what happens to the blue colour of the solution.",
+          "question": "A student electrolyses aqueous copper(II) sulfate using two copper electrodes for 30 minutes. She washes, dries and weighs each electrode before and after. Anode: $12.46\\ \\text{g}$ before, $12.08\\ \\text{g}$ after. Cathode: $11.90\\ \\text{g}$ before, $12.28\\ \\text{g}$ after. (a) Calculate the change in mass of each electrode, in g to 2 decimal places. (b) Explain these changes, and state what happens to the blue colour of the solution.",
           "steps": [
             "(a) Subtract: anode $12.46 - 12.08 = 0.38\\ \\text{g}$ lost; cathode $12.28 - 11.90 = 0.38\\ \\text{g}$ gained.",
             "(b) At the anode, copper atoms lose electrons and pass into the solution as ions.",
@@ -666,7 +641,7 @@
               "correct": false
             }
           ],
-          "explain": "Copper ions are discharged at any cathode, so the pink-brown coating forms on carbon as well as on copper: it doesn't tell you the cathode's material. The anode decides the rest. A carbon anode would give oxygen bubbles and a fading blue, so no gas and a steady colour mean the anode was copper, dissolving as fast as copper is deposited. A copper cathode alone would not stop oxygen forming at a carbon anode.",
+          "explain": "Copper ions are discharged at any cathode, so the copper coating doesn't reveal the cathode's material. A carbon anode would give oxygen bubbles and a fading blue, so no gas and a steady colour mean the anode was copper, dissolving as fast as copper is deposited.",
           "verify": {
             "kind": "choice",
             "truth": "the anode was copper; the cathode could have been copper or carbon"
@@ -733,5 +708,5 @@
     "\"Identify the products\": name the element and its electrode for each one, for example \"hydrogen at the cathode\".",
     "Extended: to \"construct\" a half-equation, balance the atoms, then add electrons to balance the charge, then give state symbols."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 27
 }

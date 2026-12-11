@@ -179,31 +179,31 @@
         },
         {
           "type": "check",
-          "id": "check-charcoal-burn",
-          "prompt": "A piece of charcoal contains some carbon-14 nuclei, which are radioactive. The charcoal is burned, so its carbon becomes carbon dioxide gas. What happens to the rate at which the carbon-14 nuclei decay?",
-          "hint": "Think about what the word spontaneous rules out.",
+          "id": "check-two-cobalt-samples",
+          "prompt": "Sample A is a small block of cobalt-60 metal at room temperature. Sample B is the same number of cobalt-60 nuclei in a cobalt compound, dissolved in water at $80\\ ^\\circ\\text{C}$. How do the numbers of nuclei decaying each second compare?",
+          "hint": "List the two ways the samples differ, then use what spontaneous means.",
           "options": [
             {
-              "text": "it stays the same, because burning affects the outer electrons",
+              "text": "they are equal, as heat and bonding leave the nucleus alone",
               "correct": true
             },
             {
-              "text": "it increases, because burning gives the nuclei extra energy",
+              "text": "B's is larger, as the hotter nuclei have more energy",
               "correct": false
             },
             {
-              "text": "it falls, because the carbon is now part of a compound",
+              "text": "A's is larger, as atoms bonded in a compound are held more firmly",
               "correct": false
             },
             {
-              "text": "it stops, because carbon dioxide is a stable gas",
+              "text": "B's is larger, as dissolving frees the nuclei to decay",
               "correct": false
             }
           ],
-          "explain": "Burning rearranges outer electrons; decay happens in the nucleus and is spontaneous, so nothing chemical changes its rate. The tempting slip is that the heat of burning speeds decay up, but no heating or reaction reaches the nucleus to do that.",
+          "explain": "Both differences, temperature and being in a compound, are outside the nucleus, and decay is spontaneous, so equal numbers of the same nuclei give the same rate. Picking B for heat treats decay like a reaction rate in chemistry; picking A treats the chemical bonds as holding the nucleus together; dissolving only spreads the atoms out.",
           "verify": {
             "kind": "choice",
-            "truth": "it stays the same, because burning affects the outer electrons"
+            "truth": "they are equal, as heat and bonding leave the nucleus alone"
           }
         },
         {
@@ -332,7 +332,7 @@
               "correct": false
             }
           ],
-          "explain": "One neutron becomes a proton, so $n = 13 - 1 = 12$ and $p = 11 + 1 = 12$. The tempting $p = 11, \\; n = 12$ treats beta decay as a neutron escaping, but only the electron leaves. $p = 10, \\; n = 14$ runs the change backwards.",
+          "explain": "One neutron becomes a proton, so $n = 13 - 1 = 12$ and $p = 11 + 1 = 12$. The tempting $p = 11, \\; n = 12$ treats beta decay as a neutron escaping, but only the electron leaves. $p = 10, \\; n = 14$ runs the change backwards, and $p = 12, \\; n = 13$ adds the proton without using up a neutron.",
           "verify": {
             "kind": "assignments",
             "truth": "{'p': 11 + 1, 'n': 13 - 1}"
@@ -454,18 +454,19 @@
         },
         {
           "type": "example",
-          "id": "ex-caesium-beta",
-          "question": "Caesium-137, $^{137}_{55}\\text{Cs}$, decays in two steps. First it gives out a beta particle and becomes barium (Ba). Shortly afterwards, that barium nucleus gives out gamma radiation. Write an equation for each step, and find $A$ and $Z$ of the barium nucleus left at the end.",
+          "id": "ex-neptunium-chain",
+          "question": "The table shows three nuclides in part of the neptunium-237 decay chain. Each decays into the next one. $\\begin{array}{l|c|c} \\text{nuclide} & A & Z \\\\ \\hline \\text{neptunium (Np)} & 237 & 93 \\\\ \\text{protactinium (Pa)} & 233 & 91 \\\\ \\text{uranium (U)} & 233 & 92 \\end{array}$ (a) Identify the particle emitted in each step from the changes in $A$ and $Z$. (b) Write the equation for the second step. (c) Some uranium nuclei formed in step 2 are left with extra energy and give out gamma radiation. Find $A$ and $Z$ of a uranium nucleus after it does so.",
           "steps": [
-            "Step 1, with the unknowns: $^{137}_{55}\\text{Cs} \\rightarrow {}^{A}_{Z}\\text{Ba} + {}^{\\;\\,0}_{-1}\\beta$.",
-            "Top numbers: $137 = A + 0$, so $A = 137$. Bottom numbers: $55 = Z + (-1)$, so $Z = 56$.",
-            "Step 2: $^{137}_{56}\\text{Ba} \\rightarrow {}^{137}_{56}\\text{Ba} + \\gamma$. Gamma carries 0 on top and 0 at the bottom, so neither number changes."
+            "(a) Step 1: $A$ falls by 4 and $Z$ by 2, which matches $^{4}_{2}\\alpha$, so an alpha particle left.",
+            "Step 2: $A$ stays 233 and $Z$ rises by 1, which matches $^{\\;\\,0}_{-1}\\beta$, so a beta particle left.",
+            "(b) $^{233}_{91}\\text{Pa} \\rightarrow {}^{233}_{92}\\text{U} + {}^{\\;\\,0}_{-1}\\beta$. Check: top $233 = 233 + 0$; bottom $91 = 92 + (-1)$.",
+            "(c) $^{233}_{92}\\text{U} \\rightarrow {}^{233}_{92}\\text{U} + \\gamma$. Gamma carries 0 on top and 0 at the bottom, so neither number changes."
           ],
-          "answer": "$A = 137, \\; Z = 56$",
+          "answer": "$A = 233, \\; Z = 92$",
           "video": null,
           "verify": {
             "kind": "assignments",
-            "truth": "{'A': 137 - 0 - 0, 'Z': 55 - (-1) - 0}"
+            "truth": "{'A': 233 - 0, 'Z': 92 - 0}"
           }
         },
         {
@@ -524,7 +525,7 @@
               "correct": false
             }
           ],
-          "explain": "Beta: $A$ stays 212 and $Z$ rises to 83. Alpha: $A = 212 - 4 = 208$ and $Z = 83 - 2 = 81$. The tempting $Z = 79$ lowers $Z$ in the beta step ($82 - 1 - 2$); $Z = 80$ leaves out the beta step.",
+          "explain": "Beta: $A$ stays 212 and $Z$ rises to 83. Alpha: $A = 212 - 4 = 208$ and $Z = 83 - 2 = 81$. The tempting $Z = 79$ lowers $Z$ in the beta step ($82 - 1 - 2$); $Z = 80$ leaves out the beta step, and $A = 210$ takes off only 2, the alpha particle's proton count, instead of its 4 nucleons.",
           "verify": {
             "kind": "assignments",
             "truth": "{'A': 212 - 0 - 4, 'Z': 82 + 1 - 2}"
@@ -600,5 +601,5 @@
     "For \"Explain\" questions on spontaneous and random, give each word its meaning in a sentence: no outside cause, and no way to predict when.",
     "\"State\" which decays change the element by naming alpha and beta and leaving out gamma."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }
