@@ -10,7 +10,7 @@ Behaviour tests run against the real migration: `npm run test:sql` (`supabase/te
 
 ## Launch (owner-approved steps)
 
-1. Apply the migration to production (needs owner approval; the hub migration `20261211000000` was applied 2026-12-11), then read back the table's privileges and both function grants.
+1. Apply the migration to production (needs owner approval), then read back the table's privileges and both function grants.
 2. Merge and deploy. Check that `/ambassador` shows the sign-in card when signed out and the form when signed in.
 3. Build the free-accounts list (below), import it into a new Resend segment, then send the invite broadcast.
 
