@@ -6,7 +6,7 @@
   "title": "Electrical safety",
   "level": "Core",
   "topic": 35,
-  "summary": "Any wire carrying a current warms up. That heating effect is useful in a kettle, but in a cable it can start a fire, and a mains supply can also give a deadly shock. [[fuse|Fuses]] and trip switches switch off a circuit whose current climbs too high. A metal casing is connected to earth, unless the casing is plastic and cannot conduct.",
+  "summary": "Any wire carrying a current warms up. That heating effect is useful in a kettle, but in a cable it can start a fire, and a mains supply can also give a deadly shock. [[fuse|Fuses]] and trip switches switch off a circuit whose current climbs too high. A metal casing is connected to earth; a casing that cannot conduct (double insulation) needs no earth wire.",
   "goals": [
     {
       "text": "Describe the heating effect of a current, and how the current and the [[resistance|resistance]] change it.",
@@ -236,13 +236,9 @@
             {
               "text": "a radio standing in a puddle beside the kitchen sink",
               "correct": false
-            },
-            {
-              "text": "a metal lamp whose loose live wire touches its unearthed base",
-              "correct": false
             }
           ],
-          "explain": "Three high-power appliances on one adaptor draw a large total current, so the adaptor, plug and socket overheat. The other three are shock risks: a bare wire, water linking a live part to a person, and a live casing.",
+          "explain": "Three high-power appliances on one adaptor draw a large total current, so the adaptor, plug and socket overheat. The other two are shock risks: a bare wire, and water linking a live part to a person.",
           "verify": {
             "kind": "choice",
             "truth": "a heater, a kettle and an iron running from one adaptor"
@@ -352,12 +348,13 @@
               "correct": false
             }
           ],
-          "explain": "In parallel the currents add: $2.0 + 1.5 + 0.4 = 3.9\\ \\text{A}$ in the supply cable. The smallest rating above that is $5\\ \\text{A}$. Choosing $3\\ \\text{A}$ covers only the fridge's current, so it would melt with everything on. $13\\ \\text{A}$ would let a fault current overheat the cable.",
+          "explain": "In parallel the currents add: $2.0 + 1.5 + 0.4 = 3.9\\ \\text{A}$ in the supply cable. The smallest rating above that is $5\\ \\text{A}$. $3\\ \\text{A}$ is below the total, so it would melt with everything on. $13\\ \\text{A}$ would let a fault current overheat the cable.",
           "verify": {
             "kind": "exact",
             "truth": "Piecewise((3, 2.0 + 1.5 + 0.4 < 3), (5, 2.0 + 1.5 + 0.4 < 5), (13, 2.0 + 1.5 + 0.4 < 13))",
             "unit": "A"
-          }
+          },
+          "level": "Extended"
         },
         {
           "type": "check",
@@ -542,19 +539,19 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "An appliance's outer casing must be earthed or non-conducting. Earthed metal casing: a fault sends a large current through the low-resistance earth wire, which melts the fuse. Double-insulated: insulating casing, no earth wire, but still a fuse."
+          "text": "An appliance's outer casing must be earthed or non-conducting. Earthed metal casing: if a live wire touches it, a large current flows through the low-resistance earth wire and melts the fuse (or opens the trip switch). Double-insulated: insulating casing, no earth wire, but still a fuse."
         }
       ]
     }
   ],
   "mistakes": [
     "Writing the supply voltage, such as $230\\ \\text{V}$, as the fuse rating. A rating is a current in amperes, so work out the appliance's normal current first.",
-    "Thinking a fuse protects you from a shock. It protects the cable and appliance from too large a current; a current big enough to harm you can be far too small to melt it.",
+    "Thinking a fuse on its own stops you getting a shock. It protects the cable and appliance from too large a current; a current through your body big enough to harm you can be far too small to melt it. It protects people only together with an earth wire, which makes a fault current large.",
     "Leaving out the fuse because an appliance is double-insulated. Its plastic casing replaces the earth wire, not the fuse: a fault inside can still overheat the cable."
   ],
   "examTips": [
     "\"State\" a hazard by naming the danger as well as the cause: \"damp conditions: water conducts, risk of an electric shock\", not just \"water\".",
     "Choosing a fuse: show $I = \\frac{P}{V}$ with the numbers substituted, state the current, then name the lowest rating above it and say why the others are unsuitable."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

@@ -193,27 +193,31 @@
         },
         {
           "type": "check",
-          "id": "check-solar-wind",
-          "prompt": "A space probe collects particles streaming out from the Sun's outer layers. The sample has the same make-up as the Sun. Which two elements are most common in it?",
-          "hint": "Recall what the Sun itself is mostly made of.",
+          "id": "check-gas-samples",
+          "prompt": "Four gas mixtures are analysed. Listing the most common element first, their two main elements by mass are: A, oxygen then hydrogen; B, nitrogen then oxygen; C, hydrogen then helium; D, oxygen then carbon. Which mixture matches the make-up of the Sun?",
+          "hint": "Test both named elements in each mixture against what the Sun is mostly made of.",
           "options": [
             {
-              "text": "hydrogen and helium",
+              "text": "mixture C",
               "correct": true
             },
             {
-              "text": "nitrogen and oxygen",
+              "text": "mixture A",
               "correct": false
             },
             {
-              "text": "carbon and oxygen",
+              "text": "mixture B",
+              "correct": false
+            },
+            {
+              "text": "mixture D",
               "correct": false
             }
           ],
-          "explain": "The Sun is mostly hydrogen and helium, so matter streaming from it is too. Nitrogen and oxygen make up the Earth's air, not the Sun. Carbon and oxygen are in the Sun only in small amounts.",
+          "explain": "The Sun is mostly hydrogen and helium, and only C has those two at the top. A contains hydrogen but is mostly oxygen: it is water. B matches the Earth's air, and D is carbon dioxide. Picking A comes from spotting hydrogen and not checking the second element.",
           "verify": {
             "kind": "choice",
-            "truth": "hydrogen and helium"
+            "truth": "mixture C"
           }
         },
         {
@@ -524,7 +528,7 @@
           "hint": "Compare the two masses, then think about which property sets how hard an object pulls by gravity.",
           "options": [
             {
-              "text": "star S, because it has by far the most mass, so its gravitational pull on each planet is the strongest",
+              "text": "star S, because its far greater mass gives the strongest pull",
               "correct": true
             },
             {
@@ -543,7 +547,7 @@
           "explain": "Star S has about 500 times the mass of the largest planet, and more mass means a stronger gravitational pull. So S's pull on each planet beats every other pull, and the planets orbit S. Being hot and bright doesn't hold a planet, and light pushes outwards, not round.",
           "verify": {
             "kind": "choice",
-            "truth": "star S, because it has by far the most mass, so its gravitational pull on each planet is the strongest"
+            "truth": "star S, because its far greater mass gives the strongest pull"
           }
         },
         {

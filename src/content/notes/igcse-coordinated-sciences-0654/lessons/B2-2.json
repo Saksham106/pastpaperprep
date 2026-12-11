@@ -78,32 +78,32 @@
     },
     {
       "type": "check",
-      "id": "before-cyclist-distance",
-      "prompt": "Speed = distance ÷ time. A cyclist rides at $6$ m/s for $45$ s. How far does she travel?",
-      "hint": "Rearrange the formula so that distance stands alone.",
+      "id": "before-seedling-growth",
+      "prompt": "Growth rate = increase in height ÷ time. A sunflower seedling grows at a steady $3$ mm per day. How much taller is it after $12$ days?",
+      "hint": "Rearrange the formula so that the increase in height stands alone.",
       "options": [
         {
-          "text": "$270\\ \\text{m}$",
+          "text": "$36\\ \\text{mm}$",
           "correct": true
         },
         {
-          "text": "$7.5\\ \\text{m}$",
+          "text": "$4\\ \\text{mm}$",
           "correct": false
         },
         {
-          "text": "$51\\ \\text{m}$",
+          "text": "$15\\ \\text{mm}$",
           "correct": false
         },
         {
-          "text": "$0.13\\ \\text{m}$",
+          "text": "$0.25\\ \\text{mm}$",
           "correct": false
         }
       ],
-      "explain": "Distance = speed × time $= 6 \\times 45 = 270$ m. Dividing 45 by 6 gives 7.5, and adding the two numbers gives 51; neither follows from the formula.",
+      "explain": "Increase in height = growth rate × time $= 3 \\times 12 = 36$ mm. Dividing 12 by 3 gives 4 and dividing 3 by 12 gives 0.25; adding the numbers gives 15. None of these follows from the formula.",
       "verify": {
         "kind": "exact",
-        "truth": "6*45",
-        "unit": "m"
+        "truth": "3*12",
+        "unit": "mm"
       }
     }
   ],
@@ -363,31 +363,31 @@
         {
           "type": "check",
           "id": "check-palisade-convert",
-          "prompt": "A palisade mesophyll cell is $0.08\\ \\text{mm}$ long. What is its length in micrometres?",
-          "hint": "Ask whether the number should get bigger or smaller when the unit gets smaller.",
+          "prompt": "A palisade mesophyll cell is $80\\ \\mu\\text{m}$ long. What is its length in millimetres?",
+          "hint": "Ask whether the number should get bigger or smaller when the unit gets bigger.",
           "options": [
             {
-              "text": "$0.00008\\ \\mu\\text{m}$",
+              "text": "$80000\\ \\text{mm}$",
               "correct": false
             },
             {
-              "text": "$8\\ \\mu\\text{m}$",
+              "text": "$0.8\\ \\text{mm}$",
               "correct": false
             },
             {
-              "text": "$80\\ \\mu\\text{m}$",
+              "text": "$0.08\\ \\text{mm}$",
               "correct": true
             },
             {
-              "text": "$800\\ \\mu\\text{m}$",
+              "text": "$0.008\\ \\text{mm}$",
               "correct": false
             }
           ],
-          "explain": "$0.08 \\times 1000 = 80$ μm. Dividing by 1000 gives 0.00008, a smaller number for a smaller unit, which is backwards. Multiplying by 100 (8) or by 10 000 (800) uses the wrong conversion factor.",
+          "explain": "$80 \\div 1000 = 0.08$ mm. Multiplying by 1000 gives 80 000 mm, a bigger number for a bigger unit, which is backwards. Dividing by 100 (0.8) or by 10 000 (0.008) uses the wrong conversion factor.",
           "verify": {
             "kind": "exact",
-            "truth": "0.08*1000",
-            "unit": "μm"
+            "truth": "80/1000",
+            "unit": "mm"
           }
         },
         {

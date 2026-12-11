@@ -308,27 +308,31 @@
         },
         {
           "type": "check",
-          "id": "check-corridor-window",
-          "prompt": "A student uses the same leafy shoot to compare two places: a shaded corridor at $15\\ ^\\circ\\text{C}$ and a bench beside a sunny window at $29\\ ^\\circ\\text{C}$. Neither place is draughty. Which variable did the student fail to keep the same?",
-          "hint": "Sort the variables into the one changed on purpose, the one measured, and the ones that should be held steady.",
+          "id": "check-corridor-fix",
+          "prompt": "A student compares water uptake by the same leafy shoot in a shaded corridor at $15\\ ^\\circ\\text{C}$ and on a bench beside a sunny window at $29\\ ^\\circ\\text{C}$. Neither place is draughty, and the rate is higher by the window. Which change to her method would make this a fair test of the effect of temperature?",
+          "hint": "Look for a condition, other than temperature, that differs between the two places.",
           "options": [
             {
-              "text": "light intensity",
+              "text": "block out the daylight and light the shoot with one lamp at a fixed distance each time",
               "correct": true
             },
             {
-              "text": "temperature",
+              "text": "repeat the reading three times in each place and calculate a mean for each",
               "correct": false
             },
             {
-              "text": "distance the bubble moved",
+              "text": "use a fresh shoot from the same plant for the reading beside the window",
+              "correct": false
+            },
+            {
+              "text": "move the window bench somewhere that stays as cool as the corridor",
               "correct": false
             }
           ],
-          "explain": "Shade and a sunny window differ in light as well as temperature, so light intensity should have been controlled. Temperature is the variable being tested on purpose, and the bubble's distance is what is measured.",
+          "explain": "Shade and a sunny window differ in light intensity as well as temperature, so the higher rate could come from either; the light must be made the same for both readings. Repeats make results more reliable but can't remove the effect of the light. A fresh shoot adds another difference, and matching the temperatures removes the very factor being tested.",
           "verify": {
             "kind": "choice",
-            "truth": "light intensity"
+            "truth": "block out the daylight and light the shoot with one lamp at a fixed distance each time"
           }
         },
         {
@@ -373,7 +377,7 @@
         },
         {
           "type": "text",
-          "text": "Wind speed: still air just outside the stomata soon fills with water vapour. Wind keeps replacing it with drier air, so the gradient stays steep and diffusion is faster."
+          "text": "Wind speed: still air just outside the stomata soon fills with water vapour. Wind keeps replacing it with drier air, so the gradient stays steep and diffusion is faster. Physics names warmth and moving air as factors that speed up evaporation from any liquid ({{lesson:P2.2.2}})."
         },
         {
           "type": "text",
@@ -554,7 +558,6 @@
     }
   ],
   "mistakes": [
-    "Saying water evaporates out through the stomata. It evaporates inside the leaf, from the mesophyll cell surfaces, and only water vapour passes through the stomata, by diffusion.",
     "Defining transpiration as the plant \"losing water\". Write \"loss of water vapour from the leaves\": liquid water does not diffuse out of a leaf.",
     "Extended: saying wind \"blows the water away\". Say it removes the water vapour gathering outside the leaf, so the concentration gradient stays steep and the vapour diffuses out faster.",
     "Extended: writing only that humid air \"has more water in it\". Link the extra water vapour to a less steep concentration gradient and slower diffusion out of the leaf."
@@ -564,5 +567,5 @@
     "\"Describe\" experiment results by giving the trend, then quoting values with units such as mm/min.",
     "Extended: to \"Explain\" a factor, link it in a chain: factor → evaporation or the water vapour concentration gradient → speed of diffusion through the stomata → rate of transpiration."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

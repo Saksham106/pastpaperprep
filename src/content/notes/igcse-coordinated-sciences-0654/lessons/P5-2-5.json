@@ -142,7 +142,7 @@
         },
         {
           "type": "text",
-          "text": "(e) Diagnosing and treating cancer. To find a tumour, doctors put a gamma-emitting substance into the body, where it collects in the tumour. The gamma rays pass out of the body to a detector, which shows where the tumour is."
+          "text": "(e) Diagnosing and treating cancer. To find a tumour, doctors put a gamma-emitting substance into the body, one chosen because it collects in the tumour. The gamma rays pass out of the body to a detector outside, which shows where the tumour is."
         },
         {
           "type": "text",
@@ -183,10 +183,10 @@
           "type": "check",
           "id": "check-smoke-beta",
           "prompt": "A designer swaps the alpha source in a smoke alarm for a beta source of similar activity. Tests show the alarm hardly responds when smoke enters the gap. Which explains this?",
-          "hint": "Compare how strongly beta ionises the air, and how easily smoke stops beta.",
+          "hint": "Compare beta with alpha twice: the ions it makes in the air, and how easily smoke stops it.",
           "options": [
             {
-              "text": "beta ionises the air only weakly and smoke absorbs little of it, so the current hardly changes",
+              "text": "beta ionises the air weakly, and smoke absorbs little of it, so the current hardly changes",
               "correct": true
             },
             {
@@ -194,18 +194,14 @@
               "correct": false
             },
             {
-              "text": "smoke absorbs all the beta particles, so the current is already zero before smoke arrives",
-              "correct": false
-            },
-            {
-              "text": "beta particles make the smoke ions positive, so they add to the current",
+              "text": "beta ionises the air more strongly than alpha, so smoke barely dents the larger current",
               "correct": false
             }
           ],
-          "explain": "Beta makes far fewer ions than alpha, so the current is small to begin with, and smoke particles let most beta straight through, so the current barely changes. Beta crosses a few centimetres of air easily, so the gap is no barrier. Smoke stops alpha, not beta.",
+          "explain": "Beta makes far fewer ions than alpha, so the current is small to begin with, and smoke particles let nearly all the beta through, so the current barely changes. Beta crosses a few centimetres of air easily, so the gap is no barrier. Saying beta ionises more strongly reverses the order: alpha ionises most.",
           "verify": {
             "kind": "choice",
-            "truth": "beta ionises the air only weakly and smoke absorbs little of it, so the current hardly changes"
+            "truth": "beta ionises the air weakly, and smoke absorbs little of it, so the current hardly changes"
           }
         },
         {
@@ -269,30 +265,30 @@
         {
           "type": "check",
           "id": "check-card-test",
-          "prompt": "A firm tests a source for controlling the thickness of card. With no card, the detector reads 512 counts/s. With card 0.5 mm, 1.0 mm and 1.5 mm thick between source and detector, it reads 510, 511 and 509 counts/s. Which conclusion is correct?",
-          "hint": "Decide what the readings show about how much the card absorbs, then what the control system needs.",
+          "prompt": "A firm tests a source for controlling the thickness of card. With no card, the detector reads 512 counts/s. With card 0.5 mm, 1.0 mm and 1.5 mm thick between source and detector, it reads 510, 511 and 509 counts/s. Is the source suitable?",
+          "hint": "Ask what a thickness gauge has to detect, then look at how far apart the four readings are.",
           "options": [
             {
-              "text": "it emits gamma, so it is unsuitable: the reading hardly changes with thickness",
+              "text": "no: the reading barely changes as the card gets thicker",
               "correct": true
             },
             {
-              "text": "it emits beta, so it is suitable: some radiation always gets through the card",
+              "text": "yes: plenty of radiation reaches the detector through every thickness",
               "correct": false
             },
             {
-              "text": "it emits gamma, so it is suitable: the card never stops it reaching the detector",
+              "text": "yes: the steady readings show the detector is reliable",
               "correct": false
             },
             {
-              "text": "it emits alpha, so it is unsuitable: the card absorbs nearly all of it",
+              "text": "no: the card absorbs nearly all of the radiation",
               "correct": false
             }
           ],
-          "explain": "The readings differ by no more than random variation, so the card absorbs almost none of the radiation: gamma. Thicker card gives no change for the control system to act on, so a beta source, partly absorbed by card, is needed. Choosing beta mistakes \"gets through\" for \"partly absorbed\"; alpha would leave almost no reading at all.",
+          "explain": "The readings differ by no more than random variation, so the card absorbs almost none of the radiation (it is probably gamma). The control system needs the count rate to fall as the card thickens, so a beta source, partly absorbed by card, would be needed. \"Plenty gets through\" mistakes getting through for being partly absorbed; a source the card stopped would read near zero, not 509.",
           "verify": {
             "kind": "choice",
-            "truth": "it emits gamma, so it is unsuitable: the reading hardly changes with thickness"
+            "truth": "no: the reading barely changes as the card gets thicker"
           }
         },
         {
@@ -352,27 +348,27 @@
         },
         {
           "type": "example",
-          "id": "ex-radon-lungs",
-          "question": "Radon is a radioactive gas that seeps into some homes from the rocks below and emits alpha particles. Alpha particles cannot get through the outer layer of skin. Explain why breathing in radon is still a health risk, and state the effects it can have on the cells of the lungs.",
+          "id": "ex-healthy-cells",
+          "question": "In radiotherapy, gamma rays kill the cells of a tumour, but some healthy cells along each beam are exposed too. Explain how the gamma rays can harm a healthy cell, and state the three effects this can have.",
           "steps": [
-            "Ask where the radon decays once it is breathed in, and what stands between it and living cells.",
-            "Link alpha's strong ionising to damage in those cells, then list the effects one per sentence."
+            "Start with what ionising radiation does to the atoms in a cell, then follow the damage to its DNA.",
+            "Give the outcomes in order: damage too severe to survive, a cell that survives changed, and what that change can lead to."
           ],
-          "answer": "Once breathed in, the radon decays inside the lungs, right next to living cells, so the skin no longer protects them. Alpha particles are strongly ionising, so they damage molecules in these cells, including DNA. This can kill the cells. It can cause mutations, changes to the DNA of cells that survive. Some mutated cells divide out of control, which is cancer.",
+          "answer": "Gamma rays are ionising: they knock electrons out of atoms in the cell, which can break important molecules, including its DNA. If the damage is severe, the cell dies. If the cell survives with changed DNA, it has a mutation. Some mutations stop the cell controlling its division, so it divides again and again: this is cancer, which can appear years later. The larger the dose, the greater the risk of each effect.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "decays inside the lungs next to cells; alpha strongly ionising; cell death, mutations, cancer",
+            "truth": "ionising: knocks electrons out of atoms, damages DNA; cell death; mutation; cancer from uncontrolled division",
             "requires": [
-              "inside the lungs",
-              "strongly ionising",
-              "kill the cells",
-              "mutations",
+              "ionising",
+              "DNA",
+              "the cell dies",
+              "mutation",
               "cancer"
             ],
             "forbids": [
-              "alpha particles pass through skin",
-              "radon is not ionising"
+              "the cell becomes radioactive",
+              "gamma rays are not ionising"
             ]
           }
         },
@@ -433,7 +429,7 @@
         },
         {
           "type": "text",
-          "text": "Radioactive waste is sealed in thick steel or concrete containers and often stored deep underground, where rock and concrete shield people from it."
+          "text": "Radioactive waste is sealed in thick steel or concrete containers, which absorb its radiation, and kept in secure stores away from people."
         },
         {
           "type": "example",
@@ -496,7 +492,7 @@
           "type": "check",
           "id": "check-tongs-length",
           "prompt": "Two technicians each move an identical gamma source for 1 minute, with no shielding. Technician P uses tongs 50 cm long; technician Q uses tongs 10 cm long. Whose hands receive the smaller dose, and why?",
-          "hint": "Think about what happens to the rays from a small source as they travel outwards.",
+          "hint": "List the two ways a longer tool might lower the dose, then decide which one works for gamma.",
           "options": [
             {
               "text": "P's, as the gamma rays spread over a larger area before reaching P's hands",
@@ -553,7 +549,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Cancer: a gamma emitter put into the body shows where a tumour is; gamma beams aimed from several directions kill tumour cells."
+          "text": "Cancer: a gamma emitter that collects in a tumour, put into the body and detected from outside, shows where the tumour is; gamma beams aimed from several directions kill tumour cells."
         },
         {
           "type": "fact",

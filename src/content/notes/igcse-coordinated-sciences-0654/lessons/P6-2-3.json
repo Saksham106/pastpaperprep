@@ -54,31 +54,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-sun-outshines",
-      "prompt": "On a clear night you can see thousands of stars, yet the Sun outshines every one of them. What is the main reason?",
-      "hint": "Think about what the Sun is, compared with the other stars.",
+      "id": "before-minutes-in-year",
+      "prompt": "Taking a year as 365 days, how many minutes are there in one year?",
+      "hint": "Go one step at a time: days to hours, then hours to minutes.",
       "options": [
         {
-          "text": "the Sun is the closest star to the Earth",
+          "text": "$525\\,600$",
           "correct": true
         },
         {
-          "text": "the Sun is the largest star in the sky",
+          "text": "$8760$",
           "correct": false
         },
         {
-          "text": "the other stars only reflect the Sun's light",
+          "text": "$31\\,536\\,000$",
           "correct": false
         },
         {
-          "text": "the Sun is the hottest of all the stars",
+          "text": "$21\\,900$",
           "correct": false
         }
       ],
-      "explain": "The Sun is the closest star to the Earth. It is only a medium-sized star, and many stars give out far more light, but they look faint because they are so far away. Revise it in {{lesson:P6.2.1}}.",
+      "explain": "$365 \\times 24 = 8760$ hours, and $8760 \\times 60 = 525\\,600$ minutes. Stopping at hours gives 8760; going on to seconds gives 31 536 000; skipping the hours step ($365 \\times 60$) gives 21 900.",
       "verify": {
-        "kind": "choice",
-        "truth": "the Sun is the closest star to the Earth"
+        "kind": "exact",
+        "truth": "365*24*60"
       }
     },
     {
@@ -123,7 +123,7 @@
         },
         {
           "type": "text",
-          "text": "So the other stars of the Milky Way are much further from the Earth than the Sun is. That is why the Sun looks huge and dazzling, while stars that give out far more light appear only as faint points."
+          "text": "So the other stars of the Milky Way are much further from the Earth than the Sun is. That is why the Sun outshines stars that give out far more light ({{lesson:P6.2.1}})."
         },
         {
           "type": "example",
@@ -175,18 +175,18 @@
         },
         {
           "type": "check",
-          "id": "check-club-list",
-          "prompt": "An astronomy club lists five objects: the Sun, Jupiter, Polaris (the Pole Star), Betelgeuse (a red supergiant star) and the Andromeda galaxy. How many of the five are part of the Milky Way?",
-          "hint": "For each object, decide whether it is our star, part of the Solar System, another star of our galaxy, or something else.",
+          "id": "check-model-altair",
+          "prompt": "A science park builds a scale model of the Milky Way 500 m across, taking the galaxy's diameter as 100 000 light-years. The star Altair is about 17 light-years from the Sun. How many centimetres from the model Sun should the model Altair go?",
+          "hint": "Find what one light-year becomes on the model, in centimetres, then scale up.",
           "answer": {
-            "value": 4,
+            "value": 8.5,
             "tolerance": 0
           },
-          "explain": "The Sun is a star of the Milky Way, and Jupiter is in the Solar System, which lies inside the Milky Way. Polaris and Betelgeuse are other stars of our galaxy, far more distant than the Sun. Only Andromeda, a separate galaxy, is outside: $5 - 1 = 4$. Counting only the three stars gives 3.",
+          "explain": "500 m is 50 000 cm, so each light-year becomes $\\frac{50\\,000}{100\\,000} = 0.5\\ \\text{cm}$, and 17 light-years becomes $17 \\times 0.5 = 8.5\\ \\text{cm}$. One of the Sun's nearer neighbours sits a hand's width away in a galaxy half a kilometre wide. Leaving the answer in metres gives 0.085.",
           "verify": {
             "kind": "numeric",
-            "truth": "5 - 1",
-            "dp": 0
+            "truth": "17*50000/100000",
+            "sf": 2
           }
         }
       ]
@@ -210,7 +210,7 @@
           "steps": [
             "Both distances are in light-years, so you can divide one by the other directly.",
             "Write 2.5 million as $2\\,500\\,000$, then divide: $\\frac{2\\,500\\,000}{100\\,000} = 25$.",
-            "So the light we see from Andromeda set off about 2.5 million years ago."
+            "Andromeda's distance also tells you that the light we see from it set off about 2.5 million years ago."
           ],
           "answer": "$\\text{number of diameters} = 25$",
           "video": null,

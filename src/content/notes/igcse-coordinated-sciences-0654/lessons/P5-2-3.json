@@ -114,7 +114,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most nuclei never change. An unstable nucleus is different: at some moment it changes by itself and throws out radiation. This change is [[radioactive-decay|radioactive decay]]."
+          "text": "Most nuclei around us never change. An unstable nucleus is different: at some moment it changes by itself and throws out radiation. This change is [[radioactive-decay|radioactive decay]]."
         },
         {
           "type": "definition",
@@ -210,29 +210,29 @@
           "type": "check",
           "id": "check-zero-count",
           "prompt": "A counter is placed next to a very weak, long-lived radioactive source. It reads 0 in one 1 s interval and 3 in the next. A student says the source stopped decaying during the first second. What is the best reply?",
-          "hint": "Think about how few decays a very weak source gives each second, and what random means for when they happen.",
+          "hint": "Estimate how many decays per second to expect here, then ask whether they have to arrive evenly.",
           "options": [
             {
-              "text": "decay is random, so a 1 s interval can hold no decays by chance; count for longer",
+              "text": "she is wrong: a weak source gives a few counts a second, unevenly spread, and one second can be empty",
               "correct": true
             },
             {
-              "text": "she is right, because a radioactive source gives some counts every second",
+              "text": "she is right: a source that is still active gives at least one count in every second",
               "correct": false
             },
             {
-              "text": "the source had decayed completely in the first second, then recovered",
+              "text": "she is wrong: the counter was not working in that second, as nothing in the set-up was moved",
               "correct": false
             },
             {
-              "text": "the detector must be faulty, because the count changed with nothing moved",
+              "text": "she is right: a source can pause and restart when more of its nuclei become unstable",
               "correct": false
             }
           ],
-          "explain": "A very weak source gives only a few decays each second, and when each one happens is random, so some seconds hold none at all. Counting for a minute or more gives an average that shows the source is still active. Agreeing with her assumes decays arrive evenly, one batch every second.",
+          "explain": "A very weak source gives only a few decays each second, and when each one happens is random, so some seconds hold none at all. Counting for a minute or more gives an average that shows the source is still active. Agreeing with her assumes decays arrive evenly; a faulty counter isn't needed to explain a spread that randomness already gives.",
           "verify": {
             "kind": "choice",
-            "truth": "decay is random, so a 1 s interval can hold no decays by chance; count for longer"
+            "truth": "she is wrong: a weak source gives a few counts a second, unevenly spread, and one second can be empty"
           }
         }
       ]
@@ -475,31 +475,31 @@
         },
         {
           "type": "check",
-          "id": "check-radon-parent",
-          "prompt": "A nucleus gives out an alpha particle and becomes $^{216}_{84}\\text{Po}$. Find $A$ and $Z$ of the nucleus that decayed.",
+          "id": "check-mercury-parent",
+          "prompt": "A nucleus gives out a beta particle and becomes $^{198}_{80}\\text{Hg}$. Find $A$ and $Z$ of the nucleus that decayed.",
           "hint": "The nucleus that decayed equals the new nucleus plus the particle, row by row.",
           "options": [
             {
-              "text": "$A = 220, \\; Z = 86$",
+              "text": "$A = 198, \\; Z = 79$",
               "correct": true
             },
             {
-              "text": "$A = 212, \\; Z = 82$",
+              "text": "$A = 198, \\; Z = 81$",
               "correct": false
             },
             {
-              "text": "$A = 220, \\; Z = 82$",
+              "text": "$A = 199, \\; Z = 80$",
               "correct": false
             },
             {
-              "text": "$A = 218, \\; Z = 86$",
+              "text": "$A = 198, \\; Z = 80$",
               "correct": false
             }
           ],
-          "explain": "Top: $A = 216 + 4 = 220$. Bottom: $Z = 84 + 2 = 86$ (radon-220). The tempting $A = 212, \\; Z = 82$ subtracts the alpha particle's numbers, which is right only when the new nucleus is the unknown. $A = 218$ uses 2 as the alpha particle's nucleon number.",
+          "explain": "Top: $A = 198 + 0 = 198$. Bottom: $Z = 80 + (-1) = 79$ (gold-198). The tempting $Z = 81$ applies the forward rule, $Z + 1$, to the new nucleus instead of working back. $A = 199$ treats beta decay as a neutron leaving; $Z = 80$ forgets the $-1$ on the $\\beta$ symbol.",
           "verify": {
             "kind": "assignments",
-            "truth": "{'A': 216 + 4, 'Z': 84 + 2}"
+            "truth": "{'A': 198 + 0, 'Z': 80 + (-1)}"
           }
         },
         {
@@ -594,7 +594,7 @@
     "Saying the nucleus loses a neutron in beta decay. A neutron changes into a proton, which stays; only the electron is emitted.",
     "Thinking heating, cooling or a chemical reaction can speed decay up or stop it. Decay is spontaneous: only the nucleus is involved.",
     "Extended: writing a smaller proton number after beta decay. The $\\beta$ symbol carries $-1$ at the bottom, so $Z$ of the new nucleus is 1 more than the old $Z$.",
-    "Extended: subtracting the alpha particle's numbers when the nucleus that decayed is the unknown. Add them instead, since the starting nucleus holds everything on the right-hand side."
+    "Extended: subtracting the emitted particle's numbers when the nucleus that decayed is the unknown. Add them instead (for beta, adding $-1$ lowers $Z$), since the starting nucleus holds everything on the right-hand side."
   ],
   "examTips": [
     "\"Describe\" beta emission at the level of particles: write neutron → proton + electron, then say the proton stays and the electron is emitted. \"An electron comes out\" alone misses the change.",

@@ -164,31 +164,31 @@
         },
         {
           "type": "check",
-          "id": "check-aphid-young",
-          "prompt": "In summer, a female aphid gives birth to many young without mating. How do the young compare genetically with their mother and with each other?",
-          "hint": "Count the parents, then trace where each young aphid's genetic material comes from.",
+          "id": "check-geranium-cuttings",
+          "prompt": "A gardener takes ten cuttings from one red-flowered geranium and roots them. Five grow in a sunny greenhouse and five in a shady shed, and the greenhouse plants grow taller. Predict the flower colour of the ten plants, and explain the difference in height.",
+          "hint": "Work out where each cutting's genetic material came from, then ask what else could make two plants differ.",
           "options": [
             {
-              "text": "identical to their mother and to each other",
+              "text": "all red, as they have the parent's genes; light affected their growth",
               "correct": true
             },
             {
-              "text": "identical to each other, but different from their mother",
+              "text": "all red, but the taller plants must have different genes for height",
               "correct": false
             },
             {
-              "text": "similar to their mother, but not identical",
+              "text": "mostly red, as cuttings are only similar to the parent; their genes differ",
               "correct": false
             },
             {
-              "text": "each carrying a different mix of their mother's genes",
+              "text": "a mix of colours, as each cutting carries a new mix of genes",
               "correct": false
             }
           ],
-          "explain": "With one parent and no fertilisation, each young aphid's genetic material is an exact copy of its mother's, so they are clones of her and of each other. \"Similar, but not identical\" is the usual slip: differences you can see come from the surroundings, not the genes. A new mix of genes needs gametes to fuse.",
+          "explain": "Cuttings come from one parent with no gametes, so all ten are clones carrying the parent's genes, including those for red flowers and for height. Blaming genes for the height difference is the usual slip: clones still respond to their surroundings, and the greenhouse plants got more light. A new mix of genes needs gametes to fuse.",
           "verify": {
             "kind": "choice",
-            "truth": "identical to their mother and to each other"
+            "truth": "all red, as they have the parent's genes; light affected their growth"
           }
         }
       ]
@@ -199,7 +199,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Questions show a diagram, a photo or a short description and ask what kind of reproduction it is. Look for two clues. Only one parent is involved. A new individual develops from a part of that parent: a bud, a piece of stem, a leaf, a root, or the whole cell splitting in two. An animal that only regrows a lost part of its own body is repairing itself; no new individual is made."
+          "text": "Questions show a diagram, a photo or a short description and ask what kind of reproduction it is. Look for two clues. Only one parent is involved. A new individual develops from a part of that parent: a bud, a piece of stem, a leaf, a root, or the whole cell splitting in two. An animal that only regrows a lost part of its own body is repairing itself; no new individual is made. When the clues are unclear, ask whether fertilisation happened: a female that has never met a male, yet still produces young, has reproduced asexually."
         },
         {
           "type": "text",
@@ -248,7 +248,7 @@
           "hint": "For each event, ask whether a new individual is made, then count the parents and look for any gamete.",
           "options": [
             {
-              "text": "Y and Z only",
+              "text": "Y and Z",
               "correct": true
             },
             {
@@ -267,7 +267,7 @@
           "explain": "Y and Z each make a new individual from part of one parent, with no gametes. X is the common slip: only one plant is involved, but a male gamete from the pollen still fuses with a female gamete, so its seeds come from sexual reproduction. W makes no new lizard at all: regrowing a tail is repair, not reproduction.",
           "verify": {
             "kind": "choice",
-            "truth": "Y and Z only"
+            "truth": "Y and Z"
           }
         },
         {
@@ -389,33 +389,29 @@
         },
         {
           "type": "check",
-          "id": "check-island-grass",
-          "prompt": "A wild grass grows on two islands. On island A it reproduces only by underground stems; on island B it mostly reproduces from seeds. A new fungal disease reaches both islands. On which island is the grass population more likely to survive, and why?",
-          "hint": "Compare how much the plants on each island differ from one another.",
+          "id": "check-salty-pond-fern",
+          "level": "Extended",
+          "prompt": "A water fern in a coastal pond reproduces only asexually, from pieces that break off. Over 50 years the pond slowly becomes saltier. A student predicts that the fern population will gradually get better at coping with salt. Why is this prediction unlikely to be right?",
+          "hint": "Ask what must already exist among the individuals of a population before it can adapt over generations.",
           "options": [
             {
-              "text": "B, because its plants vary and some could resist the disease",
+              "text": "the ferns are clones, giving natural selection almost no variation to act on",
               "correct": true
             },
             {
-              "text": "A, because every plant has the parent's well-suited genes",
+              "text": "the ferns cannot reproduce fast enough to keep up with the change",
               "correct": false
             },
             {
-              "text": "A, because new plants could form faster than the disease spreads",
-              "correct": false
-            },
-            {
-              "text": "B, because some seed-grown plants change their genes to fight it",
+              "text": "each fern would have to change its own genes, which takes too long",
               "correct": false
             }
           ],
-          "explain": "Plants grown from seeds vary genetically, so a few on B may happen to resist the fungus and survive. \"Well-suited genes\" is the tempting slip: genes that suited the island before the disease give no protection, and on A every plant shares them. Plants can't change their genes because they need to.",
+          "explain": "Pieces of one fern carry its genes exactly, so the whole population is a clone. Selection can only favour individuals that already differ, and here almost none do, so the population adapts poorly. Speed is not the problem: asexual reproduction is fast. No organism changes its genes because its surroundings change.",
           "verify": {
             "kind": "choice",
-            "truth": "B, because its plants vary and some could resist the disease"
-          },
-          "level": "Extended"
+            "truth": "the ferns are clones, giving natural selection almost no variation to act on"
+          }
         }
       ]
     },
@@ -444,7 +440,7 @@
         },
         {
           "type": "fact",
-          "text": "Disadvantages in the wild: the offspring lack genetic variation, so one new disease, pest or change in conditions can harm them all and the population adapts poorly; they also settle near the parent and compete with it.",
+          "text": "Disadvantages in the wild: the offspring lack genetic variation, so one new disease, pest or change in conditions can harm them all and the population adapts poorly; they also often settle near the parent and compete with it.",
           "tag": "learn",
           "cheatSheet": true,
           "level": "Extended"

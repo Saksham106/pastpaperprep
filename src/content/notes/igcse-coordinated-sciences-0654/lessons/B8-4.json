@@ -40,27 +40,27 @@
   "before": [
     {
       "type": "check",
-      "id": "before-sap-tissue",
-      "prompt": "A scientist collects sap from one tissue in a plant stem. It is rich in sucrose and amino acids but holds almost no mineral ions. Which tissue did it come from?",
-      "hint": "Recall what each transport tissue carries.",
+      "id": "before-card-fix",
+      "prompt": "A student's revision card says: \"Phloem carries water and mineral ions up the stem.\" Which single change makes the sentence correct?",
+      "hint": "Recall what each transport tissue carries, and which way.",
       "options": [
         {
-          "text": "phloem",
+          "text": "change \"phloem\" to \"xylem\"",
           "correct": true
         },
         {
-          "text": "xylem",
+          "text": "change \"up\" to \"down\"",
           "correct": false
         },
         {
-          "text": "epidermis",
+          "text": "change \"stem\" to \"roots\"",
           "correct": false
         }
       ],
-      "explain": "Phloem carries sucrose and amino acids. Xylem sap is mostly water with mineral ions dissolved in it, and the epidermis is a covering layer, not a transport tissue. Revise it in {{lesson:B8.1}}.",
+      "explain": "Water and mineral ions rise from the roots in the xylem, so only the tissue's name is wrong. Phloem carries sucrose and amino acids, so changing the direction or the organ still leaves it carrying the wrong substances. Revise it in {{lesson:B8.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "phloem"
+        "truth": "change \"phloem\" to \"xylem\""
       }
     },
     {
@@ -100,7 +100,7 @@
         },
         {
           "type": "text",
-          "text": "Most of the glucose is first changed into sucrose, the sugar plants transport ({{lesson:B6.1}}). Sucrose and amino acids then travel dissolved in phloem sap."
+          "text": "Glucose that the plant is going to move is first changed into sucrose, the sugar plants transport ({{lesson:B6.1}}). Sucrose and amino acids then travel dissolved in phloem sap."
         },
         {
           "type": "definition",
@@ -210,7 +210,7 @@
         {
           "type": "figure",
           "id": "B8-4-sources-sinks",
-          "alt": "A plant in flower in summer. Arrows show sucrose and amino acids moving through the phloem. Partway up the stem, two big mature leaves, both photosynthesising, are marked source. From them the arrows pass into the stem. Some point upwards, to the shoot tip and a small young leaf near it, and one turns off along a stalk into a fruit that is forming. Another points down the stem into the roots below ground. Marked sink: the shoot tip that is growing, the young leaf, the fruit and the roots.",
+          "alt": "A plant in summer, with a fruit forming. Arrows show sucrose and amino acids moving through the phloem. Partway up the stem, two big mature leaves, both photosynthesising, are marked source. From them the arrows pass into the stem. Some point upwards, to the shoot tip and a small young leaf near it, and one turns off along a stalk into a fruit that is forming. Another points down the stem into the roots below ground. Marked sink: the shoot tip that is growing, the young leaf, the fruit and the roots.",
           "caption": "Sucrose leaves the sources and travels up and down the stem to every sink."
         },
         {
@@ -273,47 +273,45 @@
         },
         {
           "type": "example",
-          "id": "ex-ringed-apple",
-          "question": "A gardener removes a complete ring of bark from the trunk of a young apple tree. The bark contains the phloem; the xylem, deeper in the trunk, is not damaged. Weeks later the bark just above the ring has swollen, and the roots are starting to die. Explain these results.",
+          "id": "ex-marrow-pinching",
+          "question": "A grower raising marrows for a show lets only one young fruit develop on each of her plants and pinches off the others as they form. Plants left alone carry four or five marrows each. By late summer, the single marrow on each pinched plant is far bigger than any marrow on the plants left alone. Explain this, using the terms source and sink.",
           "steps": [
-            "Say which tissue the ring cut, and what it was carrying.",
-            "Name the sources and the sink involved, and where the supply now stops.",
-            "Explain each result: the swelling, then the roots.",
-            "Say why the leaves are not affected straight away."
+            "Name the sources on a marrow plant and what they put into the phloem.",
+            "Name the sinks the fruits are, and count how many share what the sources send.",
+            "Link a bigger share of sucrose and amino acids to more storage and growth."
           ],
-          "answer": "Removing the ring cut through the phloem all the way round the trunk. Sucrose and amino acids from the leaves, which are sources, can no longer pass down to the roots, which are sinks. So they build up in the bark above the cut, which swells. The roots get no new sucrose to use in respiration, so they cannot release enough energy and begin to die. The leaves still get water, because the xylem is undamaged.",
+          "answer": "The mature leaves are the sources: they photosynthesise and load sucrose and amino acids into the phloem. Each young marrow is a sink, taking sucrose out to store and amino acids to build proteins. On a plant left alone, four or five fruit sinks share what the leaves send. A pinched plant has fewer fruit sinks, so the one marrow left gets a bigger share, translocated to it through the phloem. With more sucrose to store and more amino acids for proteins, it grows far bigger.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "ring removes phloem; sucrose from leaves (sources) can't reach roots (sinks); builds up above the cut, swelling; roots lack sucrose for respiration and die; xylem intact so leaves keep water",
+            "truth": "mature leaves are sources loading sucrose and amino acids into phloem; each marrow is a sink; fewer fruit sinks share the supply, so the one left gets a bigger share and grows bigger",
             "requires": [
-              "cut through the phloem",
-              "sources",
-              "sinks",
-              "build up in the bark above the cut",
-              "respiration",
-              "xylem is undamaged"
+              "leaves are the sources",
+              "phloem",
+              "sink",
+              "fewer fruit sinks",
+              "bigger share"
             ],
             "forbids": [
-              "xylem was cut",
-              "below the cut swells",
-              "roots are sources"
+              "xylem",
+              "the marrow is a source",
+              "the marrow photosynthesises"
             ]
           }
         },
         {
           "type": "check",
-          "id": "check-ringed-roots",
-          "prompt": "Scientists ring the trunks of young apple trees grown in large pots. Eight weeks later, the roots of a ringed tree have a dry mass of $1.86\\ \\text{kg}$, and those of an unringed tree of the same age have a dry mass of $2.40\\ \\text{kg}$. Calculate how much lower the ringed tree's root mass is, as a percentage of the unringed tree's. Give your answer to 1 decimal place.",
-          "hint": "Find the difference, then decide which tree's mass goes on the bottom.",
+          "id": "check-marrow-mean",
+          "prompt": "In the show-marrow trial, the four marrows on one plant left alone have masses of $2.6$, $1.9$, $2.3$ and $1.6\\ \\text{kg}$. The single marrow on a pinched plant has a mass of $7.2\\ \\text{kg}$. Calculate how many times heavier the single marrow is than the mean marrow on the plant left alone. Give your answer to 1 decimal place.",
+          "hint": "Work out the mean of the four masses before you divide.",
           "answer": {
-            "value": 22.5,
+            "value": 3.4,
             "tolerance": 0
           },
-          "explain": "Difference $= 2.40 - 1.86 = 0.54\\ \\text{kg}$, and $0.54 \\div 2.40 \\times 100 = 22.5$ %. Dividing by the ringed tree's 1.86 instead gives about 29.0 %, which compares against the wrong tree.",
+          "explain": "Mean $= (2.6 + 1.9 + 2.3 + 1.6) \\div 4 = 8.4 \\div 4 = 2.1\\ \\text{kg}$, and $7.2 \\div 2.1 \\approx 3.4$. Dividing by the heaviest marrow, 2.6 kg, gives about 2.8, which compares with one fruit instead of the mean. The plant left alone grew more marrow in total, 8.4 kg, but shared it among four sinks.",
           "verify": {
             "kind": "numeric",
-            "truth": "(2.40-1.86)/2.40*100",
+            "truth": "7.2/((2.6+1.9+2.3+1.6)/4)",
             "dp": 1
           }
         }

@@ -96,7 +96,7 @@
       "type": "check",
       "id": "before-plant-energy",
       "prompt": "Green plants make their own food. Where does the energy for this come from?",
-      "hint": "Ask which option is a form of energy rather than a raw material.",
+      "hint": "Recall what a plant takes in to make its food, then ask which of those supplies the energy.",
       "options": [
         {
           "text": "light",
@@ -115,7 +115,7 @@
           "correct": false
         }
       ],
-      "explain": "Plants trap light energy and use it to build sugars from carbon dioxide and water. The soil supplies water and mineral ions, but no energy for making food.",
+      "explain": "Plants trap light energy and use it to build sugars from carbon dioxide and water. The soil supplies water and mineral ions, but no energy for making food, and plants can't use the heat of warm air to make food.",
       "verify": {
         "kind": "choice",
         "truth": "light"
@@ -187,7 +187,7 @@
         },
         {
           "type": "text",
-          "text": "On a diagram or photograph, look for the nucleus as the biggest, darkest rounded body. The vacuole is a large clear space, chloroplasts are small green ovals, and mitochondria are smaller ovals drawn with a wavy line inside."
+          "text": "On a diagram or photograph, look for the nucleus as the biggest, darkest rounded body. The vacuole is a large clear space. Chloroplasts are small ovals, green in colour or drawn with stacks of lines inside, and mitochondria are smaller ovals drawn with a wavy line inside."
         },
         {
           "type": "example",
@@ -401,6 +401,35 @@
             "kind": "choice",
             "truth": "it survives, because the circular DNA carries its main genes"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-palisade-vs-bacterium",
+          "prompt": "A student writes four differences between a palisade mesophyll cell and a bacterial cell. Which difference is correct?",
+          "hint": "List the structures of a bacterial cell, then tick off each one a plant cell also has.",
+          "options": [
+            {
+              "text": "the palisade cell has a nucleus; the bacterium's DNA lies free in its cytoplasm",
+              "correct": true
+            },
+            {
+              "text": "the palisade cell has a cell wall; the bacterium has no wall at all",
+              "correct": false
+            },
+            {
+              "text": "the palisade cell has ribosomes; the bacterium has no ribosomes",
+              "correct": false
+            },
+            {
+              "text": "the palisade cell has a cell membrane; the bacterium has only a wall",
+              "correct": false
+            }
+          ],
+          "explain": "A bacterium has no nucleus: its circular DNA lies loose in the cytoplasm. The wall option is the commonest slip; bacteria do have a wall, it just isn't cellulose. Both cells also have ribosomes and a membrane, so those are similarities.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the palisade cell has a nucleus; the bacterium's DNA lies free in its cytoplasm"
+          }
         }
       ]
     },
@@ -484,35 +513,6 @@
         },
         {
           "type": "check",
-          "id": "check-palisade-vs-bacterium",
-          "prompt": "A student writes four differences between a palisade mesophyll cell and a bacterial cell. Which difference is correct?",
-          "hint": "List the structures of a bacterial cell, then tick off each one a plant cell also has.",
-          "options": [
-            {
-              "text": "the palisade cell has a nucleus; the bacterium's DNA lies free in its cytoplasm",
-              "correct": true
-            },
-            {
-              "text": "the palisade cell has a cell wall; the bacterium has no wall at all",
-              "correct": false
-            },
-            {
-              "text": "the palisade cell has ribosomes; the bacterium has no ribosomes",
-              "correct": false
-            },
-            {
-              "text": "the palisade cell has a cell membrane; the bacterium has only a wall",
-              "correct": false
-            }
-          ],
-          "explain": "A bacterium has no nucleus: its circular DNA lies loose in the cytoplasm. The wall option is the commonest slip; bacteria do have a wall, it just isn't cellulose. Both cells also have ribosomes and a membrane, so those are similarities.",
-          "verify": {
-            "kind": "choice",
-            "truth": "the palisade cell has a nucleus; the bacterium's DNA lies free in its cytoplasm"
-          }
-        },
-        {
-          "type": "check",
           "id": "check-cut-nerve-calf",
           "prompt": "In an accident, the nerve to a man's calf muscle is cut. The muscle and its blood supply are undamaged, but the muscle no longer contracts when he tries to point his toes. What has stopped reaching the muscle?",
           "hint": "Ask which specialised cells make up the structure that was cut, and what those cells carry.",
@@ -535,6 +535,60 @@
             "kind": "choice",
             "truth": "electrical impulses sent along the nerve"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-soil-outgrowth",
+          "prompt": "A student looks at a slide of plant cells taken from just below the soil surface. Each cell has a cell wall and one long, thin outgrowth. What is the main job of these cells?",
+          "hint": "Name the cell type from its shape and where it was found, then recall its function.",
+          "options": [
+            {
+              "text": "conducting electrical impulses",
+              "correct": false
+            },
+            {
+              "text": "absorbing water and mineral ions",
+              "correct": true
+            },
+            {
+              "text": "carrying out photosynthesis",
+              "correct": false
+            },
+            {
+              "text": "beating to move mucus along",
+              "correct": false
+            }
+          ],
+          "explain": "These are root hair cells: the outgrowth reaches between soil particles and absorbs water and mineral ions. A long, thin shape also suits a neurone, but neurones are animal cells. Below the soil there is no light for photosynthesis, and cilia line the airways of animals.",
+          "verify": {
+            "kind": "choice",
+            "truth": "absorbing water and mineral ions"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mucus-upward",
+          "prompt": "In a healthy person, mucus in the bronchi moves slowly up towards the throat, carrying trapped dust with it. Which cells move the mucus?",
+          "hint": "Go through the six specialised cells and their functions, then match the job described.",
+          "options": [
+            {
+              "text": "muscle cells in the airway walls",
+              "correct": false
+            },
+            {
+              "text": "white blood cells in the mucus",
+              "correct": false
+            },
+            {
+              "text": "ciliated cells lining the airways",
+              "correct": true
+            }
+          ],
+          "explain": "Ciliated cells line the trachea and bronchi, and their cilia beat to sweep the mucus along. Muscle cells contract, but they don't sweep mucus over the airway surface. White blood cells destroy pathogens; they don't move mucus.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ciliated cells lining the airways"
+          }
         }
       ]
     },
@@ -555,7 +609,7 @@
         {
           "type": "definition",
           "term": "tissue",
-          "statement": "A group of cells of the same kind that work together to perform a shared function.",
+          "statement": "A group of similar cells that work together to perform a shared function.",
           "plain": "Muscle tissue in animals; xylem and phloem in plants."
         },
         {
@@ -643,26 +697,26 @@
           "hint": "For each option, ask whether it can carry out every characteristic of life on its own.",
           "options": [
             {
-              "text": "a Salmonella bacterium",
+              "text": "one Salmonella cell",
               "correct": true
             },
             {
-              "text": "a human egg cell",
+              "text": "one human egg cell",
               "correct": false
             },
             {
-              "text": "a palisade mesophyll cell",
+              "text": "one palisade mesophyll cell",
               "correct": false
             },
             {
-              "text": "a red blood cell",
+              "text": "one red blood cell",
               "correct": false
             }
           ],
-          "explain": "A Salmonella bacterium is one cell that feeds, respires and reproduces by itself, so it is a whole organism too. An egg cell can only become a new organism after fertilisation and many divisions; on its own it is part of the mother.",
+          "explain": "A Salmonella cell is a bacterium: on its own it feeds, respires and reproduces, so it is a whole organism. A palisade cell or a red blood cell can't live alone; each is part of a larger organism. An egg cell becomes a new organism only after fertilisation and many divisions.",
           "verify": {
             "kind": "choice",
-            "truth": "a Salmonella bacterium"
+            "truth": "one Salmonella cell"
           }
         }
       ]
@@ -728,5 +782,5 @@
     "\"Identify\" a structure: give its exact name, and on a diagram end your label line on the structure itself.",
     "\"State\" the function of a specialised cell in a precise phrase, such as \"conducts electrical impulses\" for a neurone. Reusing the question's own words, like \"nerve messages\" for a nerve cell, adds nothing."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 25
 }

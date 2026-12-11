@@ -90,6 +90,8 @@ Add a line whenever a review finds a new class of error. Each line is the genera
 74. **Swapping the substance or lifting a named prose case is still a copy.** A source check with the food swapped (egg for pear; same stem, key and two distractors) and the source's periscope prism (the same 45° face, 41° for 42°) passed the gate as new (0654 B6.1, P3.2.2). Compare every example, check and before-check with the source lessons' set-ups and the cases named in their prose.
 75. **A practical set-up must be physically possible.** Weighing a gas in an expanding syringe ignores the air it pushes aside: the balance shows almost no gain (0654 C3.3). Use a rigid evacuated container, and check any method for what the apparatus would really read.
 76. **A key never sits on a boundary the mark schemes word both ways.** 0654 papers say both "within 10%" and "less than 10%", and accept 10% of either value; a reading exactly 10% off made the key depend on the session (0654 PS1.5). Keep checked values clearly inside or outside the band.
+77. **A before-check carries its prerequisite's tier.** A Core lesson's warm-up asked for 9.0 − 5.5 = 3.5 V across a series pair, which relies on voltages adding exactly — Supplement in 0654, taught only in an Extended block of the cited lesson (0654 P4.2.4). Check the cited statement's tier before writing a before-check or a `{{lesson:x}}` citation in Core text.
+78. **A row of a source's data table is a set-up.** A worked example used the source lesson's own planet-table row (Uranus: 2870 million km, 84 years) with the source's orbital-speed device (0654 P6.2.1). Data a reviewed lesson already tabulates are off-limits for examples and checks; invent the body or the values.
 
 ## Rules for the answer gate
 

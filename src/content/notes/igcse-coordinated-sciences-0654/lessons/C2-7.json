@@ -28,6 +28,7 @@
     }
   ],
   "prerequisites": [
+    "C1.1",
     "C2.2",
     "C2.4"
   ],
@@ -75,31 +76,31 @@
     },
     {
       "type": "check",
-      "id": "before-lithium-fluoride-lattice",
-      "prompt": "Solid lithium fluoride is an ionic compound. What holds its ions in place in the lattice?",
-      "hint": "List the particles in an ionic solid, then ask which of them attract each other.",
+      "id": "before-warmed-ionic-solid",
+      "prompt": "Solid lithium fluoride, a lattice of $\\ce{Li+}$ and $\\ce{F-}$ ions, is warmed from room temperature to $500\\ °\\text{C}$. It melts at $845\\ °\\text{C}$. What happens to its ions as it warms?",
+      "hint": "Use the particle model of a solid, and ask what changes only at the melting point.",
       "options": [
         {
-          "text": "strong attraction between oppositely charged ions",
+          "text": "they vibrate more strongly about fixed positions",
           "correct": true
         },
         {
-          "text": "pairs of electrons shared between the atoms",
+          "text": "they start to move about freely through the crystal",
           "correct": false
         },
         {
-          "text": "weak forces between lithium fluoride molecules",
+          "text": "they stay perfectly still in fixed positions",
           "correct": false
         },
         {
-          "text": "attraction of the ions to a sea of free electrons",
+          "text": "each ion expands, so the crystal takes up more room",
           "correct": false
         }
       ],
-      "explain": "Lithium fluoride is a lattice of $\\ce{Li+}$ and $\\ce{F-}$ ions held by strong attraction between opposite charges. It has no molecules or shared pairs, and ions in a sea of free electrons describes a metal, not an ionic solid. Revise it in {{lesson:C2.4}}.",
+      "explain": "Particles in a solid vibrate about fixed positions all the time, and warming makes them vibrate more strongly; they leave those positions only at the melting point. The ions are never perfectly still, and particles do not expand when heated. Revise it in {{lesson:C1.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "strong attraction between oppositely charged ions"
+        "truth": "they vibrate more strongly about fixed positions"
       }
     }
   ],
@@ -214,35 +215,6 @@
             "kind": "choice",
             "truth": "aluminium"
           }
-        },
-        {
-          "type": "check",
-          "id": "check-why-lattice-holds",
-          "prompt": "Every ion in a metal lattice is positive, and like charges repel. Why doesn't the lattice push itself apart?",
-          "hint": "List every charged particle in a metal, then ask which of them attract the ions.",
-          "options": [
-            {
-              "text": "electrons fill the gaps and pull on every ion",
-              "correct": true
-            },
-            {
-              "text": "neighbouring ions share pairs of electrons",
-              "correct": false
-            },
-            {
-              "text": "negative ions sit between the positive ions",
-              "correct": false
-            },
-            {
-              "text": "the ions are too tightly packed to move",
-              "correct": false
-            }
-          ],
-          "explain": "Each ion is attracted to the delocalised electrons on every side, and that pull outweighs the repulsion. Shared pairs are covalent bonding, a metal has no negative ions, and close packing is not a force.",
-          "verify": {
-            "kind": "choice",
-            "truth": "electrons fill the gaps and pull on every ion"
-          }
         }
       ]
     },
@@ -252,7 +224,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A substance conducts only if it contains charged particles that are able to move. A metal always has some, its delocalised electrons, so metals have good [[electrical-conductivity|electrical conductivity]] as solids."
+          "text": "A substance conducts only if it contains charged particles that are able to move. A metal always has some, its delocalised electrons, so metals have good [[electrical-conductivity|electrical conductivity]] as solids. The same electrons also carry thermal energy quickly through a metal, which is why metals are good thermal conductors ({{lesson:P2.3.1}})."
         },
         {
           "type": "text",
@@ -306,31 +278,31 @@
         },
         {
           "type": "check",
-          "id": "check-tin-student-claim",
-          "prompt": "Solid tin conducts electricity. A student writes: \"Its positive ions travel through the solid to the negative terminal.\" Which statement corrects the student?",
-          "hint": "Decide which particles in a metal can leave their places, and which stay put.",
+          "id": "check-mercury-tilt-switch",
+          "prompt": "A tilt switch holds a drop of liquid mercury, a metal. When the switch tips, the drop rolls onto two contacts and completes a circuit. Which particles carry the charge through the mercury?",
+          "hint": "List the particles in a metal, then ask whether being a liquid changes which of them carry charge.",
           "options": [
             {
-              "text": "electrons travel through the tin; its ions stay in place",
+              "text": "delocalised electrons, as in a solid metal",
               "correct": true
             },
             {
-              "text": "tin ions travel, but only once the tin has melted",
+              "text": "mercury ions, as in a molten salt",
               "correct": false
             },
             {
-              "text": "electrons and tin ions both travel, in opposite directions",
+              "text": "negative mercury ions, moving to the positive contact",
               "correct": false
             },
             {
-              "text": "tin atoms share electrons, which pass the charge along",
+              "text": "whole mercury atoms, rolling from contact to contact",
               "correct": false
             }
           ],
-          "explain": "Only the delocalised electrons travel; the tin ions vibrate about fixed places. Ions travelling to electrodes belong to a molten or dissolved ionic compound, and melting tin doesn't change the charge carriers. Tin has no shared pairs.",
+          "explain": "Liquid mercury is still positive ions in a sea of delocalised electrons, and the electrons carry the charge whether a metal is solid or liquid. Moving ions carry the charge in a molten ionic compound, which has no delocalised electrons. Mercury forms no negative ions, and the rolling drop only closes the gap; it does not carry charge round the circuit.",
           "verify": {
             "kind": "choice",
-            "truth": "electrons travel through the tin; its ions stay in place"
+            "truth": "delocalised electrons, as in a solid metal"
           }
         }
       ]
@@ -395,31 +367,31 @@
         },
         {
           "type": "check",
-          "id": "check-lead-sheet-electrons",
-          "prompt": "A sheet of lead is pressed over a roof ridge and bends to fit. As the layers of lead ions slide, what happens to the delocalised electrons?",
-          "hint": "Think about what holds each ion in the lattice, and whether that must still be true after the bend.",
+          "id": "check-hammered-lead-conducts",
+          "prompt": "A strip of lead is hammered into a thin sheet to fit a roof, and it does not crack. The sheet is then connected into a circuit. What do you predict?",
+          "hint": "Work out what the hammering changed in the structure, and what it left the same.",
           "options": [
             {
-              "text": "they move too, and stay spread among the ions",
+              "text": "it still conducts: its delocalised electrons are still free to move",
               "correct": true
             },
             {
-              "text": "they stay behind, leaving the moved ions unbonded",
+              "text": "it no longer conducts: the hammering broke the metallic bonds",
               "correct": false
             },
             {
-              "text": "they pair up into covalent bonds where it bends",
+              "text": "it conducts only in the direction that the layers slid",
               "correct": false
             },
             {
-              "text": "they leave the lead, so the sheet becomes positive",
+              "text": "it conducts better: the hammering freed extra electrons",
               "correct": false
             }
           ],
-          "explain": "The free electrons flow with the layers and still surround every ion, so the bonding survives. Electrons left behind would leave ions repelling, and the sheet would split. No covalent bonds form, and no electrons leave the lead.",
+          "explain": "Hammering only slides layers of ions; the delocalised electrons move with them and stay free to move through the whole lattice, so the sheet still conducts. It did not crack, so no bonding was lost. The electrons can move in any direction, and hammering frees no extra electrons: each atom had already released its outer-shell electrons.",
           "verify": {
             "kind": "choice",
-            "truth": "they move too, and stay spread among the ions"
+            "truth": "it still conducts: its delocalised electrons are still free to move"
           }
         }
       ]
@@ -451,7 +423,7 @@
   ],
   "mistakes": [
     "Describing a metal as positive and negative ions attracting each other. That is ionic bonding; a metal's positive ions are held by delocalised electrons.",
-    "Drawing a metal as neutral atoms, or as ions of the wrong charge. Each atom has released its outer-shell electrons, so calcium (Group II) is a lattice of $2+$ ions.",
+    "Drawing a metal as neutral atoms, or as ions of the wrong charge. Each atom has released its outer-shell electrons, so barium (Group II) is a lattice of $2+$ ions.",
     "Stopping at \"metals have free electrons\". Add that these electrons move through the lattice and carry the charge."
   ],
   "examTips": [

@@ -287,27 +287,18 @@
         },
         {
           "type": "check",
-          "id": "check-identify-lithium",
-          "prompt": "An atom has a mass number of 7, and its nucleus holds 4 neutrons. Which element is it?",
-          "hint": "Find the one number that decides the element, then look it up.",
-          "options": [
-            {
-              "text": "lithium",
-              "correct": true
-            },
-            {
-              "text": "beryllium",
-              "correct": false
-            },
-            {
-              "text": "nitrogen",
-              "correct": false
-            }
-          ],
-          "explain": "Protons $= 7 - 4 = 3$, and proton number 3 is lithium. Beryllium has proton number 4, the number of neutrons here. Nitrogen has proton number 7, the mass number here.",
+          "id": "check-mass-from-electrons",
+          "prompt": "An atom contains 6 electrons, and its nucleus holds 2 more neutrons than protons. What is its mass number?",
+          "hint": "Use the electrons to find the protons first, then count only what is in the nucleus.",
+          "answer": {
+            "value": 14,
+            "tolerance": 0
+          },
+          "explain": "An atom has as many protons as electrons, so it has 6 protons and $6 + 2 = 8$ neutrons. The mass number counts the nucleus only: $6 + 8 = 14$. Adding the 6 electrons as well gives 20, and adding protons to electrons gives 12.",
           "verify": {
-            "kind": "choice",
-            "truth": "lithium"
+            "kind": "numeric",
+            "truth": "6+(6+2)",
+            "dp": 0
           }
         },
         {

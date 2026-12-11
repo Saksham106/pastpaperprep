@@ -64,31 +64,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-group-from-config",
-      "prompt": "An atom has the electronic configuration 2,8,5. Which of these elements is in the same group?",
-      "hint": "Elements in one group have the same number of outer-shell electrons.",
+      "id": "before-proton-from-shells",
+      "prompt": "An atom has three occupied shells, with 4 electrons in its outer shell. What is its proton number?",
+      "hint": "Fill the inner shells first, add the outer electrons, then link the electron count to the proton count of a neutral atom.",
       "options": [
         {
-          "text": "nitrogen",
+          "text": "$14$",
           "correct": true
         },
         {
-          "text": "boron",
+          "text": "$4$",
           "correct": false
         },
         {
-          "text": "sulfur",
+          "text": "$10$",
           "correct": false
         },
         {
-          "text": "silicon",
+          "text": "$7$",
           "correct": false
         }
       ],
-      "explain": "The atom has 5 outer electrons, so it is in Group V. Nitrogen, 2,5, also has 5. Boron has proton number 5 but is 2,3. Sulfur (2,8,6) and silicon (2,8,4) are in the same period, not the same group. Revise it in {{lesson:C2.2}}.",
+      "explain": "The inner two shells hold 2 and 8, and the outer shell has 4: $2 + 8 + 4 = 14$ electrons. A neutral atom has as many protons as electrons, so the proton number is 14 (silicon). 4 counts only the outer shell, 10 leaves it out, and 7 adds the number of shells to the outer electrons. Revise it in {{lesson:C2.2}}.",
       "verify": {
-        "kind": "choice",
-        "truth": "nitrogen"
+        "kind": "exact",
+        "truth": "2+8+4"
       }
     },
     {

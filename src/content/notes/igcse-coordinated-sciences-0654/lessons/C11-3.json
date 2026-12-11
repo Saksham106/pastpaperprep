@@ -323,11 +323,11 @@
             "Say how the temperature changes with height, because that is what sorts the hydrocarbons.",
             "Finish by linking the height where a fraction is collected to its boiling point."
           ],
-          "answer": "The petroleum is heated until it becomes vapour. The vapour enters the bottom of a fractionating column, which is hot at the bottom and cooler at the top. As the vapour rises it cools. Each hydrocarbon condenses at the height where the column is cooler than its boiling point, so hydrocarbons with lower boiling points rise further before condensing. The liquid fractions are run off at different heights, and the gases leave from the top.",
+          "answer": "The petroleum is heated until it becomes vapour. The vapour enters the bottom of a fractionating column, which is hot at the bottom and cooler at the top. As the vapour rises it cools. Each hydrocarbon condenses at the height where the column's temperature falls below its boiling point, so hydrocarbons with different boiling points condense at different heights. The liquid fractions are run off at different heights, and the gases leave from the top.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "heat to vapour; column hot at the bottom, cooler at the top; each condenses below its boiling point; lower boiling points rise further",
+            "truth": "heat to vapour; column hot at the bottom, cooler at the top; each condenses once the column is colder than its boiling point, so at different heights",
             "requires": [
               [
                 "heated",
@@ -350,7 +350,7 @@
               ],
               "condenses",
               "boiling point",
-              "lower boiling points rise further"
+              "different heights"
             ],
             "forbids": [
               "hottest at the top",
@@ -512,13 +512,13 @@
         {
           "type": "check",
           "id": "check-engine-fuel-tonnes",
-          "prompt": "A refinery separates $1600$ tonnes of petroleum into: refinery gas $5\\%$, gasoline $23\\%$, naphtha $11\\%$, diesel oil $19\\%$, bitumen $7\\%$ and other fractions $35\\%$. Calculate the total mass, in tonnes, of the named fractions used as fuel in engines, to the nearest tonne.",
+          "prompt": "A refinery separates $1600$ tonnes of petroleum into: refinery gas $5\\%$, gasoline $23\\%$, naphtha $11\\%$, diesel oil $19\\%$, bitumen $7\\%$ and other fractions $35\\%$. Using the use this lesson gives for each named fraction, calculate the total mass, in tonnes, of the fractions used as fuel in engines, to the nearest tonne.",
           "hint": "Decide which named fractions are engine fuels, add their percentages, then take that share of the total mass.",
           "answer": {
             "value": 672,
             "tolerance": 0
           },
-          "explain": "Gasoline fuels cars and diesel oil fuels diesel engines: $\\frac{23 + 19}{100} \\times 1600 = 672$ tonnes. Adding refinery gas gives $752$, but it is burned for heating and cooking, not in engines. Naphtha is made into chemicals.",
+          "explain": "Gasoline fuels cars and diesel oil fuels diesel engines: $\\frac{23 + 19}{100} \\times 1600 = 672$ tonnes. Adding refinery gas gives $752$, but the use given for it is heating and cooking. Naphtha is made into chemicals.",
           "verify": {
             "kind": "numeric",
             "truth": "(23+19)/100*1600",
@@ -649,7 +649,7 @@
         },
         {
           "type": "fact",
-          "text": "Fractional distillation of petroleum: petroleum is heated to vapour, which climbs a column with a hot bottom and a cool top; a fraction condenses at whatever height the column is cooler than its boiling point.",
+          "text": "Fractional distillation of petroleum: petroleum is heated to vapour, which climbs a column with a hot bottom and a cool top; each hydrocarbon condenses at the height where the column's temperature falls below its boiling point.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -670,14 +670,13 @@
     }
   ],
   "mistakes": [
-    "Leaving \"only\" out of the definition of a hydrocarbon. Without it, the definition also fits alcohols and sugars, which contain oxygen as well.",
     "Calling a fraction a pure substance. A fraction is a smaller mixture of hydrocarbons with boiling points close together.",
     "Writing \"melting point\" when describing how petroleum separates. The hydrocarbons are sorted by their boiling points.",
     "Extended: putting the longest chains at the top of the column. Short chains, with the lowest boiling points, rise highest; long chains condense near the bottom."
   ],
   "examTips": [
     "To Define a hydrocarbon, write \"a compound of hydrogen and carbon only\": the word \"only\" is the part students lose marks for leaving out.",
-    "To Describe fractional distillation, give the steps in order: heating to vapour, a column hot at the bottom and cooler at the top, and each fraction condensing at the height where the column is cooler than its boiling point.",
+    "To Describe fractional distillation, give the steps in order: heating to vapour, a column hot at the bottom and cooler at the top, and each fraction condensing at the height where the column's temperature drops below its boiling point.",
     "State a use exactly, such as \"fuel for diesel engines\" or \"making roads\". \"A fuel\" on its own fits three of the five fractions.",
     "Extended: to Compare two fractions, give both chain length and boiling point, and say which way each one changes up the column."
   ],

@@ -226,7 +226,7 @@
               "correct": false
             }
           ],
-          "explain": "P is in the same single loop, so the resistor also carries $0.45\\ \\text{A}$: $V = IR = 0.45 \\times 12 = 5.4\\ \\text{V}$. Halving the current because the motor comes first gives $0.225 \\times 12 = 2.7\\ \\text{V}$. Dividing instead of multiplying gives $\\frac{12}{0.45} \\approx 27$ or $\\frac{0.45}{12} \\approx 0.038$.",
+          "explain": "P is in the same single loop, so the resistor also carries $0.45\\ \\text{A}$: $V = IR = 0.45 \\times 12 = 5.4\\ \\text{V}$. Halving the current, as if the motor used up half of it, gives $0.225 \\times 12 = 2.7\\ \\text{V}$. Dividing instead of multiplying gives $\\frac{12}{0.45} \\approx 27$ or $\\frac{0.45}{12} \\approx 0.038$.",
           "verify": {
             "kind": "exact",
             "truth": "0.45*12",
@@ -474,6 +474,10 @@
           "tag": "learn"
         },
         {
+          "type": "text",
+          "text": "Here $V$ is the total p.d. across two components in series, and $V_1$ and $V_2$ are the p.d.s across each one."
+        },
+        {
           "type": "example",
           "id": "ex-lamp-heater-branches",
           "question": "A lamp and a small heater are connected in parallel, directly across a $12\\ \\text{V}$ supply. The ammeter on the main wire reads $2.2\\ \\text{A}$, and an ammeter in the heater's branch reads $1.6\\ \\text{A}$. Calculate (a) the current in the lamp, in A, (b) the p.d. across the lamp, in V, (c) the resistance of the lamp, in $\\Omega$.",
@@ -495,18 +499,18 @@
         },
         {
           "type": "check",
-          "id": "check-lamp-pd-series",
+          "id": "check-supply-from-one-meter",
           "level": "Extended",
-          "prompt": "A $4.5\\ \\text{V}$ battery drives $0.30\\ \\text{A}$ through a lamp in series with a $5.0\\ \\Omega$ resistor. Calculate the p.d. across the lamp, in V, to 2 significant figures.",
-          "hint": "Find the resistor's p.d. first, then use the rule for p.d.s in series.",
+          "prompt": "A power supply drives a current through resistors of $15\\ \\Omega$ and $25\\ \\Omega$ joined in series. A voltmeter across the $15\\ \\Omega$ resistor reads $2.4\\ \\text{V}$. Calculate the p.d. of the supply, in V, to 2 significant figures.",
+          "hint": "Use the reading you have to find the current, then the other resistor's p.d.",
           "answer": {
-            "value": 3,
+            "value": 6.4,
             "tolerance": 0
           },
-          "explain": "Resistor: $V = IR = 0.30 \\times 5.0 = 1.5\\ \\text{V}$. The p.d.s add up to $4.5\\ \\text{V}$, so the lamp has $4.5 - 1.5 = 3.0\\ \\text{V}$. Giving $1.5\\ \\text{V}$ answers for the resistor, not the lamp.",
+          "explain": "$I = \\frac{2.4}{15} = 0.16\\ \\text{A}$ in both resistors, so the $25\\ \\Omega$ one has $0.16 \\times 25 = 4.0\\ \\text{V}$. The p.d.s add: $2.4 + 4.0 = 6.4\\ \\text{V}$. Doubling the reading, $4.8\\ \\text{V}$, assumes the two resistors share the p.d. equally; $4.0\\ \\text{V}$ is the second resistor alone.",
           "verify": {
             "kind": "numeric",
-            "truth": "4.5 - 0.30*5.0",
+            "truth": "2.4 + 2.4/15*25",
             "sf": 2
           }
         },
@@ -563,13 +567,13 @@
         },
         {
           "type": "example",
-          "id": "ex-blanket-wires",
-          "question": "An electric blanket has two heating wires, of $48\\ \\Omega$ and $80\\ \\Omega$, connected in parallel. Calculate their combined resistance.",
+          "id": "ex-heat-gun-coils",
+          "question": "A hot-air gun for stripping paint has two heating coils, of $48\\ \\Omega$ and $80\\ \\Omega$, connected in parallel. Calculate their combined resistance.",
           "steps": [
             "Write the equation: $\\frac{1}{R} = \\frac{1}{48} + \\frac{1}{80}$.",
             "Add: $\\frac{1}{R} = 0.02083… + 0.0125 = 0.03333…$",
             "Take the reciprocal: $R = \\frac{1}{0.03333…} = 30\\ \\Omega$.",
-            "Cross-check: $\\frac{48 \\times 80}{48 + 80} = \\frac{3840}{128} = 30\\ \\Omega$, and $30\\ \\Omega$ is below the smaller wire, $48\\ \\Omega$."
+            "Cross-check: $\\frac{48 \\times 80}{48 + 80} = \\frac{3840}{128} = 30\\ \\Omega$, and $30\\ \\Omega$ is below the smaller coil, $48\\ \\Omega$."
           ],
           "answer": "$R = 30\\ \\Omega$",
           "video": null,
@@ -689,13 +693,13 @@
     "Treating a parallel pair's resistances as if they add. Addition gives the series total; a parallel pair always comes out below its smaller resistor.",
     "Quoting a branch ammeter's reading as the current from the source. When two or more branches carry current, the source current is bigger than any one of them, so read the ammeter on the main wire.",
     "Drawing lamps in one loop when the question asks for them in parallel. Give each lamp its own branch between two junctions.",
-    "Extended: Stopping at $\\frac{1}{R}$ in a parallel calculation. Take the reciprocal to get $R$.",
-    "Extended: Halving the p.d. between two parallel branches. Each branch has the whole p.d. across the arrangement."
+    "Extended: stopping at $\\frac{1}{R}$ in a parallel calculation. Take the reciprocal to get $R$.",
+    "Extended: halving the p.d. between two parallel branches. Each branch has the whole p.d. across the arrangement."
   ],
   "examTips": [
     "\"Calculate\" a combined resistance: write the equation, substitute the values, then give the answer with its unit, $\\Omega$.",
     "\"State\" questions on parallel lighting: give each advantage as its own point, for example a separate switch for each lamp, and the rest staying lit when one fails.",
     "Papers 5 and 6: wire the main loop first, then each branch between its two junctions, and connect any voltmeter last."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 25
 }

@@ -79,7 +79,7 @@
     {
       "type": "check",
       "id": "before-count-rate-seconds",
-      "prompt": "A counter records $1386$ counts in $3.0$ minutes. What is the count rate in counts/s? Give your answer to 2 significant figures.",
+      "prompt": "A detector held beside a bag of potash fertiliser records $1386$ counts in $3.0$ minutes. What is the count rate in counts/s? Give your answer to 2 significant figures.",
       "hint": "Change the time into seconds, then divide.",
       "answer": {
         "value": 7.7,
@@ -108,7 +108,7 @@
         },
         {
           "type": "text",
-          "text": "A [[beta-particle|beta particle]] is an [[electron|electron]] moving at high speed, with charge $-1$ and a tiny mass. It is made inside the nucleus as the nucleus changes, as {{lesson:P5.2.3}} shows. It is not one of the electrons that were already around the nucleus."
+          "text": "A [[beta-particle|beta particle]] is an [[electron|electron]] moving at high speed, with charge $-1$ and a tiny mass. It is created inside the nucleus at the moment the nucleus changes ({{lesson:P5.2.3}}) and leaves at once, so it was never stored there: a nucleus holds only protons and neutrons ({{lesson:P5.1}}). It is not one of the electrons that were already around the nucleus."
         },
         {
           "type": "text",
@@ -205,31 +205,27 @@
         },
         {
           "type": "check",
-          "id": "check-swallowed-dust",
-          "prompt": "A worker accidentally swallows a speck of dust containing a radioactive substance. Which emission from the speck would do most damage to the cells right next to it?",
-          "hint": "Inside the body, the radiation has nothing to get through first. Which property then matters?",
+          "id": "check-ions-per-cm",
+          "prompt": "Three sources each give out one type of emission. Along every centimetre of its path through air, emission X makes about 100 ions, emission Y about 1 ion and emission Z about 40 000 ions. Which emission is each?",
+          "hint": "Rank X, Y and Z by the ions they make, then match that ranking to the order of ionising effect.",
           "options": [
             {
-              "text": "alpha",
+              "text": "X beta, Y gamma, Z alpha",
               "correct": true
             },
             {
-              "text": "gamma",
+              "text": "X beta, Y alpha, Z gamma",
               "correct": false
             },
             {
-              "text": "beta",
-              "correct": false
-            },
-            {
-              "text": "all three equally",
+              "text": "X alpha, Y gamma, Z beta",
               "correct": false
             }
           ],
-          "explain": "The cells are right beside the speck, so penetration no longer matters and the strongest ioniser, alpha, does most harm. Gamma is the tempting slip: it penetrates most, so much of it leaves the body, making few ions on the way.",
+          "explain": "Alpha ionises most strongly, so Z, with by far the most ions, is alpha; gamma ionises least, so Y is gamma, and beta is the middle one, X. \"Y alpha, Z gamma\" is the tempting slip: it follows the penetration order, which runs the other way. Putting beta at Z takes the middle ioniser for the strongest.",
           "verify": {
             "kind": "choice",
-            "truth": "alpha"
+            "truth": "X beta, Y gamma, Z alpha"
           }
         },
         {
@@ -358,7 +354,7 @@
               "correct": false
             }
           ],
-          "explain": "The aluminium absorbs both the alpha and the beta, and there is no gamma, so only the background is left, so the counter shows close to $19$ counts/minute. \"No counts at all\" is the tempting slip: background radiation ({{lesson:P5.2.1}}) reaches the detector whatever is in the way. A reading well above it would mean gamma.",
+          "explain": "The aluminium absorbs both the alpha and the beta, and there is no gamma, so only the background is left: the counter shows close to $19$ counts/minute. \"No counts at all\" is the tempting slip: background radiation ({{lesson:P5.2.1}}) reaches the detector whatever is in the way. A reading well above it would mean gamma.",
           "verify": {
             "kind": "choice",
             "truth": "the background count rate"

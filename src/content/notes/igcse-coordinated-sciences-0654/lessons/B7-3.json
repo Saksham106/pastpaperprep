@@ -69,8 +69,8 @@
   "before": [
     {
       "type": "check",
-      "id": "before-bean-chain",
-      "prompt": "A long molecule from beans is made of many small units joined in a chain, and it contains nitrogen. What are the units?",
+      "id": "before-silk-chain",
+      "prompt": "Spider silk is a long molecule made of many small units joined in a chain, and it contains nitrogen. What are the units?",
       "hint": "Recall which large food molecule contains nitrogen, then name its building blocks.",
       "options": [
         {
@@ -90,7 +90,7 @@
           "correct": false
         }
       ],
-      "explain": "Only [[protein|proteins]] contain nitrogen, and a protein is a chain of [[amino-acid|amino acids]]. A chain of [[glucose|glucose]] units would be [[starch|starch]], which has no nitrogen. Fatty acids and glycerol make fats, not chains. Revise it in {{lesson:B4.1}}.",
+      "explain": "Of the main food molecules, only [[protein|proteins]] contain nitrogen, and a protein is a chain of [[amino-acid|amino acids]]. A chain of [[glucose|glucose]] units would be [[starch|starch]], which has no nitrogen. Fatty acids and glycerol build fats, which have no nitrogen either. Revise it in {{lesson:B4.1}}.",
       "verify": {
         "kind": "choice",
         "truth": "amino acids"
@@ -314,20 +314,20 @@
         },
         {
           "type": "check",
-          "id": "check-tablet-or-pasta",
-          "prompt": "Before a race, a runner eats either a glucose tablet or a bowl of pasta, which is mostly starch. Which raises the sugar level in her blood sooner, and why?",
+          "id": "check-tablet-or-bread",
+          "prompt": "A walker feels faint because her blood sugar is low. She could eat a glucose tablet or a slice of bread, which is mostly starch. Which raises the sugar level in her blood sooner, and why?",
           "hint": "For each food, ask whether its molecules are ready to be absorbed or must be digested first.",
           "options": [
             {
-              "text": "the tablet: glucose is already small and soluble, so it is absorbed at once",
+              "text": "the tablet: glucose is already small and soluble, so it is absorbed as it is",
               "correct": true
             },
             {
-              "text": "the pasta: starch dissolves faster than glucose, so it is absorbed first",
+              "text": "the bread: starch dissolves faster than glucose, so it is absorbed first",
               "correct": false
             },
             {
-              "text": "the pasta: starch is absorbed whole and then split up in the blood",
+              "text": "the bread: starch is absorbed whole and then split up in the blood",
               "correct": false
             },
             {
@@ -335,10 +335,10 @@
               "correct": false
             }
           ],
-          "explain": "Glucose needs no chemical digestion, so it can be absorbed straight away. Starch is insoluble and too large to cross the gut wall, so enzymes must first break it into sugars. The tempting slip is to treat all carbohydrates alike; their molecules differ hugely in size.",
+          "explain": "Glucose needs no chemical digestion, so it can be absorbed as soon as it reaches the small intestine. Starch is insoluble and too large to cross the gut wall, so enzymes must first break it into sugars. The tempting slip is to treat all carbohydrates alike; their molecules differ hugely in size.",
           "verify": {
             "kind": "choice",
-            "truth": "the tablet: glucose is already small and soluble, so it is absorbed at once"
+            "truth": "the tablet: glucose is already small and soluble, so it is absorbed as it is"
           }
         },
         {
@@ -389,11 +389,11 @@
               "correct": false
             },
             {
-              "text": "amylase breaks it down to simple sugars in the small intestine",
+              "text": "the enzymes that digest starch break it down to sugars too",
               "correct": false
             }
           ],
-          "explain": "With no enzyme to break it into small soluble molecules, cellulose stays large and insoluble, so it can't be absorbed and is egested. The tempting slip is to think chewing is enough: chewing makes smaller pieces, but the molecules are still far too big. Amylase is no help either: cellulose and starch are both chains of glucose, but amylase only fits starch.",
+          "explain": "With no enzyme to break it into small soluble molecules, cellulose stays large and insoluble, so it can't be absorbed and is egested. The tempting slip is to think chewing is enough: chewing makes smaller pieces, but the molecules are still far too big. Cellulose and starch are both carbohydrates, but none of the body's enzymes, including those that digest starch, acts on cellulose.",
           "verify": {
             "kind": "choice",
             "truth": "it stays in the gut and leaves the body in the faeces"
@@ -500,31 +500,31 @@
         },
         {
           "type": "check",
-          "id": "check-blocked-saliva",
-          "prompt": "A disease blocks the ducts of a man's salivary glands, so no saliva reaches his mouth. How does this change the digestion of starch in his gut?",
-          "hint": "List every organ that secretes the starch-digesting enzyme, and where each one's enzyme acts.",
+          "id": "check-quick-swallow",
+          "prompt": "A student eats a sandwich in a hurry, swallowing each mouthful after only a few seconds, so most of the bread's starch is still undigested when it reaches her stomach. Where, and by which enzyme, will most of this starch be digested?",
+          "hint": "For each option, check which organ secretes that enzyme and where the enzyme acts.",
           "options": [
             {
-              "text": "it begins in the small intestine instead of the mouth",
+              "text": "in the small intestine, by amylase from the pancreas",
               "correct": true
             },
             {
-              "text": "it begins in the stomach instead of the mouth",
+              "text": "in the stomach, by amylase from the stomach wall",
               "correct": false
             },
             {
-              "text": "it does not happen anywhere in the gut",
+              "text": "in the stomach, by protease from the stomach wall",
               "correct": false
             },
             {
-              "text": "it is unchanged, as the stomach also secretes amylase",
+              "text": "in the small intestine, by amylase from the liver",
               "correct": false
             }
           ],
-          "explain": "Amylase from the pancreas still acts in the small intestine, so starch is digested there instead. The stomach secretes protease, not amylase. \"Not anywhere\" forgets the pancreas.",
+          "explain": "The stomach secretes protease, not amylase, so the starch passes on to the small intestine, where amylase from the pancreas digests it. The tempting slip is to think the stomach digests every kind of food; its protease acts only on protein. The liver makes bile, not amylase.",
           "verify": {
             "kind": "choice",
-            "truth": "it begins in the small intestine instead of the mouth"
+            "truth": "in the small intestine, by amylase from the pancreas"
           }
         },
         {
@@ -633,32 +633,34 @@
         },
         {
           "type": "example",
-          "id": "ex-gall-bladder-removed",
-          "question": "A woman has her gall bladder removed. Her liver still makes bile, but it now trickles slowly into the duodenum instead of arriving in a large amount after each meal. Suggest why she is advised to avoid large, fatty meals.",
+          "id": "ex-bile-in-duodenum",
+          "question": "Bile enters the gut at the duodenum, just after the stomach. Suggest how the stomach's work would suffer if bile were released into the stomach instead, and explain why bile is useful in the duodenum.",
           "steps": [
-            "Say what changes about the bile reaching the duodenum after a big meal.",
-            "Follow the effect on the fat droplets, their surface area and lipase.",
-            "Then follow the effect on the pH in the duodenum."
+            "Recall what kind of substance bile is, and what it would do to the acid in the stomach.",
+            "Follow that change through to the acid's two jobs in the stomach.",
+            "In the duodenum, give bile's two jobs and link each one to the enzymes that act there."
           ],
-          "answer": "After a large meal, less bile reaches the duodenum at once. So less of the fat is emulsified, and much of it stays in large droplets. Large droplets have a smaller surface area, so lipase digests the fat more slowly and some may stay undigested. Less of the acid from the stomach is neutralised as well. So the pH in the small intestine is less suitable for its enzymes.",
+          "answer": "Bile is alkaline, so in the stomach it would neutralise the hydrochloric acid. The stomach's protease would no longer be at its low optimum pH, so it would digest protein more slowly, and fewer harmful microorganisms in the food would be killed. In the duodenum, bile neutralises the acidic mixture arriving from the stomach, which gives the enzymes of the small intestine a suitable pH. It also emulsifies fats into tiny droplets with a much larger surface area, so lipase, which acts in the small intestine, digests them faster.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "less bile at once; less fat emulsified, large droplets, smaller surface area, lipase slower; less acid neutralised, pH less suitable for enzymes",
+            "truth": "bile is alkaline; in the stomach it would neutralise the acid, so protease is no longer at its optimum pH and digests protein more slowly, and fewer microorganisms are killed; in the duodenum it neutralises the acid, giving a suitable pH for small-intestine enzymes, and emulsifies fats, larger surface area, lipase faster",
             "requires": [
-              "less bile",
-              "emulsified",
-              "large droplets",
-              "smaller surface area",
-              "lipase",
-              "neutralised",
-              "suitable"
+              "alkaline",
+              "neutralise",
+              "optimum",
+              "more slowly",
+              "microorganisms",
+              "suitable ph",
+              "emulsifies",
+              "surface area",
+              "lipase"
             ],
             "forbids": [
               "bile digests",
               "bile is an enzyme",
-              "gall bladder makes bile",
-              "larger surface area"
+              "smaller surface area",
+              "gall bladder makes bile"
             ]
           }
         },
@@ -748,7 +750,6 @@
     "Calling chewing chemical digestion. Teeth make no enzymes and change no molecules, so chewing is physical digestion only.",
     "Saying physical digestion \"makes food easier to digest\". Give the reason: cutting food up exposes more surface, so enzymes can digest it faster.",
     "Writing that digested molecules are small but still insoluble. They must be small and soluble, or they couldn't be absorbed into the blood.",
-    "Extended: naming the gall bladder as the organ that makes bile. The liver makes bile; the gall bladder only stores it.",
     "Extended: saying hydrochloric acid breaks down protein. The acid kills microorganisms and sets the pH; protease does the digesting."
   ],
   "examTips": [

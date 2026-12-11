@@ -152,20 +152,20 @@
         },
         {
           "type": "example",
-          "id": "ex-marble-rate",
-          "question": "Marble chips react with hydrochloric acid in a flask on a balance, and carbon dioxide escapes. In three repeats a student records the mass at the start and after 3.0 min: 85.62 g → 84.90 g, 86.10 g → 85.36 g and 85.88 g → 85.47 g. Calculate the mean rate of mass loss in g/min, to 2 significant figures.",
+          "id": "ex-evaporation-rate",
+          "question": "Three identical dishes of water stand side by side on top-pan balances in a warm room. A student records each mass at the start and again after 3.0 h, as the water evaporates: 85.62 g → 84.90 g, 86.10 g → 85.36 g and 85.88 g → 85.47 g. Calculate the mean rate of mass loss in g/h, to 2 significant figures.",
           "steps": [
-            "Process each repeat first. Mass lost $= 85.62 - 84.90 = 0.72$ g, $86.10 - 85.36 = 0.74$ g and $85.88 - 85.47 = 0.41$ g.",
+            "Process each dish first. Mass lost $= 85.62 - 84.90 = 0.72$ g, $86.10 - 85.36 = 0.74$ g and $85.88 - 85.47 = 0.41$ g.",
             "The raw masses all look alike, but the losses show 0.41 g is anomalous, far below the other two. Leave it out: mean loss $= \\frac{0.72 + 0.74}{2} = 0.73$ g.",
-            "Rate $= 0.73 \\div 3.0 = 0.243\\ldots\\ \\text{g/min} \\approx 0.24\\ \\text{g/min}$, 2 significant figures to match 3.0 min. Keeping 0.41 g in would give only 0.21 g/min."
+            "Rate $= 0.73 \\div 3.0 = 0.243\\ldots\\ \\text{g/h} \\approx 0.24\\ \\text{g/h}$, 2 significant figures to match 3.0 h. Keeping 0.41 g in would give only 0.21 g/h."
           ],
-          "answer": "$\\text{mean rate} \\approx 0.24\\ \\text{g/min}$",
+          "answer": "$\\text{mean rate} \\approx 0.24\\ \\text{g/h}$",
           "video": null,
           "verify": {
             "kind": "rounded",
             "truth": "((85.62 - 84.90) + (86.10 - 85.36))/2/3.0",
             "sf": 2,
-            "unit": "g/min"
+            "unit": "g/h"
           }
         },
         {
@@ -255,35 +255,31 @@
       "blocks": [
         {
           "type": "text",
-          "text": "To describe a graph, say which way y goes as x increases, name the shape (a straight line, or a curve that steepens or levels off) and quote values with units."
+          "text": "To describe a graph, say which way y goes as x increases, name the shape (a straight line, a curve that steepens or levels off, or a rise to a peak and then a fall) and quote values with units."
         },
         {
           "type": "check",
-          "id": "check-fertiliser-pattern",
-          "prompt": "Wheat seedlings are grown in pots given 0, 1, 2, 3 and 4 g of fertiliser. Their mean heights after four weeks are 21, 30, 36, 39 and 40 cm. Which description of the change in mean height does the data support?",
-          "hint": "Work out the rise in height from each mass to the next.",
+          "id": "check-yeast-pattern",
+          "prompt": "A student counts the bubbles of carbon dioxide that yeast in sugar solution gives off in 1 minute, at five temperatures: 15 °C, 6; 25 °C, 14; 35 °C, 25; 45 °C, 18; 55 °C, 2. Which description of the pattern do the counts support?",
+          "hint": "Work out whether the count goes up or down at each step in temperature.",
           "options": [
             {
-              "text": "it increases, with a smaller rise for each extra gram",
+              "text": "the count rises up to 35 °C, then falls",
               "correct": true
             },
             {
-              "text": "it increases, with the same rise for each extra gram",
+              "text": "the count falls overall, from 6 at 15 °C to 2 at 55 °C",
               "correct": false
             },
             {
-              "text": "it increases, with a bigger rise for each extra gram",
-              "correct": false
-            },
-            {
-              "text": "it is directly proportional to the mass of fertiliser",
+              "text": "the count rises steadily as the temperature goes up",
               "correct": false
             }
           ],
-          "explain": "The rises are 9, 6, 3 and 1 cm, so each extra gram adds less and the graph would curve and level off. Equal rises would give a straight line. Direct proportion would need 0 cm at 0 g, and 60 cm at 2 g, double the 30 cm at 1 g.",
+          "explain": "The counts go 6, 14, 25, then 18 and 2: up to 35 °C and down after it, so of the temperatures tested, 35 °C gives the most (the true peak could be a few degrees either side). Comparing only the end counts, 6 and 2, hides the rise; reading the first three alone hides the fall.",
           "verify": {
             "kind": "choice",
-            "truth": "it increases, with a smaller rise for each extra gram"
+            "truth": "the count rises up to 35 °C, then falls"
           }
         },
         {
@@ -446,31 +442,27 @@
         },
         {
           "type": "check",
-          "id": "check-food-tests",
-          "prompt": "A student tests a food sample. Benedict's solution, heated: blue to brick-red. Biuret solution: blue to purple. Iodine solution: stays orange-brown. Which conclusion do these observations support?",
-          "hint": "Take the three tests one at a time and decide what each result shows.",
+          "id": "check-lamp-conclusion",
+          "prompt": "A student measures the current in a lamp at four values of p.d. $\\begin{array}{c|cccc} \\text{p.d.} / \\text{V} & 1.0 & 2.0 & 3.0 & 4.0 \\\\ \\hline \\text{current} / \\text{A} & 0.20 & 0.32 & 0.41 & 0.48 \\end{array}$ Which conclusion do her results support?",
+          "hint": "For each option, ask whether the table gives evidence for every part of it.",
           "options": [
             {
-              "text": "it contains reducing sugar and protein, but no starch",
+              "text": "the current increases as the p.d. increases, from 1.0 V to 4.0 V",
               "correct": true
             },
             {
-              "text": "it contains starch and protein, but no reducing sugar",
+              "text": "the current is directly proportional to the p.d., from 1.0 V to 4.0 V",
               "correct": false
             },
             {
-              "text": "it contains reducing sugar and starch, but no protein",
-              "correct": false
-            },
-            {
-              "text": "it contains reducing sugar, but no protein or starch",
+              "text": "the current increases as the p.d. increases, reaching 0.96 A at 8.0 V",
               "correct": false
             }
           ],
-          "explain": "Brick-red with Benedict's shows reducing sugar, and purple with biuret shows protein. Iodine staying orange-brown means no starch, which would turn it blue-black. Missing the biuret change leaves protein out; reading the iodine result as positive adds starch.",
+          "explain": "The readings run from 1.0 V to 4.0 V, and the current rises across them. Doubling the p.d. from 2.0 V to 4.0 V takes the current from 0.32 A to 0.48 A, not 0.64 A, so it is not proportional. 0.96 A at 8.0 V doubles the 4.0 V reading: it assumes proportion, beyond the last reading taken.",
           "verify": {
             "kind": "choice",
-            "truth": "it contains reducing sugar and protein, but no starch"
+            "truth": "the current increases as the p.d. increases, from 1.0 V to 4.0 V"
           }
         }
       ]
@@ -530,5 +522,5 @@
     "\"Determine\" a gradient or intercept: leave the triangle or the dashed extension drawn on the graph, and show the readings you took from it.",
     "\"Explain\" a conclusion: give the pattern, the data that show it, then the science behind it."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 20
 }

@@ -58,52 +58,52 @@
   "before": [
     {
       "type": "check",
-      "id": "before-double-bond-electrons",
-      "prompt": "Two carbon atoms are joined by a double [[covalent-bond|covalent bond]]. How many electrons do they share in that bond?",
-      "hint": "Count the shared pairs in the bond, then the electrons in each pair.",
+      "id": "before-alkane-bonds",
+      "prompt": "Pentane, $\\ce{C5H12}$, is an alkane. What kind of bonds join its carbon atoms to one another?",
+      "hint": "Decide which family of compounds pentane belongs to, then recall the bonding in that family.",
       "options": [
         {
-          "text": "$4$",
+          "text": "single bonds only",
           "correct": true
         },
         {
-          "text": "$2$",
+          "text": "one double bond, the rest single",
           "correct": false
         },
         {
-          "text": "$8$",
+          "text": "double bonds only",
           "correct": false
         }
       ],
-      "explain": "A double bond is two shared pairs: $2 \\times 2 = 4$ electrons. 2 is the single pair of a single bond. 8 counts all the outer electrons of both carbon atoms, not just the shared ones. Revise it in {{lesson:C11.1}}.",
+      "explain": "Alkanes are saturated: every carbon–carbon bond is single. One double bond would make it an alkene, $\\ce{C5H10}$, with two fewer hydrogen atoms. Revise it in {{lesson:C11.4}}.",
       "verify": {
-        "kind": "exact",
-        "truth": "2*2"
+        "kind": "choice",
+        "truth": "single bonds only"
       }
     },
     {
       "type": "check",
-      "id": "before-copper-catalyst",
-      "prompt": "A small piece of copper makes zinc react faster with dilute sulfuric acid. When the reaction stops, the copper is taken out, dried and weighed. How does its mass compare with its mass at the start?",
-      "hint": "Decide what job the copper is doing, then recall what happens to a substance doing that job.",
+      "id": "before-catalyst-removed",
+      "prompt": "A coil of metal wire dipped into a slow reacting mixture makes it react much faster; the wire is acting as a catalyst. Halfway through, the coil is lifted out. What happens to the reaction?",
+      "hint": "Compare the reaction with the catalyst present and with it absent.",
       "options": [
         {
-          "text": "the same",
+          "text": "it slows down but keeps going",
           "correct": true
         },
         {
-          "text": "smaller",
+          "text": "it stops at once",
           "correct": false
         },
         {
-          "text": "larger",
+          "text": "it keeps going at the faster rate",
           "correct": false
         }
       ],
-      "explain": "The copper is a catalyst: it speeds the reaction up and is chemically unchanged at the end, so its mass is the same. A smaller mass would mean it had been used up as a reactant. Revise it in {{lesson:C6.2}}.",
+      "explain": "A catalyst only speeds a reaction up: the reactants can still react without it, more slowly. So once the coil is out, the rate drops back to the slower one, but the reaction carries on. Expecting it to stop treats the catalyst as a reactant; expecting it to stay fast treats the catalyst as something that only starts the reaction. Revise it in {{lesson:C6.2}}.",
       "verify": {
         "kind": "choice",
-        "truth": "the same"
+        "truth": "it slows down but keeps going"
       }
     }
   ],
@@ -199,22 +199,23 @@
         },
         {
           "type": "mistake",
-          "text": "Writing \"clear\" for the alkene result. Clear means see-through, and the orange solution was see-through already: write \"colourless\"."
+          "text": "Writing \"clear\" for the alkene result. You could already see through the orange solution, so \"clear\" says nothing about its colour: write \"colourless\"."
         },
         {
           "type": "example",
           "id": "ex-gas-jars",
-          "question": "Two gas jars have lost their labels. One holds ethane and the other holds ethene. Describe a test to find out which gas is which, and give the result for each gas.",
+          "question": "Two gas jars have lost their labels: one holds ethane and the other holds ethene. A student plans to tell them apart by putting a lit splint into each jar. Explain why this will not work, then describe a test that will, giving the result for each gas.",
           "steps": [
-            "Pick the reagent that reacts with a $\\ce{C=C}$ bond.",
-            "For each gas, state the starting and final colours, or that nothing changes."
+            "Ask what each gas does with a flame: both are hydrocarbons.",
+            "Pick the reagent that reacts with a $\\ce{C=C}$ bond, then state the starting and final colours for each gas, or that nothing changes."
           ],
-          "answer": "Shake each gas with a little aqueous bromine in its jar. Ethene decolourises the aqueous bromine: it goes from orange to colourless. This shows ethene is unsaturated. Ethane leaves the aqueous bromine orange, with no change, as ethane is saturated.",
+          "answer": "Both gases are hydrocarbons, so both burn: the splint gives the same result in each jar. Instead, shake each gas with a little aqueous bromine in its jar. Ethene decolourises the aqueous bromine: it goes from orange to colourless. This shows ethene is unsaturated. Ethane leaves the aqueous bromine orange, with no change, as ethane is saturated.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "aqueous bromine, shake; ethene orange to colourless (unsaturated); ethane stays orange (saturated)",
+            "truth": "both burn, so a splint cannot tell them apart; aqueous bromine, shake; ethene orange to colourless (unsaturated); ethane stays orange (saturated)",
             "requires": [
+              "both burn",
               "aqueous bromine",
               "ethene decolourises",
               "orange to colourless",
@@ -244,11 +245,11 @@
               "correct": false
             },
             {
-              "text": "the alkene has turned the bromine orange",
+              "text": "the bromine in the tube has been used up",
               "correct": false
             }
           ],
-          "explain": "The bromine loses its colour by reacting at the alkene's double bonds. Once every alkene molecule has reacted, nothing is left to remove the colour, so the orange stays. A saturated liquid would never have decolourised the first 15 drops. The orange colour belongs to the bromine itself.",
+          "explain": "The bromine loses its colour by reacting at the alkene's double bonds. Once every alkene molecule has reacted, nothing is left to remove the colour, so the orange stays. A saturated liquid would never have decolourised the first 15 drops. The bromine has not run out: every new drop adds more, and its orange is the colour that stays.",
           "verify": {
             "kind": "choice",
             "truth": "the alkene in the tube has been used up"
@@ -446,31 +447,27 @@
         },
         {
           "type": "check",
-          "id": "check-hydrogenated-gas",
-          "prompt": "Propene gas is mixed with excess hydrogen and passed over hot nickel. All of the propene reacts. The gas mixture that comes out is bubbled through aqueous bromine. What is seen, and why?",
-          "hint": "Work out what the propene turns into, then decide whether anything in the gas mixture can react with bromine.",
+          "id": "check-pentene-mr",
+          "prompt": "Pent-1-ene, $\\ce{CH2=CHCH2CH2CH3}$, reacts with bromine. What is the relative molecular mass, $M_\\text{r}$, of the product? ($A_\\text{r}$: C = 12, H = 1, Br = 80)",
+          "hint": "Write the formula of the product first, then add up the relative atomic masses of its atoms.",
           "options": [
             {
-              "text": "no change, because propane is saturated",
+              "text": "$149$",
+              "correct": false
+            },
+            {
+              "text": "$230$",
               "correct": true
             },
             {
-              "text": "orange to colourless, because propane is unsaturated",
-              "correct": false
-            },
-            {
-              "text": "orange to colourless, because hydrogen decolourises it",
-              "correct": false
-            },
-            {
-              "text": "no change, because propene is saturated",
+              "text": "$150$",
               "correct": false
             }
           ],
-          "explain": "Hydrogen adds across propene's double bond to give propane, which is saturated, so the bromine stays orange. Expecting colourless keeps the double bond in the product, but addition turns it into a single bond. The leftover hydrogen does not decolourise aqueous bromine, and propene itself is unsaturated.",
+          "explain": "Addition joins the whole $\\ce{Br2}$ molecule to the alkene, giving $\\ce{C5H10Br2}$: $5 \\times 12 + 10 \\times 1 + 2 \\times 80 = 230$. 149 treats it as substitution, $\\ce{C5H9Br}$ with hydrogen bromide given off, but addition gives one product only. 150 adds a single bromine atom instead of the whole molecule.",
           "verify": {
-            "kind": "choice",
-            "truth": "no change, because propane is saturated"
+            "kind": "exact",
+            "truth": "5*12+10*1+2*80"
           }
         }
       ]
@@ -510,7 +507,7 @@
   ],
   "mistakes": [
     "Writing that the bromine \"changes colour\" without the colours. Give both: orange to colourless.",
-    "Writing that an alkane turns aqueous bromine colourless. Only an unsaturated compound does; an alkane leaves it orange.",
+    "Writing that an alkane turns aqueous bromine colourless. Among hydrocarbons, only an unsaturated one does; an alkane leaves it orange.",
     "Calling an alkene saturated because it is a hydrocarbon. Hydrocarbon is about the elements; the C=C bond makes it unsaturated.",
     "Extended: writing heat alone for cracking. A catalyst is needed too, as well as a high temperature.",
     "Extended: naming nickel as the catalyst for adding steam. Steam needs an acid catalyst; nickel goes with hydrogen."

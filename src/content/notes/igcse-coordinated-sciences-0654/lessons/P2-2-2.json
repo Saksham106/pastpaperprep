@@ -201,11 +201,11 @@
               "correct": false
             },
             {
-              "text": "the probe reading climbs above 30 °C before it has all melted",
+              "text": "the probe reads 30 °C wherever in the lump it is placed",
               "correct": false
             }
           ],
-          "explain": "Melting takes energy to free particles from their fixed positions, so solid that keeps turning to liquid is still taking energy in. A steady $30\\ °\\text{C}$ proves nothing: gallium at its melting point with no energy flowing in reads the same. The reading cannot climb while solid is left.",
+          "explain": "Melting takes energy to free particles from their fixed positions, so solid that keeps turning to liquid is still taking energy in. A steady or even $30\\ °\\text{C}$ proves nothing: gallium sitting at its melting point with no energy flowing in reads the same, everywhere in the lump.",
           "verify": {
             "kind": "choice",
             "truth": "the solid part of the lump keeps shrinking"
@@ -409,31 +409,18 @@
         },
         {
           "type": "check",
-          "id": "check-wet-bulb-lower",
-          "prompt": "Two identical thermometers hang side by side in a room. The bulb of one is wrapped in cotton wool soaked with water from a jug at room temperature. Ten minutes later, the wet one reads several degrees lower. What causes the lower reading?",
-          "hint": "Ask which water particles leave the cotton wool, and what that does to the average of those that stay.",
-          "options": [
-            {
-              "text": "the fast water particles escape, so the water left is cooler",
-              "correct": true
-            },
-            {
-              "text": "the slow water particles escape, so the water left is cooler",
-              "correct": false
-            },
-            {
-              "text": "cold passes from the wet cotton wool into the bulb",
-              "correct": false
-            },
-            {
-              "text": "the water is boiling away slowly and taking energy with it",
-              "correct": false
-            }
-          ],
-          "explain": "Escape takes the fast, energetic particles away, so the average kinetic energy of the water that stays drops, and the bulb reads that cooler water. If the slow particles left, the water would warm. Nothing boils this far below $100\\ °\\text{C}$, and 'cold' is not something that moves.",
+          "id": "check-surface-speeds",
+          "prompt": "A computer model of a liquid's surface follows six particles with speeds of $420$, $460$, $500$, $540$, $620$ and $700\\ \\text{m/s}$. Only particles faster than $600\\ \\text{m/s}$ can break free. After those escape, what is the mean speed, in m/s, of the particles left?",
+          "hint": "Decide which particles leave, then average the speeds of the rest.",
+          "answer": {
+            "value": 480,
+            "tolerance": 0
+          },
+          "explain": "The $620$ and $700\\ \\text{m/s}$ particles escape, leaving $(420 + 460 + 500 + 540) \\div 4 = 480\\ \\text{m/s}$, down from a mean of $540\\ \\text{m/s}$ for all six. A lower average speed means a lower temperature, so the liquid cools. Averaging all six gives 540, as if nothing had left.",
           "verify": {
-            "kind": "choice",
-            "truth": "the fast water particles escape, so the water left is cooler"
+            "kind": "numeric",
+            "truth": "(420+460+500+540)/4",
+            "dp": 0
           }
         }
       ]

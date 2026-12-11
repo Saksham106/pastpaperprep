@@ -71,56 +71,56 @@
   "before": [
     {
       "type": "check",
-      "id": "before-poisoned-cell",
-      "prompt": "A cell is given a poison that stops its respiration completely. For a while, oxygen still diffuses into it from the fluid around it. Why can diffusion carry on?",
-      "hint": "Think about where the energy for diffusion comes from.",
+      "id": "before-gap-crossing",
+      "prompt": "A sealed box is split in two by a wall with a gap in it. Side P holds 30 gas particles and side Q holds 10, at the same temperature, and every particle moves at random. Over the next minute, which describes the particles crossing the gap?",
+      "hint": "Each particle is as likely to reach the gap as any other: count how many are on each side.",
       "options": [
         {
-          "text": "the molecules move using their own kinetic energy",
+          "text": "more cross from P to Q than from Q to P",
           "correct": true
         },
         {
-          "text": "the molecules move using energy stored in the cell",
+          "text": "they cross from P to Q only, none from Q to P",
           "correct": false
         },
         {
-          "text": "the molecules move because the cell pulls them in",
+          "text": "equal numbers cross each way, as all move at random",
           "correct": false
         }
       ],
-      "explain": "Diffusion is passive: the molecules' random movement comes from their own kinetic energy, so the cell supplies nothing and stopping respiration does not stop it. Cells do not pull molecules in; the net movement simply follows the concentration gradient. Revise it in {{lesson:B3.1}}.",
+      "explain": "Every particle has the same chance of crossing, but P holds three times as many, so more cross from P to Q than back: a net movement from P to Q. Particles from Q still cross into P, and equal numbers would cross each way only once both sides held 20. Revise it in {{lesson:B3.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "the molecules move using their own kinetic energy"
+        "truth": "more cross from P to Q than from Q to P"
       }
     },
     {
       "type": "check",
-      "id": "before-which-has-wall",
-      "prompt": "Which of these cells has a [[cell-wall|cell wall]] around its cell membrane?",
-      "hint": "Decide which of the cells comes from a plant.",
+      "id": "before-cell-from-parts",
+      "prompt": "Under a microscope, a cell shows a nucleus, cytoplasm, a cell membrane and, outside the membrane, a [[cell-wall|cell wall]]. It has no chloroplasts. Which cell could it be?",
+      "hint": "Rule out each cell that lacks one of the parts seen, or has a part that wasn't seen.",
       "options": [
         {
-          "text": "a root hair cell",
+          "text": "a cell from an onion bulb",
           "correct": true
+        },
+        {
+          "text": "a palisade mesophyll cell",
+          "correct": false
+        },
+        {
+          "text": "a human cheek cell",
+          "correct": false
         },
         {
           "text": "a red blood cell",
           "correct": false
-        },
-        {
-          "text": "a neurone",
-          "correct": false
-        },
-        {
-          "text": "a sperm cell",
-          "correct": false
         }
       ],
-      "explain": "A root hair cell is a plant cell, so it has a wall outside its membrane. The other three are animal cells, which have none. Revise it in {{lesson:B2.1}}.",
+      "explain": "Of these cells, only the plant cells have a wall, and an onion bulb grows out of the light, so its cells have no chloroplasts. A palisade cell has a wall but is packed with chloroplasts. Cheek cells and red blood cells are animal cells, with no wall. Revise it in {{lesson:B2.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "a root hair cell"
+        "truth": "a cell from an onion bulb"
       }
     }
   ],
@@ -296,7 +296,7 @@
         },
         {
           "type": "text",
-          "text": "In distilled water and dilute solutions, the cells take in water. The tissue gains mass, gets a little longer and feels firm. In concentrated solutions the cells lose water, so the tissue loses mass, shortens and goes soft and bendy."
+          "text": "In distilled water and in solutions more dilute than the cell contents, the cells take in water. The tissue gains mass, gets a little longer and feels firm. In solutions more concentrated than the cell contents, the cells lose water, so the tissue loses mass, shortens and goes soft and bendy."
         },
         {
           "type": "text",
@@ -338,18 +338,31 @@
         },
         {
           "type": "check",
-          "id": "check-parsnip-mean",
-          "prompt": "Three parsnip cylinders spend an hour in the same sucrose solution. Their percentage changes in mass are $+3.4\\%$, $+2.8\\%$ and $+9.6\\%$. Calculate the mean percentage change, leaving out the anomalous result, to 1 decimal place.",
-          "hint": "Find the value that doesn't fit the pattern of the others, then average what is left.",
-          "answer": {
-            "value": 3.1,
-            "tolerance": 0
-          },
-          "explain": "$+9.6\\%$ is far from the other two, so it is anomalous. The mean of the rest is $\\frac{3.4 + 2.8}{2} = 3.1\\%$, a gain. Averaging all three gives $5.3\\%$, pulled up by the anomaly.",
+          "id": "check-turnip-compare",
+          "prompt": "Two cylinders cut from the same turnip spend an hour in different sucrose solutions. Cylinder P goes from $2.0\\ \\text{g}$ to $2.3\\ \\text{g}$; cylinder Q goes from $4.0\\ \\text{g}$ to $4.4\\ \\text{g}$. Which solution was the more dilute?",
+          "hint": "The cylinders started at different masses, so compare them in a way that allows for that.",
+          "options": [
+            {
+              "text": "P's solution",
+              "correct": true
+            },
+            {
+              "text": "Q's solution",
+              "correct": false
+            },
+            {
+              "text": "both were equally dilute",
+              "correct": false
+            },
+            {
+              "text": "it can't be told without the concentrations",
+              "correct": false
+            }
+          ],
+          "explain": "P gained $\\frac{0.3}{2.0} \\times 100 = 15\\%$ and Q gained $\\frac{0.4}{4.0} \\times 100 = 10\\%$. More water entered each gram of P, so P's solution was the more dilute. Q gained more grams only because it started heavier. Both solutions were more dilute than the cells, but not equally, and the percentage changes are enough to rank them.",
           "verify": {
-            "kind": "numeric",
-            "truth": "avg([3.4,2.8])",
-            "dp": 1
+            "kind": "choice",
+            "truth": "P's solution"
           }
         },
         {
@@ -367,7 +380,7 @@
             "value": 133,
             "tolerance": 5
           },
-          "explain": "The line cuts 0% roughly a third of the way between 100 and 150, at about $133$ g/dm³; readings from $128$ to $138$ (half a small square either side) are accepted. Here water enters and leaves the cells equally, because the solution is as concentrated as the cell contents.",
+          "explain": "The line cuts 0% about two-thirds of the way from 100 to 150, at about $133$ g/dm³; readings from $128$ to $138$ (half a small square either side) are accepted. Here water enters and leaves the cells equally, because the solution is as concentrated as the cell contents.",
           "verify": {
             "kind": "numeric",
             "truth": "100+50*4/6",
@@ -449,7 +462,7 @@
         },
         {
           "type": "text",
-          "text": "When turgor pressure is high, the cell is [[turgid|turgid]]. The wall is strong and hardly stretches, so the cell does not burst. Turgid cells press firmly on their neighbours, which holds stems and leaves up."
+          "text": "When turgor pressure is high, the cell is [[turgid|turgid]]. The wall is strong and hardly stretches, so the cell does not burst. Turgid cells press firmly on their neighbours, which keeps leaves and soft (non-woody) stems firm."
         },
         {
           "type": "text",
@@ -499,31 +512,27 @@
         },
         {
           "type": "check",
-          "id": "check-pondweed-rainwater",
-          "prompt": "Leaf cells of a pondweed are placed in rainwater. The contents of the cells have a lower water potential than the rainwater. Which describes the cells an hour later?",
-          "hint": "Work out which way water moves, then what that does to the pressure on the wall.",
+          "id": "check-pondweed-slight-loss",
+          "prompt": "Pondweed leaf cells are mounted in a sucrose solution whose water potential is only slightly lower than that of their contents, so they lose just a little water. Which term describes the cells twenty minutes later?",
+          "hint": "Match how much water the cells have lost with what each term says about the vacuole, the membrane and the wall.",
           "options": [
             {
-              "text": "turgid, pressing hard on their walls",
+              "text": "flaccid",
               "correct": true
             },
             {
-              "text": "flaccid, pressing only weakly on their walls",
+              "text": "plasmolysed",
               "correct": false
             },
             {
-              "text": "plasmolysed, with membranes pulled off their walls",
-              "correct": false
-            },
-            {
-              "text": "burst, after taking in too much water",
+              "text": "turgid",
               "correct": false
             }
           ],
-          "explain": "Water moves from the higher water potential of the rainwater into the cells, so the vacuoles swell and turgor pressure rises: the cells are turgid. Flaccid and plasmolysed cells have lost water, the opposite direction. The wall resists the turgor pressure, so a plant cell does not burst.",
+          "explain": "A small loss shrinks the vacuole and lowers turgor pressure, but the membrane still touches the wall: the cells are flaccid. Plasmolysis needs a larger loss, enough to pull the membrane and cytoplasm away from the wall. Turgid cells have taken water in, the opposite direction.",
           "verify": {
             "kind": "choice",
-            "truth": "turgid, pressing hard on their walls"
+            "truth": "flaccid"
           }
         }
       ]
@@ -621,7 +630,7 @@
         },
         {
           "type": "fact",
-          "text": "Water moves into and out of every cell by osmosis through the cell membrane. A cell in a more dilute solution gains water (an animal cell may burst, but a plant cell's wall prevents bursting); a cell in a more concentrated solution loses water.",
+          "text": "Water moves into and out of every cell by osmosis through the cell membrane. A cell in a solution more dilute than its contents gains water (an animal cell may burst, but a plant cell's wall prevents bursting); in a more concentrated one it loses water.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -640,7 +649,7 @@
         },
         {
           "type": "fact",
-          "text": "Water taken in makes a plant cell turgid, its contents pressing on the wall (turgor pressure) without bursting it. Water lost makes the cell flaccid and then plasmolysed, when the membrane and cytoplasm come away from the wall.",
+          "text": "Water taken in makes a plant cell turgid, its contents pressing on the wall (turgor pressure) without bursting it. Water lost makes the cell flaccid and, if more is lost, plasmolysed, when the membrane and cytoplasm come away from the wall.",
           "tag": "learn",
           "cheatSheet": true,
           "level": "Extended"
@@ -657,7 +666,7 @@
   ],
   "mistakes": [
     "Saying salt or sugar moves by osmosis. Osmosis moves water only; the membrane holds the solute back.",
-    "Getting the direction backwards. Water moves out of the dilute solution and into the concentrated one, towards the side with more solute.",
+    "Getting the direction backwards. Water moves out of the dilute solution and into the concentrated one, towards the side where the solute is more concentrated.",
     "Dropping the minus sign when tissue loses mass. A loss is a negative percentage change.",
     "Dividing the change by the final mass or length. Always divide by the starting value.",
     "Writing that a plant cell bursts in pure water. Its wall holds it in; it is animal cells, with no wall, that may burst.",
@@ -668,5 +677,5 @@
     "When you \"Describe\" a results graph, give the trend with values and units: where the tissue gained mass, where it lost mass, and the concentration where the line crosses zero.",
     "Extended: when a Paper 4 question asks for water potential, write \"from a higher to a lower water potential\", not \"from more water to less water\", and say whether the cell is turgid, flaccid or plasmolysed."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

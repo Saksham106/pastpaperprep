@@ -136,12 +136,12 @@
           "type": "figure",
           "id": "PS1-5-heating-anomaly",
           "alt": "Graph of temperature in degrees Celsius, from 10 to 50, against time in minutes, from 0 to 5. Six crosses: 20.0 degrees at 0 minutes, 24.5 at 1 minute, 29.0 at 2 minutes, 30.0 at 3 minutes, 38.0 at 4 minutes and 42.5 at 5 minutes. No line is drawn.",
-          "caption": "Water heated with an electric heater, one reading each minute."
+          "caption": "A metal block heated with an electric heater, one reading each minute."
         },
         {
           "type": "check",
           "id": "check-heating-anomaly",
-          "prompt": "The graph shows a student's readings as she heats some water with an electric heater. Which reading is anomalous?",
+          "prompt": "The graph shows a student's readings as she heats a metal block with an electric heater. Which reading is anomalous?",
           "hint": "Lay a ruler along the points and look for the one that breaks the steady rise.",
           "options": [
             {
@@ -344,31 +344,27 @@
         },
         {
           "type": "check",
-          "id": "check-boiling-point-error",
-          "prompt": "Four students measure the boiling point of pure water at normal atmospheric pressure, where it boils at 100 °C. Sharing one thermometer, they get 101.5 °C, 101.0 °C, 101.5 °C and 102.0 °C. What mainly causes the difference from 100 °C?",
-          "hint": "Compare each reading with 100 °C, and note which way each one is off.",
+          "id": "check-three-thermometers",
+          "prompt": "Pure water boils at 100.0 °C at normal pressure. Three groups each use their own thermometer to measure the boiling point of the same pure water four times. Readings in °C: $\\begin{array}{c|cccc} \\text{group} & \\text{1st} & \\text{2nd} & \\text{3rd} & \\text{4th} \\\\ \\hline \\text{P} & 98.5 & 101.5 & 99.0 & 101.0 \\\\ \\text{Q} & 101.5 & 102.0 & 101.5 & 102.0 \\\\ \\text{R} & 100.0 & 99.5 & 103.5 & 100.0 \\end{array}$ Which group's results show mainly a systematic error?",
+          "hint": "For each group, compare every reading with 100.0 °C and note which way it is off.",
           "options": [
             {
-              "text": "a systematic error, such as a thermometer that reads high",
+              "text": "group Q",
               "correct": true
             },
             {
-              "text": "a random error, as the four readings are not all equal",
+              "text": "group P",
               "correct": false
             },
             {
-              "text": "an anomalous result, as 102.0 °C is the highest reading",
-              "correct": false
-            },
-            {
-              "text": "no error, as every reading is within 10% of 100 °C",
+              "text": "group R",
               "correct": false
             }
           ],
-          "explain": "All four readings are above 100 °C, shifted one way: a systematic error, most likely the thermometer. The 1 °C spread is random, but scatter can't make all four high. 102.0 °C is close to the others, so it isn't anomalous.",
+          "explain": "Every Q reading is 1.5 to 2.0 °C above 100.0 °C, all shifted the same way: a systematic error, such as a thermometer that reads high. P's readings spread more, but they fall on both sides of 100.0 °C (mean 100.0 °C), which is random error. R has one anomalous reading, 103.5 °C; the rest sit close to 100 °C.",
           "verify": {
             "kind": "choice",
-            "truth": "a systematic error, such as a thermometer that reads high"
+            "truth": "group Q"
           }
         },
         {
@@ -513,31 +509,27 @@
         },
         {
           "type": "check",
-          "id": "check-cone-height",
-          "prompt": "A student times a paper cone falling 0.50 m with a hand-held stopwatch. Her times are all about 0.4 s and vary a lot. Which change most reduces the effect of her reaction time?",
-          "hint": "Compare the size of a reaction time with the size of the time being measured.",
+          "id": "check-curved-root",
+          "prompt": "A student measures curved maize roots by holding a straight ruler from the seed to each root tip. Her lengths are always shorter than the true lengths along the roots. Which change best removes this error?",
+          "hint": "Work out what makes every length come out short, then choose the change that stops it happening.",
           "options": [
             {
-              "text": "drop the cone from a greater height, such as 2.00 m",
+              "text": "lay a thread along each root, then measure the thread against the ruler",
               "correct": true
             },
             {
-              "text": "drop the cone from a lower height, such as 0.25 m",
+              "text": "measure each root three times with the ruler and take the mean",
               "correct": false
             },
             {
-              "text": "record every time to three decimal places",
-              "correct": false
-            },
-            {
-              "text": "use a heavier cone so that it falls faster",
+              "text": "use a ruler marked in half-millimetres instead of millimetres",
               "correct": false
             }
           ],
-          "explain": "A reaction time of perhaps 0.2 s is half of a 0.4 s fall. A longer drop takes longer, so the same reaction time is a far smaller fraction of it. A lower drop or a heavier cone shortens the time, and extra decimal places don't change her reaction time.",
+          "explain": "A straight line from seed to tip is shorter than the curve, so every length is too short: a systematic error. A thread follows the curve and can then be straightened along the ruler. Repeats carry the same shortfall into the mean, and finer markings can't make a straight ruler follow a curve.",
           "verify": {
             "kind": "choice",
-            "truth": "drop the cone from a greater height, such as 2.00 m"
+            "truth": "lay a thread along each root, then measure the thread against the ruler"
           }
         }
       ]

@@ -280,7 +280,7 @@
               "correct": false
             },
             {
-              "text": "it stays the same: the current is equal at every point in a series loop",
+              "text": "it stays the same: each lamp is unchanged, so its share is unchanged",
               "correct": false
             },
             {
@@ -288,7 +288,7 @@
               "correct": false
             }
           ],
-          "explain": "The battery's voltage is shared between the lamps in series. With two identical lamps instead of three, each share is bigger, so each lamp is brighter. No lamp ever gets the full voltage while others share the loop.",
+          "explain": "The battery's voltage is shared between the lamps in series. With two identical lamps instead of three, each share is bigger, so each lamp is brighter. The lamps haven't changed, but the number sharing the voltage has, and no lamp gets the full voltage while others share the loop.",
           "verify": {
             "kind": "choice",
             "truth": "it rises: the battery's voltage is now divided two ways instead of three ways"
@@ -346,43 +346,39 @@
         },
         {
           "type": "text",
-          "text": "An analogue voltmeter has a pointer moving over a printed scale. 1. Find the value of one small division: take the gap between two numbered marks and divide it by the number of divisions inside it."
+          "text": "Read an analogue voltmeter the way you read an analogue ammeter ({{lesson:P4.2.2}}): find the value of a single small division, read to the nearest half division, and look at the pointer from straight in front."
         },
         {
           "type": "text",
-          "text": "2. Read to the nearest half of a small division. 3. Look at the pointer from straight in front, since viewing at a slant shifts where it seems to lie."
-        },
-        {
-          "type": "text",
-          "text": "4. Before connecting, check the pointer sits on zero. If it rests elsewhere, that is a [[zero-error|zero error]]: reset the pointer, or correct every reading for it. Some analogue meters have two terminals with separate scales; read the scale that belongs to the terminal in use."
+          "text": "Before connecting, check the pointer sits on zero. If it rests elsewhere, that is a [[zero-error|zero error]]: reset the pointer, or correct every reading for it. Some analogue meters have two scales, one for each range terminal; read the scale that belongs to the terminal in use."
         },
         {
           "type": "figure",
           "id": "P4-2-3-analogue-voltmeter",
-          "alt": "Analogue voltmeter face with one curved scale from 0 to 6 volts, numbered at every whole volt. Each gap between numbers is split into five small divisions. The pointer stops halfway between the third and fourth small marks after the 2. Two terminals below are marked plus and minus.",
+          "alt": "Analogue voltmeter face with one curved scale from 0 to 6 volts, numbered at every whole volt. Each gap between numbers is split into five small divisions. The pointer sits exactly on the fourth small mark after the 2. Two terminals below are marked minus (left) and plus (right).",
           "caption": "A single-range analogue voltmeter, 0 to 6 V."
         },
         {
           "type": "example",
           "id": "ex-read-six-volt-meter",
-          "question": "The voltmeter in the figure is connected across a lamp. State the voltage across the lamp.",
+          "question": "Ravi reads the voltmeter in the figure, which is connected across a lamp, and records $2.4\\ \\text{V}$. State the correct reading.",
           "steps": [
-            "The gap from 2 to 3 is split into 5 small divisions, each worth $\\frac{1}{5} = 0.2\\ \\text{V}$.",
-            "The pointer is halfway between the third and fourth marks after 2, that is between $2.6\\ \\text{V}$ and $2.8\\ \\text{V}$.",
-            "Read to the nearest half division: $2 + 3.5 \\times 0.2 = 2.7\\ \\text{V}$."
+            "Count the small divisions from 2 to 3: there are 5, so each is worth $\\frac{1}{5} = 0.2\\ \\text{V}$.",
+            "The pointer sits exactly on the fourth small mark after 2: $2 + 4 \\times 0.2 = 2.8\\ \\text{V}$.",
+            "Ravi took each small division as $0.1\\ \\text{V}$: $2 + 4 \\times 0.1 = 2.4\\ \\text{V}$."
           ],
-          "answer": "$V = 2.7\\ \\text{V}$",
+          "answer": "$V = 2.8\\ \\text{V}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "2 + 3.5*(3 - 2)/5",
+            "truth": "2 + 4*(3 - 2)/5",
             "unit": "V"
           }
         },
         {
           "type": "figure",
           "id": "P4-2-3-ten-volt-meter",
-          "alt": "A second analogue voltmeter face, scale 0 to 10 volts, numbered at 0, 2, 4, 6, 8 and 10. Four small divisions split each gap between numbers. The pointer sits exactly on the third small mark after the 6. Terminals marked plus and minus are below.",
+          "alt": "A second analogue voltmeter face, scale 0 to 10 volts, numbered at 0, 2, 4, 6, 8 and 10. Four small divisions split each gap between numbers. The pointer sits exactly on the third small mark after the 6. Terminals marked minus (left) and plus (right) are below.",
           "caption": "A 0 to 10 V voltmeter: the numbers go up in 2s."
         },
         {
@@ -421,7 +417,7 @@
         },
         {
           "type": "text",
-          "text": "Choose the smallest range that is still above the voltage you expect. It shows the most decimal places, so the reading is the most precise. If the voltage is too big for the range, the display shows just \"1\" or \"OL\". With no idea of the voltage, start on the largest range and work down."
+          "text": "Choose a range as you would for an ammeter: the smallest range still above the voltage you expect shows the most decimal places, and with no idea of the voltage you start on the largest and work down. If the voltage is too big for the range, the display shows just \"1\" or \"OL\"."
         },
         {
           "type": "example",
@@ -473,31 +469,31 @@
         },
         {
           "type": "check",
-          "id": "check-display-tiny",
-          "prompt": "A student measures the voltage across a thick copper connecting lead with a digital voltmeter on its 20 V range. The display shows 0.04. The meter also has 200 mV, 2 V and 200 V ranges. Which range gives the most precise reading?",
-          "hint": "Change the reading to millivolts, then find the smallest range that is still above it.",
+          "id": "check-leads-one-terminal",
+          "prompt": "A lamp, a switch and a power supply are in one loop, and the lamp is lit. A student clips both leads of a voltmeter onto the same terminal of the lamp, and the meter reads 0.00 V. What should she change to measure the voltage across the lamp?",
+          "hint": "Think about what lies between the two leads as she has connected them.",
           "options": [
             {
-              "text": "the 200 mV range",
+              "text": "move one lead to the other terminal of the lamp",
               "correct": true
             },
             {
-              "text": "the 2 V range",
+              "text": "switch the voltmeter to a smaller range",
               "correct": false
             },
             {
-              "text": "the 20 V range it is already on",
+              "text": "swap the two leads over, red for black",
               "correct": false
             },
             {
-              "text": "the 200 V range",
+              "text": "open the loop and connect the meter into the gap",
               "correct": false
             }
           ],
-          "explain": "The voltage is $0.04\\ \\text{V} = 40\\ \\text{mV}$, which is below 200 mV, so the 200 mV range can show it with the most decimal places, such as 41.7. The 2 V range would work but shows fewer digits, such as 0.042. Staying on 20 V or moving up to 200 V makes the reading even less precise.",
+          "explain": "A voltmeter measures the voltage across whatever lies between its two leads. With both on one terminal, nothing lies between them, so it reads zero on any range. One lead on each terminal puts it across the lamp. Swapping the leads would only change the sign of a reading, and opening the loop puts the meter in series.",
           "verify": {
             "kind": "choice",
-            "truth": "the 200 mV range"
+            "truth": "move one lead to the other terminal of the lamp"
           }
         },
         {

@@ -193,31 +193,31 @@
         },
         {
           "type": "check",
-          "id": "check-not-hydrocarbon",
-          "prompt": "Fuel X burns completely in oxygen, and the only products are carbon dioxide and water. A student concludes that X must be a hydrocarbon. Which fuel shows that this conclusion is wrong?",
-          "hint": "For each fuel, list its elements and the products of burning it completely.",
+          "id": "check-ethane-ethanol-products",
+          "prompt": "One molecule of ethane, $\\ce{C2H6}$, and one molecule of ethanol, $\\ce{C2H5OH}$, each burn completely in plenty of oxygen. How do the products of the two molecules compare?",
+          "hint": "Count each fuel's carbon and hydrogen atoms, then follow each kind of atom into its product.",
           "options": [
             {
-              "text": "ethanol",
+              "text": "they make the same numbers of carbon dioxide and water molecules",
               "correct": true
             },
             {
-              "text": "methane",
+              "text": "ethane makes more of both products, as it uses more oxygen",
               "correct": false
             },
             {
-              "text": "hydrogen",
+              "text": "ethanol makes fewer water molecules, as it has only 5 hydrogen atoms",
               "correct": false
             },
             {
-              "text": "octane",
+              "text": "ethanol makes an extra water molecule from its OH group",
               "correct": false
             }
           ],
-          "explain": "Ethanol contains oxygen, so it is not a hydrocarbon, yet it burns to carbon dioxide and water only. Methane and octane are hydrocarbons, so they fit the conclusion. Hydrogen is not a hydrocarbon either, but it burns to water alone, with no carbon dioxide.",
+          "explain": "Both molecules have 2 carbon atoms, giving $\\ce{2CO2}$, and 6 hydrogen atoms (ethanol's 5 plus the 1 in OH), giving $\\ce{3H2O}$. Ethanol's own oxygen atom only means it takes less oxygen from the air: 3 molecules of $\\ce{O2}$, against $3\\tfrac{1}{2}$ for ethane. That extra oxygen ends up in the same products, so it doesn't make more of them. Counting only the 5 hydrogens written after the carbons gives $2\\tfrac{1}{2}$ water molecules for ethanol.",
           "verify": {
             "kind": "choice",
-            "truth": "ethanol"
+            "truth": "they make the same numbers of carbon dioxide and water molecules"
           }
         }
       ]
@@ -232,11 +232,11 @@
         },
         {
           "type": "text",
-          "text": "1. A fuel. It lights easily, and burning it transfers a lot of thermal energy. It is burnt in spirit burners and blended into petrol for cars. Ethanol made from crops counts as a biofuel, one of the energy resources in {{lesson:P1.6.3}}."
+          "text": "1. A fuel. It lights easily, and burning it transfers a lot of thermal energy. Lab spirit burners use it, and petrol for cars often has some mixed in. Ethanol made from crops counts as a biofuel, one of the energy resources in {{lesson:P1.6.3}}."
         },
         {
           "type": "text",
-          "text": "2. A [[solvent|solvent]]. A solvent dissolves a solute to make a [[solution|solution]]. Ethanol dissolves many substances that do not dissolve in water, such as oils, dyes and resins. So it carries the scent in aftershave, the dye in marker-pen ink and the flavour in vanilla extract."
+          "text": "2. A [[solvent|solvent]]. A solvent dissolves a solute to make a [[solution|solution]]. Ethanol dissolves many substances that do not dissolve in water, such as oils, many dyes and resins. So it carries the scent in aftershave, the dye in marker-pen ink and the flavour in vanilla extract."
         },
         {
           "type": "text",
@@ -342,12 +342,11 @@
   "mistakes": [
     "Choosing carbon monoxide and water as the products of complete combustion. Carbon monoxide forms only when oxygen is short; plenty of oxygen turns all the carbon into carbon dioxide.",
     "Writing hydrogen as a product of burning ethanol. Its hydrogen atoms end up in water molecules.",
-    "Calling ethanol a hydrocarbon. It contains oxygen as well, so it is an alcohol.",
-    "Giving the oxygen as $3\\tfrac{1}{2}$ $\\ce{O2}$ by ignoring the oxygen atom in ethanol. The balanced equation needs $\\ce{3O2}$."
+    "Calling ethanol a hydrocarbon. It contains oxygen as well, so it is an alcohol."
   ],
   "examTips": [
     "\"Describe\" the complete combustion of ethanol with three points: it reacts with oxygen, the products are carbon dioxide and water, and thermal energy is given out.",
     "\"State\" the two uses as separate words, fuel and solvent. If a reason is asked for, say what the ethanol does: it burns, or it dissolves something."
   ],
-  "readingMinutes": 10
+  "readingMinutes": 11
 }

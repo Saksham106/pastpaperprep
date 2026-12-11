@@ -182,7 +182,7 @@
             "F: decide upper or lower chamber, then swap the page's side for the heart's own side.",
             "L: ask which vessel runs over the outside of the heart, and what it supplies."
           ],
-          "answer": "F is in an upper chamber, so it is an atrium. The owner faces you, so the right of the page is the heart's left side. F is the left atrium. L lies on the outside of the heart and runs into the ventricle walls, so it is a coronary artery, which carries blood to the heart muscle.",
+          "answer": "F is in an upper chamber, so it is an atrium. The owner faces you, so the right of the page is the heart's left side. F is the left atrium. L lies on the outside of the heart and branches over the ventricle walls, so it is a coronary artery, which carries blood to the heart muscle.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -236,27 +236,27 @@
         },
         {
           "type": "check",
-          "id": "check-dye-vessel",
-          "prompt": "A nurse injects a harmless dye into a vessel in a patient's arm. Seconds later a scan shows it entering the right atrium, without passing through any capillaries. What type of vessel was it injected into?",
-          "hint": "Decide which way the blood in that vessel must be flowing.",
+          "id": "check-kidney-vessels",
+          "prompt": "Two vessels join a kidney. Vessel S brings blood into the kidney from the heart. Vessel T takes blood out of the kidney, back towards the heart. Which row names both vessels correctly, with the rule used?",
+          "hint": "Test each naming rule on the vessels of the lungs as well as on these two.",
           "options": [
             {
-              "text": "a vein",
+              "text": "S artery, T vein: named by the direction of flow, away from the heart or back to it",
               "correct": true
             },
             {
-              "text": "an artery",
+              "text": "S artery, T vein: named by the oxygen they carry, rich in S and poor in T",
               "correct": false
             },
             {
-              "text": "a capillary",
+              "text": "S vein, T artery: named by the direction of flow, into the kidney or out of it",
               "correct": false
             }
           ],
-          "explain": "The dye travelled towards the heart, so the vessel was a vein. Blood in an arm artery flows out towards the hand, so dye in one would reach the hand's capillaries first.",
+          "explain": "Vessels are named by the direction of flow relative to the heart: S carries blood away from it, so it is an artery, and T brings blood back, so it is a vein. The oxygen rule happens to fit here but fails at the lungs, where the artery carries deoxygenated blood. \"Into the kidney\" judges direction from the organ, not the heart.",
           "verify": {
             "kind": "choice",
-            "truth": "a vein"
+            "truth": "S artery, T vein: named by the direction of flow, away from the heart or back to it"
           }
         }
       ]
@@ -272,7 +272,7 @@
         },
         {
           "type": "text",
-          "text": "A valve is pushed open by blood moving forwards and shut by blood starting to flow back, whichever side has the higher [[pressure|pressure]]. Pressure is force per unit area, as {{lesson:P1.7}} shows."
+          "text": "Each valve is pushed open when the blood behind it is at a higher [[pressure|pressure]] than the blood in front, and pushed shut when the pressure in front is higher and blood starts to flow back. Pressure is force per unit area, as {{lesson:P1.7}} shows."
         },
         {
           "type": "text",
@@ -681,5 +681,5 @@
     "\"Discuss\" diet and exercise: give each change with its reason, then its limits.",
     "Extended: \"Explain\" a faster heart rate as a chain, from more muscle contraction through respiration to faster blood flow."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

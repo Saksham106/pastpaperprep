@@ -118,27 +118,27 @@
     },
     {
       "type": "check",
-      "id": "before-sprint-energy",
-      "prompt": "During a sprint, the muscle cells in a runner's legs release energy from glucose so they can contract. Which process releases this energy?",
-      "hint": "Ask whether the process happens inside cells or moves air in and out of the body.",
+      "id": "before-goat-co2",
+      "prompt": "A goat breathes out air that holds far more carbon dioxide than the air it breathed in. Where was this extra carbon dioxide made?",
+      "hint": "Trace the carbon dioxide back to the process that produces it.",
       "options": [
         {
-          "text": "respiration",
+          "text": "in its body cells, as they respire",
           "correct": true
         },
         {
-          "text": "breathing",
+          "text": "in its lungs, as it breathes",
           "correct": false
         },
         {
-          "text": "excretion",
+          "text": "in its blood, as it travels to the lungs",
           "correct": false
         }
       ],
-      "explain": "[[respiration|Respiration]] is the set of chemical reactions in cells that release energy. Breathing just ventilates the lungs, and [[excretion|excretion]] removes waste. Revise it in {{lesson:B1.1}}.",
+      "explain": "[[respiration|Respiration]], the reactions that release energy, goes on inside cells and makes the carbon dioxide. The blood only carries it to the lungs, and breathing only moves it out; getting rid of it is [[excretion|excretion]]. Revise it in {{lesson:B1.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "respiration"
+        "truth": "in its body cells, as they respire"
       }
     }
   ],
@@ -289,31 +289,27 @@
         },
         {
           "type": "check",
-          "id": "check-emphysema",
-          "prompt": "In emphysema, the thin walls between neighbouring alveoli break down, so many small alveoli merge into fewer, larger air spaces. Which feature of the gas exchange surface does this reduce most directly?",
-          "hint": "Picture the same volume of lung divided into a few big spaces instead of many small ones.",
+          "id": "check-clot-blood-supply",
+          "prompt": "A blood clot blocks the vessel that brings blood to one part of a patient's lung. The alveoli there still fill with fresh air at every breath. Why does almost no oxygen pass from these alveoli into the blood?",
+          "hint": "Go through the four features of the surface and find the one the clot takes away.",
           "options": [
             {
-              "text": "its surface area",
+              "text": "no blood flows past them to take up the oxygen",
               "correct": true
             },
             {
-              "text": "its thinness",
+              "text": "the air in them is not renewed, so its oxygen runs out",
               "correct": false
             },
             {
-              "text": "its blood supply",
-              "correct": false
-            },
-            {
-              "text": "its ventilation with air",
+              "text": "their walls are now too thick for oxygen to cross quickly",
               "correct": false
             }
           ],
-          "explain": "Many small sacs have far more wall in total than a few large spaces of the same volume, so the surface area falls. The remaining walls don't get thicker, and nothing is said about blood flow or breathing.",
+          "explain": "The clot removes the good blood supply: no fresh blood arrives to carry oxygen away, so no concentration gradient into the blood is kept up. The air is still renewed, so ventilation is fine, and nothing has thickened the walls.",
           "verify": {
             "kind": "choice",
-            "truth": "its surface area"
+            "truth": "no blood flows past them to take up the oxygen"
           }
         }
       ]
@@ -340,11 +336,15 @@
         },
         {
           "type": "text",
-          "text": "To test for carbon dioxide, bubble the gas through [[limewater|limewater]]. Limewater starts colourless and turns milky (cloudy white) with carbon dioxide. The more carbon dioxide that passes through, the sooner it turns."
+          "text": "To test for carbon dioxide, bubble the gas through [[limewater|limewater]]. Limewater starts colourless and turns milky (cloudy white) with carbon dioxide. When two samples of air are bubbled at the same rate through equal volumes of limewater, the one with more carbon dioxide turns it milky sooner."
         },
         {
           "type": "text",
           "text": "Chemistry uses the same limewater test to identify carbon dioxide gas in {{lesson:C12.5}}."
+        },
+        {
+          "type": "text",
+          "text": "Exam diagrams often join one mouthpiece to two flasks of limewater instead. Trace the air in each flask: it reaches the limewater only through the tube whose end sits below the surface. In one flask that dipping tube comes from the mouthpiece, so each breath out bubbles through it. In the other flask the dipping tube is open to the room, so each breath in pulls room air through that limewater on its way to your mouth. The first flask turns milky; the second stays colourless or changes far later."
         },
         {
           "type": "example",
@@ -585,17 +585,17 @@
         },
         {
           "type": "check",
-          "id": "check-swimmer-percent",
-          "prompt": "A swimmer's breathing rate is 14 breaths per minute at rest and 37 breaths per minute just after a 200 m race. Calculate how much her breathing rate rose, as a percentage of her resting rate, to 1 decimal place.",
-          "hint": "Work out the rise first, then divide by the value she started from.",
+          "id": "check-stepups-percent",
+          "prompt": "Mia counts her breaths for one minute at rest on three occasions: 13, 15 and 14. Straight after each of three 2-minute bouts of step-ups, with rests between, she counts 30, 32 and 31. Calculate the percentage increase in her mean breathing rate, to 1 decimal place.",
+          "hint": "Find each mean first, then divide the rise by the value she started from.",
           "answer": {
-            "value": 164.3,
+            "value": 121.4,
             "tolerance": 0
           },
-          "explain": "The rise is $37 - 14 = 23$, and $\\frac{23}{14} \\times 100 = 164.28\\ldots$, so $164.3\\%$. Dividing by 37, the value after the race, gives $62.2\\%$.",
+          "explain": "The means are $\\frac{13+15+14}{3} = 14$ at rest and $\\frac{30+32+31}{3} = 31$ after exercise. The rise is $31 - 14 = 17$, and $\\frac{17}{14} \\times 100 = 121.42\\ldots$, so $121.4\\%$. Dividing by 31 instead gives $54.8\\%$.",
           "verify": {
             "kind": "numeric",
-            "truth": "(37-14)/14*100",
+            "truth": "((30+32+31)/3-(13+15+14)/3)/((13+15+14)/3)*100",
             "dp": 1
           }
         },
@@ -666,7 +666,7 @@
               "correct": false
             }
           ],
-          "explain": "With less work, the muscles respire more slowly, so the blood's carbon dioxide falls back. The brain detects this and signals for slower, shallower breaths. Living cells never stop respiring, and the lungs don't detect the change.",
+          "explain": "With less work, the muscles respire more slowly, so the blood's carbon dioxide falls back. The brain detects this and signals for slower, shallower breaths. Living cells never stop respiring, and the lungs don't detect the change. The return takes minutes partly because extra oxygen is still needed to remove lactic acid ({{lesson:B12.1}}).",
           "verify": {
             "kind": "choice",
             "truth": "carbon dioxide in the blood falls, so the brain slows and shallows breathing"
@@ -688,7 +688,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Expired air holds less oxygen than inspired air, plus extra carbon dioxide and extra water vapour. Carbon dioxide turns limewater from colourless to milky; for equal volumes, expired air turns it milky sooner than inspired air."
+          "text": "Expired air holds less oxygen than inspired air, plus extra carbon dioxide and extra water vapour. Carbon dioxide turns limewater from colourless to milky; bubbled at the same rate through equal volumes of limewater, expired air turns it milky sooner than inspired air."
         },
         {
           "type": "fact",
@@ -733,5 +733,5 @@
     "\"Identify\" a part on a diagram with a ruled label line that ends on the part itself, not in the gap beside it.",
     "Extended: \"Explain\" faster, deeper breathing as a chain: more respiration, more carbon dioxide in the blood, the brain detects it, then rate and depth increase."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 28
 }

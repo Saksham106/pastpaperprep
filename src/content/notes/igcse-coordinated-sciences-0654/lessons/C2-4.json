@@ -173,27 +173,27 @@
         },
         {
           "type": "check",
-          "id": "check-ion-back-to-element",
-          "prompt": "A particle has the electronic configuration 2,8 and a charge of $2-$. Which element's atom formed it? Proton numbers: oxygen 8, neon 10, magnesium 12.",
-          "hint": "Count the electrons, then use the sign of the charge to decide whether there are more or fewer protons.",
+          "id": "check-same-config-ions",
+          "prompt": "A sodium ion, $\\ce{Na+}$, and a fluoride ion, $\\ce{F-}$, have the same electronic configuration. Proton numbers: sodium 11, fluorine 9. Which statement about the two ions is correct?",
+          "hint": "Work out each ion's electrons from its proton number and its charge, then ask what forming an ion can change.",
           "options": [
             {
-              "text": "oxygen",
+              "text": "they have equal numbers of electrons but unequal numbers of protons",
               "correct": true
             },
             {
-              "text": "magnesium",
+              "text": "they have equal numbers of protons but unequal numbers of electrons",
               "correct": false
             },
             {
-              "text": "neon",
+              "text": "they have equal numbers of protons and equal numbers of electrons",
               "correct": false
             }
           ],
-          "explain": "The particle has 10 electrons. A $2-$ charge means 2 more electrons than protons, so it has $10 - 2 = 8$ protons: oxygen. Magnesium comes from adding the 2 instead; $\\ce{Mg^2+}$ is also 2,8, but positive. Neon is the atom whose configuration the ion matches.",
+          "explain": "The sodium ion lost 1 electron, $11 - 1 = 10$, and the fluoride ion gained 1, $9 + 1 = 10$: both are 2,8. Forming an ion moves only electrons, so the protons stay at 11 and 9. That is why the ions belong to two elements and carry opposite charges, even though their shells look the same.",
           "verify": {
             "kind": "choice",
-            "truth": "oxygen"
+            "truth": "they have equal numbers of electrons but unequal numbers of protons"
           }
         },
         {
@@ -619,7 +619,7 @@
         {
           "type": "check",
           "id": "check-molten-carriers",
-          "prompt": "Molten calcium bromide conducts electricity in an electrolysis cell. Which particles carry the charge through the liquid?",
+          "prompt": "Molten magnesium chloride conducts electricity in an electrolysis cell. Which particles carry the charge through the liquid?",
           "hint": "Think about which charged particles the compound is made of, and which of them are now free.",
           "options": [
             {
@@ -635,7 +635,7 @@
               "correct": false
             }
           ],
-          "explain": "Calcium bromide is made of $\\ce{Ca^2+}$ and $\\ce{Br-}$ ions; melting frees them to move and carry charge. Free electrons carry the current in a metal, not in a molten ionic compound. An ionic compound has no molecules.",
+          "explain": "Magnesium chloride is made of $\\ce{Mg^2+}$ and $\\ce{Cl-}$ ions; melting frees them to move and carry charge. Free electrons carry the current in a metal, not in a molten ionic compound. An ionic compound has no molecules.",
           "level": "Extended",
           "verify": {
             "kind": "choice",
@@ -713,5 +713,5 @@
     "To \"Describe\" the conductivity of an ionic compound, give both halves: it does not conduct as a solid, and it does conduct when molten or aqueous.",
     "Extended: to \"Explain\" a high melting point, link three ideas: a giant lattice of ions, strong electrostatic attractions between oppositely charged ions, and a lot of energy to overcome them."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 28
 }

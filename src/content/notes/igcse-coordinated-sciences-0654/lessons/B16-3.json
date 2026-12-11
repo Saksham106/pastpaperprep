@@ -167,20 +167,20 @@
         },
         {
           "type": "example",
-          "id": "ex-guinea-pig-coats",
-          "question": "In guinea pigs, the allele for a rough coat, $R$, is dominant to the allele for a smooth coat, $r$. Explain why two guinea pigs with different genotypes can both have rough coats, while every smooth-coated guinea pig has the same genotype. [4]",
+          "id": "ex-rabbit-rex-fur",
+          "question": "In rabbits, the allele for normal fur, $F$, is dominant to the allele for short, velvety rex fur, $f$. Explain why two rabbits with different genotypes can both have normal fur, while every rex rabbit has the same genotype. [4]",
           "steps": [
-            "List the possible genotypes: $RR$, $Rr$ and $rr$.",
-            "Apply the dominant rule: any genotype containing $R$ gives a rough coat.",
-            "Apply the recessive rule: only the genotype with no $R$ at all gives a smooth coat."
+            "List the possible genotypes: $FF$, $Ff$ and $ff$.",
+            "Apply the dominant rule: any genotype containing $F$ gives normal fur.",
+            "Apply the recessive rule: only the genotype with no $F$ at all gives rex fur."
           ],
-          "answer": "Guinea pigs with genotypes $RR$ and $Rr$ both have a rough coat. This is because $R$ is dominant, so it is expressed if even one copy is present. In $Rr$ the smooth allele is carried but not expressed. The smooth allele is recessive, so a smooth coat needs a genotype without any $R$. Every smooth guinea pig therefore has two smooth alleles, $rr$.",
+          "answer": "Rabbits with genotypes $FF$ and $Ff$ both have normal fur. This is because $F$ is dominant, so it is expressed if even one copy is present. In $Ff$ the rex allele is carried but not expressed. The rex allele is recessive, so rex fur needs a genotype without any $F$. Every rex rabbit therefore has two rex alleles, $ff$.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "RR and Rr both rough as R is dominant and expressed with one copy; r carried but not expressed in Rr; smooth only when no R, so always rr",
+            "truth": "FF and Ff both normal as F is dominant and expressed with one copy; f carried but not expressed in Ff; rex only when no F, so always ff",
             "requires": [
-              "both have a rough coat",
+              "both have normal fur",
               "dominant",
               [
                 "even one copy",
@@ -198,8 +198,8 @@
             ],
             "forbids": [
               "blend",
-              "half rough",
-              "smooth is dominant"
+              "half rex",
+              "rex is dominant"
             ]
           }
         },
@@ -209,27 +209,31 @@
         },
         {
           "type": "check",
-          "id": "check-beetle-green",
-          "prompt": "In a species of leaf beetle, the allele for green wing cases, $G$, is dominant to the allele for brown wing cases, $g$. Which genotypes give a beetle with green wing cases?",
-          "hint": "Write out all three possible genotypes and test each one against the meaning of dominant.",
+          "id": "check-beetle-gametes",
+          "prompt": "In a species of leaf beetle, the allele for green wing cases, $G$, is dominant to the allele for brown wing cases, $g$. A beetle has the genotype $Gg$. Which describes the beetle and its gametes?",
+          "hint": "Decide which allele shows in the phenotype, then how many alleles of the gene go into one gamete.",
           "options": [
             {
-              "text": "GG and Gg",
+              "text": "green wing cases; each gamete carries G or g",
               "correct": true
             },
             {
-              "text": "GG only",
+              "text": "green wing cases; each gamete carries Gg",
               "correct": false
             },
             {
-              "text": "Gg and gg",
+              "text": "brown wing cases; each gamete carries G or g",
+              "correct": false
+            },
+            {
+              "text": "green-brown wing cases; each gamete carries G or g",
               "correct": false
             }
           ],
-          "explain": "One $G$ is enough for green, so $GG$ and $Gg$ are both green; only $gg$ is brown. \"GG only\" comes from thinking a dominant allele needs two copies to show. \"Gg and gg\" lists the genotypes that carry the brown allele, not the ones that look green.",
+          "explain": "One $G$ is enough to show, so a $Gg$ beetle has green wing cases, with $g$ carried but hidden. A gamete gets just one allele of the gene, $G$ or $g$, so \"carries Gg\" copies the whole genotype into the gamete. Brown wing cases need $gg$, and the two alleles don't blend into an in-between colour.",
           "verify": {
             "kind": "choice",
-            "truth": "GG and Gg"
+            "truth": "green wing cases; each gamete carries G or g"
           }
         },
         {
@@ -401,7 +405,7 @@
         },
         {
           "type": "mistake",
-          "text": "Expecting four calves from this cross to include exactly one red calf. Every fertilisation is a fresh chance, so a small family can be far from 3 : 1; the ratio appears only across large numbers."
+          "text": "Expecting four calves from a $Bb \\times Bb$ cross (black dominant to red) to include exactly one red calf. Every fertilisation is a fresh chance, so a small family can be far from 3 : 1; the ratio appears only across large numbers."
         },
         {
           "type": "check",
@@ -488,9 +492,9 @@
         },
         {
           "type": "check",
-          "id": "check-pea-pod-ratio",
-          "prompt": "In pea plants, the allele for green pods, $G$, is dominant to the allele for yellow pods, $g$. Two green-podded plants are crossed, and a few of their offspring have yellow pods. What ratio of green-podded to yellow-podded offspring is expected?",
-          "hint": "Use the yellow-podded offspring to fix both parents' genotypes, then draw the square.",
+          "id": "check-mink-fur-ratio",
+          "prompt": "In mink, the allele for dark brown fur, $D$, is dominant to the allele for pale platinum fur, $d$. A dark brown mink is mated with a platinum mink. Two of their dark brown offspring are then mated with each other. What ratio of dark brown to platinum young is expected from this second mating?",
+          "hint": "Fix the genotype of the dark brown offspring first, then draw the square for the second mating.",
           "options": [
             {
               "text": "$3 : 1$",
@@ -505,7 +509,7 @@
               "correct": false
             }
           ],
-          "explain": "A yellow-podded plant is $gg$, with a $g$ from each parent, so both green parents are $Gg$. $Gg \\times Gg$ gives three boxes with $G$ to one $gg$: 3 : 1. The answer 1 : 1 belongs to $Gg \\times gg$, which needs a yellow parent; 1 : 3 is the right numbers in the wrong order.",
+          "explain": "The platinum parent is $dd$, so every offspring of the first mating received a $d$; a dark brown one must therefore be $Dd$. $Dd \\times Dd$ gives three boxes with $D$ to one $dd$: 3 : 1. The answer 1 : 1 belongs to $Dd \\times dd$, a dark brown offspring mated back with a platinum mink; 1 : 3 is the right numbers in the wrong order.",
           "verify": {
             "kind": "ratio",
             "truth": "[1 + 2, 1]"

@@ -6,7 +6,7 @@
   "title": "Particle model",
   "level": "Core",
   "topic": 33,
-  "summary": "Every solid, liquid and gas is built from tiny [[particle|particles]] that never stop moving. Their pattern, their spacing and their movement explain each state, and their speed goes up with [[temperature|temperature]]; specks of smoke wandering at random under a microscope are the evidence. Extended students also explain that wandering, called [[brownian-motion|Brownian motion]], and treat [[gas-pressure|gas pressure]] as the force per square metre from particles hitting a surface.",
+  "summary": "Every solid, liquid and gas is built from tiny [[particle|particles]] that never stop moving. Their pattern, their spacing and their movement explain each state, and their speed goes up with [[temperature|temperature]]; specks of smoke wandering at random under a microscope are the evidence. Extended students also explain that wandering, called [[brownian-motion|Brownian motion]], and treat [[gas-pressure|gas pressure]] as the force on each unit area from particles hitting a surface.",
   "goals": [
     {
       "text": "Describe the pattern, spacing and movement of the particles in each state, and sketch a simple particle diagram for a solid, a liquid and a gas.",
@@ -41,7 +41,7 @@
       "level": "Extended"
     },
     {
-      "text": "Explain gas pressure as the force per square metre from particles hitting a surface.",
+      "text": "Describe how particles hitting a surface create gas pressure, a force on each unit area.",
       "bullets": [
         "P2.1.2-6"
       ],
@@ -161,34 +161,38 @@
         },
         {
           "type": "example",
-          "id": "ex-mirror-condenses",
-          "question": "In a steamy bathroom, water vapour in the air turns into droplets on a cold mirror. Describe how the separation, arrangement and motion of the water particles change.",
+          "id": "ex-copper-methane",
+          "question": "A copper pipe carries methane gas into a house. Compare the particles of the copper in the pipe wall with the particles of the methane inside, under the headings separation, arrangement and motion.",
           "steps": [
-            "Write the gas and liquid descriptions under each heading: separation, arrangement, motion.",
-            "Compare them heading by heading, naming both states in every point."
+            "Write the solid description and the gas description under each heading.",
+            "Give both substances in every point, so that each point is a comparison."
           ],
-          "answer": "Separation: the particles go from far apart in the vapour to close together, almost touching, in the droplets. Arrangement: there is no pattern in either state; it is random in the vapour and irregular in the droplets. Motion: instead of moving fast in all directions, the particles now slide around and past each other.",
+          "answer": "Separation: the copper particles touch their neighbours, but the methane particles are far apart, with large gaps between them. Arrangement: the copper particles sit in a regular, repeating pattern, but the methane particles are arranged randomly. Motion: each copper particle vibrates about a fixed position, but the methane particles move fast in all directions.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "far apart to close together; no pattern in either state; fast in all directions to sliding past each other",
+            "truth": "copper touching, methane far apart; copper regular pattern, methane random; copper vibrates about fixed positions, methane moves fast in all directions",
             "requires": [
+              "touch",
               "far apart",
-              "close together",
+              "regular",
               [
-                "no pattern",
-                "irregular"
+                "randomly",
+                "random"
               ],
-              "fast in all directions",
               [
-                "past each other",
-                "around each other"
+                "vibrates",
+                "vibrate"
+              ],
+              [
+                "all directions",
+                "every direction"
               ]
             ],
             "forbids": [
-              "vibrate about fixed positions",
-              "particles get smaller",
-              "particles shrink"
+              "particles are bigger",
+              "copper particles do not move",
+              "copper particles are still"
             ]
           }
         },
@@ -248,27 +252,31 @@
         },
         {
           "type": "check",
-          "id": "check-model-settles",
-          "prompt": "An animation of one substance starts with its particles touching in an irregular jumble and sliding past one another. As it plays, the particles settle into a regular pattern, each only vibrating about a fixed position. Which change of state does the animation show?",
-          "hint": "Name the state at the start and at the end from the particles' arrangement and motion, then name the change.",
+          "id": "check-nitrogen-balloon",
+          "prompt": "A few drops of liquid nitrogen are sealed inside a flat, empty balloon. As the nitrogen boils, the balloon swells to hundreds of times the volume of the drops. Which explains the swelling?",
+          "hint": "Name the state before and after, then compare their particle descriptions heading by heading.",
           "options": [
             {
-              "text": "freezing",
+              "text": "the nitrogen particles end up far apart, with large gaps",
               "correct": true
             },
             {
-              "text": "melting",
+              "text": "each nitrogen particle becomes much larger as it warms",
               "correct": false
             },
             {
-              "text": "condensation",
+              "text": "boiling turns each drop into many more nitrogen particles",
+              "correct": false
+            },
+            {
+              "text": "the nitrogen particles vibrate harder about fixed positions",
               "correct": false
             }
           ],
-          "explain": "Touching, irregular, sliding particles are a liquid; a regular pattern with vibration about fixed positions is a solid. Liquid to solid is freezing. Melting is the same change read backwards, from solid to liquid. Condensation also ends with particles closer together, but it starts from a gas, whose particles are far apart.",
+          "explain": "In the liquid the particles touch or nearly touch; in the gas they are far apart, with large empty gaps, so the same particles fill far more space. Particles never change size, boiling makes no new particles (the mass doesn't change), and vibrating about fixed positions describes a solid.",
           "verify": {
             "kind": "choice",
-            "truth": "freezing"
+            "truth": "the nitrogen particles end up far apart, with large gaps"
           }
         },
         {
@@ -296,10 +304,10 @@
           "id": "check-paraffin-volume",
           "level": "Extended",
           "prompt": "Liquid paraffin can be poured into a bottle of any shape, yet its volume stays the same. What keeps its volume fixed?",
-          "hint": "Separate what lets it flow from what holds it together.",
+          "hint": "Ask what lets it flow, then what stops its volume changing.",
           "options": [
             {
-              "text": "strong forces between closely packed particles",
+              "text": "forces holding close-packed particles together",
               "correct": true
             },
             {
@@ -315,10 +323,10 @@
               "correct": false
             }
           ],
-          "explain": "A liquid's particles are close together and strong attractive forces keep them that way, so the volume can't grow or shrink. Particles locked in place would stop it flowing, which is a solid. Weak forces and wide gaps describe a gas, which spreads out to fill its container.",
+          "explain": "A liquid's particles are close together, and the attractive forces between them hold them together, so the volume can't grow or shrink. Particles locked in place would stop it flowing, which is a solid. Weak forces and wide gaps describe a gas, which spreads out to fill its container.",
           "verify": {
             "kind": "choice",
-            "truth": "strong forces between closely packed particles"
+            "truth": "forces holding close-packed particles together"
           }
         }
       ]

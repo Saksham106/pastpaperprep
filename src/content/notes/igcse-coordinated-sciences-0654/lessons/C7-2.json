@@ -84,27 +84,27 @@
     },
     {
       "type": "check",
-      "id": "before-litmus-methyl-orange",
-      "prompt": "A solution turns red litmus paper blue. What colour will methyl orange turn in the same solution?",
-      "hint": "Decide whether the solution is acidic or alkaline first, then recall methyl orange's two colours.",
+      "id": "before-ui-orange-litmus",
+      "prompt": "Universal indicator turns orange in a solution. What happens to a piece of red litmus paper dipped into the same solution?",
+      "hint": "Use the indicator colour to place the solution on one side of pH 7, then recall what that side does to each colour of litmus paper.",
       "options": [
         {
-          "text": "yellow",
+          "text": "it stays red",
           "correct": true
         },
         {
-          "text": "red",
+          "text": "it changes to blue",
           "correct": false
         },
         {
-          "text": "blue",
+          "text": "it turns orange",
           "correct": false
         }
       ],
-      "explain": "Red litmus turning blue shows an alkali. Methyl orange is yellow in alkalis and red in acids. Blue is litmus's colour in an alkali, not methyl orange's. Revise it in {{lesson:C7.1}}.",
+      "explain": "Orange universal indicator means a pH of about 3–4, so the solution is acidic. An acid turns blue litmus red, but red litmus is already red, so it doesn't change. Changing to blue is what an alkali does, and orange is universal indicator's colour, not litmus's. Revise it in {{lesson:C7.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "yellow"
+        "truth": "it stays red"
       }
     }
   ],
@@ -146,7 +146,7 @@
         {
           "type": "definition",
           "term": "acidic oxide",
-          "statement": "An oxide that reacts with bases, forming a salt; if the base is an alkali, the products are a salt and water.",
+          "statement": "An oxide that reacts with bases, forming a salt; if the base is a hydroxide, such as an alkali, the products are a salt and water.",
           "plain": "Towards bases, it acts as an acid."
         },
         {
@@ -254,27 +254,31 @@
         },
         {
           "type": "check",
-          "id": "check-breath-indicator",
-          "prompt": "This links to {{lesson:B11.1}}. A student pumps room air (inspired air) through a tube of water with universal indicator, and breathes out (expired air) through an identical tube at the same rate. After one minute, only the expired-air tube has turned from green to yellow. Which difference between the two kinds of air explains this?",
-          "hint": "Turn the colour change into a pH first, then ask which gas could cause it.",
+          "id": "check-limewater-reaction",
+          "prompt": "Limewater is aqueous calcium hydroxide. When carbon dioxide is bubbled through it, a white solid, calcium carbonate, forms along with water, so the limewater turns milky. What type of reaction is this?",
+          "hint": "Classify each reactant first: the gas from the type of element it contains, and calcium hydroxide from what it gives in water.",
           "options": [
             {
-              "text": "expired air holds more carbon dioxide",
+              "text": "an acidic oxide reacting with an alkali",
               "correct": true
             },
             {
-              "text": "expired air holds more water vapour",
+              "text": "a basic oxide reacting with an acid",
               "correct": false
             },
             {
-              "text": "expired air holds less oxygen",
+              "text": "an acid reacting with a carbonate",
+              "correct": false
+            },
+            {
+              "text": "a neutral oxide dissolving in water",
               "correct": false
             }
           ],
-          "explain": "Yellow means the water has become acidic. Carbon dioxide is the oxide of a non-metal, which makes it acidic, so as it dissolves the pH falls. Expired air does hold more water vapour, the tempting choice, but water is neutral and can't lower the pH. Having less oxygen can't make a solution acidic either.",
+          "explain": "Carbon dioxide is the oxide of a non-metal, which makes it acidic, and calcium hydroxide dissolves a little to give an alkali; they form a salt, calcium carbonate, and water. \"An acid reacting with a carbonate\" is the tempting slip: that reaction makes carbon dioxide, but here the carbonate is a product. Calling carbon dioxide basic swaps the two types, and a neutral oxide such as carbon monoxide wouldn't react. This is why limewater detects carbon dioxide ({{lesson:C12.5}}).",
           "verify": {
             "kind": "choice",
-            "truth": "expired air holds more carbon dioxide"
+            "truth": "an acidic oxide reacting with an alkali"
           }
         }
       ]
@@ -306,37 +310,34 @@
         },
         {
           "type": "example",
-          "id": "ex-pond-oxides",
-          "question": "The water in a fish pond has become acidic, at pH 5.5. Two white powders are available: magnesium oxide and phosphorus(V) oxide. Explain which powder would bring the pH back towards 7, and what the other powder would do, using the type of element in each oxide.",
+          "id": "ex-sea-and-lake",
+          "question": "Seawater is slightly alkaline. It absorbs carbon dioxide from the air, and as the amount of carbon dioxide in the air has risen, the pH of the oceans has slowly fallen. (a) Explain this fall in pH, using the type of element in carbon dioxide. (b) Dust from a cement works contains calcium oxide, and some of it settles on a nearby lake. Predict how the dust changes the pH of the lake water, and explain your prediction.",
           "steps": [
-            "Classify each element first. Magnesium is a metal in Group II; phosphorus is a non-metal in Group V.",
-            "That makes magnesium oxide basic and phosphorus(V) oxide acidic.",
-            "A base neutralises acid. Magnesium oxide reacts with the acid in the water to form a salt and water, so the pH rises towards 7.",
-            "Phosphorus(V) oxide dissolves in water to give an acidic solution, so it would add more acid and the pH would fall."
+            "(a) Classify the element first: carbon is a non-metal, which makes its dioxide an acidic oxide.",
+            "An acidic oxide that dissolves gives an acidic solution, so the more carbon dioxide dissolves, the lower the pH.",
+            "(b) Calcium is a metal, which makes its oxide basic. With water it gives calcium hydroxide, an alkali, which raises the pH."
           ],
-          "answer": "Magnesium oxide would bring the pH back towards 7. Magnesium is a metal, which makes its oxide basic. It reacts with the acid in the pond, forming a salt and water, so the water becomes less acidic and its pH rises. Phosphorus is a non-metal, which makes phosphorus(V) oxide an acidic oxide. It dissolves to form an acidic solution, so it would make the pond more acidic and the pH would fall below 5.5.",
+          "answer": "(a) Carbon dioxide is the oxide of a non-metal, carbon, which makes it an acidic oxide. When it dissolves in seawater it gives an acidic solution, so the more carbon dioxide the sea absorbs, the lower its pH becomes and the less alkaline the water is. (b) The pH of the lake water rises. Calcium oxide is the oxide of a metal, calcium, which makes it a basic oxide. It reacts with the water to form calcium hydroxide, which dissolves a little to give an alkaline solution, so the lake water becomes more alkaline.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "magnesium metal so MgO basic, neutralises the acid (salt and water), pH rises towards 7; phosphorus non-metal so phosphorus(V) oxide acidic, dissolves to give acid, pH falls",
+            "truth": "carbon non-metal so CO2 acidic oxide, dissolves to acidic solution, pH falls; calcium metal so CaO basic oxide, forms calcium hydroxide, alkaline, pH of lake rises",
             "requires": [
-              "magnesium oxide would bring the pH back towards 7",
-              "magnesium is a metal",
-              "makes its oxide basic",
-              "salt and water",
-              "phosphorus is a non-metal",
-              "phosphorus(V) oxide an acidic oxide",
-              [
-                "more acidic",
-                "pH would fall"
-              ]
+              "oxide of a non-metal",
+              "an acidic oxide",
+              "acidic solution",
+              "lower its pH",
+              "pH of the lake water rises",
+              "oxide of a metal",
+              "a basic oxide",
+              "alkaline solution"
             ],
             "forbids": [
-              "phosphorus(V) oxide would bring the pH",
-              "magnesium oxide is an acidic oxide",
-              "phosphorus(V) oxide is a basic oxide",
-              "magnesium is a non-metal",
-              "pH would rise above 7"
+              "carbon dioxide is a basic oxide",
+              "calcium oxide is an acidic oxide",
+              "pH of the lake water falls",
+              "carbon is a metal",
+              "calcium is a non-metal"
             ]
           }
         },
@@ -491,22 +492,22 @@
           "hint": "Name the type of oxide first, then recall how oxides change across a period.",
           "options": [
             {
-              "text": "between the metals on the left and the non-metals on the right",
+              "text": "in the middle, among the metals closest to the non-metals",
               "correct": true
             },
             {
-              "text": "at the far left, with the most reactive metals",
+              "text": "at the far left, among the most reactive metals",
               "correct": false
             },
             {
-              "text": "on the right, among the non-metals",
+              "text": "on the right, among the non-metals of Groups V to VII",
               "correct": false
             }
           ],
           "explain": "Reacting with an acid and with an alkali makes the oxide amphoteric. Across a period the oxides change from basic to acidic, and the amphoteric ones, such as aluminium oxide in Period 3, sit where the metals give way to the non-metals. An element at the far left, such as sodium, forms a basic oxide that reacts only with acids. A non-metal on the right forms an acidic oxide that reacts only with alkalis.",
           "verify": {
             "kind": "choice",
-            "truth": "between the metals on the left and the non-metals on the right"
+            "truth": "in the middle, among the metals closest to the non-metals"
           }
         }
       ]
@@ -525,7 +526,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "An acidic oxide reacts with a base, forming a salt (plus water if the base is an alkali). Non-metal oxides are usually acidic: sulfur dioxide, $\\ce{SO2}$, and carbon dioxide, $\\ce{CO2}$, are examples. Carbon monoxide is neither acidic nor basic."
+          "text": "An acidic oxide reacts with a base, forming a salt (plus water if the base is a hydroxide). Non-metal oxides are usually acidic: sulfur dioxide, $\\ce{SO2}$, and carbon dioxide, $\\ce{CO2}$, are examples. Carbon monoxide is neither acidic nor basic."
         },
         {
           "type": "fact",
@@ -551,7 +552,7 @@
   ],
   "mistakes": [
     "Picking an acidic oxide because \"oxide\" sounds acidic. Check the element first: a metal oxide such as potassium oxide is basic, and acidic oxides come from non-metals on the right of the Periodic Table.",
-    "Giving hydrogen among the products of an oxide and an acid. Hydrogen needs a metal; with an oxide, the products are a salt and water.",
+    "Giving hydrogen among the products of an oxide and an acid. An acid gives hydrogen only with the metal itself; with an oxide, the products are a salt and water.",
     "Treating carbon monoxide as acidic because carbon is a non-metal. Carbon monoxide is neutral towards acids and bases; carbon dioxide is carbon's acidic oxide.",
     "Extended: classing zinc oxide or aluminium oxide as basic just because they are metal oxides. Both also react with alkalis, which makes them amphoteric."
   ],

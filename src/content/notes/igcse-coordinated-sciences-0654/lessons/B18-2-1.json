@@ -101,8 +101,8 @@
     },
     {
       "type": "check",
-      "id": "before-heron-energy",
-      "prompt": "A heron gains energy from the fish it eats. Where does almost all of that energy end up in the long run?",
+      "id": "before-pelican-energy",
+      "prompt": "A pelican gains energy from the fish it eats. Where does almost all of that energy end up in the long run?",
       "hint": "Ask whether energy goes round in a cycle or passes through living things and out.",
       "options": [
         {
@@ -110,11 +110,11 @@
           "correct": true
         },
         {
-          "text": "back in the river plants, to be used again",
+          "text": "back in the water plants, to be used again",
           "correct": false
         },
         {
-          "text": "nowhere, as it is destroyed when the heron dies",
+          "text": "nowhere, as it is destroyed when the pelican dies",
           "correct": false
         }
       ],
@@ -170,15 +170,15 @@
         },
         {
           "type": "text",
-          "text": "1. Pick out the producer, the only organism that makes its own food, and write it on the left."
+          "text": "1. Find the organism that photosynthesises. It is the producer, and it goes at the left-hand end."
         },
         {
           "type": "text",
-          "text": "2. Find what feeds on it and write that next. Repeat until you reach an organism that nothing in the description eats."
+          "text": "2. Look for its eater and write that to the right, then the eater's eater. Stop when no organism in the description feeds on the last one."
         },
         {
           "type": "text",
-          "text": "3. Draw each arrow from the food towards its eater."
+          "text": "3. Join each pair with an arrow whose head touches the eater."
         },
         {
           "type": "example",
@@ -210,31 +210,31 @@
         },
         {
           "type": "check",
-          "id": "check-garden-energy",
-          "prompt": "A garden has the food chain clover → snails → song thrushes → sparrowhawks. Which statement about energy in this chain is correct?",
-          "hint": "Read each arrow as \"is eaten by\", and remember which organism captures light.",
+          "id": "check-hedgerow-energy",
+          "prompt": "A hedgerow has the food chain hawthorn → leaf beetles → wrens → stoats. Which statement about energy in this chain is correct?",
+          "hint": "Read each arrow as \"is eaten by\", then check both the direction and the form of energy in each statement.",
           "options": [
             {
-              "text": "Energy passes from the snails to the song thrushes.",
+              "text": "Energy passes from the leaf beetles to the wrens.",
               "correct": true
             },
             {
-              "text": "Energy passes from the song thrushes to the snails.",
+              "text": "Energy passes from the wrens to the leaf beetles.",
               "correct": false
             },
             {
-              "text": "Energy passes from the Sun straight to the snails.",
+              "text": "Energy passes from the Sun straight to the leaf beetles.",
               "correct": false
             },
             {
-              "text": "Energy passes from the sparrowhawks back to the clover.",
+              "text": "Energy passes from the wrens to the stoats as heat.",
               "correct": false
             }
           ],
-          "explain": "Song thrushes eat snails, so energy in a snail's body passes to the thrush. Thrushes to snails reads the arrow as \"eats\", the wrong way round. Snails can't use light; their energy comes from the clover. Energy never flows back down a chain to the producer.",
+          "explain": "Wrens eat leaf beetles, so energy in a beetle's body passes to the wren. Wrens to beetles reads the arrow as \"eats\", the wrong way round. Leaf beetles can't use light; their energy comes from the hawthorn. Wrens do pass energy to stoats, but as chemical energy in their bodies, not as heat.",
           "verify": {
             "kind": "choice",
-            "truth": "Energy passes from the snails to the song thrushes."
+            "truth": "Energy passes from the leaf beetles to the wrens."
           }
         }
       ]
@@ -312,27 +312,31 @@
         },
         {
           "type": "check",
-          "id": "check-mould-role",
-          "prompt": "A grey mould spreads over a slice of bread left in a damp cupboard, slowly digesting it. Which term describes the mould?",
-          "hint": "Ask where the mould's energy comes from, and whether that material is alive.",
+          "id": "check-log-decomposer",
+          "prompt": "Four organisms live on or around a dead oak trunk lying in a wood. Which one is a decomposer?",
+          "hint": "For each organism, ask where its energy comes from and whether that material is alive.",
           "options": [
             {
-              "text": "decomposer",
+              "text": "a fungus that digests the dead wood and absorbs the products",
               "correct": true
             },
             {
-              "text": "producer",
+              "text": "a moss that grows on the dead wood and photosynthesises",
               "correct": false
             },
             {
-              "text": "herbivore",
+              "text": "a woodpecker that pecks beetle larvae out of the dead wood",
+              "correct": false
+            },
+            {
+              "text": "a deer that eats ivy leaves growing over the dead trunk",
               "correct": false
             }
           ],
-          "explain": "Bread is dead organic material, and the mould takes its energy from it, so the mould is a decomposer. It grows like a plant but doesn't photosynthesise, so it isn't a producer. A herbivore is an animal eating plants; the mould is a fungus feeding on dead plant material.",
+          "explain": "The fungus takes its energy from dead organic material, the wood, so it is a decomposer. Choosing the moss judges it by where it grows: it photosynthesises, so it is a producer. The woodpecker eats living larvae, so it is a carnivore, and the deer eating living ivy is a herbivore.",
           "verify": {
             "kind": "choice",
-            "truth": "decomposer"
+            "truth": "a fungus that digests the dead wood and absorbs the products"
           }
         },
         {
@@ -388,7 +392,7 @@
         },
         {
           "type": "text",
-          "text": "To read a [[food-web|food web]], follow one route at a time. Start at a producer and trace the arrows up to an animal with no arrow leaving it. Each route you trace is a food chain."
+          "text": "A [[food-web|food web]] is easier to read one thread at a time. Put a finger on a producer and follow the arrows, taking one branch at each fork, until no arrow leads on. That thread is one food chain; go back and take another branch for the next."
         },
         {
           "type": "text",
@@ -494,7 +498,7 @@
         },
         {
           "type": "text",
-          "text": "A web lets one animal eat foods from different levels, so it can feed at two or more trophic levels. Find its level in each chain separately."
+          "text": "Webs break the one-level-per-animal idea. When an animal's foods sit at different levels, number it once for each chain it appears in, and expect more than one answer."
         },
         {
           "type": "example",
@@ -740,9 +744,9 @@
     }
   ],
   "mistakes": [
-    "Pointing arrows from an animal to what it eats. Turn them round: each arrow leaves the food and ends at its eater, the way the energy moves.",
+    "Drawing the arrowhead on the food, as if the arrow meant \"eats\". The head belongs on the eater, because the arrow shows energy moving into it.",
     "Starting a food chain with the Sun. The Sun is not an organism; the chain starts at the producer that captures its light.",
-    "Calling a fungus or a bacterium a producer because it grows on soil, wood or bread. Producers photosynthesise; organisms feeding on dead or waste material are decomposers.",
+    "Judging an organism's role by where it grows. A mould on bread or a mushroom in a lawn can't photosynthesise; it feeds on dead organic material, so it is a decomposer, not a producer.",
     "Calling an animal a herbivore because its food eats plants. Judge each animal by what it eats itself: if that food is an animal, it is a carnivore.",
     "Extended: Putting a tertiary consumer at the third trophic level. The producer is level 1, so a tertiary consumer is at level 4.",
     "Writing only about the species that was removed. A food-web question wants the knock-on effects: name each organism that changes, whether it rises or falls, and the feeding link that causes it."

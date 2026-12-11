@@ -46,27 +46,27 @@
   "before": [
     {
       "type": "check",
-      "id": "before-steering-wheel",
-      "prompt": "A driver pushes up on the left side of a steering wheel's rim and pulls down equally hard on the right side. What happens to the wheel, as the driver sees it?",
-      "hint": "Find the moment of each force about the centre of the wheel, and its sense.",
+      "id": "before-valve-key",
+      "prompt": "A plumber grips both ends of a T-shaped valve key and looks down on it from above. She pushes the right-hand end away from her and pulls the left-hand end towards her, equally hard. Which way does the key turn, as she sees it?",
+      "hint": "Find the moment of each force about the centre of the key, and its sense.",
       "options": [
         {
-          "text": "it turns clockwise",
+          "text": "anticlockwise",
           "correct": true
         },
         {
-          "text": "it stays still, as the forces are equal and opposite",
+          "text": "it does not turn, as the forces are equal and opposite",
           "correct": false
         },
         {
-          "text": "it turns anticlockwise",
+          "text": "clockwise",
           "correct": false
         }
       ],
-      "explain": "Both forces have a clockwise moment about the centre, so the moments add. Equal and opposite forces cancel each other's turning only when they act along the same line. Revise it in {{lesson:P1.5.2}}.",
+      "explain": "Both forces have an anticlockwise moment about the centre, so the moments add. Equal and opposite forces cancel each other's turning only when they act along the same line. Revise it in {{lesson:P1.5.2}}.",
       "verify": {
         "kind": "choice",
-        "truth": "it turns clockwise"
+        "truth": "anticlockwise"
       }
     },
     {
@@ -174,31 +174,31 @@
         },
         {
           "type": "check",
-          "id": "check-same-as-p",
-          "prompt": "Motor P has a 150-turn coil carrying 0.9 A between strong magnets. Each motor below starts with its coil along the field. Which one has a turning effect of the same size as P's?",
-          "hint": "Take the factors one at a time, and ask which changes alter only the direction of turning.",
+          "id": "check-two-ways-marks",
+          "prompt": "An exam question asks for two changes that would make a d.c. motor's coil turn with a bigger turning effect. Which student's answer earns both marks?",
+          "hint": "Test each part on its own: does it make the push on every side of the coil larger, and does it say how?",
           "options": [
             {
-              "text": "150 turns, 0.9 A, strong magnets, supply leads swapped",
+              "text": "add turns to the coil, and use a larger current",
               "correct": true
             },
             {
-              "text": "300 turns, 0.9 A, strong magnets, supply leads swapped",
+              "text": "use a larger current, and reverse the current",
               "correct": false
             },
             {
-              "text": "150 turns, 0.9 A, weak magnets, poles swapped",
+              "text": "use a stronger magnet, and swap its poles round",
               "correct": false
             },
             {
-              "text": "150 turns, 0.9 A, strong magnets moved further apart",
+              "text": "change the magnet, and change the current",
               "correct": false
             }
           ],
-          "explain": "Swapping the leads flips the current: the coil spins in the opposite sense, and its turning effect keeps its size. With 300 turns the effect is bigger; the swap cannot cancel the extra turns. Swapping poles does not make up for weak magnets, and moving the poles apart weakens the field.",
+          "explain": "Extra turns give more pushes, and a larger current makes every push larger, so both parts score. Reversing the current or swapping the poles only makes the coil turn the other way, so each of those answers scores once. \"Change the magnet\" and \"change the current\" don't say which way, so neither scores.",
           "verify": {
             "kind": "choice",
-            "truth": "150 turns, 0.9 A, strong magnets, supply leads swapped"
+            "truth": "add turns to the coil, and use a larger current"
           }
         },
         {
@@ -302,27 +302,27 @@
         },
         {
           "type": "check",
-          "id": "check-worn-brush",
-          "prompt": "One brush of a working d.c. motor wears away until it no longer touches the split ring. What happens to the motor?",
-          "hint": "Trace the path the current needs to take through the motor.",
+          "id": "check-gaps-bridged",
+          "prompt": "In an old d.c. motor, conducting dust from the brushes fills both gaps in the split ring, so its two halves are joined. What happens when the motor is switched on?",
+          "hint": "Trace the easiest path the current can take from the supply and back.",
           "options": [
             {
-              "text": "it slows to a stop, because no current flows in the coil",
+              "text": "the coil stays still, as the current goes from brush to brush through the ring",
               "correct": true
             },
             {
-              "text": "it keeps running, because one brush still touches the ring",
+              "text": "the coil rocks to and fro and stops, as its current no longer reverses",
               "correct": false
             },
             {
-              "text": "it rocks to and fro, because the current no longer reverses",
+              "text": "the coil spins as before, as both brushes still touch the ring",
               "correct": false
             }
           ],
-          "explain": "Current must enter through one brush and leave through the other. With a gap at one brush the circuit is broken: no current, no force, no turning effect. Rocking would need a current that never flips, but here there is none.",
+          "explain": "With the gaps bridged, the ring joins the two brushes directly. The coil's two ends are now joined to the same piece of metal, so the current takes the ring and almost none goes round the coil: no force, no turning effect. Rocking needs a current in the coil that never flips, but the coil gets almost none. Spinning as before forgets the easy path through the ring.",
           "verify": {
             "kind": "choice",
-            "truth": "it slows to a stop, because no current flows in the coil"
+            "truth": "the coil stays still, as the current goes from brush to brush through the ring"
           }
         },
         {
@@ -370,7 +370,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "The turning effect on the coil rises with (a) the number of turns, (b) the current and (c) how strong the magnetic field is. Reversing the current or the field reverses the rotation without changing its size; reversing both leaves it unchanged."
+          "text": "The turning effect on the coil rises with (a) the number of turns, (b) the current and (c) how strong the magnetic field is. Swapping the current's direction, or the field's, makes the coil spin the other way with a turning effect of the same size; swapping both leaves the rotation as it was."
         },
         {
           "type": "fact",

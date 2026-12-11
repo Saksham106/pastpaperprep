@@ -169,27 +169,31 @@
         },
         {
           "type": "check",
-          "id": "check-four-metals-data",
-          "prompt": "Three metals: X melts at $271\\ °\\text{C}$, density $9.8\\ \\text{g/cm}^3$. Y melts at $1287\\ °\\text{C}$, density $1.85\\ \\text{g/cm}^3$. Z melts at $1246\\ °\\text{C}$, density $7.3\\ \\text{g/cm}^3$. Which metal is the best candidate for a transition element?",
-          "hint": "Test every metal against both properties, not just the one that stands out first.",
+          "id": "check-box-position",
+          "prompt": "Four elements are given by their place in a row of the Periodic Table, counting boxes from the left. Which one is most likely to be dense, melt at a high temperature and form coloured compounds?",
+          "hint": "Use the figure: for each row, find which boxes, counted from the left, are shaded.",
           "options": [
             {
-              "text": "metal Z",
+              "text": "the 4th box of Period 5",
               "correct": true
             },
             {
-              "text": "metal X",
+              "text": "the 2nd box of Period 5",
               "correct": false
             },
             {
-              "text": "metal Y",
+              "text": "the 13th box of Period 4",
+              "correct": false
+            },
+            {
+              "text": "the 17th box of Period 4",
               "correct": false
             }
           ],
-          "explain": "Only Z is high on both counts. X is the trap: it is the densest, but it melts at just $271\\ °\\text{C}$. Y melts slightly higher than Z, but its density is under $2\\ \\text{g/cm}^3$.",
+          "explain": "From Period 4 down, each row opens with Groups I and II, and boxes 3 to 12 are the transition block, so the 4th box of Period 5 (zirconium) is a transition element. The 2nd box is Group II. The 13th box of Period 4 is gallium, just after zinc, in Group III. The 17th is bromine, a liquid non-metal.",
           "verify": {
             "kind": "choice",
-            "truth": "metal Z"
+            "truth": "the 4th box of Period 5"
           }
         }
       ]
@@ -204,11 +208,11 @@
         },
         {
           "type": "text",
-          "text": "Cobalt(II) chloride is coloured both ways: blue when anhydrous and pink when it has taken up water. That colour change is the test for water in {{lesson:C10.1}}."
+          "text": "Cobalt(II) chloride is coloured in both its forms: blue when anhydrous and pink when it has taken up water. That colour change is the test for water in {{lesson:C10.1}}."
         },
         {
           "type": "text",
-          "text": "Compounds of the Group I and Group II metals, such as sodium chloride and calcium carbonate, are usually white. Their solutions are colourless. So a coloured compound is a strong clue that a transition element is present."
+          "text": "Compounds of the Group I and Group II metals, such as sodium chloride and calcium carbonate, are usually white, and those that dissolve give colourless solutions. So a coloured compound is a strong clue that a transition element is present."
         },
         {
           "type": "text",
@@ -389,5 +393,5 @@
     "\"Deduce\" from a table of data: pick out the values that match a transition element, then name the property that rules out each other metal.",
     "\"Describe\" how an experiment shows a catalyst: give both parts, the faster reaction and the catalyst unchanged at the end, each tied to a result."
   ],
-  "readingMinutes": 14
+  "readingMinutes": 15
 }

@@ -49,31 +49,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-acid-cathode-gas",
-      "prompt": "Dilute sulfuric acid is electrolysed using platinum electrodes. Which gas collects at the cathode?",
-      "hint": "Recall the two gases this electrolysis gives, then which electrode is the negative one.",
+      "id": "before-acid-faster-gas",
+      "prompt": "Dilute sulfuric acid is electrolysed with inert electrodes, and the gas from each electrode collects in its own tube. One tube fills twice as fast as the other. Which gas fills that tube, and at which electrode does it form?",
+      "hint": "Recall which gas forms at each electrode, then how their volumes compare.",
       "options": [
         {
-          "text": "hydrogen",
+          "text": "hydrogen, at the cathode",
           "correct": true
         },
         {
-          "text": "oxygen",
+          "text": "oxygen, at the anode",
           "correct": false
         },
         {
-          "text": "chlorine",
+          "text": "hydrogen, at the anode",
           "correct": false
         },
         {
-          "text": "sulfur dioxide",
+          "text": "oxygen, at the cathode",
           "correct": false
         }
       ],
-      "explain": "Hydrogen forms at the cathode, the negative electrode, and oxygen at the anode, so choosing oxygen swaps them. Chlorine needs a chloride solution such as brine. Revise it in {{lesson:C4.1}}.",
+      "explain": "Hydrogen forms at the negative cathode, and about twice as much of it collects as oxygen. Oxygen does form at the anode, but only half as much; the other two options swap the electrodes. Revise it in {{lesson:C4.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "hydrogen"
+        "truth": "hydrogen, at the cathode"
       }
     },
     {
@@ -118,11 +118,11 @@
         },
         {
           "type": "text",
-          "text": "A hydrogen–oxygen fuel cell is fed with hydrogen gas, usually from a tank, and with oxygen, usually from the air. The two gases react inside the cell, and the cell pushes an electric current round a circuit."
+          "text": "A hydrogen–oxygen fuel cell is fed with hydrogen gas, usually from a tank, and with oxygen, usually from the air. The two gases react inside the cell, and the cell pushes an electric current round a circuit, as a battery does ({{lesson:P4.2.3}})."
         },
         {
           "type": "text",
-          "text": "That reaction makes water and nothing else, so water is the cell's only chemical product. The unused part of the air, mostly nitrogen, passes through unchanged."
+          "text": "The reaction makes water and nothing else: water is the cell's only chemical product. The unused part of the air, mostly nitrogen, passes through unchanged."
         },
         {
           "type": "figure",
@@ -132,7 +132,7 @@
         },
         {
           "type": "text",
-          "text": "Hydrogen reaches one electrode and oxygen the other, with an electrolyte between them. A wire outside the cell joins the electrodes, and its current can light a lamp or turn a motor."
+          "text": "Hydrogen reaches one electrode and oxygen the other, with an electrolyte between them; unlike in electrolysis, this electrolyte is not broken down."
         },
         {
           "type": "text",
@@ -140,13 +140,12 @@
         },
         {
           "type": "example",
-          "id": "ex-scooter-equation",
-          "question": "The handbook for a hydrogen scooter sums up its fuel cell as hydrogen + oxygen → water. Write this as a balanced [[symbol-equation|symbol equation]].",
+          "id": "ex-fix-oxygen-formula",
+          "question": "A student sums up a hydrogen–oxygen fuel cell as $\\ce{H2 + O -> H2O}$. The atoms balance, but the equation is still wrong. Write the correct balanced [[symbol-equation|symbol equation]].",
           "steps": [
-            "Write each formula. Hydrogen and oxygen gases exist as two-atom molecules, $\\ce{H2}$ and $\\ce{O2}$. Water is $\\ce{H2O}$.",
-            "$\\ce{H2 + O2 -> H2O}$ is not balanced: the left side has 2 oxygen atoms, the right side 1.",
-            "Put a 2 before the water to fix oxygen: $\\ce{H2 + O2 -> 2H2O}$. The right side now holds 4 hydrogen atoms.",
-            "Put a 2 before the hydrogen to match: $\\ce{2H2 + O2 -> 2H2O}$. Each side has 4 H and 2 O."
+            "Check every formula before counting. Oxygen gas, like hydrogen gas, is made of two-atom molecules, so it is $\\ce{O2}$, never a lone O.",
+            "With $\\ce{O2}$, the left side has 2 oxygen atoms and the right side 1. Fix this with a number in front of the water, never by changing its formula: $\\ce{H2 + O2 -> 2H2O}$.",
+            "Two water molecules hold 4 hydrogen atoms, so the left needs $\\ce{2H2}$. Final count: 4 H and 2 O on each side."
           ],
           "answer": "$\\ce{2H2 + O2 -> 2H2O}$",
           "video": null,
@@ -188,39 +187,39 @@
         {
           "type": "check",
           "id": "check-model-car-exhausts",
-          "prompt": "Exhaust gas from two model cars, P and Q, is bubbled through limewater for the same time, and the liquid that condenses from each exhaust is dropped onto white anhydrous copper(II) sulfate. Limewater turns milky with carbon dioxide; the powder turns blue with water.\n\nP: limewater turns milky; powder turns blue.\n\nQ: limewater stays clear; powder turns blue.\n\nWhich conclusion is correct?",
+          "prompt": "Exhaust gas from two model cars, P and Q, is bubbled through limewater for the same time, and the liquid that condenses from each exhaust is dropped onto white anhydrous copper(II) sulfate. Limewater turns milky with carbon dioxide; the powder turns blue with water.\n\nP: limewater turns milky; powder turns blue.\n\nQ: limewater stays clear; powder turns blue.\n\nWhich car could run on a hydrogen–oxygen fuel cell?",
           "hint": "Decide which gases each exhaust contains, then compare them with the products of the cell.",
           "options": [
             {
-              "text": "Q runs on a hydrogen–oxygen fuel cell, because its exhaust shows water without carbon dioxide",
+              "text": "Q only, as its exhaust has water without carbon dioxide",
               "correct": true
             },
             {
-              "text": "P runs on a hydrogen–oxygen fuel cell, because its exhaust shows water with carbon dioxide",
+              "text": "P only, as its exhaust has water with carbon dioxide",
               "correct": false
             },
             {
-              "text": "both could run on a fuel cell, because both exhausts contain water",
+              "text": "both, as both exhausts contain water",
               "correct": false
             },
             {
-              "text": "neither runs on a fuel cell, because both exhausts contain water",
+              "text": "neither, as both exhausts contain water",
               "correct": false
             }
           ],
-          "explain": "Q gives water but no carbon dioxide, which fits a fuel cell: water is its only product. Choosing P is the slip of thinking a fuel cell makes carbon dioxide too; P must burn a carbon fuel. Water alone decides nothing, because burning fuels make it as well.",
+          "explain": "Q gives water but no carbon dioxide, which fits a fuel cell, whose only product is water. Choosing P is the slip of thinking a fuel cell makes carbon dioxide too; P must burn a carbon fuel. Water alone decides nothing, because burning fuels make it as well.",
           "verify": {
             "kind": "choice",
-            "truth": "Q runs on a hydrogen–oxygen fuel cell, because its exhaust shows water without carbon dioxide"
+            "truth": "Q only, as its exhaust has water without carbon dioxide"
           }
         },
         {
           "type": "text",
-          "text": "[[electrolysis|Electrolysis]] runs the other way. Passing a current through dilute sulfuric acid gives hydrogen and oxygen: overall, water is broken down. That uses electricity, while a fuel cell joins the same two gases and gives electricity out."
+          "text": "[[electrolysis|Electrolysis]] runs the other way: a current through dilute sulfuric acid breaks water down into hydrogen and oxygen. It takes electricity in, while a fuel cell joins the two gases and gives electricity out."
         },
         {
           "type": "mistake",
-          "text": "Mixing up a fuel cell with electrolysis since both involve hydrogen, oxygen and water. Ask whether the device takes in electricity (electrolysis) or supplies it (fuel cell)."
+          "text": "Mixing up a fuel cell with electrolysis. Ask whether the device takes in electricity (electrolysis) or gives it out (fuel cell)."
         },
         {
           "type": "check",
@@ -261,11 +260,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A petrol engine burns petrol, a mixture of [[hydrocarbon|hydrocarbons]], in air. A fuel-cell vehicle reacts hydrogen without a flame and uses the current to drive an electric motor. Each point you make should compare the two."
+          "text": "A petrol engine burns petrol, a mixture of [[hydrocarbon|hydrocarbons]], in air. A fuel-cell vehicle reacts hydrogen without a flame and uses the current to drive an electric motor."
         },
         {
           "type": "text",
-          "text": "Advantages of the fuel cell. Only water leaves its exhaust. Burning petrol releases carbon dioxide, a [[greenhouse-gas|greenhouse gas]] adding to [[global-warming|global warming]] and climate change. Where some petrol burns incompletely, toxic carbon monoxide and lung-damaging particulates come out too."
+          "text": "Advantages of the fuel cell. The only substance its exhaust adds to the air is water. Burning petrol releases carbon dioxide, a [[greenhouse-gas|greenhouse gas]] adding to [[global-warming|global warming]] and climate change. Where some petrol burns incompletely, toxic carbon monoxide and lung-damaging particulates come out too."
         },
         {
           "type": "text",
@@ -412,7 +411,7 @@
         },
         {
           "type": "fact",
-          "text": "Advantages of a fuel cell over a petrol engine: only water leaves the exhaust, so it releases none of the petrol engine's carbon dioxide (a greenhouse gas), toxic carbon monoxide, particulates or oxides of nitrogen (acid rain); hydrogen made by electrolysing water with renewable electricity need not run out; and less of the fuel's energy is wasted.",
+          "text": "Advantages of a fuel cell over a petrol engine: its only product is water, so it releases none of the petrol engine's carbon dioxide (a greenhouse gas), toxic carbon monoxide, particulates or oxides of nitrogen (acid rain); hydrogen made by electrolysing water with renewable electricity need not run out; and less of the fuel's energy is wasted.",
           "tag": "learn",
           "cheatSheet": true,
           "level": "Extended"
@@ -430,11 +429,11 @@
   "mistakes": [
     "Listing carbon dioxide alongside water among a hydrogen–oxygen fuel cell's products. Neither gas contains carbon, so water is all it makes.",
     "Writing the overall reaction as $\\ce{H2 + O2 -> H2O}$: the formulae are right but the atoms don't balance. Count each element on both sides and finish with $\\ce{2H2 + O2 -> 2H2O}$.",
-    "Extended: answering a data question with one vehicle's figure alone, or with a point that favours the other vehicle. Quote both vehicles' values and say which one the point favours.",
-    "Extended: calling a fuel-cell vehicle pollution-free. Its exhaust is only water, but making hydrogen from fossil fuels releases carbon dioxide."
+    "Extended: answering a data question with one vehicle's figure alone. Quote both vehicles' values and say which one the point favours.",
+    "Extended: calling a fuel-cell vehicle pollution-free. Its only exhaust product is water, but making hydrogen from fossil fuels releases carbon dioxide."
   ],
   "examTips": [
-    "For a \"State\" question on what a hydrogen–oxygen fuel cell produces, write \"water\" or \"only water\". An extra product such as carbon dioxide makes the answer wrong.",
+    "For \"State\" what a hydrogen–oxygen fuel cell produces, write \"water\" (or \"only water\"); adding any other product loses the mark.",
     "Extended: for \"Describe\", turn every advantage or disadvantage into a comparison with the petrol engine that names the substance and its effect: \"no carbon monoxide, which is toxic\", not \"better for the environment\"."
   ],
   "readingMinutes": 15

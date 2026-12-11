@@ -58,60 +58,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-hydrogen-oxidised",
-      "prompt": "Hot copper(II) oxide reacts with hydrogen gas: copper(II) oxide + hydrogen → copper + water. Which substance is oxidised?",
-      "hint": "Find the substance that ends up joined to oxygen it did not have before.",
+      "id": "before-which-reduction",
+      "prompt": "Which change is a [[reduction|reduction]]?",
+      "hint": "For each change, compare how much oxygen the substance is joined to before and after.",
       "options": [
         {
-          "text": "hydrogen",
+          "text": "copper(II) oxide → copper",
           "correct": true
         },
         {
-          "text": "copper(II) oxide",
+          "text": "carbon monoxide → carbon dioxide",
           "correct": false
         },
         {
-          "text": "copper",
+          "text": "iron → iron(III) oxide",
           "correct": false
         },
         {
-          "text": "water",
+          "text": "magnesium → magnesium oxide",
           "correct": false
         }
       ],
-      "explain": "Hydrogen gains oxygen and becomes water, so hydrogen is oxidised. Copper(II) oxide is the tempting pick because it contains oxygen, but it loses that oxygen, so it is reduced. Copper and water are products. Revise it in {{lesson:C6.3}}.",
+      "explain": "Copper(II) oxide loses its oxygen and becomes copper, and losing oxygen is reduction. Carbon monoxide is the tempting pick because it already contains oxygen, but it gains more as it becomes carbon dioxide, so it is oxidised. Iron and magnesium gain oxygen too. Revise it in {{lesson:C6.3}}.",
       "verify": {
         "kind": "choice",
-        "truth": "hydrogen"
-      }
-    },
-    {
-      "type": "check",
-      "id": "before-above-carbon",
-      "prompt": "Which list contains only metals that are more reactive than carbon?",
-      "hint": "Place carbon in the reactivity series first, then test every metal in each list against it.",
-      "options": [
-        {
-          "text": "sodium, magnesium and aluminium",
-          "correct": true
-        },
-        {
-          "text": "magnesium, aluminium and zinc",
-          "correct": false
-        },
-        {
-          "text": "calcium, zinc and iron",
-          "correct": false
-        },
-        {
-          "text": "aluminium, iron and copper",
-          "correct": false
-        }
-      ],
-      "explain": "Carbon sits between aluminium and zinc. Sodium, magnesium and aluminium are all above it. Zinc is the usual slip: it is fairly reactive but sits just below carbon, so the second list fails. Revise it in {{lesson:C9.4}}.",
-      "verify": {
-        "kind": "choice",
-        "truth": "sodium, magnesium and aluminium"
+        "truth": "copper(II) oxide → copper"
       }
     },
     {
@@ -151,7 +122,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Only a few metals turn up in the ground as the metal itself. Most are locked away in compounds, often oxides. An [[ore|ore]] is rock with so much of a metal compound in it that mining it for the metal pays."
+          "text": "Only a few metals turn up in the ground as the metal itself. Most are locked away in compounds, often oxides. An [[ore|ore]] is rock holding so much of a metal, usually as a compound, that mining it for the metal pays."
         },
         {
           "type": "text",
@@ -233,31 +204,31 @@
         },
         {
           "type": "check",
-          "id": "check-ease-order",
-          "prompt": "Which list puts these metals in order of how easily they are extracted from their ores, easiest first?",
-          "hint": "Link ease of extraction to each metal's place in the reactivity series.",
+          "id": "check-nickel-extraction",
+          "prompt": "Nickel lies between iron and hydrogen in the reactivity series. Which statement about obtaining nickel is correct?",
+          "hint": "Place nickel relative to carbon first, then use the link between a metal's position and how hard it is to extract.",
           "options": [
             {
-              "text": "gold, copper, zinc, calcium",
+              "text": "heating its oxide with carbon works, and nickel is easier to extract than iron",
               "correct": true
             },
             {
-              "text": "calcium, zinc, copper, gold",
+              "text": "heating its oxide with carbon works, but nickel is harder to extract than iron",
               "correct": false
             },
             {
-              "text": "gold, zinc, copper, calcium",
+              "text": "its compounds must be electrolysed, because nickel is above hydrogen",
               "correct": false
             },
             {
-              "text": "copper, gold, zinc, calcium",
+              "text": "it is found uncombined, because nickel is below iron in the series",
               "correct": false
             }
           ],
-          "explain": "The least reactive metal is the easiest to extract, so the order climbs the reactivity series: gold, copper, zinc, calcium. The reversed list ranks the metals by reactivity instead, the usual slip. A metal that reacts readily is the hardest to free from its compounds.",
+          "explain": "Nickel is below iron, so it is below carbon too, and carbon can take the oxygen from its oxide. Being less reactive than iron, nickel is held less tightly in its compounds, so it is easier to extract; \"harder\" turns that link upside down. Hydrogen's place decides reactions with acid, not extraction, and only metals at the very bottom, such as gold, are found uncombined.",
           "verify": {
             "kind": "choice",
-            "truth": "gold, copper, zinc, calcium"
+            "truth": "heating its oxide with carbon works, and nickel is easier to extract than iron"
           }
         }
       ]

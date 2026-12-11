@@ -50,27 +50,18 @@
   "before": [
     {
       "type": "check",
-      "id": "before-reading-a-cylinder",
-      "prompt": "A student pours water into a measuring cylinder and wants an accurate volume reading. How should she read the scale?",
-      "hint": "Think about the curved water surface and where your eye should be.",
-      "options": [
-        {
-          "text": "at the bottom of the meniscus, with her eye level with the surface",
-          "correct": true
-        },
-        {
-          "text": "at the top of the meniscus, with her eye level with the surface",
-          "correct": false
-        },
-        {
-          "text": "at the bottom of the meniscus, looking down from above the cylinder",
-          "correct": false
-        }
-      ],
-      "explain": "Water curves down in the middle, so take the reading from the lowest point of the curve, with your eye at the same height to avoid a parallax error. Looking down from above makes the reading wrong. Revise it in {{lesson:P1.1}}.",
+      "id": "before-cylinder-scale",
+      "prompt": "On a measuring cylinder, the numbered marks $40$ and $50\\ \\text{cm}^3$ have five equal spaces between them. The bottom of the meniscus is level with the third small mark above $40$. What volume of water is in the cylinder, in $\\text{cm}^3$?",
+      "hint": "Work out what one small division is worth first.",
+      "answer": {
+        "value": 46,
+        "tolerance": 0
+      },
+      "explain": "Each space is $(50 - 40) \\div 5 = 2\\ \\text{cm}^3$, so the reading is $40 + 3 \\times 2 = 46\\ \\text{cm}^3$. Counting each small mark as $1\\ \\text{cm}^3$ gives $43$. Revise it in {{lesson:P1.1}}.",
       "verify": {
-        "kind": "choice",
-        "truth": "at the bottom of the meniscus, with her eye level with the surface"
+        "kind": "numeric",
+        "truth": "40 + 3*(50 - 40)/5",
+        "dp": 0
       }
     },
     {
@@ -204,11 +195,11 @@
               "correct": false
             },
             {
-              "text": "$1200\\ \\text{kg/m}^3$",
+              "text": "$7\\,500\\,000\\ \\text{kg/m}^3$",
               "correct": false
             }
           ],
-          "explain": "$400\\ \\text{cm}^3 = 0.000400\\ \\text{m}^3$, so $\\rho = \\frac{3.0}{0.000400} = 7500\\ \\text{kg/m}^3$. $7.5$ is the right number in g/cm³ with the wrong unit; $0.0075$ divides kg by cm³; $1200$ multiplies the mass by the volume.",
+          "explain": "$400\\ \\text{cm}^3 = 0.000400\\ \\text{m}^3$, so $\\rho = \\frac{3.0}{0.000400} = 7500\\ \\text{kg/m}^3$. $7.5$ is the right number in g/cm³ with the wrong unit; $0.0075$ divides kg by cm³; $7\\,500\\,000$ puts the mass in grams over the volume in m³.",
           "verify": {
             "kind": "exact",
             "truth": "3.0/(400*10**-6)",

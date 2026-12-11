@@ -88,27 +88,27 @@
     },
     {
       "type": "check",
-      "id": "before-lake-wave-speed",
-      "prompt": "Waves on a lake have a frequency of $0.50\\ \\text{Hz}$ and a wavelength of $3.6\\ \\text{m}$. What is their speed?",
+      "id": "before-rope-wave-speed",
+      "prompt": "A student shakes one end of a long rope up and down $2.5$ times each second, sending waves along it with a wavelength of $0.64\\ \\text{m}$. What is the speed of the waves?",
       "hint": "Use $v = f\\lambda$.",
       "options": [
         {
-          "text": "$v = 1.8\\ \\text{m/s}$",
+          "text": "$v = 1.6\\ \\text{m/s}$",
           "correct": true
         },
         {
-          "text": "$v = 7.2\\ \\text{m/s}$",
+          "text": "$v = 0.26\\ \\text{m/s}$",
           "correct": false
         },
         {
-          "text": "$v = 4.1\\ \\text{m/s}$",
+          "text": "$v = 3.9\\ \\text{m/s}$",
           "correct": false
         }
       ],
-      "explain": "$v = f\\lambda = 0.50 \\times 3.6 = 1.8\\ \\text{m/s}$. Dividing the wavelength by the frequency gives $7.2$, and adding the two numbers gives $4.1$. Revise it in {{lesson:P3.1}}.",
+      "explain": "The frequency is $2.5\\ \\text{Hz}$, so $v = f\\lambda = 2.5 \\times 0.64 = 1.6\\ \\text{m/s}$. Dividing the wavelength by the frequency gives $0.26$, and dividing the frequency by the wavelength gives $3.9$. Revise it in {{lesson:P3.1}}.",
       "verify": {
         "kind": "exact",
-        "truth": "0.50*3.6",
+        "truth": "2.5*0.64",
         "unit": "m/s"
       }
     }
@@ -120,7 +120,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Visible light is a small part of a much wider family of [[electromagnetic-wave|electromagnetic waves]]. Our eyes can't detect the others, but they are the same kind of [[wave|wave]], differing only in wavelength and frequency."
+          "text": "Visible light is a small part of a much wider family of [[electromagnetic-wave|electromagnetic waves]]. Our eyes can't detect the others, but they are the same kind of [[wave|wave]], differing only in wavelength and frequency. None of them needs a medium, so all of them can cross empty space."
         },
         {
           "type": "definition",
@@ -144,7 +144,7 @@
         },
         {
           "type": "text",
-          "text": "Infrared lies just past the red end of the [[visible-spectrum|visible spectrum]], and ultraviolet just past the violet end, as {{lesson:P3.2.4}} explains for the colours."
+          "text": "The colours of the [[visible-spectrum|visible spectrum]] run from red to violet ({{lesson:P3.2.4}}). Infrared lies just past the red end, and ultraviolet just past the violet end."
         },
         {
           "type": "text",
@@ -540,33 +540,33 @@
         },
         {
           "type": "check",
-          "id": "check-radar-echo",
-          "prompt": "An air-traffic radar sends out a pulse of radio waves. The pulse reflects from an aircraft and is detected back at the radar $2.0 \\times 10^{-4}\\ \\text{s}$ after it was sent. How far away is the aircraft?",
-          "hint": "Find the distance the pulse travels, then think about the route it takes.",
+          "id": "check-xray-frequency",
+          "prompt": "The X-rays in a security scanner have a wavelength of $1.5 \\times 10^{-10}\\ \\text{m}$ in air. What is their frequency?",
+          "hint": "The question gives no speed: decide which speed applies, then rearrange $v = f\\lambda$.",
           "options": [
             {
-              "text": "$3.0 \\times 10^4\\ \\text{m}$",
+              "text": "$2.0 \\times 10^{18}\\ \\text{Hz}$",
               "correct": true
             },
             {
-              "text": "$6.0 \\times 10^4\\ \\text{m}$",
+              "text": "$4.5 \\times 10^{-2}\\ \\text{Hz}$",
               "correct": false
             },
             {
-              "text": "$7.5 \\times 10^{11}\\ \\text{m}$",
+              "text": "$5.0 \\times 10^{-19}\\ \\text{Hz}$",
               "correct": false
             },
             {
-              "text": "$3.4 \\times 10^{-2}\\ \\text{m}$",
+              "text": "$2.3 \\times 10^{12}\\ \\text{Hz}$",
               "correct": false
             }
           ],
-          "explain": "The pulse travels $3.0 \\times 10^8 \\times 2.0 \\times 10^{-4} = 6.0 \\times 10^4\\ \\text{m}$ out and back, so the aircraft is half that away: $3.0 \\times 10^4\\ \\text{m}$ ($30\\ \\text{km}$). Stopping at $6.0 \\times 10^4\\ \\text{m}$ counts the return trip too. $3.4 \\times 10^{-2}\\ \\text{m}$ comes from using the speed of sound.",
+          "explain": "X-rays travel at $3.0 \\times 10^8\\ \\text{m/s}$ in air, so $f = \\frac{v}{\\lambda} = \\frac{3.0 \\times 10^8}{1.5 \\times 10^{-10}} = 2.0 \\times 10^{18}\\ \\text{Hz}$. Multiplying the two gives $4.5 \\times 10^{-2}$, and dividing the wavelength by the speed gives $5.0 \\times 10^{-19}$. $2.3 \\times 10^{12}$ uses the speed of sound, but X-rays are electromagnetic waves.",
           "verify": {
             "kind": "standard-form",
-            "truth": "3.0*10**8*2.0*10**(-4)/2",
+            "truth": "3.0*10**8/(1.5*10**(-10))",
             "sf": 2,
-            "unit": "m"
+            "unit": "Hz"
           }
         }
       ]
@@ -614,7 +614,7 @@
     "Saying higher-frequency waves travel faster. In a vacuum they all have one speed; a higher frequency just means a shorter wavelength.",
     "Giving a vague use such as \"in hospitals\" or \"communication\". Name the job: imaging bones (X-rays), satellite television (microwaves).",
     "Giving only skin or surface damage as the harm from X-rays and gamma rays. They reach cells well inside the body, harming them or causing mutations; surface damage to skin and eyes is the ultraviolet answer.",
-    "Extended: forgetting that a radar pulse goes there and back. Halve the distance it travels to find how far away the object is."
+    "Extended: dividing the wrong way round in $v = f\\lambda$. Write the rearranged equation first, $f = \\frac{v}{\\lambda}$ or $\\lambda = \\frac{v}{f}$, then substitute $v = 3.0 \\times 10^8\\ \\text{m/s}$."
   ],
   "examTips": [
     "Spectrum-chart gaps (Paper 3 or 4): list all seven regions in order at the side of the page first, then fill each gap from its neighbours.",

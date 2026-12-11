@@ -306,31 +306,31 @@
         },
         {
           "type": "check",
-          "id": "check-green-oxide-ar",
-          "prompt": "A green oxide of metal M has the formula $\\ce{M2O3}$ and a relative formula mass of 152. What is the relative atomic mass of M? ($A_\\text{r}$: O = 16)",
+          "id": "check-orange-oxide-ar",
+          "prompt": "An orange oxide of metal M has the formula $\\ce{M2O5}$ and a relative formula mass of 182. What is the relative atomic mass of M? ($A_\\text{r}$: O = 16)",
           "hint": "Subtract the mass of all the oxygen atoms, then think about how many M atoms share the rest.",
           "options": [
             {
-              "text": "$52$",
+              "text": "$51$",
               "correct": true
             },
             {
-              "text": "$104$",
+              "text": "$102$",
               "correct": false
             },
             {
-              "text": "$68$",
+              "text": "$83$",
               "correct": false
             },
             {
-              "text": "$136$",
+              "text": "$11$",
               "correct": false
             }
           ],
-          "explain": "Three oxygen atoms weigh $3 \\times 16 = 48$, leaving $152 - 48 = 104$ for two M atoms, so $A_\\text{r} = 52$ (chromium). 104 forgets to halve. 68 takes away one oxygen only and halves; 136 takes away one oxygen and doesn't halve.",
+          "explain": "Five oxygen atoms weigh $5 \\times 16 = 80$, leaving $182 - 80 = 102$ for two M atoms, so $A_\\text{r} = 51$ (vanadium). 102 forgets to halve. 83 takes away one oxygen only, then halves; 11 halves 182 before taking away the oxygen.",
           "verify": {
             "kind": "exact",
-            "truth": "(152 - 3*16)/2"
+            "truth": "(182 - 5*16)/2"
           }
         },
         {
@@ -370,19 +370,19 @@
         },
         {
           "type": "example",
-          "id": "ex-copper-oxide-to-sulfate",
-          "question": "Copper(II) oxide dissolves in warm dilute sulfuric acid: $\\ce{CuO + H2SO4 -> CuSO4 + H2O}$. Calculate the mass of copper(II) sulfate formed from 4.0 g of copper(II) oxide. ($A_\\text{r}$: Cu = 64, S = 32, O = 16)",
+          "id": "ex-magnesium-to-sulfate",
+          "question": "Magnesium ribbon dissolves in excess dilute sulfuric acid: $\\ce{Mg + H2SO4 -> MgSO4 + H2}$. Calculate the mass of magnesium sulfate formed from 1.2 g of magnesium. ($A_\\text{r}$: Mg = 24, S = 32, O = 16)",
           "steps": [
-            "Equation masses: $\\ce{CuO}$ is $64 + 16 = 80$ and $\\ce{CuSO4}$ is $64 + 32 + 4 \\times 16 = 160$. So 80 g of the oxide gives 160 g of the sulfate.",
-            "Scale factor from the substance you know: $4.0 \\div 80 = 0.05$.",
-            "Mass of copper(II) sulfate: $160 \\times 0.05 = 8.0$ g.",
-            "Sense check: the sulfate is twice as heavy per formula, so twice the mass of oxide makes sense."
+            "Equation masses: $\\ce{Mg}$ is 24 and $\\ce{MgSO4}$ is $24 + 32 + 4 \\times 16 = 120$. So 24 g of magnesium gives 120 g of the sulfate.",
+            "Scale factor from the substance you know: $1.2 \\div 24 = 0.05$.",
+            "Mass of magnesium sulfate: $120 \\times 0.05 = 6.0$ g.",
+            "Sense check: one formula of the sulfate is five times as heavy as one magnesium atom, and 6.0 g is five times 1.2 g."
           ],
-          "answer": "$\\text{mass of copper(II) sulfate} = 8.0\\ \\text{g}$",
+          "answer": "$\\text{mass of magnesium sulfate} = 6.0\\ \\text{g}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "4.0*(64 + 32 + 4*16)/(64 + 16)",
+            "truth": "1.2*(24 + 32 + 4*16)/24",
             "unit": "g"
           }
         },
@@ -461,31 +461,31 @@
         },
         {
           "type": "check",
-          "id": "check-barium-sulfate-precipitate",
-          "prompt": "Excess barium chloride solution is added to a solution of sodium sulfate: $\\ce{BaCl2 + Na2SO4 -> BaSO4 + 2NaCl}$. The white precipitate of barium sulfate is filtered, washed, dried and weighed: 2.33 g. What mass of sodium sulfate was dissolved? ($A_\\text{r}$: Ba = 137, S = 32, O = 16, Na = 23, Cl = 35.5)",
+          "id": "check-silver-chloride-precipitate",
+          "prompt": "Excess silver nitrate solution is added to a solution of sodium chloride: $\\ce{AgNO3 + NaCl -> AgCl + NaNO3}$. The white precipitate of silver chloride is filtered, washed, dried and weighed: 2.87 g. What mass of sodium chloride was dissolved? ($A_\\text{r}$: Ag = 108, Cl = 35.5, Na = 23, N = 14, O = 16)",
           "hint": "Work from the substance you have a mass for back to the one you want.",
           "options": [
             {
-              "text": "$1.42\\ \\text{g}$",
+              "text": "$1.17\\ \\text{g}$",
               "correct": true
             },
             {
-              "text": "$3.82\\ \\text{g}$",
+              "text": "$7.04\\ \\text{g}$",
               "correct": false
             },
             {
-              "text": "$1.17\\ \\text{g}$",
+              "text": "$1.70\\ \\text{g}$",
               "correct": false
             },
             {
-              "text": "$2.08\\ \\text{g}$",
+              "text": "$0.460\\ \\text{g}$",
               "correct": false
             }
           ],
-          "explain": "233 g of $\\ce{BaSO4}$ comes from 142 g of $\\ce{Na2SO4}$. $2.33 \\div 233 = 0.01$, so $142 \\times 0.01 = 1.42$ g. 3.82 g inverts the ratio; 1.17 g is the sodium chloride formed; 2.08 g is the barium chloride used.",
+          "explain": "143.5 g of $\\ce{AgCl}$ comes from 58.5 g of $\\ce{NaCl}$. $2.87 \\div 143.5 = 0.02$, so $58.5 \\times 0.02 = 1.17$ g. 7.04 g inverts the ratio; 1.70 g is the sodium nitrate formed; 0.460 g counts only the sodium, not the whole sodium chloride.",
           "verify": {
             "kind": "exact",
-            "truth": "2.33*(2*23 + 32 + 4*16)/(137 + 32 + 4*16)",
+            "truth": "2.87*(23 + 35.5)/(108 + 35.5)",
             "unit": "g"
           }
         },

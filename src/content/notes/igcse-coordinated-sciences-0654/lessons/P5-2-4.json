@@ -49,28 +49,27 @@
   "before": [
     {
       "type": "check",
-      "id": "before-count-convert",
-      "prompt": "A counter shows a count rate of $1200\\ \\text{counts/minute}$. What is this in counts/s?",
-      "hint": "How many seconds are there in one minute?",
+      "id": "before-decayed-nucleus",
+      "prompt": "A sample of an alpha-emitting isotope is left for a day. What has happened to each nucleus in it that has decayed?",
+      "hint": "Think about what the emitted particle carries away and what that does to the proton count.",
       "options": [
         {
-          "text": "$20\\ \\text{counts/s}$",
+          "text": "it is now a nucleus of a different element",
           "correct": true
         },
         {
-          "text": "$72\\,000\\ \\text{counts/s}$",
+          "text": "it has vanished, leaving nothing behind",
           "correct": false
         },
         {
-          "text": "$1200\\ \\text{counts/s}$",
+          "text": "it is the same isotope, giving out weaker radiation",
           "correct": false
         }
       ],
-      "explain": "A minute is 60 s, so $\\frac{1200}{60} = 20$ counts/s. Multiplying by 60 gives $72\\,000$, far more counts in a shorter time. Revise it in {{lesson:P5.2.1}}.",
+      "explain": "The alpha particle takes 2 protons away, so the nucleus left behind belongs to another element. Nuclei don't vanish when they decay, which is why a half-life counts the undecayed nuclei of the original isotope, not the nuclei in the sample. Revise it in {{lesson:P5.2.3}}.",
       "verify": {
-        "kind": "exact",
-        "truth": "1200/60",
-        "unit": "counts/s"
+        "kind": "choice",
+        "truth": "it is now a nucleus of a different element"
       }
     },
     {
@@ -438,7 +437,7 @@
   ],
   "examTips": [
     "\"Define\" half-life with every part: the time taken, half the nuclei, a particular isotope. \"The time for the substance to halve\" is too vague.",
-    "Paper 1/2 options often include the time to a quarter or an eighth. Check that you divided the total time by the number of halvings."
+    "In multiple-choice half-life questions, a wrong option is often the time taken to fall to a quarter or an eighth. Divide that total time by the number of halvings to get the half-life."
   ],
   "readingMinutes": 15
 }

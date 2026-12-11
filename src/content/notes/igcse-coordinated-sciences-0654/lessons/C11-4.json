@@ -75,31 +75,27 @@
     },
     {
       "type": "check",
-      "id": "before-pick-hydrocarbon",
-      "prompt": "Which of these compounds is a hydrocarbon?",
-      "hint": "List the elements each compound is made from.",
+      "id": "before-two-monomers",
+      "prompt": "Propene, $\\ce{C3H6}$, is used to make one plastic, and chloroethene, $\\ce{C2H3Cl}$, to make another. Both molecules contain a $\\ce{C=C}$ double bond. Which of them is a hydrocarbon?",
+      "hint": "Check each formula against the definition of a hydrocarbon, word by word.",
       "options": [
         {
-          "text": "ethene",
+          "text": "propene",
           "correct": true
         },
         {
-          "text": "ethanol",
+          "text": "both",
           "correct": false
         },
         {
-          "text": "glucose",
-          "correct": false
-        },
-        {
-          "text": "carbon dioxide",
+          "text": "neither",
           "correct": false
         }
       ],
-      "explain": "Ethene, $\\ce{C2H4}$, is made of hydrogen and carbon only. Ethanol and glucose contain oxygen as well, and carbon dioxide has no hydrogen at all. Revise it in {{lesson:C11.3}}.",
+      "explain": "Propene is made of carbon and hydrogen alone, which makes it a hydrocarbon. Its double bond doesn't change that, because \"hydrocarbon\" describes the elements, not the bonds. Chloroethene also contains chlorine, so it is not one. \"Both\" drops the word \"only\" from the definition; \"neither\" mixes up hydrocarbon with saturated. Revise it in {{lesson:C11.3}}.",
       "verify": {
         "kind": "choice",
-        "truth": "ethene"
+        "truth": "propene"
       }
     }
   ],
@@ -126,38 +122,33 @@
         },
         {
           "type": "example",
-          "id": "ex-butane-claim",
-          "question": "A student writes: \"Butane, $\\ce{C4H10}$, is saturated, since its molecules are made of carbon and hydrogen alone.\" Explain what is wrong with this, and give the correct reasons why butane is a saturated hydrocarbon.",
+          "id": "ex-butane-label",
+          "question": "A safety data sheet for camping-stove fuel describes butane, $\\ce{C4H10}$, as \"a saturated hydrocarbon\". Explain what each of the two words tells you about butane's molecules, and state the type of bonding in them.",
           "steps": [
-            "Split the phrase in two: one word is about elements, the other is about bonds.",
-            "Containing carbon and hydrogen only is the test for a hydrocarbon.",
-            "Saturated needs a statement about bonds. Butane is an alkane, so all its bonds are single, the carbon–carbon ones included."
+            "Split the phrase: one word is about which elements are present, the other is about the bonds between the carbon atoms.",
+            "Hydrocarbon: the molecules contain carbon and hydrogen atoms and nothing else.",
+            "Saturated: butane is an alkane, so its carbon–carbon bonds are all single. Its C–H bonds are single too, so every bond is one shared pair of electrons."
           ],
-          "answer": "Being made of carbon and hydrogen alone is what makes butane a hydrocarbon, not what makes it saturated. Saturated describes the bonds. Butane is an alkane, so all of its bonds are single covalent bonds. None of its carbon–carbon bonds is a double bond, so butane is saturated.",
+          "answer": "\"Hydrocarbon\" tells you that butane's molecules contain carbon and hydrogen atoms only. \"Saturated\" tells you that every carbon–carbon bond in them is a single bond. The bonding is single covalent: every bond, C–C and C–H, is one shared pair of electrons.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "only C and H makes it a hydrocarbon; saturated because all bonds single covalent, every C-C bond single",
+            "truth": "hydrocarbon: C and H atoms only; saturated: every C-C bond single; bonding single covalent",
             "requires": [
-              [
-                "makes butane a hydrocarbon",
-                "is a hydrocarbon"
-              ],
-              "single covalent bonds",
-              [
-                "none of its carbon–carbon bonds is a double bond",
-                "no carbon–carbon double bond"
-              ]
+              "carbon and hydrogen atoms only",
+              "every carbon–carbon bond in them is a single bond",
+              "single covalent"
             ],
             "forbids": [
               "unsaturated",
-              "ionic"
+              "ionic",
+              "double bond"
             ]
           }
         },
         {
           "type": "text",
-          "text": "Since each carbon forms four single bonds, you can count the hydrogens on an unbranched chain. A carbon at either end is bonded to one other carbon, so it carries three hydrogens. Each carbon in the middle is bonded to two carbons, so it carries two."
+          "text": "Since each carbon forms four single bonds, you can count the hydrogens on an unbranched chain, as in {{lesson:C11.2}}. A carbon at either end is bonded to one other carbon, so it carries three hydrogens. Each carbon in the middle is bonded to two carbons, so it carries two."
         },
         {
           "type": "check",
@@ -200,7 +191,7 @@
         },
         {
           "type": "text",
-          "text": "Their bonding explains this. The $\\ce{C-C}$ and $\\ce{C-H}$ single bonds are strong, and there is no double bond for another molecule to add on to."
+          "text": "Their bonding explains this. The $\\ce{C-C}$ and $\\ce{C-H}$ single bonds are strong, and there is no $\\ce{C=C}$ double bond, the part of an alkene molecule that reacts with aqueous bromine."
         },
         {
           "type": "text",
@@ -209,7 +200,7 @@
         {
           "type": "example",
           "id": "ex-sodium-paraffin",
-          "question": "Sodium reacts with both air and water, so it is kept under paraffin oil, a liquid mixture of alkanes. The same paraffin is sold as fuel for oil lamps. Explain how both uses fit the properties of alkanes.",
+          "question": "Sodium reacts with both air and water, so it is kept under paraffin oil, a liquid mixture of alkanes. A similar mixture of alkanes, also called paraffin, is sold as fuel for oil lamps. Explain how both uses fit the properties of alkanes.",
           "steps": [
             "Storage: decide what the oil must not do to the sodium, and what it keeps away.",
             "Lamp fuel: decide what the oil must do when it is lit.",
@@ -245,7 +236,7 @@
         {
           "type": "example",
           "id": "ex-octane-burns",
-          "question": "Petrol is mostly octane, $\\ce{C8H18}$. Write the balanced symbol equation for the complete combustion of octane.",
+          "question": "Octane, $\\ce{C8H18}$, is one of the alkanes in petrol. Write the balanced symbol equation for the complete combustion of octane.",
           "steps": [
             "Carbon: 8 atoms, so $\\ce{8CO2}$.",
             "Hydrogen: 18 atoms, and each water holds 2, so $\\ce{9H2O}$.",
@@ -291,7 +282,7 @@
         {
           "type": "check",
           "id": "check-candle-elements",
-          "prompt": "Candle wax is a mixture of alkanes. A candle burns under a funnel, and the gases are drawn through a cooled tube and then through limewater. A colourless liquid collects in the cooled tube and turns white anhydrous copper(II) sulfate blue. The limewater turns milky. Which conclusion about the wax do these results support?",
+          "prompt": "A candle burns under a funnel, and the gases are drawn through a cooled tube and then through limewater. A colourless liquid collects in the cooled tube and turns white anhydrous copper(II) sulfate blue. The limewater turns milky. Which conclusion about the wax do these results support?",
           "hint": "Name the product each test shows, then ask which of its elements had to come from the wax and which could come from the air.",
           "options": [
             {
@@ -307,7 +298,7 @@
               "correct": false
             }
           ],
-          "explain": "The blue copper(II) sulfate shows water, so the wax holds hydrogen; the milky limewater shows carbon dioxide, so it holds carbon. The oxygen in both products can come from the air, so the results say nothing about oxygen in the wax. Carbon dioxide and water are made in the flame; they were not in the wax. The water test is in {{lesson:C10.1}} and the carbon dioxide test in {{lesson:C12.5}}.",
+          "explain": "The blue copper(II) sulfate shows water, so the wax holds hydrogen; the milky limewater shows carbon dioxide, so it holds carbon. The oxygen in both products can come from the air, so the results say nothing about oxygen in the wax. Carbon dioxide and water are made in the flame; they were not in the wax, which is in fact a mixture of alkanes. The water test is in {{lesson:C10.1}} and the carbon dioxide test in {{lesson:C12.5}}.",
           "verify": {
             "kind": "choice",
             "truth": "it contains carbon and hydrogen"
@@ -370,7 +361,7 @@
     "Thinking \"unreactive\" means alkanes do not burn. They react with very little else, but they burn well in oxygen.",
     "Writing that an alkane turns aqueous bromine colourless. With no double bond, it leaves the bromine orange.",
     "Listing carbon monoxide among the products when the oxygen supply is plentiful. Then every carbon atom ends up in carbon dioxide.",
-    "Giving every carbon in a chain two hydrogens. The two end carbons carry three each, so a five-carbon chain has 12 hydrogens, not 10."
+    "Giving every carbon in an alkane chain two hydrogens. The two end carbons carry three each, so a five-carbon chain has 12 hydrogens, not 10."
   ],
   "examTips": [
     "\"State\" the bonding in alkanes as \"single covalent bonds\": give the type of bond and say that each one is single.",

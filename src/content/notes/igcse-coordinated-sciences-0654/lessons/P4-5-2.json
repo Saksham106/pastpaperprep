@@ -192,27 +192,27 @@
         },
         {
           "type": "check",
-          "id": "check-soldered-ends",
-          "prompt": "A student's model generator has no slip rings: the coil's ends are soldered straight onto two fixed wires that lead to a lamp. What goes wrong when she turns the coil round several times?",
-          "hint": "Think about what each lead is attached to at its two ends.",
+          "id": "check-reversals-per-turn",
+          "prompt": "In the generator in the figure, the coil turns steadily, and one brush rests on the slip ring joined to end P of the coil. How many times does the current in the lamp change direction during one complete turn of the coil?",
+          "hint": "Follow one long side of the coil round a full turn, then ask whether the brush connection adds or removes any reversals.",
           "options": [
             {
-              "text": "the fixed wires get wound round the axle",
+              "text": "twice, once every half turn",
               "correct": true
             },
             {
-              "text": "the lamp gets direct current instead of a.c.",
+              "text": "never, as that brush stays joined to end P",
               "correct": false
             },
             {
-              "text": "no e.m.f. is induced in the coil",
+              "text": "four times, once every quarter turn",
               "correct": false
             }
           ],
-          "explain": "Each lead is fixed at the lamp but turns with the coil at the other end, so the leads wind round the axle and break. The coil still gives a.c.: slip rings don't create the e.m.f. or its reversals.",
+          "explain": "Each long side crosses the field lines one way, then back, so the coil's e.m.f. reverses every half turn: twice per turn. The brush stays on end P's ring, so each reversal reaches the lamp. \"Never\" forgets that the coil's own e.m.f. reverses. Every quarter turn the e.m.f. reaches a zero or a peak, but it reverses only at the zeros.",
           "verify": {
             "kind": "choice",
-            "truth": "the fixed wires get wound round the axle"
+            "truth": "twice, once every half turn"
           }
         },
         {
@@ -222,22 +222,22 @@
           "hint": "Slip rings are there to reach something that turns.",
           "options": [
             {
-              "text": "a coil held still while a magnet spins beside it",
+              "text": "a wind turbine whose hub turns a ring of magnets inside fixed coils",
               "correct": true
             },
             {
-              "text": "a coil spinning between two fixed magnets",
+              "text": "a hand-cranked model whose handle turns a coil between fixed magnets",
               "correct": false
             },
             {
-              "text": "a coil spinning inside a fixed electromagnet",
+              "text": "a water wheel that turns a coil inside a fixed electromagnet",
               "correct": false
             }
           ],
-          "explain": "If only the magnet turns, the coil's ends can be wired directly, and the changing field still induces an alternating e.m.f. In the other two, the output coil is the part that turns.",
+          "explain": "In the turbine only the magnets turn, so the fixed coils can be wired directly, and the changing field still induces an alternating e.m.f. In the other two, the output coil is the part that turns.",
           "verify": {
             "kind": "choice",
-            "truth": "a coil held still while a magnet spins beside it"
+            "truth": "a wind turbine whose hub turns a ring of magnets inside fixed coils"
           }
         },
         {

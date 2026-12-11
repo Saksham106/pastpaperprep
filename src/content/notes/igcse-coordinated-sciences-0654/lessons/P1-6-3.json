@@ -526,16 +526,16 @@
         {
           "type": "check",
           "id": "check-count-non-renewable",
-          "prompt": "How many of these six are non-renewable energy resources? Coal, wood pellets, uranium, natural gas, geothermal steam, tides.",
+          "prompt": "How many of these seven are non-renewable energy resources? Coal, wood pellets, uranium, natural gas, geothermal steam, waves, sunlight.",
           "hint": "For each one, ask whether nature replaces it as fast as we use it.",
           "answer": {
             "value": 3,
             "tolerance": 0
           },
-          "explain": "Wood pellets come from trees that can be regrown, and the hot rocks and tides keep supplying energy: that is 3 renewable, so $6 - 3 = 3$ are non-renewable (coal, uranium and natural gas). Answering 2 usually means calling uranium renewable because it releases no carbon dioxide.",
+          "explain": "Wood pellets come from trees that can be regrown, and hot rocks, waves and sunlight keep supplying energy: that is 4 renewable, so $7 - 4 = 3$ are non-renewable (coal, uranium and natural gas). Answering 2 usually means calling uranium renewable because it releases no carbon dioxide; 4 counts the renewable ones.",
           "verify": {
             "kind": "numeric",
-            "truth": "6 - 3",
+            "truth": "7 - 4",
             "dp": 0
           }
         }
@@ -800,7 +800,7 @@
   "examTips": [
     "\"Describe\" how a station generates electricity: one stage per sentence, from the energy source to the generator, with a boiler only where there is one.",
     "\"Give\" an advantage or disadvantage with its effect, such as \"unreliable, because there is no output on calm days\", not \"better for the environment\". Cost scores nothing when the question rules it out.",
-    "Extended: \"Calculate\" efficiency: write the equation, substitute useful output over total input, and give a percentage. Over 100% means the fraction is upside down."
+    "Extended: \"Calculate\" efficiency: write the equation, substitute useful output over total input, and give a percentage. Over 100% usually means the fraction is upside down."
   ],
   "readingMinutes": 27
 }

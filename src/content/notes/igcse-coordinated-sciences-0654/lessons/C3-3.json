@@ -97,17 +97,17 @@
     },
     {
       "type": "check",
-      "id": "before-ethane-oxygen-molecules",
-      "prompt": "Ethane burns in oxygen: $\\ce{2C2H6 + 7O2 -> 4CO2 + 6H2O}$. How many molecules of oxygen react with 10 molecules of ethane?",
-      "hint": "The coefficients in the equation tell you the ratio of molecules.",
+      "id": "before-nitrogen-monoxide-molecules",
+      "prompt": "In a hot car engine, nitrogen and oxygen from the air react: $\\ce{N2 + O2 -> 2NO}$. How many molecules of nitrogen react to make 10 molecules of nitrogen monoxide?",
+      "hint": "Write the ratio of the two substances from the numbers in the equation, then scale it.",
       "answer": {
-        "value": 35,
+        "value": 5,
         "tolerance": 0
       },
-      "explain": "10 ethane molecules is five lots of 2, so they need five lots of 7: $35$. Revise it in {{lesson:C3.1}}.",
+      "explain": "The equation makes 2 NO from 1 $\\ce{N2}$. Ten NO molecules is five lots of 2, so 5 $\\ce{N2}$ molecules react. Answering 10 reads the ratio as 1 : 1, and 20 scales it the wrong way. Revise it in {{lesson:C3.1}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "10*7/2",
+        "truth": "10*1/2",
         "dp": 0
       }
     }
@@ -185,30 +185,17 @@
         {
           "type": "check",
           "id": "check-salt-solution-evaporates",
-          "prompt": "A beaker of salt solution stands on a warm windowsill for two days. Some water evaporates, but no solid appears. What has happened?",
-          "hint": "Decide what leaves the beaker and what stays behind, then think about the volume.",
-          "options": [
-            {
-              "text": "same mass of salt, more concentrated",
-              "correct": true
-            },
-            {
-              "text": "same mass of salt, more dilute",
-              "correct": false
-            },
-            {
-              "text": "less salt, same concentration",
-              "correct": false
-            },
-            {
-              "text": "more salt, more concentrated",
-              "correct": false
-            }
-          ],
-          "explain": "Only water evaporates, so the same mass of salt now sits in a smaller volume: the solution is more concentrated. \"Less salt\" is the tempting slip, but salt does not evaporate with the water.",
+          "prompt": "A beaker holds $200\\ \\text{cm}^3$ of salt solution with a concentration of $5.0\\ \\text{g/dm}^3$. It stands on a warm windowsill until only $50\\ \\text{cm}^3$ is left, and no solid appears. What is the concentration now? Give your answer in $\\text{g/dm}^3$.",
+          "hint": "Find the mass of salt in the beaker, then share it through the volume that is left.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "The beaker holds $5.0 \\times 0.200 = 1.0\\ \\text{g}$ of salt. Only water evaporates, so that 1.0 g now sits in $0.050\\ \\text{dm}^3$: $\\frac{1.0}{0.050} = 20\\ \\text{g/dm}^3$. Answering 5.0 assumes salt leaves with the water, and 1.25 scales the wrong way.",
           "verify": {
-            "kind": "choice",
-            "truth": "same mass of salt, more concentrated"
+            "kind": "numeric",
+            "truth": "5.0*200/1000/(50/1000)",
+            "sf": 2
           }
         },
         {
@@ -297,17 +284,17 @@
         {
           "type": "example",
           "id": "ex-group-one-carbonate-mr",
-          "question": "A white powder is the carbonate of a Group I metal. A sample containing $0.0400$ mol of it has a mass of $5.52\\ \\text{g}$. Calculate the relative formula mass of the carbonate.",
+          "question": "A white powder is the carbonate of a Group I metal. A sample containing $0.0500$ mol of it has a mass of $5.30\\ \\text{g}$. Calculate the relative formula mass of the carbonate.",
           "steps": [
-            "Rearrange $n = \\frac{m}{M}$ to $M = \\frac{m}{n}$: $M = \\frac{5.52}{0.0400} = 138\\ \\text{g/mol}$.",
-            "The relative formula mass is the same number with no unit: 138.",
-            "Sense check: potassium carbonate, $\\ce{K2CO3}$, has $M_\\text{r} = 2 \\times 39 + 12 + 3 \\times 16 = 138$."
+            "Rearrange $n = \\frac{m}{M}$ to $M = \\frac{m}{n}$: $M = \\frac{5.30}{0.0500} = 106\\ \\text{g/mol}$.",
+            "The relative formula mass is the same number with no unit: 106.",
+            "Sense check: sodium carbonate, $\\ce{Na2CO3}$, has $M_\\text{r} = 2 \\times 23 + 12 + 3 \\times 16 = 106$."
           ],
-          "answer": "$M_\\text{r} = 138$",
+          "answer": "$M_\\text{r} = 106$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "5.52/0.0400"
+            "truth": "5.30/0.0500"
           }
         },
         {
@@ -316,32 +303,31 @@
         },
         {
           "type": "check",
-          "id": "check-ethanol-hydrogen-atoms",
-          "prompt": "How many hydrogen atoms are there in $0.0200$ mol of ethanol, $\\ce{C2H5OH}$?",
-          "hint": "Find the moles of the atoms you are asked about before you use the Avogadro constant.",
+          "id": "check-most-atoms",
+          "prompt": "Which sample contains the greatest number of atoms?",
+          "hint": "Multiply each amount by the number of atoms in one particle, then compare.",
           "options": [
             {
-              "text": "$\\approx 7.22 \\times 10^{22}$",
+              "text": "0.40 mol of ammonia, NH₃",
               "correct": true
             },
             {
-              "text": "$\\approx 6.02 \\times 10^{22}$",
+              "text": "1.0 mol of helium, He",
               "correct": false
             },
             {
-              "text": "$\\approx 1.20 \\times 10^{22}$",
+              "text": "0.25 mol of methane, CH₄",
               "correct": false
             },
             {
-              "text": "$\\approx 1.08 \\times 10^{23}$",
+              "text": "0.60 mol of oxygen, O₂",
               "correct": false
             }
           ],
-          "explain": "Each $\\ce{C2H5OH}$ has $5 + 1 = 6$ H atoms, so $6 \\times 0.0200 = 0.120$ mol of H: $0.120 \\times 6.02 \\times 10^{23} = 7.22 \\times 10^{22}$. $6.02 \\times 10^{22}$ misses the H in OH, $1.20 \\times 10^{22}$ counts molecules and $1.08 \\times 10^{23}$ counts all nine atoms.",
+          "explain": "Moles of atoms: ammonia $0.40 \\times 4 = 1.6$, helium $1.0 \\times 1 = 1.0$, methane $0.25 \\times 5 = 1.25$ and oxygen $0.60 \\times 2 = 1.2$. Ammonia wins, with $1.6 \\times 6.02 \\times 10^{23} \\approx 9.6 \\times 10^{23}$ atoms. Helium has the most particles but one atom in each; methane has the biggest molecules but the fewest of them.",
           "verify": {
-            "kind": "standard-form",
-            "truth": "6*0.0200*6.02*10**23",
-            "sf": 3
+            "kind": "choice",
+            "truth": "0.40 mol of ammonia, NH₃"
           }
         }
       ]
@@ -421,7 +407,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The numbers in front of the formulae in a balanced [[symbol-equation|symbol equation]] count particles, so they count moles too. In $\\ce{2CO(g) + O2(g) -> 2CO2(g)}$, 2 mol of carbon monoxide react with 1 mol of oxygen."
+          "text": "The numbers in front of the formulas in a balanced [[symbol-equation|symbol equation]] count particles ({{lesson:C3.1}}), so they count moles too. In $\\ce{2CO(g) + O2(g) -> 2CO2(g)}$, 2 mol of carbon monoxide react with 1 mol of oxygen."
         },
         {
           "type": "text",
@@ -458,31 +444,31 @@
         },
         {
           "type": "check",
-          "id": "check-lithium-oxide-mass",
-          "prompt": "Lithium burns in oxygen: $\\ce{4Li(s) + O2(g) -> 2Li2O(s)}$. What mass of lithium oxide forms when $1.40\\ \\text{g}$ of lithium burns completely? ($A_\\text{r}$: Li = 7, O = 16)",
+          "id": "check-lithium-water-hydrogen",
+          "prompt": "Lithium reacts with water: $\\ce{2Li(s) + 2H2O(l) -> 2LiOH(aq) + H2(g)}$. What mass of hydrogen forms when $0.140\\ \\text{g}$ of lithium reacts completely? ($A_\\text{r}$: Li = 7, H = 1)",
           "hint": "Moles of lithium first, then the mole ratio from the equation.",
           "options": [
             {
-              "text": "$3.00\\ \\text{g}$",
+              "text": "$0.0200\\ \\text{g}$",
               "correct": true
             },
             {
-              "text": "$6.00\\ \\text{g}$",
+              "text": "$0.0400\\ \\text{g}$",
               "correct": false
             },
             {
-              "text": "$12.0\\ \\text{g}$",
+              "text": "$0.0800\\ \\text{g}$",
               "correct": false
             },
             {
-              "text": "$1.50\\ \\text{g}$",
+              "text": "$0.0100\\ \\text{g}$",
               "correct": false
             }
           ],
-          "explain": "$\\frac{1.40}{7} = 0.200$ mol of Li, and 4 mol of Li give 2 mol of $\\ce{Li2O}$, so $0.100$ mol forms. $M_\\text{r}(\\ce{Li2O}) = 30$, giving $3.00\\ \\text{g}$. $6.00\\ \\text{g}$ skips the ratio, $12.0\\ \\text{g}$ inverts it and $1.50\\ \\text{g}$ uses the 4 : 1 lithium-to-oxygen ratio.",
+          "explain": "$\\frac{0.140}{7} = 0.0200$ mol of Li, and 2 mol of Li give 1 mol of $\\ce{H2}$, so $0.0100$ mol forms. $M_\\text{r}(\\ce{H2}) = 2$, giving $0.0200\\ \\text{g}$. $0.0400\\ \\text{g}$ skips the ratio, $0.0800\\ \\text{g}$ inverts it and $0.0100\\ \\text{g}$ treats hydrogen gas as single atoms.",
           "verify": {
             "kind": "exact",
-            "truth": "1.40/7*2/4*(2*7 + 16)",
+            "truth": "0.140/7*1/2*(2*1)",
             "unit": "g"
           }
         },
@@ -536,19 +522,19 @@
         },
         {
           "type": "example",
-          "id": "ex-sodium-chlorine-limiting",
-          "question": "$2.30\\ \\text{g}$ of sodium is heated in a jar containing $4.26\\ \\text{g}$ of chlorine: $\\ce{2Na(s) + Cl2(g) -> 2NaCl(s)}$. Calculate the maximum mass of sodium chloride that can form. ($A_\\text{r}$: Na = 23, Cl = 35.5)",
+          "id": "ex-copper-oxide-carbon-limiting",
+          "question": "$8.00\\ \\text{g}$ of copper(II) oxide is heated with $0.720\\ \\text{g}$ of powdered carbon: $\\ce{2CuO(s) + C(s) -> 2Cu(s) + CO2(g)}$. Calculate the maximum mass of copper that can form. ($A_\\text{r}$: Cu = 64, O = 16, C = 12)",
           "steps": [
-            "Moles of each: sodium, $\\frac{2.30}{23} = 0.100\\ \\text{mol}$; chlorine, $M_\\text{r}(\\ce{Cl2}) = 71$, so $\\frac{4.26}{71} = 0.0600\\ \\text{mol}$.",
-            "Chlorine has fewer moles, but the equation decides. 0.100 mol of sodium needs only $\\frac{0.100}{2} = 0.0500$ mol of chlorine, and there is 0.0600 mol. So chlorine is in excess and sodium is limiting.",
-            "Use the sodium: 2 mol of $\\ce{Na}$ give 2 mol of $\\ce{NaCl}$, so 0.100 mol of $\\ce{NaCl}$ forms.",
-            "$M_\\text{r}(\\ce{NaCl}) = 23 + 35.5 = 58.5$, so the mass is $0.100 \\times 58.5 = 5.85\\ \\text{g}$."
+            "Moles of each: copper(II) oxide, $M_\\text{r}(\\ce{CuO}) = 64 + 16 = 80$, so $\\frac{8.00}{80} = 0.100\\ \\text{mol}$; carbon, $\\frac{0.720}{12} = 0.0600\\ \\text{mol}$.",
+            "Carbon has fewer moles and the smaller mass, but the equation decides. 0.100 mol of copper(II) oxide needs only $\\frac{0.100}{2} = 0.0500$ mol of carbon, and there is 0.0600 mol. So carbon is in excess and copper(II) oxide is limiting.",
+            "Use the copper(II) oxide: 2 mol of $\\ce{CuO}$ give 2 mol of $\\ce{Cu}$, so 0.100 mol of $\\ce{Cu}$ forms.",
+            "Mass of copper: $0.100 \\times 64 = 6.40\\ \\text{g}$."
           ],
-          "answer": "$\\text{mass of sodium chloride} = 5.85\\ \\text{g}$",
+          "answer": "$\\text{mass of copper} = 6.40\\ \\text{g}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "Min(2.30/23, 2*4.26/(2*35.5))*(23 + 35.5)",
+            "truth": "Min(8.00/(64 + 16), 2*0.720/12)*64",
             "unit": "g"
           }
         },
@@ -643,5 +629,5 @@
     "Extended: use the $A_\\text{r}$ values a question gives, even if they differ from the Periodic Table, and round only your final answer.",
     "Extended: Paper 2 options can include the answer from the reactant in excess, or from dividing $\\text{cm}^3$ by 24. Find the limiting reactant and convert units before you choose."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }
