@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.1",
+  "slug": "derived-functions",
+  "title": "Derived functions",
+  "level": "0606",
+  "topic": 14,
+  "summary": "A curve's steepness changes from point to point. The [[gradient|gradient]] at a point is the gradient of the tangent there, and chords whose ends close in on the point home in on it. The [[derived-function|derived function]] $\\mathrm{f}'(x)$ gives that gradient at every $x$, so it tells you how fast $y$ is changing and where the curve rises or falls.",
+  "goals": [
+    {
+      "text": "Explain the gradient at a point on a curve as the gradient of the tangent, and estimate it from chords that shrink towards the point.",
+      "bullets": [
+        "14.1-s1",
+        "14.1-n1"
+      ]
+    },
+    {
+      "text": "Describe the derived function as the rule that gives the gradient at every point, and use a given derived function to find a gradient or the points with a given gradient.",
+      "bullets": [
+        "14.1-s1"
+      ]
+    },
+    {
+      "text": "Read a [[derivative|derivative]] as a rate of change, with its sign and its units.",
+      "bullets": [
+        "14.1-s1"
+      ]
+    },
+    {
+      "text": "Link the sign of the derived function to where a curve rises and falls, and use it to show that a [[function|function]] is increasing.",
+      "bullets": [
+        "14.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3",
+    "7.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is a derivative",
+    "gradient function",
+    "gradient of a curve at a point",
+    "chord gradient to tangent gradient",
+    "what does dy/dx mean",
+    "derivative as rate of change"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-line-gradient",
+      "prompt": "A straight line passes through $(-1, 4)$ and $(3, -8)$. Work out its gradient, as an exact integer.",
+      "hint": "Divide the change in $y$ by the change in $x$, taking both in the same order.",
+      "answer": {
+        "value": -3,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "(-8 - 4)/(3 - (-1))",
+        "dp": 0
+      },
+      "explain": "$\\frac{-8 - 4}{3 - (-1)} = \\frac{-12}{4} = -3$. A negative gradient means the line falls from left to right. Revise it in {{lesson:7.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-function-value",
+      "prompt": "$\\mathrm{f}(x) = 2x^2 - 3x$. Work out $\\mathrm{f}(-2)$, as an exact integer.",
+      "hint": "Replace every $x$ with $(-2)$, brackets included.",
+      "answer": {
+        "value": 14,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "2*(-2)**2 - 3*(-2)",
+        "dp": 0
+      },
+      "explain": "$2(-2)^2 - 3(-2) = 2(4) + 6 = 14$. Without the brackets, $-2^2$ would wrongly become $-4$. Revise it in {{lesson:1.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "gradient-at-a-point",
+      "heading": "The gradient at a point on a curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A straight line has the same [[gradient|gradient]] everywhere. A curve does not: $y = x^2$ is flat at the origin and gets steeper as $x$ moves away from $0$. So on a curve, a gradient belongs to a point."
+        },
+        {
+          "type": "text",
+          "text": "The gradient of a curve at a point $P$ is the gradient of the [[tangent|tangent]] at $P$: the straight line that touches the curve there and runs in the same direction as the curve."
+        },
+        {
+          "type": "text",
+          "text": "You can't use the gradient formula on the tangent, because you know only one point on it. So take a second point $Q$ on the curve and work out the gradient of the chord $PQ$, the straight line through $P$ and $Q$."
+        },
+        {
+          "type": "text",
+          "text": "Now slide $Q$ along the curve towards $P$. The chord swings round, and its gradient gets closer and closer to the gradient of the tangent."
+        },
+        {
+          "type": "interactive",
+          "widget": "secant-to-tangent",
+          "props": {
+            "curve": "square",
+            "h": 1
+          },
+          "alt": "The curve y equals x squared, with a fixed point P at (1, 1) and a second point Q at x equals 1 plus h. The chord through P and Q and the dashed tangent at P are drawn. A slider moves h between 1.5 and 0.01, and the readout shows the chord gradient getting closer to the tangent gradient, 2."
+        },
+        {
+          "type": "text",
+          "text": "With $h = 1$, $Q$ is $(2, 4)$ and the chord gradient is $\\frac{4 - 1}{2 - 1} = 3$. Drag $h$ down to $0.01$: the chord gradient reads $2.010$. It heads for $2$, the gradient of the tangent at $P$."
+        },
+        {
+          "type": "result",
+          "statement": "The gradient of a curve at a point $P$ is the [[limit|limit]] of the gradients of the chords $PQ$ as $Q$ moves along the curve towards $P$. That limit is the gradient of the tangent at $P$.",
+          "why": "As $Q$ closes in on $P$, the short piece of curve between them is almost straight, and it runs in the tangent's direction."
+        },
+        {
+          "type": "text",
+          "text": "In this course a limit is an informal idea: the value the chord gradients settle on as $Q$ gets close to $P$. You estimate it from a few chords. Working it out exactly by algebra is called [[differentiation|differentiation]] from first principles, and you won't be asked to do it."
+        },
+        {
+          "type": "example",
+          "id": "ex-chord-estimate",
+          "question": "The curve $y = 2x^2 - x$ passes through $P(2, 6)$. Find the gradients of the chords from $P$ to the points on the curve with $x = 2.1$, $x = 2.01$ and $x = 2.001$. Use them to estimate the gradient of the curve at $P$.",
+          "steps": [
+            "Find $y$ at the first new point. At $x = 2.1$: $y = 2(2.1)^2 - 2.1 = 8.82 - 2.1 = 6.72$.",
+            "Chord gradient $= \\frac{\\text{change in } y}{\\text{change in } x} = \\frac{6.72 - 6}{2.1 - 2} = \\frac{0.72}{0.1} = 7.2$.",
+            "At $x = 2.01$: $y = 6.0702$, so the gradient is $\\frac{0.0702}{0.01} = 7.02$.",
+            "At $x = 2.001$: $y = 6.007002$, so the gradient is $\\frac{0.007002}{0.001} = 7.002$.",
+            "The gradients $7.2$, $7.02$, $7.002$ close in on $7$. Chords from the left agree: $x = 1.9$ gives $\\frac{5.32 - 6}{1.9 - 2} = 6.8$, and $x = 1.99$ gives $6.98$."
+          ],
+          "answer": "$\\text{gradient at } P = 7$",
+          "verify": {
+            "kind": "exact",
+            "truth": "limit((2*(2 + h)**2 - (2 + h) - 6)/h, h, 0)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Every step above works by hand, as Paper 1 needs. On Paper 2 a calculator speeds up the decimals."
+        },
+        {
+          "type": "mistake",
+          "text": "Taking a far-away chord as the gradient at $P$. On $y = 2x^2 - x$ the chord from $P(2, 6)$ to $(3, 15)$ has gradient $9$, not $7$. Only chords with $Q$ very close to $P$ give a good estimate."
+        },
+        {
+          "type": "check",
+          "id": "check-chord-gradient",
+          "prompt": "The curve $y = x^3 + 2x$ passes through $P(1, 3)$. $Q$ is the point on the curve with $x = 1.1$. Work out the gradient of the chord $PQ$, as an exact decimal.",
+          "hint": "Find the $y$-coordinate of $Q$ first, then divide the change in $y$ by the change in $x$.",
+          "answer": {
+            "value": 5.31,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(Rational(11, 10)**3 + 2*Rational(11, 10) - 3)/(Rational(11, 10) - 1)",
+            "dp": 2
+          },
+          "explain": "At $x = 1.1$: $y = 1.331 + 2.2 = 3.531$. Gradient $= \\frac{3.531 - 3}{1.1 - 1} = \\frac{0.531}{0.1} = 5.31$. Dividing by $1.1$ instead of the change in $x$ gives about $0.483$. Chords closer to $P$ give gradients nearer $5$."
+        }
+      ]
+    },
+    {
+      "id": "derived-function",
+      "heading": "The derived function",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Repeat the chord method at other points on $y = 2x^2 - x$. The gradient is $-1$ at $x = 0$, $3$ at $x = 1$, $7$ at $x = 2$ and $11$ at $x = 3$."
+        },
+        {
+          "type": "text",
+          "text": "Each of these is $4x - 1$. So the gradient is itself a [[function|function]] of $x$: give it any $x$, and it returns the gradient of the curve there."
+        },
+        {
+          "type": "definition",
+          "term": "Derived function",
+          "statement": "The derived function of $\\mathrm{f}(x)$, written $\\mathrm{f}'(x)$, is the function whose value at each $x$ is the gradient of the curve $y = \\mathrm{f}(x)$ at that point.",
+          "plain": "Put in an $x$, and it tells you how steep the curve is there."
+        },
+        {
+          "type": "text",
+          "text": "Finding the derived function is called [[differentiation|differentiation]], and the result is the [[derivative|derivative]]. For $y = \\mathrm{f}(x)$ it is written $\\mathrm{f}'(x)$, read “f prime of x”, or $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, read “d y by d x”. {{lesson:14.2}} covers these notations."
+        },
+        {
+          "type": "text",
+          "text": "So $y = 2x^2 - x$ has $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x - 1$. Any gradient is now one substitution away: at $x = 5$ it is $4(5) - 1 = 19$."
+        },
+        {
+          "type": "text",
+          "text": "You will find derived functions with rules in {{lesson:14.3}}. Here each question gives you the derived function, so you can focus on what it means."
+        },
+        {
+          "type": "check",
+          "id": "check-gradient-at-point",
+          "prompt": "The curve $y = x^3 - 5x$ has $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 5$. What is the gradient of the curve at the point $(3, 12)$?",
+          "hint": "Substitute the $x$-coordinate into the expression that gives the gradient.",
+          "options": [
+            {
+              "text": "$12$",
+              "correct": false
+            },
+            {
+              "text": "$22$",
+              "correct": true
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$76$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(x**3 - 5*x, x).subs(x, 3)"
+          },
+          "explain": "Substitute $x = 3$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$: $3(3)^2 - 5 = 27 - 5 = 22$. $12$ is the $y$-coordinate, the height of the curve, not its gradient. $4$ comes from $3 \\times 3 - 5$ (the square missed), and $76$ from $(3 \\times 3)^2 - 5$."
+        },
+        {
+          "type": "text",
+          "text": "Questions also run the other way: given a gradient, find where the curve has it. Set the derived function equal to that gradient and solve."
+        },
+        {
+          "type": "example",
+          "id": "ex-given-gradient",
+          "question": "The curve $y = x^3 - 6x^2 + 4$ has $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 12x$. Find the $x$-coordinates of the points on the curve where the gradient is $15$.",
+          "steps": [
+            "The gradient at any point is $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, so set it equal to $15$: $3x^2 - 12x = 15$.",
+            "Divide by $3$ and rearrange: $x^2 - 4x - 5 = 0$.",
+            "Factorise: $(x - 5)(x + 1) = 0$, so $x = 5$ or $x = -1$.",
+            "Check both: $3(5)^2 - 12(5) = 75 - 60 = 15$ and $3(-1)^2 - 12(-1) = 3 + 12 = 15$."
+          ],
+          "answer": "$x = -1 \\text{ or } x = 5$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(x**3 - 6*x**2 + 4, x), 15), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "If a question asks for the coordinates, substitute each $x$ into the curve's equation, not into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$. Here $y = x^3 - 6x^2 + 4$ gives the points $(-1, -3)$ and $(5, -21)$."
+        },
+        {
+          "type": "check",
+          "id": "check-point-given-gradient",
+          "prompt": "The curve $y = x^3 - 2x^2 + 1$, for $x > 0$, has $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 4x$. Find the coordinates of the point on the curve where the gradient is $4$.",
+          "hint": "Form an equation from the gradient and solve it, then find the matching $y$-coordinate.",
+          "options": [
+            {
+              "text": "$(2, 4)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(-\\frac{2}{3}, -\\frac{5}{27}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$(2, 1)$",
+              "correct": true
+            },
+            {
+              "text": "$\\left(\\frac{2}{3}, \\frac{11}{27}\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solveset(Eq(diff(x**3 - 2*x**2 + 1, x), 4), x, Interval.open(0, oo)).args[0], (x**3 - 2*x**2 + 1).subs(x, solveset(Eq(diff(x**3 - 2*x**2 + 1, x), 4), x, Interval.open(0, oo)).args[0]))"
+          },
+          "explain": "$3x^2 - 4x = 4$ gives $(3x + 2)(x - 2) = 0$, so $x = 2$ or $x = -\\frac{2}{3}$, and only $x = 2$ is positive. Then $y = 8 - 8 + 1 = 1$. $(2, 4)$ puts $x = 2$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, which only gives the gradient back. $\\left(-\\frac{2}{3}, -\\frac{5}{27}\\right)$ ignores $x > 0$, and $\\left(\\frac{2}{3}, \\frac{11}{27}\\right)$ comes from factorising as $(3x - 2)(x + 2)$."
+        }
+      ]
+    },
+    {
+      "id": "rate-and-sign",
+      "heading": "Rate of change and the sign of the derivative",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gradient is the change in $y$ for each unit increase in $x$. So $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ measures how fast $y$ is changing as $x$ changes, at one instant. It is the rate of change of $y$ with respect to $x$."
+        },
+        {
+          "type": "text",
+          "text": "Other letters work the same way. If a tank holds $V$ litres of water after $t$ minutes, $\\frac{\\mathrm{d}V}{\\mathrm{d}t}$ is the rate of change of the volume, in litres per minute."
+        },
+        {
+          "type": "result",
+          "statement": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is the rate of change of $y$ with respect to $x$, in units of $y$ per unit of $x$. Where it is positive, $y$ is increasing; where it is negative, $y$ is decreasing.",
+          "why": "It is the gradient of the graph of $y$ against $x$, and a gradient is the change in $y$ divided by the change in $x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-tank",
+          "question": "Water drains from a tank. After $t$ minutes the tank holds $V$ litres, where $V = 400 - 40t + t^2$ for $0 \\leqslant t \\leqslant 20$. You are given that $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 2t - 40$. Find the rate of change of the volume when $t = 5$.",
+          "steps": [
+            "The rate of change of $V$ with respect to $t$ is $\\frac{\\mathrm{d}V}{\\mathrm{d}t}$, not $V$ itself.",
+            "Substitute $t = 5$: $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 2(5) - 40 = -30$.",
+            "Units: $V$ is in litres and $t$ in minutes, so the rate is in litres per minute.",
+            "The value is negative, so the volume is decreasing: water is leaving at $30$ litres per minute."
+          ],
+          "answer": "$\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -30 \\text{ litres per minute}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(400 - 40*t + t**2, t).subs(t, 5)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-drone-time",
+          "prompt": "A drone's height is $h$ metres after $t$ seconds, where $h = 12t - t^2$ for $0 \\leqslant t \\leqslant 12$, and $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 12 - 2t$. Find the time when the drone is descending at $4\\text{ m s}^{-1}$. Give $t$ in seconds, as an exact integer.",
+          "hint": "Write an equation for $\\frac{\\mathrm{d}h}{\\mathrm{d}t}$, with the sign that matches the direction of motion.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(diff(12*t - t**2, t), -4), t)[0]",
+            "dp": 0
+          },
+          "explain": "Descending means the height is decreasing, so $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = -4$. Then $12 - 2t = -4$, so $2t = 16$ and $t = 8$. Using $+4$ gives $t = 4$, when the drone is still rising at $4\\text{ m s}^{-1}$."
+        },
+        {
+          "type": "text",
+          "text": "The sign of the derivative also shows the shape of a graph. Where $\\mathrm{f}'(x) > 0$ the curve rises from left to right; where $\\mathrm{f}'(x) < 0$ it falls."
+        },
+        {
+          "type": "text",
+          "text": "At a maximum or minimum point of a smooth curve the tangent is horizontal, so $\\mathrm{f}'(x) = 0$ there. {{lesson:14.6}} finds these points. A sharp corner, such as the one on $y = |x - 2|$ at $x = 2$, has no tangent, so there is no gradient there."
+        },
+        {
+          "type": "result",
+          "statement": "If $\\mathrm{f}'(x) > 0$ for every $x$ in an interval, f is increasing on that interval: the curve rises from left to right. If $\\mathrm{f}'(x) < 0$ for every $x$ in an interval, f is decreasing on it.",
+          "why": "When every tangent in the interval slopes upwards, the curve can only go up as $x$ increases (and down when every tangent slopes downwards)."
+        },
+        {
+          "type": "example",
+          "id": "ex-sign-from-graph",
+          "question": "The curve $y = \\mathrm{f}(x)$, where $\\mathrm{f}(x) = x^3 - 3x^2 + 4$, has a maximum point at $(0, 4)$ and a minimum point at $(2, 0)$. Find the set of values of $x$ for which $\\mathrm{f}'(x) < 0$.",
+          "steps": [
+            "$\\mathrm{f}'(x) < 0$ where the curve falls from left to right.",
+            "A cubic with a positive $x^3$ term rises to its maximum point, falls to its minimum point, then rises again.",
+            "So the curve falls between the turning points, from $x = 0$ to $x = 2$.",
+            "At the turning points the gradient is $0$, not negative, so leave them out: use $<$, not $\\leqslant$."
+          ],
+          "answer": "$0 < x < 2$",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(diff(x**3 - 3*x**2 + 4, x) < 0, x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "14-1-cubic-gradient-sign",
+          "alt": "The curve y equals x cubed minus 3 x squared plus 4. It crosses the x-axis at x equals minus 1, rises to a maximum point at (0, 4), falls to a minimum point at (2, 0), where it touches the x-axis, then rises again. Dashed horizontal tangents sit at both turning points. The rising parts, for x less than 0 and for x greater than 2, are labelled f prime of x greater than 0. The falling part, between x equals 0 and x equals 2, is labelled f prime of x less than 0.",
+          "caption": "The gradient is negative only on the falling stretch, and $0$ at the two turning points."
+        },
+        {
+          "type": "check",
+          "id": "check-sign-interval",
+          "prompt": "The curve $y = -x^3 + 3x^2 + 9x - 3$ has turning points at $(-1, -8)$ and $(3, 24)$. For which values of $x$ is $\\frac{\\mathrm{d}y}{\\mathrm{d}x} > 0$?",
+          "hint": "Use the sign of the $x^3$ term to picture the shape, then mark where the curve rises.",
+          "options": [
+            {
+              "text": "$x < -1 \\text{ or } x > 3$",
+              "correct": false
+            },
+            {
+              "text": "$-8 < x < 24$",
+              "correct": false
+            },
+            {
+              "text": "$-1 < x < 3$",
+              "correct": true
+            },
+            {
+              "text": "$-1 \\leqslant x \\leqslant 3$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(diff(-x**3 + 3*x**2 + 9*x - 3, x) > 0, x, S.Reals)"
+          },
+          "explain": "With $-x^3$ the curve falls, rises from the minimum point $(-1, -8)$ to the maximum point $(3, 24)$, then falls again. So it rises for $-1 < x < 3$. “$x < -1$ or $x > 3$” is the rising part of a cubic with a positive $x^3$ term; $-8 < x < 24$ uses the $y$-coordinates; $-1 \\leqslant x \\leqslant 3$ includes the turning points, where the gradient is $0$."
+        },
+        {
+          "type": "text",
+          "text": "A derived function that is positive for every real $x$ (a domain with no gaps) means the curve rises everywhere. Such a function never repeats an output, so it is one-one and has an inverse ({{lesson:1.5}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-increasing",
+          "question": "The function $\\mathrm{g}(x) = x^3 + 6x - 2$ is defined for all real $x$, and $\\mathrm{g}'(x) = 3x^2 + 6$. Show that the gradient of $y = \\mathrm{g}(x)$ is positive for every value of $x$. Hence explain why g has an inverse.",
+          "steps": [
+            "A square is never negative, so $x^2 \\geqslant 0$ for every real $x$.",
+            "So $3x^2 \\geqslant 0$, and adding $6$ gives $3x^2 + 6 \\geqslant 6$.",
+            "So $\\mathrm{g}'(x) \\geqslant 6 > 0$: the gradient is positive for every $x$, as required.",
+            "Hence: a positive gradient everywhere means g is increasing, so the curve never returns to a height it has already reached.",
+            "So each output comes from exactly one input. g is one-one, and a one-one function has an inverse."
+          ],
+          "answer": "$\\mathrm{g}'(x) = 3x^2 + 6 \\geqslant 6$ for every $x$, since $x^2 \\geqslant 0$, so the gradient is always positive. So g is increasing, which makes it one-one, so g has an inverse.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "g'(x) = 3x^2 + 6 >= 6 > 0, so g is increasing, one-one, has an inverse",
+            "requires": [
+              [
+                "always positive",
+                "positive for every"
+              ],
+              "increasing",
+              "one-one",
+              "has an inverse"
+            ],
+            "forbids": [
+              "decreasing",
+              "many-one",
+              "no inverse"
+            ]
+          },
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The gradient of a curve at a point $P$ is the gradient of the tangent at $P$: the limit of the gradients of chords $PQ$ as $Q$ moves along the curve towards $P$ (an informal idea; first principles are not required)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The derived function $\\mathrm{f}'(x)$, also written $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ when $y = \\mathrm{f}(x)$, gives the gradient of the curve at each $x$. The gradient at $x = a$ is $\\mathrm{f}'(a)$; $\\mathrm{f}(a)$ is the height of the curve there."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find where the curve $y = \\mathrm{f}(x)$ has gradient $m$, solve $\\mathrm{f}'(x) = m$, keep only the roots in the curve's domain, then substitute each into $\\mathrm{f}(x)$ if the points are needed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is the rate of change of $y$ with respect to $x$, in units of $y$ per unit of $x$. A negative value means $y$ is decreasing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $\\mathrm{f}'(x) > 0$ for every $x$ in an interval, f is increasing there; if $\\mathrm{f}'(x) < 0$ for every $x$ in an interval, f is decreasing there. At a maximum or minimum point of a smooth curve, $\\mathrm{f}'(x) = 0$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Substituting into $\\mathrm{f}(x)$ to find a gradient. That gives the height of the curve; the gradient at $x = a$ is $\\mathrm{f}'(a)$.",
+    "Mixing up $\\mathrm{f}(a) = 0$ and $\\mathrm{f}'(a) = 0$. The first means the curve meets the $x$-axis at $x = a$; the second means the tangent there is horizontal.",
+    "Using a chord between two far-apart points as the gradient at a point. Only chords with both ends very close together estimate it well, so check that the estimates settle on one value.",
+    "Giving the turning points' $y$-coordinates as the interval where the gradient is positive or negative. The interval is a set of $x$ values, so use the turning points' $x$-coordinates.",
+    "Including the turning points in $\\mathrm{f}'(x) < 0$ or $\\mathrm{f}'(x) > 0$. The gradient is $0$ at a maximum or minimum point, so the inequalities are strict.",
+    "Dropping the sign of a rate. A quantity that is going down has a negative rate of change, so “falling at $3$ cm per second” means a rate of $-3$ cm per second."
+  ],
+  "examTips": [
+    "When a question gives you $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, use it: substitute an $x$-coordinate for a gradient, or set it equal to a given gradient and solve. A wrong derivative from an earlier part, used correctly, can still earn follow-through marks.",
+    "“Show that” the gradient is always positive: write the reason ($x^2 \\geqslant 0$), the bound it leads to, and a closing sentence stating the result. A few positive values in a table do not cover every $x$.",
+    "To explain why a function has an inverse, show that its derivative is positive for every $x$ in the domain (or negative for every $x$), when that domain is a single interval with no gaps. Then say the function is increasing (or decreasing), so it is one-one.",
+    "For a rate of change, give the units (units of $y$ per unit of $x$). If the question asks whether a quantity is increasing or decreasing, state it from the sign."
+  ],
+  "readingMinutes": 21
+}

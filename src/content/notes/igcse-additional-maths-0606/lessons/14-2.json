@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.2",
+  "slug": "derivative-notation",
+  "title": "Derivative notation",
+  "level": "0606",
+  "topic": 14,
+  "summary": "$\\delta x$ is a small change in $x$, $\\delta y$ is the change in $y$ it causes, and $\\frac{\\delta y}{\\delta x}$ is the gradient of a chord. As $\\delta x \\to 0$ it becomes $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, also written $\\mathrm{f}'(x)$: the gradient of the curve. Differentiate again and you get the [[second-derivative|second derivative]], $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ or $\\mathrm{f}''(x)$.",
+  "goals": [
+    {
+      "text": "Read $\\delta x$, $\\delta y$ and $\\frac{\\delta y}{\\delta x}$ on a curve, and say what $\\frac{\\delta y}{\\delta x}$ tends to as $\\delta x \\to 0$.",
+      "bullets": [
+        "14.2-s1"
+      ]
+    },
+    {
+      "text": "Write the first [[derivative|derivative]] as $\\mathrm{f}'(x)$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ or $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ldots)$, with any pair of letters, and work out its value at a point.",
+      "bullets": [
+        "14.2-s1"
+      ]
+    },
+    {
+      "text": "Find the second derivative, $\\mathrm{f}''(x)$ or $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, and use it in “show that” questions and to find an unknown constant.",
+      "bullets": [
+        "14.2-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3",
+    "14.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "f prime of x",
+    "dy/dx notation",
+    "d2y/dx2 meaning",
+    "second derivative notation",
+    "delta x and delta y",
+    "f double prime"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-function-value",
+      "prompt": "$\\mathrm{g}(x) = 7 - 2x^3$. Work out $\\mathrm{g}(-2)$, as an exact integer.",
+      "hint": "Replace $x$ with $(-2)$, brackets included, and cube before you multiply.",
+      "answer": {
+        "value": 23,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "7 - 2*(-2)**3",
+        "dp": 0
+      },
+      "explain": "$7 - 2(-2)^3 = 7 - 2(-8) = 7 + 16 = 23$. Cubing $-2$ gives $-8$, so the two minus signs make a plus. Revise it in {{lesson:1.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-gradient-value",
+      "prompt": "The gradient of the curve $y = x^3 - 8x$ at any point is $3x^2 - 8$. Work out the gradient of the curve where $x = -2$, as an exact integer.",
+      "hint": "Substitute into the expression for the gradient, not into the equation of the curve.",
+      "answer": {
+        "value": 4,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "diff(x**3 - 8*x, x).subs(x, -2)",
+        "dp": 0
+      },
+      "explain": "$3(-2)^2 - 8 = 12 - 8 = 4$. Substituting into $y$ instead gives $-8 + 16 = 8$, the height of the curve, not its gradient. Revise it in {{lesson:14.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "small-changes",
+      "heading": "Small changes and the chord gradient",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Greek letter $\\delta$ (delta) means “a small change in”. So $\\delta x$, read “delta x”, is a small change in $x$. It is one symbol: it does not mean $\\delta$ times $x$."
+        },
+        {
+          "type": "text",
+          "text": "Take a point $P(x, y)$ on a curve. Move along the curve to a nearby point $Q$, where $x$ has grown by $\\delta x$. The change in $y$ that this causes is $\\delta y$, so $Q$ is $(x + \\delta x,\\ y + \\delta y)$."
+        },
+        {
+          "type": "text",
+          "text": "The gradient of the chord $PQ$ is the change in $y$ divided by the change in $x$, which is $\\frac{\\delta y}{\\delta x}$."
+        },
+        {
+          "type": "figure",
+          "id": "14-2-delta-chord",
+          "alt": "The curve y equals 6 x minus x squared, rising from the origin. The points P at (1, 5) and Q at (2, 8) lie on it. A horizontal step labelled delta x runs from P to the point (2, 5), and a vertical step labelled delta y runs up from there to Q. The chord P Q is drawn through both points. The dashed tangent at P is steeper than the chord.",
+          "caption": "Here $\\delta x = 1$ is drawn large so you can see it. The chord's gradient is $\\frac{\\delta y}{\\delta x} = \\frac{3}{1} = 3$; the tangent at $P$, with gradient $4$, is steeper."
+        },
+        {
+          "type": "example",
+          "id": "ex-delta-chord",
+          "question": "$P(1, 5)$ lies on the curve $y = 6x - x^2$. The point $Q$ on the curve has $x$-coordinate $1 + \\delta x$. Work out $\\frac{\\delta y}{\\delta x}$ when $\\delta x = 0.1$.",
+          "steps": [
+            "With $\\delta x = 0.1$, $Q$ has $x = 1.1$.",
+            "Its $y$-coordinate is $6(1.1) - 1.1^2 = 6.6 - 1.21 = 5.39$.",
+            "The change in $y$ is $\\delta y = 5.39 - 5 = 0.39$.",
+            "So $\\frac{\\delta y}{\\delta x} = \\frac{0.39}{0.1} = 3.9$. This is the gradient of the chord $PQ$."
+          ],
+          "answer": "$\\frac{\\delta y}{\\delta x} = 3.9$",
+          "verify": {
+            "kind": "exact",
+            "truth": "((6*(1 + Rational(1, 10)) - (1 + Rational(1, 10))**2) - 5)/Rational(1, 10)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Now shrink $\\delta x$ and repeat. $\\delta x = 0.01$ gives $\\frac{\\delta y}{\\delta x} = 3.99$, and $\\delta x = 0.001$ gives $3.999$. As $Q$ slides towards $P$, the chord gradients close in on $4$."
+        },
+        {
+          "type": "text",
+          "text": "You write this as “$\\frac{\\delta y}{\\delta x} \\to 4$ as $\\delta x \\to 0$”, and read the arrow as “tends to”. $\\delta x$ gets as close to $0$ as you like, but never equals $0$: the chord needs two different points."
+        },
+        {
+          "type": "text",
+          "text": "The value that $\\frac{\\delta y}{\\delta x}$ tends to is its [[limit|limit]]. It is the gradient of the curve at $P$, written $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and read “[[dy-dx|d y by d x]]”. So for $y = 6x - x^2$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4$ at $P(1, 5)$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\lim_{\\delta x \\to 0} \\frac{\\delta y}{\\delta x}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In the limit the Greek $\\delta$ becomes an upright d. $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is one symbol for the gradient, not a fraction: you can't cancel the d's to get $\\frac{y}{x}$."
+        },
+        {
+          "type": "text",
+          "text": "You only need this idea informally, by estimating the limit from a few values; working it out by algebra (first principles) is not required. {{lesson:14.7}} uses $\\delta x$ and $\\delta y$ again for small increments."
+        },
+        {
+          "type": "check",
+          "id": "check-delta-falling",
+          "prompt": "$P(2, 6)$ lies on the curve $y = \\frac{12}{x}$. $Q$ is the point on the curve with $x = 2 + \\delta x$. Work out $\\frac{\\delta y}{\\delta x}$ when $\\delta x = 0.4$, as an exact decimal.",
+          "hint": "Find the $y$-coordinate of $Q$ first. $\\delta y$ is the new $y$ minus the old $y$.",
+          "answer": {
+            "value": -2.5,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(12/(2 + 0.4) - 6)/0.4",
+            "dp": 1
+          },
+          "explain": "At $x = 2.4$: $y = \\frac{12}{2.4} = 5$, so $\\delta y = 5 - 6 = -1$ and $\\frac{\\delta y}{\\delta x} = \\frac{-1}{0.4} = -2.5$. The curve falls, so $\\delta y$ and the chord gradient are negative; dropping the sign gives $2.5$, and $\\frac{\\delta x}{\\delta y}$ gives $-0.4$. Smaller $\\delta x$ give values closer to $-3$, the gradient at $P$."
+        }
+      ]
+    },
+    {
+      "id": "first-derivative",
+      "heading": "Writing the first derivative",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The derivative has two common notations. If a curve is given as $y = \\ldots$, its gradient is $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$. If it is given as a function $\\mathrm{f}(x)$, the [[derived-function|derived function]] is written $\\mathrm{f}'(x)$, read “[[f-prime-of-x|f prime of x]]” or “f dash of x”."
+        },
+        {
+          "type": "text",
+          "text": "For $y = \\mathrm{f}(x)$ they mean the same thing: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\mathrm{f}'(x)$. The [[function-notation|function notation]] carries over, so $\\mathrm{f}'(3)$ is the value of $\\mathrm{f}'(x)$ at $x = 3$: the gradient of the curve there."
+        },
+        {
+          "type": "text",
+          "text": "A third form, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ldots)$, is an instruction: differentiate the bracket with respect to $x$. So $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is $\\frac{\\mathrm{d}}{\\mathrm{d}x}(y)$."
+        },
+        {
+          "type": "text",
+          "text": "Other letters work the same way. The top letter is the quantity that changes; the bottom letter is the variable you differentiate with respect to. If $A$ depends on $r$, then $\\frac{\\mathrm{d}A}{\\mathrm{d}r}$ is the rate of change of $A$ as $r$ changes."
+        },
+        {
+          "type": "text",
+          "text": "To use the notation you need a few [[derivative|derivatives]]. {{lesson:14.3}} teaches the rules in full; for the examples here, this one is enough."
+        },
+        {
+          "type": "result",
+          "statement": "For a whole number $n \\geqslant 1$, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$. A constant on its own differentiates to $0$, a constant multiple stays in front, so $\\frac{\\mathrm{d}}{\\mathrm{d}x}(kx^n) = knx^{n-1}$, and a sum is differentiated term by term.",
+          "why": "The power comes down in front and drops by one: $y = x^3$ has gradient $3x^2$. A constant term only lifts the graph, so it changes no gradient."
+        },
+        {
+          "type": "text",
+          "text": "For example, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(5x^3 - 4x + 7) = 15x^2 - 4$. With other letters, $A = \\pi r^2$ gives $\\frac{\\mathrm{d}A}{\\mathrm{d}r} = 2\\pi r$, because $\\pi$ is a constant."
+        },
+        {
+          "type": "example",
+          "id": "ex-fprime-value",
+          "question": "$\\mathrm{f}(x) = 2x^4 - 3x^2 + 6x$. Find the value of $\\mathrm{f}'(-2)$.",
+          "steps": [
+            "Differentiate each term first: $\\mathrm{f}'(x) = 8x^3 - 6x + 6$.",
+            "Now substitute $x = -2$ into $\\mathrm{f}'(x)$: $8(-2)^3 - 6(-2) + 6$.",
+            "Work it out: $8(-8) + 12 + 6 = -64 + 18 = -46$.",
+            "So the curve $y = \\mathrm{f}(x)$ has gradient $-46$ at $x = -2$. Its height there is $\\mathrm{f}(-2) = 32 - 12 - 12 = 8$, a different number."
+          ],
+          "answer": "$\\mathrm{f}'(-2) = -46$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(2*x**4 - 3*x**2 + 6*x, x).subs(x, -2)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Substituting first, then differentiating. $\\mathrm{f}(-2) = 8$ is a constant, and a constant differentiates to $0$, so that route always gives $0$. Differentiate first, then substitute."
+        },
+        {
+          "type": "check",
+          "id": "check-gprime-value",
+          "prompt": "$\\mathrm{g}(t) = t^3 - 5t^2$. Find $\\mathrm{g}'(4)$.",
+          "hint": "Work out $\\mathrm{g}'(t)$ with respect to $t$ before you put in a number.",
+          "options": [
+            {
+              "text": "$-16$",
+              "correct": false
+            },
+            {
+              "text": "$8$",
+              "correct": true
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$28$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(t**3 - 5*t**2, t).subs(t, 4)"
+          },
+          "explain": "$\\mathrm{g}'(t) = 3t^2 - 10t$, so $\\mathrm{g}'(4) = 48 - 40 = 8$. $-16$ is $\\mathrm{g}(4)$, the value of the function, not its gradient. $0$ comes from differentiating the number $\\mathrm{g}(4)$, and $28$ from differentiating $5t^2$ as $5t$, which gives $48 - 20$."
+        },
+        {
+          "type": "check",
+          "id": "check-dv-dh-words",
+          "prompt": "Water in a bowl has volume $V = \\pi(5h^2 + h^3)$ cm³ when it is $h$ cm deep. Find the rate of change of $V$ with respect to $h$ when $h = 2$, in terms of $\\pi$.",
+          "hint": "Write the rate of change in $\\frac{\\mathrm{d}}{\\mathrm{d}\\ldots}$ notation first, then differentiate before you substitute.",
+          "options": [
+            {
+              "text": "$14\\pi$",
+              "correct": false
+            },
+            {
+              "text": "$28\\pi$",
+              "correct": false
+            },
+            {
+              "text": "$32\\pi$",
+              "correct": true
+            },
+            {
+              "text": "$64\\pi$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(pi*(5*h**2 + h**3), h).subs(h, 2)"
+          },
+          "explain": "“Rate of change of $V$ with respect to $h$” is $\\frac{\\mathrm{d}V}{\\mathrm{d}h}$. $\\pi$ is a constant multiple, so $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = \\pi(10h + 3h^2)$, and at $h = 2$ that is $\\pi(20 + 12) = 32\\pi$ cm³ per cm. $28\\pi$ is $V$ itself at $h = 2$. $14\\pi$ comes from lowering each power without multiplying by it, and $64\\pi$ from multiplying by the power without lowering it."
+        }
+      ]
+    },
+    {
+      "id": "second-derivative",
+      "heading": "The second derivative",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\mathrm{f}'(x)$ is itself a function of $x$, so you can differentiate it again. The result is the [[second-derivative|second derivative]], written $\\mathrm{f}''(x)$ (“f double prime of x”) or $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ (“d two y by d x squared”)."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) \\qquad \\mathrm{f}''(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\big(\\mathrm{f}'(x)\\big)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The first derivative is the gradient. The second derivative is the rate of change of the gradient: how fast the gradient changes as $x$ increases. {{lesson:14.9}} uses it to tell maximum points from minimum points."
+        },
+        {
+          "type": "text",
+          "text": "The 2s mean “differentiate twice”, applied to $y$. Nothing is squared: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ and $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2$ are different things."
+        },
+        {
+          "type": "text",
+          "text": "Other letters work the same way. If $s$ depends on $t$, $\\frac{\\mathrm{d}^2s}{\\mathrm{d}t^2}$ is $s$ differentiated twice with respect to $t$; {{lesson:14.14}} uses it for acceleration."
+        },
+        {
+          "type": "example",
+          "id": "ex-second-value",
+          "question": "$y = x^4 - 2x^3 + 5x - 1$. Find the value of $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ when $x = 2$.",
+          "steps": [
+            "Differentiate once: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 6x^2 + 5$.",
+            "Differentiate that answer again. The constant $5$ goes to $0$: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 - 12x$.",
+            "Substitute $x = 2$: $12(4) - 12(2) = 48 - 24 = 24$.",
+            "It is positive, so at $x = 2$ the gradient is increasing as $x$ increases. The gradient itself there is $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 32 - 24 + 5 = 13$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 24$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(x**4 - 2*x**3 + 5*x - 1, x, 2).subs(x, 2)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-fdoubleprime-value",
+          "prompt": "$\\mathrm{f}(x) = 2x^3 - x^2 + 4$. Find $\\mathrm{f}''(-1)$.",
+          "hint": "Count the dashes: differentiate as many times as they say, then substitute.",
+          "options": [
+            {
+              "text": "$8$",
+              "correct": false
+            },
+            {
+              "text": "$-14$",
+              "correct": true
+            },
+            {
+              "text": "$64$",
+              "correct": false
+            },
+            {
+              "text": "$10$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(2*x**3 - x**2 + 4, x, 2).subs(x, -1)"
+          },
+          "explain": "$\\mathrm{f}'(x) = 6x^2 - 2x$ and $\\mathrm{f}''(x) = 12x - 2$, so $\\mathrm{f}''(-1) = -12 - 2 = -14$. $8$ is $\\mathrm{f}'(-1)$, from stopping after one differentiation. $64$ is $\\left(\\mathrm{f}'(-1)\\right)^2$, the notation misread as a square, and $10$ is $\\mathrm{f}''(1)$, with the minus sign of $x$ lost."
+        },
+        {
+          "type": "text",
+          "text": "Questions often mix the notations in one line and ask you to show that a result holds. Write each derivative on its own line first, then substitute."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-that",
+          "question": "Given that $y = x^4 + 2x^2$, show that $x\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} - 3\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -8x$.",
+          "steps": [
+            "Differentiate once: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 + 4x$.",
+            "Differentiate again: $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 + 4$.",
+            "Substitute both into the left-hand side, in brackets: $x(12x^2 + 4) - 3(4x^3 + 4x)$.",
+            "Expand: $12x^3 + 4x - 12x^3 - 12x$.",
+            "The $x^3$ terms cancel, leaving $4x - 12x = -8x$, as required."
+          ],
+          "answer": "$x\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} - 3\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -8x$",
+          "verify": {
+            "kind": "exact",
+            "truth": "x*diff(x**4 + 2*x**2, x, 2) - 3*diff(x**4 + 2*x**2, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “Show that” question the result is given, so the marks are for the working. Write $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ as separate labelled lines, and end with the given result."
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives you a value of a derivative and asks for an unknown constant. Differentiate with the constant kept as a letter, substitute, then solve."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-constant",
+          "question": "$\\mathrm{f}(x) = x^4 + kx^3 - 2x$, where $k$ is a constant. Given that $\\mathrm{f}''(-1) = 30$, find the value of $k$.",
+          "steps": [
+            "Differentiate, treating $k$ as a number: $\\mathrm{f}'(x) = 4x^3 + 3kx^2 - 2$.",
+            "Differentiate again: $\\mathrm{f}''(x) = 12x^2 + 6kx$.",
+            "Substitute $x = -1$: $\\mathrm{f}''(-1) = 12(1) + 6k(-1) = 12 - 6k$.",
+            "Set this equal to $30$: $12 - 6k = 30$, so $-6k = 18$ and $k = -3$.",
+            "Check: with $k = -3$, $\\mathrm{f}''(x) = 12x^2 - 18x$, and $\\mathrm{f}''(-1) = 12 + 18 = 30$."
+          ],
+          "answer": "$k = -3$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(diff(x**4 + k*x**3 - 2*x, x, 2).subs(x, -1), 30), k)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using $\\mathrm{f}'$ when the question gives $\\mathrm{f}''$. Setting $\\mathrm{f}'(-1) = 30$ above gives $-4 + 3k - 2 = 30$, so $k = 12$. Count the dashes before you substitute."
+        },
+        {
+          "type": "check",
+          "id": "check-two-constants",
+          "prompt": "$y = ax^4 + bx^2$, where $a$ and $b$ are constants. When $x = 2$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 12$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 38$. Find the value of $b$, as an exact integer.",
+          "hint": "Write both derivatives with $a$ and $b$ in them, substitute $x = 2$ into each, then solve the two equations together.",
+          "answer": {
+            "value": -5,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve([Eq(diff(a*x**4 + b*x**2, x).subs(x, 2), 12), Eq(diff(a*x**4 + b*x**2, x, 2).subs(x, 2), 38)], [a, b])[b]",
+            "dp": 0
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4ax^3 + 2bx$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12ax^2 + 2b$. At $x = 2$: $32a + 4b = 12$ and $48a + 2b = 38$. Doubling the second and subtracting the first gives $64a = 64$, so $a = 1$ and $b = \\frac{12 - 32}{4} = -5$. Leaving $2bx$ undifferentiated in the second derivative gives $48a + 4b = 38$ and $b = -10$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\delta x$ is a small change in $x$ and $\\delta y$ the change in $y$ it causes along a curve, so $\\frac{\\delta y}{\\delta x}$ is the gradient of a chord. As $\\delta x \\to 0$, $\\frac{\\delta y}{\\delta x} \\to \\frac{\\mathrm{d}y}{\\mathrm{d}x}$, the gradient of the curve."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $y = \\mathrm{f}(x)$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\mathrm{f}'(x)$ gives the gradient at each $x$. To find $\\mathrm{f}'(a)$, the gradient at $x = a$, differentiate first, then substitute $a$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In $\\frac{\\mathrm{d}A}{\\mathrm{d}r}$ the top letter $A$ is the quantity and the bottom letter $r$ is the variable it is differentiated with respect to; $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ldots)$ means “differentiate the bracket with respect to $x$”."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The second derivative of $y = \\mathrm{f}(x)$ is $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right) = \\mathrm{f}''(x)$: differentiate twice. It is the rate of change of the gradient, and is not $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ as $\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)^2$. The 2s mean “differentiate twice”, so differentiate the first derivative again; never square it.",
+    "Substituting before differentiating. $\\mathrm{f}(a)$ is a number, and a number differentiates to $0$; find $\\mathrm{f}'(x)$ first, then put in $x = a$.",
+    "Cancelling the d's in $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to get $\\frac{y}{x}$. It is one symbol for the gradient, not a fraction.",
+    "Giving a chord's $\\frac{\\delta y}{\\delta x}$ as the gradient at a point. It is only an estimate; the gradient is the value it tends to as $\\delta x \\to 0$.",
+    "Treating a constant as the variable. For $A = \\pi r^2$, $\\pi$ is a number, so $\\frac{\\mathrm{d}A}{\\mathrm{d}r} = 2\\pi r$; an unknown constant $k$ works the same way, so $kx^3$ differentiates to $3kx^2$."
+  ],
+  "examTips": [
+    "Use the notation the question uses. If it defines $\\mathrm{f}(x)$, write $\\mathrm{f}'(x)$ and $\\mathrm{f}''(x)$; if it gives $y = \\ldots$, write $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$. A labelled line shows the examiner which derivative you found.",
+    "To find $\\mathrm{f}''(2)$, write two lines of working before you substitute: $\\mathrm{f}'(x)$, then $\\mathrm{f}''(x)$. A correct derivative can earn marks even if the arithmetic after it slips.",
+    "When a later part says “hence”, use the derivative you found in the part before. A wrong derivative used correctly can still earn follow-through marks."
+  ],
+  "readingMinutes": 17
+}

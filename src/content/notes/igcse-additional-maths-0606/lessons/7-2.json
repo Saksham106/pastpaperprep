@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "7.2",
+  "slug": "parallel-and-perpendicular-lines",
+  "title": "Parallel and perpendicular lines",
+  "level": "0606",
+  "topic": 7,
+  "summary": "Two different lines are [[parallel-lines|parallel]] when they have the same [[gradient|gradient]], and [[perpendicular-lines|perpendicular]] when their gradients multiply to $-1$. With these two tests you can write the equation of a line parallel or at right angles to another, find a constant that makes two lines parallel or perpendicular, and show that a shape has parallel sides or a right angle.",
+  "goals": [
+    {
+      "text": "Use equal gradients to write the equation of a line parallel to a given line, and tell parallel lines apart from one line written twice.",
+      "bullets": [
+        "7.2-s1"
+      ]
+    },
+    {
+      "text": "Find a perpendicular gradient as the negative reciprocal, and write the equation of a line at right angles to a given line.",
+      "bullets": [
+        "7.2-s1"
+      ]
+    },
+    {
+      "text": "Find an unknown constant that makes two lines parallel or perpendicular.",
+      "bullets": [
+        "7.2-s1"
+      ]
+    },
+    {
+      "text": "Show that a shape has parallel sides or a right angle, and use both conditions to find a reflected point or a missing vertex.",
+      "bullets": [
+        "7.2-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "parallel lines same gradient",
+    "perpendicular gradient negative reciprocal",
+    "m1 m2 = -1",
+    "equation of a line perpendicular to another line",
+    "show that two lines are perpendicular",
+    "find k so that two lines are parallel"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gradient-two-points",
+      "prompt": "Work out the gradient of the line through $(-1, 8)$ and $(5, -4)$. Give an exact integer.",
+      "hint": "Change in $y$ divided by change in $x$, subtracting in the same order on top and bottom.",
+      "answer": {
+        "value": -2,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "Rational(-4 - 8, 5 - (-1))",
+        "dp": 0
+      },
+      "explain": "$\\frac{-4 - 8}{5 - (-1)} = \\frac{-12}{6} = -2$. The line falls from left to right, so a negative value makes sense. Revise it in {{lesson:7.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-gradient-general-form",
+      "prompt": "What is the gradient of the line $4x + 3y = 9$?",
+      "hint": "Make $y$ the subject first.",
+      "options": [
+        {
+          "text": "$\\frac{4}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{4}{3}$",
+          "correct": true
+        },
+        {
+          "text": "$-\\frac{3}{4}$",
+          "correct": false
+        },
+        {
+          "text": "$4$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "diff(solve(Eq(4*x + 3*y, 9), y)[0], x)"
+      },
+      "explain": "$3y = 9 - 4x$, so $y = -\\frac{4}{3}x + 3$ and the gradient is $-\\frac{4}{3}$. Forgetting that $4x$ changes sign when it moves across gives $\\frac{4}{3}$; dividing the wrong way gives $-\\frac{3}{4}$; $4$ is just the number in front of $x$. Revise it in {{lesson:7.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-line-point-gradient",
+      "prompt": "Which is the equation of the line with gradient $3$ through the point $(-2, 1)$?",
+      "hint": "Use $y - y_1 = m(x - x_1)$ and write the bracket in full before simplifying.",
+      "options": [
+        {
+          "text": "$y = 3x - 5$",
+          "correct": false
+        },
+        {
+          "text": "$y = 3x + 5$",
+          "correct": false
+        },
+        {
+          "text": "$y = 3x + 3$",
+          "correct": false
+        },
+        {
+          "text": "$y = 3x + 7$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "equation",
+        "truth": "Eq(y - 1, 3*(x - (-2)))"
+      },
+      "explain": "$y - 1 = 3\\big(x - (-2)\\big) = 3x + 6$, so $y = 3x + 7$. Writing $(x - 2)$ gives $y = 3x - 5$; writing $y + 1$ for $y - 1$ gives $y = 3x + 5$; multiplying only the $x$ by $3$ gives $y = 3x + 3$. Revise it in {{lesson:7.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "parallel",
+      "heading": "Parallel lines: equal gradients",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Parallel lines point the same way and never meet. Pointing the same way means being equally steep, so they have the same [[gradient|gradient]]."
+        },
+        {
+          "type": "result",
+          "statement": "Two non-vertical lines with gradients $m_1$ and $m_2$ are [[parallel-lines|parallel]] exactly when $m_1 = m_2$ and they are different lines. Two different vertical lines, such as $x = 1$ and $x = 4$, are parallel too.",
+          "why": "Equal gradients mean the same direction. Two lines in the same direction either keep a fixed gap or, if they share a point, are one line."
+        },
+        {
+          "type": "text",
+          "text": "To compare two lines, write each as $y = mx + c$. Equal $m$ with different $c$ means parallel. Equal $m$ with equal $c$ means one line written twice."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallel-through-point",
+          "question": "The line $L$ has equation $2x - 3y = 4$. Find the equation of the line through $(5, -1)$ that is parallel to $L$. Give your answer in the form $ax + by = c$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "Make $y$ the subject of $L$: $3y = 2x - 4$, so $y = \\frac{2}{3}x - \\frac{4}{3}$. The gradient of $L$ is $\\frac{2}{3}$.",
+            "A parallel line has the same gradient. Use $y - y_1 = m(x - x_1)$ with $(5, -1)$: $y - (-1) = \\frac{2}{3}(x - 5)$, that is $y + 1 = \\frac{2}{3}(x - 5)$.",
+            "Multiply every term by $3$ to clear the fraction: $3y + 3 = 2x - 10$.",
+            "Collect $x$ and $y$ on the left: $2x - 3y = 13$.",
+            "Check the point: $2(5) - 3(-1) = 10 + 3 = 13$. The left side $2x - 3y$ is the same as in $L$, so the gradient is the same."
+          ],
+          "answer": "$2x - 3y = 13$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - (-1), diff(solve(Eq(2*x - 3*y, 4), y)[0], x)*(x - 5))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The last step shows a shortcut. Every line parallel to $ax + by = c$ can be written $ax + by = d$: keep the left side and find $d$ by substituting the point. It is a fast way to check an answer."
+        },
+        {
+          "type": "text",
+          "text": "Questions also run the other way: the lines contain an unknown constant, and you find the value that makes them parallel."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallel-find-k",
+          "question": "The lines $kx + 3y = 6$ and $2x + (k - 1)y = 4$ are parallel, where $k$ is a constant. Find the value of $k$.",
+          "steps": [
+            "First line: $3y = -kx + 6$, so $y = -\\frac{k}{3}x + 2$ and the gradient is $-\\frac{k}{3}$.",
+            "Second line: $(k - 1)y = -2x + 4$. If $k = 1$ this line is vertical and the first is not, so $k \\neq 1$. Divide by $k - 1$: the gradient is $-\\frac{2}{k - 1}$.",
+            "Set the gradients equal: $-\\frac{k}{3} = -\\frac{2}{k - 1}$. Cross-multiply: $k(k - 1) = 6$, so $k^2 - k - 6 = 0$.",
+            "Factorise: $(k - 3)(k + 2) = 0$, so $k = 3$ or $k = -2$.",
+            "Test $k = 3$: the lines are $3x + 3y = 6$ and $2x + 2y = 4$. Both reduce to $x + y = 2$, so they are one line, not two parallel lines. Reject $k = 3$.",
+            "Test $k = -2$: the lines are $-2x + 3y = 6$ and $2x - 3y = 4$, that is $-2x + 3y = -4$. Same left side, different right side, so they are parallel."
+          ],
+          "answer": "$k = -2$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(k*(k - 1), 6), k, S.Reals) - solveset(Eq(6*(k - 1), 3*4), k, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Keeping every root of the gradient equation. Substitute each value back: if one equation becomes a multiple of the other, the two are the same line, so reject that value."
+        },
+        {
+          "type": "check",
+          "id": "check-parallel-line",
+          "prompt": "The points $A(-3, 6)$ and $B(1, -4)$ lie on a line. Find the equation of the line through $(4, 1)$ that is parallel to $AB$.",
+          "hint": "Work out the gradient of $AB$ from the two points first.",
+          "options": [
+            {
+              "text": "$2x - 5y = 3$",
+              "correct": false
+            },
+            {
+              "text": "$5x + 2y = 22$",
+              "correct": true
+            },
+            {
+              "text": "$2x + 5y = 13$",
+              "correct": false
+            },
+            {
+              "text": "$5x + 2y = -18$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - 1, Rational(-4 - 6, 1 - (-3))*(x - 4))"
+          },
+          "explain": "$m_{AB} = \\frac{-4 - 6}{1 - (-3)} = -\\frac{5}{2}$. Then $y - 1 = -\\frac{5}{2}(x - 4)$, so $2y - 2 = -5x + 20$ and $5x + 2y = 22$. Using the perpendicular gradient $\\frac{2}{5}$ gives $2x - 5y = 3$; turning the gradient upside down gives $2x + 5y = 13$; writing $(x + 4)$ for $(x - 4)$ gives $5x + 2y = -18$."
+        }
+      ]
+    },
+    {
+      "id": "perpendicular",
+      "heading": "Perpendicular lines: gradients multiply to −1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Turn a line through a right angle and its steps turn with it. A step of run $3$ and rise $2$ (gradient $\\frac{2}{3}$) becomes a step that rises $3$ while going back $2$ (gradient $\\frac{3}{-2} = -\\frac{3}{2}$)."
+        },
+        {
+          "type": "figure",
+          "id": "7-2-perpendicular-steps",
+          "alt": "Two lines crossing at right angles at the point O on a square grid. The blue line has gradient 2 over 3, shown by a dashed step of run 3 to the right and rise 2. The red line has gradient minus 3 over 2, shown by a dashed step of rise 3 and back 2. A right-angle mark sits at O.",
+          "caption": "Turning the step through $90^{\\circ}$ swaps the run and the rise and changes one sign."
+        },
+        {
+          "type": "text",
+          "text": "So the new gradient is the old one turned upside down with its sign changed. This is called the negative reciprocal. Multiplying the two gives $\\frac{2}{3} \\times \\left(-\\frac{3}{2}\\right) = -1$."
+        },
+        {
+          "type": "result",
+          "statement": "Two lines with gradients $m_1$ and $m_2$, neither horizontal nor vertical, are [[perpendicular-lines|perpendicular]] exactly when $m_1 m_2 = -1$, that is $m_2 = -\\frac{1}{m_1}$.",
+          "why": "Turning a step of run $a$ and rise $b$ (both non-zero) through a right angle gives run $-b$ and rise $a$, so the gradient $\\frac{b}{a}$ becomes $-\\frac{a}{b}$."
+        },
+        {
+          "type": "text",
+          "text": "A horizontal line ($y = k$, gradient $0$) and a vertical line ($x = h$, no gradient) are also perpendicular. The product test can't be used for them, because $-\\frac{1}{0}$ has no value."
+        },
+        {
+          "type": "example",
+          "id": "ex-perpendicular-line",
+          "question": "Find the equation of the line through $(4, -1)$ that is perpendicular to the line $5x - 3y = 2$. Give your answer in the form $ax + by = c$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "Make $y$ the subject: $3y = 5x - 2$, so $y = \\frac{5}{3}x - \\frac{2}{3}$. The gradient is $\\frac{5}{3}$.",
+            "Turn it upside down and change the sign: the perpendicular gradient is $-\\frac{3}{5}$. Check: $\\frac{5}{3} \\times \\left(-\\frac{3}{5}\\right) = -1$.",
+            "Line through $(4, -1)$: $y + 1 = -\\frac{3}{5}(x - 4)$.",
+            "Multiply every term by $5$: $5y + 5 = -3x + 12$, so $3x + 5y = 7$.",
+            "Check the point: $3(4) + 5(-1) = 12 - 5 = 7$."
+          ],
+          "answer": "$3x + 5y = 7$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - (-1), -1/diff(solve(Eq(5*x - 3*y, 2), y)[0], x)*(x - 4))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Look at the left sides: $5x - 3y$ became $3x + 5y$. Every line perpendicular to $ax + by = c$ can be written $bx - ay = d$: swap the two coefficients and change one sign. Use it to check your answer."
+        },
+        {
+          "type": "mistake",
+          "text": "Changing only the sign, or only turning the fraction over. The perpendicular to a gradient of $\\frac{3}{8}$ is $-\\frac{8}{3}$, not $-\\frac{3}{8}$ or $\\frac{8}{3}$. Multiply the two gradients to check you get $-1$."
+        },
+        {
+          "type": "check",
+          "id": "check-perpendicular-k",
+          "prompt": "The lines $2x + ky = 5$ and $(k + 3)x - 4y = 1$ are perpendicular, where $k$ is a non-zero constant. Find the value of $k$.",
+          "hint": "Write each gradient in terms of $k$, then use the condition for perpendicular lines.",
+          "options": [
+            {
+              "text": "$k = -1$",
+              "correct": false
+            },
+            {
+              "text": "$k = 3$",
+              "correct": true
+            },
+            {
+              "text": "$k = -\\frac{7}{2}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(diff(solve(Eq(2*x + k*y, 5), y)[0], x) * diff(solve(Eq((k + 3)*x - 4*y, 1), y)[0], x), -1), k)[0]"
+          },
+          "explain": "The gradients are $-\\frac{2}{k}$ and $\\frac{k + 3}{4}$. Their product is $-1$: $\\frac{-2(k + 3)}{4k} = -1$, so $2k + 6 = 4k$ and $k = 3$. Check: $2x + 3y = 5$ and $6x - 4y = 1$ have gradients $-\\frac{2}{3}$ and $\\frac{3}{2}$. Setting the product equal to $+1$ gives $k = -1$; multiplying the numbers in front of $x$, $2(k + 3) = -1$, gives $k = -\\frac{7}{2}$."
+        },
+        {
+          "type": "check",
+          "id": "check-perpendicular-coordinate",
+          "prompt": "The points $A(-1, 6)$, $B(5, 2)$ and $C(p, 8)$ are such that angle $ABC$ is a right angle. Find the value of $p$.",
+          "hint": "Write the gradient of $BC$ in terms of $p$, then use the condition for perpendicular lines.",
+          "options": [
+            {
+              "text": "$p = -4$",
+              "correct": false
+            },
+            {
+              "text": "$p = 14$",
+              "correct": false
+            },
+            {
+              "text": "$p = 9$",
+              "correct": true
+            },
+            {
+              "text": "$p = 1$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(Rational(2 - 6, 5 - (-1)) * (8 - 2)/(p - 5), -1), p)[0]"
+          },
+          "explain": "$m_{AB} = \\frac{2 - 6}{5 - (-1)} = -\\frac{2}{3}$, so $BC$ needs gradient $\\frac{3}{2}$. $m_{BC} = \\frac{8 - 2}{p - 5} = \\frac{6}{p - 5}$, so $3(p - 5) = 12$ and $p = 9$. Check: $-\\frac{2}{3} \\times \\frac{6}{4} = -1$. Giving $BC$ the gradient of $AB$ gives $p = -4$; changing only the sign ($\\frac{2}{3}$) gives $p = 14$; only turning it over ($-\\frac{3}{2}$) gives $p = 1$."
+        }
+      ]
+    },
+    {
+      "id": "using-both",
+      "heading": "Using both conditions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many questions use both tests. Parallel sides come from equal gradients; a right angle comes from a product of $-1$. Keep every gradient as an exact fraction, so the product comes out exactly $-1$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-rectangle",
+          "question": "The points $A(-4, -1)$, $B(-2, 4)$, $C(3, 2)$ and $D(1, -3)$ are the vertices of the quadrilateral $ABCD$. Show that $ABCD$ is a rectangle.",
+          "steps": [
+            "A rectangle is a parallelogram with a right angle. So show that both pairs of opposite sides are parallel, then that one angle is $90^{\\circ}$.",
+            "$m_{AB} = \\frac{4 - (-1)}{-2 - (-4)} = \\frac{5}{2}$ and $m_{DC} = \\frac{2 - (-3)}{3 - 1} = \\frac{5}{2}$, so $AB$ is parallel to $DC$.",
+            "$m_{BC} = \\frac{2 - 4}{3 - (-2)} = -\\frac{2}{5}$ and $m_{AD} = \\frac{-3 - (-1)}{1 - (-4)} = -\\frac{2}{5}$, so $BC$ is parallel to $AD$.",
+            "At $B$: $m_{AB} \\times m_{BC} = \\frac{5}{2} \\times \\left(-\\frac{2}{5}\\right) = -1$, so $AB$ is perpendicular to $BC$.",
+            "Conclude in words: both pairs of opposite sides are parallel, so $ABCD$ is a parallelogram; it has a right angle at $B$, so $ABCD$ is a rectangle."
+          ],
+          "answer": "$m_{AB} = m_{DC} = \\frac{5}{2}$ and $m_{BC} = m_{AD} = -\\frac{2}{5}$, so both pairs of opposite sides are parallel. $\\frac{5}{2} \\times \\left(-\\frac{2}{5}\\right) = -1$, so $AB$ is perpendicular to $BC$. A parallelogram with a right angle is a rectangle, so $ABCD$ is a rectangle.",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “Show that” question the result is given, so every mark is for the working. Write each gradient as a fraction, show the product is $-1$, and end with a sentence that names the shape."
+        },
+        {
+          "type": "text",
+          "text": "The shortest path from a point $P$ to a line meets the line at right angles. The point where it meets is the foot of the perpendicular. It is also halfway between $P$ and the reflection of $P$ in the line."
+        },
+        {
+          "type": "example",
+          "id": "ex-reflect-point",
+          "question": "Find the coordinates of the image of the point $P(8, 3)$ after a reflection in the line $3x + y = 7$.",
+          "steps": [
+            "The line is $y = -3x + 7$, with gradient $-3$. The path from $P$ to its image is perpendicular to it, so its gradient is $-\\frac{1}{-3} = \\frac{1}{3}$.",
+            "That path goes through $P$: $y - 3 = \\frac{1}{3}(x - 8)$, so $3y - 9 = x - 8$, that is $x - 3y = -1$.",
+            "Find the foot $F$, where the two lines meet. From $3x + y = 7$, $y = 7 - 3x$. Substitute: $x - 3(7 - 3x) = -1$, so $10x = 20$, $x = 2$ and $y = 1$. Check: $3(2) + 1 = 7$.",
+            "$F(2, 1)$ is halfway between $P$ and its image $P'$. From $P$ to $F$ you move $-6$ in $x$ and $-2$ in $y$. Move the same again from $F$: $P' = (2 - 6, 1 - 2)$.",
+            "Check: the midpoint of $(8, 3)$ and $(-4, -1)$ is $\\left(\\frac{8 + (-4)}{2}, \\frac{3 + (-1)}{2}\\right) = (2, 1)$, which is $F$."
+          ],
+          "answer": "$(-4, -1)$",
+          "verify": {
+            "kind": "point",
+            "truth": "(2*solve([Eq(3*x + y, 7), Eq(y - 3, -1/Rational(-3)*(x - 8))], [x, y])[x] - 8, 2*solve([Eq(3*x + y, 7), Eq(y - 3, -1/Rational(-3)*(x - 8))], [x, y])[y] - 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "7-2-reflection",
+          "alt": "The line 3x plus y equals 7 falls steeply, crossing the y-axis at 7. The point P(8, 3) and its image P prime (minus 4, minus 1) are joined by a dashed line of gradient 1 over 3. The dashed line meets the first line at right angles at F(2, 1), halfway between P and P prime.",
+          "caption": "$F$ is the foot of the perpendicular from $P$, and the midpoint of $PP'$."
+        },
+        {
+          "type": "check",
+          "id": "check-trapezium-vertex",
+          "prompt": "In the trapezium $ABCD$, $A$ is $(1, 2)$, $B$ is $(7, 5)$ and $C$ is $(7, 10)$. The side $DC$ is parallel to $AB$, and $AD$ is perpendicular to $AB$. Find the coordinates of $D$.",
+          "hint": "Write the equation of the line through $C$ and the equation of the line through $A$, then solve them together.",
+          "options": [
+            {
+              "text": "$(9, 6)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(-4, \\frac{9}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$(-1, 6)$",
+              "correct": true
+            },
+            {
+              "text": "$\\left(\\frac{13}{5}, \\frac{6}{5}\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solve([Eq(y - 10, Rational(5 - 2, 7 - 1)*(x - 7)), Eq(y - 2, -1/Rational(5 - 2, 7 - 1)*(x - 1))], [x, y])[x], solve([Eq(y - 10, Rational(5 - 2, 7 - 1)*(x - 7)), Eq(y - 2, -1/Rational(5 - 2, 7 - 1)*(x - 1))], [x, y])[y])"
+          },
+          "explain": "$m_{AB} = \\frac{5 - 2}{7 - 1} = \\frac{1}{2}$, so $DC$ is $y = \\frac{1}{2}x + \\frac{13}{2}$ and $AD$, with gradient $-2$, is $y = -2x + 4$. Solving gives $x = -1$, $y = 6$. Putting $-2$ through $C$ and $\\frac{1}{2}$ through $A$ gives $(9, 6)$; using $-\\frac{1}{2}$ for $AD$ gives $\\left(-4, \\frac{9}{2}\\right)$; using the upside-down gradient $2$ for $AB$ gives $\\left(\\frac{13}{5}, \\frac{6}{5}\\right)$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two non-vertical lines are parallel exactly when their gradients are equal ($m_1 = m_2$) and their $y$-intercepts differ; equal gradients and equal intercepts give the same line. Two different vertical lines are also parallel."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Perpendicular lines with gradients } m_1, m_2 \\text{ (neither horizontal nor vertical):}\\quad m_1 m_2 = -1, \\text{ so } m_2 = -\\frac{1}{m_1}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A horizontal line ($y = k$) and a vertical line ($x = h$) are perpendicular, though $m_1 m_2 = -1$ can't be used for them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lines parallel to $ax + by = c$ have the form $ax + by = d$; lines perpendicular to it have the form $bx - ay = d$. Find $d$ by substituting a point on the new line."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find a constant that makes two lines parallel, set their gradients equal and solve, then reject any value that turns the two equations into the same line. A value that makes a $y$-coefficient zero needs its own check: it gives parallel lines only if both lines become vertical."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The foot of the perpendicular from a point $P$ to a line is where the line through $P$ with the perpendicular gradient meets it; it is the midpoint of $P$ and its reflection in the line."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the original gradient when the question asks for a perpendicular line. “Parallel” keeps the gradient; “perpendicular” needs the negative reciprocal.",
+    "Writing the line perpendicular to $x = 3$ as another line $x = k$. A vertical line has no gradient, so $m_1 m_2 = -1$ can't be used: the perpendicular is horizontal, $y = k$.",
+    "Reading the gradient of $ax + by = c$ (with $b \\neq 0$) as $a$. Make $y$ the subject first: the gradient is $-\\frac{a}{b}$.",
+    "Using the gradient of the wrong side. Before you work out a gradient, name the two points of the side your new line must be parallel or perpendicular to.",
+    "Turning the gradient upside down, as change in $x$ over change in $y$. The gradient is always the change in $y$ on top."
+  ],
+  "examTips": [
+    "When the answer must be in the form $ax + by = c$ with integers, clear every fraction, then check that the given point fits.",
+    "“Write down” the gradient of a line perpendicular to $y = 4x - 1$ needs no working: it is $-\\frac{1}{4}$. When working is needed, show each gradient and the product.",
+    "Keep gradients as exact fractions. A rounded gradient such as $-0.67$ times $1.5$ gives $-1.005$, which doesn't show a right angle."
+  ],
+  "readingMinutes": 19
+}

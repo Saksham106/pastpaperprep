@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "13.3",
+  "slug": "vector-magnitudes-and-operations",
+  "title": "Vector magnitudes and operations",
+  "level": "0606",
+  "topic": 13,
+  "summary": "[[vector|Vectors]] combine part by part: add or subtract the $\\mathbf{i}$ parts and the $\\mathbf{j}$ parts separately, and a [[scalar|scalar]] multiplies both. When two expressions name the same vector, their matching parts are equal, so one vector equation gives two ordinary equations. That one idea finds unknown constants, tests whether vectors are parallel, and solves geometry problems where two lines cross.",
+  "goals": [
+    {
+      "text": "Add and subtract vectors, multiply them by scalars, and find the [[magnitude|magnitude]] of the result as an exact surd.",
+      "bullets": [
+        "13.3-s1"
+      ]
+    },
+    {
+      "text": "Find an unknown constant in a combination such as $\\mathbf{a} + k\\mathbf{b}$ from its given magnitude.",
+      "bullets": [
+        "13.3-s1"
+      ]
+    },
+    {
+      "text": "Equate like vectors to find unknown constants, with $\\mathbf{i}$ and $\\mathbf{j}$, with column vectors, and with two vectors $\\mathbf{a}$ and $\\mathbf{b}$ that are not parallel.",
+      "bullets": [
+        "13.3-n1"
+      ]
+    },
+    {
+      "text": "Use $\\mathbf{u} = k\\mathbf{v}$ to make two vectors parallel or to show that three points lie on one line.",
+      "bullets": [
+        "13.3-s1",
+        "13.3-n2"
+      ]
+    },
+    {
+      "text": "Solve vector geometry problems: write one point along two lines with unknown scalars, then equate like vectors to find where the lines cross.",
+      "bullets": [
+        "13.3-n1",
+        "13.3-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.2",
+    "7.1",
+    "13.1",
+    "13.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "adding and subtracting vectors",
+    "magnitude of a vector expression",
+    "equating vectors to find lambda and mu",
+    "parallel vectors find k",
+    "vector geometry intersection of lines",
+    "collinear points with vectors"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ab",
+      "prompt": "With $O$ as the origin, the points $A$ and $B$ have [[position-vector|position vectors]] $\\begin{pmatrix}-1\\\\4\\end{pmatrix}$ and $\\begin{pmatrix}5\\\\2\\end{pmatrix}$. Which is $\\overrightarrow{AB}$?",
+      "hint": "Use end minus start, and bracket any negative number you subtract.",
+      "options": [
+        {
+          "text": "$\\begin{pmatrix}-6\\\\2\\end{pmatrix}$",
+          "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}4\\\\6\\end{pmatrix}$",
+          "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}6\\\\-2\\end{pmatrix}$",
+          "correct": true
+        },
+        {
+          "text": "$\\begin{pmatrix}4\\\\-2\\end{pmatrix}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a} = \\begin{pmatrix}5 - (-1)\\\\2 - 4\\end{pmatrix} = \\begin{pmatrix}6\\\\-2\\end{pmatrix}$. $\\begin{pmatrix}-6\\\\2\\end{pmatrix}$ is $\\mathbf{a} - \\mathbf{b}$, the move from $B$ to $A$. $\\begin{pmatrix}4\\\\-2\\end{pmatrix}$ treats $5 - (-1)$ as 4, and $\\begin{pmatrix}4\\\\6\\end{pmatrix}$ adds the position vectors. Revise it in {{lesson:13.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-ratio",
+      "prompt": "$\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. The point $P$ lies on $AB$ with $AP : PB = 1 : 2$. Which is $\\overrightarrow{OP}$?",
+      "hint": "Count the equal parts in $AB$, start at $A$, and move that fraction of $\\overrightarrow{AB}$.",
+      "options": [
+        {
+          "text": "$\\frac{1}{3}\\mathbf{a} + \\frac{2}{3}\\mathbf{b}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{2}{3}\\mathbf{a} + \\frac{1}{3}\\mathbf{b}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{1}{2}\\mathbf{a} + \\frac{1}{2}\\mathbf{b}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{1}{3}\\mathbf{a} + \\frac{1}{3}\\mathbf{b}$",
+          "correct": false
+        }
+      ],
+      "explain": "$AB$ has $1 + 2 = 3$ parts and $P$ is 1 part from $A$: $\\overrightarrow{OP} = \\mathbf{a} + \\frac{1}{3}(\\mathbf{b} - \\mathbf{a}) = \\frac{2}{3}\\mathbf{a} + \\frac{1}{3}\\mathbf{b}$. $\\frac{1}{3}\\mathbf{a} + \\frac{2}{3}\\mathbf{b}$ measures from $B$, putting $P$ nearer $B$. $-\\frac{1}{3}\\mathbf{a} + \\frac{1}{3}\\mathbf{b}$ is only the move $\\overrightarrow{AP}$. Revise it in {{lesson:13.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "combine",
+      "heading": "Adding, subtracting and scaling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A vector is a move. Make one move and then another, and the total move is their sum. On a grid you add the steps across, then add the steps up."
+        },
+        {
+          "type": "text",
+          "text": "So vectors combine one [[component|component]] at a time. A scalar (a plain number) multiplies every component: $3\\mathbf{a}$ is the move $\\mathbf{a}$ made three times, and $-\\mathbf{a}$ is the same move backwards."
+        },
+        {
+          "type": "formula",
+          "tex": "(x_1\\mathbf{i} + y_1\\mathbf{j}) \\pm (x_2\\mathbf{i} + y_2\\mathbf{j}) = (x_1 \\pm x_2)\\mathbf{i} + (y_1 \\pm y_2)\\mathbf{j}, \\qquad k(x\\mathbf{i} + y\\mathbf{j}) = kx\\mathbf{i} + ky\\mathbf{j}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In a diagram, $\\mathbf{a} + \\mathbf{b}$ means: draw $\\mathbf{a}$, then draw $\\mathbf{b}$ from where $\\mathbf{a}$ ends. The sum runs from the start of $\\mathbf{a}$ to the end of $\\mathbf{b}$. For $\\mathbf{a} - \\mathbf{b}$, add $-\\mathbf{b}$: the arrow $\\mathbf{b}$ turned round."
+        },
+        {
+          "type": "figure",
+          "id": "13-3-triangle-law",
+          "alt": "Two vector triangles. Left: arrow a goes 4 right and 1 up, then arrow b goes 1 right and 3 up from the end of a, and the arrow a plus b goes from the start of a to the end of b, 5 right and 4 up. Right: the same arrow a, then arrow minus b goes 1 left and 3 down from its end, and the arrow a minus b goes from the start of a to the end of minus b, 3 right and 2 down.",
+          "caption": "With $\\mathbf{a} = \\begin{pmatrix}4\\\\1\\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix}1\\\\3\\end{pmatrix}$: $\\mathbf{a} + \\mathbf{b} = \\begin{pmatrix}5\\\\4\\end{pmatrix}$ and $\\mathbf{a} - \\mathbf{b} = \\begin{pmatrix}3\\\\-2\\end{pmatrix}$, top with top and bottom with bottom."
+        },
+        {
+          "type": "text",
+          "text": "The magnitude of a combination comes last. Work out the single vector first, then use $\\sqrt{x^2 + y^2}$ from {{lesson:13.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-combine",
+          "question": "Given that $\\mathbf{p} = 3\\mathbf{i} - 5\\mathbf{j}$ and $\\mathbf{q} = -2\\mathbf{i} + \\mathbf{j}$, find (a) $3\\mathbf{p} + 2\\mathbf{q}$, (b) the exact value of $|\\mathbf{p} - 2\\mathbf{q}|$.",
+          "steps": [
+            "(a) Multiply first: $3\\mathbf{p} = 9\\mathbf{i} - 15\\mathbf{j}$ and $2\\mathbf{q} = -4\\mathbf{i} + 2\\mathbf{j}$.",
+            "Add the $\\mathbf{i}$ parts, then the $\\mathbf{j}$ parts: $3\\mathbf{p} + 2\\mathbf{q} = (9 - 4)\\mathbf{i} + (-15 + 2)\\mathbf{j} = 5\\mathbf{i} - 13\\mathbf{j}$.",
+            "(b) Subtract $2\\mathbf{q}$ part by part, bracketing the negative numbers so the signs survive: $\\mathbf{p} - 2\\mathbf{q} = (3 - (-4))\\mathbf{i} + (-5 - 2)\\mathbf{j} = 7\\mathbf{i} - 7\\mathbf{j}$.",
+            "Its magnitude: $|\\mathbf{p} - 2\\mathbf{q}| = \\sqrt{7^2 + (-7)^2} = \\sqrt{98}$. Simplify the surd: $\\sqrt{98} = \\sqrt{49 \\times 2} = 7\\sqrt{2}$."
+          ],
+          "answer": "(a) $3\\mathbf{p} + 2\\mathbf{q} = 5\\mathbf{i} - 13\\mathbf{j}$ (b) $|\\mathbf{p} - 2\\mathbf{q}| = 7\\sqrt{2}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Adding magnitudes. $|\\mathbf{p} + \\mathbf{q}|$ is not $|\\mathbf{p}| + |\\mathbf{q}|$ unless the two vectors point the same way. Combine the vectors into one, then find one magnitude."
+        },
+        {
+          "type": "check",
+          "id": "check-magnitude-combo",
+          "prompt": "Given that $\\mathbf{u} = -2\\mathbf{i} + 5\\mathbf{j}$ and $\\mathbf{v} = 3\\mathbf{i} - \\mathbf{j}$, find the exact value of $|2\\mathbf{u} - \\mathbf{v}|$.",
+          "hint": "Write $2\\mathbf{u} - \\mathbf{v}$ as one vector, bracketing negative numbers, before you find its length.",
+          "options": [
+            {
+              "text": "$\\sqrt{85}$",
+              "correct": false
+            },
+            {
+              "text": "$\\sqrt{82}$",
+              "correct": false
+            },
+            {
+              "text": "$\\sqrt{61}$",
+              "correct": false
+            },
+            {
+              "text": "$\\sqrt{170}$",
+              "correct": true
+            }
+          ],
+          "explain": "$2\\mathbf{u} - \\mathbf{v} = (-4 - 3)\\mathbf{i} + (10 - (-1))\\mathbf{j} = -7\\mathbf{i} + 11\\mathbf{j}$, of length $\\sqrt{49 + 121} = \\sqrt{170}$. $\\sqrt{85}$ doubles only the $\\mathbf{i}$ part of $\\mathbf{u}$, giving $-7\\mathbf{i} + 6\\mathbf{j}$. $\\sqrt{82}$ adds $\\mathbf{v}$ instead of subtracting it, and $\\sqrt{61}$ forgets to double $\\mathbf{u}$."
+        },
+        {
+          "type": "text",
+          "text": "Papers also run this backwards. If a combination contains an unknown $k$ and its magnitude is given, write the combination as one vector in terms of $k$. Then the sum of the squared components equals the magnitude squared."
+        },
+        {
+          "type": "example",
+          "id": "ex-magnitude-k",
+          "question": "Given that $\\mathbf{a} = -4\\mathbf{i} + 2\\mathbf{j}$, $\\mathbf{b} = 3\\mathbf{i} + \\mathbf{j}$ and $|\\mathbf{a} + k\\mathbf{b}| = 10$, find the possible values of the constant $k$.",
+          "steps": [
+            "Write $\\mathbf{a} + k\\mathbf{b}$ as one vector: $(-4 + 3k)\\mathbf{i} + (2 + k)\\mathbf{j}$.",
+            "Square the magnitude: $(-4 + 3k)^2 + (2 + k)^2 = 10^2 = 100$.",
+            "Expand: $16 - 24k + 9k^2 + 4 + 4k + k^2 = 100$, so $10k^2 - 20k - 80 = 0$. Divide by 10: $k^2 - 2k - 8 = 0$.",
+            "Factorise: $(k - 4)(k + 2) = 0$, so $k = 4$ or $k = -2$.",
+            "Check both. $k = 4$ gives $8\\mathbf{i} + 6\\mathbf{j}$, of length $\\sqrt{64 + 36} = 10$. $k = -2$ gives $-10\\mathbf{i}$, of length 10. Both are answers."
+          ],
+          "answer": "$k = -2 \\text{ or } k = 4$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-k-positive",
+          "prompt": "Given that $\\mathbf{c} = -3\\mathbf{i} - 2\\mathbf{j}$, $\\mathbf{d} = -\\mathbf{i} - 5\\mathbf{j}$ and $|\\mathbf{c} + k\\mathbf{d}| = 13$, where $k$ is a positive constant, find the exact value of $k$.",
+          "hint": "Write $\\mathbf{c} + k\\mathbf{d}$ in terms of $k$, set the sum of the squared components equal to $13^2$, then use the condition on $k$.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "$\\mathbf{c} + k\\mathbf{d} = (-3 - k)\\mathbf{i} + (-2 - 5k)\\mathbf{j}$, so $(3 + k)^2 + (2 + 5k)^2 = 169$. This gives $26k^2 + 26k - 156 = 0$, so $k^2 + k - 6 = 0$ and $(k + 3)(k - 2) = 0$. The root $k = -3$ is not positive, so $k = 2$. Setting the squares equal to 13 instead of 169 gives $k = 0$ or $k = -1$, neither of them positive."
+        }
+      ]
+    },
+    {
+      "id": "equating",
+      "heading": "Equating like vectors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two vectors are equal when they make the same move. In components, the $\\mathbf{i}$ parts match and the $\\mathbf{j}$ parts match. Matching them is called [[equating-like-vectors|equating like vectors]], and it turns one vector equation into two ordinary equations."
+        },
+        {
+          "type": "definition",
+          "term": "equating like vectors",
+          "statement": "If $x_1\\mathbf{i} + y_1\\mathbf{j} = x_2\\mathbf{i} + y_2\\mathbf{j}$, then $x_1 = x_2$ and $y_1 = y_2$. For column vectors, the top entries are equal and the bottom entries are equal.",
+          "plain": "Match the steps across, then match the steps up."
+        },
+        {
+          "type": "text",
+          "text": "This is the vector version of [[equating-coefficients|equating coefficients]] from {{lesson:3.2}}. Two unknowns need two equations, and one vector equation supplies both."
+        },
+        {
+          "type": "example",
+          "id": "ex-equate-numbers",
+          "question": "Find the constants $\\alpha$ and $\\beta$ such that $\\alpha\\begin{pmatrix}2\\\\5\\end{pmatrix} + \\beta\\begin{pmatrix}-3\\\\1\\end{pmatrix} = \\begin{pmatrix}-13\\\\-7\\end{pmatrix}$.",
+          "steps": [
+            "Write the left side as one column vector: $\\begin{pmatrix}2\\alpha - 3\\beta\\\\5\\alpha + \\beta\\end{pmatrix}$.",
+            "Equate the top entries, then the bottom entries: $2\\alpha - 3\\beta = -13$ and $5\\alpha + \\beta = -7$.",
+            "Rearrange the bottom equation: $\\beta = -7 - 5\\alpha$. Put this into the top equation: $2\\alpha - 3(-7 - 5\\alpha) = -13$, which gives $17\\alpha + 21 = -13$ and $\\alpha = -2$.",
+            "Then $\\beta = -7 - 5(-2) = 3$. Check in the top equation: $2(-2) - 3(3) = -13$, as it should be."
+          ],
+          "answer": "$\\alpha = -2, \\; \\beta = 3$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The same rule works for vectors written with letters, such as $\\mathbf{a}$ and $\\mathbf{b}$, as long as they are not parallel. This is the step that finishes every vector geometry problem."
+        },
+        {
+          "type": "result",
+          "statement": "If $\\mathbf{a}$ and $\\mathbf{b}$ are non-zero and not parallel, then $\\lambda\\mathbf{a} + \\mu\\mathbf{b} = p\\mathbf{a} + q\\mathbf{b}$ means $\\lambda = p$ and $\\mu = q$.",
+          "why": "If $\\lambda \\neq p$, rearranging gives $\\mathbf{a} = \\frac{q - \\mu}{\\lambda - p}\\mathbf{b}$, which makes $\\mathbf{a}$ parallel to $\\mathbf{b}$ or zero. So $\\lambda = p$, and then $\\mu\\mathbf{b} = q\\mathbf{b}$ gives $\\mu = q$."
+        },
+        {
+          "type": "text",
+          "text": "The condition matters. If $\\mathbf{b} = 2\\mathbf{a}$, then $3\\mathbf{a} + \\mathbf{b}$ and $\\mathbf{a} + 2\\mathbf{b}$ are both $5\\mathbf{a}$, even though $3 \\neq 1$."
+        },
+        {
+          "type": "example",
+          "id": "ex-equate-abstract",
+          "question": "The vectors $\\mathbf{a}$ and $\\mathbf{b}$ are non-zero and not parallel. Given that $(3\\lambda - 2)\\mathbf{a} + 4\\mathbf{b} = 7\\mathbf{a} + (\\lambda - 2\\mu)\\mathbf{b}$, find the constants $\\lambda$ and $\\mu$.",
+          "steps": [
+            "$\\mathbf{a}$ and $\\mathbf{b}$ are not parallel, so equate the coefficients of $\\mathbf{a}$ and equate the coefficients of $\\mathbf{b}$.",
+            "Coefficients of $\\mathbf{a}$: $3\\lambda - 2 = 7$, so $\\lambda = 3$.",
+            "Coefficients of $\\mathbf{b}$: $4 = \\lambda - 2\\mu = 3 - 2\\mu$, so $2\\mu = -1$ and $\\mu = -\\frac{1}{2}$."
+          ],
+          "answer": "$\\lambda = 3, \\; \\mu = -\\frac{1}{2}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-equate-inside",
+          "prompt": "Given that $\\mathbf{u} = k\\mathbf{i} + 5\\mathbf{j}$, $\\mathbf{v} = -2\\mathbf{i} + m\\mathbf{j}$ and $\\mathbf{u} + 3\\mathbf{v} = m\\mathbf{i} + 2k\\mathbf{j}$, find the constants $k$ and $m$.",
+          "hint": "Write $\\mathbf{u} + 3\\mathbf{v}$ as one vector, then equate the $\\mathbf{i}$ parts and the $\\mathbf{j}$ parts.",
+          "options": [
+            {
+              "text": "$k = -1, \\; m = -7$",
+              "correct": false
+            },
+            {
+              "text": "$k = 13, \\; m = 7$",
+              "correct": true
+            },
+            {
+              "text": "$k = 1, \\; m = -1$",
+              "correct": false
+            },
+            {
+              "text": "$k = -23, \\; m = -17$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathbf{u} + 3\\mathbf{v} = (k - 6)\\mathbf{i} + (5 + 3m)\\mathbf{j}$, so $k - 6 = m$ and $5 + 3m = 2k$. Substituting, $5 + 3k - 18 = 2k$, so $k = 13$ and $m = 7$. $k = -1, \\; m = -7$ forgets to multiply the $\\mathbf{j}$ part of $\\mathbf{v}$ by 3, writing $5 + m = 2k$. $k = 1, \\; m = -1$ forgets the 3 on the $\\mathbf{i}$ part instead. $k = -23, \\; m = -17$ drops the minus sign of $-2\\mathbf{i}$, writing $k + 6 = m$."
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "heading": "Parallel vectors and points on one line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Multiplying by a scalar stretches or reverses a vector but never turns it. So $k\\mathbf{v}$, for any $k \\neq 0$, is parallel to $\\mathbf{v}$, and that is the test for [[parallel-vectors|parallel vectors]]."
+        },
+        {
+          "type": "definition",
+          "term": "parallel vectors",
+          "statement": "Non-zero vectors $\\mathbf{u}$ and $\\mathbf{v}$ are parallel when $\\mathbf{u} = k\\mathbf{v}$ for some scalar $k$. They point the same way if $k > 0$ and opposite ways if $k < 0$.",
+          "plain": "One arrow is a stretched or reversed copy of the other."
+        },
+        {
+          "type": "text",
+          "text": "In components, $x_1\\mathbf{i} + y_1\\mathbf{j} = k(x_2\\mathbf{i} + y_2\\mathbf{j})$ gives $x_1 = kx_2$ and $y_1 = ky_2$. Find $k$ from one equation and test it in the other. For example, $6\\mathbf{i} - 4\\mathbf{j} = -\\frac{2}{3}(-9\\mathbf{i} + 6\\mathbf{j})$, so these two vectors are parallel and point opposite ways."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallel-k",
+          "question": "Given that $\\mathbf{p} = -4\\mathbf{i} + 5\\mathbf{j}$ and $\\mathbf{q} = 2\\mathbf{i} + \\mathbf{j}$, find the constant $k$ such that $\\mathbf{p} + k\\mathbf{q}$ is parallel to $-5\\mathbf{i} + \\mathbf{j}$.",
+          "steps": [
+            "Write the combination as one vector: $\\mathbf{p} + k\\mathbf{q} = (-4 + 2k)\\mathbf{i} + (5 + k)\\mathbf{j}$.",
+            "Parallel means $\\mathbf{p} + k\\mathbf{q} = s(-5\\mathbf{i} + \\mathbf{j})$ for some scalar $s$. Equate like vectors: $-4 + 2k = -5s$ and $5 + k = s$.",
+            "Substitute $s = 5 + k$ into the first equation: $-4 + 2k = -25 - 5k$, so $7k = -21$ and $k = -3$.",
+            "Check: $k = -3$ gives $-10\\mathbf{i} + 2\\mathbf{j} = 2(-5\\mathbf{i} + \\mathbf{j})$, a multiple of the given vector."
+          ],
+          "answer": "$k = -3$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Parallel vectors also prove that points lie on one line. If $\\overrightarrow{AC} = k\\overrightarrow{AB}$, the two vectors are parallel and share the point $A$, so $A$, $B$ and $C$ are [[collinear|collinear]]. Parallel alone is not enough: opposite sides of a parallelogram are parallel but lie on different lines."
+        },
+        {
+          "type": "example",
+          "id": "ex-collinear",
+          "question": "With $O$ as the origin, the points $A$, $B$ and $C$ have position vectors $\\begin{pmatrix}-2\\\\5\\end{pmatrix}$, $\\begin{pmatrix}1\\\\3\\end{pmatrix}$ and $\\begin{pmatrix}10\\\\-3\\end{pmatrix}$. Show that $\\overrightarrow{AC} = 4\\overrightarrow{AB}$, and hence find the ratio $AB : BC$.",
+          "steps": [
+            "$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a} = \\begin{pmatrix}1 - (-2)\\\\3 - 5\\end{pmatrix} = \\begin{pmatrix}3\\\\-2\\end{pmatrix}$.",
+            "$\\overrightarrow{AC} = \\mathbf{c} - \\mathbf{a} = \\begin{pmatrix}10 - (-2)\\\\-3 - 5\\end{pmatrix} = \\begin{pmatrix}12\\\\-8\\end{pmatrix} = 4\\begin{pmatrix}3\\\\-2\\end{pmatrix} = 4\\overrightarrow{AB}$, as required.",
+            "The two vectors are parallel and share the point $A$, so the three points are collinear. Since $4 > 1$, $C$ is beyond $B$.",
+            "$\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB} = 4\\overrightarrow{AB} - \\overrightarrow{AB} = 3\\overrightarrow{AB}$, so $BC$ is 3 times as long as $AB$."
+          ],
+          "answer": "$\\overrightarrow{AC} = 4\\overrightarrow{AB}$ and $AB : BC = 1 : 3$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Reading $\\overrightarrow{AC} = 4\\overrightarrow{AB}$ as $AB : BC = 1 : 4$. The 4 compares $AC$ with $AB$. $BC$ is what is left after $AB$, so it is $4 - 1 = 3$ lots of $AB$."
+        },
+        {
+          "type": "check",
+          "id": "check-parallel-opposite",
+          "prompt": "Given that $\\overrightarrow{PQ} = (k + 3)\\mathbf{i} + 4\\mathbf{j}$ is parallel to $\\overrightarrow{RS} = 6\\mathbf{i} - 8\\mathbf{j}$, find the constant $k$.",
+          "hint": "Write $\\overrightarrow{PQ} = s\\overrightarrow{RS}$, find $s$ from the parts with no $k$ in them, then use the other parts.",
+          "options": [
+            {
+              "text": "$k = 0$",
+              "correct": false
+            },
+            {
+              "text": "$k = -3$",
+              "correct": false
+            },
+            {
+              "text": "$k = -6$",
+              "correct": true
+            },
+            {
+              "text": "$k = -15$",
+              "correct": false
+            }
+          ],
+          "explain": "The $\\mathbf{j}$ parts give $4 = -8s$, so $s = -\\frac{1}{2}$. Then $k + 3 = 6 \\times \\left(-\\frac{1}{2}\\right) = -3$, so $k = -6$. $k = 0$ drops the minus sign of $s$, as if the vectors pointed the same way. $k = -3$ stops at the value of $k + 3$. $k = -15$ cross-multiplies the wrong pair, $4(k + 3) = 6(-8)$."
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "heading": "Vector geometry: two routes to one point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a geometry question, every vector is written in terms of two base vectors, usually $\\mathbf{a} = \\overrightarrow{OA}$ and $\\mathbf{b} = \\overrightarrow{OB}$. Any route between two points gives the same vector, so pick routes along lines you know."
+        },
+        {
+          "type": "text",
+          "text": "1. Turn each ratio into a fraction of a known vector. $OC : CA = 3 : 2$ cuts $OA$ into 5 parts, so $\\overrightarrow{OC} = \\frac{3}{5}\\mathbf{a}$."
+        },
+        {
+          "type": "text",
+          "text": "2. A point $X$ on the line through $P$ and $Q$ has $\\overrightarrow{PX} = \\lambda\\overrightarrow{PQ}$ for some scalar $\\lambda$. So $\\overrightarrow{OX} = \\overrightarrow{OP} + \\lambda\\overrightarrow{PQ}$: the start point plus a multiple of the direction. Use a second letter, $\\mu$, for a second line."
+        },
+        {
+          "type": "text",
+          "text": "3. Where the two lines cross, both expressions name the same $\\overrightarrow{OX}$. Collect each into the form $(\\ldots)\\mathbf{a} + (\\ldots)\\mathbf{b}$, then equate like vectors and solve for $\\lambda$ and $\\mu$."
+        },
+        {
+          "type": "figure",
+          "id": "13-3-crossing-lines",
+          "alt": "Triangle OAB with O at the bottom left, A at the bottom right and B at the top. Arrow a runs along OA and arrow b along OB. Point C is on OA, three fifths of the way from O. Point D is on AB, one quarter of the way from A. The line from B to C and the line from O to D cross at the point X inside the triangle.",
+          "caption": "The diagram for the next example: $BC$ and $OD$ cross at $X$."
+        },
+        {
+          "type": "example",
+          "id": "ex-geometry",
+          "question": "In the triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. The point $C$ lies on $OA$ with $OC : CA = 3 : 2$, and $D$ lies on $AB$ with $AD : DB = 1 : 3$. The lines $BC$ and $OD$ meet at $X$, where $\\overrightarrow{OX} = \\mu\\overrightarrow{OD}$ and $\\overrightarrow{BX} = \\lambda\\overrightarrow{BC}$. (a) Show that $\\overrightarrow{OD} = \\frac{3}{4}\\mathbf{a} + \\frac{1}{4}\\mathbf{b}$. (b) Write $\\overrightarrow{OX}$ in terms of $\\mathbf{a}$, $\\mathbf{b}$ and $\\mu$, and in terms of $\\mathbf{a}$, $\\mathbf{b}$ and $\\lambda$. (c) Find $\\lambda$ and $\\mu$, and hence $\\overrightarrow{OX}$.",
+          "steps": [
+            "(a) $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$, and $D$ is $\\frac{1}{1 + 3} = \\frac{1}{4}$ of the way from $A$ to $B$. So $\\overrightarrow{OD} = \\mathbf{a} + \\frac{1}{4}(\\mathbf{b} - \\mathbf{a}) = \\frac{3}{4}\\mathbf{a} + \\frac{1}{4}\\mathbf{b}$, as required.",
+            "(b) Along $OD$: $\\overrightarrow{OX} = \\mu\\left(\\frac{3}{4}\\mathbf{a} + \\frac{1}{4}\\mathbf{b}\\right) = \\frac{3}{4}\\mu\\mathbf{a} + \\frac{1}{4}\\mu\\mathbf{b}$.",
+            "Along $BC$, starting at $B$: $\\overrightarrow{OC} = \\frac{3}{5}\\mathbf{a}$, so $\\overrightarrow{BC} = \\frac{3}{5}\\mathbf{a} - \\mathbf{b}$ and $\\overrightarrow{OX} = \\mathbf{b} + \\lambda\\left(\\frac{3}{5}\\mathbf{a} - \\mathbf{b}\\right) = \\frac{3}{5}\\lambda\\mathbf{a} + (1 - \\lambda)\\mathbf{b}$.",
+            "(c) The base vectors $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel, so match the parts. Of $\\mathbf{a}$: $\\frac{3}{4}\\mu = \\frac{3}{5}\\lambda$, so $\\mu = \\frac{4}{5}\\lambda$. Of $\\mathbf{b}$: $\\frac{1}{4}\\mu = 1 - \\lambda$.",
+            "Substitute: $\\frac{1}{4} \\times \\frac{4}{5}\\lambda = 1 - \\lambda$, so $\\frac{6}{5}\\lambda = 1$. This gives $\\lambda = \\frac{5}{6}$ and $\\mu = \\frac{4}{5} \\times \\frac{5}{6} = \\frac{2}{3}$.",
+            "Then $\\overrightarrow{OX} = \\frac{2}{3}\\left(\\frac{3}{4}\\mathbf{a} + \\frac{1}{4}\\mathbf{b}\\right) = \\frac{1}{2}\\mathbf{a} + \\frac{1}{6}\\mathbf{b}$. Check with the other route: $\\frac{3}{5} \\times \\frac{5}{6} = \\frac{1}{2}$ and $1 - \\frac{5}{6} = \\frac{1}{6}$, which agree.",
+            "In words: $X$ is two thirds of the way from $O$ to $D$, leaving one third, so $OX : XD = 2 : 1$. It is five sixths of the way from $B$ to $C$, so $BX : XC = 5 : 1$."
+          ],
+          "answer": "(a) $\\overrightarrow{OD} = \\frac{3}{4}\\mathbf{a} + \\frac{1}{4}\\mathbf{b}$ (b) $\\overrightarrow{OX} = \\mu\\left(\\frac{3}{4}\\mathbf{a} + \\frac{1}{4}\\mathbf{b}\\right)$ and $\\overrightarrow{OX} = \\mathbf{b} + \\lambda\\left(\\frac{3}{5}\\mathbf{a} - \\mathbf{b}\\right)$ (c) $\\lambda = \\frac{5}{6}, \\; \\mu = \\frac{2}{3}$ and $\\overrightarrow{OX} = \\frac{1}{2}\\mathbf{a} + \\frac{1}{6}\\mathbf{b}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving out the start point. $\\lambda\\overrightarrow{BC}$ is only the move from $B$ towards $C$; the point is $\\overrightarrow{OB} + \\lambda\\overrightarrow{BC} = \\mathbf{b} + \\lambda\\overrightarrow{BC}$."
+        },
+        {
+          "type": "check",
+          "id": "check-route",
+          "prompt": "In the triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. The point $P$ lies on $OB$ with $OP : PB = 1 : 3$, and $Y$ lies on $AP$ with $\\overrightarrow{AY} = \\lambda\\overrightarrow{AP}$. Which is $\\overrightarrow{OY}$?",
+          "hint": "Find $\\overrightarrow{OP}$ from the ratio, then $\\overrightarrow{AP}$, then add the move to the point it starts from.",
+          "options": [
+            {
+              "text": "$\\lambda\\left(\\frac{1}{4}\\mathbf{b} - \\mathbf{a}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathbf{a} + \\lambda\\left(\\mathbf{a} - \\frac{1}{4}\\mathbf{b}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathbf{a} + \\lambda\\left(\\frac{1}{3}\\mathbf{b} - \\mathbf{a}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathbf{a} + \\lambda\\left(\\frac{1}{4}\\mathbf{b} - \\mathbf{a}\\right)$",
+              "correct": true
+            }
+          ],
+          "explain": "$OB$ has $1 + 3 = 4$ parts, so $\\overrightarrow{OP} = \\frac{1}{4}\\mathbf{b}$ and $\\overrightarrow{AP} = \\frac{1}{4}\\mathbf{b} - \\mathbf{a}$. Starting at $A$: $\\overrightarrow{OY} = \\mathbf{a} + \\lambda\\left(\\frac{1}{4}\\mathbf{b} - \\mathbf{a}\\right)$. $\\lambda\\left(\\frac{1}{4}\\mathbf{b} - \\mathbf{a}\\right)$ is only the move from $A$ to $Y$. $\\mathbf{a} - \\frac{1}{4}\\mathbf{b}$ is $\\overrightarrow{PA}$, the wrong way. $\\frac{1}{3}\\mathbf{b}$ reads $1 : 3$ as one third."
+        },
+        {
+          "type": "check",
+          "id": "check-extended",
+          "prompt": "In the triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. The point $P$ lies on $OA$ with $OP : PA = 2 : 1$. The line $BP$, extended beyond $P$, meets the line through $A$ parallel to $OB$ at the point $E$. Find $\\overrightarrow{AE}$.",
+          "hint": "Write $\\overrightarrow{OE}$ once along $BP$ with $\\lambda$, and once from $A$ along the parallel line with $\\mu$, then equate like vectors.",
+          "options": [
+            {
+              "text": "$\\frac{1}{2}\\mathbf{b}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{2}\\mathbf{b}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{3}{2}\\mathbf{b}$",
+              "correct": false
+            },
+            {
+              "text": "$-2\\mathbf{b}$",
+              "correct": false
+            }
+          ],
+          "explain": "Along $BP$: $\\overrightarrow{OE} = \\mathbf{b} + \\lambda\\left(\\frac{2}{3}\\mathbf{a} - \\mathbf{b}\\right)$. Along the parallel line: $\\overrightarrow{OE} = \\mathbf{a} + \\mu\\mathbf{b}$. For $\\mathbf{a}$: $\\frac{2}{3}\\lambda = 1$, so $\\lambda = \\frac{3}{2}$. For $\\mathbf{b}$: $\\mu = 1 - \\frac{3}{2} = -\\frac{1}{2}$, so $\\overrightarrow{AE} = -\\frac{1}{2}\\mathbf{b}$, on the other side of $OA$ from $B$. $-\\frac{3}{2}\\mathbf{b}$ leaves out the start point $\\mathbf{b}$. $-2\\mathbf{b}$ uses $\\overrightarrow{OP} = \\frac{1}{3}\\mathbf{a}$, and $\\frac{1}{2}\\mathbf{b}$ loses the sign of $\\mu$, putting $E$ on the same side of $OA$ as $B$."
+        },
+        {
+          "type": "check",
+          "id": "check-ratio",
+          "prompt": "In the triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $P$ is the mid-point of $OA$, $Q$ lies on $OB$ with $OQ : QB = 2 : 1$, and $M$ lies on $AB$ with $AM : MB = 2 : 3$. The lines $PQ$ and $OM$ meet at $X$. Find the ratio $OX : XM$.",
+          "hint": "Write $\\overrightarrow{OX}$ along $OM$ with $\\mu$ and along $PQ$ with $\\lambda$, equate like vectors, then turn the scalar on $OM$ into a ratio of its two parts.",
+          "options": [
+            {
+              "text": "$5 : 9$",
+              "correct": false
+            },
+            {
+              "text": "$5 : 4$",
+              "correct": true
+            },
+            {
+              "text": "$1 : 2$",
+              "correct": false
+            },
+            {
+              "text": "$4 : 5$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\overrightarrow{OM} = \\mathbf{a} + \\frac{2}{5}(\\mathbf{b} - \\mathbf{a}) = \\frac{3}{5}\\mathbf{a} + \\frac{2}{5}\\mathbf{b}$, so $\\overrightarrow{OX} = \\mu\\left(\\frac{3}{5}\\mathbf{a} + \\frac{2}{5}\\mathbf{b}\\right) = \\frac{1}{2}\\mathbf{a} + \\lambda\\left(\\frac{2}{3}\\mathbf{b} - \\frac{1}{2}\\mathbf{a}\\right)$. For $\\mathbf{b}$: $\\lambda = \\frac{3}{5}\\mu$. For $\\mathbf{a}$: $\\frac{3}{5}\\mu = \\frac{1}{2} - \\frac{3}{10}\\mu$, so $\\mu = \\frac{5}{9}$, leaving $\\frac{4}{9}$ for $XM$: $OX : XM = 5 : 4$. $5 : 9$ is $OX : OM$, part to whole. $1 : 2$ is $PX : XQ$, from $\\lambda = \\frac{1}{3}$, and $4 : 5$ is $XM : OX$, the wrong way round."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Add, subtract and scale vectors part by part: $(x_1\\mathbf{i} + y_1\\mathbf{j}) \\pm (x_2\\mathbf{i} + y_2\\mathbf{j}) = (x_1 \\pm x_2)\\mathbf{i} + (y_1 \\pm y_2)\\mathbf{j}$, and $k(x\\mathbf{i} + y\\mathbf{j}) = kx\\mathbf{i} + ky\\mathbf{j}$ for a scalar $k$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find the magnitude of a combination such as $|\\mathbf{p} - 2\\mathbf{q}|$, write it as one vector $x\\mathbf{i} + y\\mathbf{j}$ first, then use $\\sqrt{x^2 + y^2}$. Adding $|\\mathbf{p}|$ and $|\\mathbf{q}|$ does not give $|\\mathbf{p} + \\mathbf{q}|$ unless they point the same way."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Equating like vectors: if $x_1\\mathbf{i} + y_1\\mathbf{j} = x_2\\mathbf{i} + y_2\\mathbf{j}$, then $x_1 = x_2$ and $y_1 = y_2$. If $\\lambda\\mathbf{a} + \\mu\\mathbf{b} = p\\mathbf{a} + q\\mathbf{b}$, where $\\mathbf{a}$ and $\\mathbf{b}$ are non-zero and not parallel, then $\\lambda = p$ and $\\mu = q$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Non-zero vectors $\\mathbf{u}$ and $\\mathbf{v}$ are parallel when $\\mathbf{u} = k\\mathbf{v}$ for a scalar $k$ (same way if $k > 0$, opposite if $k < 0$). If $\\overrightarrow{AC} = k\\overrightarrow{AB}$, the points $A$, $B$ and $C$ lie on one straight line."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A point $X$ on the line through $P$ and $Q$ has $\\overrightarrow{OX} = \\overrightarrow{OP} + \\lambda\\overrightarrow{PQ}$ for a scalar $\\lambda$. Where two lines cross, write $\\overrightarrow{OX}$ along each (with $\\lambda$ and $\\mu$) and equate the coefficients of the non-parallel base vectors $\\mathbf{a}$ and $\\mathbf{b}$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Subtracting the wrong way round. $\\overrightarrow{AB}$ is $\\mathbf{b} - \\mathbf{a}$, end minus start; $\\mathbf{a} - \\mathbf{b}$ is the move from $B$ to $A$ and flips every sign after it.",
+    "Multiplying only one part of a vector by a scalar. $-3(2\\mathbf{i} - 4\\mathbf{j}) = -6\\mathbf{i} + 12\\mathbf{j}$: the scalar multiplies both parts, signs included.",
+    "Writing a point on a line as $\\lambda\\overrightarrow{PQ}$ alone. That is the move along the line from $P$; the point is $\\overrightarrow{OP} + \\lambda\\overrightarrow{PQ}$.",
+    "Misreading a ratio. $AC : CB = 3 : 1$ puts $C$ three quarters of the way from $A$, nearer $B$. If $\\overrightarrow{AC} = 5\\overrightarrow{AB}$, then $\\overrightarrow{BC} = 4\\overrightarrow{AB}$, not $5\\overrightarrow{AB}$.",
+    "Turning a given relation round wrongly. If $\\overrightarrow{OB} = m\\overrightarrow{OZ}$, then $\\overrightarrow{OZ} = \\frac{1}{m}\\mathbf{b}$, not $m\\mathbf{b}$.",
+    "Stopping after one equation. A vector equation gives two equations; when one of them gives a value, check it in the other before you conclude."
+  ],
+  "examTips": [
+    "Before you equate coefficients in a geometry question, write the reason: $\\mathbf{a}$ and $\\mathbf{b}$ are not parallel. Then write both equations and solve them.",
+    "In a “Show that” part the result is printed, so the marks are for the route. Write the fraction of each vector you use and the point you start from, ending with the printed vector.",
+    "“Hence” means use the previous part: in a geometry question, equate the two expressions for the point found in part (b). If one of them is wrong but you equate and solve correctly, you can still earn the method marks.",
+    "Paper 1 has no calculator. Leave magnitudes as simplified surds such as $7\\sqrt{2}$, and keep values such as $\\lambda = \\frac{5}{6}$ as exact fractions."
+  ],
+  "readingMinutes": 23
+}

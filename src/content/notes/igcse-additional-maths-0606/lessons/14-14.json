@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.14",
+  "slug": "calculus-in-kinematics",
+  "title": "Calculus in kinematics",
+  "level": "0606",
+  "topic": 14,
+  "summary": "A [[particle|particle]] moves along a straight line. Differentiate its [[displacement|displacement]] to get its [[velocity|velocity]], and its velocity to get its [[acceleration|acceleration]]; integrate to go back the other way. Exam questions then ask when the particle is [[at-rest|at rest]], how fast it is going, or how far it travels.",
+  "goals": [
+    {
+      "text": "Differentiate displacement to find velocity and acceleration, and find either at a given time.",
+      "bullets": [
+        "14.14-s1",
+        "14.14-n1"
+      ]
+    },
+    {
+      "text": "Turn \"at rest\", \"[[initially|initially]]\", \"[[speed|speed]]\" and \"greatest velocity\" into equations, and say which way a particle is moving.",
+      "bullets": [
+        "14.14-s1"
+      ]
+    },
+    {
+      "text": "Integrate acceleration and velocity, with constant or variable acceleration, finding each constant from a stated condition.",
+      "bullets": [
+        "14.14-s1"
+      ]
+    },
+    {
+      "text": "Find the [[distance|distance]] travelled by splitting the motion at each time the particle turns round.",
+      "bullets": [
+        "14.14-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "14.2",
+    "14.3",
+    "14.6",
+    "14.10",
+    "14.12",
+    "14.13"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "displacement velocity acceleration",
+    "kinematics calculus",
+    "particle moving in a straight line",
+    "distance travelled by a particle",
+    "velocity at rest",
+    "find acceleration from velocity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-chain-rule",
+      "prompt": "Differentiate $5\\cos 3t$ with respect to $t$.",
+      "hint": "Differentiate $\\cos$, then multiply by the [[derivative|derivative]] of the inside, $3t$.",
+      "options": [
+        {
+          "text": "$15\\sin 3t$",
+          "correct": false
+        },
+        {
+          "text": "$-15\\sin 3t$",
+          "correct": true
+        },
+        {
+          "text": "$-5\\sin 3t$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{5}{3}\\sin 3t$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "diff(5*cos(3*t), t)"
+      },
+      "explain": "$\\cos$ differentiates to $-\\sin$, and the chain rule multiplies by $3$: $5 \\times (-\\sin 3t) \\times 3 = -15\\sin 3t$. Leaving out the $3$ gives $-5\\sin 3t$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-find-constant",
+      "prompt": "Given that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x - 3$ and that $y = 5$ when $x = 2$, find $y$ in terms of $x$.",
+      "hint": "Integrate with $+\\,c$, then substitute the given point to find $c$.",
+      "options": [
+        {
+          "text": "$y = 2x^2 - 3x + 5$",
+          "correct": false
+        },
+        {
+          "text": "$y = 4x^2 - 3x - 5$",
+          "correct": false
+        },
+        {
+          "text": "$y = 2x^2 - 3x + 3$",
+          "correct": true
+        },
+        {
+          "text": "$y = 2x^2 - 3x$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "5 + integrate(4*u - 3, (u, 2, x))"
+      },
+      "explain": "$y = 2x^2 - 3x + c$, and $5 = 8 - 6 + c$ gives $c = 3$. Taking $c$ as the given $y$-value, $5$, skips the substitution. Revise it in {{lesson:14.10}}."
+    },
+    {
+      "type": "check",
+      "id": "before-integrate-sin",
+      "prompt": "Find $\\int 6\\sin 2t\\,\\mathrm{d}t$.",
+      "hint": "Integrate $\\sin$, then divide by the $2$ in front of $t$.",
+      "options": [
+        {
+          "text": "$3\\cos 2t + c$",
+          "correct": false
+        },
+        {
+          "text": "$-12\\cos 2t + c$",
+          "correct": false
+        },
+        {
+          "text": "$-6\\cos 2t + c$",
+          "correct": false
+        },
+        {
+          "text": "$-3\\cos 2t + c$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "antiderivative",
+        "truth": "6*sin(2*t)",
+        "var": "t"
+      },
+      "explain": "$\\sin$ integrates to $-\\cos$, and you divide by $2$: $-\\frac{6}{2}\\cos 2t = -3\\cos 2t$, plus $c$. Multiplying by $2$ instead gives $-12\\cos 2t$. Revise it in {{lesson:14.12}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "rates",
+      "heading": "Displacement, velocity and acceleration",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[kinematics|Kinematics]] questions describe a [[particle|particle]] moving along a straight line. Time $t$ is in seconds, and positions are measured from a fixed point $O$ on the line."
+        },
+        {
+          "type": "definition",
+          "term": "displacement",
+          "statement": "The [[displacement|displacement]] $s$ of the particle is its position measured from $O$ along the line: positive on one side of $O$, negative on the other.",
+          "plain": "Where the particle is, measured from $O$, with a sign for the side."
+        },
+        {
+          "type": "text",
+          "text": "[[velocity|Velocity]] $v$ is the [[rate-of-change|rate of change]] of displacement. [[acceleration|Acceleration]] $a$ is the rate of change of velocity. So you differentiate to go from $s$ to $v$ to $a$."
+        },
+        {
+          "type": "formula",
+          "tex": "v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}, \\qquad a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\frac{\\mathrm{d}^2 s}{\\mathrm{d}t^2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "With metres and seconds, $s$ is in m, $v$ in $\\text{m s}^{-1}$ and $a$ in $\\text{m s}^{-2}$. A positive $v$ means the particle is moving in the positive direction, a negative $v$ the negative direction."
+        },
+        {
+          "type": "text",
+          "text": "The acceleration may be [[constant-acceleration|constant]] (a fixed number) or variable (it changes with $t$). The same calculus handles both."
+        },
+        {
+          "type": "example",
+          "id": "ex-accel-at-time",
+          "question": "A particle travels along a straight line. Its velocity $t$ seconds after it passes a fixed point $O$ is $v = 4t^2 - 28t + 45\\ \\text{m s}^{-1}$. Find its acceleration when $t = 2$.",
+          "steps": [
+            "Acceleration is the rate of change of velocity, so differentiate $v$: $a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 8t - 28$.",
+            "Substitute $t = 2$: $a = 8(2) - 28 = 16 - 28 = -12$.",
+            "Substitute into $a$, not $v$: $v = 16 - 56 + 45 = 5$ at $t = 2$ is the velocity, not the acceleration."
+          ],
+          "answer": "$a = -12\\text{ m s}^{-2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(4*t**2 - 28*t + 45, t).subs(t, 2)",
+            "unit": "m s^-2"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "At $t = 2$ that particle has $v = 5 > 0$ and $a = -12 < 0$, so it is slowing down. A moving particle speeds up when $v$ and $a$ have the same sign, and slows down when their signs differ. A negative acceleration on its own does not mean slowing down."
+        },
+        {
+          "type": "example",
+          "id": "ex-trig-v-a",
+          "question": "A particle travels along a straight line. At time $t$ seconds its displacement from a fixed point $O$ is $s = 6\\cos\\left(\\frac{t}{3}\\right) + t$ metres. Find the exact velocity and the exact acceleration when $t = \\pi$.",
+          "steps": [
+            "Differentiate, using the chain rule: the inside, $\\frac{t}{3}$, has derivative $\\frac{1}{3}$. So $v = -6 \\times \\frac{1}{3}\\sin\\left(\\frac{t}{3}\\right) + 1 = 1 - 2\\sin\\left(\\frac{t}{3}\\right)$.",
+            "Differentiate again: $a = -2 \\times \\frac{1}{3}\\cos\\left(\\frac{t}{3}\\right) = -\\frac{2}{3}\\cos\\left(\\frac{t}{3}\\right)$.",
+            "At $t = \\pi$ the angle is $\\frac{\\pi}{3}$ radians, with $\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$ and $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$.",
+            "So $v = 1 - 2 \\times \\frac{\\sqrt{3}}{2} = 1 - \\sqrt{3}$ and $a = -\\frac{2}{3} \\times \\frac{1}{2} = -\\frac{1}{3}$.",
+            "Units: $v$ in $\\text{m s}^{-1}$ and $a$ in $\\text{m s}^{-2}$. Since $v < 0$, the particle is moving in the negative direction at that moment."
+          ],
+          "answer": "$v = 1 - \\sqrt{3}, \\; a = -\\frac{1}{3}$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'v': diff(6*cos(t/3) + t, t).subs(t, pi), 'a': diff(6*cos(t/3) + t, t, 2).subs(t, pi)}"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Derivatives of $\\sin$ and $\\cos$ only work with the angle in radians. On Paper 2, set your calculator to radians before you substitute a value of $t$."
+        },
+        {
+          "type": "check",
+          "id": "check-accel-exp",
+          "prompt": "A particle's displacement from $O$ at time $t$ seconds is $s = 3\\mathrm{e}^{-2t} + 4t$ metres. Find its acceleration, in $\\text{m s}^{-2}$, when $t = \\ln 3$.",
+          "hint": "Differentiate twice, then write the exponential at $t = \\ln 3$ as a power of $3$.",
+          "options": [
+            {
+              "text": "$-\\frac{4}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{10}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{4}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(3*exp(-2*t) + 4*t, t, 2).subs(t, log(3))"
+          },
+          "explain": "$v = -6\\mathrm{e}^{-2t} + 4$ and $a = 12\\mathrm{e}^{-2t}$. At $t = \\ln 3$, $\\mathrm{e}^{-2\\ln 3} = 3^{-2} = \\frac{1}{9}$, so $a = \\frac{12}{9} = \\frac{4}{3}$. Losing the sign when the two minus signs multiply gives $-\\frac{4}{3}$; $\\frac{10}{3}$ is the velocity, $-\\frac{6}{9} + 4$."
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "heading": "At rest, direction and speed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions describe the motion in set words. Each one turns into an equation or a sign to check."
+        },
+        {
+          "type": "text",
+          "text": "[[initially|Initially]] means when $t = 0$. The particle is [[at-rest|at rest]] when $v = 0$. It makes a [[change-of-direction|change of direction]] when $v$ changes sign. Unless the velocity jumps suddenly, that can only happen at a time when $v = 0$."
+        },
+        {
+          "type": "text",
+          "text": "[[speed|Speed]] is the size of the velocity, $|v|$, so it is never negative. A speed of $3\\ \\text{m s}^{-1}$ means $v = 3$ or $v = -3$."
+        },
+        {
+          "type": "text",
+          "text": "Towards or away from $O$: compare signs. When $s$ and $v$ have the same sign the particle moves away from $O$; when their signs differ it moves towards $O$."
+        },
+        {
+          "type": "example",
+          "id": "ex-rest-times",
+          "question": "A particle travels along a straight line. Its displacement from a fixed point $O$, $t$ seconds after it starts moving, is $s = 2t^3 - 21t^2 + 36t + 5$ metres. Find the times when the particle is at rest.",
+          "steps": [
+            "Differentiate: $v = 6t^2 - 42t + 36$.",
+            "At rest means $v = 0$: $6t^2 - 42t + 36 = 0$. Divide by $6$: $t^2 - 7t + 6 = 0$.",
+            "Factorise: $(t - 1)(t - 6) = 0$, so $t = 1$ or $t = 6$.",
+            "Check the signs either side: $v(0) = 36 > 0$, $v(2) = 24 - 84 + 36 = -24 < 0$ and $v(7) = 294 - 294 + 36 = 36 > 0$. So $v$ changes sign at both times: the particle turns round twice."
+          ],
+          "answer": "$t = 1 \\text{ or } t = 6$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(2*t**3 - 21*t**2 + 36*t + 5, t), 0), t, Interval(0, oo))"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-rest-ln",
+          "question": "A particle travels along a straight line. At time $t$ seconds, for $t \\geqslant 0$, its displacement from a fixed point $O$ is $s = t^2 - 12\\ln(t + 1)$ metres. Find when the particle is at rest and its acceleration at that moment.",
+          "steps": [
+            "Differentiate. The derivative of $\\ln(t + 1)$ is $\\frac{1}{t + 1}$, so $v = 2t - \\frac{12}{t + 1}$.",
+            "Set $v = 0$ and multiply through by $t + 1$: $2t(t + 1) = 12$, so $t^2 + t - 6 = 0$.",
+            "Factorise: $(t + 3)(t - 2) = 0$. Reject $t = -3$, because $t \\geqslant 0$. The particle is at rest when $t = 2$.",
+            "Write $v = 2t - 12(t + 1)^{-1}$ and differentiate: $a = 2 + 12(t + 1)^{-2} = 2 + \\frac{12}{(t + 1)^2}$.",
+            "At $t = 2$: $a = 2 + \\frac{12}{9} = \\frac{10}{3}\\ \\text{m s}^{-2}$."
+          ],
+          "answer": "$t = 2, \\; a = \\frac{10}{3}$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'t': solveset(Eq(diff(t**2 - 12*log(t + 1), t), 0), t, Interval(0, oo)).sup, 'a': diff(t**2 - 12*log(t + 1), t, 2).subs(t, solveset(Eq(diff(t**2 - 12*log(t + 1), t), 0), t, Interval(0, oo)).sup)}"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-never-turns",
+          "question": "A particle travels along a straight line. At time $t$ seconds, for $t \\geqslant 0$, its displacement from a fixed point $O$ is $s = t^3 - 3t^2 + 5t$ metres. Explain why the particle never changes direction, and find its least speed.",
+          "steps": [
+            "Differentiate: $v = 3t^2 - 6t + 5$.",
+            "This quadratic has no real roots (its discriminant is $36 - 60 < 0$), so complete the square to see its sign: $v = 3(t^2 - 2t) + 5 = 3(t - 1)^2 - 3 + 5 = 3(t - 1)^2 + 2$.",
+            "A square is never negative, so $3(t - 1)^2 \\geqslant 0$ and $v \\geqslant 2$ for every $t$.",
+            "So $v$ is never $0$ and is always positive. The particle never stops, so it never changes direction: it always moves in the positive direction.",
+            "The least value of $v$ is $2$, when $(t - 1)^2 = 0$, that is $t = 1$. Since $v > 0$, the least speed is also $2\\ \\text{m s}^{-1}$. Check: $a = 6t - 6 = 0$ at $t = 1$ too."
+          ],
+          "answer": "$v = 3(t - 1)^2 + 2 \\geqslant 2$, so $v$ is never zero and is always positive: the particle never changes direction. Least speed $2\\ \\text{m s}^{-1}$, at $t = 1$.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "v = 3(t-1)^2 + 2 >= 2 > 0, so v never changes sign; least speed 2 at t = 1",
+            "requires": [
+              [
+                "never zero",
+                "never 0"
+              ],
+              [
+                "always positive"
+              ],
+              "never changes direction"
+            ],
+            "forbids": [
+              "changes direction at"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Solving $v = 0$ to find the greatest velocity. That gives the times at rest. A greatest or least velocity between the end times is a stationary value of $v$, where $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$, that is $a = 0$ (see {{lesson:14.6}})."
+        },
+        {
+          "type": "check",
+          "id": "check-max-velocity",
+          "prompt": "A particle has velocity $v = 9t - t^3\\ \\text{m s}^{-1}$ for $0 \\leqslant t \\leqslant 3$. Find its greatest velocity, in $\\text{m s}^{-1}$.",
+          "hint": "The greatest velocity is a stationary value of $v$. Differentiate $v$ and solve.",
+          "options": [
+            {
+              "text": "$\\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$6\\sqrt{3}$",
+              "correct": true
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$12\\sqrt{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "(9*t - t**3).subs(t, solveset(Eq(diff(9*t - t**3, t), 0), t, Interval(0, 3)).sup)"
+          },
+          "explain": "$\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 9 - 3t^2 = 0$ gives $t = \\sqrt{3}$, and $v = 9\\sqrt{3} - 3\\sqrt{3} = 6\\sqrt{3}$, more than $v = 0$ at both ends. $\\sqrt{3}$ is the time, not the velocity. Solving $v = 0$ finds the times at rest, where $v$ is $0$. Adding $(\\sqrt{3})^3 = 3\\sqrt{3}$ instead of subtracting gives $12\\sqrt{3}$."
+        },
+        {
+          "type": "check",
+          "id": "check-speed-radians",
+          "prompt": "A particle has velocity $v = 1 - 4\\sin\\left(\\frac{t}{2}\\right)\\ \\text{m s}^{-1}$ at time $t$ seconds. Find its speed when $t = 3$, in $\\text{m s}^{-1}$ to 3 significant figures.",
+          "hint": "Check your calculator's angle mode first. Then use the definition of speed.",
+          "answer": {
+            "value": 2.99,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "Abs(1 - 4*sin(Rational(3, 2)))",
+            "sf": 3
+          },
+          "explain": "In radians, $\\sin 1.5 \\approx 0.9975$, so $v \\approx 1 - 3.990 = -2.990$. Speed is $|v| \\approx 2.99$. In degree mode you would get $v \\approx 0.895$."
+        }
+      ]
+    },
+    {
+      "id": "integrate",
+      "heading": "From acceleration back to displacement",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To go the other way, integrate. Each [[integration|integration]] brings a new [[arbitrary-constant|constant]], so you need one condition for each step."
+        },
+        {
+          "type": "formula",
+          "tex": "v = \\int a\\,\\mathrm{d}t, \\qquad s = \\int v\\,\\mathrm{d}t",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The conditions come from the question: a velocity at one time, then a displacement at one time. \"Starts from rest at $O$\" gives two at once: $v = 0$ and $s = 0$ when $t = 0$."
+        },
+        {
+          "type": "text",
+          "text": "For a constant acceleration $a$, integrating gives $v = at + c$, so the velocity changes by the same amount every second. If the velocity is $u$ when $t = 0$, then $c = u$ and $v = u + at$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-displacement",
+          "question": "A particle travels along a straight line with acceleration $a = 6t - 8\\ \\text{m s}^{-2}$ at time $t$ seconds. When $t = 1$, it passes through a fixed point $O$ with velocity $-3\\ \\text{m s}^{-1}$. Show that its displacement from $O$ is $s = t^3 - 4t^2 + 2t + 1$ metres.",
+          "steps": [
+            "Integrate $a$: $v = 3t^2 - 8t + c$.",
+            "Use $v = -3$ when $t = 1$: $3 - 8 + c = -3$, so $c = 2$ and $v = 3t^2 - 8t + 2$.",
+            "Integrate $v$, with a new constant $d$: $s = t^3 - 4t^2 + 2t + d$.",
+            "The particle is at $O$ when $t = 1$, so $s = 0$ there: $1 - 4 + 2 + d = 0$, so $d = 1$.",
+            "So $s = t^3 - 4t^2 + 2t + 1$, as required. Check: differentiating twice gives back $6t - 8$. ✓"
+          ],
+          "answer": "$s = t^3 - 4t^2 + 2t + 1$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(-3 + integrate(6*w - 8, (w, 1, u)), (u, 1, t))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Setting a constant to $0$ out of habit. Each constant comes from the condition the question states: here $s = 0$ when $t = 1$, which gives $d = 1$, not $0$."
+        },
+        {
+          "type": "check",
+          "id": "check-displacement-trig",
+          "prompt": "A particle travels along a straight line with velocity $v = 2 - 8\\sin 4t\\ \\text{m s}^{-1}$. It is at $O$ when $t = 0$. Find its displacement $s$ metres at time $t$.",
+          "hint": "Integrate term by term, then use the position at $t = 0$ to find the constant.",
+          "options": [
+            {
+              "text": "$s = 2t + 2\\cos 4t$",
+              "correct": false
+            },
+            {
+              "text": "$s = 2t - 2\\cos 4t + 2$",
+              "correct": false
+            },
+            {
+              "text": "$s = 2t + 32\\cos 4t - 32$",
+              "correct": false
+            },
+            {
+              "text": "$s = 2t + 2\\cos 4t - 2$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(2 - 8*sin(4*u), (u, 0, t))"
+          },
+          "explain": "$\\int -8\\sin 4t\\,\\mathrm{d}t = \\frac{8}{4}\\cos 4t = 2\\cos 4t$, so $s = 2t + 2\\cos 4t + c$. At $t = 0$, $\\cos 0 = 1$, so $0 = 2 + c$ and $c = -2$. Taking $c = 0$ forgets that $\\cos 0$ is $1$; multiplying by $4$ instead of dividing gives the $32$s."
+        },
+        {
+          "type": "text",
+          "text": "Some motions change formula at a stated time. Find the velocity and displacement at the end of the first stage, then use them as the conditions for the second stage. Constants from the first stage do not carry over."
+        },
+        {
+          "type": "check",
+          "id": "check-two-stages",
+          "prompt": "A particle starts from rest. For $0 \\leqslant t \\leqslant 2$ its acceleration is $a = 2t + 3\\ \\text{m s}^{-2}$. For $t > 2$ its acceleration is constant at $-3\\ \\text{m s}^{-2}$. Find its velocity when $t = 5$, in $\\text{m s}^{-1}$, as an exact integer.",
+          "hint": "Find the velocity at $t = 2$ from the first stage. Use it as the condition for the second stage.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "integrate(2*t + 3, (t, 0, 2)) + integrate(-3 + 0*t, (t, 2, 5))",
+            "dp": 0
+          },
+          "explain": "Stage 1: $v = t^2 + 3t$ (from rest, so $c = 0$), giving $v = 10$ at $t = 2$. Stage 2: $v = -3t + c$ with $10 = -6 + c$, so $c = 16$ and $v = -15 + 16 = 1$ at $t = 5$. Reusing $c = 0$ from stage 1 gives $-15$."
+        }
+      ]
+    },
+    {
+      "id": "distance",
+      "heading": "Distance travelled",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Displacement and [[distance|distance]] differ once the particle turns back. Walk 5 m forwards and 2 m back: your displacement is 3 m, but you have travelled 7 m."
+        },
+        {
+          "type": "text",
+          "text": "$\\int_a^b v\\,\\mathrm{d}t$ is the change in $s$ from $t = a$ to $t = b$: the displacement. Any part where $v < 0$ counts as negative, just like an area below the axis in {{lesson:14.13}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Solve $v = 0$ to find any times between $a$ and $b$ when the particle turns round."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the displacement over each part, from the values of $s$ or a [[definite-integral|definite integral]] of $v$."
+        },
+        {
+          "type": "text",
+          "text": "3. Add the sizes of the parts."
+        },
+        {
+          "type": "figure",
+          "id": "14-14-distance-split",
+          "alt": "Velocity-time graph of v equals 3 t squared minus 12 t plus 9 for t from 0 to 4. The curve starts at v equals 9, crosses the t-axis at t equals 1 and t equals 3, has its lowest point at (2, minus 3) and ends at (4, 9). The region from t equals 0 to 1 is above the axis with area 4, from t equals 1 to 3 below the axis with area 4, and from t equals 3 to 4 above the axis with area 4.",
+          "caption": "Each part is $4$ m, but the middle part is travelled backwards."
+        },
+        {
+          "type": "example",
+          "id": "ex-distance-split",
+          "question": "A particle travels along a straight line with velocity $v = 3t^2 - 12t + 9\\ \\text{m s}^{-1}$ at time $t$ seconds. Find the distance it travels from $t = 0$ to $t = 4$.",
+          "steps": [
+            "Solve $v = 0$: $3(t^2 - 4t + 3) = 3(t - 1)(t - 3) = 0$, so the particle turns at $t = 1$ and $t = 3$.",
+            "Integrate: $\\mathrm{F}(t) = t^3 - 6t^2 + 9t$. Any constant cancels when you subtract two values, so it can be left out here.",
+            "$\\mathrm{F}(0) = 0$, $\\mathrm{F}(1) = 1 - 6 + 9 = 4$, $\\mathrm{F}(3) = 27 - 54 + 27 = 0$ and $\\mathrm{F}(4) = 64 - 96 + 36 = 4$.",
+            "The three parts are $4 - 0 = 4$, then $0 - 4 = -4$, then $4 - 0 = 4$.",
+            "Add the sizes: $4 + 4 + 4 = 12$. The displacement is only $\\mathrm{F}(4) - \\mathrm{F}(0) = 4$, because the backward part cancels a forward part."
+          ],
+          "answer": "$\\text{Distance} = 12\\text{ m}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(Abs(3*t**2 - 12*t + 9), (t, 0, 4))",
+            "unit": "m"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-distance-find-k",
+          "question": "A particle travels along a straight line with velocity $v = 4 - 2t\\ \\text{m s}^{-1}$, so its acceleration is constant. From $t = 0$ to $t = k$ it travels a total distance of $10$ m. Find the exact value of $k$.",
+          "steps": [
+            "$v = 0$ when $t = 2$. Up to then the particle travels $\\int_0^2 (4 - 2t)\\,\\mathrm{d}t = \\big[4t - t^2\\big]_0^2 = 4$ m.",
+            "That is less than $10$ m, so the particle must have turned round: $k > 2$.",
+            "After $t = 2$, $v < 0$, so the distance from $t = 2$ to $t = k$ is $-\\int_2^k (4 - 2t)\\,\\mathrm{d}t = \\big[t^2 - 4t\\big]_2^k = k^2 - 4k + 4$.",
+            "Total: $4 + k^2 - 4k + 4 = 10$. Since $k^2 - 4k + 4 = (k - 2)^2$, this is $(k - 2)^2 = 6$.",
+            "So $k - 2 = \\pm\\sqrt{6}$. Since $k > 2$, $k = 2 + \\sqrt{6}$."
+          ],
+          "answer": "$k = 2 + \\sqrt{6}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(integrate(4 - 2*t, (t, 0, 2)) - integrate(4 - 2*t, (t, 2, k)), 10), k, Interval.open(2, oo))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-distance-exp",
+          "prompt": "A particle travels along a straight line with velocity $v = 8 - 2\\mathrm{e}^{\\frac{t}{2}}\\ \\text{m s}^{-1}$. Find the distance it travels from $t = 0$ to $t = 4$, in metres to 3 significant figures.",
+          "hint": "Find when the particle is at rest first. Then work out the displacement over each part separately.",
+          "answer": {
+            "value": 13.9,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "integrate(8 - 2*exp(t/2), (t, 0, solveset(Eq(8 - 2*exp(t/2), 0), t, S.Reals).sup)) - integrate(8 - 2*exp(t/2), (t, solveset(Eq(8 - 2*exp(t/2), 0), t, S.Reals).sup, 4))",
+            "sf": 3
+          },
+          "explain": "$v = 0$ when $\\mathrm{e}^{\\frac{t}{2}} = 4$, so $t = 2\\ln 4 \\approx 2.773$. With $s = 8t - 4\\mathrm{e}^{\\frac{t}{2}}$: $s(0) = -4$, $s(2\\ln 4) \\approx 6.181$ and $s(4) \\approx 2.444$. Distance $\\approx 10.181 + 3.737 \\approx 13.9$. One [[integral|integral]] from $0$ to $4$ gives the displacement, $6.44$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "For a particle on a straight line, with displacement $s$ from a fixed point $O$ at time $t$: velocity $v = \\frac{\\mathrm{d}s}{\\mathrm{d}t}$ and acceleration $a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\frac{\\mathrm{d}^2 s}{\\mathrm{d}t^2}$. Integrate to go back: $v = \\int a\\,\\mathrm{d}t$ and $s = \\int v\\,\\mathrm{d}t$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Each integration adds its own constant: find it from a condition the question states (a velocity or displacement at a given time). \"Initially\" means $t = 0$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "At rest: $v = 0$. Change of direction: $v$ changes sign (so $v = 0$ there, unless the velocity jumps suddenly). Speed $= |v|$, never negative.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A moving particle speeds up when $v$ and $a$ have the same sign and slows down when their signs differ.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A greatest or least velocity that occurs between the end times is where $a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$, not where $v = 0$. Compare it with the velocities at the end times.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Distance travelled from $t = a$ to $t = b$: solve $v = 0$, split at each time the particle turns round, and add the sizes of the displacements over the parts. $\\int_a^b v\\,\\mathrm{d}t$ on its own is the displacement.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Differentiating or integrating $\\sin$ and $\\cos$ of $t$ needs the angle in radians: set your calculator to radians before substituting.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving the displacement when the question asks for the distance. If the particle turns round between the two times, $s(b) - s(a)$ lets the backward part cancel; split at each time $v = 0$ and add the sizes.",
+    "Leaving out the constant of integration, or reusing one from an earlier stage of the motion. Every integration needs its own constant, found from a condition at a stated time.",
+    "Missing the inner factor. $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\mathrm{e}^{-2t} = -2\\mathrm{e}^{-2t}$, but $\\int \\sin 4t\\,\\mathrm{d}t = -\\frac{1}{4}\\cos 4t + c$: multiply by the inner derivative when you differentiate, divide by it when you integrate.",
+    "Simplifying $\\mathrm{e}^{k\\ln b}$ as $k \\times b$. It is $\\left(\\mathrm{e}^{\\ln b}\\right)^k = b^k$, so $\\mathrm{e}^{3\\ln 2} = 2^3 = 8$, not $6$.",
+    "Working in degrees. In calculus with $\\sin t$ or $\\cos t$, $t$ is in radians: degree mode gives wrong values, and an exact answer such as $t = \\frac{\\pi}{3}$ comes out as $60$."
+  ],
+  "examTips": [
+    "**Show that** a velocity or displacement formula is correct: the answer is given, so the marks are for the working. Write each integration with its constant, substitute the stated condition, and end on the given formula.",
+    "**Explain** why a particle never changes direction: show that $v$ cannot be $0$ for the times allowed, for example $v = 2 + \\mathrm{e}^{-t} > 2$ because $\\mathrm{e}^{-t} > 0$. Then say that $v$ keeps one sign.",
+    "Write the equation you are solving before you solve it: \"at rest, so $v = 0$\" or \"greatest velocity, so $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$\". That line shows your method even if the algebra then slips.",
+    "\"Exact\" means leave $\\ln$, $\\mathrm{e}$, $\\pi$ and surds in the answer, as in $k = 2 + \\sqrt{6}$. Otherwise give 3 significant figures, with units."
+  ],
+  "readingMinutes": 24
+}

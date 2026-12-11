@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "12.4",
+  "slug": "progression-terms-and-finite-sums",
+  "title": "Progression terms and finite sums",
+  "level": "0606",
+  "topic": 12,
+  "summary": "The [[nth-term|nth term]] formulas jump straight to any term of an [[arithmetic-progression|arithmetic progression]] or a [[geometric-progression|geometric progression]]. The [[sum-of-the-first-n-terms|sum of the first n terms]] formulas add up a whole [[series|series]] in one line. Exam questions use them forwards (find a term or a total) and backwards (find $a$, $d$, $r$ or $n$ from given facts), often in a real-life setting.",
+  "goals": [
+    {
+      "text": "Find any term of an arithmetic or geometric progression, and work out which term has a given value.",
+      "bullets": [
+        "12.4-s1"
+      ]
+    },
+    {
+      "text": "Find the sum of the first $n$ terms of either kind, choosing the form of the formula that fits the facts you have.",
+      "bullets": [
+        "12.4-s1"
+      ]
+    },
+    {
+      "text": "Work backwards from given facts to the first term, the [[common-difference|common difference]] or ratio, or the number of terms, including “show that” results.",
+      "bullets": [
+        "12.4-s1"
+      ]
+    },
+    {
+      "text": "Find the least number of terms for a sum to pass a target, by factorising or with logarithms.",
+      "bullets": [
+        "12.4-s1"
+      ]
+    },
+    {
+      "text": "Model a real situation, such as daily reading, savings, donations or a falling value, as a progression and answer in context.",
+      "bullets": [
+        "12.4-s1",
+        "12.4-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.3",
+    "12.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "nth term of an arithmetic sequence",
+    "sum of an arithmetic series formula",
+    "sum of a geometric series formula",
+    "find the first term and common difference",
+    "least number of terms for the sum to exceed",
+    "arithmetic and geometric progression word problems"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-step",
+      "prompt": "The sequence $17, 11, 5, \\ldots$ changes by the same amount each time. What is that amount? Give a negative number for a fall.",
+      "hint": "Subtract each term from the one after it.",
+      "answer": {
+        "value": -6,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "11 - 17",
+        "dp": 0
+      },
+      "explain": "$11 - 17 = -6$ and $5 - 11 = -6$. Always take the later term minus the earlier one; the other order gives $6$. Revise it in {{lesson:12.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-ratio",
+      "prompt": "Each term of $48, -12, 3, \\ldots$ is the term before it multiplied by the same number. What is that number?",
+      "hint": "Divide each term by the one before it.",
+      "options": [
+        {
+          "text": "$-4$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{1}{4}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{1}{4}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "Rational(-12, 48)"
+      },
+      "explain": "$\\frac{-12}{48} = -\\frac{1}{4}$ and $\\frac{3}{-12} = -\\frac{1}{4}$. $-4$ divides the earlier term by the later one, and $\\frac{1}{4}$ loses the sign, though the signs alternate. Revise it in {{lesson:12.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-power-equation",
+      "prompt": "Solve $3^x = 50$, giving $x$ to 3 significant figures.",
+      "hint": "Take logarithms of both sides.",
+      "answer": {
+        "value": 3.56,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "log(50)/log(3)",
+        "sf": 3
+      },
+      "explain": "$x\\ln 3 = \\ln 50$, so $x = \\frac{\\ln 50}{\\ln 3} = 3.560\\ldots \\approx 3.56$. Revise it in {{lesson:6.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "ap",
+      "heading": "Arithmetic progressions: any term and the sum",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In an [[arithmetic-progression|arithmetic progression]] (AP) you add the [[common-difference|common difference]] $d$ at every step. So the 2nd term is $a + d$, the 3rd is $a + 2d$ and the 10th is $a + 9d$. Each term has one fewer $d$ than its position, because the first term has none."
+        },
+        {
+          "type": "text",
+          "text": "That gives the [[nth-term|nth term]], $u_n = a + (n - 1)d$, for any position $n$. Adding the terms gives a [[series|series]], and its total up to the $n$th term is written $S_n$."
+        },
+        {
+          "type": "text",
+          "text": "To add the terms quickly, write the sum forwards and then backwards underneath. Each pair (first and last, second and second-last, and so on) adds to the same total, $a + l$, where $l$ is the last term. There are $n$ pairs, and that counts every term twice, so halve it."
+        },
+        {
+          "type": "formula",
+          "tex": "u_n = a + (n - 1)d \\qquad S_n = \\tfrac{1}{2}n(a + l) = \\tfrac{1}{2}n\\{2a + (n - 1)d\\} \\qquad (a \\text{ first term, } d \\text{ common difference, } l \\text{ last term})",
+          "tag": "booklet",
+          "bookletId": "arithmetic",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Both forms of the [[sum-of-the-first-n-terms|sum of the first n terms]] are on the List of formulas, so you don't need to memorise them. You do need to choose: use $\\tfrac{1}{2}n(a + l)$ when you know the last term, and $\\tfrac{1}{2}n\\{2a + (n - 1)d\\}$ when you know $d$."
+        },
+        {
+          "type": "example",
+          "id": "ex-ap-basics",
+          "question": "An arithmetic progression begins $38, 35, 32, \\ldots$ (a) Find the 20th term. (b) Find the sum of the first 20 terms. (c) Which term of the progression is $-22$?",
+          "steps": [
+            "Read off $a = 38$ and $d = 35 - 38 = -3$. The terms fall, so $d$ is negative.",
+            "(a) $u_{20} = a + 19d = 38 + 19(-3) = 38 - 57 = -19$.",
+            "(b) You now know the last term, so use $S_{20} = \\tfrac{1}{2}(20)(a + l) = 10\\big(38 + (-19)\\big) = 10 \\times 19 = 190$.",
+            "Check with the other form: $\\tfrac{1}{2}(20)\\{2(38) + 19(-3)\\} = 10(76 - 57) = 190$.",
+            "(c) Set $u_n = -22$: $38 + (n - 1)(-3) = -22$, so $-3(n - 1) = -60$ and $n - 1 = 20$, giving $n = 21$. A whole-number $n$ confirms that $-22$ is a term."
+          ],
+          "answer": "(a) $u_{20} = -19$ (b) $S_{20} = 190$ (c) $n = 21$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing the 20th term as $a + 20d$. The first term has no $d$ added, so the 20th term has $19$ of them: $a + 19d$."
+        },
+        {
+          "type": "check",
+          "id": "check-ap-count-sum",
+          "prompt": "An arithmetic progression has first term $12$, common difference $7$ and last term $271$. Find the sum of all its terms.",
+          "hint": "You need $n$ before you can use either sum formula.",
+          "options": [
+            {
+              "text": "$5235.5$",
+              "correct": false
+            },
+            {
+              "text": "$5377$",
+              "correct": true
+            },
+            {
+              "text": "$5510$",
+              "correct": false
+            },
+            {
+              "text": "$10754$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(12 + (n - 1)*7, 271), n)[0]*(12 + 271)/2"
+          },
+          "explain": "$12 + 7(n - 1) = 271$ gives $n - 1 = 37$, so there are $38$ terms and $S = \\tfrac{1}{2}(38)(12 + 271) = 19 \\times 283 = 5377$. Stopping at $37$ terms gives $5235.5$, $5510$ uses $nd$ instead of $(n - 1)d$ in the bracket, and $10754$ forgets the $\\tfrac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "ap-backwards",
+      "heading": "Working backwards from given facts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many questions give you two facts about an AP and ask for $a$ and $d$. Turn each fact into an equation in $a$ and $d$, then solve the two equations simultaneously."
+        },
+        {
+          "type": "text",
+          "text": "A fact about one term gives $a + (n - 1)d = \\ldots$. A fact about a sum gives $\\tfrac{1}{2}n\\{2a + (n - 1)d\\} = \\ldots$; simplify it before you combine it with the other equation."
+        },
+        {
+          "type": "example",
+          "id": "ex-ap-two-facts",
+          "question": "The 6th term of an arithmetic progression is $3$, and its first 14 terms add up to $-42$. Work out $a$ and $d$.",
+          "steps": [
+            "The 6th term: $a + 5d = 3$. Call this equation (1).",
+            "The sum: $\\tfrac{1}{2}(14)\\{2a + 13d\\} = -42$, so $7(2a + 13d) = -42$ and $2a + 13d = -6$. Call this (2).",
+            "Double (1) to get $2a + 10d = 6$. Subtract it from (2): $3d = -12$, so $d = -4$.",
+            "Substitute into (1): $a + 5(-4) = 3$, so $a = 23$.",
+            "Check: the terms are $23, 19, 15, \\ldots$, so $u_6 = 23 - 20 = 3$ and $S_{14} = 7(46 - 52) = -42$. Both facts hold."
+          ],
+          "answer": "$a = 23, \\; d = -4$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(a + 5*d, 3), Eq(7*(2*a + 13*d), -42)], [a, d], dict=True)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Sometimes the terms contain logarithms or another repeated expression. Treat the repeated part like a unit, as you would $x$: write $a$ and $d$ as multiples of it, then use the sum formula."
+        },
+        {
+          "type": "example",
+          "id": "ex-ln-show",
+          "question": "An arithmetic progression begins $\\ln 25, \\ln 125, \\ln 625, \\ldots$ (a) Show that $S_n = \\tfrac{1}{2}n(n + 3)\\ln 5$. (b) Given that $S_n = 22\\ln 25$, find $n$.",
+          "steps": [
+            "(a) Write each term as a multiple of $\\ln 5$: $\\ln 25 = \\ln 5^2 = 2\\ln 5$, $\\ln 125 = 3\\ln 5$ and $\\ln 625 = 4\\ln 5$.",
+            "So $a = 2\\ln 5$ and $d = 3\\ln 5 - 2\\ln 5 = \\ln 5$. The next difference, $4\\ln 5 - 3\\ln 5$, is $\\ln 5$ too.",
+            "$S_n = \\tfrac{1}{2}n\\{2(2\\ln 5) + (n - 1)\\ln 5\\} = \\tfrac{1}{2}n(4 + n - 1)\\ln 5 = \\tfrac{1}{2}n(n + 3)\\ln 5$, as required.",
+            "(b) Write the target in $\\ln 5$ too: $22\\ln 25 = 22 \\times 2\\ln 5 = 44\\ln 5$. So $\\tfrac{1}{2}n(n + 3)\\ln 5 = 44\\ln 5$.",
+            "Divide by $\\ln 5$ (it is not zero) and multiply by $2$: $n(n + 3) = 88$, so $n^2 + 3n - 88 = 0$.",
+            "Factorise: $(n + 11)(n - 8) = 0$. A number of terms is a positive whole number, so $n = 8$, not $-11$."
+          ],
+          "answer": "(a) $S_n = \\tfrac{1}{2}n(n + 3)\\ln 5$ (b) $n = 8$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “show that”, the result is printed, so the marks are for the working. Show $a$ and $d$ in terms of $\\ln 5$, the substitution into $S_n$ and the simplified bracket before the given line."
+        },
+        {
+          "type": "check",
+          "id": "check-two-sums",
+          "prompt": "The first 5 terms of an arithmetic progression add up to $40$, and the next 5 terms (the 6th to the 10th) add up to $165$. What is the common difference?",
+          "hint": "Write each fact as an equation in $a$ and $d$ using a sum $S_n$ that starts at the first term.",
+          "options": [
+            {
+              "text": "$d = 2.5$",
+              "correct": false
+            },
+            {
+              "text": "$d = 3.4$",
+              "correct": false
+            },
+            {
+              "text": "$d = 5$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve([Eq(Rational(5, 2)*(2*a + 4*d), 40), Eq(5*(2*a + 9*d) - Rational(5, 2)*(2*a + 4*d), 165)], [a, d], dict=True)[0][d]"
+          },
+          "explain": "$S_5 = 40$ gives $a + 2d = 8$. The first 10 terms add to $40 + 165 = 205$, so $5(2a + 9d) = 205$ and $2a + 9d = 41$. Subtracting $2a + 4d = 16$ leaves $5d = 25$, so $d = 5$ (and $a = -2$). Using $S_{10} = 165$ gives $3.4$, and leaving out the $\\tfrac{1}{2}$ in both sums gives $2.5$."
+        }
+      ]
+    },
+    {
+      "id": "gp",
+      "heading": "Geometric progressions: any term and the sum",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[geometric-progression|geometric progression]] (GP) you multiply by the [[common-ratio|common ratio]] $r$ at every step: $a, ar, ar^2, \\ldots$ As with an AP, the $n$th term has one fewer step than its position, so $u_n = ar^{n-1}$."
+        },
+        {
+          "type": "text",
+          "text": "For the sum, write $S_n = a + ar + \\ldots + ar^{n-1}$ and multiply every term by $r$: $rS_n = ar + ar^2 + \\ldots + ar^n$. Subtract, and every term cancels except two: $S_n - rS_n = a - ar^n$, so $S_n(1 - r) = a(1 - r^n)$."
+        },
+        {
+          "type": "formula",
+          "tex": "u_n = ar^{n-1} \\qquad S_n = \\frac{a(1 - r^n)}{1 - r} \\quad (r \\neq 1) \\qquad (a \\text{ first term, } r \\text{ common ratio})",
+          "tag": "booklet",
+          "bookletId": "geometric",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "When $r > 1$, multiply the top and bottom by $-1$ to get $S_n = \\frac{a(r^n - 1)}{r - 1}$, which avoids negative signs. If $r = 1$, every term is $a$, so $S_n = na$."
+        },
+        {
+          "type": "text",
+          "text": "To find $r$ from two terms, divide one term's equation by the other's. The $a$ cancels and leaves a power of $r$."
+        },
+        {
+          "type": "example",
+          "id": "ex-gp-two-terms",
+          "question": "A geometric progression has $54$ as its 2nd term and $-16$ as its 5th term. (a) Find the common ratio and the first term. (b) Find the exact sum of the first 6 terms.",
+          "steps": [
+            "(a) Write both facts: $ar = 54$ and $ar^4 = -16$.",
+            "Divide the second by the first: $\\frac{ar^4}{ar} = r^3 = \\frac{-16}{54} = -\\frac{8}{27}$.",
+            "Take the cube root. The cube root of a negative number is negative, so $r = -\\frac{2}{3}$.",
+            "Then $a = \\frac{54}{r} = 54 \\times \\left(-\\frac{3}{2}\\right) = -81$.",
+            "(b) $S_6 = \\frac{-81\\left(1 - \\left(-\\frac{2}{3}\\right)^6\\right)}{1 - \\left(-\\frac{2}{3}\\right)}$. An even power is positive: $\\left(-\\frac{2}{3}\\right)^6 = \\frac{64}{729}$, and the bottom is $1 + \\frac{2}{3} = \\frac{5}{3}$.",
+            "So $S_6 = -81 \\times \\frac{665}{729} \\div \\frac{5}{3} = -\\frac{665}{9} \\times \\frac{3}{5} = -\\frac{133}{3}$.",
+            "Check by listing the terms: $-81 + 54 - 36 + 24 - 16 + \\frac{32}{3} = -55 + \\frac{32}{3} = -\\frac{133}{3}$."
+          ],
+          "answer": "(a) $r = -\\frac{2}{3}$, $a = -81$ (b) $S_6 = -\\frac{133}{3}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Losing the sign of a negative ratio inside a power. Keep it in brackets: $\\left(-\\frac{2}{3}\\right)^6$ is positive, but $\\left(-\\frac{2}{3}\\right)^5$ is negative."
+        },
+        {
+          "type": "text",
+          "text": "A fact about a sum can lead to a quadratic in $r$. Keep every root that fits the question, and reject one only for a reason the question gives, or because it is $r = 0$, which no geometric progression has."
+        },
+        {
+          "type": "example",
+          "id": "ex-gp-sum-three",
+          "question": "A geometric progression has first term $5$, and the sum of its first three terms is $65$. All of its terms are positive. Find the common ratio and the sum of the first 6 terms.",
+          "steps": [
+            "The first three terms are $5$, $5r$ and $5r^2$, so $5 + 5r + 5r^2 = 65$.",
+            "Divide by $5$ and rearrange: $r^2 + r - 12 = 0$, so $(r + 4)(r - 3) = 0$ and $r = -4$ or $r = 3$.",
+            "With $r = -4$ the terms are $5, -20, 80$. They do add to $65$, but $-20$ is negative, and the question says every term is positive. So $r = 3$.",
+            "$r > 1$, so use $S_6 = \\frac{a(r^6 - 1)}{r - 1} = \\frac{5(729 - 1)}{3 - 1} = \\frac{5 \\times 728}{2} = 1820$."
+          ],
+          "answer": "$r = 3$, $S_6 = 1820$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-gp-sum",
+          "prompt": "A geometric progression has first term $3$ and 4th term $24$. Find the sum of its first 8 terms.",
+          "hint": "Find $r$ from the two terms first.",
+          "options": [
+            {
+              "text": "$-765$",
+              "correct": false
+            },
+            {
+              "text": "$381$",
+              "correct": false
+            },
+            {
+              "text": "$384$",
+              "correct": false
+            },
+            {
+              "text": "$765$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "(3*(1 - r**8)/(1 - r)).subs(r, solveset(Eq(3*r**3, 24), r, S.Reals).args[0])"
+          },
+          "explain": "$3r^3 = 24$ gives $r^3 = 8$, so $r = 2$ and $S_8 = \\frac{3(2^8 - 1)}{2 - 1} = 3 \\times 255 = 765$. $384$ is the 8th term alone, $3 \\times 2^7$; $381$ is the sum of only 7 terms; $-765$ puts $1 - r^n$ on top but $r - 1$ underneath."
+        },
+        {
+          "type": "text",
+          "text": "Some questions link the two kinds: terms of an AP turn out to be consecutive terms of a GP. Write each term with the AP formula, then use the fact that three consecutive terms $p, q, s$ of a GP satisfy $q^2 = ps$ ({{lesson:12.3}})."
+        },
+        {
+          "type": "check",
+          "id": "check-ap-gp-link",
+          "prompt": "The first term $a$ and the common difference $d$ of an arithmetic progression are both non-zero. Taken in order, its 1st, 5th and 8th terms begin a geometric progression. Work out the ratio of that geometric progression.",
+          "hint": "Write the three terms in $a$ and $d$, form one equation, and use $d \\neq 0$.",
+          "options": [
+            {
+              "text": "$\\frac{3}{5}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{4}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "simplify(((a + 4*d)/a).subs(d, solve(Eq(expand(((a + 4*d)**2 - a*(a + 7*d))/d), 0), d)[0]))"
+          },
+          "explain": "The terms are $a$, $a + 4d$ and $a + 7d$, so $(a + 4d)^2 = a(a + 7d)$. This simplifies to $16d^2 + ad = 0$, and as $d \\neq 0$, $d = -\\frac{a}{16}$. The terms are $a$, $\\frac{3}{4}a$ and $\\frac{9}{16}a$, so $r = \\frac{3}{4}$. Writing the 5th and 8th terms as $a + 5d$ and $a + 8d$ gives $\\frac{3}{5}$, and $\\frac{4}{3}$ divides an earlier term by a later one."
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "heading": "Least number of terms, and problems in context",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Problems in context describe something that changes by a fixed amount each time (an AP) or by a fixed percentage (a GP). A rise of $6\\%$ means multiplying by $r = 1.06$; a fall of $15\\%$ means multiplying by $r = 0.85$."
+        },
+        {
+          "type": "text",
+          "text": "Then decide what term 1 is: the value on day 1, in month 1 or in year 1. The question “how much in month 12?” asks for one term, $u_{12}$. “How much altogether?” asks for a sum, $S_n$."
+        },
+        {
+          "type": "text",
+          "text": "For the least number of terms that makes a sum pass a target, solve $S_n = \\text{target}$ to find the critical value of $n$. Then find the smallest whole number that makes the inequality true. Usually this is the critical value rounded up; if the critical value is already a whole number, the sum equals the target there, so “more than” needs the next one."
+        },
+        {
+          "type": "example",
+          "id": "ex-reading",
+          "question": "Priya reads $15$ pages of a novel on day 1. Each day after that, she reads $2$ more pages than the day before. (a) How many pages does she read on day 20? (b) On which day does the total number of pages she has read first go above $480$?",
+          "steps": [
+            "The pages go up by a fixed amount each day, so they form an AP with $a = 15$ and $d = 2$. Day $n$ is the $n$th term.",
+            "(a) $u_{20} = 15 + 19 \\times 2 = 53$ pages.",
+            "(b) The total after $n$ days is $S_n = \\tfrac{1}{2}n\\{30 + 2(n - 1)\\} = \\tfrac{1}{2}n(2n + 28) = n(n + 14)$.",
+            "Solve $n(n + 14) = 480$: $n^2 + 14n - 480 = 0$, so $(n - 16)(n + 30) = 0$, and $n = 16$ (a number of days can't be negative).",
+            "So the total after 16 days is exactly $16 \\times 30 = 480$, not above it. After 17 days it is $17 \\times 31 = 527$, so day 17 is the first."
+          ],
+          "answer": "(a) $u_{20} = 53$ (b) $n = 17$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Most quadratics for $n$ don't factorise. Then use the quadratic formula and keep the smallest positive root; on P2 your calculator gives its decimal. The critical value is then not a whole number, so the answer is the next whole number above it."
+        },
+        {
+          "type": "check",
+          "id": "check-least-ap",
+          "prompt": "The first term of an arithmetic progression is $9$, and each term is $2.5$ more than the one before. What is the smallest number of terms whose total is more than $2000$? Give an exact whole number (calculator allowed).",
+          "hint": "Write $S_n$ as a quadratic in $n$ and find where it equals the target.",
+          "answer": {
+            "value": 38,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "floor(solveset(Eq(n/2*(18 + Rational(5, 2)*(n - 1)), 2000), n, Interval(0, oo)).args[0]) + 1",
+            "dp": 0
+          },
+          "explain": "$S_n = \\tfrac{1}{2}n\\{18 + 2.5(n - 1)\\} = \\tfrac{1}{4}n(5n + 31)$. Setting it equal to $2000$ gives $5n^2 + 31n - 8000 = 0$, so $n = \\frac{-31 + \\sqrt{160\\,961}}{10} = 37.02\\ldots$ Check: $S_{37} = 1998$ and $S_{38} = 2099.5$, so $38$. Rounding down gives $37$, and leaving out the $\\tfrac{1}{2}$ gives $26$."
+        },
+        {
+          "type": "text",
+          "text": "For a GP the critical value comes from a power of $r$, usually on P2. Take logarithms ({{lesson:6.3}}) and watch the sign: if $0 < r < 1$, then $\\ln r$ is negative, and dividing an inequality by it reverses the inequality sign. Keep the full calculator value in your working, and round only the final answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-donations",
+          "question": "A charity receives £500 in donations in month 1. Each month after that, donations are $6\\%$ more than in the month before. (a) Find the donations in month 12, to 3 significant figures. (b) Find the first month in which the total donated since the start goes over £10 000.",
+          "steps": [
+            "A fixed percentage rise makes a GP with $a = 500$ and $r = 1.06$. Month $n$ is the $n$th term.",
+            "(a) $u_{12} = 500 \\times 1.06^{11} = 949.149\\ldots \\approx 949$, so about £949.",
+            "(b) $r > 1$, so write the total as $S_n = \\frac{500(1.06^n - 1)}{1.06 - 1}$ and set it above $10\\,000$: $\\frac{500(1.06^n - 1)}{0.06} > 10\\,000$.",
+            "Multiply by $0.06$ and divide by $500$: $1.06^n - 1 > 1.2$, so $1.06^n > 2.2$.",
+            "Take logarithms: $n\\ln 1.06 > \\ln 2.2$. $\\ln 1.06 > 0$, so the inequality sign stays the same: $n > \\frac{\\ln 2.2}{\\ln 1.06} = 13.53\\ldots$",
+            "The smallest whole number above $13.53\\ldots$ is $14$. Check: $S_{13} \\approx 9441$ and $S_{14} \\approx 10\\,508$, so the total first goes over £10 000 in month 14."
+          ],
+          "answer": "(a) $u_{12} \\approx 949$ (b) $n = 14$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-savings",
+          "prompt": "Sam saves £20 in month 1. Each month after that, Sam saves £5 more than in the month before. How much has Sam saved in total after 2 years?",
+          "hint": "Count the months first, then decide whether you need a term or a sum.",
+          "options": [
+            {
+              "text": "£135",
+              "correct": false
+            },
+            {
+              "text": "£1860",
+              "correct": true
+            },
+            {
+              "text": "£1920",
+              "correct": false
+            },
+            {
+              "text": "£3720",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "money",
+            "truth": "Rational(24, 2)*(2*20 + (24 - 1)*5)",
+            "dp": 0
+          },
+          "explain": "$a = 20$, $d = 5$ and $n = 24$ months, so $S_{24} = \\tfrac{1}{2}(24)\\{40 + 23 \\times 5\\} = 12 \\times 155 = 1860$. £1920 uses $24 \\times 5$ in the bracket, £3720 leaves out the $\\tfrac{1}{2}$, and £135 is the amount saved in month 24 alone."
+        },
+        {
+          "type": "text",
+          "text": "Watch for a starting value that comes before term 1. If something starts at $V$ and is multiplied by $r$ each year, the value after $n$ years is $Vr^n$: the list $V, Vr, Vr^2, \\ldots$ starts at year 0."
+        },
+        {
+          "type": "check",
+          "id": "check-car-years",
+          "prompt": "A car is worth £18 000 when new. Its value falls by $15\\%$ each year. After how many whole years is its value first below £5000?",
+          "hint": "Write the value after $n$ years, set up an inequality and solve it with logarithms.",
+          "options": [
+            {
+              "text": "$5$",
+              "correct": false
+            },
+            {
+              "text": "$7$",
+              "correct": false
+            },
+            {
+              "text": "$8$",
+              "correct": true
+            },
+            {
+              "text": "$9$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "ceiling(log(Rational(5000, 18000))/log(1 - Rational(15, 100)))"
+          },
+          "explain": "$18\\,000 \\times 0.85^n < 5000$ gives $0.85^n < \\frac{5}{18}$. $\\ln 0.85$ is negative, so dividing by it reverses the sign: $n > 7.88\\ldots$, so $8$ years (about £4905; after 7 years it is about £5770). $7$ rounds down, $9$ uses $0.85^{n-1}$ as if the new price were the value after 1 year, and $5$ takes £2700 off every year, as if it were an AP."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$u_n$ is one term (the $n$th); $S_n$ is the total of the first $n$ terms. Read which one the question asks for: “in month 12” is a term, “altogether” is a sum."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find $a$ and $d$, or $a$ and $r$, from two facts: write each fact as an equation using $u_n$ or $S_n$ and solve them together. For a GP, divide one term's equation by another's, so $a$ cancels and a power of $r$ is left."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A quantity that changes by a fixed amount each step forms an AP; one that changes by $p\\%$ each step forms a GP with $r = 1 + \\frac{p}{100}$ for a rise and $r = 1 - \\frac{p}{100}$ for a fall."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Least number of terms for a sum to pass a target: solve $S_n = \\text{target}$ for the critical value, then take the smallest whole $n$ that makes the inequality true (never round down; if the critical value is whole, “more than” needs the next $n$) and check $S_n$ on either side."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When solving $r^n > k$ or $r^n < k$ with logarithms, $\\ln r$ is negative if $0 < r < 1$, so dividing by it reverses the inequality sign."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When the ratio comes from a quadratic, keep every root that fits; reject one only for a reason the question gives, such as all terms being positive or $r \\neq 1$, or because it is $r = 0$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using $nd$ instead of $(n - 1)d$, either in $u_n$ or inside the bracket of $S_n$. The first term has no $d$ added, so the 10th term is $a + 9d$.",
+    "Rounding the critical value down. If $n > 13.5$, then 13 terms are not enough, and the least number is 14.",
+    "Taking the cube root of a negative number as positive. $r^3 = -\\frac{8}{27}$ gives $r = -\\frac{2}{3}$, and the terms then alternate in sign.",
+    "Counting the terms from the 8th to the 20th as $20 - 8 = 12$. Both ends count, so there are $20 - 8 + 1 = 13$ terms.",
+    "Giving the last term when the question asks for the total, or the total when it asks for one term.",
+    "Keeping a root the question rules out, such as $r = 1$ when $r \\neq 1$ is given, or a negative $r$ when all the terms are positive."
+  ],
+  "examTips": [
+    "On P1 (no calculator), keep answers exact, such as $-\\frac{133}{3}$ or $\\tfrac{1}{2}n(n + 3)\\ln 5$, and factorise the quadratic for $n$. On P2, solve powers like $1.06^n > 2.2$ with logarithms.",
+    "For a least number of terms, write the critical value, then the whole-number answer, and show $S_n$ for the whole numbers on either side. That check proves you rounded the right way.",
+    "“Hence” means use the previous part. After a “show that”, start the next part from the printed result, even if you could not prove it: the marks for that part are still yours."
+  ],
+  "readingMinutes": 26
+}

@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.6",
+  "slug": "stationary-points",
+  "title": "Stationary points",
+  "level": "0606",
+  "topic": 14,
+  "summary": "A [[stationary-point|stationary point]] is a point on a curve where the gradient is zero, so the [[tangent|tangent]] there is horizontal. Find one by solving $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ for $x$, then putting each $x$ into the curve's equation to get $y$. Exams use this on every kind of function, to find unknown constants and to sketch curves.",
+  "goals": [
+    {
+      "text": "Find the coordinates of every stationary point on a curve by solving $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$.",
+      "bullets": [
+        "14.6-s1"
+      ]
+    },
+    {
+      "text": "Find stationary points of products, quotients, exponentials, logarithms and trigonometric functions, rejecting values outside the domain.",
+      "bullets": [
+        "14.6-s1"
+      ]
+    },
+    {
+      "text": "Describe a [[maximum-point|maximum point]] and a [[minimum-point|minimum point]] by how the gradient changes, knowing that 0606 does not include points of inflexion.",
+      "bullets": [
+        "14.6-s1",
+        "14.6-n1"
+      ]
+    },
+    {
+      "text": "Use stationary points to find unknown constants and stationary values, and to sketch a cubic.",
+      "bullets": [
+        "14.6-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.3",
+    "14.1",
+    "14.2",
+    "14.3",
+    "14.4",
+    "14.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "turning points",
+    "find the stationary points",
+    "dy/dx = 0",
+    "maximum and minimum points",
+    "stationary value",
+    "horizontal tangent"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-solve-cubic-factor",
+      "prompt": "Solve $2x^3 = 8x$.",
+      "hint": "Bring every term to one side and take out the common factor before you solve.",
+      "options": [
+        {
+          "text": "$x = 2 \\text{ or } x = -2$",
+          "correct": false
+        },
+        {
+          "text": "$x = 0 \\text{ or } x = 2$",
+          "correct": false
+        },
+        {
+          "text": "$x = 0,\\ x = 2 \\text{ or } x = -2$",
+          "correct": true
+        },
+        {
+          "text": "$x = 0 \\text{ or } x = 4$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(Eq(2*x**3, 8*x), x, S.Reals)"
+      },
+      "explain": "$2x^3 - 8x = 2x(x^2 - 4) = 2x(x - 2)(x + 2) = 0$, so $x = 0$, $2$ or $-2$. Dividing both sides by $x$ loses $x = 0$; taking only the positive square root of $x^2 = 4$ loses $-2$; stopping at $x^2 = 4$ and writing $4$ gives $0$ or $4$. Revise it in {{lesson:3.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-product-ln",
+      "prompt": "Differentiate $y = x^3 \\ln x$, for $x > 0$.",
+      "hint": "Use the [[product-rule|product rule]] with $u = x^3$ and $v = \\ln x$.",
+      "options": [
+        {
+          "text": "$3x^2 \\ln x + x^2$",
+          "correct": true
+        },
+        {
+          "text": "$3x$",
+          "correct": false
+        },
+        {
+          "text": "$3x^2 \\ln x$",
+          "correct": false
+        },
+        {
+          "text": "$3x^2 \\ln x - x^2$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(x**3*log(x), x)"
+      },
+      "explain": "$3x^2 \\times \\ln x + x^3 \\times \\frac{1}{x} = 3x^2 \\ln x + x^2$. Multiplying the two [[derivative|derivatives]] gives $3x^2 \\times \\frac{1}{x} = 3x$, which is not the product rule. Revise it in {{lesson:14.4}}."
+    },
+    {
+      "type": "check",
+      "id": "before-gradient-value",
+      "prompt": "Find the gradient of the curve $y = x^3 - 4x^2 + 1$ at the point where $x = 3$. Give your answer as an exact integer.",
+      "hint": "Differentiate first, then substitute $x = 3$ into the derivative.",
+      "answer": {
+        "value": 3,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "diff(x**3 - 4*x**2 + 1, x).subs(x, 3)",
+        "dp": 0
+      },
+      "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 8x$, so the gradient is $27 - 24 = 3$. Putting $x = 3$ into $y$ instead gives $-8$, the $y$-coordinate. Revise it in {{lesson:14.5}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "finding",
+      "heading": "Finding stationary points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk along a curve from left to right. At the top of a hill you stop going up and start going down. At the bottom of a dip you stop going down and start going up. At that exact point you are walking on the flat: the [[gradient-of-a-curve|gradient]] is $0$ and the [[tangent|tangent]] is horizontal."
+        },
+        {
+          "type": "interactive",
+          "widget": "derivative-sign",
+          "props": {
+            "x": -1.5
+          },
+          "alt": "Graph of y equals x cubed minus 3x with a point you can move and its tangent line. A readout shows the gradient at the point. The gradient is positive for x below minus 1, zero at x equals minus 1, negative between minus 1 and 1, zero at x equals 1 and positive above 1."
+        },
+        {
+          "type": "text",
+          "text": "Drag the point to $x = -1$, then to $x = 1$. The tangent lies flat and the gradient is $0$ at both. Between them the gradient is negative; outside them it is positive."
+        },
+        {
+          "type": "definition",
+          "term": "stationary point",
+          "statement": "A [[stationary-point|stationary point]] of the curve $y = \\mathrm{f}(x)$ is a point where $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$. Its $x$-coordinate solves $\\mathrm{f}'(x) = 0$, and its $y$-coordinate is the value of $\\mathrm{f}$ at that $x$.",
+          "plain": "A point where the curve is flat for an instant."
+        },
+        {
+          "type": "text",
+          "text": "At a [[maximum-point|maximum point]] the gradient goes from positive to negative: the curve rises to it, then falls. At a [[minimum-point|minimum point]] the gradient goes from negative to positive. The curve above, $y = x^3 - 3x$, has a maximum point at $(-1, 2)$ and a minimum point at $(1, -2)$."
+        },
+        {
+          "type": "text",
+          "text": "Both are local. A maximum point is the top of its own hill, not always the highest point of the curve, so its $y$-coordinate is a [[maximum-value|maximum value]] only near that point. {{lesson:14.9}} shows how to test which kind a stationary point is."
+        },
+        {
+          "type": "text",
+          "text": "0606 does not include points of inflexion. A curve can be flat for an instant and carry on the same way, as $y = x^3$ does at the origin; that kind of stationary point is not in the syllabus. The stationary points in 0606 questions are maximum points or minimum points."
+        },
+        {
+          "type": "text",
+          "text": "A sharp corner is not a stationary point. The graph of $y = |x^2 - 4|$ has its lowest points at corners on the $x$-axis, $x = -2$ and $x = 2$. The curve has no gradient at a corner, so solving $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ never finds them."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0 \\quad \\text{at a stationary point}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "1. Differentiate to find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+        },
+        {
+          "type": "text",
+          "text": "2. Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ and solve for $x$. Factorise; never divide by a factor that could be $0$, or you lose a solution."
+        },
+        {
+          "type": "text",
+          "text": "3. Substitute each $x$ into the equation of the curve, not into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, to find $y$."
+        },
+        {
+          "type": "text",
+          "text": "4. Write each stationary point as coordinates $(x, y)$."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-points",
+          "question": "The curve $y = 2x^3 - 9x^2 - 24x + 7$ has two stationary points. Find their coordinates.",
+          "steps": [
+            "Differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x^2 - 18x - 24$.",
+            "Set it equal to $0$ and divide by the common factor $6$: $x^2 - 3x - 4 = 0$.",
+            "Factorise: $(x - 4)(x + 1) = 0$, so $x = 4$ or $x = -1$.",
+            "At $x = 4$: $y = 2(64) - 9(16) - 24(4) + 7 = 128 - 144 - 96 + 7 = -105$.",
+            "At $x = -1$: $y = 2(-1) - 9(1) - 24(-1) + 7 = -2 - 9 + 24 + 7 = 20$.",
+            "Check one $x$: at $x = -1$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6 + 18 - 24 = 0$. ✓"
+          ],
+          "answer": "$(-1, 20) \\text{ and } (4, -105)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, 2*x**3 - 9*x**2 - 24*x + 7), Eq(diff(2*x**3 - 9*x**2 - 24*x + 7, x), 0)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting $x = 4$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ gives $0$: that only confirms the $x$-value. The $y$-coordinate comes from the curve's own equation."
+        },
+        {
+          "type": "check",
+          "id": "check-cubic-fraction",
+          "prompt": "Work out the coordinates of both stationary points of $y = 2x^3 + 5x^2 - 4x + 1$.",
+          "hint": "Set the derivative equal to $0$ and factorise. Then use the curve's equation for each $y$.",
+          "options": [
+            {
+              "text": "$(-2, 13) \\text{ and } \\left(\\frac{1}{3}, \\frac{8}{27}\\right)$",
+              "correct": true
+            },
+            {
+              "text": "$(-2, 45) \\text{ and } \\left(\\frac{1}{3}, \\frac{8}{27}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(-\\frac{1}{3}, \\frac{76}{27}\\right) \\text{ and } (2, 29)$",
+              "correct": false
+            },
+            {
+              "text": "$(-2, 0) \\text{ and } \\left(\\frac{1}{3}, 0\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, 2*x**3 + 5*x**2 - 4*x + 1), Eq(diff(2*x**3 + 5*x**2 - 4*x + 1, x), 0)], [x, y], dict=True)"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x^2 + 10x - 4 = 2(3x - 1)(x + 2)$, so $x = \\frac{1}{3}$ or $x = -2$. Then $y = -16 + 20 + 8 + 1 = 13$ at $x = -2$, and $y = \\frac{2}{27} + \\frac{5}{9} - \\frac{4}{3} + 1 = \\frac{8}{27}$ at $x = \\frac{1}{3}$. Writing $2(-2)^3$ as $+16$ gives $45$."
+        }
+      ]
+    },
+    {
+      "id": "harder",
+      "heading": "Products, quotients, exponentials and logarithms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The method never changes. What changes is the differentiating, with the chain, product and [[quotient-rule|quotient rules]] from {{lesson:14.3}} and {{lesson:14.4}}, and the solving."
+        },
+        {
+          "type": "text",
+          "text": "A fraction is $0$ only when its numerator is $0$ and its denominator is not. So when $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is a single fraction, set its numerator equal to $0$."
+        },
+        {
+          "type": "text",
+          "text": "$\\mathrm{e}$ to any power is positive, so a factor such as $\\mathrm{e}^{x}$ is never $0$. If no other factor of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ can be $0$, the curve has no stationary points."
+        },
+        {
+          "type": "example",
+          "id": "ex-quotient-points",
+          "question": "For the curve $y = \\frac{x^2 + 5}{x - 2}$, where $x \\neq 2$, find the coordinates of each stationary point.",
+          "steps": [
+            "Use the quotient rule with $u = x^2 + 5$ and $v = x - 2$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(x - 2)(2x) - (x^2 + 5)(1)}{(x - 2)^2}$.",
+            "Simplify the numerator: $2x^2 - 4x - x^2 - 5 = x^2 - 4x - 5$.",
+            "Set the numerator equal to $0$: $(x - 5)(x + 1) = 0$, so $x = 5$ or $x = -1$. Neither makes the denominator $0$.",
+            "At $x = 5$: $y = \\frac{25 + 5}{3} = 10$. At $x = -1$: $y = \\frac{1 + 5}{-3} = -2$.",
+            "$(x - 2)^2 > 0$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ has the sign of $x^2 - 4x - 5$: positive at $x = -2$, negative at $x = 0$ and $x = 4$, positive at $x = 6$. So $(-1, -2)$ is a maximum point and $(5, 10)$ is a minimum point.",
+            "The maximum point is lower than the minimum point. That is fine: each is local, on its own side of $x = 2$."
+          ],
+          "answer": "$(-1, -2) \\text{ and } (5, 10)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, (x**2 + 5)/(x - 2)), Eq(diff((x**2 + 5)/(x - 2), x), 0)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-show-form-root",
+          "question": "The curve $y = (x - 5)^2\\sqrt{x}$ is defined for $x \\geqslant 0$. (a) Show that, for $x > 0$, its gradient is $\\frac{Ax^2 + Bx + C}{2\\sqrt{x}}$, with $A$, $B$ and $C$ integers, and state their values. (b) Hence work out where the curve is stationary, giving both coordinates of each point.",
+          "steps": [
+            "(a) Write $\\sqrt{x} = x^{\\frac{1}{2}}$ and use the product rule with $u = (x - 5)^2$ and $v = x^{\\frac{1}{2}}$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2(x - 5)$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\frac{1}{2}x^{-\\frac{1}{2}} = \\frac{1}{2\\sqrt{x}}$.",
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2(x - 5)\\sqrt{x} + \\frac{(x - 5)^2}{2\\sqrt{x}}$.",
+            "Put both terms over $2\\sqrt{x}$. Multiply the first term top and bottom by $2\\sqrt{x}$, using $\\sqrt{x} \\times 2\\sqrt{x} = 2x$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4x(x - 5) + (x - 5)^2}{2\\sqrt{x}}$.",
+            "Expand the numerator: $4x^2 - 20x + x^2 - 10x + 25 = 5x^2 - 30x + 25$. So $A = 5$, $B = -30$ and $C = 25$.",
+            "(b) \"Hence\" means start from the form in (a). Set the numerator equal to $0$: $5x^2 - 30x + 25 = 0$, so $x^2 - 6x + 5 = 0$ and $(x - 1)(x - 5) = 0$. Neither $x = 1$ nor $x = 5$ makes $2\\sqrt{x}$ zero.",
+            "At $x = 1$: $y = (-4)^2 \\times 1 = 16$. At $x = 5$: $y = 0^2 \\times \\sqrt{5} = 0$. The squared bracket makes the curve touch the $x$-axis at $(5, 0)$."
+          ],
+          "answer": "$A = 5, \\; B = -30, \\; C = 25$; stationary points $(1, 16)$ and $(5, 0)$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-product-exp",
+          "question": "Find, in exact form, the coordinates of each stationary point of $y = (x^2 - 3)\\mathrm{e}^{x}$.",
+          "steps": [
+            "Use the product rule with $u = x^2 - 3$ and $v = \\mathrm{e}^x$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x\\,\\mathrm{e}^x + (x^2 - 3)\\mathrm{e}^x$.",
+            "Take out the common factor: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\mathrm{e}^x(x^2 + 2x - 3) = \\mathrm{e}^x(x + 3)(x - 1)$.",
+            "$\\mathrm{e}^x > 0$ for every $x$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ only when $x = -3$ or $x = 1$.",
+            "At $x = -3$: $y = (9 - 3)\\mathrm{e}^{-3} = 6\\mathrm{e}^{-3}$. At $x = 1$: $y = (1 - 3)\\mathrm{e}^{1} = -2\\mathrm{e}$.",
+            "Exact means leave $\\mathrm{e}$ in the answer. $6\\mathrm{e}^{-3}$ can also be written $\\frac{6}{\\mathrm{e}^3}$."
+          ],
+          "answer": "$\\left(-3, 6\\mathrm{e}^{-3}\\right) \\text{ and } (1, -2\\mathrm{e})$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, (x**2 - 3)*exp(x)), Eq(diff((x**2 - 3)*exp(x), x), 0)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-show-one-log",
+          "question": "The curve $y = 2x^2 - \\ln x$ is defined for $x > 0$. Show that it has exactly one stationary point, and find its exact coordinates.",
+          "steps": [
+            "Differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x - \\frac{1}{x}$.",
+            "Set it equal to $0$ and multiply by $x$, which is allowed because $x > 0$: $4x^2 - 1 = 0$, so $x^2 = \\frac{1}{4}$.",
+            "So $x = \\frac{1}{2}$ or $x = -\\frac{1}{2}$. But $\\ln x$ is defined only for $x > 0$, so reject $x = -\\frac{1}{2}$.",
+            "Only one value is left, so the curve has exactly one stationary point.",
+            "At $x = \\frac{1}{2}$: $y = 2\\left(\\frac{1}{4}\\right) - \\ln\\frac{1}{2} = \\frac{1}{2} + \\ln 2$, because $\\ln\\frac{1}{2} = -\\ln 2$."
+          ],
+          "answer": "$\\left(\\frac{1}{2}, \\frac{1}{2} + \\ln 2\\right)$",
+          "verify": {
+            "kind": "point",
+            "truth": "(solveset(Eq(diff(2*x**2 - log(x), x), 0), x, Interval.open(0, oo)).args[0], (2*x**2 - log(x)).subs(x, solveset(Eq(diff(2*x**2 - log(x), x), 0), x, Interval.open(0, oo)).args[0]))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-exp-quadratic",
+          "prompt": "At which $x$-coordinates does the curve $y = \\mathrm{e}^{2x} - 8\\mathrm{e}^{x} + 6x$ have stationary points?",
+          "hint": "After differentiating, treat the equation as a quadratic in $\\mathrm{e}^x$.",
+          "options": [
+            {
+              "text": "$x = 1 \\text{ or } x = 3$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0 \\text{ or } x = \\ln 3$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\ln(4 - \\sqrt{10}) \\text{ or } x = \\ln(4 + \\sqrt{10})$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(exp(2*x) - 8*exp(x) + 6*x, x), 0), x, S.Reals)"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\mathrm{e}^{2x} - 8\\mathrm{e}^x + 6 = 2(\\mathrm{e}^x - 1)(\\mathrm{e}^x - 3)$. So $\\mathrm{e}^x = 1$, giving $x = 0$, or $\\mathrm{e}^x = 3$, giving $x = \\ln 3$. Stopping at $\\mathrm{e}^x$ gives $1$ and $3$. Forgetting the $2$ from $\\mathrm{e}^{2x}$ gives $\\mathrm{e}^{2x} - 8\\mathrm{e}^x + 6 = 0$ and the $\\ln(4 \\pm \\sqrt{10})$ pair."
+        }
+      ]
+    },
+    {
+      "id": "trig-values",
+      "heading": "Trigonometric curves and stationary values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For a trigonometric curve, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ is a trigonometric equation. Solve it over the stated domain and keep every solution inside it. Calculus with $\\sin$, $\\cos$ and $\\tan$ works only in radians."
+        },
+        {
+          "type": "figure",
+          "id": "14-6-trig-stationary",
+          "alt": "The curve y equals x plus 2 cos x for x from 0 to 2 pi. It starts at (0, 2), rises to a maximum point at (pi over 6, pi over 6 plus root 3), falls to a minimum point at (5 pi over 6, 5 pi over 6 minus root 3), then rises to the end point (2 pi, 2 pi plus 2), which is higher than the maximum point. Short horizontal tangents mark the two stationary points.",
+          "caption": "The end point is higher than the maximum point: a maximum point is the top of its own hill."
+        },
+        {
+          "type": "example",
+          "id": "ex-trig-exact",
+          "question": "For $0 \\leqslant x \\leqslant 2\\pi$, the curve $y = x + 2\\cos x$ has two stationary points. Find their exact coordinates.",
+          "steps": [
+            "Differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 - 2\\sin x$.",
+            "Set it equal to $0$: $\\sin x = \\frac{1}{2}$.",
+            "The principal value is $x = \\frac{\\pi}{6}$. Sine is also positive in the second quadrant, so $x = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$. Adding $2\\pi$ to either takes it outside the domain.",
+            "At $x = \\frac{\\pi}{6}$: $y = \\frac{\\pi}{6} + 2 \\times \\frac{\\sqrt{3}}{2} = \\frac{\\pi}{6} + \\sqrt{3}$.",
+            "At $x = \\frac{5\\pi}{6}$: $y = \\frac{5\\pi}{6} + 2 \\times \\left(-\\frac{\\sqrt{3}}{2}\\right) = \\frac{5\\pi}{6} - \\sqrt{3}$."
+          ],
+          "answer": "$\\left(\\frac{\\pi}{6}, \\frac{\\pi}{6} + \\sqrt{3}\\right) \\text{ and } \\left(\\frac{5\\pi}{6}, \\frac{5\\pi}{6} - \\sqrt{3}\\right)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "[(solveset(Eq(diff(x + 2*cos(x), x), 0), x, Interval(0, 2*pi)).inf, (x + 2*cos(x)).subs(x, solveset(Eq(diff(x + 2*cos(x), x), 0), x, Interval(0, 2*pi)).inf)), (solveset(Eq(diff(x + 2*cos(x), x), 0), x, Interval(0, 2*pi)).sup, (x + 2*cos(x)).subs(x, solveset(Eq(diff(x + 2*cos(x), x), 0), x, Interval(0, 2*pi)).sup))]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-trig-calculator",
+          "prompt": "Paper 2: for $0 \\leqslant x \\leqslant 2\\pi$, find the $x$-coordinate of each stationary point of $y = 2x + 5\\cos x$, to 3 significant figures.",
+          "hint": "Make $\\sin x$ the subject. Then find every angle in the domain with that sine, in radians.",
+          "options": [
+            {
+              "text": "$x \\approx 0.412 \\text{ or } x \\approx 3.55$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx 3.55 \\text{ or } x \\approx 5.87$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx 0.412 \\text{ or } x \\approx 2.73$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(2*x + 5*cos(x), x), 0), x, Interval(0, 2*pi))",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2 - 5\\sin x = 0$, so $\\sin x = 0.4$. Then $x = \\sin^{-1} 0.4 \\approx 0.412$ and $x = \\pi - 0.4115\\ldots \\approx 2.73$. Using $\\pi + 0.412$ gives $3.55$, where $\\sin x$ is negative. Differentiating $\\cos x$ to $+\\sin x$ gives $\\sin x = -0.4$ and the pair $3.55$, $5.87$."
+        },
+        {
+          "type": "text",
+          "text": "A stationary value of a quantity is its value at a stationary point. To find the stationary value of $V$ as $t$ changes, solve $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 0$, then work out $V$ at that $t$. Setting $V$ itself equal to $0$ answers a different question."
+        },
+        {
+          "type": "check",
+          "id": "check-stationary-value",
+          "prompt": "The concentration of a medicine in the blood $t$ hours after a dose is $C = 20\\left(\\mathrm{e}^{-0.2t} - \\mathrm{e}^{-t}\\right)$ mg per litre, for $t \\geqslant 0$. Find the stationary value of $C$, to 3 significant figures.",
+          "hint": "Solve $\\frac{\\mathrm{d}C}{\\mathrm{d}t} = 0$ for $t$ using logarithms, then substitute that $t$ into $C$.",
+          "answer": {
+            "value": 10.7,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(20*(exp(-t/5) - exp(-t))).subs(t, solveset(Eq(diff(20*(exp(-t/5) - exp(-t)), t), 0), t, Interval.open(0, oo)).args[0])",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}C}{\\mathrm{d}t} = 20\\left(-0.2\\mathrm{e}^{-0.2t} + \\mathrm{e}^{-t}\\right) = 0$ gives $\\mathrm{e}^{0.8t} = 5$, so $t = \\frac{\\ln 5}{0.8} \\approx 2.012$. Then $C = 20\\left(\\mathrm{e}^{-0.4024} - \\mathrm{e}^{-2.012}\\right) \\approx 10.7$. Setting $C = 0$ instead gives $t = 0$, the moment of the dose."
+        }
+      ]
+    },
+    {
+      "id": "using",
+      "heading": "Unknown constants and sketches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exams often run the method backwards: you are told where a stationary point is and must find constants in the equation. A stationary point at $(p, q)$ gives two facts: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ when $x = p$, and the curve passes through $(p, q)$."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-a-b",
+          "question": "The curve $y = ax + \\frac{b}{x^2}$, where $a$ and $b$ are constants, has a stationary point at $(2, 9)$. Find $a$ and $b$.",
+          "steps": [
+            "Write $\\frac{b}{x^2}$ as $bx^{-2}$ and differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = a - 2bx^{-3} = a - \\frac{2b}{x^3}$.",
+            "The gradient is $0$ at $x = 2$: $a - \\frac{2b}{8} = 0$, so $a = \\frac{b}{4}$.",
+            "The curve passes through $(2, 9)$: $2a + \\frac{b}{4} = 9$.",
+            "Substitute $a = \\frac{b}{4}$: $\\frac{b}{2} + \\frac{b}{4} = 9$, so $\\frac{3b}{4} = 9$ and $b = 12$. Then $a = \\frac{12}{4} = 3$.",
+            "Check: $y = 3x + \\frac{12}{x^2}$ gives $6 + 3 = 9$ at $x = 2$, and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3 - \\frac{24}{8} = 0$ there. ✓"
+          ],
+          "answer": "$a = 3, \\; b = 12$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(diff(a*x + b/x**2, x).subs(x, 2), 0), Eq((a*x + b/x**2).subs(x, 2), 9)], [a, b])"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k",
+          "prompt": "The curve $y = x + \\frac{k}{x + 1}$, where $k$ is a constant, has a stationary point where $x = 3$. Find $k$.",
+          "hint": "Write the fraction as a power of $(x + 1)$ and differentiate with the [[chain-rule|chain rule]].",
+          "options": [
+            {
+              "text": "$k = 4$",
+              "correct": false
+            },
+            {
+              "text": "$k = -16$",
+              "correct": false
+            },
+            {
+              "text": "$k = 16$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(diff(x + k/(x + 1), x).subs(x, 3), 0), k)[0]"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 1 - \\frac{k}{(x + 1)^2}$. At $x = 3$: $1 - \\frac{k}{16} = 0$, so $k = 16$. Forgetting to square $(x + 1)$ gives $k = 4$. Losing the minus sign from the power $-1$ gives $1 + \\frac{k}{16} = 0$, so $k = -16$."
+        },
+        {
+          "type": "text",
+          "text": "On a sketch, a maximum or minimum point is where the curve turns. For a cubic $y = ax^3 + bx^2 + cx + d$ with two stationary points, the shape tells you which is which. With $a > 0$ the curve rises, falls, then rises, so the left stationary point is the maximum point. With $a < 0$ the left one is the minimum point."
+        },
+        {
+          "type": "example",
+          "id": "ex-sketch-cubic",
+          "question": "Find the stationary points of $y = x^3 - 2x^2 - 15x$, giving their coordinates. Hence sketch the curve, showing where it meets the axes.",
+          "steps": [
+            "Differentiate and factorise: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 4x - 15 = (3x + 5)(x - 3)$, so $x = -\\frac{5}{3}$ or $x = 3$.",
+            "At $x = 3$: $y = 27 - 18 - 45 = -36$.",
+            "At $x = -\\frac{5}{3}$: $y = -\\frac{125}{27} - \\frac{50}{9} + 25 = \\frac{-125 - 150 + 675}{27} = \\frac{400}{27}$.",
+            "The $x^3$ coefficient is positive, so the left point $\\left(-\\frac{5}{3}, \\frac{400}{27}\\right)$ is the maximum point and $(3, -36)$ is the minimum point.",
+            "Axes: $y = x(x^2 - 2x - 15) = x(x + 3)(x - 5)$, so the curve crosses the $x$-axis at $x = -3$, $0$ and $5$, and meets the $y$-axis at the origin.",
+            "Sketch: up from the bottom left through $(-3, 0)$ to the maximum point, down through the origin to the minimum point, then up through $(5, 0)$."
+          ],
+          "answer": "maximum point $\\left(-\\frac{5}{3}, \\frac{400}{27}\\right)$; minimum point $(3, -36)$; meets the axes at $(-3, 0)$, $(0, 0)$ and $(5, 0)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "14-6-cubic-sketch",
+          "alt": "Sketch of the cubic y equals x cubed minus 2 x squared minus 15 x. It rises from the bottom left, crosses the x-axis at (minus 3, 0), reaches a maximum point at (minus 5 over 3, 400 over 27), falls through the origin to a minimum point at (3, minus 36), then rises through (5, 0). Short horizontal tangents mark the two stationary points.",
+          "caption": "Label each stationary point and each axis crossing with its coordinates."
+        },
+        {
+          "type": "check",
+          "id": "check-negative-cubic",
+          "prompt": "The curve $y = 9x + 3x^2 - x^3$ has two stationary points. Find the coordinates of its minimum point.",
+          "hint": "Find both stationary points, then use the sign of the $x^3$ term to decide which is which.",
+          "options": [
+            {
+              "text": "$(3, 27)$",
+              "correct": false
+            },
+            {
+              "text": "$(-1, -5)$",
+              "correct": true
+            },
+            {
+              "text": "$(-3, 27)$",
+              "correct": false
+            },
+            {
+              "text": "$(-1, 0)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solveset(Eq(diff(9*x + 3*x**2 - x**3, x), 0), x, solveset(diff(9*x + 3*x**2 - x**3, x, 2) > 0, x, S.Reals)).args[0], (9*x + 3*x**2 - x**3).subs(x, solveset(Eq(diff(9*x + 3*x**2 - x**3, x), 0), x, solveset(diff(9*x + 3*x**2 - x**3, x, 2) > 0, x, S.Reals)).args[0]))"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 9 + 6x - 3x^2 = -3(x - 3)(x + 1)$, so $x = -1$ or $x = 3$. The $x^3$ coefficient is negative, so the curve falls, rises, then falls: the left point is the minimum, and $y = -9 + 3 + 1 = -5$. Treating the left point as the maximum, as for a positive cubic, gives $(3, 27)$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "At a stationary point $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, so the tangent is horizontal. Find $x$ from $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$, then $y$ from the equation of the curve, not from $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ by factorising, never by dividing by a factor that can be $0$. If $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ is one fraction, set its numerator to $0$ (the denominator must not be $0$ there); a factor $\\mathrm{e}^{kx}$ is never $0$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Keep only solutions in the domain: $\\ln(\\ldots)$ needs a positive argument, and a trigonometric curve needs every solution in the stated interval, in radians.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Maximum point: the gradient goes from positive, through $0$, to negative. Minimum point: it goes from negative, through $0$, to positive. Both are local, so a maximum point need not be the highest point of the curve. 0606 does not include points of inflexion.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A stationary point at $(p, q)$ on $y = \\mathrm{f}(x)$ gives two equations: $\\mathrm{f}'(p) = 0$ and $\\mathrm{f}(p) = q$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The stationary value of a quantity $V$ that depends on $t$: solve $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 0$, then work out $V$ at that $t$ (not $V = 0$).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A cubic $y = ax^3 + bx^2 + cx + d$ with two stationary points: if $a > 0$ the left one is the maximum point; if $a < 0$ the left one is the minimum point.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Substituting the $x$-value into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ instead of into $y$. That always gives $0$; the $y$-coordinate comes from the curve's equation.",
+    "Dividing by a factor that can be $0$. From $3x^2 = 12x$, dividing by $x$ loses $x = 0$; write $3x(x - 4) = 0$ instead. The same goes for dividing by $\\cos x$ in a trigonometric equation.",
+    "Keeping a root where the curve isn't defined. $x = -2$ can't go into $\\ln x$ or $\\sqrt{x}$: reject it, and say why.",
+    "Stopping at $\\mathrm{e}^x = 4$. Take logarithms to finish: $x = \\ln 4$. And $\\mathrm{e}^x = -2$ has no solution, because $\\mathrm{e}^x > 0$ for every $x$.",
+    "Finding where a quantity is $0$ instead of where it is stationary. A stationary value of $v$ needs $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 0$; solving $v = 0$ finds when $v$ itself is zero.",
+    "Working in degrees. Solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ for a trigonometric curve in radians, and set your calculator to radians on Paper 2."
+  ],
+  "examTips": [
+    "\"Find the coordinates\" needs both $x$ and $y$ for every stationary point. On Paper 1 give them exactly: keep fractions, surds, $\\pi$, $\\mathrm{e}$ and $\\ln$.",
+    "**Show that** a curve has exactly one stationary point: solve $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ fully, then reject every other root with a reason. The result is given, so the marks are for that working.",
+    "When \"hence\" follows a part where you showed $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in a given form, start from the given form, even if you couldn't show it. Setting its numerator to $0$ can still earn the later marks."
+  ],
+  "readingMinutes": 24
+}

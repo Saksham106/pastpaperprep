@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.5",
+  "slug": "gradients-tangents-and-normals",
+  "title": "Gradients, tangents and normals",
+  "level": "0606",
+  "topic": 14,
+  "summary": "The [[gradient-of-a-curve|gradient of a curve]] at a point is the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ there, and it is the [[gradient|gradient]] of the [[tangent|tangent]]. The [[normal|normal]] is at right angles to the tangent, which gives it gradient $-\\frac{1}{m}$ when the tangent's gradient $m$ is not $0$, and makes it vertical when $m = 0$. Exam questions then use these lines to find points, areas and unknown constants.",
+  "goals": [
+    {
+      "text": "Find the gradient of a curve at a point, and the point where the tangent has a given gradient.",
+      "bullets": [
+        "14.5-s1"
+      ]
+    },
+    {
+      "text": "Find the equation of a tangent at a point, exactly or in the form a question asks for.",
+      "bullets": [
+        "14.5-s1"
+      ]
+    },
+    {
+      "text": "Find the equation of a normal, including the vertical normal where the tangent is horizontal.",
+      "bullets": [
+        "14.5-s1"
+      ]
+    },
+    {
+      "text": "Use a tangent or normal to find where it meets the axes or the curve again, and find unknown constants from a given tangent or normal.",
+      "bullets": [
+        "14.5-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "7.1",
+    "7.2",
+    "14.1",
+    "14.3",
+    "14.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "equation of a tangent",
+    "equation of the normal",
+    "gradient at a point",
+    "tangent and normal to a curve",
+    "normal to a curve",
+    "perpendicular to the tangent"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-perpendicular-gradient",
+      "prompt": "What is the gradient of a line perpendicular to $2x - 5y = 7$?",
+      "hint": "Make $y$ the subject to read off the gradient first.",
+      "options": [
+        {
+          "text": "$\\frac{2}{5}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{5}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{5}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{2}{5}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "-1/diff(solve(Eq(2*x - 5*y, 7), y)[0], x)"
+      },
+      "explain": "$y = \\frac{2}{5}x - \\frac{7}{5}$, so the line's gradient is $\\frac{2}{5}$. A perpendicular gradient is its negative reciprocal, $-\\frac{5}{2}$; $\\frac{2}{5}$ itself is the parallel gradient. Revise it in {{lesson:7.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-chain-root",
+      "prompt": "Differentiate $y = \\sqrt{6x + 1}$ with respect to $x$.",
+      "hint": "Write the root as a power, then multiply by what the inside differentiates to.",
+      "options": [
+        {
+          "text": "$\\frac{1}{2\\sqrt{6x + 1}}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{6}{\\sqrt{6x + 1}}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{3}{\\sqrt{6x + 1}}$",
+          "correct": true
+        },
+        {
+          "text": "$3\\sqrt{6x + 1}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(sqrt(6*x + 1), x)"
+      },
+      "explain": "$y = (6x + 1)^{\\frac{1}{2}}$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}(6x + 1)^{-\\frac{1}{2}} \\times 6 = \\frac{3}{\\sqrt{6x + 1}}$. Leaving out the inside's $6$ gives $\\frac{1}{2\\sqrt{6x + 1}}$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-line-point",
+      "prompt": "A line has gradient $-3$ and passes through $(-2, 5)$. Which is its equation?",
+      "hint": "Substitute the point and the gradient into $y - y_1 = m(x - x_1)$, keeping the signs in brackets.",
+      "options": [
+        {
+          "text": "$y = -3x + 11$",
+          "correct": false
+        },
+        {
+          "text": "$y = -3x - 1$",
+          "correct": true
+        },
+        {
+          "text": "$y = -3x + 5$",
+          "correct": false
+        },
+        {
+          "text": "$y = -3x - 11$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "equation",
+        "truth": "Eq(y - 5, -3*(x - (-2)))"
+      },
+      "explain": "$y - 5 = -3(x + 2)$, so $y = -3x - 6 + 5 = -3x - 1$. Writing $x - 2$ instead of $x + 2$ gives $y = -3x + 11$. Revise it in {{lesson:7.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tangent",
+      "heading": "Gradient and tangent at a point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:14.1}} you saw that $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ gives the gradient at every point of a curve. Zoom in on a smooth curve and, close to any point, it looks straight. That straight line is the [[tangent|tangent]] at the point."
+        },
+        {
+          "type": "definition",
+          "term": "gradient of a curve",
+          "statement": "The [[gradient-of-a-curve|gradient of a curve]] $y = \\mathrm{f}(x)$ at the point where $x = a$ is $\\mathrm{f}'(a)$, the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ when $x = a$. It is the gradient of the tangent at that point.",
+          "plain": "Differentiate, then put in the x-coordinate."
+        },
+        {
+          "type": "text",
+          "text": "So a tangent needs two things: a point and a gradient. The point comes from the curve's equation, and the gradient from $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$."
+        },
+        {
+          "type": "text",
+          "text": "1. Find both coordinates of the point. If you are given only $x$, substitute it into the equation of the curve to get $y$."
+        },
+        {
+          "type": "text",
+          "text": "2. Differentiate, then substitute the same $x$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$. The number you get is the tangent's gradient, $m$."
+        },
+        {
+          "type": "text",
+          "text": "3. Use $y - y_1 = m(x - x_1)$ with the point $(x_1, y_1)$ ({{lesson:7.1}}), then rearrange into the form the question asks for."
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1)",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-tangent-power",
+          "question": "The point $P$ on the curve $y = 3x^2 - \\frac{4}{x}$ has $x$-coordinate $2$. Find the equation of the tangent at $P$, written as $y = mx + c$.",
+          "steps": [
+            "Find the point: when $x = 2$, $y = 3(2)^2 - \\frac{4}{2} = 12 - 2 = 10$. So $P$ is $(2, 10)$.",
+            "Write $\\frac{4}{x}$ as $4x^{-1}$, then differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x + 4x^{-2} = 6x + \\frac{4}{x^2}$.",
+            "Substitute $x = 2$ to get the gradient: $m = 12 + \\frac{4}{4} = 13$.",
+            "Use $y - y_1 = m(x - x_1)$: $y - 10 = 13(x - 2)$.",
+            "Rearrange: $y = 13x - 26 + 10 = 13x - 16$.",
+            "Check: at $x = 2$ the line gives $26 - 16 = 10$, the same $y$ as the curve. ✓"
+          ],
+          "answer": "$y = 13x - 16$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - (3*x**2 - 4/x).subs(x, 2), diff(3*x**2 - 4/x, x).subs(x, 2)*(x - 2))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting $x$ into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ to find the $y$-coordinate. In the example that gives $13$, which is the gradient: the $y$-coordinate, $10$, comes from the curve's own equation."
+        },
+        {
+          "type": "example",
+          "id": "ex-tangent-exact",
+          "question": "The point $Q$ on the curve $y = \\mathrm{e}^{2x} - 6x$ has $x$-coordinate $\\ln 2$. Find the tangent at $Q$ in the form $y = mx + c$, with $c$ exact.",
+          "steps": [
+            "Simplify $\\mathrm{e}^{2\\ln 2}$ first: $2\\ln 2 = \\ln 2^2 = \\ln 4$, and $\\mathrm{e}^{\\ln 4} = 4$.",
+            "So $y = 4 - 6\\ln 2$, and $Q$ is $(\\ln 2,\\ 4 - 6\\ln 2)$.",
+            "Differentiate: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\mathrm{e}^{2x} - 6$. The [[chain-rule|chain rule]] gives the factor $2$.",
+            "At $x = \\ln 2$: $m = 2 \\times 4 - 6 = 2$.",
+            "Tangent: $y - (4 - 6\\ln 2) = 2(x - \\ln 2)$, so $y = 2x - 2\\ln 2 + 4 - 6\\ln 2$.",
+            "Collect the logs: $y = 2x + 4 - 8\\ln 2$. Leave $\\ln 2$ as it is; a decimal would not be exact."
+          ],
+          "answer": "$y = 2x + 4 - 8\\ln 2$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - (exp(2*x) - 6*x).subs(x, log(2)), diff(exp(2*x) - 6*x, x).subs(x, log(2))*(x - log(2)))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-tangent-trig",
+          "prompt": "Which line is the tangent to $y = 2\\cos 3x$ where $x = \\frac{\\pi}{9}$?",
+          "hint": "Get $y$ from the curve and the gradient from $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$. Work in radians: $3 \\times \\frac{\\pi}{9}$ is an angle you know exact values for.",
+          "options": [
+            {
+              "text": "$y = -\\sqrt{3}x + 1 + \\frac{\\sqrt{3}\\pi}{9}$",
+              "correct": false
+            },
+            {
+              "text": "$y = 3\\sqrt{3}x + 1 - \\frac{\\sqrt{3}\\pi}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$y = -3\\sqrt{3}x + 1 + \\frac{\\sqrt{3}\\pi}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$y = \\frac{\\sqrt{3}}{9}x + 1 - \\frac{\\sqrt{3}\\pi}{81}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - (2*cos(3*x)).subs(x, pi/9), diff(2*cos(3*x), x).subs(x, pi/9)*(x - pi/9))"
+          },
+          "explain": "$y = 2\\cos\\frac{\\pi}{3} = 1$, and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -6\\sin 3x = -6 \\times \\frac{\\sqrt{3}}{2} = -3\\sqrt{3}$. So $y - 1 = -3\\sqrt{3}\\left(x - \\frac{\\pi}{9}\\right)$. Dropping the chain rule's $3$ gives gradient $-\\sqrt{3}$; differentiating $\\cos$ to $+\\sin$ gives $+3\\sqrt{3}$."
+        },
+        {
+          "type": "text",
+          "text": "Exams also turn this round. You are given a gradient, or a line the tangent is [[parallel-lines|parallel]] to, and must find the point. Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to that gradient, solve for $x$, then find $y$ from the curve."
+        },
+        {
+          "type": "check",
+          "id": "check-parallel-point",
+          "prompt": "The curve $y = 8\\sqrt{x} - x$ is defined for $x > 0$. At which point on the curve is the tangent parallel to the line $x + 3y = 7$?",
+          "hint": "Rearrange the line to find its gradient, then set $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to it and solve.",
+          "options": [
+            {
+              "text": "$(1, 7)$",
+              "correct": false
+            },
+            {
+              "text": "$(36, 12)$",
+              "correct": true
+            },
+            {
+              "text": "$(9, 15)$",
+              "correct": false
+            },
+            {
+              "text": "$(36, 252)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "[solve(Eq(diff(8*sqrt(x) - x, x), diff(solve(Eq(x + 3*y, 7), y)[0], x)), x)[0], (8*sqrt(x) - x).subs(x, solve(Eq(diff(8*sqrt(x) - x, x), diff(solve(Eq(x + 3*y, 7), y)[0], x)), x)[0])]"
+          },
+          "explain": "The line is $y = -\\frac{1}{3}x + \\frac{7}{3}$, gradient $-\\frac{1}{3}$. $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4}{\\sqrt{x}} - 1 = -\\frac{1}{3}$ gives $\\sqrt{x} = 6$, so $x = 36$ and $y = 48 - 36 = 12$. Using the perpendicular gradient $3$ instead gives $(1, 7)$."
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "heading": "The normal at a point",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[normal|normal]] at a point on a curve is the line through that point at right angles to the tangent. The diagram shows both at $P(2, 2)$ on $y = 2x^2 - 3x$."
+        },
+        {
+          "type": "figure",
+          "id": "14-5-tangent-normal",
+          "alt": "The curve y equals 2 x squared minus 3 x with the point P(2, 2) on it. The tangent at P, y equals 5 x minus 8, is steep. The normal at P, x plus 5 y equals 12, is perpendicular to the tangent, with a right-angle mark at P. The normal meets the x-axis at A(12, 0) and the y-axis at B(0, 12 over 5). Triangle OAB is shaded.",
+          "caption": "The tangent at $P$ has gradient $5$ and the normal has gradient $-\\frac{1}{5}$. Their product is $-1$."
+        },
+        {
+          "type": "definition",
+          "term": "normal",
+          "statement": "The normal to a curve at a point $P$ is the straight line through $P$ that is perpendicular to the tangent at $P$.",
+          "plain": "The tangent runs along the curve; the normal points straight out of it."
+        },
+        {
+          "type": "text",
+          "text": "[[perpendicular-lines|Perpendicular lines]] have gradients that multiply to $-1$ ({{lesson:7.2}}). So when the tangent's gradient is $m$, with $m \\neq 0$, the normal's gradient is $-\\frac{1}{m}$: flip the fraction and change its sign."
+        },
+        {
+          "type": "formula",
+          "tex": "m_{\\text{normal}} = -\\frac{1}{m_{\\text{tangent}}} \\qquad (m_{\\text{tangent}} \\neq 0)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ at the point, the tangent is horizontal, $y = y_1$. The normal is then vertical, with equation $x = x_1$. There is no gradient to flip, so write it down directly."
+        },
+        {
+          "type": "example",
+          "id": "ex-normal-quotient",
+          "question": "At the point on $y = \\frac{x + 3}{x - 1}$ with $x = 2$, find the normal. Write it as $ax + by + c = 0$, with $a$, $b$ and $c$ whole numbers.",
+          "steps": [
+            "The point: $y = \\frac{2 + 3}{2 - 1} = 5$, so it is $(2, 5)$.",
+            "[[quotient-rule|Quotient rule]] ({{lesson:14.4}}) with $u = x + 3$ and $v = x - 1$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(x - 1)(1) - (x + 3)(1)}{(x - 1)^2} = \\frac{-4}{(x - 1)^2}$.",
+            "At $x = 2$ the tangent's gradient is $\\frac{-4}{1^2} = -4$.",
+            "The normal's gradient is $-\\frac{1}{-4} = \\frac{1}{4}$.",
+            "Normal: $y - 5 = \\frac{1}{4}(x - 2)$. Multiply by $4$: $4y - 20 = x - 2$.",
+            "Collect every term on one side: $x - 4y + 18 = 0$. Check with $(2, 5)$: $2 - 20 + 18 = 0$. ✓"
+          ],
+          "answer": "$x - 4y + 18 = 0$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(diff((x + 3)/(x - 1), x).subs(x, 2)*(y - ((x + 3)/(x - 1)).subs(x, 2)) + (x - 2), 0)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using the tangent's gradient in the normal's equation. This is the slip examiners see most here: find $m$, then write the normal's gradient $-\\frac{1}{m}$ on its own line before you write the line."
+        },
+        {
+          "type": "example",
+          "id": "ex-normal-show",
+          "question": "Show that $x + 7y = 60$ is the normal to $y = x^2 - 4\\sqrt{x}$ at $x = 4$.",
+          "steps": [
+            "The point: $y = 16 - 4\\sqrt{4} = 16 - 8 = 8$, so it is $(4, 8)$.",
+            "Write $4\\sqrt{x}$ as $4x^{\\frac{1}{2}}$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x - 2x^{-\\frac{1}{2}} = 2x - \\frac{2}{\\sqrt{x}}$.",
+            "At $x = 4$ the tangent's gradient is $8 - \\frac{2}{2} = 7$, so the normal's gradient is $-\\frac{1}{7}$.",
+            "Normal: $y - 8 = -\\frac{1}{7}(x - 4)$. Multiply by $7$: $7y - 56 = -x + 4$.",
+            "Rearrange: $x + 7y = 60$, the given equation. In a show that, write every one of these lines: the answer is given, so the marks are for the working."
+          ],
+          "answer": "$x + 7y = 60$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(diff(x**2 - 4*sqrt(x), x).subs(x, 4)*(y - (x**2 - 4*sqrt(x)).subs(x, 4)) + (x - 4), 0)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-normal-exp",
+          "prompt": "Which line is the normal to $y = \\mathrm{e}^{3x - 3} + 2x$ where $x = 1$?",
+          "hint": "Differentiate with the chain rule, and remember that $\\mathrm{e}^0 = 1$.",
+          "options": [
+            {
+              "text": "$5x - y = 2$",
+              "correct": false
+            },
+            {
+              "text": "$x + 3y = 10$",
+              "correct": false
+            },
+            {
+              "text": "$x - 5y = -14$",
+              "correct": false
+            },
+            {
+              "text": "$x + 5y = 16$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(diff(exp(3*x - 3) + 2*x, x).subs(x, 1)*(y - (exp(3*x - 3) + 2*x).subs(x, 1)) + (x - 1), 0)"
+          },
+          "explain": "At $x = 1$, $y = \\mathrm{e}^0 + 2 = 3$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3\\mathrm{e}^{3x - 3} + 2 = 5$. The normal's gradient is $-\\frac{1}{5}$: $5(y - 3) = -(x - 1)$, so $x + 5y = 16$. $5x - y = 2$ is the tangent; dropping the chain rule's $3$ gives gradient $3$ and $x + 3y = 10$; using $\\frac{1}{5}$ without the minus sign gives $x - 5y = -14$."
+        },
+        {
+          "type": "check",
+          "id": "check-normal-vertical",
+          "prompt": "Which line is the normal to $y = 2\\sin x + \\cos 2x$ where $x = \\frac{\\pi}{6}$?",
+          "hint": "Work out the tangent's gradient first, using exact values in radians.",
+          "options": [
+            {
+              "text": "$y = \\frac{3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{\\pi}{6}$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\frac{3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$y = -\\frac{2\\sqrt{3}}{3}x + \\frac{3}{2} + \\frac{\\sqrt{3}\\pi}{9}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(diff(2*sin(x) + cos(2*x), x).subs(x, pi/6)*(y - (2*sin(x) + cos(2*x)).subs(x, pi/6)) + (x - pi/6), 0)"
+          },
+          "explain": "$y = 1 + \\frac{1}{2} = \\frac{3}{2}$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\cos x - 2\\sin 2x = \\sqrt{3} - \\sqrt{3} = 0$. The tangent is horizontal, $y = \\frac{3}{2}$, so the normal is the vertical line $x = \\frac{\\pi}{6}$. Dropping the chain rule's $2$ on $\\cos 2x$ gives gradient $\\frac{\\sqrt{3}}{2}$ and the sloping line. Writing $x = \\frac{3}{2}$ uses the $y$-coordinate in place of $x_1$."
+        }
+      ]
+    },
+    {
+      "id": "using",
+      "heading": "Where tangents and normals lead",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most exam questions don't stop at the equation. The line goes on to meet an axis, another line or the curve again, and you find a point, a length or an area. Others give you the line and ask for a constant in the curve."
+        },
+        {
+          "type": "text",
+          "text": "Where a line meets the $x$-axis, put $y = 0$. Where it meets the $y$-axis, put $x = 0$. Where it meets a curve or another line, solve the two equations together."
+        },
+        {
+          "type": "example",
+          "id": "ex-normal-axes-area",
+          "question": "At $P(2, 2)$ on $y = 2x^2 - 3x$, the normal crosses the $x$-axis at $A$ and the $y$-axis at $B$, as in the diagram above. Calculate the area of triangle $OAB$, where $O$ is the origin.",
+          "steps": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x - 3$, so the tangent at $x = 2$ has gradient $5$ and the normal has gradient $-\\frac{1}{5}$.",
+            "Normal: $y - 2 = -\\frac{1}{5}(x - 2)$. Multiply by $5$ and rearrange: $x + 5y = 12$.",
+            "Put $y = 0$: $x = 12$, so $A$ is $(12, 0)$. Put $x = 0$: $5y = 12$, so $B$ is $\\left(0, \\frac{12}{5}\\right)$.",
+            "The triangle has its right angle at $O$, so its area is $\\frac{1}{2} \\times OA \\times OB = \\frac{1}{2} \\times 12 \\times \\frac{12}{5} = \\frac{72}{5}$."
+          ],
+          "answer": "$\\text{Area} = \\frac{72}{5}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(1, 2)*Abs((2 + diff(2*x**2 - 3*x, x).subs(x, 2)*(2*x**2 - 3*x).subs(x, 2))*((2*x**2 - 3*x).subs(x, 2) + 2/diff(2*x**2 - 3*x, x).subs(x, 2)))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-normal-ln-intercept",
+          "prompt": "Paper 1 (no calculator): the normal to $y = 4\\ln(2x + 1)$ at $x = 1$ crosses the $y$-axis at $B$. Find the exact $y$-coordinate of $B$.",
+          "hint": "Differentiate with the chain rule and keep $\\ln 3$ exact. Then put $x = 0$ into the normal's equation.",
+          "options": [
+            {
+              "text": "$4\\ln 3 + \\frac{3}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$4\\ln 3 - \\frac{3}{8}$",
+              "correct": false
+            },
+            {
+              "text": "$4\\ln 3 + \\frac{3}{8}$",
+              "correct": true
+            },
+            {
+              "text": "$4\\ln 3 - \\frac{8}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "(4*log(2*x + 1)).subs(x, 1) + 1/diff(4*log(2*x + 1), x).subs(x, 1)"
+          },
+          "explain": "At $x = 1$, $y = 4\\ln 3$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{8}{2x + 1} = \\frac{8}{3}$, so the normal's gradient is $-\\frac{3}{8}$. Put $x = 0$ in $y - 4\\ln 3 = -\\frac{3}{8}(x - 1)$: $y = 4\\ln 3 + \\frac{3}{8}$. Missing the chain rule's $2$ gives $\\frac{4}{3}$ and $+\\frac{3}{4}$; using $\\frac{1}{m}$ gives $-\\frac{3}{8}$; the tangent's gradient gives $-\\frac{8}{3}$."
+        },
+        {
+          "type": "text",
+          "text": "When the line meets a polynomial curve again, equate the two and rearrange to $\\ldots = 0$. The point you started from is on both graphs, so its $x$-coordinate is always a root and its bracket is a factor. Divide it out to find the other roots ({{lesson:3.3}})."
+        },
+        {
+          "type": "figure",
+          "id": "14-5-normal-cubic",
+          "alt": "The cubic curve y equals x cubed minus 4 x squared plus 3 x plus 1, and the straight line y equals x minus 3, which is the normal to the curve at P(2, minus 1). The line crosses the curve at three points: P, and the points where x equals 1 minus root 3 (about minus 0.73) and x equals 1 plus root 3 (about 2.73)."
+        },
+        {
+          "type": "example",
+          "id": "ex-normal-meets-again",
+          "question": "At $P(2, -1)$ on $y = x^3 - 4x^2 + 3x + 1$, the normal meets the curve at two more points. Find their exact $x$-coordinates.",
+          "steps": [
+            "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 8x + 3$. At $x = 2$ this is $12 - 16 + 3 = -1$, so the normal's gradient is $-\\frac{1}{-1} = 1$.",
+            "Normal: $y - (-1) = 1(x - 2)$, so $y = x - 3$.",
+            "Equate the normal and the curve: $x^3 - 4x^2 + 3x + 1 = x - 3$, so $x^3 - 4x^2 + 2x + 4 = 0$.",
+            "$x = 2$ must be a root (check: $8 - 16 + 4 + 4 = 0$), so $(x - 2)$ is a factor: $(x - 2)(x^2 - 2x - 2) = 0$.",
+            "Solve $x^2 - 2x - 2 = 0$ with the quadratic formula: $x = \\frac{2 \\pm \\sqrt{4 + 8}}{2} = \\frac{2 \\pm 2\\sqrt{3}}{2} = 1 \\pm \\sqrt{3}$."
+          ],
+          "answer": "$x = 1 - \\sqrt{3} \\text{ or } x = 1 + \\sqrt{3}$",
+          "verify": {
+            "kind": "list",
+            "truth": "Complement(solveset(Eq(x**3 - 4*x**2 + 3*x + 1, (x**3 - 4*x**2 + 3*x + 1).subs(x, 2) - (x - 2)/diff(x**3 - 4*x**2 + 3*x + 1, x).subs(x, 2)), x, S.Reals), FiniteSet(2))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-tangent-meets-again",
+          "prompt": "At the point on $y = x^3 - 3x^2 + 4$ with $x = -1$, the tangent cuts the curve again at $Q$. Work out the $y$-coordinate of $Q$, as an exact integer.",
+          "hint": "Equate the tangent and the curve. You already know one root: check how many times its factor appears.",
+          "answer": {
+            "value": 54,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "dp": 0,
+            "truth": "(x**3 - 3*x**2 + 4).subs(x, solveset(Eq(x**3 - 3*x**2 + 4, (x**3 - 3*x**2 + 4).subs(x, -1) + diff(x**3 - 3*x**2 + 4, x).subs(x, -1)*(x + 1)), x, Interval.open(-1, oo)).sup)"
+          },
+          "explain": "At $x = -1$, $y = 0$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 6x = 9$, so the tangent is $y = 9x + 9$. Equating gives $x^3 - 3x^2 - 9x - 5 = (x + 1)^2(x - 5) = 0$. A tangent touches, so $(x + 1)$ appears twice. $Q$ has $x = 5$, so $y = 9(5) + 9 = 54$."
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives you the line and hides a constant in the curve. Each fact about the point gives an equation: it lies on the curve, and the curve's gradient there matches the tangent's. Two unknowns need both equations."
+        },
+        {
+          "type": "mistake",
+          "text": "Treating a given normal's gradient as $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$. If the normal is $x + 2y = 28$, its gradient is $-\\frac{1}{2}$, so the curve's gradient there is $2$: take the negative reciprocal before you compare."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-constants",
+          "question": "The curve $y = a\\sqrt{x} + bx$, where $a$ and $b$ are constants, has normal $x + 2y = 28$ at the point where $x = 4$. Find $a$ and $b$.",
+          "steps": [
+            "The point is on the normal: put $x = 4$ into $x + 2y = 28$, so $2y = 24$ and $y = 12$. The point is $(4, 12)$.",
+            "The normal is $y = -\\frac{1}{2}x + 14$, gradient $-\\frac{1}{2}$. So the tangent's gradient is the negative reciprocal, $2$.",
+            "The point is on the curve: $a\\sqrt{4} + 4b = 12$, so $2a + 4b = 12$, that is $a + 2b = 6$.",
+            "The gradient: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{a}{2\\sqrt{x}} + b$. At $x = 4$ this is $\\frac{a}{4} + b = 2$, so $a + 4b = 8$.",
+            "Subtract the first equation from the second: $2b = 2$, so $b = 1$ and $a = 6 - 2 = 4$.",
+            "Check: $y = 4\\sqrt{x} + x$ gives $y = 8 + 4 = 12$ and gradient $\\frac{4}{4} + 1 = 2$ at $x = 4$. ✓"
+          ],
+          "answer": "$a = 4, \\; b = 1$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(diff(a*sqrt(x) + b*x, x).subs(x, 4)*diff(solve(Eq(x + 2*y, 28), y)[0], x), -1), Eq((a*sqrt(x) + b*x).subs(x, 4), solve(Eq(4 + 2*y, 28), y)[0])], [a, b], dict=True)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k",
+          "prompt": "At $x = 1$ on the curve $y = x^2 + \\frac{k}{x}$, the tangent passes through $(3, 0)$. Find the constant $k$.",
+          "hint": "Write the point and the tangent's gradient in terms of $k$. Then substitute the point the tangent passes through.",
+          "options": [
+            {
+              "text": "$k = -\\frac{5}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$k = \\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$k = 1$",
+              "correct": false
+            },
+            {
+              "text": "$k = 5$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(0 - (x**2 + k/x).subs(x, 1), diff(x**2 + k/x, x).subs(x, 1)*(3 - 1)), k, S.Reals)"
+          },
+          "explain": "At $x = 1$, $y = 1 + k$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x - \\frac{k}{x^2} = 2 - k$. The tangent $y - (1 + k) = (2 - k)(x - 1)$ passes through $(3, 0)$, so $-1 - k = 2(2 - k)$ and $k = 5$. Differentiating $\\frac{k}{x}$ as $+\\frac{k}{x^2}$ gives $-\\frac{5}{3}$; leaving $k$ out of the $y$-coordinate gives $\\frac{5}{2}$; writing $x - x_1$ as $1 - 3$ instead of $3 - 1$ gives $1$."
+        },
+        {
+          "type": "check",
+          "id": "check-normal-radians",
+          "prompt": "Paper 2: at $x = 0.5$ on $y = 3\\cos x + x$, the normal crosses the $x$-axis at $P$. Find the $x$-coordinate of $P$, to 3 significant figures.",
+          "hint": "Set your calculator to radians, and keep the full values of $y$ and the gradient until the last step.",
+          "answer": {
+            "value": -0.873,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "sf": 3,
+            "truth": "0.5 + diff(3*cos(x) + x, x).subs(x, 0.5)*(3*cos(x) + x).subs(x, 0.5)"
+          },
+          "explain": "$y = 3\\cos 0.5 + 0.5 = 3.1327\\ldots$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -3\\sin x + 1 = -0.4383\\ldots$, so the normal's gradient is $2.2815\\ldots$. Putting $y = 0$ in $y - 3.1327\\ldots = 2.2815\\ldots(x - 0.5)$ gives $x \\approx -0.873$. Degree mode gives about $3.91$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gradient of the curve $y = \\mathrm{f}(x)$ at the point where $x = a$: $\\mathrm{f}'(a)$, the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at $x = a$. It is the gradient of the tangent there."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tangent at the point $(x_1, y_1)$ on a curve: $y - y_1 = m(x - x_1)$, where $m$ is the value of $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at $x = x_1$ and $y_1$ comes from the curve's equation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Normal at $(x_1, y_1)$: the line perpendicular to the tangent there. If the tangent's gradient is $m$ with $m \\neq 0$, the normal's gradient is $-\\frac{1}{m}$; if $m = 0$, the normal is the vertical line $x = x_1$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Where a tangent or normal at $x = x_1$ meets a polynomial curve again: equate the two and rearrange to $\\ldots = 0$. $(x - x_1)$ is always a factor, and for a tangent it appears at least twice."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Finding a constant from a given tangent or normal at $x = x_1$: the point lies on the curve, and $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ at $x_1$ equals the tangent's gradient. A normal with gradient $n \\neq 0$ means the tangent's gradient is $-\\frac{1}{n}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gradients of curves with $\\sin$, $\\cos$ or $\\tan$ need $x$ in radians: set your calculator to radians on Paper 2."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Missing the chain rule's factor. $\\mathrm{e}^{4x + 1}$ differentiates to $4\\mathrm{e}^{4x + 1}$ and $\\sin 5x$ to $5\\cos 5x$; without the factor the gradient, and every line after it, is wrong.",
+    "Writing the normal's gradient as $\\frac{1}{m}$ or as $-m$. Do both moves, flip and change sign: a tangent gradient of $-\\frac{3}{2}$ gives a normal gradient of $\\frac{2}{3}$.",
+    "Giving a decimal when the question asks for exact form. Leave $\\ln 3$, $\\mathrm{e}^2$, $\\pi$ and surds in the equation, simplified.",
+    "Stopping at $y - y_1 = m(x - x_1)$ when a form is asked for. Rearrange to $y = mx + c$, or to $ax + by + c = 0$ with whole numbers, as the question says.",
+    "Working in degrees on a trig curve. [[derivative|Derivatives]] of $\\sin$, $\\cos$ and $\\tan$ hold only in radians, so a degree-mode gradient is wrong."
+  ],
+  "examTips": [
+    "**Show that** a tangent or normal has a given equation: the equation is given, so every mark is for the working. Write the point, the gradient, the $-\\frac{1}{m}$ step for a normal and the rearrangement, and end on exactly the given equation.",
+    "Longer questions often ask for $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ first and then say \"hence\": use that derivative for the tangent or normal. A wrong derivative used correctly can still earn the later method marks.",
+    "Find where a line meets a curve by algebra, not by reading the diagram. Use the point you already know: its bracket is a factor, which turns a cubic into a quadratic."
+  ],
+  "readingMinutes": 22
+}

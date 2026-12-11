@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "8.3",
+  "slug": "tangents-to-circles",
+  "title": "Tangents to circles",
+  "level": "0606",
+  "topic": 8,
+  "summary": "A [[tangent-to-a-circle|tangent to a circle]] meets the radius at a right angle. That one fact turns every [[tangent|tangent]] question into gradients and right-angled triangles: the tangent's equation, the [[point-of-contact|point of contact]], the tangents from an outside point and their length. No calculus is needed.",
+  "goals": [
+    {
+      "text": "Find the equation of the tangent at a point on a circle from the gradient of the radius.",
+      "bullets": [
+        "8.3-s1",
+        "8.3-n1"
+      ]
+    },
+    {
+      "text": "Find the point of contact and the circle when a given line is a tangent, and the two tangents parallel to a given direction.",
+      "bullets": [
+        "8.3-s1",
+        "8.3-n1"
+      ]
+    },
+    {
+      "text": "Find the two tangents from a point outside a circle, and the length of each.",
+      "bullets": [
+        "8.3-s1",
+        "8.3-n1"
+      ]
+    },
+    {
+      "text": "Use the right angle between a radius and a tangent to find lengths, angles and perimeters in a diagram.",
+      "bullets": [
+        "8.3-s1"
+      ]
+    },
+    {
+      "text": "Do all of this with gradients, Pythagoras and the [[discriminant|discriminant]], without differentiating.",
+      "bullets": [
+        "8.3-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "7.1",
+    "7.2",
+    "8.1",
+    "8.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "equation of a tangent to a circle",
+    "tangent perpendicular to radius",
+    "tangents from a point outside a circle",
+    "length of a tangent to a circle",
+    "point of contact of a tangent",
+    "circle touches a line"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-perpendicular-gradient",
+      "prompt": "A line passes through $(1, -3)$ and $(6, -1)$. What is the gradient of a line perpendicular to it?",
+      "hint": "Find the gradient of the line first, then use the rule for perpendicular gradients.",
+      "options": [
+        {
+          "text": "$\\frac{2}{5}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{5}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{5}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{2}{5}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "-1/((-1 - (-3))/(6 - 1))"
+      },
+      "explain": "The gradient is $\\frac{-1 - (-3)}{6 - 1} = \\frac{2}{5}$. Perpendicular gradients multiply to $-1$, so flip it and change the sign: $-\\frac{5}{2}$. Flipping without the sign change gives $\\frac{5}{2}$. Revise it in {{lesson:7.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-centre",
+      "prompt": "Write down the centre of the circle $x^2 + y^2 - 6x + 10y + 18 = 0$.",
+      "hint": "Halve the coefficients of $x$ and $y$, then change both signs.",
+      "options": [
+        {
+          "text": "$(-3, 5)$",
+          "correct": false
+        },
+        {
+          "text": "$(3, -5)$",
+          "correct": true
+        },
+        {
+          "text": "$(-6, 10)$",
+          "correct": false
+        },
+        {
+          "text": "$(6, -10)$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "point",
+        "truth": "[-(-6)/2, -(10)/2]"
+      },
+      "explain": "Completing the square gives $(x - 3)^2 + (y + 5)^2 = 16$, so the centre is $(3, -5)$. Forgetting to change the signs gives $(-3, 5)$; forgetting to halve gives $(6, -10)$. Revise it in {{lesson:8.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-equal-roots",
+      "prompt": "The equation $x^2 + 12x + 2k = 0$ has two [[equal-roots|equal roots]]. Find $k$, as an exact integer.",
+      "hint": "Equal roots means the discriminant is zero.",
+      "answer": {
+        "value": 18,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "solve(12**2 - 4*1*2*k, k)[0]",
+        "dp": 0
+      },
+      "explain": "$b^2 - 4ac = 144 - 8k = 0$, so $k = 18$. Using $4ac = 4k$ (forgetting the $2$) gives $k = 36$. Revise it in {{lesson:2.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-point",
+      "heading": "The tangent at a point on the circle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Draw a radius from the centre to a point on a circle. Now draw the line that just touches the circle there. Tilt it even slightly and it cuts the circle twice. The only line that touches is the one at a right angle to the radius."
+        },
+        {
+          "type": "result",
+          "statement": "A [[tangent-to-a-circle|tangent to a circle]] is perpendicular to the radius drawn to its [[point-of-contact|point of contact]].",
+          "why": "Every other line through that point comes closer to the centre than the radius on one side, so it passes inside the circle and meets it a second time."
+        },
+        {
+          "type": "text",
+          "text": "So you never need calculus to find a tangent to a circle. The gradient of the radius gives the gradient of the tangent."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the centre $(a, b)$, from the equation of the circle ({{lesson:8.1}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the gradient of the radius from $(a, b)$ to the point $(p, q)$: $m_\\text{r} = \\frac{q - b}{p - a}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Take the negative reciprocal: the tangent's gradient is $-\\frac{1}{m_\\text{r}}$ ({{lesson:7.2}}). Then use $y - q = m(x - p)$."
+        },
+        {
+          "type": "text",
+          "text": "If the radius is horizontal, the tangent is the vertical line $x = p$. If the radius is vertical, the tangent is the horizontal line $y = q$."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-two-tangents",
+          "alt": "The circle with centre C at 2, minus 1 and radius root 10. The points A at 1, 2 and B at 5, 0 lie on the circle. Dashed radii CA and CB are drawn, each with a right-angle mark where it meets a tangent. The tangent at A is x minus 3y equals minus 5 and the tangent at B is 3x plus y equals 15. The two tangents meet at T, 4, 3.",
+          "caption": "Each tangent is at right angles to its radius, and the two tangents meet at $T(4, 3)$."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-tangents",
+          "question": "The circle $x^2 + y^2 - 4x + 2y - 5 = 0$ passes through $A(1, 2)$ and $B(5, 0)$. Find the equations of the tangents at $A$ and at $B$, and the coordinates of the point $T$ where they meet.",
+          "steps": [
+            "Complete the square: $(x - 2)^2 + (y + 1)^2 = 10$. The centre is $C(2, -1)$.",
+            "Gradient of $CA$: $\\frac{2 - (-1)}{1 - 2} = -3$. The tangent at $A$ has gradient $\\frac{1}{3}$.",
+            "Tangent at $A$: $y - 2 = \\frac{1}{3}(x - 1)$. Multiply by $3$: $3y - 6 = x - 1$, so $x - 3y = -5$.",
+            "Gradient of $CB$: $\\frac{0 - (-1)}{5 - 2} = \\frac{1}{3}$. The tangent at $B$ has gradient $-3$.",
+            "Tangent at $B$: $y - 0 = -3(x - 5)$, so $3x + y = 15$.",
+            "Solve together: $x = 3y - 5$, so $3(3y - 5) + y = 15$, giving $10y = 30$, $y = 3$ and $x = 4$.",
+            "Check: $T(4, 3)$ satisfies $4 - 9 = -5$ and $12 + 3 = 15$."
+          ],
+          "answer": "Tangent at $A$: $x - 3y = -5$; tangent at $B$: $3x + y = 15$; $T = (4, 3)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using the radius's gradient as the tangent's gradient. Work out the radius's gradient, then take its negative reciprocal: $-3$ becomes $\\frac{1}{3}$, not $3$ or $-\\frac{1}{3}$."
+        },
+        {
+          "type": "check",
+          "id": "check-tangent-at",
+          "prompt": "The point $(2, 4)$ lies on the circle $x^2 + y^2 + 2x - 4y - 8 = 0$. Which line is the tangent there?",
+          "hint": "Find the centre, then the gradient of the radius to $(2, 4)$.",
+          "options": [
+            {
+              "text": "$2x - 3y = -8$",
+              "correct": false
+            },
+            {
+              "text": "$x + 6y = 26$",
+              "correct": false
+            },
+            {
+              "text": "$3x + 2y = 14$",
+              "correct": true
+            },
+            {
+              "text": "$3x - 2y = -2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq((2 - (-1))*(x - 2) + (4 - 2)*(y - 4), 0)"
+          },
+          "explain": "The centre is $(-1, 2)$, so the radius has gradient $\\frac{4 - 2}{2 - (-1)} = \\frac{2}{3}$ and the tangent has gradient $-\\frac{3}{2}$: $y - 4 = -\\frac{3}{2}(x - 2)$ gives $3x + 2y = 14$. Using $\\frac{2}{3}$ itself gives $2x - 3y = -8$; flipping it without changing the sign gives $3x - 2y = -2$; reading the centre as $(1, -2)$ gives $x + 6y = 26$."
+        },
+        {
+          "type": "check",
+          "id": "check-tangent-intercept",
+          "prompt": "The point $(4, k)$, where $k > 0$, lies on the circle $(x - 2)^2 + (y - 1)^2 = 20$. The tangent at this point crosses the $y$-axis at $(0, c)$. Find $c$, as an exact integer.",
+          "hint": "Find $k$ first and keep only the value the question allows. Then use the radius to get the tangent's gradient.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq((4 - 2)**2 + (k - 1)**2, 20), k, Interval.open(0, oo)).args[0] + 4*(4 - 2)/(solveset(Eq((4 - 2)**2 + (k - 1)**2, 20), k, Interval.open(0, oo)).args[0] - 1)",
+            "dp": 0
+          },
+          "explain": "$4 + (k - 1)^2 = 20$ gives $k = 5$ or $k = -3$, and $k > 0$ leaves $k = 5$. The radius from $(2, 1)$ has gradient $\\frac{4}{2} = 2$, so the tangent has gradient $-\\frac{1}{2}$: $y - 5 = -\\frac{1}{2}(x - 4)$, or $y = -\\frac{1}{2}x + 7$. Keeping $k = -3$ gives $y = \\frac{1}{2}x - 5$ and $c = -5$."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "heading": "Finding the point of contact",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes you know the centre and the tangent line, but not where they touch. The radius to the point of contact is perpendicular to the tangent, so the point of contact is where that perpendicular line from the centre meets the tangent."
+        },
+        {
+          "type": "text",
+          "text": "Its distance from the centre is the radius. So this also gives you the circle's equation."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-touching-line",
+          "alt": "The circle with centre C at minus 2, 4. The line 3x minus 2y equals 12 touches it at the point 4, 0 on the x-axis. A dashed line from C to 4, 0, with equation 2x plus 3y equals 8, meets the tangent at a right angle.",
+          "caption": "The radius to the point of contact lies along $2x + 3y = 8$, at right angles to the tangent."
+        },
+        {
+          "type": "example",
+          "id": "ex-touching-line",
+          "question": "A circle has centre $C(-2, 4)$ and touches the line $3x - 2y = 12$. Find the coordinates of the point of contact and the circle's equation.",
+          "steps": [
+            "Write the tangent as $y = \\frac{3}{2}x - 6$: its gradient is $\\frac{3}{2}$. The radius to the point of contact is perpendicular, so its gradient is $-\\frac{2}{3}$.",
+            "The radius passes through $C$: $y - 4 = -\\frac{2}{3}(x + 2)$. Multiply by $3$: $3y - 12 = -2x - 4$, so $2x + 3y = 8$.",
+            "Solve $2x + 3y = 8$ and $3x - 2y = 12$. Multiply the first by $2$ and the second by $3$: $4x + 6y = 16$ and $9x - 6y = 36$. Add: $13x = 52$, so $x = 4$ and $y = 0$.",
+            "Radius squared: $(4 - (-2))^2 + (0 - 4)^2 = 36 + 16 = 52$.",
+            "So the circle is $(x + 2)^2 + (y - 4)^2 = 52$. The right-hand side is $r^2 = 52$, not $r = \\sqrt{52}$.",
+            "Check with {{lesson:8.2}}: substituting $y = \\frac{3x - 12}{2}$ gives $\\frac{13}{4}(x - 4)^2 = 0$, a repeated root, so the line is a tangent at $x = 4$."
+          ],
+          "answer": "Point of contact $(4, 0)$; circle $(x + 2)^2 + (y - 4)^2 = 52$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Two tangents can have the same gradient. Parallel tangents touch the circle at the two ends of a diameter, and that diameter is perpendicular to them. Find where that diameter meets the circle, then draw a line with the given gradient through each point."
+        },
+        {
+          "type": "check",
+          "id": "check-parallel-tangents",
+          "prompt": "Two tangents to the circle $(x - 1)^2 + (y - 3)^2 = 8$ have gradient $1$. Find their equations.",
+          "hint": "The points of contact lie on the diameter at right angles to the tangents. Find that diameter's equation and solve it with the circle.",
+          "options": [
+            {
+              "text": "$y = x + 2 \\text{ and } y = x - 6$",
+              "correct": false
+            },
+            {
+              "text": "$y = -x \\text{ and } y = -x + 8$",
+              "correct": false
+            },
+            {
+              "text": "$y = x + 6 \\text{ and } y = x - 2$",
+              "correct": true
+            }
+          ],
+          "explain": "The diameter has gradient $-1$: $y = -x + 4$. With the circle, $2(x - 1)^2 = 8$, so $x = -1$ or $x = 3$, giving $(-1, 5)$ and $(3, 1)$. Gradient $1$ through each gives $y = x + 6$ and $y = x - 2$. Reading the centre as $(-1, -3)$ gives $y = x + 2$ and $y = x - 6$. Using the diameter of gradient $1$ gives tangents of gradient $-1$."
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives the tangent and its point of contact, but not the centre. The centre lies on the line through the point of contact perpendicular to the tangent, so solve that line with whatever else you know about the centre."
+        },
+        {
+          "type": "check",
+          "id": "check-centre-from-tangent",
+          "prompt": "A circle touches the line $x + 2y = 10$ at the point $(4, 3)$, and its centre lies on the $y$-axis. Which is the equation of the circle?",
+          "hint": "Find the line through $(4, 3)$ that contains the radius, then where it meets the $y$-axis.",
+          "options": [
+            {
+              "text": "$x^2 + (y - 11)^2 = 80$",
+              "correct": false
+            },
+            {
+              "text": "$x^2 + (y - 5)^2 = 20$",
+              "correct": false
+            },
+            {
+              "text": "$x^2 + (y + 5)^2 = 80$",
+              "correct": true
+            },
+            {
+              "text": "$x^2 + (y - 1)^2 = 20$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(x**2 + (y - (3 + (-1/(-Rational(1, 2)))*(0 - 4)))**2, (0 - 4)**2 + (3 - (3 + (-1/(-Rational(1, 2)))*(0 - 4)))**2)"
+          },
+          "explain": "The tangent has gradient $-\\frac{1}{2}$, so the radius has gradient $2$: $y - 3 = 2(x - 4)$. At $x = 0$, $y = -5$, so the centre is $(0, -5)$ and $r^2 = 4^2 + 8^2 = 80$. Using $-2$ for the radius gives centre $(0, 11)$; using the tangent's own gradient gives $(0, 5)$ and $r^2 = 20$; flipping $-\\frac{1}{2}$ without changing its sign gives $(0, 1)$."
+        }
+      ]
+    },
+    {
+      "id": "outside",
+      "heading": "Tangents from a point outside the circle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "From a point $P$ outside a circle you can draw exactly two tangents. They touch at $A$ and $B$, and the radius to each point of contact makes a right angle with its tangent."
+        },
+        {
+          "type": "result",
+          "statement": "Let $C$ be the centre, $r$ the radius and $T$ a point of contact of a tangent from $P$. Then $PT^2 = PC^2 - r^2$, and the two tangents from $P$ have equal length.",
+          "why": "Triangle $PTC$ has a right angle at $T$, with hypotenuse $PC$, so Pythagoras gives $PT^2 + r^2 = PC^2$. Both tangents give the same $PC$ and $r$."
+        },
+        {
+          "type": "text",
+          "text": "To find the equations of the two tangents, write a line through $P(p, q)$ as $y - q = m(x - p)$. Substitute it into the circle and set the [[discriminant|discriminant]] of the quadratic to $0$ ({{lesson:8.2}}). That gives an equation in $m$, and each root gives one tangent. If it has only one root, the other tangent is the vertical line $x = p$, which has no gradient."
+        },
+        {
+          "type": "example",
+          "id": "ex-tangents-from-point",
+          "question": "The point $P(-1, -4)$ lies outside the circle $(x - 3)^2 + (y - 4)^2 = 8$. Find the exact length of a tangent from $P$ to the circle, and the equations of the two tangents from $P$.",
+          "steps": [
+            "The centre is $C(3, 4)$ and $r^2 = 8$. $PC^2 = (3 + 1)^2 + (4 + 4)^2 = 16 + 64 = 80$.",
+            "$PT^2 = PC^2 - r^2 = 80 - 8 = 72$, so $PT = \\sqrt{72} = 6\\sqrt{2}$.",
+            "A line through $P$: $y = m(x + 1) - 4$, so $y - 4 = mx + m - 8$. Substitute: $(x - 3)^2 + (mx + m - 8)^2 = 8$.",
+            "Expand, treating $m - 8$ as one number: $x^2 - 6x + 9 + m^2x^2 + 2m(m - 8)x + (m - 8)^2 = 8$.",
+            "Collect: $(1 + m^2)x^2 + 2(m^2 - 8m - 3)x + (m^2 - 16m + 65) = 0$.",
+            "Tangent means $b^2 - 4ac = 0$. Every term has a factor $4$, so divide by it: $(m^2 - 8m - 3)^2 - (1 + m^2)(m^2 - 16m + 65) = 0$.",
+            "Expand each part: $(m^2 - 8m - 3)^2 = m^4 - 16m^3 + 58m^2 + 48m + 9$ and $(1 + m^2)(m^2 - 16m + 65) = m^4 - 16m^3 + 66m^2 - 16m + 65$. Subtracting, the $m^4$ and $m^3$ terms cancel: $-8m^2 + 64m - 56 = 0$.",
+            "Divide by $-8$: $m^2 - 8m + 7 = 0$, so $(m - 1)(m - 7) = 0$ and $m = 1$ or $m = 7$.",
+            "$m = 1$: $y = x - 3$. $m = 7$: $y = 7x + 3$."
+          ],
+          "answer": "$PT = 6\\sqrt{2}$; tangents $y = x - 3$ and $y = 7x + 3$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Adding instead of subtracting in the tangent length. The distance $PC$ is the hypotenuse, so $PT^2 = PC^2 - r^2$, never $PC^2 + r^2$."
+        },
+        {
+          "type": "check",
+          "id": "check-tangent-length",
+          "prompt": "Find the length of a tangent from the point $(7, 1)$ to the circle $x^2 + y^2 - 4x + 6y + 3 = 0$. Give your answer to 3 significant figures.",
+          "hint": "Find the centre and $r^2$ first. Then use the right angle where the tangent touches.",
+          "answer": {
+            "value": 5.57,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((7 - 2)**2 + (1 + 3)**2 - (2**2 + 3**2 - 3))",
+            "sf": 3
+          },
+          "explain": "The centre is $(2, -3)$ and $r^2 = 4 + 9 - 3 = 10$. The distance squared from $(7, 1)$ to the centre is $25 + 16 = 41$, so the tangent length is $\\sqrt{41 - 10} = \\sqrt{31} \\approx 5.57$. Adding $r^2$ gives $\\sqrt{51} \\approx 7.14$."
+        },
+        {
+          "type": "text",
+          "text": "On P2, tangents often appear in a diagram with no coordinates. Mark every right angle between a radius and a tangent first. The line from $P$ to the centre bisects the angle between the two tangents, so it splits the shape into two matching right-angled triangles. Arc lengths need the angle in radians ({{lesson:9.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-tangent-kite",
+          "alt": "A circle with centre O and radius 6 centimetres. Two tangents from an outside point P touch the circle at A and B, with right-angle marks at A and B. The angle APB between the tangents is 0.8 radians. A dashed line joins O to P. The region bounded by PA, PB and the minor arc AB is shaded.",
+          "caption": "Quadrilateral $OAPB$ has right angles at $A$ and $B$."
+        },
+        {
+          "type": "example",
+          "id": "ex-tangent-kite",
+          "question": "Two tangents from a point $P$ touch a circle, centre $O$ and radius $6\\text{ cm}$, at $A$ and $B$. Angle $APB = 0.8$ radians. (a) Find angle $AOB$ in terms of $\\pi$. (b) Find $PA$. (c) Find the perimeter of the shaded region bounded by $PA$, $PB$ and the minor arc $AB$.",
+          "steps": [
+            "(a) The angles of $OAPB$ add up to $2\\pi$, and the angles at $A$ and $B$ are each $\\frac{\\pi}{2}$. So $\\angle AOB = 2\\pi - \\pi - 0.8 = \\pi - 0.8$ (about $2.342$).",
+            "(b) $OP$ bisects angle $APB$, so $\\angle APO = 0.4$. In triangle $OAP$, the right angle is at $A$, so $\\tan 0.4 = \\frac{OA}{PA} = \\frac{6}{PA}$.",
+            "Set your calculator to radians: $PA = \\frac{6}{\\tan 0.4} = 14.191\\ldots$, so $PA \\approx 14.2\\text{ cm}$.",
+            "(c) Arc $AB = r\\theta = 6(\\pi - 0.8) = 14.049\\ldots$.",
+            "$PB = PA$, so the perimeter is $2(14.191\\ldots) + 14.049\\ldots = 42.43\\ldots$. Round only at the end."
+          ],
+          "answer": "$\\angle AOB = \\pi - 0.8$; $PA \\approx 14.2\\text{ cm}$; perimeter $\\approx 42.4\\text{ cm}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using the whole angle between the tangents in the right-angled triangle. $OP$ splits that angle in two, so use half of it with $\\tan$, $\\sin$ or $\\cos$."
+        },
+        {
+          "type": "check",
+          "id": "check-angle-between",
+          "prompt": "Two tangents from a point $P$ touch a circle of radius $4\\text{ cm}$ at $A$ and $B$, and $PA = 9\\text{ cm}$. Find angle $APB$ in radians, to 3 significant figures.",
+          "hint": "Join $P$ to the centre to make two right-angled triangles, and work in radians.",
+          "answer": {
+            "value": 0.836,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*atan(4/9)",
+            "sf": 3
+          },
+          "explain": "In the right-angled triangle, $\\tan(\\angle APO) = \\frac{4}{9}$, so $\\angle APO = 0.4182\\ldots$ and $\\angle APB = 2 \\times 0.4182\\ldots \\approx 0.836$. Stopping at $\\angle APO$ gives $0.418$; using $\\frac{9}{4}$ finds the angle at the centre instead."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A tangent to a circle is perpendicular to the radius at the point of contact."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tangent at $(p, q)$ on a circle with centre $(a, b)$: the radius has gradient $m_\\text{r} = \\frac{q - b}{p - a}$, the tangent has gradient $-\\frac{1}{m_\\text{r}}$, and its equation is $y - q = -\\frac{1}{m_\\text{r}}(x - p)$. If the radius is horizontal the tangent is $x = p$; if it is vertical the tangent is $y = q$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Point of contact of a known tangent: solve the tangent with the line through the centre perpendicular to it; the distance from the centre to that point is the radius."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two tangents with the same gradient touch the circle at the ends of the diameter perpendicular to them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tangent from an outside point $P$ to a circle with centre $C$ and radius $r$: its length $PT$ satisfies $PT^2 = PC^2 - r^2$, and the two tangents from $P$ are equal in length."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Equations of the tangents from an outside point $(p, q)$: substitute $y = m(x - p) + q$ into the circle and set the discriminant of the quadratic in $x$ to $0$; each root $m$ gives one tangent. If there is only one root, the other tangent is the vertical line $x = p$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking the gradient of the radius as the gradient of the tangent. The tangent is perpendicular, so use the negative reciprocal of the radius's gradient.",
+    "Getting the radius's gradient wrong by reading the centre's signs wrongly. From $x^2 + y^2 + 2gx + 2fy + c = 0$ the centre is $(-g, -f)$; check that the given point satisfies the circle before you use it.",
+    "Writing the circle's right-hand side as $r$ instead of $r^2$. A circle whose radius is found from $r^2 = 52$ has equation $\\ldots = 52$, not $\\ldots = \\sqrt{52}$.",
+    "Using the whole angle between two tangents in a right-angled triangle. The line to the centre halves it.",
+    "Keeping a value the question rules out. If a constant is stated to be positive, reject the other root and say why."
+  ],
+  "examTips": [
+    "To find a tangent's equation, show the radius's gradient, the perpendicular gradient and the line through the point. If the question asks for the form $ax + by = c$ with integers, clear the fractions at the end.",
+    "\"Show that\" a point lies on a circle: substitute it into the equation and state that both sides are equal. The marks are for the substitution and the conclusion.",
+    "The syllabus says no use of calculus is expected here: use the perpendicular radius or the discriminant. On P2, set your calculator to radians before any tangent, sine or cosine of an angle in radians."
+  ],
+  "readingMinutes": 19
+}

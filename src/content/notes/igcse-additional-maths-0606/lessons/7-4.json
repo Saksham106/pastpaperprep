@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "7.4",
+  "slug": "transformations-to-straight-line-form",
+  "title": "Transformations to straight-line form",
+  "level": "0606",
+  "topic": 7,
+  "summary": "Some curves become a straight line when you put the right things on the axes, such as $\\lg y$ against $x$ or $y^2$ against $x^3$. That is [[straight-line-form|straight-line form]]. The line's [[gradient|gradient]] and [[intercept|intercept]] give you the unknown constants, and the line's equation leads back to a formula for $y$.",
+  "goals": [
+    {
+      "text": "Say what straight-line form is, and read a point on a graph of $Y$ against $X$ as values of $X$ and $Y$.",
+      "bullets": [
+        "7.4-s1"
+      ]
+    },
+    {
+      "text": "Turn a straight line, such as $y^2$ against $x^3$, back into an equation for $y$, and find the values of $x$ for which it holds.",
+      "bullets": [
+        "7.4-s1",
+        "7.4-n2"
+      ]
+    },
+    {
+      "text": "Use [[logarithm|logarithms]] to write $y = Ax^n$ and $y = Ab^x$ in straight-line form.",
+      "bullets": [
+        "7.4-s1",
+        "7.4-n1"
+      ]
+    },
+    {
+      "text": "Find unknown constants from the gradient and intercept of the transformed graph, including from a table of data.",
+      "bullets": [
+        "7.4-s1",
+        "7.4-n1"
+      ]
+    },
+    {
+      "text": "Choose the axes that make a given relationship a straight line, and show that it works.",
+      "bullets": [
+        "7.4-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "straight line graph with logs",
+    "lg y against lg x",
+    "linear form y = Ax^n",
+    "find A and b from a graph",
+    "ln y plotted against x",
+    "reduce a curve to a straight line"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-intercept-from-point",
+      "prompt": "A straight line has gradient $-1.5$ and passes through the point $(2, 4.6)$. Its equation is $y = mx + c$. Find the value of $c$.",
+      "hint": "Substitute the gradient and both coordinates of the point into $y = mx + c$, then solve for $c$.",
+      "options": [
+        {
+          "text": "$1.6$",
+          "correct": false
+        },
+        {
+          "text": "$7.6$",
+          "correct": true
+        },
+        {
+          "text": "$6.1$",
+          "correct": false
+        },
+        {
+          "text": "$8.9$",
+          "correct": false
+        }
+      ],
+      "explain": "$4.6 = -1.5(2) + c = -3 + c$, so $c = 4.6 + 3 = 7.6$. Check: $-1.5(2) + 7.6 = 4.6$. Subtracting the $3$ instead of adding it gives $1.6$; adding the gradient without multiplying it by $x = 2$ gives $6.1$; swapping the coordinates, $2 = -1.5(4.6) + c$, gives $8.9$. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "Rational(46, 10) - Rational(-3, 2)*2"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-log-power",
+      "prompt": "Which expression equals $\\lg(5x^4)$, for $x > 0$?",
+      "hint": "Split the product first, then deal with the power.",
+      "options": [
+        {
+          "text": "$4\\lg x + \\lg 5$",
+          "correct": true
+        },
+        {
+          "text": "$4\\lg x + 4\\lg 5$",
+          "correct": false
+        },
+        {
+          "text": "$\\lg 5 + \\lg(4x)$",
+          "correct": false
+        }
+      ],
+      "explain": "The product splits into $\\lg 5 + \\lg x^4$. The power $4$ belongs to $x$ only, so it comes down as $4\\lg x$: the answer is $4\\lg x + \\lg 5$. Putting the $4$ on $\\lg 5$ as well treats it as $\\lg (5x)^4$. Writing $\\lg 5 + \\lg(4x)$ treats $x^4$ as $4x$. Revise it in {{lesson:6.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "expand_log(log(5*x**4, 10), force=True)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-undo-lg",
+      "prompt": "Given that $\\lg y = 3 - 2x$, express $y$ in terms of $x$.",
+      "hint": "$\\lg$ is the logarithm to base $10$. Rewrite the equation without the logarithm.",
+      "options": [
+        {
+          "text": "$y = 10^{3 - 2x}$",
+          "correct": true
+        },
+        {
+          "text": "$y = \\mathrm{e}^{3 - 2x}$",
+          "correct": false
+        },
+        {
+          "text": "$y = 10^{3} - 10^{2x}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\lg y = k$ means $y = 10^{k}$, so $y = 10^{3 - 2x}$. A power of $\\mathrm{e}$ undoes $\\ln$, not $\\lg$. And $10^{3 - 2x}$ is not $10^{3} - 10^{2x}$: a power of a difference doesn't split that way. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "equation",
+        "truth": "Eq(y, solve(Eq(log(y, 10), 3 - 2*x), y)[0])"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "straight-line-form",
+      "heading": "From a straight line back to an equation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot $y = 4x^2 - 1$ against $x$ and you get a curve. Now put $x^2$ on the horizontal axis instead. At $x = 1$, $2$ and $3$, the points $(x^2, y)$ are $(1, 3)$, $(4, 15)$ and $(9, 35)$."
+        },
+        {
+          "type": "text",
+          "text": "From one point to the next the gradient is $\\frac{15 - 3}{4 - 1} = 4$, then $\\frac{35 - 15}{9 - 4} = 4$. The points lie on a straight line with gradient $4$ and intercept $-1$: the two numbers in $y = 4x^2 - 1$."
+        },
+        {
+          "type": "definition",
+          "term": "straight-line form",
+          "statement": "A relationship is in straight-line form when it is written as $Y = mX + c$, where $Y$ and $X$ are expressions in $x$ and $y$ only, such as $y^2$, $x^3$ or $\\lg y$. The graph of $Y$ against $X$ is then a straight line with gradient $m$ and intercept $c$.",
+          "plain": "You choose what to plot on each axis so that the points line up."
+        },
+        {
+          "type": "text",
+          "text": "In “$Y$ plotted against $X$”, $Y$ goes up the page and $X$ goes across. So a point on a graph of $y^2$ against $x^3$ has coordinates $(x^3, y^2)$, not $(x, y)$."
+        },
+        {
+          "type": "text",
+          "text": "To go from the line back to an equation for $y$:"
+        },
+        {
+          "type": "text",
+          "text": "1. Write the line using the real axes, for example $y^2 = mx^3 + c$."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the gradient $m$ from two points, using their coordinates exactly as given."
+        },
+        {
+          "type": "text",
+          "text": "3. Substitute one point to find $c$."
+        },
+        {
+          "type": "text",
+          "text": "4. Rearrange to make $y$ the subject."
+        },
+        {
+          "type": "example",
+          "id": "ex-y2-x3",
+          "question": "For variables $x$ and $y$ with $y > 0$, the graph of $y^2$ against $x^3$ is a straight line through $(1.5, 11)$ and $(4, 21)$. Find $y$ in terms of $x$.",
+          "steps": [
+            "Write the line with the real axes: $y^2 = mx^3 + c$.",
+            "The points are already $(x^3, y^2)$ values, so use them as they are: $m = \\frac{21 - 11}{4 - 1.5} = \\frac{10}{2.5} = 4$.",
+            "Substitute $(1.5, 11)$: $11 = 4(1.5) + c$, so $c = 11 - 6 = 5$. The line is $y^2 = 4x^3 + 5$.",
+            "Take the square root. Since $y > 0$, keep only the positive root: $y = \\sqrt{4x^3 + 5}$.",
+            "Check with the other point: $4(4) + 5 = 21$, which matches."
+          ],
+          "answer": "$y = \\sqrt{4x^3 + 5}$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, sqrt((21 - 11)/(4 - 1.5)*x**3 + 11 - (21 - 11)/(4 - 1.5)*1.5))"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "7-4-y2-against-x3",
+          "alt": "Straight-line graph with x cubed on the horizontal axis and y squared on the vertical axis. The line y squared equals 4 x cubed plus 5 meets the vertical axis at 5 and passes through the marked points (1.5, 11) and (4, 21). A dashed triangle between the two points shows a run of 2.5 and a rise of 10, so the gradient is 4.",
+          "caption": "The coordinates are $(x^3, y^2)$ values: the point $(4, 21)$ means $x^3 = 4$ and $y^2 = 21$."
+        },
+        {
+          "type": "mistake",
+          "text": "Cubing a coordinate that is already $x^3$. On this graph the point $(4, 21)$ means $x^3 = 4$, so the gradient uses $4$, not $4^3 = 64$."
+        },
+        {
+          "type": "text",
+          "text": "When $y$ ends up inside a logarithm or a square root, the equation may hold only for some values of $x$. Papers often ask for these values next."
+        },
+        {
+          "type": "example",
+          "id": "ex-e2y-x",
+          "question": "The graph of $\\mathrm{e}^{2y}$ against $x$ is a straight line through $(0.5, 7.5)$ and $(2, 3)$. (a) Express $y$ in terms of $x$. (b) State the set of values of $x$ for which your equation holds.",
+          "steps": [
+            "(a) The line is $\\mathrm{e}^{2y} = mx + c$, with $m = \\frac{3 - 7.5}{2 - 0.5} = \\frac{-4.5}{1.5} = -3$.",
+            "Substitute $(2, 3)$: $3 = -3(2) + c$, so $c = 9$. The line is $\\mathrm{e}^{2y} = 9 - 3x$.",
+            "Take [[natural-logarithm|natural logarithms]] of both sides: $2y = \\ln(9 - 3x)$. Divide by $2$: $y = \\frac{1}{2}\\ln(9 - 3x)$.",
+            "(b) $\\ln$ is defined only for positive numbers, so $9 - 3x > 0$. That gives $3x < 9$, so $x < 3$.",
+            "The graph agrees: $\\mathrm{e}^{2y}$ is always positive, so only the part of the line above the horizontal axis can be used."
+          ],
+          "answer": "(a) $y = \\frac{1}{2}\\ln(9 - 3x)$; (b) $x < 3$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-cube-line",
+          "prompt": "When $y^3$ is plotted against $x$, a straight line with gradient $-2$ passing through $(4, 19)$ is obtained. Find $y$ in terms of $x$.",
+          "hint": "Write the line with the real axes, use the point to find the intercept, then undo the cube.",
+          "options": [
+            {
+              "text": "$y = \\sqrt[3]{11 - 2x}$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\sqrt[3]{27 - 2x}$",
+              "correct": true
+            },
+            {
+              "text": "$y = (27 - 2x)^3$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\sqrt[3]{2x + 11}$",
+              "correct": false
+            }
+          ],
+          "explain": "The line is $y^3 = -2x + c$. At $(4, 19)$, $19 = -8 + c$, so $c = 27$ and $y = \\sqrt[3]{27 - 2x}$. Adding the $-8$ to $19$ instead of subtracting it gives $c = 11$. Cubing instead of taking the cube root gives $(27 - 2x)^3$. Using the gradient $2$ instead of $-2$ gives $c = 11$ and $\\sqrt[3]{2x + 11}$.",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, root(-2*x + 19 - (-2)*4, 3))"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-exists-range",
+          "prompt": "When $y^2$ is plotted against $x^2$, a straight line through $(1, 15)$ and $(3.2, 4)$ is obtained. For which values of $x$ does $y$ exist?",
+          "hint": "Find the equation of the line, then ask when a square can equal its right-hand side.",
+          "options": [
+            {
+              "text": "$x \\leqslant 2$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant -2 \\text{ or } x \\geqslant 2$",
+              "correct": false
+            },
+            {
+              "text": "$-4 \\leqslant x \\leqslant 4$",
+              "correct": false
+            },
+            {
+              "text": "$-2 \\leqslant x \\leqslant 2$",
+              "correct": true
+            }
+          ],
+          "explain": "$m = \\frac{4 - 15}{3.2 - 1} = -5$ and $c = 15 + 5 = 20$, so $y^2 = 20 - 5x^2$. A square can't be negative, so $20 - 5x^2 \\geqslant 0$, which gives $x^2 \\leqslant 4$ and $-2 \\leqslant x \\leqslant 2$. Writing only $x \\leqslant 2$ forgets that $x^2 \\leqslant 4$ also stops $x$ going below $-2$. Reversing the inequality gives $x \\leqslant -2$ or $x \\geqslant 2$; reading $x^2 \\leqslant 4$ as $-4 \\leqslant x \\leqslant 4$ skips the square root.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(15 - (4 - 15)/(3.2 - 1)*1 + (4 - 15)/(3.2 - 1)*x**2 >= 0, x, S.Reals)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ln-axis",
+          "prompt": "When $y^2$ is plotted against $\\ln x$, a straight line through $(2, 1)$ and $(5, 7)$ is obtained. Find the values of $x$ for which $y$ exists.",
+          "hint": "Write the line with the real axes. The first coordinate of each point is a value of $\\ln x$, not of $x$.",
+          "options": [
+            {
+              "text": "$x \\geqslant \\frac{3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\geqslant \\mathrm{e}^{-\\frac{3}{2}}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\geqslant \\mathrm{e}^{\\frac{3}{2}}$",
+              "correct": true
+            },
+            {
+              "text": "$x \\geqslant \\mathrm{e}^{\\frac{2}{3}}$",
+              "correct": false
+            }
+          ],
+          "explain": "The line is $y^2 = m\\ln x + c$, with $m = \\frac{7 - 1}{5 - 2} = 2$, and $1 = 2(2) + c$ gives $c = -3$. A square can't be negative, so $2\\ln x - 3 \\geqslant 0$, which gives $\\ln x \\geqslant \\frac{3}{2}$ and $x \\geqslant \\mathrm{e}^{\\frac{3}{2}}$. Stopping at $\\frac{3}{2}$ bounds $\\ln x$, not $x$. Moving the $-3$ across without changing its sign gives $\\mathrm{e}^{-\\frac{3}{2}}$, and dividing the wrong way gives $\\mathrm{e}^{\\frac{2}{3}}$.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((7 - 1)/(5 - 2)*log(x) + 1 - (7 - 1)/(5 - 2)*2 >= 0, x, Interval.open(0, oo))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "log-form",
+      "heading": "Logarithms make powers straight",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In $y = Ax^n$ and $y = Ab^x$ the unknown constants sit in a product and a power. Taking logarithms turns the product into a sum and brings the power down, by the [[laws-of-logarithms|laws of logarithms]] from {{lesson:6.2}}."
+        },
+        {
+          "type": "result",
+          "statement": "If $y = Ax^n$, with $A > 0$ and $x > 0$, then $\\lg y = n\\lg x + \\lg A$. Plotting $\\lg y$ against $\\lg x$ therefore gives a straight line: its gradient is $n$ and its intercept is $\\lg A$.",
+          "why": "$\\lg(Ax^n) = \\lg A + \\lg x^n = \\lg A + n\\lg x$."
+        },
+        {
+          "type": "result",
+          "statement": "If $y = Ab^x$, with $A > 0$ and $b > 0$, then $\\lg y = x\\lg b + \\lg A$. Plotting $\\lg y$ against $x$ therefore gives a straight line: its gradient is $\\lg b$ and its intercept is $\\lg A$.",
+          "why": "$\\lg(Ab^x) = \\lg A + \\lg b^x = \\lg A + x\\lg b$."
+        },
+        {
+          "type": "text",
+          "text": "Notice the difference. For $y = Ax^n$ both axes carry a logarithm. For $y = Ab^x$ only the vertical axis does, because $x$ is already the power."
+        },
+        {
+          "type": "text",
+          "text": "Natural logarithms work the same way: $y = Ab^x$ gives $\\ln y = x\\ln b + \\ln A$. Undo $\\lg$ with a power of $10$ and $\\ln$ with a power of $\\mathrm{e}$. For example, $\\lg A = 1.2$ gives $A = 10^{1.2}$, and $\\ln b = 0.4$ gives $b = \\mathrm{e}^{0.4}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-power-lg",
+          "question": "Variables $x$ and $y$ satisfy $y = Ax^n$, where $A$ and $n$ are constants. When $\\lg y$ is plotted against $\\lg x$, a straight line through $(1, 2.5)$ and $(3, 1.5)$ is obtained. Without a calculator, find $A$ and $n$.",
+          "steps": [
+            "Take $\\lg$ of both sides: $\\lg y = n\\lg x + \\lg A$. The gradient is $n$ and the intercept is $\\lg A$.",
+            "Gradient: $n = \\frac{1.5 - 2.5}{3 - 1} = \\frac{-1}{2} = -\\frac{1}{2}$.",
+            "Substitute $(1, 2.5)$: $2.5 = -\\frac{1}{2}(1) + \\lg A$, so $\\lg A = 3$.",
+            "Undo the $\\lg$: $A = 10^3 = 1000$. So $y = 1000x^{-\\frac{1}{2}}$.",
+            "Check with $(3, 1.5)$: $\\lg x = 3$ means $x = 1000$, and $y = 1000 \\times 1000^{-\\frac{1}{2}} = \\sqrt{1000} = 10^{1.5}$. So $\\lg y = 1.5$, which matches."
+          ],
+          "answer": "$A = 1000, \\; n = -\\frac{1}{2}$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'n': (1.5 - 2.5)/(3 - 1), 'A': 10**(2.5 - (1.5 - 2.5)/(3 - 1)*1)}"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Stopping at the logarithm. The intercept is $\\lg A$, not $A$: an intercept of $0.8$ means $A = 10^{0.8} \\approx 6.31$, not $A = 0.8$."
+        },
+        {
+          "type": "example",
+          "id": "ex-exponential-ln",
+          "question": "Variables $x$ and $y$ satisfy $y = Ab^x$, where $A$ and $b$ are constants. When $\\ln y$ is plotted against $x$, a straight line through $(2, 3.8)$ and $(6, 1.4)$ is obtained. Find $A$ and $b$, giving each to 3 significant figures.",
+          "steps": [
+            "Take $\\ln$ of both sides: $\\ln y = x\\ln b + \\ln A$. The gradient is $\\ln b$ and the intercept is $\\ln A$.",
+            "Gradient: $\\ln b = \\frac{1.4 - 3.8}{6 - 2} = \\frac{-2.4}{4} = -0.6$.",
+            "Substitute $(2, 3.8)$: $3.8 = 2(-0.6) + \\ln A$, so $\\ln A = 3.8 + 1.2 = 5$.",
+            "Exact values: $b = \\mathrm{e}^{-0.6}$ and $A = \\mathrm{e}^{5}$. Without a calculator, leave them in this form.",
+            "With a calculator: $A = \\mathrm{e}^{5} = 148.41\\ldots \\approx 148$ and $b = \\mathrm{e}^{-0.6} = 0.5488\\ldots \\approx 0.549$.",
+            "Sense check: the gradient is negative, so $b$ is between $0$ and $1$ and $y$ falls as $x$ increases."
+          ],
+          "answer": "$A \\approx 148, \\; b \\approx 0.549$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-exact-logs",
+          "prompt": "Variables $x$ and $y$ satisfy $y = Ax^n$. When $\\lg y$ is plotted against $\\lg x$, the straight line passes through $(\\lg 2, \\lg 40)$ and $(\\lg 4, \\lg 320)$. Find $A$ and $n$.",
+          "hint": "Combine each difference of logarithms into a single logarithm before you divide.",
+          "options": [
+            {
+              "text": "$A = 20, \\; n = 3$",
+              "correct": false
+            },
+            {
+              "text": "$A = 40, \\; n = 3$",
+              "correct": false
+            },
+            {
+              "text": "$A = 2.5, \\; n = 4$",
+              "correct": false
+            },
+            {
+              "text": "$A = 5, \\; n = 3$",
+              "correct": true
+            }
+          ],
+          "explain": "The gradient is $\\frac{\\lg 320 - \\lg 40}{\\lg 4 - \\lg 2} = \\frac{\\lg 8}{\\lg 2} = \\frac{3\\lg 2}{\\lg 2} = 3$. Then $\\lg 40 = 3\\lg 2 + \\lg A$, so $\\lg A = \\lg\\frac{40}{8} = \\lg 5$ and $A = 5$. Taking off $\\lg 2$ instead of $3\\lg 2$ gives $A = 20$. Dividing $\\frac{320}{40}$ by $\\frac{4}{2}$ gives the wrong $n = 4$. Taking $\\lg 40$, the first point's vertical coordinate, as the intercept gives $A = 40$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'n': (log(320, 10) - log(40, 10))/(log(4, 10) - log(2, 10)), 'A': 40/2**((log(320, 10) - log(40, 10))/(log(4, 10) - log(2, 10)))}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gradient-point",
+          "prompt": "Variables $x$ and $y$ satisfy $y = Ab^x$. When $\\lg y$ is plotted against $x$, the line has gradient $-0.12$ and passes through $(5, 1.64)$. Find $A$, giving your answer to 3 significant figures.",
+          "hint": "Write the line as $\\lg y = x\\lg b + \\lg A$ and use the point to find the intercept.",
+          "answer": {
+            "value": 174,
+            "tolerance": 0
+          },
+          "explain": "$1.64 = -0.12(5) + \\lg A$, so $\\lg A = 1.64 + 0.6 = 2.24$ and $A = 10^{2.24} = 173.7\\ldots \\approx 174$. Subtracting the $0.6$ instead gives $\\lg A = 1.04$ and $A \\approx 11.0$. Using $\\mathrm{e}^{2.24}$ gives $9.39$, the base for $\\ln$, not $\\lg$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10**(1.64 - (-0.12)*5)",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-data",
+      "heading": "Finding the constants from data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a data question you get a table of values and a relationship with unknown constants. You change the table, plot the new points and rule a line."
+        },
+        {
+          "type": "text",
+          "text": "1. Take logarithms of the relationship to choose the axes."
+        },
+        {
+          "type": "text",
+          "text": "2. Work out the new values with your calculator."
+        },
+        {
+          "type": "text",
+          "text": "3. Plot them and rule one straight line of best fit. Don't join the points with a curve or with separate segments."
+        },
+        {
+          "type": "text",
+          "text": "4. Find the gradient from two points on your line that are far apart. They need not be data points."
+        },
+        {
+          "type": "text",
+          "text": "5. Read the intercept where $X = 0$. If the grid doesn't show $X = 0$, substitute the gradient and a point on the line into $Y = mX + c$ instead."
+        },
+        {
+          "type": "text",
+          "text": "6. Convert back: a power of $10$ for $\\lg$, a power of $\\mathrm{e}$ for $\\ln$."
+        },
+        {
+          "type": "example",
+          "id": "ex-count-rate",
+          "question": "The count rate $R$ of a radioactive sample, $t$ days after a test begins, is thought to satisfy $R = Ab^t$, where $A$ and $b$ are constants. At $t = 1, 2, 3, 4, 5$ the measured values of $R$ are $56.0$, $39.2$, $27.4$, $19.2$ and $13.4$. (a) Plot $\\lg R$ against $t$ and rule a straight line. (b) Use your graph to estimate $A$ and $b$, giving each to 1 significant figure. (c) Estimate $t$ when $R = 20$, to 1 decimal place.",
+          "steps": [
+            "Take $\\lg$: $\\lg R = t\\lg b + \\lg A$. So plot $\\lg R$ against $t$: the gradient is $\\lg b$ and the intercept is $\\lg A$.",
+            "(a) With a calculator, the values of $\\lg R$ to 2 d.p. are $1.75$, $1.59$, $1.44$, $1.28$ and $1.13$. Plot the five points and rule one line through them.",
+            "(b) Two points on the line, far apart, are about $(1, 1.75)$ and $(5, 1.13)$. Gradient $= \\frac{1.13 - 1.75}{5 - 1} = -0.155$, so $b = 10^{-0.155} \\approx 0.70$, which is $0.7$ to 1 s.f.",
+            "The line meets the vertical axis at about $1.90$, so $\\lg A \\approx 1.90$ and $A = 10^{1.90} \\approx 79$, which is $80$ to 1 s.f.",
+            "(c) $\\lg 20 = 1.301$. Read across from $1.30$ on the vertical axis to the line, then down: $t \\approx 3.9$. The line's equation agrees: $t = \\frac{1.90 - 1.301}{0.155} \\approx 3.9$."
+          ],
+          "answer": "(a) points $(1, 1.75)$, $(2, 1.59)$, $(3, 1.44)$, $(4, 1.28)$, $(5, 1.13)$ on one ruled line; (b) $A \\approx 80, \\; b \\approx 0.7$; (c) $t \\approx 3.9$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "7-4-lg-r-against-t",
+          "alt": "Graph of lg R on the vertical axis, from 1.0 to 2.0, against t on the horizontal axis, from 0 to 5. Five plotted crosses, at (1, 1.75), (2, 1.59), (3, 1.44), (4, 1.28) and (5, 1.13), lie on a ruled straight line that slopes down and meets the vertical axis at about 1.90.",
+          "caption": "The gradient, about $-0.155$, is $\\lg b$. The intercept, about $1.90$, is $\\lg A$."
+        },
+        {
+          "type": "examTip",
+          "text": "“Plot” means mark each point accurately on the grid. Then rule one straight line of best fit, and take the gradient from two points on that line, as far apart as the grid allows."
+        },
+        {
+          "type": "check",
+          "id": "check-intercept-off-grid",
+          "prompt": "Variables $x$ and $y$ satisfy $y = Ax^n$. A graph of $\\lg y$ against $\\lg x$ is drawn for $0.4 \\leqslant \\lg x \\leqslant 1.2$ only. Its line passes through $(0.4, 2.55)$ and $(1.2, 1.75)$. Find $A$, giving your answer to 3 significant figures.",
+          "hint": "Find the gradient, then substitute one point into $\\lg y = n\\lg x + \\lg A$.",
+          "options": [
+            {
+              "text": "$A \\approx 355$",
+              "correct": false
+            },
+            {
+              "text": "$A \\approx 891$",
+              "correct": true
+            },
+            {
+              "text": "$A \\approx 141$",
+              "correct": false
+            },
+            {
+              "text": "$A \\approx 2.95$",
+              "correct": false
+            }
+          ],
+          "explain": "$n = \\frac{1.75 - 2.55}{1.2 - 0.4} = -1$. Then $2.55 = -1(0.4) + \\lg A$, so $\\lg A = 2.95$ and $A = 10^{2.95} \\approx 891$. Reading $2.55$ at the left edge as the intercept gives $10^{2.55} \\approx 355$, but that edge is at $\\lg x = 0.4$, not $0$. Subtracting the $0.4$ gives $141$. Stopping at $\\lg A = 2.95$ gives the logarithm, not $A$.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "10**(2.55 - (1.75 - 2.55)/(1.2 - 0.4)*0.4)",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-axes",
+      "heading": "Choosing the axes yourself",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes no logarithm is needed and you choose $Y$ and $X$ yourself. Rearrange the relationship into $Y = mX + c$ so that:"
+        },
+        {
+          "type": "text",
+          "text": "1. $Y$ and $X$ contain only $x$ and $y$, never the unknown constants."
+        },
+        {
+          "type": "text",
+          "text": "2. One constant multiplies $X$ (the gradient) and the other stands alone (the intercept)."
+        },
+        {
+          "type": "example",
+          "id": "ex-y-over-x",
+          "question": "Variables $x$ and $y$, with $x \\neq 0$, satisfy $y = Ax^2 + Bx$, where $A$ and $B$ are constants. (a) Show that plotting $\\frac{y}{x}$ against $x$ gives a straight line, and state its gradient and intercept. (b) The line passes through $(1, 7)$ and $(4, -2)$. Find $A$ and $B$. (c) Find $y$ when $x = 2$.",
+          "steps": [
+            "(a) Divide every term by $x$, which is allowed because $x \\neq 0$: $\\frac{y}{x} = Ax + B$.",
+            "This is $Y = mX + c$ with $Y = \\frac{y}{x}$ and $X = x$. So plotting $\\frac{y}{x}$ against $x$ gives a line whose gradient is $A$ and whose intercept is $B$.",
+            "(b) Gradient: $A = \\frac{-2 - 7}{4 - 1} = -3$. Substitute $(1, 7)$: $7 = -3(1) + B$, so $B = 10$.",
+            "(c) Now $y = -3x^2 + 10x$, so at $x = 2$, $y = -12 + 20 = 8$.",
+            "Check part (b) in the original: at $x = 4$, $y = -48 + 40 = -8$, and $\\frac{y}{x} = \\frac{-8}{4} = -2$, which matches."
+          ],
+          "answer": "(a) $\\frac{y}{x} = Ax + B$: gradient $A$, intercept $B$; (b) $A = -3, \\; B = 10$; (c) $y = 8$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-choose-y",
+          "prompt": "Variables $x$ and $y$ satisfy $y = \\frac{A}{x} + Bx$, where $A$ and $B$ are constants and $x \\neq 0$. A straight line is obtained when a quantity $Y$ is plotted against $x^2$. Which quantity is $Y$?",
+          "hint": "Multiply or divide the relationship by a power of $x$ until the right-hand side is a constant plus a constant times $x^2$.",
+          "options": [
+            {
+              "text": "$\\frac{y}{x}$",
+              "correct": false
+            },
+            {
+              "text": "$y$",
+              "correct": false
+            },
+            {
+              "text": "$xy$",
+              "correct": true
+            },
+            {
+              "text": "$x^2y$",
+              "correct": false
+            }
+          ],
+          "explain": "Multiply by $x$: $xy = A + Bx^2$, a straight line against $x^2$ with gradient $B$ and intercept $A$. Dividing by $x$ instead gives $\\frac{y}{x} = \\frac{A}{x^2} + B$, which is straight against $\\frac{1}{x^2}$, not $x^2$."
+        },
+        {
+          "type": "check",
+          "id": "check-root-axes",
+          "prompt": "Variables $x > 0$ and $y$ satisfy $y = A\\sqrt{x} + \\frac{B}{\\sqrt{x}}$. When $y\\sqrt{x}$ is plotted against $x$, a straight line through $(1, 5)$ and $(4, 11)$ is obtained. Find $y$ when $x = 9$, as an exact value.",
+          "hint": "Multiply the relationship by $\\sqrt{x}$ to see which constant is the gradient and which is the intercept.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "$y\\sqrt{x} = Ax + B$, so $A = \\frac{11 - 5}{4 - 1} = 2$ and $B = 5 - 2 = 3$. At $x = 9$, $3y = 2(9) + 3 = 21$, so $y = 7$. Stopping at $21$ gives the value of $y\\sqrt{x}$, not $y$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((11 - 5)/(4 - 1)*9 + 5 - (11 - 5)/(4 - 1)*1)/sqrt(9)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Straight-line form is $Y = mX + c$, where $Y$ (vertical axis) and $X$ (horizontal axis) are expressions in $x$ and $y$. A point on the graph gives values of $X$ and $Y$, such as $(x^3, y^2)$. The gradient is $m = \\frac{Y_2 - Y_1}{X_2 - X_1}$, and $c$ is the value of $Y$ where $X = 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $y = Ax^n$ with $A > 0$ and $x > 0$: $\\lg y = n\\lg x + \\lg A$. Plot $\\lg y$ against $\\lg x$: the gradient is $n$ and the intercept is $\\lg A$, so $A = 10^{\\text{intercept}}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $y = Ab^x$ with $A > 0$ and $b > 0$: $\\lg y = x\\lg b + \\lg A$. Plot $\\lg y$ against $x$: the gradient is $\\lg b$ and the intercept is $\\lg A$, so $b = 10^{\\text{gradient}}$ and $A = 10^{\\text{intercept}}$. With $\\ln$ instead of $\\lg$, use powers of $\\mathrm{e}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "From a line back to $y$: write $Y = mX + c$ with the real axes, find $m$ and $c$, then make $y$ the subject. A logarithm needs a positive input and a square root a non-negative one, and this limits the values of $x$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If the graph doesn't show $X = 0$, find the intercept $c$ by substituting the gradient $m$ and one point $(X, Y)$ on the line into $Y = mX + c$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving one value of $x$ from $x^2 = 9$. When the horizontal axis is $x^2$ and the question asks for $x$, both $x = 3$ and $x = -3$ fit, unless the question restricts $x$ (for example $x > 0$).",
+    "Taking the gradient from the original values instead of the plotted ones. For $\\ln y$ against $x$ through $(1, \\ln 6)$ and $(3, \\ln 54)$, the gradient is $\\frac{\\ln 54 - \\ln 6}{2} = \\ln 3$, not $\\frac{54 - 6}{2} = 24$.",
+    "For $y = Ab^x$, calling the gradient $b$. The gradient is $\\lg b$ (or $\\ln b$), so $b = 10^{\\text{gradient}}$ (or $\\mathrm{e}^{\\text{gradient}}$). For $y = Ax^n$ the gradient is $n$ itself.",
+    "Stopping at $\\mathrm{e}^{y} = \\ldots$ or $y^3 = \\ldots$ when the question asks for $y$. Undo the exponential or the power so that $y$ stands alone.",
+    "Giving half the range. From $16 - x^2 > 0$ you get $x^2 < 16$, so $-4 < x < 4$, not $x < 4$ or $x < \\pm 4$."
+  ],
+  "examTips": [
+    "“Show that” questions here print the target form, such as $y = Ab^x$ with integer $A$ and $b$. Write the line with the real axes, then every logarithm step to that form: the answer is given, so the marks are for the working.",
+    "When asked for $y$ “in terms of $x$”, your last line must start $y = \\ldots$, with no $\\lg y$, $\\ln y$ or $\\mathrm{e}^{y}$ left.",
+    "Without a calculator, leave values such as $A = \\mathrm{e}^{5}$ exact. With one, give 3 significant figures unless the question asks for another accuracy; some data questions ask for 1 significant figure."
+  ],
+  "readingMinutes": 24
+}

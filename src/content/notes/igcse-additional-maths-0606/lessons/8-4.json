@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "8.4",
+  "slug": "intersections-of-two-circles",
+  "title": "Intersections of two circles",
+  "level": "0606",
+  "topic": 8,
+  "summary": "Two circles can cross at two points, touch at one, or miss each other. Subtracting their equations gives a straight line, the [[common-chord|common chord]], which turns finding the meeting points into a line-and-circle problem. Comparing the distance between the centres with the radii tells you which case you have.",
+  "goals": [
+    {
+      "text": "Find the points where two circles meet by subtracting their equations and solving with one circle.",
+      "bullets": [
+        "8.4-s1",
+        "8.4-n1"
+      ]
+    },
+    {
+      "text": "Find the equation and length of a common chord, and a circle from its common chord with another circle.",
+      "bullets": [
+        "8.4-s1",
+        "8.4-n1"
+      ]
+    },
+    {
+      "text": "Decide whether two circles cross, touch or do not meet by comparing the distance between their centres with the sum and difference of the radii.",
+      "bullets": [
+        "8.4-n1"
+      ]
+    },
+    {
+      "text": "Find where two [[touching-circles|touching circles]] meet, and an unknown constant that makes two circles touch.",
+      "bullets": [
+        "8.4-s1",
+        "8.4-n1"
+      ]
+    },
+    {
+      "text": "Find angles, [[chord|chord]] lengths and arc lengths in a diagram of two overlapping circles.",
+      "bullets": [
+        "8.4-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "5.1",
+    "7.3",
+    "8.1",
+    "8.2",
+    "8.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "intersection of two circles",
+    "common chord of two circles",
+    "do two circles touch",
+    "circles touching internally",
+    "points where two circles meet",
+    "distance between centres and radii"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-radius",
+      "prompt": "Find the radius of the circle $x^2 + y^2 + 6x - 4y - 12 = 0$, as an exact integer.",
+      "hint": "Complete the square in $x$ and in $y$, or use $r^2 = g^2 + f^2 - c$.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "sqrt((6/2)**2 + (-4/2)**2 - (-12))",
+        "dp": 0
+      },
+      "explain": "$(x + 3)^2 + (y - 2)^2 = 9 + 4 + 12 = 25$, so the centre is $(-3, 2)$ and $r = 5$. Taking $-12$ to the other side with the wrong sign gives $r^2 = 1$. Revise it in {{lesson:8.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-distance",
+      "prompt": "Find the distance between the points $(-2, 5)$ and $(4, -3)$, as an exact integer.",
+      "hint": "Square the change in $x$ and the change in $y$, add, then take the square root.",
+      "answer": {
+        "value": 10,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "sqrt((4 - (-2))**2 + (-3 - 5)**2)",
+        "dp": 0
+      },
+      "explain": "The changes are $6$ and $-8$, so the distance is $\\sqrt{36 + 64} = 10$. Adding the coordinates instead of subtracting gives $\\sqrt{2^2 + 2^2} = \\sqrt{8}$. Revise it in {{lesson:7.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-line-circle",
+      "prompt": "Find the points where the line $y = x + 1$ meets the circle $x^2 + y^2 = 13$.",
+      "hint": "Substitute the line into the circle and solve the quadratic in $x$.",
+      "options": [
+        {
+          "text": "$(-2, -1) \\text{ and } (3, 4)$",
+          "correct": false
+        },
+        {
+          "text": "$(-3, -2) \\text{ and } (2, 3)$",
+          "correct": true
+        },
+        {
+          "text": "$(-2, -3) \\text{ and } (3, 2)$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "solutions",
+        "truth": "solve([Eq(y, x + 1), Eq(x**2 + y**2, 13)], [x, y], dict=True)"
+      },
+      "explain": "$x^2 + (x + 1)^2 = 13$ gives $2x^2 + 2x - 12 = 0$, so $(x + 3)(x - 2) = 0$. Then $x = -3$ gives $y = -2$ and $x = 2$ gives $y = 3$. Reading the roots as $x = 3$ and $x = -2$ gives the first option; swapping $x$ and $y$ gives the last. Revise it in {{lesson:8.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "meeting-points",
+      "heading": "Where two circles meet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A point where two circles meet lies on both circles, so it satisfies both equations. Finding it means solving the two equations as [[simultaneous-equations|simultaneous equations]] ({{lesson:5.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Both equations contain $x^2$ and $y^2$, so substituting one into the other straight away is messy. There is a better first move."
+        },
+        {
+          "type": "result",
+          "statement": "Write two circles with different centres as $x^2 + y^2 + 2g_1x + 2f_1y + c_1 = 0$ and $x^2 + y^2 + 2g_2x + 2f_2y + c_2 = 0$. Every point where they meet lies on the straight line $2(g_1 - g_2)x + 2(f_1 - f_2)y + (c_1 - c_2) = 0$, found by subtracting one equation from the other.",
+          "why": "A meeting point makes both left-hand sides $0$, so it makes their difference $0$. The $x^2$ and $y^2$ cancel, and different centres mean $g_1 \\neq g_2$ or $f_1 \\neq f_2$, so what is left is a straight line."
+        },
+        {
+          "type": "text",
+          "text": "1. Write each equation in the form $x^2 + y^2 + 2gx + 2fy + c = 0$: expand any brackets, and divide through if $x^2$ and $y^2$ have a coefficient other than $1$."
+        },
+        {
+          "type": "text",
+          "text": "2. Subtract one equation from the other to get a linear equation."
+        },
+        {
+          "type": "text",
+          "text": "3. Make $x$ or $y$ the subject, substitute into either circle and solve the quadratic, as for a line and a circle ({{lesson:8.2}})."
+        },
+        {
+          "type": "text",
+          "text": "4. Put each root back into the linear equation to get the other coordinate."
+        },
+        {
+          "type": "figure",
+          "id": "8-4-common-chord",
+          "alt": "Coordinate axes with two crossing circles. The circle x squared plus y squared plus 2x minus 19 equals 0 has centre minus 1, 0. The circle x squared plus y squared minus 8x minus 10y plus 31 equals 0 has centre 4, 5. They meet at 1, 4 and 3, 2. The segment joining these two points is drawn thick, on the dashed line x plus y equals 5. A dotted line joins the two centres.",
+          "caption": "Subtracting the equations gives $x + y = 5$, the line through both meeting points."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-circles-meet",
+          "question": "Find the coordinates of the points where the circles $x^2 + y^2 + 2x - 19 = 0$ and $x^2 + y^2 - 8x - 10y + 31 = 0$ meet.",
+          "steps": [
+            "Both equations start $x^2 + y^2$, so subtract the second from the first: $(2x + 8x) + (0 + 10y) + (-19 - 31) = 0$.",
+            "That is $10x + 10y - 50 = 0$, so $x + y = 5$ and $y = 5 - x$.",
+            "Substitute into the first circle: $x^2 + (5 - x)^2 + 2x - 19 = 0$.",
+            "Expand: $x^2 + 25 - 10x + x^2 + 2x - 19 = 0$, so $2x^2 - 8x + 6 = 0$. Divide by $2$: $x^2 - 4x + 3 = 0$, so $(x - 1)(x - 3) = 0$.",
+            "Use $y = 5 - x$: $x = 1$ gives $y = 4$, and $x = 3$ gives $y = 2$.",
+            "Check both points in the second circle: $1 + 16 - 8 - 40 + 31 = 0$ and $9 + 4 - 24 - 20 + 31 = 0$."
+          ],
+          "answer": "$(1, 4) \\text{ and } (3, 2)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(x**2 + y**2 + 2*x - 19, 0), Eq(x**2 + y**2 - 8*x - 10*y + 31, 0)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Stopping at the $x$-values. Each meeting point needs both coordinates, so put every root back into the linear equation."
+        },
+        {
+          "type": "check",
+          "id": "check-meeting-points",
+          "prompt": "Find the points where the circles $(x - 4)^2 + (y + 1)^2 = 10$ and $x^2 + y^2 - 2x - 10y + 1 = 0$ meet.",
+          "hint": "Expand the bracket form first, so both equations start $x^2 + y^2$. Then subtract.",
+          "options": [
+            {
+              "text": "$(0, 1) \\text{ and } (2, 5)$",
+              "correct": false
+            },
+            {
+              "text": "$(1, 0) \\text{ and } (5, 2)$",
+              "correct": true
+            },
+            {
+              "text": "$\\left(\\frac{11}{5}, \\frac{8}{5}\\right) \\text{ and } (3, 2)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq((x - 4)**2 + (y + 1)**2, 10), Eq(x**2 + y**2 - 2*x - 10*y + 1, 0)], [x, y], dict=True)"
+          },
+          "explain": "Expanding gives $x^2 + y^2 - 8x + 2y + 7 = 0$. Subtracting the other circle leaves $-6x + 12y + 6 = 0$, so $x = 2y + 1$. Substituting gives $5y^2 - 10y = 0$, so $y = 0$ or $y = 2$: the points $(1, 0)$ and $(5, 2)$. A sign slip, $x = 2y - 1$, put into the bracket form leads to the third option; the first swaps $x$ and $y$."
+        }
+      ]
+    },
+    {
+      "id": "common-chord",
+      "heading": "The common chord",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The line you get by subtracting passes through both meeting points. So when two circles cross, it is the line of the chord they share."
+        },
+        {
+          "type": "definition",
+          "term": "common chord",
+          "statement": "When two circles meet at two points, their common chord is the line segment joining those points. With both equations written so that $x^2$ and $y^2$ have coefficient $1$, subtracting one from the other gives the equation of the line it lies on.",
+          "plain": "It is the one chord that belongs to both circles."
+        },
+        {
+          "type": "result",
+          "statement": "The line through the centres of two crossing circles is the [[perpendicular-bisector|perpendicular bisector]] of their common chord.",
+          "why": "Each centre is one radius from both ends of the chord. The points the same distance from both ends of a segment make up its perpendicular bisector ({{lesson:7.3}})."
+        },
+        {
+          "type": "text",
+          "text": "This gives a neat route to the chord's length. The line of centres meets the chord at its midpoint $M$. In the right-angled triangle made by a centre, $M$ and one end of the chord, $(\\text{half the chord})^2 = r^2 - (\\text{distance from the centre to } M)^2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-chord-length",
+          "question": "Circles $C_1$ and $C_2$ have equations $x^2 + y^2 - 8x - 2y + 1 = 0$ and $x^2 + y^2 + 10x - 8y - 5 = 0$. (a) Show that their common chord lies on the line $y = 3x - 1$. (b) Find the exact length of the common chord.",
+          "steps": [
+            "(a) Subtract $C_1$ from $C_2$: $(10x + 8x) + (-8y + 2y) + (-5 - 1) = 0$, so $18x - 6y - 6 = 0$.",
+            "Divide by $6$: $3x - y - 1 = 0$, so $y = 3x - 1$, as required.",
+            "(b) $C_1$ has centre $(4, 1)$ and $r_1^2 = 16 + 1 - 1 = 16$. $C_2$ has centre $(-5, 4)$.",
+            "The line of centres has gradient $\\frac{4 - 1}{-5 - 4} = -\\frac{1}{3}$, at right angles to the chord's gradient $3$. Its equation is $y - 1 = -\\frac{1}{3}(x - 4)$, or $x + 3y = 7$.",
+            "It meets the chord at the midpoint $M$: $x + 3(3x - 1) = 7$, so $10x = 10$. So $x = 1$, $y = 2$ and $M = (1, 2)$.",
+            "From $(4, 1)$ to $M$: $(4 - 1)^2 + (1 - 2)^2 = 10$. So half the chord is $\\sqrt{16 - 10} = \\sqrt{6}$.",
+            "The chord has length $2\\sqrt{6}$. Solving the quadratic instead gives $x = 1 \\pm \\frac{\\sqrt{15}}{5}$: the same length, with harder surds."
+          ],
+          "answer": "Common chord $y = 3x - 1$; length $2\\sqrt{6}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Subtracting when the squared terms don't match. If one circle is written $2x^2 + 2y^2 + \\ldots = 0$, divide it by $2$ first, or the $x^2$ and $y^2$ won't cancel."
+        },
+        {
+          "type": "check",
+          "id": "check-chord-scaled",
+          "prompt": "Find the equation of the common chord of the circles $x^2 + y^2 + 4x - 6y - 3 = 0$ and $2x^2 + 2y^2 - 4x - 4y - 22 = 0$.",
+          "hint": "Make the $x^2$ and $y^2$ coefficients the same in both equations before you subtract.",
+          "options": [
+            {
+              "text": "$6x - 4y + 19 = 0$",
+              "correct": false
+            },
+            {
+              "text": "$x - 2y + 4 = 0$",
+              "correct": false
+            },
+            {
+              "text": "$3x - 2y + 4 = 0$",
+              "correct": true
+            },
+            {
+              "text": "$8x - 2y + 19 = 0$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(expand((x**2 + y**2 + 4*x - 6*y - 3) - (2*x**2 + 2*y**2 - 4*x - 4*y - 22)/2), 0)"
+          },
+          "explain": "Divide the second equation by $2$: $x^2 + y^2 - 2x - 2y - 11 = 0$. Subtracting it from the first gives $6x - 4y + 8 = 0$, which is $3x - 2y + 4 = 0$. Halving every term except the constant gives $6x - 4y + 19 = 0$; halving only $2x^2 + 2y^2$ gives $8x - 2y + 19 = 0$; writing $4x - 2x$ instead of $4x + 2x$ gives $x - 2y + 4 = 0$."
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives the common chord and asks for the second circle. Its centre lies on the line through the first centre at right angles to the chord. The ends of the chord lie on both circles, so either end gives the radius."
+        },
+        {
+          "type": "check",
+          "id": "check-centre-on-axis",
+          "prompt": "Circle $C_1$ has equation $(x - 2)^2 + (y - 3)^2 = 25$. Circle $C_2$ has its centre on the $y$-axis, and the common chord of $C_1$ and $C_2$ lies on the line $2x + y = 12$. Find the equation of $C_2$.",
+          "hint": "Find the line through the centre of $C_1$ that is perpendicular to the chord. Then find an end of the chord to get the radius.",
+          "options": [
+            {
+              "text": "$x^2 + (y - 7)^2 = 85$",
+              "correct": false
+            },
+            {
+              "text": "$x^2 + (y - 2)^2 = 25$",
+              "correct": false
+            },
+            {
+              "text": "$x^2 + (y - 4)^2 = 52$",
+              "correct": false
+            },
+            {
+              "text": "$x^2 + (y - 2)^2 = 40$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(expand((x - 2)**2 + (y - 3)**2 - 25 + solve(Eq(diff(expand((x - 2)**2 + (y - 3)**2 - 25 + k*(2*x + y - 12)), x).subs(x, 0), 0), k)[0]*(2*x + y - 12)), 0)"
+          },
+          "explain": "The chord has gradient $-2$, so the line of centres has gradient $\\frac{1}{2}$: $y - 3 = \\frac{1}{2}(x - 2)$ meets the $y$-axis at $(0, 2)$. Solving $2x + y = 12$ with $C_1$ gives the ends $(2, 8)$ and $(6, 0)$, so $r^2 = 6^2 + 2^2 = 40$. Using $-\\frac{1}{2}$ gives centre $(0, 4)$ and $r^2 = 52$; using $-2$ gives $(0, 7)$; keeping $C_1$'s $r^2 = 25$ gives the second option."
+        }
+      ]
+    },
+    {
+      "id": "touch-or-miss",
+      "heading": "Do they cross, touch or miss?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Slide two coins towards each other. They are apart, then they touch, then they overlap. If one coin is much smaller, it can end up touching the big one from the inside, then sitting inside it. Only the distance between the centres and the two radii decide which."
+        },
+        {
+          "type": "figure",
+          "id": "8-4-five-cases",
+          "alt": "Five pairs of circles with radii r1 and r2, r1 the larger, and the distance d between the centres shown dashed. (a) d greater than r1 plus r2: the circles are apart and do not meet. (b) d equals r1 plus r2: they touch at one point, each outside the other. (c) r1 minus r2 less than d less than r1 plus r2: they cross at two points, joined by the common chord. (d) d equals r1 minus r2: the small circle touches the large one from the inside at one point. (e) d less than r1 minus r2: the small circle lies inside the large one and they do not meet.",
+          "caption": "From apart (a) to one inside the other (e), as the centres move closer."
+        },
+        {
+          "type": "result",
+          "statement": "Let two circles have radii $r_1 \\geqslant r_2$ and centres a distance $d > 0$ apart. They cross at two points if $r_1 - r_2 < d < r_1 + r_2$. They [[touching-circles|touch]] externally if $d = r_1 + r_2$, and internally if $d = r_1 - r_2$. They do not meet if $d > r_1 + r_2$ (each outside the other) or $d < r_1 - r_2$ (the smaller inside the larger).",
+          "why": "Two points need each circle to reach past the other's edge: the centres must be closer than $r_1 + r_2$, but far enough apart that the small circle pokes out of the large one. At either boundary value the circles meet at just one point, on the line through the centres."
+        },
+        {
+          "type": "text",
+          "text": "On P1, avoid square roots: compare $d^2$ with $(r_1 + r_2)^2$ and $(r_1 - r_2)^2$. None of $d$, $r_1 + r_2$ and $r_1 - r_2$ is negative, so squaring keeps their order. Circles with the same centre ($d = 0$) never meet unless they are the same circle."
+        },
+        {
+          "type": "example",
+          "id": "ex-one-inside",
+          "question": "Determine whether the circles $x^2 + y^2 - 6x + 2y - 26 = 0$ and $x^2 + y^2 - 8x - 2y + 13 = 0$ meet at two points, touch, or do not meet.",
+          "steps": [
+            "First circle: centre $(3, -1)$ and $r_1^2 = 9 + 1 + 26 = 36$, so $r_1 = 6$.",
+            "Second circle: centre $(4, 1)$ and $r_2^2 = 16 + 1 - 13 = 4$, so $r_2 = 2$.",
+            "Distance between the centres: $d^2 = (4 - 3)^2 + (1 + 1)^2 = 5$, so $d = \\sqrt{5}$.",
+            "Compare: $r_1 + r_2 = 8$ and $r_1 - r_2 = 4$. Here $d^2 = 5 < 16 = (r_1 - r_2)^2$.",
+            "So $d < r_1 - r_2$: the small circle lies inside the large one and they do not meet. Checking only $d < r_1 + r_2$ would wrongly suggest that they cross."
+          ],
+          "answer": "$d = \\sqrt{5}$ and $r_1 - r_2 = 4$, so $d < r_1 - r_2$: the circles do not meet, and the second lies inside the first",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Testing only $d < r_1 + r_2$ and concluding that the circles cross. The smaller circle may sit inside the larger, so compare $d$ with $r_1 - r_2$ as well."
+        },
+        {
+          "type": "text",
+          "text": "When two circles touch, the [[point-of-contact|point of contact]] lies on the line through the centres. From the centre of the larger circle, go a distance $r_1$ towards the other centre. With the larger circle's centre $(a_1, b_1)$ and the other centre $(a_2, b_2)$, that point is $\\left(a_1 + \\frac{r_1}{d}(a_2 - a_1),\\ b_1 + \\frac{r_1}{d}(b_2 - b_1)\\right)$. This works for touching externally and internally."
+        },
+        {
+          "type": "example",
+          "id": "ex-touch-inside",
+          "question": "Show that the circles $x^2 + y^2 - 2y - 48 = 0$ and $x^2 + y^2 - 6x - 10y + 30 = 0$ touch, and find the coordinates of the point where they touch.",
+          "steps": [
+            "Centres and radii: $(0, 1)$ with $r_1^2 = 1 + 48 = 49$, so $r_1 = 7$; and $(3, 5)$ with $r_2^2 = 9 + 25 - 30 = 4$, so $r_2 = 2$.",
+            "$d^2 = (3 - 0)^2 + (5 - 1)^2 = 25$, so $d = 5$.",
+            "$r_1 - r_2 = 7 - 2 = 5 = d$, so the circles touch internally: the small circle sits inside the large one and meets it once.",
+            "The point of contact is $7$ units from $(0, 1)$ towards $(3, 5)$. The step from $(0, 1)$ to $(3, 5)$ is $5$ units long, so go $\\frac{7}{5}$ of it: $\\left(0 + \\frac{7}{5} \\times 3,\\ 1 + \\frac{7}{5} \\times 4\\right) = \\left(\\frac{21}{5}, \\frac{33}{5}\\right)$.",
+            "Check by algebra: subtracting gives $6x + 8y - 78 = 0$, so $y = \\frac{39 - 3x}{4}$. Substituting into the first circle and multiplying by $16$ gives $25x^2 - 210x + 441 = 0$, which is $(5x - 21)^2 = 0$: one repeated root, $x = \\frac{21}{5}$.",
+            "Here the line $3x + 4y = 39$ from subtracting is the common [[tangent-to-a-circle|tangent]] at the point of contact ({{lesson:8.3}})."
+          ],
+          "answer": "$d = 5$ and $r_1 - r_2 = 5$, so the circles touch internally at $\\left(\\frac{21}{5}, \\frac{33}{5}\\right)$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-touch-or-cross",
+          "prompt": "How do the circles $x^2 + y^2 + 4x - 2y - 4 = 0$ and $x^2 + y^2 - 4x - 8y + 16 = 0$ meet?",
+          "hint": "Find both centres and radii. Then compare the distance between the centres with the sum and the difference of the radii.",
+          "options": [
+            {
+              "text": "Two points: they cross",
+              "correct": false
+            },
+            {
+              "text": "One point: they touch externally",
+              "correct": true
+            },
+            {
+              "text": "One point: they touch internally",
+              "correct": false
+            },
+            {
+              "text": "No points: they are apart",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "One point: they touch externally"
+          },
+          "explain": "The centres are $(-2, 1)$ and $(2, 4)$, with radii $3$ and $2$. Then $d^2 = 16 + 9 = 25$, so $d = 5 = 3 + 2$: they touch externally. Comparing $d^2 = 25$ with $3^2 + 2^2 = 13$ instead of $(3 + 2)^2 = 25$ wrongly suggests they are apart."
+        },
+        {
+          "type": "text",
+          "text": "The reverse question puts an unknown constant in one circle and says the circles touch. Write $d$ in terms of the constant, then solve $d = r_1 + r_2$ and $d = r_1 - r_2$. Either can give the answer, so try both and keep only the values the question allows."
+        },
+        {
+          "type": "example",
+          "id": "ex-touch-k",
+          "question": "Circle $C_1$ has equation $(x - 1)^2 + (y - 2)^2 = 9$. Circle $C_2$ has equation $x^2 + y^2 - 2kx - 12y + k^2 + 32 = 0$, where $k$ is a constant. The circles touch. (a) Find the possible values of $k$. (b) For the positive value of $k$, find the coordinates of the point where the circles touch.",
+          "steps": [
+            "$C_1$ has centre $(1, 2)$ and $r_1 = 3$. $C_2$ has centre $(k, 6)$ and $r_2^2 = k^2 + 36 - (k^2 + 32) = 4$, so $r_2 = 2$ whatever $k$ is.",
+            "$d^2 = (k - 1)^2 + (6 - 2)^2 = (k - 1)^2 + 16$.",
+            "(a) Touching externally: $d = 3 + 2 = 5$, so $(k - 1)^2 + 16 = 25$. Then $(k - 1)^2 = 9$, $k - 1 = \\pm 3$, and $k = -2$ or $k = 4$.",
+            "Touching internally: $d = 3 - 2 = 1$, so $(k - 1)^2 = 1 - 16 = -15$. No real $k$ works: the centres are $4$ apart vertically, so $d \\geqslant 4$.",
+            "(b) With $k = 4$ the centres are $(1, 2)$ and $(4, 6)$, and $d = 5$. Go $\\frac{r_1}{d} = \\frac{3}{5}$ of the way from $(1, 2)$: $\\left(1 + \\frac{3}{5} \\times 3,\\ 2 + \\frac{3}{5} \\times 4\\right) = \\left(\\frac{14}{5}, \\frac{22}{5}\\right)$."
+          ],
+          "answer": "$k = -2 \\text{ or } k = 4$; point of contact $\\left(\\frac{14}{5}, \\frac{22}{5}\\right)$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-inside-k",
+          "prompt": "Circle $C_1$ has equation $(x + 2)^2 + (y - 4)^2 = 169$. Circle $C_2$ has equation $(x - k)^2 + (y + 2)^2 = 9$, where $k > 0$. $C_2$ lies inside $C_1$ and touches it. Find $k$, as an exact integer.",
+          "hint": "Write the distance between the centres in terms of $k$. Decide which combination of the radii it must equal.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq((k + 2)**2 + (-2 - 4)**2, (sqrt(169) - sqrt(9))**2), k, Interval.open(0, oo)).args[0]",
+            "dp": 0
+          },
+          "explain": "The radii are $13$ and $3$, and the centres are $(-2, 4)$ and $(k, -2)$. Touching from the inside needs $d = 13 - 3 = 10$: $(k + 2)^2 + 36 = 100$, so $k + 2 = \\pm 8$ and $k = 6$, as $k > 0$. Using $d = 13 + 3 = 16$ gives $(k + 2)^2 = 220$ and $k \\approx 12.8$, where $C_2$ would sit outside $C_1$."
+        }
+      ]
+    },
+    {
+      "id": "diagrams",
+      "heading": "Two circles in a diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some questions draw two overlapping circles with lengths but no coordinates. Join each centre to both meeting points $P$ and $Q$. The line of centres $AB$ is a line of symmetry: it halves the angles at $A$ and at $B$, and it is the perpendicular bisector of $PQ$."
+        },
+        {
+          "type": "text",
+          "text": "Triangle $PAB$ has three known sides: the two radii and $AB$. The cosine rule gives the angle at each centre. Double it for the angle that the common chord makes at that centre, then use arc length $s = r\\theta$ with $\\theta$ in radians ({{lesson:9.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "8-4-lens",
+          "alt": "Two overlapping circles. The circle with centre A has radius 5 centimetres; the circle with centre B has radius 7 centimetres; AB is 8 centimetres. They meet at P above AB and Q below it. Radii AP, AQ, BP and BQ are drawn, and the common chord PQ is dashed. The region inside both circles is shaded.",
+          "caption": "The shaded region is bounded by one arc of each circle."
+        },
+        {
+          "type": "example",
+          "id": "ex-overlap",
+          "question": "Two circles, centres $A$ and $B$, have radii $5\\text{ cm}$ and $7\\text{ cm}$, and $AB = 8\\text{ cm}$. They meet at $P$ and $Q$, and the shaded region lies inside both circles. (a) Show that angle $PAQ = \\frac{2\\pi}{3}$ radians. (b) Find the exact length of $PQ$. (c) Find the perimeter of the shaded region, to 3 significant figures.",
+          "steps": [
+            "(a) Cosine rule in triangle $PAB$: $\\cos(\\angle PAB) = \\frac{5^2 + 8^2 - 7^2}{2 \\times 5 \\times 8} = \\frac{40}{80} = \\frac{1}{2}$, so $\\angle PAB = \\frac{\\pi}{3}$.",
+            "$AB$ is a line of symmetry, so $\\angle PAQ = 2 \\times \\frac{\\pi}{3} = \\frac{2\\pi}{3}$, as required.",
+            "(b) $AB$ meets $PQ$ at right angles at its midpoint. In that right-angled triangle the hypotenuse is $AP = 5$, so half of $PQ$ is $5\\sin\\frac{\\pi}{3} = \\frac{5\\sqrt{3}}{2}$. So $PQ = 5\\sqrt{3}$.",
+            "(c) The angle at $B$: $\\cos(\\angle PBA) = \\frac{7^2 + 8^2 - 5^2}{2 \\times 7 \\times 8} = \\frac{88}{112} = \\frac{11}{14}$. Set your calculator to radians: $\\angle PBA = 0.66694\\ldots$, so $\\angle PBQ = 1.33389\\ldots$.",
+            "The shaded region is bounded by the arc of the $5\\text{ cm}$ circle with angle $\\frac{2\\pi}{3}$, and the arc of the $7\\text{ cm}$ circle with angle $1.33389\\ldots$.",
+            "Perimeter $= 5 \\times \\frac{2\\pi}{3} + 7 \\times 1.33389\\ldots = 10.4719\\ldots + 9.3372\\ldots = 19.809\\ldots$. Round only at the end."
+          ],
+          "answer": "$\\angle PAQ = \\frac{2\\pi}{3}$; $PQ = 5\\sqrt{3}\\text{ cm}$; perimeter $\\approx 19.8\\text{ cm}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-arc-inside",
+          "prompt": "Circles with centres $A$ and $B$ have radii $6\\text{ cm}$ and $4\\text{ cm}$, and $AB = 5\\text{ cm}$. Find the length of the arc of the smaller circle that lies inside the larger circle. Give your answer in centimetres to 3 significant figures.",
+          "hint": "Join $B$ to both meeting points. Find the angle at $B$ with the cosine rule, working in radians.",
+          "answer": {
+            "value": 11.6,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "4*2*acos(Rational(4**2 + 5**2 - 6**2, 2*4*5))",
+            "sf": 3
+          },
+          "explain": "$\\cos(\\angle PBA) = \\frac{16 + 25 - 36}{40} = \\frac{1}{8}$, so $\\angle PBA = 1.4454\\ldots$ and the arc's angle at $B$ is $2.8906\\ldots$ radians. The arc is $4 \\times 2.8906\\ldots \\approx 11.6\\text{ cm}$. Forgetting to double the angle gives $5.78$; using the angle at $A$ with radius $6$ gives $8.67$, the arc of the larger circle instead."
+        },
+        {
+          "type": "text",
+          "text": "Some questions give a tangent instead of the third side. If $BP$ is a tangent to the circle with centre $A$, it is perpendicular to the radius $AP$ ({{lesson:8.3}}), so triangle $APB$ has a right angle at $P$. Use Pythagoras and right-angled trigonometry in that triangle instead of the cosine rule: no calculator is needed when the sides give an angle of $\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$ or $\\frac{\\pi}{3}$, such as a sine of $\\frac{1}{2}$."
+        },
+        {
+          "type": "check",
+          "id": "check-tangent-radius",
+          "prompt": "Circles with centres $A$ and $B$ meet at $P$ and $Q$. Circle $A$ has radius $6\\text{ cm}$, $AB = 12\\text{ cm}$, and $BP$ is a tangent to circle $A$. Find the exact length, in centimetres, of the arc of circle $B$ that lies inside circle $A$.",
+          "hint": "A tangent is perpendicular to the radius at its point of contact. Work in that right-angled triangle, then double the angle at $B$.",
+          "options": [
+            {
+              "text": "$\\sqrt{3}\\pi$",
+              "correct": false
+            },
+            {
+              "text": "$4\\pi$",
+              "correct": false
+            },
+            {
+              "text": "$2\\sqrt{3}\\pi$",
+              "correct": true
+            },
+            {
+              "text": "$2\\sqrt{5}\\pi$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "sqrt(12**2 - 6**2) * 2 * asin(Rational(6, 12))"
+          },
+          "explain": "Angle $APB$ is a right angle, so the radius of circle $B$ is $BP = \\sqrt{12^2 - 6^2} = 6\\sqrt{3}$. Then $\\sin(\\angle PBA) = \\frac{6}{12}$, so $\\angle PBA = \\frac{\\pi}{6}$ and $\\angle PBQ = \\frac{\\pi}{3}$. The arc is $6\\sqrt{3} \\times \\frac{\\pi}{3} = 2\\sqrt{3}\\pi$. Not doubling gives $\\sqrt{3}\\pi$; adding the squares gives $BP = 6\\sqrt{5}$ and $2\\sqrt{5}\\pi$; radius $6$ with the angle at $A$, $\\frac{2\\pi}{3}$, gives $4\\pi$, the arc of circle $A$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Points where two circles with different centres meet: write both as $x^2 + y^2 + 2gx + 2fy + c = 0$ (divide first if $x^2$ and $y^2$ have another coefficient), subtract to get a straight line, substitute it into either circle and solve."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Common chord of two circles that cross: its line is the difference of the two equations, each written with $x^2$ and $y^2$ coefficients $1$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The line through the centres of two crossing circles is the perpendicular bisector of their common chord."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Circles with radii $r_1 \\geqslant r_2$ and centres $d > 0$ apart: two points if $r_1 - r_2 < d < r_1 + r_2$; touch externally if $d = r_1 + r_2$; touch internally if $d = r_1 - r_2$; no meeting if $d > r_1 + r_2$ or $d < r_1 - r_2$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Touching circles, centre $(a_1, b_1)$ with radius $r_1$ and centre $(a_2, b_2)$ with radius $r_2 \\leqslant r_1$, centres a distance $d$ apart: the point of contact is $\\left(a_1 + \\frac{r_1}{d}(a_2 - a_1),\\ b_1 + \\frac{r_1}{d}(b_2 - b_1)\\right)$, on the line through the centres."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Finding the $x$-values of the meeting points and stopping. Each point needs its $y$-value too, from the linear equation.",
+    "Subtracting two circle equations whose $x^2$ and $y^2$ coefficients differ. Divide through first so that both start $x^2 + y^2$.",
+    "Deciding that two circles cross because $d < r_1 + r_2$. Also compare $d$ with $r_1 - r_2$: the smaller circle may lie inside the larger.",
+    "Comparing $d^2$ with $r_1^2 + r_2^2$. Square the sum of the radii, $(r_1 + r_2)^2$, not each radius separately. A radius is positive, so never give $\\pm$ for it.",
+    "Leaving the calculator in degrees for an angle in radians. Arc lengths and $\\cos^{-1}$ of a cosine-rule value need radian mode."
+  ],
+  "examTips": [
+    "\"Show that\" two circles touch or do not meet: write down $d$ (or $d^2$), $r_1 + r_2$ and $r_1 - r_2$ as numbers, then state the comparison and the conclusion in words. The marks are for those values and the conclusion.",
+    "If a question says an accurate drawing earns no marks, show the algebra: the linear equation from subtracting, the quadratic, and both coordinates of every point.",
+    "\"Exact\" means leave surds and $\\pi$ in your answer, as in $2\\sqrt{6}$ or $\\frac{2\\pi}{3}$. In a diagram question on P2, set your calculator to radians before using $\\cos^{-1}$ for an angle you will put into $r\\theta$."
+  ],
+  "readingMinutes": 25
+}

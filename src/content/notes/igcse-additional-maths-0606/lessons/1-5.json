@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.5",
+  "slug": "existence-of-inverse-functions",
+  "title": "Existence of inverse functions",
+  "level": "0606",
+  "topic": 1,
+  "summary": "An [[inverse-function|inverse function]] runs a [[function|function]] backwards, from output to input. That only works when every output comes from exactly one input, so a [[many-one-function|many-one function]] has no inverse. To explain why, name two inputs in the [[domain|domain]] that give the same output, or point to the feature of the graph that causes it.",
+  "goals": [
+    {
+      "text": "Explain in words why a many-one function has no inverse, by naming two inputs with the same output.",
+      "bullets": [
+        "1.5-s1"
+      ]
+    },
+    {
+      "text": "Explain from a graph why a function has no inverse, using a turning point or a horizontal line that meets the curve more than once.",
+      "bullets": [
+        "1.5-s1"
+      ]
+    },
+    {
+      "text": "Tell “not a function” apart from “a function with no inverse”.",
+      "bullets": [
+        "1.5-s1"
+      ]
+    },
+    {
+      "text": "Decide whether a stated domain makes a function one-one, and find the domain limit that gives it an inverse.",
+      "bullets": [
+        "1.5-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "why does a function have no inverse",
+    "horizontal line test",
+    "many-one function no inverse",
+    "when does an inverse exist",
+    "one-one function inverse"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-many-one",
+      "prompt": "A function f has domain $\\{1, 2, 3, 4\\}$, with $\\mathrm{f}(1) = 6$, $\\mathrm{f}(2) = 9$, $\\mathrm{f}(3) = 6$ and $\\mathrm{f}(4) = 2$. Which word describes f?",
+      "hint": "Look for an output that appears more than once.",
+      "options": [
+        {
+          "text": "one-one",
+          "correct": false
+        },
+        {
+          "text": "many-one",
+          "correct": true
+        },
+        {
+          "text": "not a function",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "choice",
+        "truth": "many-one"
+      },
+      "explain": "Each input has exactly one output, so f is a function. The output $6$ comes from both $1$ and $3$, so f is many-one, not one-one. Revise it in {{lesson:1.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-modulus-value",
+      "prompt": "Work out $|7 - 3x|$ when $x = 4$.",
+      "hint": "Work out $7 - 3x$ first, then take its size without the sign.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "Abs(7 - 3*4)",
+        "dp": 0
+      },
+      "explain": "$7 - 3(4) = -5$, and $|-5| = 5$. A modulus is never negative. Revise it in {{lesson:1.4}}."
+    },
+    {
+      "type": "check",
+      "id": "before-least-value",
+      "prompt": "The function $\\mathrm{f}(x) = x^2 - 2$ has every real number as its domain. What is the least value of $\\mathrm{f}(x)$?",
+      "hint": "What is the smallest value $x^2$ can take?",
+      "answer": {
+        "value": -2,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "minimum(x**2 - 2, x, S.Reals)",
+        "dp": 0
+      },
+      "explain": "$x^2 \\geqslant 0$, so $x^2 - 2 \\geqslant -2$, with $\\mathrm{f}(0) = -2$. The range is $\\mathrm{f}(x) \\geqslant -2$. Revise it in {{lesson:1.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "many-one",
+      "heading": "Why a many-one function has no inverse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Take $\\mathrm{f}(x) = x^2$ for every real $x$. It sends $-3$ to $9$ and $3$ to $9$. An inverse would have to run backwards, sending $9$ to the input it came from."
+        },
+        {
+          "type": "text",
+          "text": "But $9$ came from two inputs. The inverse would have to give two outputs for the one input $9$. A [[function|function]] gives exactly one output for each input, so no inverse function can exist."
+        },
+        {
+          "type": "result",
+          "statement": "A function has an inverse only when it is [[one-one-function|one-one]] over its domain: every output comes from exactly one input.",
+          "why": "If two different inputs $a$ and $b$ give the same output $c$, an inverse would have to send $c$ to both $a$ and $b$, and no function can do that."
+        },
+        {
+          "type": "text",
+          "text": "So to explain why a given function has no inverse, write three things:"
+        },
+        {
+          "type": "text",
+          "text": "1. Name two different inputs in the domain and show they give the same output."
+        },
+        {
+          "type": "text",
+          "text": "2. Say the function is many-one (not one-one)."
+        },
+        {
+          "type": "text",
+          "text": "3. Conclude that the inverse would send that output back to two values, so it has no inverse."
+        },
+        {
+          "type": "example",
+          "id": "ex-quadratic-pair",
+          "question": "The function $\\mathrm{f}(x) = x^2 - 8x + 3$ is defined for all real $x$. Explain why f does not have an inverse.",
+          "steps": [
+            "Look for two inputs with the same output. Try $x = 0$: $\\mathrm{f}(0) = 0 - 0 + 3 = 3$.",
+            "Now find another input that gives $3$: solve $x^2 - 8x + 3 = 3$, so $x^2 - 8x = 0$, so $x(x - 8) = 0$. This gives $x = 0$ or $x = 8$.",
+            "Check: $\\mathrm{f}(8) = 64 - 64 + 3 = 3$. Both $0$ and $8$ are real, so both are in the domain.",
+            "Two different inputs give the output $3$, so f is many-one. An inverse would have to send $3$ back to both $0$ and $8$."
+          ],
+          "answer": "$\\mathrm{f}(0) = \\mathrm{f}(8) = 3$: two different inputs give the same output, so f is many-one (not one-one). An inverse would have to send $3$ back to both $0$ and $8$, so f has no inverse.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "f(0) = f(8) = 3, two inputs share an output, so f is many-one and has no inverse",
+            "requires": [
+              [
+                "f(0)=f(8)",
+                "f(8)=f(0)"
+              ],
+              [
+                "many-one",
+                "not one-one"
+              ],
+              "no inverse"
+            ],
+            "forbids": [
+              "not a function",
+              "is one-one"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Some questions ask why a rule is a function and also why it has no inverse. These are two different tests, so give two reasons."
+        },
+        {
+          "type": "example",
+          "id": "ex-function-no-inverse",
+          "question": "The rule $\\mathrm{g}(x) = |2x + 3|$ has every real number as its domain. Explain why g is a function, and why it has no inverse.",
+          "steps": [
+            "Function: for any real $x$, $2x + 3$ is one number, and so is its modulus.",
+            "Inverse: $2x + 3 = 3$ and $2x + 3 = -3$ give the same modulus. They give $x = 0$ and $x = -3$.",
+            "Check: $\\mathrm{g}(0) = |3| = 3$ and $\\mathrm{g}(-3) = |-3| = 3$.",
+            "Two inputs give the output $3$, so g is many-one and has no inverse."
+          ],
+          "answer": "For any real $x$, $2x + 3$ is a single number and so is its modulus, so each input gives exactly one output and g is a function. But $\\mathrm{g}(-3) = \\mathrm{g}(0) = 3$: two different inputs give the same output, so g is many-one and has no inverse.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "one output for each x, so a function; g(-3) = g(0) = 3, so many-one and no inverse",
+            "requires": [
+              "exactly one",
+              [
+                "g(-3)=g(0)",
+                "g(0)=g(-3)"
+              ],
+              [
+                "many-one",
+                "not one-one"
+              ],
+              "no inverse"
+            ],
+            "forbids": [
+              "not a function"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-pair",
+          "prompt": "The function $\\mathrm{p}(x) = x^2 + 2x$ is defined for all real $x$. Which statement correctly explains why p has no inverse?",
+          "hint": "Work out both values in each option before you trust it.",
+          "options": [
+            {
+              "text": "p(0) and p(2) are both 0, so p is many-one",
+              "correct": false
+            },
+            {
+              "text": "p(−3) and p(3) are both 3, so p is many-one",
+              "correct": false
+            },
+            {
+              "text": "p(−3) and p(1) are both 3, so p is many-one",
+              "correct": true
+            },
+            {
+              "text": "p(−2) and p(2) are both 0, so p is many-one",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "p(−3) and p(1) are both 3, so p is many-one"
+          },
+          "explain": "$\\mathrm{p}(-3) = 9 - 6 = 3$ and $\\mathrm{p}(1) = 1 + 2 = 3$. The pair $0$ and $2$ is centred on $x = 1$, a sign slip for the vertex at $x = -1$: $\\mathrm{p}(2) = 8$, not $0$. The pairs $\\pm a$ fail because the graph is not symmetric about the $y$-axis: $\\mathrm{p}(3) = 15$ and $\\mathrm{p}(2) = 8$."
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "heading": "Explaining from a graph",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two inputs with the same output are two points at the same height. So a horizontal line meeting the graph more than once, over the domain, shows the function is many-one."
+        },
+        {
+          "type": "text",
+          "text": "This happens whenever a turning point (a maximum or minimum point) lies inside the domain: the curve rises then falls, or falls then rises, so it reaches heights near the turn twice."
+        },
+        {
+          "type": "text",
+          "text": "Keep this apart from the test for a function. A vertical line meeting the graph twice means one input has two outputs: not a function at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-sine-graph",
+          "question": "The function $\\mathrm{f}(x) = 2\\sin x + 1$ is defined for $0^\\circ \\leqslant x \\leqslant 180^\\circ$. Explain, using its graph, why f does not have an inverse.",
+          "steps": [
+            "Sketch the graph: $\\mathrm{f}(0^\\circ) = 1$, $\\mathrm{f}(90^\\circ) = 2(1) + 1 = 3$ and $\\mathrm{f}(180^\\circ) = 1$.",
+            "So the curve rises to a maximum point at $(90^\\circ, 3)$ and then falls. The maximum point is inside the domain.",
+            "Pick a height between $1$ and $3$, say $y = 2$. Solve $2\\sin x + 1 = 2$: $\\sin x = \\frac{1}{2}$, so $x = 30^\\circ$ or $x = 150^\\circ$, both in the domain.",
+            "The horizontal line $y = 2$ meets the curve twice, so f is many-one."
+          ],
+          "answer": "The graph has a maximum point at $(90^\\circ, 3)$ inside the domain, so the horizontal line $y = 2$ meets it twice, at $x = 30^\\circ$ and $x = 150^\\circ$. So f is many-one and has no inverse.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "maximum point at (90, 3) inside the domain; y = 2 meets the graph twice (30 and 150 degrees); many-one, no inverse",
+            "requires": [
+              [
+                "maximum point",
+                "turning point"
+              ],
+              [
+                "meets it twice",
+                "more than once"
+              ],
+              [
+                "many-one",
+                "not one-one"
+              ],
+              "no inverse"
+            ],
+            "forbids": [
+              "not a function",
+              "vertical line"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-5-sine-two-inputs",
+          "alt": "The graph of y equals 2 sin x plus 1 for x from 0 to 180 degrees. It rises from the point 0 degrees, 1 to a maximum point at 90 degrees, 3, then falls to 180 degrees, 1. The dashed horizontal line y equals 2 meets the curve twice, at x equals 30 degrees and x equals 150 degrees.",
+          "caption": "One output, $2$, comes from two inputs, $30^\\circ$ and $150^\\circ$."
+        },
+        {
+          "type": "text",
+          "text": "With two turning points, one height can be met three times."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-show-that",
+          "question": "The function $\\mathrm{q}(x) = x^3 - 4x + 1$ is defined for all real $x$. (a) Show that $\\mathrm{q}(-2) = \\mathrm{q}(0) = \\mathrm{q}(2)$. (b) Hence explain why q does not have an inverse.",
+          "steps": [
+            "(a) Substitute each value, keeping brackets: $\\mathrm{q}(-2) = (-2)^3 - 4(-2) + 1 = -8 + 8 + 1 = 1$.",
+            "$\\mathrm{q}(0) = 0 - 0 + 1 = 1$.",
+            "$\\mathrm{q}(2) = 8 - 8 + 1 = 1$. All three equal $1$, as required.",
+            "(b) “Hence” means use part (a). Three different inputs, all in the domain, give the output $1$.",
+            "On the graph, the horizontal line $y = 1$ meets the curve three times. So q is many-one."
+          ],
+          "answer": "(a) $\\mathrm{q}(-2) = \\mathrm{q}(0) = \\mathrm{q}(2) = 1$. (b) Three different inputs give the same output $1$, so q is many-one (not one-one) and has no inverse.",
+          "verify": {
+            "kind": "explanation",
+            "truth": "q(-2) = q(0) = q(2) = 1; three inputs share the output 1, so many-one, no inverse",
+            "requires": [
+              [
+                "q(-2)=q(0)=q(2)=1"
+              ],
+              [
+                "three different inputs",
+                "three inputs"
+              ],
+              [
+                "many-one",
+                "not one-one"
+              ],
+              "no inverse"
+            ],
+            "forbids": [
+              "not a function",
+              "is one-one"
+            ]
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-5-cubic-three-inputs",
+          "alt": "The graph of the cubic y equals x cubed minus 4x plus 1, with a maximum point to the left of the y-axis and a minimum point to the right. The dashed horizontal line y equals 1 meets the curve three times, at the points minus 2, 1 and 0, 1 and 2, 1.",
+          "caption": "The line $y = 1$ meets $y = x^3 - 4x + 1$ at $x = -2$, $0$ and $2$."
+        },
+        {
+          "type": "check",
+          "id": "check-which-inverse",
+          "prompt": "Which of these functions has an inverse?",
+          "hint": "Picture each graph over its domain. Does any height get reached twice?",
+          "options": [
+            {
+              "text": "y = sin x for 0° ≤ x ≤ 180°",
+              "correct": false
+            },
+            {
+              "text": "y = cos x for 0° ≤ x ≤ 180°",
+              "correct": true
+            },
+            {
+              "text": "y = cos x for 0° ≤ x ≤ 360°",
+              "correct": false
+            },
+            {
+              "text": "y = |x − 2| for 0 ≤ x ≤ 5",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "y = cos x for 0° ≤ x ≤ 180°"
+          },
+          "explain": "$\\cos x$ falls from $1$ to $-1$ on $0^\\circ \\leqslant x \\leqslant 180^\\circ$, so each output comes once. The others repeat an output: $\\sin 30^\\circ = \\sin 150^\\circ$, $\\cos 0^\\circ = \\cos 360^\\circ$ and $|1 - 2| = |3 - 2|$."
+        },
+        {
+          "type": "check",
+          "id": "check-circle",
+          "prompt": "The graph of a relation is a whole circle, centre the origin, radius $3$. Which statement is correct?",
+          "hint": "Decide first whether it is a function at all.",
+          "options": [
+            {
+              "text": "It is a many-one function, because a horizontal line can meet it twice",
+              "correct": false
+            },
+            {
+              "text": "It is not a function, because a vertical line can meet it twice",
+              "correct": true
+            },
+            {
+              "text": "It is a function, because every x from −3 to 3 has a y-value",
+              "correct": false
+            },
+            {
+              "text": "It is not a function, because a horizontal line can meet it twice",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "It is not a function, because a vertical line can meet it twice"
+          },
+          "explain": "The line $x = 1$ meets the circle at two points, one above and one below the $x$-axis, so the input $1$ has two outputs. A horizontal line meeting it twice is the test for many-one, not for a function."
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "heading": "When the domain decides",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whether a function has an inverse depends on its domain as well as its rule. Leave out one side of the turning point and the same rule can become one-one. This is a [[restricted-domain|restricted domain]]."
+        },
+        {
+          "type": "text",
+          "text": "In the first example, $\\mathrm{f}(0) = \\mathrm{f}(8)$. A quadratic's graph is symmetric about its vertex, so the vertex is midway, at $x = 4$. On $x \\geqslant 4$, f has an inverse. On $x \\geqslant 0$ it has none: $0$ and $8$ are both in that domain."
+        },
+        {
+          "type": "text",
+          "text": "So check that both inputs in your pair lie in the stated domain. {{lesson:1.2}} gives the domain and range of $\\mathrm{f}^{-1}$ once the domain is restricted, and {{lesson:1.6}} finds $\\mathrm{f}^{-1}(x)$."
+        },
+        {
+          "type": "example",
+          "id": "ex-greatest-c",
+          "question": "The function $\\mathrm{m}(x) = 7 - |2x - 8|$ is defined for $x \\leqslant c$. State the greatest value of $c$ for which m has an inverse.",
+          "steps": [
+            "A modulus graph turns at a corner, where the inside is $0$ ({{lesson:1.4}}): $2x - 8 = 0$ at $x = 4$, and $\\mathrm{m}(4) = 7$.",
+            "$|2x - 8| \\geqslant 0$, so $\\mathrm{m}(x) \\leqslant 7$: the corner $(4, 7)$ is the highest point, an upside-down V.",
+            "For $x \\leqslant 4$, $2x - 8 \\leqslant 0$, so $|2x - 8| = 8 - 2x$ and $\\mathrm{m}(x) = 7 - (8 - 2x) = 2x - 1$. This line only rises, so on $x \\leqslant 4$ every output comes from one input.",
+            "Any $c > 4$ lets in both sides of the corner: with $c = 5$, $\\mathrm{m}(3) = \\mathrm{m}(5) = 5$."
+          ],
+          "answer": "$c = 4$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(2*x - 8, 0), x)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "For a quadratic, completing the square, $a(x - h)^2 + k$, finds the vertex $(h, k)$ ({{lesson:2.1}}). The domain limit is its $x$-coordinate, $h$, not its $y$-coordinate, $k$, just as the limit above is $4$, not $7$."
+        },
+        {
+          "type": "check",
+          "id": "check-domain-trap",
+          "prompt": "The function $\\mathrm{k}(x) = x^2 - 6x + 1$ is defined for $x \\geqslant 1$. Which statement is correct?",
+          "hint": "Check that every input you use lies in the domain.",
+          "options": [
+            {
+              "text": "k has an inverse, because its domain is restricted",
+              "correct": false
+            },
+            {
+              "text": "k has no inverse, because k(−1) and k(7) are both 8",
+              "correct": false
+            },
+            {
+              "text": "k has an inverse, because k(1) and k(2) are different",
+              "correct": false
+            },
+            {
+              "text": "k has no inverse, because k(1) and k(5) are both −4",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "k has no inverse, because k(1) and k(5) are both −4"
+          },
+          "explain": "$\\mathrm{k}(1) = 1 - 6 + 1 = -4$ and $\\mathrm{k}(5) = 25 - 30 + 1 = -4$, both inputs in $x \\geqslant 1$. $\\mathrm{k}(-1) = \\mathrm{k}(7) = 8$ is true, but $-1$ is outside the domain, so it proves nothing."
+        },
+        {
+          "type": "check",
+          "id": "check-least-a",
+          "prompt": "The function $\\mathrm{r}(x) = x^2 + 6x + 2$ is defined for $x \\geqslant a$. State the least value of $a$ for which r has an inverse, as an exact integer.",
+          "hint": "Find two inputs with the same output, then go midway between them.",
+          "answer": {
+            "value": -3,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(diff(x**2 + 6*x + 2, x), 0), x)[0]",
+            "dp": 0
+          },
+          "explain": "$\\mathrm{r}(0) = 2$ and $\\mathrm{r}(-6) = 36 - 36 + 2 = 2$, so the vertex is at $x = -3$. On $x \\geqslant -3$ the graph only rises. The answer $3$ comes from a sign slip, and $0$ from assuming $x \\geqslant 0$ always works."
+        },
+        {
+          "type": "check",
+          "id": "check-trig-domain",
+          "prompt": "The function $\\mathrm{f}(x) = 2\\cos 3x + 5$ is defined for $0^\\circ \\leqslant x \\leqslant k^\\circ$. What is the greatest value of $k$ for which f has an inverse?",
+          "hint": "Sketch the graph from $x = 0^\\circ$. Where does it first stop falling?",
+          "options": [
+            {
+              "text": "$30$",
+              "correct": false
+            },
+            {
+              "text": "$60$",
+              "correct": true
+            },
+            {
+              "text": "$120$",
+              "correct": false
+            },
+            {
+              "text": "$180$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(diff(2*cos(3*x*pi/180) + 5, x), 0), x)[1]"
+          },
+          "explain": "At $x = 0^\\circ$, $\\cos 0^\\circ = 1$, so f starts at its maximum, $7$. As $3x$ runs from $0^\\circ$ to $180^\\circ$, f falls to its minimum, $3$, at $x = 60^\\circ$; after that it rises again, so heights repeat, e.g. $\\mathrm{f}(50^\\circ) = \\mathrm{f}(70^\\circ) = 5 - \\sqrt{3}$. $180$ forgets to divide by $3$, $120$ is a whole period ($360^\\circ \\div 3$), and $30$ stops where $\\cos 3x = 0$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A function has an inverse only when it is one-one over its stated domain: every output comes from exactly one input."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To explain why f has no inverse: name two different inputs in the domain with the same output (for example $\\mathrm{f}(0) = \\mathrm{f}(8) = 3$), say f is many-one, and conclude that $\\mathrm{f}^{-1}$ would send that output to two values."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "On a graph: a vertical line meeting it more than once means not a function; a horizontal line meeting it more than once over the domain, as happens with a turning point inside the domain, means many-one, so no inverse."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A quadratic $\\mathrm{f}(x) = ax^2 + bx + c$ ($a \\neq 0$) has an inverse on a domain such as $x \\geqslant h$ or $x \\leqslant h$, where $h$ is the $x$-coordinate of its vertex, midway between any two different inputs with equal outputs."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying it has no inverse because it is not a function. If the question calls it a function, the problem is that it is many-one.",
+    "Writing only “it is many-one”. Back it up with two inputs that share an output, or with a turning point inside the domain.",
+    "Using a pair of inputs where one lies outside the stated domain. Check both inputs against the domain before you use them.",
+    "Using $-a$ and $a$ as the pair for every quadratic. That only works when the graph is symmetric about the $y$-axis; solve $\\mathrm{f}(x) = \\mathrm{f}(0)$ instead.",
+    "Reading $\\mathrm{f}^{-1}(x)$ as $\\frac{1}{\\mathrm{f}(x)}$, then arguing there is no inverse because $\\mathrm{f}(x) = 0$ somewhere. $\\mathrm{f}^{-1}$ undoes f; a zero output causes no problem."
+  ],
+  "examTips": [
+    "“Explain” means give the reason. For a missing inverse, name two inputs and their shared output, such as $\\mathrm{f}(0) = \\mathrm{f}(8) = 3$, then say the function is many-one.",
+    "If asked why something is a function but has no inverse, make two separate points: each input gives exactly one output, and two inputs share an output.",
+    "“Using the graph” or “with reference to the graph” means name a feature you can see: the turning point inside the domain, or a horizontal line that meets the curve twice."
+  ],
+  "readingMinutes": 19
+}

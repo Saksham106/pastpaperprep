@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "13.4",
+  "slug": "velocity-vectors-and-relative-motion",
+  "title": "Velocity vectors and relative motion",
+  "level": "0606",
+  "topic": 13,
+  "summary": "A [[velocity-vector|velocity vector]] holds a [[speed|speed]] and a direction at once; its [[magnitude|magnitude]] is the speed. You [[resolve|resolve]] a [[velocity|velocity]] on a bearing into east and north parts, add velocities part by part to find the [[resultant|resultant]], and steer into a current to hold a course. With a constant velocity, the position at time $t$ is the start plus $t$ times the velocity, which shows whether two [[particle|particles]] collide.",
+  "goals": [
+    {
+      "text": "Write a velocity from a speed and a direction [[vector|vector]], and find the speed and bearing of a given velocity.",
+      "bullets": [
+        "13.4-s1"
+      ]
+    },
+    {
+      "text": "Resolve a speed on a bearing into $\\mathbf{i}$ and $\\mathbf{j}$ [[component|components]], exactly when the angle allows it.",
+      "bullets": [
+        "13.4-s1"
+      ]
+    },
+    {
+      "text": "Add two or more velocities to find a resultant velocity, its speed and its bearing, and find one velocity relative to another.",
+      "bullets": [
+        "13.4-s1",
+        "13.4-n1"
+      ]
+    },
+    {
+      "text": "Find the heading that keeps a boat or a drone on a straight path in a current or wind, and the time the journey takes.",
+      "bullets": [
+        "13.4-s1",
+        "13.4-n1"
+      ]
+    },
+    {
+      "text": "Use $\\mathbf{r} = \\mathbf{r}_0 + t\\mathbf{v}$ to find positions and distances, including late starts, and decide whether two particles collide.",
+      "bullets": [
+        "13.4-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "13.1",
+    "13.2",
+    "13.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "resultant velocity",
+    "boat crossing a river vectors",
+    "plane in a wind bearing",
+    "velocity in i j form from a bearing",
+    "particles collide vectors",
+    "relative velocity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-unit",
+      "prompt": "Find the vector of magnitude 15 in the direction of $4\\mathbf{i} - 3\\mathbf{j}$.",
+      "hint": "Divide by the length of $4\\mathbf{i} - 3\\mathbf{j}$ to get a [[unit-vector|unit vector]] first.",
+      "options": [
+        {
+          "text": "$60\\mathbf{i} - 45\\mathbf{j}$",
+          "correct": false
+        },
+        {
+          "text": "$12\\mathbf{i} - 9\\mathbf{j}$",
+          "correct": true
+        },
+        {
+          "text": "$2.4\\mathbf{i} - 1.8\\mathbf{j}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{60}{7}\\mathbf{i} - \\frac{45}{7}\\mathbf{j}$",
+          "correct": false
+        }
+      ],
+      "explain": "$|4\\mathbf{i} - 3\\mathbf{j}| = \\sqrt{16 + 9} = 5$, so the vector is $\\frac{15}{5}(4\\mathbf{i} - 3\\mathbf{j}) = 12\\mathbf{i} - 9\\mathbf{j}$. $60\\mathbf{i} - 45\\mathbf{j}$ multiplies by 15 without dividing by 5. $2.4\\mathbf{i} - 1.8\\mathbf{j}$ divides by $5^2 = 25$. Revise it in {{lesson:13.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-equate",
+      "prompt": "Given that $(3 + 2t)\\mathbf{i} + (k - t)\\mathbf{j} = 11\\mathbf{i} + 2\\mathbf{j}$, find the constant $k$.",
+      "hint": "Match the $\\mathbf{i}$ parts to find $t$, then match the $\\mathbf{j}$ parts.",
+      "options": [
+        {
+          "text": "$k = -2$",
+          "correct": false
+        },
+        {
+          "text": "$k = 6$",
+          "correct": true
+        },
+        {
+          "text": "$k = 9$",
+          "correct": false
+        },
+        {
+          "text": "$k = 10$",
+          "correct": false
+        }
+      ],
+      "explain": "The $\\mathbf{i}$ parts give $3 + 2t = 11$, so $t = 4$. The $\\mathbf{j}$ parts give $k - 4 = 2$, so $k = 6$. $k = -2$ subtracts 4 from 2 instead of adding. $k = 10$ forgets to halve $2t = 8$, and $k = 9$ adds 3 to 11 instead of subtracting it. Revise it in {{lesson:13.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "velocity",
+      "heading": "Velocity, speed and bearings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[velocity|Velocity]] is speed with a direction, so it is a [[vector|vector]]. In these questions $\\mathbf{i}$ usually points due east and $\\mathbf{j}$ due north. A velocity of $(3\\mathbf{i} + 4\\mathbf{j})\\text{ m s}^{-1}$ means 3 m east and 4 m north every second."
+        },
+        {
+          "type": "definition",
+          "term": "velocity vector",
+          "statement": "A velocity written as a vector, $\\mathbf{v} = x\\mathbf{i} + y\\mathbf{j}$. Its direction is the direction of motion, and its magnitude is the speed: $\\text{speed} = |\\mathbf{v}| = \\sqrt{x^2 + y^2}$.",
+          "plain": "The arrow points where the object is going, and its length says how fast."
+        },
+        {
+          "type": "text",
+          "text": "[[speed|Speed]] has no direction and is never negative. So $(3\\mathbf{i} + 4\\mathbf{j})\\text{ m s}^{-1}$ and $(-4\\mathbf{i} + 3\\mathbf{j})\\text{ m s}^{-1}$ are different velocities with the same speed, $5\\text{ m s}^{-1}$."
+        },
+        {
+          "type": "text",
+          "text": "To build a velocity from a speed and a direction vector $\\mathbf{a}$, take the [[unit-vector|unit vector]] $\\frac{\\mathbf{a}}{|\\mathbf{a}|}$ from {{lesson:13.2}} and multiply it by the speed."
+        },
+        {
+          "type": "formula",
+          "tex": "\\mathbf{v} = V\\,\\frac{\\mathbf{a}}{|\\mathbf{a}|} \\qquad \\text{(speed } V \\text{ in the direction of the vector } \\mathbf{a}\\text{)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-speed-direction",
+          "question": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A motorboat moves at $39\\text{ km h}^{-1}$ in the direction of $12\\mathbf{i} - 5\\mathbf{j}$. Find its velocity vector.",
+          "steps": [
+            "Find the length of the direction vector: $|12\\mathbf{i} - 5\\mathbf{j}| = \\sqrt{144 + 25} = \\sqrt{169} = 13$.",
+            "The unit vector in that direction is $\\frac{1}{13}(12\\mathbf{i} - 5\\mathbf{j})$.",
+            "Multiply by the speed: $\\mathbf{v} = \\frac{39}{13}(12\\mathbf{i} - 5\\mathbf{j}) = 3(12\\mathbf{i} - 5\\mathbf{j}) = 36\\mathbf{i} - 15\\mathbf{j}$.",
+            "Check the speed: $\\sqrt{36^2 + 15^2} = \\sqrt{1296 + 225} = \\sqrt{1521} = 39$, as given."
+          ],
+          "answer": "$\\mathbf{v} = (36\\mathbf{i} - 15\\mathbf{j})\\text{ km h}^{-1}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-speed-k",
+          "prompt": "A particle moves with velocity $\\left(k\\mathbf{i} + (k + 1)\\mathbf{j}\\right)\\text{ m s}^{-1}$, where $k$ is a constant. Its speed is $29\\text{ m s}^{-1}$, and it moves in a direction between due west and due south. Find $k$.",
+          "hint": "Set the sum of the squared components equal to $29^2$, solve, then use the direction to choose.",
+          "options": [
+            {
+              "text": "$k = 20$",
+              "correct": false
+            },
+            {
+              "text": "$k = -21$",
+              "correct": true
+            },
+            {
+              "text": "$k = -20$",
+              "correct": false
+            },
+            {
+              "text": "$k = 21$",
+              "correct": false
+            }
+          ],
+          "explain": "$k^2 + (k + 1)^2 = 841$ gives $k^2 + k - 420 = 0$, so $(k + 21)(k - 20) = 0$. Between west and south both components are negative, so $k = -21$. $k = 20$ gives $20\\mathbf{i} + 21\\mathbf{j}$, towards the north-east. $k = -20$ comes from factorising as $(k - 21)(k + 20)$."
+        },
+        {
+          "type": "text",
+          "text": "Papers more often give a bearing: an angle measured clockwise from north. Draw the velocity as the hypotenuse of a right-angled triangle, as in the figure. The north side is next to the angle $\\theta$, so it uses cosine. The east side is opposite $\\theta$, so it uses sine."
+        },
+        {
+          "type": "figure",
+          "id": "13-4-bearing-components",
+          "alt": "A velocity of speed V on a bearing theta. From the point O, a dashed line points north and the velocity arrow is drawn at angle theta clockwise from it. A dashed horizontal line from O, labelled V sin theta (east), and a dashed vertical line up to the tip of the arrow, labelled V cos theta (north), make a right-angled triangle with the arrow as its hypotenuse.",
+          "caption": "Splitting a velocity into its east and north [[component|components]]."
+        },
+        {
+          "type": "formula",
+          "tex": "\\mathbf{v} = V\\sin\\theta\\,\\mathbf{i} + V\\cos\\theta\\,\\mathbf{j} \\qquad \\text{(speed } V \\text{ on a bearing } \\theta\\text{; } \\mathbf{i} \\text{ due east, } \\mathbf{j} \\text{ due north)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Splitting a velocity into two parts at right angles is called [[resolve|resolving]] it. The formula works for every bearing, because $\\sin\\theta$ and $\\cos\\theta$ take the right signs by themselves."
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 has no calculator, so its bearings use angles with exact values. Find the acute angle between the velocity and the north–south line, use $\\sin 30^{\\circ} = \\frac{1}{2}$, $\\cos 30^{\\circ} = \\frac{\\sqrt{3}}{2}$ and so on, then give each part the sign its direction needs."
+        },
+        {
+          "type": "example",
+          "id": "ex-resolve-bearing",
+          "question": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A hovercraft travels at $12\\text{ m s}^{-1}$ on a bearing of $300^{\\circ}$. Find its velocity vector in exact form.",
+          "steps": [
+            "Sketch it: $300^{\\circ}$ lies between west ($270^{\\circ}$) and north ($360^{\\circ}$). So the east part is negative and the north part positive.",
+            "The velocity is $360^{\\circ} - 300^{\\circ} = 60^{\\circ}$ west of north. So the west part is $12\\sin 60^{\\circ} = 12 \\times \\frac{\\sqrt{3}}{2} = 6\\sqrt{3}$ and the north part is $12\\cos 60^{\\circ} = 12 \\times \\frac{1}{2} = 6$.",
+            "Put in the signs: $\\mathbf{v} = -6\\sqrt{3}\\,\\mathbf{i} + 6\\mathbf{j}$.",
+            "The formula agrees: $12\\sin 300^{\\circ} = -6\\sqrt{3}$ and $12\\cos 300^{\\circ} = 6$. Check the speed: $\\sqrt{108 + 36} = \\sqrt{144} = 12$."
+          ],
+          "answer": "$\\mathbf{v} = (-6\\sqrt{3}\\,\\mathbf{i} + 6\\mathbf{j})\\text{ m s}^{-1}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-resolve-150",
+          "prompt": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A yacht sails at $18\\text{ km h}^{-1}$ on a bearing of $150^{\\circ}$. Which is its velocity, in $\\text{km h}^{-1}$?",
+          "hint": "Sketch the bearing, find the acute angle with the north–south line, then decide each sign.",
+          "options": [
+            {
+              "text": "$-9\\sqrt{3}\\,\\mathbf{i} + 9\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$9\\mathbf{i} + 9\\sqrt{3}\\,\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$9\\mathbf{i} - 9\\sqrt{3}\\,\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$9\\sqrt{3}\\,\\mathbf{i} - 9\\mathbf{j}$",
+              "correct": false
+            }
+          ],
+          "explain": "$150^{\\circ}$ is $30^{\\circ}$ east of south: east $18\\sin 30^{\\circ} = 9$, south $18\\cos 30^{\\circ} = 9\\sqrt{3}$. $-9\\sqrt{3}\\,\\mathbf{i} + 9\\mathbf{j}$ swaps sine and cosine. $9\\sqrt{3}\\,\\mathbf{i} - 9\\mathbf{j}$ measures the $30^{\\circ}$ from the east line. $9\\mathbf{i} + 9\\sqrt{3}\\,\\mathbf{j}$ drops the minus sign of $\\cos 150^{\\circ}$."
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives $\\mathbf{v} = x\\mathbf{i} + y\\mathbf{j}$ and asks for its speed and bearing. The speed is $\\sqrt{x^2 + y^2}$. For the bearing, sketch the arrow to see its quadrant. Find its acute angle with the north–south line from $\\tan^{-1}\\left|\\frac{x}{y}\\right|$ (if $y = 0$, it moves due east or due west), then measure clockwise from north."
+        },
+        {
+          "type": "check",
+          "id": "check-bearing-back",
+          "prompt": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A particle has velocity $(4\\sqrt{3}\\,\\mathbf{i} - 4\\mathbf{j})\\text{ m s}^{-1}$. On what bearing is it moving?",
+          "hint": "Decide the quadrant from the signs first, then find the angle with the north–south line.",
+          "options": [
+            {
+              "text": "$060^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$120^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$150^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$240^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "East is positive and north negative, so it moves south-east. Its angle with the south line is $\\tan^{-1}\\frac{4\\sqrt{3}}{4} = 60^{\\circ}$, so the bearing is $180^{\\circ} - 60^{\\circ} = 120^{\\circ}$. $150^{\\circ}$ uses the $60^{\\circ}$ as the angle below east. $060^{\\circ}$ ignores the minus sign. $240^{\\circ}$ is south-west."
+        }
+      ]
+    },
+    {
+      "id": "resultant",
+      "heading": "Adding velocities: the resultant",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A boat moves through the water, and the water itself moves. Someone on the bank sees both motions at once: the sum of the two velocities."
+        },
+        {
+          "type": "definition",
+          "term": "resultant velocity",
+          "statement": "The [[resultant|resultant]] of two or more velocities is their vector sum. A boat's actual velocity $=$ its velocity in still water $+$ the current's velocity (for an aircraft, the wind's).",
+          "plain": "Draw the arrows nose to tail; the resultant runs from the first tail to the last nose."
+        },
+        {
+          "type": "text",
+          "text": "In $\\mathbf{i}$ and $\\mathbf{j}$ form, add the $\\mathbf{i}$ parts and add the $\\mathbf{j}$ parts, as in {{lesson:13.3}}. Any number of velocities add this way."
+        },
+        {
+          "type": "example",
+          "id": "ex-three-velocities",
+          "question": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A motorboat's engine drives it through the water with velocity $(10\\mathbf{i} + 3\\mathbf{j})\\text{ km h}^{-1}$. The water flows with velocity $(-\\mathbf{i} - 4\\mathbf{j})\\text{ km h}^{-1}$, and the wind adds a drift of $(3\\mathbf{i} + 6\\mathbf{j})\\text{ km h}^{-1}$. Find (a) the resultant velocity of the boat, (b) its speed, (c) the time it takes to travel 65 km.",
+          "steps": [
+            "(a) Add the $\\mathbf{i}$ parts: $10 - 1 + 3 = 12$. Add the $\\mathbf{j}$ parts: $3 - 4 + 6 = 5$. So $\\mathbf{v} = 12\\mathbf{i} + 5\\mathbf{j}$.",
+            "(b) Speed $= \\sqrt{12^2 + 5^2} = \\sqrt{169} = 13\\text{ km h}^{-1}$.",
+            "(c) The boat covers ground at its resultant speed, not the engine's $\\sqrt{109}$, so time $= \\frac{65}{13} = 5$ hours."
+          ],
+          "answer": "(a) $\\mathbf{v} = (12\\mathbf{i} + 5\\mathbf{j})\\text{ km h}^{-1}$ (b) $\\text{speed} = 13\\text{ km h}^{-1}$ (c) $\\text{time} = 5\\text{ hours}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Adding speeds instead of velocities. A $5\\text{ m s}^{-1}$ boat in a $3\\text{ m s}^{-1}$ current moves at $8\\text{ m s}^{-1}$ only if the current flows exactly the same way. Add the vectors, then find one magnitude."
+        },
+        {
+          "type": "check",
+          "id": "check-drone-resultant",
+          "prompt": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A drone flies at $6\\text{ m s}^{-1}$ due east relative to the air. The wind blows towards the bearing $330^{\\circ}$ at $4\\text{ m s}^{-1}$. Find the exact speed of the drone, in $\\text{m s}^{-1}$.",
+          "hint": "Resolve the wind into east and north parts, add the drone's velocity, then find the magnitude.",
+          "options": [
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$2\\sqrt{13}$",
+              "correct": false
+            },
+            {
+              "text": "$2\\sqrt{7}$",
+              "correct": true
+            },
+            {
+              "text": "$2\\sqrt{19}$",
+              "correct": false
+            }
+          ],
+          "explain": "The wind is $4\\sin 330^{\\circ}\\,\\mathbf{i} + 4\\cos 330^{\\circ}\\,\\mathbf{j} = -2\\mathbf{i} + 2\\sqrt{3}\\,\\mathbf{j}$. Adding $6\\mathbf{i}$ gives $4\\mathbf{i} + 2\\sqrt{3}\\,\\mathbf{j}$, of speed $\\sqrt{28} = 2\\sqrt{7}$. $2\\sqrt{13} = \\sqrt{36 + 16}$ treats the velocities as perpendicular. $2\\sqrt{19}$ has the wind blowing from $330^{\\circ}$."
+        },
+        {
+          "type": "text",
+          "text": "With bearings on Paper 2, resolve each velocity, add, then turn the sum back into a speed and a bearing. (A nose-to-tail triangle with the cosine and sine rules also works; it is right-angled only when the velocities are perpendicular.)"
+        },
+        {
+          "type": "text",
+          "text": "Set your calculator to degrees and keep unrounded values in its memory."
+        },
+        {
+          "type": "example",
+          "id": "ex-ship-current",
+          "question": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. A ship is steered on a bearing of $320^{\\circ}$ at $18\\text{ km h}^{-1}$ through the water. A current flows towards the bearing $215^{\\circ}$ at $4\\text{ km h}^{-1}$. Find the ship's actual speed, to 3 significant figures, and the bearing of its actual course, to 1 decimal place.",
+          "steps": [
+            "Resolve the ship's own velocity: $18\\sin 320^{\\circ} = -11.570\\ldots$ and $18\\cos 320^{\\circ} = 13.788\\ldots$",
+            "Resolve the current: $4\\sin 215^{\\circ} = -2.294\\ldots$ and $4\\cos 215^{\\circ} = -3.276\\ldots$",
+            "Add: $\\mathbf{v} = -13.864\\ldots\\mathbf{i} + 10.512\\ldots\\mathbf{j}$.",
+            "Speed $= \\sqrt{13.864^2 + 10.512^2} = 17.399\\ldots \\approx 17.4\\text{ km h}^{-1}$.",
+            "The velocity points west of north (east part negative, north part positive). Its angle with north is $\\tan^{-1}\\frac{13.864}{10.512} = 52.83^{\\circ}$, so the bearing is $360^{\\circ} - 52.83^{\\circ} = 307.17^{\\circ}$, which is $307.2^{\\circ}$ to 1 d.p."
+          ],
+          "answer": "$\\text{speed} \\approx 17.4\\text{ km h}^{-1}$ on a $\\text{bearing} \\approx 307.2^{\\circ}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The velocity of $B$ relative to $A$ is how $B$ seems to move to someone travelling with $A$: $\\mathbf{v}_B - \\mathbf{v}_A$. A boat's velocity relative to the water is its own velocity."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{velocity of } B \\text{ relative to } A = \\mathbf{v}_B - \\mathbf{v}_A",
+          "tag": "learn"
+        },
+        {
+          "type": "check",
+          "id": "check-relative",
+          "prompt": "Ship $A$ has velocity $(8\\mathbf{i} + 6\\mathbf{j})\\text{ km h}^{-1}$ and ship $B$ has velocity $(-4\\mathbf{i} + 10\\mathbf{j})\\text{ km h}^{-1}$. Find the velocity of $B$ relative to $A$, in $\\text{km h}^{-1}$.",
+          "hint": "Relative to $A$ means subtract $A$'s velocity; check which way round.",
+          "options": [
+            {
+              "text": "$12\\mathbf{i} - 4\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$-12\\mathbf{i} + 4\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$4\\mathbf{i} + 16\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$-12\\mathbf{i} + 16\\mathbf{j}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathbf{v}_B - \\mathbf{v}_A = (-4 - 8)\\mathbf{i} + (10 - 6)\\mathbf{j} = -12\\mathbf{i} + 4\\mathbf{j}$. $12\\mathbf{i} - 4\\mathbf{j}$ is $\\mathbf{v}_A - \\mathbf{v}_B$, the velocity of $A$ relative to $B$. $4\\mathbf{i} + 16\\mathbf{j}$ adds the velocities. $-12\\mathbf{i} + 16\\mathbf{j}$ subtracts the $\\mathbf{i}$ parts but adds the $\\mathbf{j}$ parts."
+        }
+      ]
+    },
+    {
+      "id": "steering",
+      "heading": "Steering to hold a course",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Often you know where you want to go, not which way to point. A current pushes you off the line, so you aim partly into it. Read the wind's direction carefully: a wind blowing “from the west” moves towards the east, so its velocity points east."
+        },
+        {
+          "type": "text",
+          "text": "1. Across the path, the current's component and the boat's own component must cancel. This gives the angle between the heading and the path."
+        },
+        {
+          "type": "text",
+          "text": "2. Along the path, the two components add to give the resultant speed. Then time $=$ distance $\\div$ resultant speed."
+        },
+        {
+          "type": "example",
+          "id": "ex-steer-exact",
+          "question": "A boat must travel from $A$ to a buoy $B$, 20 km from $A$ on a bearing of $060^{\\circ}$. A tidal current flows due north at $4\\text{ km h}^{-1}$. In still water the boat moves at $4\\sqrt{3}\\text{ km h}^{-1}$. Find (a) the bearing on which the boat must be steered, (b) the time it takes to reach $B$.",
+          "steps": [
+            "(a) The current (due north) is $60^{\\circ}$ anticlockwise from the path $AB$. Across the path it gives $4\\sin 60^{\\circ} = 2\\sqrt{3}\\text{ km h}^{-1}$, to the left.",
+            "So the boat points at an angle $\\alpha$ to the right of the path, and its part across the path cancels the current's: $4\\sqrt{3}\\sin\\alpha = 2\\sqrt{3}$, so $\\sin\\alpha = \\frac{1}{2}$ and $\\alpha = 30^{\\circ}$.",
+            "Heading $= 060^{\\circ} + 30^{\\circ} = 090^{\\circ}$: steer due east.",
+            "(b) Along the path the components add: $4\\sqrt{3}\\cos 30^{\\circ} + 4\\cos 60^{\\circ} = 6 + 2 = 8\\text{ km h}^{-1}$.",
+            "Time $= \\frac{20}{8} = 2.5$ hours.",
+            "Check: $4\\sqrt{3}\\,\\mathbf{i} + 4\\mathbf{j}$ has speed $\\sqrt{48 + 16} = 8$ and makes $60^{\\circ}$ with north."
+          ],
+          "answer": "(a) $\\text{bearing} = 090^{\\circ}$ (b) $\\text{time} = 2.5\\text{ hours}$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "13-4-steer-triangle",
+          "alt": "Velocity triangle for the boat. From A, with a dashed north line, the boat's own velocity arrow of 4 root 3 kilometres per hour points due east, on a bearing of 090 degrees. From its tip the current arrow of 4 kilometres per hour points due north, making a right angle. The resultant arrow of 8 kilometres per hour goes from A to the tip of the current arrow, on a bearing of 060 degrees. The angle between north and the resultant is 60 degrees, and the angle between the resultant and the boat's own velocity is 30 degrees.",
+          "caption": "Own velocity plus current gives a resultant along $AB$. The right angle comes from these directions, not from the method."
+        },
+        {
+          "type": "check",
+          "id": "check-steer-drone",
+          "prompt": "A drone must fly in a straight line from $P$ to $Q$, where $Q$ is on a bearing of $150^{\\circ}$ from $P$. The wind blows towards the bearing $015^{\\circ}$ at $4\\sqrt{2}\\text{ m s}^{-1}$. In still air the drone flies at $8\\text{ m s}^{-1}$. On what bearing must it be steered?",
+          "hint": "Find the angle between the wind and the path, then make the parts across the path cancel.",
+          "options": [
+            {
+              "text": "$120^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$150^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$180^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$210^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "The wind is $135^{\\circ}$ anticlockwise from the path. Across the path it gives $4\\sqrt{2}\\sin 135^{\\circ} = 4$ to the left, so $8\\sin\\alpha = 4$ and $\\alpha = 30^{\\circ}$ to the right: $180^{\\circ}$. $120^{\\circ}$ turns the wrong way, with the wind. $210^{\\circ}$ uses $\\cos\\alpha = \\frac{1}{2}$. $150^{\\circ}$ ignores the wind."
+        },
+        {
+          "type": "text",
+          "text": "On a river the banks set the directions. Find the angle between the path and the bank from the distances first, then resolve as before."
+        },
+        {
+          "type": "figure",
+          "id": "13-4-river-upstream",
+          "alt": "A river between two straight horizontal banks 40 metres apart, with the current flowing to the right at 1 metre per second. A is on the near bank. B is on the far bank, 30 metres upstream, to the left, of the point directly opposite A. The straight path from A to B leans upstream. The boat's heading arrow from A points further upstream than the path, at an angle theta to the bank.",
+          "caption": "The set-up for the next example: the boat points further upstream than its path."
+        },
+        {
+          "type": "example",
+          "id": "ex-river-upstream",
+          "question": "A river is 40 m wide and flows at $1\\text{ m s}^{-1}$ between straight parallel banks. A boat that moves at $2.6\\text{ m s}^{-1}$ in still water leaves point $A$ on one bank. It travels in a straight line to point $B$ on the far bank, 30 m upstream of the point directly opposite $A$. Find (a) the angle $\\theta$ that the boat's heading makes with the bank, to 1 decimal place, (b) the time taken, to 3 significant figures.",
+          "steps": [
+            "The path $AB$ is $\\sqrt{40^2 + 30^2} = 50$ m long. It makes an angle $\\tan^{-1}\\frac{40}{30} = 53.13^{\\circ}$ with the upstream bank, so the current (downstream) is at $180^{\\circ} - 53.13^{\\circ} = 126.87^{\\circ}$ to the path.",
+            "Across the path the current gives $\\sin 126.87^{\\circ} = \\frac{40}{50} = 0.8$ downstream. Point the boat $\\beta$ further upstream than the path, so that $2.6\\sin\\beta = 0.8$: $\\sin\\beta = \\frac{4}{13}$ and $\\beta = 17.92^{\\circ}$.",
+            "(a) Steering angle to the bank: $\\theta = 53.13^{\\circ} - 17.92^{\\circ} = 35.20\\ldots^{\\circ} \\approx 35.2^{\\circ}$, pointing upstream.",
+            "Along the path: $2.6\\cos 17.92^{\\circ} + 1 \\times \\cos 126.87^{\\circ} = 2.4738\\ldots - 0.6 = 1.8738\\ldots\\text{ m s}^{-1}$.",
+            "(b) Time $= \\frac{50}{1.8738\\ldots} = 26.68\\ldots \\approx 26.7$ s."
+          ],
+          "answer": "(a) $\\theta \\approx 35.2^{\\circ}$ to the bank, pointing upstream (b) $\\text{time} \\approx 26.7\\text{ s}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Giving the path's angle as the steering angle. The path is where the boat goes; the heading is where it points, further into the current. Say which way it points (upstream) as well as the angle."
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "heading": "Position, meeting and colliding",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With a constant velocity, an object makes the same move every second. After $t$ seconds it has moved $t\\mathbf{v}$ from where it started, and its [[position-vector|position vector]] is the start plus that move."
+        },
+        {
+          "type": "formula",
+          "tex": "\\mathbf{r} = \\mathbf{r}_0 + t\\mathbf{v} \\qquad (\\mathbf{r}_0 \\text{ the position vector when } t = 0\\text{, } \\mathbf{v} \\text{ the constant velocity})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "An object that sets off at time $T$ has only been moving for $t - T$: $\\mathbf{r} = \\mathbf{r}_0 + (t - T)\\mathbf{v}$ for $t \\geqslant T$, with $\\mathbf{r}_0$ its starting point."
+        },
+        {
+          "type": "text",
+          "text": "Papers also go the other way: given two positions and the time between them, the constant velocity is the displacement divided by the time, $\\mathbf{v} = \\dfrac{\\mathbf{r}_2 - \\mathbf{r}_1}{\\text{time taken}}$. Use the time in the unit of the speed you want (hours for $\\text{km h}^{-1}$)."
+        },
+        {
+          "type": "check",
+          "id": "check-ferry-speed",
+          "prompt": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north, with distances in kilometres. A ferry moving with constant velocity passes a buoy at $(2\\mathbf{i} - 5\\mathbf{j})$ km at 10:00 and a second buoy at $(8\\mathbf{i} + 3\\mathbf{j})$ km at 10:30. Find the ferry's speed, in $\\text{km h}^{-1}$.",
+          "hint": "Find the displacement from the first buoy to the second, then divide by the time taken.",
+          "options": [
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$28$",
+              "correct": false
+            },
+            {
+              "text": "$5$",
+              "correct": false
+            },
+            {
+              "text": "$20$",
+              "correct": true
+            }
+          ],
+          "explain": "The displacement is $(8\\mathbf{i} + 3\\mathbf{j}) - (2\\mathbf{i} - 5\\mathbf{j}) = 6\\mathbf{i} + 8\\mathbf{j}$, so $\\mathbf{v} = \\frac{6\\mathbf{i} + 8\\mathbf{j}}{0.5} = 12\\mathbf{i} + 16\\mathbf{j}$, of speed $\\sqrt{144 + 256} = 20$. $10$ is the distance between the buoys, not divided by the half hour. $5$ multiplies by $\\frac{1}{2}$ instead of dividing. $28$ adds $12 + 16$ instead of using Pythagoras."
+        },
+        {
+          "type": "text",
+          "text": "The distance between two objects at a given time is the magnitude of the difference of their position vectors."
+        },
+        {
+          "type": "example",
+          "id": "ex-drones",
+          "question": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. Distances are in metres and the time $t$ is in seconds. Drone $A$ is at the point with position vector $2\\mathbf{i} - 3\\mathbf{j}$ when $t = 0$ and flies with constant velocity $(5\\mathbf{i} + 2\\mathbf{j})\\text{ m s}^{-1}$. Drone $B$ waits at $28\\mathbf{i} + 32\\mathbf{j}$ and sets off when $t = 2$, with constant velocity $(-4\\mathbf{i} - 2\\mathbf{j})\\text{ m s}^{-1}$. (a) Write down $\\mathbf{r}_A$ in terms of $t$. (b) Find $\\mathbf{r}_B$ in terms of $t$, for $t \\geqslant 2$. (c) Find the distance between the drones when $t = 6$.",
+          "steps": [
+            "(a) $A$ starts at $t = 0$: $\\mathbf{r}_A = (2\\mathbf{i} - 3\\mathbf{j}) + t(5\\mathbf{i} + 2\\mathbf{j}) = (2 + 5t)\\mathbf{i} + (-3 + 2t)\\mathbf{j}$.",
+            "(b) $B$ has been moving for $t - 2$ seconds: $\\mathbf{r}_B = (28\\mathbf{i} + 32\\mathbf{j}) + (t - 2)(-4\\mathbf{i} - 2\\mathbf{j})$.",
+            "Expand: $\\mathbf{r}_B = (28 - 4t + 8)\\mathbf{i} + (32 - 2t + 4)\\mathbf{j} = (36 - 4t)\\mathbf{i} + (36 - 2t)\\mathbf{j}$.",
+            "(c) At $t = 6$: $\\mathbf{r}_A = 32\\mathbf{i} + 9\\mathbf{j}$ and $\\mathbf{r}_B = 12\\mathbf{i} + 24\\mathbf{j}$. Check $B$: it has moved for 4 s, by $4(-4\\mathbf{i} - 2\\mathbf{j}) = -16\\mathbf{i} - 8\\mathbf{j}$ from its start.",
+            "$\\mathbf{r}_B - \\mathbf{r}_A = -20\\mathbf{i} + 15\\mathbf{j}$, so the distance is $\\sqrt{400 + 225} = \\sqrt{625} = 25$ m."
+          ],
+          "answer": "(a) $\\mathbf{r}_A = (2 + 5t)\\mathbf{i} + (-3 + 2t)\\mathbf{j}$ (b) $\\mathbf{r}_B = (36 - 4t)\\mathbf{i} + (36 - 2t)\\mathbf{j}$ (c) $AB = 25\\text{ m}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using $t$ for an object that started late. Drone $B$ above has moved for $t - 2$ seconds; using $t$ puts it at $4\\mathbf{i} + 20\\mathbf{j}$ when $t = 6$, and the distance comes out as $\\sqrt{905}$ instead of 25."
+        },
+        {
+          "type": "text",
+          "text": "Two [[particle|particles]] [[collision|collide]] when they are in the same place at the same moment. Set $\\mathbf{r}_A = \\mathbf{r}_B$ and [[equating-like-vectors|equate like vectors]]: each component gives an equation in $t$. They collide only if both equations give the same $t$, at a time when both position formulas apply (after any late start)."
+        },
+        {
+          "type": "example",
+          "id": "ex-collide",
+          "question": "Particle $P$ sets off from $\\begin{pmatrix}-7\\\\3\\end{pmatrix}$ with constant velocity $\\begin{pmatrix}4\\\\3\\end{pmatrix}$. At the same moment, particle $Q$ starts at $\\begin{pmatrix}11\\\\-3\\end{pmatrix}$ and moves with constant velocity $\\begin{pmatrix}-2\\\\5\\end{pmatrix}$. Show that $P$ and $Q$ collide, and give the position vector of the collision point.",
+          "steps": [
+            "Write each position at time $t$: $\\mathbf{r}_P = \\begin{pmatrix}-7 + 4t\\\\3 + 3t\\end{pmatrix}$ and $\\mathbf{r}_Q = \\begin{pmatrix}11 - 2t\\\\-3 + 5t\\end{pmatrix}$.",
+            "Top entries: $-7 + 4t = 11 - 2t$, so $6t = 18$ and $t = 3$.",
+            "Bottom entries: $3 + 3t = -3 + 5t$, so $2t = 6$ and $t = 3$.",
+            "Both components give $t = 3$, so both particles are in the same place at the same moment: they collide.",
+            "Where: $\\mathbf{r}_P = \\begin{pmatrix}-7 + 12\\\\3 + 9\\end{pmatrix} = \\begin{pmatrix}5\\\\12\\end{pmatrix}$. Check $Q$: $\\begin{pmatrix}11 - 6\\\\-3 + 15\\end{pmatrix} = \\begin{pmatrix}5\\\\12\\end{pmatrix}$, the same point."
+          ],
+          "answer": "Both components give $t = 3$, so the particles collide, at the point with position vector $\\begin{pmatrix}5\\\\12\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-collide-q",
+          "prompt": "Take $\\mathbf{i}$ as due east and $\\mathbf{j}$ as due north. Distances are in metres and $t$ is in seconds. Particle $A$ is at $\\mathbf{i} - 4\\mathbf{j}$ when $t = 0$ and moves with velocity $(3\\mathbf{i} + 2\\mathbf{j})\\text{ m s}^{-1}$. Particle $B$ waits at $19\\mathbf{i} + 10\\mathbf{j}$ and sets off when $t = 1$, with velocity $(q\\mathbf{i} - 2\\mathbf{j})\\text{ m s}^{-1}$. Given that the particles collide, find the constant $q$.",
+          "hint": "Write $B$'s position using the time it has been moving. The component without $q$ gives $t$.",
+          "options": [
+            {
+              "text": "$q = -\\frac{3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$q = 2$",
+              "correct": false
+            },
+            {
+              "text": "$q = -\\frac{15}{7}$",
+              "correct": false
+            },
+            {
+              "text": "$q = -2$",
+              "correct": true
+            }
+          ],
+          "explain": "$B$ has moved for $t - 1$ seconds. The $\\mathbf{j}$ parts: $-4 + 2t = 10 - 2(t - 1)$, so $t = 4$. The $\\mathbf{i}$ parts: $1 + 12 = 19 + 3q$, so $q = -2$. $q = -\\frac{3}{2}$ uses $4q$, ignoring the late start in the $\\mathbf{i}$ parts only. $q = -\\frac{15}{7}$ ignores it everywhere. $q = 2$ is a sign slip."
+        },
+        {
+          "type": "check",
+          "id": "check-collide-not",
+          "prompt": "Particle $P$ starts at $3\\mathbf{i} - \\mathbf{j}$ and moves with constant velocity $2\\mathbf{i} + 4\\mathbf{j}$. At the same moment, particle $Q$ starts at $-5\\mathbf{i} + 5\\mathbf{j}$ and moves with constant velocity $4\\mathbf{i} + 3\\mathbf{j}$. Determine whether $P$ and $Q$ collide.",
+          "hint": "Solve the $\\mathbf{i}$ parts and the $\\mathbf{j}$ parts for $t$ separately, then compare.",
+          "options": [
+            {
+              "text": "Yes: they collide when $t = 4$",
+              "correct": false
+            },
+            {
+              "text": "No: their paths never cross",
+              "correct": false
+            },
+            {
+              "text": "No: the $\\mathbf{i}$ and $\\mathbf{j}$ times differ",
+              "correct": true
+            },
+            {
+              "text": "Yes: they collide when $t = 6$",
+              "correct": false
+            }
+          ],
+          "explain": "The $\\mathbf{i}$ parts give $3 + 2t = -5 + 4t$, so $t = 4$. The $\\mathbf{j}$ parts give $-1 + 4t = 5 + 3t$, so $t = 6$. The times differ, so they never meet. Their paths do cross (the velocities are not parallel), but at different times. “Yes when $t = 4$” stops after the $\\mathbf{i}$ parts, and “Yes when $t = 6$” after the $\\mathbf{j}$ parts."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Speed is the magnitude of velocity: for $\\mathbf{v} = x\\mathbf{i} + y\\mathbf{j}$, speed $= \\sqrt{x^2 + y^2}$. A speed $V$ in the direction of a vector $\\mathbf{a}$ gives the velocity $\\mathbf{v} = V\\frac{\\mathbf{a}}{|\\mathbf{a}|}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With $\\mathbf{i}$ due east and $\\mathbf{j}$ due north, a speed $V$ on a bearing $\\theta$ resolves to $\\mathbf{v} = V\\sin\\theta\\,\\mathbf{i} + V\\cos\\theta\\,\\mathbf{j}$, for every bearing $\\theta$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The resultant velocity is the vector sum of the velocities, such as a boat's velocity in still water plus the current's. The velocity of $B$ relative to $A$ is $\\mathbf{v}_B - \\mathbf{v}_A$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To hold a straight path in a current or wind, steer so the components across the path cancel; the components along the path add to the resultant speed, and time $=$ distance $\\div$ resultant speed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a constant velocity $\\mathbf{v}$, the position vector at time $t$ is $\\mathbf{r} = \\mathbf{r}_0 + t\\mathbf{v}$, where $\\mathbf{r}_0$ is the position when $t = 0$. An object that sets off from $\\mathbf{r}_0$ at time $T$ has $\\mathbf{r} = \\mathbf{r}_0 + (t - T)\\mathbf{v}$ for $t \\geqslant T$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two particles collide when $\\mathbf{r}_A = \\mathbf{r}_B$ at the same time: the $\\mathbf{i}$ components and the $\\mathbf{j}$ components must give the same value of $t$, at a time when both position formulas hold (for an object that sets off at time $T$, $t \\geqslant T$)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using cosine for the east part of a bearing. A bearing is measured from north, so the north part is $V\\cos\\theta$ and the east part is $V\\sin\\theta$.",
+    "Solving for $t$ from one component and stopping. A collision needs the same $t$ from both components; finish with a sentence that says whether they collide.",
+    "Treating every velocity triangle as right-angled. Use Pythagoras only when the two velocities are perpendicular; otherwise resolve, or use the cosine and sine rules.",
+    "Dividing the distance by the speed in still water. The journey time uses the resultant speed along the path.",
+    "Giving an angle from the wrong line as a bearing. Measure clockwise from north and write three figures, such as $063^{\\circ}$."
+  ],
+  "examTips": [
+    "“Write down” the position vector at time $t$: $\\mathbf{r}_0 + t\\mathbf{v}$ needs no working. If that answer is wrong but you use it correctly later, you can still earn follow-through marks.",
+    "“Show that” two particles collide: solve both components, show that each gives the same $t$, and end with a sentence. “Determine” whether they collide needs the same working and a clear yes or no with the reason.",
+    "Paper 1 has no calculator: leave components exact, such as $-6\\sqrt{3}$. On Paper 2, use degrees mode, carry full values, and give speeds to 3 s.f. and bearings to 1 d.p."
+  ],
+  "readingMinutes": 30
+}

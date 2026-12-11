@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.2",
+  "slug": "domain-and-range",
+  "title": "Domain and range",
+  "level": "0606",
+  "topic": 1,
+  "summary": "The [[domain|domain]] of a [[function|function]] is the set of inputs it accepts. The [[range|range]] is the set of outputs it gives over that domain. Find the largest domain by avoiding square roots of negatives, logs of non-positive numbers and division by zero; find a range from the ends of the domain, any turning point and any asymptote. Then use both for [[inverse-function|inverse]] and [[composite-function|composite]] functions.",
+  "goals": [
+    {
+      "text": "Find the largest possible domain of a function containing a square root, a logarithm or a fraction.",
+      "bullets": [
+        "1.2-s1"
+      ]
+    },
+    {
+      "text": "Find the range of a function over its domain, from the ends, any turning point and any asymptote, written in terms of $\\mathrm{f}(x)$.",
+      "bullets": [
+        "1.2-s1"
+      ]
+    },
+    {
+      "text": "State the domain and range of an inverse function from the range and domain of the function.",
+      "bullets": [
+        "1.2-n1"
+      ]
+    },
+    {
+      "text": "Restrict a domain so that an inverse exists, or so that a composite gf exists.",
+      "bullets": [
+        "1.2-n2"
+      ]
+    },
+    {
+      "text": "Find the range of a composite gf by applying g to the range of f, using domain gf ⊆ domain f and range gf ⊆ range g.",
+      "bullets": [
+        "1.2-n1",
+        "1.2-n3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "domain and range of a function",
+    "largest possible domain",
+    "range of a function",
+    "domain of the inverse function",
+    "range of a composite function",
+    "restricted domain"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-image-set",
+      "prompt": "The function $\\mathrm{f}(x) = 3x - 2$ has domain $\\{0, 1, 2\\}$. Which set is its range?",
+      "hint": "Put each input into the rule.",
+      "options": [
+        {
+          "text": "$\\{0, 1, 2\\}$",
+          "correct": false
+        },
+        {
+          "text": "$\\{-2, 1, 4\\}$",
+          "correct": true
+        },
+        {
+          "text": "$\\{1, 4, 7\\}$",
+          "correct": false
+        },
+        {
+          "text": "$\\{-2, 4\\}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "set",
+        "truth": "imageset(Lambda(x, 3*x - 2), FiniteSet(0, 1, 2))"
+      },
+      "explain": "$\\mathrm{f}(0) = -2$, $\\mathrm{f}(1) = 1$ and $\\mathrm{f}(2) = 4$. The range is the set of outputs; $\\{0, 1, 2\\}$ is the domain, and $\\{1, 4, 7\\}$ uses the inputs $1, 2, 3$. Revise it in {{lesson:1.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-linear-inequality",
+      "prompt": "Solve $5 - 2x \\geqslant 0$.",
+      "hint": "Move the $x$ term to the other side, so you never divide by a negative number.",
+      "options": [
+        {
+          "text": "$x \\geqslant \\frac{5}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x \\leqslant \\frac{5}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$x \\leqslant -\\frac{5}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x \\geqslant -\\frac{5}{2}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "inequality",
+        "truth": "solveset(5 - 2*x >= 0, x, S.Reals)"
+      },
+      "explain": "Add $2x$ to both sides: $5 \\geqslant 2x$, so $x \\leqslant \\frac{5}{2}$. Dividing $-2x \\geqslant -5$ by $-2$ without reversing the sign gives the wrong $x \\geqslant \\frac{5}{2}$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "domain",
+      "heading": "The largest possible domain",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A function's domain is part of its definition, so most questions state it, as in “for $x \\geqslant 2$”. When a question asks for the largest possible domain, take every real $x$ except the values where the rule breaks down."
+        },
+        {
+          "type": "text",
+          "text": "At this level a rule breaks down in three ways. Each one gives a condition on $x$."
+        },
+        {
+          "type": "result",
+          "statement": "For the largest possible domain: $\\sqrt{A}$ needs $A \\geqslant 0$; $\\ln A$ and $\\lg A$ need $A > 0$; $\\frac{1}{A}$ needs $A \\neq 0$. Here $A$ is the expression inside; solve each condition for $x$.",
+          "why": "Over the real numbers a negative number has no square root, a logarithm exists only for positive numbers, and you can't divide by zero."
+        },
+        {
+          "type": "example",
+          "id": "ex-largest-domain",
+          "question": "Find the largest possible domain of each function. (a) $\\mathrm{f}(x) = \\sqrt{12 - 3x}$ (b) $\\mathrm{g}(x) = \\ln(7 - 2x)$ (c) $\\mathrm{h}(x) = \\frac{5}{2x + 3}$",
+          "steps": [
+            "(a) The square root needs $12 - 3x \\geqslant 0$. Add $3x$ to both sides: $12 \\geqslant 3x$, so $x \\leqslant 4$.",
+            "Test a value each side: $x = 4$ gives $\\sqrt{0} = 0$, which is allowed; $x = 5$ gives $\\sqrt{-3}$, which is not real.",
+            "(b) The log needs $7 - 2x > 0$, so $7 > 2x$ and $x < \\frac{7}{2}$. The end is not included, because $\\ln 0$ is not defined.",
+            "(c) The fraction needs $2x + 3 \\neq 0$. Solving $2x + 3 = 0$ gives $x = -\\frac{3}{2}$, so every other real number is allowed."
+          ],
+          "answer": "(a) $x \\leqslant 4$; (b) $x < \\frac{7}{2}$; (c) $x \\neq -\\frac{3}{2}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing by a negative number without reversing the inequality. Solving $-3x \\geqslant -12$ gives $x \\leqslant 4$, not $x \\geqslant 4$; adding $3x$ to both sides first avoids the trap."
+        },
+        {
+          "type": "check",
+          "id": "check-domain-sqrt",
+          "prompt": "What is the largest possible domain of $\\mathrm{p}(x) = \\sqrt{x^2 - 9}$?",
+          "hint": "Write the condition the square root needs, then solve that quadratic inequality.",
+          "options": [
+            {
+              "text": "$x < -3 \\text{ or } x > 3$",
+              "correct": false
+            },
+            {
+              "text": "$-3 \\leqslant x \\leqslant 3$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant -3 \\text{ or } x \\geqslant 3$",
+              "correct": true
+            },
+            {
+              "text": "$x \\geqslant 3$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(x**2 - 9 >= 0, x, S.Reals)"
+          },
+          "explain": "The root needs $x^2 - 9 \\geqslant 0$, so $x^2 \\geqslant 9$: $x \\leqslant -3$ or $x \\geqslant 3$. Using only the positive root of $9$ loses the left part, yet $\\mathrm{p}(-5) = \\sqrt{16} = 4$. The ends are allowed, since $\\sqrt{0} = 0$."
+        },
+        {
+          "type": "check",
+          "id": "check-domain-count",
+          "prompt": "The function $\\mathrm{q}(x) = \\sqrt{x + 2} + \\ln(5 - x)$ has the largest possible domain. How many integers lie in that domain? Give an exact integer.",
+          "hint": "Write one condition for each part of the rule. The domain is where both hold.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(x + 2 >= 0, x, S.Reals).intersect(solveset(5 - x > 0, x, S.Reals)).intersect(S.Integers).size",
+            "dp": 0
+          },
+          "explain": "The root needs $x \\geqslant -2$ and the log needs $x < 5$, so the domain is $-2 \\leqslant x < 5$. Its integers are $-2, -1, 0, 1, 2, 3, 4$: seven. Counting $5$ as well gives $8$, but $\\ln 0$ is not defined."
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "heading": "Finding the range",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The range, also called the [[image-set|image set]], is every output f gives over its domain. Write it with $\\mathrm{f}(x)$ or $y$, never $x$: for example $-5 \\leqslant \\mathrm{f}(x) \\leqslant 13$. The same rule on a different domain can have a different range."
+        },
+        {
+          "type": "text",
+          "text": "Picture or sketch the graph over the domain only. Then look at three things."
+        },
+        {
+          "type": "text",
+          "text": "1. The ends of the domain. Work out f at each end. An end that is not included gives a strict inequality ($<$ or $>$), unless that value is reached somewhere else in the domain."
+        },
+        {
+          "type": "text",
+          "text": "2. Any turning point inside the domain. Its value can be lower (or higher) than both ends. Completing the square finds it ({{lesson:2.1}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Any asymptote: a value the graph gets closer and closer to as $x$ heads towards an end of the domain. If the graph never reaches it, that end of the range is strict: for example $\\mathrm{e}^{x} > 0$ for every $x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-quadratic",
+          "question": "The function $\\mathrm{f}(x) = 2x^2 + 4x - 3$ is defined for $-2 \\leqslant x \\leqslant 2$. Find the range of f.",
+          "steps": [
+            "Complete the square to find the turning point: $2x^2 + 4x - 3 = 2(x^2 + 2x) - 3 = 2(x + 1)^2 - 2 - 3 = 2(x + 1)^2 - 5$.",
+            "So the minimum point is $(-1, -5)$. Since $-1$ lies in $-2 \\leqslant x \\leqslant 2$, the least value is $-5$.",
+            "Work out both ends: $\\mathrm{f}(-2) = 8 - 8 - 3 = -3$ and $\\mathrm{f}(2) = 8 + 8 - 3 = 13$.",
+            "The greatest value is the larger end, $13$. Both ends of the domain are included, so both signs are $\\leqslant$."
+          ],
+          "answer": "$-5 \\leqslant \\mathrm{f}(x) \\leqslant 13$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-2-quadratic-range",
+          "alt": "The curve y equals 2x squared plus 4x minus 3, drawn only for x from minus 2 to 2. It starts at the point minus 2, minus 3, falls to the minimum point minus 1, minus 5, then rises to the point 2, 13. A thick bar on the y-axis marks the range, from minus 5 up to 13.",
+          "caption": "The least value comes from the minimum point, not from the left end."
+        },
+        {
+          "type": "mistake",
+          "text": "Using only the ends of the domain. Here that gives $-3 \\leqslant \\mathrm{f}(x) \\leqslant 13$, which misses the outputs between $-5$ and $-3$ near the minimum point."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-exponential",
+          "question": "The function $\\mathrm{h}(x) = 4\\mathrm{e}^{2x} - 3$ is defined for $x \\leqslant \\ln 3$. Find the range of h.",
+          "steps": [
+            "$\\mathrm{e}^{2x} > 0$ for every $x$, so $4\\mathrm{e}^{2x} - 3 > -3$. As $x$ becomes very negative, $\\mathrm{e}^{2x}$ gets close to $0$, so h gets close to $-3$ but never reaches it.",
+            "h increases as $x$ increases, so its greatest value is at the right-hand end, $x = \\ln 3$.",
+            "There, $\\mathrm{e}^{2\\ln 3} = \\mathrm{e}^{\\ln 9} = 9$, so $\\mathrm{h}(\\ln 3) = 4(9) - 3 = 33$. This end is included, so use $\\leqslant$."
+          ],
+          "answer": "$-3 < \\mathrm{h}(x) \\leqslant 33$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "A log of a linear expression behaves differently. Over its whole domain, $k\\ln(ax + b)$ with $a, k \\neq 0$ has no upper or lower limit, so it takes every real value."
+        },
+        {
+          "type": "example",
+          "id": "ex-range-log",
+          "question": "The function $\\mathrm{f}(x) = 1 - 4\\ln(9 - 3x)$ is defined for $x < 3$. (a) Find the range of f. (b) State the domain and the range of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "(a) As $x$ gets close to $3$ from below, $9 - 3x$ gets close to $0$, so $\\ln(9 - 3x)$ falls without limit. The $-4$ flips this, so f rises without limit.",
+            "As $x$ becomes very negative, $9 - 3x$ grows without limit, so $\\ln(9 - 3x)$ does too and f falls without limit.",
+            "f has no gaps on $x < 3$, so it takes every real value. Write this as $\\mathrm{f}(x) \\in \\mathbb{R}$: $\\in$ means “is in” and $\\mathbb{R}$ is the set of all real numbers. Writing $\\mathrm{f}(x) > 1$ copies the rule for exponentials, but $k\\ln(ax + b)$ has no horizontal asymptote.",
+            "(b) f only ever increases, so it is one-one and $\\mathrm{f}^{-1}$ exists. The domain of $\\mathrm{f}^{-1}$ is the range of f, every real $x$. The range of $\\mathrm{f}^{-1}$ is the domain of f: $\\mathrm{f}^{-1}(x) < 3$."
+          ],
+          "answer": "(a) $\\mathrm{f}(x) \\in \\mathbb{R}$; (b) domain of $\\mathrm{f}^{-1}$: every real $x$; range of $\\mathrm{f}^{-1}$: $\\mathrm{f}^{-1}(x) < 3$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-range-ends",
+          "prompt": "The function $\\mathrm{g}(x) = 5 + 4x - x^2$ is defined for $3 \\leqslant x \\leqslant 6$. What is the range of g?",
+          "hint": "Complete the square, then ask whether the turning point lies inside this domain.",
+          "options": [
+            {
+              "text": "$-7 \\leqslant \\mathrm{g}(x) \\leqslant 9$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}(x) \\leqslant 9$",
+              "correct": false
+            },
+            {
+              "text": "$-7 \\leqslant \\mathrm{g}(x) \\leqslant 8$",
+              "correct": true
+            },
+            {
+              "text": "$8 \\leqslant \\mathrm{g}(x) \\leqslant 9$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\mathrm{g}(x) = 9 - (x - 2)^2$, so the maximum point is at $x = 2$, outside this domain. On $3 \\leqslant x \\leqslant 6$, g only falls: $\\mathrm{g}(3) = 8$ and $\\mathrm{g}(6) = -7$. Topping the range at $9$ uses a turning point the domain leaves out; $\\mathrm{g}(x) \\leqslant 9$ is the range over all real $x$."
+        },
+        {
+          "type": "check",
+          "id": "check-range-trig",
+          "prompt": "The function $\\mathrm{f}(x) = 4 - 3\\cos x$ is defined for $0 \\leqslant x \\leqslant \\frac{2\\pi}{3}$, with $x$ in radians ($\\frac{2\\pi}{3}$ radians is $120^\\circ$). What is the range of f?",
+          "hint": "Find the values $\\cos x$ takes on this domain first.",
+          "options": [
+            {
+              "text": "$1 \\leqslant \\mathrm{f}(x) \\leqslant 7$",
+              "correct": false
+            },
+            {
+              "text": "$1 \\leqslant \\mathrm{f}(x) \\leqslant \\frac{11}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$1 \\leqslant \\mathrm{f}(x) \\leqslant \\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$4 \\leqslant \\mathrm{f}(x) \\leqslant \\frac{11}{2}$",
+              "correct": false
+            }
+          ],
+          "explain": "On this domain $\\cos x$ falls from $1$ to $\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$, so f rises from $4 - 3 = 1$ to $4 + \\frac{3}{2} = \\frac{11}{2}$. The top value $7$ needs $\\cos x = -1$, at $x = \\pi$, outside the domain. Taking $\\cos\\frac{2\\pi}{3}$ as $+\\frac{1}{2}$ gives $\\frac{5}{2}$; taking $\\cos 0$ as $0$ gives the $4$."
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "heading": "Domain and range of an inverse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An inverse function $\\mathrm{f}^{-1}$ undoes f, so it swaps inputs and outputs ({{lesson:1.1}}). It exists only when f is [[one-one-function|one-one]] on its domain."
+        },
+        {
+          "type": "result",
+          "statement": "For a one-one function f, the domain of $\\mathrm{f}^{-1}$ is the range of f, and the range of $\\mathrm{f}^{-1}$ is the domain of f.",
+          "why": "If $\\mathrm{f}(a) = b$ then $\\mathrm{f}^{-1}(b) = a$: every output of f is an input of $\\mathrm{f}^{-1}$, and every input of f comes back out."
+        },
+        {
+          "type": "text",
+          "text": "So find the range of f first. Write the range of $\\mathrm{f}^{-1}$ in terms of $\\mathrm{f}^{-1}(x)$, as with any range. Finding the expression for $\\mathrm{f}^{-1}(x)$ is in {{lesson:1.6}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-inverse-domain-range",
+          "question": "The function $\\mathrm{f}(x) = \\sqrt{2x + 1} - 4$ is defined for $x \\geqslant 4$, and $\\mathrm{f}^{-1}(x) = \\frac{(x + 4)^2 - 1}{2}$. State the domain and the range of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "Find the range of f. At $x = 4$, $\\mathrm{f}(4) = \\sqrt{9} - 4 = -1$. As $x$ increases, $\\sqrt{2x + 1}$ increases without limit, so $\\mathrm{f}(x) \\geqslant -1$.",
+            "So $\\mathrm{f}^{-1}$ accepts exactly the outputs of f. Its domain is $x \\geqslant -1$.",
+            "The formula $\\frac{(x + 4)^2 - 1}{2}$ would work for every real $x$, but that doesn't matter. The inputs of $\\mathrm{f}^{-1}$ are only the outputs of f.",
+            "The range of $\\mathrm{f}^{-1}$ is the domain of f, in terms of $\\mathrm{f}^{-1}(x)$: $\\mathrm{f}^{-1}(x) \\geqslant 4$. Check: $\\mathrm{f}^{-1}(-1) = \\frac{9 - 1}{2} = 4$."
+          ],
+          "answer": "Domain of $\\mathrm{f}^{-1}$: $x \\geqslant -1$; range of $\\mathrm{f}^{-1}$: $\\mathrm{f}^{-1}(x) \\geqslant 4$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "A [[restricted-domain|restricted domain]] is chosen on purpose. A [[many-one-function|many-one]] function, such as a quadratic over all real $x$, has no inverse ({{lesson:1.5}}). Keep only one side of its turning point and it becomes one-one."
+        },
+        {
+          "type": "example",
+          "id": "ex-restrict-inverse",
+          "question": "The function $\\mathrm{f}(x) = 7 + 6x - x^2$ is defined for $x \\leqslant k$. (a) Find the greatest value of $k$ for which $\\mathrm{f}^{-1}$ exists. (b) For this value of $k$, state the domain and the range of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "(a) Complete the square: $7 + 6x - x^2 = 7 - (x^2 - 6x) = 7 - \\left((x - 3)^2 - 9\\right) = 16 - (x - 3)^2$.",
+            "So the maximum point is $(3, 16)$. On $x \\leqslant 3$ the curve climbs all the way to that point, so each height comes from just one input. If $k > 3$, heights just below $16$ are reached twice, so the greatest value is $k = 3$.",
+            "(b) On $x \\leqslant 3$, $(x - 3)^2 \\geqslant 0$, so $\\mathrm{f}(x) \\leqslant 16$, and f takes every value below $16$. So the domain of $\\mathrm{f}^{-1}$ is $x \\leqslant 16$.",
+            "The range of $\\mathrm{f}^{-1}$ is the domain of f: $\\mathrm{f}^{-1}(x) \\leqslant 3$."
+          ],
+          "answer": "(a) $k = 3$; (b) domain of $\\mathrm{f}^{-1}$: $x \\leqslant 16$; range of $\\mathrm{f}^{-1}$: $\\mathrm{f}^{-1}(x) \\leqslant 3$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-domain",
+          "prompt": "The function $\\mathrm{g}(x) = 5 - \\ln(x + 2)$ is defined for $x \\geqslant -1$. What is the domain of $\\mathrm{g}^{-1}$?",
+          "hint": "Find the range of g first. Is g increasing or decreasing?",
+          "options": [
+            {
+              "text": "$x \\geqslant -1$",
+              "correct": false
+            },
+            {
+              "text": "$x \\geqslant 5$",
+              "correct": false
+            },
+            {
+              "text": "$x < 5$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant 5$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "inequality",
+            "truth": "imageset(Lambda(x, 5 - log(x + 2)), Interval(-1, oo))"
+          },
+          "explain": "$\\mathrm{g}(-1) = 5 - \\ln 1 = 5$. As $x$ increases, $\\ln(x + 2)$ increases without limit, so g decreases without limit. So g takes every value up to $5$, and these outputs are the inputs of $\\mathrm{g}^{-1}$: $x \\leqslant 5$. $x \\geqslant -1$ is the domain of g (the range of $\\mathrm{g}^{-1}$), $x \\geqslant 5$ treats g as increasing, and $x < 5$ leaves out $5$, which g reaches at $x = -1$."
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-reverse",
+          "prompt": "The function $\\mathrm{h}(x) = 2x + 5$ is defined for $-1 \\leqslant x \\leqslant a$. The domain of $\\mathrm{h}^{-1}$ is $3 \\leqslant x \\leqslant 17$. Find $a$, as an exact integer.",
+          "hint": "Link the domain of $\\mathrm{h}^{-1}$ to a set you can write down for h, then compare the ends.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(2*x + 5, 17), x)[0]",
+            "dp": 0
+          },
+          "explain": "The domain of $\\mathrm{h}^{-1}$ is the range of h. h increases, so its range runs from $\\mathrm{h}(-1) = 3$ to $\\mathrm{h}(a) = 2a + 5$. So $2a + 5 = 17$, giving $a = 6$. Answering $17$ mixes up the domain of $\\mathrm{h}^{-1}$ with the domain of h."
+        }
+      ]
+    },
+    {
+      "id": "composite",
+      "heading": "Domain and range of a composite",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The composite $\\mathrm{gf}(x) = \\mathrm{g}(\\mathrm{f}(x))$ applies f first, then g. Every output of f becomes an input of g. Forming the expression for gf is in {{lesson:1.7}}."
+        },
+        {
+          "type": "result",
+          "statement": "gf exists only when every output of f is an allowed input of g: the range of f must lie within the domain of g.",
+          "why": "Otherwise some output of f is a number g can't accept, so gf has no value for that input."
+        },
+        {
+          "type": "text",
+          "text": "The symbol $\\subseteq$ means “is a [[subset|subset]] of”: every member of the first set is also in the second. Two facts follow for any composite gf that exists."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{domain of gf} \\subseteq \\text{domain of f}, \\qquad \\text{range of gf} \\subseteq \\text{range of g}"
+        },
+        {
+          "type": "text",
+          "text": "An input of gf goes into f first, so it is in the domain of f. An output of gf comes out of g, so it is in the range of g. The range of gf can be smaller than the range of g, because g receives only the outputs of f."
+        },
+        {
+          "type": "text",
+          "text": "So to find the range of gf, find the range of f. Then find the outputs of g over that set only."
+        },
+        {
+          "type": "example",
+          "id": "ex-composite-range",
+          "question": "The functions f and g are defined by $\\mathrm{f}(x) = x^2 - 6x + 10$ for all real $x$ and $\\mathrm{g}(x) = \\frac{12}{x}$ for $x > 0$. (a) Explain why gf exists. (b) Find the range of gf.",
+          "steps": [
+            "(a) Complete the square: $x^2 - 6x + 10 = (x - 3)^2 + 1$, so the range of f is $\\mathrm{f}(x) \\geqslant 1$.",
+            "Every number $\\geqslant 1$ is positive, so it lies inside the domain $x > 0$ of g. So gf exists.",
+            "(b) g receives only the numbers from $1$ upwards. On these, $\\frac{12}{x}$ decreases. Its greatest value is $\\frac{12}{1} = 12$, and it gets closer to $0$ without reaching it as the input grows.",
+            "So $0 < \\mathrm{gf}(x) \\leqslant 12$. The range of g alone is $\\mathrm{g}(x) > 0$; the range of gf is a smaller set inside it."
+          ],
+          "answer": "(a) The range of f is $\\mathrm{f}(x) \\geqslant 1$, which lies inside the domain $x > 0$ of g, so gf exists. (b) $0 < \\mathrm{gf}(x) \\leqslant 12$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-composite-restrict",
+          "question": "The functions $\\mathrm{f}(x) = 3x - 7$, for all real $x$, and $\\mathrm{g}(x) = 4 + \\sqrt{x - 2}$, for $x \\geqslant 2$, are given. (a) Show that gf does not exist. (b) The domain of f is now restricted to $x \\geqslant k$ so that gf exists. Find the least value of $k$ and the range of gf.",
+          "steps": [
+            "(a) One output of f outside the domain of g is enough. $\\mathrm{f}(0) = -7$, but g needs inputs $\\geqslant 2$, so $\\mathrm{g}(\\mathrm{f}(0)) = 4 + \\sqrt{-9}$ is not defined.",
+            "(b) For gf to exist, every output of f must satisfy $3x - 7 \\geqslant 2$. So $3x \\geqslant 9$ and $x \\geqslant 3$: the least value is $k = 3$.",
+            "The domain of gf is now $x \\geqslant 3$, a subset of the original domain of f.",
+            "On $x \\geqslant 3$ the range of f is $\\mathrm{f}(x) \\geqslant 2$, exactly the domain of g. Over this set g starts at $\\mathrm{g}(2) = 4 + 0 = 4$ and increases without limit."
+          ],
+          "answer": "(a) $\\mathrm{f}(0) = -7$ is not in the domain $x \\geqslant 2$ of g, so gf does not exist. (b) $k = 3$; range of gf: $\\mathrm{gf}(x) \\geqslant 4$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Giving the range of g as the range of gf. g receives only the outputs of f, so work out g over the range of f."
+        },
+        {
+          "type": "check",
+          "id": "check-composite-range",
+          "prompt": "The functions $\\mathrm{f}(x) = 2x + 1$, for $-2 \\leqslant x \\leqslant 1$, and $\\mathrm{g}(x) = x^2 - 4$, for all real $x$, are given. What is the range of gf?",
+          "hint": "Find the range of f first. Then ask what g does to every number in that set.",
+          "options": [
+            {
+              "text": "$-4 \\leqslant \\mathrm{gf}(x) \\leqslant 0$",
+              "correct": false
+            },
+            {
+              "text": "$-4 \\leqslant \\mathrm{gf}(x) \\leqslant 5$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{gf}(x) \\geqslant -4$",
+              "correct": false
+            },
+            {
+              "text": "$-3 \\leqslant \\mathrm{gf}(x) \\leqslant 3$",
+              "correct": false
+            }
+          ],
+          "explain": "The range of f is $-3 \\leqslant \\mathrm{f}(x) \\leqslant 3$. Over this set $x^2$ runs from $0$ up to $9$, so $x^2 - 4$ runs from $-4$ to $5$. Applying g to the domain of f, $-2 \\leqslant x \\leqslant 1$, skips f and gives $-4$ to $0$. $\\mathrm{gf}(x) \\geqslant -4$ is the range of g, and $-3$ to $3$ is the range of f."
+        },
+        {
+          "type": "check",
+          "id": "check-composite-greatest",
+          "prompt": "The functions $\\mathrm{f}(x) = 9 - 2x$, for $x \\leqslant m$, and $\\mathrm{g}(x) = \\sqrt{x - 1}$, for $x \\geqslant 1$, are given. Find the greatest value of $m$ for which gf exists, as an exact integer.",
+          "hint": "Write the condition every output of f must meet, then solve it for $x$.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(9 - 2*x >= 1, x, S.Reals).sup",
+            "dp": 0
+          },
+          "explain": "Every output of f must lie in the domain of g: $9 - 2x \\geqslant 1$, so $8 \\geqslant 2x$ and $x \\leqslant 4$. So $m = 4$. Solving $9 - 2x \\geqslant 0$ instead gives $4.5$, which forgets that g needs inputs of at least $1$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Largest possible domain: $\\sqrt{A}$ needs $A \\geqslant 0$, $\\ln A$ and $\\lg A$ need $A > 0$, and $\\frac{1}{A}$ needs $A \\neq 0$, where $A$ is the expression inside."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The range of f is every output over its stated domain, written with $\\mathrm{f}(x)$ or $y$, never $x$. Check the ends of the domain, any turning point inside it and any asymptote. A value approached at an excluded end or an asymptote, and reached nowhere else, gives a strict inequality. Over its whole domain, $k\\ln(ax + b)$ with $a, k \\neq 0$ takes every real value: $\\mathrm{f}(x) \\in \\mathbb{R}$, where $\\mathbb{R}$ is the set of all real numbers."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a one-one function f: the domain of $\\mathrm{f}^{-1}$ is the range of f, and the range of $\\mathrm{f}^{-1}$ is the domain of f, written in terms of $\\mathrm{f}^{-1}(x)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\mathrm{f}^{-1}$ exists only when f is one-one on its domain. A quadratic is one-one on any domain that lies on one side of its vertex, such as $x \\geqslant h$ or $x \\leqslant h$, where $h$ is the $x$-coordinate of the vertex."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\mathrm{gf}(x) = \\mathrm{g}(\\mathrm{f}(x))$ exists only when every output of f is an allowed input of g. Then domain of gf $\\subseteq$ domain of f, and range of gf $\\subseteq$ range of g; find the range of gf by applying g to the range of f only."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a range in terms of $x$, such as $x \\geqslant 1$. A range is a set of outputs: write $\\mathrm{f}(x) \\geqslant 1$ (or $y \\geqslant 1$).",
+    "Swapping the sets for an inverse, such as giving the domain of f as the domain of $\\mathrm{f}^{-1}$. The domain of $\\mathrm{f}^{-1}$ is the range of f.",
+    "Taking the domain of $\\mathrm{f}^{-1}$ from its formula. A formula may work for every real $x$, but the domain of $\\mathrm{f}^{-1}$ is still only the range of f.",
+    "Writing $\\geqslant$ at an asymptote the graph never reaches. $\\mathrm{e}^{x}$ is never $0$, so $\\mathrm{f}(x) = \\mathrm{e}^{x} - 2$ for all real $x$ has range $\\mathrm{f}(x) > -2$, not $\\mathrm{f}(x) \\geqslant -2$.",
+    "Comparing the wrong pair of sets to decide whether gf exists. f acts first, so compare the range of f with the domain of g."
+  ],
+  "examTips": [
+    "“Write down” or “State” the range needs no working, so the mark rests on the notation: use $\\mathrm{f}(x)$, not $x$, and the right sign, strict or not.",
+    "To “Explain” why gf exists, quote both sets, the range of f and the domain of g, and say that one lies inside the other. To show it does not exist, one output of f that g can't accept, such as $\\mathrm{f}(0) = -7$ above, is enough.",
+    "When a later part says “using your value of $k$”, use the domain you found earlier. A wrong value used correctly can still earn follow-through marks."
+  ],
+  "readingMinutes": 27
+}

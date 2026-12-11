@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.12",
+  "slug": "integrating-linear-argument-functions",
+  "title": "Integrating linear-argument functions",
+  "level": "0606",
+  "topic": 14,
+  "summary": "When the inside of a power, an exponential or a trig function is a linear expression $ax + b$, integrate as usual and then divide by $a$. This undoes the [[chain-rule|chain rule]]. It covers $(ax + b)^n$ for any rational power, $\\frac{1}{ax + b}$, $\\mathrm{e}^{ax + b}$, and $\\sin$, $\\cos$ and $\\sec^2$ with angles in [[radian|radians]].",
+  "goals": [
+    {
+      "text": "Integrate $(ax + b)^n$ for any rational $n \\neq -1$, including roots and negative powers, by dividing by the new power and by $a$.",
+      "bullets": [
+        "14.12-s1"
+      ]
+    },
+    {
+      "text": "Integrate $\\frac{1}{ax + b}$, the case $n = -1$, as $\\frac{1}{a}\\ln(ax + b)$, where $ax + b > 0$.",
+      "bullets": [
+        "14.12-s1",
+        "14.12-n1"
+      ]
+    },
+    {
+      "text": "Integrate $\\mathrm{e}^{ax + b}$, using the index laws to rewrite an [[integrand|integrand]] first.",
+      "bullets": [
+        "14.12-s1"
+      ]
+    },
+    {
+      "text": "Integrate $\\sin(ax + b)$, $\\cos(ax + b)$ and $\\sec^2(ax + b)$ with $x$ in radians.",
+      "bullets": [
+        "14.12-s1",
+        "14.12-n2"
+      ]
+    },
+    {
+      "text": "End every [[indefinite-integral|indefinite integral]] with $+\\,c$, and find $c$ or other unknown constants from the information given.",
+      "bullets": [
+        "14.12-n3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1",
+    "9.1",
+    "10.1",
+    "10.4",
+    "14.3",
+    "14.10",
+    "14.11"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "reverse chain rule",
+    "integrate (ax+b)^n",
+    "integrate e^(ax+b)",
+    "integrate sin(ax+b) and cos(ax+b)",
+    "integrate sec squared",
+    "integrate 1/(ax+b)"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-chain-linear",
+      "prompt": "Differentiate $y = (2 - 5x)^4$ with respect to $x$.",
+      "hint": "Bring down the power, lower it by one, then multiply by the derivative of the bracket.",
+      "options": [
+        {
+          "text": "$4(2 - 5x)^3$",
+          "correct": false
+        },
+        {
+          "text": "$-20(2 - 5x)^3$",
+          "correct": true
+        },
+        {
+          "text": "$20(2 - 5x)^3$",
+          "correct": false
+        },
+        {
+          "text": "$-20(2 - 5x)^5$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff((2 - 5*x)**4, x)"
+      },
+      "explain": "$4(2 - 5x)^3 \\times (-5) = -20(2 - 5x)^3$. The option $4(2 - 5x)^3$ leaves out the bracket's derivative, $-5$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-integrate-root",
+      "prompt": "Find $\\int \\frac{6}{\\sqrt{x}}\\,\\mathrm{d}x$.",
+      "hint": "Write it as a power of $x$, add one to the power, then divide by the new power.",
+      "options": [
+        {
+          "text": "$3\\sqrt{x} + c$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{3}{x\\sqrt{x}} + c$",
+          "correct": false
+        },
+        {
+          "text": "$12\\sqrt{x} + c$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "antiderivative",
+        "truth": "6/sqrt(x)"
+      },
+      "explain": "$6x^{-\\frac{1}{2}} \\to \\frac{6x^{\\frac{1}{2}}}{\\frac{1}{2}} = 12\\sqrt{x}$. Multiplying by $\\frac{1}{2}$ instead of dividing gives $3\\sqrt{x}$; $-\\frac{3}{x\\sqrt{x}}$ is the derivative. Revise it in {{lesson:14.11}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "powers",
+      "heading": "Powers of a linear bracket",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Differentiate $(3x + 1)^5$ with the chain rule. Bring down the $5$, lower the power, then multiply by $3$, the derivative of the bracket. You get $15(3x + 1)^4$."
+        },
+        {
+          "type": "text",
+          "text": "[[integration|Integration]] runs this backwards. Raise the power (the index) by one, then divide by the new power and also by the $3$. So $\\int (3x + 1)^4\\,\\mathrm{d}x = \\frac{(3x + 1)^5}{15} + c$."
+        },
+        {
+          "type": "text",
+          "text": "A bracket $ax + b$, with constants $a \\neq 0$ and $b$, is linear: its derivative is the constant $a$. That is why one extra division by $a$ undoes the chain rule."
+        },
+        {
+          "type": "formula",
+          "tex": "\\int (ax + b)^n\\,\\mathrm{d}x = \\frac{(ax + b)^{n+1}}{a(n + 1)} + c, \\qquad a \\neq 0,\\ n \\neq -1",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This works for any rational $n$ except $-1$: positive, negative or a fraction. Write roots and fractions as powers first: $\\sqrt{ax + b} = (ax + b)^{\\frac{1}{2}}$ and $\\frac{1}{(ax + b)^n} = (ax + b)^{-n}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-power-integer",
+          "question": "Find $\\int (4x - 3)^5\\,\\mathrm{d}x$.",
+          "steps": [
+            "The bracket is linear with $a = 4$, and the power is $n = 5$.",
+            "Increase the index by one: $(4x - 3)^6$.",
+            "Divide by $6$, the new index, and by $a = 4$: $\\frac{(4x - 3)^6}{6 \\times 4} = \\frac{(4x - 3)^6}{24}$.",
+            "Add $+\\,c$.",
+            "Check by differentiating: $\\frac{6(4x - 3)^5 \\times 4}{24} = (4x - 3)^5$. ✓"
+          ],
+          "answer": "$\\int (4x - 3)^5\\,\\mathrm{d}x = \\frac{(4x - 3)^6}{24} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "(4*x - 3)**5"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-power-root",
+          "question": "Find $\\int \\frac{10}{\\sqrt[3]{5x - 1}}\\,\\mathrm{d}x$.",
+          "steps": [
+            "Write it as a power: $10(5x - 1)^{-\\frac{1}{3}}$. Here $a = 5$.",
+            "Increase the index by one: $-\\frac{1}{3} + 1 = \\frac{2}{3}$.",
+            "Divide by $\\frac{2}{3}$, the new index, and by $a$: $\\frac{10(5x - 1)^{\\frac{2}{3}}}{\\frac{2}{3} \\times 5} = \\frac{10}{\\frac{10}{3}}(5x - 1)^{\\frac{2}{3}} = 3(5x - 1)^{\\frac{2}{3}}$.",
+            "Add $+\\,c$. Leaving the answer as a power is fine."
+          ],
+          "answer": "$\\int \\frac{10}{\\sqrt[3]{5x - 1}}\\,\\mathrm{d}x = 3(5x - 1)^{\\frac{2}{3}} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "10*(5*x - 1)**Rational(-1, 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using this rule on a bracket that isn't linear. $\\int (x^2 - 3)^2\\,\\mathrm{d}x$ is not $\\frac{(x^2 - 3)^3}{6x}$: differentiate that and you won't get $(x^2 - 3)^2$ back. Expand to $x^4 - 6x^2 + 9$ first, then integrate each power."
+        },
+        {
+          "type": "check",
+          "id": "check-power-negative-a",
+          "prompt": "Find $\\int (5 - 2x)^{\\frac{3}{2}}\\,\\mathrm{d}x$.",
+          "hint": "Read off $a$ from the bracket. Add one to the index, then divide by that new index and by $a$.",
+          "options": [
+            {
+              "text": "$\\frac{1}{5}(5 - 2x)^{\\frac{5}{2}} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{2}{5}(5 - 2x)^{\\frac{5}{2}} + c$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{5}(5 - 2x)^{\\frac{5}{2}} + c$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{4}{5}(5 - 2x)^{\\frac{5}{2}} + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "(5 - 2*x)**Rational(3, 2)"
+          },
+          "explain": "Here $a = -2$ and the new power is $\\frac{5}{2}$. Divide by $\\frac{5}{2} \\times (-2) = -5$ to get $-\\frac{1}{5}(5 - 2x)^{\\frac{5}{2}} + c$. Taking $a$ as $2$ gives $\\frac{1}{5}$; leaving out $a$ gives $\\frac{2}{5}$; multiplying by $-2$ instead of dividing gives $-\\frac{4}{5}$."
+        }
+      ]
+    },
+    {
+      "id": "reciprocal",
+      "heading": "When the power is −1",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Put $n = -1$ into the power rule and you would divide by $n + 1 = 0$, which is impossible. This case gives a [[natural-logarithm|natural logarithm]] instead."
+        },
+        {
+          "type": "text",
+          "text": "By the chain rule, $\\ln(ax + b)$ differentiates to $\\frac{a}{ax + b}$, so $\\frac{1}{ax + b}$ integrates to $\\ln(ax + b)$ divided by $a$: the rule from {{lesson:14.11}}. What is new here is telling it apart from the other negative powers of the same bracket."
+        },
+        {
+          "type": "formula",
+          "tex": "\\int \\frac{1}{ax + b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln(ax + b) + c, \\qquad a \\neq 0,\\ ax + b > 0",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A logarithm needs a positive input. Questions usually state a domain, such as $x > \\frac{1}{6}$, that keeps the bracket positive. (Without one, you would write $\\ln|ax + b|$.)"
+        },
+        {
+          "type": "example",
+          "id": "ex-log-or-power",
+          "question": "Find $\\int \\left(\\frac{15}{5x + 2} + \\frac{10}{(5x + 2)^2}\\right)\\mathrm{d}x$, for $x > -\\frac{2}{5}$.",
+          "steps": [
+            "The two terms look alike, but their powers differ. $\\frac{10}{(5x + 2)^2} = 10(5x + 2)^{-2}$ has $n = -2$, so the power rule works. $\\frac{15}{5x + 2} = 15(5x + 2)^{-1}$ has $n = -1$, so it gives a logarithm. Both brackets have $a = 5$.",
+            "Log term: $15 \\times \\frac{1}{5}\\ln(5x + 2) = 3\\ln(5x + 2)$. For $x > -\\frac{2}{5}$ the bracket is positive, so the log is defined.",
+            "Power term: the new power is $-1$, so divide by $-1 \\times 5 = -5$: $\\frac{10(5x + 2)^{-1}}{-5} = -\\frac{2}{5x + 2}$.",
+            "Add one constant, then check by differentiating: $3 \\times \\frac{5}{5x + 2} + \\frac{2 \\times 5}{(5x + 2)^2} = \\frac{15}{5x + 2} + \\frac{10}{(5x + 2)^2}$. ✓"
+          ],
+          "answer": "$\\int \\left(\\frac{15}{5x + 2} + \\frac{10}{(5x + 2)^2}\\right)\\mathrm{d}x = 3\\ln(5x + 2) - \\frac{2}{5x + 2} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "15/(5*x + 2) + 10/(5*x + 2)**2"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-root-and-log",
+          "prompt": "Find $\\int \\left(\\frac{6}{\\sqrt{3x + 1}} - \\frac{6}{3x + 1}\\right)\\mathrm{d}x$, for $x > -\\frac{1}{3}$.",
+          "hint": "Write each term as a power of $(3x + 1)$ and decide which rule each power needs. Then read off $a$.",
+          "options": [
+            {
+              "text": "$12\\sqrt{3x + 1} - 6\\ln(3x + 1) + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\sqrt{3x + 1} - 2\\ln(3x + 1) + c$",
+              "correct": false
+            },
+            {
+              "text": "$4\\sqrt{3x + 1} - 2\\ln(3x + 1) + c$",
+              "correct": true
+            },
+            {
+              "text": "$12\\sqrt{3x + 1} - 2\\ln(3x + 1) + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "6/sqrt(3*x + 1) - 6/(3*x + 1)"
+          },
+          "explain": "$\\frac{6}{\\sqrt{3x + 1}} = 6(3x + 1)^{-\\frac{1}{2}}$: the new power is $\\frac{1}{2}$ and $a = 3$, so divide by $\\frac{1}{2} \\times 3 = \\frac{3}{2}$ to get $4\\sqrt{3x + 1}$. $\\frac{6}{3x + 1}$ is the power $-1$, so it gives $6 \\times \\frac{1}{3}\\ln(3x + 1) = 2\\ln(3x + 1)$; for $x > -\\frac{1}{3}$ the bracket is positive. Leaving out $a$ in the power term gives $12\\sqrt{3x + 1}$, and in both terms $12\\sqrt{3x + 1} - 6\\ln(3x + 1)$; multiplying by $\\frac{1}{2}$ instead of dividing gives $\\sqrt{3x + 1}$."
+        }
+      ]
+    },
+    {
+      "id": "exponential",
+      "heading": "Exponentials",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[exponential-function|exponential function]] $\\mathrm{e}^x$ is its own derivative. With a linear power, the chain rule gives $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\mathrm{e}^{ax + b} = a\\mathrm{e}^{ax + b}$. Integrating divides by $a$ instead."
+        },
+        {
+          "type": "formula",
+          "tex": "\\int \\mathrm{e}^{ax + b}\\,\\mathrm{d}x = \\frac{1}{a}\\mathrm{e}^{ax + b} + c, \\qquad a \\neq 0",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The power stays exactly as it is: don't raise it by one. Only the number in front changes."
+        },
+        {
+          "type": "text",
+          "text": "Use the index laws to get each term into the form $k\\mathrm{e}^{ax + b}$ first: $\\frac{1}{\\mathrm{e}^{u}} = \\mathrm{e}^{-u}$ and $\\mathrm{e}^{u}\\mathrm{e}^{v} = \\mathrm{e}^{u + v}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-exp-two-terms",
+          "question": "Find $\\int \\left(8\\mathrm{e}^{4x - 1} + \\frac{3}{\\mathrm{e}^{\\frac{x}{2}}}\\right)\\mathrm{d}x$.",
+          "steps": [
+            "Rewrite the second term with a negative power: $\\frac{3}{\\mathrm{e}^{\\frac{x}{2}}} = 3\\mathrm{e}^{-\\frac{x}{2}}$, so its $a$ is $-\\frac{1}{2}$.",
+            "First term: $a = 4$, so $8 \\times \\frac{1}{4}\\mathrm{e}^{4x - 1} = 2\\mathrm{e}^{4x - 1}$.",
+            "Second term: dividing by $-\\frac{1}{2}$ means multiplying by $-2$, so $3 \\times (-2)\\mathrm{e}^{-\\frac{x}{2}} = -6\\mathrm{e}^{-\\frac{x}{2}}$.",
+            "Add the terms and one constant."
+          ],
+          "answer": "$\\int \\left(8\\mathrm{e}^{4x - 1} + \\frac{3}{\\mathrm{e}^{\\frac{x}{2}}}\\right)\\mathrm{d}x = 2\\mathrm{e}^{4x - 1} - 6\\mathrm{e}^{-\\frac{x}{2}} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "8*exp(4*x - 1) + 3/exp(x/2)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-exp-index-laws",
+          "prompt": "Find $\\int \\mathrm{e}^{2x}\\left(\\mathrm{e}^{x} - 3\\mathrm{e}^{-4x}\\right)\\mathrm{d}x$.",
+          "hint": "Multiply out using the index laws, then integrate each term on its own.",
+          "options": [
+            {
+              "text": "$\\frac{1}{3}\\mathrm{e}^{3x} - \\frac{3}{2}\\mathrm{e}^{-2x} + c$",
+              "correct": false
+            },
+            {
+              "text": "$3\\mathrm{e}^{3x} + 6\\mathrm{e}^{-2x} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{3}\\mathrm{e}^{3x} - 3\\mathrm{e}^{-2x} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{3}\\mathrm{e}^{3x} + \\frac{3}{2}\\mathrm{e}^{-2x} + c$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "exp(2*x)*(exp(x) - 3*exp(-4*x))"
+          },
+          "explain": "Multiplying out gives $\\mathrm{e}^{3x} - 3\\mathrm{e}^{-2x}$. Then $\\mathrm{e}^{3x} \\to \\frac{1}{3}\\mathrm{e}^{3x}$ and $-3\\mathrm{e}^{-2x} \\to \\frac{-3}{-2}\\mathrm{e}^{-2x} = \\frac{3}{2}\\mathrm{e}^{-2x}$. Missing that the two minus signs cancel gives $-\\frac{3}{2}$; multiplying by $a$ gives $3\\mathrm{e}^{3x} + 6\\mathrm{e}^{-2x}$, which is the derivative."
+        }
+      ]
+    },
+    {
+      "id": "trig",
+      "heading": "Sine, cosine and sec squared",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In calculus, angles are always in radians. The rule $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\sin x = \\cos x$ only holds in radians, so every [[integral|integral]] in this section needs $x$ in radians too."
+        },
+        {
+          "type": "text",
+          "text": "Read the derivatives from {{lesson:14.3}} backwards. $\\sin(ax + b)$ differentiates to $a\\cos(ax + b)$, $\\cos(ax + b)$ to $-a\\sin(ax + b)$, and $\\tan(ax + b)$ to $a\\sec^2(ax + b)$, where $\\sec$ is the [[secant|secant]], $\\frac{1}{\\cos}$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{aligned} \\int \\cos(ax + b)\\,\\mathrm{d}x &= \\frac{1}{a}\\sin(ax + b) + c \\\\ \\int \\sin(ax + b)\\,\\mathrm{d}x &= -\\frac{1}{a}\\cos(ax + b) + c \\\\ \\int \\sec^2(ax + b)\\,\\mathrm{d}x &= \\frac{1}{a}\\tan(ax + b) + c \\end{aligned} \\qquad (a \\neq 0,\\ x \\text{ in radians})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The minus sign belongs to sine: $\\sin$ integrates to $-\\cos$, because $\\cos$ differentiates to $-\\sin$."
+        },
+        {
+          "type": "example",
+          "id": "ex-trig-two-terms",
+          "question": "Find $\\int \\left(6\\cos\\left(3x + \\frac{\\pi}{4}\\right) + 10\\sec^2 5x\\right)\\mathrm{d}x$.",
+          "steps": [
+            "First term: $a = 3$, so $6 \\times \\frac{1}{3}\\sin\\left(3x + \\frac{\\pi}{4}\\right) = 2\\sin\\left(3x + \\frac{\\pi}{4}\\right)$.",
+            "Second term: $a = 5$, so $10 \\times \\frac{1}{5}\\tan 5x = 2\\tan 5x$.",
+            "Add one constant.",
+            "Check by differentiating: $2 \\times 3\\cos\\left(3x + \\frac{\\pi}{4}\\right) + 2 \\times 5\\sec^2 5x$ is the integrand. ✓"
+          ],
+          "answer": "$\\int \\left(6\\cos\\left(3x + \\frac{\\pi}{4}\\right) + 10\\sec^2 5x\\right)\\mathrm{d}x = 2\\sin\\left(3x + \\frac{\\pi}{4}\\right) + 2\\tan 5x + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "6*cos(3*x + pi/4) + 10*sec(5*x)**2"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-trig-fraction-a",
+          "prompt": "Find $\\int 3\\sin\\left(\\frac{2x}{3}\\right)\\mathrm{d}x$.",
+          "hint": "Write $\\frac{2x}{3}$ as $\\frac{2}{3}x$ to read off $a$. Dividing by a fraction means multiplying by its reciprocal.",
+          "options": [
+            {
+              "text": "$-2\\cos\\left(\\frac{2x}{3}\\right) + c$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{9}{2}\\cos\\left(\\frac{2x}{3}\\right) + c$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{9}{2}\\cos\\left(\\frac{2x}{3}\\right) + c$",
+              "correct": false
+            },
+            {
+              "text": "$2\\cos\\left(\\frac{2x}{3}\\right) + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "3*sin(2*x/3)"
+          },
+          "explain": "$a = \\frac{2}{3}$, so $3 \\times \\left(-\\frac{3}{2}\\right)\\cos\\left(\\frac{2x}{3}\\right) = -\\frac{9}{2}\\cos\\left(\\frac{2x}{3}\\right) + c$. Multiplying by $\\frac{2}{3}$ instead of dividing gives $-2\\cos\\left(\\frac{2x}{3}\\right)$; integrating $\\sin$ to $+\\cos$ gives $\\frac{9}{2}$."
+        },
+        {
+          "type": "text",
+          "text": "Some integrands need an identity first. There is no rule here for $\\tan^2$, but the [[pythagorean-identities|Pythagorean identity]] $1 + \\tan^2 A = \\sec^2 A$ turns it into $\\sec^2 A - 1$, which you can integrate."
+        },
+        {
+          "type": "check",
+          "id": "check-trig-identity",
+          "prompt": "Find $\\int 2\\tan^2 4x\\,\\mathrm{d}x$.",
+          "hint": "Replace $\\tan^2 4x$ using a Pythagorean identity, then integrate each term.",
+          "options": [
+            {
+              "text": "$\\frac{1}{2}\\tan 4x - 2x + c$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{2}\\tan 4x + 2x + c$",
+              "correct": false
+            },
+            {
+              "text": "$8\\tan 4x - 2x + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}\\tan 4x + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "2*tan(4*x)**2"
+          },
+          "explain": "$2\\tan^2 4x = 2\\sec^2 4x - 2$. Then $2 \\times \\frac{1}{4}\\tan 4x = \\frac{1}{2}\\tan 4x$, and $-2$ integrates to $-2x$. Writing $\\tan^2 A = \\sec^2 A + 1$ gives $+2x$; treating $\\tan^2$ as $\\sec^2$ drops the $x$ term."
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "heading": "Constants, limits and unknowns",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions mix these rules with the constant. A point on the curve fixes $c$, as in {{lesson:14.10}}. Limits remove $c$ altogether: put in the top limit, then the bottom one, and subtract, as {{lesson:14.13}} shows in full."
+        },
+        {
+          "type": "example",
+          "id": "ex-curve-ln-exp",
+          "question": "A curve has gradient function $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{6}{2x - 7} + 4\\mathrm{e}^{8 - 2x}$, for $x > \\frac{7}{2}$. The point $(4, 1)$ lies on the curve. Find $y$ in terms of $x$.",
+          "steps": [
+            "First term: $a = 2$, so $6 \\times \\frac{1}{2}\\ln(2x - 7) = 3\\ln(2x - 7)$. The bracket is positive because $x > \\frac{7}{2}$.",
+            "Second term: $a = -2$, so $4 \\times \\left(-\\frac{1}{2}\\right)\\mathrm{e}^{8 - 2x} = -2\\mathrm{e}^{8 - 2x}$.",
+            "So $y = 3\\ln(2x - 7) - 2\\mathrm{e}^{8 - 2x} + c$.",
+            "Substitute $(4, 1)$. Here $2(4) - 7 = 1$ and $8 - 2(4) = 0$, so $1 = 3\\ln 1 - 2\\mathrm{e}^{0} + c = 0 - 2 + c$.",
+            "So $c = 3$."
+          ],
+          "answer": "$y = 3\\ln(2x - 7) - 2\\mathrm{e}^{8 - 2x} + 3$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(6/(2*x - 7) + 4*exp(8 - 2*x), x) + 1 - integrate(6/(2*x - 7) + 4*exp(8 - 2*x), x).subs(x, 4))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-curve-radians",
+          "prompt": "A curve has gradient function $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4\\cos(2x - 1)$ and passes through the point $\\left(\\frac{1}{2}, 3\\right)$. Find the $y$-coordinate of the point on the curve where $x = 1$, to 3 significant figures.",
+          "hint": "Integrate, use the point to find $c$, then substitute $x = 1$ with your calculator in the right angle mode.",
+          "answer": {
+            "value": 4.68,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "integrate(4*cos(2*x - 1), (x, Rational(1, 2), 1)) + 3",
+            "sf": 3
+          },
+          "explain": "$y = 2\\sin(2x - 1) + c$. At $x = \\frac{1}{2}$, $\\sin 0 = 0$, so $c = 3$. At $x = 1$, $y = 2\\sin 1 + 3 \\approx 4.68$ in radians. Degree mode gives $3.03$."
+        },
+        {
+          "type": "text",
+          "text": "Many Paper 1 questions give $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ instead. Integrate twice, and find each constant before you go on: the gradient at a point fixes the first, and the point itself fixes the second."
+        },
+        {
+          "type": "example",
+          "id": "ex-second-derivative",
+          "question": "A curve has $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 8(4x + 1)^{-\\frac{3}{2}}$ for $x > -\\frac{1}{4}$. Its gradient is $\\frac{6}{5}$ at the point where $x = 6$, and it passes through $(6, -1)$. Find $y$ in terms of $x$.",
+          "steps": [
+            "Integrate once to get the gradient. Here $a = 4$ and the new power is $-\\frac{1}{2}$, so divide by $-\\frac{1}{2} \\times 4 = -2$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -4(4x + 1)^{-\\frac{1}{2}} + c$.",
+            "Use the gradient. At $x = 6$, $4x + 1 = 25$ and $25^{-\\frac{1}{2}} = \\frac{1}{5}$, so $\\frac{6}{5} = -\\frac{4}{5} + c$, giving $c = 2$.",
+            "Integrate again, with a new constant $d$. The new power is $\\frac{1}{2}$, so divide by $\\frac{1}{2} \\times 4 = 2$; the constant $2$ integrates to $2x$: $y = -2(4x + 1)^{\\frac{1}{2}} + 2x + d$.",
+            "Use the point: $-1 = -2\\sqrt{25} + 2(6) + d = 2 + d$, so $d = -3$."
+          ],
+          "answer": "$y = 2x - 3 - 2\\sqrt{4x + 1}$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate((integrate(8*(4*x + 1)**Rational(-3, 2), x) + Rational(6, 5) - integrate(8*(4*x + 1)**Rational(-3, 2), x).subs(x, 6)), x) - 1 - integrate((integrate(8*(4*x + 1)**Rational(-3, 2), x) + Rational(6, 5) - integrate(8*(4*x + 1)**Rational(-3, 2), x).subs(x, 6)), x).subs(x, 6))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "A \"show that\" question prints the answer, so every mark is for the working. On Paper 1 there is no calculator, so the limits are chosen to give exact trig values."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-that-trig",
+          "question": "Show that $\\int_0^{\\frac{\\pi}{12}} \\left(\\sec^2 3x + 6\\sin 6x\\right)\\mathrm{d}x = \\frac{4}{3}$.",
+          "steps": [
+            "Integrate each term: $\\sec^2 3x \\to \\frac{1}{3}\\tan 3x$, and $6\\sin 6x \\to 6 \\times \\left(-\\frac{1}{6}\\right)\\cos 6x = -\\cos 6x$.",
+            "Write the bracket with the limits: $\\left[\\frac{1}{3}\\tan 3x - \\cos 6x\\right]_0^{\\frac{\\pi}{12}}$.",
+            "Top limit: $3 \\times \\frac{\\pi}{12} = \\frac{\\pi}{4}$ and $6 \\times \\frac{\\pi}{12} = \\frac{\\pi}{2}$, so $\\frac{1}{3}\\tan\\frac{\\pi}{4} - \\cos\\frac{\\pi}{2} = \\frac{1}{3} \\times 1 - 0 = \\frac{1}{3}$.",
+            "Bottom limit: $\\frac{1}{3}\\tan 0 - \\cos 0 = 0 - 1 = -1$.",
+            "Subtract: $\\frac{1}{3} - (-1) = \\frac{4}{3}$, the given value."
+          ],
+          "answer": "$\\int_0^{\\frac{\\pi}{12}} \\left(\\sec^2 3x + 6\\sin 6x\\right)\\mathrm{d}x = \\frac{4}{3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(sec(3*x)**2 + 6*sin(6*x), (x, 0, pi/12))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives you the answer to an integral and asks for constants in the integrand. Integrate with the letters in place, then match the power and the number in front."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-p-q",
+          "question": "Given that $\\int p(2x + 5)^q\\,\\mathrm{d}x = 3(2x + 5)^{\\frac{4}{3}} + c$, where $p$ and $q$ are constants, find $p$ and $q$.",
+          "steps": [
+            "Integrating raises the power by one, so $q + 1 = \\frac{4}{3}$, giving $q = \\frac{1}{3}$.",
+            "Integrate with $a = 2$: $\\int p(2x + 5)^{\\frac{1}{3}}\\,\\mathrm{d}x = \\frac{p(2x + 5)^{\\frac{4}{3}}}{\\frac{4}{3} \\times 2} + c = \\frac{3p}{8}(2x + 5)^{\\frac{4}{3}} + c$.",
+            "Match the number in front: $\\frac{3p}{8} = 3$, so $p = 8$.",
+            "Check: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(3(2x + 5)^{\\frac{4}{3}}\\right) = 3 \\times \\frac{4}{3} \\times 2(2x + 5)^{\\frac{1}{3}} = 8(2x + 5)^{\\frac{1}{3}}$. ✓"
+          ],
+          "answer": "$p = 8, \\; q = \\frac{1}{3}$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'p': solve(Eq(p/(2*Rational(4, 3)), 3), p)[0], 'q': Rational(4, 3) - 1}"
+          },
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Power of a linear bracket: $\\int (ax + b)^n\\,\\mathrm{d}x = \\frac{(ax + b)^{n+1}}{a(n + 1)} + c$, for constants $a \\neq 0$ and $b$ and any rational $n \\neq -1$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Power $-1$: $\\int \\frac{1}{ax + b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln(ax + b) + c$, for constants $a \\neq 0$ and $b$, on a domain where $ax + b > 0$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Exponential: $\\int \\mathrm{e}^{ax + b}\\,\\mathrm{d}x = \\frac{1}{a}\\mathrm{e}^{ax + b} + c$, for constants $a \\neq 0$ and $b$. The power does not change.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Trig, with $x$ in radians and constants $a \\neq 0$ and $b$: $\\int \\cos(ax + b)\\,\\mathrm{d}x = \\frac{1}{a}\\sin(ax + b) + c$, $\\int \\sin(ax + b)\\,\\mathrm{d}x = -\\frac{1}{a}\\cos(ax + b) + c$ and $\\int \\sec^2(ax + b)\\,\\mathrm{d}x = \\frac{1}{a}\\tan(ax + b) + c$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rewrite before you integrate: roots and fractions as powers ($\\frac{1}{\\sqrt{ax + b}} = (ax + b)^{-\\frac{1}{2}}$), $\\frac{1}{\\mathrm{e}^{u}} = \\mathrm{e}^{-u}$, and $\\tan^2 A = \\sec^2 A - 1$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Every indefinite integral ends with $+\\,c$. Check an answer by differentiating it: you must get the integrand back.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Multiplying by $a$ instead of dividing. $\\int \\mathrm{e}^{6x + 1}\\,\\mathrm{d}x = \\frac{1}{6}\\mathrm{e}^{6x + 1} + c$; $6\\mathrm{e}^{6x + 1}$ is the derivative. Differentiate your answer to check.",
+    "Dividing by a fraction the wrong way. In $\\int \\sec^2\\frac{x}{4}\\,\\mathrm{d}x$, $a = \\frac{1}{4}$, so the answer is $4\\tan\\frac{x}{4} + c$, not $\\frac{1}{4}\\tan\\frac{x}{4} + c$.",
+    "Losing a minus sign. $\\sin$ integrates to $-\\cos$, and a negative $a$ brings a minus sign of its own: $\\int \\cos(1 - x)\\,\\mathrm{d}x = -\\sin(1 - x) + c$.",
+    "Raising the power of an exponential. $\\int \\mathrm{e}^{3x}\\,\\mathrm{d}x = \\frac{1}{3}\\mathrm{e}^{3x} + c$, not $\\frac{\\mathrm{e}^{3x + 1}}{3x + 1}$: the power rule is only for $(ax + b)^n$, where $x$ is in the base.",
+    "Leaving out $+\\,c$. Every indefinite integral needs one. When you integrate twice, as with a second derivative, each integration adds its own new constant."
+  ],
+  "examTips": [
+    "**Show that** with limits: the value is printed, so write the integrated bracket, each exact trig value you use, and the subtraction, and end on the given number. On Paper 1 you need exact values such as $\\tan\\frac{\\pi}{4} = 1$ and $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$ without a calculator.",
+    "On Paper 2, set your calculator to radians before you substitute into $\\sin$, $\\cos$ or $\\tan$. Unless the question asks for an exact answer, give values to 3 significant figures.",
+    "A missing $+\\,c$ on an indefinite integral can cost the final accuracy mark, even when the rest is right. Write it on the line where you integrate, not as an afterthought."
+  ],
+  "readingMinutes": 21
+}

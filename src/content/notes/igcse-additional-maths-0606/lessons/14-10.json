@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.10",
+  "slug": "integration-as-reverse-differentiation",
+  "title": "Integration as reverse differentiation",
+  "level": "0606",
+  "topic": 14,
+  "summary": "[[integration|Integration]] is [[differentiation|differentiation]] run backwards: you start from a [[derivative|derivative]] and find the function it came from. Every constant differentiates to $0$, so the answer is a whole family of functions, written with $+\\,c$. One known point on the curve picks out the value of $c$.",
+  "goals": [
+    {
+      "text": "Write down an [[indefinite-integral|indefinite integral]] by reading a known derivative backwards, adjusting for a constant multiple.",
+      "bullets": [
+        "14.10-s1"
+      ]
+    },
+    {
+      "text": "Use a derivative you have just found to answer a “hence find the [[integral|integral]]” question, including a leftover term.",
+      "bullets": [
+        "14.10-s1"
+      ]
+    },
+    {
+      "text": "Include the [[arbitrary-constant|arbitrary constant]] $+\\,c$ in every indefinite integral, and explain why it is there.",
+      "bullets": [
+        "14.10-n1"
+      ]
+    },
+    {
+      "text": "Find the value of the constant from a point, including the equation of a curve from its gradient function or its second derivative.",
+      "bullets": [
+        "14.10-n1",
+        "14.10-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "14.1",
+    "14.3",
+    "14.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "reverse differentiation",
+    "constant of integration",
+    "plus c in integration",
+    "antiderivative",
+    "hence find the integral",
+    "equation of a curve from its gradient"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-power-gradient",
+      "prompt": "Find the gradient of the curve $y = x^4 - 5x + 2$ at the point where $x = 2$, as an exact integer.",
+      "hint": "Differentiate each term, then substitute $x = 2$.",
+      "answer": {
+        "value": 27,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "diff(x**4 - 5*x + 2, x).subs(x, 2)",
+        "dp": 0
+      },
+      "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 5$, so the gradient is $4(8) - 5 = 27$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-chain-power",
+      "prompt": "Differentiate $y = (x^2 + 1)^4$ with respect to $x$.",
+      "hint": "Bring down the power, lower it by one, then multiply by the derivative of the bracket.",
+      "options": [
+        {
+          "text": "$4(x^2 + 1)^3$",
+          "correct": false
+        },
+        {
+          "text": "$8x(x^2 + 1)^3$",
+          "correct": true
+        },
+        {
+          "text": "$2x(x^2 + 1)^3$",
+          "correct": false
+        },
+        {
+          "text": "$8x(x^2 + 1)^4$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff((x**2 + 1)**4, x)"
+      },
+      "explain": "$4(x^2 + 1)^3 \\times 2x = 8x(x^2 + 1)^3$. The option $4(x^2 + 1)^3$ leaves out the bracket's derivative $2x$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-product-cos",
+      "prompt": "Differentiate $y = x^3\\cos x$ with respect to $x$.",
+      "hint": "Use $u'v + uv'$ with $u = x^3$ and $v = \\cos x$.",
+      "options": [
+        {
+          "text": "$3x^2\\cos x + x^3\\sin x$",
+          "correct": false
+        },
+        {
+          "text": "$-3x^2\\sin x$",
+          "correct": false
+        },
+        {
+          "text": "$3x^2\\cos x - x^3\\sin x$",
+          "correct": true
+        },
+        {
+          "text": "$3x^2\\cos x - \\sin x$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(x**3*cos(x), x)"
+      },
+      "explain": "$u' = 3x^2$ and $v' = -\\sin x$, so $3x^2\\cos x - x^3\\sin x$. The option $-3x^2\\sin x$ multiplies the two derivatives, which the product rule never does. Revise it in {{lesson:14.4}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "reverse",
+      "heading": "Integration undoes differentiation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Differentiate $x^3 + 4$ and you get $3x^2$. Differentiate $x^3 - 7$ and you also get $3x^2$. The constant disappears, because a constant has gradient $0$."
+        },
+        {
+          "type": "text",
+          "text": "Now run it backwards. Which function has derivative $3x^2$? Any $x^3 + c$, where $c$ is a constant. Finding a function from its derivative is called integration."
+        },
+        {
+          "type": "definition",
+          "term": "indefinite integral",
+          "statement": "If $\\mathrm{F}'(x) = \\mathrm{f}(x)$, the indefinite integral of $\\mathrm{f}(x)$ is $\\int \\mathrm{f}(x)\\,\\mathrm{d}x = \\mathrm{F}(x) + c$, where $c$ is an arbitrary constant.",
+          "plain": "Every function whose derivative is $\\mathrm{f}(x)$."
+        },
+        {
+          "type": "text",
+          "text": "Read $\\int \\mathrm{f}(x)\\,\\mathrm{d}x$ as “the integral of $\\mathrm{f}(x)$ with respect to $x$”. The function inside, $\\mathrm{f}(x)$, is the [[integrand|integrand]]. The $\\mathrm{d}x$ says that $x$ is the variable."
+        },
+        {
+          "type": "text",
+          "text": "The $c$ is the [[arbitrary-constant|arbitrary constant]], also called the constant of integration. It can be any number, so every indefinite integral must end with $+\\,c$. Leaving it out loses a mark."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\int \\mathrm{f}(x)\\,\\mathrm{d}x = \\mathrm{F}(x) + c \\quad \\text{where } \\mathrm{F}'(x) = \\mathrm{f}(x) \\text{ and } c \\text{ is any constant}"
+        },
+        {
+          "type": "text",
+          "text": "On a graph, $\\int 2x\\,\\mathrm{d}x = x^2 + c$ is a family of curves. Each is $y = x^2$ moved up or down, so they all have the same gradient at every $x$."
+        },
+        {
+          "type": "figure",
+          "id": "14-10-parallel-curves",
+          "alt": "Three parallel curves, y = x squared plus 2, y = x squared and y = x squared minus 2. Each is the same parabola moved up or down. At x = 1 each curve has a short dashed tangent of gradient 2, so all three have the same gradient function 2x. The point 1, 3 is marked on y = x squared plus 2.",
+          "caption": "Changing $c$ moves the curve up or down. It never changes the gradient."
+        },
+        {
+          "type": "text",
+          "text": "You can always check an integral: differentiate your answer. You should get the integrand back."
+        },
+        {
+          "type": "text",
+          "text": "A constant multiple passes straight through: $\\int k\\,\\mathrm{f}(x)\\,\\mathrm{d}x = k\\int \\mathrm{f}(x)\\,\\mathrm{d}x$ for any constant $k$. Use it when the integrand is a known derivative times a number."
+        },
+        {
+          "type": "text",
+          "text": "The same idea integrates a power: guess, differentiate, adjust. For $\\int x^4\\,\\mathrm{d}x$, guess $x^5$. Its derivative is $5x^4$, five times too big, so $\\int x^4\\,\\mathrm{d}x = \\frac{1}{5}x^5 + c$. The general rule is in {{lesson:14.11}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-off-sin-cube",
+          "question": "Given that $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\sin^3 x\\right) = 3\\sin^2 x\\cos x$, find $\\int 4\\sin^2 x\\cos x\\,\\mathrm{d}x$.",
+          "steps": [
+            "Read the given result backwards: $\\int 3\\sin^2 x\\cos x\\,\\mathrm{d}x = \\sin^3 x + c$.",
+            "Compare the integrands: $4\\sin^2 x\\cos x$ is $\\frac{4}{3}$ times $3\\sin^2 x\\cos x$.",
+            "Take the constant outside: $\\int 4\\sin^2 x\\cos x\\,\\mathrm{d}x = \\frac{4}{3}\\int 3\\sin^2 x\\cos x\\,\\mathrm{d}x = \\frac{4}{3}\\sin^3 x + c$.",
+            "Write one $+\\,c$: $\\frac{4}{3}$ times an arbitrary constant is still an arbitrary constant.",
+            "Check by differentiating: $\\frac{4}{3} \\times 3\\sin^2 x\\cos x = 4\\sin^2 x\\cos x$, the integrand."
+          ],
+          "answer": "$\\int 4\\sin^2 x\\cos x\\,\\mathrm{d}x = \\frac{4}{3}\\sin^3 x + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "4*sin(x)**2*cos(x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying by the number instead of dividing. Here $4 \\times 3$ gives $12\\sin^3 x$, whose derivative is $36\\sin^2 x\\cos x$. Differentiating your answer back catches it."
+        },
+        {
+          "type": "check",
+          "id": "check-read-off-exp",
+          "prompt": "Given that $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{x^2}\\right) = 2x\\mathrm{e}^{x^2}$, find $\\int 6x\\mathrm{e}^{x^2}\\,\\mathrm{d}x$.",
+          "hint": "Write the integrand as a number times the derivative you are given.",
+          "options": [
+            {
+              "text": "$12\\mathrm{e}^{x^2} + c$",
+              "correct": false
+            },
+            {
+              "text": "$3x^2\\mathrm{e}^{x^2} + c$",
+              "correct": false
+            },
+            {
+              "text": "$3\\mathrm{e}^{x^2} + c$",
+              "correct": true
+            },
+            {
+              "text": "$6\\mathrm{e}^{x^2} + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "6*x*exp(x**2)"
+          },
+          "explain": "$6x\\mathrm{e}^{x^2} = 3 \\times 2x\\mathrm{e}^{x^2}$, so the integral is $3\\mathrm{e}^{x^2} + c$. $12\\mathrm{e}^{x^2}$ multiplies by $2$ instead of dividing: its derivative is $24x\\mathrm{e}^{x^2}$. $3x^2\\mathrm{e}^{x^2}$ integrates the factor $6x$ on its own, but a product can't be integrated factor by factor."
+        }
+      ]
+    },
+    {
+      "id": "hence",
+      "heading": "Differentiate, then “hence” integrate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions often ask you to differentiate a function, then “hence” find an integral. You are not expected to integrate the new function directly. The derivative you just found does the work."
+        },
+        {
+          "type": "text",
+          "text": "1. Find $\\mathrm{F}'(x)$, then read it backwards: $\\int \\mathrm{F}'(x)\\,\\mathrm{d}x = \\mathrm{F}(x) + c$."
+        },
+        {
+          "type": "text",
+          "text": "2. If $\\mathrm{F}'(x)$ is a sum, split the integral into one integral for each term."
+        },
+        {
+          "type": "text",
+          "text": "3. Keep the integral you want on one side. Integrate any leftover simple term, such as a power of $x$, and move it to the other side."
+        },
+        {
+          "type": "text",
+          "text": "4. Divide or multiply every term by the number that turns your integral into the one asked for. Finish with one $+\\,c$."
+        },
+        {
+          "type": "example",
+          "id": "ex-hence-sin-cos",
+          "question": "By first differentiating $\\sin x\\cos x$, find $\\int \\cos^2 x\\,\\mathrm{d}x$.",
+          "steps": [
+            "Product rule ({{lesson:14.4}}) with $u = \\sin x$ and $v = \\cos x$: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\sin x\\cos x\\right) = \\cos x \\times \\cos x + \\sin x \\times (-\\sin x) = \\cos^2 x - \\sin^2 x$.",
+            "Write $\\sin^2 x = 1 - \\cos^2 x$ ({{lesson:10.4}}) so only $\\cos^2 x$ is left: $\\cos^2 x - \\left(1 - \\cos^2 x\\right) = 2\\cos^2 x - 1$.",
+            "Read it backwards: $\\int \\left(2\\cos^2 x - 1\\right)\\mathrm{d}x = \\sin x\\cos x + c$.",
+            "Split the sum: $2\\int \\cos^2 x\\,\\mathrm{d}x - \\int 1\\,\\mathrm{d}x = \\sin x\\cos x + c$.",
+            "The leftover is the constant $1$. Since $x$ differentiates to $1$, $\\int 1\\,\\mathrm{d}x = x$ (the constants are already in $c$). Move it across: $2\\int \\cos^2 x\\,\\mathrm{d}x = \\sin x\\cos x + x + c$.",
+            "Divide every term by $2$: $\\int \\cos^2 x\\,\\mathrm{d}x = \\frac{1}{2}\\sin x\\cos x + \\frac{1}{2}x + c$.",
+            "Check: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{1}{2}\\sin x\\cos x + \\frac{1}{2}x\\right) = \\frac{1}{2}\\left(2\\cos^2 x - 1\\right) + \\frac{1}{2} = \\cos^2 x$."
+          ],
+          "answer": "$\\int \\cos^2 x\\,\\mathrm{d}x = \\frac{1}{2}\\sin x\\cos x + \\frac{1}{2}x + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "cos(x)**2"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing only the first term by $2$, which gives $+\\,x$ instead of $+\\,\\frac{1}{2}x$. Divide the whole right-hand side, leftover term included."
+        },
+        {
+          "type": "text",
+          "text": "In a “show that” part the derivative is printed, so the marks are for the working that reaches it. Sometimes the printed result keeps a constant, “where $k$ is an integer”: differentiate, simplify to the printed shape, then read off $k$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-that-exp",
+          "question": "(a) Show that $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[(x^2 - 1)\\mathrm{e}^{x^2}\\right] = 2x^3\\mathrm{e}^{x^2}$. (b) Hence find $\\int x^3\\mathrm{e}^{x^2}\\,\\mathrm{d}x$.",
+          "steps": [
+            "(a) Chain rule first ({{lesson:14.3}}): $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{x^2}\\right) = 2x\\mathrm{e}^{x^2}$.",
+            "Product rule with $u = x^2 - 1$ and $v = \\mathrm{e}^{x^2}$: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[(x^2 - 1)\\mathrm{e}^{x^2}\\right] = 2x\\mathrm{e}^{x^2} + (x^2 - 1) \\times 2x\\mathrm{e}^{x^2}$.",
+            "Take out the common factor $2x\\mathrm{e}^{x^2}$: $2x\\mathrm{e}^{x^2}\\left(1 + x^2 - 1\\right) = 2x^3\\mathrm{e}^{x^2}$, as required.",
+            "(b) “Hence” means use part (a). Read it backwards: $\\int 2x^3\\mathrm{e}^{x^2}\\,\\mathrm{d}x = (x^2 - 1)\\mathrm{e}^{x^2} + c$.",
+            "Halve both sides. There is no leftover term this time: $\\int x^3\\mathrm{e}^{x^2}\\,\\mathrm{d}x = \\frac{1}{2}(x^2 - 1)\\mathrm{e}^{x^2} + c$."
+          ],
+          "answer": "(a) $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[(x^2 - 1)\\mathrm{e}^{x^2}\\right] = 2x^3\\mathrm{e}^{x^2}$, as required. (b) $\\int x^3\\mathrm{e}^{x^2}\\,\\mathrm{d}x = \\frac{1}{2}(x^2 - 1)\\mathrm{e}^{x^2} + c$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "A “show that” result is printed for you. If you can't prove it, still use it in the “hence” part: that part is marked on its own."
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-then-hence",
+          "prompt": "It is given that $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\cos^3 x - 3\\cos x\\right) = k\\sin^3 x$, where $k$ is an integer. Find $k$, then use it to find $\\int \\sin^3 x\\,\\mathrm{d}x$.",
+          "hint": "Differentiate with the chain rule, take out the common factor, then use a Pythagorean identity.",
+          "options": [
+            {
+              "text": "$3\\cos^3 x - 9\\cos x + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{3}\\cos^3 x - \\cos x + c$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{1}{3}\\cos^3 x + \\cos x + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{3}\\cos^3 x - 3\\cos x + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "sin(x)**3"
+          },
+          "explain": "The derivative is $-3\\cos^2 x\\sin x + 3\\sin x = 3\\sin x\\left(1 - \\cos^2 x\\right) = 3\\sin^3 x$, so $k = 3$. Dividing every term by $3$ gives the key. $-\\frac{1}{3}\\cos^3 x + \\cos x$ differentiates $\\cos x$ to $+\\sin x$, which gives $k = -3$. $\\frac{1}{3}\\cos^3 x - 3\\cos x$ divides only the first term; $3\\cos^3 x - 9\\cos x$ multiplies instead."
+        },
+        {
+          "type": "check",
+          "id": "check-hence-root-ln",
+          "prompt": "Given that $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\sqrt{x}\\ln x\\right) = \\frac{\\ln x + 2}{2\\sqrt{x}}$ for $x > 0$, find $\\int \\frac{\\ln x}{\\sqrt{x}}\\,\\mathrm{d}x$.",
+          "hint": "Split the given derivative into two fractions, then follow the four steps.",
+          "options": [
+            {
+              "text": "$2\\sqrt{x}\\ln x - 2\\sqrt{x} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}\\sqrt{x}\\ln x - \\sqrt{x} + c$",
+              "correct": false
+            },
+            {
+              "text": "$2\\sqrt{x}\\ln x - 4\\sqrt{x} + c$",
+              "correct": true
+            },
+            {
+              "text": "$2\\sqrt{x}\\ln x + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "log(x)/sqrt(x)"
+          },
+          "explain": "The derivative is $\\frac{1}{2} \\times \\frac{\\ln x}{\\sqrt{x}} + x^{-\\frac{1}{2}}$, and $\\int x^{-\\frac{1}{2}}\\,\\mathrm{d}x = 2\\sqrt{x}$. So $\\frac{1}{2}\\int \\frac{\\ln x}{\\sqrt{x}}\\,\\mathrm{d}x = \\sqrt{x}\\ln x - 2\\sqrt{x} + c$. Doubling every term gives the key. $2\\sqrt{x}\\ln x - 2\\sqrt{x}$ doubles only the first term; $\\frac{1}{2}\\sqrt{x}\\ln x - \\sqrt{x}$ halves instead."
+        }
+      ]
+    },
+    {
+      "id": "find-c",
+      "heading": "Finding the constant",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An indefinite integral is a whole family of curves. A known point on the curve picks out one of them, so it fixes $c$. In the figure above, the point $(1, 3)$ picks out $y = x^2 + 2$."
+        },
+        {
+          "type": "text",
+          "text": "1. Integrate the gradient function $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, with $+\\,c$."
+        },
+        {
+          "type": "text",
+          "text": "2. Substitute the $x$- and $y$-coordinates of the point, using brackets for negative values."
+        },
+        {
+          "type": "text",
+          "text": "3. Solve for $c$, then write the equation $y = \\ldots$ with the value of $c$ in it."
+        },
+        {
+          "type": "example",
+          "id": "ex-curve-through-point",
+          "question": "A curve has gradient function $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 - 10x + 4$, and the point $(-1, 2)$ lies on it. Work out its equation.",
+          "steps": [
+            "Reverse each term: $x^3$ differentiates to $3x^2$, $-5x^2$ to $-10x$, and $4x$ to $4$. So $y = x^3 - 5x^2 + 4x + c$.",
+            "Substitute $x = -1$ and $y = 2$: $2 = (-1)^3 - 5(-1)^2 + 4(-1) + c = -1 - 5 - 4 + c$.",
+            "So $2 = -10 + c$, which gives $c = 12$.",
+            "Check: at $x = -1$, $y = -1 - 5 - 4 + 12 = 2$."
+          ],
+          "answer": "$y = x^3 - 5x^2 + 4x + 12$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(3*x**2 - 10*x + 4, x) + 2 - integrate(3*x**2 - 10*x + 4, x).subs(x, -1))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-gradient",
+          "prompt": "A curve has gradient function $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = kx^2 - 4$, where $k$ is a constant. It passes through the points $(0, 1)$ and $(3, 16)$. Find the value of $k$, as an exact integer.",
+          "hint": "Integrate with $+\\,c$ first. Each point then gives you one equation.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(integrate(k*x**2 - 4, x).subs(x, 3) - integrate(k*x**2 - 4, x).subs(x, 0), 16 - 1), k)[0]",
+            "dp": 0
+          },
+          "explain": "$y = \\frac{k}{3}x^3 - 4x + c$. The point $(0, 1)$ gives $c = 1$. Then $(3, 16)$ gives $9k - 12 + 1 = 16$, so $k = 3$. Leaving out $c$ gives $9k - 12 = 16$ and $k = \\frac{28}{9}$."
+        },
+        {
+          "type": "text",
+          "text": "Sometimes you are given the second derivative, $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$. Integrate once to get $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, with its own constant. Integrate again to get $y$, with a second constant. Two constants need two facts."
+        },
+        {
+          "type": "example",
+          "id": "ex-second-derivative",
+          "question": "A curve is such that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 - 6x$. The point $(2, 3)$ lies on the curve, and the gradient of the curve at this point is $18$. Find the equation of the curve.",
+          "steps": [
+            "Integrate once: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 3x^2 + c_1$.",
+            "Use the gradient, $18$ at $x = 2$: $18 = 4(8) - 3(4) + c_1 = 20 + c_1$, so $c_1 = -2$.",
+            "So $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - 3x^2 - 2$. Integrate again; the constant $-2$ becomes $-2x$: $y = x^4 - x^3 - 2x + c_2$.",
+            "Use the point $(2, 3)$: $3 = 16 - 8 - 4 + c_2 = 4 + c_2$, so $c_2 = -1$."
+          ],
+          "answer": "$y = x^4 - x^3 - 2x - 1$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(integrate(12*x**2 - 6*x, x) + 18 - integrate(12*x**2 - 6*x, x).subs(x, 2), x) + 3 - integrate(integrate(12*x**2 - 6*x, x) + 18 - integrate(12*x**2 - 6*x, x).subs(x, 2), x).subs(x, 2))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting a point's $y$-coordinate into $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\ldots$ to find $c_1$. A gradient goes into $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$; a point's coordinates go into $y$."
+        },
+        {
+          "type": "check",
+          "id": "check-two-points",
+          "prompt": "A curve is such that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 6x + 2$. It passes through the points $(0, 4)$ and $(1, 2)$. Find the equation of the curve.",
+          "hint": "Integrate twice, keeping both constants, then use each point in $y$.",
+          "options": [
+            {
+              "text": "$y = x^3 + x^2 - 3x + 4$",
+              "correct": false
+            },
+            {
+              "text": "$y = x^3 + x^2 + 4$",
+              "correct": false
+            },
+            {
+              "text": "$y = 3x^3 + 2x^2 - 7x + 4$",
+              "correct": false
+            },
+            {
+              "text": "$y = x^3 + x^2 - 4x + 4$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(integrate(6*x + 2, x), x) + (4 - integrate(integrate(6*x + 2, x), x).subs(x, 0)) + x*(2 - integrate(integrate(6*x + 2, x), x).subs(x, 1) - (4 - integrate(integrate(6*x + 2, x), x).subs(x, 0))))"
+          },
+          "explain": "$y = x^3 + x^2 + c_1x + c_2$. The point $(0, 4)$ gives $c_2 = 4$, and $(1, 2)$ gives $1 + 1 + c_1 + 4 = 2$, so $c_1 = -4$. The $-3x$ option treats $(1, 2)$ as a gradient of $2$. The option with no $x$ term drops $c_1$ and misses $(1, 2)$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Integration reverses differentiation. Check an indefinite integral by differentiating your answer: you must get the integrand back."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Every indefinite integral ends with $+\\,c$: if $\\mathrm{F}'(x) = \\mathrm{f}(x)$, then $\\mathrm{F}(x) + c$ has derivative $\\mathrm{f}(x)$ for every constant $c$, because a constant differentiates to $0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "“Hence find the integral”: read the derivative you found backwards, split it term by term, move any leftover term across, then divide or multiply every term by the number needed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find $c$, substitute a known point $(x, y)$ into your integrated equation $y = \\ldots + c$ (one point fixes one constant on an unbroken stretch of curve). From $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, integrate twice, with a new constant each time: a given gradient fixes the constant in $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and a point fixes the one in $y$; with two points instead, substitute both into $y$ and solve for both constants."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out $+\\,c$ on an indefinite integral. Write it on every indefinite integral, including each line of a “hence” answer.",
+    "Dividing only one term by the number at the end. Divide or multiply the whole right-hand side, leftover term included.",
+    "Missing the chain-rule factor in the “differentiate” part, such as writing the derivative of $\\mathrm{e}^{x^2}$ as $\\mathrm{e}^{x^2}$. The “hence” part then carries the wrong factor; differentiate your final answer to catch it.",
+    "Integrating a product one factor at a time, as in $\\int x\\cos x\\,\\mathrm{d}x = \\frac{1}{2}x^2\\sin x$. Differentiating that back gives $x\\sin x + \\frac{1}{2}x^2\\cos x$, not the integrand.",
+    "Using one constant for both integrations when given $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$. Each integration gets its own constant, and each is fixed by its own fact."
+  ],
+  "examTips": [
+    "“Show that” means every step is marked, because the answer is printed. Name each rule you use and end on exactly the given expression.",
+    "“Hence” means use the part before. A fresh method that ignores it may earn nothing for that part, even with the right answer.",
+    "When asked for the equation of a curve, give $y = \\ldots$ with the value of $c$ in it. An answer still containing $c$ is a family of curves, not one curve."
+  ],
+  "readingMinutes": 16
+}

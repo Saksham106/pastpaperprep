@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.1",
+  "slug": "function-terminology-and-one-one-functions",
+  "title": "Function terminology and one–one functions",
+  "level": "0606",
+  "topic": 1,
+  "summary": "A [[function|function]] is a rule that gives exactly one output for every input in its [[domain|domain]]. Every functions question uses the same few words: [[range|range]], [[one-one-function|one-one]], [[many-one-function|many-one]], [[inverse-function|inverse]] and [[composite-function|composite]]. Learn what each one means, and how to explain in words why a rule is a function.",
+  "goals": [
+    {
+      "text": "Explain in words, or from a graph, why a rule is or is not a function.",
+      "bullets": [
+        "1.1-s1",
+        "1.1-n1"
+      ]
+    },
+    {
+      "text": "Use the words domain, [[image|image]] and range ([[image-set|image set]]), and list the range of a function on a small domain.",
+      "bullets": [
+        "1.1-s1"
+      ]
+    },
+    {
+      "text": "Decide whether a function is one-one or many-one over its stated domain, and give a reason.",
+      "bullets": [
+        "1.1-s1"
+      ]
+    },
+    {
+      "text": "Say what an inverse function does, when it exists, and how its domain and range match the function's range and domain.",
+      "bullets": [
+        "1.1-s1"
+      ]
+    },
+    {
+      "text": "Work out values of a composite function such as fg(2), and decide whether a composite function exists.",
+      "bullets": [
+        "1.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is a function",
+    "one-one and many-one functions",
+    "domain and range meaning",
+    "vertical line test",
+    "image set",
+    "composite function meaning"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-substitute",
+      "prompt": "Work out the value of $2x^2 - 3x$ when $x = -2$, as an exact integer.",
+      "hint": "Put $-2$ in brackets before you square it.",
+      "answer": {
+        "value": 14,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "(2*x**2 - 3*x).subs(x, -2)",
+        "dp": 0
+      },
+      "explain": "$2(-2)^2 - 3(-2) = 8 + 6 = 14$. Squaring $-2$ gives $+4$, and subtracting $-6$ adds $6$. Without brackets, $-2^2$ becomes $-4$ and the answer $-2$."
+    },
+    {
+      "type": "check",
+      "id": "before-undo",
+      "prompt": "Solve $5 - 2x = -3$, giving $x$ as an exact integer.",
+      "hint": "Undo the operations one at a time, keeping track of signs.",
+      "answer": {
+        "value": 4,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "solve(Eq(5 - 2*x, -3), x)[0]",
+        "dp": 0
+      },
+      "explain": "Subtract $5$ from both sides: $-2x = -8$. Divide by $-2$: $x = 4$. Check: $5 - 2(4) = -3$."
+    },
+    {
+      "type": "check",
+      "id": "before-inequality",
+      "prompt": "Which inequality describes every number from $-2$ to $5$, including $-2$ but not $5$?",
+      "hint": "Which sign includes its end value, and which leaves it out?",
+      "options": [
+        {
+          "text": "$-2 < x \\leqslant 5$",
+          "correct": false
+        },
+        {
+          "text": "$-2 \\leqslant x < 5$",
+          "correct": true
+        },
+        {
+          "text": "$-2 \\leqslant x \\leqslant 5$",
+          "correct": false
+        },
+        {
+          "text": "$-2 < x < 5$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "inequality",
+        "truth": "Interval.Ropen(-2, 5)"
+      },
+      "explain": "$\\leqslant$ includes its end value and $<$ leaves it out. So $-2 \\leqslant x$ includes $-2$, and $x < 5$ stops short of $5$. The first option has the two signs swapped."
+    }
+  ],
+  "sections": [
+    {
+      "id": "functions",
+      "heading": "What makes a rule a function",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A function takes an input, usually called $x$, and gives back an output. For $\\mathrm{f}(x) = 2x + 1$, the input $3$ gives the output $2(3) + 1 = 7$. You write $\\mathrm{f}(3) = 7$."
+        },
+        {
+          "type": "definition",
+          "term": "function",
+          "statement": "A function is a rule that maps every input in a stated set to exactly one output.",
+          "plain": "Put in any allowed input and you get one answer: never none, and never two."
+        },
+        {
+          "type": "text",
+          "text": "The set of allowed inputs is the domain. The output for an input $a$ is its [[image|image]], $\\mathrm{f}(a)$. The set of all the images is the range, also called the [[image-set|image set]]."
+        },
+        {
+          "type": "text",
+          "text": "A range is a set of outputs, so write it in terms of $\\mathrm{f}(x)$ or $y$, never $x$: for example $\\mathrm{f}(x) \\geqslant 3$. Finding ranges in general is in {{lesson:1.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-image-set",
+          "question": "The function $\\mathrm{f}(x) = 7 - x^2$ has domain $\\{-1, 0, 1, 2, 3\\}$. List the range of f.",
+          "steps": [
+            "The domain is a list of five inputs, so find the image of each one.",
+            "$\\mathrm{f}(-1) = 7 - 1 = 6$, $\\mathrm{f}(0) = 7 - 0 = 7$ and $\\mathrm{f}(1) = 7 - 1 = 6$.",
+            "$\\mathrm{f}(2) = 7 - 4 = 3$ and $\\mathrm{f}(3) = 7 - 9 = -2$.",
+            "The range is the set of different images. $6$ appears twice but is listed once. List the values in increasing order."
+          ],
+          "answer": "$\\{-2, 3, 6, 7\\}$",
+          "verify": {
+            "kind": "set",
+            "truth": "imageset(Lambda(x, 7 - x**2), FiniteSet(-1, 0, 1, 2, 3))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "To explain in words why a rule is a function, say that each input in the domain gives exactly one output. Then name what makes that true for this rule, such as a formula with one value for each allowed $x$."
+        },
+        {
+          "type": "text",
+          "text": "On a graph, the inputs run along the $x$-axis. A vertical line through any value in the domain must meet the graph exactly once. If one vertical line meets it twice, that input has two outputs, so the graph is not a function."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-vertical-line-test",
+          "alt": "Two graphs side by side. Left, labelled not a function: the relation y squared equals x for x from 0 to 9, a parabola lying on its side. The dashed vertical line x equals 4 meets it twice, at the points 4, 2 and 4, minus 2. Right, labelled a function: y equals the square root of x for x from 0 to 9. The line x equals 4 meets it once, at the point 4, 2.",
+          "caption": "On $y^2 = x$ the input $4$ has two outputs, $2$ and $-2$. On $y = \\sqrt{x}$ it has one."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-function",
+          "question": "Two rules are defined for $x \\geqslant 0$. Rule r sends $x$ to every number whose square is $x$. Rule s sends $x$ to $\\sqrt{x}$, the square root that is not negative. Explain which of r and s is a function.",
+          "steps": [
+            "Test r with one input. The numbers whose square is $9$ are $3$ and $-3$, so r sends $9$ to both.",
+            "One input with two outputs breaks the rule for a function, so r is not a function. On its graph, $y^2 = x$, the line $x = 9$ meets the curve twice.",
+            "For s, every $x \\geqslant 0$ has a square root, so every input has an output.",
+            "There is only one square root that is not negative, so each input gives exactly one output. s is a function."
+          ],
+          "answer": "r is not a function: the input $9$ would have two outputs, $3$ and $-3$. s is a function: each $x \\geqslant 0$ gives exactly one output, $\\sqrt{x}$.",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-not-function",
+          "prompt": "Which of these rules fails to be a function on the domain given?",
+          "hint": "For each rule, ask whether every allowed $x$ gets an output, and only one.",
+          "options": [
+            {
+              "text": "y = x² − 4 for −3 ≤ x ≤ 3",
+              "correct": false
+            },
+            {
+              "text": "y = √(x − 3) for x ≥ 0",
+              "correct": true
+            },
+            {
+              "text": "y = 5 for all real x",
+              "correct": false
+            },
+            {
+              "text": "y = 1/(x + 2) for x > 0",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "y = √(x − 3) for x ≥ 0"
+          },
+          "explain": "For $y = \\sqrt{x - 3}$, the input $x = 1$ gives $\\sqrt{-2}$, which has no real value, so not every input has an output. In $y = x^2 - 4$, both $-1$ and $1$ give $-3$, but each input still has one output: it is a function. A constant rule is a function too, and $\\frac{1}{x + 2}$ breaks down only at $x = -2$, which is outside $x > 0$."
+        },
+        {
+          "type": "check",
+          "id": "check-range-count",
+          "prompt": "The function $\\mathrm{g}(x) = x^2 - 2x$ has domain $\\{-2, -1, 0, 1, 2, 3, 4\\}$. How many values are in the range of g? Give an exact integer.",
+          "hint": "Work out every image, then count the different values.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "Matrix(imageset(Lambda(x, x**2 - 2*x), FiniteSet(-2, -1, 0, 1, 2, 3, 4)).args).rows",
+            "dp": 0
+          },
+          "explain": "The images are $8, 3, 0, -1, 0, 3, 8$, so the range is $\\{-1, 0, 3, 8\\}$: $4$ values. The answer $7$ counts the inputs, not the different outputs."
+        }
+      ]
+    },
+    {
+      "id": "one-one",
+      "heading": "One-one, many-one and inverse functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some functions never repeat an output. Others send two different inputs to the same output. The papers name these two kinds."
+        },
+        {
+          "type": "definition",
+          "term": "one-one function",
+          "statement": "A function is one-one when each output in its range comes from exactly one input in its domain.",
+          "plain": "Different inputs always give different outputs."
+        },
+        {
+          "type": "definition",
+          "term": "many-one function",
+          "statement": "A function is many-one when at least one output comes from two or more different inputs.",
+          "plain": "Some output is shared."
+        },
+        {
+          "type": "text",
+          "text": "A many-one function is still a function: each input has one output, and sharing an output is allowed. Only a rule that gives one input two outputs is not a function."
+        },
+        {
+          "type": "text",
+          "text": "On a graph of a function, use horizontal lines. If some horizontal line meets the graph more than once over the domain, the function is many-one. If none does, it is one-one."
+        },
+        {
+          "type": "example",
+          "id": "ex-classify",
+          "question": "State whether each function is one-one or many-one, and give a reason. (a) $\\mathrm{p}(x) = 3x - 4$ for all real $x$. (b) $\\mathrm{q}(x) = (x - 2)^2$ for $0 \\leqslant x \\leqslant 5$.",
+          "steps": [
+            "(a) Suppose $\\mathrm{p}(a) = \\mathrm{p}(b)$. Then $3a - 4 = 3b - 4$, so $3a = 3b$ and $a = b$.",
+            "So two different inputs can never share an output. The graph is a straight line that always rises, and p is one-one.",
+            "(b) Look for two inputs in $0 \\leqslant x \\leqslant 5$ with the same output. $(x - 2)^2 = 1$ when $x - 2 = 1$ or $x - 2 = -1$, so $x = 3$ or $x = 1$.",
+            "Check: $\\mathrm{q}(1) = (-1)^2 = 1$ and $\\mathrm{q}(3) = 1^2 = 1$, and both inputs are in the domain. The line $y = 1$ meets the graph twice, so q is many-one."
+          ],
+          "answer": "(a) p is one-one: different inputs always give different outputs. (b) q is many-one: $\\mathrm{q}(1) = \\mathrm{q}(3) = 1$, two different inputs with the same output.",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-1-horizontal-line-test",
+          "alt": "The graph of y equals x minus 2 all squared, for x from 0 to 5. It starts at the end point 0, 4, falls to the minimum point 2, 0, then rises to the end point 5, 9. The dashed horizontal line y equals 1 meets the curve twice, at the points 1, 1 and 3, 1.",
+          "caption": "The output $1$ comes from two inputs, $1$ and $3$, so q is many-one."
+        },
+        {
+          "type": "text",
+          "text": "The domain matters. On $x \\geqslant 2$ alone, $(x - 2)^2$ only rises, so it is one-one there. Choosing such a domain is in {{lesson:1.2}}, and explaining why a function has no inverse is in {{lesson:1.5}}."
+        },
+        {
+          "type": "text",
+          "text": "An inverse function runs a function backwards. If $\\mathrm{f}(a) = b$, then $\\mathrm{f}^{-1}(b) = a$."
+        },
+        {
+          "type": "definition",
+          "term": "inverse function",
+          "statement": "For a one-one function f, the inverse function $\\mathrm{f}^{-1}$ maps each output $\\mathrm{f}(a)$ back to its input $a$. The domain of $\\mathrm{f}^{-1}$ is the range of f, and the range of $\\mathrm{f}^{-1}$ is the domain of f.",
+          "plain": "The inverse undoes the function."
+        },
+        {
+          "type": "text",
+          "text": "Only a one-one function has an inverse. For q above, an inverse would have to send $1$ back to both $1$ and $3$: one input with two outputs, which no function can do."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading $\\mathrm{f}^{-1}(x)$ as $\\frac{1}{\\mathrm{f}(x)}$. Here the $-1$ means “undo f”, not “one over”."
+        },
+        {
+          "type": "example",
+          "id": "ex-inverse-domain",
+          "question": "The function $\\mathrm{f}(x) = 10 - 2x$ has domain $-1 \\leqslant x \\leqslant 3$ and range $4 \\leqslant \\mathrm{f}(x) \\leqslant 12$. (a) Find $\\mathrm{f}^{-1}(5)$. (b) State the domain and the range of $\\mathrm{f}^{-1}$.",
+          "steps": [
+            "(a) $\\mathrm{f}^{-1}(5)$ is the input that f sends to $5$. Solve $10 - 2x = 5$: $2x = 5$, so $x = \\frac{5}{2}$.",
+            "Check: $\\mathrm{f}\\left(\\frac{5}{2}\\right) = 10 - 5 = 5$, and $\\frac{5}{2}$ lies in $-1 \\leqslant x \\leqslant 3$.",
+            "(b) The inverse takes the outputs of f as its inputs. So the domain of $\\mathrm{f}^{-1}$ is the range of f: $4 \\leqslant x \\leqslant 12$.",
+            "Its outputs are the inputs of f, so the range of $\\mathrm{f}^{-1}$ is the domain of f. Write it in terms of $\\mathrm{f}^{-1}(x)$, not $x$."
+          ],
+          "answer": "$\\mathrm{f}^{-1}(5) = \\frac{5}{2}$; domain of $\\mathrm{f}^{-1}$: $4 \\leqslant x \\leqslant 12$; range of $\\mathrm{f}^{-1}$: $-1 \\leqslant \\mathrm{f}^{-1}(x) \\leqslant 3$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "A few functions undo themselves. For $\\mathrm{h}(x) = 8 - x$, $\\mathrm{h}(3) = 5$ and $\\mathrm{h}(5) = 3$. In fact $\\mathrm{h}(\\mathrm{h}(x)) = 8 - (8 - x) = x$ for every $x$, so $\\mathrm{h}^{-1} = \\mathrm{h}$. {{lesson:1.8}} shows how to spot this on a graph."
+        },
+        {
+          "type": "check",
+          "id": "check-one-one",
+          "prompt": "Which of these functions is one-one?",
+          "hint": "For each one, try to find two inputs in the domain with the same output.",
+          "options": [
+            {
+              "text": "y = (x − 3)² for x ≥ 0",
+              "correct": false
+            },
+            {
+              "text": "y = x² + 1 for −1 ≤ x ≤ 2",
+              "correct": false
+            },
+            {
+              "text": "y = (x + 2)² for x ≥ −1",
+              "correct": true
+            },
+            {
+              "text": "y = 6x − x² for 0 ≤ x ≤ 5",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "y = (x + 2)² for x ≥ −1"
+          },
+          "explain": "$(x + 2)^2$ has its lowest point at $x = -2$, outside $x \\geqslant -1$, so it only rises there. The tempting slip is placing the lowest point of $(x - 3)^2$ at $x = -3$: it is at $x = 3$, inside $x \\geqslant 0$, and $0$ and $6$ both give $9$. In the others, $\\pm 1$ both give $2$, and $1$ and $5$ both give $5$."
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-reverse",
+          "prompt": "The function $\\mathrm{g}(x) = 4x + k$, where $k$ is a constant, is defined for all real $x$. Given that $\\mathrm{g}^{-1}(13) = 5$, find $k$.",
+          "hint": "Rewrite the statement about $\\mathrm{g}^{-1}$ as a statement about g.",
+          "options": [
+            {
+              "text": "$k = -47$",
+              "correct": false
+            },
+            {
+              "text": "$k = 33$",
+              "correct": false
+            },
+            {
+              "text": "$k = 7$",
+              "correct": false
+            },
+            {
+              "text": "$k = -7$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(4*5 + k, 13), k)[0]"
+          },
+          "explain": "$\\mathrm{g}^{-1}(13) = 5$ means $\\mathrm{g}(5) = 13$, so $20 + k = 13$ and $k = -7$. Reading it as $\\mathrm{g}(13) = 5$ gives $52 + k = 5$, so $k = -47$. Moving $20$ across without changing its sign gives $33$, and $20 - 13$ gives $7$."
+        },
+        {
+          "type": "check",
+          "id": "check-own-inverse",
+          "prompt": "Each function below is defined for $x > 0$. Which one is its own inverse, so that $\\mathrm{f}^{-1} = \\mathrm{f}$?",
+          "hint": "Work out $\\mathrm{f}(\\mathrm{f}(x))$, or follow one input there and back: an own inverse sends $\\mathrm{f}(a)$ straight back to $a$.",
+          "options": [
+            {
+              "text": "$\\mathrm{f}(x) = \\frac{6}{x + 1}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}(x) = 6 - 2x$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{f}(x) = \\frac{6}{x}$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{f}(x) = x - 6$",
+              "correct": false
+            }
+          ],
+          "explain": "For $\\frac{6}{x}$, $\\mathrm{f}(\\mathrm{f}(x)) = \\frac{6}{6/x} = x$ for every $x > 0$, so $\\mathrm{f}^{-1} = \\mathrm{f}$. The tempting slip is thinking every falling line undoes itself: for $6 - 2x$, $\\mathrm{f}(1) = 4$ but $\\mathrm{f}(4) = -2$, not $1$. Not every reciprocal works either: $\\frac{6}{x + 1}$ sends $1$ to $3$, then $3$ to $\\frac{3}{2}$. And $x - 6$ sends $7$ to $1$, then $1$ to $-5$."
+        }
+      ]
+    },
+    {
+      "id": "composite",
+      "heading": "Composite functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A composite function applies one function, then another. $\\mathrm{fg}(x)$ means $\\mathrm{f}(\\mathrm{g}(x))$: g acts on $x$ first, then f acts on the result."
+        },
+        {
+          "type": "definition",
+          "term": "composite function",
+          "statement": "The composite function fg is defined by $\\mathrm{fg}(x) = \\mathrm{f}(\\mathrm{g}(x))$: apply g first, then f.",
+          "plain": "The function written next to $x$ acts first."
+        },
+        {
+          "type": "text",
+          "text": "Order matters. In general $\\mathrm{fg}(x)$ and $\\mathrm{gf}(x)$ are different, so work from the inside out. Forming composite expressions is in {{lesson:1.7}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-composite-values",
+          "question": "The functions $\\mathrm{f}(x) = 3x - 1$ and $\\mathrm{g}(x) = x^2 + 2$ are defined for all real $x$. Find $\\mathrm{fg}(2)$ and $\\mathrm{gf}(2)$.",
+          "steps": [
+            "For $\\mathrm{fg}(2)$, g acts first: $\\mathrm{g}(2) = 4 + 2 = 6$.",
+            "Then f acts on $6$: $\\mathrm{f}(6) = 18 - 1 = 17$.",
+            "For $\\mathrm{gf}(2)$, f acts first: $\\mathrm{f}(2) = 6 - 1 = 5$.",
+            "Then g acts on $5$: $\\mathrm{g}(5) = 25 + 2 = 27$. The two answers differ, so the order matters."
+          ],
+          "answer": "$\\mathrm{fg}(2) = 17$; $\\mathrm{gf}(2) = 27$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "A composite can fail to exist. For fg, every output of g must be an allowed input of f. So fg exists only when the range of g lies inside the domain of f."
+        },
+        {
+          "type": "example",
+          "id": "ex-composite-exists",
+          "question": "The functions f and g are defined by $\\mathrm{f}(x) = \\sqrt{x - 4}$ for $x \\geqslant 4$ and $\\mathrm{g}(x) = x^2 + 3$ for all real $x$. Decide whether each of fg and gf exists, and give a reason.",
+          "steps": [
+            "For gf, f acts first. Its outputs are square roots that are not negative, so the range of f is $\\mathrm{f}(x) \\geqslant 0$.",
+            "g accepts every real number, so every output of f is an allowed input of g. gf exists.",
+            "For fg, g acts first. Since $x^2 \\geqslant 0$, the range of g is $\\mathrm{g}(x) \\geqslant 3$.",
+            "But f accepts only $x \\geqslant 4$. For example, $\\mathrm{g}(0) = 3$, and $\\mathrm{f}(3) = \\sqrt{-1}$ has no real value. So fg does not exist."
+          ],
+          "answer": "gf exists: the range of f is $\\mathrm{f}(x) \\geqslant 0$, and g accepts every real number. fg does not exist: the range of g is $\\mathrm{g}(x) \\geqslant 3$, which is not inside the domain $x \\geqslant 4$ of f; for example $\\mathrm{g}(0) = 3$, and $\\mathrm{f}(3)$ is not defined.",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Comparing the wrong pair. For fg, compare the range of g with the domain of f; the range of f against the domain of g answers the question for gf."
+        },
+        {
+          "type": "check",
+          "id": "check-composite-order",
+          "prompt": "The functions $\\mathrm{p}(x) = 5 - x$ and $\\mathrm{q}(x) = 2x^2$ are defined for all real $x$. Find $\\mathrm{pq}(-3)$.",
+          "hint": "Work from the inside: which function acts on $-3$ first?",
+          "options": [
+            {
+              "text": "$128$",
+              "correct": false
+            },
+            {
+              "text": "$-13$",
+              "correct": true
+            },
+            {
+              "text": "$144$",
+              "correct": false
+            },
+            {
+              "text": "$-31$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "(5 - x).subs(x, (2*x**2).subs(x, -3))"
+          },
+          "explain": "q acts first: $\\mathrm{q}(-3) = 2 \\times 9 = 18$, then $\\mathrm{p}(18) = 5 - 18 = -13$. Doing p first gives $\\mathrm{q}(8) = 128$. Squaring $-6$ instead of $-3$ gives $\\mathrm{q}(-3) = 36$ and then $-31$, and $144$ multiplies $\\mathrm{p}(-3) = 8$ by $\\mathrm{q}(-3) = 18$."
+        },
+        {
+          "type": "check",
+          "id": "check-composite-exists",
+          "prompt": "The functions $\\mathrm{m}(x) = \\sqrt{x - 2}$ for $x \\geqslant 2$ and $\\mathrm{n}(x) = x^2 + 6$ for $x \\geqslant 1$ are given. Which statement is correct?",
+          "hint": "For each composite, compare the range of the function that acts first with the domain of the other.",
+          "options": [
+            {
+              "text": "mn exists, nm does not exist",
+              "correct": true
+            },
+            {
+              "text": "mn does not exist, nm exists",
+              "correct": false
+            },
+            {
+              "text": "mn exists, nm exists",
+              "correct": false
+            },
+            {
+              "text": "mn does not exist, nm does not exist",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "mn exists, nm does not exist"
+          },
+          "explain": "The range of n is $\\mathrm{n}(x) \\geqslant 7$, all inside m's domain $x \\geqslant 2$, so mn exists. The range of m is $\\mathrm{m}(x) \\geqslant 0$, but n accepts only $x \\geqslant 1$: $\\mathrm{m}(2) = 0$ and $\\mathrm{n}(0)$ is not defined, so nm does not exist. Copying the worked example's pattern, with the square root acting first, gives the reverse."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A function maps every input in its domain to exactly one output. To explain why a rule is a function, say that each $x$ in the domain gives exactly one value of $\\mathrm{f}(x)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The domain is the set of inputs. The range (image set) is the set of all outputs, written in terms of $\\mathrm{f}(x)$ or $y$, for example $\\mathrm{f}(x) \\geqslant 3$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Graph tests over the stated domain: a graph shows a function when every vertical line through a value in the domain meets it exactly once. A function is many-one if some horizontal line meets it twice or more, and one-one if no horizontal line does."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "One-one: each output comes from exactly one input. Many-one: some output comes from two or more inputs. A many-one function is still a function."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An inverse function $\\mathrm{f}^{-1}$ exists only when f is one-one, and $\\mathrm{f}(a) = b$ means $\\mathrm{f}^{-1}(b) = a$. The domain of $\\mathrm{f}^{-1}$ is the range of f, and its range is the domain of f. $\\mathrm{f}^{-1}(x)$ means “undo f”, not $\\frac{1}{\\mathrm{f}(x)}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\mathrm{fg}(x) = \\mathrm{f}(\\mathrm{g}(x))$, so g acts first. fg exists only when the range of g lies inside the domain of f, and in general $\\mathrm{fg}(x) \\neq \\mathrm{gf}(x)$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a many-one graph “not a function”. Sharing an output is allowed; only one input with two outputs breaks the rule.",
+    "Using horizontal lines to decide whether a graph is a function. Vertical lines test for a function; horizontal lines test one-one or many-one.",
+    "Including an end value the function never reaches. If $\\mathrm{f}(x) = x^2 + 1$ for $x > 0$, then $\\mathrm{f}(x) > 1$, not $\\mathrm{f}(x) \\geqslant 1$.",
+    "Writing a range in terms of $x$, such as $x \\geqslant 3$. A range describes outputs, so use $\\mathrm{f}(x)$ or $y$.",
+    "Working out fg by doing f first. In $\\mathrm{fg}(x)$, the function next to $x$, g, acts first."
+  ],
+  "examTips": [
+    "“Explain why f is a function”: write that each value of $x$ in the domain gives exactly one value of $\\mathrm{f}(x)$. With a graph, add that every vertical line through the domain meets it exactly once.",
+    "In a table of graphs to tick, test each graph twice: vertical lines first (is it a function?), then horizontal lines (one-one or many-one?). One graph can earn several ticks.",
+    "“State” or “Write down” a range needs no working, but it does need the right letter, $\\mathrm{f}(x)$ or $y$, and a strict sign at any end value the function never reaches."
+  ],
+  "readingMinutes": 23
+}

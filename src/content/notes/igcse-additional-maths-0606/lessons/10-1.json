@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "10.1",
+  "slug": "six-trigonometric-functions",
+  "title": "Six trigonometric functions",
+  "level": "0606",
+  "topic": 10,
+  "summary": "Sine, cosine and tangent work for any angle, not only the angles in a right-angled triangle: you read them from a point on a circle, and the [[quadrant|quadrant]] decides each sign. [[secant|Secant]], [[cosecant|cosecant]] and [[cotangent|cotangent]] are their reciprocals. With the [[basic-angle|basic angle]] and a few exact values you can find any of the six without a calculator.",
+  "goals": [
+    {
+      "text": "Define $\\sin\\theta$, $\\cos\\theta$ and $\\tan\\theta$ for an angle of any size, positive or negative, in degrees or [[radian|radians]], from a point on a circle.",
+      "bullets": [
+        "10.1-s1"
+      ]
+    },
+    {
+      "text": "Use the quadrant and the basic angle to find exact values without a calculator.",
+      "bullets": [
+        "10.1-s1"
+      ]
+    },
+    {
+      "text": "Use $\\sec$, $\\operatorname{cosec}$ and $\\cot$ as the reciprocals of $\\cos$, $\\sin$ and $\\tan$, and know where each is undefined.",
+      "bullets": [
+        "10.1-s1",
+        "10.1-n1"
+      ]
+    },
+    {
+      "text": "Find any of the six [[function|functions]] from one given value and the quadrant, including answers in terms of a letter and in triangles with surd sides.",
+      "bullets": [
+        "10.1-s1",
+        "10.1-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "9.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sec cosec cot",
+    "reciprocal trig functions",
+    "trig ratios of any angle",
+    "CAST diagram",
+    "exact trig values",
+    "trig ratios in four quadrants"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-degrees-to-radians",
+      "prompt": "Write $135^\\circ$ in radians, in terms of $\\pi$.",
+      "hint": "A half turn is $180^\\circ$, which is $\\pi$ radians.",
+      "options": [
+        {
+          "text": "$\\frac{3\\pi}{4}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{4\\pi}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{3\\pi}{8}$",
+          "correct": false
+        }
+      ],
+      "explain": "Multiply by $\\frac{\\pi}{180}$: $\\frac{135\\pi}{180} = \\frac{3\\pi}{4}$. $\\frac{4\\pi}{3}$ is the fraction turned upside down, and $\\frac{3\\pi}{8}$ comes from using $360^\\circ = \\pi$. Revise it in {{lesson:9.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "135*pi/180"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sine-triangle",
+      "prompt": "A right-angled triangle has shorter sides 6 cm and 8 cm. Find the exact value of the sine of its smallest angle.",
+      "hint": "Find the hypotenuse first. The smallest angle is opposite the shortest side.",
+      "options": [
+        {
+          "text": "$\\frac{4}{5}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{3}{4}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{3}{5}$",
+          "correct": true
+        }
+      ],
+      "explain": "The hypotenuse is $\\sqrt{36 + 64} = 10$. The smallest angle is opposite the 6 cm side, so its sine is $\\frac{6}{10} = \\frac{3}{5}$. $\\frac{3}{4}$ is opposite over adjacent, the tangent, and $\\frac{4}{5}$ is the cosine. This is IGCSE Mathematics.",
+      "verify": {
+        "kind": "exact",
+        "truth": "6/sqrt(6**2 + 8**2)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "any-angle",
+      "heading": "Angles of any size",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a right-angled triangle, sin, cos and tan only make sense for angles below $90^\\circ$. Additional Maths needs them for any angle: $150^\\circ$, $400^\\circ$, $-60^\\circ$ or 5 radians. So they are defined with a point on a circle instead."
+        },
+        {
+          "type": "text",
+          "text": "Draw axes and a circle with centre $O$, the origin, and radius $r$. Start an arm along the positive x-axis and turn it through the angle $\\theta$: anticlockwise if $\\theta$ is positive, clockwise if it is negative. More than $360^\\circ$ ($2\\pi$ [[radian|radians]]) means more than one full turn. This is an [[angle-of-any-magnitude|angle of any magnitude]]."
+        },
+        {
+          "type": "definition",
+          "term": "Sine, cosine and tangent of any angle",
+          "statement": "If the arm meets the circle at $P(x, y)$, where $r = OP = \\sqrt{x^2 + y^2}$, then $\\sin\\theta = \\frac{y}{r}$, $\\cos\\theta = \\frac{x}{r}$ and $\\tan\\theta = \\frac{y}{x}$ (undefined when $x = 0$).",
+          "plain": "For an acute angle this is SOH CAH TOA; for other angles $x$ or $y$ can be negative, and that gives the signs."
+        },
+        {
+          "type": "text",
+          "text": "These are three of the six [[trigonometric-function|trigonometric functions]]. Each is a [[function|function]]: every angle where it is defined gives exactly one value. $r$ is always positive, so the signs of $x$ and $y$ decide the signs of $\\sin\\theta$, $\\cos\\theta$ and $\\tan\\theta$."
+        },
+        {
+          "type": "interactive",
+          "widget": "unit-circle-graphs",
+          "props": {
+            "theta": 3.665
+          },
+          "alt": "A unit circle with a point P at angle theta, starting at about 210 degrees, below and to the left of the centre. Beside it are the graphs of y equals sine x and y equals cosine x for x from 0 to 2 pi. The height of P matches the sine graph and its distance across matches the cosine graph. A slider moves theta from 0 to about 6.28 radians, and the values of cos theta and sin theta are shown."
+        },
+        {
+          "type": "text",
+          "text": "With $r = 1$ (a unit circle), $\\sin\\theta$ is the height of $P$ and $\\cos\\theta$ is its distance across. Move the point round and watch each value change sign as $P$ crosses an axis."
+        },
+        {
+          "type": "example",
+          "id": "ex-point-on-arm",
+          "question": "The arm of an angle $\\theta$ passes through the point $P(-7, 24)$. Find the exact values of $\\sin\\theta$, $\\cos\\theta$ and $\\tan\\theta$.",
+          "steps": [
+            "Find $r$: $r = \\sqrt{(-7)^2 + 24^2} = \\sqrt{49 + 576} = \\sqrt{625} = 25$.",
+            "$\\sin\\theta = \\frac{y}{r} = \\frac{24}{25}$.",
+            "$\\cos\\theta = \\frac{x}{r} = \\frac{-7}{25} = -\\frac{7}{25}$.",
+            "$\\tan\\theta = \\frac{y}{x} = \\frac{24}{-7} = -\\frac{24}{7}$.",
+            "Check the signs: $P$ is left of the y-axis and above the x-axis, so $x < 0$ and $y > 0$. Only sin can be positive, as found."
+          ],
+          "answer": "$\\sin\\theta = \\frac{24}{25}, \\; \\cos\\theta = -\\frac{7}{25}, \\; \\tan\\theta = -\\frac{24}{7}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-point-tan",
+          "prompt": "The arm of an angle $\\theta$ passes through $Q(2, -\\sqrt{5})$. Find the exact value of $\\tan\\theta$.",
+          "hint": "Read $x$ and $y$ from the point, with their signs, and use the definition of tan.",
+          "options": [
+            {
+              "text": "$\\frac{\\sqrt{5}}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{\\sqrt{5}}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{\\sqrt{5}}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{2}{\\sqrt{5}}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\tan\\theta = \\frac{y}{x} = \\frac{-\\sqrt{5}}{2}$, negative because $y < 0$ and $x > 0$. $-\\frac{\\sqrt{5}}{3}$ is $\\frac{y}{r}$ with $r = \\sqrt{4 + 5} = 3$, which is $\\sin\\theta$. $-\\frac{2}{\\sqrt{5}}$ is $\\frac{x}{y}$, the fraction upside down.",
+          "verify": {
+            "kind": "exact",
+            "truth": "tan(atan2(-sqrt(5), 2))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "basic-angle",
+      "heading": "Quadrants, signs and the basic angle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The axes split the plane into four [[quadrant|quadrants]], numbered anticlockwise from the positive x-axis: the first from $0^\\circ$ to $90^\\circ$, the second from $90^\\circ$ to $180^\\circ$, the third from $180^\\circ$ to $270^\\circ$ and the fourth from $270^\\circ$ to $360^\\circ$."
+        },
+        {
+          "type": "text",
+          "text": "The signs of $x$ and $y$ fix which functions are positive. In the first quadrant all three are. In the second ($x < 0$, $y > 0$) only sin is. In the third (both negative) only tan is, because $\\frac{y}{x} > 0$. In the fourth ($x > 0$, $y < 0$) only cos is. Read anticlockwise: All, Sin, Tan, Cos."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-quadrants",
+          "alt": "Axes with a circle of radius r centred at O, split into four quadrants. Top right, 0 to 90 degrees: all positive. Top left, 90 to 180 degrees: sin positive. Bottom left, 180 to 270 degrees: tan positive. Bottom right, 270 to 360 degrees: cos positive. An arm OP is drawn at 210 degrees, measured anticlockwise from the positive x-axis, so P(x, y) is in the third quadrant. The basic angle of 30 degrees is marked between OP and the negative x-axis, with a dashed line from P up to the x-axis.",
+          "caption": "At $210^\\circ$ the basic angle is $30^\\circ$ and only tan is positive, so $\\sin 210^\\circ = -\\sin 30^\\circ = -\\frac{1}{2}$."
+        },
+        {
+          "type": "text",
+          "text": "The [[basic-angle|basic angle]] is the angle between the arm $OP$ and the x-axis, from $0^\\circ$ to $90^\\circ$. The dashed line in the figure makes a right-angled triangle with sides $|x|$, $|y|$ and $r$, and the basic angle at $O$."
+        },
+        {
+          "type": "result",
+          "statement": "For any angle $\\theta$ that ends inside a quadrant, $\\sin\\theta = \\pm\\sin(\\text{basic angle})$, and the same holds for cos and tan. The sign is the sign of that function in the quadrant where $\\theta$ ends.",
+          "why": "The triangle under $P$ has the same sides as for the acute case; only the signs of $x$ and $y$ change."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{basic angle for } 0^\\circ < \\theta < 360^\\circ: \\quad \\text{2nd: } 180^\\circ - \\theta \\;(\\pi - \\theta) \\qquad \\text{3rd: } \\theta - 180^\\circ \\;(\\theta - \\pi) \\qquad \\text{4th: } 360^\\circ - \\theta \\;(2\\pi - \\theta)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For a negative angle, or one past $360^\\circ$, first add or subtract $360^\\circ$ ($2\\pi$) until it lies from $0^\\circ$ to $360^\\circ$. A full turn brings the arm back to the same place, so no value changes."
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 has no calculator, so learn the values at $30^\\circ$, $45^\\circ$ and $60^\\circ$. They come from half of an equilateral triangle with side 2, and from a right-angled isosceles triangle with shorter sides 1."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{array}{c|ccc} \\theta & 30^\\circ = \\frac{\\pi}{6} & 45^\\circ = \\frac{\\pi}{4} & 60^\\circ = \\frac{\\pi}{3} \\\\ \\hline \\sin\\theta & \\frac{1}{2} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{2} \\\\ \\cos\\theta & \\frac{\\sqrt{3}}{2} & \\frac{\\sqrt{2}}{2} & \\frac{1}{2} \\\\ \\tan\\theta & \\frac{\\sqrt{3}}{3} & 1 & \\sqrt{3} \\end{array}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "$\\frac{\\sqrt{2}}{2}$ is the same number as $\\frac{1}{\\sqrt{2}}$, and $\\frac{\\sqrt{3}}{3}$ the same as $\\frac{1}{\\sqrt{3}}$. On an axis, use the point $(\\pm r, 0)$ or $(0, \\pm r)$: $\\cos 180^\\circ = -1$, $\\sin 270^\\circ = -1$, and $\\tan 90^\\circ$ is undefined because $x = 0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-exact-any-angle",
+          "question": "Without a calculator, find the exact values of (a) $\\cos 225^\\circ$ (b) $\\tan(-150^\\circ)$ (c) $\\cos\\frac{17\\pi}{6}$.",
+          "steps": [
+            "(a) $225^\\circ$ is in the third quadrant, where cos is negative. The basic angle is $225^\\circ - 180^\\circ = 45^\\circ$, so $\\cos 225^\\circ = -\\cos 45^\\circ = -\\frac{\\sqrt{2}}{2}$.",
+            "(b) Add $360^\\circ$: $-150^\\circ + 360^\\circ = 210^\\circ$, the same arm. That is the third quadrant, where tan is positive. The basic angle is $30^\\circ$, so $\\tan(-150^\\circ) = \\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$.",
+            "(c) Subtract $2\\pi = \\frac{12\\pi}{6}$: $\\frac{17\\pi}{6} - \\frac{12\\pi}{6} = \\frac{5\\pi}{6}$. This is between $\\frac{\\pi}{2}$ and $\\pi$, the second quadrant, where cos is negative.",
+            "The basic angle is $\\pi - \\frac{5\\pi}{6} = \\frac{\\pi}{6}$, so $\\cos\\frac{17\\pi}{6} = -\\cos\\frac{\\pi}{6} = -\\frac{\\sqrt{3}}{2}$."
+          ],
+          "answer": "$\\cos 225^{\\circ} = -\\frac{\\sqrt{2}}{2}, \\; \\tan(-150^{\\circ}) = \\frac{\\sqrt{3}}{3}, \\; \\cos\\frac{17\\pi}{6} = -\\frac{\\sqrt{3}}{2}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Measuring the basic angle from the y-axis. For $300^\\circ$ it is $360^\\circ - 300^\\circ = 60^\\circ$, to the x-axis, not $300^\\circ - 270^\\circ = 30^\\circ$."
+        },
+        {
+          "type": "check",
+          "id": "check-tan-negative-angle",
+          "prompt": "Without a calculator, find the exact value of $\\tan(-240^\\circ)$.",
+          "hint": "Add $360^\\circ$ first, then find the quadrant and the basic angle.",
+          "options": [
+            {
+              "text": "$\\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\sqrt{3}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{\\sqrt{3}}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{\\sqrt{3}}{3}$",
+              "correct": false
+            }
+          ],
+          "explain": "$-240^\\circ + 360^\\circ = 120^\\circ$, in the second quadrant, where tan is negative. The basic angle is $60^\\circ$, so the value is $-\\tan 60^\\circ = -\\sqrt{3}$. Turning $240^\\circ$ anticlockwise instead lands in the third quadrant, where tan is positive, and gives $\\sqrt{3}$. A basic angle of $30^\\circ$, measured from the y-axis, gives $-\\frac{\\sqrt{3}}{3}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "tan(-240*pi/180)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reciprocal",
+      "heading": "Secant, cosecant and cotangent",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The other three functions are reciprocals (one over) of the first three: [[secant|secant]] ($\\sec$), [[cosecant|cosecant]] ($\\operatorname{cosec}$) and [[cotangent|cotangent]] ($\\cot$). They appear in equations ({{lesson:10.5}}) and identities ({{lesson:10.4}}) on both papers."
+        },
+        {
+          "type": "formula",
+          "tex": "\\sec\\theta = \\frac{1}{\\cos\\theta} \\qquad \\operatorname{cosec}\\theta = \\frac{1}{\\sin\\theta} \\qquad \\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Where $\\tan\\theta$ is defined and not 0, $\\cot\\theta = \\frac{1}{\\tan\\theta}$. At $90^\\circ$ and $270^\\circ$, $\\tan\\theta$ is undefined but $\\cot\\theta = \\frac{0}{\\pm 1} = 0$."
+        },
+        {
+          "type": "text",
+          "text": "Each one is undefined where its bottom line is 0: $\\sec\\theta$ where $\\cos\\theta = 0$ ($90^\\circ$, $270^\\circ$, …), and $\\operatorname{cosec}\\theta$ and $\\cot\\theta$ where $\\sin\\theta = 0$ ($0^\\circ$, $180^\\circ$, $360^\\circ$, …). $\\sin\\theta$ and $\\cos\\theta$ lie from $-1$ to $1$, so $\\sec\\theta$ and $\\operatorname{cosec}\\theta$ are never strictly between $-1$ and $1$."
+        },
+        {
+          "type": "text",
+          "text": "A reciprocal has the same sign as the function it comes from. So sec is positive where cos is, cosec where sin is, and cot where tan is. All, Sin, Tan, Cos still works."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading $\\sec\\theta$ as $\\cos^{-1}\\theta$. $\\cos^{-1}$ is the inverse function and gives an angle; $\\sec\\theta = \\frac{1}{\\cos\\theta}$ gives a number."
+        },
+        {
+          "type": "example",
+          "id": "ex-reciprocal-exact",
+          "question": "Without a calculator, find the exact values of (a) $\\sec 135^\\circ$ (b) $\\operatorname{cosec}\\frac{4\\pi}{3}$ (c) $\\cot 330^\\circ$.",
+          "steps": [
+            "(a) $135^\\circ$ is in the second quadrant with basic angle $45^\\circ$, and cos is negative there. $\\cos 135^\\circ = -\\frac{1}{\\sqrt{2}}$, so $\\sec 135^\\circ = -\\sqrt{2}$.",
+            "(b) $\\frac{4\\pi}{3}$ is in the third quadrant with basic angle $\\frac{4\\pi}{3} - \\pi = \\frac{\\pi}{3}$, and sin is negative there. $\\sin\\frac{4\\pi}{3} = -\\frac{\\sqrt{3}}{2}$, so $\\operatorname{cosec}\\frac{4\\pi}{3} = -\\frac{2}{\\sqrt{3}}$.",
+            "Rationalise: multiply top and bottom by $\\sqrt{3}$ to get $-\\frac{2\\sqrt{3}}{3}$.",
+            "(c) $330^\\circ$ is in the fourth quadrant with basic angle $30^\\circ$, and tan is negative there. $\\tan 330^\\circ = -\\frac{1}{\\sqrt{3}}$, so $\\cot 330^\\circ = -\\sqrt{3}$."
+          ],
+          "answer": "$\\sec 135^{\\circ} = -\\sqrt{2}, \\; \\operatorname{cosec}\\frac{4\\pi}{3} = -\\frac{2\\sqrt{3}}{3}, \\; \\cot 330^{\\circ} = -\\sqrt{3}$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-show-exact-sum",
+          "question": "Without a calculator, show that $\\sec^2\\frac{\\pi}{6} + \\cot\\frac{2\\pi}{3}\\operatorname{cosec}\\frac{7\\pi}{4} = \\frac{4 + \\sqrt{6}}{3}$.",
+          "steps": [
+            "$\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$, so $\\sec\\frac{\\pi}{6} = \\frac{2}{\\sqrt{3}}$ and $\\sec^2\\frac{\\pi}{6} = \\frac{4}{3}$.",
+            "$\\frac{2\\pi}{3}$ is in the second quadrant with basic angle $\\frac{\\pi}{3}$, and tan is negative there: $\\tan\\frac{2\\pi}{3} = -\\sqrt{3}$, so $\\cot\\frac{2\\pi}{3} = -\\frac{1}{\\sqrt{3}}$.",
+            "$\\frac{7\\pi}{4}$ is in the fourth quadrant with basic angle $\\frac{\\pi}{4}$, and sin is negative there: $\\sin\\frac{7\\pi}{4} = -\\frac{1}{\\sqrt{2}}$, so $\\operatorname{cosec}\\frac{7\\pi}{4} = -\\sqrt{2}$.",
+            "Multiply: $\\left(-\\frac{1}{\\sqrt{3}}\\right)\\left(-\\sqrt{2}\\right) = \\frac{\\sqrt{2}}{\\sqrt{3}} = \\frac{\\sqrt{6}}{3}$.",
+            "Add: $\\frac{4}{3} + \\frac{\\sqrt{6}}{3} = \\frac{4 + \\sqrt{6}}{3}$, as required."
+          ],
+          "answer": "$\\sec^2\\frac{\\pi}{6} + \\cot\\frac{2\\pi}{3}\\operatorname{cosec}\\frac{7\\pi}{4} = \\frac{4 + \\sqrt{6}}{3}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1/cos(pi/6)**2 + cot(2*pi/3)/sin(7*pi/4)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sec-cot-sum",
+          "prompt": "Without a calculator, find the exact value of $\\sec\\frac{2\\pi}{3} + \\cot\\frac{5\\pi}{4}$.",
+          "hint": "Find $\\cos\\frac{2\\pi}{3}$ and $\\tan\\frac{5\\pi}{4}$ with their signs, then take reciprocals.",
+          "options": [
+            {
+              "text": "$3$",
+              "correct": false
+            },
+            {
+              "text": "$-3$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$-1$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$ (second quadrant), so $\\sec\\frac{2\\pi}{3} = -2$. $\\tan\\frac{5\\pi}{4} = 1$ (third quadrant, tan positive), so $\\cot\\frac{5\\pi}{4} = 1$. The total is $-1$. Making cot negative gives $-3$, making sec positive gives $3$, and using cos instead of sec gives $\\frac{1}{2}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1/cos(2*pi/3) + cot(5*pi/4)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 your calculator has no sec, cosec or cot keys. Work out cos, sin or tan, then take the reciprocal. For an angle in radians, set your calculator to radians first."
+        },
+        {
+          "type": "check",
+          "id": "check-cot-calculator",
+          "prompt": "Use your calculator to find $\\cot 295^\\circ$. Give your answer correct to 3 significant figures.",
+          "hint": "Find $\\tan 295^\\circ$ in degree mode, then take its reciprocal.",
+          "answer": {
+            "value": -0.466,
+            "tolerance": 0
+          },
+          "explain": "$\\tan 295^\\circ = -2.1445\\ldots$, so $\\cot 295^\\circ = \\frac{1}{-2.1445\\ldots} = -0.466$. It is negative because $295^\\circ$ is in the fourth quadrant. Typing $\\tan^{-1} 295$ gives $89.8$, an angle, not the cotangent; radian mode gives $-3.12$.",
+          "verify": {
+            "kind": "numeric",
+            "sf": 3,
+            "truth": "1/tan(295*pi/180)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-to-others",
+      "heading": "From one value to the others",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Questions often give one value and the quadrant, then ask for another function. You don't need the angle itself. Draw a right-angled triangle for the basic angle, find its third side, then attach the sign for the quadrant."
+        },
+        {
+          "type": "text",
+          "text": "1. Put the size of the given value (ignore its sign) on two sides of a right-angled triangle."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the third side by Pythagoras, and read the function you want from the triangle."
+        },
+        {
+          "type": "text",
+          "text": "3. Give it the sign of that function in the given quadrant."
+        },
+        {
+          "type": "example",
+          "id": "ex-tan-to-sec-cosec",
+          "question": "Given that $\\tan x = -\\frac{20}{21}$ and $90^\\circ < x < 180^\\circ$, find the exact values of $\\sec x$ and $\\operatorname{cosec} x$.",
+          "steps": [
+            "Triangle for the basic angle: opposite side $20$, adjacent side $21$.",
+            "Hypotenuse: $\\sqrt{20^2 + 21^2} = \\sqrt{400 + 441} = \\sqrt{841} = 29$.",
+            "So the basic angle has cosine $\\frac{21}{29}$ and sine $\\frac{20}{29}$.",
+            "$x$ is in the second quadrant, where sin is positive and cos is negative: $\\cos x = -\\frac{21}{29}$ and $\\sin x = \\frac{20}{29}$.",
+            "Take reciprocals: $\\sec x = -\\frac{29}{21}$ and $\\operatorname{cosec} x = \\frac{29}{20}$."
+          ],
+          "answer": "$\\sec x = -\\frac{29}{21}, \\; \\operatorname{cosec} x = \\frac{29}{20}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Copying the sign of the given value onto every answer. Above, $\\tan x$ is negative but $\\operatorname{cosec} x$ is positive: each sign comes from the quadrant."
+        },
+        {
+          "type": "check",
+          "id": "check-cos-to-cot",
+          "prompt": "Given that $\\cos\\theta = -\\frac{5}{13}$ and $180^\\circ < \\theta < 270^\\circ$, find the exact value of $\\cot\\theta$.",
+          "hint": "Find the third side of the triangle, then decide the sign of cot in this quadrant.",
+          "options": [
+            {
+              "text": "$-\\frac{5}{12}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{12}{5}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5}{12}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{12}{5}$",
+              "correct": false
+            }
+          ],
+          "explain": "The triangle has adjacent side 5 and hypotenuse 13, so the opposite side is $\\sqrt{169 - 25} = 12$ and the basic angle has cotangent $\\frac{5}{12}$. In the third quadrant tan, and so cot, is positive. Copying the minus sign from $\\cos\\theta$ gives $-\\frac{5}{12}$, and $\\frac{12}{5}$ is $\\tan\\theta$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "cot(pi + acos(Rational(5, 13)))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives the value as a letter and asks for other values in terms of it. The triangle works the same way, with the letter as one side: when a sine or cosine is given, make the hypotenuse 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-in-terms-of-p",
+          "question": "Given that $\\cos 50^\\circ = p$, find in terms of $p$: (a) $\\cos 230^\\circ$ (b) $\\sec 310^\\circ$ (c) $\\tan 130^\\circ$.",
+          "steps": [
+            "Each angle has basic angle $50^\\circ$: $230^\\circ - 180^\\circ$, $360^\\circ - 310^\\circ$ and $180^\\circ - 130^\\circ$.",
+            "(a) $230^\\circ$ is in the third quadrant, where cos is negative: $\\cos 230^\\circ = -\\cos 50^\\circ = -p$.",
+            "(b) $310^\\circ$ is in the fourth quadrant, where cos is positive: $\\cos 310^\\circ = p$, so $\\sec 310^\\circ = \\frac{1}{p}$.",
+            "(c) Draw the triangle for $50^\\circ$ with adjacent side $p$ and hypotenuse 1. The opposite side is $\\sqrt{1 - p^2}$, so $\\tan 50^\\circ = \\frac{\\sqrt{1 - p^2}}{p}$.",
+            "$130^\\circ$ is in the second quadrant, where tan is negative: $\\tan 130^\\circ = -\\frac{\\sqrt{1 - p^2}}{p}$."
+          ],
+          "answer": "$\\cos 230^{\\circ} = -p, \\; \\sec 310^{\\circ} = \\frac{1}{p}, \\; \\tan 130^{\\circ} = -\\frac{\\sqrt{1 - p^2}}{p}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-in-terms-of-s",
+          "prompt": "Given that $\\sin 35^\\circ = s$, find $\\tan 215^\\circ$ in terms of $s$.",
+          "hint": "Draw the triangle for $35^\\circ$ with hypotenuse 1, then decide the sign of tan at $215^\\circ$.",
+          "options": [
+            {
+              "text": "$-\\frac{s}{\\sqrt{1 - s^2}}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{s}{\\sqrt{1 - s^2}}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{\\sqrt{1 - s^2}}{s}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{s}{1 - s^2}$",
+              "correct": false
+            }
+          ],
+          "explain": "The adjacent side is $\\sqrt{1 - s^2}$, so $\\tan 35^\\circ = \\frac{s}{\\sqrt{1 - s^2}}$. $215^\\circ$ is in the third quadrant with basic angle $35^\\circ$, and tan is positive there. Adding a minus sign gives $-\\frac{s}{\\sqrt{1 - s^2}}$; forgetting the square root in Pythagoras gives $\\frac{s}{1 - s^2}$; $\\frac{\\sqrt{1 - s^2}}{s}$ is the cotangent.",
+          "verify": {
+            "kind": "expression",
+            "truth": "tan(pi + asin(s))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 also sets triangles with surd sides. You read the functions from the triangle as usual; the work is in the surd arithmetic, and the answer usually needs a rational denominator."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-surd-triangle",
+          "alt": "Right-angled triangle PQR with the right angle at Q. PQ is vertical with length 1 + 2 root 2 centimetres, QR is horizontal with length 4 + 2 root 2 centimetres, and PR is the hypotenuse. The angle QPR at P is marked."
+        },
+        {
+          "type": "example",
+          "id": "ex-surd-triangle",
+          "question": "Do not use a calculator. In the triangle $PQR$ above, angle $PQR = 90^\\circ$, $PQ = 1 + 2\\sqrt{2}$ cm and $QR = 4 + 2\\sqrt{2}$ cm. (a) Show that $PR = 5 + 2\\sqrt{2}$ cm. (b) Find $\\sec QPR$ in the form $\\frac{a + b\\sqrt{2}}{c}$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "(a) Pythagoras: $PR^2 = (1 + 2\\sqrt{2})^2 + (4 + 2\\sqrt{2})^2$.",
+            "Expand: $(1 + 2\\sqrt{2})^2 = 1 + 4\\sqrt{2} + 8 = 9 + 4\\sqrt{2}$, and $(4 + 2\\sqrt{2})^2 = 16 + 16\\sqrt{2} + 8 = 24 + 16\\sqrt{2}$. So $PR^2 = 33 + 20\\sqrt{2}$.",
+            "$(5 + 2\\sqrt{2})^2 = 25 + 20\\sqrt{2} + 8 = 33 + 20\\sqrt{2}$, and lengths are positive, so $PR = 5 + 2\\sqrt{2}$ cm, as required.",
+            "(b) At $P$ the adjacent side is $PQ$ and the hypotenuse is $PR$: $\\sec QPR = \\frac{1}{\\cos QPR} = \\frac{PR}{PQ} = \\frac{5 + 2\\sqrt{2}}{1 + 2\\sqrt{2}}$.",
+            "Multiply top and bottom by $2\\sqrt{2} - 1$. The bottom becomes $(2\\sqrt{2})^2 - 1^2 = 7$, and the top $(5 + 2\\sqrt{2})(2\\sqrt{2} - 1) = 10\\sqrt{2} - 5 + 8 - 2\\sqrt{2} = 3 + 8\\sqrt{2}$. So $\\sec QPR = \\frac{3 + 8\\sqrt{2}}{7}$."
+          ],
+          "answer": "$PR = 5 + 2\\sqrt{2}\\text{ cm}; \\; \\sec QPR = \\frac{3 + 8\\sqrt{2}}{7}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-surd-cosec",
+          "prompt": "Do not use a calculator. Triangle $ABC$ has angle $ABC = 90^\\circ$, $AB = 6 + \\sqrt{3}$ cm, $BC = 5 + 2\\sqrt{3}$ cm and $AC = 8 + 2\\sqrt{3}$ cm. Find $\\operatorname{cosec} BAC$ in the form $\\frac{a + b\\sqrt{3}}{c}$, where $a$, $b$ and $c$ are integers.",
+          "hint": "Write cosec as hypotenuse over the side opposite the angle, then rationalise the denominator.",
+          "options": [
+            {
+              "text": "$\\frac{28 - 6\\sqrt{3}}{37}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{42 + 4\\sqrt{3}}{33}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{28 - 6\\sqrt{3}}{13}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{14 + 3\\sqrt{3}}{26}$",
+              "correct": false
+            }
+          ],
+          "explain": "$BC$ is opposite angle $BAC$, so $\\operatorname{cosec} BAC = \\frac{AC}{BC} = \\frac{8 + 2\\sqrt{3}}{5 + 2\\sqrt{3}}$. Multiply top and bottom by $5 - 2\\sqrt{3}$: the bottom is $25 - 12 = 13$ and the top is $40 - 16\\sqrt{3} + 10\\sqrt{3} - 12 = 28 - 6\\sqrt{3}$. Adding $25 + 12$ on the bottom gives the 37. Using $AB$, the side next to $A$, gives $\\sec BAC$; $\\frac{14 + 3\\sqrt{3}}{26}$ is $\\frac{BC}{AC}$, which is $\\sin BAC$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(8 + 2*sqrt(3))/(5 + 2*sqrt(3))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For an angle $\\theta$ turned from the positive x-axis (anticlockwise if positive), with the arm through $P(x, y)$ and $r = \\sqrt{x^2 + y^2}$: $\\sin\\theta = \\frac{y}{r}$, $\\cos\\theta = \\frac{x}{r}$, $\\tan\\theta = \\frac{y}{x}$ (undefined when $x = 0$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Positive functions by quadrant, anticlockwise from $0^\\circ$: all in the first ($0^\\circ$ to $90^\\circ$), sin in the second, tan in the third, cos in the fourth. $\\sec$, $\\operatorname{cosec}$ and $\\cot$ have the signs of $\\cos$, $\\sin$ and $\\tan$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Any angle: add or subtract $360^\\circ$ ($2\\pi$) to get from $0^\\circ$ to $360^\\circ$. If the arm ends inside a quadrant, find the basic angle (between the arm and the x-axis), take the function of the basic angle, then attach the sign for the quadrant; if it ends on an axis, use the point $(\\pm r, 0)$ or $(0, \\pm r)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "On the axes: $\\sin 0^\\circ = 0$, $\\cos 0^\\circ = 1$; $\\sin 90^\\circ = 1$, $\\cos 90^\\circ = 0$; $\\sin 180^\\circ = 0$, $\\cos 180^\\circ = -1$; $\\sin 270^\\circ = -1$, $\\cos 270^\\circ = 0$. $\\tan 90^\\circ$ and $\\tan 270^\\circ$ are undefined."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\sec\\theta = \\frac{1}{\\cos\\theta}$ (undefined where $\\cos\\theta = 0$), $\\operatorname{cosec}\\theta = \\frac{1}{\\sin\\theta}$ and $\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}$ (both undefined where $\\sin\\theta = 0$); $\\cot\\theta = \\frac{1}{\\tan\\theta}$ wherever $\\tan\\theta$ is defined and not 0. $\\sec\\theta$ is not $\\cos^{-1}\\theta$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "From one value and the quadrant: draw a right-angled triangle for the basic angle, find the third side by Pythagoras, read off the function you want, then give it the sign for the quadrant."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Working out $\\cot 2$ with the calculator in degrees. With no degree sign the angle is in radians, so set radian mode before finding $\\tan 2$.",
+    "Squaring a reciprocal wrongly. If $\\tan^2\\theta = k$, then $\\cot^2\\theta = \\frac{1}{k}$, not $k$.",
+    "Giving the positive root out of habit. Pythagoras gives a length; the sign comes from the quadrant, so cot of an angle in the fourth quadrant is negative.",
+    "Leaving a fraction inside a fraction, such as $\\frac{1}{\\frac{\\sqrt{3}}{2}}$. Simplify it to $\\frac{2}{\\sqrt{3}}$, and rationalise to $\\frac{2\\sqrt{3}}{3}$ when the question asks for a form."
+  ],
+  "examTips": [
+    "Without a calculator, write the quadrant, the basic angle and the sign for each value. A bare exact value shows no method if it is wrong.",
+    "\"Show that\": the result is printed, so the marks are for the steps. Work forwards from the given expression and end with the printed form exactly.",
+    "\"Exact\" means keep surds and $\\pi$, never a decimal. \"In the form $\\frac{a + b\\sqrt{2}}{c}$\" means rationalise the denominator so that $a$, $b$ and $c$ are integers."
+  ],
+  "readingMinutes": 24
+}

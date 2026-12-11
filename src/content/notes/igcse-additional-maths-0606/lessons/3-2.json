@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "3.2",
+  "slug": "factorising-polynomials",
+  "title": "Factorising polynomials",
+  "level": "0606",
+  "topic": 3,
+  "summary": "To factorise a [[cubic|cubic]], first find one [[linear-factor|linear factor]] with the [[factor-theorem|factor theorem]]. Then divide it out, by [[algebraic-long-division|algebraic long division]] or by [[equating-coefficients|equating coefficients]], to leave a [[quadratic-factor|quadratic factor]]. Factorise that quadratic if you can, and the cubic is a product of simple pieces.",
+  "goals": [
+    {
+      "text": "Divide a [[polynomial|polynomial]] by a linear expression with algebraic long division, giving the quotient and the remainder.",
+      "bullets": [
+        "3.2-s1",
+        "3.2-n1"
+      ]
+    },
+    {
+      "text": "Find the quadratic factor of a cubic by equating coefficients, once one linear factor is known.",
+      "bullets": [
+        "3.2-n1"
+      ]
+    },
+    {
+      "text": "Factorise a cubic fully: a linear factor times a quadratic factor first, then the quadratic, or a reason why it won't factorise.",
+      "bullets": [
+        "3.2-s1",
+        "3.2-n1"
+      ]
+    },
+    {
+      "text": "Write a cubic in factorised form from its [[root|roots]] or its graph, including the constant in front.",
+      "bullets": [
+        "3.2-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "algebraic long division",
+    "polynomial long division",
+    "factorise a cubic",
+    "linear and quadratic factor",
+    "comparing coefficients",
+    "product of linear factors"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-factor",
+      "prompt": "Which of these is a factor of $x^3 - 4x^2 + x + 6$?",
+      "hint": "For each option, substitute the value of $x$ that makes it zero.",
+      "options": [
+        {
+          "text": "$x + 3$",
+          "correct": false
+        },
+        {
+          "text": "$x - 1$",
+          "correct": false
+        },
+        {
+          "text": "$x + 2$",
+          "correct": false
+        },
+        {
+          "text": "$x - 3$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "gcd(x**3 - 4*x**2 + x + 6, (x + 3)*(x - 1)*(x + 2)*(x - 3))"
+      },
+      "explain": "$x - 3$ needs $x = 3$: $27 - 36 + 3 + 6 = 0$, so it is a factor. Choosing $x + 3$ is the sign slip: $x + 3$ needs $x = -3$, which gives $-60$. The others give $4$ for $x - 1$ and $-20$ for $x + 2$. Revise it in {{lesson:3.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-no-real-roots",
+      "prompt": "How many real roots does the equation $3x^2 - 2x + 4 = 0$ have?",
+      "hint": "Work out $b^2 - 4ac$.",
+      "options": [
+        {
+          "text": "2 different real roots",
+          "correct": false
+        },
+        {
+          "text": "2 equal real roots",
+          "correct": false
+        },
+        {
+          "text": "0 real roots",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "choice",
+        "truth": "0 real roots"
+      },
+      "explain": "$b^2 - 4ac = (-2)^2 - 4(3)(4) = 4 - 48 = -44$. It is negative, so there are no real roots. Reading $-2$ as $2$ changes nothing here, because $b$ is squared. Revise it in {{lesson:2.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "long-division",
+      "heading": "Algebraic long division",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can divide one [[polynomial|polynomial]] by another in the same way as $867 \\div 3$ by long division. Divide the leading terms, multiply back, take away, and bring down the next term. Repeat until every term has been brought down."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:3.1}} you met $\\mathrm{p}(x) = (x - a)\\,\\mathrm{q}(x) + R$. [[algebraic-long-division|Algebraic long division]] finds the quotient $\\mathrm{q}(x)$ and the remainder $R$ together. When $R = 0$, $x - a$ is a factor and $\\mathrm{q}(x)$ is the other factor."
+        },
+        {
+          "type": "text",
+          "text": "1. Divide the leading term of the polynomial by the leading term of the divisor. Write the result on top: it is the first term of the quotient."
+        },
+        {
+          "type": "text",
+          "text": "2. Multiply the whole divisor by that term. Write the product underneath, with each power of $x$ under the same power."
+        },
+        {
+          "type": "text",
+          "text": "3. Take the product away. The leading terms cancel. Bring down the next term."
+        },
+        {
+          "type": "text",
+          "text": "4. Repeat with what is left. When the last term has been brought down and divided, what remains is the remainder."
+        },
+        {
+          "type": "example",
+          "id": "ex-long-division",
+          "question": "Given that $x - 2$ is a factor of $\\mathrm{p}(x) = 2x^3 + x^2 - 13x + 6$, use algebraic long division to write $\\mathrm{p}(x)$ as a linear factor times a quadratic factor.",
+          "steps": [
+            "Divide the leading terms: $2x^3 \\div x = 2x^2$. Write $2x^2$ on top.",
+            "Multiply: $2x^2(x - 2) = 2x^3 - 4x^2$. Take it away from $2x^3 + x^2$: $x^2 - (-4x^2) = 5x^2$. Bring down $-13x$ to get $5x^2 - 13x$.",
+            "Divide again: $5x^2 \\div x = 5x$. Then $5x(x - 2) = 5x^2 - 10x$, and $-13x - (-10x) = -3x$. Bring down $+6$ to get $-3x + 6$.",
+            "Divide: $-3x \\div x = -3$. Then $-3(x - 2) = -3x + 6$, and taking it away leaves $0$. A remainder of $0$ is what a factor must give.",
+            "So the quotient is $2x^2 + 5x - 3$. Check by expanding: $(x - 2)(2x^2 + 5x - 3) = 2x^3 + 5x^2 - 3x - 4x^2 - 10x + 6 = 2x^3 + x^2 - 13x + 6$.",
+            "The question asks for a linear factor times a quadratic factor, so stop here. Factorising the quadratic as well comes later in this lesson."
+          ],
+          "answer": "$\\mathrm{p}(x) = (x - 2)(2x^2 + 5x - 3)$",
+          "verify": {
+            "kind": "expression",
+            "truth": "(x - 2)*quo(2*x**3 + x**2 - 13*x + 6, x - 2, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "3-2-long-division",
+          "alt": "Long division of 2x cubed plus x squared minus 13x plus 6 by x minus 2. The quotient 2x squared plus 5x minus 3 is written above the division bracket. Under the dividend, 2x cubed minus 4x squared is taken away to leave 5x squared minus 13x. Then 5x squared minus 10x is taken away to leave minus 3x plus 6. Then minus 3x plus 6 is taken away to leave a remainder of 0.",
+          "caption": "The layout of the division above: quotient on top, remainder at the bottom."
+        },
+        {
+          "type": "mistake",
+          "text": "Taking away a negative term wrongly. $x^2 - (-4x^2)$ is $5x^2$, not $-3x^2$. Bracket the line you take away and change the sign of every term in it."
+        },
+        {
+          "type": "text",
+          "text": "A missing power needs a gap. Write $3x^3 - 5x + 4$ as $3x^3 + 0x^2 - 5x + 4$ before you divide, so that each power has its own column."
+        },
+        {
+          "type": "example",
+          "id": "ex-division-remainder",
+          "question": "Divide $3x^3 - 5x + 4$ by $x + 2$. Give your answer in the form $3x^3 - 5x + 4 = (x + 2)\\,\\mathrm{q}(x) + R$, with $\\mathrm{q}(x)$ a quadratic and $R$ a number.",
+          "steps": [
+            "Fill the gap: divide $3x^3 + 0x^2 - 5x + 4$ by $x + 2$.",
+            "$3x^3 \\div x = 3x^2$. Take away $3x^2(x + 2) = 3x^3 + 6x^2$: $0x^2 - 6x^2 = -6x^2$. Bring down $-5x$.",
+            "$-6x^2 \\div x = -6x$. Take away $-6x(x + 2) = -6x^2 - 12x$: $-5x - (-12x) = 7x$. Bring down $+4$.",
+            "$7x \\div x = 7$. Take away $7(x + 2) = 7x + 14$: $4 - 14 = -10$. Nothing is left to bring down, so $R = -10$.",
+            "Check with the [[remainder-theorem|remainder theorem]]: $3(-2)^3 - 5(-2) + 4 = -24 + 10 + 4 = -10$. This matches."
+          ],
+          "answer": "$3x^3 - 5x + 4 = (x + 2)(3x^2 - 6x + 7) - 10$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "The remainder theorem gives $R$ in one line, so use it to check a long division. If the two disagree, look for a sign slip in a taking-away step."
+        },
+        {
+          "type": "check",
+          "id": "check-divide-2x-plus-1",
+          "prompt": "$2x + 1$ is a factor of $4x^3 - 4x^2 + 5x + 4$. Find the quadratic factor.",
+          "hint": "Use long division, dividing each leading term by $2x$.",
+          "options": [
+            {
+              "text": "$4x^2 - 6x + 8$",
+              "correct": false
+            },
+            {
+              "text": "$2x^2 - x + 3$",
+              "correct": false
+            },
+            {
+              "text": "$2x^2 - 3x + 4$",
+              "correct": true
+            },
+            {
+              "text": "$2x^2 - x + 2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "quo(4*x**3 - 4*x**2 + 5*x + 4, 2*x + 1, x)"
+          },
+          "explain": "$4x^3 \\div 2x = 2x^2$; taking away $4x^3 + 2x^2$ leaves $-6x^2 + 5x$. Next $-3x$ leaves $8x + 4$, then $+4$ leaves $0$. Working out $-4x^2 - 2x^2$ as $-2x^2$ gives $2x^2 - x + 3$ with remainder $1$. The option $4x^2 - 6x + 8$ divides by $x + \\frac{1}{2}$, so it is twice too big; $2x^2 - x + 2$ divides by $2x - 1$."
+        }
+      ]
+    },
+    {
+      "id": "coefficients",
+      "heading": "Equating coefficients",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Long division is not the only way. If you know one factor, you can often find the quadratic factor by matching terms. This is [[equating-coefficients|equating coefficients]], and it is quicker once you are used to it."
+        },
+        {
+          "type": "text",
+          "text": "The sign $\\equiv$ means the two sides are equal for every value of $x$: an [[identity|identity]]. Two polynomials are identical only when the coefficient of each power of $x$ is the same on both sides. So each power gives one equation."
+        },
+        {
+          "type": "result",
+          "statement": "If a cubic $\\mathrm{p}(x) \\equiv (mx - n)(ax^2 + bx + c)$ with $m \\neq 0$ and $n \\neq 0$, then matching the $x^3$ terms gives $a$, matching the constant terms gives $c$, and matching the $x^2$ terms (or the $x$ terms) gives $b$.",
+          "why": "Expanding gives $(mx - n)(ax^2 + bx + c) = amx^3 + (bm - an)x^2 + (cm - bn)x - cn$, and an identity has the same coefficient of each power on both sides."
+        },
+        {
+          "type": "example",
+          "id": "ex-equate-coefficients",
+          "question": "Given that $2x - 3$ is a factor of $\\mathrm{p}(x) = 4x^3 - 4x^2 - 7x + 6$, find the quadratic factor by equating coefficients.",
+          "steps": [
+            "Write $4x^3 - 4x^2 - 7x + 6 \\equiv (2x - 3)(ax^2 + bx + c)$.",
+            "$x^3$ terms: $2x \\times ax^2 = 2ax^3$, so $2a = 4$ and $a = 2$.",
+            "Constant terms: $-3 \\times c = 6$, so $c = -2$.",
+            "$x^2$ terms come from $2x \\times bx$ and $-3 \\times ax^2$, so $2b - 3a = -4$. With $a = 2$, $2b - 6 = -4$, so $b = 1$.",
+            "Check with the $x$ terms, which you haven't used: $2x \\times c$ and $-3 \\times bx$ give $2c - 3b = -4 - 3 = -7$. This matches $-7x$."
+          ],
+          "answer": "$\\mathrm{p}(x) = (2x - 3)(2x^2 + x - 2)$",
+          "verify": {
+            "kind": "expression",
+            "truth": "(2*x - 3)*quo(4*x**3 - 4*x**2 - 7*x + 6, 2*x - 3, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "The power you didn't use is a free check. If its coefficients don't match, one of $a$, $b$ or $c$ is wrong, so find it before you go on."
+        },
+        {
+          "type": "text",
+          "text": "Sometimes grouping pairs of terms shows a factor at once. $3x^3 - 2x^2 + 12x - 8 = x^2(3x - 2) + 4(3x - 2) = (3x - 2)(x^2 + 4)$. This works only when both pairs leave the same bracket."
+        },
+        {
+          "type": "check",
+          "id": "check-equate-k",
+          "prompt": "The constants $k$ and $b$ are such that $3x^3 + kx^2 + 12x - 4 \\equiv (x - 2)(3x^2 + bx + 2)$. Work out $k$, as an exact integer.",
+          "hint": "Match the coefficients of one power of $x$ at a time, starting with a power that involves only $b$.",
+          "answer": {
+            "value": -11,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve([expand(3*x**3 + k*x**2 + 12*x - 4 - (x - 2)*(3*x**2 + b*x + 2)).coeff(x, 2), expand(3*x**3 + k*x**2 + 12*x - 4 - (x - 2)*(3*x**2 + b*x + 2)).coeff(x, 1)], [k, b])[k]",
+            "dp": 0
+          },
+          "explain": "The $x$ terms come from $x \\times 2$ and $-2 \\times bx$, so $2 - 2b = 12$ and $b = -5$. The $x^2$ terms come from $x \\times bx$ and $-2 \\times 3x^2$, so $k = b - 6 = -11$. Using $+2$ instead of $-2$ in the $x$ terms gives $b = 5$ and then $k = -1$."
+        }
+      ]
+    },
+    {
+      "id": "fully",
+      "heading": "Factorising a cubic fully",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To factorise a cubic with whole-number coefficients completely, work in three steps. The middle step, a linear factor times a quadratic factor, is the line the syllabus expects you to show first."
+        },
+        {
+          "type": "text",
+          "text": "1. Find one [[linear-factor|linear factor]] with the factor theorem. Try whole numbers that divide the constant term. If none works, try fractions $\\pm\\frac{r}{s}$, where $r$ divides the constant term and $s$ divides the leading coefficient."
+        },
+        {
+          "type": "text",
+          "text": "2. Divide it out, by long division or equating coefficients, to get the [[quadratic-factor|quadratic factor]]."
+        },
+        {
+          "type": "text",
+          "text": "3. Factorise the quadratic factor if you can ({{lesson:2.4}}). If its [[discriminant|discriminant]] $b^2 - 4ac$ is negative, it has no real roots, so it has no real linear factors and the cubic is fully factorised already."
+        },
+        {
+          "type": "example",
+          "id": "ex-factorise-fully",
+          "question": "Factorise $\\mathrm{p}(x) = 6x^3 - 11x^2 - 19x - 6$ completely.",
+          "steps": [
+            "Look for a root. The constant term is $-6$, so try its factors $\\pm 1, \\pm 2, \\pm 3, \\pm 6$ in turn. $\\mathrm{p}(1) = -30$, $\\mathrm{p}(-1) = -4$, $\\mathrm{p}(2) = -40$ and $\\mathrm{p}(-2) = -60$: none is $0$.",
+            "$\\mathrm{p}(3) = 162 - 99 - 57 - 6 = 0$, so $x - 3$ is a factor.",
+            "Write $\\mathrm{p}(x) \\equiv (x - 3)(ax^2 + bx + c)$. Matching $x^3$ terms gives $a = 6$, and matching constants gives $-3c = -6$, so $c = 2$. Matching $x^2$ terms gives $b - 3a = -11$, so $b = 7$. The $x$ terms confirm it: $c - 3b = 2 - 21 = -19$.",
+            "So $\\mathrm{p}(x) = (x - 3)(6x^2 + 7x + 2)$. This line is worth writing down on its own.",
+            "Factorise the quadratic: you need two numbers with product $6 \\times 2 = 12$ and sum $7$, which are $3$ and $4$. So $6x^2 + 3x + 4x + 2 = 3x(2x + 1) + 2(2x + 1) = (3x + 2)(2x + 1)$."
+          ],
+          "answer": "$\\mathrm{p}(x) = (x - 3)(2x + 1)(3x + 2)$",
+          "verify": {
+            "kind": "expression",
+            "form": "factorised",
+            "truth": "factor(6*x**3 - 11*x**2 - 19*x - 6)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "Write the linear-times-quadratic line before you factorise the quadratic. If a later step slips, that line can still earn a method mark."
+        },
+        {
+          "type": "example",
+          "id": "ex-no-further",
+          "question": "$\\mathrm{p}(x) = 2x^3 + x^2 + 3x + 9$, and $2x + 3$ is a factor of $\\mathrm{p}(x)$. (a) Write $\\mathrm{p}(x)$ as a linear factor times a quadratic factor. (b) Show that the quadratic factor has no real linear factors.",
+          "steps": [
+            "(a) Equate coefficients in $(2x + 3)(ax^2 + bx + c)$. The $x^3$ terms give $2a = 2$, so $a = 1$. The constants give $3c = 9$, so $c = 3$.",
+            "The $x^2$ terms give $2b + 3a = 1$, so $2b = -2$ and $b = -1$. Check the $x$ terms: $2c + 3b = 6 - 3 = 3$, which matches $3x$.",
+            "So $\\mathrm{p}(x) = (2x + 3)(x^2 - x + 3)$.",
+            "(b) The discriminant of $x^2 - x + 3$ is $b^2 - 4ac = (-1)^2 - 4(1)(3) = 1 - 12 = -11$.",
+            "It is negative, so $x^2 - x + 3 = 0$ has no real roots. A real linear factor would give a real root, so there isn't one. End with that sentence: it is what the “show that” asks for."
+          ],
+          "answer": "$\\mathrm{p}(x) = (2x + 3)(x^2 - x + 3);\\ b^2 - 4ac = -11 < 0$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-factorise",
+          "prompt": "$x + 2$ is a factor of $4x^3 + 12x^2 + kx - 6$, where $k$ is a constant. Find $k$, then write the cubic as a product of three linear factors.",
+          "hint": "Use the factor theorem to find $k$, then divide out $x + 2$.",
+          "options": [
+            {
+              "text": "$(x + 2)(2x + 1)(2x - 3)$",
+              "correct": false
+            },
+            {
+              "text": "$(x + 2)(2x - 1)(2x + 3)$",
+              "correct": true
+            },
+            {
+              "text": "$(x - 2)(2x - 1)(2x + 3)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "factor((4*x**3 + 12*x**2 + k*x - 6).subs(k, solve(rem(4*x**3 + 12*x**2 + k*x - 6, x + 2, x), k)[0]))"
+          },
+          "explain": "$x = -2$ gives $-32 + 48 - 2k - 6 = 0$, so $k = 5$. In $(x + 2)(4x^2 + bx - 3)$ the $x^2$ terms give $b + 8 = 12$, so $b = 4$, and $4x^2 + 4x - 3 = (2x - 1)(2x + 3)$. The option with $(2x + 1)(2x - 3)$ swaps the signs: it expands to $4x^2 - 4x - 3$. The option with $x - 2$ turns the given factor round."
+        },
+        {
+          "type": "check",
+          "id": "check-fraction-roots",
+          "prompt": "Factorise $12x^3 - 20x^2 - x + 6$ completely.",
+          "hint": "Use the factor theorem, and test fractions as well as whole numbers.",
+          "options": [
+            {
+              "text": "$(2x + 3)(2x - 1)(3x + 2)$",
+              "correct": false
+            },
+            {
+              "text": "$(2x - 3)(2x - 1)(3x + 2)$",
+              "correct": false
+            },
+            {
+              "text": "$(2x - 3)(2x + 1)(3x - 2)$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "factor(12*x**3 - 20*x**2 - x + 6)"
+          },
+          "explain": "No whole number gives $0$, but $\\frac{81}{2} - 45 - \\frac{3}{2} + 6 = 0$ at $x = \\frac{3}{2}$, so $2x - 3$ is a factor. Dividing leaves $6x^2 - x - 2 = (3x - 2)(2x + 1)$. Writing $(3x + 2)(2x - 1)$ gives $6x^2 + x - 2$, the sign swap. Changing every sign gives a cubic that starts $12x^3 + 20x^2$."
+        }
+      ]
+    },
+    {
+      "id": "from-roots",
+      "heading": "Factors from roots and graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Factors and [[root|roots]] go together. If $x = 4$ is a root, $x - 4$ is a factor. If $x = \\frac{3}{2}$ is a root, $2x - 3$ is a factor, because $2x - 3 = 0$ when $x = \\frac{3}{2}$."
+        },
+        {
+          "type": "text",
+          "text": "Roots alone don't fix a cubic. $(x + 1)(x - 2)(x - 5)$ and $3(x + 1)(x - 2)(x - 5)$ have the same roots. So write $\\mathrm{f}(x) = k(\\ldots)(\\ldots)(\\ldots)$ and use one more point, often the $y$-intercept, to find $k$."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-cubic-from-graph",
+          "alt": "The graph of a cubic y equals f of x. It rises from the bottom left, crosses the x-axis at minus 3, turns at a maximum point to the left of the y-axis, and falls through the y-axis at 18. It crosses the x-axis at 1.5, turns at a minimum point, then rises through the x-axis at 4.",
+          "caption": "The cubic in the next example."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-from-graph",
+          "question": "The diagram shows the cubic $y = \\mathrm{f}(x)$. It crosses the $x$-axis at $x = -3$, $x = 1.5$ and $x = 4$, and the $y$-axis at $(0, 18)$. Find $\\mathrm{f}(x)$ in factorised form, with whole-number coefficients inside each bracket.",
+          "steps": [
+            "Each root gives a factor: $x = -3$ gives $x + 3$, $x = 1.5 = \\frac{3}{2}$ gives $2x - 3$, and $x = 4$ gives $x - 4$.",
+            "So $\\mathrm{f}(x) = k(x + 3)(2x - 3)(x - 4)$ for some constant $k$.",
+            "At the $y$-intercept $x = 0$: $\\mathrm{f}(0) = k(3)(-3)(-4) = 36k$. This equals $18$, so $k = \\frac{1}{2}$.",
+            "Check the shape: the $x^3$ term is $\\frac{1}{2} \\times 2x^3 = x^3$, which is positive, so the graph rises to the right, as drawn."
+          ],
+          "answer": "$\\mathrm{f}(x) = \\frac{1}{2}(x + 3)(2x - 3)(x - 4)$",
+          "verify": {
+            "kind": "expression",
+            "truth": "solve(Eq((k*(x + 3)*(2*x - 3)*(x - 4)).subs(x, 0), 18), k)[0]*(x + 3)*(2*x - 3)*(x - 4)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Giving a factor the wrong sign. A root at $x = -3$ gives the factor $x + 3$, not $x - 3$: the bracket must be zero at the root."
+        },
+        {
+          "type": "text",
+          "text": "If the graph of a cubic touches the $x$-axis at a root instead of crossing it, that root is repeated. Its factor appears twice, as a square such as $(x - 1)^2$."
+        },
+        {
+          "type": "check",
+          "id": "check-repeated-root",
+          "prompt": "A cubic curve $y = \\mathrm{g}(x)$ touches the $x$-axis at $x = 2$, crosses it at $x = -1$, and crosses the $y$-axis at $(0, 8)$. Find $\\mathrm{g}(x)$.",
+          "hint": "Turn each root into a factor, then use the point on the $y$-axis to find the constant.",
+          "options": [
+            {
+              "text": "$-2(x - 2)^2(x + 1)$",
+              "correct": false
+            },
+            {
+              "text": "$2(x - 2)^2(x + 1)$",
+              "correct": true
+            },
+            {
+              "text": "$8(x - 2)^2(x + 1)$",
+              "correct": false
+            },
+            {
+              "text": "$2(x + 2)^2(x - 1)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "solve(Eq((k*(x - 2)**2*(x + 1)).subs(x, 0), 8), k)[0]*(x - 2)**2*(x + 1)"
+          },
+          "explain": "Touching at $x = 2$ means a repeated factor, so $\\mathrm{g}(x) = k(x - 2)^2(x + 1)$. Then $\\mathrm{g}(0) = k(4)(1) = 4k = 8$, so $k = 2$. Working out $(0 - 2)^2$ as $-4$ gives $k = -2$; taking $k$ as the $y$-intercept gives $8$; $(x + 2)^2(x - 1)$ has the roots' signs the wrong way round."
+        },
+        {
+          "type": "text",
+          "text": "Some questions show the graph of $y = |\\mathrm{f}(x)|$ instead ({{lesson:1.4}}). The modulus turns every negative value of $\\mathrm{f}(x)$ positive, so $\\mathrm{f}(x)$ and $-\\mathrm{f}(x)$ give the same graph, and the sign of $k$ can't be read from it. Find the size of $k$ from the $y$-intercept as before, then give both answers: $\\pm k(\\ldots)(\\ldots)(\\ldots)$."
+        },
+        {
+          "type": "check",
+          "id": "check-modulus-graph",
+          "prompt": "The graph of $y = |\\mathrm{f}(x)|$, for a cubic $\\mathrm{f}(x)$, meets the $x$-axis only at $x = -1$, $2.5$ and $6$, and the $y$-axis at $(0, 60)$. Find both possible expressions for $\\mathrm{f}(x)$, with whole numbers inside each bracket.",
+          "hint": "Turn each root into a bracket with whole numbers, then use the size of the $y$-intercept to find $k$.",
+          "options": [
+            {
+              "text": "$\\pm 4(x + 1)(2x - 5)(x - 6)$",
+              "correct": false
+            },
+            {
+              "text": "$\\pm 5(x + 1)(5x - 2)(x - 6)$",
+              "correct": false
+            },
+            {
+              "text": "$\\pm 2(x + 1)(2x - 5)(x - 6)$",
+              "correct": true
+            },
+            {
+              "text": "$\\pm \\frac{1}{2}(x + 1)(2x - 5)(x - 6)$",
+              "correct": false
+            }
+          ],
+          "explain": "With brackets $(x + 1)(2x - 5)(x - 6)$, $\\mathrm{f}(0) = 30k$, and the graph gives only $|\\mathrm{f}(0)| = 60$, so $k = \\pm 2$. Finding $k = 4$ with $(x - 2.5)$, then writing $(2x - 5)$ without halving, gives $\\pm 4$; $30 \\div 60$ gives $\\pm\\frac{1}{2}$. The bracket $5x - 2$ also meets $(0, 60)$, but its root is $x = 0.4$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Algebraic long division of a polynomial by a linear divisor: divide the leading terms, multiply the divisor by the result, take it away, bring down the next term, and repeat. Write any missing power as a $0$ term first."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To factorise a cubic $\\mathrm{p}(x)$ fully: find a linear factor with the factor theorem, write $\\mathrm{p}(x)$ as that linear factor times a quadratic factor (long division or equating coefficients), then factorise the quadratic factor, unless its discriminant $b^2 - 4ac$ is negative (then it has no real linear factors)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Equating coefficients: in an identity such as $\\mathrm{p}(x) \\equiv (mx - n)(ax^2 + bx + c)$, the coefficient of each power of $x$ is the same on both sides, so each power gives one equation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A quadratic factor $ax^2 + bx + c$ with $b^2 - 4ac < 0$ has no real roots, so it has no real linear factors and cannot be factorised further."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The root $x = \\frac{n}{m}$ (with $m \\neq 0$) gives the factor $mx - n$. A cubic whose roots are $p$, $q$ and $r$ (a repeated root counted twice) is $k(x - p)(x - q)(x - r)$ for a constant $k \\neq 0$, found from one more point on the curve."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Where the graph of a cubic touches the $x$-axis at $x = p$ without crossing it, $p$ is a repeated root and $(x - p)^2$ is a factor."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Stopping at a linear factor times a quadratic factor when the question asks for linear factors. Factorise the quadratic too, or show with its discriminant that it can't be done.",
+    "Leaving out a missing power. Divide $x^3 - 7x + 1$ as $x^3 + 0x^2 - 7x + 1$, or the columns slip out of line.",
+    "Testing only whole numbers. When the leading coefficient isn't $1$, a root can be a fraction such as $\\frac{2}{3}$, giving the factor $3x - 2$.",
+    "Leaving out the constant $k$ when building a cubic from its graph. The roots fix only the brackets, so use one more point, such as the $y$-intercept, to find $k$."
+  ],
+  "examTips": [
+    "“Write … as a product of linear factors” means every factor must be linear, with no quadratic factor left. A linear factor times a quadratic factor is only the half-way line.",
+    "“Show that” gives you the result, so the marks are for the working. For a quadratic factor that won't factorise, write its discriminant, say it is negative, and conclude in a sentence.",
+    "Some Paper 2 questions say not to use a calculator. Then write the factor-theorem substitution, the linear-times-quadratic line and the final factors, even though a calculator could find the roots.",
+    "“Hence” means use the result you have just found. If part (a) gave you a factor, divide by it rather than searching for a new one."
+  ],
+  "readingMinutes": 22
+}

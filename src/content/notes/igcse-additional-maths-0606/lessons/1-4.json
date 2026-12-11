@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.4",
+  "slug": "modulus-functions-and-graphs",
+  "title": "Modulus functions and graphs",
+  "level": "0606",
+  "topic": 1,
+  "summary": "The [[modulus-function|modulus function]] makes every output of a [[function|function]] non-negative. So the graph of $y = |\\mathrm{f}(x)|$ is the graph of $y = \\mathrm{f}(x)$ with every part below the $x$-axis reflected above it. Sketch f first, mark where it meets the $x$-axis, then flip the parts underneath.",
+  "goals": [
+    {
+      "text": "Say what the [[modulus|modulus]] does to a number, and why the graph of $y = |\\mathrm{f}(x)|$ is never below the $x$-axis.",
+      "bullets": [
+        "1.4-s1"
+      ]
+    },
+    {
+      "text": "Sketch $y = |ax + b|$ and $y = |ax^2 + bx + c|$ from $y = \\mathrm{f}(x)$, with sharp corners on the $x$-axis and the top of the reflected hump.",
+      "bullets": [
+        "1.4-s1"
+      ]
+    },
+    {
+      "text": "Sketch the modulus of a [[cubic|cubic]], and find both possible cubics from a graph of $y = |\\mathrm{f}(x)|$.",
+      "bullets": [
+        "1.4-s1"
+      ]
+    },
+    {
+      "text": "Sketch $y = |a\\sin bx + c|$, $y = |a\\cos bx + c|$ and $y = |a\\tan bx + c|$ over a given domain, and use the sketch to count the solutions of $|\\mathrm{f}(x)| = k$.",
+      "bullets": [
+        "1.4-s1",
+        "1.4-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "modulus graph",
+    "absolute value graph",
+    "sketch y = |f(x)|",
+    "modulus of a quadratic graph",
+    "modulus of a trig graph",
+    "reflect in the x-axis modulus"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-evaluate",
+      "prompt": "Let $\\mathrm{f}(x) = x^2 - 5x$, where $x$ can be any real number. Work out $\\mathrm{f}(-3)$.",
+      "hint": "Put $-3$ in brackets everywhere you see $x$.",
+      "options": [
+        {
+          "text": "$\\mathrm{f}(-3) = 6$",
+          "correct": false
+        },
+        {
+          "text": "$\\mathrm{f}(-3) = 24$",
+          "correct": true
+        },
+        {
+          "text": "$\\mathrm{f}(-3) = -6$",
+          "correct": false
+        },
+        {
+          "text": "$\\mathrm{f}(-3) = -24$",
+          "correct": false
+        }
+      ],
+      "explain": "$(-3)^2 = 9$ and $-5 \\times (-3) = 15$, so $\\mathrm{f}(-3) = 9 + 15 = 24$. Writing $(-3)^2$ as $-9$ gives $-9 + 15 = 6$. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "(x**2 - 5*x).subs(x, -3)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-roots",
+      "prompt": "Where does the curve $y = x^2 - x - 6$ cross the $x$-axis?",
+      "hint": "The curve meets the $x$-axis where $y = 0$. Factorise.",
+      "options": [
+        {
+          "text": "$x = 2 \\text{ or } x = -3$",
+          "correct": false
+        },
+        {
+          "text": "$x = -1 \\text{ or } x = 6$",
+          "correct": false
+        },
+        {
+          "text": "$x = -2 \\text{ or } x = 3$",
+          "correct": true
+        },
+        {
+          "text": "$x = 1 \\text{ or } x = -6$",
+          "correct": false
+        }
+      ],
+      "explain": "$x^2 - x - 6 = (x + 2)(x - 3) = 0$, so $x = -2$ or $x = 3$. Reading the numbers straight off the brackets, without changing their signs, gives the wrong $2$ and $-3$. This is IGCSE Mathematics factorising.",
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(Eq(x**2 - x - 6, 0), x, S.Reals)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "reflect",
+      "heading": "The modulus and its graph",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "Modulus",
+          "statement": "The [[modulus|modulus]] of a number $a$, written $|a|$, is its size without its sign: $|a| = a$ when $a \\geqslant 0$, and $|a| = -a$ when $a < 0$.",
+          "plain": "Drop the minus sign, if there is one: $|7| = 7$ and $|-7| = 7$."
+        },
+        {
+          "type": "text",
+          "text": "So a modulus is never negative. When $a < 0$, $-a$ is positive: $|-7| = -(-7) = 7$."
+        },
+        {
+          "type": "text",
+          "text": "Now apply it to the outputs of a [[function|function]]. The [[modulus-function|modulus function]] $y = |\\mathrm{f}(x)|$ takes each output of f and makes it non-negative. The input $x$ does not change."
+        },
+        {
+          "type": "text",
+          "text": "Where $\\mathrm{f}(x) \\geqslant 0$, $|\\mathrm{f}(x)| = \\mathrm{f}(x)$, so that part of the graph stays as it is. Where $\\mathrm{f}(x) < 0$, $|\\mathrm{f}(x)| = -\\mathrm{f}(x)$. The point $(x, y)$ moves to $(x, -y)$, its mirror image in the $x$-axis."
+        },
+        {
+          "type": "result",
+          "statement": "To draw $y = |\\mathrm{f}(x)|$, keep every part of $y = \\mathrm{f}(x)$ that is on or above the $x$-axis, and reflect every part below the $x$-axis in the $x$-axis.",
+          "why": "$|\\mathrm{f}(x)|$ is $\\mathrm{f}(x)$ when $\\mathrm{f}(x) \\geqslant 0$ and $-\\mathrm{f}(x)$ when $\\mathrm{f}(x) < 0$, and changing the sign of $y$ is a reflection in the $x$-axis."
+        },
+        {
+          "type": "text",
+          "text": "Three things follow. The graph is never below the $x$-axis. Every point where $y = \\mathrm{f}(x)$ meets the $x$-axis stays where it is. The $y$-intercept becomes $|\\mathrm{f}(0)|$."
+        },
+        {
+          "type": "text",
+          "text": "Where $y = \\mathrm{f}(x)$ crosses the $x$-axis with a non-zero gradient, as at a single root, one side is reflected and the other is not. The two pieces meet in a sharp point, a corner, not a smooth turn."
+        },
+        {
+          "type": "text",
+          "text": "For a straight line $y = ax + b$ with $a \\neq 0$, the part on one side of the root $x = -\\frac{b}{a}$ is below the axis. Reflecting it gives a V with its corner at $\\left(-\\frac{b}{a}, 0\\right)$. Its arms have gradients $a$ and $-a$."
+        },
+        {
+          "type": "example",
+          "id": "ex-linear-v",
+          "question": "Sketch $y = |5x - 3|$ and give the coordinates where the graph meets each axis.",
+          "steps": [
+            "Start with the line $y = 5x - 3$. It meets the $x$-axis where $5x - 3 = 0$, so at $x = \\frac{3}{5}$.",
+            "The gradient is positive, so the line is below the $x$-axis for $x < \\frac{3}{5}$. That is the part to reflect.",
+            "The line meets the $y$-axis at $(0, -3)$. Reflected, this becomes $(0, 3)$. Check: $|5(0) - 3| = |-3| = 3$.",
+            "Draw a V with its corner at $\\left(\\frac{3}{5}, 0\\right)$. The right arm is the original line, gradient $5$. The left arm is its reflection, gradient $-5$, through $(0, 3)$."
+          ],
+          "answer": "On or above the $x$-axis; sharp corner on the $x$-axis at $\\left(\\frac{3}{5}, 0\\right)$; meets the $y$-axis at $(0, 3)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-4-linear-v",
+          "alt": "The line y = 5x − 3 drawn dashed, and the graph of y = |5x − 3| drawn solid. The solid graph is a V shape on or above the x-axis: the part of the line below the axis, for x less than 3/5, is reflected upwards. The V has its sharp corner on the x-axis at (3/5, 0) and meets the y-axis at (0, 3); the dashed line meets the y-axis at (0, −3).",
+          "caption": "Dashed: $y = 5x - 3$. Solid: $y = |5x - 3|$. Only the part to the left of $x = \\frac{3}{5}$ moves."
+        },
+        {
+          "type": "mistake",
+          "text": "Putting the corner on the wrong side of the origin. The corner of $y = |3x + 8|$ is where $3x + 8 = 0$, at $x = -\\frac{8}{3}$, not $\\frac{8}{3}$."
+        },
+        {
+          "type": "check",
+          "id": "check-linear-v",
+          "prompt": "Which describes the graph of $y = |9 - 2x|$?",
+          "hint": "Find where $9 - 2x = 0$, then the value of $y$ when $x = 0$.",
+          "options": [
+            {
+              "text": "On or above the $x$-axis; sharp corner on the $x$-axis at $\\left(-\\frac{9}{2}, 0\\right)$; meets the $y$-axis at $(0, 9)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corner on the $x$-axis at $\\left(\\frac{9}{2}, 0\\right)$; meets the $y$-axis at $(0, 9)$",
+              "correct": true
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corner on the $x$-axis at $(9, 0)$; meets the $y$-axis at $(0, 9)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corner on the $x$-axis at $\\left(\\frac{2}{9}, 0\\right)$; meets the $y$-axis at $(0, 9)$",
+              "correct": false
+            }
+          ],
+          "explain": "$9 - 2x = 0$ gives $2x = 9$, so $x = \\frac{9}{2}$. At $x = 0$, $y = |9| = 9$. This line slopes down, so the part to the right of $\\frac{9}{2}$ is the part reflected. Moving the $9$ across without changing its sign gives $-\\frac{9}{2}$; forgetting to divide by $2$ gives $9$."
+        }
+      ]
+    },
+    {
+      "id": "quadratic",
+      "heading": "The modulus of a quadratic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Take a [[quadratic-function|quadratic function]] whose U-shaped graph dips below the $x$-axis. The dip between the two roots is reflected upwards into an upside-down hump. The whole graph looks like a W, with sharp corners at the roots."
+        },
+        {
+          "type": "text",
+          "text": "The lowest point of the dip, the [[vertex|vertex]], becomes the top of the hump. Complete the square to find it. If $\\mathrm{f}(x) = a(x + p)^2 + q$ with $a > 0$ and $q < 0$, the vertex is $(-p, q)$, and reflecting it gives the hump's highest point, $(-p, -q)$."
+        },
+        {
+          "type": "text",
+          "text": "If the parabola never goes below the axis, nothing is reflected, so $y = |\\mathrm{f}(x)|$ is the same graph; if it is entirely below the axis, all of it is reflected. An n-shaped parabola ($a < 0$) that crosses the axis is below it outside its roots, so its two ends are reflected and turn upwards, and the hump between the roots stays as it is."
+        },
+        {
+          "type": "example",
+          "id": "ex-quad-hump",
+          "question": "Sketch the graph of $y = |x^2 - 6x - 16|$. State the coordinates of the points where it meets the axes and of its maximum point.",
+          "steps": [
+            "Factorise: $x^2 - 6x - 16 = (x + 2)(x - 8)$. So $y = x^2 - 6x - 16$ crosses the $x$-axis at $x = -2$ and $x = 8$.",
+            "The $x^2$ coefficient is positive, so the parabola is a U shape. It is below the axis between $-2$ and $8$, and that part is reflected.",
+            "Complete the square: $x^2 - 6x - 16 = (x - 3)^2 - 9 - 16 = (x - 3)^2 - 25$. The vertex is $(3, -25)$. Reflected, it gives the hump's highest point, $(3, 25)$.",
+            "When $x = 0$, $y = |-16| = 16$. The $y$-intercept is $(0, 16)$, on the hump below its highest point.",
+            "Draw the W: arms rising outside $-2$ and $8$, sharp corners at both roots, and a smooth hump between them with its top at $(3, 25)$."
+          ],
+          "answer": "On or above the $x$-axis; sharp corners on the $x$-axis at $(-2, 0)$ and $(8, 0)$; maximum point at $(3, 25)$; meets the $y$-axis at $(0, 16)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-4-quad-w",
+          "alt": "The parabola y = x² − 6x − 16 drawn dashed, with its lowest point at (3, −25), and the graph of y = |x² − 6x − 16| drawn solid. The solid graph is on or above the x-axis: the part of the parabola between x = −2 and x = 8 is reflected upwards to make a hump whose top is (3, 25). It has sharp corners on the x-axis at (−2, 0) and (8, 0), and meets the y-axis at (0, 16).",
+          "caption": "Dashed: $y = x^2 - 6x - 16$. Solid: $y = |x^2 - 6x - 16|$. The lowest point $(3, -25)$ becomes the top of the hump, $(3, 25)$."
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing round bottoms at the roots. Where the parabola crosses the axis, $y = |\\mathrm{f}(x)|$ has a sharp corner like the point of a V. Only the top of the hump is a smooth turn."
+        },
+        {
+          "type": "check",
+          "id": "check-quad-hump",
+          "prompt": "The graph of $y = |3x^2 + 12x - 15|$ has a hump between its two corners on the $x$-axis. What are the coordinates of the top of the hump?",
+          "hint": "Complete the square to find the vertex of $y = 3x^2 + 12x - 15$, then reflect it.",
+          "options": [
+            {
+              "text": "$(-2, 9)$",
+              "correct": false
+            },
+            {
+              "text": "$(2, 27)$",
+              "correct": false
+            },
+            {
+              "text": "$(-2, 15)$",
+              "correct": false
+            },
+            {
+              "text": "$(-2, 27)$",
+              "correct": true
+            }
+          ],
+          "explain": "$3x^2 + 12x - 15 = 3(x^2 + 4x - 5) = 3\\left((x + 2)^2 - 9\\right) = 3(x + 2)^2 - 27$. The vertex is $(-2, -27)$; reflected, the hump's highest point is $(-2, 27)$. Forgetting to multiply the $-9$ by $3$ gives $(-2, 9)$. Taking the $y$-intercept, $|-15| = 15$, as the top gives $(-2, 15)$.",
+          "verify": {
+            "kind": "point",
+            "truth": "(solve(diff(3*x**2 + 12*x - 15, x), x)[0], Abs((3*x**2 + 12*x - 15).subs(x, solve(diff(3*x**2 + 12*x - 15, x), x)[0])))"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A sketch also counts solutions. The equation $|\\mathrm{f}(x)| = k$ has one solution for each point where the horizontal line $y = k$ meets the graph of $y = |\\mathrm{f}(x)|$. The count can only change at the height of a corner, a turning point, an end of the domain or a horizontal asymptote, so test those heights and the gaps between them."
+        },
+        {
+          "type": "example",
+          "id": "ex-quad-count",
+          "question": "Find the values of the constant $k$ for which the equation $|10 + x - 2x^2| = k$ has exactly two solutions.",
+          "steps": [
+            "Factorise: $10 + x - 2x^2 = -(2x^2 - x - 10) = -(2x - 5)(x + 2)$. So $y = 10 + x - 2x^2$ crosses the $x$-axis at $x = -2$ and $x = \\frac{5}{2}$.",
+            "The $x^2$ coefficient is negative, so the parabola is n-shaped. It is above the axis between $-2$ and $\\frac{5}{2}$, so that hump stays. Its two ends are below the axis, so they are reflected and turn upwards.",
+            "The top of the hump is halfway between the roots, at $x = \\frac{1}{4}$. There $y = 10 + \\frac{1}{4} - 2 \\times \\frac{1}{16} = \\frac{81}{8}$, so the top is $\\left(\\frac{1}{4}, \\frac{81}{8}\\right)$.",
+            "Count where $y = k$ meets the graph. For $k = 0$ it meets the two corners: two solutions. For $0 < k < \\frac{81}{8}$ it crosses each rising end and each side of the hump: four. For $k = \\frac{81}{8}$ it meets both ends and the top: three. For $k > \\frac{81}{8}$ it meets only the two ends: two.",
+            "So there are exactly two solutions when $k = 0$ or $k > \\frac{81}{8}$. The value $k = 0$ is easy to miss: the line $y = 0$ is the $x$-axis itself, which meets the graph only at the corners."
+          ],
+          "answer": "$k = 0 \\text{ or } k > \\frac{81}{8}$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-4-quad-count",
+          "alt": "The n-shaped parabola y = 10 + x − 2x² drawn dashed, and the graph of y = |10 + x − 2x²| drawn solid. The solid graph is on or above the x-axis: the parabola is above the axis between x = −2 and x = 5/2, so that hump stays as it is, with its top at (1/4, 81/8); the two ends, below the axis outside the roots, are reflected upwards. It has sharp corners on the x-axis at (−2, 0) and (5/2, 0). A dotted horizontal line y = k, drawn above the top of the hump, meets the solid graph twice, once on each rising end.",
+          "caption": "Dashed: $y = 10 + x - 2x^2$. Solid: $y = |10 + x - 2x^2|$. Any line $y = k$ above $\\frac{81}{8}$ meets it twice."
+        }
+      ]
+    },
+    {
+      "id": "cubic",
+      "heading": "The modulus of a cubic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The same rule works for a [[cubic|cubic]]. Sketch $y = \\mathrm{f}(x)$ from its factors, then reflect every part below the $x$-axis. One end of every cubic is below the axis, so both ends of $y = |\\mathrm{f}(x)|$ go upwards."
+        },
+        {
+          "type": "text",
+          "text": "Where the cubic crosses the axis at a single root you get a sharp corner. At a double root (a squared factor) the cubic only touches the axis: both sides are reflected, or neither is, so the graph stays a smooth touch. A triple root, as in $x^3$, crosses the axis flat, so $y = |\\mathrm{f}(x)|$ has no corner there either. {{lesson:4.4}} sketches these in detail."
+        },
+        {
+          "type": "text",
+          "text": "Reflecting can't tell f from $-\\mathrm{f}$, because $|-\\mathrm{f}(x)| = |\\mathrm{f}(x)|$ for every $x$. So when you work back from a graph of $y = |\\mathrm{f}(x)|$, two functions always fit: $\\mathrm{f}(x)$ and $-\\mathrm{f}(x)$."
+        },
+        {
+          "type": "figure",
+          "id": "1-4-cubic-reverse",
+          "alt": "The graph of y = |f(x)|, where f(x) is a cubic. It is on or above the x-axis, with sharp corners on the x-axis at x = −1, x = 3 and x = 4.5, a tall hump between −1 and 3, a small hump between 3 and 4.5, and both ends rising. It meets the y-axis at (0, 54).",
+          "caption": "The graph of $y = |\\mathrm{f}(x)|$ for the next example."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-reverse",
+          "question": "In the figure above, $y = |\\mathrm{f}(x)|$ is drawn for a cubic $\\mathrm{f}(x)$. The graph has sharp corners on the $x$-axis at $x = -1$, $x = 3$ and $x = 4.5$, and meets the $y$-axis at $(0, 54)$. Find the two possible expressions for $\\mathrm{f}(x)$, fully factorised with integer coefficients.",
+          "steps": [
+            "Each sharp corner is a root where f crosses the axis. $x = -1$ gives the factor $x + 1$, $x = 3$ gives $x - 3$, and $x = 4.5 = \\frac{9}{2}$ gives $2x - 9$.",
+            "So $\\mathrm{f}(x) = k(x + 1)(x - 3)(2x - 9)$ for some constant $k$.",
+            "At $x = 0$: $\\mathrm{f}(0) = k(1)(-3)(-9) = 27k$. The graph shows only its size, so $|27k| = 54$.",
+            "So $27k = 54$ or $27k = -54$, giving $k = 2$ or $k = -2$. Both cubics have this same modulus graph."
+          ],
+          "answer": "$\\mathrm{f}(x) = 2(x + 1)(x - 3)(2x - 9) \\text{ or } \\mathrm{f}(x) = -2(x + 1)(x - 3)(2x - 9)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Giving only $k = 2$. The modulus hides the sign of f, so $-\\mathrm{f}(x)$ fits the graph too. State both expressions."
+        },
+        {
+          "type": "check",
+          "id": "check-cubic-touch",
+          "prompt": "The graph of $y = |\\mathrm{g}(x)|$, where $\\mathrm{g}(x)$ is a cubic, meets the $x$-axis at only two points. At $(-2, 0)$ it touches the axis smoothly, and at $(3, 0)$ it has a sharp corner. It meets the $y$-axis at $(0, 24)$. Find the two possible expressions for $\\mathrm{g}(x)$.",
+          "hint": "A cubic has three linear factors. Work out what each point on the $x$-axis tells you, then use $|\\mathrm{g}(0)| = 24$.",
+          "options": [
+            {
+              "text": "$\\mathrm{g}(x) = \\pm \\frac{4}{3}(x + 2)(x - 3)^2$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}(x) = \\pm 2(x - 2)^2(x + 3)$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{g}(x) = \\pm 2(x + 2)^2(x - 3)$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{g}(x) = \\pm 4(x + 2)(x - 3)$",
+              "correct": false
+            }
+          ],
+          "explain": "Here a smooth touch is a double root and a corner is a single root, so $\\mathrm{g}(x) = k(x + 2)^2(x - 3)$. Then $\\mathrm{g}(0) = k(4)(-3) = -12k$, and $|-12k| = 24$ gives $k = \\pm 2$. Squaring the corner's factor instead gives $\\mathrm{g}(0) = 18k$ and the wrong $k = \\pm\\frac{4}{3}$."
+        }
+      ]
+    },
+    {
+      "id": "trig",
+      "heading": "The modulus of a trigonometric graph",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Here the [[trigonometric-function|trigonometric function]] inside the modulus is $a\\sin bx + c$, $a\\cos bx + c$ or $a\\tan bx + c$. The constant $a$ is a positive integer, $b$ is a whole number or a fraction with denominator $2$, $3$, $4$, $6$ or $8$, and $c$ is an integer. The domain is given in degrees or radians."
+        },
+        {
+          "type": "text",
+          "text": "Sketch $y = \\mathrm{f}(x)$ over the domain first, as in {{lesson:10.3}}. Solve $\\mathrm{f}(x) = 0$ to find where it crosses the $x$-axis. Then reflect every part below the axis."
+        },
+        {
+          "type": "text",
+          "text": "With $c = 0$, each negative half of a sine or cosine wave flips up, giving a row of equal arches. With $c \\neq 0$ the arches differ, and a low minimum of f can become the highest point of $y = |\\mathrm{f}(x)|$."
+        },
+        {
+          "type": "example",
+          "id": "ex-trig-cos",
+          "question": "Sketch the graph of $y = |2\\cos x - 1|$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$. Give the coordinates of the ends of the graph, of the points where it meets the $x$-axis and of its maximum point.",
+          "steps": [
+            "Start from $y = 2\\cos x - 1$. Its [[amplitude|amplitude]] is $2$ and its centre line is $y = -1$, so it runs between $1$ and $-3$. At $0^\\circ$ and $360^\\circ$ it is $2(1) - 1 = 1$, and at $180^\\circ$ it is $2(-1) - 1 = -3$.",
+            "It meets the $x$-axis where $2\\cos x - 1 = 0$, so $\\cos x = \\frac{1}{2}$. In the domain, $x = 60^\\circ$ or $x = 360^\\circ - 60^\\circ = 300^\\circ$.",
+            "Between $60^\\circ$ and $300^\\circ$ the curve is below the axis. Reflect it: the minimum point $(180^\\circ, -3)$ becomes $(180^\\circ, 3)$.",
+            "The ends were already above the axis, so they stay at $(0^\\circ, 1)$ and $(360^\\circ, 1)$. Draw sharp corners at $60^\\circ$ and $300^\\circ$, with a smooth hump between them."
+          ],
+          "answer": "On or above the $x$-axis; sharp corners on the $x$-axis at $(60^{\\circ}, 0)$ and $(300^{\\circ}, 0)$; maximum point at $(180^{\\circ}, 3)$; ends at $(0^{\\circ}, 1)$ and $(360^{\\circ}, 1)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "1-4-cos-shift",
+          "alt": "For x from 0° to 360°, the curve y = 2cos x − 1 drawn dashed, with its lowest point at (180°, −3), and the graph of y = |2cos x − 1| drawn solid. The solid graph is on or above the x-axis: the part of the curve between 60° and 300° is reflected upwards to make a hump whose top is (180°, 3). It has sharp corners on the x-axis at (60°, 0) and (300°, 0), and its ends are (0°, 1) and (360°, 1). A dotted horizontal line y = 1 meets the solid graph four times: at 0°, 90°, 270° and 360°.",
+          "caption": "Dashed: $y = 2\\cos x - 1$. Solid: $y = |2\\cos x - 1|$. The dotted line $y = 1$ is used in the next example."
+        },
+        {
+          "type": "text",
+          "text": "Count solutions of $|\\mathrm{f}(x)| = k$ as for the quadratic: draw $y = k$ on the sketch and count where it meets the graph. Over a given domain the ends are critical heights too."
+        },
+        {
+          "type": "example",
+          "id": "ex-trig-k",
+          "question": "Use the sketch of $y = |2\\cos x - 1|$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$. Find the values of the constant $k$ for which $|2\\cos x - 1| = k$ has exactly four solutions.",
+          "steps": [
+            "The key heights on the graph are $0$ (the corners), $1$ (the ends) and $3$ (the top of the hump).",
+            "For $0 < k < 1$, the line $y = k$ meets each of the four pieces once: the falling first piece, both sides of the hump and the rising last piece. That is four solutions.",
+            "For $k = 1$, the line passes through both ends and crosses the hump twice. Check: $2\\cos x - 1 = 1$ gives $x = 0^\\circ$ or $360^\\circ$, and $2\\cos x - 1 = -1$ gives $\\cos x = 0$, so $x = 90^\\circ$ or $270^\\circ$. Four solutions.",
+            "For $1 < k < 3$ the line meets only the hump, twice. For $k = 0$ it meets the two corners, and for $k = 3$ only the top. None of these gives four."
+          ],
+          "answer": "$0 < k \\leqslant 1$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving out an end. The domain includes $0^\\circ$ and $360^\\circ$, so when $y = k$ passes through an end point, that end is a solution."
+        },
+        {
+          "type": "text",
+          "text": "A tan graph keeps its [[asymptote|asymptotes]]. Near one, $\\mathrm{f}(x)$ grows large and positive on one side and large and negative on the other, so $|\\mathrm{f}(x)|$ grows large on both sides."
+        },
+        {
+          "type": "check",
+          "id": "check-tan-sketch",
+          "prompt": "Which describes the graph of $y = \\left|2\\tan\\frac{x}{2} - 2\\right|$ for $0 \\leqslant x \\leqslant 2\\pi$?",
+          "hint": "Work with the angle $\\frac{x}{2}$: find where $\\tan\\frac{x}{2}$ is undefined and where $2\\tan\\frac{x}{2} - 2 = 0$, then convert back to $x$.",
+          "options": [
+            {
+              "text": "On or above the $x$-axis; asymptote $x = \\frac{\\pi}{2}$; sharp corner on the $x$-axis at $\\left(\\frac{\\pi}{4}, 0\\right)$; ends at $(0, 2)$ and $(2\\pi, 2)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; asymptote $x = \\pi$; sharp corner on the $x$-axis at $\\left(\\frac{\\pi}{2}, 0\\right)$; ends at $(0, 2)$ and $(2\\pi, 2)$",
+              "correct": true
+            },
+            {
+              "text": "On or above the $x$-axis; asymptote $x = \\frac{\\pi}{4}$; sharp corner on the $x$-axis at $\\left(\\frac{\\pi}{8}, 0\\right)$; ends at $(0, 2)$ and $(2\\pi, 2)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; asymptote $x = \\pi$; sharp corner on the $x$-axis at $\\left(\\frac{3\\pi}{2}, 0\\right)$; ends at $(0, 2)$ and $(2\\pi, 2)$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\tan\\frac{x}{2}$ is undefined when $\\frac{x}{2} = \\frac{\\pi}{2}$, so the asymptote is $x = \\pi$. The curve is $0$ when $\\tan\\frac{x}{2} = 1$, so $\\frac{x}{2} = \\frac{\\pi}{4}$ and $x = \\frac{\\pi}{2}$. At both ends it is $-2$, reflected to $2$. Solving $\\tan x = 1$ instead loses the factor $2$ and gives $\\frac{\\pi}{2}$ and $\\frac{\\pi}{4}$, and a corner at $\\frac{3\\pi}{2}$ comes from solving $\\tan\\frac{x}{2} = -1$, a sign slip."
+        },
+        {
+          "type": "check",
+          "id": "check-sin-count",
+          "prompt": "How many solutions does $|3\\sin 2x - 1| = 2$ have for $0 \\leqslant x \\leqslant \\pi$? Give an exact whole number.",
+          "hint": "Sketch $y = 3\\sin 2x - 1$ over the domain, reflect the part below the axis, then count where the line $y = 2$ meets the result.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "$y = 3\\sin 2x - 1$ rises from $-1$ to $2$ at $x = \\frac{\\pi}{4}$, falls to $-4$ at $x = \\frac{3\\pi}{4}$, then returns to $-1$. On the modulus graph, $y = 2$ touches the first top once and crosses the reflected hump, of height $4$, twice. Solving only $3\\sin 2x - 1 = 2$ finds one solution and misses the reflected part."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Modulus: $|a| = a$ when $a \\geqslant 0$ and $|a| = -a$ when $a < 0$, so $|a|$ is never negative (for example $|-7| = 7$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To draw $y = |\\mathrm{f}(x)|$: keep the parts of $y = \\mathrm{f}(x)$ on or above the $x$-axis, and reflect the parts below it in the $x$-axis. The graph is never below the $x$-axis, and its $y$-intercept is $|\\mathrm{f}(0)|$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Where $y = \\mathrm{f}(x)$ crosses the $x$-axis with a non-zero gradient (a single root), $y = |\\mathrm{f}(x)|$ has a sharp corner. Where $y = \\mathrm{f}(x)$ only touches the axis (a double root), $y = |\\mathrm{f}(x)|$ touches it smoothly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$y = |ax + b|$ with $a \\neq 0$: a V with its corner at $\\left(-\\frac{b}{a}, 0\\right)$, arms of gradient $a$ and $-a$, meeting the $y$-axis at $(0, |b|)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a quadratic $\\mathrm{f}(x) = a(x + p)^2 + q$ with $a > 0$ and $q < 0$, the dip below the $x$-axis is reflected into a hump, and the top of the hump on $y = |\\mathrm{f}(x)|$ is $(-p, -q)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$|-\\mathrm{f}(x)| = |\\mathrm{f}(x)|$, so a graph of $y = |\\mathrm{f}(x)|$ always fits two functions, $\\mathrm{f}(x)$ and $-\\mathrm{f}(x)$. Give both."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $y = |a\\sin bx + c|$, $y = |a\\cos bx + c|$ or $y = |a\\tan bx + c|$ over a given domain: solve $\\mathrm{f}(x) = 0$ in the domain for where the graph meets the $x$-axis (a sharp corner wherever f crosses it), reflect the parts below the $x$-axis, and keep the asymptotes of tan."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving part of the graph below the $x$-axis. Every part of $y = \\mathrm{f}(x)$ below the axis must be reflected, including an end of a cubic or the end of a trigonometric curve's domain.",
+    "Rounding off the corners. Where f crosses the $x$-axis at a single root, $y = |\\mathrm{f}(x)|$ meets it in a sharp point, like the bottom of a V, not a smooth U.",
+    "Giving one function when working back from a graph of $y = |\\mathrm{f}(x)|$. If $\\mathrm{f}(x)$ fits, so does $-\\mathrm{f}(x)$, so write both, for example with $\\pm$.",
+    "Taking the $y$-intercept as the top of the hump. For $y = |x^2 + 4x - 12|$ the $y$-intercept is $12$, but completing the square, $(x + 2)^2 - 16$, puts the top of the hump at $(-2, 16)$.",
+    "Solving $\\mathrm{f}(x) = 0$ for $\\sin x$ when the function has $\\sin bx$. Solve for the angle $bx$ over the domain multiplied by $b$, then divide by $b$: for $0 \\leqslant x \\leqslant \\pi$, $\\sin 2x = \\frac{1}{2}$ gives $2x = \\frac{\\pi}{6}$ or $\\frac{5\\pi}{6}$, so $x = \\frac{\\pi}{12}$ or $\\frac{5\\pi}{12}$."
+  ],
+  "examTips": [
+    "“Sketch” asks for the shape and key features, not an accurate plot. For a modulus graph, draw it entirely on or above the $x$-axis, with sharp corners where f crosses the $x$-axis at a single root, and write the coordinates the question asks for on the sketch.",
+    "On Paper 1 you have no calculator, so find the corners exactly: factorise or complete the square for a quadratic, and use exact values such as $\\cos x = \\frac{1}{2}$ giving $60^\\circ$ and $300^\\circ$ for $0^\\circ \\leqslant x \\leqslant 360^\\circ$. On Paper 2 a calculator can solve an equation such as $\\sin 2x = -\\frac{1}{3}$; give angles in degrees to 1 d.p., or in radians to 3 s.f.",
+    "To “state” the number of solutions of $|\\mathrm{f}(x)| = k$ from your sketch, draw the line $y = k$ and count the crossings, including any at the ends of the domain."
+  ],
+  "readingMinutes": 26
+}

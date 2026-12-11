@@ -37,7 +37,8 @@ describe("course registry", () => {
       const { base, extension, labels } = course.levels;
       expect(base, course.slug).not.toBe(extension);
       expect(labels.base && labels.extension && labels.extensionOnly, course.slug).toBeTruthy();
-      expect(Object.keys(course.banks).sort(), course.slug).toEqual([labels.base, labels.extension].sort());
+      // A single-tier course (0606) labels both views the same, so it has one bank.
+      expect(Object.keys(course.banks).sort(), course.slug).toEqual([...new Set([labels.base, labels.extension])].sort());
       for (const entry of course.items.items) expect([base, extension], `${course.slug} ${entry.item}`).toContain(entry.level);
       for (const topic of course.topics) expect(course.items.items.some((entry) => entry.topic === topic.n), `${course.slug} topic ${topic.n}`).toBe(true);
     }
@@ -89,8 +90,8 @@ describe.each(COURSES.map((course) => [course.slug, course] as const))("%s cours
     for (const sheet of Object.keys(course.cheatSheets)) expect(course.topics.map((topic) => topic.slug)).toContain(sheet);
     if (course.published) {
       expect(Object.keys(course.cheatSheets).sort()).toEqual(course.topics.map((topic) => topic.slug).sort());
-      // Every published course defines its board's command terms; the IB Chemistry guide lists 18.
-      expect(course.commandTerms.length).toBeGreaterThanOrEqual(15);
+      // Every published course defines its board's command terms; the IB Chemistry guide lists 18, the 0606 syllabus 13.
+      expect(course.commandTerms.length).toBeGreaterThanOrEqual(course.slug === "igcse-additional-maths-0606" ? 13 : 15);
     }
     for (const [where, text] of texts) {
       expect(text, where).not.toMatch(/\\["']/);

@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "1.7",
+  "slug": "composite-functions",
+  "title": "Composite functions",
+  "level": "0606",
+  "topic": 1,
+  "summary": "A [[composite-function|composite function]] feeds the output of one [[function|function]] into another. $\\mathrm{fg}(x)$ means $\\mathrm{f}(\\mathrm{g}(x))$: g acts first, then f. Swapping the order usually gives a different function, so fg and gf are not the same. Exams ask you to form composites, find their values, find unknown constants and solve equations such as $\\mathrm{fg}(x) = 10$.",
+  "goals": [
+    {
+      "text": "Form $\\mathrm{fg}(x)$ and $\\mathrm{gf}(x)$ as simplified expressions, and work out values such as $\\mathrm{fg}(2)$ from the inside out.",
+      "bullets": [
+        "1.7-s1"
+      ]
+    },
+    {
+      "text": "Explain why fg and gf are usually different, and solve $\\mathrm{fg}(x) = \\mathrm{gf}(x)$ to find where they agree.",
+      "bullets": [
+        "1.7-n1"
+      ]
+    },
+    {
+      "text": "Find unknown constants from a given composite, such as $\\mathrm{ff}(x) = 9x - 8$, or from $\\mathrm{fg}(x) = \\mathrm{gf}(x)$ for every $x$.",
+      "bullets": [
+        "1.7-s1",
+        "1.7-n1"
+      ]
+    },
+    {
+      "text": "Solve equations such as $\\mathrm{fg}(x) = k$ and $\\mathrm{f}^{-1}\\mathrm{g}(x) = k$, exactly or to 3 significant figures, rejecting values outside the [[domain|domain]].",
+      "bullets": [
+        "1.7-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "composite functions",
+    "fg(x) and gf(x)",
+    "function of a function",
+    "solve fg(x) = k",
+    "order of composition",
+    "combining two functions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-evaluate",
+      "prompt": "Let $\\mathrm{f}(x) = 7 - 2x^2$ for all real $x$. Find $\\mathrm{f}(-3)$, as an exact integer.",
+      "hint": "Replace $x$ by $(-3)$, keeping the brackets.",
+      "answer": {
+        "value": -11,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "(7 - 2*x**2).subs(x, -3)",
+        "dp": 0
+      },
+      "explain": "$\\mathrm{f}(-3) = 7 - 2(-3)^2 = 7 - 18 = -11$. Writing $-2 \\times -3^2$ without brackets, or squaring after multiplying by $2$, gives a wrong value. Revise it in {{lesson:1.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-inverse",
+      "prompt": "Let $\\mathrm{g}(x) = \\frac{x - 4}{3}$ for all real $x$. Which expression is $\\mathrm{g}^{-1}(x)$?",
+      "hint": "Write $y = \\mathrm{g}(x)$ and make $x$ the subject.",
+      "options": [
+        {
+          "text": "$\\mathrm{g}^{-1}(x) = 3x - 4$",
+          "correct": false
+        },
+        {
+          "text": "$\\mathrm{g}^{-1}(x) = 3x + 4$",
+          "correct": true
+        },
+        {
+          "text": "$\\mathrm{g}^{-1}(x) = \\frac{3}{x - 4}$",
+          "correct": false
+        },
+        {
+          "text": "$\\mathrm{g}^{-1}(x) = \\frac{x + 4}{3}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "solve(Eq(y, (x - 4)/3), x)[0].subs(y, x)"
+      },
+      "explain": "From $y = \\frac{x - 4}{3}$: $3y = x - 4$, so $x = 3y + 4$ and $\\mathrm{g}^{-1}(x) = 3x + 4$. $\\frac{3}{x - 4}$ is $\\frac{1}{\\mathrm{g}(x)}$, not the inverse. Revise it in {{lesson:1.6}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "forming",
+      "heading": "Forming fg and gf",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture two machines in a row. The output of the first machine goes straight into the second. A [[composite-function|composite function]] is the whole chain, treated as one function."
+        },
+        {
+          "type": "text",
+          "text": "Cambridge writes $\\mathrm{fg}(x)$ for $\\mathrm{f}(\\mathrm{g}(x))$. The function written next to $x$, here g, acts first; f then acts on its output. {{lesson:1.3}} introduces this notation."
+        },
+        {
+          "type": "result",
+          "statement": "$\\mathrm{fg}(x) = \\mathrm{f}(\\mathrm{g}(x))$: apply g to $x$, then apply f to the result. $\\mathrm{gf}(x) = \\mathrm{g}(\\mathrm{f}(x))$ applies them the other way round.",
+          "why": "As with nested brackets, the bracket nearest $x$ is worked out first."
+        },
+        {
+          "type": "text",
+          "text": "1. To find a value such as $\\mathrm{fg}(2)$, work from the inside out: find $\\mathrm{g}(2)$, then put that number into f."
+        },
+        {
+          "type": "text",
+          "text": "2. To form the expression $\\mathrm{fg}(x)$, rewrite the rule for f with the whole of $\\mathrm{g}(x)$, in brackets, in place of every $x$. Then expand and simplify."
+        },
+        {
+          "type": "text",
+          "text": "A composite exists only when every output of the inner function is an allowed input of the outer one. Every pair in this lesson passes that test; {{lesson:1.2}} shows how to check it."
+        },
+        {
+          "type": "example",
+          "id": "ex-both-orders",
+          "question": "The functions f and g are defined for all real $x$ by $\\mathrm{f}(x) = x^2 + 5$ and $\\mathrm{g}(x) = 3x - 2$. (a) Find $\\mathrm{fg}(2)$ and $\\mathrm{gf}(2)$. (b) Find expressions for $\\mathrm{fg}(x)$ and $\\mathrm{gf}(x)$, fully expanded.",
+          "steps": [
+            "(a) For fg, g acts first: $\\mathrm{g}(2) = 3(2) - 2 = 4$. Then $\\mathrm{fg}(2) = \\mathrm{f}(4) = 4^2 + 5 = 21$.",
+            "For gf, f acts first: $\\mathrm{f}(2) = 2^2 + 5 = 9$. Then $\\mathrm{gf}(2) = \\mathrm{g}(9) = 3(9) - 2 = 25$.",
+            "(b) Put $(3x - 2)$ in place of $x$ in f: $\\mathrm{fg}(x) = (3x - 2)^2 + 5 = 9x^2 - 12x + 4 + 5 = 9x^2 - 12x + 9$.",
+            "Put $(x^2 + 5)$ in place of $x$ in g: $\\mathrm{gf}(x) = 3(x^2 + 5) - 2 = 3x^2 + 15 - 2 = 3x^2 + 13$.",
+            "Check with part (a): $9(2)^2 - 12(2) + 9 = 21$ and $3(2)^2 + 13 = 25$."
+          ],
+          "answer": "(a) $\\mathrm{fg}(2) = 21$, $\\mathrm{gf}(2) = 25$; (b) $\\mathrm{fg}(x) = 9x^2 - 12x + 9$, $\\mathrm{gf}(x) = 3x^2 + 13$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Swapping the order changed the value and the whole expression. That is the syllabus point to remember: fg may not be the same function as gf."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-fraction",
+          "question": "The functions f and g are defined by $\\mathrm{f}(x) = \\frac{6}{x + 1}$ for $x > -1$ and $\\mathrm{g}(x) = 2x + 3$ for $x > -2$. Show that $\\mathrm{fg}(x) = \\frac{3}{x + 2}$.",
+          "steps": [
+            "g acts first, so replace the $x$ in f by $(2x + 3)$: $\\mathrm{fg}(x) = \\frac{6}{(2x + 3) + 1}$.",
+            "Collect the bottom: $\\frac{6}{2x + 4}$.",
+            "Take out the common factor $2$ and cancel it: $\\frac{6}{2(x + 2)} = \\frac{3}{x + 2}$, as required.",
+            "fg exists: for $x > -2$, $2x + 3 > -1$, so every output of g is an allowed input of f."
+          ],
+          "answer": "$\\mathrm{fg}(x) = \\frac{3}{x + 2}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "6/((2*x + 3) + 1)",
+            "form": "simplified"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Losing the brackets when you substitute. $\\mathrm{f}(3x - 2)$ for $\\mathrm{f}(x) = x^2 + 5$ is $(3x - 2)^2 + 5$, not $3x - 2^2 + 5$. Write the inner function in brackets first, then expand."
+        },
+        {
+          "type": "text",
+          "text": "Papers also ask the reverse question: you are given the composite and must find the constants in one of the functions. Form the composite with letters, then compare coefficients."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-constants",
+          "question": "Let $\\mathrm{f}(x) = ax + b$ for all real $x$, where $a$ and $b$ are constants and $a > 0$. Given that $\\mathrm{ff}(x) = 9x - 8$, find the value of $a$ and the value of $b$.",
+          "steps": [
+            "$\\mathrm{ff}(x)$, also written $\\mathrm{f}^2(x)$, means $\\mathrm{f}(\\mathrm{f}(x))$. Put $(ax + b)$ in place of $x$ in f: $\\mathrm{ff}(x) = a(ax + b) + b = a^2x + ab + b$.",
+            "This must equal $9x - 8$ for every $x$. Compare the $x$ terms: $a^2 = 9$. Compare the constants: $ab + b = -8$.",
+            "$a^2 = 9$ gives $a = 3$ or $a = -3$. The question says $a > 0$, so $a = 3$.",
+            "Then $3b + b = -8$, so $4b = -8$ and $b = -2$.",
+            "Check: $\\mathrm{f}(x) = 3x - 2$, so $\\mathrm{ff}(x) = 3(3x - 2) - 2 = 9x - 8$."
+          ],
+          "answer": "$a = 3, \\; b = -2$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'a': sqrt(9), 'b': solve(Eq(sqrt(9)*b + b, -8), b)[0]}"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-gf-fraction",
+          "prompt": "The functions f and g are defined by $\\mathrm{f}(x) = \\frac{3}{x - 2}$ for $x > 2$ and $\\mathrm{g}(x) = x^2 + 3$ for all real $x$. Which expression is $\\mathrm{gf}(x)$?",
+          "hint": "Decide which function acts first, then put its whole rule, in brackets, into the other.",
+          "options": [
+            {
+              "text": "$\\mathrm{gf}(x) = \\frac{3}{x^2 + 1}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{gf}(x) = \\frac{9}{(x - 2)^2} + 3$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{gf}(x) = \\frac{3}{(x - 2)^2} + 3$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathrm{gf}(x) = \\frac{9}{x - 2} + 3$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "(3/(x - 2))**2 + 3"
+          },
+          "explain": "f acts first, so $\\mathrm{gf}(x) = \\left(\\frac{3}{x - 2}\\right)^2 + 3 = \\frac{9}{(x - 2)^2} + 3$. $\\frac{3}{x^2 + 1}$ is $\\mathrm{f}(x^2 + 3)$, which is fg: the wrong order. Squaring only the bottom gives $\\frac{3}{(x - 2)^2} + 3$, and squaring only the top gives $\\frac{9}{x - 2} + 3$."
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "Order matters: fg and gf",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Doubling a number and then adding $1$ gives $2x + 1$. Adding $1$ first and then doubling gives $2(x + 1) = 2x + 2$. Same two steps, different results."
+        },
+        {
+          "type": "text",
+          "text": "So fg and gf are usually different functions. They may still give the same output for a few particular values of $x$. To find those values, treat $\\mathrm{fg}(x) = \\mathrm{gf}(x)$ as an equation and solve it."
+        },
+        {
+          "type": "example",
+          "id": "ex-fg-equals-gf",
+          "question": "The functions f and g are defined for all real $x$ by $\\mathrm{f}(x) = x^2 - 7$ and $\\mathrm{g}(x) = x + 2$. Solve the equation $\\mathrm{fg}(x) = \\mathrm{gf}(x)$.",
+          "steps": [
+            "Form fg: $\\mathrm{fg}(x) = \\mathrm{f}(x + 2) = (x + 2)^2 - 7 = x^2 + 4x - 3$.",
+            "Form gf: $\\mathrm{gf}(x) = \\mathrm{g}(x^2 - 7) = x^2 - 7 + 2 = x^2 - 5$.",
+            "Set them equal: $x^2 + 4x - 3 = x^2 - 5$. The $x^2$ terms cancel, leaving $4x = -2$.",
+            "So $x = -\\frac{1}{2}$. Check: $\\mathrm{fg}\\left(-\\frac{1}{2}\\right) = \\left(\\frac{3}{2}\\right)^2 - 7 = -\\frac{19}{4}$ and $\\mathrm{gf}\\left(-\\frac{1}{2}\\right) = \\frac{1}{4} - 5 = -\\frac{19}{4}$."
+          ],
+          "answer": "$x = -\\frac{1}{2}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq((x + 2)**2 - 7, (x**2 - 7) + 2), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-name-composite",
+          "prompt": "The functions f and g are defined for $x > 0$ by $\\mathrm{f}(x) = \\frac{1}{x}$ and $\\mathrm{g}(x) = 3x + 2$. Which function is $\\frac{1}{3x + 2}$?",
+          "hint": "Write out the rule for each option from f and g, then compare.",
+          "options": [
+            {
+              "text": "gf",
+              "correct": false
+            },
+            {
+              "text": "g⁻¹",
+              "correct": false
+            },
+            {
+              "text": "fg",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "choice",
+            "truth": "fg"
+          },
+          "explain": "$\\frac{1}{3x + 2} = \\mathrm{f}(3x + 2) = \\mathrm{f}(\\mathrm{g}(x))$: g acts first, so it is fg. $\\mathrm{gf}(x) = \\mathrm{g}\\left(\\frac{1}{x}\\right) = \\frac{3}{x} + 2$, the other order. $\\mathrm{g}^{-1}(x) = \\frac{x - 2}{3}$: $\\frac{1}{3x + 2}$ is $\\frac{1}{\\mathrm{g}(x)}$, not the inverse."
+        },
+        {
+          "type": "text",
+          "text": "The two orders can differ in where they exist, too: fg can exist when gf does not. {{lesson:1.2}} compares the [[range|range]] of the inner function with the domain of the outer one to decide."
+        },
+        {
+          "type": "text",
+          "text": "One kind of pair always agrees: a one-one function and its inverse, because each undoes the other. $\\mathrm{f}^{-1}\\mathrm{f}(x) = x$ for every $x$ in the domain of f, and $\\mathrm{f}\\mathrm{f}^{-1}(x) = x$ for every $x$ in the domain of $\\mathrm{f}^{-1}$."
+        },
+        {
+          "type": "text",
+          "text": "Even here the domains can differ. With $\\mathrm{f}(x) = \\mathrm{e}^{x}$ and $\\mathrm{f}^{-1}(x) = \\ln x$: $\\ln(\\mathrm{e}^{x}) = x$ for every real $x$, but $\\mathrm{e}^{\\ln x} = x$ only for $x > 0$."
+        },
+        {
+          "type": "text",
+          "text": "For some pairs of straight-line functions the two orders agree for every $x$. Then the expressions for $\\mathrm{fg}(x)$ and $\\mathrm{gf}(x)$ are identical, so you can compare coefficients to find an unknown constant."
+        },
+        {
+          "type": "check",
+          "id": "check-commute-k",
+          "prompt": "The functions f and g are defined for all real $x$ by $\\mathrm{f}(x) = 5x + k$, where $k$ is a constant, and $\\mathrm{g}(x) = 3x + 4$. Given that $\\mathrm{fg}(x) = \\mathrm{gf}(x)$ for every value of $x$, find $k$, as an exact integer.",
+          "hint": "Write out $\\mathrm{fg}(x)$ and $\\mathrm{gf}(x)$ in full, then compare the constant terms.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(5*(3*x + 4) + k, 3*(5*x + k) + 4), k)[0]",
+            "dp": 0
+          },
+          "explain": "$\\mathrm{fg}(x) = 5(3x + 4) + k = 15x + 20 + k$ and $\\mathrm{gf}(x) = 3(5x + k) + 4 = 15x + 3k + 4$. The $x$ terms match, so $20 + k = 3k + 4$, giving $2k = 16$ and $k = 8$. Forgetting to multiply $k$ by $3$ gives $20 + k = k + 4$, which has no solution."
+        }
+      ]
+    },
+    {
+      "id": "equations",
+      "heading": "Solving equations with composites",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To solve an equation such as $\\mathrm{fg}(x) = 10$, turn it into an ordinary equation in $x$. Three steps:"
+        },
+        {
+          "type": "text",
+          "text": "1. Form the expression for $\\mathrm{fg}(x)$, with g inside."
+        },
+        {
+          "type": "text",
+          "text": "2. Solve the equation. If $\\mathrm{g}(x)$ appears more than once, let $u = \\mathrm{g}(x)$ and solve for $u$ first."
+        },
+        {
+          "type": "text",
+          "text": "3. Test every answer. Reject any $x$ outside the domain of the inner function, and any value of $u$ that the inner function never outputs."
+        },
+        {
+          "type": "example",
+          "id": "ex-solve-exp-quadratic",
+          "question": "The functions f and g are defined by $\\mathrm{f}(x) = x - \\frac{8}{x}$ for $x > 0$ and $\\mathrm{g}(x) = \\mathrm{e}^{x}$ for all real $x$. Find the exact solution of $\\mathrm{fg}(x) = 2$.",
+          "steps": [
+            "g acts first: $\\mathrm{fg}(x) = \\mathrm{f}(\\mathrm{e}^{x}) = \\mathrm{e}^{x} - \\frac{8}{\\mathrm{e}^{x}}$. Every $\\mathrm{e}^{x}$ is positive, so it is in the domain of f.",
+            "$\\mathrm{e}^{x}$ appears twice, so let $u = \\mathrm{e}^{x}$. The equation becomes $u - \\frac{8}{u} = 2$.",
+            "Multiply by $u$: $u^2 - 2u - 8 = 0$. Factorise: $(u - 4)(u + 2) = 0$, so $u = 4$ or $u = -2$.",
+            "$\\mathrm{e}^{x}$ is positive for every real $x$, so $\\mathrm{e}^{x} = -2$ has no solution. Reject it.",
+            "$\\mathrm{e}^{x} = 4$ gives $x = \\ln 4$. This works without a calculator, so it suits Paper 1."
+          ],
+          "answer": "$x = \\ln 4$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(exp(x) - 8*exp(-x), 2), x, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-solve-gf-domain",
+          "question": "The functions f and g are defined by $\\mathrm{f}(x) = x^2 + 3$ for $x \\leqslant 0$ and $\\mathrm{g}(x) = 3\\ln x$ for $x > 0$. Solve $\\mathrm{gf}(x) = 6$, giving your answer to 3 significant figures.",
+          "steps": [
+            "This time f acts first: $\\mathrm{gf}(x) = \\mathrm{g}(x^2 + 3) = 3\\ln(x^2 + 3)$. This is defined, since $x^2 + 3 > 0$.",
+            "Divide by $3$: $\\ln(x^2 + 3) = 2$. Write both sides as powers of $\\mathrm{e}$: $x^2 + 3 = \\mathrm{e}^{2}$.",
+            "So $x^2 = \\mathrm{e}^{2} - 3 = 4.3890\\ldots$ Keep the full value in your calculator (Paper 2).",
+            "Square root: $x = \\pm 2.0950\\ldots$",
+            "The domain of f, and so of gf, is $x \\leqslant 0$. Reject the positive root: $x \\approx -2.10$."
+          ],
+          "answer": "$x \\approx -2.10$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(3*log(x**2 + 3), 6), x, Interval(-oo, 0))",
+            "sf": 3
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Keeping every root. Check each one against the domain of the inner function: above, $x \\approx 2.10$ solves $3\\ln(x^2 + 3) = 6$, but f is defined only for $x \\leqslant 0$."
+        },
+        {
+          "type": "check",
+          "id": "check-solve-lg",
+          "prompt": "The functions f and g are defined by $\\mathrm{f}(x) = \\lg x$ for $x > 0$ and $\\mathrm{g}(x) = x^2 + 15x$ for $x > 0$. Solve $\\mathrm{fg}(x) = 2$. Give $x$ as an exact integer.",
+          "hint": "Form $\\mathrm{fg}(x)$, then remove the $\\lg$ by writing both sides as powers of $10$.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq(log(x**2 + 15*x, 10), 2), x, Interval.open(0, oo)).sup",
+            "dp": 0
+          },
+          "explain": "$\\mathrm{fg}(x) = \\lg(x^2 + 15x) = 2$, so $x^2 + 15x = 10^2 = 100$. Then $(x + 20)(x - 5) = 0$. $x = -20$ is outside the domain $x > 0$ of g, so the only solution is $x = 5$. Taking $x^2 + 15x = 20$ (doubling instead of using a power of $10$) gives no whole-number answer."
+        },
+        {
+          "type": "text",
+          "text": "An inverse can sit inside a composite. To solve $\\mathrm{f}^{-1}\\mathrm{g}(x) = k$, apply f to both sides. f undoes $\\mathrm{f}^{-1}$, so the equation becomes $\\mathrm{g}(x) = \\mathrm{f}(k)$. You never need the formula for $\\mathrm{f}^{-1}$."
+        },
+        {
+          "type": "check",
+          "id": "check-inverse-composite",
+          "prompt": "The functions f and g are defined for all real $x$ by $\\mathrm{f}(x) = 4x - 1$ and $\\mathrm{g}(x) = x^2 + 2x$. Solve $\\mathrm{f}^{-1}\\mathrm{g}(x) = 2$.",
+          "hint": "Remove the $\\mathrm{f}^{-1}$ first, then solve the quadratic that is left.",
+          "options": [
+            {
+              "text": "$x = -1 \\pm \\frac{\\sqrt{7}}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -5 \\pm 4\\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -1 \\pm 2\\sqrt{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x = 1 \\pm 2\\sqrt{2}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(x**2 + 2*x, 4*2 - 1), x, S.Reals)"
+          },
+          "explain": "Apply f: $\\mathrm{g}(x) = \\mathrm{f}(2) = 7$, so $x^2 + 2x - 7 = 0$ and $x = \\frac{-2 \\pm \\sqrt{32}}{2} = -1 \\pm 2\\sqrt{2}$. Setting $\\mathrm{g}(x) = \\mathrm{f}^{-1}(2) = \\frac{3}{4}$ gives $-1 \\pm \\frac{\\sqrt{7}}{2}$. Solving $\\mathrm{g}\\mathrm{f}^{-1}(x) = 2$, the wrong order, gives $-5 \\pm 4\\sqrt{3}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To form $\\mathrm{fg}(x)$, put $\\mathrm{g}(x)$, in brackets, in place of every $x$ in the rule for f, then simplify. To find $\\mathrm{fg}(a)$, find $\\mathrm{g}(a)$ first, then put that number into f."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Order matters: fg and gf are usually different functions. Solving $\\mathrm{fg}(x) = \\mathrm{gf}(x)$ finds the values of $x$ where they agree; if they agree for every $x$, compare coefficients to find any unknown constant."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a one-one function f: $\\mathrm{f}^{-1}\\mathrm{f}(x) = x$ for every $x$ in the domain of f, and $\\mathrm{f}\\mathrm{f}^{-1}(x) = x$ for every $x$ in the domain of $\\mathrm{f}^{-1}$ (the range of f)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To solve $\\mathrm{fg}(x) = k$: form $\\mathrm{fg}(x)$ and solve, using $u = \\mathrm{g}(x)$ if $\\mathrm{g}(x)$ appears twice. Reject any $x$ outside the domain of g and any $u$ that g never outputs (such as $\\mathrm{e}^{x} = -2$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a one-one function f, $\\mathrm{f}^{-1}\\mathrm{g}(x) = k$ means $\\mathrm{g}(x) = \\mathrm{f}(k)$: apply f to both sides. This needs $k$ in the domain of f, since every output of $\\mathrm{f}^{-1}$ is; otherwise there is no solution."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Composing in the wrong order: putting $\\mathrm{f}(x)$ into g when the question asks for $\\mathrm{fg}(x)$. Read from the right: the function next to $x$ is used first.",
+    "Dropping brackets when you substitute, so only part of the inner function is squared or multiplied. Write $\\mathrm{g}(x)$ in brackets in place of each $x$, then expand.",
+    "Keeping a solution outside the domain, such as $x \\approx 2.10$ when f is defined only for $x \\leqslant 0$, or a value such as $\\mathrm{e}^{x} = -2$. Test every answer and reject those that fail.",
+    "Solving $\\mathrm{f}^{-1}\\mathrm{g}(x) = k$ by setting $\\mathrm{g}(x) = \\mathrm{f}^{-1}(k)$. Apply f to both sides instead: $\\mathrm{g}(x) = \\mathrm{f}(k)$."
+  ],
+  "examTips": [
+    "\"Show that $\\mathrm{fg}(x) = \\ldots$\": the result is printed, so the marks are for the working. Write the composite with the inner function in brackets as your first line, then each simplifying step.",
+    "\"Hence solve\" means use the composite you found in the previous part. \"Exact\" means leave $\\ln$, $\\mathrm{e}$ and surds in the answer; otherwise give non-exact answers to 3 significant figures.",
+    "When you reject a solution, state the reason in a few words, such as \"$x = 2.10$ is not in the domain $x \\leqslant 0$\"."
+  ],
+  "readingMinutes": 18
+}

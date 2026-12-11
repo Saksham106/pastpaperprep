@@ -45,8 +45,8 @@ jobs:
   # Cheap, node-free check that every course lesson's published maths passes SymPy.
   notes-math:
     runs-on: ubuntu-latest
-    # Every lesson of every course: 5–9 minutes with five courses, so 10 was cutting off slower runners.
-    timeout-minutes: 20
+    # Every lesson of every course, one process per CPU. Run one at a time, 13 courses (~900 lessons) passed 20 minutes.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,17 +59,22 @@ jobs:
           courses=(src/content/notes/*/course.json)
           test "${#courses[@]}" -gt 0
           fail=0
+          # Each lesson writes its own log (with its exit code); the logs are printed in course and file order afterwards.
+          export LOGS=$(mktemp -d)
+          check() {
+            local name; name=$(basename "$2" .json)
+            { echo "== $1 ${name//-/.}"; python scripts/notes/check-math.py --course "$1" "${name//-/.}"; echo "exit $?"; } > "$LOGS/$1--$name.log" 2>&1
+          }
+          export -f check
           for config in "${courses[@]}"; do
             course=$(basename "$(dirname "$config")")
-            files=(src/content/notes/"$course"/lessons/*.json)
-            for file in "${files[@]}"; do
-              name=$(basename "$file" .json)
-              item="${name//-/.}"
-              out=$(python scripts/notes/check-math.py --course "$course" "$item") || fail=1
-              echo "== $course $item"; echo "$out"
-              if grep -q '^FAIL' <<<"$out"; then fail=1; fi
-            done
-          done
+            for file in src/content/notes/"$course"/lessons/*.json; do printf '%s\0%s\0' "$course" "$file"; done
+          done | xargs -0 -n 2 -P "$(nproc)" bash -c 'check "$1" "$2"' _
+          logs=("$LOGS"/*.log)
+          test "${#logs[@]}" -gt 0 || { echo "No lesson logs written"; exit 1; }
+          cat "${logs[@]}"
+          failed=$( { grep -l '^FAIL' "${logs[@]}"; grep -L '^exit 0$' "${logs[@]}"; } | sort -u | sed 's#.*/##')
+          if [ -n "$failed" ]; then echo "Lessons with a failure:"; echo "$failed"; fail=1; fi
           for config in "${courses[@]}"; do
             course=$(basename "$(dirname "$config")")
             lessons=(src/content/notes/"$course"/lessons/*.json)

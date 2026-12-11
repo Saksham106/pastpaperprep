@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.8",
+  "slug": "optimisation-problems",
+  "title": "Optimisation problems",
+  "level": "0606",
+  "topic": 14,
+  "summary": "[[optimisation|Optimisation]] means finding the largest or smallest value of a real quantity: the biggest box you can fold from a card, the cheapest crate, the widest gutter. Write the quantity in terms of one variable, find where its derivative is $0$, then show that this gives a maximum or a minimum. Questions often start with a \"show that\" part that builds the formula for you.",
+  "goals": [
+    {
+      "text": "Turn a practical problem into one quantity in terms of one variable, using a fixed volume, area, perimeter or cost.",
+      "bullets": [
+        "14.8-s1"
+      ]
+    },
+    {
+      "text": "Find the value that makes the quantity stationary, and reject values the context rules out.",
+      "bullets": [
+        "14.8-s1"
+      ]
+    },
+    {
+      "text": "Show that the value gives a maximum or a minimum, and state the greatest or least value with units.",
+      "bullets": [
+        "14.8-s1"
+      ]
+    },
+    {
+      "text": "Solve exam-style problems with cones, angles in radians, quotients and exponentials: exactly on Paper 1 and to 3 significant figures on Paper 2.",
+      "bullets": [
+        "14.8-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "9.1",
+    "14.3",
+    "14.4",
+    "14.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "optimization",
+    "maximum and minimum problems",
+    "greatest volume",
+    "least surface area",
+    "given that x can vary",
+    "max min word problems"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-negative-power",
+      "prompt": "Differentiate $y = 5x + \\frac{20}{x^2}$ with respect to $x$.",
+      "hint": "Write the fraction as a power of $x$ first.",
+      "options": [
+        {
+          "text": "$5 + \\frac{40}{x^3}$",
+          "correct": false
+        },
+        {
+          "text": "$5 - \\frac{40}{x^3}$",
+          "correct": true
+        },
+        {
+          "text": "$5 - \\frac{40}{x}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(5*x + 20/x**2, x)"
+      },
+      "explain": "$\\frac{20}{x^2} = 20x^{-2}$, and bringing down the power gives $-2 \\times 20x^{-3} = -\\frac{40}{x^3}$. Moving the power to $-1$ instead of $-3$ gives $-\\frac{40}{x}$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-stationary-x",
+      "prompt": "Find the $x$-coordinates of the points where the curve $y = 2x^3 - 9x^2 + 7$ has gradient $0$.",
+      "hint": "Set the derivative equal to $0$ and factorise.",
+      "options": [
+        {
+          "text": "$x = 0 \\text{ or } x = -3$",
+          "correct": false
+        },
+        {
+          "text": "$x = 0 \\text{ or } x = \\frac{3}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x = 0 \\text{ or } x = 3$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(Eq(diff(2*x**3 - 9*x**2 + 7, x), 0), x, S.Reals)"
+      },
+      "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6x^2 - 18x = 6x(x - 3)$, which is $0$ at $x = 0$ and $x = 3$. Differentiating $9x^2$ as $9x$ gives $6x^2 - 9x = 0$ and $x = \\frac{3}{2}$. Revise it in {{lesson:14.6}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "heading": "The optimisation method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cut a square from each corner of a sheet of card and fold up the sides: you get an open box. Tiny squares give a wide but very shallow box. Big squares give a deep but narrow one. Somewhere in between, the volume is as large as it can be."
+        },
+        {
+          "type": "figure",
+          "id": "14-8-box-card",
+          "alt": "A rectangular card 16 cm long and 10 cm wide. A square of side x cm is shaded at each of the four corners, to be cut away. Dashed lines join the inner corners of the squares and mark the base of the box. Folding the card up along them makes an open box of height x cm.",
+          "caption": "Cutting squares of side $x$ cm leaves a base $16 - 2x$ by $10 - 2x$, and the box is $x$ cm high."
+        },
+        {
+          "type": "text",
+          "text": "Plot the volume against $x$ and the graph rises, levels off, then falls. At the top the gradient is $0$. So the best $x$ is at a [[stationary-point|stationary point]], and [[differentiation|differentiation]] finds it exactly."
+        },
+        {
+          "type": "definition",
+          "term": "optimisation",
+          "statement": "Optimisation is finding the value of a variable that makes a quantity as large or as small as possible, together with that greatest or least value.",
+          "plain": "Finding the best size, shape or speed for a job."
+        },
+        {
+          "type": "text",
+          "text": "1. Name the variable. Write the quantity to be made largest or smallest in terms of that one variable."
+        },
+        {
+          "type": "text",
+          "text": "2. Write down the values the variable can take. A length must be positive, and so must every length built from it."
+        },
+        {
+          "type": "text",
+          "text": "3. Differentiate, set the derivative equal to $0$ and solve. Reject any root outside the allowed values, and say why."
+        },
+        {
+          "type": "text",
+          "text": "4. Show that the value gives a maximum or a minimum. The quickest way is the [[second-derivative-test|second derivative test]]: at the stationary point, a negative second derivative means a maximum and a positive one means a minimum. {{lesson:14.9}} covers the tests in full, including what to do when the second derivative is $0$."
+        },
+        {
+          "type": "text",
+          "text": "5. Answer the question asked: the greatest volume, the least cost or the dimensions, with units."
+        },
+        {
+          "type": "result",
+          "statement": "Suppose the allowed values of $x$ form one interval, and the quantity has a smooth, unbroken graph over it. If the quantity has only one stationary point there, a [[maximum-point|maximum point]] gives its greatest value and a [[minimum-point|minimum point]] gives its least value.",
+          "why": "To rise above the maximum somewhere else, the graph would have to turn and climb again, and that turn would be a second stationary point."
+        },
+        {
+          "type": "example",
+          "id": "ex-box-card",
+          "question": "Paper 1: a rectangular card is 16 cm long and 10 cm wide. A square of side $x$ cm is cut from each corner, and the sides are folded up to make an open box. Find the value of $x$ that gives the largest volume, and that volume. Show that it is a maximum.",
+          "steps": [
+            "The base is $(16 - 2x)$ by $(10 - 2x)$ and the height is $x$, so $V = x(16 - 2x)(10 - 2x)$.",
+            "Allowed values: the width $10 - 2x$ must be positive, so $0 < x < 5$.",
+            "Expand: $(16 - 2x)(10 - 2x) = 160 - 52x + 4x^2$, so $V = 4x^3 - 52x^2 + 160x$.",
+            "Differentiate: $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 12x^2 - 104x + 160$. Set it equal to $0$ and divide by $4$: $3x^2 - 26x + 40 = 0$, so $(3x - 20)(x - 2) = 0$.",
+            "So $x = 2$ or $x = \\frac{20}{3}$. Reject $x = \\frac{20}{3}$: it is more than $5$, so the width $10 - 2x$ would be negative.",
+            "Justify: $\\frac{\\mathrm{d}^2V}{\\mathrm{d}x^2} = 24x - 104$, which is $48 - 104 = -56$ at $x = 2$. It is negative, so $V$ has a maximum there.",
+            "Volume: $V = 2 \\times 12 \\times 6 = 144$, in $\\text{cm}^3$."
+          ],
+          "answer": "$x = 2$, giving the maximum volume $V = 144\\text{ cm}^3$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Keeping a root the context rules out. $x = \\frac{20}{3}$ solves $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$, but no box has a negative width. Write the allowed values first, then reject roots outside them with a reason."
+        },
+        {
+          "type": "check",
+          "id": "check-fence-river",
+          "prompt": "A rectangular field of area $1200\\text{ m}^2$ lies along a straight river, which forms one long side. Fencing is needed on the other three sides and for one extra fence across the field, parallel to the short sides. Find the least total length of fencing in metres, as an exact integer.",
+          "hint": "Call the short side $x$. Count the fences of length $x$, then use the area to write the long side in terms of $x$.",
+          "answer": {
+            "value": 120,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3*x + 1200/x).subs(x, solveset(Eq(diff(3*x + 1200/x, x), 0), x, Interval.open(0, oo)).args[0])",
+            "dp": 0
+          },
+          "explain": "Three fences have length $x$ and one has length $\\frac{1200}{x}$, so $L = 3x + \\frac{1200}{x}$. Then $3 - \\frac{1200}{x^2} = 0$ gives $x = 20$ and $L = 60 + 60 = 120$, a minimum since $\\frac{2400}{x^3} > 0$. Forgetting the middle fence gives $L = 2x + \\frac{1200}{x}$ and about $98.0$."
+        }
+      ]
+    },
+    {
+      "id": "constraint",
+      "heading": "Two variables and a fixed amount",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most questions have two unknown lengths and one fixed amount: a volume, an area, a perimeter or a cost. Use the fixed amount to write one length in terms of the other. Substitute, and the quantity depends on one variable."
+        },
+        {
+          "type": "text",
+          "text": "Papers often split this into two parts. Part (a) asks you to show that the quantity equals a printed expression. Part (b) says \"given that $x$ can vary\" and asks for the stationary value and whether it is a maximum or a minimum."
+        },
+        {
+          "type": "example",
+          "id": "ex-crate-cost",
+          "question": "Paper 2: a closed crate is a cuboid with a base $x$ m by $2x$ m and a height of $h$ m. Its volume is $3\\text{ m}^3$. Material for the base and the lid costs \\$10 per $\\text{m}^2$, and material for the four sides costs \\$6 per $\\text{m}^2$. (a) Show that the cost of the material, $C$ dollars, is $C = 40x^2 + \\frac{54}{x}$. (b) As $x$ varies, find the $x$ that makes $C$ least and the least cost, each to 3 significant figures. Show that this cost is a minimum.",
+          "steps": [
+            "(a) Volume: $x \\times 2x \\times h = 3$, so $h = \\frac{3}{2x^2}$.",
+            "The base and the lid each have area $2x^2$, so together they cost $10 \\times 4x^2 = 40x^2$ dollars.",
+            "Two sides are $x$ by $h$ and two are $2x$ by $h$, so the sides have area $2xh + 4xh = 6xh$ and cost $6 \\times 6xh = 36xh$ dollars.",
+            "Substitute $h$: $36x \\times \\frac{3}{2x^2} = \\frac{54}{x}$. So $C = 40x^2 + \\frac{54}{x}$, as given.",
+            "(b) Write $C = 40x^2 + 54x^{-1}$ and differentiate: $\\frac{\\mathrm{d}C}{\\mathrm{d}x} = 80x - \\frac{54}{x^2}$.",
+            "Set it equal to $0$: $80x^3 = 54$, so $x^3 = 0.675$ and $x = \\sqrt[3]{0.675} = 0.87720\\ldots$ Keep this full value in your calculator.",
+            "Justify: $\\frac{\\mathrm{d}^2C}{\\mathrm{d}x^2} = 80 + \\frac{108}{x^3}$, which is positive for every $x > 0$. So $C$ has a minimum at this $x$.",
+            "Least cost: $C = 40(0.87720\\ldots)^2 + \\frac{54}{0.87720\\ldots} = 92.338\\ldots$, which is \\$92.3 to 3 significant figures."
+          ],
+          "answer": "$C = 40x^2 + \\frac{54}{x}$ (shown); $x \\approx 0.877\\text{ m}$, giving the minimum cost $C \\approx 92.3$ dollars",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Some solids come from the List of formulas. It gives the volume of a pyramid or cone, the curved surface area of a cone, and the surface area and volume of a sphere. A cylinder is not on it: know its volume $\\pi r^2 h$ and curved surface area $2\\pi rh$, though questions sometimes state them."
+        },
+        {
+          "type": "formula",
+          "tex": "V = \\frac{1}{3}Ah \\qquad A = \\text{base area},\\; h = \\text{perpendicular height}",
+          "tag": "booklet",
+          "bookletId": "pyramid-volume"
+        },
+        {
+          "type": "figure",
+          "id": "14-8-cone-in-sphere",
+          "alt": "Cross-section through the centre O of a sphere of radius 15 cm. A cone stands inside it: its vertex is at the top of the circle and both ends of its base diameter are on the circle. The cone's height h runs from the vertex down to the centre of the base, which is h minus 15 below O. The base radius is r, and a radius of the sphere, 15, joins O to one end of the base, making a right-angled triangle.",
+          "caption": "The right-angled triangle links $r$, $h - 15$ and the radius, $15$."
+        },
+        {
+          "type": "example",
+          "id": "ex-cone-sphere",
+          "question": "Paper 1: a cone of height $h$ cm and base radius $r$ cm fits inside a sphere of radius 15 cm, with its vertex and the whole edge of its base on the sphere. (a) Show that $r^2 = 30h - h^2$, and hence that the volume of the cone is $V = \\frac{\\pi}{3}(30h^2 - h^3)$. (b) Find the exact maximum volume of the cone, showing that it is a maximum.",
+          "steps": [
+            "(a) The centre O lies on the cone's axis, 15 cm below the vertex. The base centre is $h$ cm below the vertex, so it is $h - 15$ from O. (If the base is above O, the distance is $15 - h$, which has the same square.)",
+            "Pythagoras in the right-angled triangle: $r^2 + (h - 15)^2 = 15^2$, so $r^2 = 225 - (h^2 - 30h + 225) = 30h - h^2$.",
+            "Volume of a cone: $V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi(30h - h^2)h = \\frac{\\pi}{3}(30h^2 - h^3)$, as given.",
+            "(b) A cone fits for $0 < h < 30$. Differentiate: $\\frac{\\mathrm{d}V}{\\mathrm{d}h} = \\frac{\\pi}{3}(60h - 3h^2) = \\pi h(20 - h)$.",
+            "Set it equal to $0$: $h = 0$ or $h = 20$. Reject $h = 0$, which gives no cone at all.",
+            "Justify: $\\frac{\\mathrm{d}^2V}{\\mathrm{d}h^2} = \\pi(20 - 2h)$, which is $-20\\pi$ at $h = 20$. It is negative, so $V$ is a maximum.",
+            "At $h = 20$, $r^2 = 600 - 400 = 200$, so $V = \\frac{1}{3}\\pi \\times 200 \\times 20 = \\frac{4000\\pi}{3}$, in $\\text{cm}^3$. Exact means leave $\\pi$ in."
+          ],
+          "answer": "$r^2 = 30h - h^2$ and $V = \\frac{\\pi}{3}(30h^2 - h^3)$ (shown); $h = 20$, giving the maximum volume $V = \\frac{4000\\pi}{3}\\text{ cm}^3$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "[[sector|Sector]] questions work the same way. Use the [[arc-length|arc length]] $s = r\\theta$ and the sector area $\\frac{1}{2}r^2\\theta$ from {{lesson:9.1}}, with the fixed area or perimeter, to write $\\theta$ in terms of $r$."
+        },
+        {
+          "type": "text",
+          "text": "If the quantity turns out to be a quadratic, you can also find its [[maximum-value|maximum value]] or [[minimum-value|minimum value]] by completing the square, as in {{lesson:2.1}}. Differentiation works for every kind of function."
+        },
+        {
+          "type": "check",
+          "id": "check-poster-margins",
+          "prompt": "A poster has a printed rectangle of area $384\\text{ cm}^2$. Around it are margins of 2 cm at each side and 3 cm at the top and bottom. Find the least possible total area of the poster.",
+          "hint": "Let the printed width be $x$ cm. Write the poster's full width and full height in terms of $x$, then multiply.",
+          "options": [
+            {
+              "text": "$576\\text{ cm}^2$",
+              "correct": false
+            },
+            {
+              "text": "$486\\text{ cm}^2$",
+              "correct": false
+            },
+            {
+              "text": "$600\\text{ cm}^2$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "((x + 4)*(384/x + 6)).subs(x, solveset(Eq(diff((x + 4)*(384/x + 6), x), 0), x, Interval.open(0, oo)).args[0])"
+          },
+          "explain": "The poster is $(x + 4)$ by $\\left(\\frac{384}{x} + 6\\right)$, so $A = 6x + 408 + \\frac{1536}{x}$. Then $6 - \\frac{1536}{x^2} = 0$ gives $x = 16$ and $A = 96 + 408 + 96 = 600$, a minimum since $\\frac{3072}{x^3} > 0$. Adding the four margin strips but not the corners gives $576$; one margin per side instead of two gives $486$."
+        },
+        {
+          "type": "check",
+          "id": "check-sector-edging",
+          "prompt": "A flower bed is a sector of a circle with radius $r$ m and angle $\\theta$ radians. Its area is $80\\text{ m}^2$. Edging for the two straight sides costs \\$5 per metre and edging for the arc costs \\$4 per metre. Find the value of $r$ that makes the total cost of the edging least, in metres, as an exact integer.",
+          "hint": "Use the area to write $\\theta$ in terms of $r$, then write the cost using the arc length $r\\theta$.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq(diff(5*2*r + 4*r*(2*80/r**2), r), 0), r, Interval.open(0, oo)).args[0]",
+            "dp": 0
+          },
+          "explain": "$\\frac{1}{2}r^2\\theta = 80$ gives $\\theta = \\frac{160}{r^2}$, so the arc is $r\\theta = \\frac{160}{r}$ and the cost is $C = 5(2r) + 4 \\times \\frac{160}{r} = 10r + \\frac{640}{r}$. Then $10 - \\frac{640}{r^2} = 0$ gives $r^2 = 64$, so $r = 8$, a minimum since $\\frac{1280}{r^3} > 0$. Swapping the two prices gives $8r + \\frac{800}{r}$ and $r = 10$."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-k",
+          "prompt": "A shop's weekly cost of ordering and storing stock is $C = kx + \\frac{2880}{x}$ dollars, where $x$ is the number of boxes in each order and $k$ is a constant. The cost is least when $x = 24$. Find $k$.",
+          "hint": "At the least cost the derivative is $0$. Differentiate with $k$ still in, then substitute $x = 24$.",
+          "options": [
+            {
+              "text": "$k = 5$",
+              "correct": true
+            },
+            {
+              "text": "$k = 120$",
+              "correct": false
+            },
+            {
+              "text": "$k = -5$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(diff(k*x + 2880/x, x).subs(x, 24), 0), k)[0]"
+          },
+          "explain": "$\\frac{\\mathrm{d}C}{\\mathrm{d}x} = k - \\frac{2880}{x^2}$. At $x = 24$: $k = \\frac{2880}{576} = 5$, and $\\frac{5760}{x^3} > 0$ confirms a minimum. Forgetting to square $24$ gives $120$. Losing the minus sign from the power $-1$ gives $k + \\frac{2880}{576} = 0$, so $k = -5$."
+        }
+      ]
+    },
+    {
+      "id": "harder",
+      "heading": "Trigonometric, quotient and exponential models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some models need the chain, product or [[quotient-rule|quotient rules]] from {{lesson:14.3}} and {{lesson:14.4}}. The method does not change. Only the differentiating and the justifying take more care."
+        },
+        {
+          "type": "text",
+          "text": "When the second derivative is long to find, use the [[first-derivative-test|first derivative test]] instead. Work out the sign of the derivative just below and just above the stationary value. Positive then negative means a maximum; negative then positive means a minimum."
+        },
+        {
+          "type": "text",
+          "text": "Angles in a trigonometric model are in radians, because the derivatives of $\\sin$ and $\\cos$ hold only in radians. On Paper 2, set your calculator to radians."
+        },
+        {
+          "type": "figure",
+          "id": "14-8-gutter",
+          "alt": "Cross-section of an open gutter: a flat base 10 cm wide with two sloping sides, each 10 cm long. Each side leans outwards at an angle theta to the vertical, marked between a dashed vertical line and the side at each end of the base. A dotted line joins the tops of the two sides.",
+          "caption": "Each side leans out at $\\theta$ to the vertical, so the gutter is $10\\cos\\theta$ deep and $10 + 20\\sin\\theta$ wide at the top."
+        },
+        {
+          "type": "example",
+          "id": "ex-gutter-trig",
+          "question": "Paper 1: a gutter is made by bending a strip of metal 30 cm wide into a flat base 10 cm wide and two sides 10 cm long. Each side leans outwards at an angle $\\theta$ radians to the vertical, where $0 \\leqslant \\theta < \\frac{\\pi}{2}$. (a) Show that the area of the cross-section is $A = 100(1 + \\sin\\theta)\\cos\\theta$. (b) Find the exact value of $\\theta$ that makes $A$ greatest, and the greatest area. Show that it is a maximum.",
+          "steps": [
+            "(a) Each side drops $10\\cos\\theta$ and sticks out $10\\sin\\theta$ sideways. So the depth is $10\\cos\\theta$ and the top width is $10 + 20\\sin\\theta$.",
+            "The cross-section is a trapezium: $A = \\frac{1}{2}(10 + 10 + 20\\sin\\theta)(10\\cos\\theta) = (10 + 10\\sin\\theta)(10\\cos\\theta) = 100(1 + \\sin\\theta)\\cos\\theta$, as given.",
+            "(b) Use the [[product-rule|product rule]] with $u = 1 + \\sin\\theta$ and $v = \\cos\\theta$: $\\frac{\\mathrm{d}A}{\\mathrm{d}\\theta} = 100\\left(\\cos^2\\theta - (1 + \\sin\\theta)\\sin\\theta\\right)$.",
+            "Write $\\cos^2\\theta = 1 - \\sin^2\\theta$: $\\frac{\\mathrm{d}A}{\\mathrm{d}\\theta} = 100(1 - \\sin\\theta - 2\\sin^2\\theta) = 100(1 - 2\\sin\\theta)(1 + \\sin\\theta)$.",
+            "Set it equal to $0$: $\\sin\\theta = \\frac{1}{2}$ or $\\sin\\theta = -1$. In $0 \\leqslant \\theta < \\frac{\\pi}{2}$, $\\sin\\theta = -1$ has no solution, so $\\theta = \\frac{\\pi}{6}$.",
+            "Justify with the first derivative test. $1 + \\sin\\theta > 0$ here, so the derivative has the sign of $1 - 2\\sin\\theta$. Just below $\\frac{\\pi}{6}$, $\\sin\\theta < \\frac{1}{2}$ and the derivative is positive; just above, it is negative. So $A$ is a maximum.",
+            "Greatest area: $A = 100\\left(1 + \\frac{1}{2}\\right) \\times \\frac{\\sqrt{3}}{2} = 75\\sqrt{3}$, in $\\text{cm}^2$."
+          ],
+          "answer": "$A = 100(1 + \\sin\\theta)\\cos\\theta$ (shown); $\\theta = \\frac{\\pi}{6}$, giving the maximum area $A = 75\\sqrt{3}\\text{ cm}^2$",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-quotient-drug",
+          "question": "Gas is given off in a chemical reaction at a rate of $R = \\frac{60t}{t^2 + 36}$ cm³ per second, $t$ seconds after it starts, for $t > 0$. Find when the rate is greatest and the greatest rate, justifying that it is a maximum.",
+          "steps": [
+            "Use the quotient rule with $u = 60t$ and $v = t^2 + 36$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}t} = 60$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}t} = 2t$: $\\frac{\\mathrm{d}R}{\\mathrm{d}t} = \\frac{60(t^2 + 36) - 60t(2t)}{(t^2 + 36)^2}$.",
+            "Simplify the numerator: $60t^2 + 2160 - 120t^2 = 60(36 - t^2)$.",
+            "The denominator is never $0$, so the derivative is $0$ when the numerator is: $t^2 = 36$. Reject $t = -6$, since $t > 0$, so $t = 6$.",
+            "Justify: the denominator is positive, so $\\frac{\\mathrm{d}R}{\\mathrm{d}t}$ has the sign of $60(6 - t)(6 + t)$. It is positive for $0 < t < 6$ and negative for $t > 6$, so $R$ is a maximum at $t = 6$.",
+            "Greatest rate: $R = \\frac{360}{36 + 36} = 5$.",
+            "The second derivative test would work too, but differentiating this quotient again is long. The sign test is quicker here."
+          ],
+          "answer": "$t = 6$, giving the maximum rate $R = 5$ cm³ per second",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-insects-exp",
+          "prompt": "Paper 2: the number of insects in a colony $t$ weeks after it is founded is modelled by $N = 300t\\mathrm{e}^{-0.25t}$, for $t \\geqslant 0$. Find the greatest number of insects the model predicts, to 3 significant figures.",
+          "hint": "Use the product rule, then take out the common exponential factor before you solve.",
+          "answer": {
+            "value": 441,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "(300*t*exp(-t/4)).subs(t, solveset(Eq(diff(300*t*exp(-t/4), t), 0), t, Interval.open(0, oo)).args[0])",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}N}{\\mathrm{d}t} = 300\\mathrm{e}^{-0.25t}(1 - 0.25t)$ and $\\mathrm{e}^{-0.25t} > 0$, so $t = 4$. The derivative is positive before $t = 4$ and negative after, so this is a maximum: $N = 1200\\mathrm{e}^{-1} = 441.45\\ldots$ Answering $4$ gives the time, not the number of insects."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Optimisation: write the quantity $Q$ in terms of one variable $x$, state the values $x$ can take, solve $\\frac{\\mathrm{d}Q}{\\mathrm{d}x} = 0$, reject roots outside those values, show it is a maximum or minimum, then give the value asked for, with units.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Two variables and a fixed amount (a volume, area, perimeter or cost): rearrange the fixed amount for one variable and substitute, so $Q$ depends on one variable.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Justify at the stationary value: $\\frac{\\mathrm{d}^2Q}{\\mathrm{d}x^2} < 0$ there means a maximum, $> 0$ a minimum. If it is $0$ or long to find, check the sign of $\\frac{\\mathrm{d}Q}{\\mathrm{d}x}$ either side: positive then negative is a maximum, negative then positive a minimum.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "If the allowed values of $x$ form one interval, $Q$ has a smooth graph over it, and $Q$ has only one stationary point there, then a maximum point gives the greatest value of $Q$ and a minimum point the least.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Trigonometric models use radians. Paper 1: exact answers (fractions, surds, $\\pi$). Paper 2: keep the unrounded stationary value and round only the final answer, to 3 significant figures unless told otherwise.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Stopping at the stationary value of $x$. If the question asks for the greatest volume or the least cost, substitute back and give that value with units. Check it is the quantity asked for: the cost of a whole journey is not the cost per hour.",
+    "Leaving out the justification. Solving $\\frac{\\mathrm{d}V}{\\mathrm{d}x} = 0$ does not show a maximum: give the sign of the second derivative (or of the first derivative either side) and write the conclusion.",
+    "Keeping an impossible root: a negative radius from $r^2 = 16$, a negative time, or a height that makes the volume $0$. Reject it and say why.",
+    "Counting faces that aren't there. An open-topped box with a square base of side $x$ and height $h$ has surface area $x^2 + 4xh$, not $2x^2 + 4xh$. Leave out any lid or end that is missing or hidden.",
+    "Dropping the inner derivative of a root. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\sqrt{x^4 + 9} = \\frac{1}{2}(x^4 + 9)^{-\\frac{1}{2}} \\times 4x^3$: the [[chain-rule|chain rule]]'s factor $4x^3$ is easy to lose."
+  ],
+  "examTips": [
+    "**Show that** the quantity equals a printed expression: start from the fixed amount and write every step. The result is given, so the marks are for the working. If you can't finish it, use the printed expression in the next part anyway.",
+    "\"Given that $x$ can vary\" with \"**determine** its nature\" asks for the stationary value and whether it is a maximum or a minimum. Write the second derivative's sign at that point and a conclusion sentence; leaving out the conclusion loses the last mark.",
+    "Read which value the question wants. \"Find the value of $x$\" needs $x$; \"find the maximum volume\" needs $V$. When it asks for the dimensions, give every length, with units."
+  ],
+  "readingMinutes": 23
+}

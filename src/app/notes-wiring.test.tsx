@@ -139,6 +139,16 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseBiologyNotesHref).toBe("/revision-notes/igcse-biology-0610");
   });
 
+  it("/cambridge-igcse hub links the Additional Maths 0606 notes only when that course is visible", () => {
+    const restore = setCoursePublishedForTests(false, "igcse-additional-maths-0606");
+    try {
+      expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseAdditionalMathsNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseAdditionalMathsNotesHref).toBe("/revision-notes/igcse-additional-maths-0606");
+  });
+
   it("/cambridge-igcse hub links the 0580 notes only when that course is visible", () => {
     hide();
     expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.notesHref).toBeUndefined();
@@ -181,7 +191,8 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     process.env.NOTES_PREVIEW = "1";
     expect(find(PastPaperPaperPage({ view: view("ib-hl") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Calculus");
     expect(find(PastPaperPaperPage({ view: view("igcse") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Number.href", "/revision-notes/igcse-maths-0580/number");
-    expect(find(PastPaperPaperPage({ view: view("igcse-additional") }), PaperWorkspace)[0].props.notesLinks).toBeUndefined();
+    expect(find(PastPaperPaperPage({ view: view("igcse-additional") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Calculus.href", "/revision-notes/igcse-additional-maths-0606/calculus");
+    expect(find(PastPaperPaperPage({ view: view("igcse-economics-0455") }), PaperWorkspace)[0].props.notesLinks).toBeUndefined();
   });
 
   it("the 0580 bank links its questions to 0580 lessons by official code, gated by the 0580 course alone", async () => {

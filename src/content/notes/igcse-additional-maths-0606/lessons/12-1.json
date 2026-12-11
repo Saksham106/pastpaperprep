@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "12.1",
+  "slug": "binomial-expansions",
+  "title": "Binomial expansions",
+  "level": "0606",
+  "topic": 12,
+  "summary": "A [[binomial-expansion|binomial expansion]] writes a two-term bracket to a power, $(a + b)^n$, as a sum of terms without opening the brackets one at a time. The coefficients come from [[pascals-triangle|Pascal's triangle]] or from $\\binom{n}{r}$, and each term is a power of $a$ times a power of $b$. Exam questions ask for a full expansion, the first few terms, or the unknown constants that make an expansion match given terms.",
+  "goals": [
+    {
+      "text": "Expand $(a + b)^n$ in full for a small positive integer $n$, using Pascal's triangle for the coefficients.",
+      "bullets": [
+        "12.1-s1"
+      ]
+    },
+    {
+      "text": "Use the coefficients $\\binom{n}{r}$ to write the first few terms in ascending or descending powers of $x$.",
+      "bullets": [
+        "12.1-s1"
+      ]
+    },
+    {
+      "text": "Simplify every coefficient, raising the numbers, fractions and minus signs inside the bracket to the right power.",
+      "bullets": [
+        "12.1-n1"
+      ]
+    },
+    {
+      "text": "Use an expansion to multiply by another bracket, to simplify a power of a surd or to estimate a power of a number.",
+      "bullets": [
+        "12.1-s1",
+        "12.1-n1"
+      ]
+    },
+    {
+      "text": "Work backwards from given terms to find unknown constants such as $n$ and $k$.",
+      "bullets": [
+        "12.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "11.2",
+    "3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "binomial theorem",
+    "binomial expansion",
+    "pascal's triangle",
+    "expand (a+b)^n",
+    "first three terms of an expansion",
+    "ascending powers of x"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ncr",
+      "prompt": "Work out $\\binom{7}{3}$ without a calculator. Give your answer as an exact integer.",
+      "hint": "Use $\\binom{n}{r} = \\frac{n!}{r!\\,(n - r)!}$ and cancel before you multiply.",
+      "answer": {
+        "value": 35,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "binomial(7, 3)",
+        "dp": 0
+      },
+      "explain": "$\\binom{7}{3} = \\frac{7!}{3!\\,4!} = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$. Revise it in {{lesson:11.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-power-of-term",
+      "prompt": "Which of these equals $(-2x)^3$?",
+      "hint": "Cube everything inside the bracket: the sign, the number and the letter.",
+      "options": [
+        {
+          "text": "$-8x^3$",
+          "correct": true
+        },
+        {
+          "text": "$-6x^3$",
+          "correct": false
+        },
+        {
+          "text": "$8x^3$",
+          "correct": false
+        },
+        {
+          "text": "$-2x^3$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "(-2*x)**3"
+      },
+      "explain": "$(-2x)^3 = (-2)^3x^3 = -8x^3$: an odd power of a negative number is negative. $-6x^3$ multiplies by 3 instead of cubing, and $-2x^3$ cubes only the $x$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "pascal",
+      "heading": "Pascal's triangle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Multiply out $(a + b)^2$ and you get $a^2 + 2ab + b^2$. Multiply by $(a + b)$ again and you get $a^3 + 3a^2b + 3ab^2 + b^3$. Doing this for a fifth or eighth power by hand is slow, so you need a pattern."
+        },
+        {
+          "type": "text",
+          "text": "Look at the terms of $(a + b)^3$. The power of $a$ falls 3, 2, 1, 0 while the power of $b$ rises 0, 1, 2, 3, so the powers in each term add to 3. Only the numbers in front, the coefficients 1, 3, 3, 1, need working out."
+        },
+        {
+          "type": "text",
+          "text": "Each term comes from picking $a$ or $b$ from each of the three brackets. You can pick $b$ from just one bracket in 3 ways, so $a^2b$ appears 3 times."
+        },
+        {
+          "type": "definition",
+          "term": "Binomial",
+          "statement": "A [[binomial|binomial]] is an expression with two terms, such as $a + b$, $5 - x$ or $x^3 - \\frac{3}{2x}$. Writing $(a + b)^n$ as a sum of terms is called a [[binomial-expansion|binomial expansion]].",
+          "plain": "Two terms in a bracket, raised to a power, then multiplied out."
+        },
+        {
+          "type": "text",
+          "text": "The coefficients for every power sit in [[pascals-triangle|Pascal's triangle]]. Row $n$ gives the coefficients of $(a + b)^n$, counting the top row as row 0. Each row starts and ends with 1, and each number inside a row is the sum of the two above it."
+        },
+        {
+          "type": "figure",
+          "id": "12-1-pascals-triangle",
+          "alt": "Pascal's triangle, rows n = 0 to 6. Row 0: 1. Row 1: 1, 1. Row 2: 1, 2, 1. Row 3: 1, 3, 3, 1. Row 4: 1, 4, 6, 4, 1. Row 5: 1, 5, 10, 10, 5, 1. Row 6: 1, 6, 15, 20, 15, 6, 1. Arrows from the 4 and the 6 in row 4 meet at the 10 below them in row 5, showing that each inner number is the sum of the two numbers above it.",
+          "caption": "Row 4 gives $(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$."
+        },
+        {
+          "type": "text",
+          "text": "1. Write down row $n$ of Pascal's triangle."
+        },
+        {
+          "type": "text",
+          "text": "2. Write each term as coefficient × (first term)$^{\\text{power}}$ × (second term)$^{\\text{power}}$. The powers of the first term go down from $n$ to 0; the powers of the second go up from 0 to $n$."
+        },
+        {
+          "type": "text",
+          "text": "3. Keep each term of the binomial in brackets, with its sign and its number, such as $(-x)^2$ or $(2x)^3$. Then simplify."
+        },
+        {
+          "type": "example",
+          "id": "ex-expand-five-minus-x",
+          "question": "Expand $(5 - x)^4$, simplifying each coefficient.",
+          "steps": [
+            "Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. The two terms are $5$ and $-x$: keep the minus sign with the $x$.",
+            "Write the five terms: $1(5)^4 + 4(5)^3(-x) + 6(5)^2(-x)^2 + 4(5)(-x)^3 + 1(-x)^4$.",
+            "Work out the powers: $5^4 = 625$, $5^3 = 125$, $5^2 = 25$. Even powers of $-x$ are positive and odd powers are negative: $(-x)^2 = x^2$ and $(-x)^3 = -x^3$.",
+            "Simplify each term: $625 - 4 \\times 125x + 6 \\times 25x^2 - 4 \\times 5x^3 + x^4 = 625 - 500x + 150x^2 - 20x^3 + x^4$.",
+            "Check with $x = 1$: the left side is $4^4 = 256$, and the right side is $625 - 500 + 150 - 20 + 1 = 256$."
+          ],
+          "answer": "$(5 - x)^4 = 625 - 500x + 150x^2 - 20x^3 + x^4$",
+          "verify": {
+            "kind": "expression",
+            "truth": "expand((5 - x)**4)",
+            "form": "expanded"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Dropping the minus sign, as in $4(5)^3x$ for $4(5)^3(-x)$. When the first term is positive and the second is negative, the signs of the terms alternate."
+        },
+        {
+          "type": "check",
+          "id": "check-cube-x-minus-4",
+          "prompt": "Expand $(x - 4)^3$.",
+          "hint": "Use row 3 of Pascal's triangle, and keep the $-4$ in brackets when you raise it to a power.",
+          "options": [
+            {
+              "text": "$x^3 - 12x^2 + 48x - 64$",
+              "correct": true
+            },
+            {
+              "text": "$x^3 + 12x^2 + 48x + 64$",
+              "correct": false
+            },
+            {
+              "text": "$x^3 - 12x^2 + 12x - 4$",
+              "correct": false
+            },
+            {
+              "text": "$x^3 - 12x^2 - 48x - 64$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "expand((x - 4)**3)"
+          },
+          "explain": "Row 3 is 1, 3, 3, 1: $x^3 + 3x^2(-4) + 3x(-4)^2 + (-4)^3 = x^3 - 12x^2 + 48x - 64$. Taking $(-4)^2$ as $-16$ gives $-48x$; not squaring or cubing the 4 gives $12x - 4$; dropping the minus sign makes every term positive."
+        }
+      ]
+    },
+    {
+      "id": "theorem",
+      "heading": "The binomial theorem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For a power such as 8 or 10, writing out Pascal's triangle is slow. The numbers in row $n$ are $\\binom{n}{0}, \\binom{n}{1}, \\dots, \\binom{n}{n}$, so you can work out just the ones you need."
+        },
+        {
+          "type": "text",
+          "text": "$\\binom{n}{r}$ counts the ways to choose $r$ of the $n$ brackets to give $b$, which is why it is the coefficient of $a^{n-r}b^r$. You met it as ${}^n\\mathrm{C}_r$ in {{lesson:11.2}}."
+        },
+        {
+          "type": "formula",
+          "tex": "(a + b)^n = a^n + \\binom{n}{1}a^{n-1}b + \\binom{n}{2}a^{n-2}b^2 + \\dots + \\binom{n}{r}a^{n-r}b^r + \\dots + b^n, \\quad n \\text{ a positive integer}, \\quad \\binom{n}{r} = \\frac{n!}{(n - r)!\\,r!}",
+          "tag": "booklet",
+          "bookletId": "binomial",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "This is on the List of formulas, so you don't need to memorise it. You do need to use it well: there are $n + 1$ terms, and the powers of $a$ and $b$ in each term add up to $n$."
+        },
+        {
+          "type": "text",
+          "text": "Without a calculator (Paper 1), cancel before you multiply: $\\binom{8}{2} = \\frac{8 \\times 7}{2 \\times 1} = 28$. The first and last coefficients are $\\binom{n}{0} = \\binom{n}{n} = 1$, because zero [[factorial|factorial]] is defined as $0! = 1$. On Paper 2 your calculator's $n\\mathrm{C}r$ key gives the same values."
+        },
+        {
+          "type": "text",
+          "text": "Questions say which end of the expansion to start from. In ascending powers of $x$, you start from the lowest power, often the constant term, then $x$, then $x^2$. In descending powers, you start from the highest power of $x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-first-three-ascending",
+          "question": "Find the constant term and the terms in $x$ and $x^2$ when $\\left(1 + \\frac{3x}{2}\\right)^8$ is expanded. Simplify each coefficient.",
+          "steps": [
+            "Here $a = 1$, $b = \\frac{3x}{2}$ and $n = 8$. Every power of 1 is 1, so each term is $\\binom{8}{r}\\left(\\frac{3x}{2}\\right)^r$.",
+            "The coefficients you need are $\\binom{8}{0} = 1$, $\\binom{8}{1} = 8$ and $\\binom{8}{2} = \\frac{8 \\times 7}{2 \\times 1} = 28$.",
+            "Term in $x$: $8 \\times \\frac{3x}{2} = 12x$.",
+            "Term in $x^2$: square the whole of $\\frac{3x}{2}$, number and all, to get $\\frac{9x^2}{4}$. So the term is $28 \\times \\frac{9x^2}{4} = 63x^2$.",
+            "The expansion starts $1 + 12x + 63x^2$."
+          ],
+          "answer": "$1 + 12x + 63x^2$",
+          "verify": {
+            "kind": "expression",
+            "truth": "series((1 + 3*x/2)**8, x, 0, 3).removeO()"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-first-three-descending",
+          "question": "Find the three terms with the highest powers of $x$ when $\\left(x^3 - \\frac{3}{2x}\\right)^6$ is expanded. Simplify each term.",
+          "steps": [
+            "Here $a = x^3$, $b = -\\frac{3}{2x}$ and $n = 6$. The highest power of $x$ comes from $(x^3)^6$, so descending powers means $r = 0, 1, 2$.",
+            "First term: $\\binom{6}{0}(x^3)^6 = x^{18}$.",
+            "Second term: $\\binom{6}{1}(x^3)^5\\left(-\\frac{3}{2x}\\right) = 6 \\times x^{15} \\times \\left(-\\frac{3}{2x}\\right) = -9x^{14}$.",
+            "Third term: $\\binom{6}{2}(x^3)^4\\left(-\\frac{3}{2x}\\right)^2 = 15 \\times x^{12} \\times \\frac{9}{4x^2} = \\frac{135}{4}x^{10}$.",
+            "Quick check: each step swaps one $x^3$ for one $\\frac{1}{x}$, so the power drops by 4 each time: $x^{18}, x^{14}, x^{10}$."
+          ],
+          "answer": "$x^{18} - 9x^{14} + \\frac{135}{4}x^{10}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "expand(x**18*series((1 - 3*y/2)**6, y, 0, 3).removeO().subs(y, x**(-4)))"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "“Simplify each term” means each coefficient is a single number in lowest terms, such as $\\frac{135}{4}x^{10}$, not $15 \\times \\frac{9}{4}x^{10}$."
+        },
+        {
+          "type": "check",
+          "id": "check-first-three-fraction",
+          "prompt": "Find the constant term and the terms in $x$ and $x^2$ when $\\left(1 - \\frac{2x}{5}\\right)^{10}$ is expanded.",
+          "hint": "Write each term as $\\binom{10}{r}\\left(-\\frac{2x}{5}\\right)^r$ for $r = 0, 1, 2$, then simplify.",
+          "options": [
+            {
+              "text": "$1 - 4x + \\frac{36}{5}x^2$",
+              "correct": true
+            },
+            {
+              "text": "$1 - 4x - \\frac{36}{5}x^2$",
+              "correct": false
+            },
+            {
+              "text": "$1 - 4x + \\frac{18}{5}x^2$",
+              "correct": false
+            },
+            {
+              "text": "$1 - 4x + 36x^2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "series((1 - 2*x/5)**10, x, 0, 3).removeO()"
+          },
+          "explain": "$\\binom{10}{1}\\left(-\\frac{2x}{5}\\right) = -4x$ and $\\binom{10}{2}\\left(-\\frac{2x}{5}\\right)^2 = 45 \\times \\frac{4x^2}{25} = \\frac{36}{5}x^2$. A square is positive, so $-\\frac{36}{5}x^2$ is a sign slip. $\\frac{18}{5}$ squares the 5 but not the 2, and $36$ squares the 2 but not the 5."
+        }
+      ]
+    },
+    {
+      "id": "using",
+      "heading": "Using an expansion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions often follow an expansion with “hence”: use the terms you have just found rather than starting again. Three common uses are multiplying by another bracket, simplifying a power of a surd and estimating a power."
+        },
+        {
+          "type": "text",
+          "text": "To find the first three terms of a product such as $(3 + 5x)(1 - 2x)^7$, expand $(1 - 2x)^7$ only as far as $x^2$. Its higher powers, times $3$ or $5x$, can't give a term in $x^2$ or lower."
+        },
+        {
+          "type": "example",
+          "id": "ex-product-three-terms",
+          "question": "When $(3 + 5x)(1 - 2x)^7$ is expanded, find the constant term and the terms in $x$ and $x^2$.",
+          "steps": [
+            "Expand $(1 - 2x)^7$ up to $x^2$: $1 + 7(-2x) + \\binom{7}{2}(-2x)^2 = 1 - 14x + 21 \\times 4x^2 = 1 - 14x + 84x^2$.",
+            "Multiply by $(3 + 5x)$, collecting each power of $x$ from the pairs of terms: $(3 + 5x)(1 - 14x + 84x^2 + \\dots)$.",
+            "Constant term: $3 \\times 1 = 3$.",
+            "Terms in $x$: $3 \\times (-14x) + 5x \\times 1 = -42x + 5x = -37x$.",
+            "Terms in $x^2$: $3 \\times 84x^2 + 5x \\times (-14x) = 252x^2 - 70x^2 = 182x^2$. There are two pairs; the usual slip is to miss the second."
+          ],
+          "answer": "$3 - 37x + 182x^2$",
+          "verify": {
+            "kind": "expression",
+            "truth": "series((3 + 5*x)*(1 - 2*x)**7, x, 0, 3).removeO()"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "When the other bracket has a negative power of $x$, a higher term of the expansion can still reach the power you want: $\\frac{1}{x} \\times x^2$ gives $x$. Pair the terms by adding their powers of $x$, and expand one term further if you need to."
+        },
+        {
+          "type": "check",
+          "id": "check-product-negative-power",
+          "prompt": "When $\\left(2 + \\frac{1}{x}\\right)(1 - 3x)^5$ is multiplied out, what is the coefficient of $x$?",
+          "hint": "Find every pair of terms, one from each bracket, whose powers of $x$ add up to 1, then add their products.",
+          "options": [
+            {
+              "text": "$60$",
+              "correct": true
+            },
+            {
+              "text": "$-30$",
+              "correct": false
+            },
+            {
+              "text": "$90$",
+              "correct": false
+            },
+            {
+              "text": "$-120$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((2 + 1/x)*(1 - 3*x)**5).coeff(x, 1)"
+          },
+          "explain": "$(1 - 3x)^5 = 1 - 15x + 90x^2 - \\dots$. Two pairs give $x$: $2 \\times (-15x) = -30x$ and $\\frac{1}{x} \\times 90x^2 = 90x$, which total $60x$. Stopping at $2 \\times (-15x)$ gives $-30$; the $\\frac{1}{x}$ pair alone gives $90$; taking $(-3x)^2$ as $-9x^2$ gives $-30 - 90 = -120$."
+        },
+        {
+          "type": "text",
+          "text": "A surd expands the same way. Keep it in brackets with its sign, and use $(\\sqrt{3})^2 = 3$ to turn its even powers into whole numbers."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-surd-power",
+          "question": "Without a calculator, use the binomial theorem to show that $(2 - \\sqrt{3})^5 = 362 - 209\\sqrt{3}$.",
+          "steps": [
+            "Row 5 of Pascal's triangle is 1, 5, 10, 10, 5, 1. With $a = 2$ and $b = -\\sqrt{3}$, the expansion is $2^5 + 5(2^4)(-\\sqrt{3}) + 10(2^3)(-\\sqrt{3})^2 + 10(2^2)(-\\sqrt{3})^3 + 5(2)(-\\sqrt{3})^4 + (-\\sqrt{3})^5$.",
+            "Work out the powers of $-\\sqrt{3}$: $(-\\sqrt{3})^2 = 3$, $(-\\sqrt{3})^3 = -3\\sqrt{3}$, $(-\\sqrt{3})^4 = 9$ and $(-\\sqrt{3})^5 = -9\\sqrt{3}$.",
+            "Simplify each term: $32 - 80\\sqrt{3} + 240 - 120\\sqrt{3} + 90 - 9\\sqrt{3}$.",
+            "Collect the whole numbers and the surds: $32 + 240 + 90 = 362$ and $-80 - 120 - 9 = -209$. So $(2 - \\sqrt{3})^5 = 362 - 209\\sqrt{3}$, as required."
+          ],
+          "answer": "$(2 - \\sqrt{3})^5 = 362 - 209\\sqrt{3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((2 - sqrt(3))**5)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "To estimate a power of a number close to 1, match it to a binomial with a small $x$. Then $x^2$ is tiny and $x^3$ tinier, so the first few terms give a good estimate."
+        },
+        {
+          "type": "text",
+          "text": "For example, $(1 + 2x)^5 = 1 + 10x + 40x^2 + \\dots$. For $1.002^5$ you need $2x = 0.002$, so $x = 0.001$, and the estimate is $1 + 0.01 + 0.00004 = 1.01004$."
+        },
+        {
+          "type": "mistake",
+          "text": "Substituting the wrong value of $x$. Set the whole second term equal to the small number: in the example above, $2x = 0.002$ gives $x = 0.001$, not $0.002$."
+        },
+        {
+          "type": "check",
+          "id": "check-estimate-power",
+          "prompt": "Expand $\\left(1 + \\frac{x}{2}\\right)^{10}$ as far as the $x^2$ term, and use your terms to estimate $1.02^{10}$.",
+          "hint": "Expand to the $x^2$ term, then decide which value of $x$ makes the bracket equal $1.02$.",
+          "options": [
+            {
+              "text": "$1.218$",
+              "correct": true
+            },
+            {
+              "text": "$1.1045$",
+              "correct": false
+            },
+            {
+              "text": "$1.2$",
+              "correct": false
+            },
+            {
+              "text": "$1.272$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "series((1 + x/2)**10, x, 0, 3).removeO().subs(x, 2*(Rational(102, 100) - 1))"
+          },
+          "explain": "The terms are $1 + 5x + \\frac{45}{4}x^2$, and $\\frac{x}{2} = 0.02$ gives $x = 0.04$: $1 + 0.2 + \\frac{45}{4}(0.0016) = 1.218$. Using $x = 0.02$ gives $1.1045$; stopping after two terms gives $1.2$; not squaring the $\\frac{1}{2}$ makes the $x^2$ coefficient 45 and gives $1.272$."
+        }
+      ]
+    },
+    {
+      "id": "unknowns",
+      "heading": "Finding unknown constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The reverse question gives some terms of an expansion and asks for the constants inside the bracket. Expand with the letters left in, then [[equating-coefficients|equate coefficients]] of each power of $x$."
+        },
+        {
+          "type": "text",
+          "text": "Each power of $x$ gives one equation. Start with the term that has the fewest unknowns, often the constant term or the highest power."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-n-and-k",
+          "question": "When $(1 + kx)^n$ is expanded, where $n$ is a positive integer, it begins $1 - 24x + 252x^2$. Find $n$ and $k$.",
+          "steps": [
+            "Expand with the letters left in: $(1 + kx)^n = 1 + nkx + \\binom{n}{2}k^2x^2 + \\dots = 1 + nkx + \\frac{n(n - 1)}{2}k^2x^2 + \\dots$",
+            "Equate the $x$ terms: $nk = -24$. Equate the $x^2$ terms: $\\frac{n(n - 1)}{2}k^2 = 252$, so $n(n - 1)k^2 = 504$.",
+            "Square the first equation to get $n^2k^2 = 576$. Divide the second equation by this to remove $k$: $\\frac{n - 1}{n} = \\frac{504}{576} = \\frac{7}{8}$.",
+            "So $8(n - 1) = 7n$, which gives $n = 8$. Then $k = \\frac{-24}{8} = -3$.",
+            "Check: $(1 - 3x)^8$ starts $1 + 8(-3x) + 28(9x^2) = 1 - 24x + 252x^2$."
+          ],
+          "answer": "$n = 8, \\; k = -3$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(n*k, -24), Eq(n*(n - 1)/2*k**2, 252)], [n, k], dict=True)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-two-values-of-k",
+          "question": "When $(5 + kx)^3$ is expanded, it begins $125 + bx + 60x^2$. Find the possible values of $k$ and $b$.",
+          "steps": [
+            "The constant term is $5^3 = 125$, which matches, so it gives no information about $k$.",
+            "The $x^2$ term is $\\binom{3}{2}(5)(kx)^2 = 15k^2x^2$. Equate: $15k^2 = 60$, so $k^2 = 4$.",
+            "A square root has two signs: $k = 2$ or $k = -2$. Nothing in the question rules either out.",
+            "The $x$ term is $\\binom{3}{1}(5^2)(kx) = 75kx$, so $b = 75k$. For $k = 2$, $b = 150$; for $k = -2$, $b = -150$."
+          ],
+          "answer": "$k = 2, \\; b = 150 \\text{ or } k = -2, \\; b = -150$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(binomial(3, 2)*5*k**2, 60), Eq(b, binomial(3, 1)*5**2*k)], [k, b], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Keeping only the positive root. From $k^2 = 4$, both $k = 2$ and $k = -2$ work unless the question says $k > 0$, and each gives its own value of $b$."
+        },
+        {
+          "type": "check",
+          "id": "check-zero-coefficient",
+          "prompt": "In the expansion of $(1 + 3x)(1 + ax)^6$, where $a$ is a non-zero constant, the coefficient of $x^2$ is zero. Find $a$.",
+          "hint": "Expand $(1 + ax)^6$ up to $x^2$, then find every pair of terms that multiplies to give $x^2$.",
+          "options": [
+            {
+              "text": "$a = -\\frac{6}{5}$",
+              "correct": true
+            },
+            {
+              "text": "$a = \\frac{6}{5}$",
+              "correct": false
+            },
+            {
+              "text": "$a = -3$",
+              "correct": false
+            },
+            {
+              "text": "$a = -\\frac{1}{5}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(binomial(6, 2)*a**2 + 3*binomial(6, 1)*a, 0), a, Complement(S.Reals, FiniteSet(0)))"
+          },
+          "explain": "$(1 + ax)^6 = 1 + 6ax + 15a^2x^2 + \\dots$, so the $x^2$ terms are $1 \\times 15a^2x^2$ and $3x \\times 6ax$. Then $15a^2 + 18a = 3a(5a + 6) = 0$, and $a \\neq 0$ gives $a = -\\frac{6}{5}$. Using $\\binom{6}{1} = 6$ in place of $\\binom{6}{2} = 15$ gives $a = -3$; leaving out the 6 in $6ax$ gives $-\\frac{1}{5}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Row $n$ of Pascal's triangle (top row = row 0) gives the coefficients of $(a + b)^n$: each row starts and ends with 1, and each number inside a row is the sum of the two above it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$(a + b)^n$, for a positive integer $n$, has $n + 1$ terms: the powers of $a$ fall from $n$ to 0 while the powers of $b$ rise from 0 to $n$, so the powers in each term add up to $n$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Keep each term of the binomial in brackets with its sign and its number, and raise all of it to the power: $\\left(-\\frac{2x}{5}\\right)^2 = \\frac{4x^2}{25}$ and $(-2x)^3 = -8x^3$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For the first three terms of $(p + qx)(a + bx)^n$ in ascending powers of $x$, expand $(a + bx)^n$ only up to $x^2$, then add every pair of terms whose powers of $x$ make the power you want."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find unknown constants from given terms, expand with the letters left in and equate the coefficients of each power of $x$. If you get $k^2 = c$ with $c > 0$, keep both $k = \\sqrt{c}$ and $k = -\\sqrt{c}$ unless the question rules one out."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Not raising the number in a term to the power: $\\left(\\frac{3x}{2}\\right)^2$ is $\\frac{9x^2}{4}$, not $\\frac{3x^2}{2}$ or $\\frac{9x^2}{2}$. Put the whole term in brackets before you apply the power.",
+    "Losing a minus sign. An odd power of a negative term is negative, so $(-\\sqrt{3})^3 = -3\\sqrt{3}$ and $(-2x)^5 = -32x^5$.",
+    "Missing a pair when multiplying by another bracket. The $x^2$ term of $(2 - x)(1 + 4x + 7x^2 + \\dots)$ needs both $2 \\times 7x^2$ and $(-x) \\times 4x$, giving $10x^2$.",
+    "Keeping one sign from an even power. From $a^4 = 16$, both $a = 2$ and $a = -2$ may work; test each in the other equations and reject only a value that contradicts the question.",
+    "Using the wrong power after factorising. $(x^2 + 4x + 4)^3 = \\left((x + 2)^2\\right)^3 = (x + 2)^6$, not $(x + 2)^3$."
+  ],
+  "examTips": [
+    "Write each term unsimplified first, such as $\\binom{7}{2}(2^5)(kx)^2$. Recent mark schemes often give a method mark for a correct unsimplified term, even if the arithmetic then slips.",
+    "“Hence” means use the expansion from the part before. A wrong earlier expansion used correctly can still earn follow-through marks.",
+    "“Show that” gives you the answer, so the marks are for the working. Write every term of the expansion, show how the whole numbers and the surds collect, and finish on the given result.",
+    "Read whether the question wants ascending or descending powers of $x$, and how many terms. Terms from the wrong end of the expansion answer a different question."
+  ],
+  "readingMinutes": 21
+}

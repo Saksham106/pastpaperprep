@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "10.4",
+  "slug": "trigonometric-identities",
+  "title": "Trigonometric identities",
+  "level": "0606",
+  "topic": 10,
+  "summary": "An [[identity|identity]] is true for every angle, not just for a few. Three of them, the [[pythagorean-identities|Pythagorean identities]], link $\\sin$ with $\\cos$, $\\sec$ with $\\tan$ and $\\operatorname{cosec}$ with $\\cot$. You use them to find one ratio from another, to write an expression in a single function, and to remove $\\theta$ from a pair of equations.",
+  "goals": [
+    {
+      "text": "Explain where $\\sin^2 A + \\cos^2 A = 1$, $\\sec^2 A = 1 + \\tan^2 A$ and $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$ come from, and pick the one that links the functions you have.",
+      "bullets": [
+        "10.4-s1"
+      ]
+    },
+    {
+      "text": "Find the exact value of one [[trigonometric-function|trigonometric function]] from another, using the quadrant to choose the sign.",
+      "bullets": [
+        "10.4-s1"
+      ]
+    },
+    {
+      "text": "Rewrite an expression in terms of one function, and show that two expressions are equal.",
+      "bullets": [
+        "10.4-s1"
+      ]
+    },
+    {
+      "text": "Remove $\\theta$ from two equations to find $y$ in terms of $x$.",
+      "bullets": [
+        "10.4-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "10.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "Pythagorean identities",
+    "sin squared plus cos squared equals 1",
+    "sec squared equals 1 plus tan squared",
+    "cosec squared equals 1 plus cot squared",
+    "eliminate theta find y in terms of x",
+    "trig identities"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cot-150",
+      "prompt": "Without a calculator, find the exact value of $\\cot 150^\\circ$.",
+      "hint": "Find $\\tan 150^\\circ$ from the basic angle and the quadrant, then take its reciprocal.",
+      "options": [
+        {
+          "text": "$-\\sqrt{3}$",
+          "correct": true
+        },
+        {
+          "text": "$\\sqrt{3}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{\\sqrt{3}}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{\\sqrt{3}}{3}$",
+          "correct": false
+        }
+      ],
+      "explain": "$150^\\circ$ is in the second quadrant, where tan is negative, and its basic angle is $30^\\circ$. So $\\tan 150^\\circ = -\\frac{\\sqrt{3}}{3}$ and $\\cot 150^\\circ = -\\frac{3}{\\sqrt{3}} = -\\sqrt{3}$. $-\\frac{\\sqrt{3}}{3}$ is $\\tan 150^\\circ$ itself. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "cot(150*pi/180)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-expand-cot",
+      "prompt": "Expand $(2 - 3\\cot x)^2$.",
+      "hint": "Write it as $(2 - 3\\cot x)(2 - 3\\cot x)$ and multiply every term by every term.",
+      "options": [
+        {
+          "text": "$4 + 9\\cot^2 x$",
+          "correct": false
+        },
+        {
+          "text": "$4 - 6\\cot x + 9\\cot^2 x$",
+          "correct": false
+        },
+        {
+          "text": "$4 - 12\\cot x + 9\\cot^2 x$",
+          "correct": true
+        },
+        {
+          "text": "$4 - 12\\cot x - 9\\cot^2 x$",
+          "correct": false
+        }
+      ],
+      "explain": "The two middle products are each $-6\\cot x$, so together they make $-12\\cot x$, and $(-3\\cot x)^2 = 9\\cot^2 x$. Squaring each term on its own, $4 + 9\\cot^2 x$, drops the middle term. This is IGCSE Mathematics algebra.",
+      "verify": {
+        "kind": "expression",
+        "form": "expanded",
+        "truth": "expand((2 - 3*cot(x))**2)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-identities",
+      "heading": "Three identities from one triangle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An [[identity|identity]] is true for every value of the angle where both sides are defined. $\\sin^2 A + \\cos^2 A = 1$ is one: try any angle on your calculator. An equation such as $\\sin A = \\frac{1}{2}$ is true only for particular angles, and you solve it to find them."
+        },
+        {
+          "type": "text",
+          "text": "$\\sin^2 A$ means $(\\sin A)^2$, the sine squared. It is not $\\sin(A^2)$."
+        },
+        {
+          "type": "figure",
+          "id": "10-4-unit-circle",
+          "alt": "A circle of radius 1 centred at the origin O. A radius OP makes an angle theta with the positive x-axis, so P is the point (cos theta, sin theta). A dashed vertical line drops from P to the x-axis, making a right-angled triangle with hypotenuse 1, horizontal side cos theta and vertical side sin theta.",
+          "caption": "For any angle $\\theta$, the point $P$ is $(\\cos\\theta, \\sin\\theta)$ and $OP = 1$."
+        },
+        {
+          "type": "text",
+          "text": "Put a point $P$ on a circle of radius 1, with $OP$ at angle $\\theta$. By the definitions in {{lesson:10.1}}, $P$ is $(\\cos\\theta, \\sin\\theta)$. Pythagoras on the triangle gives $\\cos^2\\theta + \\sin^2\\theta = 1$. In other quadrants a coordinate can be negative, but its square is the same, so the result holds for every angle."
+        },
+        {
+          "type": "text",
+          "text": "Divide every term by $\\cos^2\\theta$, which is allowed when $\\cos\\theta \\neq 0$: $\\frac{\\sin^2\\theta}{\\cos^2\\theta} + 1 = \\frac{1}{\\cos^2\\theta}$, which is $\\tan^2\\theta + 1 = \\sec^2\\theta$. Divide by $\\sin^2\\theta$ instead (when $\\sin\\theta \\neq 0$) to get $1 + \\cot^2\\theta = \\operatorname{cosec}^2\\theta$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\sin^2 A + \\cos^2 A = 1 \\qquad \\sec^2 A = 1 + \\tan^2 A \\qquad \\operatorname{cosec}^2 A = 1 + \\cot^2 A",
+          "tag": "booklet",
+          "bookletId": "identities"
+        },
+        {
+          "type": "text",
+          "text": "These are the [[pythagorean-identities|Pythagorean identities]]. They are on the List of formulas, so you don't have to memorise them, but you must spot when to use them. Each one pairs two functions: $\\sin$ with $\\cos$, $\\sec$ with $\\tan$, and $\\operatorname{cosec}$ with $\\cot$."
+        },
+        {
+          "type": "text",
+          "text": "You will often need them rearranged: $\\cos^2 A = 1 - \\sin^2 A$, $\\tan^2 A = \\sec^2 A - 1$, $\\cot^2 A = \\operatorname{cosec}^2 A - 1$ and $\\sec^2 A - \\tan^2 A = 1$."
+        },
+        {
+          "type": "text",
+          "text": "To find one function from another, use the identity that pairs them and take the square root. A square root gives $\\pm$, and the [[quadrant|quadrant]] of the angle decides which sign is right. If no identity pairs the two functions, find their partners first, then use a reciprocal or $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-cot-to-cosec-cos",
+          "question": "Given that $\\cot\\theta = -\\frac{\\sqrt{5}}{2}$ and $270^\\circ < \\theta < 360^\\circ$, find the exact values of $\\operatorname{cosec}\\theta$ and $\\cos\\theta$.",
+          "steps": [
+            "$\\operatorname{cosec}$ pairs with $\\cot$: $\\operatorname{cosec}^2\\theta = 1 + \\cot^2\\theta = 1 + \\frac{5}{4} = \\frac{9}{4}$.",
+            "So $\\operatorname{cosec}\\theta = \\pm\\frac{3}{2}$. Between $270^\\circ$ and $360^\\circ$, $\\sin\\theta$ is negative, so $\\operatorname{cosec}\\theta = -\\frac{3}{2}$.",
+            "Turn it over: $\\sin\\theta = \\frac{1}{\\operatorname{cosec}\\theta} = -\\frac{2}{3}$.",
+            "$\\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}$, so $\\cos\\theta = \\cot\\theta \\times \\sin\\theta = -\\frac{\\sqrt{5}}{2} \\times \\left(-\\frac{2}{3}\\right) = \\frac{\\sqrt{5}}{3}$.",
+            "Check: $\\cos\\theta$ is positive in the fourth quadrant, and $\\sin^2\\theta + \\cos^2\\theta = \\frac{4}{9} + \\frac{5}{9} = 1$."
+          ],
+          "answer": "$\\operatorname{cosec}\\theta = -\\frac{3}{2}, \\; \\cos\\theta = \\frac{\\sqrt{5}}{3}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Taking the positive square root every time. $\\operatorname{cosec}^2\\theta = \\frac{9}{4}$ allows $\\frac{3}{2}$ or $-\\frac{3}{2}$: decide from the quadrant, and write down why."
+        },
+        {
+          "type": "check",
+          "id": "check-sec-to-tan",
+          "prompt": "Given that $\\sec x = -4$ and $90^\\circ < x < 180^\\circ$, find the exact value of $\\tan x$.",
+          "hint": "Use the identity that pairs sec with tan, then choose the sign from the quadrant.",
+          "options": [
+            {
+              "text": "$\\sqrt{15}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\sqrt{15}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\sqrt{17}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{\\sqrt{15}}{15}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\tan^2 x = \\sec^2 x - 1 = 16 - 1 = 15$. Tan is negative between $90^\\circ$ and $180^\\circ$, so $\\tan x = -\\sqrt{15}$. Adding instead, $16 + 1$, gives $-\\sqrt{17}$; $\\sqrt{15}$ ignores the quadrant; $-\\frac{\\sqrt{15}}{15}$ is $\\cot x$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "tan(pi - acos(Rational(1, 4)))"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-combine-surds",
+          "prompt": "Without a calculator: given that $\\cos\\theta = -\\frac{1}{3}$ and $180^\\circ < \\theta < 270^\\circ$, find the exact value of $\\tan\\theta + \\operatorname{cosec}\\theta$ in the form $k\\sqrt{2}$.",
+          "hint": "Find $\\sin\\theta$ first, with its sign from the quadrant. Build both functions from $\\sin\\theta$ and $\\cos\\theta$, and rationalise before adding.",
+          "options": [
+            {
+              "text": "$-\\frac{11\\sqrt{2}}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5\\sqrt{2}}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{\\sqrt{2}}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{5\\sqrt{2}}{4}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\sin^2\\theta = 1 - \\frac{1}{9} = \\frac{8}{9}$, and sin is negative here, so $\\sin\\theta = -\\frac{2\\sqrt{2}}{3}$. Then $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = 2\\sqrt{2}$, positive in this quadrant, and $\\operatorname{cosec}\\theta = -\\frac{3}{2\\sqrt{2}} = -\\frac{3\\sqrt{2}}{4}$. The sum is $\\frac{5\\sqrt{2}}{4}$. Making tan negative too gives $-\\frac{11\\sqrt{2}}{4}$; taking $\\sin\\theta$ positive gives $-\\frac{5\\sqrt{2}}{4}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "tan(pi + acos(Rational(1, 3))) + 1/sin(pi + acos(Rational(1, 3)))"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cot-squared",
+          "prompt": "Given that $\\sin\\theta = \\frac{1}{3}$, find the value of $\\cot^2\\theta$. Give an exact integer.",
+          "hint": "Find $\\operatorname{cosec}^2\\theta$ first, then use the identity that pairs it with cot.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "$\\operatorname{cosec}\\theta = 3$, so $\\operatorname{cosec}^2\\theta = 9$ and $\\cot^2\\theta = 9 - 1 = 8$. No quadrant is needed, because a square is positive either way. Working out $1 - \\frac{1}{9} = \\frac{8}{9}$ gives $\\cos^2\\theta$, not $\\cot^2\\theta$.",
+          "verify": {
+            "kind": "numeric",
+            "dp": 0,
+            "truth": "cot(asin(Rational(1, 3)))**2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "one-function",
+      "heading": "Writing in one function, and show that",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An expression that mixes functions, such as $5\\sin^2 x + 4\\cos x$, is easier to work with in one function. Replace the squared term using the identity that pairs it with the other function. This is the first step of many equations in {{lesson:10.5}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-sin2-in-cos",
+          "question": "Express $5\\sin^2 x + 4\\cos x - 2$ in the form $a\\cos^2 x + b\\cos x + c$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "The target uses only $\\cos x$, so replace $\\sin^2 x$ with $1 - \\cos^2 x$.",
+            "Keep the bracket, because the 5 multiplies both terms: $5(1 - \\cos^2 x) + 4\\cos x - 2$.",
+            "Expand: $5 - 5\\cos^2 x + 4\\cos x - 2$.",
+            "Collect in the order asked: $-5\\cos^2 x + 4\\cos x + 3$, so $a = -5$, $b = 4$ and $c = 3$."
+          ],
+          "answer": "$-5\\cos^2 x + 4\\cos x + 3$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $5\\sin^2 x$ as $5 - \\cos^2 x$. All of $1 - \\cos^2 x$ is multiplied by 5, so it is $5 - 5\\cos^2 x$."
+        },
+        {
+          "type": "check",
+          "id": "check-form-tan",
+          "prompt": "Write $3\\sec^2 x - 5\\tan x$ in the form $a\\tan^2 x + b\\tan x + c$.",
+          "hint": "Replace $\\sec^2 x$ using the identity that pairs it with tan.",
+          "options": [
+            {
+              "text": "$3\\tan^2 x - 5\\tan x + 1$",
+              "correct": false
+            },
+            {
+              "text": "$3\\tan^2 x - 5\\tan x - 3$",
+              "correct": false
+            },
+            {
+              "text": "$-3\\tan^2 x - 5\\tan x + 3$",
+              "correct": false
+            },
+            {
+              "text": "$3\\tan^2 x - 5\\tan x + 3$",
+              "correct": true
+            }
+          ],
+          "explain": "$3(1 + \\tan^2 x) - 5\\tan x = 3\\tan^2 x - 5\\tan x + 3$. Multiplying only $\\tan^2 x$ by 3 leaves $+1$ at the end. Using $\\sec^2 x = \\tan^2 x - 1$ gives $-3$, and $\\sec^2 x = 1 - \\tan^2 x$ gives $-3\\tan^2 x$.",
+          "verify": {
+            "kind": "expression",
+            "truth": "3*sec(x)**2 - 5*tan(x)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A \"show that\" question prints the result. Start from one side, usually the more complicated one, and change it one step at a time until it becomes the other side. Never write the printed result down as if it were already true and work on both sides of it. {{lesson:10.6}} takes this further."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-tan2-sin2",
+          "question": "Show that $\\tan^2\\theta - \\sin^2\\theta = \\tan^2\\theta\\sin^2\\theta$.",
+          "steps": [
+            "Start from the left-hand side and write $\\tan^2\\theta$ as $\\frac{\\sin^2\\theta}{\\cos^2\\theta}$: $\\frac{\\sin^2\\theta}{\\cos^2\\theta} - \\sin^2\\theta$.",
+            "Take out the common factor $\\sin^2\\theta$: $\\sin^2\\theta\\left(\\frac{1}{\\cos^2\\theta} - 1\\right) = \\sin^2\\theta\\,(\\sec^2\\theta - 1)$.",
+            "Use $\\sec^2\\theta - 1 = \\tan^2\\theta$: the expression is $\\sin^2\\theta\\tan^2\\theta$.",
+            "This is the right-hand side, $\\tan^2\\theta\\sin^2\\theta$, as required. It holds wherever $\\tan\\theta$ is defined."
+          ],
+          "answer": "$\\tan^2\\theta - \\sin^2\\theta = \\tan^2\\theta\\sin^2\\theta$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In \"Show that\" the answer is printed, so the marks are for the working. Write each identity you use, and show the factorising line: don't jump from $\\frac{\\sin^2\\theta}{\\cos^2\\theta} - \\sin^2\\theta$ straight to the result."
+        },
+        {
+          "type": "check",
+          "id": "check-constant-k",
+          "prompt": "For every $\\theta$ where $\\sec\\theta$ is defined, $(\\sec\\theta + 3)(\\sec\\theta - 3) - \\tan^2\\theta = k$. Find $k$ as an exact integer.",
+          "hint": "Multiply out the brackets, then replace $\\sec^2\\theta$.",
+          "answer": {
+            "value": -8,
+            "tolerance": 0
+          },
+          "explain": "The brackets give $\\sec^2\\theta - 9$. Then $(1 + \\tan^2\\theta) - 9 - \\tan^2\\theta = -8$. Using $\\sec^2\\theta = \\tan^2\\theta - 1$, the identity the wrong way round, gives $-10$.",
+          "verify": {
+            "kind": "numeric",
+            "dp": 0,
+            "truth": "simplify((sec(x) + 3)*(sec(x) - 3) - tan(x)**2)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eliminate",
+      "heading": "Removing θ from two equations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some questions give $x$ and $y$ in terms of an angle $\\theta$ and ask for $y$ in terms of $x$. You need one equation with no $\\theta$ in it, and an identity gives it to you."
+        },
+        {
+          "type": "text",
+          "text": "1. Make each trig function the subject of its own equation."
+        },
+        {
+          "type": "text",
+          "text": "2. Find the identity that links the two functions. If they don't pair yet, turn one or both over ($\\cos$ into $\\sec$, $\\sin$ into $\\operatorname{cosec}$, $\\tan$ into $\\cot$) until they do."
+        },
+        {
+          "type": "text",
+          "text": "3. Substitute both into the identity, then rearrange for $y$."
+        },
+        {
+          "type": "example",
+          "id": "ex-eliminate-cos-tan",
+          "question": "Given that $x = 1 + 2\\cos\\theta$ and $y = \\tan^2\\theta$, find $y$ in terms of $x$.",
+          "steps": [
+            "Make $\\cos\\theta$ the subject: $\\cos\\theta = \\frac{x - 1}{2}$.",
+            "$\\tan$ pairs with $\\sec$, so turn it over: $\\sec\\theta = \\frac{2}{x - 1}$.",
+            "Use $\\tan^2\\theta = \\sec^2\\theta - 1$: $y = \\left(\\frac{2}{x - 1}\\right)^2 - 1$.",
+            "Square the top and the bottom: $y = \\frac{4}{(x - 1)^2} - 1$.",
+            "Check with $\\theta = 60^\\circ$: $x = 1 + 2 \\times \\frac{1}{2} = 2$, and the formula gives $y = \\frac{4}{1} - 1 = 3$, which is $\\tan^2 60^\\circ$."
+          ],
+          "answer": "$y = \\frac{4}{(x - 1)^2} - 1$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Squaring $\\frac{2}{x - 1}$ as $\\frac{2}{(x - 1)^2}$ or $\\frac{4}{x^2 - 1}$. Square the whole top and the whole bottom: $\\frac{4}{(x - 1)^2}$."
+        },
+        {
+          "type": "text",
+          "text": "When $y$ is a function such as $\\operatorname{cosec}\\theta$ rather than a square, the square root gives $\\pm$ again. The range given for $\\theta$ decides the sign."
+        },
+        {
+          "type": "check",
+          "id": "check-eliminate-cot-cosec",
+          "prompt": "Given that $x = 3\\cot\\theta$ and $y = 2\\operatorname{cosec}\\theta$, where $0^\\circ < \\theta < 90^\\circ$, find $y$ in terms of $x$.",
+          "hint": "Make $\\cot\\theta$ and $\\operatorname{cosec}\\theta$ the subjects, then use the identity that pairs them.",
+          "options": [
+            {
+              "text": "$y = \\frac{2}{3}\\sqrt{x^2 - 9}$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\frac{2}{3}\\sqrt{x^2 + 9}$",
+              "correct": true
+            },
+            {
+              "text": "$y = 2\\sqrt{x^2 + 1}$",
+              "correct": false
+            },
+            {
+              "text": "$y = \\frac{4}{9}(x^2 + 9)$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\operatorname{cosec}^2\\theta = 1 + \\cot^2\\theta$ gives $\\frac{y^2}{4} = 1 + \\frac{x^2}{9}$, so $y^2 = \\frac{4}{9}(x^2 + 9)$. Cosec is positive in the first quadrant, so take the positive root. Stopping at $y^2$ gives $\\frac{4}{9}(x^2 + 9)$; using $\\cot\\theta = x$ instead of $\\frac{x}{3}$ gives $2\\sqrt{x^2 + 1}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "booklet",
+          "cheatSheet": true,
+          "text": "$\\sin^2 A + \\cos^2 A = 1$, $\\sec^2 A = 1 + \\tan^2 A$ and $\\operatorname{cosec}^2 A = 1 + \\cot^2 A$ hold for every angle $A$ where both sides are defined. They are on the List of formulas."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Dividing $\\sin^2 A + \\cos^2 A = 1$ by $\\cos^2 A$ (where $\\cos A \\neq 0$) gives $\\tan^2 A + 1 = \\sec^2 A$; dividing by $\\sin^2 A$ (where $\\sin A \\neq 0$) gives $1 + \\cot^2 A = \\operatorname{cosec}^2 A$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find one trig function from another: use the identity that pairs them, take $\\pm$ the square root, then choose the sign from the quadrant of the angle. If no identity pairs them, go through a reciprocal or $\\tan A = \\frac{\\sin A}{\\cos A}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Rearranged forms: $\\cos^2 A = 1 - \\sin^2 A$, $\\tan^2 A = \\sec^2 A - 1$, $\\cot^2 A = \\operatorname{cosec}^2 A - 1$. Use them to write an expression in one function."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find $y$ in terms of $x$ when both are given in terms of $\\theta$: make each trig function the subject, substitute both into the identity that links them, and rearrange for $y$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Forgetting the middle term when squaring a bracket: $(1 + 4\\tan x)^2 = 1 + 8\\tan x + 16\\tan^2 x$, not $1 + 16\\tan^2 x$.",
+    "Writing $\\tan^2 A = 1 - \\sec^2 A$ or $\\sec^2 A = \\tan^2 A - 1$. Rebuild it by dividing $\\sin^2 A + \\cos^2 A = 1$ by $\\cos^2 A$: $\\sec^2 A - \\tan^2 A = 1$, so $\\sec^2 A$ is the larger.",
+    "Taking only the positive square root. Read the quadrant from the given range and choose the sign of each function from it.",
+    "Dropping the angle part-way through, writing $\\sin^2$ or $\\tan$ on its own. Every function needs its angle on every line."
+  ],
+  "examTips": [
+    "\"Find the exact value\": leave surds and fractions, such as $\\frac{\\sqrt{5}}{3}$, rather than decimals. On Paper 1 there is no calculator, so the identities are the method.",
+    "A range such as $90^\\circ < x < 180^\\circ$ next to a given ratio tells you which sign to take. Name the quadrant in your working when you choose the sign.",
+    "\"Express … in the form $a\\cos^2 x + b\\cos x + c$\": your final line must have exactly that form, with the integers in place. Stating $a$, $b$ and $c$ as well does no harm."
+  ],
+  "readingMinutes": 14
+}
