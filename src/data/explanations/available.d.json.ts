@@ -2,6 +2,7 @@
 // Source: src/data/explanations/available.json
 declare const data: {
   "a-level-maths-9709": Array<string>;
+  "cbse-12-biology": Array<string>;
   "cbse-12-chemistry": Array<string>;
   "cbse-12-physics": Array<string>;
   "ib-ai-hl": Array<string>;
