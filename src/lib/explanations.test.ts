@@ -257,6 +257,16 @@ describe("explanation rendering", () => {
     expect(parseExplanation({ ...cbse, parts: [...cbse.parts.slice(0, 2), { ...cbse.parts[2], or: undefined }] }, "cbse-12-physics", "q")).toBeNull();
   });
 
+  it("accepts half-mark part totals but keeps the question total whole", () => {
+    const half = { schemaVersion: 1, bank: "cbse-12-biology", questionId: "q", totalMarks: 2, parts: [
+      { label: "i", marks: 0.5, approach: "x", steps: [{ text: "x", marks: ["½"] }], answer: "x" },
+      { label: "ii", marks: 1.5, approach: "x", steps: [{ text: "x", marks: ["1½"] }], answer: "x" },
+    ] };
+    expect(parseExplanation(half, "cbse-12-biology", "q")).not.toBeNull();
+    expect(parseExplanation({ ...half, totalMarks: 2.5, parts: [...half.parts, { ...half.parts[0], label: "iii" }] }, "cbse-12-biology", "q")).toBeNull();
+    expect(parseExplanation({ ...half, parts: [{ ...half.parts[0], marks: 0.25 }, half.parts[1]] }, "cbse-12-biology", "q")).toBeNull();
+  });
+
   it("formats part labels like the paper", () => {
     expect(formatPartLabel("a")).toBe("(a)");
     expect(formatPartLabel("b(iii)")).toBe("(b)(iii)");

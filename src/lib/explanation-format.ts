@@ -33,6 +33,8 @@ const record = (value: unknown): value is Record<string, unknown> => Boolean(val
 const onlyKeys = (value: Record<string, unknown>, allowed: string[]) => Object.keys(value).every((key) => allowed.includes(key));
 const text = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const marks = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+/** A part may carry half marks when the paper prints them (CBSE: "(i) ½, (iii) 1½"); totals stay whole. */
+const partMarks = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value * 2) && value >= 0;
 
 /** Accept only complete, internally consistent published JSON for this question, not review drafts. */
 export function parseExplanation(value: unknown, bank: string, questionId: string): Explanation | null {
@@ -46,7 +48,7 @@ export function parseExplanation(value: unknown, bank: string, questionId: strin
       || (part.withdrawn !== undefined && part.withdrawn !== true)
       || (part.or !== undefined && (part.or !== true || part.withdrawn !== undefined))
       || typeof part.label !== "string" || !LABEL.test(part.label)
-      || !marks(part.marks) || !text(part.approach) || !text(part.answer)
+      || !partMarks(part.marks) || !text(part.approach) || !text(part.answer)
       || (part.mistake !== undefined && !text(part.mistake))
       || !Array.isArray(part.steps) || part.steps.length < 1 || part.steps.length > 10) return null;
     if (part.or) {

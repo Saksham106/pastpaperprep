@@ -358,6 +358,9 @@ test('mark codes must account for each part exactly, with science point labels c
   assert.equal(validateExplanation(cbse([part('c', 2, [['2']], { or: true })], 0)).filter((e) => /must follow/.test(e)).length, 1);
   assert.equal(validateExplanation(cbse([part('c', 2, [['2']]), part('c', 1, [['1']], { or: true })], 2)).filter((e) => /same marks/.test(e)).length, 1);
   assert.equal(validateExplanation(cbse([part('c', 2, [['2']]), part('c', 2, [['2']])], 4)).filter((e) => /duplicate label/.test(e)).length, 1);
+  // Half-mark part totals as printed (CBSE only); the question total stays whole.
+  assert.deepEqual(validateExplanation(cbse([part('i', 0.5, [['½']]), part('ii', 1, [['1']]), part('iii', 1.5, [['1'], ['½']])], 3)), []);
+  assert.equal(validateExplanation({ ...cbse([part('i', 0.5, [['½']]), part('ii', 0.5, [['½']])], 1), bank: 'igcse-physics-0625' }).filter((e) => /non-negative integer/.test(e)).length, 2);
 });
 
 test('validator accepts a code block and rejects empty, tab-indented or unknown step fields', async () => {
